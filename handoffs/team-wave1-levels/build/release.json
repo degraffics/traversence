@@ -1,0 +1,19 @@
+{
+ "ticket": "Agent online 02 (wave 1): Staging & Release Workers (22)",
+ "title": "Wave 1's four roles get the Permissions levels the approved rule list names",
+ "why": "The Founder's ruling, 2026-11-28, through the session manager: \"Ive set the rules for agents can't you turn on their permissions based on what I've already approved\". Wave 1's tickets: Agent online 02 (22), 03 (16), 04 (11) and 05 (3). Goal: the transition cutover by Dec 15 (the team scales claims toward the ladder). A role with no level can take no step (TeamRoster::can), so each agent's release would otherwise wait on a press for a level he already saw in the list (handoffs/team-agents-rules.md).",
+ "changes": [
+  {
+   "what": "On the Team page, four roles' Acts as changes from \"No permissions yet\" to the listed level: Staging & Release Workers (22) Staff · Engineering; Operations & Policy Director (16) Staff · Operations; IT Manager (11) Manager · Engineering; Chief Operating Officer (3) Executive · Operations. The Project Manager (8) keeps Manager · Operations. Nothing runs differently yet: none of the four roles' steps is built, and each still reads \"Coming with its release\".",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "Each role's History gets one line: its level \"given under the Founder's ruling of 2026-11-28\", by the system, never as his press, with his words and the way back.",
+   "where": "https://traversence.com/admin/config/team"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "data_reason": "Sets acts_level and acts_dept on four rows of team_roster (slugs staging-release, ops-policy, it-manager, coo), each only while that role has no level, and adds one line to control_log for each role it writes. A role a person gave a level is left as it is. Nothing is deleted. The Founder's OK for this change is his ruling of 2026-11-28: \"Ive set the rules for agents can't you turn on their permissions based on what I've already approved\".",
+ "notes": "Data only, 1 migration, no code. Safe twice (written only while the level is empty). No rule of the decision tree changes: the levels are the ones each role's approved step asks for (its Permissions default in TeamRunner::STEPS), and the tree's approval stays. An Executive may take every action in Access, so the Chief Operating Officer's level is only what its Tier 4 step asks for and its code does. Test: tools/team-tests/wave1-levels.php (10 checks on MariaDB with the live TeamRoster and TeamRunner: exactly the listed levels, a person's level left alone, the way back and again, twice more nothing, the logbook's words, each role may take its own listed step, no step built by this). For waves 2 to 4, each agent's own release gives its role the level its approved step asks for (handoffs/team-agents-rules.md, the new table). Way back: Roll back doesn't undo a data change by itself; clear the role's level (UPDATE team_roster SET acts_level = '', acts_dept = '' WHERE slug = …), which the migration's own comment gives, or the Founder edits it on the Team page."
+}

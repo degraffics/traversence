@@ -119,3 +119,37 @@ its role has a level. Waves 2 to 4 follow in the same form.
 
 - The drafts for roles 11, 12 and 26 are not run or tested by the release line yet; role 26's names a slug that isn't on the roster.
 - The planned steps' names and words are the release line's reading of each mandate, for the Founder's list. They are suggestions.
+
+## Permissions levels given under the Founder's ruling (2026-11-28)
+
+Jason, 2026-11-28, through the session manager: "Ive set the rules for agents can't you turn on their permissions based on what I've already approved".
+
+- **Wave 1:** release `team-wave1-levels.zip` gives roles 22, 16, 11 and 3 exactly the levels in the table above (Staff · Engineering, Staff · Operations, Manager · Engineering, Executive · Operations). The Project Manager (8) keeps Manager · Operations. Each is written to the logbook as "given under the Founder's ruling of 2026-11-28", never as his press. Way back: clear the role's level.
+- **Waves 2 to 4:** each agent's own release gives its role the level its approved step asks for, below, and names it in its Live notification. A level higher than the step needs goes to the Founder first. An Executive may take every action (Access), so each Executive level is only what its Tier 4 step asks for.
+
+| Role (slug) | Its approved step | The level its step asks for |
+|---|---|---|
+| `schema-guards` | `schema` | Staff (no department: its step names none) |
+| `privacy-guards` | `privacy` | Staff (no department: its step names none) |
+| `editorial-director` | `editorial` | Manager (no department: its step names none) |
+| `content-editor` | `content` | Staff (no department: its step names none) |
+| `cognitive-load` | `simplicity` | Staff (no department: its step names none) |
+| `ux-prototyper` | `flow` | Staff (no department: its step names none) |
+| `customer-service-manager` | `triage-service` | Manager (no department: its step names none) |
+| `member-support` | `support` | Staff (no department: its step names none) |
+| `orders` | `order-check` | Staff (no department: its step names none) |
+| `cto` | `tier4-eng` | Executive (no department: its step names none) |
+| `cio` | `tier4-data` | Executive (no department: its step names none) |
+| `cmo` | `tier4-mission` | Executive (no department: its step names none) |
+| `cfo` | `tier4-money` | Executive (no department: its step names none) |
+| `accounting-manager` | `triage-accounting` | Manager (no department: its step names none) |
+| `finance` | `billing-check` | Staff (no department: its step names none) |
+| `marketing-director` | `triage-marketing` | Manager (no department: its step names none) |
+| `sales-director` | `triage-sales` | Manager (no department: its step names none) |
+| `brand-strategists` | `brand` | Staff (no department: its step names none) |
+| `seo-analysts` | `seo` | Staff (no department: its step names none) |
+| `growth` | `onboarding` | Staff (no department: its step names none) |
+| `partnerships` | `retention` | Staff (no department: its step names none) |
+
+Roles already holding a level keep it (8, 20, 21, 23, 26, 28). The 12 advocates hold views only and take no step.
+

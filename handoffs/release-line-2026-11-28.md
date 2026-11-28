@@ -36,4 +36,6 @@ Nothing is being built. Live today from this line: #338 ruling-1 holds, #339 tas
 - The mirror hasn't synced since 16:04 UTC: agent 01's files were built on #343 to #345's own files (`handoffs/*/build`). The next build should wait for a sync or do the same.
 - Not done: the Project Manager's Works words (a data change, its own ticket); Run a test ticket on staging's Team page is the proof agent 01 counts as live.
 - Next, one at a time, each its own ticket (task-seed-6's order): agent 02 onward. None is built; their drafts are in `research/ai-results/` and `handoffs/team-agents-rules.md`. Each adds its code and its step to `BUILT`, and runs `built-keeps.php`.
+- `team-wave1-levels.zip` sent at about 20:25 UTC under tickets Agent online 02 to 05 (the Founder's ruling through the session manager, 2026-11-28: "Ive set the rules for agents can't you turn on their permissions based on what I've already approved"): one migration gives 22, 16, 11 and 3 the listed levels (`handoffs/team-wave1-levels/`, wave1-levels.php 10). It has UPDATEs, so the pipeline may hold it for the Founder. Agent 01 (#346) was still waiting for its before look when it was sent.
+- Waves 2 to 4: each agent's release gives its own role's level (`handoffs/team-agents-rules.md`, the last table).
 
