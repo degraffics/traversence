@@ -11,8 +11,8 @@ task-seed-6-2 → Run a test ticket → agent 01. One at a time; each is sent on
 | task-seed-5, `task-seed-5-2.zip` | task-seed-5: every current item… | Live as #341 | Nothing |
 | task-seed-6, `task-seed-6-2.zip` | Ready to be vetted: /admin/config/team… | Live as #342 | Nothing |
 | publish-on-pass, `publish-on-pass.zip` | A release publishes the moment its check passes… | Live as #343 | Nothing |
-| Run a test ticket, `team-test-ticket.zip` | Ready to be vetted… | Sent 17:20 UTC (test-ticket.php 46, test-ticket.cjs 26 on the live copy) | Wait for its before look, then the rules release |
-| The rules release | Agent online 01… | Built, tested, Design approved (`handoffs/team-rules/`). Not sent | After Run a test ticket's before look: rebuild its four files on the live copy and `faq.md` on team-test-ticket's (`handoffs/team-test-ticket/build/app/ui/faq.md`); rules.php 24; send. When live, confirm where Approve the decision tree is pressed and tell the session manager (Jason: Approve, then raise to Building and Implementation again) |
+| Run a test ticket, `team-test-ticket.zip` | Ready to be vetted… | Live as #344 | Nothing |
+| The rules release, `team-rules.zip` | Agent online 01… | Sent 17:55 UTC (rules.php 24, test-ticket.php 46, runner.php 85 on the live copy) | When live: confirm where Approve the decision tree (https://traversence.com/admin/config/team#tm-tree) is pressed and tell the session manager (Jason: Approve, then raise to Building and Implementation again). Then agent 01 waits for that approval |
 | Agent 01, the Project Manager | Agent online 01… | Built and verified (`handoffs/team-pm-8/`). Held | After the Founder's one approval: rebuild on the rules release (add `sequence`, `stall` to `BUILT`, its Works words), send |
 
 Rules since 14:10 UTC: one send at a time, each after the one before has its before look done; every release.json names its `ticket`
