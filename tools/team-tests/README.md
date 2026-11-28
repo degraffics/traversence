@@ -47,3 +47,4 @@ Piece 2's tests (decisions/0179; `handoffs/piece2-team.md` §12; its README): `r
   word for word and nothing else is, the fingerprint changes once and BUILT keeps it, a step without code does nothing; 24 checks:
   `php rules.php <root>/app <live TeamRunner.php>`.
 - `built-keeps.php`: an agent's own release keeps the decision tree's approval (the same fingerprint, STEPS, STEP_AT and costs as the live TeamRunner.php; BUILT is the live list plus its steps; 6 checks, no database). Run: `php built-keeps.php <the release's TeamRunner.php> <the live TeamRunner.php> <step>…`
+- `wave1-levels.php`: wave 1's Permissions levels under the Founder's ruling of 2026-11-28 (exactly the listed levels, once, a person's level left alone, the logbook's words, the way back; 10 checks on MariaDB). Run: `php wave1-levels.php <root>/app <the migration>`
