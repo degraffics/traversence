@@ -90,6 +90,7 @@ def main(a):
         out = pathlib.Path(a[a.index("--out") + 1] if "--out" in a else f"research/ai-results/{a[1]}")
         out.mkdir(parents=True, exist_ok=True)
         cost, raw = 0.0, call("GET", r["results_url"])
+        answers, blank = [], []
         for line in raw.splitlines():
             j = json.loads(line)
             res = j["result"]
@@ -99,9 +100,16 @@ def main(a):
             m = res["message"]
             pi, po = PRICE.get(m["model"], PRICE["claude-opus-5-5"])
             cost += m["usage"]["input_tokens"] / 1e6 * pi + m["usage"]["output_tokens"] / 1e6 * po
-            (out / f"{j['custom_id']}.md").write_text("".join(b.get("text", "") for b in m["content"]))
-        (out / "cost.json").write_text(json.dumps({"batch": a[1], "usd": round(cost, 4), "at": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())}))
-        print(f"saved to {out}, cost ${cost:.4f}")
+            text = "".join(b.get("text", "") for b in m["content"])
+            meta = {"stop_reason": m.get("stop_reason"), "usage": m.get("usage"), "blocks": [b.get("type") for b in m["content"]]}
+            answers.append({"id": j["custom_id"], "chars": len(text), **meta})
+            if text.strip():
+                (out / f"{j['custom_id']}.md").write_text(text)
+            else:   # never a 0-byte answer saved as if fetched (jobs 18/18b/18c, 2026-11-28: all output spent thinking)
+                blank.append(j["custom_id"])
+                (out / f"{j['custom_id']}.BLANK.json").write_text(json.dumps(meta, indent=1))
+        (out / "cost.json").write_text(json.dumps({"batch": a[1], "usd": round(cost, 4), "at": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "answers": answers, "blank": blank}, indent=1))
+        print(f"saved to {out}, cost ${cost:.4f}" + (f"; BLANK (no text, see *.BLANK.json): {', '.join(blank)}" if blank else ""))
     else:
         sys.exit(__doc__)
 
