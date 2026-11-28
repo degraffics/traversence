@@ -12,8 +12,8 @@
    "where": "https://traversence.com/admin/config/team"
   },
   {
-   "what": "The decision tree's rules change (two steps, the reasoning order, the 3 days), so on staging the tree's approval is cleared and every role works at the Planning ceiling until the Founder approves the tree again, as decisions/0180 sets.",
-   "where": "https://traversence.com/admin/config/team"
+   "what": "No rule changes: the two steps were listed in the decision tree by the rules release (#345) and approved with it, so the tree's approval and Agents work up to Implementation stay as the Founder set them. On the Team page the two steps no longer read \"Coming with its release\".",
+   "where": "https://traversence.com/admin/config/team#tm-tree"
   },
   {
    "what": "The FAQ says who keeps the work moving and whether the Project Manager uses AI.",
@@ -22,6 +22,6 @@
  ],
  "proposals": [],
  "switch": "",
- "tier4": "Tier 5, a Founder ruling: the decision tree's rules change (decisions/0180 §2)",
- "notes": "NOT SENT. Waiting on: (1) the Founder's ruling, since the tree's approval clears on staging and every role drops to the Planning ceiling until he approves it again, which differs from \"stage ceiling and fences unchanged\"; (2) pause-1a-4 live and synced, then faq.md rebuilt on the live copy with handoffs/team-pm-8/faq-entries.md. Tests: tools/team-tests/team-pm.php (50 checks, no database), tools/team-tests/team-pm-db.php (9 checks on MariaDB, staging mode), tools/team-tests/runner.php (85 checks: the Team page's steps check now expects gate, sequence, stall). Way back: Roll back; each run has Undo."
+ "tier4": "None needed: no rule changes. The listed rules were the Founder's ruling B (decisions/0180 §2) and his approval of the tree on 2026-11-28 19:57 UTC; this release adds the two steps' code and keeps the fingerprint (built-keeps.php).",
+ "notes": "Tier 2, backend only: one file of code, app/lib/TeamRunner.php (the live rules release, #345, plus the Project Manager's two steps' code, sequence and stall, named in BUILT; its charter and the lean question for a stall), and the FAQ's three entries. No rule changes: the rules fingerprint is the live one (c96dc6ae… on the bench, the same before and after), so the Founder's approval of 2026-11-28 19:57 UTC and Agents work up to Implementation stay (tools/team-tests/built-keeps.php, 6 checks, against the live TeamRunner.php). Built on Sync 2026-11-28 16:04 UTC with #343, #344 and #345's files over it (the mirror hasn't synced since); its faq.md sits on team-rules' (live as #345). Tests on the live copy plus this file: team-pm.php ALL PASS (no database), team-pm-db.php ALL PASS on MariaDB, runner.php 85, test-ticket.php 46. It runs on staging only (team_tick), costs $0 (the agents' paid API stays off), and every run has Undo. Not in this release: the Project Manager's Works words on the Team page (the role's stored words, a data change with its own ticket); the page lists its three steps from the code. Not verified here: Permissions for team.sequence and team.stall on staging beyond their defaults in the rule list; Run a test ticket on staging's Team page is that proof, and the agent counts as live once it passes. Way back: Roll back (the fingerprint is the same either way)."
 }

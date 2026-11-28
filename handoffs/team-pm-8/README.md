@@ -1,4 +1,4 @@
-# Agent 01: the Project Manager (8), upgraded in place. Built and verified, NOT sent.
+# Agent 01: the Project Manager (8), upgraded in place. Sent 2026-11-28 about 20:10 UTC as `team-pm-8.zip`, rebuilt on the rules release (#345): no rule changes, the approval stays (`built-keeps.php`). The notes below are from before the rules release.
 
 Ticket: "Agent online 01 (wave 1): Project Manager (8), upgraded in place" (task-seed-6). From the batch's draft
 `research/ai-results/ready/team-pm-8/`, verified by the release line against mirror 5b39084 (Sync 2026-11-28 02:52 UTC).
