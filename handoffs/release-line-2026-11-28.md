@@ -28,3 +28,12 @@ agent's release); tying a role's "Active" to its passed test ticket (the result 
 ## Stopped at 98% usage (2026-11-28 18:38 UTC, the session manager's word)
 
 Nothing is being built. Live today from this line: #338 ruling-1 holds, #339 task-seed-4-2, #340 the pause, #341 task-seed-5-2, #342 task-seed-6-2 (with task-seed-7's seven tickets), #343 publish on pass, #344 Run a test ticket. In the pipeline: #345 the rules release only. No scheduled check is left running. Next, in order: the notification above once #345 is live; then agent 01 (`handoffs/team-pm-8`) waits for the Founder's approval and is rebuilt on the rules release (add `sequence` and `stall` to `BUILT`, its Works words). Bench notes: `tickverdict.php` needs `.env` two folders above its root; MariaDB needs `service mariadb start` after a restart.
+
+## Resumed 2026-11-28 19:55 UTC (Jason: "Ok to push releases. Releases only."; 20 usage credits added, "use them wisely")
+
+- #345 (the rules release) is live. Jason approved the tree at 19:57 UTC and raised to Building and Implementation at 19:58 (live's History).
+- Agent 01, `team-pm-8.zip`, sent at about 20:10 UTC: the live rules file plus the Project Manager's `sequence` and `stall` code, both named in `BUILT`; the FAQ's three entries. No rule changes: `tools/team-tests/built-keeps.php` (6 checks) shows the fingerprint is the live one, so the approval stays. team-pm.php and team-pm-db.php ALL PASS, runner.php 85, test-ticket.php 46. `rules.php` is the rules release's own test (4 built, 27 coming) and no longer fits once an agent's steps are built.
+- The mirror hasn't synced since 16:04 UTC: agent 01's files were built on #343 to #345's own files (`handoffs/*/build`). The next build should wait for a sync or do the same.
+- Not done: the Project Manager's Works words (a data change, its own ticket); Run a test ticket on staging's Team page is the proof agent 01 counts as live.
+- Next, one at a time, each its own ticket (task-seed-6's order): agent 02 onward. None is built; their drafts are in `research/ai-results/` and `handoffs/team-agents-rules.md`. Each adds its code and its step to `BUILT`, and runs `built-keeps.php`.
+

@@ -46,3 +46,4 @@ Piece 2's tests (decisions/0179; `handoffs/piece2-team.md` §12; its README): `r
 - `rules.php` (the "rules" release; Jason's ruling B, 0180 §2): every step in `handoffs/team-agents-rules.md` is in TeamRunner's rules
   word for word and nothing else is, the fingerprint changes once and BUILT keeps it, a step without code does nothing; 24 checks:
   `php rules.php <root>/app <live TeamRunner.php>`.
+- `built-keeps.php`: an agent's own release keeps the decision tree's approval (the same fingerprint, STEPS, STEP_AT and costs as the live TeamRunner.php; BUILT is the live list plus its steps; 6 checks, no database). Run: `php built-keeps.php <the release's TeamRunner.php> <the live TeamRunner.php> <step>…`
