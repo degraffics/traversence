@@ -12,7 +12,7 @@ task-seed-6-2 → Run a test ticket → agent 01. One at a time; each is sent on
 | task-seed-6, `task-seed-6-2.zip` | Ready to be vetted: /admin/config/team… | Live as #342 | Nothing |
 | publish-on-pass, `publish-on-pass.zip` | A release publishes the moment its check passes… | Live as #343 | Nothing |
 | Run a test ticket, `team-test-ticket.zip` | Ready to be vetted… | Live as #344 | Nothing |
-| The rules release, `team-rules.zip` | Agent online 01… | Sent 17:55 UTC (rules.php 24, test-ticket.php 46, runner.php 85 on the live copy) | When live: confirm where Approve the decision tree (https://traversence.com/admin/config/team#tm-tree) is pressed and tell the session manager (Jason: Approve, then raise to Building and Implementation again). Then agent 01 waits for that approval |
+| The rules release, `team-rules.zip` | Agent online 01… | #345, on staging in its after look at 18:21 UTC; it carries on by itself | When live, tell the session manager (the one allowed notification): the Founder presses at https://traversence.com/admin/config/team#tm-tree on LIVE, signed in with his own staff login (the approval is kept in `team_settings`, set on live, read by staging after catch-up: `staging-tables.php`): Approve the decision tree, then Raise to Building, then Raise to Implementation (fingerprint `c96dc6ae…`). If blocked: read `site-audit/results/beforeafter/345.json`, fix at the cause, resend with "replaces" |
 | Agent 01, the Project Manager | Agent online 01… | Built and verified (`handoffs/team-pm-8/`). Held | After the Founder's one approval: rebuild on the rules release (add `sequence`, `stall` to `BUILT`, its Works words), send |
 
 Rules since 14:10 UTC: one send at a time, each after the one before has its before look done; every release.json names its `ticket`
@@ -23,3 +23,8 @@ migrations from the build zips in `handoffs/` (`2026-11-25_*`, `2026-11-26_0180_
 
 **Open with the session manager:** the 22 planned steps are not designed (a change from the list needs a new press, told before that
 agent's release); tying a role's "Active" to its passed test ticket (the result is kept on staging); the evidence counts include test runs.
+
+
+## Stopped at 98% usage (2026-11-28 18:38 UTC, the session manager's word)
+
+Nothing is being built. Live today from this line: #338 ruling-1 holds, #339 task-seed-4-2, #340 the pause, #341 task-seed-5-2, #342 task-seed-6-2 (with task-seed-7's seven tickets), #343 publish on pass, #344 Run a test ticket. In the pipeline: #345 the rules release only. No scheduled check is left running. Next, in order: the notification above once #345 is live; then agent 01 (`handoffs/team-pm-8`) waits for the Founder's approval and is rebuilt on the rules release (add `sequence` and `stall` to `BUILT`, its Works words). Bench notes: `tickverdict.php` needs `.env` two folders above its root; MariaDB needs `service mariadb start` after a restart.
