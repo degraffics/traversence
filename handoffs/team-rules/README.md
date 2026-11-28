@@ -1,4 +1,4 @@
-# The "rules" release: the 42 agents' listed steps in the decision tree, once. Built and tested, NOT sent.
+# The "rules" release: the 42 agents' listed steps in the decision tree, once. Sent 2026-11-28 17:55 UTC as `team-rules.zip`.
 
 Ticket: "Agent online 01 (wave 1): Project Manager (8), upgraded in place". Jason's ruling B (decisions/0180 §2, #1681). The list
 the Founder sees is `handoffs/team-agents-rules.md`; `steps.json` is that list as built. Built on mirror 5b39084.
