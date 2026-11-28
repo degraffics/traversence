@@ -1,4 +1,4 @@
-# Run a test ticket (the Team page). Built and tested, NOT sent.
+# Run a test ticket (the Team page). Sent 2026-11-28 17:20 UTC as `team-test-ticket.zip`.
 
 Ticket: "Ready to be vetted: /admin/config/team shows each role's charter, lane, tier, AI access and queue, with Run a test ticket"
 (task-seed-5). Built on mirror 5b39084 (Sync 2026-11-28 02:52 UTC) by the release line, as Build & QA (21).

@@ -9,10 +9,10 @@ task-seed-6-2 → Run a test ticket → agent 01. One at a time; each is sent on
 | Ruling 1's holds, `ruling1-holds-3.zip` | Data releases that only add rows… / An incomplete look says… | Sent (#1690); replaces -2, #336, #331. Not live | Report when #331 and #336 show Withdrawn, and its verdict |
 | task-seed-4, `task-seed-4-2.zip` | task-seed-4: the goals… | Sent (#1691), "replaces": ["#332"]. Not live | Wait for its before look, then send task-seed-5-2 |
 | task-seed-5, `task-seed-5-2.zip` | task-seed-5: every current item… | Live as #341 | Nothing |
-| task-seed-6, `task-seed-6-2.zip` | Ready to be vetted: /admin/config/team… | #342, on staging in its after look | Nothing |
-| publish-on-pass, `publish-on-pass.zip` | A release publishes the moment its check passes… | Sent 16:45 UTC (tickverdict.php 50/50; the workflow's ping is in main) | Wait for its before look, then Run a test ticket (rebuild `tools.php` and `faq.md` on the live copy), then the rules release |
-| Run a test ticket | Ready to be vetted… | Built, tested, Design approved (`handoffs/team-test-ticket/`). Not sent | After the pause is live and synced: rebuild `tools.php` and `faq.md` on the live copy, zip, zip check, send |
-| The rules release | Agent online 01… | Built, tested, Design approved (`handoffs/team-rules/`). Not sent | After Run a test ticket: rebuild its four files and `faq.md` on the live copy; send. When live, confirm where Approve the decision tree is pressed and tell the session manager (Jason: Approve, then raise to Building and Implementation again) |
+| task-seed-6, `task-seed-6-2.zip` | Ready to be vetted: /admin/config/team… | Live as #342 | Nothing |
+| publish-on-pass, `publish-on-pass.zip` | A release publishes the moment its check passes… | Live as #343 | Nothing |
+| Run a test ticket, `team-test-ticket.zip` | Ready to be vetted… | Sent 17:20 UTC (test-ticket.php 46, test-ticket.cjs 26 on the live copy) | Wait for its before look, then the rules release |
+| The rules release | Agent online 01… | Built, tested, Design approved (`handoffs/team-rules/`). Not sent | After Run a test ticket's before look: rebuild its four files on the live copy and `faq.md` on team-test-ticket's (`handoffs/team-test-ticket/build/app/ui/faq.md`); rules.php 24; send. When live, confirm where Approve the decision tree is pressed and tell the session manager (Jason: Approve, then raise to Building and Implementation again) |
 | Agent 01, the Project Manager | Agent online 01… | Built and verified (`handoffs/team-pm-8/`). Held | After the Founder's one approval: rebuild on the rules release (add `sequence`, `stall` to `BUILT`, its Works words), send |
 
 Rules since 14:10 UTC: one send at a time, each after the one before has its before look done; every release.json names its `ticket`
