@@ -206,6 +206,8 @@ conversations." A session doesn't narrate, recap or explain in its own chat: its
 release records and short messages to the session manager (facts, links, what's needed). Only what needs Jason (a
 Founder ruling or an OK) is written for him, through the CEO session ("Asking Jason" below).
 
+**Note (Jason, 2026-11-28 20:13 UTC: "Sessions just wont run silent"):** end every turn with no text: not one line, not "Logged", not an apology. Results go only by send_message to the session manager or the CEO, or into commits.
+
 ### R5. Launch first: no gate, no build (Jason, 2026-11-27; 0181 §2): every session, until 0181 §1's six gates pass
 
 Jason: "after months of development I'm still having to re-engage a repeating loop of machine work/fixes. I need you to
