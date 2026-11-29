@@ -1,6 +1,28 @@
 {
- "at": "2026-11-28T10:22:03.013Z",
+ "at": "2026-11-29T10:21:41.384Z",
  "open": [
+  {
+   "key": "joblate:billing_tick",
+   "level": "trip",
+   "process": "job:billing_tick",
+   "title": "Plans and renewals is late",
+   "reading": "due Nov 28, 1:13 PM UTC · last started Nov 27, 1:13 PM UTC",
+   "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
+   "since": "2026-11-28T13:30:02+00:00",
+   "tripped": "2026-11-28T13:30:02+00:00",
+   "stopped": ""
+  },
+  {
+   "key": "job:staging_night_tick",
+   "level": "trip",
+   "process": "job:staging_night_tick",
+   "title": "Staging: the nightly full pass (job) failed",
+   "reading": "Stopped: Uncaught PDOException: SQLSTATE[HY000]: General error: 1267 Illegal mix of collations (utf8mb4_general_ci,IMPLICIT) and (utf8mb4_unicode_ci,IMPLICIT) for operation '=' in /home4/degraff1/public_html/traversence/app/lib/StagingSync.php:608\nStack t",
+   "means": "Its last run ended with a problem (3 in a row); what it does waits until it runs well again.",
+   "since": "2026-11-27T09:15:02+00:00",
+   "tripped": "2026-11-29T09:15:03+00:00",
+   "stopped": ""
+  },
   {
    "key": "task:failed:foursquare_bulk",
    "level": "trip",
@@ -24,46 +46,13 @@
    "stopped": "W1 (its tasks wait with it)"
   },
   {
-   "key": "ops:cap:anthropic",
+   "key": "svc:issue:315",
    "level": "warning",
-   "process": "svc:anthropic",
-   "title": "Anthropic (Claude) at 87%: $35.14 of $40.00",
-   "reading": "87%",
-   "means": "Claude (AI): $35.14 of $40.00 (87%).",
-   "since": "2026-11-19T07:20:02+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "ops:cap:google",
-   "level": "warning",
-   "process": "svc:google",
-   "title": "Google Cloud at 75%: 755 of 1,000 checks",
-   "reading": "75%",
-   "means": "Google Places check: 755 of 1,000 checks (75%).",
-   "since": "2026-11-19T22:21:02+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "ops:cap:tavily",
-   "level": "warning",
-   "process": "svc:tavily",
-   "title": "Tavily at 52%: 527 of 1,000 searches",
-   "reading": "52%",
-   "means": "Web search (Tavily): 527 of 1,000 searches (52%).",
-   "since": "2026-11-25T20:00:02+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "ep:crawl/places:count",
-   "level": "warning",
-   "process": "wf:W2",
-   "title": "/api/crawl/places: received 1, accounted for 0",
-   "reading": "received 1, counted 0",
-   "means": "Its numbers can't be trusted until this is fixed: 1 record(s) it received weren't stored, updated, sent to Review or refused.",
-   "since": "2026-11-23T00:40:17+00:00",
+   "process": "svc:commoncrawl",
+   "title": "Common Crawl's index isn't answering",
+   "reading": "RemoteDisconnected('Remote end closed connection without response')",
+   "means": "Calls to index.commoncrawl.org wait a little and try again by themselves; the system checks it on its own clock, and closes this when it answers.",
+   "since": "2026-11-29T10:20:43+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -90,90 +79,112 @@
    "stopped": ""
   },
   {
-   "key": "joblate:guide_finds_tick",
+   "key": "ops:pf:stopped",
    "level": "warning",
-   "process": "job:guide_finds_tick",
-   "title": "Find it and guide drafts is late",
-   "reading": "due Nov 28, 8:45 AM UTC · last started Nov 28, 8:30 AM UTC",
+   "process": "stage:preflight",
+   "title": "Pre-flight: a run stopped at 0 of 193",
+   "reading": "",
+   "means": "Interrupted at 0 of 193 (started by Pre-flight (the nightly run) at Nov 29, 9:00 AM UTC): waiting for Continue or Cancel. Continue it from there, or cancel it. 1 line(s) not ready so far.",
+   "since": "2026-11-29T09:15:04+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "joblate:frontier_tick",
+   "level": "warning",
+   "process": "job:frontier_tick",
+   "title": "The index's upkeep (W0) is late",
+   "reading": "due Nov 29, 9:17 AM UTC · last started Nov 29, 8:17 AM UTC",
    "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-11-28T09:00:03+00:00",
+   "since": "2026-11-29T09:30:01+00:00",
    "tripped": null,
    "stopped": ""
   },
   {
-   "key": "joblate:journeys_tick",
+   "key": "joblate:services_tick",
    "level": "warning",
-   "process": "job:journeys_tick",
-   "title": "Suggested journeys is late",
-   "reading": "due Nov 28, 9:17 AM UTC · last started Nov 28, 8:17 AM UTC",
+   "process": "job:services_tick",
+   "title": "Services & usage is late",
+   "reading": "due Nov 29, 9:17 AM UTC · last started Nov 29, 8:17 AM UTC",
    "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-11-28T09:30:02+00:00",
+   "since": "2026-11-29T09:30:01+00:00",
    "tripped": null,
    "stopped": ""
   },
   {
-   "key": "joblate:landmark_photos_tick",
+   "key": "ops:cap:anthropic",
    "level": "warning",
-   "process": "job:landmark_photos_tick",
-   "title": "Landmark and place photos is late",
-   "reading": "due Nov 28, 9:17 AM UTC · last started Nov 28, 8:17 AM UTC",
+   "process": "svc:anthropic",
+   "title": "Anthropic (Claude) at 89%: $35.96 of $40.00",
+   "reading": "89%",
+   "means": "Claude (AI): $35.96 of $40.00 (89%).",
+   "since": "2026-11-19T07:20:02+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "joblate:sales_tick",
+   "level": "warning",
+   "process": "job:sales_tick",
+   "title": "Lead scores is late",
+   "reading": "due Nov 28, 10:17 AM UTC · last started Nov 28, 9:17 AM UTC",
    "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-11-28T09:30:02+00:00",
+   "since": "2026-11-28T10:30:02+00:00",
    "tripped": null,
    "stopped": ""
   },
   {
-   "key": "joblate:guide_live_tick",
+   "key": "joblate:work_orders_tick",
    "level": "warning",
-   "process": "job:guide_live_tick",
-   "title": "Guide weather and roads is late",
-   "reading": "due Nov 28, 9:45 AM UTC · last started Nov 28, 9:30 AM UTC",
+   "process": "job:work_orders_tick",
+   "title": "Work order reminders is late",
+   "reading": "due Nov 28, 10:17 AM UTC · last started Nov 28, 9:17 AM UTC",
    "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-11-28T10:00:02+00:00",
+   "since": "2026-11-28T10:30:02+00:00",
    "tripped": null,
    "stopped": ""
   },
   {
-   "key": "joblate:listings_tick",
+   "key": "ops:cap:google",
    "level": "warning",
-   "process": "job:listings_tick",
-   "title": "Listings pipeline is late",
-   "reading": "due Nov 28, 10:00 AM UTC · last started Nov 28, 9:45 AM UTC",
+   "process": "svc:google",
+   "title": "Google Cloud at 78%: 785 of 1,000 checks",
+   "reading": "78%",
+   "means": "Google Places check: 785 of 1,000 checks (78%).",
+   "since": "2026-11-19T22:21:02+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "ops:cap:tavily",
+   "level": "warning",
+   "process": "svc:tavily",
+   "title": "Tavily at 53%: 530 of 1,000 searches",
+   "reading": "53%",
+   "means": "Web search (Tavily): 530 of 1,000 searches (53%).",
+   "since": "2026-11-25T20:00:02+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "joblate:market_tick",
+   "level": "warning",
+   "process": "job:market_tick",
+   "title": "Marketplace check is late",
+   "reading": "due Nov 28, 1:13 PM UTC · last started Nov 27, 1:13 PM UTC",
    "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-11-28T10:15:03+00:00",
+   "since": "2026-11-28T13:30:03+00:00",
    "tripped": null,
    "stopped": ""
   },
   {
-   "key": "joblate:ses_setup_tick",
-   "level": "warning",
-   "process": "job:ses_setup_tick",
-   "title": "Email sending setup is late",
-   "reading": "due Nov 28, 10:00 AM UTC · last started Nov 28, 9:45 AM UTC",
-   "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-11-28T10:15:03+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "job:staging_night_tick",
-   "level": "warning",
-   "process": "job:staging_night_tick",
-   "title": "Staging: the nightly full pass (job) failed",
-   "reading": "Stopped: Uncaught PDOException: SQLSTATE[HY000]: General error: 1267 Illegal mix of collations (utf8mb4_general_ci,IMPLICIT) and (utf8mb4_unicode_ci,IMPLICIT) for operation '=' in /home4/degraff1/public_html/traversence/app/lib/StagingSync.php:608\nStack t",
-   "means": "Its last run ended with a problem (2 in a row); what it does waits until it runs well again.",
-   "since": "2026-11-27T09:15:02+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "ep:crawl/refresh:count",
+   "key": "ep:crawl/places:count",
    "level": "warning",
    "process": "wf:W2",
-   "title": "/api/crawl/refresh counted more than it received",
-   "reading": "received 8, counted 9",
-   "means": "Its record of what it stored, updated, sent to Review or refused doesn't add up, so its numbers on the board can't be trusted.",
-   "since": "2026-11-28T05:30:46+00:00",
+   "title": "/api/crawl/places: received 1, accounted for 0",
+   "reading": "received 1, counted 0",
+   "means": "Its numbers can't be trusted until this is fixed: 1 record(s) it received weren't stored, updated, sent to Review or refused.",
+   "since": "2026-11-23T00:40:17+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -185,6 +196,17 @@
    "reading": "ebi.ac.uk, va.gov, jcis.jp, educacionyfp.gob.es, gov.uk, hud.gov, acquisition.gov, curl.se, cmu.edu, govbooktalk.gpo.gov, campus.murraystate.edu, usbr.gov",
    "means": "W3 reads them every few days; their facts are likely about other places, and reading them uses the crawler's time. Nothing is paused unless you or a rule says so.",
    "since": "2026-11-18T20:05:05+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "ep:crawl/refresh:count",
+   "level": "warning",
+   "process": "wf:W2",
+   "title": "/api/crawl/refresh counted more than it received",
+   "reading": "received 1, counted 2",
+   "means": "Its record of what it stored, updated, sent to Review or refused doesn't add up, so its numbers on the board can't be trusted.",
+   "since": "2026-11-29T05:40:56+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -212,25 +234,25 @@
   }
  ],
  "summary": [
-  "The whole system, the last 24 hours: uptime 98.8%.",
-  "3 trips raised; 42 alarms open now.",
+  "The whole system, the last 24 hours: uptime 98%.",
+  "3 trips raised; 45 alarms open now.",
   "Records: 0 in, 0 stored, 0 refused.",
-  "Nearest a cap: Claude (AI) at 87%."
+  "Nearest a cap: Claude (AI) at 89%."
  ],
  "releases_looked": [
   {
    "who": "the 10-minute job",
-   "at": "2026-11-28T10:10:01+00:00",
+   "at": "2026-11-29T10:15:02+00:00",
    "found": 0
   },
   {
    "who": "the ping from git",
-   "at": "2026-11-28T04:34:29+00:00",
+   "at": "2026-11-28T20:41:26+00:00",
    "found": 0
   },
   {
    "who": "Check for builds",
-   "at": "2026-11-20T18:28:22+00:00",
+   "at": "2026-11-28T19:49:16+00:00",
    "found": 0
   }
  ]
