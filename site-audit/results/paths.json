@@ -1,24 +1,26 @@
 {
- "at": "2026-12-01T00:57:45.594Z",
+ "at": "2026-12-01T10:00:24.179Z",
  "site": "https://traversence.com",
- "run_url": "https://github.com/degraffics/traversence/actions/runs/46544298183",
+ "run_url": "https://github.com/degraffics/traversence/actions/runs/46614939501",
  "staging": "https://staging.trvgo.us",
  "signed_in": true,
  "full": false,
  "budget_s": 720,
- "took_s": 434,
+ "took_s": 450,
  "guides": {
   "source": "endpoint",
   "total": 6,
   "this_run": [
-   "town:73",
-   "town:84"
+   "town:66",
+   "town:67",
+   "town:68",
+   "town:72"
   ],
   "per_run": 4
  },
  "rotation": {
-  "from": 4,
-  "next": 0
+  "from": 0,
+  "next": 4
  },
  "measures": {
   "eat-near-me": 3,
@@ -31,50 +33,45 @@
    "kind": "core",
    "title": "Find a place to eat near me, open now",
    "who": "guest",
-   "status": "passed",
-   "goal": true,
+   "status": "failed",
+   "goal": false,
    "stuck": "",
    "steps": {
-    "taps": 3,
-    "pages": 2,
+    "taps": 2,
+    "pages": 1,
     "limit": 3,
     "over": false
    },
    "counts": {
-    "dead_ends": 0,
+    "dead_ends": 1,
     "surprises": 0,
     "accuracy": 0,
-    "clarity": 1,
+    "clarity": 0,
     "slow": 0
    },
    "problems": [
     {
-     "kind": "clarity",
-     "rule": "J03",
+     "kind": "dead_end",
+     "rule": "J01",
      "page": "/",
-     "what": "the results don't say how many have known hours (P10)"
+     "what": "the search showed no places to eat near Show Low"
     }
    ],
-   "notes": [
-    "5 results, 0 marked open now, 5 Hours not known"
-   ],
+   "notes": [],
    "pages": [
-    "/",
-    "/listing/view.php?id=7952"
+    "/"
    ],
-   "shots": [],
+   "shots": [
+    "path-eat-near-me-guest-1-noresults.png"
+   ],
    "timings": [
     {
      "page": "/",
-     "ms": 1609
-    },
-    {
-     "page": "/listing/view.php?id=7952",
-     "ms": 2187
+     "ms": 1690
     }
    ],
    "where": "live",
-   "ms": 41056
+   "ms": 8446
   },
   {
    "id": "eat-near-me",
@@ -116,15 +113,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1630
+     "ms": 1662
     },
     {
      "page": "/listing/view.php?id=7952",
-     "ms": 2176
+     "ms": 2247
     }
    ],
    "where": "live",
-   "ms": 39076
+   "ms": 39133
   },
   {
    "id": "town-guide",
@@ -149,25 +146,25 @@
    },
    "problems": [],
    "notes": [
-    "the town: Phoenix, AZ"
+    "the town: Dana Point, CA"
    ],
    "pages": [
     "/",
-    "/hub/?town=phoenix-az-2"
+    "/hub/?cluster=cluster-auto-laguna-niguel"
    ],
    "shots": [],
    "timings": [
     {
      "page": "/",
-     "ms": 1287
+     "ms": 1282
     },
     {
-     "page": "/hub/?town=phoenix-az-2",
-     "ms": 2945
+     "page": "/hub/?cluster=cluster-auto-laguna-niguel",
+     "ms": 2343
     }
    ],
    "where": "live",
-   "ms": 10667
+   "ms": 10179
   },
   {
    "id": "search-typo",
@@ -188,20 +185,14 @@
     "surprises": 1,
     "accuracy": 0,
     "clarity": 0,
-    "slow": 1
+    "slow": 0
    },
    "problems": [
-    {
-     "kind": "slow",
-     "rule": "D02",
-     "page": "/",
-     "what": "took 7.9 s to open"
-    },
     {
      "kind": "surprise",
      "rule": "V06",
      "page": "/hub/?cluster=cluster-auto-show-low",
-     "what": "the page jumps as it loads (layout shift 0.51)"
+     "what": "the page jumps as it loads (layout shift 0.34)"
     }
    ],
    "notes": [],
@@ -213,15 +204,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 7865
+     "ms": 1131
     },
     {
      "page": "/hub/?cluster=cluster-auto-show-low",
-     "ms": 3124
+     "ms": 3083
     }
    ],
    "where": "live",
-   "ms": 17869
+   "ms": 11066
   },
   {
    "id": "set-place",
@@ -262,11 +253,11 @@
    "timings": [
     {
      "page": "/directory/",
-     "ms": 1121
+     "ms": 1119
     }
    ],
    "where": "live",
-   "ms": 11961
+   "ms": 11933
   },
   {
    "id": "sign-in",
@@ -302,15 +293,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1644
+     "ms": 1771
     },
     {
      "page": "/login.php",
-     "ms": 1890
+     "ms": 1983
     }
    ],
    "where": "live",
-   "ms": 15645
+   "ms": 15841
   },
   {
    "id": "sign-out",
@@ -343,15 +334,15 @@
    "timings": [
     {
      "page": "/user/dashboard.php",
-     "ms": 1510
+     "ms": 1512
     },
     {
      "page": "/",
-     "ms": 1537
+     "ms": 1528
     }
    ],
    "where": "live",
-   "ms": 5707
+   "ms": 5679
   },
   {
    "id": "my-listing",
@@ -384,15 +375,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1637
+     "ms": 1731
     },
     {
      "page": "/listing/view.php?id=8916",
-     "ms": 2099
+     "ms": 2063
     }
    ],
    "where": "live",
-   "ms": 4281
+   "ms": 4337
   },
   {
    "id": "sign-up",
@@ -437,32 +428,32 @@
    "problems": [],
    "notes": [],
    "pages": [
-    "/journeys/suggested.php?id=8",
-    "/journeys/suggested.php?id=10",
-    "/journeys/suggested.php?id=32",
-    "/journeys/suggested.php?id=9"
+    "/journeys/suggested.php?id=19",
+    "/journeys/suggested.php?id=20",
+    "/journeys/suggested.php?id=21",
+    "/journeys/suggested.php?id=5"
    ],
    "shots": [],
    "timings": [
     {
-     "page": "/journeys/suggested.php?id=8",
-     "ms": 3055
+     "page": "/journeys/suggested.php?id=19",
+     "ms": 3003
     },
     {
-     "page": "/journeys/suggested.php?id=10",
-     "ms": 1258
+     "page": "/journeys/suggested.php?id=20",
+     "ms": 1323
     },
     {
-     "page": "/journeys/suggested.php?id=32",
-     "ms": 1257
+     "page": "/journeys/suggested.php?id=21",
+     "ms": 1320
     },
     {
-     "page": "/journeys/suggested.php?id=9",
-     "ms": 1264
+     "page": "/journeys/suggested.php?id=5",
+     "ms": 1355
     }
    ],
    "where": "staging",
-   "ms": 14610
+   "ms": 14749
   },
   {
    "id": "like-member",
@@ -507,17 +498,17 @@
    "problems": [],
    "notes": [],
    "pages": [
-    "/journeys/suggested.php?id=8"
+    "/journeys/suggested.php?id=14"
    ],
    "shots": [],
    "timings": [
     {
-     "page": "/journeys/suggested.php?id=8",
-     "ms": 1642
+     "page": "/journeys/suggested.php?id=14",
+     "ms": 1847
     }
    ],
    "where": "staging",
-   "ms": 7369
+   "ms": 7535
   },
   {
    "id": "claim",
@@ -723,15 +714,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1258
+     "ms": 1272
     },
     {
      "page": "/listing/view.php?id=8024",
-     "ms": 2119
+     "ms": 2160
     }
    ],
    "where": "live",
-   "ms": 8614
+   "ms": 8644
   },
   {
    "id": "1a:st-johns:stay",
@@ -766,15 +757,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1150
+     "ms": 1130
     },
     {
      "page": "/listing/view.php?id=4838",
-     "ms": 2065
+     "ms": 1944
     }
    ],
    "where": "live",
-   "ms": 8503
+   "ms": 8344
   },
   {
    "id": "1a:st-johns:see",
@@ -809,15 +800,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1140
+     "ms": 1156
     },
     {
      "page": "/hub/?cluster=cluster-1a-st-johns",
-     "ms": 2812
+     "ms": 2608
     }
    ],
    "where": "live",
-   "ms": 11218
+   "ms": 11002
   },
   {
    "id": "1a:st-johns:guide",
@@ -850,15 +841,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1157
+     "ms": 1147
     },
     {
      "page": "/hub/?cluster=cluster-1a-st-johns",
-     "ms": 2554
+     "ms": 2537
     }
    ],
    "where": "live",
-   "ms": 10246
+   "ms": 10199
   },
   {
    "id": "1a:springerville:eat",
@@ -893,15 +884,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1182
+     "ms": 1187
     },
     {
      "page": "/listing/view.php?id=8039",
-     "ms": 2037
+     "ms": 2003
     }
    ],
    "where": "live",
-   "ms": 8624
+   "ms": 8580
   },
   {
    "id": "1a:springerville:stay",
@@ -936,15 +927,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1162
+     "ms": 1136
     },
     {
      "page": "/listing/view.php?id=6268",
-     "ms": 2026
+     "ms": 1963
     }
    ],
    "where": "live",
-   "ms": 8656
+   "ms": 8528
   },
   {
    "id": "1a:springerville:see",
@@ -979,15 +970,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1152
+     "ms": 1177
     },
     {
      "page": "/listing/view.php?id=8615",
-     "ms": 2020
+     "ms": 2029
     }
    ],
    "where": "live",
-   "ms": 8590
+   "ms": 8610
   },
   {
    "id": "1a:springerville:guide",
@@ -1015,7 +1006,7 @@
      "kind": "surprise",
      "rule": "V06",
      "page": "/hub/?cluster=cluster-1b-round-valley",
-     "what": "the page jumps as it loads (layout shift 0.31)"
+     "what": "the page jumps as it loads (layout shift 0.28)"
     }
    ],
    "notes": [],
@@ -1027,15 +1018,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1136
+     "ms": 1138
     },
     {
      "page": "/hub/?cluster=cluster-1b-round-valley",
-     "ms": 3026
+     "ms": 2764
     }
    ],
    "where": "live",
-   "ms": 10872
+   "ms": 10585
   },
   {
    "id": "1a:eagar:eat",
@@ -1070,15 +1061,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1147
+     "ms": 1121
     },
     {
      "page": "/listing/view.php?id=7986",
-     "ms": 2025
+     "ms": 2003
     }
    ],
    "where": "live",
-   "ms": 8253
+   "ms": 8164
   },
   {
    "id": "1a:eagar:stay",
@@ -1113,15 +1104,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1163
+     "ms": 1162
     },
     {
      "page": "/listing/view.php?id=7932",
-     "ms": 1985
+     "ms": 1948
     }
    ],
    "where": "live",
-   "ms": 8266
+   "ms": 8189
   },
   {
    "id": "1a:eagar:see",
@@ -1156,15 +1147,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1159
+     "ms": 1150
     },
     {
      "page": "/listing/view.php?id=8615",
-     "ms": 1986
+     "ms": 2074
     }
    ],
    "where": "live",
-   "ms": 8222
+   "ms": 8270
   },
   {
    "id": "1a:eagar:guide",
@@ -1192,7 +1183,7 @@
      "kind": "surprise",
      "rule": "V06",
      "page": "/hub/?cluster=cluster-1b-round-valley",
-     "what": "the page jumps as it loads (layout shift 0.31)"
+     "what": "the page jumps as it loads (layout shift 0.28)"
     }
    ],
    "notes": [],
@@ -1208,11 +1199,11 @@
     },
     {
      "page": "/hub/?cluster=cluster-1b-round-valley",
-     "ms": 3046
+     "ms": 2932
     }
    ],
    "where": "live",
-   "ms": 10556
+   "ms": 10417
   },
   {
    "id": "1a:show-low:eat",
@@ -1247,15 +1238,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1185
+     "ms": 1134
     },
     {
      "page": "/listing/view.php?id=7952",
-     "ms": 2030
+     "ms": 2051
     }
    ],
    "where": "live",
-   "ms": 8432
+   "ms": 8344
   },
   {
    "id": "1a:show-low:stay",
@@ -1290,15 +1281,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1150
+     "ms": 1137
     },
     {
      "page": "/listing/view.php?id=6242",
-     "ms": 1989
+     "ms": 2028
     }
    ],
    "where": "live",
-   "ms": 8379
+   "ms": 8372
   },
   {
    "id": "1a:show-low:see",
@@ -1333,15 +1324,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1184
+     "ms": 1137
     },
     {
      "page": "/listing/view.php?id=8605",
-     "ms": 2030
+     "ms": 1986
     }
    ],
    "where": "live",
-   "ms": 8415
+   "ms": 8297
   },
   {
    "id": "1a:show-low:guide",
@@ -1369,7 +1360,7 @@
      "kind": "surprise",
      "rule": "V06",
      "page": "/hub/?cluster=cluster-auto-show-low",
-     "what": "the page jumps as it loads (layout shift 0.51)"
+     "what": "the page jumps as it loads (layout shift 0.34)"
     }
    ],
    "notes": [],
@@ -1381,15 +1372,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1155
+     "ms": 1225
     },
     {
      "page": "/hub/?cluster=cluster-auto-show-low",
-     "ms": 3268
+     "ms": 2853
     }
    ],
    "where": "live",
-   "ms": 10913
+   "ms": 10543
   },
   {
    "id": "1a:holbrook:eat",
@@ -1424,15 +1415,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1142
+     "ms": 1141
     },
     {
      "page": "/listing/view.php?id=8055",
-     "ms": 2039
+     "ms": 2036
     }
    ],
    "where": "live",
-   "ms": 8377
+   "ms": 8347
   },
   {
    "id": "1a:holbrook:stay",
@@ -1467,15 +1458,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1154
+     "ms": 1175
     },
     {
      "page": "/listing/view.php?id=6279",
-     "ms": 2013
+     "ms": 1959
     }
    ],
    "where": "live",
-   "ms": 8422
+   "ms": 8356
   },
   {
    "id": "1a:holbrook:see",
@@ -1510,15 +1501,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1144
+     "ms": 1153
     },
     {
      "page": "/listing/view.php?id=6816",
-     "ms": 1976
+     "ms": 1939
     }
    ],
    "where": "live",
-   "ms": 8308
+   "ms": 8263
   },
   {
    "id": "1a:holbrook:guide",
@@ -1546,7 +1537,7 @@
      "kind": "surprise",
      "rule": "V06",
      "page": "/hub/?cluster=cluster-auto-holbrook",
-     "what": "the page jumps as it loads (layout shift 0.40)"
+     "what": "the page jumps as it loads (layout shift 0.38)"
     }
    ],
    "notes": [],
@@ -1558,15 +1549,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1148
+     "ms": 1156
     },
     {
      "page": "/hub/?cluster=cluster-auto-holbrook",
-     "ms": 2892
+     "ms": 2793
     }
    ],
    "where": "live",
-   "ms": 10508
+   "ms": 10412
   },
   {
    "id": "1a:winslow:eat",
@@ -1601,15 +1592,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1137
+     "ms": 1135
     },
     {
      "page": "/place/landmark.php?id=900001728",
-     "ms": 2011
+     "ms": 2078
     }
    ],
    "where": "live",
-   "ms": 10311
+   "ms": 10361
   },
   {
    "id": "1a:winslow:stay",
@@ -1656,11 +1647,11 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1156
+     "ms": 1184
     }
    ],
    "where": "live",
-   "ms": 7376
+   "ms": 7402
   },
   {
    "id": "1a:winslow:see",
@@ -1702,15 +1693,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1237
+     "ms": 1205
     },
     {
      "page": "/login.php",
-     "ms": 2045
+     "ms": 2014
     }
    ],
    "where": "live",
-   "ms": 10448
+   "ms": 10364
   },
   {
    "id": "1a:winslow:guide",
@@ -1751,11 +1742,11 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1136
+     "ms": 1144
     }
    ],
    "where": "live",
-   "ms": 7100
+   "ms": 7090
   },
   {
    "id": "plan-buy",
@@ -1815,142 +1806,16 @@
    "changes": true
   },
   {
-   "id": "guide:town:73",
+   "id": "guide:town:66",
    "kind": "guide",
-   "title": "Follow the Phoenix, AZ guide",
-   "who": "guest",
-   "status": "issues",
-   "goal": true,
-   "stuck": "",
-   "steps": {
-    "taps": 1,
-    "pages": 14,
-    "limit": 3,
-    "over": false
-   },
-   "counts": {
-    "dead_ends": 0,
-    "surprises": 0,
-    "accuracy": 1,
-    "clarity": 0,
-    "slow": 0
-   },
-   "problems": [
-    {
-     "kind": "accuracy",
-     "rule": "J02",
-     "page": "/listing/view.php?id=9116",
-     "what": "Subway's page says closed; our data says Open · Closes 10 PM"
-    }
-   ],
-   "notes": [],
-   "pages": [
-    "/hub/?town=phoenix-az",
-    "/journeys/suggested.php?id=8",
-    "/listing/view.php?id=9116",
-    "/journeys/suggested.php?id=8",
-    "/place/landmark.php?id=900000029",
-    "/journeys/suggested.php?id=8",
-    "/place/landmark.php?id=900000023",
-    "/journeys/suggested.php?id=8",
-    "/listing/view.php?id=9113",
-    "/journeys/suggested.php?id=8",
-    "/place/landmark.php?id=900000030",
-    "/journeys/suggested.php?id=8",
-    "/place/recreation.php?id=f247732",
-    "/journeys/suggested.php?id=8"
-   ],
-   "shots": [],
-   "timings": [
-    {
-     "page": "/hub/?town=phoenix-az",
-     "ms": 2294
-    },
-    {
-     "page": "/journeys/suggested.php?id=8",
-     "ms": 1842
-    },
-    {
-     "page": "/listing/view.php?id=9116",
-     "ms": 1954
-    },
-    {
-     "page": "/place/landmark.php?id=900000029",
-     "ms": 2052
-    },
-    {
-     "page": "/place/landmark.php?id=900000023",
-     "ms": 1880
-    },
-    {
-     "page": "/listing/view.php?id=9113",
-     "ms": 1938
-    },
-    {
-     "page": "/place/landmark.php?id=900000030",
-     "ms": 1900
-    },
-    {
-     "page": "/place/recreation.php?id=f247732",
-     "ms": 1874
-    }
-   ],
-   "where": "live",
-   "ms": 25223,
-   "guide": {
-    "key": "town:73",
-    "name": "Phoenix",
-    "url": "/hub/?town=phoenix-az",
-    "journeys": 5,
-    "stops": [
-     {
-      "name": "Subway",
-      "url": "/listing/view.php?id=9116",
-      "opened": true,
-      "phone": true,
-      "open_shown": true
-     },
-     {
-      "name": "Executive Towers",
-      "url": "/place/landmark.php?id=900000029",
-      "opened": true
-     },
-     {
-      "name": "Orpheum Theatre",
-      "url": "/place/landmark.php?id=900000023",
-      "opened": true
-     },
-     {
-      "name": "Domino's",
-      "url": "/listing/view.php?id=9113",
-      "opened": true,
-      "phone": true,
-      "open_shown": true
-     },
-     {
-      "name": "Bragg's Pies Building",
-      "url": "/place/landmark.php?id=900000030",
-      "opened": true
-     },
-     {
-      "name": "Hotel San Carlos",
-      "url": "/place/recreation.php?id=f247732",
-      "opened": true
-     }
-    ]
-   }
-  },
-  {
-   "id": "guide:town:84",
-   "kind": "guide",
-   "title": "Follow the Globe, AZ guide",
+   "title": "Follow the Dana Point, CA guide",
    "who": "guest",
    "status": "passed",
    "goal": true,
    "stuck": "",
    "steps": {
     "taps": 1,
-    "pages": 10,
+    "pages": 14,
     "limit": 3,
     "over": false
    },
@@ -1964,80 +1829,451 @@
    "problems": [],
    "notes": [],
    "pages": [
-    "/hub/?town=globe-az",
-    "/journeys/suggested.php?id=40",
-    "/place/landmark.php?id=900000192",
-    "/journeys/suggested.php?id=40",
-    "/place/landmark.php?id=900000191",
-    "/journeys/suggested.php?id=40",
-    "/place/landmark.php?id=900000190",
-    "/journeys/suggested.php?id=40",
-    "/place/landmark.php?id=900000196",
-    "/journeys/suggested.php?id=40"
+    "/hub/?town=dana-point-ca",
+    "/journeys/suggested.php?id=14",
+    "/place/landmark.php?id=900000005",
+    "/journeys/suggested.php?id=14",
+    "/place/landmark.php?id=900000004",
+    "/journeys/suggested.php?id=14",
+    "/listing/view.php?id=9033",
+    "/journeys/suggested.php?id=14",
+    "/place/landmark.php?id=900000001",
+    "/journeys/suggested.php?id=14",
+    "/place/landmark.php?id=900000003",
+    "/journeys/suggested.php?id=14",
+    "/place/landmark.php?id=900000796",
+    "/journeys/suggested.php?id=14"
    ],
    "shots": [],
    "timings": [
     {
-     "page": "/hub/?town=globe-az",
-     "ms": 1509
+     "page": "/hub/?town=dana-point-ca",
+     "ms": 1586
     },
     {
-     "page": "/journeys/suggested.php?id=40",
-     "ms": 1858
+     "page": "/journeys/suggested.php?id=14",
+     "ms": 1840
     },
     {
-     "page": "/place/landmark.php?id=900000192",
-     "ms": 1893
+     "page": "/place/landmark.php?id=900000005",
+     "ms": 1866
     },
     {
-     "page": "/place/landmark.php?id=900000191",
-     "ms": 1876
+     "page": "/place/landmark.php?id=900000004",
+     "ms": 1874
     },
     {
-     "page": "/place/landmark.php?id=900000190",
-     "ms": 1861
+     "page": "/listing/view.php?id=9033",
+     "ms": 1935
     },
     {
-     "page": "/place/landmark.php?id=900000196",
+     "page": "/place/landmark.php?id=900000001",
+     "ms": 1846
+    },
+    {
+     "page": "/place/landmark.php?id=900000003",
      "ms": 1913
+    },
+    {
+     "page": "/place/landmark.php?id=900000796",
+     "ms": 1855
     }
    ],
    "where": "live",
-   "ms": 17155,
+   "ms": 24814,
    "guide": {
-    "key": "town:84",
-    "name": "Globe",
-    "url": "/hub/?town=globe-az",
+    "key": "town:66",
+    "name": "Dana Point",
+    "url": "/hub/?town=dana-point-ca",
     "journeys": 4,
     "stops": [
      {
-      "name": "Copper Bean Coffee",
-      "url": "https://www.openstreetmap.org/way/1557525401",
+      "name": "Salt Creek Beach Park",
+      "url": "/place/landmark.php?id=900000005",
       "opened": true
      },
      {
-      "name": "International House",
-      "url": "/place/landmark.php?id=900000192",
+      "name": "Ocean Institute",
+      "url": "/place/landmark.php?id=900000004",
       "opened": true
      },
      {
-      "name": "Elks Building",
-      "url": "/place/landmark.php?id=900000191",
+      "name": "Starbucks",
+      "url": "/listing/view.php?id=9033",
+      "opened": true,
+      "phone": true,
+      "open_shown": true
+     },
+     {
+      "name": "Doheny State Beach",
+      "url": "/place/landmark.php?id=900000001",
       "opened": true
      },
      {
-      "name": "Gila Valley Bank and Trust Building",
-      "url": "/place/landmark.php?id=900000190",
+      "name": "Mission San Juan Capistrano",
+      "url": "/place/landmark.php?id=900000003",
       "opened": true
      },
      {
-      "name": "Taco Bell",
-      "url": "https://www.openstreetmap.org/way/1149205695",
+      "name": "Chet Holifield Federal Building",
+      "url": "/place/landmark.php?id=900000796",
+      "opened": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "guide:town:67",
+   "kind": "guide",
+   "title": "Follow the Laguna Niguel, CA guide",
+   "who": "guest",
+   "status": "passed",
+   "goal": true,
+   "stuck": "",
+   "steps": {
+    "taps": 1,
+    "pages": 14,
+    "limit": 3,
+    "over": false
+   },
+   "counts": {
+    "dead_ends": 0,
+    "surprises": 0,
+    "accuracy": 0,
+    "clarity": 0,
+    "slow": 0
+   },
+   "problems": [],
+   "notes": [],
+   "pages": [
+    "/hub/?town=laguna-niguel-ca",
+    "/journeys/suggested.php?id=1",
+    "/listing/view.php?id=9043",
+    "/journeys/suggested.php?id=1",
+    "/place/landmark.php?id=900000003",
+    "/journeys/suggested.php?id=1",
+    "/place/landmark.php?id=900000007",
+    "/journeys/suggested.php?id=1",
+    "/listing/view.php?id=9038",
+    "/journeys/suggested.php?id=1",
+    "/place/landmark.php?id=900000006",
+    "/journeys/suggested.php?id=1",
+    "/place/landmark.php?id=900000773",
+    "/journeys/suggested.php?id=1"
+   ],
+   "shots": [],
+   "timings": [
+    {
+     "page": "/hub/?town=laguna-niguel-ca",
+     "ms": 1543
+    },
+    {
+     "page": "/journeys/suggested.php?id=1",
+     "ms": 1847
+    },
+    {
+     "page": "/listing/view.php?id=9043",
+     "ms": 1910
+    },
+    {
+     "page": "/place/landmark.php?id=900000003",
+     "ms": 1891
+    },
+    {
+     "page": "/place/landmark.php?id=900000007",
+     "ms": 1860
+    },
+    {
+     "page": "/listing/view.php?id=9038",
+     "ms": 1900
+    },
+    {
+     "page": "/place/landmark.php?id=900000006",
+     "ms": 1865
+    },
+    {
+     "page": "/place/landmark.php?id=900000773",
+     "ms": 1916
+    }
+   ],
+   "where": "live",
+   "ms": 23931,
+   "guide": {
+    "key": "town:67",
+    "name": "Laguna Niguel",
+    "url": "/hub/?town=laguna-niguel-ca",
+    "journeys": 4,
+    "stops": [
+     {
+      "name": "Pizza Hut",
+      "url": "/listing/view.php?id=9043",
+      "opened": true,
+      "phone": true,
+      "open_shown": true
+     },
+     {
+      "name": "Mission San Juan Capistrano",
+      "url": "/place/landmark.php?id=900000003",
       "opened": true
      },
      {
-      "name": "Holy Angels Church",
-      "url": "/place/landmark.php?id=900000196",
+      "name": "Laguna Niguel Regional Park",
+      "url": "/place/landmark.php?id=900000007",
+      "opened": true
+     },
+     {
+      "name": "Wendy's",
+      "url": "/listing/view.php?id=9038",
+      "opened": true,
+      "phone": true,
+      "open_shown": true
+     },
+     {
+      "name": "Esslinger Building",
+      "url": "/place/landmark.php?id=900000006",
+      "opened": true
+     },
+     {
+      "name": "Laguna Niguel Lake",
+      "url": "/place/landmark.php?id=900000773",
+      "opened": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "guide:town:68",
+   "kind": "guide",
+   "title": "Follow the Laguna Beach, CA guide",
+   "who": "guest",
+   "status": "passed",
+   "goal": true,
+   "stuck": "",
+   "steps": {
+    "taps": 1,
+    "pages": 14,
+    "limit": 3,
+    "over": false
+   },
+   "counts": {
+    "dead_ends": 0,
+    "surprises": 0,
+    "accuracy": 0,
+    "clarity": 0,
+    "slow": 0
+   },
+   "problems": [],
+   "notes": [],
+   "pages": [
+    "/hub/?town=laguna-beach-ca",
+    "/journeys/suggested.php?id=18",
+    "/listing/view.php?id=9028",
+    "/journeys/suggested.php?id=18",
+    "/place/landmark.php?id=900000003",
+    "/journeys/suggested.php?id=18",
+    "/place/landmark.php?id=900000796",
+    "/journeys/suggested.php?id=18",
+    "/place/landmark.php?id=900000800",
+    "/journeys/suggested.php?id=18",
+    "/listing/view.php?id=9031",
+    "/journeys/suggested.php?id=18",
+    "/place/landmark.php?id=900000008",
+    "/journeys/suggested.php?id=18"
+   ],
+   "shots": [],
+   "timings": [
+    {
+     "page": "/hub/?town=laguna-beach-ca",
+     "ms": 1629
+    },
+    {
+     "page": "/journeys/suggested.php?id=18",
+     "ms": 1856
+    },
+    {
+     "page": "/listing/view.php?id=9028",
+     "ms": 1912
+    },
+    {
+     "page": "/place/landmark.php?id=900000003",
+     "ms": 1899
+    },
+    {
+     "page": "/place/landmark.php?id=900000796",
+     "ms": 1855
+    },
+    {
+     "page": "/place/landmark.php?id=900000800",
+     "ms": 1906
+    },
+    {
+     "page": "/listing/view.php?id=9031",
+     "ms": 1919
+    },
+    {
+     "page": "/place/landmark.php?id=900000008",
+     "ms": 1881
+    }
+   ],
+   "where": "live",
+   "ms": 24662,
+   "guide": {
+    "key": "town:68",
+    "name": "Laguna Beach",
+    "url": "/hub/?town=laguna-beach-ca",
+    "journeys": 4,
+    "stops": [
+     {
+      "name": "The Habit Burger Grill",
+      "url": "/listing/view.php?id=9028",
+      "opened": true,
+      "phone": true,
+      "open_shown": true
+     },
+     {
+      "name": "Mission San Juan Capistrano",
+      "url": "/place/landmark.php?id=900000003",
+      "opened": true
+     },
+     {
+      "name": "Chet Holifield Federal Building",
+      "url": "/place/landmark.php?id=900000796",
+      "opened": true
+     },
+     {
+      "name": "Laguna South Coast Cinemas",
+      "url": "/place/landmark.php?id=900000800",
+      "opened": true
+     },
+     {
+      "name": "The Cliff",
+      "url": "/listing/view.php?id=9031",
+      "opened": true,
+      "phone": true,
+      "open_shown": true
+     },
+     {
+      "name": "St. Francis by-the-Sea American Catholic Church",
+      "url": "/place/landmark.php?id=900000008",
+      "opened": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "guide:town:72",
+   "kind": "guide",
+   "title": "Follow the Glendale, AZ guide",
+   "who": "guest",
+   "status": "passed",
+   "goal": true,
+   "stuck": "",
+   "steps": {
+    "taps": 1,
+    "pages": 14,
+    "limit": 3,
+    "over": false
+   },
+   "counts": {
+    "dead_ends": 0,
+    "surprises": 0,
+    "accuracy": 0,
+    "clarity": 0,
+    "slow": 0
+   },
+   "problems": [],
+   "notes": [],
+   "pages": [
+    "/hub/?town=glendale-az",
+    "/journeys/suggested.php?id=5",
+    "/listing/view.php?id=9051",
+    "/journeys/suggested.php?id=5",
+    "/place/recreation.php?id=f247732",
+    "/journeys/suggested.php?id=5",
+    "/listing/view.php?id=9047",
+    "/journeys/suggested.php?id=5",
+    "/place/landmark.php?id=8747",
+    "/journeys/suggested.php?id=5",
+    "/place/landmark.php?id=900000012",
+    "/journeys/suggested.php?id=5",
+    "/place/landmark.php?id=900000011",
+    "/journeys/suggested.php?id=5"
+   ],
+   "shots": [],
+   "timings": [
+    {
+     "page": "/hub/?town=glendale-az",
+     "ms": 2245
+    },
+    {
+     "page": "/journeys/suggested.php?id=5",
+     "ms": 1840
+    },
+    {
+     "page": "/listing/view.php?id=9051",
+     "ms": 2019
+    },
+    {
+     "page": "/place/recreation.php?id=f247732",
+     "ms": 1956
+    },
+    {
+     "page": "/listing/view.php?id=9047",
+     "ms": 1921
+    },
+    {
+     "page": "/place/landmark.php?id=8747",
+     "ms": 1867
+    },
+    {
+     "page": "/place/landmark.php?id=900000012",
+     "ms": 1883
+    },
+    {
+     "page": "/place/landmark.php?id=900000011",
+     "ms": 1845
+    }
+   ],
+   "where": "live",
+   "ms": 24935,
+   "guide": {
+    "key": "town:72",
+    "name": "Glendale",
+    "url": "/hub/?town=glendale-az",
+    "journeys": 4,
+    "stops": [
+     {
+      "name": "Cheese 'N Stuff Deli",
+      "url": "/listing/view.php?id=9051",
+      "opened": true,
+      "phone": true,
+      "open_shown": true
+     },
+     {
+      "name": "Hotel San Carlos",
+      "url": "/place/recreation.php?id=f247732",
+      "opened": true
+     },
+     {
+      "name": "Akaihana",
+      "url": "/listing/view.php?id=9047",
+      "opened": true,
+      "phone": true,
+      "open_shown": true
+     },
+     {
+      "name": "North Mountain",
+      "url": "/place/landmark.php?id=8747",
+      "opened": true
+     },
+     {
+      "name": "Glendale Grammar School One-room Class Building",
+      "url": "/place/landmark.php?id=900000012",
+      "opened": true
+     },
+     {
+      "name": "Glendale High School Auditorium",
+      "url": "/place/landmark.php?id=900000011",
       "opened": true
      }
     ]
@@ -2046,38 +2282,19 @@
  ],
  "health": {
   "php": "8.0",
-  "jobs": [
-   {
-    "job": "pay_wait_tick",
-    "fails_today": 0,
-    "last": "2026-11-27 14:17:01",
-    "ok": 1
-   },
-   {
-    "job": "staging_night_tick",
-    "fails_today": 1,
-    "last": "2026-11-30 02:13:01",
-    "ok": 0
-   }
-  ],
+  "jobs": [],
   "cache": {
-   "entries": 101,
-   "expired": 0,
+   "entries": 7800,
+   "expired": 4,
    "expired_share": 0
   },
   "ai": {
-   "over_80_pct_of_cap": true,
+   "over_80_pct_of_cap": false,
    "features": [
-    "card",
-    "guide_draft",
     "guide_draft_auto",
     "guide_names",
-    "guide_ondemand",
-    "heritage_extract",
     "place_about",
-    "topic_research",
-    "topic_summary",
-    "vector_index"
+    "topic_research"
    ]
   },
   "biggest_tables": [
@@ -2106,12 +2323,12 @@
     "mb": 33.08
    },
    {
-    "name": "crawl_batches",
-    "mb": 27.61
+    "name": "page_cache",
+    "mb": 31.69
    },
    {
-    "name": "open_places",
-    "mb": 27.55
+    "name": "crawl_batches",
+    "mb": 27.61
    }
   ],
   "status": [
@@ -2122,10 +2339,6 @@
    {
     "name": "NPI Registry",
     "state": "warn"
-   },
-   {
-    "name": "Scheduled tasks",
-    "state": "bad"
    }
   ]
  }
