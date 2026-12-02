@@ -1,0 +1,29 @@
+{
+ "ticket": "Agent online 02 (wave 1): Staging & Release Workers (22)",
+ "replaces": [
+  "#355"
+ ],
+ "title": "Agent 02, Staging & Release Workers (22): its release watch can see releases (a read-only summary reaches staging)",
+ "why": "Agent 02's release-watch step went live as #349 but does nothing: it reads site_releases, which is never copied to staging (decisions/0165), where the Team's runner runs. Harmless, and useless. This is its fix, on its ticket. Jason, 2026-11-28, through the CEO: \"Bring each one online individually\". Goal: the transition cutover by Dec 15.",
+ "changes": [
+  {
+   "what": "Live now keeps a read-only summary of each release beside its record (release_summaries): the release's number, its zip's name, its state, each check's name with passed, failed or not finished, when it went live, when it last changed, and each migration's file name with the data-changing verbs it uses. No person, no words, no check detail, no file contents, no SQL. Written by live only, at each save of a release; a failure to write it is logged and never stops a release.",
+   "where": "https://traversence.com/admin/config/releases"
+  },
+  {
+   "what": "The summary is a follows-live table in staging's register: the nightly copy brings it to staging and Publish never carries it back. site_releases and its settings stay Never copied. Staging still reads nothing from git and calls nothing outside.",
+   "where": "https://traversence.com/admin/config/staging"
+  },
+  {
+   "what": "The Staging & Release Workers' release watch already reads this summary: that code went live with agent 07's release (#354), which was built on this fix. With the summary now written by live, the step has something to read.",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "One Work ticket in IT's lane: a passed after-look verdict isn't acted on (#351 and #353 stayed at staged after passing), with both records cited.",
+   "where": "https://traversence.com/admin/config/team"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Sent a third time, as team-agent-02-fix-3 (the release line, 2026-12-02). Why #355, #353 and #351 never published after passing: each was uploaded while the release before it was not yet live; when that one went live, live's TeamRunner.php and faq.md moved, and publish refuses to write over a live file it hasn't seen (Releases::movedOnLive), without a line on the record. This build carries only what is not live yet: app/lib/Releases.php (ensure() makes release_summaries; save() calls summarize()), app/lib/staging-tables.php (release_summaries in FOLLOWS) and the one ticket row (INSERT only, guarded). TeamRunner.php and faq.md are not in it: agent 07's release (#354, live) already holds the fix's lines in both, and sending the fix's older copies would take agent 07's step away. Tier 4, the IT lane, decided 2026-12-02 by the session manager for the IT Manager: option (A); (B) stays closed (handoffs/team-agent-02-fix/README.md). Its limit: the summary reaches staging with the nightly copy, and only releases saved after this is live have one. Tests: release-summary.php 18 as live and 3 as staging; team-release-watch-db.php 37 with no site_releases table. Way back: Roll back (the table stays, unread)."
+}
