@@ -1,6 +1,6 @@
 # Page tree
 
-Decision 0145 §1a. Generated from the live mirror on 2026-11-30 19:17 UTC (`04c417a`). Checked against the
+Decision 0145 §1a. Generated from the live mirror on 2026-12-02 06:11 UTC (`fe17889`). Checked against the
 register `site-audit/pages.md` (it replaced `routes.md`, P6). Columns: does the page load the session and the shell, does it draw the account bar, is it in
 `pages.md` / `archive.md`, and which decisions name its file.
 
