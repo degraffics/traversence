@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `pulse-one-dialog.zip` | df49d97 Sync: 2026-12-02 13:49 UTC | pending |  | `app/ui/pulse-ui.php` | built on Sync 2026-12-02T13:49:53+00:00 Sent through git (releases/inbox). |
 | `releases-parallel.zip` | 5d3999d Sync: 2026-12-02 13:07 UTC | pending |  | `app/lib/Releases.php`, `app/ui/faq.md` | Order 1: releases in parallel (built_on, in order, rebased, refusals loud); built on wave 4's FAQ (#366, live) |
 | `split-fix.zip` | 5d3999d Sync: 2026-12-02 13:07 UTC | pending |  | `website/admin/client-order.php` | built on Sync 2026-12-02T13:07:13+00:00 Sent through git (releases/inbox). |
 | `getlocal-10mi.zip` | 5d3999d Sync: 2026-12-02 13:07 UTC | pending |  | `website/directory/index.php` | built on Sync 2026-12-02T13:07:13+00:00 Sent through git (releases/inbox). |
