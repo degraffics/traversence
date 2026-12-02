@@ -64,3 +64,7 @@ Notes:
 Each folder holds whole final files (`files/<live path>`), `tests/`, `faq/` and `release.json`, parsed from the answers. **Not run or verified**; the lane session verifies, tests, zip-checks and sends. Files over about 60 KB are given as changed regions with anchors (`regions: true` in release.json), not whole files. FAQ and page-wording fixes are OLD/NEW blocks.
 
 Answers that hit the output limit even after a rerun (the last file is cut off; each folder has a TRUNCATED.md): `events`, `fix-money-AiCredits-php`, `fix-money-KindCheckout-php`, `fix-money-MarketCheckout-php`, `fix-money-MarketPay-php`, `fix-security-upload-php`, `team-advocates`.
+
+## Wave 4 (2026-11-28 submit, fetched 2026-12-02): `w4-agents-and-queue/`, batch msgbatch_013k6mwxqz3qcisdvk2VCdiZ, $10.05
+The 22 planned agent steps (each on its "Agent online NN" ticket), publish-on-pass, the Team page's wording, deliveries.py's migration gap. All drafts, unverified. Blank: `agent-07-schema` (see its .BLANK.json); everything else has text. Running total jobs 1–20 and waves: $89.36 of the $108 stop.
+
