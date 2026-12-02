@@ -37,3 +37,9 @@ Piece 3's tests (decisions/0179 rule 2; `handoffs/piece3-check.md`; its README):
   again, 3 looks in all, then the release stays on staging with a ticket for the IT Manager and reaches the Founder as "couldn't be judged"; only a migration
   that changes or removes rows holds as data; the review email says "its checks passed" only when the check passed; the day's minutes spent: no look, no email, it waits until they reset; 42 checks:
   `php ruling1.php <root>/app`.
+- `parallel.php`: releases in parallel (Jason, 2026-12-02; 0179's note, order 1), on MariaDB and a live root of its own
+  (its own database, `lv_parallel`). 20 checks: one alone as before; one built on another (`built_on`) waits, then
+  publishes right after it, rebased, its rollback copy the earlier release's file; a person's Publish then the
+  10-minute job; a move on live it isn't built on is refused with its record and one ticket for the IT Manager;
+  another file moved some other way; built on a withdrawn release; a name the site never took.
+  Run: `php tools/piece3-tests/parallel.php <a copy of app/ in a folder of its own>`.
