@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `preflight-stall.zip` | efc666e Sync: 2026-12-02 14:35 UTC | pending |  | `app/lib/Preflight.php`, `website/js/admin-preflight.js` | Pre-flight stuck at 0 of 193: a stopped run continues by itself, a stalled one becomes a ticket, no question on every visit (ticket #153), built on Sync: 2026-12-02 14:35 UTC Sent through git (releases/inbox). |
 | `queue-moves.zip` | efc666e Sync: 2026-12-02 14:35 UTC | pending |  | `app/lib/GaugeTasks.php`, `app/lib/staging-tables.php`, `website/api/queue-pull.php` | queue-moves (the Builder), built on Sync 14:35 UTC Sent through git (releases/inbox). |
 | `task-seed-11-2.zip` | baa8ff7 Sync: 2026-12-02 14:13 UTC | pending |  | `app/migrations/2026-12-02_task_seed_11b.sql` (can't be checked from the mirror; live per the release record) | task-seed-11-2 (the Builder): explicit ids, replaces #377 Sent through git (releases/inbox). |
 | `signup-check.zip` | baa8ff7 Sync: 2026-12-02 14:13 UTC | pending |  | `website/api/auth/register.php` | built on Sync 2026-12-02T14:13:45+00:00 Sent through git (releases/inbox). |

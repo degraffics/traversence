@@ -1,0 +1,3 @@
+Held FAQ change for preflight-stall.zip (faq.md is held by releases-parallel until it is live). Replace in app/ui/faq.md:
+OLD: (a run the server cut off waits for you: the page asks whether to continue it from where it stopped or cancel it, and Pulse has both as buttons)
+NEW: (a run the server cut off is continued by the system within 15 minutes, from where it stopped, with no question on the page; **Run all** continues it at once, and Pulse has Continue and Cancel as buttons. A line that stops a run twice is marked not ready and passed over, so the rest are tested, and the run becomes one ticket in the Work queue for the IT Manager; a run that has passed over three lines is cancelled, so the nightly run starts fresh, 2026-12-02)
