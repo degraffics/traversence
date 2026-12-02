@@ -59,3 +59,5 @@ Nothing is being built. Live today from this line: #338 ruling-1 holds, #339 tas
 - Agent 07 (schema) as drafted doesn't hold: `GaugeTasks::edit` takes no tier, and a migration file is deleted once run. Its code is to be written here (stacked draft kept in the scratchpad only).
 - Agents 03, 04 and 05 read only the Work queue's tables, team_runs, team_settings and the roster, which staging has.
 
+
+- 2026-12-02 about 03:10 UTC: agent 03 is #350 (on staging, its checks passed). Agent 04 sent (`team-agent-04.zip`: ItManager.php, TeamRunner.php, faq.md). Next: agent 05 once 04 has its before look (its zip carries ItManager.php too if 04 is not live by then), then agent 02's fix (A: a read-only release summary that catch-up carries to staging; Tier 4 by the session manager for the IT Manager, recorded in its README), then wave 2.
