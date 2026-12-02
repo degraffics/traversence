@@ -467,3 +467,8 @@ ADR manager.
 
 The IT Manager (11) reports to both, by that split. The agents' steps that don't match it are listed as fixes on the ticket
 "Agents: code-first jobs and the escalation flow" (`handoffs/team-agents-rules.md`, "CTO and CIO").
+
+**Note (Jason, 2026-12-02, ~14:40 UTC, through the CEO): every session's work is a ticket.** "fix this! The queue is our
+only way to manage the work we are doing." Sessions, like agents, take only ticketed work; off-queue work stops and is
+ticketed first (the session manager enforces); the queue shows what each session is doing within a minute (0179's note
+of the same time).

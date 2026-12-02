@@ -265,3 +265,11 @@ the issues." It replaces DB3's "data fixes stay in the daily batch" and the 2026
    2026-12-02 ~13:55 UTC); Jason only where no decision covers it.
 3. **The decision tree's approval** (W10, his "B" of 2026-11-28): a rules release that only adds steps he already
    approved keeps the tree's approval; anything new still needs his press.
+
+## Note (Jason, 2026-12-02, ~14:40 UTC, through the CEO): the queue is the only way work is managed
+
+Jason: "fix this! The queue is our only way to manage the work we are doing." No session starts work that isn't a ticket
+on the Work queue. A session found working off-queue stops and tickets that work first; the session manager enforces it.
+Today one seed release puts all work in progress or ordered on the queue, each with its session and state; the Builder's
+next build is "The Work queue shows what each session is doing, within a minute". Recorded in CLAUDE.md's top box and
+0180's note of the same time.
