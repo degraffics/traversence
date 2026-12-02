@@ -435,3 +435,9 @@ and (5) Mission & Brand Integrity Auditor, as background auditors (his spec §3.
 that open tickets). The pipeline's automated access and 0066 code check stays (0179's ruling 2, 2026-11-28): that is code,
 not an agent. Both are built in the ticket "Agents: code-first jobs and the escalation flow" and its one rules release. The
 roster's reconciliation against his 33 entities is in `handoffs/team-agents-rules.md`.
+
+**Correction (the CEO, 2026-12-02 ~13:27 UTC; replaces part (2) of the 13:40 note above):** the 32 roles are Jason's own
+(his Nov 26 spec, "Jason's answers" §1), so roles (4) and (5) **stay retired** and are not restored. Role 25 (Privacy &
+0066 Guards) stays, and runs as a **background auditor** (scheduled and after release, opening tickets), never in the
+release path. The 12-hour stall stands. The reconciliation table in `handoffs/team-agents-rules.md` is corrected by the
+ADR manager.
