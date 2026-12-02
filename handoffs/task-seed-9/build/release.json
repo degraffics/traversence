@@ -1,0 +1,27 @@
+{
+ "ticket": "The Work queue back under control",
+ "title": "The Work queue back under control: what's live closed, duplicates merged, idle claims returned, a due date on every ticket",
+ "why": "Jason, 2026-12-02, through the CEO (decisions/0181 §2's note, ~13:25 UTC): \"address our Work Queue and how it has become out of control\". 150 open (146 and the four of task-seed-8), 98 late, 47 taken with nobody working. Targets: open at or under 60 by Dec 6, 0 late P1 by Dec 9. Goal: the records goal (Goals and records with the roles).",
+ "changes": [
+  {
+   "what": "17 tickets whose work is live are closed, each naming its live release: the 15 audit findings whose stopped release was replaced by one of the same title that passed its own before-and-after look and is live (#310, #309, #321, #324, #327, #340, #341), the device's place (device-place.zip, #316) and Undo and the spend limit per agent (p3-4-agents.zip, #294).",
+   "where": "https://traversence.com/admin/config/control"
+  },
+  {
+   "what": "3 duplicates merged into the oldest, each withdrawn naming it: #66 into #3 (no Undo on an alarm's acknowledgement), #45 and #65 into #13 (the :17 crowd and the Scheduler bundle).",
+   "where": "https://traversence.com/admin/config/control"
+  },
+  {
+   "what": "Every claim idle over 12 hours (held, no release named, no move in 12 hours) returned to unassigned, 22 as read; goals keep their owners (they are the goals' record, R6).",
+   "where": "https://traversence.com/admin/config/control"
+  },
+  {
+   "what": "A due date on every open ticket, by the plan's order: A release speed by Dec 5, B the team working by Dec 8, C the six launch gates worst-failing first (money, core paths, safety, data, new paths, search: measured from paths.json and its health), P1s Dec 9 to 14, all by Dec 21 before the freeze, and the launch goal's own tickets; D everything else parked after launch, Jan 15, 2027. A ticket is now late once its due date has passed and it isn't being fixed, whoever has it; one with no due date is late as before. Each row says when it's due; a ticket's page has Due with its pencil to change it, kept in its History.",
+   "where": "https://traversence.com/admin/config/control"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "data_reason": "On control_gauge_tasks, by id and title only while still open as read on 2026-12-02 13:29 UTC: sets cleared_at, rel and done_how on 17 tickets whose work is live; sets undone_at and done_how on 3 duplicates (merged into the oldest, still open); sets owner = '' and owner_at = NULL on every claim held over 12 hours with no release and no move (not goals); sets due_on on 120 tickets that have none. Adds its own ticket. Each change is first a line in control_log (the ticket's History). Nothing is deleted; a person's later change is never overwritten.",
+ "notes": "Built on Sync 2026-12-02 13:07 UTC. Triage by code: handoffs/task-seed-9/triage.py from the live queue read (live-read.yml's new 'queue' read), its rules and evidence in triage.json; what code can't decide is listed there for a person (#77 a goal past its own date, #12, #56, #57, #24, #47). Test: tools/task-seed-tests/seed9.php, 29 checks on MariaDB with the live lib and this build's GaugeTasks: the queue as read, run twice, a person's later change left alone, before the goals, late by due date, due edits refused and logged. As read, after: 131 open (130 once this release's own ticket closes), late 1 (#77, the goal due Nov 30), P1 late 1, taken 9 (the goals). Pages changed: the board's Work queue rows and a ticket's page (Due). Way back: each closed or merged ticket reopens by ✎ in its History; a due date is ✎-edited or emptied; the code is the files before it (rollback). The FAQ's Work queue entry (when a ticket is late, Due) is held in handoffs/task-seed-9/held/faq.md: team-wave-4 holds app/ui/faq.md until it is live; it follows as its own small release then."
+}

@@ -6,7 +6,7 @@ folders are added, moved or removed. `page-audit/` and `batch/` are in the root 
 | Folder or file | What it is |
 |---|---|
 | `tools/page-audit/ticket.py` | No work without a ticket (Jason, 2026-11-28): `send.py` refuses a release.json without `"ticket"` (its Work-queue id, or a seeded ticket's exact title), `tools/batch/batch.py` a job without one (`test_send_ticket.py`) |
-| `tools/task-seed-tests/` | The Work queue's seeds on MariaDB: `seed4.php` (the goals, 20 checks), `seed5.php` (every current item a ticket at its real phase, 24 checks), `seed6.php` (one ticket per agent in the CEO's wave order and the session manager's tickets, 20 checks), `seed8.php` (the tickets for Jason's direction of 2026-12-02, rows added only, 12 checks) |
+| `tools/task-seed-tests/` | The Work queue's seeds on MariaDB: `seed4.php` (the goals, 20 checks), `seed5.php` (every current item a ticket at its real phase, 24 checks), `seed6.php` (one ticket per agent in the CEO's wave order and the session manager's tickets, 20 checks), `seed8.php` (the tickets for Jason's direction of 2026-12-02, rows added only, 12 checks), `seed9.php` (the Work queue back under control: closed as live, merged, claims returned, due dates, late by due date, 29 checks) |
 | `tools/w0-tests/` | W0 Indexer's tests: `frontier.php` (the frontier on a real MySQL or MariaDB: normalizing, batches and receipts, junk, the machine's call, priority, pages' answers, verdicts and Undo, skip rules, the size guard) |
 | `tools/control-board-tests/` | decisions/0171's tests, one file per Control Board release; index in its README |
 | `tools/notify-tests/` | decisions/0172's tests (the one dispatcher, mail, push, Pulse); index in its README |
