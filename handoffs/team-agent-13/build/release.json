@@ -1,0 +1,22 @@
+{
+ "ticket": "Agent online 13 (wave 3): Front-End Content Writers (26), upgraded in place",
+ "title": "Agent 13, Front-End Content Writers (26): its content step proposes an editorial ticket's goal, scope and Done when",
+ "why": "Jason, 2026-11-28, through the CEO: \"Bring each one online individually… just in case we run out of usage\". Agent 13, wave 3. Goal: the transition cutover by Dec 15. Its rule is in the decision tree already (the rules release, #345), approved with it; its role keeps the level it already held.",
+ "changes": [
+  {
+   "what": "A new step for the Front-End Content Writers, content. For a Work ticket in the Editorial lane at Planning that is an FAQ entry, words on a page, a guide or a listing, it proposes the parts of its scope still empty (goal, in scope, out of scope, Done when) from a fixed template for that kind. It proposes nothing where the ticket touches a high-risk territory or carries a flag a person checks first. It writes no words for the site: those come from a session once the scope is accepted; the agents' API stays closed. It only proposes, once per ticket. Accept fills only the empty parts, as the accepting person's Edit with History; what a person wrote stays.",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "On the Team page its step no longer reads \"Coming with its release\". No rule changes: the tree's approval and the ceiling stay.",
+   "where": "https://traversence.com/admin/config/team#tm-tree"
+  },
+  {
+   "what": "FAQ: what the Front-End Content Writers' suggestion means.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Code only, backend only: app/lib/TeamContent.php (new: its charter, kinds, templates, checks, draft), app/lib/TeamRunner.php (agent 12's file plus content in BUILT, a line in applies(), a branch in run() and in accept(), each loading TeamContent.php only when asked) and the FAQ entry. From the earlier draft (research/ai-results/ready/team-data-and-content): its library as written, with its role's slug set to the live one, content-editor (the draft said content-writers, which is on no roster, so the step would never have run); its runner regions were whole old functions, so only its three wiring points were taken onto the live file; its rule lines are already live, word for word. Read against its row (13) in handoffs/team-agents-rules.md: it matches. It reads the ticket's own record, its decisions, the reach map and team_runs only (tables staging has). Tests: built-keeps.php 6 (the rules fingerprint is the same), team-content-tests.php 23 without a database, team-content-db.php 19 on MariaDB in staging mode (the Editorial lane at Planning only, no high-risk territory, once per ticket, Accept fills only what is empty, a person's goal stays), and the earlier agents' tests. By the site's own rule it touches no high-risk territory and changes no rows. Staging only (team_tick), $0, nothing outside. It counts as live once Run a test ticket passes on staging's Team page. Built on agent 12's release (#359, live). Way back: Roll back."
+}
