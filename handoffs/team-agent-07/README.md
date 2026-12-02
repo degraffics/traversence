@@ -23,3 +23,5 @@ To send: after the fix is on staging or live, check `build/app/lib/TeamRunner.ph
 lines, zip `build/` (release.json and app/), `send.py` with `--allow-pending` for what isn't verified yet.
 
 **2026-12-02, code-only:** the level migration is gone from `build/` (the session manager's call (b)): the level comes with `handoffs/team-levels-waves-2-4/`. Its first send, #354, carried the migration and was held (the site reads an UPDATE as the data territory); this build replaces it (`"replaces": ["#354"]`).
+
+**2026-12-02 05:22 UTC: live as #354**, as first sent (with its level migration, which ran first; it was not held after all). The code-only build here was never sent and isn't needed.
