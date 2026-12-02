@@ -167,6 +167,43 @@
    "expires": "2026-12-02T18:36:40Z",
    "release": "queue-moves.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/Preflight.php",
+   "functions": [
+    "markInterrupted",
+    "pulseItems",
+    "pulseSteps",
+    "tick"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5ijK1EArAocfTuRAiN",
+   "why": "Pre-flight stuck at 0 of 193 since Nov 29: a stopped run continues by itself, a stalled one becomes a ticket, no modal on every visit (ticket #153)",
+   "since": "2026-12-02T14:45:38Z",
+   "expires": "2026-12-02T18:45:38Z",
+   "release": "preflight-stall.zip",
+   "callers": {
+    "tick": [
+     "app/scripts/preflight_tick.php"
+    ],
+    "pulseItems": [
+     "app/lib/Operations.php"
+    ],
+    "pulseSteps": [
+     "app/lib/Operations.php"
+    ]
+   }
+  },
+  {
+   "path": "website/js/admin-preflight.js",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5ijK1EArAocfTuRAiN",
+   "why": "Pre-flight stuck at 0 of 193 since Nov 29: a stopped run continues by itself, a stalled one becomes a ticket, no modal on every visit (ticket #153)",
+   "since": "2026-12-02T14:45:38Z",
+   "expires": "2026-12-02T18:45:38Z",
+   "release": "preflight-stall.zip",
+   "callers": {}
   }
  ],
  "lapsed": [
