@@ -164,3 +164,19 @@ find and buy; Apps is where you run them.**
 - A release goes ahead of 0166, so payments and bookkeeping are built as apps from the start and nothing is rebuilt.
 
 **Note (Jason, 2026-11-20, decisions/0175): the App store builds on 0175.** §5's lifecycle is folded into 0175's eight stages (Choose and Install → 1, Configure → 1–2, Use → 3–5, Update → 6, Remove → 7–8), with every detail here kept inside them. §6's app definition becomes 0175 §4's one definition, shared with our platform services. Release 1 (the App store) builds on 0175's releases, not on a model of its own.
+
+**Note (Jason, 2026-12-02, ~15:05 UTC, through the CEO): renewal is the customer's choice; no evergreen contracts** (the Shop's plans and add-ons (a domain's own auto-renew, set by its owner, stays as it is)).
+"I struggle with evergreen contracts, so if we do change a subscription plan it should be that they must accept new
+terms which will be provided at the time of renewal. If no change, then we should use the standard notification system
+to prompt a one-click renewal prior to ending a subscription." And: "Allow customer to auto-renew as an option, that way
+they set it vs us pre-setting for them."
+1. **Auto-renew is off by default** for every plan, monthly and yearly. The customer switches it on or off on the Plans
+   page. With no click and no auto-renew, nothing is charged and the plan ends at its period's end.
+2. **Reminders 30, 7 and 1 day before the end** go through the one notification system (0172), each with a one-click
+   **Renew** on the card on file.
+3. **A changed plan or price never carries over by auto-renew:** the customer accepts the new terms (the acceptance log,
+   0142) before the renewal charges. Without that acceptance, auto-renew doesn't charge and the reminders ask for it.
+4. **Reconciled with 0178's note of ~14:45:** a price change still applies only from the next renewal, never mid-period,
+   and now also only once the customer accepts it.
+5. **Open with Jason:** a grace period after a missed renewal.
+Terms draft: `handoffs/terms-refunds/draft.md` (`#plans`). Ticket: "Plans: auto-renew off by default, one-click Renew, new terms accepted" (gate 5).
