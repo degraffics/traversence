@@ -6,15 +6,15 @@
     "zip": "team-agent-02-fix-3.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-02 06:20:41",
     "staged_at": "2026-12-02 06:20:43",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-02 06:32:21",
+    "live_at": "2026-12-02 06:32:21",
     "files": {
         "app/migrations/2026-12-02_ticket_verdict_not_acted_on.sql": {
             "sha": "3f7454c7f0b88563aba01e3d2c84ce169736f5c688b6412a0509a3e6b4fdc5cc",
@@ -24,12 +24,16 @@
         "app/lib/staging-tables.php": {
             "sha": "bf55908d2a9c8070b32ddb5dd412d4621a8b7818383342e9399a0acb26c6a7eb",
             "size": 31192,
-            "live_was": "59162ca367693cb4c14c877211b9fe60bd21cb16c34134352b9a88ef0141af1e"
+            "live_was": "59162ca367693cb4c14c877211b9fe60bd21cb16c34134352b9a88ef0141af1e",
+            "existed": true,
+            "old_sha": "59162ca367693cb4c14c877211b9fe60bd21cb16c34134352b9a88ef0141af1e"
         },
         "app/lib/Releases.php": {
             "sha": "18b15410b7520c8192961795966d60207aaee95c946da3cababaf58381236c47",
             "size": 146006,
-            "live_was": "3a8c2759da7868076e4fcc47974668e02b6956f21e0e2f914a0cc40cc4bacacd"
+            "live_was": "3a8c2759da7868076e4fcc47974668e02b6956f21e0e2f914a0cc40cc4bacacd",
+            "existed": true,
+            "old_sha": "3a8c2759da7868076e4fcc47974668e02b6956f21e0e2f914a0cc40cc4bacacd"
         }
     },
     "migrations": [
@@ -37,8 +41,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-02T06:20:44+00:00",
+        "where": "live",
+        "at": "2026-12-02T06:32:21+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,19 +50,9 @@
                 "2 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-02_ticket_verdict_not_acted_on.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -93,6 +87,26 @@
             "at": "2026-12-02T06:20:44+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-02T06:20:46+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-02T06:32:21+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-02T06:32:21+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-02T06:32:21+00:00",
+            "by": 0,
+            "msg": "Published: 2 files, after its 1 migration ran first (2026-12-02_ticket_verdict_not_acted_on.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
         }
     ]
 }
