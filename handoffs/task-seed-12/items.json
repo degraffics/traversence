@@ -1,0 +1,32 @@
+{
+ "new": [
+  {
+   "goal": "records",
+   "gauge": "area:records",
+   "parent": "Goals and records with the roles, live by Mon Nov 30 13:00 UTC",
+   "what": "Release pipeline paused: one switch on the Releases page stops intake, publish and advance",
+   "why": "Jason, 2026-12-02 (T4 public routing/infrastructure, CTO review): \"Enable a pipeline pause / hold switch first before resuming active build/promotion work so scheduled/background jobs or release queues do not move live state while we review and gate items.\" ADR check: no such switch exists; the master automation switch excludes releases (sync-app/lib/Automation.php line 12: \"It never stops business operations: ... releases, staging\"); a release can only be paused one at a time (Releases.php 'pause'). Built and verified on staging first; promoted only on Jason's approval.",
+   "source": "Founder ruling 2026-12-02, the CEO; decisions/0165, 0179; Automation.php; Releases.php",
+   "stage": "planning",
+   "owner": "",
+   "rel": "",
+   "priority": 1,
+   "due": "2026-12-03",
+   "ticket": "work"
+  },
+  {
+   "goal": "records",
+   "gauge": "area:records",
+   "parent": "Goals and records with the roles, live by Mon Nov 30 13:00 UTC",
+   "what": "V12 is the roster of record: 0180, the code's role list, and the pre-flight stall's route",
+   "why": "Jason, 2026-12-02 (T5 ruling): \"V12 (36 roles, dedicated department middle management, and no IT Manager) is now the roster of record, superseding the Nov 26 32-role count in 0180. Update ADR/decision records (0180) and the code's role list on resume, and reroute #381's stalled pre-flight ticket away from the non-existent IT Manager (11) to Release & QA Engineering Lead (CTO lane) or Ops & Reconciliation Manager (CIO lane) as appropriate.\" Source: Traversence Organizational & Governance Job Manual (V12).",
+   "source": "Founder ruling 2026-12-02, the CEO; Job Manual V12 §2",
+   "stage": "planning",
+   "owner": "",
+   "rel": "",
+   "priority": 1,
+   "due": "2026-12-05",
+   "ticket": "work"
+  }
+ ]
+}
