@@ -1,0 +1,22 @@
+{
+ "ticket": "Agent online 04 (wave 1): IT Manager (11)",
+ "title": "Agent 04, IT Manager (11): its triage step proposes a ticket's tier, its specialists' checks and where reasoning goes",
+ "why": "Jason, 2026-11-28, through the CEO: \"Bring each one online individually… just in case we run out of usage\". Agent 04 of 42. Goal: the transition cutover by Dec 15 (the team scales claims toward the ladder). Its rule is in the decision tree already (the rules release, #345), approved with it; its level, Manager · Engineering, came with #347.",
+ "changes": [
+  {
+   "what": "A new step for the IT Manager, triage. For an open Work ticket in its lane, at Planning or Building with no release named, it proposes a triage: the tier by what the ticket touches, the checks its specialists record (staging first and the before-and-after check; the migration rules; the privacy and 0066 guard; a Tier 4 review where a high-risk area is touched), the decisions it rests on, and where any further reasoning goes (code first, at $0; the agents' paid API is off). It only proposes, at every ceiling. Accept adds the checks to the ticket as steps and attaches the decisions, in its History, by the accepting person; Dismiss, and it isn't proposed on that ticket again.",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "On the Team page its step no longer reads \"Coming with its release\". No rule changes: the tree's approval and Agents work up to Implementation stay.",
+   "where": "https://traversence.com/admin/config/team#tm-tree"
+  },
+  {
+   "what": "FAQ: what the IT Manager's triage on a ticket is.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Tier 2, backend only: a new library, app/lib/ItManager.php (the triage: its plan from what a ticket touches, its lean packet, its Accept), app/lib/TeamRunner.php (agent 03's file plus BUILT, one line in applies() and a branch in run() and in accept(), each calling ItManager) and the FAQ entry. No migration. From the earlier draft (research/ai-results/ready/team-it-manager-11), written before the rules release: its three additions to TeamRunner.php were ported by hand onto agent 03's file; its rule entries were dropped, since the rules release holds them word for word (row 04 of handoffs/team-agents-rules.md: it matches). Two changes to the draft: ItManager::agentsApiLive() reads TeamRunner::AGENTS_API_LIVE (one switch), and Accept settles its run as the other steps do. The draft's three public FAQ entries are not used (two repeat agent 01's); one staff entry is written for it. The functions it calls exist in the live code (GaugeTasks::steps, stepAdd, adrs, adrAttach; TeamRunner::tier and frontOf; TeamRoster::lane and ticketTargets). Tests: built-keeps.php 6 against agent 03's file (the rules fingerprint is the same), it-manager-tests.php all pass (no database), it-manager-db.php 14 on MariaDB (its lane only, one proposal, Accept adds its checks once and changes no words, Dismiss never proposed again), team-policy-db.php 21, team-release-watch-db.php 32, runner.php 85, test-ticket.php 46. Staging only (team_tick), $0, nothing outside. Not in it: the role's Works words. It counts as live once Run a test ticket passes on staging's Team page. Built on agent 03's release. Way back: Roll back."
+}
