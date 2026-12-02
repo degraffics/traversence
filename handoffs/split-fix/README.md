@@ -1,4 +1,4 @@
-# The order page's split fix (held for slot #8)
+# The order page's split fix (sent 2026-12-02 as split-fix.zip on its gate 1 ticket, built on Sync 2026-12-02 13:07 UTC)
 
 Gate 2's run (2026-11-27) logged "Cannot read properties of null (reading 'hasAttribute')" on Back-Office → Orders → an
 order. Cause: the lots dialog's Split button (`admin/client-order.php:1173`) carried the save group's bare `data-split`,
