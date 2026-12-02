@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T10:09:30Z",
+ "generated_at": "2026-12-02T10:54:59Z",
  "version": 2,
  "generated_by": "tools/page-audit/gauges.py",
  "note": "Each gauge's detail for its drawer (ControlGauges::detail): read when the drawer opens.",
@@ -128,7 +128,7 @@
    "name": "The rendered check: each page in a real browser",
    "status": "built",
    "result": "per page",
-   "latest": "run 2026-12-01 09:52 UTC",
+   "latest": "run 2026-12-02 09:53 UTC",
    "target": "every page answers, with no console error, no failed request, no sideways scroll at 390 and card edges at 3px, as each account; the accessibility basics at WCAG 2.2 AA",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/rendered.md"
   },
@@ -136,7 +136,7 @@
    "name": "The paths check: what a visitor comes to do, end to end",
    "status": "built",
    "result": "per path",
-   "latest": "run 2026-12-01 10:00 UTC",
+   "latest": "run 2026-12-02 10:00 UTC",
    "target": "every path reaches its goal: 3 taps or fewer from home to a place to eat and to a town's guide, 5 or fewer for the rest",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/paths.md"
   },
@@ -144,7 +144,7 @@
    "name": "The search probe and its scorecard",
    "status": "built",
    "result": "fail",
-   "latest": "81 of 106 cases pass (2026-12-01 10:23 UTC)",
+   "latest": "96 of 106 cases pass (2026-12-02 10:22 UTC)",
    "target": "every probe case passes; typing suggestions answer within 300 ms",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/search-scorecard.md"
   },
@@ -152,7 +152,7 @@
    "name": "The layout probe: what a phone shows at the top of a page",
    "status": "built",
    "result": "pass",
-   "latest": "no gap above the hero on 3 pages (2026-12-01 10:23 UTC)",
+   "latest": "no gap above the hero on 3 pages (2026-12-02 10:22 UTC)",
    "target": "no gap between the top bar and the hero; nothing drawn over a card's action icons",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/layout-probe.md"
   },
@@ -176,41 +176,41 @@
    "name": "Each tool and endpoint, used by every type of account",
    "status": "built",
    "result": "per item",
-   "latest": "3 no check, 643 pass, 326 partial (2026-12-01 10:20 UTC)",
+   "latest": "3 no check, 643 pass, 326 partial (2026-12-02 10:20 UTC)",
    "target": "every tool does what site-audit/tools.md says, for every account that may use it, and is refused with the reason for every account that may not",
-   "evidence": "https://github.com/degraffics/traversence/actions/runs/46614939501"
+   "evidence": "https://github.com/degraffics/traversence/actions/runs/46849451112"
   },
   "LOAD": {
    "name": "Load time for every page against a target",
    "status": "built",
    "result": "per item",
-   "latest": "178 fail, 112 pass, 82 no check (2026-12-02 08:48 UTC)",
+   "latest": "113 pass, 259 fail (2026-12-02 10:51 UTC)",
    "target": "Core Web Vitals \"good\": LCP ≤ 2.5 s, CLS ≤ 0.1, INP ≤ 200 ms, each at the 75th percentile",
-   "evidence": "https://github.com/degraffics/traversence/actions/runs/46844648453"
+   "evidence": "https://github.com/degraffics/traversence/actions/runs/46849451112"
   },
   "PHOTOS-SHOWN": {
    "name": "Every photo on a page shown",
    "status": "built",
    "result": "per item",
-   "latest": "275 pass, 3 fail, 82 no check (2026-12-01 11:00 UTC)",
+   "latest": "360 pass (2026-12-02 10:51 UTC)",
    "target": "every image on the page loaded and drawn (decoded, wider than 0) and with a text alternative",
-   "evidence": "https://github.com/degraffics/traversence/actions/runs/46614939501"
+   "evidence": "https://github.com/degraffics/traversence/actions/runs/46849451112"
   },
   "BRAND": {
    "name": "The brand and design standards on every page",
    "status": "built",
    "result": "per item",
-   "latest": "143 fail, 137 partial, 82 no check (2026-12-01 11:00 UTC)",
+   "latest": "199 fail, 163 partial (2026-12-02 10:51 UTC)",
    "target": "the readable standards of brand.md met: its tokens, one header per view, filters as one dropdown, card anatomy, icons; text contrast at least 4.5:1, focus visible",
-   "evidence": "https://github.com/degraffics/traversence/actions/runs/46614939501"
+   "evidence": "https://github.com/degraffics/traversence/actions/runs/46849451112"
   },
   "AUDIT": {
    "name": "The audit's own load: what each run asks of the site",
    "status": "built",
    "result": "per item",
-   "latest": "7 pass (2026-12-02 08:48 UTC)",
+   "latest": "7 pass (2026-12-02 10:51 UTC)",
    "target": "a light run asks at most about 20 requests, one at a time with a 1 s gap; the probe pages' response times stay within 20% of their 7-day median, or the next run backs off",
-   "evidence": "https://github.com/degraffics/traversence/actions/runs/46844648453"
+   "evidence": "https://github.com/degraffics/traversence/actions/runs/46849451112"
   }
  },
  "results_read": [
@@ -321,7 +321,7 @@
       "PHOTOS",
       "TOOLS"
      ],
-     "review": "open finding: f-c9499ea13e: A surprise: the page jumps as it loads (layout shift 0.34)",
+     "review": "open finding: f-c9499ea13e: A surprise: the page jumps as it loads (layout shift 0.52)",
      "route": "/hub/",
      "source": "site-audit/pages.md:21; in the mirror (Sync e229587, 22:55 UTC Nov 21); pages.md says \"Live, placeholder\"; release #171 (live 2026-11-19)"
     },
@@ -347,7 +347,7 @@
       ],
       [
        "LOAD",
-       "fail"
+       "pass"
       ],
       [
        "PHOTOS",
@@ -370,7 +370,7 @@
       "PHOTOS",
       "TOOLS"
      ],
-     "review": "open issue: LOAD, BRAND fails",
+     "review": "open issue: BRAND fails",
      "route": "/hub/build.php",
      "source": "site-audit/pages.md:22; in the mirror (Sync e229587, 22:55 UTC Nov 21); settles \"live once uploaded\": hub/build.php is in the mirror"
     },
@@ -4594,8 +4594,7 @@
       ],
       [
        "LOAD",
-       "fail",
-       "f-113062c05c"
+       "fail"
       ],
       [
        "PHOTOS",
@@ -4618,7 +4617,7 @@
       "PHOTOS",
       "TOOLS"
      ],
-     "review": "open finding: f-5244888eb9: Dead end: searching \"Winslow, AZ\" offered no guide; f-fa4b26d6a3: Dead end: the search showed no places to eat near Show Low; f-c93daeab66: Not accurate: \"We have no listings in …\" shows above 17 results for Winslow, AZ (decisions/0181 §1 gate 3); f-bbf46fb448: Not clear: the results don't say how many have known hours (P10); f-113062c05c: A surprise: the page jumps as it loads (layout shift 0.27)",
+     "review": "open finding: f-5244888eb9: Dead end: searching \"Winslow, AZ\" offered no guide; f-c93daeab66: Not accurate: \"We have no listings in …\" shows above 17 results for Winslow, AZ (decisions/0181 §1 gate 3); f-bbf46fb448: Not clear: the results don't say how many have known hours (P10)",
      "route": "/",
      "source": "site-audit/pages.md:17; in the mirror (Sync e229587, 22:55 UTC Nov 21); decisions/0138:95, 114 Built"
     },
@@ -8346,7 +8345,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -8360,11 +8358,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -8372,11 +8370,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/insights/numbers",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):141 ($B)"
     },
@@ -8389,7 +8385,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -8403,11 +8398,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -8415,11 +8410,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/insights/search",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):142 ($B)"
     },
@@ -8432,7 +8425,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -8446,11 +8438,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -8458,11 +8450,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/insights/crawler",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):144 ($W)"
     },
@@ -8516,7 +8506,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -8530,11 +8519,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -8542,11 +8531,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/insights/index",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):147 ($W)"
     },
@@ -8559,7 +8546,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -8573,11 +8559,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -8585,11 +8571,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/insights/cleanup",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):149 ($W)"
     },
@@ -8602,7 +8586,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -8616,11 +8599,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -8628,11 +8611,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/insights/seeker",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):150 ($W)"
     },
@@ -8645,7 +8626,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -8659,11 +8639,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -8671,11 +8651,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/insights/topics",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):151 ($W)"
     },
@@ -8688,7 +8666,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -8702,11 +8679,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -8714,11 +8691,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/insights/audit",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):152 ($W)"
     },
@@ -8731,7 +8706,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -8745,11 +8719,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -8757,11 +8731,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/insights/aiassist",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):153 ($W)"
     },
@@ -8774,7 +8746,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -8788,11 +8759,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -8800,11 +8771,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/insights/data",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):154 ($B)"
     },
@@ -9417,11 +9386,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -9429,8 +9398,6 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
      "review": "open finding: f-cd1e26ccb6: Cards not 3px from the screen edge at 390px: /admin/config/control",
@@ -9460,11 +9427,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -9472,8 +9439,6 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
      "review": "open finding: f-d844c6c46e: Cards not 3px from the screen edge at 390px: /admin/config/alarms",
@@ -9503,11 +9468,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -9515,8 +9480,6 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
      "review": "open finding: f-2350672491: Cards not 3px from the screen edge at 390px: /admin/config/log",
@@ -9546,11 +9509,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -9558,8 +9521,6 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
      "review": "open finding: f-89fe13e491: Cards not 3px from the screen edge at 390px: /admin/config/ledger",
@@ -9589,11 +9550,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -9601,8 +9562,6 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
      "review": "open finding: f-26d2d75543: Cards not 3px from the screen edge at 390px: /admin/config/upkeep",
@@ -9632,11 +9591,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -9644,8 +9603,6 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
      "review": "open finding: f-4b562b2095: Cards not 3px from the screen edge at 390px: /admin/config/workflows",
@@ -9661,7 +9618,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -9675,11 +9631,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -9687,11 +9643,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/config/permissions",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):169 ($W)"
     },
@@ -9704,7 +9658,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -9718,11 +9671,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -9730,11 +9683,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/config/datacheck",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):170 ($W)"
     },
@@ -9761,11 +9712,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -9773,8 +9724,6 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
      "review": "open finding: f-6794597ee0: Cards not 3px from the screen edge at 390px: /admin/config/scheduler",
@@ -9804,11 +9753,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -9816,8 +9765,6 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
      "review": "open finding: f-fb38c0ede5: Cards not 3px from the screen edge at 390px: /admin/config/preflight",
@@ -9847,11 +9794,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -9859,8 +9806,6 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
      "review": "open finding: f-836cc83cc8: Cards not 3px from the screen edge at 390px: /admin/config/automation",
@@ -9890,11 +9835,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -9902,8 +9847,6 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
      "review": "open finding: f-b1c4d2dd7e: Cards not 3px from the screen edge at 390px: /admin/config/register",
@@ -9933,11 +9876,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -9945,8 +9888,6 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
      "review": "open finding: f-97786667c0: Cards not 3px from the screen edge at 390px: /admin/config/costs",
@@ -9976,11 +9917,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -9988,8 +9929,6 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
      "review": "open finding: f-316f5c935f: Cards not 3px from the screen edge at 390px: /admin/config/board",
@@ -10005,7 +9944,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -10019,11 +9957,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -10031,11 +9969,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/config/ai",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):177 ($W)"
     },
@@ -10062,11 +9998,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -10074,8 +10010,6 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
      "review": "open finding: f-f59c3b6a11: Cards not 3px from the screen edge at 390px: /admin/config/communications",
@@ -10091,7 +10025,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -10105,11 +10038,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -10117,11 +10050,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/config/vault",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):179 ($W)"
     },
@@ -10134,7 +10065,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -10148,11 +10078,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -10160,11 +10090,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/config/thresholds",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):180 ($W)"
     },
@@ -10177,7 +10105,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -10191,11 +10118,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -10203,11 +10130,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/config/content",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):181 ($W)"
     },
@@ -10220,7 +10145,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -10234,11 +10158,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -10246,11 +10170,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/config/stock",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):182 ($W)"
     },
@@ -10263,7 +10185,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -10277,11 +10198,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -10289,11 +10210,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/config/jurisdictions",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):183 ($W)"
     },
@@ -10306,7 +10225,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -10320,11 +10238,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -10332,11 +10250,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/config/dbupdates",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):184 ($W)"
     },
@@ -10349,7 +10265,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -10363,11 +10278,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -10375,11 +10290,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/config/switches",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):185 ($W)"
     },
@@ -10392,7 +10305,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -10406,11 +10318,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -10418,11 +10330,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/config/testaccounts",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):186 ($W)"
     },
@@ -10448,11 +10358,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -10460,11 +10370,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "open finding: f-cf14240580: Sideways scroll at 390px: /admin/config/staging",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/config/staging",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):187 ($W)"
     },
@@ -10477,7 +10385,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -10491,11 +10398,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -10503,11 +10410,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/config/releases",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):188 ($W)"
     },
@@ -10520,7 +10425,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -10534,11 +10438,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -10546,11 +10450,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/config/settings",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):189 ($W)"
     },
@@ -10563,7 +10465,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -10577,11 +10478,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -10589,11 +10490,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/config/logs",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):190 ($W)"
     },
@@ -10606,7 +10505,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -10620,11 +10518,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -10632,11 +10530,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/config/sitemap",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):191 ($B)"
     },
@@ -10649,7 +10545,6 @@
      "met": [
       "decided",
       "built",
-      "reviewed",
       "live"
      ],
      "checks": [
@@ -10663,11 +10558,11 @@
       ],
       [
        "LOAD",
-       "no check"
+       "fail"
       ],
       [
        "BRAND",
-       "no check"
+       "fail"
       ],
       [
        "TOOLS",
@@ -10675,11 +10570,9 @@
       ]
      ],
      "no_check": [
-      "LOAD",
-      "BRAND",
       "TOOLS"
      ],
-     "review": "no open issue",
+     "review": "open issue: LOAD, BRAND fails",
      "route": "/admin/config/decisions",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):192 ($W)"
     },
@@ -10739,7 +10632,7 @@
    "setup_why": {
     "probe": "the rendered check: every page as each kind of visitor, at 1280 and 390",
     "target": "target: set by Jason",
-    "check": "Less than optimal · Dec 1, 2:52 AM MST",
+    "check": "Less than optimal · Dec 2, 2:53 AM MST",
     "alarm": "its reading isn't from the alarms yet"
    },
    "records": "page answers (the rendered check: every page as each visitor, 1280 and 390)",
@@ -10792,7 +10685,7 @@
    "setup_why": {
     "probe": "the paths check: sign in, then sign out",
     "target": "both pass on every run",
-    "check": "Working · Dec 1, 3:00 AM MST",
+    "check": "Working · Dec 2, 3:00 AM MST",
     "alarm": "its reading isn't from the alarms yet"
    },
    "records": "sign-ins and sign-outs (the paths check)",
@@ -10845,7 +10738,7 @@
    "setup_why": {
     "probe": "the rendered check at 390 and the layout probe",
     "target": "no sideways scroll; 3px card edges (decisions/0058 §11)",
-    "check": "Less than optimal · Dec 1, 2:52 AM MST",
+    "check": "Less than optimal · Dec 2, 2:53 AM MST",
     "alarm": "its reading isn't from the alarms yet"
    },
    "records": "page views at 390 (the rendered check, the layout probe)",
@@ -10875,7 +10768,7 @@
    "setup_why": {
     "probe": "the search scorecard (decisions/0060 and the probe's cases)",
     "target": "target: set by Jason (the probe's own bar: every case passes)",
-    "check": "Less than optimal · Dec 1, 3:23 AM MST",
+    "check": "Less than optimal · Dec 2, 3:22 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "search answers (the scorecard's 106 cases)",
@@ -11099,7 +10992,7 @@
    "setup_why": {
     "probe": "the paths check: a visitor's whole task, start to finish",
     "target": "target: set by Jason",
-    "check": "Less than optimal · Dec 1, 3:00 AM MST",
+    "check": "Less than optimal · Dec 2, 3:00 AM MST",
     "alarm": "its reading isn't from the alarms yet"
    },
    "records": "visitors' whole tasks (the paths check)",
@@ -11118,7 +11011,7 @@
    "setup_why": {
     "probe": "each copy's last load inside its cadence (the health report's status)",
     "target": "target: set by Jason",
-    "check": "Less than optimal · Dec 1, 3:23 AM MST",
+    "check": "Less than optimal · Dec 2, 3:22 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "each copy's last load",
@@ -11450,7 +11343,7 @@
    "setup_why": {
     "probe": "workflows running, and records in and stored (the alarms snapshot)",
     "target": "every workflow on; records in every day",
-    "check": "Trip · Dec 1, 3:23 AM MST",
+    "check": "Trip · Dec 2, 3:22 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "records in and stored (the alarms snapshot: 0 in 24 hours)",
@@ -11882,7 +11775,7 @@
    "setup_why": {
     "probe": "billing_tick, a critical job (payments)",
     "target": "runs on time",
-    "check": "Less than optimal · Dec 1, 3:23 AM MST",
+    "check": "Less than optimal · Dec 2, 3:22 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "plan renewals (billing_tick)",
@@ -11951,7 +11844,7 @@
    "setup_why": {
     "probe": "spend against its monthly cap",
     "target": "$40.00 a month (ai_month_usd)",
-    "check": "Less than optimal · Dec 1, 3:23 AM MST",
+    "check": "Less than optimal · Dec 2, 3:22 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "Claude's spend this month",
@@ -12058,7 +11951,7 @@
    "setup_why": {
     "probe": "checks against the monthly cap",
     "target": "1,000 checks a month",
-    "check": "Less than optimal · Dec 1, 3:23 AM MST",
+    "check": "Less than optimal · Dec 2, 3:22 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "Google Places checks this month",
@@ -12165,7 +12058,7 @@
    "setup_why": {
     "probe": "each trip's email and push",
     "target": "every trip, at once",
-    "check": "Working · Dec 1, 3:23 AM MST",
+    "check": "Working · Dec 2, 3:22 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "trips and the messages that reached a person",
@@ -12195,7 +12088,7 @@
    "setup_why": {
     "probe": "the whole system's uptime, last 24 hours (the historian)",
     "target": "target: set by Jason",
-    "check": "Less than optimal · Dec 1, 3:23 AM MST",
+    "check": "Less than optimal · Dec 2, 3:22 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "the whole system's hours up (the historian)",
@@ -12231,7 +12124,7 @@
    "setup_why": {
     "probe": "open IRs and their root cause",
     "target": "every IR closed with a confirmed cause",
-    "check": "Less than optimal · Dec 1, 3:23 AM MST",
+    "check": "Less than optimal · Dec 2, 3:22 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "open Incident Reports",
