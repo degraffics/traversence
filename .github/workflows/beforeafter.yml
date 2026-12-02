@@ -10,11 +10,8 @@ name: Before and after (the advocates' check)
 #           and the site reads it (P3-2): a pass goes on to publish or the batch, a block withdraws the release (DB2).
 # Each run tells the site once its verdict is on main (the last step), so the release moves on then, not at the site's
 # next 10-minute run.
-# Each run is named "before-after #<N> <phase>" so the site can see what the look is doing (BeforeAfter::run, Jason's FRD
-# §2B, 2026-12-02), and its verdict never loses a race with another run's commit (#381's lost 74 minutes, 2026-12-02).
 # Read only on staging: the test accounts and the staff test logins sign in and look; nothing is sent. Never runs against
 # live (no staging block in CHECK_ACCOUNTS: it stops). Secrets: CHECK_ACCOUNTS, MIRROR_READ_TOKEN.
-run-name: before-after #${{ github.event.client_payload.release || inputs.release }} ${{ github.event.client_payload.phase || inputs.phase }}
 on:
   repository_dispatch:
     types: [before-after]   # client_payload: {release, phase: before|after, zip, blob}
@@ -147,22 +144,10 @@ jobs:
         run: |
           git config user.name "before-after"
           git config user.email "before-after@users.noreply.github.com"
-          # its own verdict file and the audit's new lines are kept aside, then written onto the newest main each try, so a
-          # concurrent run's commit (audit.json) never costs the verdict: no rebase conflicts, and a step that can't push fails
-          d=site-audit/results/beforeafter; mkdir -p /tmp/ba; cp "$d/$RELEASE.json" /tmp/ba/verdict.json
-          python3 -c "import json,os;v=json.load(open('/tmp/ba/verdict.json'));json.dump(v.get('audit') or [],open('/tmp/ba/new-audit.json','w'))"
-          for i in 1 2 3 4 5 6; do
-            git fetch -q origin main && git reset -q --hard origin/main
-            mkdir -p "$d"; cp /tmp/ba/verdict.json "$d/$RELEASE.json"
-            python3 -c "import json,os;f='$d/audit.json';a=json.load(open(f)) if os.path.exists(f) else [];new=json.load(open('/tmp/ba/new-audit.json'));k=lambda x:(x.get('page'),x.get('size'),x.get('who'),x.get('what'));seen={k(x) for x in a};json.dump(([x for x in new if k(x) not in seen]+a)[:200],open(f,'w'),indent=1)"
-            git add "$d/$RELEASE.json" "$d/audit.json"
-            if git diff --cached --quiet; then echo "No change."; exit 0; fi
-            git commit -q -m "Before and after: release #$RELEASE, $PHASE"
-            if git push -q origin HEAD:main; then echo "Pushed on try $i."; exit 0; fi
-            sleep $((i * 4))
-          done
-          echo "::error::The verdict for release #$RELEASE couldn't be pushed in 6 tries; the site asks for the look again once it sees this run finished with no verdict."
-          exit 1
+          git add "site-audit/results/beforeafter/$RELEASE.json" site-audit/results/beforeafter/audit.json 2>/dev/null || git add "site-audit/results/beforeafter/$RELEASE.json"
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -m "Before and after: release #$RELEASE, $PHASE"
+          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep $((i * 5)); done
 
       # Jason, 2026-11-28: "Push to live should be done immediately, upon pass." The verdict is on main now, so the site
       # is asked to read it at once (website/api/releases-pull.php, as release-ping.yml asks when a build lands): a
