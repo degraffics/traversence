@@ -21,3 +21,5 @@ Tests: `TV_BENCH=1 STAGING=1 php tools/team-tests/team-schema-db.php <root>` (36
 
 To send: after the fix is on staging or live, check `build/app/lib/TeamRunner.php` differs from the fix's only by schema's
 lines, zip `build/` (release.json and app/), `send.py` with `--allow-pending` for what isn't verified yet.
+
+**2026-12-02, code-only:** the level migration is gone from `build/` (the session manager's call (b)): the level comes with `handoffs/team-levels-waves-2-4/`. Its first send, #354, carried the migration and was held (the site reads an UPDATE as the data territory); this build replaces it (`"replaces": ["#354"]`).

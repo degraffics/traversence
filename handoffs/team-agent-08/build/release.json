@@ -8,10 +8,6 @@
    "where": "https://traversence.com/admin/config/team"
   },
   {
-   "what": "Its role gets the level its approved step asks for: Staff, no department (the rule list's table for waves 2 to 4), only while it has none, with a line in the logbook under the Founder's ruling of 2026-11-28.",
-   "where": "https://traversence.com/admin/config/team#tm-roster"
-  },
-  {
    "what": "On the Team page its step no longer reads \"Coming with its release\". No rule changes: the tree's approval and the ceiling stay.",
    "where": "https://traversence.com/admin/config/team#tm-tree"
   },
@@ -22,6 +18,5 @@
  ],
  "proposals": [],
  "switch": "",
- "data_reason": "Sets acts_level on one row of team_roster (slug privacy-guards), only while that role has no level, and adds one line to control_log for it. A level a person gave is left as it is. Nothing is deleted. The Founder's OK for this change is his ruling of 2026-11-28: \"Ive set the rules for agents can't you turn on their permissions based on what I've already approved\"; the level is the one the rule list names (handoffs/team-agents-rules.md, waves 2 to 4).",
- "notes": "Backend only: app/lib/TeamRunner.php (agent 07's file plus privacy's code: BUILT, PRIVACY_SOURCE, a line in applies(), a branch in run() and in accept(), and privacyFor(), privacyFrom(), privacyTicket(), settledBefore()), the level migration and the FAQ entry. From the batch's draft (research/ai-results/w5-agent-steps/agent-08-privacy.md), stacked with handoffs/team-agents/stack_draft.py and read against its row (08) in handoffs/team-agents-rules.md: it matches. It reads only the ticket's own record, the queue and the reach map (tables staging has); it reads no held name. Tests: built-keeps.php 6 (the rules fingerprint is the same), team-privacy-db.php on MariaDB in staging mode, agent-level.php 8 for the migration, and the earlier agents' tests. Staging only (team_tick), $0, nothing outside. It counts as live once Run a test ticket passes on staging's Team page. Built on agent 07's release. Way back: Roll back; the level: clear it on the Team page; an accepted check ticket: withdraw it on the queue."
+ "notes": "Code only (the session manager's call, 2026-12-02): its role's level, Staff with no department, comes with the one levels release for waves 2 to 4 (team-levels-waves-2-4), not here, so this release changes no rows. Backend only: app/lib/TeamRunner.php (agent 07's file plus privacy's code: BUILT, PRIVACY_SOURCE, a line in applies(), a branch in run() and in accept(), and privacyFor(), privacyFrom(), privacyTicket(), settledBefore()) and the FAQ entry. From the batch's draft (research/ai-results/w5-agent-steps/agent-08-privacy.md), stacked with handoffs/team-agents/stack_draft.py and read against its row (08) in handoffs/team-agents-rules.md: it matches. It reads only the ticket's own record, the queue and the reach map (tables staging has); it reads no held name. Tests: built-keeps.php 6 (the rules fingerprint is the same), team-privacy-db.php on MariaDB in staging mode, and the earlier agents' tests. Staging only (team_tick), $0, nothing outside. It counts as live once Run a test ticket passes on staging's Team page. Built on agent 07's release. Way back: Roll back; an accepted check ticket: withdraw it on the queue."
 }
