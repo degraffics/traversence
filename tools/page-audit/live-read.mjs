@@ -47,6 +47,9 @@ const PAGES = { orders: () => ['/admin/backoffice/orders'], order: () => (/^\d{1
   // place_key, gate 3's measure, 2026-11-27): each row whole (action=row)
   rows: () => (/^[a-z0-9_]{1,64}$/.test(TABLE) && !/user|member|staff|contact|client|order|payment|vault|message|mail/.test(TABLE) && /^[A-Za-z0-9_ :.,-]{0,60}$/.test(Q)
     ? (/^(\d+|[a-z]{1,12}:\d{1,9})(,(\d+|[a-z]{1,12}:\d{1,9})){0,7}$/.test(Q) ? Q.split(',').map((id) => `/admin/api/data.php?action=row&table=${TABLE}&id=${encodeURIComponent(id)}`) : [`/admin/api/data.php?action=rows&table=${TABLE}&q=${encodeURIComponent(Q)}&sort=id&dir=desc`]) : null),
+  // queue (the Builder, 2026-12-02, ticket "The Work queue back under control"): the board's Work queue, each open ticket's
+  // whole row through the admin's data API (GET only), and the release records' names and states, as queue.json
+  queue: () => ['/admin/config/control'],
   meta: () => (/^[a-z0-9_]{1,64}$/.test(TABLE) ? [`/admin/api/data.php?action=meta&table=${TABLE}`] : null) };
 
 const fail = (m) => { console.log(`::error::${m}`); process.exit(1); };
@@ -97,6 +100,19 @@ try {
       if (process.env.TO_LOG === '1') { console.log(`::group::${name} (the page's text; the session deletes this run's log once read)`); console.log(read.text); console.log('::endgroup::'); }
       if (/\/admin\/login\.php/.test(read.url)) fail(`${path} sent the test Executive back to sign in.`);
     }
+  }
+  if (READ === 'queue') {
+    const q = await p.evaluate(async () => {
+      const get = async (u) => { try { const r = await fetch(u, { credentials: 'same-origin' }); return await r.json(); } catch (e) { return { error: String(e) }; } };
+      const li = [...document.querySelectorAll('li.wq-it[data-wq-id]')].map((x) => ({ id: +x.dataset.wqId, st: x.dataset.wqSt, lane: x.dataset.wqLane || '' }));
+      const seen = new Set(); const tickets = [];
+      for (const t of li) { if (seen.has(t.id)) continue; seen.add(t.id); const r = await get(`/admin/api/data.php?action=row&table=control_gauge_tasks&id=${t.id}`); tickets.push({ ...t, row: r.row || r.data?.row || r }); }
+      const rel = []; for (let pg = 1; pg <= 30; pg++) { const r = await get(`/admin/api/data.php?action=rows&table=site_releases&sort=id&dir=desc&page=${pg}`); const rows = r.rows || r.data?.rows || []; rel.push(...rows); if (rows.length < 25) break; }
+      return { at: new Date().toISOString(), n: tickets.length, tickets, releases: rel };
+    });
+    writeFileSync(`${OUT}/queue.json`, JSON.stringify(q));
+    console.log(`queue: ${q.n} tickets on the board, ${q.releases.length} release records`);
+    if (process.env.TO_LOG === '1') { console.log('::group::queue.json'); console.log('QUEUEJSON ' + JSON.stringify(q)); console.log('::endgroup::'); }
   }
   await ctx.close();
 } finally { await browser.close(); }
