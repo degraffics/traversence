@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T13:05:44Z",
+ "generated_at": "2026-12-02T13:11:17Z",
  "version": 2,
  "generated_by": "tools/page-audit/gauges.py",
  "note": "The gauges' configuration (handoffs/control-board-plan/step3/sections/gauge-lifecycle.md), compact: the site computes every stage from it (app/lib/ControlGauges.php); each gauge's detail is in gauges-items.json.",
@@ -3807,12 +3807,6 @@
    "body": "Release #365 is live. Next: agents 31 to 42 as one release, then the faster-release work you asked for. https://traversence.com/admin/config/releases"
   },
   {
-   "id": "sm-2026-12-02-decision-agents-api",
-   "at": "2026-12-02T13:00:00Z",
-   "subject": "Decision waiting: turn on the agents' $40 a month AI budget (one key in .env)",
-   "body": "Decision (nothing changes on the site yet): turn on the agents' own AI budget so the team can do its jobs from the system.\n\nWHY: Today every agent step runs on code only; anything needing reasoning waits for a Claude session, which is the release bottleneck you named. 0180 already set the agents a separate, hard $40 a month (Ask Claude, drafts, briefs, Prior Ruling Checks), off until its counter is live.\n\nWHAT YOU'D APPROVE (recommended: Yes, $40 a month):\n1. We build the agents' counter: its own $40 a month cap in AiClient, its own refusal at the cap, its own line on the meter, separate from the platform's $40 for guides. One release, IT Manager's lane, CFO's Tier 4.\n2. You create one Anthropic key for the agents at https://console.anthropic.com/settings/keys (optionally a workspace with a $40 monthly spend limit at https://console.anthropic.com/settings/workspaces as a second stop).\n3. You add one line to the site's .env (cPanel File Manager, https://my.bluehost.com/hosting/app#/cpanel , the .env the site reads): AGENTS_ANTHROPIC_API_KEY=<the key>\n4. A release switches AGENTS_API_LIVE on in TeamRunner (its own rule change, recorded).\n\nWHAT THE AGENTS THEN DO: code first, as now; the API only for short, focused calls: the Project Manager's stalled-ticket notes and assignments, the Staging & Release Workers' release summaries, the guards' Prior Ruling Checks, Customer Service and Support's drafted replies (proposed, a person sends), the Editorial and Content agents' drafts (proposed, never over a person's words). Multi-step build work stays in sessions. Non-urgent calls go overnight at half price.\n\nWAY BACK: switch off (one line) or remove the key; the cap refuses past $40 and nothing else is touched. Worst-case total AI spend stays $209.10 a month as recorded in 0180.\n\nYOUR OPTIONS: Yes at $40 (recommended) / Yes at a lower cap / Not yet (agents stay code plus sessions)."
-  },
-  {
    "id": "sm-2026-12-02-live-364",
    "at": "2026-12-02T12:30:00Z",
    "subject": "Live: #364 agent 29, Customer Support Specialists (its support step)",
@@ -3919,6 +3913,12 @@
    "at": "2026-11-28T20:00:00Z",
    "subject": "Live: #344 Run a test ticket on the Team page",
    "body": "Release #344 is live: each role's page on the Team page has Run a test ticket (on staging), and a role with no step reads 'Waiting for its first step'. Its byte-check follows the next sync. https://traversence.com/admin/config/releases"
+  },
+  {
+   "id": "sm-2026-11-28-live-343",
+   "at": "2026-11-28T20:00:00Z",
+   "subject": "Live: #343 a release publishes the moment its check passes",
+   "body": "Release #343 is live; its byte-check follows the next sync. https://traversence.com/admin/config/releases"
   }
  ],
  "answers": [],
