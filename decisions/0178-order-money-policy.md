@@ -172,3 +172,9 @@ production**; before that, cancelling refunds it in full (`handoffs/terms-refund
 the same moment: it reads it today as the vendor's acceptance (with their job number), which model 1.9 called "once
 production schedules it". The Builder checks the code's cancel window and the deposit rule test one and the same event,
 and makes them one if they aren't.
+
+**Note (Jason, 2026-12-02, ~14:45 UTC, through the CEO): plan price changes.** "Pricing subject to change without
+notice, but we also publish pricing so only the current pricing is ever shown." It replaces the Terms' "[30] days"
+notice (`#plans`, "Changes"). Kept, for automatic renewal: a price change applies to an existing plan only from its next
+renewal, never mid-period, and the yearly plan's 7-day renewal reminder shows the new price. Before the release, the CFO
+(4) confirms it against Arizona's and the FTC's automatic-renewal rules, cited. Draft: `handoffs/terms-refunds/draft.md`.

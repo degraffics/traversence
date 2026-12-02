@@ -94,3 +94,19 @@ All sales are final, but when something goes wrong that we didn't expect, we mak
   differences, damage after delivery, started subscription periods, registered domain names.
 - **Disputes:** contact us first; a disputed payment pauses what it paid for.
 The details are in our [Terms](/terms.php#fix-credit-refund).
+
+---
+
+## Terms: `#plans`, the "Changes" item (Jason, 2026-12-02 ~14:45 UTC; replaces the "[30] days" notice)
+
+Live today (`terms.php` line 96): "If we change a plan's price, we tell you at least [30] days before it applies to you,
+and it starts at your next renewal after that."
+
+Draft:
+> **Changes.** Moving to a bigger plan starts at once and the difference for the rest of the period is charged then;
+> moving to a smaller one starts at your next renewal. Pricing is subject to change without notice, but we publish our
+> pricing, so only the current pricing is ever shown. A price change applies to a plan you already have only from its
+> next renewal, never in the middle of a period you've paid for, and a yearly plan's renewal reminder 7 days before it
+> renews shows the new price.
+
+Before the release: the CFO (4) confirms this against Arizona's and the FTC's automatic-renewal rules, cited on the ticket.
