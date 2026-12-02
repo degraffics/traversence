@@ -6,13 +6,13 @@
     "zip": "task-seed-11-2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-02 14:39:36",
-    "staged_at": null,
+    "staged_at": "2026-12-02 14:39:38",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -25,7 +25,44 @@
     "migrations": [
         "app/migrations/2026-12-02_task_seed_11b.sql"
     ],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2026-12-02T14:39:39+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "0 checked"
+            ],
+            [
+                "Migrations only add",
+                true,
+                "1 checked"
+            ],
+            [
+                "Data changes have a reason",
+                true,
+                "2026-12-02_task_seed_11b.sql change rows: On control_gauge_tasks, on 5 tickets by id and title's MD5 as read 2026-12-02 13:29 UTC and only while nobody has it: sets owner and owner_at (and on #149 rel and stage Building, so it closes itself when releases-parallel.zip is live). Each logged first in control_log. New tickets and decision links (a copy of every table they touch is kept first)"
+            ],
+            [
+                "Migrations ran on staging",
+                true,
+                "Ran 2026-12-02_task_seed_11b.sql"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2026-12-02T14:33:34+00:00",
@@ -46,6 +83,11 @@
             "at": "2026-12-02T14:39:36+00:00",
             "by": 0,
             "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-02T14:39:39+00:00",
+            "by": 0,
+            "msg": "Put on staging (1 files); its checks passed."
         }
     ]
 }
