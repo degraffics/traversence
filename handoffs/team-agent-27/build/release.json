@@ -1,0 +1,22 @@
+{
+ "ticket": "Agent online 27 (wave 3): Public UI/UX Designers (27)",
+ "title": "Agent 27, Public UI/UX Designers (27): its flow step proposes the wireframe or flow a ticket needs",
+ "why": "Jason, 2026-11-28, through the CEO: \"Bring each one online individually… just in case we run out of usage\". Agent 27, wave 3. Goal: the transition cutover by Dec 15. Its rule is in the decision tree already (the rules release, #345), approved with it; its level, Staff, came with #357.",
+ "changes": [
+  {
+   "what": "A new step for the Public UI/UX Designers, flow. For a Work ticket at Planning or Building that names a page a visitor, member or business sees, or speaks of a screen, form or sign-up, it proposes one step for a person: sketch the wireframe (one screen) or draw the flow screen by screen (several), in the brand's tokens, at 390px, one clear next action each; where a screen touches a high-risk territory it says the Tier 4 review sees the sketch. It only proposes, at every ceiling, once per ticket (a dismissal is final), and not where a step already asks for a wireframe or flow. Accept adds the step as the accepting person's own, kept in the ticket's History.",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "On the Team page its step no longer reads \"Coming with its release\". No rule changes: the tree's approval and the ceiling stay.",
+   "where": "https://traversence.com/admin/config/team#tm-tree"
+  },
+  {
+   "what": "FAQ: what the UI/UX Designers' flow suggestion means.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Code only, backend only: app/lib/TeamRunner.php (agent 26's file plus flow's code: BUILT, a line in applies(), a branch in run() and in accept(), flowFor() and flowFrom()) and the FAQ entry. From the batch's draft (research/ai-results/w5-agent-steps/agent-27-flow.md), placed by hand: the draft's Accept called GaugeTasks::addStep, which the site doesn't have (it would have refused every Accept); it now uses the site's own GaugeTasks::stepAdd (see, do, confirm), as the Editorial Director's does. Read against its row (27) in handoffs/team-agents-rules.md: it matches; the brand's tokens are named in words (design/css-theme-brand.md), no file is read. It reads the ticket's own record, its steps and team_runs only (tables staging has). Tests: built-keeps.php 6 (the rules fingerprint is the same), team-flow-db.php 27 on MariaDB in staging mode (with Accept: one step, once), and the earlier agents' tests. By the site's own rule it touches no high-risk territory and changes no rows. Staging only (team_tick), $0, nothing outside. It counts as live once Run a test ticket passes on staging's Team page. Built on agent 26's release (#361, live). Way back: Roll back; an accepted step: remove it on the ticket."
+}
