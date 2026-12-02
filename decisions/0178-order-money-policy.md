@@ -107,3 +107,17 @@ CEO; not applied):
   does the platform send the refund by itself, or does a person confirm the CFO's decision? Today 0180 §4.1's code
   guard (`guardReal()`, no agent holds a live payment key) needs a person's press; sending by itself would remove it.
 - **(b) The time to send once due:** suggest within 5 business days of the CFO's decision; past it, the ticket escalates.
+
+**Note (Jason, 2026-12-02, ~14:10 UTC, through the CEO): no automatic refunds; billing issues are tickets; replaces the
+~13:55 note's "handled by the CFO" for sending money, and its point (a).** Jason: "let's merge our current terms into
+the standard industry format and no-automatic refunds, billing issues a tickets that requires investigation. If the
+system can identify an specific reason for the issue than an agent must, if an agent cant we have tiers for this.
+Refunds ultimately must be authorized by a person, so T5 billing issues will need to be quickly assessed and
+prioritized."
+- **No automatic refunds.** Every billing issue is a ticket that is investigated. Where the system finds a specific
+  reason, the owning agent (the CFO's lane) works it; where it can't, it goes up the tiers (0180 §1).
+- **A person authorizes every refund** (Tier 5): `QuickBooksPay::guardReal()` and 0180 §4.1's connector guard stay.
+  Tier 5 billing tickets are assessed and prioritized quickly, ahead of other Tier 5 items.
+- **The expectations stay the published Terms and FAQ** (the note above), merged into the standard industry layout on
+  the ticket "Terms and FAQ refund section in the standard industry format" (gate 5); the draft is
+  `handoffs/terms-refunds/draft.md`. Point (b), the time to send once authorized, stays open.
