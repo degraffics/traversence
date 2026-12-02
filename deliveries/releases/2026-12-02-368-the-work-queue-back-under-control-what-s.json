@@ -6,20 +6,22 @@
     "zip": "work-queue-triage.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-02 13:58:57",
     "staged_at": "2026-12-02 13:58:59",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-02 14:14:33",
+    "live_at": "2026-12-02 14:14:34",
     "files": {
         "app/admin/control-console.php": {
             "sha": "b9e34d259403b02fafbd8ae637c0894cd8c1a036ebb83351bb4122f0df26014f",
             "size": 309590,
-            "live_was": "1639384479e7ba2f5d86a4e72063f3eafb8d1df9410a637c5dd600de970a59bf"
+            "live_was": "1639384479e7ba2f5d86a4e72063f3eafb8d1df9410a637c5dd600de970a59bf",
+            "existed": true,
+            "old_sha": "1639384479e7ba2f5d86a4e72063f3eafb8d1df9410a637c5dd600de970a59bf"
         },
         "app/migrations/2026-12-02_work_queue_triage.sql": {
             "sha": "2d562ff90771cd75128fa6975561ec75354f9e02c2d14e7dd241f8d999c3e920",
@@ -29,17 +31,23 @@
         "app/lib/GaugeTasks.php": {
             "sha": "dd82507e4b25313ce756221bcdd6400ffe8104b6aa4873b2052dbc1092a2294c",
             "size": 62945,
-            "live_was": "5ca26c9d5987299caf92e480af9fa489a7ab8bcf5ca046d613e3a99f3dfddad7"
+            "live_was": "5ca26c9d5987299caf92e480af9fa489a7ab8bcf5ca046d613e3a99f3dfddad7",
+            "existed": true,
+            "old_sha": "5ca26c9d5987299caf92e480af9fa489a7ab8bcf5ca046d613e3a99f3dfddad7"
         },
         "website/admin/api.php": {
             "sha": "21f9cb59a60d6ed00fde8ef41f92aad7399939e56461eab899b694c259ebac7d",
             "size": 59005,
-            "live_was": "636b5f01ebe1f0609105b51cfbaaa948834143014f6f4de8ae5cf071644f9b44"
+            "live_was": "636b5f01ebe1f0609105b51cfbaaa948834143014f6f4de8ae5cf071644f9b44",
+            "existed": true,
+            "old_sha": "636b5f01ebe1f0609105b51cfbaaa948834143014f6f4de8ae5cf071644f9b44"
         },
         "website/js/admin-control.js": {
             "sha": "e08b8a029086f517dd53fe28210e523ac3fac192277a3bbbda7ab8f7a1a4430a",
             "size": 83401,
-            "live_was": "a7faf0cc95a7ab6e3e1945c0e9c9e190e98933734123c5f910f85e41003827ec"
+            "live_was": "a7faf0cc95a7ab6e3e1945c0e9c9e190e98933734123c5f910f85e41003827ec",
+            "existed": true,
+            "old_sha": "a7faf0cc95a7ab6e3e1945c0e9c9e190e98933734123c5f910f85e41003827ec"
         }
     },
     "migrations": [
@@ -47,8 +55,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-02T13:59:00+00:00",
+        "where": "live",
+        "at": "2026-12-02T14:14:34+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -56,24 +64,9 @@
                 "3 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Data changes have a reason",
-                true,
-                "2026-12-02_work_queue_triage.sql change rows: On control_gauge_tasks, by id and title only while still open as read on 2026-12-02 13:29 UTC: sets cleared_at, rel and done_how on 17 tickets whose work is live; sets undone_at and done_how on 3 duplicates (merged into the oldest, still open); sets owner = '' and owner_at = NULL on every claim held (a copy of every table they touch is kept first)"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-02_work_queue_triage.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -108,6 +101,26 @@
             "at": "2026-12-02T13:59:00+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-02T13:59:02+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-02T14:14:33+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-02T14:14:33+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-02T14:14:34+00:00",
+            "by": 0,
+            "msg": "Published: 4 files, after its 1 migration ran first (2026-12-02_work_queue_triage.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
         }
     ]
 }
