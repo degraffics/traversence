@@ -6,37 +6,42 @@
     "zip": "team-agent-13.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-02 09:08:13",
     "staged_at": "2026-12-02 09:08:15",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-02 09:22:13",
+    "live_at": "2026-12-02 09:22:13",
     "files": {
         "app/ui/faq.md": {
             "sha": "619782cb49820c7d370507d95a085c15a33cb57c1e4421756be7b2e3280b9b1a",
             "size": 482759,
-            "live_was": "831a5f00ab56895fa7d111c8655522b0de1b53d47a7c3e9aea0ae9f5e94c6e21"
+            "live_was": "831a5f00ab56895fa7d111c8655522b0de1b53d47a7c3e9aea0ae9f5e94c6e21",
+            "existed": true,
+            "old_sha": "831a5f00ab56895fa7d111c8655522b0de1b53d47a7c3e9aea0ae9f5e94c6e21"
         },
         "app/lib/TeamContent.php": {
             "sha": "bce6bda60e88e8a891b7f3e7154b1b4fe52b474a872ff7e23afd675e8568e27a",
             "size": 16391,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/TeamRunner.php": {
             "sha": "9441f2ea0394ae25723b1caa03e3d51fb56661ca765efa5a2476121744ed82d2",
             "size": 124590,
-            "live_was": "3b7938eb231b1665ca7588808de31906c92fa3e4b8151690f125c6fed468f0d0"
+            "live_was": "3b7938eb231b1665ca7588808de31906c92fa3e4b8151690f125c6fed468f0d0",
+            "existed": true,
+            "old_sha": "3b7938eb231b1665ca7588808de31906c92fa3e4b8151690f125c6fed468f0d0"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-02T09:08:16+00:00",
+        "where": "live",
+        "at": "2026-12-02T09:22:13+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,7 +51,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -81,6 +86,26 @@
             "at": "2026-12-02T09:08:16+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-02T09:08:18+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-02T09:22:13+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-02T09:22:13+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-02T09:22:13+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
         }
     ]
 }
