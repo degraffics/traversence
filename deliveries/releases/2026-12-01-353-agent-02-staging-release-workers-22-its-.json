@@ -6,14 +6,14 @@
     "zip": "team-agent-02-fix.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-02 04:18:54",
     "staged_at": "2026-12-02 04:18:56",
-    "vetted_at": null,
+    "vetted_at": "2026-12-02 04:30:25",
     "live_at": null,
     "files": {
         "app/ui/faq.md": {
@@ -41,7 +41,7 @@
     "checks": {
         "ok": true,
         "where": "staging",
-        "at": "2026-12-02T04:18:56+00:00",
+        "at": "2026-12-02T04:30:25+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -57,6 +57,11 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
+            ],
+            [
+                "Before and after (advocates)",
+                true,
+                "192 views by the advocates, before and after: nothing worse · https://github.com/degraffics/traversence/actions/runs/46808971044"
             ]
         ],
         "first_fail": ""
@@ -86,6 +91,26 @@
             "at": "2026-12-02T04:18:56+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-02T04:18:58+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-02T04:30:25+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-02T04:30:25+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-02T04:54:45+00:00",
+            "by": 0,
+            "msg": "Replaced by release #355, a fixed build, and withdrawn by itself (2 files back to live's copy on staging; 2 kept for a later release on staging)."
         }
     ]
 }
