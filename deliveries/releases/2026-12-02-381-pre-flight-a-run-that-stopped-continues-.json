@@ -6,32 +6,36 @@
     "zip": "preflight-stall.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-02 15:05:22",
     "staged_at": "2026-12-02 15:05:24",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-02 16:32:28",
+    "live_at": "2026-12-02 16:32:28",
     "files": {
         "app/lib/Preflight.php": {
             "sha": "c07f9047ee8db6920469e912a7474cf94f77d4b3cc47b734eff4c85a38841262",
             "size": 166746,
-            "live_was": "803f52e1c79ba83c7536f462cffef187b4dd29c90b2d1e30d5bc4cc71d8280c7"
+            "live_was": "803f52e1c79ba83c7536f462cffef187b4dd29c90b2d1e30d5bc4cc71d8280c7",
+            "existed": true,
+            "old_sha": "803f52e1c79ba83c7536f462cffef187b4dd29c90b2d1e30d5bc4cc71d8280c7"
         },
         "website/js/admin-preflight.js": {
             "sha": "7c2c3c1a57b227d660febbbe5c68630b03562cde873b145950da7a07e11c2129",
             "size": 14805,
-            "live_was": "cb7b76d1387d649ceac6ac4971208d0d280858af3e5e9cae1aca19b379dc1706"
+            "live_was": "cb7b76d1387d649ceac6ac4971208d0d280858af3e5e9cae1aca19b379dc1706",
+            "existed": true,
+            "old_sha": "cb7b76d1387d649ceac6ac4971208d0d280858af3e5e9cae1aca19b379dc1706"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-02T15:05:24+00:00",
+        "where": "live",
+        "at": "2026-12-02T16:32:28+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,7 +45,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -76,6 +80,31 @@
             "at": "2026-12-02T15:05:24+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-02T15:05:26+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-02T15:45:01+00:00",
+            "by": 0,
+            "msg": "Waiting for its after look: no verdict file on main yet (site-audit/results/beforeafter/381.json), asked 39 minutes ago; the site reads it again every 10 minutes."
+        },
+        {
+            "at": "2026-12-02T16:32:28+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-02T16:32:28+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-02T16:32:28+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
         }
     ]
 }
