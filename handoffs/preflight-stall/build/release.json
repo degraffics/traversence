@@ -1,0 +1,22 @@
+{
+ "ticket": 153,
+ "title": "Pre-flight: a run that stopped continues by itself; a stalled one becomes a ticket, never a question on every visit",
+ "why": "Jason, 2026-12-02 ~15:00 UTC: \"This is our top priority right now. I cant use the site to monitor our work and progress. Until this is fixed nothing else matters.\" The pre-flight run started Nov 29 was cut off at 0 of 193 by the web server; it waited for a person's Continue or Cancel, which held every nightly run since and asked on every visit to the System Control Board. Ticket #153, under \"Jason can monitor our work and progress on the System Control Board\".",
+ "changes": [
+  {
+   "what": "A pre-flight run the server cut off is continued by the system within 15 minutes (the pre-flight's own 15-minute job, on the command line where no web server ends it), from where it stopped. The stuck Nov 29 run continues by itself after this release; the nightly run then starts again as usual.",
+   "where": "https://traversence.com/admin/config/control"
+  },
+  {
+   "what": "Opening the System Control Board or the pre-flight page no longer asks Continue or Cancel: its progress line says the system continues it; Run all still asks, and Pulse's Pre-flight case keeps Continue and Cancel as buttons (now an update, not an alert).",
+   "where": "https://traversence.com/admin/config/preflight"
+  },
+  {
+   "what": "A line that stops a run twice is marked not ready, saying so, and passed over so the rest are tested; the stall becomes one Work-queue ticket (Pre-flight: a line stops the run; fix its test), owned by the IT Manager, naming the line. A run that passes over three lines is cancelled (logged where it reached, with its report) so the nightly run starts fresh.",
+   "where": "https://traversence.com/admin/config/control"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Changed: Preflight::tick (an interrupted run goes to recover instead of waiting), markInterrupted's words, pulseItems (update, not alert); added: Preflight::recover, stallTicket (GaugeTasks::add / openFor / assign, gauge area:preflight), SKIP_MAX, STALL_OWNER. website/js/admin-preflight.js: opening the page, or watching a run that stops, shows the progress line instead of the chooser; Run all's own press still asks. The FAQ line is held in handoffs/preflight-stall/held/faq.md (releases-parallel holds faq.md). Test: tools/preflight-tests/preflight-stall.php, 12 checks on MariaDB with the live lib (the Nov 29 case continued and finished; a line stopping it twice passed over, marked, one ticket owned by the IT Manager; a second stall updates the one ticket; a third cancels; a moving run left alone). Way back: the previous Preflight.php and admin-preflight.js from the mirror; a run is cancelled from Pulse or the page as before."
+}
