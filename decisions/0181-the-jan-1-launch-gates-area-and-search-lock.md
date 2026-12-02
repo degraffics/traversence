@@ -5,6 +5,12 @@ miles from the four corners"). Drafted by the session manager from the CEO's lau
 `research/launch-plan-jan1-2026-11-26.md` (Briefs A and B, §2a, §3), which was reviewed by the session manager before
 Jason saw it.
 
+**In force today (2026-12-02, the ADR manager; the notes below govern where they differ):** §1's six gates, the Dec 22
+code freeze and the Dec 31 go/no-go stand; §3's area and §4's search lock stand. §2's one slot a day is replaced:
+releases go live on passing checks (note of 2026-11-28). The Consequences' three build sessions are replaced by the five
+focused sessions and the Work queue plan (§2's note of 2026-12-02); releases go one at a time until 0179's 2026-12-02
+order 1 (parallel releases) is live.
+
 Builds on:
 - **0145:** the paths and the page audit; "ready" is measured by them.
 - **0149:** listings on demand. This decision widens it for the launch area (note added there).

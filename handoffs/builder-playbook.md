@@ -133,15 +133,13 @@ Each one comes from a request Jason had to send. Build to them, and the session 
 ## 4. Communication
 
 - **Have the session manager review the question first** (Jason, 2026-11-18): send it your question, or the release
-  summary and PR, by send_message. Ask Jason once it answers "clear to ask" or you've made its fixes, and note
-  "reviewed by the session manager". No answer in 10 minutes: remind it; none in 30: ask, marked "not reviewed". [3c's Trip rule
-  reached Jason with four problems the session manager would have caught.]
-- **Ask Jason yourself, in your own chat** (Jason, 2026-11-18: "the same question is being asked twice in two
-  different sessions"): the decision pop-up (AskUserQuestion: Approve, Not now, Needs changes) and a push notification,
-  never a plain line and never a Pulse case. Then merge the PR yourself and send the session manager his answer, the link and the merge, so it runs the sync.
-  Don't also ask the session manager to ask him.
+  summary and PR, by send_message; it reviews it and sends it on to the CEO, who answers within its authority or briefs
+  Jason (CLAUDE.md R20). [3c's Trip rule reached Jason with four problems the session manager would have caught.]
+- **Never a pop-up, never your own chat** (Jason, 2026-11-25: "dont pop up questions"; 2026-11-27: "route their
+  questions through you"; 0179's notes; replaces the 2026-11-18 pop-up rule): one question goes once, through the
+  session manager, so it is never asked twice in two sessions.
 - **Merge your own approved PR; only the session manager runs the sync and records deliveries** (Jason, 2026-11-18:
-  sessions merge, no waiting). Merge only after his Approve in your own pop-up, one PR at a time. A build session's PR carries its own
+  sessions merge, no waiting). Merge once it's ready, one PR at a time: releases go live on their checks, with no review by him unless he asked (Jason, 2026-11-28, 0179's note; ruling 12 in `handoffs/ceo-2026-11-28b.md`). A build session's PR carries its own
   release zip, hand-off and decision notes, not `deliveries/` verification. [#891 conflicted with #890: both recorded
   #117's verification.]
 - **Short, plain messages**: what changed, what Jason will see, what's next; links as full URLs.
@@ -217,7 +215,7 @@ it enables (0181's ladder) or the money it protects (caps, meters, the money lin
 2026-11-27: "dont narrow your view to disregard indirect over direct implications"); without one it's logged in its
 role's queue, not built before Jan 1. No new tooling, meters, board features, check refinements or process
 releases unless one blocks a gate. Releases go live once their checks pass (Jason, 2026-11-28: "Rollout can be upon release passing its checks"; 0181 §2's note): no daily batch wait and no one slot a day; a high-risk area's Tier 4 review and data changes that take content off the site (`data_reason` migrations) still go in his daily batch. What reaches Jason: a Tier 5 brief, live
-harm, and the CEO's one daily launch report against the gates. No new sessions before launch.
+harm, and the CEO's one daily launch report against the gates. ("No new sessions before launch" was lifted by Jason, 2026-12-02: 0181 §2's note, five focused sessions.)
 
 ### R6. The session manager (Jason, 2026-11-13): every session
 
@@ -268,7 +266,7 @@ session manager and Jason.
 ### R8. Build sessions follow the playbook (Jason, 2026-11-18): every build
 
 Before the first release, read `handoffs/builder-playbook.md`: fixes in place, a way back for every action, the phone at
-390px, words kept true, one coherent release, `send.py`'s refusals fixed at the cause, OKs asked in your own chat.
+390px, words kept true, one coherent release, `send.py`'s refusals fixed at the cause, questions through the session manager (R20).
 …and its principles (§2–3): the system fixes first; stop only for harm; every alarm carries its fix; words follow the
 state; the admin's test before sending.
 
@@ -286,7 +284,7 @@ at 6:00 and 18:00 UTC or on demand (its workflow's Run button), committing the r
 - **What's live** is those folders on that repo's `main`, not a copy from an earlier session. Compare before building.
 - **Every build is a release, sent through git** (Jason, 2026-11-13; decisions/0159 §5): its zip (with a `release.json`:
   title, why, proposals, switch) goes in with `tools/page-audit/send.py <zip> --mirror <checkout> --note …` (zip check,
-  delivery log, `releases/inbox/`); merge it into `main` once Jason has approved it (in the daily batch, decisions/0179). The live site takes it onto
+  delivery log, `releases/inbox/`); merge it into `main`; it goes live once its checks pass (Jason, 2026-11-28: "Rollout can be upon release passing its checks"; 0179's note). The live site takes it onto
   staging within 10 minutes, runs its checks, and publishes it by itself when they pass (Jason, 2026-11-13; kept by
   decisions/0165's correction, 2026-11-15). The site manager's **Publish** is for what Jason makes on staging: its data
   and zips he uploads there, merged into live. `"review": true` in `release.json`, only when he asked to see it, sends it for review: an email and a
