@@ -13,6 +13,10 @@ No release per move. New work is a ticket first.
     python3 tools/page-audit/queue.py release <id> <zip>                # being fixed in <zip>; done by itself once live
     python3 tools/page-audit/queue.py stage   <id> <planning|building|implementation|confirmation> [--note "why"]
     python3 tools/page-audit/queue.py free    <id> [--note "why"]       # given back to the queue
+    python3 tools/page-audit/queue.py due     <id> <YYYY-MM-DD|none>    # its due date
+    python3 tools/page-audit/queue.py adr     <id> <0179[,0180…]|none>  # the decisions it rests on (none: No decision applies)
+    python3 tools/page-audit/queue.py withdraw <id> --note "why"         # withdrawn with its reason (a duplicate, not needed)
+    python3 tools/page-audit/queue.py batch <moves.json>                # several moves in one commit: a list of moves as above
     python3 tools/page-audit/queue.py list                              # the moves on main, newest last
 
 <id> is the ticket's number on the queue (https://traversence.com/admin/config/control#cb-wq), or --what "<exact title>".
@@ -71,6 +75,19 @@ def move_of(a):
         if not re.fullmatch(r'[A-Za-z0-9._-]{1,120}', a.zip or ''):
             raise SystemExit('Name its release as its zip is named (e.g. work-queue.zip).')
         m['release'] = a.zip
+    elif a.cmd == 'withdraw':
+        if not (a.note or '').strip():
+            raise SystemExit('Say why it is withdrawn: --note "…" (kept with the ticket).')
+        m['withdraw'] = a.note[:300]
+    elif a.cmd == 'due':
+        if a.arg != 'none':
+            datetime.date.fromisoformat(a.arg or '')
+        m['due'] = '' if a.arg == 'none' else a.arg
+    elif a.cmd == 'adr':
+        v = [x.strip() for x in (a.arg or '').split(',') if x.strip()]
+        if not v or not all(x == 'none' or re.fullmatch(r'\d{1,4}', x) for x in v):
+            raise SystemExit('Decisions by number (0179,0180), or none.')
+        m['adrs'] = [x if x == 'none' else x.zfill(4) for x in v]
     elif a.cmd == 'stage':
         if a.stage not in STAGES:
             raise SystemExit('A stage is one of: ' + ', '.join(STAGES))
@@ -109,7 +126,7 @@ def commit(apply, msg, local):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
-    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'list'])
+    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'batch', 'list'])
     p.add_argument('id', nargs='?')
     p.add_argument('arg', nargs='?')
     for f in ('--gauge', '--goal', '--what', '--why', '--source', '--due', '--done-when', '--note'):
@@ -123,6 +140,16 @@ def main(argv=None):
         rc, out, _ = checkout.git('show', 'origin/main:' + REL, docs=checkout.DOCS)
         for m in (json.loads(out).get('moves', []) if rc == 0 and out else []):
             print(json.dumps(m, ensure_ascii=False))
+        return 0
+    if a.cmd == 'batch':
+        ms = json.load(open(a.id))
+        me = who(a)
+        for m in ms:
+            if not isinstance(m, dict) or not (m.get('id') or m.get('what') or m.get('new')):
+                raise SystemExit('Each move names its ticket (id or what) or is a new one.')
+            m.setdefault('session', me)
+        res = commit(lambda d: [add(d, dict(m)) for m in ms][-1], 'Queue: %s, %d moves' % (me, len(ms)), a.local)
+        print('Moves up to %s %s.' % (res['n'], 'in the working copy (--local)' if a.local else 'on main: the site applies them within a minute'))
         return 0
     if a.cmd == 'release':
         a.zip = a.arg

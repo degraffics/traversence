@@ -794,6 +794,10 @@ final class GaugeTasks
                 if (!empty($m['free'])) { $r = self::task($pdo, $id);
                     if ($r && $r['owner'] !== '') { $pdo->prepare("UPDATE control_gauge_tasks SET owner = '', owner_at = NULL WHERE id = ?")->execute([$id]);
                         ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' given back to the queue by ' . $who . (trim((string) ($m['note'] ?? '')) !== '' ? ': ' . mb_substr(trim((string) $m['note']), 0, 200) : ''), $who); $res[] = 'given back'; } }
+                if (trim((string) ($m['withdraw'] ?? '')) !== '') { $res[] = self::withdraw($pdo, $id, (string) $m['withdraw'], $who); $line = 'Move ' . $n . ' (' . $who . '), task #' . $id . ': ' . implode(' ', $res);
+                    $pdo->prepare('UPDATE control_gauge_task_git SET task_id = ?, result = ? WHERE n = ?')->execute([$id, mb_substr($line, 0, 400), $n]); $out[] = $line; continue; }   // withdrawn, with its reason: nothing after it
+                if (array_key_exists('due', $m)) $res[] = self::edit($pdo, $id, ['due_on' => (string) $m['due']], $who);   // its due date (a day, or '' for none)
+                foreach ((array) ($m['adrs'] ?? []) as $a) { $a = (string) $a; $res[] = $a === 'none' ? self::noDecision($pdo, $id, $who) : self::adrAttach($pdo, $id, $a, $who); }   // the decisions it rests on
                 if (trim((string) ($m['release'] ?? '')) !== '') $res[] = self::release($pdo, $id, (string) $m['release'], $who);
                 if (trim((string) ($m['stage'] ?? '')) !== '') $res[] = self::move($pdo, $id, (string) $m['stage'], $who, (string) ($m['note'] ?? ''));
                 $line = 'Move ' . $n . ' (' . $who . '), task #' . $id . ': ' . implode(' ', $res);

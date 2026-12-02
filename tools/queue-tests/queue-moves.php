@@ -43,6 +43,12 @@ $t('each move\'s result kept', (int) $pdo->query("SELECT COUNT(*) FROM control_g
 $t('read again: nothing applied twice', GaugeTasks::fromGit($pdo, $file($m)) === [] && (int) $pdo->query("SELECT COUNT(*) FROM control_gauge_tasks WHERE item = 'New work'")->fetchColumn() === 1);
 $l2 = GaugeTasks::fromGit($pdo, $file(array_merge($m, [['n' => 8, 'session' => $me, 'id' => $old, 'take' => true]])));
 $t('a new move after them: only it', count($l2) === 1 && str_starts_with($l2[0], 'Move 8 '));
+$l3 = GaugeTasks::fromGit($pdo, $file([['n' => 9, 'session' => $me, 'id' => $old, 'due' => '2026-12-05', 'adrs' => ['none']], ['n' => 10, 'session' => $me, 'id' => $old, 'due' => '2026-02-30']]));
+$o = GaugeTasks::task($pdo, $old);
+$t('its due date and "No decision applies" set by a move, each in its History', $o['due_on'] === '2026-12-05' && count(GaugeTasks::adrs($pdo, $old)) === 1 && (bool) array_filter(GaugeTasks::history($pdo, $old), fn ($h) => str_contains($h['what'], 'due ')));
+$t('a day that doesn\'t exist is refused, the date left as it was', str_contains($l3[1], 'refused: Give the due date as a day') && GaugeTasks::task($pdo, $old)['due_on'] === '2026-12-05');
+$l4 = GaugeTasks::fromGit($pdo, $file([['n' => 11, 'session' => $me, 'id' => $old, 'withdraw' => 'not needed']]));
+$t('withdrawn with its reason', str_contains($l4[0], 'Withdrawn') && GaugeTasks::task($pdo, $old)['undone_at'] !== null && str_contains(GaugeTasks::task($pdo, $old)['done_how'], 'not needed'));
 $t('no file or a broken one: nothing, no error', GaugeTasks::fromGit($pdo, '{oops') === [] && GaugeTasks::fromGit($pdo, '{}') === []);
 $root->exec('DROP DATABASE qm'); array_map('unlink', glob($tmp . '/*')); @rmdir($tmp);
 echo "\n$ok passed, $bad failed\n"; exit($bad ? 1 : 0);
