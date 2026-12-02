@@ -1,0 +1,31 @@
+{
+ "ticket": "Create new ticket: founder intake with four intents, reference uploads and a draft preview before anything is queued",
+ "title": "Create new ticket: the Work queue's intake drafts each ticket first, with its plan, conflicts and references",
+ "why": "Jason, 2026-12-02 ~20:15 UTC, through the CEO (20:40 UTC): Add a task becomes Create new ticket, with four intents (ADR / Vision / Rules; New Ideas; Fixing or Finding Issues; Asking for a Report), .md or document files uploaded as reference data linked to the draft or ticket, conflicts with rules, ADRs and active check-out claims shown, and an editable Draft Ticket / Plan Preview (tier, scope and boundaries, needs and checks, Done when); nothing queued or claimed until approve; every step with Undo and a way back. His OK to go live once its checks pass, for this ticket only. ADR check: open (handoffs/create-new-ticket/adr-check.md); built on GaugeTasks (0179 Piece 2), TeamRunner::tier (0180 §1, §4), Checkouts (0161 §10) and the one uploader (0127).",
+ "changes": [
+  {
+   "what": "Development → Work queue: Add a task is now Create new ticket. Its form keeps Jason's four fields and Type, and first asks what it is (four intents, each with its meaning); the area may be left to the intent's own (decisions, ideas, issues, reports). Preview the draft makes a draft: nothing is queued.",
+   "where": "https://traversence.com/admin/config/control#cb-wq"
+  },
+  {
+   "what": "The draft's panel under the form: Conflicts and what is already set (a rule by its number, a replaced or missing decision, a decision that may already set it, an active check-out claim), References (.md, .txt, .pdf, .docx through the one uploader, kept privately, linked to the ticket), and the editable Draft Ticket / Plan Preview (tier, goal, scope, boundaries, needs, checks, Done when, decisions) with Save changes. Approve and queue it makes one ticket at its first stage with all of it; Back to the words, Discard (asks first), × and Esc; Undo on the state line for every step, the approval included for a day.",
+   "where": "https://traversence.com/admin/config/control#cb-wq"
+  },
+  {
+   "what": "Drafts: open drafts with Open the draft, and today's approved or discarded with Undo, under the form.",
+   "where": "https://traversence.com/admin/config/control#cb-wq"
+  },
+  {
+   "what": "FAQ: How do I create a new ticket? (and the Work queue entry's words now say Create new ticket)",
+   "where": "https://traversence.com/faq.php"
+  },
+  {
+   "what": "The Work queue: this release's ticket, Create new ticket, with the Builder at Building, its release named.",
+   "where": "https://traversence.com/admin/config/control#cb-wq"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Admin's test: a draft shows 'Nothing is queued or claimed until you press Approve' (press Approve, Back to the words, Discard or ×); a conflict line names its rule, decision or claim with its source (read it, edit the plan or the words); 'None found' when there is none; Approved: 'It is task #N' with Undo for a day; Discarded with Undo. Tests: tools/create-new-ticket-tests/intake.php (80 checks, MariaDB, the live app with this build over it, fake GitHub: migration twice, drafts, tiers, conflicts, edits, references md/pdf/docx, Undo of each step, Approve, Undo of Approve, Discard); tools/create-new-ticket-tests/press.js (15 presses in Chromium at 390 on the rendered section with this build's admin-control.js and a stubbed server: Create new ticket, Preview the draft, Save changes, Undo, remove a reference, Approve, Discard, Back to the words, rework, ×, Open the draft, Esc, no sideways scroll). Rendered with sample state at 1280 and 390: no sideways scroll, the panel inside the card. The upload itself (tv-upload.js to the ticket_ref target) runs on staging; its done step is tested in intake.php. tools/task-seed-tests/seed13.php (7: its ticket under its goal, at Building with this zip, its five decisions, nothing more the second time). The intake migration only creates two tables (safe twice); both named in the staging register (records, with their links). Nothing touches money; no AI or outside service. Way back: Withdraw on staging; once live, Roll back (the previous copy of each file; the two new tables stay, unused).",
+ "data_reason": "On control_gauge_tasks and control_gauge_task_adrs only, rows added: this release's own ticket (task-seed-13), only where its goal exists and no ticket has its title, explicit id MAX(id)+1, and its five decisions, each once. Nothing updated or deleted. Way back: the ticket is withdrawn on the queue."
+}
