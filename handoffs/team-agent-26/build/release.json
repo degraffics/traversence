@@ -1,0 +1,22 @@
+{
+ "ticket": "Agent online 26 (wave 3): Cognitive Load & Simplicity Guardian (15)",
+ "title": "Agent 26, Cognitive Load & Simplicity Guardian (15): its simplicity step proposes trimming a ticket that grows heavy",
+ "why": "Jason, 2026-11-28, through the CEO: \"Bring each one online individually… just in case we run out of usage\". Agent 26, wave 3 (agents 14 to 25 are the advocates, who have no step in the runner). Goal: the transition cutover by Dec 15. Its rule is in the decision tree already (the rules release, #345), approved with it; its level, Staff, came with #357.",
+ "changes": [
+  {
+   "what": "A new step for the Cognitive Load & Simplicity Guardian, simplicity. For a Work ticket at Planning or Building, before its build brief, that lists more than four things in its In scope or names more than one screen, it proposes a trim: keep the first three things, or the first screen (one screen, one clear next action), and move the rest to its own ticket. It reads only the ticket's own record. It only proposes, at every ceiling, once per ticket, and never on a ticket it split off. Accept opens one Work ticket under it, in its lane, for what moves; the ticket's own In scope stays as a person wrote it.",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "On the Team page its step no longer reads \"Coming with its release\". No rule changes: the tree's approval and the ceiling stay.",
+   "where": "https://traversence.com/admin/config/team#tm-tree"
+  },
+  {
+   "what": "FAQ: what the Simplicity Guardian suggests and what Accept does.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Code only, backend only: app/lib/TeamRunner.php (agent 13's file plus simplicity's code: BUILT, SIMPLICITY_LIMITS and SIMPLE_SOURCE (wording and thresholds, outside ruleData), a line in applies(), a branch in run() and in accept(), simplicityFor(), simplicityFrom(), proposedBefore()) and the FAQ entry. From the batch's draft (research/ai-results/w5-agent-steps/agent-26-simplicity.md), stacked with handoffs/team-agents/stack_draft.py and read against its row (26) in handoffs/team-agents-rules.md: it matches. One change from the draft: the split ticket's why is capped at 380 characters, the queue's limit. Its thresholds (more than 4 things keeps 3; more than one screen keeps the first) are the draft's reading of \"grows heavy\": not a rule of the tree, and a person decides each time. It reads the ticket's own record and team_runs only (tables staging has). Tests: built-keeps.php 6 (the rules fingerprint is the same), team-simplicity-db.php 24 on MariaDB in staging mode, and the earlier agents' tests. By the site's own rule it touches no high-risk territory and changes no rows. Staging only (team_tick), $0, nothing outside. It counts as live once Run a test ticket passes on staging's Team page. Built on agent 13's release (#360, live). Way back: Roll back; an accepted split: withdraw the new ticket on the queue."
+}
