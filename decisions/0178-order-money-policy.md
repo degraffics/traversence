@@ -92,20 +92,18 @@ the Prior Ruling Check recorded (0180 §3). It reaches Jason (Tier 5) only when 
 money never has Undo (the note of 2026-11-23); R29 and `QuickBooksPay::guardReal()` (no test moves real money); gate 5's
 own $4.95 purchase and refund stays his (0181 §1).
 
-**Suggested expectations for the CFO (the ADR manager, 2026-12-02; each waits for Jason's yes, sent through the CEO;
-none is applied):**
-- **R1. Who presses Send.** 0180 §4.1 holds real money at the connector: `guardReal()` refuses a call with no person's
-  press, and agents have no path to a live payment key. Suggest a change to 0180 §4.1: the CFO decides and records the
-  check; the press that sends money stays a person's (today Jason, as the one person), now a confirmation of the CFO's
-  decision rather than a review. The alternative, the CFO's step pressing it, removes the code-level money guard.
-- **R2. When a refund is due.** Suggest: 0098's order stands (fix, then credit, then refund). Due in full when the order
-  is cancelled before the vendor accepts (§2); after that, only when a fix and a credit are declined or impossible.
-- **R3. Full or partial.** Suggest: full before the vendor accepts; after, the amount paid less the vendor's bill
-  recorded on the order (the 2026-11-23 note (c)), shown with its working.
-- **R4. Time limits.** Suggest: asked within 30 days of delivery (credits keep 0098's 90 days); sent within 5 business
-  days of the CFO's decision; past either, Tier 5.
-- **R5. Who is told.** Suggest: the client by Notify (0172) with the amount, the method and when it lands; the business
-  when it's their order; one line in the daily digest.
-- **R6. The record.** Suggest: the refund on the order with its reason, the CFO's Prior Ruling Check and the payment it
-  came from, posted in QuickBooks as a refund against that invoice (`QuickBooksPay`), linked both ways. A refund sent
-  isn't reversed (money never has Undo); a prepared, unsent one has Cancel the record.
+**The expectations are already published** (the CEO, 2026-12-02, on Jason's "dont our terms and conditions, FAQ, and
+ADR's already outline this?"). The CFO follows them as written, never a restatement: the Terms
+(`/terms.php#fix-credit-refund`) and the FAQ ("What if something's wrong with my order?", `faq.md`) set all sales final,
+a report within **14 days** of delivery, fix first, then credit (90 days), refund last, custom work final once the proof
+is approved, what counts as a fix, the refund to the card or account paid with through QuickBooks with an email when
+it's made, plans' started periods not refunded, Marketplace refunds as the business's, and domains not refundable; 0098
+(its "Fix it, credit, then refund" note) and §2 above set the order and the cancel window. Where they differ from
+anything here, the published Terms win.
+
+**Two points none of them sets** (the ADR manager, 2026-12-02; Suggest a change to 0178, for Jason's yes through the
+CEO; not applied):
+- **(a) Who sends it:** when the published rule clearly applies (for example, cancelled before the vendor accepts),
+  does the platform send the refund by itself, or does a person confirm the CFO's decision? Today 0180 §4.1's code
+  guard (`guardReal()`, no agent holds a live payment key) needs a person's press; sending by itself would remove it.
+- **(b) The time to send once due:** suggest within 5 business days of the CFO's decision; past it, the ticket escalates.
