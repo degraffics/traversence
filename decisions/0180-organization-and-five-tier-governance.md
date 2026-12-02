@@ -426,3 +426,12 @@ escalations and session hours. Built on the ticket "Agents: code-first jobs and 
 "The PM agent takes and assigns the queue's tickets"): `STEP_AI` becomes code → session, and each live agent's runbooks,
 templates and escalation triggers. It changes the rules' fingerprint once: Jason's one re-approval press is notified when
 that release lands.
+
+**Note (Jason, 2026-12-02, ~13:40 UTC, through the CEO): a 12-hour stall, and no agent in the release path.** (1) The
+Project Manager's stall step uses **12 hours** ("anything stalled 12 hours"), replacing `TeamRunner::STALL_DAYS = 3`.
+(2) Row 25, "Privacy & 0066 Guards", was a session-made merge, not his list (`handoffs/piece2/jason-spec.md` §11); it read
+as a pre-release stall. **No agent sits in the release path.** His roles are restored: (4) AI Legal Risk Checker & Auditor
+and (5) Mission & Brand Integrity Auditor, as background auditors (his spec §3.2 and §9: scheduled and after-release audits
+that open tickets). The pipeline's automated access and 0066 code check stays (0179's ruling 2, 2026-11-28): that is code,
+not an agent. Both are built in the ticket "Agents: code-first jobs and the escalation flow" and its one rules release. The
+roster's reconciliation against his 33 entities is in `handoffs/team-agents-rules.md`.
