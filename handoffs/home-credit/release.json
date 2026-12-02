@@ -1,0 +1,14 @@
+{
+ "ticket": "Home at 390: the photo credit covers each section card's icon",
+ "title": "Home on a phone: a section card's photo credit sits above its icon, never on it",
+ "why": "Gate 1's look at 390 (2026-12-02): on the home page's Let's Explore and Get Local cards, the stock photo's credit (\"Photo: jplenio on Pixabay\" with its i) is drawn over the card's round icon. Jason, 2026-11-17: \"the by line should be shown, with maybe an i icon to show more\", so the credit stays and the card makes room for it.",
+ "changes": [
+  {
+   "what": "On a phone, the Let's Explore and Get Local cards on the home page start their icon below the photo's credit, so both show in full. Computers are unchanged.",
+   "where": "https://traversence.com/"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "One CSS line in website/index.php from the live copy (Sync 2026-12-02 13:49 UTC), after .hm-door .tv-stk: below 768px a card with a stock photo (.hm-door.hm-stk) gets 2.4rem of top padding (the cards grow from 175 to 198px at 390). The ticket suggested hiding the by line on phones, which Jason's ruling of Nov 17 keeps, so the card makes room instead (R3). Test: tools/design-tests/home-credit.cjs on the live page at 390 and 1280, the rule added in the browser: before 5 of 6 (overlap at 390), after 6 of 6. Screens: handoffs/home-credit/screens/doors-390-before.png and -after.png. Words unchanged, no FAQ entry. Way back: the previous index.php."
+}
