@@ -1,0 +1,22 @@
+{
+ "ticket": "The Team page's words on publishing: live once its checks pass, not 'in the batch the Founder approves' (Jason's ruling 1)",
+ "title": "Team and Control pages: a release goes live once its checks pass (decisions/0179, 2026-11-28)",
+ "why": "Jason's ruling 1, 2026-11-28, through the CEO: \"Rollout can be upon release passing its checks.\" The Team page and the Work queue's batch still said every release waits for the daily batch. Goal: Goals and records with the roles (the pages say what the system does).",
+ "changes": [
+  {
+   "what": "The Team page's decision tree: Tier 1 and Tier 2 say a release goes live once its checks pass (staging's checks and the before-and-after check), and only a data change that takes content off the site waits for the Founder's daily batch. \"Always the Founder's\" says the same of the batch.",
+   "where": "https://traversence.com/admin/config/team#tm-tree"
+  },
+  {
+   "what": "The Work queue's batch: its head counts releases \"in it not live yet\" (it read \"waiting for your OK\"), an empty one reads \"Nothing in it\", and Approve the batch says what the batch holds now.",
+   "where": "https://traversence.com/admin/control-board"
+  },
+  {
+   "what": "FAQ: \"Which releases can go live without the daily batch?\" and \"What is Today's batch at the top of the Work queue?\" open with what is true since Nov 28.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Words only, Tier 1: 3 files, no migration, no rule of the decision tree (TeamRunner.php isn't in it, so the tree's approval stays). From the batch's draft (research/ai-results/w4-agents-and-queue/team-page-words.md), verified against the live copies: team-console.php differs in three sentences, control-console.php in tv_cb_wq_batch()'s four strings, nothing else. The draft's own note: the source has no \"Brief A\" sentence. Built on Sync 2026-11-30 18:46 UTC (04c417a). Tests: tools/team-tests/ruling1-words.php (all pass; 11 of its checks fail on the live copy, as they should), test-ticket.cjs 26 (the Team page at 1280 and 390: no sideways scroll, no page error), runner.php 85. The FAQ's two headings are unchanged, so their faq.php# anchors hold. Way back: Roll back (words only, no data touched)."
+}

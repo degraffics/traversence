@@ -39,3 +39,11 @@ Nothing is being built. Live today from this line: #338 ruling-1 holds, #339 tas
 - `team-wave1-levels.zip` sent at about 20:25 UTC under tickets Agent online 02 to 05 (the Founder's ruling through the session manager, 2026-11-28: "Ive set the rules for agents can't you turn on their permissions based on what I've already approved"): one migration gives 22, 16, 11 and 3 the listed levels (`handoffs/team-wave1-levels/`, wave1-levels.php 10). It has UPDATEs, so the pipeline may hold it for the Founder. Agent 01 (#346) was still waiting for its before look when it was sent.
 - Waves 2 to 4: each agent's release gives its own role's level (`handoffs/team-agents-rules.md`, the last table).
 
+## Resumed 2026-12-02 (usage reset; the session manager's order: agents 02 to 05, wave 2, then the Team page's wording and deliveries.py)
+
+- #346 (agent 01) and #347 (wave 1's levels) are live. The mirror is current (04c417a, Sync 2026-11-30 18:46 UTC).
+- **The agents' part stops:** all 22 agent drafts in `research/ai-results/w4-agents-and-queue/` ended at max_tokens. Each wrote TeamRunner.php in full from the top and was cut off about half way, before `applies()`, `run()`, `accept()` and `undo()`: none holds its step's working code. The session manager was told (the batch again asking for the changed parts only, or the steps written here). Waiting for its word.
+- `team-page-words.zip` sent 2026-12-02 (its draft finished): three sentences on the Team page, four strings in the Work queue's batch, two FAQ openings. `tools/team-tests/ruling1-words.php`.
+- Next: deliveries.py (`deliveries-migrations.md`, a docs-repo tool, no site release). publish-on-pass's draft is skipped (live as #343).
+- The bench: `tt/website` is a link into the mirror clone. Never copy files into it (it left `releases-pull.php` changed there once; restored with `git checkout`).
+
