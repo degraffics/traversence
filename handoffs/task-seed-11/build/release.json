@@ -1,0 +1,23 @@
+{
+ "ticket": "The Work queue shows what each session is doing, within a minute",
+ "title": "Every piece of work in progress or ordered on the Work queue, with the session working it and its state",
+ "why": "The Founder's order, 2026-12-02 ~14:40 UTC, through the session manager: \"fix this! The queue is our only way to manage the work we are doing.\" Goal: the records goal (Goals and records with the roles).",
+ "changes": [
+  {
+   "what": "17 new tickets, each under its goal with its priority, due date and who has it: the queue shows what each session is doing (the Builder's next build), releases in parallel W6, agents code-first (with the platform steps and the CTO/CIO mismatches), the refund terms and the Terms and Privacy placeholders (the ADR manager), billing issues as investigated tickets, Arizona TPT for credits, the ADR manager's drift batches and decision links, and the UI/UX manager's nine gate 1 fixes (six with their release: split-fix, getlocal-10mi, pulse-one-dialog, home-credit, market-search, place-popup).",
+   "where": "https://traversence.com/admin/config/control"
+  },
+  {
+   "what": "Who has the work already on the queue: parallel releases with the release line, being fixed in releases-parallel.zip; looks only where pages change, the PM assigns, the daily digest and the nightly Pre-flight with the Builder. Only where nobody has it.",
+   "where": "https://traversence.com/admin/config/control"
+  },
+  {
+   "what": "Each open ticket's decision as the ADR manager mapped it (#1772): 22 decisions on 17 tickets and No decision applies on one.",
+   "where": "https://traversence.com/admin/config/control"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "data_reason": "On control_gauge_tasks, on 5 tickets by id and title's MD5 as read 2026-12-02 13:29 UTC and only while nobody has it: sets owner and owner_at (and on #149 rel and stage Building, so it closes itself when releases-parallel.zip is live). Each logged first in control_log. New tickets and decision links are rows added only. Nothing deleted.",
+ "notes": "Data only, no page: app/migrations/2026-12-02_task_seed_11.sql, written by handoffs/task-seed-11/seed11.py. Test: tools/task-seed-tests/seed11.php, 9 checks on MariaDB with the live lib on the queue as read and #368's triage run first: run twice, a ticket taken since the read kept, the shipped fixes at Building with their release. Supersedes the unsent ticket-adrs build. Way back: each ticket is withdrawn or its owner edited on the queue; ✎ detaches a decision."
+}
