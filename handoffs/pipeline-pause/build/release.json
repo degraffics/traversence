@@ -1,0 +1,40 @@
+{
+ "ticket": "Release pipeline paused: one switch on the Releases page stops intake, publish and advance",
+ "title": "Release pipeline paused: one switch on the Releases page stops intake, publish and advance",
+ "why": "Jason, 2026-12-02, through the CEO (T4 public infrastructure, CTO review): \"Enable a pipeline pause / hold switch first before resuming active build/promotion work so scheduled/background jobs or release queues do not move live state while we review and gate items.\" The CEO's build order of 2026-12-02 18:36 UTC: plan approved as written, staging only; a Publish staging run in progress finishes, new runs refused; Turn off, Roll back and Withdraw stay allowed; pause and resume stay with releases.publish. Already set (ADR check): no pipeline-wide switch existed (Automation.php: the master switch never stops releases or staging; Releases.php pause() holds one live release only); decisions/0165 and 0179 unchanged, only held.",
+ "changes": [
+  {
+   "what": "System Configuration → Releases has one switch at the top, Release pipeline: Pause the pipeline (with a reason of a sentence) and Resume, with who, when (in their zone) and why, the builds waiting in git, and its last changes. Each change is recorded in git (deliveries/releases/<date>-0-release-pipeline.json).",
+   "where": "https://traversence.com/admin/config/releases#rel-0"
+  },
+  {
+   "what": "While paused: builds stay in git's inbox untouched (the 10-minute job, the ping from git, Check for builds); an upload on the page or the staging bar is refused; nothing is approved, put on staging, published (now, urgent, scheduled, Publish staging) or moved on a step, by the job, the before-and-after step, the staging bar, Pulse or a button. Each held button is greyed with the reason; the staging bar offers only the way back.",
+   "where": "https://traversence.com/admin/config/releases"
+  },
+  {
+   "what": "The way back stays open: Pause one release, Turn off, Roll back, Withdraw, Take off the schedule, notes, review marks. A Publish staging run already going finishes.",
+   "where": "https://traversence.com/admin/config/releases"
+  },
+  {
+   "what": "Pulse: one case, Release pipeline paused (who, when, why), with a Resume button.",
+   "where": "https://traversence.com/admin/dashboard/stream#case=release%3A0"
+  },
+  {
+   "what": "Resume: each release carries on from where it was within 10 minutes; a live release's next step waits as long again as the pause took; one that passed on staging while paused publishes then; one scheduled while paused goes live then. A release from git whose release.json says \"resumes_pipeline\": true goes through while paused and turns the pause off once live (one uploaded by hand with the flag doesn't).",
+   "where": "https://traversence.com/admin/config/releases"
+  },
+  {
+   "what": "The Work queue: the two tickets of Jason's rulings of 2026-12-02 (this one, with the Builder at Building; V12 as the roster of record, at Planning).",
+   "where": "https://traversence.com/admin/config/control"
+  },
+  {
+   "what": "FAQ: Can the whole release pipeline be paused?",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "review": true,
+ "data_reason": "On control_gauge_tasks only, two rows added (the tickets of Jason's rulings of 2026-12-02, task-seed-12), each only where its goal exists and no ticket has its title; explicit ids MAX(id)+1. Nothing updated or deleted: the word \"Update\" the check reads is inside the V12 ticket's quoted ruling, not SQL. Way back: each ticket is withdrawn on the queue.",
+ "notes": "Staging only, by the CEO's order: \"review\": true stops it on staging; nothing is published without Jason's approval through the CEO. Never stops the 3-way sync, staging's catch-up from live (staging_carry/push/night), orders, payments, email or the Automation switches. Tests: tools/pipeline-pause-tests/pause.php, 48 checks on MariaDB with the live lib and this build over it (fake GitHub); tools/task-seed-tests/seed12.php, 7 checks; Piece 3's pipeline (22), ruling1 (42), onstates (7), tickwait (6), closed (10), rule2 (25) and release-tests/record (15) pass the same on this build as on the live lib (tickverdict's 1 and held's 6 failures are the same on the live lib: their bench needs the website folder). Rendered with sample state at 1280 and 390: no sideways scroll, the card 3px from the edges at 390; Pause (a reason first, then its yes) and Resume pressed in the rendered page, each sending its action. The migration only adds rows (two tickets, MAX(id)+1, safe twice). Way back: Withdraw on staging; once live, Roll back (the previous copy of each file), and the switch itself is off unless someone pauses it."
+}
