@@ -1,0 +1,27 @@
+{
+ "ticket": "Agent online 02 (wave 1): Staging & Release Workers (22)",
+ "replaces": "team-agent-02",
+ "title": "Agent 02, Staging & Release Workers (22): its release watch can see releases (a read-only summary reaches staging)",
+ "why": "Agent 02's release-watch step went live as #349 but does nothing: it reads site_releases, which is never copied to staging (decisions/0165), where the Team's runner runs. Harmless, and useless. This is its fix, on its ticket. Jason, 2026-11-28, through the CEO: \"Bring each one online individually\". Goal: the transition cutover by Dec 15.",
+ "changes": [
+  {
+   "what": "Live now keeps a read-only summary of each release beside its record (release_summaries): the release's number, its zip's name, its state, each check's name with passed, failed or not finished, when it went live, when it last changed, and each migration's file name with the data-changing verbs it uses. No person, no words, no check detail, no file contents, no SQL. Written by live only, at each save of a release; a failure to write it is logged and never stops a release.",
+   "where": "https://traversence.com/admin/config/releases"
+  },
+  {
+   "what": "The summary is a follows-live table in staging's register: the nightly copy brings it to staging and Publish never carries it back. site_releases and its settings stay Never copied. Staging still reads nothing from git and calls nothing outside.",
+   "where": "https://traversence.com/admin/config/staging"
+  },
+  {
+   "what": "The Staging & Release Workers' release watch reads the summary instead of site_releases, so on staging it now proposes Withdraw, Roll back or Send again as its rule says. A look counts as not finished only by the summary's own clock, so a release that was still going when the copy was made is never called stuck. A ticket may name its release by number or by zip name, with or without \".zip\". No rule changes: the tree's approval and the ceiling stay.",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "FAQ: the release watch reads a summary that arrives once a night.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Tier 4, the IT lane, decided 2026-12-02 by the session manager for the IT Manager: option (A), a read-only summary with no private data that the copy to staging carries; option (B), opening staging to site_releases or to git, stays closed (handoffs/team-agent-02-fix/README.md). Files: app/lib/Releases.php (ensure() makes release_summaries; save() calls the new summarize(); summaryChecks(), summaryMigrations()), app/lib/staging-tables.php (release_summaries in FOLLOWS), app/lib/TeamRunner.php (agent 05's file with releaseFor() reading the summary; the rules fingerprint is the same, BUILT is unchanged), app/ui/faq.md. No migration: the table is made by Releases::ensure, as site_releases is. Its limit, said plainly: the summary reaches staging with the nightly copy (staging_night_tick, 2:13 am Arizona), so a proposal can come up to a day after the release stopped, and only releases saved after this is live have a summary. The migrations column is for agent 07 (schema): file names and verbs only. Tests: release-summary.php 18 as live and 3 as staging on MariaDB (verdicts never details, verbs never SQL, staging writes nothing, a missing table never stops a save); team-release-watch-db.php 37 with no site_releases table at all (and none of release_summaries: nothing thrown); built-keeps: fingerprint, STEPS, STEP_AT, costs the live ones; the other agents' tests pass on this file. Built on agent 05's release. Way back: Roll back (the table stays, unread)."
+}
