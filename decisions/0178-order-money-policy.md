@@ -84,3 +84,28 @@ portal records the refund it already made (no money of ours moves) and voids tha
 them, with History kept. As a money record it takes **Cancel the record**, not Undo (CLAUDE.md "Edit or Undo": money never
 has Undo; a recorded, unprocessed entry has Cancel the record), which restores the paid state and the tickets.
 Gateway refund webhooks come later. A gate 5 ticket in the IT lane, after the writeOrder fix, with an independent check.
+
+**Note (Jason, 2026-12-02, ~13:55 UTC, through the CEO): refunds and real charges run through the tiers; replaces §1's
+"always ask Jason" and the 2026-11-24 credit-memo note.** Jason: "ADR's should also hand the expectations of this
+right?" A real refund, credit memo or charge is handled by the **CFO (4), Tier 4**, by the rules the decisions set, with
+the Prior Ruling Check recorded (0180 §3). It reaches Jason (Tier 5) only when no decision covers the case. Unchanged:
+money never has Undo (the note of 2026-11-23); R29 and `QuickBooksPay::guardReal()` (no test moves real money); gate 5's
+own $4.95 purchase and refund stays his (0181 §1).
+
+**Suggested expectations for the CFO (the ADR manager, 2026-12-02; each waits for Jason's yes, sent through the CEO;
+none is applied):**
+- **R1. Who presses Send.** 0180 §4.1 holds real money at the connector: `guardReal()` refuses a call with no person's
+  press, and agents have no path to a live payment key. Suggest a change to 0180 §4.1: the CFO decides and records the
+  check; the press that sends money stays a person's (today Jason, as the one person), now a confirmation of the CFO's
+  decision rather than a review. The alternative, the CFO's step pressing it, removes the code-level money guard.
+- **R2. When a refund is due.** Suggest: 0098's order stands (fix, then credit, then refund). Due in full when the order
+  is cancelled before the vendor accepts (§2); after that, only when a fix and a credit are declined or impossible.
+- **R3. Full or partial.** Suggest: full before the vendor accepts; after, the amount paid less the vendor's bill
+  recorded on the order (the 2026-11-23 note (c)), shown with its working.
+- **R4. Time limits.** Suggest: asked within 30 days of delivery (credits keep 0098's 90 days); sent within 5 business
+  days of the CFO's decision; past either, Tier 5.
+- **R5. Who is told.** Suggest: the client by Notify (0172) with the amount, the method and when it lands; the business
+  when it's their order; one line in the daily digest.
+- **R6. The record.** Suggest: the refund on the order with its reason, the CFO's Prior Ruling Check and the payment it
+  came from, posted in QuickBooks as a refund against that invoice (`QuickBooksPay`), linked both ways. A refund sent
+  isn't reversed (money never has Undo); a prepared, unsent one has Cancel the record.

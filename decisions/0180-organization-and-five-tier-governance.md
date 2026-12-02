@@ -94,6 +94,9 @@ Code and accounting work are separated from live money moving.
   - staging refuses payments by design (0165).
 
   Executing a prepared refund still takes a person, as 0178 sets ("Refund…, with Jason's OK").
+  - **Note (Jason, 2026-12-02, ~13:55 UTC, through the CEO; replaces "with Jason's OK"):** the CFO (4) handles a real
+    refund or charge at Tier 4 by the decisions' rules, with the Prior Ruling Check; Tier 5 only when no decision covers
+    the case (0178's note of the same date, and its suggested expectations R1–R6 waiting for his yes). R29 stands.
 - A billing **rule** change (price, charge, refund, payout, ledger rule) is not a bug fix. It is new policy or an ADR amendment, so it is Tier 5.
 
 ### 5. The organization: 4 layers, 32 roles, plus the advocates
