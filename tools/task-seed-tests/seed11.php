@@ -9,7 +9,7 @@ require_once $lib . '/ControlLog.php'; require_once $lib . '/GaugeTasks.php'; re
 $root = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';charset=utf8mb4', getenv('DB_USERNAME') ?: 't', getenv('DB_PASSWORD') ?: 't', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 $ok = 0; $bad = 0; $t = function (string $w, bool $p) use (&$ok, &$bad) { $p ? $ok++ : $bad++; echo ($p ? 'ok   ' : 'FAIL ') . "$w\n"; };
 $run = function (PDO $pdo, string $f) { foreach (DbUpdates::statements((string) file_get_contents($f)) as $s) { $st = $pdo->query($s); if ($st) $st->closeCursor(); } };
-$m9 = "$D/task-seed-9/build/app/migrations/2026-12-02_work_queue_triage.sql"; $m11 = "$D/task-seed-11/build/app/migrations/2026-12-02_task_seed_11.sql";
+$m9 = "$D/task-seed-9/build/app/migrations/2026-12-02_work_queue_triage.sql"; $m11 = "$D/task-seed-11/build/app/migrations/2026-12-02_task_seed_11b.sql";
 $root->exec('DROP DATABASE IF EXISTS seed11'); $root->exec('CREATE DATABASE seed11 CHARACTER SET utf8mb4'); $root->exec('USE seed11');
 $pdo = $root; GaugeTasks::ensure($pdo); ControlLog::ensure($pdo);
 $pdo->exec('ALTER TABLE control_gauge_tasks ADD COLUMN due_on DATE NULL, ADD COLUMN measure VARCHAR(255) NULL');

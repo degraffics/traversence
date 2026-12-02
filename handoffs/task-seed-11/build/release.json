@@ -19,5 +19,8 @@
  "proposals": [],
  "switch": "",
  "data_reason": "On control_gauge_tasks, on 5 tickets by id and title's MD5 as read 2026-12-02 13:29 UTC and only while nobody has it: sets owner and owner_at (and on #149 rel and stage Building, so it closes itself when releases-parallel.zip is live). Each logged first in control_log. New tickets and decision links are rows added only. Nothing deleted.",
- "notes": "Data only, no page: app/migrations/2026-12-02_task_seed_11.sql, written by handoffs/task-seed-11/seed11.py. Test: tools/task-seed-tests/seed11.php, 9 checks on MariaDB with the live lib on the queue as read and #368's triage run first: run twice, a ticket taken since the read kept, the shipped fixes at Building with their release. Supersedes the unsent ticket-adrs build. Way back: each ticket is withdrawn or its owner edited on the queue; ✎ detaches a decision."
+ "notes": "Data only, no page: app/migrations/2026-12-02_task_seed_11b.sql, written by handoffs/task-seed-11/seed11.py. Test: tools/task-seed-tests/seed11.php, 9 checks on MariaDB with the live lib on the queue as read and #368's triage run first: run twice, a ticket taken since the read kept, the shipped fixes at Building with their release. Supersedes the unsent ticket-adrs build. Way back: each ticket is withdrawn or its owner edited on the queue; ✎ detaches a decision. Sent again as task-seed-11-2 (#377 withdrew itself on staging: 1062 Duplicate entry '145' for key PRIMARY: staging's control_gauge_task_adrs or control_log counter lags its rows). Now every row it adds names its id (MAX(id)+1), as the tickets did.",
+ "replaces": [
+  "task-seed-11.zip"
+ ]
 }
