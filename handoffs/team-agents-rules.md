@@ -156,7 +156,7 @@ Roles already holding a level keep it (8, 20, 21, 23, 26, 28). The 12 advocates 
 
 ## Reconciliation: Jason's 33 entities vs 0180's 32 roles (2026-12-02)
 
-Each of Jason's 33 entities (`handoffs/piece2/jason-spec.md` §11, "spec") and each role of `decisions/0180-organization-and-five-tier-governance.md`'s appendix ("0180") not on his list, with whether a session changed it; 0180:156 says the 32 came from his 2026-11-26 spec, which isn't in this repo, so every role not among his 33 is marked "added by a session" until he says otherwise.
+Each of Jason's 33 entities (`handoffs/piece2/jason-spec.md` §11, "spec") and each role of `decisions/0180-organization-and-five-tier-governance.md`'s appendix ("0180") not on his list, with whether a session changed it (the yes/no items go to Jason through the CEO in batches: `handoffs/adr-manager/drift-2026-12-02.md`); 0180:156 says the 32 came from his 2026-11-26 spec, which isn't in this repo, so every role not among his 33 is marked "added by a session" until he says otherwise.
 
 | Jason's # and name | 0180 role # and name | Status | Source lines | Jason's yes/no |
 |---|---|---|---|---|
@@ -210,4 +210,4 @@ Each of Jason's 33 entities (`handoffs/piece2/jason-spec.md` §11, "spec") and e
 | — | 29 Brand & Campaign Strategists | added by a session | 0180:208 | needed |
 | — | 30 SEO, Taxonomy & Funnel Analysts | added by a session | 0180:209 | needed |
 | — | 32 Partnerships & Retention Leads | added by a session (the partnership half of his 12; ambiguous: a split more than an addition) | 0180:211 | needed |
-| — | A12 Staff Views Advocate (#34) | added by a session (in Piece 3, at his "Staff Views yes"; 0180:157 records his answer keeping it) | 0180:157, 171, 213 | needed |
+| — | A12 Staff Views Advocate (#34) | his words: "Staff Views yes" (0179, Piece 3's decisions) and his answer 2 keeping all 12 (0180:157) | 0179; 0180:157, 171, 213 | not needed |
