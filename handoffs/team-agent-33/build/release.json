@@ -1,0 +1,22 @@
+{
+ "ticket": "Agent online 33 (wave 4): Chief Marketing Officer (7)",
+ "title": "Agent 33, Chief Marketing Officer (7): its tier4-mission step proposes the Tier 4 review of a marketing, editorial or sales change against the mission",
+ "why": "Jason, 2026-11-28, through the CEO: \"Bring each one online individually… just in case we run out of usage\". Agent 33, wave 4. Goal: the transition cutover by Dec 15. Its rule is in the decision tree already (the rules release, #345), approved with it; its level came with #357.",
+ "changes": [
+  {
+   "what": "A new step for the Chief Marketing Officer, tier4-mission. For an open Work ticket before Confirmation in the Marketing, Editorial or Sales lane that touches a high-risk territory (by what it names), or whose words flag one or name the mission or commission, it proposes a Tier 4 review against the mission: its lane, what it touches, the check that it keeps the zero-commission commitment, and the Prior Ruling Check (the Founder's earlier answered rulings on the same area, at most five, and the decisions attached). It only proposes, at every ceiling, once per ticket. Accept writes the review to the logbook as the accepting person's, one line each, and changes nothing on the ticket. If it goes against a prior ruling or needs a rule change it says so: a Founder ruling (Tier 5).",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "On the Team page its step no longer reads \"Coming with its release\". No rule changes: the tree's approval and the ceiling stay.",
+   "where": "https://traversence.com/admin/config/team#tm-tree"
+  },
+  {
+   "what": "FAQ: what the Chief Marketing Officer's Tier 4 review against the mission is and what Accept does.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Code only, backend only: app/lib/TeamRunner.php (agent 32's file plus tier4-mission's code: BUILT, a line in applies(), a branch in run() and in accept(), tier4MissionFor(), priorRulingsOn()) and the FAQ entry. From the batch's draft (research/ai-results/w5-agent-steps/agent-33-tier4-mission.md), stacked with handoffs/team-agents/stack_draft.py and read against its row (33) in handoffs/team-agents-rules.md: it matches. Changed from the draft: its Prior Ruling Check reads answered Resolution tickets from the queue's table (the draft read GaugeTasks::queue(), which drops a ruling answered more than 7 days ago) and is named priorRulingsOn (priorRulings is in the file already); it uses the proposedBefore that is there; Accept writes one logbook line per line of the review (the logbook keeps 400 characters a line); a Tier 4 review's own ticket is skipped. It reads the ticket's own record, its attached decisions, Resolution tickets and their briefs, the roster and team_runs only (tables staging has); every function it calls is on live. Tests: built-keeps.php 6 (the rules fingerprint is the same), team-tier4-mission-db.php 22 on MariaDB in staging mode, and the earlier agents' tests. By the site's own rule it touches no high-risk territory and changes no rows. Staging only (team_tick), $0, nothing outside. It counts as live once Run a test ticket passes on staging's Team page. Built on agent 32's release. Way back: Roll back."
+}
