@@ -1,0 +1,46 @@
+{
+    "id": 386,
+    "title": "Release delays: the before-and-after check's look is watched on GitHub, and asked for again as soon as it won't answer",
+    "why": "Jason's FRD of 2026-12-02 ~21:05 UTC, §2B (approved by Jason in the build session): remove artificial waits after Publish and in the runner, and make status changes follow what actually ran, not stale polling. Measured: #381 lost 74 minutes when its after verdict's push lost a race on audit.json and the site waited out LATE_MINUTES; #383's before look started 10 minutes after the site asked. ADR check: handoffs/publish-delay/adr-check.md (open, on 0179 Piece 3's rules, kept).",
+    "proposals": "",
+    "zip": "publish-delay.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq.md": {
+            "sha": "80cdea9773a83f1d7523dadc0164a874f73905c86660e2a7673896c9e512e8d4",
+            "size": 504087,
+            "live_was": "b1e0c95c5a0cc945f17ac743add691ca439718767f768cc4a7348e68668c6518"
+        },
+        "app/migrations/2026-12-02_task_seed_14.sql": {
+            "sha": "4ecca75f5195e6ceb2aab00299cebb71603ad71022e8a74cc7c625c9c30ca82c",
+            "size": 4111,
+            "live_was": null
+        },
+        "app/lib/BeforeAfter.php": {
+            "sha": "55452e500e6e29b95211eb28b81be3db9e61107ad6c69a89a3047bc95637502f",
+            "size": 31028,
+            "live_was": "e7c8bae6cfeece8611c9c656a0af76d5685f6e40677e5f86209d2340d75b2af8"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-02_task_seed_14.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-02T22:21:18+00:00",
+            "by": 0,
+            "msg": "Uploaded publish-delay.zip: 3 files."
+        }
+    ]
+}
