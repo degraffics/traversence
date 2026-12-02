@@ -1,0 +1,18 @@
+{
+ "ticket": "Order page: Save menu dies on the lots dialog's Split (ship handoffs/split-fix)",
+ "title": "Order page: Save ▾ keeps its list and its confirm questions when the lots dialog is on the page",
+ "why": "Launch gate 1 (staff path \"Send an order\") and money wording: on an order whose lots dialog renders (ship mode single or multi, test copies included), the page threw \"Cannot read properties of null (reading 'hasAttribute')\" and Save ▾ lost its list and its confirm question with the QuickBooks invoice and COGS warnings. The fix was built Nov 27 (handoffs/split-fix) and held for a slot.",
+ "changes": [
+  {
+   "what": "On an order with shipping, Save ▾ opens its list again and asks its confirm question (the QuickBooks invoice, COGS and due-date warnings) before saving. No words change.",
+   "where": "https://traversence.com/admin/backoffice/orders"
+  },
+  {
+   "what": "The lots dialog's Split (\"Split into N equal lots\") still splits as before.",
+   "where": "https://traversence.com/admin/backoffice/orders"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "website/admin/client-order.php from the live copy (Sync 2026-12-02 13:07 UTC), patched by handoffs/split-fix/patch.py with its anchors asserted: the lots button is data-lots-split (:1173) with its handler (:2064), and the save group's script reads only .co-split[data-split] (:1878; the save group is <div class=\"co-split\" data-split> at :1464). Every data-split in the mirror is in this one file. php -l clean. Test: tools/order-tests/split-fix.cjs on the order harness, 16 of 16 at 1280 and 390 on Nov 27's build of the same three lines (the live copy fails it at 390). Way back: the previous client-order.php."
+}
