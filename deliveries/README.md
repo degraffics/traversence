@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `place-popup.zip` | df49d97 Sync: 2026-12-02 13:49 UTC | pending |  | `website/js/location-scope.js` | built on Sync 2026-12-02T13:49:53+00:00 Sent through git (releases/inbox). |
 | `market-search.zip` | df49d97 Sync: 2026-12-02 13:49 UTC | pending |  | `website/market/index.php` | built on Sync 2026-12-02T13:49:53+00:00 Sent through git (releases/inbox). |
 | `home-credit.zip` | df49d97 Sync: 2026-12-02 13:49 UTC | pending |  | `website/index.php` | built on Sync 2026-12-02T13:49:53+00:00 Sent through git (releases/inbox). |
 | `pulse-one-dialog.zip` | df49d97 Sync: 2026-12-02 13:49 UTC | pending |  | `app/ui/pulse-ui.php` | built on Sync 2026-12-02T13:49:53+00:00 Sent through git (releases/inbox). |

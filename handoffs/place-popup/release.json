@@ -1,0 +1,14 @@
+{
+ "ticket": "Place pop-up at 390: its Town or ZIP placeholder is cut off",
+ "title": "The place pop-up on a phone: \"Local: town, ZIP\" shows whole",
+ "why": "Gate 1's look at 390 (2026-12-02): the \"We need a location to search\" pop-up that Get Local opens for a guest showed its box's words cut off as \"LOCAL: TOWN, Z\" (175px of words in 154px of box at 390, 124px at 360). Jason's drawing of Nov 12 (its words, capitals, the map tile, GO, LOG IN | NOT SURE?) is kept as it is.",
+ "changes": [
+  {
+   "what": "On a phone, the place pop-up's box reads \"LOCAL: TOWN, ZIP\" in full: the words are a little smaller, and the bar and its map tile are a little narrower. Computers are unchanged.",
+   "where": "https://traversence.com/directory/"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "website/js/location-scope.js from the live copy (Sync 2026-12-02 13:49 UTC), one line of the pop-up's style string (:297): at 420px and below the box's words are .95rem with no extra letter spacing, the bar's side margins .7rem and the map tile 2.8rem. It is loaded on every page (tv_asset_v, so the new copy is fetched on release). Test: tools/design-tests/place-popup.cjs on the live page at 390, 360 and 1280, the build's script served in its place: before 7 of 9 (cut off at 390 and 360), after 9 of 9. Screens: handoffs/place-popup/screens/popup-390-before.png and -after.png. Words unchanged, no FAQ entry. Way back: the previous location-scope.js."
+}
