@@ -1,24 +1,26 @@
 {
- "at": "2026-12-02T10:00:35.501Z",
+ "at": "2026-12-02T14:22:45.363Z",
  "site": "https://traversence.com",
- "run_url": "https://github.com/degraffics/traversence/actions/runs/46849451112",
+ "run_url": "https://github.com/degraffics/traversence/actions/runs/46898964853",
  "staging": "https://staging.trvgo.us",
  "signed_in": true,
  "full": false,
- "budget_s": 720,
- "took_s": 423,
+ "budget_s": 1400,
+ "took_s": 872,
  "guides": {
   "source": "endpoint",
   "total": 6,
   "this_run": [
-   "town:73",
-   "town:84"
+   "town:66",
+   "town:67",
+   "town:68",
+   "town:72"
   ],
   "per_run": 4
  },
  "rotation": {
-  "from": 4,
-  "next": 0
+  "from": 0,
+  "next": 4
  },
  "measures": {
   "eat-near-me": 3,
@@ -35,7 +37,7 @@
    "goal": true,
    "stuck": "",
    "steps": {
-    "taps": 3,
+    "taps": 2,
     "pages": 2,
     "limit": 3,
     "over": false
@@ -66,15 +68,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1455
+     "ms": 1729
     },
     {
      "page": "/listing/view.php?id=7952",
-     "ms": 2181
+     "ms": 2380
     }
    ],
    "where": "live",
-   "ms": 40820
+   "ms": 39444
   },
   {
    "id": "eat-near-me",
@@ -116,15 +118,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1682
+     "ms": 1870
     },
     {
      "page": "/listing/view.php?id=7952",
-     "ms": 2245
+     "ms": 2379
     }
    ],
    "where": "live",
-   "ms": 39116
+   "ms": 39566
   },
   {
    "id": "town-guide",
@@ -149,25 +151,25 @@
    },
    "problems": [],
    "notes": [
-    "the town: Phoenix, AZ"
+    "the town: Dana Point, CA"
    ],
    "pages": [
     "/",
-    "/hub/?town=phoenix-az-2"
+    "/hub/?cluster=cluster-auto-laguna-niguel"
    ],
    "shots": [],
    "timings": [
     {
      "page": "/",
-     "ms": 1163
+     "ms": 1419
     },
     {
-     "page": "/hub/?town=phoenix-az-2",
-     "ms": 2573
+     "page": "/hub/?cluster=cluster-auto-laguna-niguel",
+     "ms": 2708
     }
    ],
    "where": "live",
-   "ms": 10133
+   "ms": 10738
   },
   {
    "id": "search-typo",
@@ -195,7 +197,7 @@
      "kind": "surprise",
      "rule": "V06",
      "page": "/hub/?cluster=cluster-auto-show-low",
-     "what": "the page jumps as it loads (layout shift 0.52)"
+     "what": "the page jumps as it loads (layout shift 0.32)"
     }
    ],
    "notes": [],
@@ -207,22 +209,22 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1715
+     "ms": 1364
     },
     {
      "page": "/hub/?cluster=cluster-auto-show-low",
-     "ms": 2853
+     "ms": 4855
     }
    ],
    "where": "live",
-   "ms": 11373
+   "ms": 13139
   },
   {
    "id": "set-place",
    "kind": "core",
    "title": "Set my place and distance",
    "who": "guest",
-   "status": "issues",
+   "status": "passed",
    "goal": true,
    "stuck": "",
    "steps": {
@@ -234,18 +236,11 @@
    "counts": {
     "dead_ends": 0,
     "surprises": 0,
-    "accuracy": 1,
+    "accuracy": 0,
     "clarity": 0,
     "slow": 0
    },
-   "problems": [
-    {
-     "kind": "accuracy",
-     "rule": "J02",
-     "page": "/directory/",
-     "what": "Show Low opened within any distance, not 10 mi (decisions/0053)"
-    }
-   ],
+   "problems": [],
    "notes": [
     "after choosing a distance: 2,621 businesses within 25 mi of Show Low, AZ"
    ],
@@ -256,11 +251,11 @@
    "timings": [
     {
      "page": "/directory/",
-     "ms": 1018
+     "ms": 1259
     }
    ],
    "where": "live",
-   "ms": 11777
+   "ms": 12135
   },
   {
    "id": "sign-in",
@@ -296,15 +291,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1510
+     "ms": 2659
     },
     {
      "page": "/login.php",
-     "ms": 1824
+     "ms": 2108
     }
    ],
    "where": "live",
-   "ms": 14419
+   "ms": 19507
   },
   {
    "id": "sign-out",
@@ -337,15 +332,15 @@
    "timings": [
     {
      "page": "/user/dashboard.php",
-     "ms": 1316
+     "ms": 1765
     },
     {
      "page": "/",
-     "ms": 1528
+     "ms": 1568
     }
    ],
    "where": "live",
-   "ms": 5484
+   "ms": 6028
   },
   {
    "id": "my-listing",
@@ -378,45 +373,76 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1484
+     "ms": 1952
     },
     {
      "page": "/listing/view.php?id=8916",
-     "ms": 2111
+     "ms": 2470
     }
    ],
    "where": "live",
-   "ms": 4131
+   "ms": 4982
   },
   {
    "id": "sign-up",
    "kind": "core",
    "title": "Sign up (all steps)",
    "who": "guest",
-   "status": "skipped",
-   "notes": [
-    "Runs on staging on Mondays and Thursdays (and in a full run, or Run workflow naming it in PATHS_ONLY), to keep GitHub's run minutes down."
-   ],
-   "problems": [],
+   "status": "failed",
+   "goal": false,
+   "stuck": "",
    "steps": {
-    "taps": 0,
-    "pages": 0,
+    "taps": 4,
+    "pages": 2,
     "limit": 5,
     "over": false
    },
-   "counts": {},
-   "changes": true
+   "counts": {
+    "dead_ends": 1,
+    "surprises": 0,
+    "accuracy": 0,
+    "clarity": 0,
+    "slow": 0
+   },
+   "problems": [
+    {
+     "kind": "dead_end",
+     "rule": "J01",
+     "page": "/login.php?tab=create",
+     "what": "Create account didn't say \"Check your email\""
+    }
+   ],
+   "notes": [],
+   "pages": [
+    "/",
+    "/login.php?tab=create"
+   ],
+   "shots": [
+    "path-sign-up-guest-1-notsent.png"
+   ],
+   "timings": [
+    {
+     "page": "/",
+     "ms": 2696
+    },
+    {
+     "page": "/login.php?tab=create",
+     "ms": 2540
+    }
+   ],
+   "where": "staging",
+   "ms": 48668
   },
   {
    "id": "like-guest",
    "kind": "core",
    "title": "Like as a guest (3, then Keep going as a guest)",
    "who": "guest",
-   "status": "passed",
-   "goal": true,
+   "status": "failed",
+   "goal": false,
    "stuck": "",
    "steps": {
-    "taps": 5,
+    "taps": 4,
     "pages": 4,
     "limit": 5,
     "over": false
@@ -424,39 +450,46 @@
    "counts": {
     "dead_ends": 0,
     "surprises": 0,
-    "accuracy": 0,
+    "accuracy": 1,
     "clarity": 0,
     "slow": 0
    },
-   "problems": [],
+   "problems": [
+    {
+     "kind": "accuracy",
+     "rule": "J02",
+     "page": "/journeys/suggested.php?id=15",
+     "what": "after several likes, the account panel with Keep going as a guest didn't come, or the like didn't take; the likes answered: 200 liked | 200 liked | 200 liked"
+    }
+   ],
    "notes": [],
    "pages": [
-    "/journeys/suggested.php?id=8",
-    "/journeys/suggested.php?id=10",
-    "/journeys/suggested.php?id=32",
-    "/journeys/suggested.php?id=9"
+    "/journeys/suggested.php?id=7",
+    "/journeys/suggested.php?id=28",
+    "/journeys/suggested.php?id=14",
+    "/journeys/suggested.php?id=15"
    ],
    "shots": [],
    "timings": [
     {
-     "page": "/journeys/suggested.php?id=8",
-     "ms": 1568
+     "page": "/journeys/suggested.php?id=7",
+     "ms": 1688
     },
     {
-     "page": "/journeys/suggested.php?id=10",
-     "ms": 1210
+     "page": "/journeys/suggested.php?id=28",
+     "ms": 2053
     },
     {
-     "page": "/journeys/suggested.php?id=32",
-     "ms": 1229
+     "page": "/journeys/suggested.php?id=14",
+     "ms": 1453
     },
     {
-     "page": "/journeys/suggested.php?id=9",
-     "ms": 1200
+     "page": "/journeys/suggested.php?id=15",
+     "ms": 1429
     }
    ],
    "where": "staging",
-   "ms": 12952
+   "ms": 42906
   },
   {
    "id": "like-member",
@@ -465,7 +498,7 @@
    "who": "member",
    "status": "skipped",
    "notes": [
-    "Runs on staging on Mondays and Thursdays (and in a full run, or Run workflow naming it in PATHS_ONLY), to keep GitHub's run minutes down."
+    "runs in the full run only (Mondays, or Run workflow with \"full\"): 100 likes at a person's pace take about 7 minutes"
    ],
    "problems": [],
    "steps": {
@@ -475,7 +508,7 @@
     "over": false
    },
    "counts": {},
-   "changes": true
+   "where": "staging"
   },
   {
    "id": "comment",
@@ -501,188 +534,442 @@
    "problems": [],
    "notes": [],
    "pages": [
-    "/journeys/suggested.php?id=8"
+    "/journeys/suggested.php?id=14"
    ],
    "shots": [],
    "timings": [
     {
-     "page": "/journeys/suggested.php?id=8",
-     "ms": 1630
+     "page": "/journeys/suggested.php?id=14",
+     "ms": 1793
     }
    ],
    "where": "staging",
-   "ms": 7287
+   "ms": 7548
   },
   {
    "id": "claim",
    "kind": "core",
    "title": "Claim my business",
    "who": "member",
-   "status": "skipped",
-   "notes": [
-    "Runs on staging on Mondays and Thursdays (and in a full run, or Run workflow naming it in PATHS_ONLY), to keep GitHub's run minutes down."
-   ],
-   "problems": [],
+   "status": "passed",
+   "goal": true,
+   "stuck": "",
    "steps": {
-    "taps": 0,
-    "pages": 0,
+    "taps": 3,
+    "pages": 2,
     "limit": 5,
     "over": false
    },
-   "counts": {},
-   "changes": true
+   "counts": {
+    "dead_ends": 0,
+    "surprises": 0,
+    "accuracy": 0,
+    "clarity": 0,
+    "slow": 0
+   },
+   "problems": [],
+   "notes": [
+    "the claim stands at: Managed by owner"
+   ],
+   "pages": [
+    "/listing/view.php?id=9033",
+    "/claim.php?listing=9033"
+   ],
+   "shots": [],
+   "timings": [
+    {
+     "page": "/listing/view.php?id=9033",
+     "ms": 1864
+    },
+    {
+     "page": "/claim.php?listing=9033",
+     "ms": 2273
+    }
+   ],
+   "where": "staging",
+   "ms": 32677
   },
   {
    "id": "edit-listing",
    "kind": "core",
    "title": "Edit my listing",
    "who": "owner",
-   "status": "skipped",
-   "notes": [
-    "Runs on staging on Mondays and Thursdays (and in a full run, or Run workflow naming it in PATHS_ONLY), to keep GitHub's run minutes down."
-   ],
-   "problems": [],
+   "status": "passed",
+   "goal": true,
+   "stuck": "",
    "steps": {
-    "taps": 0,
-    "pages": 0,
+    "taps": 3,
+    "pages": 4,
     "limit": 5,
     "over": false
    },
-   "counts": {},
-   "changes": true
+   "counts": {
+    "dead_ends": 0,
+    "surprises": 0,
+    "accuracy": 0,
+    "clarity": 0,
+    "slow": 0
+   },
+   "problems": [],
+   "notes": [],
+   "pages": [
+    "/business/9035",
+    "/listing/businessportal.php?id=9035",
+    "/listing/view.php?id=9035",
+    "/listing/businessportal.php?id=9035"
+   ],
+   "shots": [],
+   "timings": [
+    {
+     "page": "/business/9035",
+     "ms": 2454
+    },
+    {
+     "page": "/listing/businessportal.php?id=9035",
+     "ms": 2348
+    },
+    {
+     "page": "/listing/view.php?id=9035",
+     "ms": 2781
+    }
+   ],
+   "where": "staging",
+   "ms": 17167
   },
   {
    "id": "market-post",
    "kind": "core",
    "title": "Post on the Marketplace",
    "who": "member",
-   "status": "skipped",
-   "notes": [
-    "Runs on staging on Mondays and Thursdays (and in a full run, or Run workflow naming it in PATHS_ONLY), to keep GitHub's run minutes down."
-   ],
-   "problems": [],
+   "status": "passed",
+   "goal": true,
+   "stuck": "",
    "steps": {
-    "taps": 0,
-    "pages": 0,
+    "taps": 5,
+    "pages": 3,
     "limit": 5,
     "over": false
    },
-   "counts": {},
-   "changes": true
+   "counts": {
+    "dead_ends": 0,
+    "surprises": 0,
+    "accuracy": 0,
+    "clarity": 0,
+    "slow": 0
+   },
+   "problems": [],
+   "notes": [
+    "the post's status: SHOWING"
+   ],
+   "pages": [
+    "/market/",
+    "/user/market/?new=1",
+    "/user/market/?x=1796220805604#p4"
+   ],
+   "shots": [],
+   "timings": [
+    {
+     "page": "/market/",
+     "ms": 1694
+    },
+    {
+     "page": "/user/market/?new=1",
+     "ms": 2132
+    }
+   ],
+   "where": "staging",
+   "ms": 14903
   },
   {
    "id": "message-business",
    "kind": "core",
    "title": "Message a business",
    "who": "member",
-   "status": "skipped",
-   "notes": [
-    "Runs on staging on Mondays and Thursdays (and in a full run, or Run workflow naming it in PATHS_ONLY), to keep GitHub's run minutes down."
-   ],
-   "problems": [],
+   "status": "passed",
+   "goal": true,
+   "stuck": "",
    "steps": {
-    "taps": 0,
-    "pages": 0,
+    "taps": 1,
+    "pages": 1,
     "limit": 5,
     "over": false
    },
-   "counts": {},
-   "changes": true
+   "counts": {
+    "dead_ends": 0,
+    "surprises": 0,
+    "accuracy": 0,
+    "clarity": 0,
+    "slow": 0
+   },
+   "problems": [],
+   "notes": [
+    "starts at the conversation: the test listing's own page is hidden from members, so its Message button can't be tapped",
+    "messages can't be deleted (BizMessages has no remove): the test message stays until staging's refresh"
+   ],
+   "pages": [
+    "/user/dashboard.php#addressbook:biz=9035"
+   ],
+   "shots": [],
+   "timings": [
+    {
+     "page": "/user/dashboard.php#addressbook:biz=9035",
+     "ms": 1738
+    }
+   ],
+   "where": "staging",
+   "ms": 16641
   },
   {
    "id": "join-group",
    "kind": "core",
    "title": "Join a group",
    "who": "member",
-   "status": "skipped",
-   "notes": [
-    "Runs on staging on Mondays and Thursdays (and in a full run, or Run workflow naming it in PATHS_ONLY), to keep GitHub's run minutes down."
-   ],
-   "problems": [],
+   "status": "stuck",
+   "goal": false,
+   "stuck": "no groups listed on Community: \"Community groups Groups for any interest, pastime or cause, and local groups for a town or area. Anyone can find a group; only members see i\"",
    "steps": {
     "taps": 0,
-    "pages": 0,
+    "pages": 1,
     "limit": 5,
     "over": false
    },
-   "counts": {},
-   "changes": true
+   "counts": {
+    "dead_ends": 0,
+    "surprises": 0,
+    "accuracy": 0,
+    "clarity": 0,
+    "slow": 0
+   },
+   "problems": [],
+   "notes": [],
+   "pages": [
+    "/community/"
+   ],
+   "shots": [
+    "path-join-group-member-1-nogroups.png"
+   ],
+   "timings": [
+    {
+     "page": "/community/",
+     "ms": 1700
+    }
+   ],
+   "where": "staging",
+   "ms": 16784
   },
   {
    "id": "staff-report",
    "kind": "core",
    "title": "Staff: decide a report",
    "who": "staff-ops-staff",
-   "status": "skipped",
-   "notes": [
-    "Runs on staging on Mondays and Thursdays (and in a full run, or Run workflow naming it in PATHS_ONLY), to keep GitHub's run minutes down."
-   ],
-   "problems": [],
+   "status": "issues",
+   "goal": true,
+   "stuck": "",
    "steps": {
-    "taps": 0,
-    "pages": 0,
+    "taps": 3,
+    "pages": 1,
     "limit": 5,
     "over": false
    },
-   "counts": {},
-   "changes": true
+   "counts": {
+    "dead_ends": 0,
+    "surprises": 1,
+    "accuracy": 0,
+    "clarity": 0,
+    "slow": 1
+   },
+   "problems": [
+    {
+     "kind": "slow",
+     "rule": "D02",
+     "page": "/admin/dashboard/stream",
+     "what": "took 5.9 s to open"
+    },
+    {
+     "kind": "surprise",
+     "rule": "V06",
+     "page": "/admin/dashboard/stream",
+     "what": "2 dialogs open on top of each other"
+    }
+   ],
+   "notes": [],
+   "pages": [
+    "/admin/dashboard/stream"
+   ],
+   "shots": [
+    "path-staff-report-staff-ops-staff-1-stacked.png"
+   ],
+   "timings": [
+    {
+     "page": "/admin/dashboard/stream",
+     "ms": 5866
+    }
+   ],
+   "where": "staging",
+   "ms": 28132
   },
   {
    "id": "staff-like-check",
    "kind": "core",
    "title": "Staff: decide a like check",
    "who": "staff-ops-staff",
-   "status": "skipped",
-   "notes": [
-    "Runs on staging on Mondays and Thursdays (and in a full run, or Run workflow naming it in PATHS_ONLY), to keep GitHub's run minutes down."
-   ],
-   "problems": [],
+   "status": "passed",
+   "goal": true,
+   "stuck": "",
    "steps": {
-    "taps": 0,
-    "pages": 0,
+    "taps": 2,
+    "pages": 1,
     "limit": 5,
     "over": false
    },
-   "counts": {},
-   "changes": true
+   "counts": {
+    "dead_ends": 0,
+    "surprises": 0,
+    "accuracy": 0,
+    "clarity": 0,
+    "slow": 1
+   },
+   "problems": [
+    {
+     "kind": "slow",
+     "rule": "D02",
+     "page": "/admin/dashboard/stream#case=likes%3Achecks",
+     "what": "took 5.2 s to open"
+    }
+   ],
+   "notes": [],
+   "pages": [
+    "/admin/dashboard/stream#case=likes%3Achecks"
+   ],
+   "shots": [],
+   "timings": [
+    {
+     "page": "/admin/dashboard/stream#case=likes%3Achecks",
+     "ms": 5200
+    }
+   ],
+   "where": "staging",
+   "ms": 14448
   },
   {
    "id": "staff-held-post",
    "kind": "core",
    "title": "Staff: decide a held Marketplace post",
    "who": "staff-ops-staff",
-   "status": "skipped",
-   "notes": [
-    "Runs on staging on Mondays and Thursdays (and in a full run, or Run workflow naming it in PATHS_ONLY), to keep GitHub's run minutes down."
-   ],
-   "problems": [],
+   "status": "passed",
+   "goal": true,
+   "stuck": "",
    "steps": {
-    "taps": 0,
-    "pages": 0,
+    "taps": 1,
+    "pages": 1,
     "limit": 5,
     "over": false
    },
-   "counts": {},
-   "changes": true
+   "counts": {
+    "dead_ends": 0,
+    "surprises": 0,
+    "accuracy": 0,
+    "clarity": 0,
+    "slow": 1
+   },
+   "problems": [
+    {
+     "kind": "slow",
+     "rule": "D02",
+     "page": "/admin/dashboard/stream#case=mkt%3Aheld",
+     "what": "took 6.0 s to open"
+    }
+   ],
+   "notes": [],
+   "pages": [
+    "/admin/dashboard/stream#case=mkt%3Aheld"
+   ],
+   "shots": [],
+   "timings": [
+    {
+     "page": "/admin/dashboard/stream#case=mkt%3Aheld",
+     "ms": 6030
+    }
+   ],
+   "where": "staging",
+   "ms": 20028
   },
   {
    "id": "send-order",
    "kind": "core",
    "title": "Staff: send an order",
    "who": "staff-sal-staff",
-   "status": "skipped",
-   "notes": [
-    "Runs on staging on Mondays and Thursdays (and in a full run, or Run workflow naming it in PATHS_ONLY), to keep GitHub's run minutes down."
-   ],
-   "problems": [],
+   "status": "failed",
+   "goal": false,
+   "stuck": "",
    "steps": {
-    "taps": 0,
-    "pages": 0,
+    "taps": 7,
+    "pages": 3,
     "limit": 5,
-    "over": false
+    "over": true
    },
-   "counts": {},
-   "changes": true
+   "counts": {
+    "dead_ends": 1,
+    "surprises": 2,
+    "accuracy": 0,
+    "clarity": 0,
+    "slow": 1
+   },
+   "problems": [
+    {
+     "kind": "slow",
+     "rule": "D02",
+     "page": "/admin/backoffice/orders",
+     "what": "took 4.1 s to open"
+    },
+    {
+     "kind": "surprise",
+     "rule": "V06",
+     "page": "/admin/backoffice/orders/14",
+     "what": "the page jumps as it loads (layout shift 0.83)"
+    },
+    {
+     "kind": "surprise",
+     "rule": "V06",
+     "page": "/admin/backoffice/orders/14",
+     "what": "the page jumps as it loads (layout shift 0.76)"
+    },
+    {
+     "kind": "dead_end",
+     "rule": "J01",
+     "page": "/admin/backoffice/orders/14",
+     "what": "Send didn't say sent: Error:Every printed item needs a proof first (Creative Service · 1: no proof yet). Add a proof under"
+    },
+    {
+     "kind": "steps",
+     "rule": "J01",
+     "page": "/admin/backoffice/orders/14",
+     "what": "7 taps to the goal (the measure is 5 or fewer)"
+    }
+   ],
+   "notes": [],
+   "pages": [
+    "/admin/backoffice/orders",
+    "/admin/backoffice/orders/13",
+    "/admin/backoffice/orders/14"
+   ],
+   "shots": [],
+   "timings": [
+    {
+     "page": "/admin/backoffice/orders",
+     "ms": 4068
+    },
+    {
+     "page": "/admin/backoffice/orders/13",
+     "ms": 5790
+    },
+    {
+     "page": "/admin/backoffice/orders/14",
+     "ms": 12535
+    }
+   ],
+   "where": "staging",
+   "ms": 40901
   },
   {
    "id": "1a:st-johns:eat",
@@ -717,15 +1004,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1241
+     "ms": 1412
     },
     {
      "page": "/listing/view.php?id=8024",
-     "ms": 2017
+     "ms": 2160
     }
    ],
    "where": "live",
-   "ms": 8437
+   "ms": 8852
   },
   {
    "id": "1a:st-johns:stay",
@@ -760,22 +1047,22 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1080
+     "ms": 1274
     },
     {
      "page": "/listing/view.php?id=4838",
-     "ms": 2065
+     "ms": 2106
     }
    ],
    "where": "live",
-   "ms": 8356
+   "ms": 8727
   },
   {
    "id": "1a:st-johns:see",
    "kind": "town",
    "title": "St. Johns: things to see",
    "who": "guest",
-   "status": "issues",
+   "status": "passed",
    "goal": true,
    "stuck": "",
    "steps": {
@@ -786,19 +1073,12 @@
    },
    "counts": {
     "dead_ends": 0,
-    "surprises": 1,
+    "surprises": 0,
     "accuracy": 0,
     "clarity": 0,
     "slow": 0
    },
-   "problems": [
-    {
-     "kind": "surprise",
-     "rule": "V06",
-     "page": "/hub/?cluster=cluster-1a-st-johns",
-     "what": "the page jumps as it loads (layout shift 0.35)"
-    }
-   ],
+   "problems": [],
    "notes": [
     "7 results"
    ],
@@ -810,15 +1090,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1077
+     "ms": 1269
     },
     {
      "page": "/hub/?cluster=cluster-1a-st-johns",
-     "ms": 2644
+     "ms": 3131
     }
    ],
    "where": "live",
-   "ms": 10909
+   "ms": 11721
   },
   {
    "id": "1a:st-johns:guide",
@@ -851,15 +1131,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1056
+     "ms": 1275
     },
     {
      "page": "/hub/?cluster=cluster-1a-st-johns",
-     "ms": 2520
+     "ms": 2942
     }
    ],
    "where": "live",
-   "ms": 10051
+   "ms": 10784
   },
   {
    "id": "1a:springerville:eat",
@@ -894,15 +1174,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1067
+     "ms": 1273
     },
     {
      "page": "/listing/view.php?id=8039",
-     "ms": 2033
+     "ms": 2119
     }
    ],
    "where": "live",
-   "ms": 8449
+   "ms": 8853
   },
   {
    "id": "1a:springerville:stay",
@@ -937,15 +1217,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1090
+     "ms": 1270
     },
     {
      "page": "/listing/view.php?id=6268",
-     "ms": 1926
+     "ms": 2111
     }
    ],
    "where": "live",
-   "ms": 8412
+   "ms": 8904
   },
   {
    "id": "1a:springerville:see",
@@ -980,22 +1260,22 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1056
+     "ms": 1281
     },
     {
      "page": "/listing/view.php?id=8615",
-     "ms": 1931
+     "ms": 2093
     }
    ],
    "where": "live",
-   "ms": 8302
+   "ms": 8836
   },
   {
    "id": "1a:springerville:guide",
    "kind": "town",
    "title": "Springerville: read its guide",
    "who": "guest",
-   "status": "issues",
+   "status": "passed",
    "goal": true,
    "stuck": "",
    "steps": {
@@ -1006,19 +1286,12 @@
    },
    "counts": {
     "dead_ends": 0,
-    "surprises": 1,
+    "surprises": 0,
     "accuracy": 0,
     "clarity": 0,
     "slow": 0
    },
-   "problems": [
-    {
-     "kind": "surprise",
-     "rule": "V06",
-     "page": "/hub/?cluster=cluster-1b-round-valley",
-     "what": "the page jumps as it loads (layout shift 0.45)"
-    }
-   ],
+   "problems": [],
    "notes": [],
    "pages": [
     "/",
@@ -1028,15 +1301,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1146
+     "ms": 1281
     },
     {
      "page": "/hub/?cluster=cluster-1b-round-valley",
-     "ms": 2689
+     "ms": 3352
     }
    ],
    "where": "live",
-   "ms": 10476
+   "ms": 11388
   },
   {
    "id": "1a:eagar:eat",
@@ -1071,15 +1344,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1059
+     "ms": 1275
     },
     {
      "page": "/listing/view.php?id=7986",
-     "ms": 1977
+     "ms": 2169
     }
    ],
    "where": "live",
-   "ms": 8032
+   "ms": 8557
   },
   {
    "id": "1a:eagar:stay",
@@ -1114,15 +1387,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1063
+     "ms": 1281
     },
     {
      "page": "/listing/view.php?id=7932",
-     "ms": 1874
+     "ms": 2092
     }
    ],
    "where": "live",
-   "ms": 7975
+   "ms": 8537
   },
   {
    "id": "1a:eagar:see",
@@ -1157,22 +1430,22 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1055
+     "ms": 1284
     },
     {
      "page": "/listing/view.php?id=8615",
-     "ms": 1907
+     "ms": 2148
     }
    ],
    "where": "live",
-   "ms": 7958
+   "ms": 8550
   },
   {
    "id": "1a:eagar:guide",
    "kind": "town",
    "title": "Eagar: read its guide",
    "who": "guest",
-   "status": "issues",
+   "status": "passed",
    "goal": true,
    "stuck": "",
    "steps": {
@@ -1183,19 +1456,12 @@
    },
    "counts": {
     "dead_ends": 0,
-    "surprises": 1,
+    "surprises": 0,
     "accuracy": 0,
     "clarity": 0,
     "slow": 0
    },
-   "problems": [
-    {
-     "kind": "surprise",
-     "rule": "V06",
-     "page": "/hub/?cluster=cluster-1b-round-valley",
-     "what": "the page jumps as it loads (layout shift 0.30)"
-    }
-   ],
+   "problems": [],
    "notes": [],
    "pages": [
     "/",
@@ -1205,15 +1471,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1051
+     "ms": 1328
     },
     {
      "page": "/hub/?cluster=cluster-1b-round-valley",
-     "ms": 2431
+     "ms": 3321
     }
    ],
    "where": "live",
-   "ms": 9803
+   "ms": 11068
   },
   {
    "id": "1a:show-low:eat",
@@ -1248,15 +1514,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1084
+     "ms": 1411
     },
     {
      "page": "/listing/view.php?id=7952",
-     "ms": 2085
+     "ms": 2244
     }
    ],
    "where": "live",
-   "ms": 8319
+   "ms": 8911
   },
   {
    "id": "1a:show-low:stay",
@@ -1291,15 +1557,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1063
+     "ms": 1319
     },
     {
      "page": "/listing/view.php?id=6242",
-     "ms": 1882
+     "ms": 2153
     }
    ],
    "where": "live",
-   "ms": 8106
+   "ms": 8782
   },
   {
    "id": "1a:show-low:see",
@@ -1334,15 +1600,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1074
+     "ms": 1281
     },
     {
      "page": "/listing/view.php?id=8605",
-     "ms": 1962
+     "ms": 2148
     }
    ],
    "where": "live",
-   "ms": 8170
+   "ms": 8690
   },
   {
    "id": "1a:show-low:guide",
@@ -1370,7 +1636,7 @@
      "kind": "surprise",
      "rule": "V06",
      "page": "/hub/?cluster=cluster-auto-show-low",
-     "what": "the page jumps as it loads (layout shift 0.32)"
+     "what": "the page jumps as it loads (layout shift 0.31)"
     }
    ],
    "notes": [],
@@ -1382,15 +1648,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1091
+     "ms": 1296
     },
     {
      "page": "/hub/?cluster=cluster-auto-show-low",
-     "ms": 2640
+     "ms": 3519
     }
    ],
    "where": "live",
-   "ms": 10171
+   "ms": 11370
   },
   {
    "id": "1a:holbrook:eat",
@@ -1425,15 +1691,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1061
+     "ms": 1268
     },
     {
      "page": "/listing/view.php?id=8055",
-     "ms": 1940
+     "ms": 2221
     }
    ],
    "where": "live",
-   "ms": 8145
+   "ms": 8755
   },
   {
    "id": "1a:holbrook:stay",
@@ -1468,15 +1734,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1057
+     "ms": 1286
     },
     {
      "page": "/listing/view.php?id=6279",
-     "ms": 1910
+     "ms": 2105
     }
    ],
    "where": "live",
-   "ms": 8147
+   "ms": 8695
   },
   {
    "id": "1a:holbrook:see",
@@ -1511,15 +1777,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1053
+     "ms": 1292
     },
     {
      "page": "/listing/view.php?id=6816",
-     "ms": 1985
+     "ms": 2161
     }
    ],
    "where": "live",
-   "ms": 8180
+   "ms": 8710
   },
   {
    "id": "1a:holbrook:guide",
@@ -1547,7 +1813,7 @@
      "kind": "surprise",
      "rule": "V06",
      "page": "/hub/?cluster=cluster-auto-holbrook",
-     "what": "the page jumps as it loads (layout shift 0.41)"
+     "what": "the page jumps as it loads (layout shift 0.38)"
     }
    ],
    "notes": [],
@@ -1559,15 +1825,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1058
+     "ms": 1275
     },
     {
      "page": "/hub/?cluster=cluster-auto-holbrook",
-     "ms": 2497
+     "ms": 3437
     }
    ],
    "where": "live",
-   "ms": 9994
+   "ms": 11251
   },
   {
    "id": "1a:winslow:eat",
@@ -1602,15 +1868,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1149
+     "ms": 1312
     },
     {
      "page": "/place/landmark.php?id=900001728",
-     "ms": 1957
+     "ms": 2252
     }
    ],
    "where": "live",
-   "ms": 10208
+   "ms": 10799
   },
   {
    "id": "1a:winslow:stay",
@@ -1651,11 +1917,11 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1068
+     "ms": 1369
     }
    ],
    "where": "live",
-   "ms": 7209
+   "ms": 7641
   },
   {
    "id": "1a:winslow:see",
@@ -1697,15 +1963,15 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1052
+     "ms": 1455
     },
     {
      "page": "/login.php",
-     "ms": 1991
+     "ms": 2214
     }
    ],
    "where": "live",
-   "ms": 10156
+   "ms": 10872
   },
   {
    "id": "1a:winslow:guide",
@@ -1746,73 +2012,156 @@
    "timings": [
     {
      "page": "/",
-     "ms": 1057
+     "ms": 1283
     }
    ],
    "where": "live",
-   "ms": 6968
+   "ms": 7300
   },
   {
    "id": "plan-buy",
    "kind": "core",
    "title": "Buy a plan (sandbox)",
    "who": "member",
-   "status": "skipped",
-   "notes": [
-    "Runs on staging on Mondays and Thursdays (and in a full run, or Run workflow naming it in PATHS_ONLY), to keep GitHub's run minutes down."
-   ],
-   "problems": [],
+   "status": "failed",
+   "goal": false,
+   "stuck": "",
    "steps": {
-    "taps": 0,
-    "pages": 0,
+    "taps": 3,
+    "pages": 2,
     "limit": 5,
     "over": false
    },
-   "counts": {},
-   "changes": true
+   "counts": {
+    "dead_ends": 1,
+    "surprises": 0,
+    "accuracy": 0,
+    "clarity": 0,
+    "slow": 0
+   },
+   "problems": [
+    {
+     "kind": "dead_end",
+     "rule": "J01",
+     "page": "/qr/cart.php",
+     "what": "paying in the sandbox said: \"We couldn't reach QuickBooks Payments from this page. Nothing was charged.\" (the card's token request to Intuit: Intuit answered 400; the browser said: Access to fetch at 'https://sandbox.api.intuit.com/quickbooks/v4/payments/tokens' from origin 'https://staging.trvgo.us' has been blocked by CORS policy: Respon; the request failed: net::ERR_FAILED)"
+    }
+   ],
+   "notes": [
+    "the plan: Personal Plus"
+   ],
+   "pages": [
+    "/shop/",
+    "/qr/cart.php"
+   ],
+   "shots": [
+    "path-plan-buy-member-1-declined.png"
+   ],
+   "timings": [
+    {
+     "page": "/shop/",
+     "ms": 1667
+    },
+    {
+     "page": "/qr/cart.php",
+     "ms": 1529
+    }
+   ],
+   "where": "staging",
+   "ms": 17968
   },
   {
    "id": "shop-buy",
    "kind": "core",
    "title": "Buy from the Shop (sandbox)",
    "who": "member",
-   "status": "skipped",
-   "notes": [
-    "Runs on staging on Mondays and Thursdays (and in a full run, or Run workflow naming it in PATHS_ONLY), to keep GitHub's run minutes down."
-   ],
-   "problems": [],
+   "status": "failed",
+   "goal": false,
+   "stuck": "",
    "steps": {
-    "taps": 0,
-    "pages": 0,
+    "taps": 3,
+    "pages": 2,
     "limit": 5,
     "over": false
    },
-   "counts": {},
-   "changes": true
+   "counts": {
+    "dead_ends": 1,
+    "surprises": 0,
+    "accuracy": 0,
+    "clarity": 0,
+    "slow": 0
+   },
+   "problems": [
+    {
+     "kind": "dead_end",
+     "rule": "J01",
+     "page": "/qr/cart.php",
+     "what": "paying in the sandbox said: \"We couldn't reach QuickBooks Payments from this page. Nothing was charged.\" (the card's token request to Intuit: Intuit answered 400; the browser said: Access to fetch at 'https://sandbox.api.intuit.com/quickbooks/v4/payments/tokens' from origin 'https://staging.trvgo.us' has been blocked by CORS policy: Respon; the request failed: net::ERR_FAILED)"
+    }
+   ],
+   "notes": [],
+   "pages": [
+    "/shop/",
+    "/qr/cart.php"
+   ],
+   "shots": [
+    "path-shop-buy-member-1-declined.png"
+   ],
+   "timings": [
+    {
+     "page": "/shop/",
+     "ms": 1707
+    },
+    {
+     "page": "/qr/cart.php",
+     "ms": 1529
+    }
+   ],
+   "where": "staging",
+   "ms": 17989
   },
   {
    "id": "market-buy",
    "kind": "core",
    "title": "Buy on the Marketplace (sandbox)",
    "who": "member",
-   "status": "skipped",
-   "notes": [
-    "Runs on staging on Mondays and Thursdays (and in a full run, or Run workflow naming it in PATHS_ONLY), to keep GitHub's run minutes down."
-   ],
-   "problems": [],
+   "status": "stuck",
+   "goal": false,
+   "stuck": "no test business item on the Marketplace",
    "steps": {
     "taps": 0,
-    "pages": 0,
+    "pages": 1,
     "limit": 5,
     "over": false
    },
-   "counts": {},
-   "changes": true
+   "counts": {
+    "dead_ends": 0,
+    "surprises": 0,
+    "accuracy": 0,
+    "clarity": 0,
+    "slow": 0
+   },
+   "problems": [],
+   "notes": [],
+   "pages": [
+    "/market/"
+   ],
+   "shots": [
+    "path-market-buy-member-1-noitem.png"
+   ],
+   "timings": [
+    {
+     "page": "/market/",
+     "ms": 1656
+    }
+   ],
+   "where": "staging",
+   "ms": 1741
   },
   {
-   "id": "guide:town:73",
+   "id": "guide:town:66",
    "kind": "guide",
-   "title": "Follow the Phoenix, AZ guide",
+   "title": "Follow the Dana Point, CA guide",
    "who": "guest",
    "status": "passed",
    "goal": true,
@@ -1833,112 +2182,110 @@
    "problems": [],
    "notes": [],
    "pages": [
-    "/hub/?town=phoenix-az",
-    "/journeys/suggested.php?id=8",
-    "/listing/view.php?id=9116",
-    "/journeys/suggested.php?id=8",
-    "/place/landmark.php?id=900000029",
-    "/journeys/suggested.php?id=8",
-    "/place/landmark.php?id=900000023",
-    "/journeys/suggested.php?id=8",
-    "/listing/view.php?id=9113",
-    "/journeys/suggested.php?id=8",
-    "/place/landmark.php?id=900000030",
-    "/journeys/suggested.php?id=8",
-    "/place/recreation.php?id=f247732",
-    "/journeys/suggested.php?id=8"
+    "/hub/?town=dana-point-ca",
+    "/journeys/suggested.php?id=14",
+    "/place/landmark.php?id=900000005",
+    "/journeys/suggested.php?id=14",
+    "/place/landmark.php?id=900000004",
+    "/journeys/suggested.php?id=14",
+    "/listing/view.php?id=9033",
+    "/journeys/suggested.php?id=14",
+    "/place/landmark.php?id=900000001",
+    "/journeys/suggested.php?id=14",
+    "/place/landmark.php?id=900000003",
+    "/journeys/suggested.php?id=14",
+    "/place/landmark.php?id=900000796",
+    "/journeys/suggested.php?id=14"
    ],
    "shots": [],
    "timings": [
     {
-     "page": "/hub/?town=phoenix-az",
-     "ms": 1923
+     "page": "/hub/?town=dana-point-ca",
+     "ms": 2048
     },
     {
-     "page": "/journeys/suggested.php?id=8",
-     "ms": 1762
+     "page": "/journeys/suggested.php?id=14",
+     "ms": 1968
     },
     {
-     "page": "/listing/view.php?id=9116",
-     "ms": 1885
+     "page": "/place/landmark.php?id=900000005",
+     "ms": 2076
     },
     {
-     "page": "/place/landmark.php?id=900000029",
-     "ms": 1924
+     "page": "/place/landmark.php?id=900000004",
+     "ms": 2010
     },
     {
-     "page": "/place/landmark.php?id=900000023",
-     "ms": 1816
+     "page": "/listing/view.php?id=9033",
+     "ms": 2074
     },
     {
-     "page": "/listing/view.php?id=9113",
-     "ms": 1818
+     "page": "/place/landmark.php?id=900000001",
+     "ms": 1988
     },
     {
-     "page": "/place/landmark.php?id=900000030",
-     "ms": 2014
+     "page": "/place/landmark.php?id=900000003",
+     "ms": 2025
     },
     {
-     "page": "/place/recreation.php?id=f247732",
-     "ms": 1908
+     "page": "/place/landmark.php?id=900000796",
+     "ms": 2027
     }
    ],
    "where": "live",
-   "ms": 24206,
+   "ms": 27260,
    "guide": {
-    "key": "town:73",
-    "name": "Phoenix",
-    "url": "/hub/?town=phoenix-az",
-    "journeys": 5,
+    "key": "town:66",
+    "name": "Dana Point",
+    "url": "/hub/?town=dana-point-ca",
+    "journeys": 4,
     "stops": [
      {
-      "name": "Subway",
-      "url": "/listing/view.php?id=9116",
+      "name": "Salt Creek Beach Park",
+      "url": "/place/landmark.php?id=900000005",
+      "opened": true
+     },
+     {
+      "name": "Ocean Institute",
+      "url": "/place/landmark.php?id=900000004",
+      "opened": true
+     },
+     {
+      "name": "Starbucks",
+      "url": "/listing/view.php?id=9033",
       "opened": true,
       "phone": true,
       "open_shown": true
      },
      {
-      "name": "Executive Towers",
-      "url": "/place/landmark.php?id=900000029",
+      "name": "Doheny State Beach",
+      "url": "/place/landmark.php?id=900000001",
       "opened": true
      },
      {
-      "name": "Orpheum Theatre",
-      "url": "/place/landmark.php?id=900000023",
+      "name": "Mission San Juan Capistrano",
+      "url": "/place/landmark.php?id=900000003",
       "opened": true
      },
      {
-      "name": "Domino's",
-      "url": "/listing/view.php?id=9113",
-      "opened": true,
-      "phone": true,
-      "open_shown": true
-     },
-     {
-      "name": "Bragg's Pies Building",
-      "url": "/place/landmark.php?id=900000030",
-      "opened": true
-     },
-     {
-      "name": "Hotel San Carlos",
-      "url": "/place/recreation.php?id=f247732",
+      "name": "Chet Holifield Federal Building",
+      "url": "/place/landmark.php?id=900000796",
       "opened": true
      }
     ]
    }
   },
   {
-   "id": "guide:town:84",
+   "id": "guide:town:67",
    "kind": "guide",
-   "title": "Follow the Globe, AZ guide",
+   "title": "Follow the Laguna Niguel, CA guide",
    "who": "guest",
    "status": "passed",
    "goal": true,
    "stuck": "",
    "steps": {
     "taps": 1,
-    "pages": 10,
+    "pages": 14,
     "limit": 3,
     "over": false
    },
@@ -1952,80 +2299,334 @@
    "problems": [],
    "notes": [],
    "pages": [
-    "/hub/?town=globe-az",
-    "/journeys/suggested.php?id=40",
-    "/place/landmark.php?id=900000192",
-    "/journeys/suggested.php?id=40",
-    "/place/landmark.php?id=900000191",
-    "/journeys/suggested.php?id=40",
-    "/place/landmark.php?id=900000190",
-    "/journeys/suggested.php?id=40",
-    "/place/landmark.php?id=900000196",
-    "/journeys/suggested.php?id=40"
+    "/hub/?town=laguna-niguel-ca",
+    "/journeys/suggested.php?id=1",
+    "/listing/view.php?id=9043",
+    "/journeys/suggested.php?id=1",
+    "/place/landmark.php?id=900000003",
+    "/journeys/suggested.php?id=1",
+    "/place/landmark.php?id=900000007",
+    "/journeys/suggested.php?id=1",
+    "/listing/view.php?id=9038",
+    "/journeys/suggested.php?id=1",
+    "/place/landmark.php?id=900000006",
+    "/journeys/suggested.php?id=1",
+    "/place/landmark.php?id=900000773",
+    "/journeys/suggested.php?id=1"
    ],
    "shots": [],
    "timings": [
     {
-     "page": "/hub/?town=globe-az",
-     "ms": 1375
+     "page": "/hub/?town=laguna-niguel-ca",
+     "ms": 1918
     },
     {
-     "page": "/journeys/suggested.php?id=40",
-     "ms": 1855
+     "page": "/journeys/suggested.php?id=1",
+     "ms": 1980
     },
     {
-     "page": "/place/landmark.php?id=900000192",
-     "ms": 1865
+     "page": "/listing/view.php?id=9043",
+     "ms": 2096
     },
     {
-     "page": "/place/landmark.php?id=900000191",
-     "ms": 1812
+     "page": "/place/landmark.php?id=900000003",
+     "ms": 2008
     },
     {
-     "page": "/place/landmark.php?id=900000190",
-     "ms": 1809
+     "page": "/place/landmark.php?id=900000007",
+     "ms": 1985
     },
     {
-     "page": "/place/landmark.php?id=900000196",
-     "ms": 1797
+     "page": "/listing/view.php?id=9038",
+     "ms": 2096
+    },
+    {
+     "page": "/place/landmark.php?id=900000006",
+     "ms": 1982
+    },
+    {
+     "page": "/place/landmark.php?id=900000773",
+     "ms": 1999
     }
    ],
    "where": "live",
-   "ms": 24054,
+   "ms": 26386,
    "guide": {
-    "key": "town:84",
-    "name": "Globe",
-    "url": "/hub/?town=globe-az",
+    "key": "town:67",
+    "name": "Laguna Niguel",
+    "url": "/hub/?town=laguna-niguel-ca",
     "journeys": 4,
     "stops": [
      {
-      "name": "Copper Bean Coffee",
-      "url": "https://www.openstreetmap.org/way/1557525401",
+      "name": "Pizza Hut",
+      "url": "/listing/view.php?id=9043",
+      "opened": true,
+      "phone": true,
+      "open_shown": true
+     },
+     {
+      "name": "Mission San Juan Capistrano",
+      "url": "/place/landmark.php?id=900000003",
       "opened": true
      },
      {
-      "name": "International House",
-      "url": "/place/landmark.php?id=900000192",
+      "name": "Laguna Niguel Regional Park",
+      "url": "/place/landmark.php?id=900000007",
       "opened": true
      },
      {
-      "name": "Elks Building",
-      "url": "/place/landmark.php?id=900000191",
+      "name": "Wendy's",
+      "url": "/listing/view.php?id=9038",
+      "opened": true,
+      "phone": true,
+      "open_shown": true
+     },
+     {
+      "name": "Esslinger Building",
+      "url": "/place/landmark.php?id=900000006",
       "opened": true
      },
      {
-      "name": "Gila Valley Bank and Trust Building",
-      "url": "/place/landmark.php?id=900000190",
+      "name": "Laguna Niguel Lake",
+      "url": "/place/landmark.php?id=900000773",
+      "opened": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "guide:town:68",
+   "kind": "guide",
+   "title": "Follow the Laguna Beach, CA guide",
+   "who": "guest",
+   "status": "passed",
+   "goal": true,
+   "stuck": "",
+   "steps": {
+    "taps": 1,
+    "pages": 14,
+    "limit": 3,
+    "over": false
+   },
+   "counts": {
+    "dead_ends": 0,
+    "surprises": 0,
+    "accuracy": 0,
+    "clarity": 0,
+    "slow": 0
+   },
+   "problems": [],
+   "notes": [],
+   "pages": [
+    "/hub/?town=laguna-beach-ca",
+    "/journeys/suggested.php?id=18",
+    "/listing/view.php?id=9028",
+    "/journeys/suggested.php?id=18",
+    "/place/landmark.php?id=900000003",
+    "/journeys/suggested.php?id=18",
+    "/place/landmark.php?id=900000796",
+    "/journeys/suggested.php?id=18",
+    "/place/landmark.php?id=900000800",
+    "/journeys/suggested.php?id=18",
+    "/listing/view.php?id=9031",
+    "/journeys/suggested.php?id=18",
+    "/place/landmark.php?id=900000008",
+    "/journeys/suggested.php?id=18"
+   ],
+   "shots": [],
+   "timings": [
+    {
+     "page": "/hub/?town=laguna-beach-ca",
+     "ms": 2074
+    },
+    {
+     "page": "/journeys/suggested.php?id=18",
+     "ms": 1947
+    },
+    {
+     "page": "/listing/view.php?id=9028",
+     "ms": 2068
+    },
+    {
+     "page": "/place/landmark.php?id=900000003",
+     "ms": 2038
+    },
+    {
+     "page": "/place/landmark.php?id=900000796",
+     "ms": 1946
+    },
+    {
+     "page": "/place/landmark.php?id=900000800",
+     "ms": 1915
+    },
+    {
+     "page": "/listing/view.php?id=9031",
+     "ms": 2021
+    },
+    {
+     "page": "/place/landmark.php?id=900000008",
+     "ms": 1978
+    }
+   ],
+   "where": "live",
+   "ms": 26076,
+   "guide": {
+    "key": "town:68",
+    "name": "Laguna Beach",
+    "url": "/hub/?town=laguna-beach-ca",
+    "journeys": 4,
+    "stops": [
+     {
+      "name": "The Habit Burger Grill",
+      "url": "/listing/view.php?id=9028",
+      "opened": true,
+      "phone": true,
+      "open_shown": true
+     },
+     {
+      "name": "Mission San Juan Capistrano",
+      "url": "/place/landmark.php?id=900000003",
       "opened": true
      },
      {
-      "name": "Taco Bell",
-      "url": "https://www.openstreetmap.org/way/1149205695",
+      "name": "Chet Holifield Federal Building",
+      "url": "/place/landmark.php?id=900000796",
       "opened": true
      },
      {
-      "name": "Holy Angels Church",
-      "url": "/place/landmark.php?id=900000196",
+      "name": "Laguna South Coast Cinemas",
+      "url": "/place/landmark.php?id=900000800",
+      "opened": true
+     },
+     {
+      "name": "The Cliff",
+      "url": "/listing/view.php?id=9031",
+      "opened": true,
+      "phone": true,
+      "open_shown": true
+     },
+     {
+      "name": "St. Francis by-the-Sea American Catholic Church",
+      "url": "/place/landmark.php?id=900000008",
+      "opened": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "guide:town:72",
+   "kind": "guide",
+   "title": "Follow the Glendale, AZ guide",
+   "who": "guest",
+   "status": "passed",
+   "goal": true,
+   "stuck": "",
+   "steps": {
+    "taps": 1,
+    "pages": 14,
+    "limit": 3,
+    "over": false
+   },
+   "counts": {
+    "dead_ends": 0,
+    "surprises": 0,
+    "accuracy": 0,
+    "clarity": 0,
+    "slow": 0
+   },
+   "problems": [],
+   "notes": [],
+   "pages": [
+    "/hub/?town=glendale-az",
+    "/journeys/suggested.php?id=5",
+    "/listing/view.php?id=9051",
+    "/journeys/suggested.php?id=5",
+    "/place/recreation.php?id=f247732",
+    "/journeys/suggested.php?id=5",
+    "/listing/view.php?id=9047",
+    "/journeys/suggested.php?id=5",
+    "/place/landmark.php?id=8747",
+    "/journeys/suggested.php?id=5",
+    "/place/landmark.php?id=900000012",
+    "/journeys/suggested.php?id=5",
+    "/place/landmark.php?id=900000011",
+    "/journeys/suggested.php?id=5"
+   ],
+   "shots": [],
+   "timings": [
+    {
+     "page": "/hub/?town=glendale-az",
+     "ms": 2996
+    },
+    {
+     "page": "/journeys/suggested.php?id=5",
+     "ms": 1917
+    },
+    {
+     "page": "/listing/view.php?id=9051",
+     "ms": 2056
+    },
+    {
+     "page": "/place/recreation.php?id=f247732",
+     "ms": 1988
+    },
+    {
+     "page": "/listing/view.php?id=9047",
+     "ms": 2051
+    },
+    {
+     "page": "/place/landmark.php?id=8747",
+     "ms": 2124
+    },
+    {
+     "page": "/place/landmark.php?id=900000012",
+     "ms": 4126
+    },
+    {
+     "page": "/place/landmark.php?id=900000011",
+     "ms": 2127
+    }
+   ],
+   "where": "live",
+   "ms": 30134,
+   "guide": {
+    "key": "town:72",
+    "name": "Glendale",
+    "url": "/hub/?town=glendale-az",
+    "journeys": 4,
+    "stops": [
+     {
+      "name": "Cheese 'N Stuff Deli",
+      "url": "/listing/view.php?id=9051",
+      "opened": true,
+      "phone": true,
+      "open_shown": true
+     },
+     {
+      "name": "Hotel San Carlos",
+      "url": "/place/recreation.php?id=f247732",
+      "opened": true
+     },
+     {
+      "name": "Akaihana",
+      "url": "/listing/view.php?id=9047",
+      "opened": true,
+      "phone": true,
+      "open_shown": true
+     },
+     {
+      "name": "North Mountain",
+      "url": "/place/landmark.php?id=8747",
+      "opened": true
+     },
+     {
+      "name": "Glendale Grammar School One-room Class Building",
+      "url": "/place/landmark.php?id=900000012",
+      "opened": true
+     },
+     {
+      "name": "Glendale High School Auditorium",
+      "url": "/place/landmark.php?id=900000011",
       "opened": true
      }
     ]
@@ -2043,9 +2644,9 @@
    }
   ],
   "cache": {
-   "entries": 234,
-   "expired": 0,
-   "expired_share": 0
+   "entries": 1181,
+   "expired": 72,
+   "expired_share": 6
   },
   "ai": {
    "over_80_pct_of_cap": false,
