@@ -6,13 +6,13 @@
     "zip": "create-new-ticket.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-02 21:24:58",
-    "staged_at": null,
+    "staged_at": "2026-12-02 21:25:00",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -66,7 +66,39 @@
         "app/migrations/2026-12-02_ticket_intake.sql",
         "app/migrations/2026-12-02_task_seed_13.sql"
     ],
-    "checks": [],
+    "checks": {
+        "ok": false,
+        "where": "staging",
+        "at": "2026-12-02T21:25:01+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "5 checked"
+            ],
+            [
+                "Migrations only add",
+                true,
+                "2 checked"
+            ],
+            [
+                "Migrations ran on staging",
+                false,
+                "2026-12-02_task_seed_13.sql: Integrity constraint violation: 1062 Duplicate entry '289' for key 'PRIMARY'"
+            ],
+            [
+                "Pages answer",
+                true,
+                "3 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "4 logs read"
+            ]
+        ],
+        "first_fail": "Migrations ran on staging: 2026-12-02_task_seed_13.sql: Integrity constraint violation: 1062 Duplicate entry '289' for key 'PRIMARY'"
+    },
     "log": [
         {
             "at": "2026-12-02T21:03:00+00:00",
@@ -87,6 +119,11 @@
             "at": "2026-12-02T21:24:58+00:00",
             "by": 0,
             "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-02T21:25:01+00:00",
+            "by": 0,
+            "msg": "Put on staging (9 files); its checks found a problem: Migrations ran on staging: 2026-12-02_task_seed_13.sql: Integrity constraint violation: 1062 Duplicate entry '289' for key 'PRIMARY'."
         }
     ]
 }
