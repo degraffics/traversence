@@ -45,4 +45,4 @@ From session_01CXLi5mGX2sg5QS11gg3Wrh (context 617k, replaced on Jason's "go"). 
 | 30 | Order & Fulfillment (17) | #365 in its looks | Staff | on Live |
 | 31–42 | wave 4 (CTO, CIO, CMO, CFO, Accounting, Finance Ops, Marketing, Sales, and roles 29–32) | to come, one at a time | given by #357 | on Live |
 
-**Count:** 17 agents with a working step live (13 by new releases, 01–05, 07, 08, 12, 13, 26–29, plus 09, 10, 11 already live; 04 counted once), all able to run code-first now; 12 advocates and Build & QA have no step by design; 1 in its looks; 12 to come.
+**Count:** 16 agents with a working step live (13 by new releases: 01–05, 07, 08, 12, 13, 26–29; plus 09, 10, 11 already live), all able to run code-first now; 12 advocates and Build & QA have no step by design; 1 in its looks; 12 to come.
