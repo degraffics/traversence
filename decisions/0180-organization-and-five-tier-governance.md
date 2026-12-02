@@ -410,3 +410,19 @@ the same date).
 ## Note (Jason, 2026-11-28): the advocates are an independent audit, not a release gate
 
 Jason: "The account advocates should also act like the audit, and independently operations vs attached to key deployment work." (1) The advocates come out of the release path: a release's before-and-after check is only the narrowed regression check (pages running the changed code, worse only; 0179's note of the same date). (2) The advocates run on their own schedule as an independent audit of the live site: each walks its own account type's paths (0180's appendix) at 1280 and 390, and each finding becomes a Work-queue ticket in the owning lane, its gate or harm named, in the daily audit and the daily report. (3) Advocates never block a release and no deployment session runs them; their tickets follow the normal tiers, a live harm escalating at once. Owners: IT Manager (11) and PM (8). The scheduled audit is the release line's build after the check change (batch-drafted).
+
+**Note (Jason, 2026-12-02, ~13:30 UTC, through the CEO): no paid-API tier; the session manager is the agents' AI;
+replaces the note to §6's rung (2) for agents and the correction "Separate each"'s budget (3).** Jason: "the session
+manager is the AI they have access to", with his earlier "agents must work from the system first, with session support to
+address issues". Each agent step is **code first, then escalation to a session**; there is no paid-API rung for agents.
+`TeamRunner::AGENTS_API_LIVE` stays false and the agents' own $40 counter is not built; the Decision Brief proposing it
+(#1757, 2026-12-02) is **withdrawn** before it was sent (taken out of `releases/batch.json`). The platform's $40 for the
+system's workflows (guides, research, place descriptions) is unchanged. **The escalation flow:** the agent → the Project
+Manager (8), as a help request on the ticket (what it tried, why that failed, what the session should do) → the COO (3)
+approves by rule (on a launch gate and within the week's session budget: automatic; money or over budget: the CFO (4)) →
+the session manager assigns a session → the built, tested release comes back on the same ticket → the Project Manager
+ships it through the pipeline and the agent confirms. An approval unanswered for 1 hour escalates. The daily digest counts
+escalations and session hours. Built on the ticket "Agents: code-first jobs and the escalation flow" (Planning, ahead of
+"The PM agent takes and assigns the queue's tickets"): `STEP_AI` becomes code → session, and each live agent's runbooks,
+templates and escalation triggers. It changes the rules' fingerprint once: Jason's one re-approval press is notified when
+that release lands.
