@@ -1,0 +1,14 @@
+{
+ "ticket": "The Work queue shows what each session is doing, within a minute",
+ "title": "The Work queue: an empty batch from an earlier day isn't shown as the latest batch",
+ "why": "Jason, 2026-12-02 ~15:00 UTC: \"I cant use the site to monitor our work and progress. Until this is fixed nothing else matters.\" The Work queue's top line read \"The latest batch (Nov 27): Nothing in it\", five days stale and telling nothing.",
+ "changes": [
+  {
+   "what": "A batch with nothing in it is no batch: the Work queue's top line says \"No batch from the session manager today\" (with any Founder rulings waiting), as the FAQ already says, never an earlier day's empty batch.",
+   "where": "https://traversence.com/admin/config/control#cb-wq"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "One line in tv_cb_wq_batch (app/admin/control-console.php). A batch with lines is unchanged (Live as #, Approve the batch). FAQ: already says it (the batch entry: \"When there's none waiting, the line says No batch from the session manager today\"). Way back: the previous control-console.php from the mirror."
+}
