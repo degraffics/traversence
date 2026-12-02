@@ -1,0 +1,18 @@
+{
+ "ticket": "Pulse: the open case stays a modal dialog under a tool's pop-up (two dialogs)",
+ "title": "Pulse: a case opened under its row is part of the page, so its tool's side panel is the one pop-up",
+ "why": "Launch gate 1's staff path \"Decide a report\" saw \"2 dialogs open on top of each other\" on /admin/dashboard/stream. A case opened in place under its row kept the drawer's role=dialog aria-modal, so a tool opened from it in the side panel (Peek) made a second modal on screen: screen readers and the path checker read the page behind as blocked.",
+ "changes": [
+  {
+   "what": "A case opened under its row in Pulse is now part of the list, and the tool it opens (Open, Decide…) is the one pop-up on screen. Nothing you see changes.",
+   "where": "https://traversence.com/admin/dashboard/stream"
+  },
+  {
+   "what": "Work on it still carries the case to the drawer, which stays a pop-up as before.",
+   "where": "https://traversence.com/admin/dashboard/stream"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "app/ui/pulse-ui.php from the live copy (Sync 2026-12-02 13:07 UTC), two lines: open() sets the case role=region without aria-modal when it moves under its row, and home() puts role=dialog aria-modal=true back when it returns to the drawer. No style or script reads the case's role. php -l clean. Test: tools/pulse-tests/one-dialog.cjs on the design harness (staff executive, the live copy laid out) at 1280 and 390: before 6 of 12 (the case a dialog under its row, its tool making two: pb-case, tv-pk), after all pass, the drawer still a dialog. Words unchanged, so no FAQ entry. Way back: the previous pulse-ui.php."
+}
