@@ -4,6 +4,13 @@
  "lines": [],
  "messages": [
   {
+   "id": "sm-2026-12-02-decision-agents-api",
+   "at": "2026-12-02T13:00:00Z",
+   "subject": "Decision waiting: turn on the agents' $40 a month AI budget (one key in .env)",
+   "body": "Decision (nothing changes on the site yet): turn on the agents' own AI budget so the team can do its jobs from the system.\n\nWHY: Today every agent step runs on code only; anything needing reasoning waits for a Claude session, which is the release bottleneck you named. 0180 already set the agents a separate, hard $40 a month (Ask Claude, drafts, briefs, Prior Ruling Checks), off until its counter is live.\n\nWHAT YOU'D APPROVE (recommended: Yes, $40 a month):\n1. We build the agents' counter: its own $40 a month cap in AiClient, its own refusal at the cap, its own line on the meter, separate from the platform's $40 for guides. One release, IT Manager's lane, CFO's Tier 4.\n2. You create one Anthropic key for the agents at https://console.anthropic.com/settings/keys (optionally a workspace with a $40 monthly spend limit at https://console.anthropic.com/settings/workspaces as a second stop).\n3. You add one line to the site's .env (cPanel File Manager, https://my.bluehost.com/hosting/app#/cpanel , the .env the site reads): AGENTS_ANTHROPIC_API_KEY=<the key>\n4. A release switches AGENTS_API_LIVE on in TeamRunner (its own rule change, recorded).\n\nWHAT THE AGENTS THEN DO: code first, as now; the API only for short, focused calls: the Project Manager's stalled-ticket notes and assignments, the Staging & Release Workers' release summaries, the guards' Prior Ruling Checks, Customer Service and Support's drafted replies (proposed, a person sends), the Editorial and Content agents' drafts (proposed, never over a person's words). Multi-step build work stays in sessions. Non-urgent calls go overnight at half price.\n\nWAY BACK: switch off (one line) or remove the key; the cap refuses past $40 and nothing else is touched. Worst-case total AI spend stays $209.10 a month as recorded in 0180.\n\nYOUR OPTIONS: Yes at $40 (recommended) / Yes at a lower cap / Not yet (agents stay code plus sessions).",
+   "link": "https://traversence.com/admin/config/team"
+  },
+  {
    "id": "sm-2026-12-02-live-364",
    "at": "2026-12-02T12:30:00Z",
    "subject": "Live: #364 agent 29, Customer Support Specialists (its support step)",
