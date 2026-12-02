@@ -119,9 +119,9 @@ Draft (with Jason's ~15:05 ruling; the live "Automatic renewal" and "Cancelling"
 > (your listing, files, content and the codes you've bought stay; see what stops on the Plans page), and renewing turns
 > them back on. Nothing is deleted.
 >
-> **Declined payments.** If your card is declined at renewal, the same 72 hours start: we try the card again after
-> about 24 and 48 hours, and you can update it and pay in one click any time. If it's still unpaid after 72 hours,
-> the paid services stop as above, and your listing stays up.
+> **Declined payments.** If auto-renew is on and your card is declined at renewal, we try it again after 3 and 7 days.
+> Meanwhile your plan is past due, its services stay on, and you can update your card and pay in one click. If it's
+> still unpaid after day 7, the paid services stop as above, and your listing stays up.
 
 Before the release: the CFO (4) confirms this against Arizona's and the FTC's automatic-renewal rules, cited on the ticket.
 The build is the ticket "Plans: auto-renew off by default, one-click Renew, new terms accepted" (0108's note of ~15:05).
