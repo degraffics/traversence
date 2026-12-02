@@ -1,5 +1,7 @@
 # 0180: The organization and five-tier governance: who decides what, and the hard money line
 
+**The Founder's principle (Jason, 2026-12-02, ~14:05 UTC, through the CEO), governing this decision:** "our t1-t5 and adr's establish the framework for our decisions, each team member has explicit rules for checking and handling their roles and responsibilities. Our system/platform is designed to function and the code is implemented to process and support the needs of our agents and customers. Agents are supporting the platform not doing work the platform itself is supposed to do. Executive Management and myself make new and adjust current decisions to further our platform and agents abilities."
+
 Status: **accepted** (Jason, 2026-11-26, in chat: "Accepted … Proceed with the rollout steps as sequenced"). Drafted by the session manager from his "Organizational Architecture, Role Mandates & 5-Tier Governance" specification and his final calls. His two clarifications are in §4 and §6, and his answers to the open questions are at the end.
 
 **In force today (2026-12-02, the ADR manager; the notes below govern where they differ):** §1–§4's five tiers and
