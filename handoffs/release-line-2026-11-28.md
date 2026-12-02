@@ -154,3 +154,5 @@ zipping; `send.py` blocks a stale mirror); drafts in `research/ai-results/w5-age
 (`TeamRunner::logChecks`); agents' tests run on the bench's `lv_main` (reset recipe above); pipeline tests DROP `lv_main`,
 so run them only on their own database (`parallel.php` makes `lv_parallel`). A migration-only release can ride beside
 another (`Releases::movedOnLive` skips migrations): #367 went inbox to Live in 8 minutes beside #366.
+
+- 2026-12-02 13:55 UTC: **#366 (wave 4) is live: all twelve wave-4 steps, every agent's step built.** **Order 1 sent** (`releases-parallel.zip`, `handoffs/releases-parallel/`; 20 checks in `tools/piece3-tests/parallel.php`). Other releases are in flight beside it from the Builder (#368 `work-queue-triage.zip`, #369 `task-seed-10.zip`): no shared file. Not in order 1: W6 (the site adding FAQ entries at publish, `handoffs/adr-manager/delay-2026-12-02.md`), the Builder's next step on the same ticket. The CLAUDE.md R10 and playbook words are main's (the ADR manager's); mine were dropped in the rebase. This session stops here; the queue is the section above, "The queue, in order, for the fresh Builder".

@@ -20,7 +20,7 @@ catch only returned a line to the job: nothing on the record, no email, no ticke
 **Tier 4 (IT Manager's lane), recorded here:** the release pipeline's own code. It only narrows when a moved file is
 accepted (the built-on release's very copy) and adds a wait; no check is skipped, nothing publishes that didn't pass.
 
-**Not in this release (labelled):** `send.py` doesn't write `built_on` by itself; a session names it in release.json
+**Not in this release (labelled):** W6 of `handoffs/adr-manager/delay-2026-12-02.md` (the site adding a release's FAQ entries to the live `faq.md` at publish, so the zip needn't carry the whole file): the playbook says it is built with order 1; it is NOT in this build and is the Builder's next step on this ticket. Until then a release whose `faq.md` is stacked on another's names it in `built_on` and is rebased. Also: `send.py` doesn't write `built_on` by itself; a session names it in release.json
 when its zip is stacked on one still on its way (the `--allow-pending` list is the same names). The before and after
 looks still run one release at a time per look (order 2 removes them where no page is touched).
 
