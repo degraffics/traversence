@@ -6,32 +6,36 @@
     "zip": "team-agent-02.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-02 02:17:59",
     "staged_at": "2026-12-02 02:18:01",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-02 02:33:00",
+    "live_at": "2026-12-02 02:33:00",
     "files": {
         "app/ui/faq.md": {
             "sha": "9ed98df59efffcdbaddb63e0e9bb173096ad523cde625df1a8642bd4e90b2415",
             "size": 475583,
-            "live_was": "8bc7267da12ba88dd942bb140c25b5f1c772a3b04c1371f827cec587bc7d4a8e"
+            "live_was": "8bc7267da12ba88dd942bb140c25b5f1c772a3b04c1371f827cec587bc7d4a8e",
+            "existed": true,
+            "old_sha": "8bc7267da12ba88dd942bb140c25b5f1c772a3b04c1371f827cec587bc7d4a8e"
         },
         "app/lib/TeamRunner.php": {
             "sha": "ff1d0a884ad67ee2a73c1c9159ab2a11874896cc48cfb48c0428ac9b62f8c376",
             "size": 94800,
-            "live_was": "ab1e6d076082d84687ed50b5cd6de010666c4af57fdd894259894a0422933384"
+            "live_was": "ab1e6d076082d84687ed50b5cd6de010666c4af57fdd894259894a0422933384",
+            "existed": true,
+            "old_sha": "ab1e6d076082d84687ed50b5cd6de010666c4af57fdd894259894a0422933384"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-02T02:18:02+00:00",
+        "where": "live",
+        "at": "2026-12-02T02:33:00+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,7 +45,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -76,6 +80,26 @@
             "at": "2026-12-02T02:18:02+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-02T02:18:04+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-02T02:33:00+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-02T02:33:00+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-02T02:33:00+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
         }
     ]
 }
