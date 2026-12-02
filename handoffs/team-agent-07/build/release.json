@@ -8,10 +8,6 @@
    "where": "https://traversence.com/admin/config/team"
   },
   {
-   "what": "Its role gets the level its approved step asks for: Staff, no department (the rule list's table for waves 2 to 4), only while it has none, with a line in the logbook under the Founder's ruling of 2026-11-28.",
-   "where": "https://traversence.com/admin/config/team#tm-roster"
-  },
-  {
    "what": "On the Team page its step no longer reads \"Coming with its release\". No rule changes: the tree's approval and the ceiling stay.",
    "where": "https://traversence.com/admin/config/team#tm-tree"
   },
@@ -22,6 +18,8 @@
  ],
  "proposals": [],
  "switch": "",
- "data_reason": "Sets acts_level on one row of team_roster (slug schema-guards), only while that role has no level, and adds one line to control_log for it. A level a person gave is left as it is. Nothing is deleted. The Founder's OK for this change is his ruling of 2026-11-28: \"Ive set the rules for agents can't you turn on their permissions based on what I've already approved\"; the level is the one the rule list names (handoffs/team-agents-rules.md, waves 2 to 4).",
- "notes": "Backend only: app/lib/TeamRunner.php (the file of agent 02's fix plus schema's code: BUILT, a line in applies(), a branch in run() and in accept(), and two new functions, schemaFor() and schemaFrom()), the level migration and the FAQ entry. Written by the release line, not from the batch's draft: the draft read app/migrations/*.sql from disk (migrations are deleted once run, and the runner is on staging) and set the tier through GaugeTasks::edit, which takes no tier. Read against its row (07) in handoffs/team-agents-rules.md: it matches, with one limit said plainly: it judges from live's release summary, which reaches staging once a night, so its proposal comes after the release was taken in, not before; it cannot quote the SQL. Tier 5 for the data territory is what TeamRunner::tier() gives those verbs (0180 §4). Tests: built-keeps.php 6 (the rules fingerprint is the same), team-schema-db.php on MariaDB with no site_releases table, agent07-level.php for the migration, and the earlier agents' tests. Staging only (team_tick), $0, nothing outside. It counts as live once Run a test ticket passes on staging's Team page. Built on agent 02's fix. Way back: Roll back; the level: clear it on the Team page."
+ "notes": "Code only (the session manager's call, 2026-12-02): its role's level, Staff with no department, comes with the one levels release for waves 2 to 4 (team-levels-waves-2-4), not here, so this release changes no rows. Replaces #354, which carried the level migration and was held for it. Backend only: app/lib/TeamRunner.php (the file of agent 02's fix plus schema's code: BUILT, a line in applies(), a branch in run() and in accept(), and two new functions, schemaFor() and schemaFrom()) and the FAQ entry. Written by the release line, not from the batch's draft: the draft read app/migrations/*.sql from disk (migrations are deleted once run, and the runner is on staging) and set the tier through GaugeTasks::edit, which takes no tier. Read against its row (07) in handoffs/team-agents-rules.md: it matches, with one limit said plainly: it judges from live's release summary, which reaches staging once a night, so its proposal comes after the release was taken in, not before; it cannot quote the SQL. Tier 5 for the data territory is what TeamRunner::tier() gives those verbs (0180 §4). Tests: built-keeps.php 6 (the rules fingerprint is the same), team-schema-db.php on MariaDB with no site_releases table, agent07-level.php for the migration, and the earlier agents' tests. Staging only (team_tick), $0, nothing outside. It counts as live once Run a test ticket passes on staging's Team page. Built on agent 02's fix. Way back: Roll back.",
+ "replaces": [
+  "#354"
+ ]
 }
