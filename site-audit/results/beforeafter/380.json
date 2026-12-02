@@ -1,8 +1,97 @@
 {
  "release": "380",
- "phase": "before-done",
- "verdict": "waiting",
- "views": 235,
- "seconds": 586,
- "run": "https://github.com/degraffics/traversence/actions/runs/46904743192"
+ "at": "2026-12-02T15:16:36.712Z",
+ "verdict": "block",
+ "first": "Access or privacy (0066 included): This test account could sign in before and can't after (ops-staff, (sign-in), -)",
+ "blocks": [
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "who": "ops-staff",
+   "page": "(sign-in)",
+   "size": "-",
+   "what": "This test account could sign in before and can't after",
+   "before": "ok",
+   "after": "Error: page.$: Execution context was destroyed, most likely because of a navigation"
+  },
+  {
+   "rule": "data",
+   "rule_name": "Missing data or a broken flow",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/control",
+   "size": "desktop",
+   "what": "Fewer rows: 199 before, 45 after",
+   "before": "199",
+   "after": "45"
+  }
+ ],
+ "blocks_total": 2,
+ "notes": [
+  "Not checked as ops-staff (couldn't sign in), though the change names its pages: a person looks before it goes on",
+  "owner|/business/|phone: flaky on staging, noted: p.tmo-empty:1 was gone after, then back when looked at again (in both before looks; a page this release doesn't reach)",
+  "executive|/admin/config/control|phone: already missed \"Cards 3px from the screen edge at 390px (0058 \u00a711)\" before (Site health's, not this change's)",
+  "executive|/admin/listing-intake.php|phone: already missed \"No sideways scroll at 390px (0058 \u00a711)\" before (Site health's, not this change's)",
+  "executive|/admin/settings.php|phone: already missed \"No sideways scroll at 390px (0058 \u00a711)\" before (Site health's, not this change's)",
+  "owner|/business/|phone: This page changed, and the change doesn't name it (on a page this release's changed code doesn't run: passed to the audit, a Work-queue ticket, not a block)",
+  "manager|/business/|phone: This page changed, and the change doesn't name it (on a page this release's changed code doesn't run: passed to the audit, a Work-queue ticket, not a block)",
+  "sales|/business/|desktop: This page changed, and the change doesn't name it (on a page this release's changed code doesn't run: passed to the audit, a Work-queue ticket, not a block)",
+  "executive|/admin/people.php|phone: Controls drawn over each other: 1. Dashboard & Pulse \u00d7 People in Back-Office; 4. Market 360\u00b0 \u00d7 Staff logins (on a page this release's changed code doesn't run: passed to the audit, a Work-queue ticket, not a block)"
+ ],
+ "far": [],
+ "tickets": [],
+ "audit": [
+  {
+   "lane": "IT Manager (11)",
+   "rule": "drift",
+   "who": "owner",
+   "page": "/business/",
+   "size": "phone",
+   "what": "This page changed, and the change doesn't name it",
+   "before": "Inbox",
+   "after": "(its links and buttons)",
+   "release": "380",
+   "why": "found by the before-and-after check on a page this release's changed code doesn't run: the audit, a Work-queue fix"
+  },
+  {
+   "lane": "IT Manager (11)",
+   "rule": "drift",
+   "who": "manager",
+   "page": "/business/",
+   "size": "phone",
+   "what": "This page changed, and the change doesn't name it",
+   "before": "Inbox",
+   "after": "(its links and buttons)",
+   "release": "380",
+   "why": "found by the before-and-after check on a page this release's changed code doesn't run: the audit, a Work-queue fix"
+  },
+  {
+   "lane": "IT Manager (11)",
+   "rule": "drift",
+   "who": "sales",
+   "page": "/business/",
+   "size": "desktop",
+   "what": "This page changed, and the change doesn't name it",
+   "before": "Pinned",
+   "after": "(its links and buttons)",
+   "release": "380",
+   "why": "found by the before-and-after check on a page this release's changed code doesn't run: the audit, a Work-queue fix"
+  },
+  {
+   "lane": "IT Manager (11)",
+   "rule": "layout",
+   "who": "executive",
+   "page": "/admin/people.php",
+   "size": "phone",
+   "what": "Controls drawn over each other: 1. Dashboard & Pulse \u00d7 People in Back-Office; 4. Market 360\u00b0 \u00d7 Staff logins",
+   "before": "1",
+   "after": "3",
+   "release": "380",
+   "why": "found by the before-and-after check on a page this release's changed code doesn't run: the audit, a Work-queue fix"
+  }
+ ],
+ "views": 207,
+ "seconds": 2090,
+ "run": "https://github.com/degraffics/traversence/actions/runs/46909642640",
+ "phase": "after-done"
 }
