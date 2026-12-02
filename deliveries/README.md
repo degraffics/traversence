@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `team-agent-27.zip` | 2f1b1eb Sync: 2026-12-02 06:35 UTC | pending |  | `app/lib/TeamRunner.php`, `app/ui/faq.md` | Agent 27, Public UI/UX Designers (27): its flow step, named in BUILT; code only; no rule changes; built on agent 26's release (#361, live) Sent through git (releases/inbox). |
 | `team-agent-26.zip` | 2f1b1eb Sync: 2026-12-02 06:35 UTC | pending |  | `app/lib/TeamRunner.php`, `app/ui/faq.md` | Agent 26, Cognitive Load & Simplicity Guardian (15): its simplicity step, named in BUILT; code only; no rule changes; built on agent 13's release (#360, live) Sent through git (releases/inbox). |
 | `team-agent-13.zip` | 2f1b1eb Sync: 2026-12-02 06:35 UTC | pending |  | `app/lib/TeamContent.php`, `app/lib/TeamRunner.php`, `app/ui/faq.md` | Agent 13, Front-End Content Writers (26): its content step (TeamContent.php), named in BUILT; code only; no rule changes; built on agent 12's release (#359, live) Sent through git (releases/inbox). |
 | `team-agent-12.zip` | 2f1b1eb Sync: 2026-12-02 06:35 UTC | pending |  | `app/lib/EditorialDirector.php`, `app/lib/TeamRunner.php`, `app/ui/faq.md` | Agent 12, Editorial Director (12): its editorial step (EditorialDirector.php), named in BUILT; code only; no rule changes; built on agent 08's release (#358, live) Sent through git (releases/inbox). |
