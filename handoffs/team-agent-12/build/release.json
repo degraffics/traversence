@@ -1,0 +1,22 @@
+{
+ "ticket": "Agent online 12 (wave 3): Editorial Director (12)",
+ "title": "Agent 12, Editorial Director (12): its editorial step proposes an Editorial lane ticket's checks as steps",
+ "why": "Jason, 2026-11-28, through the CEO: \"Bring each one online individually… just in case we run out of usage\". Agent 12, the first of wave 3. Goal: the transition cutover by Dec 15. Its rule is in the decision tree already (the rules release, #345), approved with it; its level, Manager, came with #357.",
+ "changes": [
+  {
+   "what": "A new step for the Editorial Director, editorial. For a Work ticket in the Editorial lane at Planning or Building, it proposes the checks the change needs, as steps: the FAQ entry for a change a visitor sees, the screen at 390px, one clear next action, the words against the brand's standards, a territory's Tier 4 review, the held-names check near tribal nations' land, and leaving a person's words as they wrote them. Where words have to be written it adds a lean ask for the session that builds the ticket; the agents' API stays closed and it makes no paid call. It only proposes, at every ceiling, once per reading. Accept adds the steps as the accepting person's own, kept in the ticket's History; a step already there is left alone.",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "On the Team page its step no longer reads \"Coming with its release\". No rule changes: the tree's approval and the ceiling stay.",
+   "where": "https://traversence.com/admin/config/team#tm-tree"
+  },
+  {
+   "what": "FAQ: what the Editorial Director's suggestion means.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Code only, backend only: app/lib/EditorialDirector.php (new: its charter, its checks, its one session ask, applies, proposal, accept), app/lib/TeamRunner.php (agent 08's file plus editorial in BUILT, a line in applies(), a branch in run() and in accept(), each loading EditorialDirector.php only when asked) and the FAQ entry. From the earlier draft (research/ai-results/ready/team-editorial-12): its library as written; its TeamRunner.php was an old whole file, so only its three wiring points were taken, onto the live file. Read against its row (12) in handoffs/team-agents-rules.md: it matches. It reads the ticket's own record, its steps, its decisions and team_runs only (tables staging has). Tests: built-keeps.php 6 (the rules fingerprint is the same), team-editorial-tests.php 36 without a database, team-editorial-db.php 20 on MariaDB in staging mode (its lane only, one proposal, Accept adds each step once, Dismiss never again, a person's ticket never worked), and the earlier agents' tests. By the site's own rule it touches no high-risk territory and changes no rows. Staging only (team_tick), $0, nothing outside. It counts as live once Run a test ticket passes on staging's Team page. Built on agent 08's release (#358, live). Way back: Roll back."
+}
