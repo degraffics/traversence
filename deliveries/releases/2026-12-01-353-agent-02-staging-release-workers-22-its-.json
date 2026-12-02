@@ -1,0 +1,49 @@
+{
+    "id": 353,
+    "title": "Agent 02, Staging & Release Workers (22): its release watch can see releases (a read-only summary reaches staging)",
+    "why": "Agent 02's release-watch step went live as #349 but does nothing: it reads site_releases, which is never copied to staging (decisions/0165), where the Team's runner runs. Harmless, and useless. This is its fix, on its ticket. Jason, 2026-11-28, through the CEO: \"Bring each one online individually\". Goal: the transition cutover by Dec 15.",
+    "proposals": "",
+    "zip": "team-agent-02-fix.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq.md": {
+            "sha": "b3609eefbac48cb453da9db5902ae743d989994cbe37d465f34b48ea5dee33b2",
+            "size": 478658,
+            "live_was": "09fa478dd1372d50713e2f04070420775710ade14b1c52bf8691a6e27afb12fe"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "73bb0097407c10036d99091cc57d7f1989181008f07a2d1bfe24fd94312660e7",
+            "size": 107176,
+            "live_was": "6e9d27b43a96b9bdd8089a96b731670a1c6312212bf40d637ecce68ebcdf3ca1"
+        },
+        "app/lib/staging-tables.php": {
+            "sha": "bf55908d2a9c8070b32ddb5dd412d4621a8b7818383342e9399a0acb26c6a7eb",
+            "size": 31192,
+            "live_was": "59162ca367693cb4c14c877211b9fe60bd21cb16c34134352b9a88ef0141af1e"
+        },
+        "app/lib/Releases.php": {
+            "sha": "18b15410b7520c8192961795966d60207aaee95c946da3cababaf58381236c47",
+            "size": 146006,
+            "live_was": "3a8c2759da7868076e4fcc47974668e02b6956f21e0e2f914a0cc40cc4bacacd"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-02T03:55:39+00:00",
+            "by": 0,
+            "msg": "Uploaded team-agent-02-fix.zip: 4 files."
+        }
+    ]
+}
