@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `team-agent-13.zip` | 2f1b1eb Sync: 2026-12-02 06:35 UTC | pending |  | `app/lib/TeamContent.php`, `app/lib/TeamRunner.php`, `app/ui/faq.md` | Agent 13, Front-End Content Writers (26): its content step (TeamContent.php), named in BUILT; code only; no rule changes; built on agent 12's release (#359, live) Sent through git (releases/inbox). |
 | `team-agent-12.zip` | 2f1b1eb Sync: 2026-12-02 06:35 UTC | pending |  | `app/lib/EditorialDirector.php`, `app/lib/TeamRunner.php`, `app/ui/faq.md` | Agent 12, Editorial Director (12): its editorial step (EditorialDirector.php), named in BUILT; code only; no rule changes; built on agent 08's release (#358, live) Sent through git (releases/inbox). |
 | `team-agent-08.zip` | 2f1b1eb Sync: 2026-12-02 06:35 UTC | pending |  | `app/lib/TeamRunner.php`, `app/ui/faq.md` | Agent 08, Privacy & Decision 0066 Guards (25): its privacy step, named in BUILT; code only (its level came with #357); no rule changes; built on agent 07's release (#354, live) Sent through git (releases/inbox). |
 | `team-levels-waves-2-4.zip` | fe17889 Sync: 2026-12-02 01:44 UTC | live | Release #357 (per the release record) |  | Waves 2 to 4: the 21 roles in the rule list's table get their listed levels, under the Founder's ruling of 2026-11-28 (0180 §2), as #347 did for wave 1; each agent's own release is then code only Sent through git (releases/inbox). |
