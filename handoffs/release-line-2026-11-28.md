@@ -46,4 +46,5 @@ Nothing is being built. Live today from this line: #338 ruling-1 holds, #339 tas
 - `team-page-words.zip` sent 2026-12-02 (its draft finished): three sentences on the Team page, four strings in the Work queue's batch, two FAQ openings. `tools/team-tests/ruling1-words.php`.
 - Next: deliveries.py (`deliveries-migrations.md`, a docs-repo tool, no site release). publish-on-pass's draft is skipped (live as #343).
 - The bench: `tt/website` is a link into the mirror clone. Never copy files into it (it left `releases-pull.php` changed there once; restored with `git checkout`).
-
+- deliveries.py (2026-12-02): the draft verified and in main with `tools/page-audit/test_deliveries.py` (7 tests). A docs-repo tool, no site release. The scheduled audit's next verify regenerates `deliveries/README.md`.
+- `team-page-words.zip` merged as PR #1714.

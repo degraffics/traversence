@@ -10,6 +10,9 @@ verify: for every pending delivery, compares each file with the live mirror. All
         deliveries/README.md, newest first. Then releases the check-out claims (decisions/0161 §6) of every release now
         live and reports lapsed ones (`checkout.py release-live`), unless --keep-claims (the scheduled audit does that
         step itself, after its commit, so a claim made meanwhile is never overwritten).
+        Files under app/migrations/ are never compared with the mirror: a migration runs once and is deleted, so it
+        never reaches the mirror. Such a file can't be checked from the mirror; it is live per the release record
+        (deliveries/releases/<id>*.json whose zip is this delivery and whose state is live), else pending.
 """
 import argparse, datetime, glob, hashlib, json, os, sys, zipfile
 
@@ -17,6 +20,8 @@ MAP = {'website': 'sync-storage', 'app': 'sync-app', 'trvgo': 'sync-trvgo'}
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.abspath(os.path.join(HERE, '..', '..'))
 DIR = os.path.join(DOCS, 'deliveries')
+MIGRATIONS = 'app/migrations/'
+MIGRATION_NOTE = "can't be checked from the mirror; live per the release record"
 
 def sync_of(mirror):
     return os.popen(f'git -C "{mirror}" log -1 --format="%h %s" 2>/dev/null').read().strip()
@@ -39,14 +44,17 @@ def now():
     return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
 
 def released_live(zipname):
-    """The release id whose record (deliveries/releases/, written by the site) says this zip went live, else None."""
-    for p in glob.glob(os.path.join(DIR, 'releases', '*.json')):
+    """The release id whose record (deliveries/releases/<id>*.json, written by the site) says this zip went live,
+    else None. A live record without an id gives '?', so it still counts as live."""
+    if not zipname:
+        return None
+    for p in sorted(glob.glob(os.path.join(DIR, 'releases', '*.json'))):
         try:
             r = json.load(open(p))
         except (OSError, ValueError):
             continue
-        if r.get('zip') == zipname and r.get('state') == 'live':
-            return r.get('id')
+        if isinstance(r, dict) and r.get('zip') == zipname and r.get('state') == 'live':
+            return str(r.get('id') or '?')
     return None
 
 def verify(a):
@@ -59,21 +67,26 @@ def verify(a):
             d['status'] = 'replaced'
             json.dump(d, open(p, 'w'), indent=1)
             continue
+        rel = released_live(d.get('zip', ''))
         for f, v in d['files'].items():
-            if f.startswith('app/migrations/'):
-                v['live'] = True   # migrations run themselves and are deleted (CLAUDE.md), so the mirror may never hold them
+            if f.startswith(MIGRATIONS):
+                # never from the mirror: a migration runs once and is deleted (CLAUDE.md), so it never reaches it
+                v['live'] = rel is not None
+                v['check'] = MIGRATION_NOTE
                 continue
             top, _, rest = f.partition('/')
             live = os.path.join(a.mirror, MAP.get(top, top), rest)
             v['live'] = os.path.exists(live) and hashlib.sha256(open(live, 'rb').read()).hexdigest() == v['sha256']
-        real = {f: v for f, v in d['files'].items() if not f.startswith('app/migrations/')}
-        n = sum(v['live'] for v in real.values())
-        d['status'] = 'live' if n == len(real) else ('partial' if n else 'pending')
+        n = sum(v['live'] for v in d['files'].values())
+        d['status'] = 'live' if d['files'] and n == len(d['files']) else ('partial' if n else 'pending')
         if d['status'] == 'live':
-            d['live_in'] = s
-        elif released_live(d.get('zip', '')):   # its release went live and later releases changed its files: never pending again
+            if any(not f.startswith(MIGRATIONS) for f in d['files']):
+                d['live_in'] = s
+            else:
+                d['live_in'] = d.get('live_in') or 'Release #%s (per the release record)' % rel
+        elif rel is not None:   # its release went live and later releases changed its files: never pending again
             d['status'] = 'live'
-            d['live_in'] = d.get('live_in') or 'Release #%s (its files since changed by later releases)' % released_live(d['zip'])
+            d['live_in'] = d.get('live_in') or 'Release #%s (its files since changed by later releases)' % rel
         json.dump(d, open(p, 'w'), indent=1)
     write_readme()
     if not getattr(a, 'keep_claims', False):
@@ -88,6 +101,9 @@ def verify(a):
         except SystemExit as e:
             print('Check-out claims not released (%s): run checkout.py release-live later.' % e)
 
+def _label(f):
+    return f'`{f}`' + (f' ({MIGRATION_NOTE})' if f.startswith(MIGRATIONS) else '')
+
 def write_readme():
     rows = []
     for p in glob.glob(os.path.join(DIR, '*.json')):
@@ -95,10 +111,11 @@ def write_readme():
         missing = [f for f, v in d['files'].items() if not v['live']]
         rows.append((d['recorded'], d, missing))
     L = ['# Deliveries', '', 'Decision 0145 §4. Every zip, what it was built on, and whether each file reached the live site byte for byte.',
-         'Generated by `tools/page-audit/deliveries.py`; don\'t edit by hand. "Partial" means files still not uploaded.', '',
+         'Generated by `tools/page-audit/deliveries.py`; don\'t edit by hand. "Partial" means files still not uploaded.',
+         f'Files under `{MIGRATIONS}` {MIGRATION_NOTE} (`deliveries/releases/<id>*.json`), else pending.', '',
          '| Zip | Built on | Status | Live in | Not live yet | What |', '|---|---|---|---|---|---|']
     for _, d, missing in sorted(rows, key=lambda r: r[0], reverse=True):
-        L.append(f'| `{d["zip"]}` | {d["built_on"]} | {d["status"]} | {d["live_in"]} | ' + ', '.join(f'`{m}`' for m in missing[:5])
+        L.append(f'| `{d["zip"]}` | {d["built_on"]} | {d["status"]} | {d["live_in"]} | ' + ', '.join(_label(m) for m in missing[:5])
                  + (' …' if len(missing) > 5 else '') + f' | {d.get("note", "")} |')
     open(os.path.join(DIR, 'README.md'), 'w').write('\n'.join(L) + '\n')
 

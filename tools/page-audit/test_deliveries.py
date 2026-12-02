@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Tests for deliveries.py verify: app/migrations/ files are live only per the release record, never from the mirror.
+
+    python3 tools/page-audit/test_deliveries.py
+"""
+import hashlib, importlib.util, json, os, shutil, tempfile, types, unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location('deliveries', os.path.join(HERE, 'deliveries.py'))
+deliveries = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(deliveries)
+
+MIG = 'app/migrations/2024_01_add_col.php'
+PHP = 'app/src/Page.php'
+NOTE = "can't be checked from the mirror; live per the release record"
+
+class VerifyMigrations(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.dir = os.path.join(self.tmp, 'deliveries')
+        self.mirror = os.path.join(self.tmp, 'mirror')
+        os.makedirs(os.path.join(self.dir, 'releases'))
+        os.makedirs(self.mirror)
+        self._dir = deliveries.DIR
+        deliveries.DIR = self.dir
+
+    def tearDown(self):
+        deliveries.DIR = self._dir
+        shutil.rmtree(self.tmp)
+
+    def deliver(self, name, files):
+        d = {'zip': name + '.zip', 'built_on': 'abc init', 'recorded': '2024-01-01 00:00 UTC', 'note': '',
+             'status': 'pending', 'live_in': '',
+             'files': {f: {'sha256': hashlib.sha256(b).hexdigest(), 'live': False} for f, b in files.items()}}
+        json.dump(d, open(os.path.join(self.dir, name + '.json'), 'w'))
+
+    def mirror_file(self, f, body):
+        top, _, rest = f.partition('/')
+        p = os.path.join(self.mirror, deliveries.MAP[top], rest)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, 'wb').write(body)
+
+    def release(self, rid, zipname, state):
+        json.dump({'id': rid, 'zip': zipname, 'state': state},
+                  open(os.path.join(self.dir, 'releases', '%s-r.json' % rid), 'w'))
+
+    def verify(self):
+        deliveries.verify(types.SimpleNamespace(mirror=self.mirror, keep_claims=True))
+
+    def load(self, name):
+        return json.load(open(os.path.join(self.dir, name + '.json')))
+
+    def test_migration_only_without_record_stays_pending(self):
+        self.deliver('b1', {MIG: b'<?php // m'})
+        self.verify()
+        d = self.load('b1')
+        self.assertEqual(d['status'], 'pending')
+        self.assertFalse(d['files'][MIG]['live'])
+        self.assertEqual(d['files'][MIG]['check'], NOTE)
+        self.assertEqual(d['live_in'], '')
+
+    def test_migration_never_live_from_mirror(self):
+        self.deliver('b2', {MIG: b'<?php // m'})
+        self.mirror_file(MIG, b'<?php // m')   # byte-identical in the mirror: must still not count
+        self.verify()
+        d = self.load('b2')
+        self.assertEqual(d['status'], 'pending')
+        self.assertFalse(d['files'][MIG]['live'])
+
+    def test_release_record_not_live_is_pending(self):
+        self.deliver('b3', {MIG: b'<?php // m'})
+        self.release(7, 'b3.zip', 'pending')
+        self.release(8, 'other.zip', 'live')
+        self.verify()
+        self.assertEqual(self.load('b3')['status'], 'pending')
+
+    def test_migration_only_live_per_release_record(self):
+        self.deliver('b4', {MIG: b'<?php // m'})
+        self.release(12, 'b4.zip', 'live')
+        self.verify()
+        d = self.load('b4')
+        self.assertEqual(d['status'], 'live')
+        self.assertTrue(d['files'][MIG]['live'])
+        self.assertEqual(d['files'][MIG]['check'], NOTE)
+        self.assertIn('Release #12', d['live_in'])
+
+    def test_mixed_partial_until_release_record_live(self):
+        self.deliver('b5', {PHP: b'<?php echo 1;', MIG: b'<?php // m'})
+        self.mirror_file(PHP, b'<?php echo 1;')
+        self.verify()
+        d = self.load('b5')
+        self.assertEqual(d['status'], 'partial')
+        self.assertTrue(d['files'][PHP]['live'])
+        self.assertFalse(d['files'][MIG]['live'])
+        self.assertNotIn('check', d['files'][PHP])
+
+        self.release(13, 'b5.zip', 'live')
+        self.verify()
+        d = self.load('b5')
+        self.assertEqual(d['status'], 'live')
+        self.assertTrue(d['files'][MIG]['live'])
+
+    def test_readme_shows_note_for_pending_migration(self):
+        self.deliver('b6', {MIG: b'<?php // m'})
+        self.verify()
+        readme = open(os.path.join(self.dir, 'README.md')).read()
+        self.assertIn('`%s` (%s)' % (MIG, NOTE), readme)
+
+    def test_non_migration_mismatch_still_pending(self):
+        self.deliver('b7', {PHP: b'<?php echo 1;'})
+        self.mirror_file(PHP, b'<?php echo 2;')
+        self.verify()
+        d = self.load('b7')
+        self.assertEqual(d['status'], 'pending')
+        self.assertFalse(d['files'][PHP]['live'])
+
+if __name__ == '__main__':
+    unittest.main()
