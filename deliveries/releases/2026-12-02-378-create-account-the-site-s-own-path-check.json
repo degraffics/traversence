@@ -1,0 +1,34 @@
+{
+    "id": 378,
+    "title": "Create account: the site's own path checks pass the human check the way sign-in's do",
+    "why": "Gate 1's sign-up path failed again on staging (run of 2026-12-02 14:07 UTC): \"Create account didn't say Check your email\". The headless check can't solve the \"verify you're human\" widget, so register.php refused it with the captcha error, while sign-in (api/auth/login.php:14) already lets the site's own checks through: a check+…@traversence.com address with the secret HEALTH_TOKEN header (TestAccounts::checkRequest, decisions/0145 §3). Until sign-up can be walked, gate 1's sign-up path can't pass.",
+    "proposals": "",
+    "zip": "signup-check.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "website/api/auth/register.php": {
+            "sha": "a144ca57cb94f1cde8796ccbcbe1ea4ae7d5abe219aaa467e2d118528c0a5c3e",
+            "size": 5238,
+            "live_was": "3085ca8321ae4ed0437ee295937f0198567d00395c23c8ca421d36a56becd7ff"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-02T14:27:40+00:00",
+            "by": 0,
+            "msg": "Uploaded signup-check.zip: 1 files."
+        }
+    ]
+}
