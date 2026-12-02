@@ -1,0 +1,22 @@
+{
+ "ticket": "Agent online 05 (wave 1): Chief Operating Officer (3)",
+ "title": "Agent 05, Chief Operating Officer (3): its tier4-ops step proposes the Tier 4 review, with the Prior Ruling Check",
+ "why": "Jason, 2026-11-28, through the CEO: \"Bring each one online individually… just in case we run out of usage\". Agent 05 of 42, the last of wave 1. Goal: the transition cutover by Dec 15 (the team scales claims toward the ladder). Its rule is in the decision tree already (the rules release, #345), approved with it; its level, Executive · Operations, came with #347.",
+ "changes": [
+  {
+   "what": "A new step for the Chief Operating Officer, tier4-ops. For an open Work ticket in the Project Manager's or the Customer Service Manager's lane that touches a high-risk territory by what it names, it proposes the Tier 4 review: what it touches, its lane, and the Prior Ruling Check (the Founder rulings on that territory already in the queue, answered or still open) with the decisions attached. It only proposes, at every ceiling, once per ticket and territory. Accept records the review in the logbook as the accepting person's and writes nothing on the ticket; where the rollout still asks for a Founder ruling, it still waits for one.",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "On the Team page its step no longer reads \"Coming with its release\". No rule changes: the tree's approval and Agents work up to Implementation stay.",
+   "where": "https://traversence.com/admin/config/team#tm-tree"
+  },
+  {
+   "what": "FAQ: what the Chief Operating Officer's Tier 4 review is.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Tier 2, backend only: app/lib/TeamRunner.php (agent 04's file plus tier4-ops's code: BUILT, a line in applies(), a branch in run() and in accept(), and three new functions, tier4OpsFor(), priorRulings() and tier4OpsWords()) and the FAQ entry. No migration. From the batch's draft (research/ai-results/w5-agent-steps/agent-05-tier4-ops.md), stacked with handoffs/team-agents/stack_draft.py and read against its row (05) in handoffs/team-agents-rules.md: it matches. Its assumption holds in the live code: a Resolution brief's territory is its 'boundary' field (GaugeTasks::BRIEF). An accepted review is a logbook line only: nothing in the release pipeline reads it, so a release that touches a high-risk territory still waits for a Founder ruling (Releases::rule2), and an Executive level gives the step nothing its code doesn't do. Tests: built-keeps.php 6 against agent 04's file (the rules fingerprint is the same), team-tier4-ops-db.php 20 on MariaDB (its rule, a money change in the Customer Service lane found, no territory or another lane not its work, one proposal, Accept writes nothing on the ticket, once per ticket and territory), and the earlier agents' tests. Staging only (team_tick), $0, nothing outside. Not in it: the role's Works words. It counts as live once Run a test ticket passes on staging's Team page. Built on agent 04's release. Way back: Roll back."
+}
