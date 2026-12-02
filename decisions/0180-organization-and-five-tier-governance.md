@@ -449,3 +449,13 @@ roster's reconciliation against his 33 entities is in `handoffs/team-agents-rule
 0066 Guards) stays, and runs as a **background auditor** (scheduled and after release, opening tickets), never in the
 release path. The 12-hour stall stands. The reconciliation table in `handoffs/team-agents-rules.md` is corrected by the
 ADR manager.
+
+**Note (Jason, 2026-12-02, ~13:35 UTC, through the CEO): all six executives stay; the CTO and the CIO are separate.**
+"Keep CTO and CIO separate, they have different roles." His definitions, for rows 5 and 6:
+- **The CIO (6) is inward:** runs internal systems and operations so people and business processes work smoothly, and owns
+  how data is governed, secured and used to run the business internally.
+- **The CTO (5) is outward:** product strategy, engineering and emerging tech for customers, and owns the architecture and
+  engineering that turn data into external products, features or new revenue.
+
+The IT Manager (11) reports to both, by that split. The agents' steps that don't match it are listed as fixes on the ticket
+"Agents: code-first jobs and the escalation flow" (`handoffs/team-agents-rules.md`, "CTO and CIO").

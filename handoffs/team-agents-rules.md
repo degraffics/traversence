@@ -211,3 +211,21 @@ Each of Jason's 33 entities (`handoffs/piece2/jason-spec.md` §11, "spec") and e
 | — | 30 SEO, Taxonomy & Funnel Analysts | his Nov 26 spec of 32 roles (0180:156; 0180's correction, the CEO, 2026-12-02) | 0180:209 | not needed |
 | — | 32 Partnerships & Retention Leads | his Nov 26 spec of 32 roles (0180:156; 0180's correction, the CEO, 2026-12-02) | 0180:211 | not needed |
 | — | A12 Staff Views Advocate (#34) | his words: "Staff Views yes" (0179, Piece 3's decisions) and his answer 2 keeping all 12 (0180:157) | 0179; 0180:157, 171, 213 | not needed |
+
+## CTO and CIO: the steps against Jason's definitions (2026-12-02)
+
+His ruling (0180's note of 2026-12-02 ~13:35 UTC): the CIO is inward (internal systems and operations; data governed,
+secured and used internally), the CTO outward (product, engineering and emerging tech for customers; the architecture
+that turns data into external products). Fixes for the ticket "Agents: code-first jobs and the escalation flow":
+1. **`tier4-eng` (CTO, row 31)** reviews "a data, address or privacy change". Privacy is the CIO's (data secured). Fix:
+   the CTO reviews changes that reach customers: public addresses and routing (territory 3), product features, and the
+   architecture that turns data into external products; privacy goes to `tier4-data`.
+2. **`tier4-data` (CIO, row 32)** reviews "a data mutation or privacy change, with the CTO". It matches, except that it
+   misses internal systems. Fix: it also reviews changes to internal systems and operations (the admin, staff accounts and
+   access, scheduled jobs, workflows); the CTO joins only where the data feeds an external product.
+3. **0180's note of 2026-11-27 ("roles check one another")** names "the CTO's (data, routes)". Fix: data is the CIO's,
+   routes the CTO's. A wording fix on the ticket's release, not a rule change.
+4. **Territory 5 (privacy and identity: staff accounts, sessions, two-step devices)** has no executive named. Fix: the
+   CIO, by "secured".
+
+The Executive · (no department) levels in the table above are unchanged.
