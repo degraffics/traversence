@@ -1,0 +1,22 @@
+{
+ "ticket": "Agent online 28 (wave 3): Customer Service Manager (9)",
+ "title": "Agent 28, Customer Service Manager (9): its triage-service step proposes a triage for a Customer Service ticket",
+ "why": "Jason, 2026-11-28, through the CEO: \"Bring each one online individually… just in case we run out of usage\". Agent 28, wave 3. Goal: the transition cutover by Dec 15. Its rule is in the decision tree already (the rules release, #345), approved with it; its level, Manager, came with #357.",
+ "changes": [
+  {
+   "what": "A new step for the Customer Service Manager, triage-service. For a Work ticket at Planning in the Customer Service lane, or an advocate's experience ticket that names its screens, it proposes a triage from the ticket's own record: its tier and any high-risk territory, whether it is for members or businesses, the checks it needs, and for an advocate's ticket the lane its screens belong to. It only proposes, at every ceiling, once per ticket. Accept records the triage in the logbook as the accepting person's and changes nothing on the ticket; a hand-off to another lane stays a person's press. An order or payment is read only: nothing here moves money.",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "On the Team page its step no longer reads \"Coming with its release\". No rule changes: the tree's approval and the ceiling stay.",
+   "where": "https://traversence.com/admin/config/team#tm-tree"
+  },
+  {
+   "what": "FAQ: what the Customer Service Manager's triage is and what Accept does.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Code only, backend only: app/lib/TeamRunner.php (agent 27's file plus triage-service's code: BUILT, a line in applies(), a branch in run() and in accept(), triageServiceFor(), triageServiceLine(), advocateOf(), triagedBefore()) and the FAQ entry. From the batch's draft (research/ai-results/w5-agent-steps/agent-28-triage-service.md), stacked with handoffs/team-agents/stack_draft.py and read against its row (28) in handoffs/team-agents-rules.md: it matches. One limit, said plainly: it knows an advocate's experience ticket by the advocate's name or slug in the ticket's source; the advocates open no tickets through the runner yet, so that half does nothing until their audit names them that way. It reads the ticket's own record, the roster and team_runs only (tables staging has). Tests: built-keeps.php 6 (the rules fingerprint is the same), team-triage-service-db.php 23 on MariaDB in staging mode, and the earlier agents' tests. By the site's own rule it touches no high-risk territory and changes no rows. Staging only (team_tick), $0, nothing outside. It counts as live once Run a test ticket passes on staging's Team page. Built on agent 27's release (#362, live). Way back: Roll back."
+}
