@@ -1,0 +1,18 @@
+{
+ "ticket": "A passed after-look verdict isn't acted on (#351, #353 stuck at staged)",
+ "title": "Four new Work-queue tickets for Jason's direction of Dec 2: fix the release bottleneck, agents work from the system",
+ "why": "Jason, 2026-12-02, through the CEO (decisions/0179's note of that day): \"fix the bottleneck… get back on track for fast and effective deployment and let's get our team in place now\". The queue is the only development lane, so each order needs its ticket before it is built. The session manager gave the titles.",
+ "changes": [
+  {
+   "what": "Four new tickets at Planning, each under its goal: \"Look only where it matters: no browser looks for releases that touch no page\" (order 2), \"The PM agent takes and assigns the queue's tickets\" (order 4), \"One daily digest instead of per-release Live emails\" (orders 6 and 8, with releases per day and the median time from inbox to Live) and \"Nightly Pre-flight stuck at 0 of 193 since Nov 29\" (order 7).",
+   "where": "https://traversence.com/admin/control-board"
+  },
+  {
+   "what": "Order 1 (releases in parallel) is built on the ticket already on the queue, \"A passed after-look verdict isn't acted on (#351, #353 stuck at staged)\": it is left exactly as it is.",
+   "where": "https://traversence.com/admin/control-board"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Data only, rows added only: app/migrations/2026-12-02_task_seed_8.sql, written by handoffs/task-seed-8/seed8.py from items.json. Four INSERTs into control_gauge_tasks (a fifth names the ticket release #356 added and makes nothing: it is there), each with its id named (MAX(id)+1), only where its goal exists and no ticket has its (gauge, item). No UPDATE, nothing deleted, no page changed. Each ticket's lane is the queue's own routing. Test: tools/task-seed-tests/seed8.php, 12 checks on MariaDB with the live GaugeTasks (run twice, the live ticket left alone, nothing made before the goals). It shares no file with the wave 4 release sent just before it (a migration only). Way back: Withdraw each on the queue; the new tickets carry who = 'task-seed-8 (Build & QA, 21)'."
+}
