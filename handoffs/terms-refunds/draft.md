@@ -11,7 +11,8 @@ Builder ships it with the FAQ edit (R16).
 - **Credits last 12 months** (Jason, 2026-12-02 ~14:40 UTC: "12 months fine"; 0098's 2026-10-28 ruling,
   `Orders::CREDIT_MONTHS`): the published 90 days is corrected below, in the Terms and the FAQ (`faq.md`'s "What if
   something's wrong with my order?", for the Builder), and each credit shows its end date when it's issued.
-- The deposit sentence still carries the page's own "[confirm with counsel]" marker: open with Jason.
+- **The deposit's moment** (Jason, 2026-12-02 ~14:50 UTC: "this is referring to the vendor work order being scheduled
+  for production"): "[confirm with counsel]" is replaced below by that moment.
 
 ---
 
@@ -58,8 +59,8 @@ may take a few days to show it.
   layouts; for a GO Code, as you make it): it isn't taken back or refunded for a change of mind or a mistake that was in
   what you approved. We always fix our own error.
 - `id="client-orders"` **Orders we prepare for you:** approving the order and each proof by name is your approval as
-  above. A deposit pays for work we start on your approval, so it isn't refunded if you cancel after the order is sent to
-  be made *[confirm with counsel]*; before that, cancelling refunds it in full.
+  above. A deposit pays for work we start on your approval, so it isn't refunded if you cancel once the vendor's work order
+  is scheduled for production; before that, cancelling refunds it in full.
 - **Subscriptions** (plans, storage, monthly packs) can be cancelled any time and end at the close of the period you've
   paid for; periods already started aren't refunded.
 - **Domain names** aren't refundable once registered.
