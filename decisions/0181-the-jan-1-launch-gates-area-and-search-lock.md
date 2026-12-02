@@ -48,6 +48,22 @@ day. This qualifies 0180's "R1–R5 ship as each passes" (note added there).
 
 **Note (2026-11-28), replacing the one slot a day:** Jason, 2026-11-28, through the CEO: "Rollout can be upon release passing its checks." A release goes live once its checks pass: no daily batch wait and no one-slot-a-day limit. Unchanged: a high-risk area's Tier 4 review, and data changes that take content off the site (`data_reason` migrations, e.g. F9), which still go in his daily batch until he says otherwise. The before-and-after check is unchanged.
 
+**Note (Jason, 2026-12-02, ~13:25 UTC, through the CEO): five focused sessions, and the Work queue back under control;
+lifts "no new sessions before launch".** Five sessions fix the delays: ADR manager, UI/UX manager (replaces the archived
+Design reviewer), Builder (the release line, renamed), CEO, Session manager (oversight of fast, efficient implementation).
+Jason: "address our Work Queue and how it has become out of control. Then plan a way to fix it prioritizing our team, the
+site, and our progress." On 2026-12-02: 146 open, 98 late, 47 "taken" with nobody working, 0 done this week. The plan, on
+the ticket "The Work queue back under control": (1) today, no new tickets except launch-gate work and live harm; (2) triage
+all 146, by code where possible: close what's already live (release records), merge duplicates, return every claim idle
+over 12 hours to unassigned, give each a real due date; (3) order: (A) release speed (parallel releases, looks only where
+pages change), (B) the team working (the code-first rules release with the 12-hour stall and no agent in the release path,
+the PM assigns, the escalation flow, the roster decisions), (C) the site: §1's six gates, the worst-failing first, before
+the Dec 22 freeze, (D) everything else parked "after launch" with a date; (4) lanes: Builder = gate code and agent code;
+UI/UX manager = gate 1 paths and page fixes, design review within 15 minutes; ADR manager = decision drift, release-delay
+rules, decision links; the PM agent = sorting and 12-hour stalls by code; the session manager = oversight and the numbers;
+(5) one ticket in Building per session at a time, and a claim idle 12 hours returns to the queue; (6) targets: open at or
+under 60 by Dec 6, 0 late P1 by Dec 9; the daily digest shows open, late, done today, releases live, median inbox to Live.
+
 ### 3. The launch area (Brief B1, widened by Jason)
 
 - **Area:** every town within **200 miles of the Four Corners Monument** (36.999, -109.045). Measured from the site's
