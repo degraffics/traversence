@@ -6,7 +6,7 @@
     "zip": "create-new-ticket.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -124,6 +124,11 @@
             "at": "2026-12-02T21:25:01+00:00",
             "by": 0,
             "msg": "Put on staging (9 files); its checks found a problem: Migrations ran on staging: 2026-12-02_task_seed_13.sql: Integrity constraint violation: 1062 Duplicate entry '289' for key 'PRIMARY'."
+        },
+        {
+            "at": "2026-12-02T21:25:04+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Migrations ran on staging: 2026-12-02_task_seed_13.sql: Integrity constraint violation: 1062 Duplicate entry '289' for key 'PRIMARY'). Nothing on the live site changed; the session that built it sends a fixed build (6 files back to live's copy on staging; 3 taken off staging (its migrations, and files that were new))."
         }
     ]
 }
