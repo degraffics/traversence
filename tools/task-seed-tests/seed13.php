@@ -21,7 +21,7 @@ $before = $n('SELECT COUNT(*) FROM control_gauge_tasks'); $run($pdo, $m);
 $W = "who = 'task-seed-13 (the create-new-ticket build)'";
 $t('1 new ticket, under its goal, due, Work', $n('SELECT COUNT(*) FROM control_gauge_tasks') === $before + 1 && $n("SELECT COUNT(*) FROM control_gauge_tasks WHERE $W AND parent_id IS NOT NULL AND due_on = '2026-12-03' AND ticket = 'work'") === 1);
 $t('its title is the seeded one (send.py names it)', $n("SELECT COUNT(*) FROM control_gauge_tasks WHERE $W AND item = " . $pdo->quote($it['what'])) === 1);
-$t('the Builder has it at Building with create-new-ticket.zip, Priority 1', $n("SELECT COUNT(*) FROM control_gauge_tasks WHERE $W AND owner LIKE 'Builder (session_%' AND stage = 'building' AND rel = 'create-new-ticket.zip' AND priority = 1") === 1);
+$t('the Builder has it at Building with create-new-ticket-2.zip, Priority 1', $n("SELECT COUNT(*) FROM control_gauge_tasks WHERE $W AND owner LIKE 'Builder (session_%' AND stage = 'building' AND rel = 'create-new-ticket-2.zip' AND priority = 1") === 1);
 $t('its goal and Done when are set', $n("SELECT COUNT(*) FROM control_gauge_tasks WHERE $W AND goal <> '' AND done_when LIKE 'Create new ticket is live%'") === 1);
 $t('its five decisions attached', $n("SELECT COUNT(*) FROM control_gauge_task_adrs a JOIN control_gauge_tasks t ON t.id = a.task_id WHERE t.$W") === 5);
 $snap = $pdo->query('SELECT COUNT(*), MAX(id) FROM control_gauge_tasks')->fetch(PDO::FETCH_NUM); $ad = $n('SELECT COUNT(*) FROM control_gauge_task_adrs');
