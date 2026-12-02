@@ -1,0 +1,16 @@
+{
+ "ticket": "Staging preview: Open on staging and the review open the release's own pages, and the site manager says STAGING",
+ "title": "Staging preview: Open on staging opens the release's own page, and the site manager says STAGING",
+ "why": "Jason's FRD of 2026-12-02 ~21:05 UTC, §2C (approved by Jason in the build session): direct preview and deep links to the affected view or route for a staged release, clear STAGING vs LIVE context, and cohesive release controls without blind sign-off. #383's three reviews were all given on / (Open on staging and the review email had to=%2F hard-coded) while its change was on the Releases page; the site manager replaces staging's safe-mode pill and said nothing of STAGING. ADR check: handoffs/staging-preview/adr-check.md (open, on 0145, 0159, 0165 and 0179, kept).",
+ "changes": [
+  {"what": "System Configuration → Releases: a staged release's Open on staging has the page it opens on beside Look as: its own pages first (its page files, then the pages its release.json names), the first chosen.", "where": "https://traversence.com/admin/config/releases"},
+  {"what": "The review email's Open it on staging lands on the release's first page, not the home page.", "where": "https://traversence.com/admin/config/releases"},
+  {"what": "The site manager on staging starts with a STAGING · not live badge; its Changes and Review list the release's own pages first, and Review marks the page you're on.", "where": "https://traversence.com/admin/config/releases"},
+  {"what": "The Work queue: this release's ticket, with the Builder at Building.", "where": "https://traversence.com/admin/config/control#cb-wq"},
+  {"what": "FAQ: How does a change reach the site? says where Open on staging lands, the STAGING badge and Review's pages.", "where": "https://traversence.com/faq.php"}
+ ],
+ "proposals": [],
+ "switch": "",
+ "data_reason": "On control_gauge_tasks and control_gauge_task_adrs only, rows added: this release's own ticket (task-seed-15), only where its goal exists and no ticket has its title, explicit id MAX(id)+1, and its four decisions, each once. Nothing updated or deleted. Way back: the ticket is withdrawn on the queue.",
+ "notes": "Admin's test: on the Releases page a staged card shows Look as and the page select (choose a page, press Open on staging: staging opens there); on staging the bar reads STAGING · not live (nothing to press); Review lists the pages (open each, then Approve or Needs changes as before). The review rule is unchanged: \"review\": false releases still publish on their checks. Tests: tools/staging-preview-tests/pages.php (7, MariaDB: own pages first, endpoints and other sites left out, home after them, the landing page, pathOf, the bar's list the same); tools/staging-preview-tests/bar.js (8, Chromium at 1280 and 390 on the build's stg-bar.js with a stubbed bar: the STAGING badge, Review's pages with the current one marked, the verdicts kept, no sideways scroll); Piece 3's pipeline (22), ruling1 (42), rule2 (25), closed (10) pass on this build; tools/task-seed-tests/seed15.php (7). Way back: Roll back (the previous copy of each file)."
+}
