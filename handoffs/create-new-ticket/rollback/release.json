@@ -1,0 +1,22 @@
+{
+ "ticket": "Create new ticket: founder intake with four intents, reference uploads and a draft preview before anything is queued",
+ "title": "Create new ticket rolled back: the Work queue shows Add a task again",
+ "why": "Jason, 2026-12-02 ~22:20 UTC, through the CEO (22:39 UTC): ticket A (#385, Create new ticket) is rejected. It is a clerk-style form, and he wants a conversational PM intake instead. Roll it back now. This release puts back the copy of each file #385 changed as it was on the live mirror before #385 (Sync 2026-12-02 20:58 UTC, 51e34e6). It goes live once its checks pass, with no admin click. The rows #385's seed added stay and nothing is deleted. Its ticket goes back to Building for the A-fix, which is built after C.",
+ "changes": [
+  {
+   "what": "The Work queue: Add a task is back where Create new ticket was, working as it did before Dec 2.",
+   "where": "https://traversence.com/admin/config/control#cb-wq"
+  },
+  {
+   "what": "The intake's upload target is taken out: upload-targets.php goes back to its pre-#385 copy. staging-tables.php keeps #385's lines, because its two tables stay and every table must have a class on staging (R14). The tables and their rows stay.",
+   "where": "https://traversence.com/admin/config/control#cb-wq"
+  },
+  {
+   "what": "FAQ: the How do I create a new ticket? entry is taken out, and the Work queue entry is as it was. The before-and-after check entry keeps #386's line.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "To test, as admin: the Work queue's button reads Add a task and opens the old form; adding a task works as before. app/lib/TicketIntake.php stays on the server with nothing calling it, and the A-fix reuses or removes it. Every file here (staging-tables.php is left as it is) is byte-for-byte the 51e34e6 mirror copy, except faq.md, which is that copy plus #386's before-and-after line. To undo this release, Roll back, which brings back #385's copies."
+}
