@@ -1,14 +1,18 @@
 {
  "ticket": "The Work queue back under control",
- "title": "Each open ticket's decision attached, as the ADR manager mapped them",
+ "title": "Each open ticket's decision attached, as the ADR manager mapped them, and the ticket \"Agents: code-first jobs and the escalation flow\" seeded",
  "why": "The session manager, 2026-12-02, folding into the Work queue triage: attach each ticket's decision from handoffs/adr-manager/ticket-decisions-2026-12-02.md (#1772), skipping tickets closed or merged. A Work ticket leaves Planning only with a decision attached (or No decision applies).",
  "changes": [
   {
    "what": "22 decisions attached to 17 open tickets and \"No decision applies\" on one (the stylesheet build), each logged in its History, each once; ✎ detaches one as before.",
    "where": "https://traversence.com/admin/config/control"
+  },
+  {
+   "what": "A new ticket at Planning under the transition goal, Priority 1, due Dec 5: \"Agents: code-first jobs and the escalation flow\" (decisions/0180's notes of 2026-12-02), ahead of the PM ticket.",
+   "where": "https://traversence.com/admin/config/control"
   }
  ],
  "proposals": [],
  "switch": "",
- "notes": "Data only, rows added only to control_gauge_task_adrs (and their logbook lines): app/migrations/2026-12-02_ticket_adrs.sql, written by handoffs/task-seed-9/adrs/adrs.py from the ADR manager's map and the live ids read for task-seed-9, each only while its ticket is open as read (id and title's MD5) and the decision isn't attached. Tested on MariaDB with the live GaugeTasks: run twice, a closed ticket skipped, 22 rows. No page changed. Way back: ✎ detaches each on the ticket's page."
+ "notes": "Data only, rows added only to control_gauge_task_adrs (and their logbook lines): app/migrations/2026-12-02_ticket_adrs.sql, written by handoffs/task-seed-9/adrs/adrs.py from the ADR manager's map and the live ids read for task-seed-9, each only while its ticket is open as read (id and title's MD5) and the decision isn't attached. Tested on MariaDB with the live GaugeTasks: run twice, a closed ticket skipped, 22 rows. No page changed. Way back: ✎ detaches each on the ticket's page. With it, one ticket added (rows only, only where its goal exists and it isn't there)."
 }
