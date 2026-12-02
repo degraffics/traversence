@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `team-wave-4.zip` | 2f1b1eb Sync: 2026-12-02 06:35 UTC | pending |  | `app/lib/TeamRunner.php`, `app/ui/faq.md` | Wave 4, agents 31 to 42 as one release (0179's note of 2026-12-02, order 3); code only Sent through git (releases/inbox). |
 | `team-agent-30.zip` | 2f1b1eb Sync: 2026-12-02 06:35 UTC | pending |  | `app/lib/TeamRunner.php`, `app/ui/faq.md` | Agent 30 (Order & Fulfillment Lead): its order-check step; code only, reading only Sent through git (releases/inbox). |
 | `team-agent-29.zip` | 2f1b1eb Sync: 2026-12-02 06:35 UTC | pending |  | `app/lib/TeamRunner.php`, `app/ui/faq.md` | Agent 29 (Customer Support Specialists): its support step; code only Sent through git (releases/inbox). |
 | `team-agent-28.zip` | 2f1b1eb Sync: 2026-12-02 06:35 UTC | pending |  | `app/lib/TeamRunner.php`, `app/ui/faq.md` | Agent 28, Customer Service Manager (9): its triage-service step, named in BUILT; code only; no rule changes; built on agent 27's release (#362, live) Sent through git (releases/inbox). |

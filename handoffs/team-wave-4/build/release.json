@@ -1,0 +1,40 @@
+{
+ "ticket": "Agent online 31 (wave 4): Chief Technology Officer (5)",
+ "tickets": [
+  "Agent online 31 (wave 4): Chief Technology Officer (5)",
+  "Agent online 32 (wave 4): Chief Information Officer (6)",
+  "Agent online 33 (wave 4): Chief Marketing Officer (7)",
+  "Agent online 34 (wave 4): Chief Financial Officer (4)",
+  "Agent online 35 (wave 4): Accounting Manager (10)",
+  "Agent online 36 (wave 4): Finance, Tax & Billing Ops (19)",
+  "Agent online 37 (wave 4): Marketing Director (13)",
+  "Agent online 38 (wave 4): Sales Director (14)",
+  "Agent online 39 (wave 4): Brand & Campaign Strategists (29)",
+  "Agent online 40 (wave 4): SEO, Taxonomy & Funnel Analysts (30)",
+  "Agent online 41 (wave 4): Merchant Onboarding Specialists (31)",
+  "Agent online 42 (wave 4): Partnerships & Retention Leads (32)"
+ ],
+ "title": "Wave 4, agents 31 to 42: the last twelve agents' steps, one release",
+ "why": "Jason, 2026-12-02, through the CEO (decisions/0179's note of that day, order 3): \"one coherent release per feature, not per step. Agents 31–42 go as one release (wave 4).\" Goal: the transition cutover by Dec 15. Each step's rule is in the decision tree already (the rules release, #345), approved with it; the levels came with #357. Its tickets: \"Agent online 31 (wave 4)\" through \"Agent online 42 (wave 4)\", listed in \"tickets\".",
+ "changes": [
+  {
+   "what": "Twelve new steps, each for its own agent, each proposing only (at every ceiling), once per ticket, from the ticket's own record, $0: the Chief Technology Officer's tier4-eng (the Tier 4 review of a data, address or privacy change in the IT Manager's lane), the Chief Information Officer's tier4-data (the review of a data mutation or privacy change, with the CTO; Accept opens the review's own ticket under the original), the Chief Marketing Officer's tier4-mission (a marketing, editorial or sales change against the mission) and the Chief Financial Officer's tier4-money (every edit that touches money), each with the Prior Ruling Check: the decisions attached and the Founder's earlier answered rulings in that territory.",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "The Accounting Manager's triage-accounting (a triage for an Accounting ticket; it prepares a refund record only: a refund runs with Jason's OK, decisions/0178, and nothing is paid back), Finance, Tax & Billing Ops' billing-check (the tax, sandbox-isolation and billing-accuracy checks), the Marketing Director's triage-marketing and the Sales Director's triage-sales (a triage for their lanes), the Brand & Campaign Strategists' brand (a brand or campaign ticket's checks, within the zero-commission commitment), the SEO, Taxonomy & Funnel Analysts' seo (checks from privacy-safe counts only; Accept writes them as Done when only while it's empty), the Merchant Onboarding Specialists' onboarding and the Partnerships & Retention Leads' retention (the next step, opened as a ticket under the original when a person accepts). None moves money: orders, payments and refunds are read only.",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "On the Team page these twelve steps no longer read \"Coming with its release\". No rule changes: the tree's approval and the ceiling stay.",
+   "where": "https://traversence.com/admin/config/team#tm-tree"
+  },
+  {
+   "what": "FAQ: twelve entries, one per agent, on what its suggestion is and what Accept does.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Code only, backend only: app/lib/TeamRunner.php (agent 30's file plus the twelve steps' code: BUILT, a line each in applies(), a branch each in run() and accept(), and their own functions) and the FAQ entries. From the batch's drafts (research/ai-results/w5-agent-steps/agent-31 to agent-42), stacked in order with handoffs/team-agents/stack_draft.py (31 and 38's accept placed by hand) and each read against its row (31 to 42) in handoffs/team-agents-rules.md: they match. Changed from the drafts, for what is true on live: the logbook keeps 400 characters a line and the queue 400 of a why, so an accepted review or triage is one logbook line saying so and one per check (logChecks), and a new ticket's why is at most 380; the Prior Ruling Checks read answered Resolution tickets (cleared_at set) from the queue's table (two drafts read a state column that isn't there, one the 7-day queue); the drafts' copies of priorRulings and proposedBefore are the file's own (priorRulingsIn, priorRulingsOn, priorRulingsMoney for the several readings); a ticket an agent opened (a Tier 4 review's, an onboarding or retention next step) is never reviewed or given a next step again. They read the ticket's own record, its steps and attached decisions, Resolution tickets and their briefs, the roster, team_runs and findings() only (tables staging has); every function called is on live (GaugeTasks::add, edit, steps, adrs, gate, brief, stagesOf). Tests on MariaDB in staging mode: built-keeps.php 6 with the twelve steps (the rules fingerprint is the same), tier4-eng 23, tier4-data 27, tier4-mission 22, tier4-money 22, triage-accounting 24, billing-check 24, triage-marketing 24, triage-sales 24, brand 23, seo 28, onboarding 26, retention 29, and the earlier agents' fourteen tests. By the site's own rule it touches no high-risk territory and changes no rows. Staging only (team_tick), $0, nothing outside. Each counts as live once Run a test ticket passes on staging's Team page. Built on agent 30's release (#365). Way back: Roll back."
+}

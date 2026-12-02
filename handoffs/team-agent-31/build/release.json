@@ -1,0 +1,22 @@
+{
+ "ticket": "Agent online 31 (wave 4): Chief Technology Officer (5)",
+ "title": "Agent 31, Chief Technology Officer (5): its tier4-eng step proposes the Tier 4 review of a data, address or privacy change",
+ "why": "Jason, 2026-11-28, through the CEO: \"Bring each one online individually… just in case we run out of usage\". Agent 31, wave 4. Goal: the transition cutover by Dec 15. Its rule is in the decision tree already (the rules release, #345), approved with it; its level came with #357.",
+ "changes": [
+  {
+   "what": "A new step for the Chief Technology Officer, tier4-eng. For an open Work ticket in the IT Manager's lane whose targets touch data, a public address or privacy (by what it touches, never by words alone; decisions/0180 §4), it proposes the Tier 4 review: the checks for each territory it touches, and the Prior Ruling Check (the decisions attached to the ticket and the Founder's earlier answered rulings in the same territory, at most five). It only proposes, at every ceiling, once per ticket. Accept writes the review to the logbook as the accepting person's, one line per check, and changes nothing on the ticket. If the review would contradict a ruling it says so: that is a Founder ruling (Tier 5), not this review.",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "On the Team page its step no longer reads \"Coming with its release\". No rule changes: the tree's approval and the ceiling stay.",
+   "where": "https://traversence.com/admin/config/team#tm-tree"
+  },
+  {
+   "what": "FAQ: what the CTO's Tier 4 review suggestion is and what Accept does.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Code only, backend only: app/lib/TeamRunner.php (agent 30's file plus tier4-eng's code: BUILT, a line in applies(), a branch in run() and in accept(), tier4EngFrom(), tier4EngFor(), priorRulingsIn()) and the FAQ entry. From the batch's draft (research/ai-results/w5-agent-steps/agent-31-tier4-eng.md), placed by hand (the draft re-typed priorRulings and proposedBefore, which are in the file already: its several-territories reading is priorRulingsIn, and it uses the proposedBefore that is there) and read against its row (31) in handoffs/team-agents-rules.md: it matches. One change from the draft: the logbook keeps 400 characters a line, so Accept writes one line saying it's accepted and one per check (a long check over several) instead of one cut line. It reads the ticket's own record, its attached decisions, Resolution tickets' briefs, the roster and team_runs only (tables staging has); every function it calls is on live. Tests: built-keeps.php 6 (the rules fingerprint is the same), team-tier4-eng-db.php 23 on MariaDB in staging mode, and the earlier agents' tests. By the site's own rule it touches no high-risk territory and changes no rows. Staging only (team_tick), $0, nothing outside. It counts as live once Run a test ticket passes on staging's Team page. Built on agent 30's release (#365). Way back: Roll back."
+}

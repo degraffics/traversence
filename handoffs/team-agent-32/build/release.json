@@ -1,0 +1,22 @@
+{
+ "ticket": "Agent online 32 (wave 4): Chief Information Officer (6)",
+ "title": "Agent 32, Chief Information Officer (6): its tier4-data step proposes the Tier 4 review of a data mutation or privacy change",
+ "why": "Jason, 2026-11-28, through the CEO: \"Bring each one online individually… just in case we run out of usage\". Agent 32, wave 4. Goal: the transition cutover by Dec 15. Its rule is in the decision tree already (the rules release, #345), approved with it; its level came with #357.",
+ "changes": [
+  {
+   "what": "A new step for the Chief Information Officer, tier4-data. For an open Work ticket (never a Resolution) that touches data or privacy, by what it names or by the mutating SQL words written in capitals in its build brief or scope, it proposes a Tier 4 review with the Chief Technology Officer: what it touches, the decisions attached, and the Prior Ruling Check (the Founder's earlier answered rulings in the same territory, at most five). It only proposes, at every ceiling, once per ticket. Accept opens a \"Tier 4 review of task #…\" Work ticket under the original, in its lane, as the accepting person's, with its checks in the logbook under the new ticket's number; nothing on the original is written over, and Withdraw on the queue takes it back. A review's own ticket is never reviewed again (by this step, the CTO's or the COO's).",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "On the Team page its step no longer reads \"Coming with its release\". No rule changes: the tree's approval and the ceiling stay.",
+   "where": "https://traversence.com/admin/config/team#tm-tree"
+  },
+  {
+   "what": "FAQ: what the Chief Information Officer's agent does when a ticket changes data or privacy, and what Accept opens.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Code only, backend only: app/lib/TeamRunner.php (agent 31's file plus tier4-data's code: BUILT, CIO_SOURCE, a line in applies(), a branch in run() and in accept(), tier4DataTargets(), tier4DataTouches(), tier4DataFor(); one guard line each in tier4EngFor() and tier4OpsFor() so a review's own ticket isn't reviewed again) and the FAQ entry. From the batch's draft (research/ai-results/w5-agent-steps/agent-32-tier4-data.md), stacked with handoffs/team-agents/stack_draft.py and read against its row (32) in handoffs/team-agents-rules.md: it matches. Changed from the draft: it uses the priorRulingsIn and proposedBefore already in the file (answered rulings only); the queue keeps 400 characters of a why and the logbook 400 a line, so the new ticket's why is short and its checks are logbook lines, one per check. It reads the ticket's own record, its attached decisions, Resolution tickets' briefs, the roster and team_runs only (tables staging has); GaugeTasks::add is on live. Tests: built-keeps.php 6 (the rules fingerprint is the same), team-tier4-data-db.php 27 on MariaDB in staging mode, and the earlier agents' tests. By the site's own rule it touches no high-risk territory and changes no rows. Staging only (team_tick), $0, nothing outside. It counts as live once Run a test ticket passes on staging's Team page. Built on agent 31's release. Way back: Roll back."
+}
