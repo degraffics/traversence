@@ -61,3 +61,5 @@ Nothing is being built. Live today from this line: #338 ruling-1 holds, #339 tas
 
 
 - 2026-12-02 about 03:10 UTC: agent 03 is #350 (on staging, its checks passed). Agent 04 sent (`team-agent-04.zip`: ItManager.php, TeamRunner.php, faq.md). Next: agent 05 once 04 has its before look (its zip carries ItManager.php too if 04 is not live by then), then agent 02's fix (A: a read-only release summary that catch-up carries to staging; Tier 4 by the session manager for the IT Manager, recorded in its README), then wave 2.
+
+- 2026-12-02 03:35 UTC: agent 03 is live as #350; agent 04 is #351 (on staging). Agent 05 sent (`team-agent-05.zip`, carrying ItManager.php unchanged since 04 isn't live yet). Wave 1 is then all sent. Next: agent 02's fix (A), then wave 2 (07 written here, 08 from its draft, each with its level migration).
