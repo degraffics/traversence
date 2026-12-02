@@ -1,0 +1,22 @@
+{
+ "ticket": "Agent online 29 (wave 3): Customer Support Specialists (18)",
+ "title": "Agent 29, Customer Support Specialists (18): its support step proposes an answer or a standing notice for a report",
+ "why": "Jason, 2026-11-28, through the CEO: \"Bring each one online individually… just in case we run out of usage\". Agent 29, wave 3. Goal: the transition cutover by Dec 15. Its rule is in the decision tree already (the rules release, #345), approved with it; its level, Staff, came with #357.",
+ "changes": [
+  {
+   "what": "A new step for the Customer Support Specialists, support. For an open Work ticket at Planning or Building in the Customer Service lane (a member's or business's report), it reads the report's own words, names the friction they show (signing in, paying, an order, a business listing, a page that won't load, or not finding the way) and proposes an answer; when three or more open reports share that friction it proposes a standing notice instead. It only proposes, at every ceiling, once per ticket. Accept writes the words to the logbook as the accepting person's, for them to send or post; nothing is sent, posted or written over, and the report's words stay as written. An order or payment is read only: nothing here moves money.",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "On the Team page its step no longer reads \"Coming with its release\". No rule changes: the tree's approval and the ceiling stay.",
+   "where": "https://traversence.com/admin/config/team#tm-tree"
+  },
+  {
+   "what": "FAQ: what the Customer Support Specialists' agent does with a report and what Accept does.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Code only, backend only: app/lib/TeamRunner.php (agent 28's file plus support's code: BUILT, SUPPORT_FRICTION and SUPPORT_NOTICE_AT, a line in applies(), a branch in run() and in accept(), supportFor(), supportFrom(), supportFriction(), supportText()) and the FAQ entry. From the batch's draft (research/ai-results/w5-agent-steps/agent-29-support.md), stacked with handoffs/team-agents/stack_draft.py and read against its row (29) in handoffs/team-agents-rules.md: it matches. Limits, said plainly: it works only on reports that reach the Customer Service lane (TeamRoster::lane); the friction words and answers are a first reading for the Customer Service Manager to edit; a Project Manager's Unstick ticket is never answered. It reads the ticket's own record, the open queue (GaugeTasks::queue), the roster and team_runs only (tables staging has); every function it calls is on live. Tests: built-keeps.php 6 (the rules fingerprint is the same), team-support-db.php 20 on MariaDB in staging mode, and the earlier agents' tests. By the site's own rule it touches no high-risk territory and changes no rows. Staging only (team_tick), $0, nothing outside. It counts as live once Run a test ticket passes on staging's Team page. Built on agent 28's release (#363, live). Way back: Roll back."
+}
