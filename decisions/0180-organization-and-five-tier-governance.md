@@ -472,3 +472,14 @@ The IT Manager (11) reports to both, by that split. The agents' steps that don't
 only way to manage the work we are doing." Sessions, like agents, take only ticketed work; off-queue work stops and is
 ticketed first (the session manager enforces); the queue shows what each session is doing within a minute (0179's note
 of the same time).
+
+**Note (Jason, 2026-12-02, ~14:55 UTC, through the CEO): how Plan, Build, Implement, Confirm work.** "This is how I
+expect Plan, Build, Implement, Confirm to work. We use our established rules and protocols to ensure we are not creating
+issues for ourselves and we dont imagine up new ways without addressing how we make or adjust existing rules." The Work
+queue's four stages (his spec, `handoffs/piece2/jason-spec.md` §8; no other decision defines them, so they are recorded
+here):
+1. **Planning** starts with the ADR manager's check of the decisions, `faq.md` and the Terms and Privacy pages (CLAUDE.md
+   R3, R20). The plan cites what is already set. Anything new or different is a "Suggest a change to <decision>", decided
+   by its tier (the executives, or Jason at Tier 5) before Building starts.
+2. **Building** and 3. **Implementation** follow the cited rules.
+4. **Confirmation** checks the result against those same rules.
