@@ -412,3 +412,9 @@ sources: `handoffs/adr-manager/plan-lapse-map.md`. Open for the CEO: the decline
 after 3 and 7 days):** a declined renewal starts the same 72-hour notice. Card retries fall inside it, at about 24 and 48
 hours; meanwhile the customer can update the card and pay in one click. At 72 hours unpaid, the paid services stop as
 `handoffs/adr-manager/plan-lapse-map.md` sets; nothing is deleted.
+
+**Note (Jason, 2026-12-02, ~14:35 UTC, through the CEO; replaces the CEO's note above on declined renewals):** "follow
+this then. 3 day and 7 day grace period and then kill services." A declined renewal (auto-renew on, the card declined) is
+retried at 3 and 7 days; meanwhile the plan is *past due*, its services stay on, and the customer can update the card and
+pay in one click. Still unpaid after day 7, the paid services stop as `handoffs/adr-manager/plan-lapse-map.md` sets;
+nothing is deleted. The 72-hour notice applies only to a plan that simply wasn't renewed.
