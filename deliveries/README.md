@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `team-agent-04.zip` | fe17889 Sync: 2026-12-02 01:44 UTC | pending |  | `app/lib/ItManager.php`, `app/lib/TeamRunner.php`, `app/ui/faq.md` | Agent 04, IT Manager (11): its triage step (ItManager.php), named in BUILT; no rule changes; built on agent 03's release (#350, on staging) Sent through git (releases/inbox). |
 | `team-agent-03.zip` | fe17889 Sync: 2026-12-02 01:44 UTC | pending |  | `app/lib/TeamRunner.php`, `app/ui/faq.md` | Agent 03, Operations & Policy Director (16): its policy step's code, named in BUILT; no rule changes; built on agent 02's release (live as #349) Sent through git (releases/inbox). |
 | `team-agent-02.zip` | fe17889 Sync: 2026-12-02 01:44 UTC | pending |  | `app/lib/TeamRunner.php`, `app/ui/faq.md` | Agent 02, Staging & Release Workers (22): its release-watch step's code, named in BUILT; no rule changes; built on Sync 2026-12-02 01:44 UTC (team-page-words is live as #348 and in that sync) Sent through git (releases/inbox). |
 | `team-page-words.zip` | 04c417a Sync: 2026-11-30 18:46 UTC | pending |  | `app/admin/control-console.php`, `app/admin/team-console.php`, `app/ui/faq.md` | The Team and Control pages' words on publishing (ruling 1): live once its checks pass; built on Sync 2026-11-30 18:46 UTC Sent through git (releases/inbox). |
