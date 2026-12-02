@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `task-seed-9.zip` | 5d3999d Sync: 2026-12-02 13:07 UTC | pending |  | `app/migrations/2026-12-02_task_seed_9.sql` (can't be checked from the mirror; live per the release record) | data only: Work-queue rows, built on Sync 2026-12-02T13:07:13+00:00 Sent through git (releases/inbox). |
 | `task-seed-8.zip` | 5d3999d Sync: 2026-12-02 13:07 UTC | pending |  | `app/migrations/2026-12-02_task_seed_8.sql` (can't be checked from the mirror; live per the release record) | task-seed-8: four tickets for Jason's direction of 2026-12-02; rows added only Sent through git (releases/inbox). |
 | `team-wave-4.zip` | 2f1b1eb Sync: 2026-12-02 06:35 UTC | pending |  | `app/lib/TeamRunner.php`, `app/ui/faq.md` | Wave 4, agents 31 to 42 as one release (0179's note of 2026-12-02, order 3); code only Sent through git (releases/inbox). |
 | `team-agent-30.zip` | 2f1b1eb Sync: 2026-12-02 06:35 UTC | pending |  | `app/lib/TeamRunner.php`, `app/ui/faq.md` | Agent 30 (Order & Fulfillment Lead): its order-check step; code only, reading only Sent through git (releases/inbox). |

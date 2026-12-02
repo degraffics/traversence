@@ -1,0 +1,18 @@
+{
+ "ticket": "Launch gate 1: every core path passes as guest and member at 390px, 5 runs in a row",
+ "title": "Nine Work-queue tickets: launch gate 1's failures at 390, each with its cause and exact change",
+ "why": "The UI/UX manager's gate 1 look of 2026-12-02 (decisions/0181 §1 gate 1; Jason, 2026-12-02: focused sessions to fix our delays). The queue is the only development lane, so each failure needs its ticket before the Builder fixes it. Only failures with no ticket yet are added: layout shift (C.5), Winslow, the starter groups (D.5), sandbox pay (F.2, F.3) and open now (C.8) already have theirs.",
+ "changes": [
+  {
+   "what": "New tickets at Planning under launch gate 1, in order of harm: Sign up's dead end after the questions, the order page's Split fix, Get Local's town opening at any distance, Pulse's two stacked dialogs, the listing page's Open now line, the order test copy's slow proofs, the home cards' photo credit over the icon at 390, the Marketplace's filled umber Search, and the place pop-up's cut-off placeholder at 390. Each names its file, line and exact change.",
+   "where": "https://traversence.com/admin/control-board"
+  },
+  {
+   "what": "The order page's Split fix is listed under the title \"Order page: Save menu dies on the lots dialog's Split (ship handoffs/split-fix)\" and made only if no ticket has that title.",
+   "where": "https://traversence.com/admin/control-board"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Data only, rows added only: app/migrations/2026-12-02_task_seed_9.sql, written by handoffs/task-seed-9/seed9.py from items.json (items.py). Nine INSERTs into control_gauge_tasks, each with its id named (MAX(id)+1), only where gate 1's goal exists and no ticket has its (gauge, item). No UPDATE, nothing deleted, no page changed. Test: tools/task-seed-tests/seed9.php, 16 of 16 on MariaDB with the live GaugeTasks (run twice, a ticket already there left alone, nothing made before the goals). Way back: Withdraw each on the queue; the new tickets carry who = 'task-seed-9 (UI/UX manager)'."
+}
