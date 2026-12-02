@@ -3,8 +3,8 @@
 Status: **accepted** (Jason, 2026-11-25, in chat, after a review with Gemini; written by the session manager).
 
 **In force today (2026-12-02, the ADR manager; the notes below govern where they differ):** rule 1's daily batch is
-replaced: a release goes live the moment its checks pass (notes of 2026-11-28); only a high-risk area's Tier 4 review and
-`data_reason` changes wait for his daily batch. Rule 2's check looks only at pages that run the changed code and blocks
+replaced: a release goes live the moment its checks pass (notes of 2026-11-28), data fixes and high-risk areas included,
+each with its Tier 4 executive's review where it needs one; only real money moving waits for him (note of 2026-12-02 ~13:45). Rule 2's check looks only at pages that run the changed code and blocks
 only on what got worse; the advocates are an audit outside the release path; the access and 0066 check blocks on every
 page it looks at (notes of 2026-11-28). Rule 3's tiers are 0180's five (Tier 5, Founder ruling). Questions reach Jason
 through the session manager and the CEO (note of 2026-11-27). Open: the 2026-12-02 note's orders 1–8.
@@ -251,3 +251,16 @@ one release per agent step. The CEO's orders, in this order, each a release on i
 7. **The nightly Pre-flight** (stopped at 0 of 193 since Nov 29): find why and fix; say whether Jason presses Continue
    or Cancel.
 8. **Measure:** releases per day and median inbox to Live, in the daily digest.
+
+## Note (Jason, 2026-12-02, ~13:45 UTC, through the CEO): the team fixes data; replaces DB3's hold
+
+Jason: "I am not the stop gap for things like this. The team member assigned to the task should be able to do their job,
+so if listings are inaccurate or something needs correcting why are we limiting their ability to apply solutions that fix
+the issues." It replaces DB3's "data fixes stay in the daily batch" and the 2026-11-28 notes' daily-batch holds:
+1. **Data fixes** (UPDATE or DELETE with `data_reason`): no row limit and no wait for him. They publish on their checks,
+   backed up first, with Undo, and are listed in the daily digest.
+2. **High-risk territories** (0180 §4) go to their Tier 4 executive, not to him: money to the CFO (4), private data to the
+   CIO (6), 0066 to its guard (25) with the existing access and 0066 code check. He sees only true Tier 5 (0180 §3).
+   **Real money moving** (a refund, a real charge) stays with his OK, per 0178 and 0180 §4.1, unchanged.
+3. **The decision tree's approval** (W10, his "B" of 2026-11-28): a rules release that only adds steps he already
+   approved keeps the tree's approval; anything new still needs his press.
