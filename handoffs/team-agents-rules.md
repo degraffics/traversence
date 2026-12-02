@@ -168,18 +168,18 @@ Each of Jason's 33 entities (`handoffs/piece2/jason-spec.md` §11, "spec") and e
 | 6 Project Manager | 8 Project Manager | same | spec:181; 0180:187 | |
 | 7 Operations & Policy Director | 16 Operations & Policy Director | same | spec:182; 0180:195 | |
 | 8 Operations & Reconciliation Manager | 23 Operations & Reconciliation Manager | same | spec:183; 0180:202 | |
-| 9 Historian | 12 Editorial Director (takes its duties) | his Nov 26 spec of 32 roles (0180:156; 0180's correction, the CEO, 2026-12-02) | spec:184; 0180:156, 191, 212 | not needed |
+| 9 Historian | 12 Editorial Director (takes its duties) | retired by his answer of 2026-11-26 (0180:156); its home is 0180's appendix, accepted with 0180 | spec:184; 0180:156, 191, 212 | not needed |
 | 10 Order & Fulfillment Processing Agent | 17 Order & Fulfillment Lead | renamed | spec:185; 0180:196 | |
 | 11 Finance, Tax & Billing Controller | 19 Finance, Tax & Billing Ops (read and prep only) | renamed; also split, its oversight half to 10 Accounting Manager (whose split it is can't be checked here) | spec:186; 0180:189, 198 | |
 | 12 Growth, Merchant Onboarding & Partnerships Agent | 31 Merchant Onboarding Specialists | renamed; also split three ways: lead half to 14 Sales Director, partnership half to 32 (whose split it is can't be checked here) | spec:187; 0180:193, 210, 211 | |
 | 13 Customer Service & Member Support Agent | 9 Customer Service Manager | renamed (raised to manager); also split, its support half to 18 Customer Support Specialists | spec:188; 0180:188, 197 | |
-| 14 Regional Directory & Data Curator | 26 Front-End Content Writers (carries its duties) | his Nov 26 spec of 32 roles (0180:156; 0180's correction, the CEO, 2026-12-02) | spec:189; 0180:156, 205, 212 | not needed |
+| 14 Regional Directory & Data Curator | 26 Front-End Content Writers (carries its duties) | retired by his answer of 2026-11-26 (0180:156); its home is 0180's appendix, accepted with 0180 | spec:189; 0180:156, 205, 212 | not needed |
 | 15 System Architect | 20 System Architect | same | spec:192; 0180:199 | |
 | 16 UI/UX Prototyper & Flow Designer | 27 Public UI/UX Designers | his Nov 26 spec of 32 roles (0180:156; 0180's correction, the CEO, 2026-12-02) | spec:193; 0180:206 | not needed |
 | 17 Senior Designer — UI, Marketing Graphics & Visual Support | 27 Public UI/UX Designers ("for visual assets") | his Nov 26 spec of 32 roles (0180:156; 0180's correction, the CEO, 2026-12-02) | spec:194; 0180:206 | not needed |
-| 18 Preflight, Print & Trade Vendor Specialist | 17 Order & Fulfillment Lead (suggested home) | his Nov 26 spec of 32 roles (0180:156; 0180's correction, the CEO, 2026-12-02) | spec:195; 0180:156, 196, 212 | not needed |
+| 18 Preflight, Print & Trade Vendor Specialist | 17 Order & Fulfillment Lead (suggested home) | retired by his answer of 2026-11-26 (0180:156); its home is 0180's appendix, accepted with 0180 | spec:195; 0180:156, 196, 212 | not needed |
 | 19 Content & Copy Editor | 26 Front-End Content Writers | renamed (26 also carries his 14 and 20) | spec:196; 0180:205 | |
-| 20 AI & Dynamic Guide Quality Auditor | 26 Front-End Content Writers (carries its duties) | his Nov 26 spec of 32 roles (0180:156; 0180's correction, the CEO, 2026-12-02) | spec:197; 0180:156, 205, 212 | not needed |
+| 20 AI & Dynamic Guide Quality Auditor | 26 Front-End Content Writers (carries its duties) | retired by his answer of 2026-11-26 (0180:156); its home is 0180's appendix, accepted with 0180 | spec:197; 0180:156, 205, 212 | not needed |
 | 21 Full-Stack Builder | 21 Build & QA Sessions | his Nov 26 spec of 32 roles (0180:156; 0180's correction, the CEO, 2026-12-02) | spec:198; 0180:200 | not needed |
 | 22 Technical QA & Security Gatekeeper | 21 Build & QA Sessions | his Nov 26 spec of 32 roles (0180:156; 0180's correction, the CEO, 2026-12-02) | spec:199; 0180:200 | not needed |
 | 23 Guest Visitor Advocate | A1–A11 (advocates 23–33, as a group) | same (0180 doesn't number each advocate; the A-number is assumed) | spec:202; 0180:213 | |
