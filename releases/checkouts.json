@@ -2,67 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/Preflight.php",
-   "functions": [
-    "markInterrupted",
-    "pulseItems",
-    "pulseSteps",
-    "tick"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5ijK1EArAocfTuRAiN",
-   "why": "Pre-flight stuck at 0 of 193 since Nov 29: a stopped run continues by itself, a stalled one becomes a ticket, no modal on every visit (ticket #153)",
-   "since": "2026-12-02T14:45:38Z",
-   "expires": "2026-12-02T18:48:49Z",
-   "release": "preflight-stall.zip",
-   "callers": {
-    "tick": [
-     "app/scripts/preflight_tick.php"
-    ],
-    "pulseItems": [
-     "app/lib/Operations.php"
-    ],
-    "pulseSteps": [
-     "app/lib/Operations.php"
-    ]
-   }
-  },
-  {
-   "path": "website/js/admin-preflight.js",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5ijK1EArAocfTuRAiN",
-   "why": "Pre-flight stuck at 0 of 193 since Nov 29: a stopped run continues by itself, a stalled one becomes a ticket, no modal on every visit (ticket #153)",
-   "since": "2026-12-02T14:45:38Z",
-   "expires": "2026-12-02T18:48:49Z",
-   "release": "preflight-stall.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/admin/control-console.php",
-   "functions": [
-    "tv_cb_wq_batch"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5ijK1EArAocfTuRAiN",
-   "why": "The Work queue's stale 'latest batch (Nov 27): nothing in it' line: an old empty batch isn't shown as today's news (Jason can monitor our work, piece 2)",
-   "since": "2026-12-02T14:49:55Z",
-   "expires": "2026-12-02T18:49:55Z",
-   "release": "wq-batch-line.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/admin/control-console.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5ijK1EArAocfTuRAiN",
-   "why": "release wq-batch-line.zip",
-   "since": "2026-12-02T14:50:58Z",
-   "expires": "2026-12-02T18:50:58Z",
-   "release": "wq-batch-line.zip",
-   "callers": {}
-  },
-  {
    "path": "app/lib/Releases.php",
    "functions": [],
    "kind": "change",
