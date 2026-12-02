@@ -1,8 +1,37 @@
 {
  "release": "364",
- "phase": "before-done",
- "verdict": "waiting",
+ "at": "2026-12-02T12:20:31.369Z",
+ "verdict": "pass",
+ "first": "",
+ "blocks": [],
+ "blocks_total": 0,
+ "notes": [
+  "member|/admin/chamber-builder.php|phone: already missed \"No sideways scroll at 390px (0058 \u00a711)\" before (Site health's, not this change's)",
+  "owner|/business/pay-connect.php|desktop: flaky on staging, noted: p.tmo-empty:1 was gone after, then back when looked at again (in both before looks; a page this release doesn't reach)",
+  "accountant|/admin/chamber-builder.php|phone: already missed \"No sideways scroll at 390px (0058 \u00a711)\" before (Site health's, not this change's)",
+  "executive|/admin/chamber-builder.php|phone: already missed \"No sideways scroll at 390px (0058 \u00a711)\" before (Site health's, not this change's)",
+  "executive|/admin/crawler-review.php|phone: its before looks timed out (part of the page drawn) and it opened in full after, on a page this release doesn't reach: access, 0066 and errors read; drift and layout not compared (1 in a row; staging is slow there)",
+  "ops-staff|/admin/chamber-builder.php|phone: already missed \"No sideways scroll at 390px (0058 \u00a711)\" before (Site health's, not this change's)",
+  "owner|/business/pay-connect.php|phone: This page changed, and the change doesn't name it (on a page this release's changed code doesn't run: passed to the audit, a Work-queue ticket, not a block)"
+ ],
+ "far": [],
+ "tickets": [],
+ "audit": [
+  {
+   "lane": "IT Manager (11)",
+   "rule": "drift",
+   "who": "owner",
+   "page": "/business/pay-connect.php",
+   "size": "phone",
+   "what": "This page changed, and the change doesn't name it",
+   "before": "Inbox",
+   "after": "(its links and buttons)",
+   "release": "364",
+   "why": "found by the before-and-after check on a page this release's changed code doesn't run: the audit, a Work-queue fix"
+  }
+ ],
  "views": 235,
- "seconds": 618,
- "run": "https://github.com/degraffics/traversence/actions/runs/46873401363"
+ "seconds": 2261,
+ "run": "https://github.com/degraffics/traversence/actions/runs/46877643664",
+ "phase": "after-done"
 }
