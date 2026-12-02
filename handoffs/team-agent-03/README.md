@@ -5,4 +5,4 @@ stacked on agent 02's file with `handoffs/team-agents/stack_draft.py`. It matche
 
 - `app/lib/TeamRunner.php`: `BUILT`, `applies()`, `run()`, `accept()`, new `policyFor()` and `policyFrom()`.
 - `app/ui/faq.md`: one entry. Tests: `built-keeps.php` 6; `STAGING=1 php tools/team-tests/team-policy-db.php <root>` 21.
-- Send only after agent 02 (#349) has its before look; rebuild on the live copy if 02 is live and synced by then.
+- Sent 2026-12-02 02:36 UTC, after agent 02 went live as #349.
