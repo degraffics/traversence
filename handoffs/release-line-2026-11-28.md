@@ -105,3 +105,54 @@ Nothing is being built. Live today from this line: #338 ruling-1 holds, #339 tas
 - 2026-12-02 12:52 UTC: **The session manager changed** (hand-off #1755 in main, the old one archived): reports now go to `session_01CXLi5hNdH1ADK777VHnCUJ`. Agents 31 (tier4-eng, placed by hand) and 32 (tier4-data) are prepared on `claude/agent-31` and `claude/agent-32`, unsent; each goes only once the one before is Live. Lesson: the logbook keeps 400 characters a line and the queue 400 of a why, so a review's checks go as one logbook line each.
 
 - 2026-12-02 13:12 UTC: **#365 (agent 30) is live.** Jason's direction of 2026-12-02 (decisions/0179's note): bundle, parallel releases, look only where it matters, agents from the system. **Wave 4 (agents 31 to 42) sent as ONE release** (`team-wave-4.zip`, `handoffs/team-wave-4/`; twelve tests; `logChecks` for the logbook's 400 characters). Next: task-seed-8 (the new tickets; a migration only, so it can ride beside wave 4: `Releases::movedOnLive` skips migrations), then order 1 (releases in parallel), 2, 4, 6+8, 7.
+
+- 2026-12-02 13:30 UTC, **for whoever takes the line next (this session is near 300k of context; the session manager asked for a hand-off before that):**
+  - **In the pipeline:** #366 `team-wave-4.zip` (agents 31 to 42) and #367 `task-seed-8.zip` (four tickets). Send the manager (`session_01CXLi5hNdH1ADK777VHnCUJ`) one line per Live.
+  - **Ready, unsent:** order 1, `handoffs/releases-parallel/` on branch `claude/releases-parallel` (pushed). Send it only once #366 is Live (its `faq.md` is built on wave 4's; live doesn't read `built_on` until this release is live). Before sending: fetch the mirror, check live `Releases.php` is still the copy it was built from (the mirror's at `5d3999d`) and `faq.md` is wave 4's plus nothing else; else re-apply on the live copies (the Python in this note's commit history, or by hand: five blocks in `Releases.php`, one FAQ entry).
+  - **Then, each on its ticket (task-seed-8's titles), in this order:** order 2 "Look only where it matters: no browser looks for releases that touch no page" (read `BeforeAfter::begin`, `ReleaseKind`, `tools/piece3-tests/reach.py`: a release that reaches no page skips `begin()` and goes straight on by its code checks; money, security, private data, access and 0066 checks never skipped; and the add-only check should read statements, not words inside quotes: `CHANGE <word>` in a title refused task-seed-8's first build); order 4 "The PM agent takes and assigns the queue's tickets"; orders 6 and 8 "One daily digest instead of per-release Live emails"; order 7 "Nightly Pre-flight stuck at 0 of 193 since Nov 29".
+  - **The session manager also asked** for the agents' `.env` key name and where it's read, for the Decision Brief: `TeamRunner::AGENTS_API_LIVE` is a constant (false) in `app/lib/TeamRunner.php`; `AiClient.php` reads `ANTHROPIC_API_KEY`; no separate agents' key is read anywhere yet (to be confirmed by reading `TeamRunner::route()` and `AiClient`).
+  - **Bench:** agents' tests on `lv_main` (`tt` root); pipeline tests only on their own database (`lv_parallel`, or a copy with `lv_main` replaced): `pipeline.php` and its siblings DROP `lv_main`.
+
+## The queue, in order, for the fresh Builder (written 2026-12-02 13:30 UTC; this session stops after order 1 is sent)
+
+Report to the session manager `session_01CXLi5hNdH1ADK777VHnCUJ`: one line per Live, each blocker. Rulings: decisions/0179's
+note of 2026-12-02 (the CEO's eight orders), decisions/0180's last notes (no paid-API tier for agents; 12-hour stall; no agent
+in the release path), decisions/0181 §2's note (the release line is "Builder").
+
+0. **In the pipeline:** #366 `team-wave-4.zip` (agents 31 to 42, one release; `handoffs/team-wave-4/`). #367 `task-seed-8.zip`
+   is Live (four tickets; `handoffs/task-seed-8/`). When #366 is Live every agent's step is built: BUILT holds all 32 steps.
+1. **Order 1, releases in parallel:** built and tested, `handoffs/releases-parallel/` (README there says what changed and
+   why). Its state is the last dated line of this file. Ticket: "A passed after-look verdict isn't acted on (#351, #353
+   stuck at staged)". Once it is Live, a zip stacked on one not yet live names it in release.json `"built_on"`.
+2. **"Agents: code-first jobs and the escalation flow"** (NOT seeded yet: seed it first, at Planning, ahead of the PM
+   ticket, with the next seed, `task-seed-9`, as `handoffs/task-seed-8/` does it: rows added only, `seed8.php`'s test as
+   the model). ONE rules release (it changes `TeamRunner::ruleData()`'s fingerprint once, so the Founder re-approves on
+   the Team page: tell the session manager when it lands, not before): `STEP_AI` becomes code → session (no API rung; the
+   agents' key ask is withdrawn, there is no paid-API tier: "the session manager is the AI they have access to");
+   `STALL_DAYS = 3` becomes a 12-hour stall for the Project Manager; each live agent's runbooks, templates and escalation
+   triggers; the help request on the ticket → the COO's rule approval (1 hour escalation) → the session manager assigns
+   a session → the release comes back on the same ticket. **Corrected by the CEO (0180's newest note, 2026-12-02 ~13:45
+   UTC):** roles (4) and (5) are NOT restored (they stay retired; 0180's 32 roles are Jason's own). Agent 08 (Privacy &
+   0066 Guards, role 25) stays and runs as a background auditor (scheduled and after a release, opening tickets), never
+   in the release path. In code it isn't in that path today: its step only proposes on tickets, and nothing in
+   `Releases.php` or `BeforeAfter.php` calls an agent. The pipeline's own access and 0066 code check stays.
+3. **Order 2, "Look only where it matters: no browser looks for releases that touch no page"** (seeded, #367): a release
+   that reaches no page (backend only, rules, migrations adding rows) skips the before and after looks and goes live on
+   its code tests; one that touches pages gets the look at those pages only; money, security, private data, access and
+   0066 checks are never skipped. Read `BeforeAfter::begin()`/`step()`, `ReleaseKind`, `TeamRunner::backendFile()` and
+   `tools/piece3-tests/reach.py` first. Same ticket: the "Migrations only add" check (`Releases::migrationChecks`, line
+   ~408 of live, and `tools/page-audit/audit.py` R08) reads `CHANGE <word>` inside quoted text: make it read statements.
+4. **Order 4, "The PM agent takes and assigns the queue's tickets"** (seeded): after item 2's rules release.
+5. **Orders 6 and 8, "One daily digest instead of per-release Live emails"** (seeded): with releases per day and the
+   median inbox to Live.
+6. **Order 7, "Nightly Pre-flight stuck at 0 of 193 since Nov 29"** (seeded): find why, fix, and tell the session manager
+   whether Jason presses Continue or Cancel.
+
+**How this line worked** (all in this file's earlier lines): build on the newest live copy (fetch the mirror before
+zipping; `send.py` blocks a stale mirror); drafts in `research/ai-results/w5-agent-steps/` are stacked with
+`handoffs/team-agents/stack_draft.py`; the logbook keeps 400 characters a line and the queue 400 of a why
+(`TeamRunner::logChecks`); agents' tests run on the bench's `lv_main` (reset recipe above); pipeline tests DROP `lv_main`,
+so run them only on their own database (`parallel.php` makes `lv_parallel`). A migration-only release can ride beside
+another (`Releases::movedOnLive` skips migrations): #367 went inbox to Live in 8 minutes beside #366.
+
+- 2026-12-02 13:55 UTC: **#366 (wave 4) is live: all twelve wave-4 steps, every agent's step built.** **Order 1 sent** (`releases-parallel.zip`, `handoffs/releases-parallel/`; 20 checks in `tools/piece3-tests/parallel.php`). Other releases are in flight beside it from the Builder (#368 `work-queue-triage.zip`, #369 `task-seed-10.zip`): no shared file. Not in order 1: W6 (the site adding FAQ entries at publish, `handoffs/adr-manager/delay-2026-12-02.md`), the Builder's next step on the same ticket. The CLAUDE.md R10 and playbook words are main's (the ADR manager's); mine were dropped in the rebase. This session stops here; the queue is the section above, "The queue, in order, for the fresh Builder".

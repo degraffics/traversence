@@ -92,20 +92,83 @@ the Prior Ruling Check recorded (0180 §3). It reaches Jason (Tier 5) only when 
 money never has Undo (the note of 2026-11-23); R29 and `QuickBooksPay::guardReal()` (no test moves real money); gate 5's
 own $4.95 purchase and refund stays his (0181 §1).
 
-**Suggested expectations for the CFO (the ADR manager, 2026-12-02; each waits for Jason's yes, sent through the CEO;
-none is applied):**
-- **R1. Who presses Send.** 0180 §4.1 holds real money at the connector: `guardReal()` refuses a call with no person's
-  press, and agents have no path to a live payment key. Suggest a change to 0180 §4.1: the CFO decides and records the
-  check; the press that sends money stays a person's (today Jason, as the one person), now a confirmation of the CFO's
-  decision rather than a review. The alternative, the CFO's step pressing it, removes the code-level money guard.
-- **R2. When a refund is due.** Suggest: 0098's order stands (fix, then credit, then refund). Due in full when the order
-  is cancelled before the vendor accepts (§2); after that, only when a fix and a credit are declined or impossible.
-- **R3. Full or partial.** Suggest: full before the vendor accepts; after, the amount paid less the vendor's bill
-  recorded on the order (the 2026-11-23 note (c)), shown with its working.
-- **R4. Time limits.** Suggest: asked within 30 days of delivery (credits keep 0098's 90 days); sent within 5 business
-  days of the CFO's decision; past either, Tier 5.
-- **R5. Who is told.** Suggest: the client by Notify (0172) with the amount, the method and when it lands; the business
-  when it's their order; one line in the daily digest.
-- **R6. The record.** Suggest: the refund on the order with its reason, the CFO's Prior Ruling Check and the payment it
-  came from, posted in QuickBooks as a refund against that invoice (`QuickBooksPay`), linked both ways. A refund sent
-  isn't reversed (money never has Undo); a prepared, unsent one has Cancel the record.
+**The expectations are already published** (the CEO, 2026-12-02, on Jason's "dont our terms and conditions, FAQ, and
+ADR's already outline this?"). The CFO follows them as written, never a restatement: the Terms
+(`/terms.php#fix-credit-refund`) and the FAQ ("What if something's wrong with my order?", `faq.md`) set all sales final,
+a report within **14 days** of delivery, fix first, then credit (90 days), refund last, custom work final once the proof
+is approved, what counts as a fix, the refund to the card or account paid with through QuickBooks with an email when
+it's made, plans' started periods not refunded, Marketplace refunds as the business's, and domains not refundable; 0098
+(its "Fix it, credit, then refund" note) and §2 above set the order and the cancel window. Where they differ from
+anything here, the published Terms win.
+
+**Two points none of them sets** (the ADR manager, 2026-12-02; Suggest a change to 0178, for Jason's yes through the
+CEO; not applied):
+- **(a) Who sends it:** when the published rule clearly applies (for example, cancelled before the vendor accepts),
+  does the platform send the refund by itself, or does a person confirm the CFO's decision? Today 0180 §4.1's code
+  guard (`guardReal()`, no agent holds a live payment key) needs a person's press; sending by itself would remove it.
+- **(b) The time to send once due:** suggest within 5 business days of the CFO's decision; past it, the ticket escalates.
+
+**Note (Jason, 2026-12-02, ~14:10 UTC, through the CEO): no automatic refunds; billing issues are tickets; replaces the
+~13:55 note's "handled by the CFO" for sending money, and its point (a).** Jason: "let's merge our current terms into
+the standard industry format and no-automatic refunds, billing issues a tickets that requires investigation. If the
+system can identify an specific reason for the issue than an agent must, if an agent cant we have tiers for this.
+Refunds ultimately must be authorized by a person, so T5 billing issues will need to be quickly assessed and
+prioritized."
+- **No automatic refunds.** Every billing issue is a ticket that is investigated. Where the system finds a specific
+  reason, the owning agent (the CFO's lane) works it; where it can't, it goes up the tiers (0180 §1).
+- **A person authorizes every refund** (Tier 5): `QuickBooksPay::guardReal()` and 0180 §4.1's connector guard stay.
+  Tier 5 billing tickets are assessed and prioritized quickly, ahead of other Tier 5 items.
+- **The expectations stay the published Terms and FAQ** (the note above), merged into the standard industry layout on
+  the ticket "Terms and FAQ refund section in the standard industry format" (gate 5); the draft is
+  `handoffs/terms-refunds/draft.md`. Point (b), the time to send once authorized, stays open.
+
+**Note (Jason, 2026-12-02, ~14:20 UTC, through the CEO): the platform judges a report in minutes; a Founder refund in 24
+hours.** Jason: "Shouldnt our system be able to take a reported issue from our customer and immediately determine the
+validity of it? if so the T5 claim should have 24 hours, the system should have minutes to get it resolved or escalated."
+For the ticket "Billing issues as investigated tickets":
+1. **On a customer's report, code checks its validity at once:** the order's and payment's state; within 14 days of
+   delivery by tracking (the Terms' `#shipping-delays`); proof approved or not; a duplicate charge; the invoice against
+   the order total; the vendor's bill; and what the Terms say for that kind of purchase.
+2. **It answers the customer and resolves or escalates within minutes** (target 15): a fix or a credit within the rules
+   it resolves itself; anything else escalates with what code found.
+3. **What code can't judge** (for example, a print defect that needs photos) goes to the Finance agent (19) and the CFO
+   (4, Tier 4) with code's findings; their limit is proposed in the build.
+4. **A refund or credit memo at Jason (Tier 5) is decided within 24 hours**; past that it re-escalates to him as overdue.
+   A person still authorizes every refund (the note above); `guardReal()` stays.
+
+**Note (Jason, 2026-12-02, ~14:30 UTC, through the CEO): an intake that collects the proof; each claim rejected,
+accepted or escalated.** Jason: "We need an intake process to collect damage/defect proof to validate customer claims.
+Once the system receives and can determine validity it is either rejected, accepted, or escalated."
+1. **The intake is the order's "Report a problem" form:** the item; the kind (shipping damage, print or manufacturing
+   defect, wrong size, material or quantity, missing item, digital fault); each kind's proof (package and label photos;
+   the defect close up; for print work, the item beside the approved proof); the delivery date from tracking. Uploads go
+   through the one uploader (R31) and are attached to the order.
+2. **On receipt, code validates:** the proof is there for the kind; within 14 days of delivery (Terms `#shipping-delays`);
+   it matches the order; the proof was approved or not; what the Terms say (`#fix-credit-refund`, `#what-is-a-fix`).
+3. **It answers within minutes** (the note above), one of three:
+   - **rejected**, with the Terms' reason and what would change it;
+   - **accepted**: a fix or a credit within the rules; a refund still goes to Jason (the notes of ~14:10 and ~14:20);
+   - **escalated** to Finance (19) and the CFO (4) with what code found.
+4. **Every outcome is told to the customer and kept on the order.**
+
+**Note (Jason, 2026-12-02, ~14:40 UTC, through the CEO): credits last 12 months; a credit carries its tax like a
+refund.**
+1. **Credits last 12 months** ("12 months fine"), as 0098's ruling of 2026-10-28 and `Orders::CREDIT_MONTHS` already
+   set. The published 90 days in the Terms and FAQ is corrected on the ticket "Terms and FAQ refund section in the
+   standard industry format" (`handoffs/terms-refunds/draft.md`); each credit shows its end date when it's issued.
+2. **Arizona** (his words: "store credits issued instead of cash refunds are treated the same as cash refunds for
+   Transaction Privilege Tax (TPT) purposes, while consumer return rights and unclaimed property rules govern how long
+   those credits last and how businesses must report them"):
+   - a credit given in place of a refund reverses its TPT exactly as a refund does, in the ledger and in QuickBooks;
+   - unused and expired credits are tracked as a liability for Arizona's unclaimed-property reporting;
+   - before launch, the CFO (4) confirms the dormancy period and what is reported against Arizona's own sources, cited
+     on the ticket.
+3. The deposit line: settled by the note below.
+
+**Note (Jason, 2026-12-02, ~14:50 UTC, through the CEO): the deposit's moment, and §2's cancel window.** On the Terms'
+"[confirm with counsel]" in the deposit line: "this is referring to the vendor work order being scheduled for
+production." The Terms read: a deposit isn't refunded if you cancel **once the vendor's work order is scheduled for
+production**; before that, cancelling refunds it in full (`handoffs/terms-refunds/draft.md`). §2's cancel window must use
+the same moment: it reads it today as the vendor's acceptance (with their job number), which model 1.9 called "once
+production schedules it". The Builder checks the code's cancel window and the deposit rule test one and the same event,
+and makes them one if they aren't.

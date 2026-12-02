@@ -1,0 +1,108 @@
+{
+    "id": 369,
+    "title": "Nine Work-queue tickets: launch gate 1's failures at 390, each with its cause and exact change",
+    "why": "The UI/UX manager's gate 1 look of 2026-12-02 (decisions/0181 §1 gate 1; Jason, 2026-12-02: focused sessions to fix our delays). The queue is the only development lane, so each failure needs its ticket before the Builder fixes it. Only failures with no ticket yet are added: layout shift (C.5), Winslow, the starter groups (D.5), sandbox pay (F.2, F.3) and open now (C.8) already have theirs.",
+    "proposals": "",
+    "zip": "task-seed-10.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "withdrawn",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-02 13:50:08",
+    "staged_at": "2026-12-02 13:50:10",
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/migrations/2026-12-02_task_seed_10.sql": {
+            "sha": "c685caf9f067c1e17115e09b1328963ab7feaacaf416286a3d85ecf90924b289",
+            "size": 12146,
+            "live_was": null
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-02_task_seed_10.sql"
+    ],
+    "checks": {
+        "ok": false,
+        "where": "staging",
+        "at": "2026-12-02T13:56:29+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "0 checked"
+            ],
+            [
+                "Migrations only add",
+                true,
+                "1 checked"
+            ],
+            [
+                "Migrations ran on staging",
+                true,
+                "Ran 2026-12-02_task_seed_10.sql"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ],
+            [
+                "Before and after (advocates)",
+                false,
+                "1 problem: Access or privacy (0066 included): This test account could sign in before and can't after (viewer, (sign-in), -) · https://github.com/degraffics/traversence/actions/runs/46895787219"
+            ]
+        ],
+        "first_fail": "Before and after (advocates): 1 problem: Access or privacy (0066 included): This test account could sign in before and can't after (viewer, (sign-in), -) · https://github.com/degraffics/traversence/actions/runs/46895787219"
+    },
+    "log": [
+        {
+            "at": "2026-12-02T13:45:49+00:00",
+            "by": 0,
+            "msg": "Uploaded task-seed-10.zip: 1 files."
+        },
+        {
+            "at": "2026-12-02T13:45:51+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/task-seed-10.zip (git 56c9e7430f)."
+        },
+        {
+            "at": "2026-12-02T13:45:51+00:00",
+            "by": 0,
+            "msg": "Waiting for its before look: the advocates look at staging as it is, then it goes on staging (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-02T13:50:08+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-02T13:50:10+00:00",
+            "by": 0,
+            "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2026-12-02T13:50:12+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-02T13:56:29+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: blocked it: Access or privacy (0066 included): This test account could sign in before and can't after (viewer, (sign-in), -)"
+        },
+        {
+            "at": "2026-12-02T13:56:29+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Before and after (advocates): 1 problem: Access or privacy (0066 included): This test account could sign in before and can't after (viewer, (sign-in), -) · https://github.com/degraffics/traversence/actions/runs/46895787219). Nothing on the live site changed; the session that built it sends a fixed build."
+        }
+    ]
+}

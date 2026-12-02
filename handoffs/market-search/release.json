@@ -1,0 +1,14 @@
+{
+ "ticket": "Marketplace: Search is a filled umber button beside Post something",
+ "title": "Marketplace: Search is outlined in brand brown, so Post something is the page's one filled button",
+ "why": "Gate 1's look at 390 and 1280 (2026-12-02): the Marketplace showed two filled buttons in view, Post something in brand brown and Search in dark umber. brand.md §4: one filled button per view, in brand brown, and umber only for bars.",
+ "changes": [
+  {
+   "what": "The Marketplace's Search button, and Show in its Filters list, are outlined in brand brown instead of filled dark brown. Post something stays the one filled button.",
+   "where": "https://traversence.com/market/"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "One CSS rule in website/market/index.php from the live copy (Sync 2026-12-02 13:49 UTC): .mk-b2.go (its only uses are Search and the Filters list's Show) is background none with var(--tv-link) border and text (#92400E, 5.18:1 per brand.md §4). Test: tools/design-tests/market-search.cjs on the live page at 390 and 1280, the build's line swapped into the served page: before 0 of 4, after 4 of 4. Words unchanged, no FAQ entry. Way back: the previous market/index.php."
+}
