@@ -1,0 +1,18 @@
+{
+ "ticket": "Get Local: a chosen town opens within any distance, not 10 mi (0053)",
+ "title": "Get Local: a chosen place opens within 10 mi, and goes back to 10 mi when the place changes",
+ "why": "Launch gate 1's path \"Set my place and distance\" has shown issues on every run: Show Low opened within any distance, not 10 mi (decisions/0053). The FAQ already promises \"It starts at 10 mi around your place and goes back to 10 mi whenever you change your place\". The page started at 250 (any distance) and never read the radius the place pop-up sets.",
+ "changes": [
+  {
+   "what": "Choosing a town in Get Local's place pop-up now opens the list within 10 mi of it (\"N businesses within 10 mi ▾ of Show Low ▾\"), not any distance.",
+   "where": "https://traversence.com/directory/"
+  },
+  {
+   "what": "After picking another distance (say 25 mi), choosing a new place goes back to 10 mi, as the FAQ says. A distance in the address (radius=) and the map's own area are kept as they are.",
+   "where": "https://traversence.com/directory/"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Two lines in website/directory/index.php, from the live copy (Sync 2026-12-02 13:07 UTC): :332 the start radius is 10, not 250, when the address names none (without a place it isn't used), and :372 onLocationChanged sets S.radius from the place's own radius (location-scope.js applyLocation sets 10). Test: tools/place-tests/getlocal-10mi.cjs on the live page at 390 and 1280, the build's lines swapped in, before 2 of 8 and after 8 of 8. FAQ: faq.md's \"Distance\" entry already says this, so it is unchanged. Way back: the previous index.php."
+}
