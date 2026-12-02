@@ -131,11 +131,11 @@ in the release path), decisions/0181 §2's note (the release line is "Builder").
    agents' key ask is withdrawn, there is no paid-API tier: "the session manager is the AI they have access to");
    `STALL_DAYS = 3` becomes a 12-hour stall for the Project Manager; each live agent's runbooks, templates and escalation
    triggers; the help request on the ticket → the COO's rule approval (1 hour escalation) → the session manager assigns
-   a session → the release comes back on the same ticket; agent 08 (Privacy & 0066 Guards, row 25) leaves the release
-   path (it isn't in it in code: its step only proposes on tickets; nothing in `Releases.php` or `BeforeAfter.php` calls
-   an agent) and Jason's roles (4) AI Legal Risk Checker & Auditor and (5) Mission & Brand Integrity Auditor come back as
-   background auditors (scheduled and after-release audits that open tickets; jason-spec §3.2, §9). The pipeline's own
-   access and 0066 code check stays.
+   a session → the release comes back on the same ticket. **Corrected by the CEO (0180's newest note, 2026-12-02 ~13:45
+   UTC):** roles (4) and (5) are NOT restored (they stay retired; 0180's 32 roles are Jason's own). Agent 08 (Privacy &
+   0066 Guards, role 25) stays and runs as a background auditor (scheduled and after a release, opening tickets), never
+   in the release path. In code it isn't in that path today: its step only proposes on tickets, and nothing in
+   `Releases.php` or `BeforeAfter.php` calls an agent. The pipeline's own access and 0066 code check stays.
 3. **Order 2, "Look only where it matters: no browser looks for releases that touch no page"** (seeded, #367): a release
    that reaches no page (backend only, rules, migrations adding rows) skips the before and after looks and goes live on
    its code tests; one that touches pages gets the look at those pages only; money, security, private data, access and
