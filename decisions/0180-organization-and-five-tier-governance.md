@@ -2,6 +2,14 @@
 
 Status: **accepted** (Jason, 2026-11-26, in chat: "Accepted … Proceed with the rollout steps as sequenced"). Drafted by the session manager from his "Organizational Architecture, Role Mandates & 5-Tier Governance" specification and his final calls. His two clarifications are in §4 and §6, and his answers to the open questions are at the end.
 
+**In force today (2026-12-02, the ADR manager; the notes below govern where they differ):** §1–§4's five tiers and
+§4.1's hard money line stand. The roster is the 32 roles of his Nov 26 spec, all active, with the 12 advocates; roles 4,
+5, 9, 14, 18 and 20 are retired; role 25 is a background auditor, never in the release path (correction of 2026-12-02).
+Agents work code first, then a session; there is no paid-API tier for agents and the agents' $40 isn't built; a stall is
+12 hours (notes of 2026-12-02). Budgets: sessions (Claude Max), the platform's $40, the CEO's $20. The advocates audit
+on their own schedule and never block a release; a misconfigured check is fixed on diagnosis by the lane's Tier 3 manager,
+never one of money, security, private data or 0066 (notes of 2026-11-28). R2–R5 ship on passing checks (0181 §2's note).
+
 Builds on:
 - **0179** (publish authority and escalation) and its notes.
 - **0165** (staging).

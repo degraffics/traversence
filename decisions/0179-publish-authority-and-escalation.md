@@ -2,6 +2,13 @@
 
 Status: **accepted** (Jason, 2026-11-25, in chat, after a review with Gemini; written by the session manager).
 
+**In force today (2026-12-02, the ADR manager; the notes below govern where they differ):** rule 1's daily batch is
+replaced: a release goes live the moment its checks pass (notes of 2026-11-28); only a high-risk area's Tier 4 review and
+`data_reason` changes wait for his daily batch. Rule 2's check looks only at pages that run the changed code and blocks
+only on what got worse; the advocates are an audit outside the release path; the access and 0066 check blocks on every
+page it looks at (notes of 2026-11-28). Rule 3's tiers are 0180's five (Tier 5, Founder ruling). Questions reach Jason
+through the session manager and the CEO (note of 2026-11-27). Open: the 2026-12-02 note's orders 1–8.
+
 Builds on:
 - 0159 §5 and 0165: releases go through git onto staging, are checked there, and publish themselves once the checks pass.
 - 0145: the site audit and the test accounts (§3).
