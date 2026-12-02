@@ -1,0 +1,22 @@
+{
+ "ticket": "Agent online 02 (wave 1): Staging & Release Workers (22)",
+ "title": "Agent 02, Staging & Release Workers (22): its release-watch step proposes the next step for a release that stopped on staging",
+ "why": "Jason, 2026-11-28, through the CEO: \"Bring each one online individually… just in case we run out of usage\". Agent 02 of 42. Goal: the transition cutover by Dec 15 (the team scales claims toward the ladder). Its rule is in the decision tree already (the rules release, #345) and approved with it (the Founder, 2026-11-28 19:57 UTC); its level, Staff · Engineering, came with #347.",
+ "changes": [
+  {
+   "what": "A new step for the Staging & Release Workers, release-watch. For a Work ticket whose release stopped on staging it proposes one next step: Send again (a look that didn't finish in an hour), Withdraw (a check failed on staging; its fix comes as a new zip) or Roll back (it reached live, then a check failed). It only proposes, at every ceiling. Accept records the person's choice in the logbook; the person does it on the Releases page. One proposal per release as it stands: nothing more until the release itself changes.",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "On the Team page its step no longer reads \"Coming with its release\". No rule changes: the tree's approval and Agents work up to Implementation stay.",
+   "where": "https://traversence.com/admin/config/team#tm-tree"
+  },
+  {
+   "what": "FAQ: what the Staging & Release Workers' release watch does with a release that stopped on staging.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Tier 2, backend only: app/lib/TeamRunner.php (the live file plus release-watch's code: BUILT, one line in applies(), one branch in run() and in accept(), and two new functions, releaseFor() and releaseFrom()) and the FAQ entry. No migration. From the batch's draft (research/ai-results/w5-agent-steps/agent-02-release-watch.md), applied to the live copy with handoffs/team-agents/apply_draft.py and read line by line against it: it matches its row in handoffs/team-agents-rules.md (02). The draft's three assumptions were checked in the live code: a ticket's rel holds a zip's name (the seeds) and the step also takes an id; site_releases has the states withdrawn and rolled_back, and checks as items of [name, true|false|null, detail]. One fix to the draft: Accept's words name the real Releases page, /admin/config/releases. Tests: tools/team-tests/built-keeps.php 6 (the rules fingerprint is the live one), team-release-watch-db.php 32 on MariaDB (its rule, its reading of release rows, and on the bench the whole step: one proposal, once per release state, Accept changes neither the release nor the ticket), runner.php 85, test-ticket.php 46, team-pm.php and team-pm-db.php all pass. It runs on staging only (team_tick), costs $0, calls nothing outside. Not in it: the role's Works words (a data change, its own ticket). The agent counts as live once Run a test ticket passes on staging's Team page. Built on Sync 2026-12-02 01:44 UTC, which holds #348. Way back: Roll back."
+}
