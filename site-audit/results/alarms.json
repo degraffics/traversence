@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02T10:22:15.950Z",
+ "at": "2026-12-02T14:47:52.831Z",
  "open": [
   {
    "key": "task:failed:foursquare_bulk",
@@ -35,28 +35,6 @@
    "stopped": ""
   },
   {
-   "key": "ep:crawl/places:count",
-   "level": "warning",
-   "process": "wf:W2",
-   "title": "/api/crawl/places: received 1, accounted for 0",
-   "reading": "received 1, counted 0",
-   "means": "Its numbers can't be trusted until this is fixed: 1 record(s) it received weren't stored, updated, sent to Review or refused.",
-   "since": "2026-11-23T00:40:17+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "w3:offregion",
-   "level": "warning",
-   "process": "wf:W3",
-   "title": "77 sources are read regularly outside our region (ebi.ac.uk, va.gov, jcis.jp and more)",
-   "reading": "ebi.ac.uk, va.gov, jcis.jp, educacionyfp.gob.es, gov.uk, hud.gov, acquisition.gov, curl.se, cmu.edu, govbooktalk.gpo.gov, campus.murraystate.edu, usbr.gov",
-   "means": "W3 reads them every few days; their facts are likely about other places, and reading them uses the crawler's time. Nothing is paused unless you or a rule says so.",
-   "since": "2026-11-18T20:05:05+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
    "key": "job:staging_night_tick",
    "level": "warning",
    "process": "job:staging_night_tick",
@@ -68,35 +46,13 @@
    "stopped": ""
   },
   {
-   "key": "joblate:guide_live_tick",
+   "key": "joblate:services_tick",
    "level": "warning",
-   "process": "job:guide_live_tick",
-   "title": "Guide weather and roads is late",
-   "reading": "due Dec 2, 8:45 AM UTC · last started Dec 2, 8:30 AM UTC",
+   "process": "job:services_tick",
+   "title": "Services & usage is late",
+   "reading": "due Dec 2, 1:17 PM UTC · last started Dec 2, 12:17 PM UTC",
    "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-12-02T09:15:02+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "joblate:listings_tick",
-   "level": "warning",
-   "process": "job:listings_tick",
-   "title": "Listings pipeline is late",
-   "reading": "due Dec 2, 8:45 AM UTC · last started Dec 2, 8:30 AM UTC",
-   "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-12-02T09:15:02+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "joblate:journeys_tick",
-   "level": "warning",
-   "process": "job:journeys_tick",
-   "title": "Suggested journeys is late",
-   "reading": "due Dec 2, 9:17 AM UTC · last started Dec 2, 8:17 AM UTC",
-   "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-12-02T10:15:02+00:00",
+   "since": "2026-12-02T13:30:02+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -105,20 +61,97 @@
    "level": "warning",
    "process": "job:ses_setup_tick",
    "title": "Email sending setup is late",
-   "reading": "due Dec 2, 9:30 AM UTC · last started Dec 2, 9:15 AM UTC",
+   "reading": "due Dec 2, 1:15 PM UTC · last started Dec 2, 1:00 PM UTC",
    "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-12-02T10:15:02+00:00",
+   "since": "2026-12-02T13:30:02+00:00",
    "tripped": null,
    "stopped": ""
   },
   {
-   "key": "joblate:vectors_tick",
+   "key": "joblate:domains_tick",
    "level": "warning",
-   "process": "job:vectors_tick",
-   "title": "Vector index is late",
-   "reading": "due Dec 2, 9:17 AM UTC · last started Dec 2, 8:17 AM UTC",
+   "process": "job:domains_tick",
+   "title": "Businesses' domains is late",
+   "reading": "due Dec 2, 2:00 PM UTC · last started Dec 2, 1:45 PM UTC",
    "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-12-02T10:15:02+00:00",
+   "since": "2026-12-02T14:15:03+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "joblate:audit_clock_tick",
+   "level": "warning",
+   "process": "job:audit_clock_tick",
+   "title": "Site audit clock is late",
+   "reading": "due Dec 2, 2:17 PM UTC · last started Dec 2, 1:17 PM UTC",
+   "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
+   "since": "2026-12-02T14:30:03+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "joblate:frontier_tick",
+   "level": "warning",
+   "process": "job:frontier_tick",
+   "title": "The index's upkeep (W0) is late",
+   "reading": "due Dec 2, 2:17 PM UTC · last started Dec 2, 1:17 PM UTC",
+   "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
+   "since": "2026-12-02T14:30:03+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "joblate:guide_finds_tick",
+   "level": "warning",
+   "process": "job:guide_finds_tick",
+   "title": "Find it and guide drafts is late",
+   "reading": "due Dec 2, 2:15 PM UTC · last started Dec 2, 2:00 PM UTC",
+   "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
+   "since": "2026-12-02T14:30:03+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "joblate:guide_live_tick",
+   "level": "warning",
+   "process": "job:guide_live_tick",
+   "title": "Guide weather and roads is late",
+   "reading": "due Dec 2, 2:15 PM UTC · last started Dec 2, 2:00 PM UTC",
+   "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
+   "since": "2026-12-02T14:30:03+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "joblate:landmark_photos_tick",
+   "level": "warning",
+   "process": "job:landmark_photos_tick",
+   "title": "Landmark and place photos is late",
+   "reading": "due Dec 2, 2:17 PM UTC · last started Dec 2, 1:17 PM UTC",
+   "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
+   "since": "2026-12-02T14:30:03+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "joblate:listings_tick",
+   "level": "warning",
+   "process": "job:listings_tick",
+   "title": "Listings pipeline is late",
+   "reading": "due Dec 2, 2:15 PM UTC · last started Dec 2, 2:00 PM UTC",
+   "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
+   "since": "2026-12-02T14:30:03+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "joblate:moments_tick",
+   "level": "warning",
+   "process": "job:moments_tick",
+   "title": "Moments is late",
+   "reading": "due Dec 2, 2:17 PM UTC · last started Dec 2, 1:17 PM UTC",
+   "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
+   "since": "2026-12-02T14:30:03+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -167,13 +200,35 @@
    "stopped": ""
   },
   {
-   "key": "joblate:services_tick",
+   "key": "ep:crawl/places:count",
    "level": "warning",
-   "process": "job:services_tick",
-   "title": "Services & usage is late",
-   "reading": "due Dec 1, 11:17 PM UTC · last started Dec 1, 10:17 PM UTC",
-   "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-12-01T23:30:01+00:00",
+   "process": "wf:W2",
+   "title": "/api/crawl/places: received 1, accounted for 0",
+   "reading": "received 1, counted 0",
+   "means": "Its numbers can't be trusted until this is fixed: 1 record(s) it received weren't stored, updated, sent to Review or refused.",
+   "since": "2026-11-23T00:40:17+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "ep:crawl/refresh:count",
+   "level": "warning",
+   "process": "wf:W2",
+   "title": "/api/crawl/refresh counted more than it received",
+   "reading": "received 4, counted 5",
+   "means": "Its record of what it stored, updated, sent to Review or refused doesn't add up, so its numbers on the board can't be trusted.",
+   "since": "2026-12-02T13:21:06+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "w3:offregion",
+   "level": "warning",
+   "process": "wf:W3",
+   "title": "77 sources are read regularly outside our region (ebi.ac.uk, va.gov, jcis.jp and more)",
+   "reading": "ebi.ac.uk, va.gov, jcis.jp, educacionyfp.gob.es, gov.uk, hud.gov, acquisition.gov, curl.se, cmu.edu, govbooktalk.gpo.gov, campus.murraystate.edu, usbr.gov",
+   "means": "W3 reads them every few days; their facts are likely about other places, and reading them uses the crawler's time. Nothing is paused unless you or a rule says so.",
+   "since": "2026-11-18T20:05:05+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -202,19 +257,19 @@
  ],
  "summary": [
   "The whole system, the last 24 hours: uptime 99%.",
-  "1 trip raised; 11 alarms open now.",
+  "1 trip raised; 47 alarms open now.",
   "Records: 0 in, 0 stored, 0 refused.",
-  "Nearest a cap: Claude (AI) at 4%."
+  "Nearest a cap: Claude (AI) at 5%."
  ],
  "releases_looked": [
   {
    "who": "the 10-minute job",
-   "at": "2026-12-02T10:15:03+00:00",
-   "found": 0
+   "at": "2026-12-02T14:45:01+00:00",
+   "found": -1
   },
   {
    "who": "the ping from git",
-   "at": "2026-12-02T10:12:25+00:00",
+   "at": "2026-12-02T14:44:39+00:00",
    "found": 0
   },
   {

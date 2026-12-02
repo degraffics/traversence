@@ -8,25 +8,25 @@ Change is since 2026-11-13, the first day recorded.
 
 | What | Now | Change |
 |---|---|---|
-| staged | 31646 | +31001 |
+| staged | 31679 | +31034 |
 | quarantined | 41 |  |
 | published | 11487 | +11169 |
 | merged | 451 | +289 |
-| rejected | 1111 | +928 |
+| rejected | 1115 | +932 |
 
 ## Of the staged (newest 3,000 checked)
 
 | What | Now | Change |
 |---|---|---|
 | checked | 3000 | +2355 |
-| ready_stuck | 503 | +498 |
+| ready_stuck | 499 | +494 |
 | review | 0 | -587 |
-| looking | 2497 | +2444 |
-| no_kind | 2359 | +2199 |
-| one_source | 325 | -202 |
+| looking | 2501 | +2448 |
+| no_kind | 2364 | +2204 |
+| one_source | 322 | -205 |
 | by_reason |  |  |
 | auto_import_on | false |  |
-| of | 31646 | +31001 |
+| of | 31679 | +31034 |
 
 ## The place store
 
@@ -42,14 +42,14 @@ Change is since 2026-11-13, the first day recorded.
 | What | Now | Change |
 |---|---|---|
 | 2026-11 | 678 | +668 |
-| 2026-12 | 73 |  |
+| 2026-12 | 83 |  |
 
 ## Website checks
 
 | What | Now | Change |
 |---|---|---|
 | abandoned_listings | 5 | +5 |
-| failed_once | 274 | +265 |
+| failed_once | 290 | +281 |
 
 ## Public listings and map points
 
@@ -80,9 +80,9 @@ Change is since 2026-11-13, the first day recorded.
 
 | What | Now | Change |
 |---|---|---|
-| done | 179 | +97 |
+| done | 181 | +99 |
 | leased (set aside) | 2 | 0 |
-| nothing | 6821 | +2317 |
+| nothing | 6805 | +2301 |
 | nothing (set aside) | 11 | -2 |
 
 ## The source register
