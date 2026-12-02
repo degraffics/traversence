@@ -62,6 +62,15 @@ def build(path):
         params = {"model": model, "max_tokens": int(j.get("max_tokens", 2000)), "messages": [{"role": "user", "content": text}]}
         if j.get("system"):
             params["system"] = j["system"]
+        # thinking capped so the output limit goes to the answer (wave 1, 2026-12-02: 4 blank, 10 cut off, all output spent
+        # thinking). Opus 5.5 can't turn thinking off: effort is its only control (default medium); Sonnet 5.5 turns it off
+        # with thinking {type: "between_tools"} at effort high or below. A job may set "effort" or "thinking" itself.
+        effort = j.get("effort", "low")
+        params["output_config"] = {"effort": effort}
+        if "thinking" in j:
+            params["thinking"] = j["thinking"]
+        elif model == "claude-sonnet-5-5" and effort in ("low", "medium", "high"):
+            params["thinking"] = {"type": "between_tools"}
         reqs.append({"custom_id": j["id"], "params": params})
         tin = len(text + j.get("system", "")) / 3.5   # rough tokens, on the high side
         est += tin / 1e6 * PRICE[model][0] + params["max_tokens"] / 1e6 * PRICE[model][1]
