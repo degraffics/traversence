@@ -99,3 +99,5 @@ Nothing is being built. Live today from this line: #338 ruling-1 holds, #339 tas
 - 2026-12-02 11:00 UTC: **#362 (agent 27) is live.** Agent 28 sent (`team-agent-28.zip`, triage-service, stacked from its draft on agent 27's file; 23 checks; its advocate half waits on the advocates' audit naming them in a ticket's source). Next: 29 (support), 30 (order-check: reading only, R29), then wave 4 (31 to 42).
 
 - 2026-12-02 11:50 UTC: **#363 (agent 28) is live.** Agent 29 sent (`team-agent-29.zip`, support, stacked from its draft on agent 28's file; 20 checks; it reads the open queue through `GaugeTasks::queue`, on live). Next: 30 (order-check: reading only, R29), then wave 4 (31 to 42).
+
+- 2026-12-02 12:30 UTC: **#364 (agent 29) is live.** Agent 30 sent (`team-agent-30.zip`, order-check, stacked from its draft on agent 29's file; 24 checks; reading only, R29; Accept writes Done when through `GaugeTasks::edit` only while empty). Next: wave 4 (31 tier4-eng to 42).
