@@ -6,7 +6,7 @@
     "zip": "pulse-one-dialog.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -24,9 +24,9 @@
     },
     "migrations": [],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-02T14:21:24+00:00",
+        "at": "2026-12-02T14:40:49+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -42,9 +42,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
+            ],
+            [
+                "Before and after (advocates)",
+                false,
+                "3 problems: Missing data or a broken flow: A list holds fewer: 152 before, 151 after (executive, /admin/dashboard/stream, desktop) · https://github.com/degraffics/traversence/actions/runs/46901647430"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Before and after (advocates): 3 problems: Missing data or a broken flow: A list holds fewer: 152 before, 151 after (executive, /admin/dashboard/stream, desktop) · https://github.com/degraffics/traversence/actions/runs/46901647430"
     },
     "log": [
         {
@@ -71,6 +76,21 @@
             "at": "2026-12-02T14:21:24+00:00",
             "by": 0,
             "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2026-12-02T14:21:26+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-02T14:40:49+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: blocked it: Missing data or a broken flow: A list holds fewer: 152 before, 151 after (executive, /admin/dashboard/stream, desktop)"
+        },
+        {
+            "at": "2026-12-02T14:40:49+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Before and after (advocates): 3 problems: Missing data or a broken flow: A list holds fewer: 152 before, 151 after (executive, /admin/dashboard/stream, desktop) · https://github.com/degraffics/traversence/actions/runs/46901647430). Nothing on the live site changed; the session that built it sends a fixed build (1 file back to live's copy on staging)."
         }
     ]
 }
