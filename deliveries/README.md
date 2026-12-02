@@ -7,11 +7,11 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
 | `place-popup.zip` | df49d97 Sync: 2026-12-02 13:49 UTC | pending |  | `website/js/location-scope.js` | built on Sync 2026-12-02T13:49:53+00:00 Sent through git (releases/inbox). |
-| `market-search.zip` | df49d97 Sync: 2026-12-02 13:49 UTC | pending |  | `website/market/index.php` | built on Sync 2026-12-02T13:49:53+00:00 Sent through git (releases/inbox). |
-| `home-credit.zip` | df49d97 Sync: 2026-12-02 13:49 UTC | pending |  | `website/index.php` | built on Sync 2026-12-02T13:49:53+00:00 Sent through git (releases/inbox). |
+| `market-search.zip` | df49d97 Sync: 2026-12-02 13:49 UTC | live | baa8ff7 Sync: 2026-12-02 14:13 UTC |  | built on Sync 2026-12-02T13:49:53+00:00 Sent through git (releases/inbox). |
+| `home-credit.zip` | df49d97 Sync: 2026-12-02 13:49 UTC | live | baa8ff7 Sync: 2026-12-02 14:13 UTC |  | built on Sync 2026-12-02T13:49:53+00:00 Sent through git (releases/inbox). |
 | `pulse-one-dialog.zip` | df49d97 Sync: 2026-12-02 13:49 UTC | pending |  | `app/ui/pulse-ui.php` | built on Sync 2026-12-02T13:49:53+00:00 Sent through git (releases/inbox). |
 | `releases-parallel.zip` | 5d3999d Sync: 2026-12-02 13:07 UTC | pending |  | `app/lib/Releases.php`, `app/ui/faq.md` | Order 1: releases in parallel (built_on, in order, rebased, refusals loud); built on wave 4's FAQ (#366, live) |
-| `split-fix.zip` | 5d3999d Sync: 2026-12-02 13:07 UTC | pending |  | `website/admin/client-order.php` | built on Sync 2026-12-02T13:07:13+00:00 Sent through git (releases/inbox). |
+| `split-fix.zip` | 5d3999d Sync: 2026-12-02 13:07 UTC | live | baa8ff7 Sync: 2026-12-02 14:13 UTC |  | built on Sync 2026-12-02T13:07:13+00:00 Sent through git (releases/inbox). |
 | `getlocal-10mi.zip` | 5d3999d Sync: 2026-12-02 13:07 UTC | live | 24f4f66 Sync: 2026-12-02 14:05 UTC |  | built on Sync 2026-12-02T13:07:13+00:00 Sent through git (releases/inbox). |
 | `task-seed-10.zip` | 5d3999d Sync: 2026-12-02 13:07 UTC | pending |  | `app/migrations/2026-12-02_task_seed_10.sql` (can't be checked from the mirror; live per the release record) | data only: Work-queue rows, built on Sync 2026-12-02T13:07:13+00:00 Sent through git (releases/inbox). |
 | `work-queue-triage.zip` | 5d3999d Sync: 2026-12-02 13:07 UTC | pending |  | `app/admin/control-console.php`, `app/lib/GaugeTasks.php`, `app/migrations/2026-12-02_work_queue_triage.sql` (can't be checked from the mirror; live per the release record), `website/admin/api.php`, `website/js/admin-control.js` | task-seed-9 (the Builder): the Work queue back under control, built on Sync: 2026-12-02 13:07 UTC Sent through git (releases/inbox). |
