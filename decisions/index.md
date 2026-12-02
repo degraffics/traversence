@@ -1,6 +1,6 @@
 # Decision register
 
-Decision 0145 §1a. Generated on 2026-12-02 07:17 UTC from `decisions/` and the live mirror (`2f1b1eb`). Don't edit by hand:
+Decision 0145 §1a. Generated on 2026-12-02 19:19 UTC from `decisions/` and the live mirror (`efc666e`). Don't edit by hand:
 edit the decision, and this follows. "Missing files" are files a decision names that the site no longer has: the
 decision may be stale, or the file moved.
 
@@ -113,7 +113,7 @@ decision may be stale, or the file moved.
 | 0105 | [0105: Workspaces 1 and 2, Dashboard and Pulse](0105-dashboard-and-pulse.md) | accepted |  | 1 | 10 |  |
 | 0106 | [0106: Vendor orders and jobs, margin](0106-vendor-orders.md) | accepted |  |  | 1 |  |
 | 0107 | [0107: The item panel, proof versions with several files, and item statuses from the vendor](0107-item-panel.md) | accepted |  |  | 1 |  |
-| 0108 | [0108: Sales & Growth: the merchant funnel, AI Assist credits, OCR, promotions, plans and onboarding](0108-sales-and-growth.md) | accepted |  |  | 5 |  |
+| 0108 | [0108: Sales & Growth: the merchant funnel, AI Assist credits, OCR, promotions, plans and onboarding](0108-sales-and-growth.md) | accepted |  | 4 | 5 |  |
 | 0109 | [0109: The admin rebuilt: modules, sections, widgets and workflows](0109-admin-engine.md) | accepted |  | 2 | 7 |  |
 | 0110 | [0110: Data separation: three realms (member, business, admin), walls in the database, not only in the code](0110-data-separation.md) | accepted |  | 2 | 0 |  |
 | 0111 | [0111: Customers (CRM), built in our admin first](0111-customers-crm.md) | accepted |  |  | 0 |  |
@@ -174,7 +174,7 @@ decision may be stale, or the file moved.
 | 0166 | [0166: Provider-neutral payments and bookkeeping: our own ledger, connectors, and QuickBooks set up once](0166-provider-neutral-payments-and-bookkeeping.md) | accepted |  | 1 | 1 |  |
 | 0167 | [0167: Communications in one place: set up in System Configuration, handled in Pulse](0167-communications-in-one-place.md) | accepted |  | 2 | 0 |  |
 | 0168 | [0168: Facebook and Instagram for members and businesses: sign-in, sharing, connected Pages](0168-facebook-and-instagram-for-members-and-businesses.md) | accepted |  | 1 | 0 |  |
-| 0169 | [0169: The Shop's App store, and one lifecycle for every app](0169-the-shop-app-store-and-the-app-lifecycle.md) | accepted |  | 1 | 1 |  |
+| 0169 | [0169: The Shop's App store, and one lifecycle for every app](0169-the-shop-app-store-and-the-app-lifecycle.md) | accepted |  | 3 | 1 |  |
 | 0170 | [0170: Everything placed in the discovery funnel, by location, active or planned](0170-everything-placed-in-the-discovery-funnel.md) | accepted |  | 2 | 0 |  |
 | 0171 | [0171: The System Control Board: start-to-finish management and control of the whole system](0171-the-control-board.md) | accepted |  | 7 | 9 |  |
 | 0172 | [0172: Communications: who reaches whom, about what, by which channel, and one way to deliver](0172-communications-who-reaches-whom.md) | accepted |  | 5 | 2 |  |
@@ -183,7 +183,7 @@ decision may be stale, or the file moved.
 | 0175 | [0175: One lifecycle for every module: our services and account apps, from selection to removal, acted on from the board](0175-one-lifecycle-for-every-module.md) | accepted |  | 11 | 1 |  |
 | 0176 | [0176: The dispatcher presents and routes every thread](0176-the-dispatcher-presents-and-routes-every-thread.md) | accepted |  | 9 | 2 |  |
 | 0177 | [0177: One order, several destinations: invoices, tax and the deposit](0177-one-order-several-destinations.md) | accepted |  | 1 | 0 |  |
-| 0178 | [0178: Order money policy: refunds, cancelling, credit, terms, cards and delivery with a balance](0178-order-money-policy.md) | accepted |  | 5 | 1 |  |
+| 0178 | [0178: Order money policy: refunds, cancelling, credit, terms, cards and delivery with a balance](0178-order-money-policy.md) | accepted |  | 13 | 1 |  |
 | 0179 | [0179: Publish authority and escalation: what the team finishes alone, and what comes to Jason](0179-publish-authority-and-escalation.md) | accepted |  | 1 | 0 |  |
-| 0180 | [0180: The organization and five-tier governance: who decides what, and the hard money line](0180-organization-and-five-tier-governance.md) | accepted |  | 7 | 0 |  |
-| 0181 | [0181: The Jan 1 launch: its gates, its area and the search lock](0181-the-jan-1-launch-gates-area-and-search-lock.md) | accepted |  | 1 | 0 |  |
+| 0180 | [0180: The organization and five-tier governance: who decides what, and the hard money line](0180-organization-and-five-tier-governance.md) | accepted |  | 12 | 0 |  |
+| 0181 | [0181: The Jan 1 launch: its gates, its area and the search lock](0181-the-jan-1-launch-gates-area-and-search-lock.md) | accepted |  | 2 | 0 |  |
