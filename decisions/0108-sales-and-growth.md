@@ -407,3 +407,8 @@ notice expires." When a plan ends unrenewed, a notice (email, push and a banner,
 says what stopped and how renewing restores it (R26); nothing is deleted. What stops and what stays, plan by plan, with
 sources: `handoffs/adr-manager/plan-lapse-map.md`. Open for the CEO: the declined-renewal retries (3 and 7 days) run past
 72 hours.
+
+**Note (the CEO, 2026-12-02, Tier 4 in the CFO's lane, under Jason's ~15:10 words; replaces step 3's "Declines" retries
+after 3 and 7 days):** a declined renewal starts the same 72-hour notice. Card retries fall inside it, at about 24 and 48
+hours; meanwhile the customer can update the card and pay in one click. At 72 hours unpaid, the paid services stop as
+`handoffs/adr-manager/plan-lapse-map.md` sets; nothing is deleted.
