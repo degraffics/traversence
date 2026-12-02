@@ -101,3 +101,5 @@ Nothing is being built. Live today from this line: #338 ruling-1 holds, #339 tas
 - 2026-12-02 11:50 UTC: **#363 (agent 28) is live.** Agent 29 sent (`team-agent-29.zip`, support, stacked from its draft on agent 28's file; 20 checks; it reads the open queue through `GaugeTasks::queue`, on live). Next: 30 (order-check: reading only, R29), then wave 4 (31 to 42).
 
 - 2026-12-02 12:30 UTC: **#364 (agent 29) is live.** Agent 30 sent (`team-agent-30.zip`, order-check, stacked from its draft on agent 29's file; 24 checks; reading only, R29; Accept writes Done when through `GaugeTasks::edit` only while empty). Next: wave 4 (31 tier4-eng to 42).
+
+- 2026-12-02 12:52 UTC: **The session manager changed** (hand-off #1755 in main, the old one archived): reports now go to `session_01CXLi5hNdH1ADK777VHnCUJ`. Agents 31 (tier4-eng, placed by hand) and 32 (tier4-data) are prepared on `claude/agent-31` and `claude/agent-32`, unsent; each goes only once the one before is Live. Lesson: the logbook keeps 400 characters a line and the queue 400 of a why, so a review's checks go as one logbook line each.
