@@ -8,10 +8,10 @@ FAQ's `faq.php#what-if-something-s-wrong-with-my-order`). For the UI/UX manager'
 Builder ships it with the FAQ edit (R16).
 
 **Open before it ships (not changed here):**
-- **Credits' length disagrees:** the Terms and FAQ say 90 days; 0098's addendum of 2026-10-28 (Jason: "Recommendation: 12
-  Months") and `Orders::CREDIT_MONTHS` say 12 months. The draft keeps the published 90 days, marked; the code's 12 months
-  should be checked on the live mirror, and the difference is the CEO's to settle with Jason.
-- The deposit sentence still carries the page's own "[confirm with counsel]" marker.
+- **Credits last 12 months** (Jason, 2026-12-02 ~14:40 UTC: "12 months fine"; 0098's 2026-10-28 ruling,
+  `Orders::CREDIT_MONTHS`): the published 90 days is corrected below, in the Terms and the FAQ (`faq.md`'s "What if
+  something's wrong with my order?", for the Builder), and each credit shows its end date when it's issued.
+- The deposit sentence still carries the page's own "[confirm with counsel]" marker: open with Jason.
 
 ---
 
@@ -46,7 +46,7 @@ Email **support@traversence.com** with your order number and, for physical items
 ### 5. Remedies, in order
 1. **We fix it first:** we correct, redo or replace what we got wrong.
 2. **If it can't be fixed, a credit:** a full or partial credit on your account, toward anything we sell. Credits last
-   **90 days** from the day they're given and aren't cash. *(Open: 0098 and the code say 12 months; see above.)*
+   **12 months** from the day they're given (the end date is shown on each credit) and aren't cash.
 3. **A refund only if neither works,** for the part that can't be fixed or credited.
 
 ### 6. Refund method and timing
@@ -87,7 +87,7 @@ All sales are final, but when something goes wrong that we didn't expect, we mak
   a refund or a problem with an order?").
 - **When:** within 14 days of receiving it (from tracking's delivered date if the carrier was late).
 - **How:** email support@traversence.com with your order number, and photos for printed items.
-- **What you get, in order:** a fix; if it can't be fixed, a full or partial credit good for 90 days *(open: 12 months)*;
+- **What you get, in order:** a fix; if it can't be fixed, a full or partial credit good for 12 months;
   a refund only when neither works, to the card or account you paid with, through QuickBooks, with an email when it's made.
 - **Not covered:** a change of mind after approving a proof, a mistake that was on the proof, slight screen-to-ink color
   differences, damage after delivery, started subscription periods, registered domain names.

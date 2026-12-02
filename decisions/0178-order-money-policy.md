@@ -150,3 +150,17 @@ Once the system receives and can determine validity it is either rejected, accep
    - **accepted**: a fix or a credit within the rules; a refund still goes to Jason (the notes of ~14:10 and ~14:20);
    - **escalated** to Finance (19) and the CFO (4) with what code found.
 4. **Every outcome is told to the customer and kept on the order.**
+
+**Note (Jason, 2026-12-02, ~14:40 UTC, through the CEO): credits last 12 months; a credit carries its tax like a
+refund.**
+1. **Credits last 12 months** ("12 months fine"), as 0098's ruling of 2026-10-28 and `Orders::CREDIT_MONTHS` already
+   set. The published 90 days in the Terms and FAQ is corrected on the ticket "Terms and FAQ refund section in the
+   standard industry format" (`handoffs/terms-refunds/draft.md`); each credit shows its end date when it's issued.
+2. **Arizona** (his words: "store credits issued instead of cash refunds are treated the same as cash refunds for
+   Transaction Privilege Tax (TPT) purposes, while consumer return rights and unclaimed property rules govern how long
+   those credits last and how businesses must report them"):
+   - a credit given in place of a refund reverses its TPT exactly as a refund does, in the ledger and in QuickBooks;
+   - unused and expired credits are tracked as a liability for Arizona's unclaimed-property reporting;
+   - before launch, the CFO (4) confirms the dormancy period and what is reported against Arizona's own sources, cited
+     on the ticket.
+3. The deposit line ("[confirm with counsel]") stays open with Jason.
