@@ -1,0 +1,71 @@
+{
+    "id": 383,
+    "title": "Release pipeline paused: one switch on the Releases page stops intake, publish and advance",
+    "why": "Jason, 2026-12-02, through the CEO (T4 public infrastructure, CTO review): \"Enable a pipeline pause / hold switch first before resuming active build/promotion work so scheduled/background jobs or release queues do not move live state while we review and gate items.\" The CEO's build order of 2026-12-02 18:36 UTC: plan approved as written, staging only; a Publish staging run in progress finishes, new runs refused; Turn off, Roll back and Withdraw stay allowed; pause and resume stay with releases.publish. Already set (ADR check): no pipeline-wide switch existed (Automation.php: the master switch never stops releases or staging; Releases.php pause() holds one live release only); decisions/0165 and 0179 unchanged, only held.",
+    "proposals": "",
+    "zip": "pipeline-pause.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/sections.php": {
+            "sha": "34a506b5ad827ffa51f502e395358ad294f1c160993a3df704149a2d1319df6a",
+            "size": 263614,
+            "live_was": "f35dbc65f52e3b579ef8769dac6b3d48a8ad43b15e3d6cb4913f79c2a6dd0bef"
+        },
+        "app/ui/faq.md": {
+            "sha": "2d016ef361b48e9ffe23c6991aa726fa56b7ef3174c397ddbab947509d7686c1",
+            "size": 500951,
+            "live_was": "62cc58db28edacdcbb18a02140a3dece273caead34a8f77e6f7713aa00bef094"
+        },
+        "app/migrations/2026-12-02_task_seed_12.sql": {
+            "sha": "2457ddc13ddea6d4b91141d8de64a1aa27d9fa28a217dea3785e2ad944f23284",
+            "size": 3957,
+            "live_was": null
+        },
+        "app/scripts/releases_tick.php": {
+            "sha": "c64e26284f86bdc0ae7b03737a54dfef18c5f834c59212bc8f570a96077468c9",
+            "size": 2922,
+            "live_was": "06afefd5b58cf8141d5e50f2dd96db03bf74cc5214dabf3c739ec06dc65665fd"
+        },
+        "app/lib/BeforeAfter.php": {
+            "sha": "e7c8bae6cfeece8611c9c656a0af76d5685f6e40677e5f86209d2340d75b2af8",
+            "size": 24314,
+            "live_was": "047a42d3ff533fc97f4822e7d5d357f7c43e856004c033cfda2b514b3dce8e4f"
+        },
+        "app/lib/StagingPublish.php": {
+            "sha": "7eaebed397e4574aa56be4f102ffdba041f91d47b18a90f6f478f819e054ce93",
+            "size": 50496,
+            "live_was": "b221c8e9b712df2e3e21b58804ca78744fd0ab5610ba282634e43894f61b1c9b"
+        },
+        "app/lib/Releases.php": {
+            "sha": "48cd59a6e21adeb1abd106a8824e62681d6f45c92aef0a84dfdc8a097157e76f",
+            "size": 160408,
+            "live_was": "18b15410b7520c8192961795966d60207aaee95c946da3cababaf58381236c47"
+        },
+        "website/js/admin-releases.js": {
+            "sha": "a3e139c043e5e0b5ffe2eeae737484028323d1e19b8626ac7ea6d5c679d6b549",
+            "size": 13127,
+            "live_was": "a208849d40b1fcfaccd1c1cd84ca8f3f0eef86472a1b6dcdc46588f0d43d137d"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-02_task_seed_12.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-02T19:12:17+00:00",
+            "by": 0,
+            "msg": "Uploaded pipeline-pause.zip: 8 files."
+        }
+    ]
+}
