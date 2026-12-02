@@ -8,7 +8,9 @@
 > **The Work queue is the only development lane (Jason, 2026-11-28).** "Sessions dont get to do something out of
 > sync or our work process! They should be the shiny example of how an agent utilizes Ai and our system." Nothing is
 > built, batched or sent without its Work-queue ticket; take work only from the queue, in its order, and move the
-> ticket through planned, built, implemented, confirmed as you go. A release.json names its `ticket`.
+> ticket through planned, built, implemented, confirmed as you go. A release.json names its `ticket`. No session starts
+> work that isn't a ticket; one found working off-queue stops and tickets it first, the session manager enforcing (Jason,
+> 2026-12-02: "fix this! The queue is our only way to manage the work we are doing"; 0179's note).
 
 This repo (`degraffics/traversence`) is the durable record of Traversence's governance and technical docs: charter, PRD,
 commercial, architecture, brand, phases, regions, routes, workflow, future-considerations, `decisions/*.md`,
