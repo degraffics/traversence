@@ -6,7 +6,7 @@
     "zip": "task-seed-11.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -88,6 +88,11 @@
             "at": "2026-12-02T14:25:59+00:00",
             "by": 0,
             "msg": "Put on staging (1 files); its checks found a problem: Migrations ran on staging: 2026-12-02_task_seed_11.sql: Integrity constraint violation: 1062 Duplicate entry '145' for key 'PRIMARY'."
+        },
+        {
+            "at": "2026-12-02T14:26:01+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Migrations ran on staging: 2026-12-02_task_seed_11.sql: Integrity constraint violation: 1062 Duplicate entry '145' for key 'PRIMARY'). Nothing on the live site changed; the session that built it sends a fixed build (1 taken off staging (its migrations, and files that were new))."
         }
     ]
 }
