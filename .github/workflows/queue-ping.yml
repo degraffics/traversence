@@ -1,0 +1,36 @@
+# The Work queue shows what each session is doing, within a minute (the CEO's ticket of 2026-12-02, on Jason's question of
+# ~14:35 UTC: "the work queue is our list of things to do right, so why does it not reflect what the sessions are working on
+# right now?"). When a session's move lands in releases/queue-moves.json on main (tools/page-audit/queue.py), this asks the
+# live site to apply it now (website/api/queue-pull.php); every 10 minutes too, so a missed ping is never lost.
+name: Queue ping
+
+on:
+  push:
+    branches: [main]
+    paths: ['releases/queue-moves.json']
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: queue-ping
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask the live site to apply the sessions' moves now
+        run: |
+          url=https://traversence.com/api/queue-pull.php
+          cookie='humans_21909=1'   # the host's bot check (research/bluehost-bot-check-2026-11-15.md)
+          for try in 1 2 3; do
+            code=$(curl -sS -o out.txt -w '%{http_code}' -X POST --max-time 60 -A 'Mozilla/5.0 (compatible; TraversenceQueuePing/1.0)' -H 'Content-Type: application/json' -H 'Accept: application/json, */*' --data '{}' -b "$cookie" "$url" || echo 000)
+            echo "try $try: $code"; head -c 1500 out.txt; echo
+            if [ "$code" = 200 ] || [ "$code" = 404 ]; then exit 0; fi
+            if [ "$code" = 409 ]; then n=$(grep -o 'humans_[0-9]*=[0-9]*' out.txt | head -1); [ -n "$n" ] && cookie="$n"; fi
+            if [ "$code" = 429 ]; then sleep 25; continue; fi
+            sleep 10
+          done
+          echo "::warning::The site didn't apply the moves now; the next ping (10 minutes) will."

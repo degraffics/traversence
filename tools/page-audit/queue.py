@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""The Work queue shows what each session is doing, within a minute (the CEO's ticket of 2026-12-02, on Jason's question of
+~14:35 UTC: "the work queue is our list of things to do right, so why does it not reflect what the sessions are working on
+right now?").
+
+A session writes each move on its ticket to releases/queue-moves.json on main; the push pings the live site
+(.github/workflows/queue-ping.yml → /api/queue-pull.php), which applies it through the queue's own steps within a minute.
+No release per move. New work is a ticket first.
+
+    python3 tools/page-audit/queue.py new  --gauge area:records --goal "<goal's title>" --what "…" --why "…" [--source …]
+                                          [--priority 1] [--due 2026-12-05] [--done-when "…"] [--take]
+    python3 tools/page-audit/queue.py take    <id>                      # it's yours (who has it: your role and session)
+    python3 tools/page-audit/queue.py release <id> <zip>                # being fixed in <zip>; done by itself once live
+    python3 tools/page-audit/queue.py stage   <id> <planning|building|implementation|confirmation> [--note "why"]
+    python3 tools/page-audit/queue.py free    <id> [--note "why"]       # given back to the queue
+    python3 tools/page-audit/queue.py due     <id> <YYYY-MM-DD|none>    # its due date
+    python3 tools/page-audit/queue.py adr     <id> <0179[,0180…]|none>  # the decisions it rests on (none: No decision applies)
+    python3 tools/page-audit/queue.py withdraw <id> --note "why"         # withdrawn with its reason (a duplicate, not needed)
+    python3 tools/page-audit/queue.py batch <moves.json>                # several moves in one commit: a list of moves as above
+    python3 tools/page-audit/queue.py list                              # the moves on main, newest last
+
+<id> is the ticket's number on the queue (https://traversence.com/admin/config/control#cb-wq), or --what "<exact title>".
+Who you are: --as "<role> (<session id>)", else QUEUE_AS, else "Session (<CLAUDE_CODE_REMOTE_SESSION_ID>)".
+--local works on the working copy (tests). The site's answer for each move (applied, or refused with why) is in the
+ticket's History and in /api/queue-pull.php's lines.
+"""
+import argparse, datetime, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import checkout  # noqa: E402  (its git helpers and the commit straight to main)
+
+REL = 'releases/queue-moves.json'
+STAGES = ('planning', 'building', 'implementation', 'confirmation')
+KEEP = 400   # moves kept in the file (the site has applied the older ones; it remembers each number it applied)
+
+
+def who(a):
+    w = (a.as_ or os.environ.get('QUEUE_AS') or '').strip()
+    if not w:
+        sid = (os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID') or '').replace('cse_', 'session_')
+        w = 'Session (%s)' % sid if sid else ''
+    if not w:
+        raise SystemExit('Say who you are: --as "<role> (<session id>)" (it shows on the ticket as who has it).')
+    return w[:80]
+
+
+def move_of(a):
+    m = {'session': who(a)}
+    if a.cmd == 'new':
+        if not a.what or not a.why or not re.fullmatch(r'(dev|rt|area):[A-Za-z0-9_-]{1,60}', a.gauge or ''):
+            raise SystemExit('A new ticket needs --gauge (area:…), --what and --why.')
+        n = {'gauge': a.gauge, 'what': a.what[:400], 'why': a.why[:400], 'source': (a.source or '')[:255], 'goal': a.goal or ''}
+        if a.priority:
+            n['priority'] = str(a.priority)
+        if a.due:
+            datetime.date.fromisoformat(a.due)
+            n['due_on'] = a.due
+        if a.done_when:
+            n['done_when'] = a.done_when
+        m['new'] = n
+        if a.take:
+            m['take'] = True
+        return m
+    if a.id:
+        m['id'] = int(a.id)
+    elif a.what:
+        m['what'] = a.what
+    else:
+        raise SystemExit('Which ticket? Its number, or --what "<its exact title>".')
+    if a.cmd == 'take':
+        m['take'] = True
+    elif a.cmd == 'free':
+        m['free'] = True
+    elif a.cmd == 'release':
+        if not re.fullmatch(r'[A-Za-z0-9._-]{1,120}', a.zip or ''):
+            raise SystemExit('Name its release as its zip is named (e.g. work-queue.zip).')
+        m['release'] = a.zip
+    elif a.cmd == 'withdraw':
+        if not (a.note or '').strip():
+            raise SystemExit('Say why it is withdrawn: --note "…" (kept with the ticket).')
+        m['withdraw'] = a.note[:300]
+    elif a.cmd == 'due':
+        if a.arg != 'none':
+            datetime.date.fromisoformat(a.arg or '')
+        m['due'] = '' if a.arg == 'none' else a.arg
+    elif a.cmd == 'adr':
+        v = [x.strip() for x in (a.arg or '').split(',') if x.strip()]
+        if not v or not all(x == 'none' or re.fullmatch(r'\d{1,4}', x) for x in v):
+            raise SystemExit('Decisions by number (0179,0180), or none.')
+        m['adrs'] = [x if x == 'none' else x.zfill(4) for x in v]
+    elif a.cmd == 'stage':
+        if a.stage not in STAGES:
+            raise SystemExit('A stage is one of: ' + ', '.join(STAGES))
+        m['stage'] = a.stage
+    if a.note:
+        m['note'] = a.note[:400]
+    return m
+
+
+def add(d, m):
+    d.setdefault('moves', [])
+    m = dict(m, n=max([int(x.get('n', 0)) for x in d['moves']] + [int(d.get('last_n', 0))]) + 1,
+             at=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+    d['moves'].append(m)
+    if len(d['moves']) > KEEP:
+        d['last_n'] = max(int(x['n']) for x in d['moves'])
+        d['moves'] = d['moves'][-KEEP:]
+    return m
+
+
+def commit(apply, msg, local):
+    docs = checkout.DOCS
+    path = os.path.join(docs, REL)
+    if local:
+        d = json.load(open(path)) if os.path.exists(path) else {'moves': []}
+        res = apply(d)
+        open(path, 'w').write(json.dumps(d, indent=1, ensure_ascii=False) + '\n')
+        return res
+    old, checkout.REL = checkout.REL, REL
+    old_norm, checkout.norm = checkout.norm, (lambda d: d if isinstance(d, dict) else {'moves': []})
+    try:
+        return checkout.commit_to_main(apply, msg, docs)
+    finally:
+        checkout.REL, checkout.norm = old, old_norm
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
+    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'batch', 'list'])
+    p.add_argument('id', nargs='?')
+    p.add_argument('arg', nargs='?')
+    for f in ('--gauge', '--goal', '--what', '--why', '--source', '--due', '--done-when', '--note'):
+        p.add_argument(f)
+    p.add_argument('--priority', type=int, choices=[1, 2, 3])
+    p.add_argument('--take', action='store_true')
+    p.add_argument('--as', dest='as_')
+    p.add_argument('--local', action='store_true')
+    a = p.parse_args(argv)
+    if a.cmd == 'list':
+        rc, out, _ = checkout.git('show', 'origin/main:' + REL, docs=checkout.DOCS)
+        for m in (json.loads(out).get('moves', []) if rc == 0 and out else []):
+            print(json.dumps(m, ensure_ascii=False))
+        return 0
+    if a.cmd == 'batch':
+        ms = json.load(open(a.id))
+        me = who(a)
+        for m in ms:
+            if not isinstance(m, dict) or not (m.get('id') or m.get('what') or m.get('new')):
+                raise SystemExit('Each move names its ticket (id or what) or is a new one.')
+            m.setdefault('session', me)
+        res = commit(lambda d: [add(d, dict(m)) for m in ms][-1], 'Queue: %s, %d moves' % (me, len(ms)), a.local)
+        print('Moves up to %s %s.' % (res['n'], 'in the working copy (--local)' if a.local else 'on main: the site applies them within a minute'))
+        return 0
+    if a.cmd == 'release':
+        a.zip = a.arg
+    if a.cmd == 'stage':
+        a.stage = a.arg
+    if a.id and not re.fullmatch(r'#?\d+', a.id):
+        raise SystemExit('A ticket\'s number is digits (e.g. 151).')
+    a.id = a.id.lstrip('#') if a.id else None
+    m = move_of(a)
+    res = commit(lambda d: add(d, m), 'Queue: %s %s %s' % (m['session'], a.cmd, m.get('id') or m.get('what') or (m.get('new') or {}).get('what', '')), a.local)
+    print(('Move %s in the working copy (--local).' if a.local else 'Move %s on main: the site applies it within a minute (its History says how it went).') % res['n'])
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
