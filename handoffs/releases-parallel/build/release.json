@@ -1,0 +1,29 @@
+{
+ "ticket": "A passed after-look verdict isn't acted on (#351, #353 stuck at staged)",
+ "title": "Releases in parallel: published in order, rebased on the release they're built on, and a refusal is never silent",
+ "why": "Jason, 2026-12-02, through the CEO (decisions/0179's note of that day, order 1, top priority): \"fix the bottleneck… get back on track for fast and effective deployment\". Several releases may be on staging at once, published in order; a file that moved on live is rebased or refused loudly, never silently. #351, #353 and #355 each passed their after look and then stopped unseen, about 1.5 hours lost: the publish refused them because an earlier release had changed the same file on live, and only the job's own line said so.",
+ "changes": [
+  {
+   "what": "A release may say which releases it is built on (release.json \"built_on\": their zip names). If it passes on staging before one of them is live, it waits, unpublished, and its record says which release it waits for; the moment that one is live it publishes by itself (right after it, or on the 10-minute job).",
+   "where": "https://traversence.com/admin/config/releases"
+  },
+  {
+   "what": "Rebased: when it publishes, a file that changed on live with a release it is built on is taken as the copy it was built from (it is that release's very file), and its record says so. Its rollback copy is that earlier release's file.",
+   "where": "https://traversence.com/admin/config/releases"
+  },
+  {
+   "what": "Refused loudly: a release that passed on staging and isn't published (a file changed on live some other way, the release it is built on was withdrawn or rolled back, a migration failed) now says so on its record, by email to whoever planned it, and in a Work queue ticket for the IT Manager, once. Nothing is written over. Before, only the job's line said it.",
+   "where": "https://traversence.com/admin/control-board"
+  },
+  {
+   "what": "FAQ: why a release waits for another, and what rebased means.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "built_on": [
+  "team-wave-4"
+ ],
+ "notes": "Backend only: app/lib/Releases.php (fromGit keeps \"built_on\" as the setting on:<id>; autoPublish waits in order, and its refusal goes through the new refused(); publish() rebases a moved file only when live's copy is the very file of a live release it is built on; tick() and autoPublish call waiting(); new builtOn(), builtOnStanding(), byZip(), waiting(), refused()) and the FAQ entry. No page, no migration, no row changed (the settings it writes are its own table's, as kind:<id> and ticket:<id> are). A release without \"built_on\" behaves as before, except that a refusal is now said. Tier 4 in the IT Manager's lane (the release pipeline's own code), recorded in handoffs/releases-parallel/README.md, under Jason's direction. Tests: tools/piece3-tests/parallel.php, 20 checks on MariaDB with a live root of its own (alone as before; in order and rebased; a person's Publish then the job; a move it isn't built on refused with record and ticket, once; another file moved; built on a withdrawn release; a name never taken); pipeline.php 22, ruling1.php 42, closed.php 10, tickwait.php 6 unchanged. This release is itself built on wave 4's FAQ (#366) and is sent only once that is live, since the live site doesn't read built_on until this is. Way back: Roll back (the earlier Releases.php is its rollback copy)."
+}
