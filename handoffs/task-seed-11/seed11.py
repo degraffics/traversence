@@ -4,7 +4,7 @@
 work we are doing."). Rows added for new tickets; on six existing ones (ids read live for task-seed-9) only who has it and,
 for one, its release, while still unowned as read. Also each open ticket's decision (the ADR manager's map, #1772).
 
-    python3 seed11.py     writes items.json and build/app/migrations/2026-12-02_task_seed_11.sql
+    python3 seed11.py     writes items.json and build/app/migrations/2026-12-02_task_seed_11b.sql
 """
 import hashlib, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -63,7 +63,8 @@ ADRS = {77: ['0180'], 145: ['0180'], 146: ['0180'], 20: ['0172', '0098'], 3: ['0
 q = lambda s: 'NULL' if s is None else "'" + str(s).replace('\\', '\\\\').replace("'", "''") + "'"
 md5 = lambda s: hashlib.md5(s.encode('utf-8')).hexdigest()
 OPEN = "kind = 'fix' AND cleared_at IS NULL AND undone_at IS NULL"
-L = ['-- app/migrations/2026-12-02_task_seed_11.sql: every piece of work in progress or ordered on the Work queue, each with the session',
+LOGID = 'SET @l = (SELECT COALESCE(MAX(id), 0) + 1 FROM control_log);'   # explicit ids: staging's copies can lag their AUTO_INCREMENT (#377)
+L = ['-- app/migrations/2026-12-02_task_seed_11b.sql: every piece of work in progress or ordered on the Work queue, each with the session',
      '-- working it and its state (the Founder\'s order of 2026-12-02 ~14:40 UTC), and each open ticket\'s decision (#1772), by',
      '-- handoffs/task-seed-11/seed11.py. New tickets only where their goal exists and no ticket has their (gauge, item); on existing',
      '-- tickets only who has it, while nobody does, by id and title\'s MD5 as read. Each logged first. Safe twice.',
@@ -80,15 +81,16 @@ for g, what, why, src, p, due, owner, stage, rel, scope in T:
 L.append('-- 2. Who has the existing ones now (only while nobody has it), and #149\'s release.')
 for i, (who, rel) in sorted(OWN.items()):
     c = "FROM control_gauge_tasks WHERE id = %d AND MD5(item) = '%s' AND %s AND owner = ''" % (i, md5(FIX[i]['item']), OPEN)
-    L.append("INSERT INTO control_log (at, tz, kind, proc, what, who, why) SELECT UTC_TIMESTAMP(), '', 'control', '', %s, %s, '' %s;" % (q('Task #%d taken by %s%s (the Founder\'s order of 2026-12-02: every piece of work on the queue with who is working it)' % (i, who, (', being fixed in ' + rel) if rel else '')), q(WHO), c))
+    L.append(LOGID); L.append("INSERT INTO control_log (id, at, tz, kind, proc, what, who, why) SELECT @l, UTC_TIMESTAMP(), '', 'control', '', %s, %s, '' %s;" % (q('Task #%d taken by %s%s (the Founder\'s order of 2026-12-02: every piece of work on the queue with who is working it)' % (i, who, (', being fixed in ' + rel) if rel else '')), q(WHO), c))
     L.append("UPDATE control_gauge_tasks SET owner = %s, owner_at = UTC_TIMESTAMP()%s WHERE id = %d AND MD5(item) = '%s' AND %s AND owner = '';" % (q(who), (", rel = %s, stage = 'building', stage_at = UTC_TIMESTAMP()" % q(rel)) if rel else '', i, md5(FIX[i]['item']), OPEN))
 L.append('-- 3. Each open ticket\'s decision as the ADR manager mapped it (#1772), once.')
 for i, adrs in sorted(ADRS.items()):
     for a in adrs:
         c = ("FROM control_gauge_tasks WHERE id = %d AND MD5(item) = '%s' AND %s AND NOT EXISTS (SELECT 1 FROM control_gauge_task_adrs WHERE task_id = %d AND adr = '%s' AND removed_at IS NULL)" % (i, md5(FIX[i]['item']), OPEN, i, a))
-        L.append("INSERT INTO control_log (at, tz, kind, proc, what, who, why) SELECT UTC_TIMESTAMP(), '', 'control', '', %s, %s, '' %s;" % (q('Task #%d %s' % (i, 'decision none attached: no decision applies' if a == 'none' else 'decision %s attached (the ADR manager\'s map, 2026-12-02)' % a)), q(WHO), c))
-        L.append("INSERT INTO control_gauge_task_adrs (task_id, adr, at, who) SELECT %d, '%s', UTC_TIMESTAMP(), %s %s;" % (i, a, q(WHO), c))
-open(os.path.join(HERE, 'build', 'app', 'migrations', '2026-12-02_task_seed_11.sql'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+        L.append(LOGID); L.append("INSERT INTO control_log (id, at, tz, kind, proc, what, who, why) SELECT @l, UTC_TIMESTAMP(), '', 'control', '', %s, %s, '' %s;" % (q('Task #%d %s' % (i, 'decision none attached: no decision applies' if a == 'none' else 'decision %s attached (the ADR manager\'s map, 2026-12-02)' % a)), q(WHO), c))
+        L.append("SET @a = (SELECT COALESCE(MAX(id), 0) + 1 FROM control_gauge_task_adrs);")
+        L.append("INSERT INTO control_gauge_task_adrs (id, task_id, adr, at, who) SELECT @a, %d, '%s', UTC_TIMESTAMP(), %s %s;" % (i, a, q(WHO), c))
+open(os.path.join(HERE, 'build', 'app', 'migrations', '2026-12-02_task_seed_11b.sql'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 json.dump({'new': [{'goal': g, 'gauge': G[g][0], 'parent': G[g][1], 'what': w, 'why': y, 'source': s, 'stage': st, 'owner': o, 'rel': r, 'priority': p, 'due': d, 'ticket': 'work'}
                    for g, w, y, s, p, d, o, st, r, _ in T]}, open(os.path.join(HERE, 'items.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 print(len(T), 'new tickets;', len(OWN), 'owners;', sum(len(v) for v in ADRS.values()), 'decisions')
