@@ -178,3 +178,6 @@ notice, but we also publish pricing so only the current pricing is ever shown." 
 notice (`#plans`, "Changes"). Kept, for automatic renewal: a price change applies to an existing plan only from its next
 renewal, never mid-period, and the yearly plan's 7-day renewal reminder shows the new price. Before the release, the CFO
 (4) confirms it against Arizona's and the FTC's automatic-renewal rules, cited. Draft: `handoffs/terms-refunds/draft.md`.
+
+**Note (2026-12-02, ~15:05 UTC):** the ~14:45 plan-price note is refined by 0108's note of ~15:05: auto-renew is off by
+default, and a changed plan or price charges at renewal only after the customer accepts the new terms (0142).

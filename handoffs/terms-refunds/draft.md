@@ -102,11 +102,19 @@ The details are in our [Terms](/terms.php#fix-credit-refund).
 Live today (`terms.php` line 96): "If we change a plan's price, we tell you at least [30] days before it applies to you,
 and it starts at your next renewal after that."
 
-Draft:
+Draft (with Jason's ~15:05 ruling; the live "Automatic renewal" and "Cancelling" items change with it):
+> **Renewal is your choice.** Plans don't renew on their own unless you turn on **Auto-renew** on the Plans page; you can
+> turn it off any time. We remind you 30, 7 and 1 day before your plan ends, each with a one-click **Renew** on your
+> card on file. If you don't renew and auto-renew is off, nothing is charged and the plan ends at the end of the period
+> you've paid for.
+>
 > **Changes.** Moving to a bigger plan starts at once and the difference for the rest of the period is charged then;
 > moving to a smaller one starts at your next renewal. Pricing is subject to change without notice, but we publish our
-> pricing, so only the current pricing is ever shown. A price change applies to a plan you already have only from its
-> next renewal, never in the middle of a period you've paid for, and a yearly plan's renewal reminder 7 days before it
-> renews shows the new price.
+> pricing, so only the current pricing is ever shown. If a plan or its price changes, it never renews on its own: we show
+> you the new terms before your renewal, and it renews only once you accept them. Nothing changes in the middle of a
+> period you've paid for.
+>
+> *(Open with Jason: a grace period after a missed renewal.)*
 
 Before the release: the CFO (4) confirms this against Arizona's and the FTC's automatic-renewal rules, cited on the ticket.
+The build is the ticket "Plans: auto-renew off by default, one-click Renew, new terms accepted" (0108's note of ~15:05).
