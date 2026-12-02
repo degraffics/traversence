@@ -219,7 +219,7 @@ Operations & Policy (16).) Every ticket names the gate (1–6) it moves, or a li
 it enables (0181's ladder) or the money it protects (caps, meters, the money line), the indirect link stated (Jason,
 2026-11-27: "dont narrow your view to disregard indirect over direct implications"); without one it's logged in its
 role's queue, not built before Jan 1. No new tooling, meters, board features, check refinements or process
-releases unless one blocks a gate. Releases go live once their checks pass (Jason, 2026-11-28: "Rollout can be upon release passing its checks"; 0181 §2's note): no daily batch wait and no one slot a day; a high-risk area's Tier 4 review and data changes that take content off the site (`data_reason` migrations) still go in his daily batch. What reaches Jason: a Tier 5 brief, live
+releases unless one blocks a gate. Releases go live once their checks pass (Jason, 2026-11-28: "Rollout can be upon release passing its checks"; 0181 §2's note): no daily batch wait and no one slot a day. Data fixes (`data_reason`) publish on their checks too, backed up first, with Undo, in the daily digest, and a high-risk area's review is its Tier 4 executive's (Jason, 2026-12-02: "I am not the stop gap for things like this"; 0179's note); real money moving stays with his OK (0178). What reaches Jason: a Tier 5 brief, live
 harm, and the CEO's one daily launch report against the gates. ("No new sessions before launch" was lifted by Jason, 2026-12-02: 0181 §2's note, five focused sessions.)
 
 ### R6. The session manager (Jason, 2026-11-13): every session
@@ -457,9 +457,8 @@ New standing OKs go here in the session that hears them; the tool they need goes
 
 ### R20. Asking Jason (Jason, 2026-11-18; routed through the CEO, 2026-11-27): every session
 
-**Publish authority (decisions/0179, Jason, 2026-11-25): every release.** Until the before-and-after checks exist,
-nothing that needs approval goes live until Jason approves the **daily batch** (the session manager's daily summary);
-then (Jason, 2026-11-25, A) Tier 1 and Tier 2 publish alone after the before-and-after check, with Undo in the daily summary.
+**Publish authority (decisions/0179 and its notes): every release.** A release goes live once its checks pass, data
+fixes included (Jason, 2026-11-28 and 2026-12-02); there is no daily batch for him to approve.
 **Five tiers (decisions/0180, Jason, 2026-11-26):** Tier 3 middle managers and Tier 4 executives resolve what's in
 their lanes; a change touching a high-risk area needs its Tier 4 review recorded before live. Only a **Founder ruling
 (Tier 5)** comes to him as a Decision Brief: a rule, tier, permission or fence change, an ADR amendment or new policy,
