@@ -1,0 +1,123 @@
+{
+ "new": [
+  {
+   "goal": "gate-paths",
+   "gauge": "area:gate-paths",
+   "parent": "Launch gate 1: every core path passes as guest and member at 390px, 5 runs in a row",
+   "what": "Sign up: after the questions no way on (staging, J01)",
+   "why": "The sign-up path failed on staging (runs of Nov 13 to 27): after the email link and the questions, no Go to your dashboard or Sign in showed. verify-email.php reads right on the mirror, so run paths with PATHS_ONLY=sign-up on staging, read its noend shot, and fix the step that stops (R26, never a dead end).",
+   "source": "handoffs/task-seed-10/README.md (UI/UX manager, gate 1 at 390, 2026-12-02), item 1",
+   "stage": "planning",
+   "lane": "it-manager",
+   "rel": "",
+   "priority": 1,
+   "ticket": "work"
+  },
+  {
+   "goal": "gate-paths",
+   "gauge": "area:gate-paths",
+   "parent": "Launch gate 1: every core path passes as guest and member at 390px, 5 runs in a row",
+   "what": "Order page: Save menu dies on the lots dialog's Split (ship handoffs/split-fix)",
+   "why": "admin/client-order.php:1878 takes the lots dialog's bare data-split (:1173), finds no data-split-main and throws at :1882 (hasAttribute of null), so Save loses its list and its QuickBooks, COGS and due-date confirms. handoffs/split-fix has the patch, held for a slot: send it.",
+   "source": "handoffs/task-seed-10/README.md (UI/UX manager, gate 1 at 390, 2026-12-02), item 2",
+   "stage": "planning",
+   "lane": "it-manager",
+   "rel": "",
+   "priority": 1,
+   "ticket": "work"
+  },
+  {
+   "goal": "gate-paths",
+   "gauge": "area:gate-paths",
+   "parent": "Launch gate 1: every core path passes as guest and member at 390px, 5 runs in a row",
+   "what": "Get Local: a chosen town opens within any distance, not 10 mi (0053)",
+   "why": "directory/index.php:372 onLocationChanged ignores the radius location-scope.js applyLocation sets (10), so S.radius stays 250. Make it: urlPlace = null, localName = '', S.radius = (loc() && loc().radius) || 10, search(true). Optional :332, ?town= defaults to 10.",
+   "source": "handoffs/task-seed-10/README.md (UI/UX manager, gate 1 at 390, 2026-12-02), item 3",
+   "stage": "planning",
+   "lane": "it-manager",
+   "rel": "",
+   "priority": 1,
+   "ticket": "work"
+  },
+  {
+   "goal": "gate-paths",
+   "gauge": "area:gate-paths",
+   "parent": "Launch gate 1: every core path passes as guest and member at 390px, 5 runs in a row",
+   "what": "Pulse: the open case stays a modal dialog under a tool's pop-up (two dialogs)",
+   "why": "ui/pulse-ui.php:1333 open() moves .pb-case under the row but keeps role=dialog aria-modal (:619), then showTool (:1310) opens TvAsk.peek, a second dialog. In open() set role=region and drop aria-modal, in home() (:1324) put role=dialog aria-modal=true back.",
+   "source": "handoffs/task-seed-10/README.md (UI/UX manager, gate 1 at 390, 2026-12-02), item 4",
+   "stage": "planning",
+   "lane": "it-manager",
+   "rel": "",
+   "priority": 2,
+   "ticket": "work"
+  },
+  {
+   "goal": "gate-paths",
+   "gauge": "area:gate-paths",
+   "parent": "Launch gate 1: every core path passes as guest and member at 390px, 5 runs in a row",
+   "what": "Listing page: the same Open now line as its card (with C.8)",
+   "why": "listing/view.php:500 prints hours as raw lines (Mo,Tu,We,Th,Fr,Sa,Su 10:30am-9:00pm) with no open or closed line, while its card says Open, Closes 9 PM. Add Hours::status (or C.8's OpenNow once live) above the lines, in the listing's own zone, so one fact reads the same on every surface.",
+   "source": "handoffs/task-seed-10/README.md (UI/UX manager, gate 1 at 390, 2026-12-02), item 5",
+   "stage": "planning",
+   "lane": "it-manager",
+   "rel": "",
+   "priority": 2,
+   "ticket": "work"
+  },
+  {
+   "goal": "gate-paths",
+   "gauge": "area:gate-paths",
+   "parent": "Launch gate 1: every core path passes as guest and member at 390px, 5 runs in a row",
+   "what": "Test copy of an order takes over 30 s: copy proofs inside S3",
+   "why": "Only if the next staging run still times out at 30 s (paths-staging.mjs:502): lib/ClientOrders.php:226 duplicate() downloads and re-uploads every proof in the request. Use S3::copy (S3.php:171) for each proof instead.",
+   "source": "handoffs/task-seed-10/README.md (UI/UX manager, gate 1 at 390, 2026-12-02), item 6",
+   "stage": "planning",
+   "lane": "it-manager",
+   "rel": "",
+   "priority": 3,
+   "ticket": "work"
+  },
+  {
+   "goal": "gate-paths",
+   "gauge": "area:gate-paths",
+   "parent": "Launch gate 1: every core path passes as guest and member at 390px, 5 runs in a row",
+   "what": "Home at 390: the photo credit covers each section card's icon",
+   "why": "index.php:360 places tv_stock_tag at tl over .ic. Use at tr and add in index.php's style: @media (max-width:767px){.hm-door .tv-stk-by{display:none}} so only the i shows on a phone, its tap still giving the credit (stock-ui.php). Screen: screens/home-doors-390.png.",
+   "source": "handoffs/task-seed-10/README.md (UI/UX manager, gate 1 at 390, 2026-12-02), item 7",
+   "stage": "planning",
+   "lane": "it-manager",
+   "rel": "",
+   "priority": 3,
+   "ticket": "work"
+  },
+  {
+   "goal": "gate-paths",
+   "gauge": "area:gate-paths",
+   "parent": "Launch gate 1: every core path passes as guest and member at 390px, 5 runs in a row",
+   "what": "Marketplace: Search is a filled umber button beside Post something",
+   "why": "brand.md section 4: one filled button per view, brand brown, umber only for bars. market/index.php:127 .mk-b2.go: background none, border-color and color var(--tv-link). Screen: screens/market-390.png.",
+   "source": "handoffs/task-seed-10/README.md (UI/UX manager, gate 1 at 390, 2026-12-02), item 8",
+   "stage": "planning",
+   "lane": "it-manager",
+   "rel": "",
+   "priority": 3,
+   "ticket": "work"
+  },
+  {
+   "goal": "gate-paths",
+   "gauge": "area:gate-paths",
+   "parent": "Launch gate 1: every core path passes as guest and member at 390px, 5 runs in a row",
+   "what": "Place pop-up at 390: its Town or ZIP placeholder is cut off",
+   "why": "location-scope.js:297 sets the box at 1.15rem uppercase, so Local: town, ZIP shows as LOCAL: TOWN, Z at 390. Add @media (max-width:420px){.tvpp-bar .tv-pbox-in{font-size:1rem!important}} to the same style string. Jason's drawing (words, caps) unchanged. Screen: screens/place-popup-390.png.",
+   "source": "handoffs/task-seed-10/README.md (UI/UX manager, gate 1 at 390, 2026-12-02), item 9",
+   "stage": "planning",
+   "lane": "it-manager",
+   "rel": "",
+   "priority": 3,
+   "ticket": "work"
+  }
+ ],
+ "moved": [],
+ "withdrawn": []
+}
