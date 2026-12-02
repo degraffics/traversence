@@ -6,7 +6,7 @@
     "zip": "task-seed-10.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -26,9 +26,9 @@
         "app/migrations/2026-12-02_task_seed_10.sql"
     ],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-02T13:50:10+00:00",
+        "at": "2026-12-02T13:56:29+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -54,9 +54,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
+            ],
+            [
+                "Before and after (advocates)",
+                false,
+                "1 problem: Access or privacy (0066 included): This test account could sign in before and can't after (viewer, (sign-in), -) · https://github.com/degraffics/traversence/actions/runs/46895787219"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Before and after (advocates): 1 problem: Access or privacy (0066 included): This test account could sign in before and can't after (viewer, (sign-in), -) · https://github.com/degraffics/traversence/actions/runs/46895787219"
     },
     "log": [
         {
@@ -83,6 +88,21 @@
             "at": "2026-12-02T13:50:10+00:00",
             "by": 0,
             "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2026-12-02T13:50:12+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-02T13:56:29+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: blocked it: Access or privacy (0066 included): This test account could sign in before and can't after (viewer, (sign-in), -)"
+        },
+        {
+            "at": "2026-12-02T13:56:29+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Before and after (advocates): 1 problem: Access or privacy (0066 included): This test account could sign in before and can't after (viewer, (sign-in), -) · https://github.com/degraffics/traversence/actions/runs/46895787219). Nothing on the live site changed; the session that built it sends a fixed build."
         }
     ]
 }
