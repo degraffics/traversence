@@ -6,15 +6,15 @@
     "zip": "task-seed-11-2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-02 14:39:36",
     "staged_at": "2026-12-02 14:39:38",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-02 14:43:07",
+    "live_at": "2026-12-02 14:43:08",
     "files": {
         "app/migrations/2026-12-02_task_seed_11b.sql": {
             "sha": "88cc298f98ee0bcfa8334f4b9536b36240d7b092642f3476908f2e0d12b83380",
@@ -27,8 +27,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-02T14:39:39+00:00",
+        "where": "live",
+        "at": "2026-12-02T14:43:08+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -36,24 +36,9 @@
                 "0 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Data changes have a reason",
-                true,
-                "2026-12-02_task_seed_11b.sql change rows: On control_gauge_tasks, on 5 tickets by id and title's MD5 as read 2026-12-02 13:29 UTC and only while nobody has it: sets owner and owner_at (and on #149 rel and stage Building, so it closes itself when releases-parallel.zip is live). Each logged first in control_log. New tickets and decision links (a copy of every table they touch is kept first)"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-02_task_seed_11b.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -88,6 +73,26 @@
             "at": "2026-12-02T14:39:39+00:00",
             "by": 0,
             "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2026-12-02T14:39:41+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-02T14:43:07+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-02T14:43:07+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-02T14:43:08+00:00",
+            "by": 0,
+            "msg": "Published: 0 files, after its 1 migration ran first (2026-12-02_task_seed_11b.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
         }
     ]
 }
