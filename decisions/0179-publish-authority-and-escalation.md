@@ -216,3 +216,27 @@ Jason: "The account advocates should also act like the audit, and independently 
 ## Note (Jason, 2026-11-28, 15:55 UTC): publish the moment the check passes
 
 Jason: "Push to live should be done immediately, upon pass." The before-and-after check tells the site when its verdict is on main, and the site reads it and moves the release on then (a pass publishes), not at its next 10-minute run. It replaces the CEO's Tier 4 option (a) of 2026-11-27 (verdicts moved on by the job only). Never unchecked: only a pass on main publishes (`handoffs/publish-on-pass/README.md`).
+
+## Note (Jason, 2026-12-02, ~13:10 UTC, through the CEO): fix the release bottleneck; agents work from the system
+
+Jason: "Releases ... are critical to our success, and if we cant quickly plan, build, implement, and confirm releases we
+are doomed... fix the bottleneck ... get back on track for fast and effective deployment and let's get our team in place
+now, so they can start to do their jobs!" And: agents work from the system first; sessions only support issues.
+The facts (git, Dec 1–2): 35–45 minutes inbox to Live per release (~22 to staging with the before look, ~13 for the
+after look), strictly one at a time, 17 releases in ~11 h, 3 lost to `Releases::movedOnLive` (#351, #353, #355, ~1.5 h),
+one release per agent step. The CEO's orders, in this order, each a release on its Work-queue ticket:
+1. **Releases in parallel** (ticket "A passed after-look verdict isn't acted on"): several releases may be on staging at
+   once, published in order; a file that moved on live is rebased or refused loudly, never silently. Top priority.
+2. **Look only where it matters** (this decision's rule 2 and its notes of 2026-11-28): a release that changes no page
+   (backend only, rules, migrations adding rows) skips the browser looks and goes live on its code tests; a release that
+   touches pages gets the look at those pages only. Money, security, private data, access and 0066 checks are never skipped.
+3. **Bundle:** one coherent release per feature, not per step. Agents 31–42 go as one release (wave 4).
+4. **Agents do their jobs:** the Project Manager (8) takes and assigns the queue's tickets on the system; an agent's
+   output enters the pipeline as a release on its ticket; a session is called only when an agent's work fails its checks.
+   What blocks this, beyond `AGENTS_API_LIVE`, is logged as tickets.
+5. **The agents' AI budget:** a Decision Brief to Jason (the agents' key in `.env`, `AGENTS_API_LIVE` with the $40 a
+   month cap of 0180's correction "Separate each"); sent 2026-12-02 (#1757).
+6. **One daily digest** replaces per-release Live emails (what went live, what needs him); alarms stay immediate.
+7. **The nightly Pre-flight** (stopped at 0 of 193 since Nov 29): find why and fix; say whether Jason presses Continue
+   or Cancel.
+8. **Measure:** releases per day and median inbox to Live, in the daily digest.
