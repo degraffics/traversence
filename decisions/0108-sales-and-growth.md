@@ -397,5 +397,13 @@ they set it vs us pre-setting for them."
    0142) before the renewal charges. Without that acceptance, auto-renew doesn't charge and the reminders ask for it.
 4. **Reconciled with 0178's note of ~14:45:** a price change still applies only from the next renewal, never mid-period,
    and now also only once the customer accepts it.
-5. **Open with Jason:** a grace period after a missed renewal.
+5. **A missed renewal:** 72 hours' notice, then paid services stop (the note below).
 Terms draft: `handoffs/terms-refunds/draft.md` (`#plans`). Ticket: "Plans: auto-renew off by default, one-click Renew, new terms accepted" (gate 5).
+
+**Note (Jason, 2026-12-02, ~15:10 UTC, through the CEO): 72 hours' notice, then paid services stop; closes the
+grace-period question above.** "72 hour notice of payment required to continue using services. Cut services after
+notice expires." When a plan ends unrenewed, a notice (email, push and a banner, 0172) says payment is required within
+72 hours to keep the services, with one-click Renew. After 72 hours unpaid, the plan's paid services stop; the account
+says what stopped and how renewing restores it (R26); nothing is deleted. What stops and what stays, plan by plan, with
+sources: `handoffs/adr-manager/plan-lapse-map.md`. Open for the CEO: the declined-renewal retries (3 and 7 days) run past
+72 hours.

@@ -114,7 +114,10 @@ Draft (with Jason's ~15:05 ruling; the live "Automatic renewal" and "Cancelling"
 > you the new terms before your renewal, and it renews only once you accept them. Nothing changes in the middle of a
 > period you've paid for.
 >
-> *(Open with Jason: a grace period after a missed renewal.)*
+> **If a plan ends unpaid.** We tell you by email, a notification and a notice on your account that payment is needed
+> within 72 hours to keep your plan's services, with a one-click **Renew**. After 72 hours unpaid, the paid services stop
+> (your listing, files, content and the codes you've bought stay; see what stops on the Plans page), and renewing turns
+> them back on. Nothing is deleted.
 
 Before the release: the CFO (4) confirms this against Arizona's and the FTC's automatic-renewal rules, cited on the ticket.
 The build is the ticket "Plans: auto-renew off by default, one-click Renew, new terms accepted" (0108's note of ~15:05).
