@@ -5,7 +5,7 @@ relayed, releases with no review stop"). One release at a time on staging, in or
 on its checks). Report to the CEO (session_01CXLi5iCdnq53AU3mLSTS9w): one line per release live, the full report after C
 (claims, files, check and zipcheck results, live confirmation; "ready for the Bookkeeper Ledger /admin/backoffice/money ticket next").
 
-## A: Create new ticket: #385 (`create-new-ticket-2.zip`), on its way through staging
+## A: Create new ticket: #385 (`create-new-ticket-2.zip`), LIVE 2026-12-02 (its claims checked in; the sync and byte check are the session manager's)
 - #384 (`create-new-ticket.zip`) withdrew itself: its seed's `control_gauge_task_adrs` insert used auto ids, which lag on
   staging (#377). The -2 gives every seeded row an explicit `MAX(id)+1` (B's and C's seeds too). Hand-off:
   `handoffs/create-new-ticket/README.md`. Once #385 is live: move its ticket to Confirmation, check the claims in.
