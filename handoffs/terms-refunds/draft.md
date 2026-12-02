@@ -118,6 +118,10 @@ Draft (with Jason's ~15:05 ruling; the live "Automatic renewal" and "Cancelling"
 > within 72 hours to keep your plan's services, with a one-click **Renew**. After 72 hours unpaid, the paid services stop
 > (your listing, files, content and the codes you've bought stay; see what stops on the Plans page), and renewing turns
 > them back on. Nothing is deleted.
+>
+> **Declined payments.** If your card is declined at renewal, the same 72 hours start: we try the card again after
+> about 24 and 48 hours, and you can update it and pay in one click any time. If it's still unpaid after 72 hours,
+> the paid services stop as above, and your listing stays up.
 
 Before the release: the CFO (4) confirms this against Arizona's and the FTC's automatic-renewal rules, cited on the ticket.
 The build is the ticket "Plans: auto-renew off by default, one-click Renew, new terms accepted" (0108's note of ~15:05).
