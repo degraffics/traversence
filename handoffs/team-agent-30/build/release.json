@@ -1,0 +1,22 @@
+{
+ "ticket": "Agent online 30 (wave 3): Order & Fulfillment Lead (17)",
+ "title": "Agent 30, Order & Fulfillment Lead (17): its order-check step proposes an order ticket's checks",
+ "why": "Jason, 2026-11-28, through the CEO: \"Bring each one online individually… just in case we run out of usage\". Agent 30, wave 3. Goal: the transition cutover by Dec 15. Its rule is in the decision tree already (the rules release, #345), approved with it; its level, Staff, came with #357.",
+ "changes": [
+  {
+   "what": "A new step for the Order & Fulfillment Lead, order-check. For an open Work ticket at Planning or Building in the Customer Service lane that names an order, and whose Done when nobody has written, it proposes the order's checks from the ticket's own words and what they name: the proof (the one the customer approved), the work order (it matches the order) and fulfilment (shipping or pickup recorded, each step in the order's events). It only proposes, at every ceiling, once per ticket. Accept makes the checks the ticket's Done when as the accepting person's edit (the old words kept in History), and only while it is still empty: a person's words are never written over. Reading only: it opens no order, payment or ledger row and never moves money.",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "On the Team page its step no longer reads \"Coming with its release\". No rule changes: the tree's approval and the ceiling stay.",
+   "where": "https://traversence.com/admin/config/team#tm-tree"
+  },
+  {
+   "what": "FAQ: what the Order & Fulfillment Lead's order check does, and that it can't touch an order's money.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Code only, backend only: app/lib/TeamRunner.php (agent 29's file plus order-check's code: BUILT, a line in applies(), a branch in run() and in accept(), orderChecks(), orderChecksFrom(), orderCheckWords()) and the FAQ entry. From the batch's draft (research/ai-results/w5-agent-steps/agent-30-order-check.md), stacked with handoffs/team-agents/stack_draft.py and read against its row (30) in handoffs/team-agents-rules.md: it matches. The draft's one assumption was checked on live: GaugeTasks::edit() takes done_when (2,000) and logs the old words. It reads the ticket's own record, the roster and team_runs only (tables staging has); no order, payment or ledger table, no QuickBooks call (R29). Tests: built-keeps.php 6 (the rules fingerprint is the same), team-order-check-db.php 24 on MariaDB in staging mode, and the earlier agents' tests. By the site's own rule it touches no high-risk territory and changes no rows. Staging only (team_tick), $0, nothing outside. It counts as live once Run a test ticket passes on staging's Team page. Built on agent 29's release (#364). Way back: Roll back."
+}
