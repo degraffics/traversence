@@ -46,7 +46,7 @@ const PAGES = { orders: () => ['/admin/backoffice/orders'], order: () => (/^\d{1
   // the search may instead be up to 8 row ids ("35237,35160"), or text keys as kind:number ("cluster:12,town:66"; a guide's
   // place_key, gate 3's measure, 2026-11-27): each row whole (action=row)
   rows: () => (/^[a-z0-9_]{1,64}$/.test(TABLE) && !/user|member|staff|contact|client|order|payment|vault|message|mail/.test(TABLE) && /^[A-Za-z0-9_ :.,-]{0,60}$/.test(Q)
-    ? (/^(\d+|[a-z]{1,12}:\d{1,9})(,(\d+|[a-z]{1,12}:\d{1,9})){0,7}$/.test(Q) ? Q.split(',').map((id) => `/admin/api/data.php?action=row&table=${TABLE}&id=${encodeURIComponent(id)}`) : [`/admin/api/data.php?action=rows&table=${TABLE}&q=${encodeURIComponent(Q)}&sort=id&dir=desc`]) : null),
+    ? (/^(\d+|[a-z]{1,12}:\d{1,9})(,(\d+|[a-z]{1,12}:\d{1,9})){0,7}$/.test(Q) ? Q.split(',').map((id) => `/admin/api/data.php?action=row&table=${TABLE}&id=${encodeURIComponent(id)}`) : [1, 2, 3, 4].map((pg) => `/admin/api/data.php?action=rows&table=${TABLE}&q=${encodeURIComponent(Q)}&sort=id&dir=desc&page=${pg}`)) : null),   // up to 100 rows, four pages of 25 (Jason, 2026-12-02: #42's read-only audit)
   // queue (the Builder, 2026-12-02, ticket "The Work queue back under control"): the board's Work queue, each open ticket's
   // whole row through the admin's data API (GET only), and the release records' names and states, as queue.json
   queue: () => ['/admin/config/control'],
