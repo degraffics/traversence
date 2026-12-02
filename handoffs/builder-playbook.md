@@ -104,7 +104,11 @@ Each one comes from a request Jason had to send. Build to them, and the session 
   "Just before zipping, fetch once more"). Then **run `zipcheck.py` again just before merging** your approved PR: a
   release that went live while yours waited may have changed the same file, and the check now blocks a zip that would
   take out lines put live after its base (its delivery record's `built_on`; `--base` names one). Rebuild that file on
-  the newest live copy and send `-2`. [3f's faq.md, built on 22:06, took out 16 lines #147 put live at 22:18.]
+  the newest live copy and send `-2`. [3f's faq.md, built on 22:06, took out 16 lines #147 put live at 22:18.] Once
+  0179's order 1 is live, `faq.md` entries are added at publish (W6, §R10) and need no rebuild.
+- **The before look is reused where nothing changed** (W3; 0179 DB1's note of 2026-12-02): once order 2 is live, when
+  nothing has published since the last release's after look, that after look is "staging just before the change" for
+  the same pages and the before look isn't run again. The check itself is unchanged.
 - **`send.py` refuses** (since 2026-11-18): a zip name sent before (use `-2`), a `switch` the site doesn't know (use
   `""`), a migration that isn't add-only, data changes without `"data_reason"`. Don't work around a refusal; fix the cause.
   [#70 and #863 used MODIFY; #108 and #109 had `"switch":"none"` and stuck at Planned; #106 re-sent a name and stalled.]
@@ -147,7 +151,8 @@ Each one comes from a request Jason had to send. Build to them, and the session 
 
 ## 5. Finishing
 
-- Wait for the session manager's "verified live" message, then check the page once more if you can.
+- **Take your next ticket once your release is Live** (W8, the CEO's approval, 2026-12-02): the sync and the byte check
+  are the session manager's, and a mismatch comes back to you as a ticket. Check the page once more if you can.
 - **A multi-phase build stays in your session until every phase is built and live** (Jason, 2026-11-18): never hand a
   phase to a fresh session. Keep your hand-off file current as you go (what's built, what's left, the sync it's built
   on) as the record, not as a hand-over.
@@ -308,9 +313,14 @@ at 6:00 and 18:00 UTC or on demand (its workflow's Run button), committing the r
     and no other release in flight (Planned/On staging) touches a file you carry; if one does, wait for its sync and
     rebuild that file (2026-11-23: #270 overwrote #269's lines in three files merged a minute apart).
   - **A zip blocked only by `faq.md`** in another session's pending zip (Jason, 2026-11-13): wait for that release to go
-    live, re-apply only your own entries on the live copy, and send. FAQ edits only add, so don't ask Jason.
+    live, re-apply only your own entries on the live copy, and send. FAQ edits only add, so don't ask Jason. **Once
+    order 1 is live**, the site adds a release's FAQ entries to the live `faq.md` at publish, so two releases' entries
+    never block each other (W6; built with order 1).
   - The hand-off names the sync it's built on ("built on 17:44 UTC") and lists the zip's files. Never build on another
-    session's zip that isn't live yet. One release at a time, the sync run after each publish.
+    session's zip that isn't live yet. One release at a time, the sync run after each publish, **until 0179's order 1
+    (parallel releases, 2026-12-02) is live**. From then: several releases on staging at once, published in the order
+    sent; a release waits only when another in flight carries the same file, which the zip check blocks (W1,
+    `handoffs/adr-manager/delay-2026-12-02.md`; the CEO's approval, 2026-12-02 13:30 UTC).
   - **Before a zip goes out** (decisions/0145): `tools/page-audit/zipcheck.py <zip> --mirror <checkout>` must pass (no
     new blocking failures), and `tools/page-audit/deliveries.py record` logs it, so a missed file shows as pending. It
     also blocks a mirror behind its `main` and a file another session's pending zip carries (Jason, 2026-11-11).

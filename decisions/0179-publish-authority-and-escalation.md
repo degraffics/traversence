@@ -118,6 +118,10 @@ these in for Piece 3."
 - **DB3:** data fixes stay in the daily batch at first; a row limit comes later, Jason's choice.
 - **DB4:** the check's GitHub Actions minutes have a daily budget; once it's spent, releases wait for the batch.
 - **Staff Views:** an advocate bound to the staff test logins checks admin pages.
+- **Note to DB1 (the CEO, 2026-12-02 ~13:30 UTC, on Jason's "fix the bottleneck"; W3 in
+  `handoffs/adr-manager/delay-2026-12-02.md`):** once the 2026-12-02 note's order 2 is live, when nothing has published
+  since the last release's after look, that after look is "staging just before the change" for the same pages and is
+  reused as the before look. "Before" stays staging, never live; the check is unchanged.
 
 Piece 3's releases are not pre-approved: each goes out through the daily batch (rule 1). Jason presses staging's three
 switches himself. Step 1 (Keep staging caught up) finishes its fresh copy before steps 2 and 3.
