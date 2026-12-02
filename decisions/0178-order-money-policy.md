@@ -135,3 +135,18 @@ For the ticket "Billing issues as investigated tickets":
    (4, Tier 4) with code's findings; their limit is proposed in the build.
 4. **A refund or credit memo at Jason (Tier 5) is decided within 24 hours**; past that it re-escalates to him as overdue.
    A person still authorizes every refund (the note above); `guardReal()` stays.
+
+**Note (Jason, 2026-12-02, ~14:30 UTC, through the CEO): an intake that collects the proof; each claim rejected,
+accepted or escalated.** Jason: "We need an intake process to collect damage/defect proof to validate customer claims.
+Once the system receives and can determine validity it is either rejected, accepted, or escalated."
+1. **The intake is the order's "Report a problem" form:** the item; the kind (shipping damage, print or manufacturing
+   defect, wrong size, material or quantity, missing item, digital fault); each kind's proof (package and label photos;
+   the defect close up; for print work, the item beside the approved proof); the delivery date from tracking. Uploads go
+   through the one uploader (R31) and are attached to the order.
+2. **On receipt, code validates:** the proof is there for the kind; within 14 days of delivery (Terms `#shipping-delays`);
+   it matches the order; the proof was approved or not; what the Terms say (`#fix-credit-refund`, `#what-is-a-fix`).
+3. **It answers within minutes** (the note above), one of three:
+   - **rejected**, with the Terms' reason and what would change it;
+   - **accepted**: a fix or a credit within the rules; a refund still goes to Jason (the notes of ~14:10 and ~14:20);
+   - **escalated** to Finance (19) and the CFO (4) with what code found.
+4. **Every outcome is told to the customer and kept on the order.**
