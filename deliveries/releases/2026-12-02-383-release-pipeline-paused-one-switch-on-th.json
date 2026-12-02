@@ -6,25 +6,29 @@
     "zip": "pipeline-pause.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-02 19:51:20",
     "staged_at": "2026-12-02 19:51:22",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-02 20:56:15",
+    "live_at": "2026-12-02 20:56:16",
     "files": {
         "app/admin/sections.php": {
             "sha": "34a506b5ad827ffa51f502e395358ad294f1c160993a3df704149a2d1319df6a",
             "size": 263614,
-            "live_was": "f35dbc65f52e3b579ef8769dac6b3d48a8ad43b15e3d6cb4913f79c2a6dd0bef"
+            "live_was": "f35dbc65f52e3b579ef8769dac6b3d48a8ad43b15e3d6cb4913f79c2a6dd0bef",
+            "existed": true,
+            "old_sha": "f35dbc65f52e3b579ef8769dac6b3d48a8ad43b15e3d6cb4913f79c2a6dd0bef"
         },
         "app/ui/faq.md": {
             "sha": "2d016ef361b48e9ffe23c6991aa726fa56b7ef3174c397ddbab947509d7686c1",
             "size": 500951,
-            "live_was": "62cc58db28edacdcbb18a02140a3dece273caead34a8f77e6f7713aa00bef094"
+            "live_was": "62cc58db28edacdcbb18a02140a3dece273caead34a8f77e6f7713aa00bef094",
+            "existed": true,
+            "old_sha": "62cc58db28edacdcbb18a02140a3dece273caead34a8f77e6f7713aa00bef094"
         },
         "app/migrations/2026-12-02_task_seed_12.sql": {
             "sha": "2457ddc13ddea6d4b91141d8de64a1aa27d9fa28a217dea3785e2ad944f23284",
@@ -34,27 +38,37 @@
         "app/scripts/releases_tick.php": {
             "sha": "c64e26284f86bdc0ae7b03737a54dfef18c5f834c59212bc8f570a96077468c9",
             "size": 2922,
-            "live_was": "06afefd5b58cf8141d5e50f2dd96db03bf74cc5214dabf3c739ec06dc65665fd"
+            "live_was": "06afefd5b58cf8141d5e50f2dd96db03bf74cc5214dabf3c739ec06dc65665fd",
+            "existed": true,
+            "old_sha": "06afefd5b58cf8141d5e50f2dd96db03bf74cc5214dabf3c739ec06dc65665fd"
         },
         "app/lib/BeforeAfter.php": {
             "sha": "e7c8bae6cfeece8611c9c656a0af76d5685f6e40677e5f86209d2340d75b2af8",
             "size": 24314,
-            "live_was": "047a42d3ff533fc97f4822e7d5d357f7c43e856004c033cfda2b514b3dce8e4f"
+            "live_was": "047a42d3ff533fc97f4822e7d5d357f7c43e856004c033cfda2b514b3dce8e4f",
+            "existed": true,
+            "old_sha": "047a42d3ff533fc97f4822e7d5d357f7c43e856004c033cfda2b514b3dce8e4f"
         },
         "app/lib/StagingPublish.php": {
             "sha": "7eaebed397e4574aa56be4f102ffdba041f91d47b18a90f6f478f819e054ce93",
             "size": 50496,
-            "live_was": "b221c8e9b712df2e3e21b58804ca78744fd0ab5610ba282634e43894f61b1c9b"
+            "live_was": "b221c8e9b712df2e3e21b58804ca78744fd0ab5610ba282634e43894f61b1c9b",
+            "existed": true,
+            "old_sha": "b221c8e9b712df2e3e21b58804ca78744fd0ab5610ba282634e43894f61b1c9b"
         },
         "app/lib/Releases.php": {
             "sha": "48cd59a6e21adeb1abd106a8824e62681d6f45c92aef0a84dfdc8a097157e76f",
             "size": 160408,
-            "live_was": "18b15410b7520c8192961795966d60207aaee95c946da3cababaf58381236c47"
+            "live_was": "18b15410b7520c8192961795966d60207aaee95c946da3cababaf58381236c47",
+            "existed": true,
+            "old_sha": "18b15410b7520c8192961795966d60207aaee95c946da3cababaf58381236c47"
         },
         "website/js/admin-releases.js": {
             "sha": "a3e139c043e5e0b5ffe2eeae737484028323d1e19b8626ac7ea6d5c679d6b549",
             "size": 13127,
-            "live_was": "a208849d40b1fcfaccd1c1cd84ca8f3f0eef86472a1b6dcdc46588f0d43d137d"
+            "live_was": "a208849d40b1fcfaccd1c1cd84ca8f3f0eef86472a1b6dcdc46588f0d43d137d",
+            "existed": true,
+            "old_sha": "a208849d40b1fcfaccd1c1cd84ca8f3f0eef86472a1b6dcdc46588f0d43d137d"
         }
     },
     "migrations": [
@@ -62,8 +76,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-02T20:09:39+00:00",
+        "where": "live",
+        "at": "2026-12-02T20:56:16+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -71,29 +85,14 @@
                 "5 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-02_task_seed_12.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "4 logs read"
-            ],
-            [
-                "Before and after (advocates)",
-                true,
-                "207 views by the advocates, before and after: nothing worse · https://github.com/degraffics/traversence/actions/runs/46956747954"
             ]
         ],
         "first_fail": ""
@@ -168,6 +167,16 @@
             "at": "2026-12-02T20:56:08+00:00",
             "by": 2,
             "msg": "Review Functional: approved (Jason DeGraff) [on /]."
+        },
+        {
+            "at": "2026-12-02T20:56:15+00:00",
+            "by": 2,
+            "msg": "Signed off by Publish, after a look on staging."
+        },
+        {
+            "at": "2026-12-02T20:56:16+00:00",
+            "by": 2,
+            "msg": "Published: 7 files, after its 1 migration ran first (2026-12-02_task_seed_12.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
         }
     ]
 }
