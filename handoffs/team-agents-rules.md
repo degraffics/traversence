@@ -229,3 +229,27 @@ that turns data into external products). Fixes for the ticket "Agents: code-firs
    CIO, by "secured".
 
 The Executive · (no department) levels in the table above are unchanged.
+
+## Steps that are the platform's work (Jason's principle, 2026-12-02 ~14:05 UTC; 0180's top)
+
+"Agents are supporting the platform not doing work the platform itself is supposed to do." Each step below is a check, a
+routine or a recurring job, so it moves into the platform's code and the agent only handles what the code raises. Tickets
+for "Agents: code-first jobs and the escalation flow":
+1. **`stall` (PM, 01):** finding tickets idle 12 hours is a scheduled job (`Scheduler::JOBS`) that opens the Unstick
+   ticket itself; the PM handles the ticket.
+2. **`sequence` (PM, 01):** a priority from what a ticket depends on is a rule the queue computes when a ticket or its
+   goal changes; the PM only overrides it.
+3. **`release-watch` (22):** a release that stops on staging already withdraws itself (playbook §3); the pipeline opens
+   its ticket with the failed check. The step becomes handling that ticket.
+4. **`policy` (16):** the procedure and time limit for a ticket is a lookup from the routing policy, set on the ticket by
+   code when it's made.
+5. **`schema` (24):** a migration's tier is what the zip check's ReleaseKind and `send.py` already decide; the step is
+   dropped and the role handles what they refuse.
+6. **`privacy` (25):** held names and exposed surfaces are the access and 0066 code check (0179's note of 2026-11-28);
+   role 25 audits in the background (0180's correction of 2026-12-02) and handles its findings.
+7. **`order-check` (17) and `billing-check` (19):** proof, work order and fulfilment checks, and tax, sandbox and billing
+   checks, are code checks on the order and the release; the roles handle what fails.
+8. **`seo` (30):** counts and funnel gaps are a scheduled report (0181's weekly counts); the role works its findings.
+
+The rest (triage, Tier 4 reviews, content, flow, simplicity, editorial, support answers, onboarding, retention, brand) are
+judgment: they stay agent steps, each started by what the code raises.
