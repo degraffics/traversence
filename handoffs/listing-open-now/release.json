@@ -1,0 +1,18 @@
+{
+ "ticket": "Listing page: the same Open now line as its card (with C.8)",
+ "title": "A listing's page says whether it's open now, above its hours, as its card does",
+ "why": "Gate 1's look at 390 (2026-12-02): a listing's page (The Habit Burger Grill, #9028) showed its hours only as raw lines (\"Mo,Tu,We,Th,Fr,Sa,Su 10:30am-9:00pm\") with no open or closed line, while its card in Get Local and search said \"Open · Closes 9 PM\". One fact should read the same on every surface, and the earlier guide path saw a page and its card disagree on open or closed.",
+ "changes": [
+  {
+   "what": "A listing's Hours now start with Open · Closes 9 PM, Closed · Opens 8 AM or Closed today, read the same way as its card. The hours as we have them follow underneath. Where the hours can't be read (\"Call ahead\"), there's no open or closed line.",
+   "where": "https://traversence.com/listing/view.php?id=9028"
+  },
+  {
+   "what": "The FAQ answers \"Does a listing's page say whether it's open now?\"",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "website/listing/view.php from the live copy (Sync 2026-12-02 14:05 UTC): the Hours add-on starts with Hours::status (app/lib/Hours.php, live) at the server's day and minute, exactly as api/search_listings.php reads it for the cards, in .la-open with .la-is-open (moss, as .dr-open) or .la-is-closed (meta, as .dr-closed; closed now is never red, design 3c). When C.8's OpenNow goes live, the cards and this line move to it together. app/ui/faq.md: one entry added under the listings' questions. Test: tools/listing-tests/open-now-line.cjs on the design harness with listings 901 (open all day), 902 (closed every day) and 903 (\"Call ahead\") at 390 and 1280: before 12 of 16, after 16 of 16. Screens: handoffs/listing-open-now/screens/hours-390.png and hours-1280.png. Way back: the previous view.php and faq.md."
+}
