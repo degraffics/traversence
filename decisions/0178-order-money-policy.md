@@ -121,3 +121,17 @@ prioritized."
 - **The expectations stay the published Terms and FAQ** (the note above), merged into the standard industry layout on
   the ticket "Terms and FAQ refund section in the standard industry format" (gate 5); the draft is
   `handoffs/terms-refunds/draft.md`. Point (b), the time to send once authorized, stays open.
+
+**Note (Jason, 2026-12-02, ~14:20 UTC, through the CEO): the platform judges a report in minutes; a Founder refund in 24
+hours.** Jason: "Shouldnt our system be able to take a reported issue from our customer and immediately determine the
+validity of it? if so the T5 claim should have 24 hours, the system should have minutes to get it resolved or escalated."
+For the ticket "Billing issues as investigated tickets":
+1. **On a customer's report, code checks its validity at once:** the order's and payment's state; within 14 days of
+   delivery by tracking (the Terms' `#shipping-delays`); proof approved or not; a duplicate charge; the invoice against
+   the order total; the vendor's bill; and what the Terms say for that kind of purchase.
+2. **It answers the customer and resolves or escalates within minutes** (target 15): a fix or a credit within the rules
+   it resolves itself; anything else escalates with what code found.
+3. **What code can't judge** (for example, a print defect that needs photos) goes to the Finance agent (19) and the CFO
+   (4, Tier 4) with code's findings; their limit is proposed in the build.
+4. **A refund or credit memo at Jason (Tier 5) is decided within 24 hours**; past that it re-escalates to him as overdue.
+   A person still authorizes every refund (the note above); `guardReal()` stays.
