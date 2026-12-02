@@ -1,0 +1,27 @@
+{
+ "ticket": "Agent online 07 (wave 2): Schema & Migration Guards (24)",
+ "title": "Agent 07, Schema & Migration Guards (24): its schema step proposes a migration's tier from what it does",
+ "why": "Jason, 2026-11-28, through the CEO: \"Bring each one online individually… just in case we run out of usage\". Agent 07, the first of wave 2 with a step of its own. Goal: the transition cutover by Dec 15. Its rule is in the decision tree already (the rules release, #345), approved with it.",
+ "changes": [
+  {
+   "what": "A new step for the Schema & Migration Guards, schema. For a Work ticket that names a release with a migration (or the migration's file), it proposes the ticket's tier from what the migration does: only adds, Tier 2; updates or deletes rows, drops, renames, truncates or alters a column, Tier 5 in the data territory, naming what it does. It reads live's release summary (file names and verbs, never SQL), never a file, and never runs anything. It only proposes, at every ceiling, once per release and migrations. Accept sets the tier as the accepting person's, noted in the logbook, and never lowers one.",
+   "where": "https://traversence.com/admin/config/team"
+  },
+  {
+   "what": "Its role gets the level its approved step asks for: Staff, no department (the rule list's table for waves 2 to 4), only while it has none, with a line in the logbook under the Founder's ruling of 2026-11-28.",
+   "where": "https://traversence.com/admin/config/team#tm-roster"
+  },
+  {
+   "what": "On the Team page its step no longer reads \"Coming with its release\". No rule changes: the tree's approval and the ceiling stay.",
+   "where": "https://traversence.com/admin/config/team#tm-tree"
+  },
+  {
+   "what": "FAQ: what the Schema & Migration Guards' suggestion means.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "data_reason": "Sets acts_level on one row of team_roster (slug schema-guards), only while that role has no level, and adds one line to control_log for it. A level a person gave is left as it is. Nothing is deleted. The Founder's OK for this change is his ruling of 2026-11-28: \"Ive set the rules for agents can't you turn on their permissions based on what I've already approved\"; the level is the one the rule list names (handoffs/team-agents-rules.md, waves 2 to 4).",
+ "notes": "Backend only: app/lib/TeamRunner.php (the file of agent 02's fix plus schema's code: BUILT, a line in applies(), a branch in run() and in accept(), and two new functions, schemaFor() and schemaFrom()), the level migration and the FAQ entry. Written by the release line, not from the batch's draft: the draft read app/migrations/*.sql from disk (migrations are deleted once run, and the runner is on staging) and set the tier through GaugeTasks::edit, which takes no tier. Read against its row (07) in handoffs/team-agents-rules.md: it matches, with one limit said plainly: it judges from live's release summary, which reaches staging once a night, so its proposal comes after the release was taken in, not before; it cannot quote the SQL. Tier 5 for the data territory is what TeamRunner::tier() gives those verbs (0180 §4). Tests: built-keeps.php 6 (the rules fingerprint is the same), team-schema-db.php on MariaDB with no site_releases table, agent07-level.php for the migration, and the earlier agents' tests. Staging only (team_tick), $0, nothing outside. It counts as live once Run a test ticket passes on staging's Team page. Built on agent 02's fix. Way back: Roll back; the level: clear it on the Team page."
+}
