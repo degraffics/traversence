@@ -2,116 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/GaugeTasks.php",
-   "functions": [
-    "edit",
-    "ensure",
-    "queue"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5iyhgwNk36Gm58GdYT",
-   "why": "Work queue triage: due dates, late by its due date, the 146 tickets closed, merged, returned and dated (ticket \"The Work queue back under control\")",
-   "since": "2026-12-02T13:33:49Z",
-   "expires": "2026-12-02T18:21:12Z",
-   "release": "queue-moves.zip",
-   "callers": {
-    "edit": [
-     "app/lib/TeamRunner.php",
-     "app/lib/TeamVet.php",
-     "website/admin/api.php"
-    ],
-    "queue": [
-     "app/admin/control-console.php",
-     "app/lib/ControlGauges.php",
-     "app/lib/TeamRunner.php"
-    ],
-    "ensure": [
-     "app/lib/TeamVet.php"
-    ]
-   }
-  },
-  {
-   "path": "app/migrations/2026-12-02_task_seed_10.sql",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iFFo2GAJHGaCpbpQK",
-   "why": "release task-seed-10.zip",
-   "since": "2026-12-02T13:45:00Z",
-   "expires": "2026-12-02T17:45:00Z",
-   "release": "task-seed-10.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/Releases.php",
-   "functions": [
-    "(top)"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5jUERktaQyfVHekd5i",
-   "why": "release releases-parallel.zip",
-   "since": "2026-12-02T13:48:49Z",
-   "expires": "2026-12-02T17:48:49Z",
-   "release": "releases-parallel.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/pulse-ui.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iFFo2GAJHGaCpbpQK",
-   "why": "Pulse: a case open in place isn't a dialog, so its tool's pop-up is the one dialog (gate 1 ticket, task-seed-10)",
-   "since": "2026-12-02T13:54:42Z",
-   "expires": "2026-12-02T17:56:18Z",
-   "release": "pulse-one-dialog.zip",
-   "callers": {
-    "home": [
-     "app/admin/DataMove.php",
-     "app/lib/DataCleanup.php",
-     "app/lib/ItemKinds.php",
-     "app/lib/StagingSite.php",
-     "app/lib/Workspaces.php",
-     "app/lib/crawler/AutoImport.php",
-     "website/api/auth/setup.php",
-     "website/js/guest-inquiry.js",
-     "website/js/listing-leave.js",
-     "website/js/search-panel.js"
-    ]
-   }
-  },
-  {
-   "path": "website/js/location-scope.js",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iFFo2GAJHGaCpbpQK",
-   "why": "Place pop-up at 390: its Town or ZIP words show whole (gate 1 ticket, task-seed-10)",
-   "since": "2026-12-02T14:03:08Z",
-   "expires": "2026-12-02T18:03:10Z",
-   "release": "place-popup.zip",
-   "callers": {}
-  },
-  {
-   "path": "website/listing/view.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iFFo2GAJHGaCpbpQK",
-   "why": "Listing page: Open now line above its hours, as its card (gate 1 ticket, task-seed-10)",
-   "since": "2026-12-02T14:10:07Z",
-   "expires": "2026-12-02T18:11:48Z",
-   "release": "listing-open-now.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/migrations/2026-12-02_task_seed_11.sql",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iyhgwNk36Gm58GdYT",
-   "why": "release task-seed-11.zip",
-   "since": "2026-12-02T14:17:24Z",
-   "expires": "2026-12-02T18:32:26Z",
-   "release": "task-seed-11-2.zip",
-   "callers": {}
-  },
-  {
    "path": "website/api/queue-pull.php",
    "functions": [],
    "kind": "add",
@@ -120,28 +10,6 @@
    "since": "2026-12-02T14:21:12Z",
    "expires": "2026-12-02T18:36:40Z",
    "release": "queue-moves.zip",
-   "callers": {}
-  },
-  {
-   "path": "website/api/auth/register.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iFFo2GAJHGaCpbpQK",
-   "why": "Sign up: the site's own path checks pass the human check as sign-in's do (gate 1 ticket, task-seed-10)",
-   "since": "2026-12-02T14:25:02Z",
-   "expires": "2026-12-02T18:25:42Z",
-   "release": "signup-check.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/migrations/2026-12-02_task_seed_11b.sql",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iyhgwNk36Gm58GdYT",
-   "why": "release task-seed-11-2.zip",
-   "since": "2026-12-02T14:32:50Z",
-   "expires": "2026-12-02T18:32:50Z",
-   "release": "task-seed-11-2.zip",
    "callers": {}
   },
   {
@@ -228,9 +96,161 @@
    "expires": "2026-12-02T18:50:58Z",
    "release": "wq-batch-line.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/Releases.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5j43PSRGLytBL5HLWv",
+   "why": "Release pipeline paused: one switch on the Releases page stops intake, publish and advance (ticket, task-seed-12)",
+   "since": "2026-12-02T18:36:25Z",
+   "expires": "2026-12-02T22:36:25Z",
+   "release": "",
+   "callers": {}
   }
  ],
  "lapsed": [
+  {
+   "path": "app/lib/GaugeTasks.php",
+   "functions": [
+    "edit",
+    "ensure",
+    "queue"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iyhgwNk36Gm58GdYT",
+   "why": "Work queue triage: due dates, late by its due date, the 146 tickets closed, merged, returned and dated (ticket \"The Work queue back under control\")",
+   "since": "2026-12-02T13:33:49Z",
+   "expires": "2026-12-02T18:21:12Z",
+   "release": "queue-moves.zip",
+   "callers": {
+    "edit": [
+     "app/lib/TeamRunner.php",
+     "app/lib/TeamVet.php",
+     "website/admin/api.php"
+    ],
+    "queue": [
+     "app/admin/control-console.php",
+     "app/lib/ControlGauges.php",
+     "app/lib/TeamRunner.php"
+    ],
+    "ensure": [
+     "app/lib/TeamVet.php"
+    ]
+   },
+   "lapsed": "2026-12-02T18:36:25Z"
+  },
+  {
+   "path": "app/migrations/2026-12-02_task_seed_10.sql",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5iFFo2GAJHGaCpbpQK",
+   "why": "release task-seed-10.zip",
+   "since": "2026-12-02T13:45:00Z",
+   "expires": "2026-12-02T17:45:00Z",
+   "release": "task-seed-10.zip",
+   "callers": {},
+   "lapsed": "2026-12-02T18:36:25Z"
+  },
+  {
+   "path": "app/lib/Releases.php",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jUERktaQyfVHekd5i",
+   "why": "release releases-parallel.zip",
+   "since": "2026-12-02T13:48:49Z",
+   "expires": "2026-12-02T17:48:49Z",
+   "release": "releases-parallel.zip",
+   "callers": {},
+   "lapsed": "2026-12-02T18:36:25Z"
+  },
+  {
+   "path": "app/ui/pulse-ui.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5iFFo2GAJHGaCpbpQK",
+   "why": "Pulse: a case open in place isn't a dialog, so its tool's pop-up is the one dialog (gate 1 ticket, task-seed-10)",
+   "since": "2026-12-02T13:54:42Z",
+   "expires": "2026-12-02T17:56:18Z",
+   "release": "pulse-one-dialog.zip",
+   "callers": {
+    "home": [
+     "app/admin/DataMove.php",
+     "app/lib/DataCleanup.php",
+     "app/lib/ItemKinds.php",
+     "app/lib/StagingSite.php",
+     "app/lib/Workspaces.php",
+     "app/lib/crawler/AutoImport.php",
+     "website/api/auth/setup.php",
+     "website/js/guest-inquiry.js",
+     "website/js/listing-leave.js",
+     "website/js/search-panel.js"
+    ]
+   },
+   "lapsed": "2026-12-02T18:36:25Z"
+  },
+  {
+   "path": "website/js/location-scope.js",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5iFFo2GAJHGaCpbpQK",
+   "why": "Place pop-up at 390: its Town or ZIP words show whole (gate 1 ticket, task-seed-10)",
+   "since": "2026-12-02T14:03:08Z",
+   "expires": "2026-12-02T18:03:10Z",
+   "release": "place-popup.zip",
+   "callers": {},
+   "lapsed": "2026-12-02T18:36:25Z"
+  },
+  {
+   "path": "website/listing/view.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5iFFo2GAJHGaCpbpQK",
+   "why": "Listing page: Open now line above its hours, as its card (gate 1 ticket, task-seed-10)",
+   "since": "2026-12-02T14:10:07Z",
+   "expires": "2026-12-02T18:11:48Z",
+   "release": "listing-open-now.zip",
+   "callers": {},
+   "lapsed": "2026-12-02T18:36:25Z"
+  },
+  {
+   "path": "app/migrations/2026-12-02_task_seed_11.sql",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5iyhgwNk36Gm58GdYT",
+   "why": "release task-seed-11.zip",
+   "since": "2026-12-02T14:17:24Z",
+   "expires": "2026-12-02T18:32:26Z",
+   "release": "task-seed-11-2.zip",
+   "callers": {},
+   "lapsed": "2026-12-02T18:36:25Z"
+  },
+  {
+   "path": "website/api/auth/register.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5iFFo2GAJHGaCpbpQK",
+   "why": "Sign up: the site's own path checks pass the human check as sign-in's do (gate 1 ticket, task-seed-10)",
+   "since": "2026-12-02T14:25:02Z",
+   "expires": "2026-12-02T18:25:42Z",
+   "release": "signup-check.zip",
+   "callers": {},
+   "lapsed": "2026-12-02T18:36:25Z"
+  },
+  {
+   "path": "app/migrations/2026-12-02_task_seed_11b.sql",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5iyhgwNk36Gm58GdYT",
+   "why": "release task-seed-11-2.zip",
+   "since": "2026-12-02T14:32:50Z",
+   "expires": "2026-12-02T18:32:50Z",
+   "release": "task-seed-11-2.zip",
+   "callers": {},
+   "lapsed": "2026-12-02T18:36:25Z"
+  },
   {
    "path": "app/lib/TeamContent.php",
    "functions": [],
@@ -799,123 +819,6 @@
    "release": "r2-lanes-3.zip",
    "callers": {},
    "lapsed": "2026-11-28T01:20:19Z"
-  },
-  {
-   "path": "website/js/admin-control.js",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5inRHU7bxiyPoYoi4v",
-   "why": "release r2-lanes-3.zip",
-   "since": "2026-11-27T20:09:49Z",
-   "expires": "2026-11-28T00:09:49Z",
-   "release": "r2-lanes-3.zip",
-   "callers": {},
-   "lapsed": "2026-11-28T01:20:19Z"
-  },
-  {
-   "path": "app/lib/MarketCheckout.php",
-   "functions": [
-    "place",
-    "writeOrder"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5inRHU7bxiyPoYoi4v",
-   "why": "Gate 5: writeOrder's tenant put back (scoped run), portal refused, direct-pay instructions kept",
-   "since": "2026-11-27T20:13:08Z",
-   "expires": "2026-11-28T00:13:08Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-11-28T01:20:19Z"
-  },
-  {
-   "path": "app/lib/BusinessData.php",
-   "functions": [
-    "scoped"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5inRHU7bxiyPoYoi4v",
-   "why": "Gate 5: writeOrder's tenant put back (scoped run), portal refused, direct-pay instructions kept",
-   "since": "2026-11-27T20:13:14Z",
-   "expires": "2026-11-28T00:13:14Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-11-28T01:20:19Z"
-  },
-  {
-   "path": "app/lib/Scope.php",
-   "functions": [
-    "leave"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5inRHU7bxiyPoYoi4v",
-   "why": "Gate 5: writeOrder's tenant put back (scoped run), portal refused, direct-pay instructions kept",
-   "since": "2026-11-27T20:13:16Z",
-   "expires": "2026-11-28T00:13:16Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-11-28T01:20:19Z"
-  },
-  {
-   "path": "app/lib/crawler/OpenLoads.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5jsi4U8fUwJYPkZsMx",
-   "why": "R-D1: the header's order note and due() (the file's top changes too)",
-   "since": "2026-11-27T20:24:31Z",
-   "expires": "2026-11-28T00:26:01Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-11-28T01:20:19Z"
-  },
-  {
-   "path": "app/lib/crawler/OpenLoads.php",
-   "functions": [
-    "area"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5jsi4U8fUwJYPkZsMx",
-   "why": "R-D1: the launch area's towns in load order",
-   "since": "2026-11-27T20:24:33Z",
-   "expires": "2026-11-28T00:24:33Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-11-28T01:20:19Z"
-  },
-  {
-   "path": "app/migrations/2026-11-27_e1_round_valley_renew.sql",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5jsi4U8fUwJYPkZsMx",
-   "why": "E.1: round-valley's guide renewed from its research brief (gate 3)",
-   "since": "2026-11-27T14:10:54Z",
-   "expires": "2026-11-27T18:10:54Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-11-27T18:13:49Z"
-  },
-  {
-   "path": "app/migrations/2026-11-27_e1_show_low_renew.sql",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5jsi4U8fUwJYPkZsMx",
-   "why": "E.1: show-low's guide renewed from its research brief (gate 3)",
-   "since": "2026-11-27T14:11:16Z",
-   "expires": "2026-11-27T18:11:16Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-11-27T18:13:49Z"
-  },
-  {
-   "path": "app/migrations/2026-11-27_e1_holbrook_renew.sql",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5jsi4U8fUwJYPkZsMx",
-   "why": "E.1: holbrook's guide renewed from its research brief (gate 3)",
-   "since": "2026-11-27T14:11:35Z",
-   "expires": "2026-11-27T18:11:35Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-11-27T18:13:49Z"
   }
  ]
 }
