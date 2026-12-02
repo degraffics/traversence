@@ -163,4 +163,12 @@ refund.**
    - unused and expired credits are tracked as a liability for Arizona's unclaimed-property reporting;
    - before launch, the CFO (4) confirms the dormancy period and what is reported against Arizona's own sources, cited
      on the ticket.
-3. The deposit line ("[confirm with counsel]") stays open with Jason.
+3. The deposit line: settled by the note below.
+
+**Note (Jason, 2026-12-02, ~14:50 UTC, through the CEO): the deposit's moment, and §2's cancel window.** On the Terms'
+"[confirm with counsel]" in the deposit line: "this is referring to the vendor work order being scheduled for
+production." The Terms read: a deposit isn't refunded if you cancel **once the vendor's work order is scheduled for
+production**; before that, cancelling refunds it in full (`handoffs/terms-refunds/draft.md`). §2's cancel window must use
+the same moment: it reads it today as the vendor's acceptance (with their job number), which model 1.9 called "once
+production schedules it". The Builder checks the code's cancel window and the deposit rule test one and the same event,
+and makes them one if they aren't.
