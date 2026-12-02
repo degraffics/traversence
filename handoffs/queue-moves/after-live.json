@@ -854,7 +854,7 @@
    "goal": "Launch gate 5: the payments checklist passed in the sandbox, and one real $4.95 purchase and refund by Jason",
    "what": "Plans: auto-renew off by default, one-click Renew, new terms accepted",
    "why": "Jason, 2026-12-02 ~15:05 and ~15:10 UTC: auto-renew off by default for every plan; one-click Renew from the 30, 7 and 1-day reminders; a changed plan never renews before its new terms are accepted; a plan left unrenewed gets a 72-hour notice, then its paid services stop (handoffs/adr-manager/plan-lapse-map.md), nothing deleted.",
-   "source": "Founder rulings 2026-12-02 ~14:35, ~15:05, ~15:10 UTC (decisions/0108, 0169; ADR #1803, #1804, #1807)",
+   "source": "decisions/0108 and 0169 notes of 2026-12-02 (~14:35, ~15:05, ~15:10); handoffs/adr-manager/plan-lapse-map.md",
    "priority": "1",
    "due_on": "2026-12-11",
    "done_when": "Every plan renews only on the customer's click; a declined renewal keeps the 3 and 7-day retries, then services stop; existing subscribers counted and told before any change."
@@ -885,34 +885,19 @@
   "session": "ADR manager (session_01CXLi5hxQXYM7BMVvok45Yt)"
  },
  {
-  "new": {
-   "gauge": "area:transition",
-   "goal": "The transition cutover: our business and conversations on the platform by Dec 15",
-   "what": "CTO and CIO steps against Jason's definitions",
-   "why": "0180's CTO and CIO note (#1774) lists four step mismatches; fixed in the code-first rules release (Agents: code-first jobs and the escalation flow).",
-   "source": "decisions/0180 note (#1774); handoffs/team-agents-rules.md",
-   "priority": "1",
-   "due_on": "2026-12-05"
-  },
-  "take": true,
-  "session": "ADR manager (session_01CXLi5hxQXYM7BMVvok45Yt)"
- },
- {
-  "new": {
-   "gauge": "area:transition",
-   "goal": "The transition cutover: our business and conversations on the platform by Dec 15",
-   "what": "Agent steps that are the platform's work",
-   "why": "Jason's principle at 0180's top (#1777): stall, sequence, release-watch, policy, schema, privacy, order-check, billing-check and seo move into code in the code-first rules release; judgment steps stay with agents.",
-   "source": "decisions/0180 (#1777); handoffs/team-agents-rules.md",
-   "priority": "1",
-   "due_on": "2026-12-05"
-  },
-  "take": true,
-  "session": "ADR manager (session_01CXLi5hxQXYM7BMVvok45Yt)"
- },
- {
   "what": "Test copy of an order takes over 30 s: copy proofs inside S3",
   "withdraw": "Not needed: today's staging run copied the order without a timeout (the UI/UX manager, 2026-12-02); the copy's missing proof is path or test data, not this ticket.",
   "session": "UI/UX manager (session_01CXLi5iFFo2GAJHGaCpbpQK)"
+ },
+ {
+  "new": {
+   "gauge": "area:gate-money",
+   "goal": "Launch gate 5: the payments checklist passed in the sandbox, and one real $4.95 purchase and refund by Jason",
+   "what": "White Glove: pre-paid White Glove, and access removed on completion",
+   "why": "Jason, 2026-12-02 ~14:35 UTC: White Glove is an add-on, pre-paid (worked until done) or in the subscription (worked while it is active); once complete its access is removed, support tickets the only way in unless the listing grants team access. 0117 builds neither a pre-paid product nor access ending on completion; the pre-paid price is open.",
+   "source": "Founder ruling 2026-12-02 ~14:35 UTC; decisions/0117; the ADR manager's check",
+   "priority": "2",
+   "due_on": "2026-12-14"
+  }
  }
 ]
