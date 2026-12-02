@@ -6,15 +6,15 @@
     "zip": "team-levels-waves-2-4.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-02 06:38:32",
     "staged_at": "2026-12-02 06:38:34",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-02 06:41:25",
+    "live_at": "2026-12-02 06:41:26",
     "files": {
         "app/migrations/2026-12-02_team_waves_2_4_levels.sql": {
             "sha": "40e6c155846a71a3e411a2e2ec0f0d800948dfb32d307c4880b6333219f9cf83",
@@ -27,8 +27,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-02T06:38:34+00:00",
+        "where": "live",
+        "at": "2026-12-02T06:41:26+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -36,24 +36,9 @@
                 "0 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Data changes have a reason",
-                true,
-                "2026-12-02_team_waves_2_4_levels.sql change rows: Sets acts_level on up to 21 rows of team_roster (the slugs in handoffs/team-agents-rules.md's last table), each only while that role has no level, and adds one line to control_log for each role it writes. A level a person gave, or one a role already holds, is left as it is. Nothing is deleted. The F (a copy of every table they touch is kept first)"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-02_team_waves_2_4_levels.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -88,6 +73,26 @@
             "at": "2026-12-02T06:38:34+00:00",
             "by": 0,
             "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2026-12-02T06:38:37+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-02T06:41:25+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-02T06:41:25+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-02T06:41:26+00:00",
+            "by": 0,
+            "msg": "Published: 0 files, after its 1 migration ran first (2026-12-02_team_waves_2_4_levels.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
         }
     ]
 }
