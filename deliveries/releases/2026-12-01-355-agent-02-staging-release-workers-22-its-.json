@@ -6,14 +6,14 @@
     "zip": "team-agent-02-fix-2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-02 05:18:10",
     "staged_at": "2026-12-02 05:18:12",
-    "vetted_at": null,
+    "vetted_at": "2026-12-02 05:33:26",
     "live_at": null,
     "files": {
         "app/ui/faq.md": {
@@ -48,7 +48,7 @@
     "checks": {
         "ok": true,
         "where": "staging",
-        "at": "2026-12-02T05:18:13+00:00",
+        "at": "2026-12-02T05:33:26+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -74,6 +74,11 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
+            ],
+            [
+                "Before and after (advocates)",
+                true,
+                "192 views by the advocates, before and after: nothing worse · https://github.com/degraffics/traversence/actions/runs/46816124878"
             ]
         ],
         "first_fail": ""
@@ -103,6 +108,26 @@
             "at": "2026-12-02T05:18:13+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-02T05:18:15+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-02T05:33:26+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-02T05:33:26+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-02T05:52:35+00:00",
+            "by": 0,
+            "msg": "Replaced by release #356, a fixed build, and withdrawn by itself (4 files back to live's copy on staging)."
         }
     ]
 }
