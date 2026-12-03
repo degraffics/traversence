@@ -17,6 +17,12 @@ No release per move. New work is a ticket first.
     python3 tools/page-audit/queue.py adr     <id> <0179[,0180…]|none>  # the decisions it rests on (none: No decision applies)
     python3 tools/page-audit/queue.py withdraw <id> --note "why"         # withdrawn with its reason (a duplicate, not needed)
     python3 tools/page-audit/queue.py batch <moves.json>                # several moves in one commit: a list of moves as above
+    python3 tools/page-audit/queue.py lane    <id> <lane>                # its area role (accounting-manager, it-manager, …: TeamRoster::LANES)
+    python3 tools/page-audit/queue.py record  <id> <kind> --note "…"    # documented back to the ticket: start, end, decision, question,
+                                                                        # answer, files, release, result, outcome (Jason, 2026-12-03)
+    python3 tools/page-audit/queue.py ask     <id> --note "…"           # a question about the ticket goes to the ticket (the PM answers there)
+    python3 tools/page-audit/queue.py new ... --type issue|idea|rules|report --words "…" [--ref file.md …]
+                                                                        # the session way: the same intake path as Create new ticket
     python3 tools/page-audit/queue.py list                              # the moves on main, newest last
 
 <id> is the ticket's number on the queue (https://traversence.com/admin/config/control#cb-wq), or --what "<exact title>".
@@ -31,6 +37,7 @@ import checkout  # noqa: E402  (its git helpers and the commit straight to main)
 
 REL = 'releases/queue-moves.json'
 STAGES = ('planning', 'building', 'implementation', 'confirmation')
+RECORDS = ('start', 'end', 'decision', 'question', 'answer', 'files', 'release', 'result', 'outcome')   # QueueDispatch::RECORD_KINDS
 KEEP = 400   # moves kept in the file (the site has applied the older ones; it remembers each number it applied)
 
 
@@ -57,6 +64,10 @@ def move_of(a):
             n['due_on'] = a.due
         if a.done_when:
             n['done_when'] = a.done_when
+        if a.type:   # the session way: through the intake's own path on the site (TicketIntake::fromSession)
+            n['type'] = a.type
+            n['words'] = (a.words or a.why)[:20000]
+            n['refs'] = [{'name': os.path.basename(f), 'text': open(f, encoding='utf-8').read()[:20000]} for f in (a.ref or [])]
         m['new'] = n
         if a.take:
             m['take'] = True
@@ -67,7 +78,7 @@ def move_of(a):
         m['what'] = a.what
     else:
         raise SystemExit('Which ticket? Its number, or --what "<its exact title>".')
-    if a.cmd in ('take', 'release', 'stage'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
+    if a.cmd in ('take', 'release', 'stage', 'lane', 'record', 'ask'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
         import ticket as ticket_rule
         why = ticket_rule.check(m.get('id') or m.get('what'), ticket_rule.DOCS if not a.local else os.getcwd())
         if why and not (a.cmd == 'stage' and 'is at' in why):
@@ -93,6 +104,20 @@ def move_of(a):
         if not v or not all(x == 'none' or re.fullmatch(r'\d{1,4}', x) for x in v):
             raise SystemExit('Decisions by number (0179,0180), or none.')
         m['adrs'] = [x if x == 'none' else x.zfill(4) for x in v]
+    elif a.cmd == 'lane':
+        if not re.fullmatch(r'[a-z-]{3,40}', a.arg or ''):
+            raise SystemExit('Its area role as a lane: accounting-manager, project-manager, it-manager, customer-service-manager, …')
+        m['lane'] = a.arg
+    elif a.cmd == 'record':
+        if a.arg not in RECORDS or not (a.note or '').strip():
+            raise SystemExit('A record is one of %s, with --note "what happened".' % ', '.join(RECORDS))
+        m['record'] = {'kind': a.arg, 'body': a.note[:8000], 'role': (a.as_ or '').split(' (')[0][:80]}
+        a.note = ''
+    elif a.cmd == 'ask':
+        if not (a.note or '').strip():
+            raise SystemExit('Ask with --note "the question" (it goes into the ticket; the Project Manager answers there).')
+        m['ask'] = a.note[:4000]
+        a.note = ''
     elif a.cmd == 'stage':
         if a.stage not in STAGES:
             raise SystemExit('A stage is one of: ' + ', '.join(STAGES))
@@ -131,7 +156,10 @@ def commit(apply, msg, local):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
-    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'batch', 'list'])
+    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'batch', 'list'])
+    p.add_argument('--type', choices=['issue', 'idea', 'rules', 'report'])
+    p.add_argument('--words')
+    p.add_argument('--ref', action='append')
     p.add_argument('id', nargs='?')
     p.add_argument('arg', nargs='?')
     for f in ('--gauge', '--goal', '--what', '--why', '--source', '--due', '--done-when', '--note'):

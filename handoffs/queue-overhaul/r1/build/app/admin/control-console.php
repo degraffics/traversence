@@ -1400,7 +1400,7 @@ function tv_cb_wq_row(array $t, array $places, bool $grouped = false): string
         'waiting' => 'A Founder ruling (Tier 5) only the Founder gives: its brief is ready. Open it to answer (it\'s in the daily summary too).',
         'open' => $due !== '' ? 'Nobody has it yet · due <b>' . $dueW . '</b> · added ' . $when($t['at'], (string) $t['tz']) . '.' : 'Nobody has it yet · added ' . $when($t['at'], (string) $t['tz']) . '. Late if nobody takes it within a day.',
         'late' => $due !== '' ? 'Was due <b>' . $dueW . '</b>' . ($owner !== '' ? ' · with ' . $e($owner) : ' · nobody has it') . ' · added ' . $when($t['at'], (string) $t['tz']) . '.' : 'Nobody has taken it · added ' . $when($t['at'], (string) $t['tz']) . ', over a day ago.',
-        'taken' => 'With ' . $e($owner) . ($t['owner_at'] ? ' since ' . $when($t['owner_at']) : '') . ($due !== '' ? ' · due <b>' . $dueW . '</b>' : '') . '. It\'s being fixed once its release is named.',
+        'taken' => 'With ' . $e($owner) . ((string) ($t['session'] ?? '') !== '' ? ', worked by ' . $e((string) $t['session']) : '') . ($t['owner_at'] ? ' since ' . $when($t['owner_at']) : '') . ($due !== '' ? ' · due <b>' . $dueW . '</b>' : '') . '. It\'s being fixed once its release is named.',
         'fixing' => 'Being fixed in <b>' . $e($rel) . '</b>' . ($owner !== '' ? ' by ' . $e($owner) : '') . ($due !== '' ? ' · due <b>' . $dueW . '</b>' : '') . '. Done by itself when that release is live.',
         'done' => $e((string) ($t['done_how'] ?: 'Done: its check passed')) . ', ' . $when((string) $t['cleared_at']) . '.',
         'withdrawn' => $e((string) $t['done_how']) . ', ' . $when((string) $t['undone_at']) . '.',
@@ -1701,6 +1701,14 @@ function tv_cb_wq_page(PDO $pdo, int $id): string
         . '<label>Confirm (how we know it\'s done)<input name="confirm" maxlength="600" data-spell></label>'
         . '<div class="cbg-acts"><button type="submit" class="cbg-b">Add the step</button><button type="button" class="cbg-b cbg-o" data-wqp="scancel">Cancel</button></div></form>';
     $h .= tv_cb_wq_runs($pdo, $r, $closed);
+    // the sessions on it (Jason, 2026-12-03: "Every session is documented back to its ticket"; questions go to the ticket)
+    if (class_exists('QueueDispatch') || (is_file(__DIR__ . '/../lib/QueueDispatch.php') && (require_once __DIR__ . '/../lib/QueueDispatch.php'))) {
+        $recs = QueueDispatch::records($pdo, $id);
+        $h .= '<h4 class="wqp-h">Sessions on it <small>' . ((string) ($r['session'] ?? '') !== '' ? 'worked by ' . $e((string) $r['session']) . ' · ' : '') . 'owned by ' . $e((string) ($r['owner'] ?: 'nobody yet')) . '</small></h4>';
+        $h .= $recs ? '<ul class="wqp-runs">' . implode('', array_map(fn ($x) => '<li class="wqp-run"><p><b>' . $e((string) $x['session']) . '</b> ' . $e(QueueDispatch::RECORD_KINDS[(string) $x['kind']] ?? (string) $x['kind'])
+            . ((string) $x['kind'] === 'question' ? ($x['answered_at'] === null ? ' <span class="wq-hb wq-hb-h">Open question</span>' : ' <span class="wqp-tag">Answered</span>') : '') . ' · <time datetime="' . $e(gmdate('c', (int) strtotime($x['at'] . ' UTC'))) . '" data-tv-time>' . $e(gmdate('M j, H:i', (int) strtotime($x['at'] . ' UTC'))) . ' UTC</time></p><p>' . nl2br($e((string) $x['body'])) . '</p></li>', $recs)) . '</ul>'
+            : '<p class="ak-note">No session has recorded work on it yet. A session records its start, decisions, questions, releases and outcome here (queue.py record).</p>';
+    }
     $h .= '<div class="wqp-foot">' . $ic('data-wqp="hist"', 'clock', 'History of task #' . $id) . '<span>History: every change, with who and when</span></div><div class="wqp-hslot"></div>';
     return $h . '</div></div></div>';
 }
