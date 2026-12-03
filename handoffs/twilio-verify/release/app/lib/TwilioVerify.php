@@ -104,15 +104,15 @@ final class TwilioVerify
         if (in_array($word, ['STOP', 'STOPALL', 'UNSUBSCRIBE', 'CANCEL', 'END', 'QUIT'], true)) {
             [$out, $reply] = ['stop', ''];   // Twilio's own opt-out answers STOP and blocks further replies (0108)
         } elseif (in_array($word, ['HELP', 'INFO'], true)) {
-            [$out, $reply] = ['help', 'Traversence listing claims: text the code shown on your claim page (like TV-1234) to confirm your business. Questions: ' . self::HELP_EMAIL . '. Reply STOP to opt out.'];
+            [$out, $reply] = ['help', 'Traversence claims: text the code from your claim page, like TV-1234. Help: ' . self::HELP_EMAIL . '. Reply STOP to opt out.'];
         } elseif ($code === '') {
-            [$out, $reply] = ['no_code', 'We couldn\'t find a claim code in your text. Text the code from your claim page, like TV-1234, or write to ' . self::HELP_EMAIL . '.'];
+            [$out, $reply] = ['no_code', 'Traversence: no claim code found. Text the code from your claim page, like TV-1234, or write to ' . self::HELP_EMAIL . '.'];
         } else {
             $st = $pdo->prepare("SELECT * FROM listing_claims WHERE text_code = ? AND status = 'managed' ORDER BY id DESC LIMIT 1");
             $st->execute([$code]);
             $c = $st->fetch(PDO::FETCH_ASSOC) ?: null;
             if (!$c) {
-                [$out, $reply] = ['no_claim', 'We don\'t have a waiting claim with ' . $code . '. Check the code on your claim page and text it again, or write to ' . self::HELP_EMAIL . '.'];
+                [$out, $reply] = ['no_claim', 'Traversence: no waiting claim has ' . $code . '. Check your claim page and text again, or write to ' . self::HELP_EMAIL . '.'];
             } else {
                 $claimId = (int) $c['id'];
                 $listed = (string) $c['listed_phone'];
@@ -121,7 +121,7 @@ final class TwilioVerify
                     [$out, $reply] = ['verified', 'Thanks, your Traversence claim ' . $code . ' is confirmed. Your listing now shows Verified.'];
                 } else {
                     self::fromOther($pdo, $c, $from10, $sid);
-                    [$out, $reply] = ['waiting', 'We got your code ' . $code . ' from a different number than the listing\'s; our team will contact you within 48 hours. Reply STOP to opt out, HELP for help.'];
+                    [$out, $reply] = ['waiting', 'Traversence got ' . $code . ' from a number not on the listing; our team will contact you within 48 hours. Reply STOP to opt out, HELP for help.'];
                 }
             }
         }

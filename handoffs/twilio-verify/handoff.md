@@ -24,6 +24,7 @@ copy at send time). Test: `tools/listing-tests/twilio-verify.php <release dir>` 
   manager: the first signed text is the check, R23). Jason's step 6 sends that text (TEST).
 - Replies on the same message (TwiML); no outbound API call, so nothing here moves money (R29). Cost: 0163's note.
 - The way forward in replies and on the claim page: the team's email, support@traversence.com (faq.md; R26).
+- Replies: plain, under 160 characters, each naming Traversence (UI/UX manager, design pass, move 660).
 - The Twilio card's 10DLC notice (0108, the ADR manager's note (a)): take it off when Twilio approves the campaign.
 
 Admin's test: the Twilio card shows the three keys as missing until set; the 10DLC notice says what's pending and links
