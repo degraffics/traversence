@@ -222,7 +222,7 @@ role's queue, not built before Jan 1. No new tooling, meters, board features, ch
 releases unless one blocks a gate. Releases go live once their checks pass (Jason, 2026-11-28: "Rollout can be upon release passing its checks"; 0181 §2's note): no daily batch wait and no one slot a day. Data fixes (`data_reason`) publish on their checks too, backed up first, with Undo, in the daily digest, and a high-risk area's review is its Tier 4 executive's (Jason, 2026-12-02: "I am not the stop gap for things like this"; 0179's note); real money moving goes to the CFO by 0178's rules (Jason, 2026-12-02). What reaches Jason: a Tier 5 brief, live
 harm, and the CEO's one daily launch report against the gates. ("No new sessions before launch" was lifted by Jason, 2026-12-02: 0181 §2's note, five focused sessions.)
 
-### R6. The session manager (Jason, 2026-11-13): every session
+### R6. The session manager (Jason, 2026-11-13; handoff points and what the system learned 2026-12-03): every session
 
 A standing session watches the others (hourly while Jason is checked in): context size, restarts, cost, release clashes,
 stuck syncs and Railway deploys. One session per area, at most about three at once. **A multi-phase build stays in one
@@ -247,6 +247,19 @@ status are the Project Manager's (8); the daily summary is the Executive Transla
 Operations & Policy's (16). Until R2 and the goals view are live, the sessions do these under the role's name:
 `handoffs/decided-not-live.md` stays the session manager's, marked "for the PM (8)". The session manager keeps watching,
 syncing, verifying and drift review.
+
+**Handoff points** (Jason, 2026-12-03 15:11 UTC, via the CEO; `handoffs/session-manager.md`): builds are scoped to
+handoff points. Each ticket is split into releases small enough to finish under 200k context, one fresh Builder per
+release. A session hands off only at a release boundary (its release live, synced, claims returned, a hand-off file
+written), never mid-build; one nearing 200k finishes its current release, then hands off.
+- **"What the system learned"** (Jason, 2026-12-03 ~20:25 UTC: "highlight the importance of the system and sessions
+  building knowledge for the system"; R0): every Builder's hand-off has this section, naming the checks, assumptions,
+  decision notes or references the release added to the system, with their paths, or "none, because …". A hand-off
+  without it isn't done, and the session manager doesn't archive the Builder until it's there.
+- **Silent claims go back by themselves** (#200 release 2, #407, live 2026-12-03 20:19 UTC): a ticket claimed and silent
+  for 12 hours (`QueueDispatch::SILENT_MINUTES` 720, 0180's 12-hour stall) returns to the queue on `queue_drain_tick`,
+  so it can come up to 10 minutes after the 12 hours. Each hand-off's context and cost are recorded on its ticket
+  (`queue.py record <id> end --context --cost`; `QueueDispatch::spend`).
 
 ### R7. End to end, verified, before anything ships (Jason, 2026-11-21): every build
 
@@ -295,7 +308,14 @@ at 6:00 and 18:00 UTC or on demand (its workflow's Run button), committing the r
   and zips he uploads there, merged into live. `"review": true` in `release.json`, only when he asked to see it, sends it for review: an email and a
   Pulse case take him to staging, where UI, UX and Functional each need Approve before Publish opens; his "needs changes"
   notes come back in its record (`deliveries/releases/`). Watch for its
-  "Release #N: Live" record commit, then run the sync. Upload on the site manager is the fallback.
+  "Release #N: Live" record commit; the sync then starts by itself. Upload on the site manager is the fallback.
+- **The sync starts by itself on Live** (#200 releases 1–2: #403, #404; plan `handoffs/session-jobs/plan-2026-12-03.md`):
+  the release's Live event (`Releases::goLive` → `ReleaseWatch::onLive`) asks GitHub to run the 3-way sync once, with
+  `GITHUB_SYNC_TOKEN` (O1 passed: #406's Live event started Sync 19:49 UTC by itself, 2026-12-03, #200 move 226), and
+  `releases_tick` byte-checks the release's files against the newest "Sync:" commit; the release reads "Live,
+  byte-checked" only then (R20's "live"). A sync that can't start, a byte mismatch asked once more, or no sync within
+  60 minutes opens a Work-queue ticket (the session manager runs the sync by hand) with an incident record. The sync
+  workflow's concurrency keeps one sync run at a time. The 6:00 and 18:00 UTC runs and the Run button stay.
 - **A release that draws pages names its ticket's Done when as checks** (queue move 25, part c, 2026-12-03): `release.json`'s
   `"done_when": [{"page": "/admin/…", "shows" | "absent" | "selector": "…", "what": "the Done-when line", "size": "both",
   "who": "executive"}]` (`reach.py`'s `done_when_checks`; `send.py` refuses malformed ones and notes a page release without
