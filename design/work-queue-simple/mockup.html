@@ -20,14 +20,14 @@ h1{font:700 1.35rem/1.2 Merriweather,Georgia,serif;margin:0}
 .note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:.6rem;padding:.5rem .75rem;margin:0 0 .7rem;display:flex;gap:.6rem;align-items:center;font-size:.88rem}
 .note .b1{margin-left:auto}
 .list{background:var(--sec);border:1px solid var(--line);border-radius:.9rem;overflow:hidden}
-.row{display:grid;grid-template-columns:7.5rem 1fr 5.5rem auto;gap:.8rem;align-items:center;background:var(--card);border-top:1px solid var(--line);padding:.55rem .8rem;min-height:52px}
+.row{display:grid;grid-template-columns:1fr 5.5rem auto;gap:.8rem;align-items:center;background:var(--card);border-top:1px solid var(--line);padding:.55rem .8rem;min-height:52px}
 .row:first-of-type{border-top:0}
 .grp{padding:.35rem .8rem;font:600 .75rem system-ui;color:var(--meta);text-transform:none;border-top:1px solid var(--line);background:var(--sec)}
 .grp:first-child{border-top:0}
 .st{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;font-size:.84rem;white-space:nowrap}
 .dot{width:9px;height:9px;border-radius:999px;background:currentColor}
 .need{color:var(--copper)}.run{color:var(--sage-ink)}.ready{color:var(--amber)}.held{color:var(--meta)}
-.t a{color:var(--ink);font-weight:600;text-decoration:none}
+.t a .st{margin-right:.35rem;vertical-align:middle}.t a{color:var(--ink);font-weight:600;text-decoration:none}
 .sub{display:block;color:var(--meta);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .age{color:var(--meta);font-size:.84rem;text-align:right;white-space:nowrap}
 .act{display:flex;gap:.4rem;align-items:center;justify-content:flex-end}
@@ -50,8 +50,8 @@ body.isempty .row,body.isempty .grp,body.isempty .note{display:none}body.isempty
   h1{font-size:1.2rem}
   .note,.list{border-radius:.5rem}
   .note{flex-wrap:wrap}
-  .row{grid-template-columns:1fr auto;grid-template-areas:"st act" "t t";gap:.25rem .6rem;padding:.6rem .7rem}
-  .row .st{grid-area:st}.row .t{grid-area:t}.row .act{grid-area:act}.row .age{display:none}
+  .row{grid-template-columns:1fr auto;grid-template-areas:"t act";gap:.25rem .6rem;padding:.6rem .7rem}
+  .row .t{grid-area:t}.row .act{grid-area:act}.row .age{display:none}
   .sub{white-space:normal}
   #mf{right:auto;left:.5rem}#mm{right:.5rem}
   .menu{min-width:0;width:calc(100vw - 1rem)}
@@ -61,7 +61,7 @@ body.isempty .row,body.isempty .grp,body.isempty .note{display:none}body.isempty
 <main>
 <div class="hd">
   <h1>Work queue</h1><span class="n">8 need someone now · 31 open</span>
-  <span class="fb" title="Filter this list">Needs action ▾</span>
+  <span class="fb" title="Filter this list">View: Needs action ▾</span>
   <button class="go">+ New ticket</button>
   <span class="ic" title="More">⋯</span>
   <div class="menu" id="mf">
@@ -86,18 +86,17 @@ body.isempty .row,body.isempty .grp,body.isempty .note{display:none}body.isempty
 
 <div class="list">
   <div class="grp">Needs a session · 4</div>
-  <div class="row"><span class="st ready"><span class="dot"></span>Ready</span><span class="t"><a href="#">The ledger's receipt counts add up at each crawl endpoint</a><span class="sub">#11 · Data &amp; Trust Governance Lead · Crawler</span></span><span class="age">2 h</span><span class="act"><button class="b1">Start a session</button><span class="ic">⋯</span></span></div>
-  <div class="row"><span class="st ready"><span class="dot"></span>Ready</span><span class="t"><a href="#">Staging's nightly pass compares keys in one collation</a><span class="sub">#190 · Release &amp; QA Engineering Lead · Engineering</span></span><span class="age">40 min</span><span class="act"><button class="b1">Start a session</button><span class="ic">⋯</span></span></div>
-  <div class="row"><span class="st ready"><span class="dot"></span>Ready</span><span class="t"><a href="#">Invoices show the plan's tax line</a><span class="sub">#177 · Accounting Manager · Money</span></span><span class="age">5 h</span><span class="act"><button class="b1">Start a session</button><span class="ic">⋯</span></span></div>
-  <div class="row"><span class="st ready"><span class="dot"></span>Ready</span><span class="t"><a href="#">Winslow: its guide offered in search</a><span class="sub">#175 · Editorial Director · Guides</span></span><span class="age">1 d</span><span class="act"><button class="b1">Start a session</button><span class="ic">⋯</span></span></div>
+  <div class="row"><span class="t"><a href="#"><span class="st ready"><span class="dot"></span></span> The ledger's receipt counts add up at each crawl endpoint</a><span class="sub">#11 · Data &amp; Trust Governance Lead</span></span><span class="age">2 h</span><span class="act"><button class="b1">Start a session</button><span class="ic">⋯</span></span></div>
+  <div class="row"><span class="t"><a href="#"><span class="st ready"><span class="dot"></span></span> Staging's nightly pass compares keys in one collation</a><span class="sub">#190 · Release &amp; QA Engineering Lead</span></span><span class="age">40 min</span><span class="act"><button class="b1">Start a session</button><span class="ic">⋯</span></span></div>
+  <div class="row"><span class="t"><a href="#"><span class="st ready"><span class="dot"></span></span> Invoices show the plan's tax line</a><span class="sub">#177 · Accounting Manager</span></span><span class="age">5 h</span><span class="act"><button class="b1">Start a session</button><span class="ic">⋯</span></span></div>
+  <div class="row"><span class="t"><a href="#"><span class="st ready"><span class="dot"></span></span> Winslow: its guide offered in search</a><span class="sub">#175 · Editorial Director</span></span><span class="age">1 d</span><span class="act"><button class="b1">Start a session</button><span class="ic">⋯</span></span></div>
   <div class="grp">Needs a review · 1</div>
-  <div class="row"><span class="st need"><span class="dot"></span>Review</span><span class="t"><a href="#">Company identity: the sealed EIN</a><span class="sub">#218 · Design review waiting · Money</span></span><span class="age">20 min</span><span class="act"><button class="b1">Review</button><span class="ic">⋯</span></span></div>
+  <div class="row"><span class="t"><a href="#"><span class="st need"><span class="dot"></span></span> Company identity: the sealed EIN</a><span class="sub">#218 · UI/UX manager</span></span><span class="age">20 min</span><span class="act"><button class="b1">Review</button><span class="ic">⋯</span></span></div>
   <div class="grp">Working now · 3</div>
-  <div class="row"><span class="st run"><span class="dot"></span>Working</span><span class="t"><a href="#">Approve and queue it dispatches to the Project Manager</a><span class="sub">#182 · Builder · Engineering</span></span><span class="age">1 h 05</span><span class="act"><button class="b1">Open</button><span class="ic">⋯</span></span></div>
-  <div class="row"><span class="st run"><span class="dot"></span>Working</span><span class="t"><a href="#">The :17 crowd: spread the jobs' start minutes</a><span class="sub">#13 · UI/UX manager · Engineering</span></span><span class="age">32 min</span><span class="act"><button class="b1">Open</button><span class="ic">⋯</span></span></div>
-  <div class="row"><span class="st run"><span class="dot"></span>Working</span><span class="t"><a href="#">Twilio Verify for claim texts</a><span class="sub">#203 · Builder · Listings</span></span><span class="age">14 min</span><span class="act"><button class="b1">Open</button><span class="ic">⋯</span></span></div>
-  <div class="empty">Nothing needs anyone right now. <a href="#">See all 31 open</a></div>
-  <div class="foot"><span>8 of 31 open · who must act first</span><a href="#">All open ›</a></div>
+  <div class="row"><span class="t"><a href="#"><span class="st run"><span class="dot"></span></span> Approve and queue it dispatches to the Project Manager</a><span class="sub">#182 · Builder</span></span><span class="age">1 h 05</span><span class="act"><button class="b1">Open</button><span class="ic">⋯</span></span></div>
+  <div class="row"><span class="t"><a href="#"><span class="st run"><span class="dot"></span></span> The :17 crowd: spread the jobs' start minutes</a><span class="sub">#13 · UI/UX manager</span></span><span class="age">32 min</span><span class="act"><button class="b1">Open</button><span class="ic">⋯</span></span></div>
+  <div class="row"><span class="t"><a href="#"><span class="st run"><span class="dot"></span></span> Twilio Verify for claim texts</a><span class="sub">#203 · Builder</span></span><span class="age">14 min</span><span class="act"><button class="b1">Open</button><span class="ic">⋯</span></span></div>
+  <div class="empty">Nothing needs anyone right now. <a href="#" style="color:var(--btn);font-weight:600">See all 31 open</a></div>
 </div>
 </main>
 <script>
