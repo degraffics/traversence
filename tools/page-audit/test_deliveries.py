@@ -28,8 +28,8 @@ class VerifyMigrations(unittest.TestCase):
         deliveries.DIR = self._dir
         shutil.rmtree(self.tmp)
 
-    def deliver(self, name, files):
-        d = {'zip': name + '.zip', 'built_on': 'abc init', 'recorded': '2024-01-01 00:00 UTC', 'note': '',
+    def deliver(self, name, files, note='', recorded='2024-01-01 00:00 UTC'):
+        d = {'zip': name + '.zip', 'built_on': 'abc init', 'recorded': recorded, 'note': note,
              'status': 'pending', 'live_in': '',
              'files': {f: {'sha256': hashlib.sha256(b).hexdigest(), 'live': False} for f, b in files.items()}}
         json.dump(d, open(os.path.join(self.dir, name + '.json'), 'w'))
@@ -113,6 +113,63 @@ class VerifyMigrations(unittest.TestCase):
         d = self.load('b7')
         self.assertEqual(d['status'], 'pending')
         self.assertFalse(d['files'][PHP]['live'])
+
+class VerifyReplaced(VerifyMigrations):
+    """Move 667: a record whose work a newer record carries becomes "replaced", so zipcheck never sees it in flight."""
+    FAQ = 'app/ui/faq.md'
+
+    def test_replaces_note_marks_older_replaced(self):
+        self.deliver('nf', {PHP: b'old', self.FAQ: b'q1'}, recorded='2024-01-01 10:00 UTC')
+        self.deliver('nf-2', {PHP: b'new', self.FAQ: b'q2'}, note='resend (replaces nf.zip, #405)', recorded='2024-01-01 11:00 UTC')
+        self.mirror_file(PHP, b'new'); self.mirror_file(self.FAQ, b'q2')
+        self.verify()
+        self.assertEqual(self.load('nf-2')['status'], 'live')
+        d = self.load('nf')
+        self.assertEqual(d['status'], 'replaced')
+        self.assertTrue(d['replaced_by'].startswith('nf-2.zip'))
+
+    def test_replaces_release_number_and_chain_to_final(self):
+        self.deliver('fix', {PHP: b'a', self.FAQ: b'q'}, recorded='2024-01-01 01:00 UTC')
+        self.deliver('fix-2', {PHP: b'b', self.FAQ: b'q'}, note='sent again (replaces #353): same code', recorded='2024-01-01 02:00 UTC')
+        self.deliver('fix-3', {PHP: b'c'}, note='third send (replaces #355): only what is not live', recorded='2024-01-01 03:00 UTC')
+        self.release(353, 'fix.zip', 'withdrawn'); self.release(355, 'fix-2.zip', 'withdrawn')
+        self.mirror_file(PHP, b'c')
+        self.verify()
+        self.assertEqual(self.load('fix-3')['status'], 'live')
+        for n in ('fix', 'fix-2'):
+            d = self.load(n)
+            self.assertEqual(d['status'], 'replaced', n)
+            self.assertTrue(d['replaced_by'].startswith('fix-3.zip'), d['replaced_by'])
+
+    def test_rebuilt_name_live_replaces_older(self):
+        self.deliver('cnt', {PHP: b'a'}, recorded='2024-01-01 01:00 UTC')
+        self.deliver('cnt-2', {PHP: b'b'}, recorded='2024-01-01 02:00 UTC')
+        self.mirror_file(PHP, b'b')
+        self.verify()
+        self.assertEqual(self.load('cnt')['status'], 'replaced')
+
+    def test_no_successor_stays_pending(self):
+        # releases-parallel: another record only mentions it ("pending zips allowed"), none replaces it
+        self.deliver('rp', {PHP: b'a', self.FAQ: b'q'}, recorded='2024-01-01 01:00 UTC')
+        self.deliver('other', {self.FAQ: b'q2'}, note='built on x. Pending zips allowed: rp (#372)', recorded='2024-01-01 02:00 UTC')
+        self.release(372, 'rp.zip', 'withdrawn')
+        self.mirror_file(self.FAQ, b'q2')
+        self.verify()
+        d = self.load('rp')
+        self.assertEqual(d['status'], 'pending')
+        self.assertNotIn('replaced_by', d)
+
+    def test_rebuilt_name_not_live_replaces_nothing(self):
+        self.deliver('x', {PHP: b'a'}, recorded='2024-01-01 01:00 UTC')
+        self.deliver('x-2', {PHP: b'b'}, recorded='2024-01-01 02:00 UTC')
+        self.verify()
+        self.assertEqual(self.load('x')['status'], 'pending')
+
+    def test_note_without_shared_file_replaces_nothing(self):
+        self.deliver('u', {MIG: b'm'}, recorded='2024-01-01 01:00 UTC')
+        self.deliver('v', {PHP: b'b'}, note='replaces u.zip', recorded='2024-01-01 02:00 UTC')
+        self.verify()
+        self.assertEqual(self.load('u')['status'], 'pending')
 
 if __name__ == '__main__':
     unittest.main()
