@@ -524,6 +524,19 @@
    "session": "Builder (session_01CXLi5jFMGtQ3afM6jcjgh3)",
    "n": 56,
    "at": "2026-12-03T12:20:14Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5iCdnq53AU3mLSTS9w)",
+   "new": {
+    "gauge": "area:records",
+    "what": "R38 on the site: every timed job that serves our own system moves on events (instant), and outside-service jobs run as fast as each service allows",
+    "why": "Jason, 2026-12-03 (R38, 0179's note): 'when it comes to running our system, I want things instant over waiting for a response\u2026 outside services as fast as possible, without creating backlash or down time.' Scheduler::JOBS has 53 timed jobs. Audit each: internal ones (e.g. queue_drain_tick and founder_mail_tick every 10 min, control_tick every 5 min, the release steps) fire on the event that needs ",
+    "source": "CEO session_01CXLi5iCdnq53AU3mLSTS9w",
+    "goal": "",
+    "done_when": "Every internal job fires on its event within seconds, with the timer only as a fallback; outside-service jobs documented with their limit and pacing; no job hammers a service"
+   },
+   "n": 57,
+   "at": "2026-12-03T12:20:59Z"
   }
  ]
 }
