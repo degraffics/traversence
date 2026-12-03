@@ -49,7 +49,9 @@ final class ApprovalMatrix
         'never' => 'never autonomous: revenue covers it first, then Jason',
     ];
     /** The admin's Access actions that are a matrix row (Access::can reads it: a Founder-only row isn't an Executive's). */
-    public const ACCESS = ['config.permissions.edit' => 'rule.tree', 'config.env' => 'access.secrets'];
+    // config.env isn't here: it guards Settings' plain, non-secret values (EnvSettings::EDITABLE); the secrets have their own
+    // Founder-only writer (EnvSettings::secrets(), 0167 §4, 0173 §3), which is the matrix's access.secrets (#399's look, 2026-12-03)
+    public const ACCESS = ['config.permissions.edit' => 'rule.tree'];
     /** Roles by their V12 slugs (decisions/0180 §5's numbers) for the approver tokens that are one role. */
     /** The design review's roles, the same slugs as DesignGate::ROLES (the gate and the matrix agree; #189's fix, the CEO 2026-12-03). */
     public const DESIGN_ROLES = ['ux-prototyper', 'ui-ux-reviewer', 'cognitive-load', 'editorial-director', 'content-editor', 'privacy-guards', 'release-qa-lead', 'project-manager'];

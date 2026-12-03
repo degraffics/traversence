@@ -12,7 +12,7 @@
    "where": "https://traversence.com/admin/backoffice/orders"
   },
   {
-   "what": "An Executive's 'everything' no longer covers a Founder-only row of the matrix (the ADR manager's check): changing a role's permissions (System Configuration → Permissions) and the .env keys are Jason's; an Executive is refused there with who can approve and the way forward, and keeps everything else. Without a staff login (a scheduled job, the switch-over) nothing changes.",
+   "what": "An Executive's 'everything' no longer covers a Founder-only row of the matrix (the ADR manager's check): changing a role's permissions (System Configuration → Permissions; matrix row 'Decision-tree rules, tier definitions, a role's permissions', Founder; 0180 §2 and its notes of 2026-11-28 and 2026-12-03) is Jason's; an Executive is refused there with who can approve and the way forward, and keeps everything else, Settings' plain values included. Without a staff login nothing changes.",
    "where": "https://traversence.com/admin/config/permissions"
   },
   {
@@ -31,6 +31,6 @@
  "proposals": [],
  "switch": "",
  "review": false,
- "notes": "Backend only (no page changes). Money: no money moves in this release; Orders::credit and refundThroughQuickBooks become private (their only caller is approveRefund). Tests: tools/approval-matrix-tests/matrix.php 178 (a test per row, the hard rules, the code table = the locked file's 52 rows), money.php 24 (MariaDB: refunds and credits, the Executives' shortcut), goal.php 4; dispatch.php 51 and the design gate's gate.php 34 with this GaugeTasks. Next parts wire the queue (plans by tier, the self-role rule), the release gates and the agents' runner. DesignGate gains ui-ux-reviewer and release-qa-lead (gate.php 35).",
+ "notes": "Backend only (no page changes). Money: no money moves in this release; Orders::credit and refundThroughQuickBooks become private (their only caller is approveRefund). Tests: tools/approval-matrix-tests/matrix.php 178 (a test per row, the hard rules, the code table = the locked file's 52 rows), money.php 24 (MariaDB: refunds and credits, the Executives' shortcut), goal.php 4; dispatch.php 51 and the design gate's gate.php 34 with this GaugeTasks. Next parts wire the queue (plans by tier, the self-role rule), the release gates and the agents' runner. DesignGate gains ui-ux-reviewer and release-qa-lead (gate.php 35). Rebuilt as approval-matrix-2 after #399's look: config.env (Settings' non-secret values) was wrongly mapped to the secrets row; removed.",
  "replaces": []
 }
