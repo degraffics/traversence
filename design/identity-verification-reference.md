@@ -5,56 +5,73 @@ good verification process for us. document it as a reference." A reference to bu
 is a Work-queue ticket, ADR-checked first (R3, R20). Screenshots aren't kept here: they show his ID, face and a live
 verification code. The same flow, step by step, with the sign-up ideas: `research/ideas/2026-12-03-signup-preferences.md`.
 
-## 1. The account page: a security meter, and a clear next step
+## 1. Every step, in order (desktop D, phone P)
 
-Desktop, the account's Account Information page:
-- **A security meter** (a half-ring gauge) with its stages labelled around it: Password → Email & Phone Verified →
-  Identity Verified. The centre names the level ("Standard Security", with a lock) and one line under it says what
-  raises it ("Verify your phone number and identity to achieve the highest level of security").
-- **A status card** (green edge and shield, "STANDARD SECURITY"): what's done ("You've successfully set up two-factor
-  authentication") and what's recommended next.
-- **Before the step, the one thing that makes it fail:** an underlined line, "Please ensure your first name, last name,
-  middle name, and suffix are entered exactly as they appear on your ID card. In the next step, your name will be
-  verified against your ID."
-- **What to have ready:** the accepted documents listed (state driver's licence or photo ID, Permanent Resident Card or
-  Visa, Passport or Passport Card).
-- **Recovery, stated up front:** "If you exit the verification process on your phone for any reason, you must use a new
-  QR code… click Refresh QR Code", with the **Refresh QR Code** button beside it.
+**Before verification (registration)**
+1. **D · Register: account preferences.** Choose how the sign-in code arrives each time: by email, or by text to a cell
+   phone. Choose how important notices arrive: Only Email, Only Text, or Email and Text (each explained). Back /
+   Register.
+2. **D · Pop-up: Identity Verification Required.** Red "i" icon. "To continue using your account and safeguard the
+   security of your business, identity verification is now required. Please scan the QR code and follow the on-screen
+   instructions… Access to other areas of the website will remain limited until verification is finalized." A pink
+   note: "If the name of your profile does not match the identification you provide, you may update the name and begin
+   the verification." OK.
 
-## 2. Hand-off to the phone
+**The account page (stays open on the desktop)**
+3. **D · Account Information.** A half-ring **security meter**, stages labelled around it: Password → Email & Phone
+   Verified → Identity Verified; centre "Standard Security" with a lock; under it "Verify your phone number and identity
+   to achieve the highest level of security." A paragraph says the meter rises as registration completes.
+4. **D · The warning before the step**, underlined: "Please ensure your first name, last name, middle name, and suffix
+   are entered exactly as they appear on your ID card. In the next step, your name will be verified against your ID."
+5. **D · Status card** (green edge, shield, "STANDARD SECURITY"): "You've successfully set up two-factor
+   authentication. We also recommend verifying your phone number… we'll verify your identity each time you sign in."
+6. **D · Identity Verification instructions:** have ready a state driver's licence or photo ID, Permanent Resident Card
+   or Visa, Passport or Passport Card; "you will be prompted to scan a QR code on your mobile device". **Important**
+   (red): "If you exit the verification process on your phone for any reason, you must use a new QR code… click
+   Refresh QR Code." The **Refresh QR Code** button.
+7. **D · Right panel, "ID Verification":** the agency's seal; **Continue on your phone**: "Scan the QR on your camera,
+   or send yourself a link to get started." Two tabs: **Scan QR** (a single-use QR code, "Scan the QR code to verify on
+   your mobile device") and **Send SMS**. "verified by incode" at the foot.
 
-Right panel, "ID Verification" under the agency's seal: **Continue on your phone**: "Scan the QR on your camera, or send
-yourself a link to get started", with two tabs, **Scan QR** and **Send SMS**. The QR is single-use. "verified by
-incode" sits at the foot: the provider is named, the agency's seal leads.
+**On the phone (the provider's pages, the agency's seal at the top of each)**
+8. **P · Start.** Language (English (US)), the seal, "ID Verification", **Start**.
+9. **P · Consent for Biometric Processing.** "All fields marked with * are required." What is consented to: capture,
+   use and retention of a face-geometry scan and the ID barcode's data. **Purpose:** verifying identity under the
+   provider's Privacy Policy. **Data collected:** faceprint/image; the barcode's data (name, address, date of birth,
+   licence type, sex, height, weight, eye colour, ID number). **Retention:** the earlier of "as long as necessary" or
+   the stated period (e.g. Illinois 3 years after last engagement, Texas 1 year after the purpose ends).
+   Box 1 (**required**): "I have read and agree to the Privacy Policy and Terms of Use." Box 2 (**voluntary**,
+   withdrawable): consent to use the data to improve the provider's products. **Continue** stays grey until box 1.
+10. **P · Select how to verify:** Identity Card › or Passport ›.
+11. **P · Show the front of your ID.** Illustration; "Ensure your ID is readable"; "The photo will be taken
+    automatically"; **Let's scan**.
+12. **P · Allow camera access** (the site's own sheet, first): "This lets you take a photo of your ID and face for
+    verification purposes." Don't allow / Allow.
+13. **P · The browser's prompt:** the provider's site "wants to use your camera": Allow while visiting the site / Allow
+    this time / Never allow.
+14. **P · Taking photo…** "Don't move your ID for a few seconds"; a frame with a 3-2-1 countdown; "All data is
+    encrypted"; a ? help button.
+15. **P · Analyzing…** a progress bar over the captured image (green frame).
+16. **P · Successfully processed!** "Now let's capture the back", the captured front shown; **Scan the back**.
+17. **P · Show the back of your ID.** An illustration of turning the card over (the barcode side).
+18. **P · Taking photo…** the same capture for the back.
+19. **P · Take a selfie.** "Keep a neutral expression, find balanced light and remove any glasses and hats." A face
+    outline; "Stay still, selfie will be taken automatically"; **Take selfie**.
+20. **P · Selfie capture:** the live camera inside the face outline; it shoots by itself.
+21. **P · Success** (green tick).
+22. **P · Verifying identity:** the selfie and the ID photo side by side.
+23. **P · Matched!** with a "Liveness success" chip; **Continue**.
+24. **P · Identity Verification, done:** "Thank you for submitting your information. Please see your account screen for
+    your verification status."
 
-## 3. On the phone (the provider's pages, the agency's seal on each)
+**Back on the desktop**
+25. **D · If the name doesn't match:** a pop-up (red !): "Identity verification has failed because the name did not
+    match the ID. Name in the profile is Jason Layne DeGraff and name during verification is JASON LAYNE DE GRAFF.
+    Please correct your name and try again." OK. (Fix the profile name, Refresh QR Code, repeat 8–24.)
+26. **D · Verified:** a pop-up (green shield): "Congratulations! Your account is now verified. A verification badge has
+    been added to your account." OK. The meter's last stage, Identity Verified, fills.
 
-1. **Start**, with a language choice.
-2. **Consent for biometric processing** in plain parts (purpose; data collected: face geometry and the ID's barcode
-   data; retention: the earlier of "as long as needed" or each state's limit). Two separate boxes: the provider's
-   Privacy Policy and Terms (**required**); use of the data to improve the provider's products (**voluntary**,
-   withdrawable). Continue is greyed until the required box is ticked.
-3. **Select how to verify:** Identity Card or Passport.
-4. **Front of the ID:** an illustration, "Ensure your ID is readable", "The photo will be taken automatically", **Let's
-   scan**. The site's own camera explainer ("This lets you take a photo of your ID and face for verification purposes",
-   Allow / Don't allow) comes **before** the browser's permission prompt.
-5. **Capture:** a frame, a countdown, "Don't move your ID for a few seconds", "All data is encrypted" →
-   **Analyzing…** (progress bar) → **Successfully processed! Now let's capture the back**.
-6. **Back of the ID**, the same way.
-7. **Take a selfie:** "Keep a neutral expression, find balanced light and remove any glasses and hats"; "Stay still,
-   selfie will be taken automatically"; a face outline to fit.
-8. **Verifying identity:** the selfie beside the ID photo → **Matched!** with "Liveness success" → **Continue**.
-9. **Done:** "Thank you for submitting your information. Please see your account screen for your verification status."
-
-## 4. Back on the account page
-
-- **On a mismatch:** a pop-up naming both versions and the fix: "Identity verification has failed because the name did
-  not match the ID. Name in the profile is Jason Layne DeGraff and name during verification is JASON LAYNE DE GRAFF.
-  Please correct your name and try again." (One retry after correcting the profile.)
-- **On success:** "Congratulations! Your account is now verified. A verification badge has been added to your
-  account." The meter's last stage, Identity Verified, fills.
-
-## 5. What to take for Traversence
+## 2. What to take for Traversence
 
 | Pattern | Why it's good | Where it fits here (already set) |
 |---|---|---|
@@ -71,6 +88,28 @@ incode" sits at the foot: the provider is named, the agency's seal leads.
 
 **Do better than the reference:** compare names normalised (ignore spaces, capitals and punctuation), so "DeGraff" and
 "DE GRAFF" match the first time, and show both versions only when they really differ.
+
+## 3. Our own verification, with no outside service (Jason, 2026-12-03: "we could create verification process for ourselves so no outside system is needed")
+
+The same steps, built in-house. What each part takes:
+
+| Step | How we'd do it | Cost | Difficulty |
+|---|---|---|---|
+| Desktop → phone hand-off | Our own single-use QR and a texted link (Twilio, #142) | ~1¢ a text | Easy |
+| Consent | Our own text in the acceptance log (0142), required vs voluntary | $0 | Easy |
+| ID capture | Phone camera in the browser, auto-capture when the card is steady and sharp | $0 | Medium |
+| Read the ID | The back's PDF417 barcode (US licences follow the AAMVA standard: name, date of birth, address, ID number, expiry), decoded in the browser with an open-source reader | $0 | Medium |
+| Name match | Barcode name vs profile, normalised (spaces, capitals, punctuation) | $0 | Easy |
+| Selfie vs ID photo | An open-source face-match model, run in the phone's browser so no face data leaves the device | $0 | Hard |
+| Liveness (a real person, not a photo) | Simple challenges (turn your head, blink) checked in the browser | $0 | Hard; weakest part |
+| Review | Anything unsure goes to our team's queue with the evidence, as claims do (0070) | staff time | Easy |
+
+**Stepped plan:** (1) barcode read and name match plus staff review (no biometrics; most of the value); (2) the selfie
+match on the device; (3) liveness. Keep only the result, the date and the method; never store ID images or face data
+(nothing to leak; biometric laws such as Illinois's and Texas's mostly avoided).
+
+**Limits to state honestly:** a home-built check is weaker against forged IDs and spoofed selfies than a specialist's;
+it suits a trust badge and claims, not regulated identity checks (KYC for payments stays with Stripe and Square, 0135).
 
 **Not set, so open before any build:** verifying a *person's* identity is a paid outside service and biometric data
 (high-risk territory, 0180; R36 no expense without income), so it's a Founder decision (Tier 5) first. Today we verify
