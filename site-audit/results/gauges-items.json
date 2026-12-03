@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T14:18:36Z",
+ "generated_at": "2026-12-03T09:24:52Z",
  "version": 2,
  "generated_by": "tools/page-audit/gauges.py",
  "note": "Each gauge's detail for its drawer (ControlGauges::detail): read when the drawer opens.",
@@ -8,7 +8,7 @@
    "name": "Every method a file calls exists (a zip can't drop one still in use)",
    "status": "built",
    "result": "pass",
-   "latest": "0 failures (2026-12-02 07:17 UTC)",
+   "latest": "0 failures (2026-12-03 07:17 UTC)",
    "target": "0 failures in the files it reads",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/scorecard.md"
   },
@@ -16,7 +16,7 @@
    "name": "No alert(), confirm(), prompt(); use TvAsk",
    "status": "built",
    "result": "pass",
-   "latest": "0 failures (2026-12-02 07:17 UTC)",
+   "latest": "0 failures (2026-12-03 07:17 UTC)",
    "target": "0 failures in the files it reads",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/scorecard.md"
   },
@@ -24,7 +24,7 @@
    "name": "Uploads only through Uploads.php and /api/upload.php",
    "status": "built",
    "result": "pass",
-   "latest": "0 failures (2026-12-02 07:17 UTC)",
+   "latest": "0 failures (2026-12-03 07:17 UTC)",
    "target": "0 failures in the files it reads",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/scorecard.md"
   },
@@ -32,7 +32,7 @@
    "name": "No PHP the server can't run (readonly, enum, never on a function that can return (P8), first-class callables, array_is_list, json_validate, typed constants, new in defaults)",
    "status": "built",
    "result": "pass",
-   "latest": "0 failures (2026-12-02 07:17 UTC)",
+   "latest": "0 failures (2026-12-03 07:17 UTC)",
    "target": "0 failures in the files it reads",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/scorecard.md"
   },
@@ -40,7 +40,7 @@
    "name": "Pages load the session and draw the account bar",
    "status": "built",
    "result": "pass",
-   "latest": "0 failures (2026-12-02 07:17 UTC)",
+   "latest": "0 failures (2026-12-03 07:17 UTC)",
    "target": "0 failures in the files it reads",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/scorecard.md"
   },
@@ -48,15 +48,15 @@
    "name": "FAQ links point at questions that exist",
    "status": "built",
    "result": "pass",
-   "latest": "0 failures (2026-12-02 07:17 UTC)",
+   "latest": "0 failures (2026-12-03 07:17 UTC)",
    "target": "0 failures in the files it reads",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/scorecard.md"
   },
   "R07": {
    "name": "Endpoints that change things check the security token (or a signature)",
    "status": "built",
-   "result": "pass",
-   "latest": "0 failures (2026-12-02 07:17 UTC)",
+   "result": "fail",
+   "latest": "1 failures (2026-12-03 07:17 UTC)",
    "target": "0 failures in the files it reads",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/scorecard.md"
   },
@@ -64,7 +64,7 @@
    "name": "Migrations: add-only, safe twice, no IF NOT EXISTS in ALTER, no routines",
    "status": "built",
    "result": "pass",
-   "latest": "0 failures (2026-12-02 07:17 UTC)",
+   "latest": "0 failures (2026-12-03 07:17 UTC)",
    "target": "0 failures in the files it reads",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/scorecard.md"
   },
@@ -72,7 +72,7 @@
    "name": "Every page is in site-audit/pages.md or archive.md",
    "status": "built",
    "result": "pass",
-   "latest": "0 failures (2026-12-02 07:17 UTC)",
+   "latest": "0 failures (2026-12-03 07:17 UTC)",
    "target": "0 failures in the files it reads",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/scorecard.md"
   },
@@ -80,7 +80,7 @@
    "name": "The brand's icons, not emoji",
    "status": "built",
    "result": "pass",
-   "latest": "0 failures (2026-12-02 07:17 UTC)",
+   "latest": "0 failures (2026-12-03 07:17 UTC)",
    "target": "0 failures in the files it reads",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/scorecard.md"
   },
@@ -88,7 +88,7 @@
    "name": "No breadcrumbs on content pages",
    "status": "built",
    "result": "pass",
-   "latest": "0 failures (2026-12-02 07:17 UTC)",
+   "latest": "0 failures (2026-12-03 07:17 UTC)",
    "target": "0 failures in the files it reads",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/scorecard.md"
   },
@@ -96,7 +96,7 @@
    "name": "Every outside service the code calls has its card in Outside services: a host the site, its pages or the workers call that's on no card (OutsideServices::HOSTS or a card's links), or a standing source on Sources with no card (ignored hosts: site-audit/services-ignore.txt)",
    "status": "built",
    "result": "pass",
-   "latest": "0 failures (2026-12-02 07:17 UTC)",
+   "latest": "0 failures (2026-12-03 07:17 UTC)",
    "target": "0 failures in the files it reads",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/scorecard.md"
   },
@@ -104,7 +104,7 @@
    "name": "A new outside call (curl, an http file read, a socket) goes through staging's gate (StagingGate::hold(), or another gate), or says why not with an @gate note; the message names the function, so only a new one counts",
    "status": "built",
    "result": "pass",
-   "latest": "0 failures (2026-12-02 07:17 UTC)",
+   "latest": "0 failures (2026-12-03 07:17 UTC)",
    "target": "0 failures in the files it reads",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/scorecard.md"
   },
@@ -112,7 +112,7 @@
    "name": "A new table (a migration's or code's CREATE TABLE, AdminTables::make) has its class in app/lib/staging-tables.php",
    "status": "built",
    "result": "pass",
-   "latest": "0 failures (2026-12-02 07:17 UTC)",
+   "latest": "0 failures (2026-12-03 07:17 UTC)",
    "target": "0 failures in the files it reads",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/scorecard.md"
   },
@@ -120,7 +120,7 @@
    "name": "A worker's endpoint is named by a process in app/lib/ControlRegister.php (decisions/0171 §3)",
    "status": "built",
    "result": "pass",
-   "latest": "0 failures (2026-12-02 07:17 UTC)",
+   "latest": "0 failures (2026-12-03 07:17 UTC)",
    "target": "0 failures in the files it reads",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/scorecard.md"
   },
@@ -136,7 +136,7 @@
    "name": "The paths check: what a visitor comes to do, end to end",
    "status": "built",
    "result": "per path",
-   "latest": "run 2026-12-02 10:00 UTC",
+   "latest": "run 2026-12-02 14:22 UTC",
    "target": "every path reaches its goal: 3 taps or fewer from home to a place to eat and to a town's guide, 5 or fewer for the rest",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/paths.md"
   },
@@ -144,7 +144,7 @@
    "name": "The search probe and its scorecard",
    "status": "built",
    "result": "fail",
-   "latest": "96 of 106 cases pass (2026-12-02 10:22 UTC)",
+   "latest": "92 of 106 cases pass (2026-12-02 14:47 UTC)",
    "target": "every probe case passes; typing suggestions answer within 300 ms",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/search-scorecard.md"
   },
@@ -152,7 +152,7 @@
    "name": "The layout probe: what a phone shows at the top of a page",
    "status": "built",
    "result": "pass",
-   "latest": "no gap above the hero on 3 pages (2026-12-02 10:22 UTC)",
+   "latest": "no gap above the hero on 3 pages (2026-12-02 14:47 UTC)",
    "target": "no gap between the top bar and the hero; nothing drawn over a card's action icons",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/layout-probe.md"
   },
@@ -208,9 +208,9 @@
    "name": "The audit's own load: what each run asks of the site",
    "status": "built",
    "result": "per item",
-   "latest": "7 pass (2026-12-02 10:51 UTC)",
+   "latest": "7 pass (2026-12-02 14:22 UTC)",
    "target": "a light run asks at most about 20 requests, one at a time with a 1 s gap; the probe pages' response times stay within 20% of their 7-day median, or the next run backs off",
-   "evidence": "https://github.com/degraffics/traversence/actions/runs/46849451112"
+   "evidence": "https://github.com/degraffics/traversence/actions/runs/46898964853"
   }
  },
  "results_read": [
@@ -321,7 +321,7 @@
       "PHOTOS",
       "TOOLS"
      ],
-     "review": "open finding: f-c9499ea13e: A surprise: the page jumps as it loads (layout shift 0.52)",
+     "review": "open finding: f-c9499ea13e: A surprise: the page jumps as it loads (layout shift 0.32)",
      "route": "/hub/",
      "source": "site-audit/pages.md:21; in the mirror (Sync e229587, 22:55 UTC Nov 21); pages.md says \"Live, placeholder\"; release #171 (live 2026-11-19)"
     },
@@ -1414,8 +1414,7 @@
       ],
       [
        "PATHS",
-       "fail",
-       "f-f6c83277d3"
+       "pass"
       ],
       [
        "LOAD",
@@ -1442,7 +1441,7 @@
       "PHOTOS",
       "TOOLS"
      ],
-     "review": "open finding: f-f6c83277d3: Not accurate: Show Low opened within any distance, not 10 mi (decisions/0053)",
+     "review": "open issue: BRAND fails",
      "route": "/directory/",
      "source": "site-audit/pages.md:19; in the mirror (Sync e229587, 22:55 UTC Nov 21); release #164 (live 2026-11-19), release #178 (live 2026-11-19), release #208 (live 2026-11-19)"
     },
@@ -4723,7 +4722,8 @@
       ],
       [
        "PATHS",
-       "fail"
+       "fail",
+       "f-5ce63a1c93"
       ],
       [
        "TOOLS",
@@ -5190,7 +5190,8 @@
       ],
       [
        "LOAD",
-       "fail"
+       "fail",
+       "f-20c0bc6988"
       ],
       [
        "BRAND",
@@ -5204,7 +5205,7 @@
      "no_check": [
       "TOOLS"
      ],
-     "review": "open issue: LOAD, BRAND fails",
+     "review": "open finding: f-20c0bc6988: A surprise: 2 dialogs open on top of each other; f-8c3809a518: Slow: took 5.9 s to open",
      "route": "/admin/dashboard/stream",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):20 ($W)"
     },
@@ -7550,7 +7551,7 @@
      "no_check": [
       "TOOLS"
      ],
-     "review": "open issue: LOAD, BRAND fails",
+     "review": "open finding: f-db21c5faca: Slow: took 4.1 s to open",
      "route": "/admin/backoffice/orders",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):113 ($W)"
     },
@@ -10685,7 +10686,7 @@
    "setup_why": {
     "probe": "the paths check: sign in, then sign out",
     "target": "both pass on every run",
-    "check": "Working · Dec 2, 3:00 AM MST",
+    "check": "Working · Dec 2, 7:22 AM MST",
     "alarm": "its reading isn't from the alarms yet"
    },
    "records": "sign-ins and sign-outs (the paths check)",
@@ -10768,7 +10769,7 @@
    "setup_why": {
     "probe": "the search scorecard (decisions/0060 and the probe's cases)",
     "target": "target: set by Jason (the probe's own bar: every case passes)",
-    "check": "Less than optimal · Dec 2, 3:22 AM MST",
+    "check": "Less than optimal · Dec 2, 7:47 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "search answers (the scorecard's 106 cases)",
@@ -10992,7 +10993,7 @@
    "setup_why": {
     "probe": "the paths check: a visitor's whole task, start to finish",
     "target": "target: set by Jason",
-    "check": "Less than optimal · Dec 2, 3:00 AM MST",
+    "check": "Less than optimal · Dec 2, 7:22 AM MST",
     "alarm": "its reading isn't from the alarms yet"
    },
    "records": "visitors' whole tasks (the paths check)",
@@ -11011,7 +11012,7 @@
    "setup_why": {
     "probe": "each copy's last load inside its cadence (the health report's status)",
     "target": "target: set by Jason",
-    "check": "Less than optimal · Dec 2, 3:22 AM MST",
+    "check": "Less than optimal · Dec 2, 7:47 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "each copy's last load",
@@ -11343,7 +11344,7 @@
    "setup_why": {
     "probe": "workflows running, and records in and stored (the alarms snapshot)",
     "target": "every workflow on; records in every day",
-    "check": "Trip · Dec 2, 3:22 AM MST",
+    "check": "Trip · Dec 2, 7:47 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "records in and stored (the alarms snapshot: 0 in 24 hours)",
@@ -11775,7 +11776,7 @@
    "setup_why": {
     "probe": "billing_tick, a critical job (payments)",
     "target": "runs on time",
-    "check": "Less than optimal · Dec 2, 3:22 AM MST",
+    "check": "Less than optimal · Dec 2, 7:47 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "plan renewals (billing_tick)",
@@ -11844,7 +11845,7 @@
    "setup_why": {
     "probe": "spend against its monthly cap",
     "target": "$40.00 a month (ai_month_usd)",
-    "check": "Less than optimal · Dec 2, 3:22 AM MST",
+    "check": "Less than optimal · Dec 2, 7:47 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "Claude's spend this month",
@@ -11951,7 +11952,7 @@
    "setup_why": {
     "probe": "checks against the monthly cap",
     "target": "1,000 checks a month",
-    "check": "Less than optimal · Dec 2, 3:22 AM MST",
+    "check": "Less than optimal · Dec 2, 7:47 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "Google Places checks this month",
@@ -12058,7 +12059,7 @@
    "setup_why": {
     "probe": "each trip's email and push",
     "target": "every trip, at once",
-    "check": "Working · Dec 2, 3:22 AM MST",
+    "check": "Working · Dec 2, 7:47 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "trips and the messages that reached a person",
@@ -12088,7 +12089,7 @@
    "setup_why": {
     "probe": "the whole system's uptime, last 24 hours (the historian)",
     "target": "target: set by Jason",
-    "check": "Less than optimal · Dec 2, 3:22 AM MST",
+    "check": "Less than optimal · Dec 2, 7:47 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "the whole system's hours up (the historian)",
@@ -12124,7 +12125,7 @@
    "setup_why": {
     "probe": "open IRs and their root cause",
     "target": "every IR closed with a confirmed cause",
-    "check": "Less than optimal · Dec 2, 3:22 AM MST",
+    "check": "Less than optimal · Dec 2, 7:47 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "open Incident Reports",
