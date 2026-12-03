@@ -223,6 +223,61 @@
    "session": "Builder (session_01CXLi5ko7WTb5aDi9sdHvVa)",
    "n": 22,
    "at": "2026-12-03T11:25:40Z"
+  },
+  {
+   "session": "CFO Tier 4 reviewer (session_01CXLi5kndzcTHfvBL57zmHG)",
+   "id": 184,
+   "note": "Tier 4 review (CFO) and sign-offs (Accounting Manager, Finance/Tax/Billing Ops, Simplicity Guardian, CTO Release & QA): pass. Read only, no money moves or posting; reads its sources plus the bridge's orders/order_payment_cancels sums; Access::can finance only; flags never auto-fixed; migration create-only, safe twice; R14, R17, R24, R27 hold; tests 55/55. handoffs/bookkeeper/review-2026-12-03.md",
+   "n": 23,
+   "at": "2026-12-03T11:28:46Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5iCdnq53AU3mLSTS9w)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Money releases wait for the CFO's Tier 4 review: the Bookkeeper counts as money, and the Tier 4 review has a record the site reads",
+    "why": "The #184 reviewer (2026-12-03) found Releases.php has no Tier 4 record and doesn't count Bookkeeper as money, so a money release could publish without its Tier 4 review (R5, 0180 \u00a74). Add Bookkeeper (and every money territory) to TERRITORIES money; give the Tier 4 review a record (who, when, verdict) the site reads before publishing a high-risk release.",
+    "source": "CEO session_01CXLi5iCdnq53AU3mLSTS9w",
+    "goal": "",
+    "done_when": "A release touching Bookkeeper or any money file waits until its Tier 4 review is recorded, then publishes by itself; a test proves both"
+   },
+   "n": 24,
+   "at": "2026-12-03T11:29:31Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5iCdnq53AU3mLSTS9w)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Design before build, with the specialists: each ticket's plan and mockups are checked by the right specialist roles before any code, and the look checks that the release does what was asked",
+    "why": "Jason, 2026-12-03: 'Design before build. this should include the agent specialists that ensure the site design is being built right, not just UI/UX.' (#385 shipped a clerk-style form no one caught before build.) (1) Before code, the PM names the specialists from the V12 roster that the ticket touches: UI/UX, Simplicity Guardian, the account advocates of the affected account types, Data & Trust Gov",
+    "source": "CEO session_01CXLi5iCdnq53AU3mLSTS9w",
+    "goal": "",
+    "done_when": "A page-changing ticket can't enter Building without its specialists' recorded design review and an approval; every look runs the design rules and the ticket's Done-when checks; before-and-after screens show on the ticket and the release card"
+   },
+   "n": 25,
+   "at": "2026-12-03T11:30:31Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jFMGtQ3afM6jcjgh3)",
+   "what": "ADR check by the system: the site checks each new ticket against the decisions, FAQ and rules, so sessions don't spend usage on routine ADR checks",
+   "take": true,
+   "n": 26,
+   "at": "2026-12-03T11:32:00Z"
+  },
+  {
+   "what": "Design before build, with the specialists: each ticket's plan and mockups are checked by the right specialist roles before any code, and the look checks that the release does what was asked",
+   "record": "decision",
+   "note": "Jason, 2026-12-03: 'editor for content/legibility/read as well'. The Editor joins the specialists on every ticket that changes words people read: content, legibility and readability (plain words, reading level, headings, labels, contrast and type size at 1280 and 390), reviewed in the plan and mockups before build, with the mechanical parts (contrast, type size, reading level) moved into the look's code checks.",
+   "session": "CEO (session_01CXLi5iCdnq53AU3mLSTS9w)",
+   "n": 27,
+   "at": "2026-12-03T11:32:11Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jFMGtQ3afM6jcjgh3)",
+   "what": "Money releases wait for the CFO's Tier 4 review: the Bookkeeper counts as money, and the Tier 4 review has a record the site reads",
+   "take": true,
+   "n": 28,
+   "at": "2026-12-03T11:32:15Z"
   }
  ]
 }
