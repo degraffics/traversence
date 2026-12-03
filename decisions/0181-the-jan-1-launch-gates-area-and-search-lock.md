@@ -282,3 +282,22 @@ under 60 by Dec 6, 0 late P1 by Dec 9; the daily digest shows open, late, done t
   paths), the CMO (7) and Editorial (12) (the bar). Output: each defect traced to its root cause with file:line (never a
   one-off fix), how many listings each cause touches, and a fix per cause as gate tickets in order of harm. First
   findings with the CEO's next report; the full audit by about Dec 2.
+
+## Note (Jason, 2026-12-03, Tier 5, recorded by the CEO): a standard, a Launch Checklist, and the queue that ticks it
+
+Jason: "gates sound more like priorities. a fully functional, user- and listing-friendly platform is a standard to always
+be present, so it isn't a gate. If we are to Launch, then a Launch Checklist makes sense and it should be something the
+executive team establishes from each of their roles and responsibilities. the build queue should be used to generate work
+that check off all ticks on the checklist."
+
+1. **The standard, always:** a fully functional, user- and listing-friendly platform. It holds for every release, before and
+   after launch, under the decisions and rules already set; it is not a gate.
+2. **§1's six gates are replaced by the Launch Checklist.** Each executive (V12, adopted 2026-12-02) sets the checklist items
+   their role and responsibilities need for launch, each measurable (how it's checked, on live) and citing the decisions it
+   rests on. The CEO gathers them; a Tier 5 item (Jason's own, like the real $4.95 purchase and refund) stays his.
+   §1's six gates become candidate items for their owners to keep, reword or drop.
+3. **The Work queue generates the work that ticks the checklist:** each item has its tickets, each ticket names its item, and
+   an item is ticked only by its check passing on live. Until the checklist is complete, R5 builds only what ticks an item,
+   fixes a live harm or protects money; the rest is "After launch".
+4. The Dec 22 code freeze and the Dec 31 go/no-go stand (go means every item ticked) until Jason says otherwise.
+Recorded in CLAUDE.md R5.
