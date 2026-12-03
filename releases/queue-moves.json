@@ -1,16 +1,6 @@
 {
  "moves": [
   {
-   "what": "Suggest a change to 0181 \u00a72: park blocked tickets and plan the next 2-3 in parallel",
-   "adrs": [
-    "0181",
-    "0179"
-   ],
-   "session": "ADR manager (session_01CXLi5jAz6nhy4VKLFGvtmt)",
-   "n": 291,
-   "at": "2026-12-03T20:05:15Z"
-  },
-  {
    "new": {
     "gauge": "area:gate-release",
     "what": "Suggest a change to 0181 \u00a72/R6: usage guard (launch-gate only until Dec 9, pause new Builders at ~90%)",
@@ -3665,7 +3655,18 @@
    },
    "n": 690,
    "at": "2026-12-03T20:52:20Z"
+  },
+  {
+   "session": "Builder, Release & QA (session_01CXLi5kYMzr7c2rQA56A3nN)",
+   "what": "Delivery records flip to live on each sync's event, not twice a day (fix to 0161 \u00a76)",
+   "record": {
+    "kind": "result",
+    "body": "move 667 built: deliveries.py verify closes a record as replaced when a newer record's note says it replaces it (x.zip, or #id via deliveries/releases) or a live rebuilt name x-N carries it, sharing a file; chains followed to the newest. needs-founder, create-new-ticket, team-agent-02-fix, -fix-2 now replaced (also team-agent-04, approval-matrix, bookkeeper, pause-1a..-5, ruling1-holds, -2); releases-parallel stays pending for move 668. Tests: test_deliveries.py VerifyReplaced. PR https://github.com/degraffics/traversence/pull/1964 merged, 20d32d5 in main. zipcheck on #218: the only delivery record still blocking is releases-parallel (app/ui/faq.md); also listed, the twilio-verify check-out claim on app/lib/staging-tables.php.",
+    "role": ""
+   },
+   "n": 691,
+   "at": "2026-12-03T20:57:14Z"
   }
  ],
- "last_n": 690
+ "last_n": 691
 }
