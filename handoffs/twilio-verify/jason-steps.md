@@ -26,19 +26,21 @@ Approved 2026-12-03 (#128, "B works"; decisions/0070 and 0163, notes of that dat
    - **Opt-in:** "The claimant starts the conversation by texting their claim code shown on the claim page after signing in
      (https://traversence.com/faq.php#how-do-i-claim-my-business)." Opt-out: STOP; help: HELP.
    - Attach the campaign to the number from step 2 (its Messaging Service).
-4. **Put the keys into the site's `.env`** (cPanel → File Manager, the `.env` next to the site folders, not inside
-   `website/`): https://my.bluehost.com/hosting/app#/cpanel
+4. **Put the keys into the site** (easiest: Settings → Outside services → Twilio, where each key has its own box and is
+   checked: https://traversence.com/admin/config/services#svc-twilio ; or by hand in cPanel → File Manager, the `.env` next to the site folders, not inside `website/`): https://my.bluehost.com/hosting/app#/cpanel
    ```
    TWILIO_ACCOUNT_SID=AC...        # Console home: https://console.twilio.com/
    TWILIO_AUTH_TOKEN=...           # same page, "Auth Token"
    TWILIO_VERIFY_NUMBER=+1928...   # the number from step 2, in +1 format
    ```
 5. **Point the number's incoming texts at the site:** on the number's page
-   (console menu Phone Numbers → Manage → Active numbers, then the number), "A message comes in" → Webhook → the URL the
-   build release names (it's printed on the release's record and in System Configuration → Outside services once live).
+   (console menu Phone Numbers → Manage → Active numbers, then the number), "A message comes in" → Webhook →
+   https://traversence.com/api/twilio-sms.php , method HTTP POST.
+6. **Send one test text:** from your phone, text TEST to the new number. Its reply proves the keys, the webhook and the
+   number together; from that moment the claim page shows the Twilio number and your personal number comes off it. Until
+   then nothing changes on the site.
 
-The build release checks the keys itself (a test text from the claim page) and only then takes your personal number off
-the claim page. Expected spend: under about $5 a month at pilot volume ($1.15 number + $1.50 campaign + about
+The release is switched off until all three keys exist, and the claim page keeps your personal number until step 6. Expected spend: under about $5 a month at pilot volume ($1.15 number + $1.50 campaign + about
 $0.01 a text with carrier fees), and $19.50 once.
 
 _Confirmed 2026-12-03 by #203's Builder through a web search of twilio.com's own pages (this environment can't open
