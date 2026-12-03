@@ -116,6 +116,42 @@
    "expires": "2026-12-03T16:13:17Z",
    "release": "design-gate.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/GaugeTasks.php",
+   "functions": [
+    "fromGit",
+    "gate"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
+   "why": "#189 \u00b7 queue move 25 (a): GaugeTasks::gate asks DesignGate; fromGit applies design moves; the ticket page draws its Design review",
+   "since": "2026-12-03T12:13:19Z",
+   "expires": "2026-12-03T16:13:19Z",
+   "release": "design-gate.zip",
+   "callers": {
+    "fromGit": [
+     "website/api/queue-pull.php"
+    ],
+    "gate": [
+     "app/admin/control-console.php",
+     "app/lib/QueueDispatch.php",
+     "app/lib/TeamRunner.php"
+    ]
+   }
+  },
+  {
+   "path": "app/admin/control-console.php",
+   "functions": [
+    "tv_cb_wq_page"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
+   "why": "#189 \u00b7 queue move 25 (a): GaugeTasks::gate asks DesignGate; fromGit applies design moves; the ticket page draws its Design review",
+   "since": "2026-12-03T12:13:19Z",
+   "expires": "2026-12-03T16:13:19Z",
+   "release": "design-gate.zip",
+   "callers": {}
   }
  ],
  "lapsed": [
