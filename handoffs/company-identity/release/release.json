@@ -31,5 +31,8 @@
  "proposals": [],
  "switch": "",
  "review": false,
- "notes": "Tests: tools/identity-tests/identity.php 56/56 (bench MariaDB, the live app with this build over it). Tables company_identity and company_identity_log: the migration, add-only and safe twice, and CompanyIdentity::ensure(); both Never on staging. Nothing moves money. The entity facts (TRVGO LLC, an Arizona LLC formed 2026-12-03, perpetual, member-managed) are a suggested change to 0142 §1, not in this release. Admin's test: Not on record yet → the Founder types it from the CP 575 and presses Save it sealed; On record → the last 4, and Show full number for the two roles; Until about Dec 17 → nothing to press, a TIN check failing before then isn't a wrong number; a greyed button → its reason on hover and in the line under it."
+ "notes": "Tests: tools/identity-tests/identity.php 56/56 (bench MariaDB, the live app with this build over it). Tables company_identity and company_identity_log: the migration, add-only and safe twice, and CompanyIdentity::ensure(); both Never on staging. Nothing moves money. The entity facts (TRVGO LLC, an Arizona LLC formed 2026-12-03, perpetual, member-managed) are a suggested change to 0142 §1, not in this release. Admin's test: Not on record yet → the Founder types it from the CP 575 and presses Save it sealed; On record → the last 4, and Show full number for the two roles; Until about Dec 17 → nothing to press, a TIN check failing before then isn't a wrong number; a greyed button → its reason on hover and in the line under it. Resent as -2: #408 was withdrawn by the before-and-after check comparing the new /admin/config/identity with the System Control Board it fell back to before the release (a false comparison; #218 move 699). The code is unchanged.",
+ "replaces": [
+  "company-identity.zip"
+ ]
 }

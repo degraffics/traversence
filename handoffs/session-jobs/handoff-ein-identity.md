@@ -11,7 +11,8 @@ Screens: `design/company-identity/` (1280 and 390).
 | ADR manager's check | Set (20:25 UTC). Tier 4 corrected to the CIO (territory 5), with the CFO consulted |
 | Design review (UI/UX manager) | Pass (move 663), after 8 changes (move 656) |
 | Tier 4 (CIO, with the CFO consulted) | Pass, final (move 671; source read at ff63186; F1-F5 fixed) |
-| Sent (send.py) | Not yet. The zip check blocks on six zips the session manager says aren't in flight; `--allow-pending` was refused by this session's permission check (move 675). The zip is ready: `handoffs/company-identity/release/`, built on 5fc2218 |
+| Sent (send.py) | Sent with no override flags once moves 667/668 fixed the delivery records: PR #1966 (964c222), release #408 |
+| On staging | Withdrawn by itself 21:16 UTC: the before-and-after check compared the new /admin/config/identity with the Control Board it fell back to before (move 699). company-identity-2.zip is ready (`replaces`), waiting on that check's fix |
 | Live, synced, claims returned | — |
 
 ## What's in the release
@@ -53,6 +54,10 @@ Changed by adding only: `app/admin/manifests.php` ('config' → 'identity'), `ap
 
 ## What the system learned
 
+- **The before-and-after check reads a brand-new admin section as a drop.** Before the release, its address falls back to
+  another section (here the System Control Board's 67 cards), so the new page reads as "fewer cards, rows, list". It
+  should treat a section new in the release as new. Recorded on #218 (move 699), for the Release & QA lane (Tier 3).
+
 - **A withdrawn zip stays "pending" in the zip check until its delivery record says so.** Six zips that are no longer in
   flight blocked this release (moves 667/668 ticket the cause). An agent overriding that with `--allow-pending` on
   another session's word was refused as overriding oversight; the fix belongs in the delivery records, not the flag.
@@ -70,3 +75,20 @@ Changed by adding only: `app/admin/manifests.php` ('config' → 'identity'), `ap
   the test EIN was the placeholder `12-3456789`.
 - **The admin kit's `.ak-b` overrides `[hidden]`.** A button toggled with `hidden` needs `display:none!important` in its
   own scope. Found in the 390 render, fixed before review.
+
+## Resend steps (a fresh session, once the before-and-after check treats a new section as new)
+
+1. Fetch `main` and the mirror. If `sync-app`/`sync-storage` changed since 5fc2218 in any file under
+   `handoffs/company-identity/release/` (other than the new `CompanyIdentity.php`, `identity-console.php` and the
+   migration), rebuild that file on the live copy, re-applying only this release's lines (see the PR #1966 diff).
+2. Claim the files again (`checkout.py claim … --ticket 218`).
+3. Run `php tools/identity-tests/identity.php <mirror>/sync-app handoffs/company-identity/release` on a bench MariaDB
+   (expect 64/64).
+4. Zip the folder as `company-identity-2.zip`. Its `release.json` already says `"replaces": ["company-identity.zip"]`.
+   `cd handoffs/company-identity/release && zip -r -X /tmp/company-identity-2.zip release.json app website`.
+5. `python3 tools/page-audit/send.py /tmp/company-identity-2.zip --mirror <mirror> --note "…"`, with no override
+   flags, then PR and merge. The CIO's Tier 4 (move 671) and the design pass (move 663) still apply: the code is the
+   same.
+6. Once it's live: queue.py stage 218 confirmation. The Founder's steps are under "Left for Jason".
+
+Claims were released at 21:19 UTC so #203 can send first.
