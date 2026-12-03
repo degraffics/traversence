@@ -111,6 +111,22 @@ class InFlight(unittest.TestCase):
         self.commit(self.seed, 'Deliveries: board-fixes-4.zip live'); git(self.seed, 'push', '-q', 'origin', 'main')
         self.assertEqual(self.check(), [])   # its claims still listed until the check-in: a live release doesn't count
 
+    def test_passes_once_the_board_is_withdrawn(self):
+        # move 668: a withdrawn release (its record closed by verify) is never in flight, its claims neither
+        git(self.seed, 'checkout', '-q', 'main'); git(self.seed, 'merge', '-q', 'claude/board-fixes-2')
+        self.write(self.seed, 'deliveries/board-fixes-4.json', json.dumps(record(FILES, 'withdrawn')))
+        self.commit(self.seed, 'Deliveries: board-fixes-4.zip withdrawn'); git(self.seed, 'push', '-q', 'origin', 'main')
+        self.assertEqual(self.check(), [])
+
+    def test_withdrawn_only_on_a_branch_still_blocks(self):
+        # a status changed only on someone's branch isn't the record yet: main's pending record still counts
+        git(self.seed, 'checkout', '-q', 'main'); git(self.seed, 'merge', '-q', 'claude/board-fixes-2')
+        git(self.seed, 'push', '-q', 'origin', 'main')
+        git(self.seed, 'checkout', '-q', '-b', 'claude/w', 'main')
+        self.write(self.seed, 'deliveries/board-fixes-4.json', json.dumps(record(FILES, 'withdrawn')))
+        self.commit(self.seed, 'withdrawn on a branch'); git(self.seed, 'push', '-q', 'origin', 'claude/w')
+        self.assertEqual(self.check()[0][0], 'board-fixes-4')
+
     def test_allow_pending_names_it_once_built_on(self):
         self.assertEqual(self.check(allowed={'board-fixes-4'}), [])
 

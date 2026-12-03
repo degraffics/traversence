@@ -268,7 +268,7 @@ def others_pending(docs, zpath, allowed, session=None, claims=None, fetch=True):
         mine = {n for n in z.namelist() if not n.endswith('/') and n != 'release.json'}
     me = os.path.splitext(os.path.basename(zpath))[0]
     recs = _records(docs, fetch)
-    done = {n for n, d, w in recs if d.get('status') in ('live', 'replaced') and w in ('this copy', 'origin/main')}
+    done = {n for n, d, w in recs if d.get('status') in ('live', 'replaced', 'withdrawn') and w in ('this copy', 'origin/main')}
     found = {}
     for name, d, where in recs:
         if name == me or name in allowed or name in done or d.get('status') != 'pending':

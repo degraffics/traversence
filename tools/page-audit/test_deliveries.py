@@ -148,15 +148,16 @@ class VerifyReplaced(VerifyMigrations):
         self.verify()
         self.assertEqual(self.load('cnt')['status'], 'replaced')
 
-    def test_no_successor_stays_pending(self):
-        # releases-parallel: another record only mentions it ("pending zips allowed"), none replaces it
+    def test_no_successor_is_not_replaced(self):
+        # releases-parallel: another record only mentions it ("pending zips allowed"), none replaces it;
+        # it closes as withdrawn per its release record (move 668), never as replaced
         self.deliver('rp', {PHP: b'a', self.FAQ: b'q'}, recorded='2024-01-01 01:00 UTC')
         self.deliver('other', {self.FAQ: b'q2'}, note='built on x. Pending zips allowed: rp (#372)', recorded='2024-01-01 02:00 UTC')
         self.release(372, 'rp.zip', 'withdrawn')
         self.mirror_file(self.FAQ, b'q2')
         self.verify()
         d = self.load('rp')
-        self.assertEqual(d['status'], 'pending')
+        self.assertEqual(d['status'], 'withdrawn')
         self.assertNotIn('replaced_by', d)
 
     def test_rebuilt_name_not_live_replaces_nothing(self):
@@ -170,6 +171,72 @@ class VerifyReplaced(VerifyMigrations):
         self.deliver('v', {PHP: b'b'}, note='replaces u.zip', recorded='2024-01-01 02:00 UTC')
         self.verify()
         self.assertEqual(self.load('u')['status'], 'pending')
+
+class VerifyWithdrawn(VerifyMigrations):
+    """Move 668 (fix to 0161 §6, per 0179 DB2): a delivery whose release was withdrawn, and never sent live again,
+    closes as "withdrawn", naming the release, so zipcheck never sees it in flight."""
+
+    def test_withdrawn_release_closes_record(self):
+        self.deliver('rp', {PHP: b'a'})
+        self.release(372, 'rp.zip', 'withdrawn')
+        self.verify()
+        d = self.load('rp')
+        self.assertEqual(d['status'], 'withdrawn')
+        self.assertIn('Release #372', d['withdrawn_as'])
+        self.assertIn('withdrawn as Release #372', open(os.path.join(self.dir, 'README.md')).read())
+
+    def test_no_release_record_stays_pending(self):
+        self.deliver('rp', {PHP: b'a'})
+        self.release(5, 'other.zip', 'withdrawn')
+        self.verify()
+        self.assertEqual(self.load('rp')['status'], 'pending')
+
+    def test_release_not_finished_stays_pending(self):
+        self.deliver('rp', {PHP: b'a'})
+        self.release(9, 'rp.zip', 'staging')
+        self.verify()
+        self.assertEqual(self.load('rp')['status'], 'pending')
+
+    def test_later_live_record_wins(self):
+        self.deliver('rp', {PHP: b'a'})
+        self.release(10, 'rp.zip', 'withdrawn'); self.release(11, 'rp.zip', 'live')
+        self.verify()
+        d = self.load('rp')
+        self.assertEqual(d['status'], 'live')
+        self.assertNotIn('withdrawn_as', d)
+
+    def test_withdrawn_after_live_still_live_from_mirror(self):
+        self.deliver('rp', {PHP: b'a'})
+        self.release(11, 'rp.zip', 'live'); self.release(12, 'rp.zip', 'withdrawn')
+        self.mirror_file(PHP, b'a')
+        self.verify()
+        self.assertEqual(self.load('rp')['status'], 'live')
+
+    def test_files_on_mirror_win_over_withdrawn(self):
+        self.deliver('rp', {PHP: b'a'})
+        self.release(13, 'rp.zip', 'withdrawn')
+        self.mirror_file(PHP, b'a')
+        self.verify()
+        self.assertEqual(self.load('rp')['status'], 'live')
+
+    def test_withdrawn_reopens_when_sent_live(self):
+        self.deliver('rp', {PHP: b'a'})
+        self.release(14, 'rp.zip', 'withdrawn')
+        self.verify()
+        self.assertEqual(self.load('rp')['status'], 'withdrawn')
+        self.release(15, 'rp.zip', 'live')
+        self.verify()
+        d = self.load('rp')
+        self.assertEqual(d['status'], 'live')
+        self.assertNotIn('withdrawn_as', d)
+
+    def test_successor_beats_withdrawn(self):
+        self.deliver('fx', {PHP: b'a'}, recorded='2024-01-01 01:00 UTC')
+        self.deliver('fx-2', {PHP: b'b'}, note='replaces fx.zip', recorded='2024-01-01 02:00 UTC')
+        self.release(20, 'fx.zip', 'withdrawn')
+        self.mirror_file(PHP, b'b')
+        self.verify()
+        self.assertEqual(self.load('fx')['status'], 'replaced')
 
 if __name__ == '__main__':
     unittest.main()
