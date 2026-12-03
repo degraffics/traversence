@@ -2406,6 +2406,496 @@
    },
    "n": 236,
    "at": "2026-12-03T19:59:28Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-security",
+    "what": "S01: Map pins expose exact location of confidential listings",
+    "why": "Wave 3 live check 2026-12-03 (s01 f01, extract-security.md): Map view returns exact lat/lon and phone for every pin with no ListingSafety::isConfidential filter, signed-out callers included. Evidence: traverse-3way-sync main sync-storage/api/search_listings.php:407-424.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-search_listings-php/f01",
+    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/search_listings.php:407-424 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 237,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-security",
+    "what": "S02: Email revert does not force a password reset",
+    "why": "Wave 3 live check 2026-12-03 (s02 f02, extract-security.md): The revert transaction restores the email and bumps the session version; the forced password reset its comment states is not implemented. Evidence: traverse-3way-sync main sync-storage/api/auth/email/revert.php:61-84.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-revert-php/f02",
+    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/auth/email/revert.php:61-84 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 238,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-security",
+    "what": "S03: Sign-in has no brute-force limiter",
+    "why": "Wave 3 live check 2026-12-03 (s03 f03, extract-security.md): No sign-in failure limiter exists; Captcha::verify returns early while the Turnstile keys are unset (verify live .env). Evidence: traverse-3way-sync main sync-storage/api/auth/login.php:14,27-31; sync-app/lib/Captcha.php:20,45.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-login-php/f03",
+    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/auth/login.php:14,27-31 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 239,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-security",
+    "what": "S05: Search ?removed= staff block is a GET with no CSRF",
+    "why": "Wave 3 live check 2026-12-03 (s05 f05, extract-security.md): A staff GET ?removed= calls SuggestionFlags::remove with the staff id (sets blocked=1) with no CSRF token; SameSite=Lax allows top-level GET. Evidence: traverse-3way-sync main sync-storage/api/search.php:68-71.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-search-php/f05",
+    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/search.php:68-71 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 240,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-security",
+    "what": "S07: Trips API echoes database error text, guests included",
+    "why": "Wave 3 live check 2026-12-03 (s07 f07, extract-security.md): catch (RuntimeException) echoes getMessage(); PDOException extends it, and guest actions run in the same try. Evidence: traverse-3way-sync main sync-storage/api/trips.php:157-159.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-trips-php/f07",
+    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/trips.php:157-159 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 241,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-security",
+    "what": "S09: Tag cards keep serving hidden or held things from cache",
+    "why": "Wave 3 live check 2026-12-03 (s09 f09, extract-security.md): PageCache 3600s plus browser max-age=600 and nothing clears tagcard: keys, so a hidden or held thing is served up to ~70 min. Evidence: traverse-3way-sync main sync-storage/api/tag-card.php:15,17.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-tag-card-php/f09",
+    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/tag-card.php:15,17 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 242,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-security",
+    "what": "S11: Email revert can create a duplicate address",
+    "why": "Wave 3 live check 2026-12-03 (s11 f11, extract-security.md): UPDATE users SET email has no collision check (confirm-change.php:37 has one); no UNIQUE(email) found in the mirror (verify schema). Evidence: traverse-3way-sync main sync-storage/api/auth/email/revert.php:80-81.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-revert-php/f11",
+    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/auth/email/revert.php:80-81 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 243,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-security",
+    "what": "S14: Password reset and register can be used to mail-bomb",
+    "why": "Wave 3 live check 2026-12-03 (s14 f14, extract-security.md): Only the captcha guards these (off without keys); no per-address, per-IP or per-session throttle. Evidence: traverse-3way-sync main sync-storage/api/auth/password/request-reset.php:14,21-35; sync-storage/api/auth/register.php:15; sync-app/lib/Auth.php:405-418.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-request-reset-php/f14",
+    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/auth/password/request-reset.php:14,21-35 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 244,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-security",
+    "what": "S15: Resend-confirmation limit is per session only",
+    "why": "Wave 3 live check 2026-12-03 (s15 f15, extract-security.md): Limit is 3/hour in $_SESSION only (a new cookie resets it); no captcha, no per-address limit. Evidence: traverse-3way-sync main sync-storage/api/auth/resend-confirmation.php:14-16.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-resend-confirmation-php/f15",
+    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/auth/resend-confirmation.php:14-16 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 245,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-security",
+    "what": "S16: Current password can be guessed without limit",
+    "why": "Wave 3 live check 2026-12-03 (s16 f16, extract-security.md): password_verify of the current password with no failure counter or lockout on either endpoint. Evidence: traverse-3way-sync main sync-storage/api/auth/change-password.php:24-28; sync-app/lib/Auth.php:377; sync-storage/api/auth/email/request-change.php:29-34.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-change-password-php/f16",
+    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/auth/change-password.php:24-28 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 246,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-security",
+    "what": "S18: Claim locations listed for withdrawn or released claims",
+    "why": "Wave 3 live check 2026-12-03 (s18 f18, extract-security.md): The locations action checks only user_id, not claim status, so withdrawn or released claims still list sibling addresses (low). Evidence: traverse-3way-sync main sync-storage/listing/api/claim.php:108-111.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-claim-php/f18",
+    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/listing/api/claim.php:108-111 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 247,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-security",
+    "what": "S19: Evidence \"use\" skips dispute freeze and admin queue",
+    "why": "Wave 3 live check 2026-12-03 (s19 f19, extract-security.md): ownerUse writes via setListing with no Claims::frozen check and no PROTECTED/queueChange (unlike update-metadata.php:33,46-47). Evidence: traverse-3way-sync main sync-storage/listing/api/evidence.php:30; sync-app/lib/Identity.php:370-377.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-evidence-php/f19",
+    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/listing/api/evidence.php:30 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 248,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-security",
+    "what": "S20: Guest message codes: per-session limit only, resend has no cooldown",
+    "why": "Wave 3 live check 2026-12-03 (s20 f20, extract-security.md): Bearer-code guessing limited per session only (12/hour); resend mails again with no cooldown. (The contact-details part is wrong: check returns no email or phone.) Evidence: traverse-3way-sync main sync-storage/listing/api/leave.php:46,48,57; sync-app/lib/GuestInquiries.php:225-235; sync-app/lib/ListingMessages.php:174-184.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-leave-php/f20",
+    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/listing/api/leave.php:46,48,57 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 249,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-security",
+    "what": "S21: Upload echoes database error text",
+    "why": "Wave 3 live check 2026-12-03 (s21 f21, extract-security.md): catch (RuntimeException) returns getMessage() in the 409 JSON; PDOException is a RuntimeException. Evidence: traverse-3way-sync main sync-storage/api/upload.php:52-54.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-upload-php/f21",
+    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/upload.php:52-54 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 250,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-security",
+    "what": "S22: Upload error JSON shows file name and line",
+    "why": "Wave 3 live check 2026-12-03 (s22 f22, extract-security.md): The fatal-error JSON includes basename(file) and the line number (low). Evidence: traverse-3way-sync main sync-storage/api/upload.php:24.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-upload-php/f22",
+    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/upload.php:24 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 251,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-security",
+    "what": "S24: Staging bar: CR/LF can reach the Cookie header",
+    "why": "Wave 3 live check 2026-12-03 (s24 f24, extract-security.md): The [^;\"']* capture lets CR/LF from the upstream body into the Cookie header (upstream is our own site; low). Evidence: traverse-3way-sync main sync-storage/api/stg-bar.php:31-32.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-stg-bar-php/f24",
+    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/stg-bar.php:31-32 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 252,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-security",
+    "what": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
+    "why": "Wave 3 live check 2026-12-03 (s25 f25, extract-security.md): No auth or token on writes to the Held ledger (relies on staging .htaccess; verify it covers /api/). Stored-XSS part obsolete: both renderers escape via tv_w_e. Evidence: traverse-3way-sync main sync-storage/api/stg-csp.php:8-16; sync-app/admin/sections.php:1585,1756.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-stg-csp-php/f25",
+    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/stg-csp.php:8-16 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 253,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "M01: paidInQuickBooks records the whole balance with no lock",
+    "why": "Wave 3 live check 2026-12-03 (m01 f01, extract-money.md): When fromQuickBooks returns '' the whole balance is recorded, no tv-pay- lock; only caller today is the mock-only mockpaid action (latent). Evidence: traverse-3way-sync main sync-app/lib/ClientOrders.php:1751-1759; sync-app/lib/QrIssue.php:503-507.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-ClientOrders-php/f01",
+    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/ClientOrders.php:1751-1759 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 254,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "M03: Rental card hold can lapse before capture",
+    "why": "Wave 3 live check 2026-12-03 (m03 f03, extract-money.md): Hold allowed by rental length (<=6 days) though the start can be any future day, so the authorization can lapse before capture. Evidence: traverse-3way-sync main sync-app/lib/KindCheckout.php:100,171.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-KindCheckout-php/f03",
+    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/KindCheckout.php:100,171 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 255,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "M04: Refunded orders' tickets still admit",
+    "why": "Wave 3 live check 2026-12-03 (m04 f04, extract-money.md): No code sets status=refunded; a gateway refund leaves the order paid, so its tickets still admit at check-in. Evidence: traverse-3way-sync main sync-app/lib/KindCheckout.php:273; sync-app/lib/MarketCheckout.php:518,574,810.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-KindCheckout-php/f04",
+    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/KindCheckout.php:273 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 256,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "M05: Rental deposit refund or capture can run twice",
+    "why": "Wave 3 live check 2026-12-03 (m05 f05, extract-money.md): pay_mode read from a stale unlocked row; money moves, then an unconditional UPDATE; two submissions with different damage get different keys. Evidence: traverse-3way-sync main sync-app/lib/MarketCheckout.php:726,732-734.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-MarketCheckout-php/f05",
+    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/MarketCheckout.php:726,732-734 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 257,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "M06: Cancelled pending card order stays payable",
+    "why": "Wave 3 live check 2026-12-03 (m06 f06, extract-money.md): Cancel never expires the Stripe session; a later payment hits confirmAndMark, which skips cancelled, so the charge has no record. Evidence: traverse-3way-sync main sync-app/lib/MarketCheckout.php:518,788; sync-storage/api/market-pay.php:79.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-MarketCheckout-php/f06",
+    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/MarketCheckout.php:518,788 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 258,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "M07: Square retry after timeout can double-charge",
+    "why": "Wave 3 live check 2026-12-03 (m07 f07, extract-money.md): Square idempotency key comes from the single-use card token; a retry with a new token after a timeout can charge twice. Evidence: traverse-3way-sync main sync-app/lib/MarketPay.php:290; sync-storage/api/market-pay.php:63-70.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-MarketPay-php/f07",
+    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/MarketPay.php:290 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 259,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "M09: AI credit count fails open on DB error",
+    "why": "Wave 3 live check 2026-12-03 (m09 f09, extract-money.md): count() catch returns 0, so a DB error shows full credits and free asks (fails open). Evidence: traverse-3way-sync main sync-app/lib/AiCredits.php:88.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-AiCredits-php/f09",
+    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/AiCredits.php:88 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 260,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "M10: AI spend backstop fails open on DB error",
+    "why": "Wave 3 live check 2026-12-03 (m10 f10, extract-money.md): A failed spend query leaves $spent=0.0, so the cover backstop never trips. Evidence: traverse-3way-sync main sync-app/lib/AiCredits.php:56-57,63.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-AiCredits-php/f10",
+    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/AiCredits.php:56-57,63 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 261,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "M11: Parallel AI asks overrun credits",
+    "why": "Wave 3 live check 2026-12-03 (m11 f11, extract-money.md): The ai_jobs row is written after the AI call, nothing reserved, so parallel asks all pass state(). Evidence: traverse-3way-sync main sync-app/lib/AiCredits.php:87; sync-app/lib/AiAssist.php:38,45; sync-app/lib/ItemWriter.php:38,49.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-AiCredits-php/f11",
+    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/AiCredits.php:87 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 262,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "M13: recordPayment takes no payment lock",
+    "why": "Wave 3 live check 2026-12-03 (m13 f13, extract-money.md): recordPayment reads what's left and records with no tv-pay- lock, racing pay(). Evidence: traverse-3way-sync main sync-app/lib/ClientOrders.php:2184-2194.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-ClientOrders-php/f13",
+    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/ClientOrders.php:2184-2194 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 263,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "M14: Payment dedupe key is per minute",
+    "why": "Wave 3 live check 2026-12-03 (m14 f14, extract-money.md): Duplicate key uses the minute: double-posts across a minute boundary, merges identical real payments; the event is logged again. Evidence: traverse-3way-sync main sync-app/lib/ClientOrders.php:2193,2194,2202.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-ClientOrders-php/f14",
+    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/ClientOrders.php:2193,2194,2202 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 264,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "M15: Card charged before the ledger write",
+    "why": "Wave 3 live check 2026-12-03 (m15 f15, extract-money.md): Card charged before the ledger write; if received() throws nothing is recorded. Evidence: traverse-3way-sync main sync-app/lib/ClientOrders.php:1735,1738,1744.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-ClientOrders-php/f15",
+    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/ClientOrders.php:1735,1738,1744 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 265,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "M16: Deposit skips the 65% fallback for unchecked costs",
+    "why": "Wave 3 live check 2026-12-03 (m16 f16, extract-money.md): Any cost_cents>0 counts as COGS; Costing::isChecked never consulted, against 0177 \u00a73 (unchecked: 65%). Evidence: traverse-3way-sync main sync-app/lib/ClientOrders.php:139-140; sync-app/lib/Costing.php:192.",
+    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-ClientOrders-php/f16",
+    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/ClientOrders.php:139-140 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 266,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "M18: Refunded orders keep their downloads",
+    "why": "Wave 3 live check 2026-12-03 (m18 f18, extract-money.md): Same root as m04: refunded orders stay paid and keep downloading. Evidence: traverse-3way-sync main sync-app/lib/KindCheckout.php:289.",
+    "source": "Draft, verify, never apply blind: research/ai-results/w3-4b-security-money-fixes/ready-fix-money-KindCheckout-php.md (no f18 draft; file-level only)",
+    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/KindCheckout.php:289 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 267,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "M19: Seats and rental dates can be oversold",
+    "why": "Wave 3 live check 2026-12-03 (m19 f19, extract-money.md): freeOn/available checked, then INSERT with no lock or transaction, so concurrent buyers can oversell. Evidence: traverse-3way-sync main sync-app/lib/KindCheckout.php:156; sync-app/lib/MarketCheckout.php:351-353,379.",
+    "source": "Draft, verify, never apply blind: research/ai-results/w3-4b-security-money-fixes/ready-fix-money-KindCheckout-php.md (no f19 draft; file-level only)",
+    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/KindCheckout.php:156 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 268,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "M21: Late-paid expired market orders never reconciled",
+    "why": "Wave 3 live check 2026-12-03 (m21 f21, extract-money.md): If confirm throws (or past the 200 limit) the same tick expires pending orders and later ticks never ask again; only the webhook remains (narrow). Evidence: traverse-3way-sync main sync-app/lib/MarketCheckout.php:804-805,810.",
+    "source": "Draft, verify, never apply blind: research/ai-results/w3-4b-security-money-fixes/ready-fix-money-MarketCheckout-php.md (no f21 draft; file-level only)",
+    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/MarketCheckout.php:804-805,810 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 269,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "M22: Rental hold booked as paid before capture",
+    "why": "Wave 3 live check 2026-12-03 (m22 f22, extract-money.md): requires_capture marks the order paid and writeOrder books due() incl. deposit before capture. Evidence: traverse-3way-sync main sync-app/lib/MarketCheckout.php:574,648; sync-app/lib/MarketPay.php:312.",
+    "source": "Draft, verify, never apply blind: research/ai-results/w3-4b-security-money-fixes/ready-fix-money-MarketCheckout-php.md (no f22 draft; file-level only)",
+    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/MarketCheckout.php:574,648 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 270,
+   "at": "2026-12-03T19:59:52Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "M25: AI cover multiplied across co-owners (confirm intent)",
+    "why": "Wave 3 live check 2026-12-03 (m25 f25, extract-money.md): Each co-owner's cover sums the whole business plan, so N owners count it N times (header line 7 suggests by design: confirm intent). Evidence: traverse-3way-sync main sync-app/lib/AiCredits.php:7,42,55,57,59.",
+    "source": "Draft, verify, never apply blind: research/ai-results/w3-4b-security-money-fixes/ready-fix-money-AiCredits-php.md (no f25 draft; file-level only)",
+    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
+    "priority": "1",
+    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/AiCredits.php:7,42,55,57,59 finds the defect gone"
+   },
+   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
+   "n": 271,
+   "at": "2026-12-03T19:59:52Z"
   }
  ]
 }
