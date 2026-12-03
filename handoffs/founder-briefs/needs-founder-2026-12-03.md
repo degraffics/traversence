@@ -26,7 +26,7 @@ That is part of the fix ticket below. Until it's live, the CEO or PM copies each
 |---|---|---|---|
 | 135 | Hosting, after B.6's test | The brief's options depend on B.6's capacity test (launch plan B.6), which hasn't run; 0163 already sets the fallback (a read-only copy served from Cloudflare or the Fly edge when Bluehost is down) | Back to Planning; briefed only if B.6 fails |
 
-## Open: briefed (6 written; 4 remain for Jason: #127, #128, #131, #134. #124 is on hold and #133 already set), one screen each, recommended option first
+## Open: briefed (6 written; 3 remain for Jason: #128, #131, #134. #124 and #127 are on hold and #133 already set), one screen each, recommended option first
 
 ### #124 Which priced items sell on Jan 1 (F.3)
 > **On hold (Jason, 2026-12-03 ~16:05 UTC):** "I am actually reworking this so it needs to be pulled and I will bring my thoughts to CEO once I am ready." Pulled from Needs Founder and parked, not withdrawn. Nothing is built or briefed on plan sales until he brings it to the CEO. The brief below is kept for the record only.
@@ -39,6 +39,7 @@ That is part of the fix ticket below. Until it's live, the CEO or PM copies each
 - **Cost:** none.
 
 ### #127 Order #12's books, and M2b (F.9)
+> **On hold (Jason, 2026-12-03 ~16:14 UTC):** "#12 is an issue but I want to be able to address it via the system, so I will look at it when we are working on how these kinds of issues are handled directly through the system." Order #12 is the first real case for the in-admin money-record correction flow (0178; the approval matrix; the Bookkeeper #184/#72), and it comes back to him through that flow, not as a brief. M2b stays paused. Kept here for the record only.
 - **Decision:** how Order #12's books are corrected ($1,111.14 invoiced against $809.10 of lines), and whether M2b resumes.
 - **Why it needs you:** 0181's note: "Order #12 waits for the Founder" (Jason, 2026-11-27, "I will address this after holiday"); M2b was paused by you on 2026-11-24.
 - **High-risk line:** Money and billing.
