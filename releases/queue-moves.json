@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "new": {
-    "gauge": "area:gate-money",
-    "what": "M25: AI cover multiplied across co-owners (confirm intent)",
-    "why": "Wave 3 live check 2026-12-03 (m25 f25, extract-money.md): Each co-owner's cover sums the whole business plan, so N owners count it N times (header line 7 suggests by design: confirm intent). Evidence: traverse-3way-sync main sync-app/lib/AiCredits.php:7,42,55,57,59.",
-    "source": "Draft, verify, never apply blind: research/ai-results/w3-4b-security-money-fixes/ready-fix-money-AiCredits-php.md (no f25 draft; file-level only)",
-    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/AiCredits.php:7,42,55,57,59 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 271,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
    "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
    "id": 151,
    "record": {
@@ -3656,7 +3642,18 @@
    "lane": "it-manager",
    "n": 670,
    "at": "2026-12-03T20:38:33Z"
+  },
+  {
+   "session": "CIO (6) (session_01CXLi5iHitR3ARae2pLCZ8F)",
+   "id": 218,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CIO): pass (final). Kept in Tier 4 by the Prior Ruling Check: 0142's INFORM note of 2026-11-04 (a tax ID sealed with MarketPay::seal, only its last 4 shown), with queue move 198; territory 5, 0180 \u00a74. Source read of claude/ein-identity at ff63186 (handoffs/company-identity/release/): CompanyIdentity.php, identity-console.php, the migration, api.php's config/identity block, upload-targets.php company_doc, DataMove.php, staging-tables.php. F1-F5 of move 665 are fixed: F1 the source is on the branch; F2 needSecret() refuses sealing without APP_SECRET before anything is saved; F3 Store::keep on add, Store::remove of the replaced copy, opened through Store::local; F4 the $cliTest and $staffTest seams count only under TV_TEST=1, and the bench skip of Access::can lives only there; F5 both tables in DataMove::GROUPS group 2, every query through Database::t(), the CP 575 GET attachment + no-store + nosniff, reveal under api.php's global no-store. Nothing new found: the page never writes the number, the entry is cleared from $_POST after use, error_log carries no number, every view and refusal is logged before anything is returned. send.py may go once its other checks pass.",
+    "role": "CIO"
+   },
+   "n": 671,
+   "at": "2026-12-03T20:39:41Z"
   }
  ],
- "last_n": 670
+ "last_n": 671
 }
