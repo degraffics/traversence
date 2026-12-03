@@ -17,7 +17,7 @@ export const SIZES = { desktop: { width: 1280, scale: 0.5 }, phone: { width: 390
 const kindOf = u => u.startsWith('/admin') ? 'admin' : (/^\/(user\/|business\/|dashboard\.php)/.test(u) ? 'member' : 'public');
 export const whoFor = u => ({ admin: 'executive', member: 'member', public: 'guest' })[kindOf(u)];
 export const shotName = (who, url, size) => `${who}-${url.replace(/[^a-z0-9]+/gi, '_').slice(0, 80)}-${size}.png`;   // as page-check.mjs names them (allSizes)
-export const slug = u => (u.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home').slice(0, 60);
+export const slug = u => (u.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'home').slice(0, 60);
 
 /** The pages to show: the Done-when checks' pages, then what the release draws, then its expected pages; at most MAX_PAGES. */
 export function pick(exp) {
