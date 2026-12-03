@@ -8,48 +8,55 @@
    "session": "session_01CXLi5k3RTcmUJbBS8puE9u",
    "why": "#200 \u00b7 #200 r1: the release watch (sync on Live, byte check, stuck/withdrawn tickets, incidents)",
    "since": "2026-12-03T15:51:48Z",
-   "expires": "2026-12-03T19:51:48Z",
-   "release": "",
+   "expires": "2026-12-03T19:56:08Z",
+   "release": "release-watch.zip",
    "callers": {}
   },
   {
    "path": "app/lib/Releases.php",
    "functions": [
     "goLive",
+    "rule2",
     "tick"
    ],
    "kind": "change",
    "session": "session_01CXLi5k3RTcmUJbBS8puE9u",
    "why": "#200 \u00b7 #200 r1: Live event starts the sync; releases_tick runs the watch; in flight while a byte check waits",
    "since": "2026-12-03T15:51:51Z",
-   "expires": "2026-12-03T19:51:51Z",
-   "release": "",
+   "expires": "2026-12-03T19:56:08Z",
+   "release": "release-watch.zip",
    "callers": {}
   },
   {
    "path": "app/lib/BeforeAfter.php",
    "functions": [
-    "inFlight"
+    "inFlight",
+    "on"
    ],
    "kind": "change",
    "session": "session_01CXLi5k3RTcmUJbBS8puE9u",
    "why": "#200 \u00b7 #200 r1: Live event starts the sync; releases_tick runs the watch; in flight while a byte check waits",
    "since": "2026-12-03T15:51:51Z",
-   "expires": "2026-12-03T19:51:51Z",
-   "release": "",
-   "callers": {}
+   "expires": "2026-12-03T19:56:08Z",
+   "release": "release-watch.zip",
+   "callers": {
+    "on": [
+     "app/lib/Releases.php"
+    ]
+   }
   },
   {
    "path": "app/lib/Scheduler.php",
    "functions": [
-    "'releases_tick'"
+    "'releases_tick'",
+    "(top)"
    ],
    "kind": "change",
    "session": "session_01CXLi5k3RTcmUJbBS8puE9u",
    "why": "#200 \u00b7 #200 r1: releases_tick's description names the release watch",
    "since": "2026-12-03T15:54:05Z",
-   "expires": "2026-12-03T19:54:05Z",
-   "release": "",
+   "expires": "2026-12-03T19:56:08Z",
+   "release": "release-watch.zip",
    "callers": {}
   }
  ],
