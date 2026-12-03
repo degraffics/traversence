@@ -1,7 +1,7 @@
 <?php
 // tools/design-gate-tests/gate.php: design before build, with the specialists (queue move 25, part a; DesignGate) on a real
 // MariaDB, with the live app (lib, admin, ui, data, scripts) and this build's files over it, GitHub faked (DocsRepo::$fake).
-//   php gate.php <live sync-app> <this build's folder>    (DB_HOST, DB_USERNAME, DB_PASSWORD: a bench login; database dg_test)
+//   php gate.php <live sync-app> <the unpacked design-gate.zip (make-zip.sh), or its build folder>    (DB_HOST, DB_USERNAME, DB_PASSWORD: a bench login; database dg_test)
 // A page-changing ticket can't leave Planning (a person's move or the dispatch) until the UI/UX designer's mockup at 1280 and
 // 390, every named specialist's pass and the Project Manager's approval are recorded, in that order; a newer mockup asks them
 // again; "changes" holds it with the specialist's words; the PM names and takes off specialists, says it changes no page; a
@@ -48,6 +48,9 @@ $t('a ticket that changes no page: no design review, Ready to Run as before', $d
 // 3. a page change: held at Planning until the review is done, with its next step in words
 $p = $mk('The plans page says when a plan renews', 'members ask when they pay next', 'On /plans.php a member sees the renewal date at 1280 and 390');
 $d = QueueDispatch::dispatch($pdo, $p, 'Jason'); $T = GaugeTasks::task($pdo, $p);
+$asked = fn ($id) => (int) $pdo->query("SELECT COUNT(*) FROM control_design_reviews WHERE task_id = $id AND kind = 'asked'")->fetchColumn();
+$t('R38: held for design, its roles are asked at once, once', $asked($p) === 1 && (GaugeTasks::gate($pdo, GaugeTasks::task($pdo, $p)) || true) && $asked($p) === 1);
+$t('R38: the designer is asked first', array_column(DesignGate::due($pdo, GaugeTasks::task($pdo, $p)), 'role') === ['ux-prototyper']);
 $t('a page change: held at Planning, the hold names the mockup first', $d['state'] === 'held' && $T['stage'] === 'planning' && str_contains($T['hold'], 'a mockup at 1280 and 390 from the UI/UX designer (27)'));
 $t('… and the PM\'s approval', str_contains($T['hold'], 'design approval from the Project Manager (8)'));
 $t('a person\'s move is held the same way (GaugeTasks::gate)', str_contains($throws(fn () => GaugeTasks::move($pdo, $p, 'building', 'Jason')), 'mockup at 1280 and 390'));
@@ -65,8 +68,14 @@ $t('changes asked: held with the Editor\'s own words', (bool) array_filter($h, f
 DesignGate::record($pdo, $p, 'mockup', '', 'Designer (s-d)', '', 'v2: the Editor\'s words', 'design/plans-renew-v2-1280.png design/plans-renew-v2-390.png');
 $s = DesignGate::state($pdo, GaugeTasks::task($pdo, $p));
 $t('a new mockup asks every specialist again', $s['reviews'] === [] && count(array_filter($s['missing'], fn ($x) => str_starts_with($x, 'a design review from'))) === count($s['named']));
+$due = DesignGate::due($pdo, GaugeTasks::task($pdo, $p));
+$t('… a step that changes who\'s due asks again', $asked($p) >= 2);
+$t('R38: each named specialist is asked now, with how to record it', count($due) === count($s['named']) && str_contains($due[0]['ask'], 'queue.py design ' . $p . ' review --role'));
+$rep = array_values(array_filter(GaugeTasks::report($pdo)['requests'], fn ($x) => $x['id'] === $p))[0] ?? [];
+$t('… and build-requests.json carries them (design_due) for the session manager', count($rep['design_due'] ?? []) === count($s['named']));
 foreach (array_keys($s['named']) as $slug) DesignGate::record($pdo, $p, 'review', $slug, 'S (' . $slug . ')', 'pass');
 $T = GaugeTasks::task($pdo, $p);
+$t('… then only the Project Manager is asked', array_column(DesignGate::due($pdo, $T), 'role') === ['project-manager']);
 $t('every specialist passed: only the PM\'s approval left', DesignGate::missing($pdo, $T) === ['design approval from the Project Manager (8)']);
 $msg = DesignGate::record($pdo, $p, 'approve', '', 'PM (s-pm)');
 $T = GaugeTasks::task($pdo, $p);

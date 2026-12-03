@@ -152,6 +152,49 @@ final class DesignGate
         return $out;
     }
 
+    /**
+     * Who is asked now (R38, Jason 2026-12-03: "instant inside"; an agent's judgement is asked at once, never on a cycle):
+     * [{role, name, ask}] for a page-changing ticket at Planning: the designer while there's no mockup; each named specialist
+     * that hasn't reviewed the newest one; the PM once they've all passed. GaugeTasks::report carries it to
+     * build-requests.json ("design_due"), where the session manager starts or asks those roles' sessions.
+     */
+    public static function due(PDO $pdo, array $r): array
+    {
+        if ((string) ($r['ticket'] ?? 'work') !== 'work' || (string) ($r['stage'] ?? '') !== 'planning') return [];
+        try { $s = self::state($pdo, $r); } catch (Throwable $x) { return []; }
+        if (!$s['page'] || !$s['missing']) return [];
+        $one = fn ($slug, $ask) => ['role' => $slug, 'name' => self::ROLES[$slug][0], 'ask' => $ask];
+        if (!$s['mockup']) return [$one(self::DESIGNER, 'Craft the mockup at 1280 and 390 from Done when; record it: queue.py design ' . (int) $r['id'] . ' mockup --link "…-1280.png …-390.png"')];
+        $out = [];
+        foreach ($s['named'] as $slug => $why) { $v = $s['reviews'][$slug] ?? null;
+            if (!$v) $out[] = $one($slug, 'Review the mockup (' . $s['mockup']['ref'] . ') for ' . self::ROLES[$slug][1] . '; record it: queue.py design ' . (int) $r['id'] . ' review --role ' . $slug . ' --verdict pass|changes');
+            elseif ($v['verdict'] !== 'pass') $out[] = $one(self::DESIGNER, 'A new mockup with the ' . self::ROLES[$slug][0] . '\'s changes: ' . (string) $v['note']); }
+        if (!$out) $out[] = $one(self::PM, 'Every specialist passed: approve it (queue.py design ' . (int) $r['id'] . ' approve)');
+        return array_values(array_unique($out, SORT_REGULAR));
+    }
+
+    /** Ask at once (R38): the site has GitHub write build-requests.json now, so the session manager sees who's due within minutes. */
+    public static function askNow(string $why): void
+    {
+        try { require_once __DIR__ . '/AuditClock.php'; $w = AuditClock::dispatch('gauge-requests', 'design'); if ($w !== '') error_log('design ask (' . $why . '): ' . $w); } catch (Throwable $x) { error_log('design ask: ' . $x->getMessage()); }
+    }
+
+    /**
+     * Ask the roles due now once per change of who's due (R38: on the event, never a cycle). GaugeTasks::gate calls it when a
+     * page-changing ticket's design review holds it: the first time, and after each step that changes who's due, the site has
+     * GitHub write build-requests.json at once; the same due list again asks nobody. Kept as an "asked" row (not a step).
+     */
+    public static function askOnce(PDO $pdo, array $r): void
+    {
+        $due = self::due($pdo, $r); if (!$due) return;
+        $sig = substr(sha1(json_encode(array_column($due, 'role')) . '|' . (string) (self::state($pdo, $r)['mockup']['id'] ?? 0)), 0, 16);
+        $last = ''; foreach (self::records($pdo, (int) $r['id']) as $x) if ($x['kind'] === 'asked') $last = (string) $x['ref'];
+        if ($last === $sig) return;
+        try { $pdo->prepare("INSERT INTO control_design_reviews (task_id, at, kind, role, ref, note, who) VALUES (?, UTC_TIMESTAMP(), 'asked', '', ?, ?, 'the system')")
+                ->execute([(int) $r['id'], $sig, mb_substr(implode(', ', array_column($due, 'name')), 0, 4000)]); unset(self::$memo[(int) $r['id']]); } catch (Throwable $x) { error_log('design ask: ' . $x->getMessage()); return; }
+        self::askNow('task #' . (int) $r['id'] . ': ' . implode(', ', array_column($due, 'name')));
+    }
+
     /** What GaugeTasks::gate adds for a Work ticket at Planning: [] when its design review is done or it changes no page. */
     public static function missing(PDO $pdo, array $r): array
     {
@@ -194,6 +237,7 @@ final class DesignGate
         unset(self::$memo[$id]);
         $line = self::ROLES[$role][0] . ' ' . self::KINDS[$kind] . ($kind === 'review' ? ': ' . ($verdict === 'pass' ? 'passed' : 'changes asked') : '') . ($note !== '' ? ' (' . mb_strimwidth($note, 0, 200, '…') . ')' : '');
         ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' design: ' . $line, $who, '', $tz);
+        if (!in_array($kind, ['approve', 'notpage'], true)) { $r2 = GaugeTasks::task($pdo, $id); if ($r2) self::askOnce($pdo, $r2); }   // the next role is asked at once (R38)
         $then = '';   // approved, or no page after all: its Pre-Build Scope Gate runs again now, not at the drain's next hour
         if (in_array($kind, ['approve', 'notpage'], true)) { try { require_once __DIR__ . '/QueueDispatch.php'; if (class_exists('QueueDispatch')) { $d = QueueDispatch::dispatch($pdo, $id, $who, $tz); $then = (string) ($d['message'] ?? ''); } } catch (Throwable $x) { error_log('design gate dispatch #' . $id . ': ' . $x->getMessage()); } }
         return 'Saved: ' . $line . '.' . ($then !== '' ? ' ' . $then : '');

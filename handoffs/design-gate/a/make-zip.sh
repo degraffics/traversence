@@ -14,12 +14,14 @@ def edit(rel, pairs):
         assert s.count(old) == 1, (rel, old[:70]); s = s.replace(old, new)
     open(os.path.join(b, 'app', rel), 'w', encoding='utf-8').write(s)
 edit('lib/GaugeTasks.php', [
+ ("""'hold' => (string) ($r['hold'] ?? ''), 'offered_utc' => """,
+  """'hold' => (string) ($r['hold'] ?? ''), 'design_due' => (function () use ($pdo, $r) { try { require_once __DIR__ . '/DesignGate.php'; return DesignGate::due($pdo, $r); } catch (Throwable $x) { return []; } })(), 'offered_utc' => """),
  ("""            if (trim((string) $r['owner']) === '') $miss[] = 'someone to have it (Take it)';
         } elseif ($tk === 'work' && $sg === 'building')""",
   """            if (trim((string) $r['owner']) === '') $miss[] = 'someone to have it (Take it)';
             // design before build, with the specialists (#189; R7, 0180 §8): a ticket that changes a page needs its mockup, its named
             // specialists' reviews and the Project Manager's approval first (DesignGate; a person's move and the dispatch alike)
-            try { require_once __DIR__ . '/DesignGate.php'; foreach (DesignGate::missing($pdo, $r) as $d) $miss[] = $d; } catch (Throwable $x) { error_log('design gate: ' . $x->getMessage()); }
+            try { require_once __DIR__ . '/DesignGate.php'; foreach (DesignGate::missing($pdo, $r) as $d) $miss[] = $d; if ($miss) DesignGate::askOnce($pdo, $r); } catch (Throwable $x) { error_log('design gate: ' . $x->getMessage()); }
         } elseif ($tk === 'work' && $sg === 'building')"""),
  ("""                if ($qd && trim((string) ($m['ask'] ?? '')) !== '')""",
   """                if (is_array($m['design'] ?? null)) { require_once __DIR__ . '/DesignGate.php'; $res[] = DesignGate::fromMove($pdo, $id, $m['design'], $who); }   // a step of its design review (#189)
