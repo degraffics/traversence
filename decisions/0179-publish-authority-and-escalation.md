@@ -282,3 +282,10 @@ moves it on within a minute of each event (the verdict, the release-ping, a look
 10-minute run is only the fallback when nothing is in flight. Piece 3's one re-ask then a ticket is unchanged. Ticket:
 "Approved releases advance within a minute: no 10-minute wait". The before-look reuse (DB1's note of 2026-12-02) still waits
 for order 2, which isn't live.
+
+**Note, 2026-12-03 (Jason, recorded by the CEO): instant inside, fast and polite outside.** Jason: "When it comes down to
+time, I want things fast, instant, where possible. I understand that we dont want to tax or demand to much from outside
+sources and API's but when it comes to running our system, I want things instant over waiting for a response. As for
+outside services/api's I want them as fast as possible, without creating backlash or down time." Our own system (releases,
+the queue, dispatch, reviews, checks) moves on events, not timers or cadences; an agent's judgement is asked at once.
+Outside services are used as fast as they allow: within their limits, cached, batched, backed off on errors. CLAUDE.md R38.
