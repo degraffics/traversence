@@ -1,0 +1,32 @@
+{
+ "ticket": 194,
+ "title": "The approval matrix, part 1: one table of who approves what, in code; refunds and credits decided by it",
+ "why": "Jason, 2026-12-03: 'the biggest addition to what we are working on right now is the who can approve what. This must be ironclad so our system and agents can work autonomously.' The locked matrix (handoffs/approval-matrix/matrix-2026-12-03.md, approved moves 78 and 79; his rulings in 0178, 0179, 0180 and 0181's notes of 2026-12-03) becomes app/lib/ApprovalMatrix.php, the one table the gates read. Part 1 wires the money rows: every refund and credit authorized by Jason only, the functions that move money reachable only through his Approve.",
+ "changes": [
+  {
+   "what": "The approval matrix's 52 rows live in one code table (who proposes, who approves, the routes, checks, record, source); a refusal names who can approve and the ways forward (open a ticket, or change it now where the row allows).",
+   "where": "https://traversence.com/admin/backoffice/orders"
+  },
+  {
+   "what": "Approve and Decline on a refund or credit read the matrix: only Jason on his own Founder staff login; an Executive, Finance, an older admin login, a scheduled job and the Team's agents are refused with words that name him and say to request it. The functions that send a refund or make a credit can only be reached through his Approve.",
+   "where": "https://traversence.com/admin/backoffice/orders"
+  },
+  {
+   "what": "An Executive's 'everything' no longer covers a Founder-only row of the matrix (the ADR manager's check): changing a role's permissions (System Configuration → Permissions) and the .env keys are Jason's; an Executive is refused there with who can approve and the way forward, and keeps everything else. Without a staff login (a scheduled job, the switch-over) nothing changes.",
+   "where": "https://traversence.com/admin/config/permissions"
+  },
+  {
+   "what": "A ticket's goal can be set from git: a session's 'goal' move (queue.py goal), applied through the ticket's Edit with its History (#185).",
+   "where": "https://traversence.com/admin/config/control#cb-wq"
+  },
+  {
+   "what": "FAQ: Who can approve a change? (new); the refund answer names the matrix.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "review": false,
+ "notes": "Backend only (no page changes). Money: no money moves in this release; Orders::credit and refundThroughQuickBooks become private (their only caller is approveRefund). Tests: tools/approval-matrix-tests/matrix.php 178 (a test per row, the hard rules, the code table = the locked file's 52 rows), money.php 24 (MariaDB: refunds and credits, the Executives' shortcut), goal.php 4; dispatch.php 51 and the design gate's gate.php 34 with this GaugeTasks. Next parts wire the queue (plans by tier, the self-role rule), the release gates and the agents' runner.",
+ "replaces": []
+}
