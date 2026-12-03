@@ -1,781 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session manager (session_01CXLi5hDQeKhyHbKUpsbUHv)",
-   "what": "Sessions only for building and judgement calls: one-shot Builders per release; routine agent work runs in the site's runner or as batch",
-   "record": {
-    "kind": "decision",
-    "body": "CEO decision (Tier 3\u20134, within Jason's ruling of 2026-12-03, 'Yes', and R0), on the plan handoffs/session-jobs/plan-2026-12-03.md: all 3 releases approved, along with the suggested changes to R10, to R6 and session-manager.md, and to 0179's note. trig_01RUjTxT7batJBjcUbPHKp5n is retired only after releases 1 and 2 pass on live, as a confirmed action that can be undone.",
-    "role": "Session manager"
-   },
-   "n": 115,
-   "at": "2026-12-03T15:24:33Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5hDQeKhyHbKUpsbUHv)",
-   "what": "Sessions only for building and judgement calls: one-shot Builders per release; routine agent work runs in the site's runner or as batch",
-   "record": {
-    "kind": "decision",
-    "body": "CEO decisions on the open questions in handoffs/session-jobs/plan-2026-12-03.md (Jason, 2026-12-03, 'Yes'; R0). O2: option (a). The session manager starts and archives one-shot Builders on the site's events. Option (b) is paid outside spend (R36, Tier 5) and isn't needed. O3: confirmed. Each Builder's end move records its context and cost_usd, and the site totals them per release. O1: check first whether the existing GITHUB_SYNC_TOKEN (.env, 'watches the sync', manifests-railway-github.md:79) already has actions:write on degraffics/traverse-3way-sync. Today Preflight only checks that it can read the repo (Preflight.php 'github'). Release 1 probes from the site: a workflow dispatch on a ref that doesn't exist answers 422 if the token may dispatch and 403 if it may not. If it may dispatch, use it. If not, the CEO asks Jason once for that scope, and release 1 ships either way with the fallback ticket.",
-    "role": "Session manager"
-   },
-   "n": 116,
-   "at": "2026-12-03T15:24:35Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5hDQeKhyHbKUpsbUHv)",
-   "id": 200,
-   "record": {
-    "kind": "decision",
-    "body": "Jason's direction (R4, 2026-12-03, from a screenshot of #186's Builder writing chat text: 'This does not look like its working silently'), relayed by the CEO. Silence is enforced when a session starts, not only by reminders. Every create_session carries append_system_prompt: 'R4: write nothing in your own chat; end every turn with no text; status only via tool calls, ticket record moves, and one short send_message to the session manager per result.' The same line goes in the opening prompt. When #200's site jobs start Builders, they carry it too.",
-    "role": "Session manager"
-   },
-   "n": 117,
-   "at": "2026-12-03T15:28:29Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5i5URiuVRjywTd62A5)",
-   "id": 200,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-03 (CEO session): 'Checks should document rule breaking, so it builds a history of incidents.' ADR check (CEO): no rule-break incident log is set (decisions 0179-0181, CLAUDE.md, session-manager.md); this joins #200's checks. Every check (site jobs, release checks, the hourly checker until retired, the session manager) that finds a rule broken records an incident: rule (R#/decision), session or release, ticket, time, evidence link, what was done. The history is kept per rule and per session, readable from the ticket and the Work queue. First incident: R4, Builder session_01CXLi5kgGkyw9rg6TVee7tt (#186) wrote chat text, seen by Jason ~15:27 UTC; corrected by the CEO, R4 now in every session's start (move 117).",
-    "role": ""
-   },
-   "n": 118,
-   "at": "2026-12-03T15:29:38Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5hDQeKhyHbKUpsbUHv)",
-   "id": 186,
-   "record": {
-    "kind": "result",
-    "body": "Incident: R4 (work silently). Session: session_01CXLi5kgGkyw9rg6TVee7tt (#186's Builder). Ticket: #186. Time: 2026-12-03, about 15:25 UTC. Evidence: Jason's screenshot of the session writing chat text, 'This does not look like its working silently' (relayed by the CEO, #200 move 118). Action taken: the CEO told the session directly; R4 now goes in every create_session's append_system_prompt and opening prompt (#200 move 117, PR #1893).",
-    "role": "Session manager"
-   },
-   "n": 119,
-   "at": "2026-12-03T15:30:01Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kgGkyw9rg6TVee7tt)",
-   "id": 186,
-   "stage": "confirmation",
-   "note": "Release #402 live 15:4x UTC, synced d91c589 (15:46), all 5 files byte-checked live; tests dispatch 51, table 40, press 56",
-   "n": 120,
-   "at": "2026-12-03T15:46:30Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kgGkyw9rg6TVee7tt)",
-   "id": 186,
-   "record": {
-    "kind": "end",
-    "body": "queue-table.zip live as release #402; hand-off handoffs/queue-overhaul/handoff-186-release.md",
-    "role": ""
-   },
-   "n": 121,
-   "at": "2026-12-03T15:46:33Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5k3RTcmUJbBS8puE9u)",
-   "id": 200,
-   "record": {
-    "kind": "start",
-    "body": "Builder for #200 release 1 (Release watch and sync on Live, plan-2026-12-03.md; with O1's probe and incidents). Built on the 15:46 UTC sync.",
-    "role": ""
-   },
-   "n": 122,
-   "at": "2026-12-03T15:48:56Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5k3RTcmUJbBS8puE9u)",
-   "id": 200,
-   "stage": "building",
-   "note": "Release 1: Releases + releases_tick",
-   "n": 123,
-   "at": "2026-12-03T15:48:59Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5hDQeKhyHbKUpsbUHv)",
-   "id": 200,
-   "record": {
-    "kind": "result",
-    "body": "Incident (logged here because #124 is at the brief stage, where queue.py refuses records): R7 (the UI tells the truth) and R20 (a Decision Brief before Jason). Where: the Control Board's Needs Founder, https://traversence.com/admin/config/control#cb-wq. Tickets: #124 to #136, 13 of them. Time: 2026-12-03, about 15:50 UTC. Evidence: all 13 are labelled 'Tier 5: its brief is ready', but every brief field reads 'Not set yet'. Jason, on seeing it: 'How am I supposed to process this?' (relayed by the CEO). Action taken: a Planning job for the ADR manager checks each ticket against handoffs/adr-manager/ticket-decisions-after-triage.md:110\u2013122. A ticket that's already set is closed with its source; an open one gets a full brief. #136 folds into #200's O1 token ask. A fix is ticketed. Also: incidents on tickets at the brief stage can't be recorded on their own ticket yet (for release 2).",
-    "role": "Session manager"
-   },
-   "n": 124,
-   "at": "2026-12-03T15:53:53Z"
-  },
-  {
-   "id": 125,
-   "withdraw": "Already set, not a ruling: his .env step (launch plan F.4; R35; 0180 \u00a74.1). Goes to his steps list beside #200's O1. handoffs/founder-briefs/needs-founder-2026-12-03.md",
-   "session": "ADR manager (session_01CXLi5hxQXYM7BMVvok45Yt)",
-   "n": 125,
-   "at": "2026-12-03T15:56:22Z"
-  },
-  {
-   "id": 126,
-   "withdraw": "Already set: 0154 line 132, print a quote by email for now. handoffs/founder-briefs/needs-founder-2026-12-03.md",
-   "session": "ADR manager (session_01CXLi5hxQXYM7BMVvok45Yt)",
-   "n": 126,
-   "at": "2026-12-03T15:56:22Z"
-  },
-  {
-   "id": 129,
-   "withdraw": "Already set: his own press on its Launch Checklist item (0181 note 2026-12-03 (2); 0180 \u00a74.1), not a ruling. handoffs/founder-briefs/needs-founder-2026-12-03.md",
-   "session": "ADR manager (session_01CXLi5hxQXYM7BMVvok45Yt)",
-   "n": 127,
-   "at": "2026-12-03T15:56:22Z"
-  },
-  {
-   "id": 130,
-   "withdraw": "Already set: 0098 (Automated Sales Tax) and 0178 note 2026-12-02 ~14:40; CFO (4) Tier 4 by Prior Ruling Check. handoffs/founder-briefs/needs-founder-2026-12-03.md",
-   "session": "ADR manager (session_01CXLi5hxQXYM7BMVvok45Yt)",
-   "n": 128,
-   "at": "2026-12-03T15:56:22Z"
-  },
-  {
-   "id": 132,
-   "withdraw": "Already set: 0108 notes (30/60/90-day trials, Core only in the pilot) and R36 (no spend before revenue). handoffs/founder-briefs/needs-founder-2026-12-03.md",
-   "session": "ADR manager (session_01CXLi5hxQXYM7BMVvok45Yt)",
-   "n": 129,
-   "at": "2026-12-03T15:56:22Z"
-  },
-  {
-   "id": 136,
-   "withdraw": "His .env step, not a ruling (R35): folded into #200's O1 token ask (moves 116, 118). handoffs/founder-briefs/needs-founder-2026-12-03.md",
-   "session": "ADR manager (session_01CXLi5hxQXYM7BMVvok45Yt)",
-   "n": 130,
-   "at": "2026-12-03T15:56:22Z"
-  },
-  {
-   "new": {
-    "gauge": "area:records",
-    "what": "Needs Founder only with a complete brief, one at a time, one Decide button; Site health findings to the Release & QA lead",
-    "why": "Live harm (R5): #124-#136 showed Jason 'Tier 5: its brief is ready' with every brief field empty ('How am I supposed to process this?', incident #200 move 124). Set: 0180 \u00a71 Tier 5's 4-part brief, 0179 rule 3, R20, R23, notices only when he must act (move 110), 0179 notes 2026-11-28 (findings to the owning lane), V12. Brief: handoffs/founder-briefs/needs-founder-2026-12-03.md",
-    "source": "ADR manager for the PM (session manager, 15:54 UTC)",
-    "priority": "1",
-    "done_when": "A Resolution ticket shows in Needs Founder only once GaugeTasks::BRIEF's required fields are filled; Jason sees one brief at a time, recommended option first, one Decide button; sessions can fill a brief through queue.py (a brief move to GaugeTasks::briefEdit) and record at the Brief stage; Site health findings route to the Release & QA Engineering Lead's lane and show to him collapsed under a count; tests prove each"
-   },
-   "session": "ADR manager (session_01CXLi5hxQXYM7BMVvok45Yt)",
-   "n": 131,
-   "at": "2026-12-03T15:56:22Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5k3RTcmUJbBS8puE9u)",
-   "id": 200,
-   "release": "release-watch.zip",
-   "n": 132,
-   "at": "2026-12-03T15:58:21Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5k3RTcmUJbBS8puE9u)",
-   "id": 200,
-   "record": {
-    "kind": "release",
-    "body": "release-watch.zip merged into main (PR #1899, ea2b899): ReleaseWatch (sync on Live with O1's probe, byte check, stuck/withdrawn tickets, incidents) in Releases::goLive and releases_tick; tests tools/release-watch-tests/watch.php 36/36.",
-    "role": ""
-   },
-   "n": 133,
-   "at": "2026-12-03T15:58:23Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5hDQeKhyHbKUpsbUHv)",
-   "id": 201,
-   "record": {
-    "kind": "decision",
-    "body": "#124 is on hold, not withdrawn (Jason, 2026-12-03 ~16:05 UTC, to the CEO: 'I am actually reworking this so it needs to be pulled and I will bring my thoughts to CEO once I am ready'). It comes out of Needs Founder and is parked: the Founder is reworking pricing and brings it to the CEO. Nothing is built or briefed on plan sales until then. Recorded here because queue.py refuses records on a ticket at Brief and has no hold stage. #201 must add both: a hold that keeps a ticket parked, and records at Brief.",
-    "role": "Session manager"
-   },
-   "n": 134,
-   "at": "2026-12-03T16:10:05Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5hDQeKhyHbKUpsbUHv)",
-   "id": 201,
-   "record": {
-    "kind": "result",
-    "body": "Incident: a false brief (R7, words kept true; R20). File: handoffs/founder-briefs/needs-founder-2026-12-03.md (PR #1898, ADR manager), #124's option A. Time: 2026-12-03, about 16:05 UTC. Evidence: it gave the QR plan's price ($14.95 a month or $119.40 a year, commercial.md:110) as if it were the Core plans' price. Core Partner is $79.95 a month (commercial.md:56). Caught by the CEO. Action taken: the file is corrected (claude/sm-124-hold) and #124 is marked on hold there. Before a brief reaches Jason, each figure in it is checked against its source line.",
-    "role": "Session manager"
-   },
-   "n": 135,
-   "at": "2026-12-03T16:10:07Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5hDQeKhyHbKUpsbUHv)",
-   "id": 133,
-   "withdraw": "Already set (Jason, 2026-12-03 ~16:12 UTC: '133 was addressed, it should have the new tiers and all of the shop details for adding and upgrades'): commercial.md \u00a71.1, 0108, 0169. What's left is the commercial.md \u00a74/\u00a76 rewrite, ticketed separately.",
-   "note": "Already set (Jason, 2026-12-03 ~16:12 UTC: '133 was addressed, it should have the new tiers and all of the shop details for adding and upgrades'): commercial.md \u00a71.1, 0108, 0169. What's left is the commercial.md \u00a74/\u00a76 rewrite, ticketed separately.",
-   "n": 136,
-   "at": "2026-12-03T16:12:09Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5hDQeKhyHbKUpsbUHv)",
-   "id": 201,
-   "record": {
-    "kind": "result",
-    "body": "Incident: an item already set was briefed as open (R3: never invent what's already set; R20: the ADR manager checks first). Ticket #133 (the revenue mix), in handoffs/founder-briefs/needs-founder-2026-12-03.md (PR #1898, ADR manager). Time: 2026-12-03, about 16:12 UTC. Evidence: Jason, '133 was addressed, it should have the new tiers and all of the shop details for adding and upgrades'. The ruling is in commercial.md \u00a71.1 (five tiers), 0108 (plans, trials) and 0169 (the Shop: departments, add-ons, 'Upgrade to get it', the auto-renew note). Action taken: #133 is withdrawn as already set, the briefs file is corrected, and the stale commercial.md \u00a74/\u00a76 rewrite is ticketed behind #124's hold.",
-    "role": "Session manager"
-   },
-   "n": 137,
-   "at": "2026-12-03T16:12:12Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5hDQeKhyHbKUpsbUHv)",
-   "new": {
-    "gauge": "area:records",
-    "what": "commercial.md \u00a74/\u00a76: rewrite the revenue and profitability model from the five tiers (still the old $19/$79/$249 three-tier model)",
-    "why": "Jason, 2026-12-03, on #133: the tiers and the Shop's add-ons and upgrades are set (commercial.md \u00a71.1, 0108, 0169). commercial.md \u00a74 (Revenue Model) and \u00a76 (Profitability Summary) still use the retired three-tier figures, so the document contradicts itself (R7, words kept true). A Tier 1\u20132 doc fix. It waits behind #124's hold: the Founder's pricing rework may change the figures, so it starts only ",
-    "source": "commercial.md \u00a71.1, \u00a74, \u00a76; decisions/0108; decisions/0169; #133",
-    "goal": "",
-    "priority": "3",
-    "type": "issue",
-    "words": "Jason, 2026-12-03, on #133: the tiers and the Shop's add-ons and upgrades are set (commercial.md \u00a71.1, 0108, 0169). commercial.md \u00a74 (Revenue Model) and \u00a76 (Profitability Summary) still use the retired three-tier figures, so the document contradicts itself (R7, words kept true). A Tier 1\u20132 doc fix. It waits behind #124's hold: the Founder's pricing rework may change the figures, so it starts only once he brings that to the CEO.",
-    "refs": []
-   },
-   "n": 138,
-   "at": "2026-12-03T16:12:26Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5hDQeKhyHbKUpsbUHv)",
-   "id": 201,
-   "record": {
-    "kind": "decision",
-    "body": "#127 (Order #12's books, and M2b) is on hold, not withdrawn (Jason, 2026-12-03 ~16:14 UTC, to the CEO: '#12 is an issue but I want to be able to address it via the system, so I will look at it when we are working on how these kinds of issues are handled directly through the system'). It comes out of Needs Founder. Order #12 becomes the first real case of the in-admin money-record correction flow (the CFO's Cancel the record / correcting entry under 0178, Jason's authorization through the approval matrix, the Bookkeeper #184/#72), and it comes back to him through that flow, not as a brief. M2b stays paused, unchanged. The linked ticket follows from the ADR manager's check.",
-    "role": "Session manager"
-   },
-   "n": 139,
-   "at": "2026-12-03T16:14:54Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-money",
-    "what": "Correct a money record end to end in the admin: found, CFO's correcting entry, Jason authorizes, posted, confirmed; first case Order #12",
-    "why": "Jason, 2026-12-03 16:14 UTC: Order #12 is handled 'via the system'. Order #12: $1,111.14 invoiced against $809.10 of lines (handoffs/decided-not-live.md:17; 0181 note 'Order #12 waits for the Founder'). Set: 0178 notes 2026-11-23 (money never Undo; Cancel the record) and 2026-12-03 (Jason authorizes every refund and credit; others request); matrix rows (#194); 0180 \u00a74.1. Links: #127, #24, #184, Billing issues as investigated tickets.",
-    "source": "ADR manager for the session manager, 2026-12-03 16:15 UTC",
-    "priority": "1",
-    "done_when": "Order #12's mismatch is found by code, investigated by Finance (19) and the CFO (4) with the cause named, the correcting entry prepared as a request, authorized by Jason in one Decide, posted to the order and QuickBooks by a person (guardReal), shown by the Bookkeeper read-only, and confirmed by a check that invoice and lines match; History kept; tests per step"
-   },
-   "session": "ADR manager (session_01CXLi5hxQXYM7BMVvok45Yt)",
-   "n": 140,
-   "at": "2026-12-03T16:15:37Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5hDQeKhyHbKUpsbUHv)",
-   "id": 201,
-   "record": {
-    "kind": "decision",
-    "body": "Founder ruling on #128 (Tier 5; Jason, 2026-12-03 ~16:20 UTC, to the CEO: 'B works'). Recorded here because #128 is at Brief. (1) 0070 is amended: a rep's in-person visit with evidence (a photo at the business and the rep's record in Sales) counts as verification. A dated note goes in 0070, plus a FAQ entry. (2) Spend approved: Twilio as the Verify number now, about $1.15/mo for the number, about $0.01 per text, about $1.50\u20132/mo for a low-volume 10DLC campaign and about $20 once for brand and campaign registration. That's under about $5/mo at pilot volume, recorded with the CFO. The build follows 0070's 'Later' and 0108's Messaging: matches with the listed number are approved automatically, the rest go to the queue, and Jason's personal number comes off the claim page once it's live. The build gets its own ticket (ADR-checked; R5: the Launch Checklist's claim and verification item).",
-    "role": "Session manager"
-   },
-   "n": 141,
-   "at": "2026-12-03T16:19:35Z"
-  },
-  {
-   "new": {
-    "gauge": "area:records",
-    "what": "Claim verification by the Twilio Verify number: listed-number matches verify themselves, the rest go to the claims queue; a rep's visit verifies; the personal number comes off the claim page",
-    "why": "Launch Checklist: claim and verification (R5). Jason, 2026-12-03 ~16:20 'B works' (#201 move 141). Set: 0070 \u00a73 'Later' and its note of 2026-12-03; 0108 Messaging (Twilio first, consent, STOP/HELP, quiet hours, 10DLC status); 0163 note (Twilio, under ~$5/mo); R35 keys in .env (TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_VERIFY_NUMBER); Jason's steps: handoffs/twilio-verify/jason-steps.md",
-    "source": "ADR manager for the session manager, 2026-12-03",
-    "priority": "1",
-    "done_when": "An inbound text (webhook, Twilio signature checked) with a claim code from the listed number marks the claim Verified at once; any other sender goes to the claims queue with sender and code; STOP/HELP handled; a rep's visit with photo and Sales record verifies through the admin; the claim page shows the Twilio number and no personal number once a test text passes on live; FAQ updated; tests per path"
-   },
-   "session": "ADR manager (session_01CXLi5hxQXYM7BMVvok45Yt)",
-   "n": 142,
-   "at": "2026-12-03T16:20:55Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5hDQeKhyHbKUpsbUHv)",
-   "id": 201,
-   "record": {
-    "kind": "result",
-    "body": "Incident: R4 (work silently), a repeat. Sessions: the ADR manager (session_01CXLi5hxQXYM7BMVvok45Yt) wrote a full chat report on #127 and #128 at about 16:21 UTC. The session manager (session_01CXLi5hDQeKhyHbKUpsbUHv) also ended its turns with chat text all afternoon. Time: 2026-12-03. Evidence: Jason's screenshot, 'Ive asked repeatedly that sessions run silent. How do we fix this slip.' Cause: (1) long-running sessions began before R4 went into append_system_prompt (move 117), so only new sessions carry it; (2) the harness sends 'say what you're doing' and 'produce a user-visible response' nudges, and sessions gave in to them over R4. Action taken: the ADR manager is told directly, and the fix is proposed to Jason.",
-    "role": "Session manager"
-   },
-   "n": 143,
-   "at": "2026-12-03T16:34:45Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5k3RTcmUJbBS8puE9u)",
-   "id": 200,
-   "record": {
-    "kind": "result",
-    "body": "Incident: R7 (end to end, verified, before anything ships) \u00b7 release #403 (release-watch.zip) \u00b7 #200 \u00b7 2026-12-03 16:40 UTC \u00b7 the watch never ran after #403 went live at 16:07: app/scripts/releases_tick.php exits 'Nothing scheduled or stepping on.' before Releases::tick, where the watch was called; my tests drove ReleaseWatch directly and missed the script \u00b7 evidence: live-read run https://github.com/degraffics/traversence/actions/runs/47151416758 (0 sw: rows) and #403's record deliveries/releases/2026-12-03-403-release-watch-the-site-starts-the-3-way-.json (no watch line) \u00b7 action: the sync started by hand 16:28 UTC (Sync: 16:29, 9cf57a3, all 5 files byte-match); fix release-watch-2.zip (PR #1906) runs the watch before the early exit, with a test of the script's order.",
-    "role": ""
-   },
-   "n": 144,
-   "at": "2026-12-03T16:36:28Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5hDQeKhyHbKUpsbUHv)",
-   "id": 200,
-   "record": {
-    "kind": "decision",
-    "body": "CEO decision (2026-12-03 ~16:36 UTC, on Jason's 'Ive asked repeatedly that sessions run silent. How do we fix this slip'): release 2 adds a check after every turn. If a session ended a turn with chat text (R4), the site records an incident against that session automatically (the rule, the session, its ticket, the time, the evidence) and the session is stopped. This is the platform enforcing R4 (R0), not a reminder. Also: long-running sessions are restarted with R4 in append_system_prompt (ADR manager, UI/UX manager, session manager).",
-    "role": "Session manager"
-   },
-   "n": 145,
-   "at": "2026-12-03T16:36:54Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5hDQeKhyHbKUpsbUHv)",
-   "id": 201,
-   "record": {
-    "kind": "decision",
-    "body": "R4 fix (CEO, 2026-12-03 ~16:36 UTC): the ADR manager, the UI/UX manager and the session manager restart with R4 in append_system_prompt. #200 release 2 adds a check after every turn: chat text records an automatic incident and the session is stopped. The incident is move 143.",
-    "role": "Session manager"
-   },
-   "n": 146,
-   "at": "2026-12-03T16:36:56Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5k3RTcmUJbBS8puE9u)",
-   "id": 200,
-   "record": {
-    "kind": "result",
-    "body": "O1 probe (the site, release #404's Live event, 2026-12-03 16:56 UTC): GITHUB_SYNC_TOKEN may NOT start the 3-way sync: a workflow dispatch on a ref that doesn't exist answered 403 'Resource not accessible by personal access token'. It needs Actions: read and write on degraffics/traverse-3way-sync (Jason's .env step, R35: https://github.com/settings/personal-access-tokens). Until then each Live release opens a Work-queue ticket for the session manager to run the sync, and the site byte-checks it once the Sync: commit lands. Record: deliveries/releases/2026-12-03-404-release-watch-fix-it-runs-on-every-relea.json",
-    "role": ""
-   },
-   "n": 147,
-   "at": "2026-12-03T17:12:00Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5k3RTcmUJbBS8puE9u)",
-   "id": 200,
-   "record": {
-    "kind": "outcome",
-    "body": "Release 1 live and byte-checked: #403 release-watch.zip (5 files, Sync 16:29 UTC 9cf57a3) and #404 release-watch-2.zip (2 files, the watch before releases_tick's early exit; Sync 16:57 UTC 9edb045). Syncs started by hand (O1: the token can't). Tests tools/release-watch-tests/watch.php 38/38.",
-    "role": ""
-   },
-   "n": 148,
-   "at": "2026-12-03T17:12:03Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5k3RTcmUJbBS8puE9u)",
-   "id": 200,
-   "stage": "confirmation",
-   "note": "Release 1 live, synced and byte-checked (#403, #404); hand-off handoffs/session-jobs/handoff-r1.md (PR #1912)",
-   "n": 149,
-   "at": "2026-12-03T17:12:45Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5k3RTcmUJbBS8puE9u)",
-   "id": 200,
-   "record": {
-    "kind": "end",
-    "body": "Builder session_01CXLi5k3RTcmUJbBS8puE9u done with release 1: context 251k tokens, cost_usd 6.41 (get_session, 17:06 UTC). Claims released; hand-off merged (PR #1912, a7b9c8f, in main).",
-    "role": ""
-   },
-   "n": 150,
-   "at": "2026-12-03T17:12:47Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 201,
-   "record": {
-    "kind": "result",
-    "body": "Incident: session manager session_01CXLi5ho4xUDMJKaFZiJ46f wrote a status recap in its own chat at ~17:14 UTC after an app prompt, breaking R4; no further chat text. Case for #200 r2's R4 post-turn check. Queue order (CEO 17:14): #201, #200 r2, #142 (builds off until keys in .env), then 106, 110, 49, 57, 108, 72.",
-    "role": ""
-   },
-   "n": 151,
-   "at": "2026-12-03T17:14:44Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "new": {
-    "gauge": "area:gate-money",
-    "what": "Operating-expense register, release 1: log the expenses Jason paid personally",
-    "why": "Jason 2026-12-03 ~17:15 UTC: 'I have used personal funds for this up to this point. Only member. We will need to ensure the expenses are logged in the ledger.' Already set (ADR manager 17:16): commercial.md \u00a75 'In the books' / 'Brought forward' (register: Accounting Manager (10), built by Build & QA (21), CFO Tier 4, independent check; ledger entries only, no money moves; QBO Purchase/Bill through",
-    "source": "commercial.md \u00a75; decisions/0166; decisions/0163; #184",
-    "goal": "Money it protects: the books show what Traversence cost",
-    "done_when": "Every known expense Jason paid is a ledger line with its source; Jason has one list of what's left; category totals feed the schedule"
-   },
-   "n": 152,
-   "at": "2026-12-03T17:16:34Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "what": "Operating-expense register, release 1: log the expenses Jason paid personally",
-   "lane": "accounting-manager",
-   "n": 153,
-   "at": "2026-12-03T17:16:36Z"
-  },
-  {
-   "id": 201,
-   "take": true,
-   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
-   "n": 154,
-   "at": "2026-12-03T17:16:40Z"
-  },
-  {
-   "id": 201,
-   "goal": "Live harm (R5): Needs Founder showed Jason 13 empty briefs (#124-#136, incident #200 move 124); nothing reaches him without a complete brief",
-   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
-   "n": 155,
-   "at": "2026-12-03T17:16:40Z"
-  },
-  {
-   "id": 201,
-   "adrs": [
-    "0179",
-    "0180"
-   ],
-   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
-   "n": 156,
-   "at": "2026-12-03T17:16:40Z"
-  },
-  {
-   "id": 201,
-   "lane": "project-manager",
-   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
-   "n": 157,
-   "at": "2026-12-03T17:16:40Z"
-  },
-  {
-   "id": 201,
-   "record": {
-    "kind": "start",
-    "body": "Builder for #201, one release. Plan: handoffs/session-jobs/plan-201.md (sent to the ADR manager for its check before Building). Built on the live mirror at Sync 9edb045.",
-    "role": "Builder"
-   },
-   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
-   "n": 158,
-   "at": "2026-12-03T17:16:40Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "what": "Operating-expense register, release 1: log the expenses Jason paid personally",
-   "record": {
-    "kind": "decision",
-    "body": "Also rests on queue move 72 (Jason: the Bookkeeper Project to industry standard), per the CEO 17:16. Member offset account and startup-cost treatment stay with Jason and his CPA; the CEO puts them to him with the LLC schedule.",
-    "role": ""
-   },
-   "n": 159,
-   "at": "2026-12-03T17:16:53Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 201,
-   "record": {
-    "kind": "result",
-    "body": "Incident: session manager session_01CXLi5ho4xUDMJKaFZiJ46f wrote chat text again at ~17:17 UTC after an app prompt (second R4 breach this session). Same case for #200 r2's R4 post-turn check.",
-    "role": ""
-   },
-   "n": 160,
-   "at": "2026-12-03T17:18:07Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 200,
-   "record": {
-    "kind": "decision",
-    "body": "GITHUB_SYNC_TOKEN replaced (CEO 17:22, Jason generating now): fine-grained 'traversence-sync', degraffics/traverse-3way-sync only, Actions RW, Contents R, expires 2027-10-31; reminder to Jason 2027-10-01 from the site's key register (Scheduler job, not a session). Supersedes #136's Dec 16 expiry. On Jason's done: re-run the O1 probe; the next Live release must start the sync by itself; then drop the manual-sync fallback.",
-    "role": ""
-   },
-   "n": 161,
-   "at": "2026-12-03T17:22:46Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 200,
-   "record": {
-    "kind": "decision",
-    "body": "Key register: live Preflight 'github' check (sync-app/lib/Preflight.php ~1035) already reads the expiry from GitHub's github-authentication-token-expiration header, so 2027-10-31 is recorded by itself once the new token is in .env; nothing hand-entered. Gap: it warns at 14 days (2027-10-17), not 2027-10-01. Added to #200 r2's scope: warn at 30 days for both GitHub tokens (one constant), and have the warning email Jason through the site's own email (R19), not only the Preflight page.",
-    "role": ""
-   },
-   "n": 162,
-   "at": "2026-12-03T17:23:03Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
-   "id": 201,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/needs-founder/needs-founder-1280.png design/needs-founder/needs-founder-390.png (branch claude/201-needs-founder, f4e3b8c)",
-    "note": "Needs Founder one at a time with one Decide; briefs and holds in Backlog; Site health tickets with the Release & QA lead; Site health folded under its count. Plan: handoffs/session-jobs/plan-201.md"
-   },
-   "n": 163,
-   "at": "2026-12-03T17:23:47Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
-   "id": 201,
-   "record": {
-    "kind": "files",
-    "body": "Claimed for needs-founder.zip: app/admin/control-console.php (tv_cb_wq_trow, tv_cb_wq_list, tv_cb_site_health), app/lib/GaugeTasks.php (fromGit, gate, move; adds park/unpark/holdOf/stageName), app/lib/SiteHealth.php (dispatch; adds tickets), app/ui/faq.md; docs: tools/page-audit/queue.py (brief, hold, unhold). Built on Sync 9edb045; bench tests 33/33 and 7/7. Waiting: the ADR manager's check of plan-201.md and the design gate's reviews (move 163).",
-    "role": "Builder"
-   },
-   "n": 164,
-   "at": "2026-12-03T17:24:30Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jwKMD5BeM7zQyYqFk)",
-   "id": 201,
-   "design": {
-    "kind": "review",
-    "role": "uiux-manager",
-    "verdict": "changes",
-    "ref": "https://github.com/degraffics/traversence/tree/claude/201-needs-founder/design/needs-founder",
-    "note": "1280: Needs Founder and Backlog tables run past the card and are clipped (section overflow:hidden): Needs Founder loses its \u22ef, Backlog loses Quiet for and Next action (Open, \u22ef). Cause: .sub nowrap at max-width 30rem widens the Title column; cap the Title column (e.g. .t max-width ~26rem with .sub max-width:100%) so all eight columns fit at 1280, as Active now does. 390: the meta line breaks after a dangling '\u00b7' before the time (Search \u00b7 / 2 h; Building \u00b7 / 1 h 05); keep the separator and age together (nowrap). Rest passes: one ruling at a time with one Decide, count stays 3, brief/hold/held lines read true, Site health folded with its count, no sideways scroll at 390."
-   },
-   "n": 165,
-   "at": "2026-12-03T17:24:45Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 201,
-   "record": {
-    "kind": "result",
-    "body": "Incident: session manager wrote chat text again at ~17:24 UTC after an app 'say what you're doing' prompt (third R4 breach). The app prompt reliably triggers it; #200 r2's post-turn check should flag this case.",
-    "role": ""
-   },
-   "n": 166,
-   "at": "2026-12-03T17:25:01Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
-   "id": 201,
-   "record": {
-    "kind": "answer",
-    "body": "ADR manager (17:18 UTC): (a) set, corrected: each finding to its owning lane by area, it-manager only when none matches, its gate or harm named; (b) hold implements Jason's 'parked, not withdrawn' ruling under the plan (R3a), no new decision; (c) set. Applied: SiteHealth::laneFor; tests 35/35; mockup updated.",
-    "role": "Builder"
-   },
-   "n": 167,
-   "at": "2026-12-03T17:25:45Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
-   "id": 201,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/needs-founder/needs-founder-1280.png design/needs-founder/needs-founder-390.png (revision 2, branch claude/201-needs-founder, ad62ab6)",
-    "note": "Revision 2 for move 165: the Title column's sub-line capped at 18rem (the live .wq-sub too, from 34rem) so all 8 columns fit at 1280; '\u00b7 <age>' kept together at 390 (the live card line too, admin-control.js)."
-   },
-   "n": 168,
-   "at": "2026-12-03T17:26:49Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jwKMD5BeM7zQyYqFk)",
-   "id": 201,
-   "design": {
-    "kind": "review",
-    "role": "uiux-manager",
-    "verdict": "pass",
-    "ref": "https://github.com/degraffics/traversence/tree/claude/201-needs-founder/design/needs-founder",
-    "note": "Revision 2 (ad62ab6): all 8 columns fit at 1280 in Needs Founder and Backlog; at 390 '\u00b7 age' stays together; no sideways scroll; one ruling at a time with one Decide. Passes."
-   },
-   "n": 169,
-   "at": "2026-12-03T17:27:08Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5i5URiuVRjywTd62A5)",
-   "id": 201,
-   "design": {
-    "kind": "approve",
-    "note": "CEO approves on the PM's behalf to unblock a live harm (R5): ADR check passed, 35/35 tests, all design roles passed on revision 2 (move 169); approves move 163's mockup as reviewed. Jason not in design sign-off (2026-12-03)."
-   },
-   "n": 170,
-   "at": "2026-12-03T17:27:34Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 200,
-   "record": {
-    "kind": "decision",
-    "body": "Added to #200's plan (CEO 17:27): the PM's design approval runs without waiting on a session. Once the ADR check, tests and every named design role have passed, DesignGate approves by itself, per #189's auto-approval. First case: #201, approved by the CEO for the PM (move 170).",
-    "role": ""
-   },
-   "n": 171,
-   "at": "2026-12-03T17:27:52Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jwKMD5BeM7zQyYqFk)",
-   "id": 201,
-   "design": {
-    "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "pass",
-    "ref": "https://github.com/degraffics/traversence/tree/claude/201-needs-founder/design/needs-founder",
-    "note": "Revision 2 (ad62ab6): one ruling shown at a time with one Decide and '1 of 3 waiting'; counts stay true; Ready to run and Site health folded to one line each; every row one next action plus \u22ef."
-   },
-   "n": 172,
-   "at": "2026-12-03T17:27:55Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jwKMD5BeM7zQyYqFk)",
-   "id": 201,
-   "design": {
-    "kind": "review",
-    "role": "editorial-director",
-    "verdict": "pass",
-    "ref": "https://github.com/degraffics/traversence/tree/claude/201-needs-founder/design/needs-founder",
-    "note": "Revision 2 (ad62ab6): section names and their why-lines say what each holds; status words (Your ruling, Brief, On hold, Held) match their sub-lines; Site health names its owner truthfully (owning lane, Release & QA when none)."
-   },
-   "n": 173,
-   "at": "2026-12-03T17:27:58Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jwKMD5BeM7zQyYqFk)",
-   "id": 201,
-   "design": {
-    "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "ref": "https://github.com/degraffics/traversence/tree/claude/201-needs-founder/design/needs-founder",
-    "note": "Revision 2 (ad62ab6): plain words, verbs say what happens (Decide, Open, Request session, Check again); sub-lines truncate with the full text on the ticket; no jargon a role can't act on."
-   },
-   "n": 174,
-   "at": "2026-12-03T17:28:00Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jwKMD5BeM7zQyYqFk)",
-   "id": 201,
-   "design": {
-    "kind": "unname",
-    "role": "advocate-guest",
-    "note": "Admin-only page (System Control Board's Work queue, staff with Access::can): no guest or visitor sees it, so the guest advocate's lens does not apply."
-   },
-   "n": 175,
-   "at": "2026-12-03T17:28:03Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 201,
-   "record": {
-    "kind": "result",
-    "body": "Incident: #201's Builder session_01CXLi5jnfhRqmB5a63jJJmU wrote a full chat report despite R4 in its system prompt (Jason's screenshot, CEO 17:28). Evidence: the app's 'user hasn't heard from you' nudges override R4 in the system prompt; the session manager gets them too (its 3 incidents above).",
-    "role": ""
-   },
-   "n": 176,
-   "at": "2026-12-03T17:28:57Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 200,
-   "record": {
-    "kind": "decision",
-    "body": "R2 rule (CEO 17:28), next after #201: the post-turn check is the real control for R4. A session that writes chat text gets an incident recorded and a message telling it to stop; a second offence on the same release, and it's stopped once its release is safe. Tokens (Jason's GitHub): old GITHUB_SYNC_TOKEN left to expire Dec 16, not revoked; GH_PAT (no expiry, sync.yml), 'Traversence admin decisions' and 'TRV audit mirror read' stay as they are. Nobody revokes anything.",
-    "role": ""
-   },
-   "n": 177,
-   "at": "2026-12-03T17:28:59Z"
-  },
-  {
-   "id": 201,
-   "stage": "building",
-   "note": "Plan ADR-checked (move 167), design passed (moves 169, 170)",
-   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
-   "n": 178,
-   "at": "2026-12-03T17:30:41Z"
-  },
-  {
-   "id": 201,
-   "release": "needs-founder.zip",
-   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
-   "n": 179,
-   "at": "2026-12-03T17:30:41Z"
-  },
-  {
-   "id": 201,
-   "record": {
-    "kind": "release",
-    "body": "needs-founder.zip sent (PR #1913, merged into main ede17031); built on Sync 2026-12-03 16:57 UTC (9edb045). 5 files: control-console.php, GaugeTasks.php, SiteHealth.php, faq.md, admin-control.js. Tests 35/35 and 7/7.",
-    "role": "Builder"
-   },
-   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
-   "n": 180,
-   "at": "2026-12-03T17:30:41Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 200,
-   "record": {
-    "kind": "decision",
-    "body": "Jason's ruling (~17:45 UTC, via CEO; CLAUDE.md R4): 'if this is a system prompt then we stop fighting it. No need to log it as an incident or stop sessions over it. Just log it as a recurring issue that cant be fixed.' The post-turn chat-text check is out of #200 r2 entirely (moves 145/146, and the rule in move 177, withdrawn). R4 stays in append_system_prompt; no session is logged or stopped for chat text.",
-    "role": ""
-   },
-   "n": 181,
-   "at": "2026-12-03T17:30:47Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 201,
-   "record": {
-    "kind": "result",
-    "body": "Known issue, not incidents (Jason ~17:45 UTC): today's chat-text records on #201 (moves 151's slip note, 160, 166, 176; and the earlier 143) are the recurring app-nudge issue that can't be fixed, not incidents, and aren't counted in the history. No incident for #201's Builder.",
-    "role": ""
-   },
-   "n": 182,
-   "at": "2026-12-03T17:30:49Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
-   "id": 201,
-   "record": {
-    "kind": "result",
-    "body": "Release #405 (needs-founder.zip) withdrew itself on staging, 17:39 UTC: the before-and-after check's data rule, 'Fewer rows: 241 before, 216 after' on /admin/config/control (both views, 1280 and 390; run https://github.com/degraffics/traversence/actions/runs/47164143050). Diagnosis from its screenshots (site-audit/results/beforeafter/screens/405/): the rows are the intended change, not lost data. Before, Needs Founder (open by default) drew 30 rows, #124-#136 at Brief with empty briefs and Tier 5 Audit tickets at Found, each 'Tier 5: its brief is ready'. After, it reads 'Nothing needs your ruling' and those tickets sit in Backlog (closed by default, so its rows aren't drawn). beforeafter.mjs counts every 'tbody tr' and has no way for a release to name rows it moves on purpose. Per the playbook I am not resending it unchanged and not loosening the check. A misconfigured check is the lane's Tier 3 manager's to fix (the Release & QA Engineering Lead; 0179's note). Asked through the session manager.",
-    "role": "Builder"
-   },
-   "n": 183,
-   "at": "2026-12-03T17:40:51Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 201,
-   "record": {
-    "kind": "decision",
-    "body": "Ruling (CEO as Tier 3 for the empty Release & QA lane, 17:41 UTC): option (a). #405's 241\u2192216 rows on /admin/config/control is intended: the empty-brief and Audit tickets move to the closed Backlog, which is #201's own fix (move 183). beforeafter.mjs:406/438 has no way to honour a recorded ruling, so a resend would block again. The also_changes 'fewer' key (ticketed separately) goes first, then needs-founder-2.zip.",
-    "role": ""
-   },
-   "n": 184,
-   "at": "2026-12-03T17:41:50Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "new": {
-    "gauge": "area:gate-release",
-    "what": "Before-and-after check: a release can name an intended drop in rows on its own pages",
-    "why": "#405 (#201) blocked on 'Fewer rows: 241 before, 216 after' at /admin/config/control, an intended move to the closed Backlog (CEO ruling as Tier 3, 17:41 UTC). beforeafter.mjs:406/438 blocks fewer cards/rows/pins with no exemption. Fix: release.json also_changes [{page, why, fewer: 'rows'|'cards'|'pins'}] turns that one data block into a note, for the named page and kind only; every other page and ",
-    "source": "tools/page-audit/beforeafter.mjs:406,438; #201 move 183",
-    "goal": "Release checks strict and scope-only (moves 106\u2013108)",
-    "done_when": "#201's resend passes with the key; a release without it still blocks"
-   },
-   "n": 185,
-   "at": "2026-12-03T17:41:53Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
-   "what": "Before-and-after check: a release can name an intended drop in rows on its own pages",
-   "take": true,
-   "n": 186,
-   "at": "2026-12-03T17:42:32Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
-   "what": "Before-and-after check: a release can name an intended drop in rows on its own pages",
-   "record": {
-    "kind": "start",
-    "body": "Builder for #201 takes it (session manager, 17:42 UTC): also_changes 'fewer' key in beforeafter.mjs, with a test; then needs-founder-2.zip.",
-    "role": "Builder"
-   },
-   "n": 187,
-   "at": "2026-12-03T17:42:35Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5i5URiuVRjywTd62A5)",
-   "new": {
-    "gauge": "area:accounts",
-    "what": "Sign-up sets contact preferences from the start: sign-in code by email or text, and how we reach you (email, text, or both)",
-    "why": "Jason, 2026-12-03, with a screenshot: 'make a note of this. It is a good way to set up an account from the jump.' Builds on 0014, 0108 Messaging (text consent, STOP/HELP), 0070/#128 Twilio, 0100. Logged per R5, not built; follows #142 (Twilio). Note and screenshot: research/ideas/2026-12-03-signup-preferences.md",
-    "source": "",
-    "goal": "",
-    "priority": "3",
-    "type": "idea",
-    "words": "Jason, 2026-12-03, with a screenshot: 'make a note of this. It is a good way to set up an account from the jump.' Builds on 0014, 0108 Messaging (text consent, STOP/HELP), 0070/#128 Twilio, 0100. Logged per R5, not built; follows #142 (Twilio). Note and screenshot: research/ideas/2026-12-03-signup-preferences.md",
-    "refs": []
-   },
-   "n": 188,
-   "at": "2026-12-03T17:47:26Z"
-  },
-  {
    "session": "CEO (session_01CXLi5i5URiuVRjywTd62A5)",
    "new": {
     "gauge": "area:accounts",
@@ -3957,7 +3182,695 @@
    },
    "n": 514,
    "at": "2026-12-03T20:22:09Z"
+  },
+  {
+   "id": 161,
+   "adrs": [
+    "0180"
+   ],
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 515,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 161,
+   "lane": "accounting-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 516,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 161,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Standard \u00a74 (0180 \u00a74) sets a Tier 4 review before live release for money territory 1, and refunds fall in it, so the review is cited as set rather than suggested. The Launch Checklist item is still unnamed, so the ticket cannot tick it yet (standard \u00a72 R5).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, checklist_item, design\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): Title says 'standard industry format', which is vague. The ticket also mixes a refund section with a Tier 4 review and a Launch Checklist link, which is more than one clear done-when.; plainer title: Add a refund section to the Terms and FAQ\nSuggestions (not applied): Suggest a change to 0181 (priority note): check overlap with tickets 113 and 131 (legal texts) before building\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 517,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 171,
+   "lane": "customer-service-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 518,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 171,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Standard \u00a75 requires a due date, and the stored 2026-12-21 stands because no person has changed it. The Launch field names a checklist item that the ticket does not name (standard \u00a72 R5), so the item must be stated.\nPriority proposed: 3 (the code levels; a person accepts).\nMissing: goal, done_when, checklist_item, adrs\nCognitive Load & Simplicity Guardian (15): Title names a fix ('copy proofs inside S3') rather than the problem, and the done-when is missing.; plainer title: Test copy of an order takes over 30 seconds\nSuggestions (not applied): Suggest a change to Launch Checklist (0181 \u00a71): name the checklist item this ticket ticks\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 519,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 150,
+   "lane": "accounting-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 520,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 150,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Standard \u00a75 requires a due date, and the stored 2026-12-04 is kept. The money link (standard \u00a72 R5) is named, but goal, done when and adrs are still missing.\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, checklist_item, adrs\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): Title is unclear ('Look only where it matters', 'no browser looks') and the ticket doesn't say what changes for a release.; plainer title: Skip the browser check for releases that change no page\nSuggestions (not applied): Suggest a change to 0181 (priority note): confirm the lane, since the ticket changes release tooling rather than money\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 521,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 182,
+   "lane": "project-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 522,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 182,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Standard \u00a75 requires a due date, and the stored 2026-12-03 is kept because Jason's 2026-12-02 ruling is acted on, not reset. Standard \u00a78 requires the mockup review before Building for the intake page, and goal, done when and adrs are still missing.\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, checklist_item, adrs, design\nCognitive Load & Simplicity Guardian (15): Too big for one release: four intents, reference uploads, conflict checks, ADR display, a draft preview and an approval step are separate pieces.; plainer title: Create new ticket: preview a draft before it is queued\nSuggestions (not applied): Suggest a change to 0181 (priority note): reconcile 'After launch' with Jason's direct ruling for this ticket | Suggest a change to 0180 \u00a78 (design before build): mockup review before Building for the intake page\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 523,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 149,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Standard \u00a75 requires a due date, and the stored 2026-12-03 is kept. Stuck releases block the release path, but the ticket names no checklist item, so the indirect link to standard \u00a72 R5 must be stated along with goal, done when and adrs.\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, checklist_item, adrs\nCognitive Load & Simplicity Guardian (15): Title uses internal terms ('after-look verdict', 'staged') that a new reader can't follow.; plainer title: Releases that pass their check don't move on (#351, #353)\nSuggestions (not applied): Suggest a change to 0181 \u00a73: name the release-speed checklist item this ticket ticks\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 524,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 153,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): R5 (standard \u00a72) needs each ticket to name its checklist item, live harm or money link, and this one names none, so it can't be built until it does. The due date of 2026-12-04 is the ticket's own, kept as stored and not standard-set (\u00a75), and the Customer Service Manager role needs confirming against it-manager (\u00a75).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, owner, done_when, checklist_item, adrs\nProposed: goal: Gap: the parent goal, owner, measure and decision are missing (\u00a75); done when: Gap: suggested, the pre-flight run completes on schedule for 7 days.\nBlocking: gap: name the release or check the stall holds (nightly pre-flight at 0 of 193 since Nov 29), and the live harm or checklist item it ticks.\nCognitive Load & Simplicity Guardian (15): The ticket doesn't say which release or check the stall holds, or what the failure costs. The role and lane also need confirming.; plainer title: Nightly pre-flight is stuck at 0 of 193 checks\nSuggestions (not applied): Suggest a change to R5 (\u00a72): the ticket names the live harm or checklist item it ticks, or it is parked | Suggest a change to the ticket's role: confirm Customer Service Manager or it-manager as the owning lane\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 525,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 32,
+   "adrs": [
+    "0181"
+   ],
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 526,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 32,
+   "hold": "Parked by the PM (8): Marked as a Launch Checklist item but names no item, so R5 (CLAUDE.md; 0181 \u00a72) can't confirm a link; it is logged, not built. Priority 3 with nobody working it allows a park.",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 527,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 32,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): park.\nPM (8): Marked as a Launch Checklist item but names no item, so R5 (CLAUDE.md; 0181 \u00a72) can't confirm a link; it is logged, not built. Priority 3 with nobody working it allows a park.\nPriority proposed: 3 (the code levels; a person accepts).\nMissing: goal, owner, done_when, checklist_item\nCognitive Load & Simplicity Guardian (15): The checklist item it ticks is not named, so R5 cannot be checked. Goal, done-when and decision are missing. The due date falls before the Dec 22 freeze.; plainer title: Back up the parts that have no backup\nSuggestions (not applied): Suggest a change to the Launch Checklist (V12): name the item this ticket ticks, measured on live, before it is re-queued.\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 528,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 100,
+   "hold": "Parked by the PM (8): It is priority 3 with nobody working it, and no Launch Checklist item is named, so R5 logs it rather than builds it (standard.md \u00a72). When built, changing a page needs its design mockup approved first (standard.md \u00a78).",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 529,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 100,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): park.\nPM (8): It is priority 3 with nobody working it, and no Launch Checklist item is named, so R5 logs it rather than builds it (standard.md \u00a72). When built, changing a page needs its design mockup approved first (standard.md \u00a78).\nPriority proposed: 3 (the code levels; a person accepts).\nMissing: goal, done_when, checklist_item, adrs, design\nProposed: goal: the Launch Checklist item this ticket ticks, named by its executive; done when: owners add hours at claim on live, with the design approved and the check passing on live.\nSuggestions (not applied): Suggest a change to 0181 (priority note): P3 band | Suggest a change to the Launch Checklist: name the item this ticket ticks, or park it as After launch\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 530,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 110,
+   "adrs": [
+    "0180"
+   ],
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 531,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 110,
+   "lane": "accounting-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 532,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 110,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): keep.\nPM (8): Real-money checks need Tier 4 review and a person's check (standard.md \u00a74; 0180 \u00a74), so the ticket stays open. The merge into #109 is not made until #109's record is checked and the same checklist item is cited (\u00a77, R3).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, checklist_item\nProposed: goal: the Launch Checklist item for the payments checklist, named by its executive; done when: the payments checklist passes in the sandbox, and its check passes on live.\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): It duplicates launch gate 5 (#109), so it should merge rather than stand as its own ticket.; plainer title: Run the payments checklist on test accounts\nSuggestions (not applied): Suggest a change to the Launch Checklist: name one item for the payments checklist, not two (\u00a72, R5). | Suggest a change to the ADR manager: check #109's record and cite the evidence that #110 and #109 are the same item (\u00a77, R3).\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 533,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 141,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Core-only trials and grants touch billing, so the Tier 4 review applies (standard.md \u00a74). It is priority 2 with a person's setting, so it cannot be parked under the rule; its lane stays null until a person confirms the role's mapping (\u00a75).\nPriority proposed: 2 (the code levels; a person accepts).\nMissing: goal, done_when, checklist_item, lane, adrs\nProposed: goal: Core-only trials and grants after launch; owner: Release & QA Engineering Lead (mapping to be confirmed); measure: as written; due 2027-01-15; done when: Trials and grants run as written, with the Tier 4 review recorded.\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): \"Core-only\" is unclear jargon, and the done-when \"run as written\" points at nothing. The work touches billing, so it needs its money review named.; plainer title: Trials and grants during the pilot, core features only\nSuggestions (not applied): Suggest a change to 0180 (\u00a74): name the Tier 4 review for trials and grants that touch billing. | Suggest a change to the Launch Checklist: state whether this is After launch, with its date (\u00a72, R5). | Suggest a change to Work queue lane mapping: confirm the owner's lane for this ticket (\u00a75).\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 534,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 142,
+   "hold": "Parked by the PM (8): Under standard \u00a72 (R5) it is marked 'After launch (provisional)' with no checklist item, live harm or money link, so it is parked and not built. Its owner, Data & Trust Governance Lead, is not in TeamRoster::LANES, so the lane stays null pending a person's confirmation of the m",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 535,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 142,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): park.\nPM (8): Under standard \u00a72 (R5) it is marked 'After launch (provisional)' with no checklist item, live harm or money link, so it is parked and not built. Its owner, Data & Trust Governance Lead, is not in TeamRoster::LANES, so the lane stays null pending a person's confirmation of the mapping (standard \u00a75).\nPriority proposed: 3 (the code levels; a person accepts).\nMissing: goal, done_when, checklist_item, lane\nProposed: goal: -; done when: Stories published under the privacy check.\nBlocking: privacy.\nCognitive Load & Simplicity Guardian (15): Four jobs in one ticket: maker stories, product stories, a magazine style, and contributors' own journeys. Each needs its own release.; plainer title: Publish maker and product stories from January\nSuggestions (not applied): Suggest a change to 0180 (\u00a74): name the privacy review for contributors' journeys.\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 536,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 143,
+   "hold": "Parked by the PM (8): Under standard \u00a72 (R5) it is 'After launch (provisional)' with no checklist, live harm or money link, so it is parked and not built. Its owner role is not in TeamRoster::LANES, so the lane stays null pending a person's confirmation (standard \u00a75), and any Native-maker outreach n",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 537,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 143,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): park.\nPM (8): Under standard \u00a72 (R5) it is 'After launch (provisional)' with no checklist, live harm or money link, so it is parked and not built. Its owner role is not in TeamRoster::LANES, so the lane stays null pending a person's confirmation (standard \u00a75), and any Native-maker outreach needs the Tier 4 review (standard \u00a74).\nPriority proposed: 3 (the code levels; a person accepts).\nMissing: goal, done_when, checklist_item, adrs, lane\nProposed: goal: -; done when: Relationships formed through multipliers only.\nBlocking: nations.\nCognitive Load & Simplicity Guardian (15): \"Multipliers\" and \"Native makers\" need plain explanation, and the rule for outreach to a nation is unclear. A Tier 4 review is needed first.; plainer title: Contact Native makers only through pilot partners\nSuggestions (not applied): Suggest a change to 0180 (\u00a74): name the Tier 4 review for Native-maker relationships.\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 538,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 177,
+   "adrs": [
+    "0180"
+   ],
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 539,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 177,
+   "lane": "project-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 540,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 177,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): keep.\nPM (8): Under CLAUDE.md R20 and standard \u00a77 the ticket asks a person to rule on the roster, so it stays open in its Work-queue thread and is not parked. Its person-set priority 1 is kept under standard \u00a71 while it waits.\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, checklist_item\nBlocking: gap: a Founder ruling on the roster (0180).\nCognitive Load & Simplicity Guardian (15): Three separate jobs in one title: the roster decision, the code's role list, and the pre-flight stall route. The roster needs a person's ruling.; plainer title: Make the code's role list match decision 0180\nSuggestions (not applied): Suggest a change to 0181 (priority note): a person confirms whether priority 1 still holds, since R5 gives no link to a gate.\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 541,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 214,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): It protects money, so it passes R5 as a money link (standard \u00a72). Its ADR attachment is set to commercial.md \u00a75 ('In the books' / 'Brought forward'), which satisfies \u00a75 and R3; priority stays unset because no person has set one.\nMissing: goal, done_when\nProposed: goal: Owner to name: log the expenses Jason paid personally, with its measure (entries logged against his records) and a due date; done when: Owner to set: the first release logs each personally paid expense from the records Jason gives, checked by the Accounting Manager.\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): Title is plain, but the goal and attached decision are missing, so the ticket cannot be built yet. Done-when is blank.; plainer title: Log expenses Jason paid personally in the ledger (register, release 1)\nSuggestions (not applied): Suggest a change to 0181 (priority note): a priority level for this money item, for a person to accept (\u00a71, \u00a73).\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 542,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 215,
+   "due": "2026-12-09",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 543,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 215,
+   "adrs": [
+    "0181"
+   ],
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 544,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 215,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): The before-and-after check stopped release #405 for fewer rows, but the release is not live, so no live harm is shown and the live-harm link is removed (standard \u00a72, R5). Priority is left unset for a person to accept (\u00a71), and the row-drop question sits in the data block.\nMissing: goal, done_when, due\nProposed: goal: Owner to name: confirm whether the 241 to 216 row drop on /admin/config/control is intended, with the measure of a yes or no answer; done when: Owner to set: the release's named intended drop is recorded or the release is fixed, checked by the before-and-after check.\nBlocking: data.\nCognitive Load & Simplicity Guardian (15): Title is a raw check message, not a plain statement of the problem. Lane is not set, and done-when is blank.; plainer title: Check if the admin config page lost rows (241 before, 216 after)\nSuggestions (not applied): Suggest a change to 0180 \u00a74 (data): confirm whether the 241 to 216 row drop is intended before any release goes live.\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 545,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 216,
+   "adrs": [
+    "0181"
+   ],
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 546,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 216,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): This is the fixed build for release #405, which withdrew itself and is not live, so it names no live harm (standard \u00a72, R5). Its Needs Founder brief rule rests on CLAUDE.md R20 and 0181, which are now attached (\u00a75, R3), and priority stays unset.\nMissing: goal, done_when, due\nProposed: goal: Owner to name: send the fixed build of release #405 with its measure (the release goes live after its checks pass); done when: Owner to set: the fixed build passes its checks and goes live under the release process.\nCognitive Load & Simplicity Guardian (15): Title names two unrelated rules (Needs Founder brief, and Site health), so it is two tickets. Done-when and ADR are missing.; plainer title: Release #405 fixed build (fewer-rows block)\nSuggestions (not applied): Suggest a change to 0181 (priority note): none beyond the live-harm priority proposed above.\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 547,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 225,
+   "adrs": [
+    "0181"
+   ],
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 548,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 225,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): The trips API echoes database error text to guests, which is a live harm (standard \u00a72, R5), so priority 1 is kept as already on the ticket. The due date is set to 2026-12-09, the zero-late-P1 target in 0181 \u00a73 (step 2), and the goal still needs an owner and measure (\u00a75).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, checklist_item, adrs, done_when, lane\nProposed: goal: Stop the trips API echoing database error text; owner: IT Manager; measure: a failing trips request returns generic text on live, checked as a guest; done when: On live, a failing trips request returns a generic error with no database text, checked as a guest.\nBlocking: live harm.\nCognitive Load & Simplicity Guardian (15): The title uses internal jargon (Trips API, echoes database error text) that a guest or manager would not read as a plain problem.; plainer title: Stop trip errors showing guests database text\nSuggestions (not applied): Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket | Suggest a change to standard \u00a75: name the goal and decision\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 549,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 226,
+   "adrs": [
+    "0181",
+    "0180"
+   ],
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 550,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 226,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Tag cards serve hidden or held things from cache, a live harm (standard \u00a72, R5), so priority 1 is kept as already on the ticket. The page changes, so design before build applies (standard \u00a78) and the mockup at 1280 and 390 from the UI/UX designer (27) with PM approval must be recorded before Building; due is set to 2026-12-09 per 0181 \u00a73.\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, checklist_item, adrs, done_when, lane, design\nProposed: goal: Stop tag cards serving hidden or held things from cache; owner: IT Manager; measure: a hidden or held thing leaves its tag card at once on live; done when: On live, a hidden or held thing disappears from its tag card at once, checked on the tag-card page.\nBlocking: live harm.\nCognitive Load & Simplicity Guardian (15): The ticket mixes a design sign-off (mockups, approvals) with the cache fix, so the done-when is not the only result; the design step is a gate, not the outcome.; plainer title: Hidden or held items stop showing on tag cards\nSuggestions (not applied): Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket | Suggest a change to standard \u00a78: the mockup at 1280 and 390 from the UI/UX designer (27) and the PM's design approval are needed before Building\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 551,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 227,
+   "adrs": [
+    "0181",
+    "0180"
+   ],
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 552,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 227,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): The email revert can create a duplicate address, a live harm (standard \u00a72, R5), so priority 1 is kept as already on the ticket. Due is set to 2026-12-09 per 0181 \u00a73 (step 2), and the goal still needs an owner and measure (\u00a75).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, checklist_item, adrs, done_when, lane\nProposed: goal: Stop the email revert creating a duplicate address; owner: IT Manager; measure: a revert to an address in use is refused on live; done when: On live, an email revert to an address in use is refused, checked on the revert path.\nBlocking: live harm.\nSuggestions (not applied): Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket | Suggest a change to standard \u00a75: name the goal and decision\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 553,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 228,
+   "adrs": [
+    "0180"
+   ],
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 554,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 228,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Password reset and register can be used to mail-bomb, a live harm (standard \u00a72, R5), so priority 1 is kept as already on the ticket. It touches privacy, so the Tier 4 review under 0180 \u00a74 must be recorded before live release, and due is set to 2026-12-09 per 0181 \u00a73.\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, checklist_item, done_when, lane\nProposed: goal: Throttle mail sent by password reset and register; owner: IT Manager; measure: repeated requests to one address or IP are throttled on live; done when: On live, repeated reset or register requests to one address or IP are throttled, with the Tier 4 review recorded.\nBlocking: privacy.\nCognitive Load & Simplicity Guardian (15): Two separate endpoints (password reset and register) need throttling, and a Tier 4 privacy review must come first; this is more than one release.; plainer title: Stop password reset and sign-up being used to spam email\nSuggestions (not applied): Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket | Suggest a change to standard \u00a75: name the goal and decision\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 555,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 245,
+   "lane": "accounting-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 556,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 245,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Protects money under R5 (standard \u00a72), so it stays priority 1 with no band set (\u00a73a is suggestion-only). Goal, decision, done-when and due are still missing, and no decision is named until the ADR manager checks (\u00a75, \u00a77).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, due, checklist_item, adrs\nProposed: goal: The AI spend backstop trips on a DB error (owner: Accounting Manager; measure: check passes on live; due to be set by a person); done when: A failed spend query trips the backstop on live, with the check recorded.\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): 'Fails open' and 'backstop' are jargon.; plainer title: AI spend cap does not trip when the database errors\nSuggestions (not applied): Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (\u00a73a).\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 557,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 246,
+   "lane": "accounting-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 558,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 246,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Protects money under R5 (standard \u00a72), so it stays priority 1 with no band set (\u00a73a is suggestion-only). Goal, decision, done-when and due are still missing, and adrs stays empty until the ADR manager names one (\u00a75, \u00a77).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, due, checklist_item, adrs\nProposed: goal: Parallel AI asks can't overrun credits (owner: Accounting Manager; measure: check passes on live; due to be set by a person); done when: Parallel asks are refused past the credit limit on live, with the check recorded.\nBlocking: money.\nSuggestions (not applied): Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (\u00a73a).\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 559,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 247,
+   "adrs": [
+    "0180",
+    "0178"
+   ],
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 560,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 247,
+   "lane": "accounting-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 561,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 247,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): recordPayment touches the money territory, so Tier 4 review applies before live (\u00a74, territory 1), and it stays priority 1 with no band set (\u00a73a). Goal, done-when and due still need a person to set them (\u00a75).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, due, checklist_item, adrs\nProposed: goal: Recording a payment takes the payment lock (owner: Accounting Manager; measure: check passes on live; due to be set by a person); done when: Concurrent payments are recorded once on live, with the Tier 4 review recorded.\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): 'Payment lock' and 'recordPayment' are code names. The done-when adds the Tier 4 review, which is a gate, not the outcome.; plainer title: Two payments recorded at the same moment can clash\nSuggestions (not applied): Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (\u00a73a).\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 562,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 248,
+   "adrs": [
+    "0180",
+    "0178"
+   ],
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 563,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 248,
+   "lane": "accounting-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 564,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 248,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): The payment dedupe key touches the money territory, so Tier 4 review applies before live (\u00a74, territory 1), and it stays priority 1 with no band set (\u00a73a). Goal, done-when and due still need a person to set them (\u00a75).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, due, checklist_item, adrs\nProposed: goal: Payment dedupe keys don't merge real payments or double-post across a minute (owner: Accounting Manager; measure: check passes on live; due to be set by a person); done when: Dedupe holds across a minute boundary on live, with the Tier 4 review recorded.\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): 'Dedupe key' is jargon, and the done-when adds the Tier 4 review.; plainer title: Duplicate-payment check can merge real payments or double-post\nSuggestions (not applied): Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (\u00a73a).\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 565,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 249,
+   "adrs": [
+    "0180"
+   ],
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 566,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 249,
+   "lane": "accounting-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 567,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 249,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): The card-before-ledger charge is a money item under Tier 4 review (\u00a74, territory 1), and it stays priority 1 with no band set (\u00a73a). Goal, mockup, design approval, done-when and due are missing (\u00a75, \u00a78).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, due, checklist_item, adrs, design\nProposed: goal: A card is never charged before its ledger entry is written (owner: Accounting Manager; measure: check passes on live; due to be set by a person); done when: A failed ledger write refuses the charge on live, with the Tier 4 review recorded and the mockup approved.\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): The done-when bundles the ledger refusal, the Tier 4 review and the mockup approval.; plainer title: Card is charged before its ledger entry is written\nSuggestions (not applied): Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (\u00a73a).\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 568,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 251,
+   "lane": "accounting-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 569,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 251,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Refunded orders keep downloads, a money item in territory 1, so Tier 4 review must be recorded before live (\u00a74); it stays priority 1 with no band set (\u00a73a). Goal, decision, done-when and due are still missing (\u00a75).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, due, checklist_item, adrs\nProposed: goal: Refunded orders stop their downloads (owner: Accounting Manager; measure: check passes on live; due to be set by a person); done when: A refunded order's downloads are refused on live, with the Tier 4 review recorded before live and the check recorded.\nBlocking: money.\nSuggestions (not applied): Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (\u00a73a). | Suggest a change to the ADR manager's check: decide whether this shares 240's fix (both cite the same root).\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 570,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 252,
+   "lane": "accounting-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 571,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 252,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Overselling seats and rental dates is a money item in territory 1, so Tier 4 review must be recorded before live (\u00a74); it stays priority 1 with no band set (\u00a73a). adrs stays empty until the ADR manager names a decision (\u00a77).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, due, checklist_item, adrs\nProposed: goal: Seats and rental dates can't be oversold (owner: Accounting Manager; measure: check passes on live; due to be set by a person); done when: Concurrent buyers can't oversell on live, with the Tier 4 review recorded before live and the check recorded.\nBlocking: money.\nSuggestions (not applied): Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (\u00a73a).\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 572,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 255,
+   "lane": "accounting-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 573,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 255,
+   "record": {
+    "kind": "decision",
+    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Protects money under R5 (standard \u00a72), so it stays priority 1 as already set (\u00a71). Its title says intent is unconfirmed, so the goal and decision are missing (\u00a75), and a Tier 4 review is needed before live (\u00a74); a billing-rule change would go to Tier 5.\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: checklist_item, adrs\nProposed: goal: The AI cover split across co-owners matches the owner's confirmed intent. Owner: Accounting Manager. Measure: the check passes on live. Due: 2026-12-22. Decision: none applies until intent is confirmed.; done when: The confirmed cover split is checked on live, and the Tier 4 review is recorded before live; a billing-rule change goes to Tier 5 first..\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): Title is not plain: 'M25: AI cover multiplied across co-owners (confirm intent)' names an internal code and a question rather than the change. Scope is two things at once: confirming the intended cover split and then changing AI cover amounts, which may need Tier 4 or Tier 5 review. The PM's proposed done_when is not one clear done-when: it depends on intent being confirmed first and gives no measurable check. The goal field is also empty.; plainer title: Decide how AI cover is split across co-owners, then set the matching rule\nSuggestions (not applied): Suggest a change to 0181 (priority note): the P1 band is a suggestion only (standard \u00a73a); drop band_suggestion P1. | Suggest a change to 0180 (\u00a74): if the fix changes a billing rule, route it to Tier 5 for Jason's ruling. | Suggest a change to the ticket's source: cite where priority 1 was set, once known (\u00a71).\nOperations & Policy Director (16): no rule broken.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 574,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 154,
+   "withdraw": "Duplicate of #205: merged by the Project Manager (8) (#151 job 1; Tier 3; the Operations & Policy Director (16) re-check passed). This is the before-and-after check's record for release #369, which withdrew itself (ticket 205 holds the send-the-fixed-build step). The privacy stop (0066 included) is ",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 575,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 205,
+   "record": {
+    "kind": "decision",
+    "body": "#154 merged into this ticket by the Project Manager (8) (#151 job 1; 16 re-check passed): This is the before-and-after check's record for release #369, which withdrew itself (ticket 205 holds the send-the-fixed-build step). The privacy stop (0066 included) is carried by that release, so it merges there (standard.md \u00a77, R3). No priority or due date is set.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 576,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 190,
+   "withdraw": "Duplicate of #212: merged by the Project Manager (8) (#151 job 1; Tier 3; the Operations & Policy Director (16) re-check passed). Release #392 withdrew itself (ticket 212), and this stop is its overlapping-controls failure on the money page. The launch field protects money (provisional), so the fix ",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 577,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 212,
+   "record": {
+    "kind": "decision",
+    "body": "#190 merged into this ticket by the Project Manager (8) (#151 job 1; 16 re-check passed): Release #392 withdrew itself (ticket 212), and this stop is its overlapping-controls failure on the money page. The launch field protects money (provisional), so the fix goes with that release (standard.md \u00a72, \u00a74 item 1). No priority or due date is set.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 578,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 197,
+   "withdraw": "Duplicate of #213: merged by the Project Manager (8) (#151 job 1; Tier 3; the Operations & Policy Director (16) re-check passed). Release #399 withdrew itself (ticket 213), and this stop is its Edit-button failure. It merges there (standard.md \u00a77, R3). The launch field says After launch (provisional",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 579,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 213,
+   "record": {
+    "kind": "decision",
+    "body": "#197 merged into this ticket by the Project Manager (8) (#151 job 1; 16 re-check passed): Release #399 withdrew itself (ticket 213), and this stop is its Edit-button failure. It merges there (standard.md \u00a77, R3). The launch field says After launch (provisional), so it is not a live harm.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 580,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 209,
+   "withdraw": "Duplicate of #158: merged by the Project Manager (8) (#151 job 1; Tier 3; the Operations & Policy Director (16) re-check passed). Duplicate: its title is the same text as 158 ('The Work queue shows what each session is doing, within a minute'). Merged into 158 with its fixed-build step kept there.",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 581,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 158,
+   "record": {
+    "kind": "decision",
+    "body": "#209 merged into this ticket by the Project Manager (8) (#151 job 1; 16 re-check passed): Duplicate: its title is the same text as 158 ('The Work queue shows what each session is doing, within a minute'). Merged into 158 with its fixed-build step kept there.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 582,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 210,
+   "withdraw": "Duplicate of #182: merged by the Project Manager (8) (#151 job 1; Tier 3; the Operations & Policy Director (16) re-check passed). Duplicate: it rebuilds the intake drafts of 182 ('Create new ticket: founder intake ... a draft preview') under release #384. Merged into 182 so the intake has one owner.",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 583,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 182,
+   "record": {
+    "kind": "decision",
+    "body": "#210 merged into this ticket by the Project Manager (8) (#151 job 1; 16 re-check passed): Duplicate: it rebuilds the intake drafts of 182 ('Create new ticket: founder intake ... a draft preview') under release #384. Merged into 182 so the intake has one owner.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 584,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 156,
+   "withdraw": "Duplicate of #206: merged by the Project Manager (8) (#151 job 1; Tier 3; the Operations & Policy Director (16) re-check passed). Release #372 withdrew itself (ticket 206), and the launch field names a live harm, so the fix belongs with that release's fixed build (standard \u00a72 R5). The lane stays nul",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 585,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 206,
+   "record": {
+    "kind": "decision",
+    "body": "#156 merged into this ticket by the Project Manager (8) (#151 job 1; 16 re-check passed): Release #372 withdrew itself (ticket 206), and the launch field names a live harm, so the fix belongs with that release's fixed build (standard \u00a72 R5). The lane stays null because its role is not in TeamRoster::LANES, pending a person's confirmation (standard \u00a75); the proposed priority 1 is for a person to accept.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 586,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 157,
+   "withdraw": "Duplicate of #207: merged by the Project Manager (8) (#151 job 1; Tier 3; the Operations & Policy Director (16) re-check passed). Release #373 withdrew itself (ticket 207), carrying the same missing-rows stop, and the launch field names a live harm (standard \u00a72 R5). The lane stays null because its r",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 587,
+   "at": "2026-12-03T20:22:24Z"
+  },
+  {
+   "id": 207,
+   "record": {
+    "kind": "decision",
+    "body": "#157 merged into this ticket by the Project Manager (8) (#151 job 1; 16 re-check passed): Release #373 withdrew itself (ticket 207), carrying the same missing-rows stop, and the launch field names a live harm (standard \u00a72 R5). The lane stays null because its role is not in TeamRoster::LANES, pending a person's confirmation (standard \u00a75); the proposed priority 1 is for a person to accept.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
+   "n": 588,
+   "at": "2026-12-03T20:22:24Z"
   }
  ],
- "last_n": 514
+ "last_n": 588
 }
