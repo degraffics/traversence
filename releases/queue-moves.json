@@ -1,256 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
-   "id": 201,
-   "record": {
-    "kind": "result",
-    "body": "Release #406 (needs-founder-2.zip) live 19:48:04 UTC: its before-and-after check passed, with the intended row drop named; its live checks passed (PHP parses, 4 pages answer, no new fatal errors). Waiting on the session manager's sync and byte check.",
-    "role": "Builder"
-   },
-   "n": 222,
-   "at": "2026-12-03T19:48:33Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kntsJMoy7fLgSSyhy)",
-   "id": 200,
-   "take": true,
-   "n": 223,
-   "at": "2026-12-03T19:49:06Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kntsJMoy7fLgSSyhy)",
-   "id": 200,
-   "record": {
-    "kind": "start",
-    "body": "Release 2 (session silence, incident kind, preflight 30-day token warning + email, DesignGate auto-approve, live-read preflight) taken by one-shot Builder session_01CXLi5kntsJMoy7fLgSSyhy; planning against plan-2026-12-03.md item 2 and moves 162, 171, 181, 216.",
-    "role": ""
-   },
-   "n": 224,
-   "at": "2026-12-03T19:49:09Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 201,
-   "record": {
-    "kind": "result",
-    "body": "Live, synced and byte-checked: release #406 (needs-founder-2.zip) published 19:48:04 UTC. The 3-way sync started by itself at 19:49 UTC (8eb682be), and all 5 files byte-match the mirror (control-console.php, GaugeTasks.php, SiteHealth.php, faq.md, admin-control.js).",
-    "role": ""
-   },
-   "n": 225,
-   "at": "2026-12-03T19:50:33Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 200,
-   "record": {
-    "kind": "result",
-    "body": "O1 passes: #406's Live event started the 3-way sync by itself with the new GITHUB_SYNC_TOKEN (Sync 19:49 UTC, 8eb682be, about 2 minutes after publish). The manual-sync fallback is no longer needed; sync tickets for the session manager stop.",
-    "role": ""
-   },
-   "n": 226,
-   "at": "2026-12-03T19:50:35Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
-   "id": 201,
-   "stage": "confirmation",
-   "note": "#406 live 19:48, synced 19:49 (8eb682be), 5 files byte-match; hand-off handoffs/session-jobs/handoff-201.md (PR #1934)",
-   "n": 227,
-   "at": "2026-12-03T19:51:08Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
-   "id": 201,
-   "record": {
-    "kind": "end",
-    "body": "Done: #406 live, synced, byte-checked; claims returned; hand-off in main (PR #1934).",
-    "role": "Builder"
-   },
-   "n": 228,
-   "at": "2026-12-03T19:51:11Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kntsJMoy7fLgSSyhy)",
-   "id": 200,
-   "stage": "planning",
-   "note": "Plan for r2: handoffs/session-jobs/plan-200-r2.md on branch claude/t200-r2; with the ADR manager (O-a threshold, O-b tests, O-c rule).",
-   "n": 229,
-   "at": "2026-12-03T19:51:15Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 200,
-   "record": {
-    "kind": "decision",
-    "body": "Jason (2026-12-03 ~19:50 UTC, via the CEO): 'Pm is not session manager.' Prioritization is the Project Manager's (8, 0180), not the session manager's. The session manager assigns sessions and runs releases; the PM orders the work, and 'pull the next ticket' follows the PM's order. No ranking was applied to the queue by the session manager. The priority rule in 0181's note (PR #1933) is the CEO's, given to the PM to confirm. handoffs/session-manager.md updated (PR #1935).",
-    "role": ""
-   },
-   "n": 230,
-   "at": "2026-12-03T19:51:32Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 200,
-   "record": {
-    "kind": "decision",
-    "body": "Jason (~20:00 UTC, via the CEO): 'Project Manager session, no, it is system agent.' The PM (8) is the site's system agent (TeamRunner, 0180; R0), never a session. The PM session (session_01CXLi5hzYX7vuZDuoToKieu) was archived without making any moves. Ranking becomes #151's code step; until then, a batch job under #151 does it, and its moves are applied as 'Project Manager (8) (system agent, batch <id>)'. Notes: PR #1936.",
-    "role": ""
-   },
-   "n": 231,
-   "at": "2026-12-03T19:52:23Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 151,
-   "record": {
-    "kind": "decision",
-    "body": "Scope added (CEO, Jason's direction ~20:00 UTC): the priority rule in 0181's dated note (PR #1933) becomes the PM agent's own code step. It computes each ticket's band (P1\u2013P4) and rank from its Checklist item, due date and blocks, at intake and on every move (R38: events, not timers). P1 now: right after #200 r2, or folded into it if that fits under 200k. Interim: a batch re-rank under this ticket, applied as 'Project Manager (8) (system agent, batch <id>)'. ADR check first.",
-    "role": ""
-   },
-   "n": 232,
-   "at": "2026-12-03T19:52:25Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 151,
-   "due": "2026-12-06",
-   "n": 233,
-   "at": "2026-12-03T19:52:27Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jwKMD5BeM7zQyYqFk)",
-   "id": 200,
-   "design": {
-    "kind": "review",
-    "role": "uiux-manager",
-    "verdict": "pass",
-    "note": "r2 (claude/t200-r2), text-only on existing panels: spend line on 'Sessions on it' (only when recorded), grey per-hand-off tags, the PM line's two waits and its hint, the GitHub line amber within 30 days with the fix link and red when expired, the Founder email with the token page and preflight#pf-svc-github link (R21): words true, no layout change. Suggest only: the incident badge 'R6 broken' reads as code to a role; 'Hand-off rule broken' with title 'R6' says the same in plain words."
-   },
-   "n": 234,
-   "at": "2026-12-03T19:58:15Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 151,
-   "record": {
-    "kind": "decision",
-    "body": "Jason (~20:05 UTC, via the CEO): 'Batch was not as useful as I need it to be and the queue must be brought up to current standards so let's ensure we use the batch api correctly and have it address fixing the queue directly with the pm and his team.' First job of #151, P1: 'Queue to standard', run by the PM agent (8) and his team (0180's roster, roles confirmed by the ADR manager; each role's system prompt is its own TeamRunner::ruleData rule text). Each open ticket is checked against the cited standard: 0181's priority note; R3/R20 decisions; goal, scope, done-when, lane and owner; R6 sizing; today's rulings; duplicates and obsolete tickets. Input: the full export, in chunks of about 20. Output: strict JSON per ticket. One Haiku pass, then one Operations & Policy Director (16) check. A session applies the result by script as 'Project Manager (8) (system agent, batch <id>)'. Anything flagged, or touching a ticket Jason created or ruled on, goes to the CEO first. Budget: it must fit within the remaining 0.50, estimated before submit. Waits on #200 r2's live-read export fix.",
-    "role": ""
-   },
-   "n": 235,
-   "at": "2026-12-03T19:59:01Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kntsJMoy7fLgSSyhy)",
-   "id": 200,
-   "record": {
-    "kind": "result",
-    "body": "Built and tested on Sync 9edb045, not sent: silence.php 49/49, watch.php 38/38, preflight-stall 12/12; gate/dispatch same single bench failure as the live files. Waiting on the ADR manager (O-a/O-b/O-c), the UI/UX manager's text review, and #201's needs-founder-2.zip going live (staging one at a time).",
-    "role": ""
-   },
-   "n": 236,
-   "at": "2026-12-03T19:59:28Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-security",
-    "what": "S01: Map pins expose exact location of confidential listings",
-    "why": "Wave 3 live check 2026-12-03 (s01 f01, extract-security.md): Map view returns exact lat/lon and phone for every pin with no ListingSafety::isConfidential filter, signed-out callers included. Evidence: traverse-3way-sync main sync-storage/api/search_listings.php:407-424.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-search_listings-php/f01",
-    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/search_listings.php:407-424 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 237,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-security",
-    "what": "S02: Email revert does not force a password reset",
-    "why": "Wave 3 live check 2026-12-03 (s02 f02, extract-security.md): The revert transaction restores the email and bumps the session version; the forced password reset its comment states is not implemented. Evidence: traverse-3way-sync main sync-storage/api/auth/email/revert.php:61-84.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-revert-php/f02",
-    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/auth/email/revert.php:61-84 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 238,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-security",
-    "what": "S03: Sign-in has no brute-force limiter",
-    "why": "Wave 3 live check 2026-12-03 (s03 f03, extract-security.md): No sign-in failure limiter exists; Captcha::verify returns early while the Turnstile keys are unset (verify live .env). Evidence: traverse-3way-sync main sync-storage/api/auth/login.php:14,27-31; sync-app/lib/Captcha.php:20,45.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-login-php/f03",
-    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/auth/login.php:14,27-31 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 239,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-security",
-    "what": "S05: Search ?removed= staff block is a GET with no CSRF",
-    "why": "Wave 3 live check 2026-12-03 (s05 f05, extract-security.md): A staff GET ?removed= calls SuggestionFlags::remove with the staff id (sets blocked=1) with no CSRF token; SameSite=Lax allows top-level GET. Evidence: traverse-3way-sync main sync-storage/api/search.php:68-71.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-search-php/f05",
-    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/search.php:68-71 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 240,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-security",
-    "what": "S07: Trips API echoes database error text, guests included",
-    "why": "Wave 3 live check 2026-12-03 (s07 f07, extract-security.md): catch (RuntimeException) echoes getMessage(); PDOException extends it, and guest actions run in the same try. Evidence: traverse-3way-sync main sync-storage/api/trips.php:157-159.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-trips-php/f07",
-    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/trips.php:157-159 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 241,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-security",
-    "what": "S09: Tag cards keep serving hidden or held things from cache",
-    "why": "Wave 3 live check 2026-12-03 (s09 f09, extract-security.md): PageCache 3600s plus browser max-age=600 and nothing clears tagcard: keys, so a hidden or held thing is served up to ~70 min. Evidence: traverse-3way-sync main sync-storage/api/tag-card.php:15,17.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-tag-card-php/f09",
-    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/tag-card.php:15,17 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 242,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-security",
-    "what": "S11: Email revert can create a duplicate address",
-    "why": "Wave 3 live check 2026-12-03 (s11 f11, extract-security.md): UPDATE users SET email has no collision check (confirm-change.php:37 has one); no UNIQUE(email) found in the mirror (verify schema). Evidence: traverse-3way-sync main sync-storage/api/auth/email/revert.php:80-81.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-revert-php/f11",
-    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/auth/email/revert.php:80-81 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 243,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
    "new": {
     "gauge": "area:gate-security",
     "what": "S14: Password reset and register can be used to mail-bomb",
@@ -3794,7 +3544,230 @@
    "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
    "n": 621,
    "at": "2026-12-03T20:24:23Z"
+  },
+  {
+   "id": 103,
+   "lane": "it-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 622,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "id": 106,
+   "lane": "it-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 623,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "id": 107,
+   "lane": "it-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 624,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "id": 113,
+   "lane": "it-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 625,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "id": 175,
+   "lane": "it-manager",
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 626,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "id": 175,
+   "record": {
+    "kind": "decision",
+    "body": "Lane it-manager (the ADR manager: no Data & Trust Governance slug in TeamRoster::LANES; 0180 G1 gives roles 23\u201325 to that Lead, the IT Manager's other half). Gap: the V12 lanes in code, already its own ticket. #151.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 627,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "id": 103,
+   "record": {
+    "kind": "decision",
+    "body": "Lane it-manager: set (the ADR manager; live TV_WQ_ALIAS maps IT Manager to Release & QA Engineering Lead, sync-app/admin/control-console.php:1753; 0180 G1 note, roles 20\u201322). #151.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 628,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "id": 106,
+   "record": {
+    "kind": "decision",
+    "body": "Lane it-manager: set (the ADR manager; live TV_WQ_ALIAS maps IT Manager to Release & QA Engineering Lead, sync-app/admin/control-console.php:1753; 0180 G1 note, roles 20\u201322). #151.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 629,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "id": 107,
+   "record": {
+    "kind": "decision",
+    "body": "Lane it-manager: set (the ADR manager; live TV_WQ_ALIAS maps IT Manager to Release & QA Engineering Lead, sync-app/admin/control-console.php:1753; 0180 G1 note, roles 20\u201322). #151.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 630,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "id": 113,
+   "record": {
+    "kind": "decision",
+    "body": "Lane it-manager: set (the ADR manager; live TV_WQ_ALIAS maps IT Manager to Release & QA Engineering Lead, sync-app/admin/control-console.php:1753; 0180 G1 note, roles 20\u201322). #151.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 631,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "id": 13,
+   "adrs": [
+    "0179"
+   ],
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 632,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "id": 13,
+   "record": {
+    "kind": "decision",
+    "body": "Rests on CLAUDE.md R35 (cron jobs in Scheduler::JOBS through the cPanel API) and R38 with 0179's R38 note (fixed timers are fallbacks). Respreading cron times is not territory 2 (0180 \u00a74): Tier 2\u20133, unless it runs a migration or data UPDATE, then Tier 4 (the ADR manager, #151).",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 633,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "id": 114,
+   "adrs": [
+    "0181"
+   ],
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 634,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "id": 114,
+   "record": {
+    "kind": "decision",
+    "body": "Rests on 0181 \u00a71 gate 6 (line 45: the per-page noindex holds on live, then the lock is lifted on Jason's date) and 0181 \u00a74, the search lock (lines 86\u201391: lifting it is Jason's call alone). The ADR manager, #151.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 635,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-paths",
+    "what": "Stray pages: the audit report of orphan, duplicate and stray pages (part 1 of #198)",
+    "why": "Reads 0145 \u00a71a page tree's own flags (unlisted, missing, archived but in a menu, removed but reachable, dead links; 0145 lines 125\u2013137); no new checks. Split of #198 under R6.",
+    "source": "Split of #198 by the Project Manager (8) (R6; #151, ADR-checked)",
+    "goal": ""
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 636,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-paths",
+    "what": "Stray pages: each page folded into its place, one fold per release (part 2 of #198)",
+    "why": "Each fold's mockup passes the design gate before Building (DesignGate, queue move 25; 0180 note of 2026-12-03). Follows part 1's report. Split of #198 under R6.",
+    "source": "Split of #198 by the Project Manager (8) (R6; #151, ADR-checked)",
+    "goal": ""
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 637,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "new": {
+    "gauge": "area:control-board",
+    "what": "R38 jobs: the audit list of the timed jobs (part 1 of #192, no build)",
+    "why": "The list of Scheduler::JOBS timed jobs, each marked internal or outside service. Applies R38 and 0179/0180's R38 notes. Split of #192 under R6.",
+    "source": "Split of #192 by the Project Manager (8) (R6; #151, ADR-checked)",
+    "goal": ""
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 638,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "new": {
+    "gauge": "area:control-board",
+    "what": "R38 jobs: internal jobs move on their events (part 2 of #192)",
+    "why": "Our own system acts at once: events, not timers; the timed run only as a fallback (R38; 0179/0180 R38 notes). Split of #192 under R6.",
+    "source": "Split of #192 by the Project Manager (8) (R6; #151, ADR-checked)",
+    "goal": ""
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 639,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "new": {
+    "gauge": "area:control-board",
+    "what": "R38 jobs: outside-service jobs run as fast as each service allows (part 3 of #192)",
+    "why": "Within rate limits, cached, batched and backed off on errors (R38). Split of #192 under R6.",
+    "source": "Split of #192 by the Project Manager (8) (R6; #151, ADR-checked)",
+    "goal": ""
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 640,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "id": 198,
+   "record": {
+    "kind": "decision",
+    "body": "Split by the Project Manager (8) under R6 into two tickets (ADR-checked, #151): the audit report of stray pages (reads 0145 \u00a71a's flags), then one fold per release with its mockup through the design gate. \"To Jason first\" dropped: no source.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 641,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "id": 192,
+   "record": {
+    "kind": "decision",
+    "body": "Split by the Project Manager (8) under R6 into three tickets (ADR-checked, #151): the audit list of timed jobs, internal jobs on events, outside-service jobs as fast as allowed (R38).",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 642,
+   "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "id": 41,
+   "record": {
+    "kind": "decision",
+    "body": "Split proposed (Your cleanup, Visual fixes, Purge lists) is held: the ADR manager needs this ticket's text to check it; a purge that DELETEs records is territory 2, Tier 4, with data_reason (R11) and Undo. #151.",
+    "role": "Project Manager (8)"
+   },
+   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
+   "n": 643,
+   "at": "2026-12-03T20:24:58Z"
   }
  ],
- "last_n": 621
+ "last_n": 643
 }
