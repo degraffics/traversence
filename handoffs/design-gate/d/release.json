@@ -1,0 +1,15 @@
+{
+ "ticket": 189,
+ "title": "Before and after: each release's pages at 1280 and 390, on its card and on its ticket",
+ "why": "Ticket #189 part d (Jason, 2026-12-03, through the CEO: design before build, and the look checks the release does what was asked). Already set: 0179 rule 2 / Piece 3's views at 1280 and 390 (DB1) and R7; showing them on the ticket and the card is implementation (the ADR manager's check). The look writes the screens with its verdict (tools/page-audit/ba-screens.mjs).",
+ "changes": [
+  {"what": "A release's card on the Releases page folds its before-and-after screens under one line: each page it draws, at 1280 and 390, as the check saw it on staging just before the change and after it; a new page says so. Each opens full size.", "where": "https://traversence.com/admin/config/releases"},
+  {"what": "The ticket's page shows the same for the release it names.", "where": "https://traversence.com/admin/config/control#cb-wq"},
+  {"what": "FAQ: the design review entry says where the screens show.", "where": "https://traversence.com/faq.php"}
+ ],
+ "proposals": [],
+ "switch": "",
+ "review": false,
+ "notes": "Screens are read once from GitHub (only paths under the release's own folder, JPEGs only) and kept in app/storage/ba-screens/ (the list per release, written when the look's verdict is read), served to staff through /admin/api/config/releases?action=screen. Tests: tools/design-gate-tests/screens.php 11 (MariaDB). Until the look writes screens (PR #1859), cards show nothing new.",
+ "replaces": []
+}
