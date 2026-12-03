@@ -309,5 +309,5 @@ the outer limits, caught by a fallback run.
 
 **Note (Jason, 2026-12-03, on the approval matrix's gaps G1–G14 (queue move 78, through the CEO): 'refunds and credits should always be authorized by a real person. Suggestions from agents will be accepted or denied. Approved plans/agent reach: if agents can create plans, the tiers should keep them from making changes to their own roles, so if this is the case, then plans approved can change agents reach. I am fine with everything else outlined.') Who approves on the Launch Checklist.** Each checklist item's tickets follow the approval matrix: plans by
 tier (Tiers 1–2 the PM, 3 the area manager, 4 the executive, 5 Jason); money items under 0178's note of 2026-12-03
-(a person authorizes every refund and credit; Finance access up to $50 per customer per month, Jason above, as in the real
-$4.95 purchase and refund). The whole table: `handoffs/approval-matrix/matrix-2026-12-03.md` (approved, locked, changed only by a plan).
+(Jason authorizes every refund and credit, Finance and agents only request (queue move 79), as in the real $4.95
+purchase and refund). The whole table: `handoffs/approval-matrix/matrix-2026-12-03.md` (approved, locked, changed only by a plan).
