@@ -88,7 +88,7 @@ tr:hover td{background:#F1EAD8}
 
 
 .menu,.toast{display:none}
-html.assign .menu{display:block}html.toast #t-ok,html.fail #t-bad{display:flex}
+html.st-assign .menu{display:block}html.st-toast #t-ok,html.st-fail #t-bad{display:flex}
 .toast.bad{background:#fff;color:var(--ink);border:2px solid var(--red)}.toast.bad b{color:var(--red)}
 .toast .u{margin-left:.4rem;background:none;border:1px solid #F6F1E4;color:#F6F1E4;border-radius:.45rem;padding:.2rem .6rem;font:600 .8rem system-ui}
 .toast.bad .u{border-color:var(--link);color:var(--link)}
@@ -100,9 +100,9 @@ html.assign .menu{display:block}html.toast #t-ok,html.fail #t-bad{display:flex}
 .sess a{color:var(--sage-ink)}
 
 .nf-empty,.an-load,.rr-open{display:none}
-html.empty .nf-full{display:none}html.empty .nf-empty{display:block}
-html.loading .an-full{display:none}html.loading .an-load{display:block}
-</style></head><body><script>document.documentElement.className=(location.hash||"").slice(1)</script>
+html.st-empty .nf-full{display:none}html.st-empty .nf-empty{display:block}
+html.st-loading .an-full{display:none}html.st-loading .an-load{display:block}
+</style></head><body><script>document.documentElement.className=location.hash?"st-"+location.hash.slice(1):""</script>
 <div class="bar">☰ <span>System Control Board</span> <small>· Work queue</small></div>
 <main>
 <h1>Work queue</h1>
@@ -132,6 +132,6 @@ html.loading .an-full{display:none}html.loading .an-load{display:block}
 <div class="toast" id="t-ok"><b>✓</b><span>#182 assigned to Release &amp; QA Engineering Lead. The row is updated.</span><button class="u">Undo</button></div>
 <div class="toast bad" id="t-bad" role="alert"><b>!</b><span>#182 wasn't assigned: the site didn't answer. Nothing changed on the row.</span><button class="u">Try again</button></div>
 <script>(function(){var a=document.getElementById("m182"),m=document.getElementById("menu");if(!a||innerWidth<768)return;var r=a.getBoundingClientRect();m.style.top=(r.bottom+scrollY+6)+"px";m.style.left=(r.right+scrollX-m.offsetWidth)+"px";})();
-if(document.documentElement.classList.contains("ready")){document.querySelector(".rr-c").style.display="none";document.querySelector(".rr-open").style.display="block";}
-if(document.documentElement.classList.contains("empty")){document.querySelector(".nfn").textContent="0";}</script>
+if(document.documentElement.classList.contains("st-ready")){document.querySelector(".rr-c").style.display="none";document.querySelector(".rr-open").style.display="block";}
+if(document.documentElement.classList.contains("st-empty")){document.querySelector(".nfn").textContent="0";}</script>
 </body></html>

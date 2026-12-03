@@ -23,7 +23,7 @@ What it follows:
   - The sections are Needs Founder (open), Active now (open, showing the session and how long it has run), Ready to run
     (compact), and Backlog and stale (closed).
   - The role pill always shows the current owner, with "· PM" because the Project Manager is on every ticket.
-  - The Assign menu shows the top 4 suggested roles for the area, then a search, then "Show all 32 roles".
+  - The Assign menu shows the top 4 suggested roles for the area, then a search, then "Show all 36 roles".
 - **Ready to run** is a state of Building, never a stage. Per the ADR manager's check of 11:13 UTC, the Stage column
   reads "Building" there.
 - **Colours** (Jason's palette, css-theme-brand.md §2):
