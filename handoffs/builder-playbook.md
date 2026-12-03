@@ -497,6 +497,16 @@ place in the queue>"** or **"Release (live about 10 minutes after merge): <what 
 "live" only for what's synced and byte-checked. The session manager keeps `handoffs/decided-not-live.md` (each
 decision, its release, its place) current with every approval and every release, and its top line in each reply.
 
+**Ticket questions and session records (Jason, 2026-12-03: "yes, add it to the dispatch release. Also every session must be
+documented back to the system/ticket so we need accurate historical data to grow system knowledge").** A Builder's or the
+session manager's question about a ticket (scope, Done when, a conflict with an ADR or a claim) goes into that ticket's
+conversation thread on the Work queue; the Project Manager answers there or escalates by tier (Tier 3–4 manager, then the
+COO or CFO); only a Tier 5 ruling reaches Jason, as a Decision Brief through the CEO. Problems with the machinery
+(permissions, the sync, usage, sessions clashing) still go to the session manager, then the CEO. Every session documents
+its work on the ticket it worked: session, role, start and end, what it decided and why, files and claims, releases and
+results, questions and answers, outcome, so the history is accurate and the Project Manager learns from it. Built in the
+Work-queue overhaul's dispatch release.
+
 ### R21. A link for every place Jason acts (Jason, 2026-11-16): every reply
 
 When a reply sends Jason somewhere to do something (an admin page, a console, a settings screen, a form), give its full
