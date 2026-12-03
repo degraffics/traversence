@@ -29,10 +29,11 @@ That is part of the fix ticket below. Until it's live, the CEO or PM copies each
 ## Open: briefed (6), one screen each, recommended option first
 
 ### #124 Which priced items sell on Jan 1 (F.3)
+> **On hold (Jason, 2026-12-03 ~16:05 UTC):** "I am actually reworking this so it needs to be pulled and I will bring my thoughts to CEO once I am ready." Pulled from Needs Founder and parked, not withdrawn. Nothing is built or briefed on plan sales until he brings it to the CEO. The brief below is kept for the record only.
 - **Decision:** which priced items can be bought on Jan 1.
 - **Why it needs you:** what we sell at launch is new policy (0180 §3); 0108 sets Core-only trials for the pilot, but not which plans and add-ons are on sale.
 - **High-risk line:** Money and billing (0180 §4, territory 1).
-- **A (recommended): Core plans and the QR plan only** ($14.95 a month or $119.40 a year, commercial.md); the Maps add-on after launch. Pros: the smallest billing surface to prove before Dec 22; QR codes are what businesses meet first. Cons: the Maps add-on's revenue waits.
+- **A (recommended): the Core plans (Core Partner $79.95 a month, commercial.md:56) and the QR plan ($14.95 a month or $119.40 a year, commercial.md:110) only**; the Maps add-on after launch. Pros: the smallest billing surface to prove before Dec 22; QR codes are what businesses meet first. Cons: the Maps add-on's revenue waits.
 - **B: everything priced** (all plans, the QR plan, the Maps add-on). Pros: full revenue from day one. Cons: more checkout paths to prove in the sandbox before the freeze.
 - **If delayed:** the Shop's end-to-end tests (#90) can't be scoped; past Dec 14 it can't be proved before the freeze.
 - **Cost:** none.
