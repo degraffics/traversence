@@ -1,0 +1,27 @@
+{
+ "ticket": 184,
+ "title": "Money reports becomes the standalone Bookkeeper: spend against caps, money in and out by month, flagged items for the Accounting Manager (read only)",
+ "why": "Jason, 2026-12-03, Work-queue #184 (Create new ticket): \"Upgrade the existing /admin/backoffice/money view (replacing the legacy Money reports link) into a standalone Bookkeeper module that works fully on its own with zero external integrations active\". ADR manager's check 2026-12-03 11:10 UTC: already set (0180's note of 2026-12-02 ~22:20, read and prepare only; 0109 the section; 0128; 0166's note, QuickBooks the books of record, no double-entry ledger of our own; 0163 §1 caps from the register). Tier 4 by 0180 §4 (it reads money): the CFO's (4) review recorded before live.",
+ "changes": [
+  {
+   "what": "Back-Office → Money reports is no longer a frame around the old E-Commerce Reports tab: it is the Bookkeeper. At the top it says Standalone (no connectors active, every figure from our own records) or that QuickBooks is connected. Then, in order: this month's spend by service against each service's cap (from the Service register, read only), money in and out by month for six months (in from the order ledger, test orders left out; out from crawl_costs and ai_jobs), this month's and last month's sales, tax, refunds, credits, disputes and what was kept (as the bridge showed them), out by service and month, the control ledger's counts, and Unmatched and flagged items.",
+   "where": "https://traversence.com/admin/backoffice/money"
+  },
+  {
+   "what": "Unmatched and flagged items, found and never fixed: a provider's own figure (a reconciliation entry, e.g. an API drawdown) that differs from our count shows as an unattributed amount; spend no service card claims; calls to a paid service with no cost recorded; spend past a dollar cap; spend not covered by revenue (R36); with QuickBooks connected, payments here with no QuickBooks reference. Each has its status (Needs a look, Explained, Accepted as it is), a note, who and when, and its history; Explained and Accepted need a note; the way back is setting it to Needs a look.",
+   "where": "https://traversence.com/admin/backoffice/money#bk-flags"
+  },
+  {
+   "what": "Who: the section opens for Finance (the CFO's lane) and the Founder (backoffice.money.view); a Manager in Finance adds notes and provider figures and sets statuses (backoffice.money.review); both changeable in System Configuration → Permissions. Anyone else sees why and who to ask. Every change also goes in the action log.",
+   "where": "https://traversence.com/admin/config/permissions"
+  },
+  {
+   "what": "FAQ: what Money reports (the Bookkeeper) shows and who can change anything there.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "replaces": [],
+ "notes": "Admin's test: Standalone line → nothing to press, it says every figure is ours; Not covered → the flag below, the Service register linked; a flag at Needs a look → choose Explained or Accepted as it is, write why, Save its status (answer on the page, history and action log); a provider's figure → Add it, and any difference shows as Unattributed: $X; refused role → says why and to ask the Founder or an Executive (Permissions linked). Behaviours and sources: read only and no posting (0180's note 2026-12-02 ~22:20; 0166's note; R29); caps from the register (0163 §1, 0173 §1); costs as Costs counts them (Operations::costs, 0163 §2); money in exactly the bridge's sums (admin/ecommerce.php?sec=reports, kept); control ledger counts (0171 §4); flags for the Accounting Manager, never auto-fixed (0180 §4.1, 0178); times stored with the device's zone (R27); notes attributed and logged (Audit, 0102 §5). Replacing the screen: the bridge's two months of cards (paid with tax, refunds, credits given, card disputes with won, kept) kept as folds; the E-Commerce page itself is unchanged (its other tabs stay where they are). Files: app/lib/Bookkeeper.php and app/admin/bookkeeper-console.php (new), app/admin/manifests.php ('money' only), app/admin/sections.php (one require), app/admin/section-about.php ('backoffice/money'), app/lib/staging-tables.php (two tables under MONEY, never carried), app/migrations/2026-12-03_bookkeeper.sql (create table only, no rows changed), app/ui/faq.md (one entry). Tests: tools/bookkeeper-tests/bookkeeper.php, 55 checks on MariaDB 10.11 with the live app and this build over it (migration twice, spend by month and company, the bridge's sums, every flag, the ~$9.60 drawdown as an unattributed item, statuses with note, who, when, history and the action log, the way back, withdrawing an entry, order_ledger/orders/ai_jobs/crawl_costs unchanged, a Service manager refused, Finance staff read only, the page in order, Save its status pressed and answered on the page, a stale page refused). Rendered with the kit CSS at 390 and 1280: no sideways scroll (handoffs/bookkeeper/screens); rendered with sample state, the real run happens on staging. The ~$9.60: no provider usage feed exists (0163 §7), so the Accounting Manager records the provider's figure as a reconciliation entry and the difference is flagged; nothing is hard-coded. Tier 4 (money, 0180 §4): the CFO's review recorded before live; the ticket's sign-offs (Accounting Manager, Finance/Tax/Billing Ops, Simplicity Guardian, CTO Release & QA) asked through the CEO. $0, nothing outside. Built on Sync: 2026-12-03 06:40 UTC (7b4b544). Way back: Roll back (the migration's tables stay, unused)."
+}
