@@ -6,32 +6,36 @@
     "zip": "release-watch-2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-03 16:53:12",
     "staged_at": "2026-12-03 16:53:14",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-03 16:56:02",
+    "live_at": "2026-12-03 16:56:02",
     "files": {
         "app/scripts/releases_tick.php": {
             "sha": "09e990e17508f91f600fdca452efe606d99156e00d88fd8d2f92465ffce09c3d",
             "size": 3670,
-            "live_was": "7c95f0d893c516ed9bf42398d6a28ecf4980612ecc3d1e6873ce6a1962cbe529"
+            "live_was": "7c95f0d893c516ed9bf42398d6a28ecf4980612ecc3d1e6873ce6a1962cbe529",
+            "existed": true,
+            "old_sha": "7c95f0d893c516ed9bf42398d6a28ecf4980612ecc3d1e6873ce6a1962cbe529"
         },
         "app/lib/Releases.php": {
             "sha": "696ed0864240356b67ed2c0ad1e1d0592dc621abf073f70f51963059143565db",
             "size": 171812,
-            "live_was": "79752d6dc392f40432d0fabfe4e36caf0ef7bd9a1d4f38dba42395ad7bbc15df"
+            "live_was": "79752d6dc392f40432d0fabfe4e36caf0ef7bd9a1d4f38dba42395ad7bbc15df",
+            "existed": true,
+            "old_sha": "79752d6dc392f40432d0fabfe4e36caf0ef7bd9a1d4f38dba42395ad7bbc15df"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-03T16:53:15+00:00",
+        "where": "live",
+        "at": "2026-12-03T16:56:03+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,7 +45,7 @@
             [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -81,6 +85,31 @@
             "at": "2026-12-03T16:53:15+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-03T16:53:17+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-03T16:56:02+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-03T16:56:02+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-03T16:56:02+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-03T16:56:03+00:00",
+            "by": 0,
+            "msg": "Live: GITHUB_SYNC_TOKEN may not start the 3-way sync (GitHub said 403: Resource not accessible by personal access token): it needs Actions: read and write on degraffics/traverse-3way-sync. The sync went to the Work queue for the session manager (task #204); the site byte-checks it once it runs."
         }
     ]
 }
