@@ -3,20 +3,6 @@
   {
    "new": {
     "gauge": "area:gate-money",
-    "what": "M18: Refunded orders keep their downloads",
-    "why": "Wave 3 live check 2026-12-03 (m18 f18, extract-money.md): Same root as m04: refunded orders stay paid and keep downloading. Evidence: traverse-3way-sync main sync-app/lib/KindCheckout.php:289.",
-    "source": "Draft, verify, never apply blind: research/ai-results/w3-4b-security-money-fixes/ready-fix-money-KindCheckout-php.md (no f18 draft; file-level only)",
-    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/KindCheckout.php:289 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 267,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-money",
     "what": "M19: Seats and rental dates can be oversold",
     "why": "Wave 3 live check 2026-12-03 (m19 f19, extract-money.md): freeOn/available checked, then INSERT with no lock or transaction, so concurrent buyers can oversell. Evidence: traverse-3way-sync main sync-app/lib/KindCheckout.php:156; sync-app/lib/MarketCheckout.php:351-353,379.",
     "source": "Draft, verify, never apply blind: research/ai-results/w3-4b-security-money-fixes/ready-fix-money-KindCheckout-php.md (no f19 draft; file-level only)",
@@ -3668,7 +3654,21 @@
    },
    "n": 666,
    "at": "2026-12-03T20:37:52Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "Delivery records flip to live on each sync's event, not twice a day (fix to 0161 \u00a76)",
+    "why": "deliveries.py verify runs only in site-audit.yml twice a day, so a live release's record stays pending for hours and zipcheck's others_pending blocks every faq.md release (R16), e.g. queue-silence #407 8/8 byte-live but pending on 2026-12-03. 0161 \u00a76 says verify runs after the sync; R38 says act on the event. Fix in place: run verify (or the site's equivalent) on each sync's event. R5: blocks laun",
+    "source": "Session manager byte-check 2026-12-03 vs mirror 5fc2218; ADR manager: SET, 0161 \u00a76 line 97, deliveries.py:64-88, site-audit.yml:82",
+    "goal": "",
+    "priority": "1",
+    "done_when": "A release's delivery record reads live within minutes of its sync, with no audit run"
+   },
+   "n": 667,
+   "at": "2026-12-03T20:38:23Z"
   }
  ],
- "last_n": 666
+ "last_n": 667
 }
