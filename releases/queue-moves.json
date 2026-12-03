@@ -1841,6 +1841,17 @@
    },
    "n": 182,
    "at": "2026-12-03T17:30:49Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
+   "id": 201,
+   "record": {
+    "kind": "result",
+    "body": "Release #405 (needs-founder.zip) withdrew itself on staging, 17:39 UTC: the before-and-after check's data rule, 'Fewer rows: 241 before, 216 after' on /admin/config/control (both views, 1280 and 390; run https://github.com/degraffics/traversence/actions/runs/47164143050). Diagnosis from its screenshots (site-audit/results/beforeafter/screens/405/): the rows are the intended change, not lost data. Before, Needs Founder (open by default) drew 30 rows, #124-#136 at Brief with empty briefs and Tier 5 Audit tickets at Found, each 'Tier 5: its brief is ready'. After, it reads 'Nothing needs your ruling' and those tickets sit in Backlog (closed by default, so its rows aren't drawn). beforeafter.mjs counts every 'tbody tr' and has no way for a release to name rows it moves on purpose. Per the playbook I am not resending it unchanged and not loosening the check. A misconfigured check is the lane's Tier 3 manager's to fix (the Release & QA Engineering Lead; 0179's note). Asked through the session manager.",
+    "role": "Builder"
+   },
+   "n": 183,
+   "at": "2026-12-03T17:40:51Z"
   }
  ]
 }
