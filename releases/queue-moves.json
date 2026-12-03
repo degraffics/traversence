@@ -3,20 +3,6 @@
   {
    "new": {
     "gauge": "area:gate-security",
-    "what": "S24: Staging bar: CR/LF can reach the Cookie header",
-    "why": "Wave 3 live check 2026-12-03 (s24 f24, extract-security.md): The [^;\"']* capture lets CR/LF from the upstream body into the Cookie header (upstream is our own site; low). Evidence: traverse-3way-sync main sync-storage/api/stg-bar.php:31-32.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-stg-bar-php/f24",
-    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/stg-bar.php:31-32 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 252,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-security",
     "what": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
     "why": "Wave 3 live check 2026-12-03 (s25 f25, extract-security.md): No auth or token on writes to the Held ledger (relies on staging .htaccess; verify it covers /api/). Stored-XSS part obsolete: both renderers escape via tv_w_e. Evidence: traverse-3way-sync main sync-storage/api/stg-csp.php:8-16; sync-app/admin/sections.php:1585,1756.",
     "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-stg-csp-php/f25",
@@ -3726,7 +3712,18 @@
    "session": "Session (session_01CXLi5k72kgy5ZvE5C1LVgf)",
    "n": 651,
    "at": "2026-12-03T20:29:54Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
+   "id": 218,
+   "design": {
+    "kind": "mockup",
+    "ref": "https://github.com/degraffics/traversence/blob/claude/ein-identity/design/company-identity/company-identity-founder-1280.png https://github.com/degraffics/traversence/blob/claude/ein-identity/design/company-identity/company-identity-founder-390.png https://github.com/degraffics/traversence/blob/claude/ein-identity/design/company-identity/company-identity-finance-1280.png https://github.com/degraffics/traversence/blob/claude/ein-identity/design/company-identity/company-identity-finance-390.png https://github.com/degraffics/traversence/blob/claude/ein-identity/design/company-identity/company-identity-shown-390.png",
+    "note": "System Configuration \u2192 Company identity, rendered from the build's code with bench data (no real EIN). Tests: tools/identity-tests/identity.php 56/56."
+   },
+   "n": 652,
+   "at": "2026-12-03T20:32:45Z"
   }
  ],
- "last_n": 651
+ "last_n": 652
 }
