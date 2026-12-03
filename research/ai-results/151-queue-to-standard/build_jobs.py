@@ -121,15 +121,25 @@ def job(jid, role, prompt, max_tokens):
 def main(a):
     cmd, qpath = a[0], a[1]
     ts = tickets(qpath)
-    w3 = [t for t in ts if str(t.get('area', '')).startswith(('gate-security', 'gate-money', 'area:gate-'))]   # wave 3 first (session manager, 20:01)
-    ts = w3 + [t for t in ts if t not in w3]
+    import re
+    why = {}
+    try:   # each ticket's own words where the queue's moves file still holds its "new" move (the export carries no body)
+        for m in json.load(open('releases/queue-moves.json'))['moves']:
+            n = m.get('new') or {}
+            if n.get('what'): why[n['what'].strip()] = (n.get('why') or n.get('words') or '')[:LONG]
+    except Exception:
+        pass
+    for t in ts:
+        if why.get(str(t.get('title', '')).strip()): t['why'] = why[t['title'].strip()]
+    w3 = [t for t in ts if re.match(r'^(S|M)\d\d\b', str(t.get('title', '')))]   # wave 3 first, its own chunks (session manager, 20:01)
+    rest = [t for t in ts if t not in w3]
     others = json.dumps(titles(ts), ensure_ascii=False)
     jobs = []
     if cmd == 'pm':
-        for i in range(0, len(ts), CHUNK):
-            part = ts[i:i + CHUNK]
+        parts = [w3[:18], w3[18:]] + [rest[i:i + CHUNK] for i in range(0, len(rest), CHUNK)]
+        for k, part in enumerate(x for x in parts if x):
             p = PM_TASK.format(schema=SCHEMA, n=len(part), others=others, batch=json.dumps(part, ensure_ascii=False))
-            jobs.append(job('pm-%02d' % (i // CHUNK), 'project-manager', p, 400 * len(part) + 2000))
+            jobs.append(job('pm-%02d' % k, 'project-manager', p, 450 * len(part) + 2000))
         shelf = json.load(open(os.path.join(HERE, 'shelf.json')))
         jobs.append(job('pm-shelf', 'project-manager', SHELF_TASK.format(others=others, shelf=json.dumps(shelf, ensure_ascii=False)), 120 * len(shelf) + 1500))
         out = 'jobs-pm.jsonl'
