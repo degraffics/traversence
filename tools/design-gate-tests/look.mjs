@@ -1,7 +1,7 @@
 // The Design review panel at 1280 and 390 (screens for the ticket and the design rules' own reading of it):
 //   node tools/design-gate-tests/look.mjs <page.html> <out-prefix>
 import { chromium } from 'playwright';
-import { readInPage, PALETTE, TYPE_MIN, CONTRAST } from '/home/user/tv-look/tools/page-audit/design-rules.mjs';
+import { readInPage, PALETTE, TYPE_MIN, CONTRAST } from '../page-audit/design-rules.mjs';
 const [file, out] = process.argv.slice(2);
 const b = await chromium.launch();
 for (const [size, w] of [['desktop', 1280], ['phone', 390]]) {
