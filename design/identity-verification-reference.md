@@ -104,6 +104,8 @@ The same steps, built in-house. What each part takes:
 | Liveness (a real person, not a photo) | Simple challenges (turn your head, blink) checked in the browser | $0 | Hard; weakest part |
 | Review | Anything unsure goes to our team's queue with the evidence, as claims do (0070) | staff time | Easy |
 
+**What it's for (Jason, 2026-12-03):** "it's really for business claims and identify within our system adding to credibility scores": verifying a business claim (0070) and a person's identity inside Traversence, each verified step adding to the trust/credibility score (architecture.md §7, the Trust-Weighted model; 0142's Trust score). Not regulated identity checks.
+
 **Stepped plan:** (1) barcode read and name match plus staff review (no biometrics; most of the value); (2) the selfie
 match on the device; (3) liveness. Keep only the result, the date and the method; never store ID images or face data
 (nothing to leak; biometric laws such as Illinois's and Texas's mostly avoided).
