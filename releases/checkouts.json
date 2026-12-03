@@ -29,29 +29,6 @@
    "callers": {}
   },
   {
-   "path": "app/lib/QueueDispatch.php",
-   "functions": [
-    "dispatch",
-    "record"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5jFMGtQ3afM6jcjgh3",
-   "why": "#187 \u00b7 #187: the system's ADR check inside the ticket plan",
-   "since": "2026-12-03T12:20:21Z",
-   "expires": "2026-12-03T16:57:35Z",
-   "release": "adr-check.zip",
-   "callers": {
-    "dispatch": [
-     "app/lib/GaugeTasks.php",
-     "app/lib/TicketIntake.php",
-     "website/admin/api.php"
-    ],
-    "record": [
-     "app/lib/GaugeTasks.php"
-    ]
-   }
-  },
-  {
    "path": "website/js/admin-control.js",
    "functions": [
     "wqReload"
@@ -95,41 +72,6 @@
    "since": "2026-12-03T12:20:25Z",
    "expires": "2026-12-03T16:20:25Z",
    "release": "queue-table.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/TicketIntake.php",
-   "functions": [
-    "(top)",
-    "approve",
-    "drafted",
-    "plan",
-    "stillMissing"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5jFMGtQ3afM6jcjgh3",
-   "why": "#187 \u00b7 #187: the system's ADR check inside the ticket plan",
-   "since": "2026-12-03T12:57:35Z",
-   "expires": "2026-12-03T18:23:03Z",
-   "release": "adr-check.zip",
-   "callers": {
-    "approve": [
-     "website/admin/api.php"
-    ],
-    "stillMissing": [
-     "app/lib/QueueDispatch.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/AdrCheck.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5jFMGtQ3afM6jcjgh3",
-   "why": "#187 \u00b7 #187: the system's ADR check",
-   "since": "2026-12-03T12:57:42Z",
-   "expires": "2026-12-03T18:23:03Z",
-   "release": "adr-check.zip",
    "callers": {}
   },
   {
@@ -236,17 +178,6 @@
    "since": "2026-12-03T13:17:58Z",
    "expires": "2026-12-03T17:17:58Z",
    "release": "approval-matrix.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/QueueDispatch.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5jFMGtQ3afM6jcjgh3",
-   "why": "release adr-check.zip",
-   "since": "2026-12-03T14:23:03Z",
-   "expires": "2026-12-03T18:23:03Z",
-   "release": "adr-check.zip",
    "callers": {}
   },
   {
