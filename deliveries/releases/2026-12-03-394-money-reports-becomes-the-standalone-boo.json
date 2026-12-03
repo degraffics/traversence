@@ -6,40 +6,49 @@
     "zip": "bookkeeper-2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-03 12:18:56",
     "staged_at": "2026-12-03 12:18:58",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-03 12:23:11",
+    "live_at": "2026-12-03 12:23:11",
     "files": {
         "app/admin/sections.php": {
             "sha": "9b97b440bc09644b8a13bcae3fe0cfd845e128728714645979efde6ae945f882",
             "size": 264295,
-            "live_was": "cfb9ec7a1d46eacfbe2e43d01ad68dd200ad8ff961e283ad435e60e41d3f2a8c"
+            "live_was": "cfb9ec7a1d46eacfbe2e43d01ad68dd200ad8ff961e283ad435e60e41d3f2a8c",
+            "existed": true,
+            "old_sha": "cfb9ec7a1d46eacfbe2e43d01ad68dd200ad8ff961e283ad435e60e41d3f2a8c"
         },
         "app/admin/manifests.php": {
             "sha": "c07c964e7fbd9e78dafe3553cd849af5624f1025344260b6e993adacb3cc25b2",
             "size": 23985,
-            "live_was": "c4f92a5e9e8bfc1ba3248c9e53133ebb0d9d6632dcae1dbef6651d4287c2dc69"
+            "live_was": "c4f92a5e9e8bfc1ba3248c9e53133ebb0d9d6632dcae1dbef6651d4287c2dc69",
+            "existed": true,
+            "old_sha": "c4f92a5e9e8bfc1ba3248c9e53133ebb0d9d6632dcae1dbef6651d4287c2dc69"
         },
         "app/admin/section-about.php": {
             "sha": "357499a51cafb7cb06083f81618020b66cbd46126b895eef69332a0ca10e4cd9",
             "size": 12354,
-            "live_was": "1b537189ded6f02c3cba2dc6e18ab942a5660ae35849b7ef429023fe54061033"
+            "live_was": "1b537189ded6f02c3cba2dc6e18ab942a5660ae35849b7ef429023fe54061033",
+            "existed": true,
+            "old_sha": "1b537189ded6f02c3cba2dc6e18ab942a5660ae35849b7ef429023fe54061033"
         },
         "app/admin/bookkeeper-console.php": {
             "sha": "423f105561008786278a57675398fae6ad201b30b924ea8cb26e9f267f285e79",
             "size": 20769,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/ui/faq.md": {
             "sha": "92e8ca952e9841720ca6dae7d4797628f87ab8743fc96c98cff794db50a91180",
             "size": 509296,
-            "live_was": "0d8be9a1d7aa71c340f4bd3d8a80a03dfcf18eeaf7a10cc2759705e0e2a57b7c"
+            "live_was": "0d8be9a1d7aa71c340f4bd3d8a80a03dfcf18eeaf7a10cc2759705e0e2a57b7c",
+            "existed": true,
+            "old_sha": "0d8be9a1d7aa71c340f4bd3d8a80a03dfcf18eeaf7a10cc2759705e0e2a57b7c"
         },
         "app/migrations/2026-12-03_bookkeeper.sql": {
             "sha": "f7f03dc683a26e7583024882c1838c9aa1530362b68bddaafe77f39a13e21f03",
@@ -49,12 +58,15 @@
         "app/lib/Bookkeeper.php": {
             "sha": "43b2acdd93b785cd14e0ba189689d19a17ffe3947974615161dafd0e386f2dd1",
             "size": 30694,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/staging-tables.php": {
             "sha": "d9eceb1b1d09ad7154962ff4eb0d1ba4b4d0183b60e030fbf8661c91b6ed2c60",
             "size": 32246,
-            "live_was": "7869e61489554a8977204f614aa76e41cf14540b7865bbfa7e44fe32e1113cc8"
+            "live_was": "7869e61489554a8977204f614aa76e41cf14540b7865bbfa7e44fe32e1113cc8",
+            "existed": true,
+            "old_sha": "7869e61489554a8977204f614aa76e41cf14540b7865bbfa7e44fe32e1113cc8"
         }
     },
     "migrations": [
@@ -62,8 +74,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-03T12:18:59+00:00",
+        "where": "live",
+        "at": "2026-12-03T12:23:11+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -71,19 +83,9 @@
                 "6 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-03_bookkeeper.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "4 pages answered on staging.trvgo.us"
+                "4 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -123,6 +125,26 @@
             "at": "2026-12-03T12:18:59+00:00",
             "by": 0,
             "msg": "Put on staging (8 files); its checks passed."
+        },
+        {
+            "at": "2026-12-03T12:19:02+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-03T12:23:11+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-03T12:23:11+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-03T12:23:11+00:00",
+            "by": 0,
+            "msg": "Published: 7 files, after its 1 migration ran first (2026-12-03_bookkeeper.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
         }
     ]
 }
