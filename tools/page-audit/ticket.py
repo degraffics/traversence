@@ -1,22 +1,67 @@
 #!/usr/bin/env python3
-"""No work without a ticket (Jason, 2026-11-28: "Work queue is our only development lane so never bypass it!").
+"""No ticket, no work (Jason, 2026-11-28: "Work queue is our only development lane so never bypass it!"; 2026-12-03: "doing
+work without a ticket is a NO NO. so how do we ensure this doesnt keep happening.").
 
-send.py refuses a release.json without "ticket"; tools/batch/batch.py refuses a job without one. A ticket is:
-  - its Work-queue id: 123 or "#123" (the number on /admin/control-board's Work queue), or
-  - its exact title, for a ticket whose id isn't known in the repo: one of the titles the seeds wrote
-    (handoffs/task-seed-*/items.json).
-A title nobody seeded is refused: add the ticket to the Work queue first, then name it by its id.
+The gates: send.py and zipcheck.py refuse a release whose release.json's "ticket" isn't an open ticket; checkout.py refuses a
+claim without one (--ticket); tools/batch/batch.py refuses a job without one (an id only); queue.py take refuses an unknown id.
+A ticket is open when the site's list of tickets in git names it at Planning, Building or Implementation: that list is
+site-audit/results/build-requests.json (the site's own queue, ids, titles and stages, written by gauge-requests.mjs every
+hour and within minutes when a ticket becomes Ready to Run). Name a ticket by:
+  - its id: 123 or "#123" (the number on https://traversence.com/admin/config/control#cb-wq), or
+  - its exact title while its id is still pending: a ticket a session opened with queue.py new (releases/queue-moves.json)
+    that the site's list doesn't show yet (the pending-id marker). Once the list shows it, its title resolves to its id.
+A ticket the seeds wrote (handoffs/task-seed-*/items.json) counts once the list names it.
+Anything else is refused: "No ticket, no work: open it through Create new ticket first."
 """
 import glob, json, os, re
 
-DOCS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-HOW = ('Name its Work-queue ticket: "ticket": 123 (its id on the Work queue, https://traversence.com/admin/control-board), '
-       'or the exact title of a ticket the seeds wrote (handoffs/task-seed-5/items.json). '
-       'No ticket yet? Add it to the Work queue first: the queue is the only development lane (Jason, 2026-11-28).')
+DOCS = os.environ.get('TICKET_DOCS') or os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # TICKET_DOCS: tests only
+LIST = os.path.join('site-audit', 'results', 'build-requests.json')
+MOVES = os.path.join('releases', 'queue-moves.json')
+OPEN = ('planning', 'building', 'implementation')
+NO = 'No ticket, no work: open it through Create new ticket first (https://traversence.com/admin/config/control#cb-wq), or queue.py new.'
+HOW = NO   # kept for the callers that print it
+
+
+def _load(docs, rel):
+    try:
+        with open(os.path.join(docs, rel), encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def listed(docs=DOCS):
+    """{id: {'what', 'stage', 'ticket'}} from the site's list in git; {} when there's no list."""
+    d = _load(docs, LIST) or {}
+    out = {}
+    for r in d.get('requests', []) or []:
+        try:
+            out[int(r.get('id'))] = {'what': str(r.get('what') or ''), 'stage': str(r.get('stage') or ''), 'ticket': str(r.get('ticket') or 'work')}
+        except (TypeError, ValueError):
+            pass
+    return out
+
+
+def pending(docs=DOCS):
+    """Titles a session opened with queue.py new that the site's list doesn't show yet (their ids are pending)."""
+    d = _load(docs, MOVES) or {}
+    have = {v['what'] for v in listed(docs).values()}
+    out = set()
+    for m in d.get('moves', []) or []:
+        n = m.get('new') if isinstance(m, dict) else None
+        if isinstance(n, dict) and n.get('what'):
+            w = ' '.join(str(n['what']).split())
+            if w not in have:
+                out.add(w)
+    for m in d.get('moves', []) or []:   # withdrawn before the site listed them: not pending any more
+        if isinstance(m, dict) and m.get('withdraw') and m.get('what'):
+            out.discard(' '.join(str(m['what']).split()))
+    return out
 
 
 def seeded(docs=DOCS):
-    """The titles the seeds wrote: goals and their tickets."""
+    """The titles the seeds wrote: goals and their tickets (kept for the tools that list them)."""
     out = set()
     try:
         with open(os.path.join(docs, 'handoffs', 'task-seed-4', 'items.json'), encoding='utf-8') as f:
@@ -25,7 +70,7 @@ def seeded(docs=DOCS):
                 out.update(c['what'] for c in g.get('children', []))
     except (OSError, ValueError, KeyError):
         pass
-    for seed in sorted(glob.glob(os.path.join(docs, 'handoffs', 'task-seed-*', 'items.json'))):   # task-seed-5 and every later seed
+    for seed in sorted(glob.glob(os.path.join(docs, 'handoffs', 'task-seed-*', 'items.json'))):
         try:
             with open(seed, encoding='utf-8') as f:
                 out.update(x['what'] for x in json.load(f).get('new', []))
@@ -34,17 +79,35 @@ def seeded(docs=DOCS):
     return out
 
 
-def check(v, docs=DOCS):
-    """'' when v names a ticket; else why it's refused."""
+def resolve(v, docs=DOCS, ids_only=False):
+    """(id or None, pending title or '', why refused or ''). An id must be listed and open; a title resolves to its listed id,
+    or passes as pending (queue.py new, not listed yet) unless ids_only."""
     if isinstance(v, bool) or v is None or v == '' or v == 0:
-        return 'no "ticket". ' + HOW
-    if isinstance(v, int):
-        return '' if v > 0 else '"ticket" is %r, which is no Work-queue id. ' % v + HOW
-    if isinstance(v, str):
-        s = v.strip()
-        if re.fullmatch(r'#?[1-9][0-9]*', s):
-            return ''
-        if s in seeded(docs):
-            return ''
-        return '"ticket" is "%s", which is neither a Work-queue id nor a title the seeds wrote. ' % s[:80] + HOW
-    return '"ticket" must be a Work-queue id or a ticket\'s exact title. ' + HOW
+        return None, '', 'no "ticket". ' + NO
+    s = str(v).strip() if isinstance(v, (int, str)) else None
+    if s is None:
+        return None, '', '"ticket" must be a Work-queue id. ' + NO
+    lst = listed(docs)
+    if re.fullmatch(r'#?[1-9][0-9]*', s):
+        i = int(s.lstrip('#'))
+        if not lst:
+            return None, '', 'the site\'s list of tickets (%s) isn\'t in this checkout: fetch main and try again.' % LIST
+        if i not in lst:
+            return None, '', 'ticket #%d isn\'t open on the Work queue. %s' % (i, NO)
+        if lst[i]['stage'] not in OPEN and not (lst[i]['stage'] == '' and lst[i]['ticket'] == 'work'):
+            return None, '', 'ticket #%d is at %s: work goes on a ticket at Planning, Building or Implementation. %s' % (i, lst[i]['stage'] or 'no stage', NO)
+        return i, '', ''
+    if ids_only:
+        return None, '', '"ticket" must be its id (a number), not a title. ' + NO
+    w = ' '.join(s.split())
+    hit = [i for i, r in lst.items() if r['what'] == w]
+    if hit:
+        return resolve(min(hit), docs)
+    if w in pending(docs):
+        return None, w, ''
+    return None, '', '"ticket" is "%s", which isn\'t an open ticket\'s id or title. %s' % (s[:80], NO)
+
+
+def check(v, docs=DOCS, ids_only=False):
+    """'' when v names an open ticket (or a pending one); else why it's refused."""
+    return resolve(v, docs, ids_only)[2]

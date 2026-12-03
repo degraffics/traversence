@@ -306,6 +306,16 @@ def main():
     ap.add_argument('--base', default='', help='the sync this zip was built on (default: its delivery record\'s built_on)')
     a = ap.parse_args()
     docs = os.path.abspath(a.docs)
+    # no ticket, no work (Jason, 2026-12-03): the zip's release.json names an open ticket, or nothing else is checked
+    try:
+        with zipfile.ZipFile(a.zip) as z:
+            plan = json.loads(z.read('release.json').decode('utf-8')) if 'release.json' in z.namelist() else {}
+    except (OSError, ValueError, zipfile.BadZipFile):
+        plan = {}
+    import ticket as ticket_rule
+    why = ticket_rule.check(plan.get('ticket'), docs)
+    if why:
+        sys.exit('BLOCKED: release.json\'s ticket: ' + why)
     work = tempfile.mkdtemp(prefix='zipcheck-')
     try:
         over = os.path.join(work, 'mirror')

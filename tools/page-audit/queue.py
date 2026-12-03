@@ -67,6 +67,11 @@ def move_of(a):
         m['what'] = a.what
     else:
         raise SystemExit('Which ticket? Its number, or --what "<its exact title>".')
+    if a.cmd in ('take', 'release', 'stage'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
+        import ticket as ticket_rule
+        why = ticket_rule.check(m.get('id') or m.get('what'), ticket_rule.DOCS if not a.local else os.getcwd())
+        if why and not (a.cmd == 'stage' and 'is at' in why):
+            raise SystemExit('Refused: ' + why)
     if a.cmd == 'take':
         m['take'] = True
     elif a.cmd == 'free':
