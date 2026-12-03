@@ -197,6 +197,20 @@ def done_when_problems(rel):
         return 'each "done_when" check says which Done-when line it checks ("what")'
     return ''
 
+def new_sections(mirror, pages, rel):
+    """Pages new in a release (#280): an /admin/<module>/<section> whose section isn't in the live manifest, plus the
+    release.json's "new_pages". The before look of such a page is a fallback page, never its own before."""
+    out = [x for x in rel.get('new_pages') or [] if isinstance(x, str)]
+    try:
+        live = open(os.path.join(mirror, 'sync-app/admin/manifests.php'), encoding='utf-8', errors='replace').read()
+    except OSError:
+        return out   # no manifest to read: only what the release names
+    for u in pages:
+        m = re.match(r'/admin/[a-z0-9_-]+/([a-z0-9_-]+)(?:/|$)', u)
+        if m and not re.search(r"""['"]%s['"]""" % re.escape(m.group(1)), live):
+            out.append(u)
+    return list(dict.fromkeys(out))
+
 def for_release(mirror, zpath):
     """A release zip's pages and expected list for beforeafter.mjs: its own pages (Releases::pagesOf's rule, with / and
     /faq.php), the pages its files reach (nearest first), and every address its release.json's changes name; an admin
@@ -238,9 +252,10 @@ def for_release(mirror, zpath):
     reach_order = [u for u in sorted(best, key=lambda u: (best[u], u)) if u not in ('/admin/router.php', '/business/router.php')]
     also = [x for x in rel.get('also_changes') or [] if isinstance(x, dict) and x.get('page') and x.get('why')]
     expected = list(dict.fromkeys(own + dwp + named + reach_order))
+    new_pages = new_sections(mirror, expected, rel)
     pages = list(dict.fromkeys(expected + ACCESS_PAGES))[:CAP]
     drawn = list(dict.fromkeys(expected + [x['page'] for x in also]))
-    return pages, {'pages': expected, 'drawn': drawn, 'shared': shared, 'also_changes': also, 'canaries': [], 'files': files, 'access_pages': list(ACCESS_PAGES), 'done_when': dw}
+    return pages, {'pages': expected, 'drawn': drawn, 'shared': shared, 'also_changes': also, 'canaries': [], 'files': files, 'access_pages': list(ACCESS_PAGES), 'done_when': dw, 'new_pages': new_pages}
 
 # ---- the fence (P3-6; decisions/0179's note "agents work on the backend first", Jason, 2026-11-26) -------------------------
 # Backend: every /admin/ page and its parts, the site's internal code and the workers, where a change reaches no public page

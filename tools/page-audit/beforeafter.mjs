@@ -439,6 +439,11 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
       else notes.push(`${key(f)}: didn't open after, even with ${LATE_MS / 1000} s when tried again after the look, though it opened before (${was}${also}; reached through ${via}, which this release changes): it blocks`);
     }
     const moving = (get) => JSON.stringify(get(b)) !== JSON.stringify(get(bb || b));
+    // a page new in this release (its admin section isn't in the live manifest, or the release names it in "new_pages"; #280,
+    // #408's look): its before look is whatever it fell back to (/admin/config/identity read as the Control Board), so it's
+    // compared with nothing: its standards are still checked below and access, 0066, errors and canaries above; no drop, data
+    // or drift rule reads the fallback as the page's before
+    const isNew = (exp.new_pages || []).some(x => samePage(x, f.url));
     // 1. access or privacy (0066 included)
     const shut = x => x && (x.status === 401 || x.status === 403 || x.ba?.landed_signin);   // refused this account (not merely missing)
     if (shut(b) && !refused(f)) block('access', f, f.url.startsWith('/admin') && f.who !== 'executive' && f.who !== 'ops-staff' ? 'A member or visitor opens an admin page' : 'A page that refused this account opens now', b.status + (b.ba?.landed_signin ? ' (sign-in)' : ''), f.status);
@@ -457,7 +462,7 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
     }
     // 2. layout or phone
     for (const [k, on] of [['scroll', x => x.scroll && x.size === 'phone'], ['edges', x => x.edges > 0], ['dialogs', x => (x.dialogs || []).length], ['names', x => x.names > 0], ['alt', x => x.alt > 0]])
-      if (on(f) && !on(b)) {
+      if (on(f) && (isNew || !on(b))) {
         // wider than the screen only because of a record's own content (a long address), on a page the change doesn't name:
         // that record's data, noted for Site health, never this change's (#308's look, /admin/crawler-review.php at 390)
         if ((k === 'scroll' || k === 'edges') && f.ba?.wideRec && !expected.has(f.url)) notes.push(`${key(f)}: "${STANDARDS[k]}" missed after, from a record's own content (its data); not this change's`);
@@ -475,6 +480,7 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
         }
         else block('layout', f, STANDARDS[k], 'met', 'missed');
       }
+    if (isNew) { notes.push(`${key(f)}: new in this release (no before page): its standards were checked; drop, data and drift rules not compared with the page it fell back to`); continue; }
     // 2b. the design rules (queue move 25, part b): what the release made worse, never what was there before
     for (const w of designWorse(b, bb, f)) block('design', f, w.what, w.before, w.after);
     const more = (k, what) => { const n0 = (b.ba?.[k] || []).length, n1 = (f.ba?.[k] || []).length; if (n1 > n0 && !moving(x => (x.ba?.[k] || []).length)) block('layout', f, what + ': ' + (f.ba[k] || []).slice(0, 2).join('; '), n0, n1); };

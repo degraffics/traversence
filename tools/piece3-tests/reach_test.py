@@ -95,4 +95,8 @@ z7 = os.path.join(tempfile.mkdtemp(), 'r7.zip')
 with zipfile.ZipFile(z7, 'w') as f:
     f.writestr('sync-x', ''); f.writestr('website/admin/a.php', 'x'); f.writestr('release.json', '{}')
 t('a small file (not shared) still brings the pages within NEAR of it', '/admin/a.php' in R.for_release(m2, z7)[0], R.for_release(m2, z7)[0])
+mm = tempfile.mkdtemp(); os.makedirs(mm + '/sync-app/admin'); open(mm + '/sync-app/admin/manifests.php', 'w').write("'config' => ['sections' => ['control' => 1]]")
+t('new_sections: an admin section not in the live manifest is new; one in it, and a page that isn\'t a section, aren\'t',
+  R.new_sections(mm, ['/admin/config/identity', '/admin/config/control', '/faq.php'], {}) == ['/admin/config/identity'])
+t('new_sections: the release names its own; no manifest to read names only those', R.new_sections(mm, [], {'new_pages': ['/admin/x/y']}) == ['/admin/x/y'] and R.new_sections('/nonexistent', ['/admin/a/b'], {}) == [])
 print('\n%d passed, %d failed' % (ok, bad)); sys.exit(1 if bad else 0)
