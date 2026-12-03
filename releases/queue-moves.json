@@ -1,46 +1,6 @@
 {
  "moves": [
   {
-   "session": "Design-gate Builder (session_01CXLi5m7Hf5kGC9q9DnCuXJ)",
-   "id": 189,
-   "record": {
-    "kind": "release",
-    "body": "ba-screens.zip sent (PR #1871 merged): part d, site side",
-    "role": ""
-   },
-   "n": 68,
-   "at": "2026-12-03T12:41:47Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5iCdnq53AU3mLSTS9w)",
-   "new": {
-    "gauge": "area:records",
-    "what": "The approval matrix: one ironclad table of who can propose and approve each kind of change, read by every gate, so agents and the system work on their own",
-    "why": "Jason, 2026-12-03: 'the biggest addition to what we are working on right now is the who can approve what. This must be ironclad so our system and agents can work autonomously.' (1) The ADR manager compiles the matrix from what's already set, citing each source: 0180's five tiers, V12 roles and the decision tree, 0178 money, 0180 \u00a74 and \u00a74.1, 0179 publishing, 0066, R5, R20, R3a (an approved plan au",
-    "source": "CEO session_01CXLi5iCdnq53AU3mLSTS9w",
-    "goal": "",
-    "done_when": "The matrix is approved by Jason once and lives in one code table; every gate reads it; every refusal names who can approve; a test per row proves it"
-   },
-   "n": 69,
-   "at": "2026-12-03T12:43:33Z"
-  },
-  {
-   "id": 184,
-   "record": "decision",
-   "note": "Jason, 2026-12-03: 'bookkeeper is documentation not money handling.' The Bookkeeper stays out of the money territory: it only reads and reports (T4 read/prep, no money moves, no QuickBooks posting), so its changes take the normal release path, with the Accounting Manager reviewing any change to how figures are calculated (Tier 3, its lane) and no CFO hold. It joins the money territory, by a plan, only if it ever gains a write: posting, marking paid or reconciled, refunds or credits. The guard: any write to order, payment or ledger tables or to QuickBooks from its files fails its checks. No tree change is needed now.",
-   "session": "CEO (session_01CXLi5iCdnq53AU3mLSTS9w)",
-   "n": 70,
-   "at": "2026-12-03T12:44:53Z"
-  },
-  {
-   "what": "The approval matrix: one ironclad table of who can propose and approve each kind of change, read by every gate, so agents and the system work on their own",
-   "record": "decision",
-   "note": "Row to carry (Jason, 2026-12-03): financial records that only read and report (the Bookkeeper) are documentation, not money handling: the Accounting Manager reviews calculation changes (Tier 3); money handling (moves, posts, refunds, credits) stays Tier 4 CFO plus 0180 \u00a74's human check.",
-   "session": "CEO (session_01CXLi5iCdnq53AU3mLSTS9w)",
-   "n": 71,
-   "at": "2026-12-03T12:44:53Z"
-  },
-  {
    "session": "CEO (session_01CXLi5iCdnq53AU3mLSTS9w)",
    "new": {
     "gauge": "area:records",
@@ -4092,7 +4052,48 @@
    },
    "n": 467,
    "at": "2026-12-03T20:15:51Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-release",
+    "what": "Suggest a change to 0145/0179: the learning loop",
+    "why": "Proposed (CEO, from Jason ~20:25 UTC 'we need to highlight the importance of the system and sessions building knowledge for the system'). (1) Findings classified by kind; a repeated kind, or one in a high-risk territory, becomes a candidate check that runs in watch mode before it blocks, promoted by tier; every rule carries its source, owner and review date. (2) Assumption models: stated expectations with sources, measured continuously; a gap becomes a fix ticket or a 'Suggest a change' to the assumption. CTO's lane, Tier 4.",
+    "source": "Builds on: CLAUDE.md R0 (Jason 2026-12-02/12-03: the system builds its own knowledge; code does the routine checks); 0145 \u00a72 (every finding gets a verdict; rule changes need Jason's approval and the check changes with it); 0179/0180 note 2026-11-28 (findi",
+    "goal": "After the launch gates (R5: process) unless the CTO links it to one"
+   },
+   "session": "ADR manager (session_01CXLi5jAz6nhy4VKLFGvtmt)",
+   "n": 468,
+   "at": "2026-12-03T20:16:00Z"
+  },
+  {
+   "what": "Suggest a change to 0145/0179: the learning loop",
+   "lane": "it-manager",
+   "session": "ADR manager (session_01CXLi5jAz6nhy4VKLFGvtmt)",
+   "n": 469,
+   "at": "2026-12-03T20:16:00Z"
+  },
+  {
+   "what": "Suggest a change to 0145/0179: the learning loop",
+   "adrs": [
+    "0145",
+    "0179",
+    "0180"
+   ],
+   "session": "ADR manager (session_01CXLi5jAz6nhy4VKLFGvtmt)",
+   "n": 470,
+   "at": "2026-12-03T20:16:00Z"
+  },
+  {
+   "what": "Suggest a change to 0145/0179: the learning loop",
+   "record": {
+    "kind": "decision",
+    "body": "Builds on: CLAUDE.md R0 (Jason 2026-12-02/12-03: the system builds its own knowledge; code does the routine checks); 0145 \u00a72 (every finding gets a verdict; rule changes need Jason's approval and the check changes with it); 0179/0180 note 2026-11-28 (findings become tickets in the owning lane, never a block; 0180 line 428); 0180 \u00a71 Tier 3 'recurring audit anomalies'; 0180 \u00a74 territories (Tier 4). New: kind classes, watch mode, promotion, review dates, assumption models.",
+    "role": "ADR manager"
+   },
+   "session": "ADR manager (session_01CXLi5jAz6nhy4VKLFGvtmt)",
+   "n": 471,
+   "at": "2026-12-03T20:16:00Z"
   }
  ],
- "last_n": 467
+ "last_n": 471
 }
