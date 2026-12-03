@@ -1,0 +1,21 @@
+{
+ "ticket": 217,
+ "title": "Before-and-after check: a drop the release named shows on its card and in the day's summary",
+ "why": "Work queue move 185 (#217) and the CEO's Tier 3 review for the empty Release & QA lane (moves 203-205, 2026-12-03): #405 (#201) withdrew itself on 'Fewer rows: 241 before, 216 after' at /admin/config/control, an intended move to the closed Backlog. beforeafter.mjs (this repo's PR) now lets release.json's also_changes name such a drop {page, why, fewer, at_least}; the CEO's point 3: the drops named by the release are shown in the release record and the digest. This is the site's side: BeforeAfter::verdict reads the verdict's 'named' list and keeps each line on the release's card and in the daily summary's record, as the far timeouts are (BeforeAfter.php's farLines, the CEO's Tier 4 condition, 2026-11-27).",
+ "changes": [
+  {
+   "what": "A release's card on the Releases page, and the daily summary's record, say each drop the release named and the check accepted: 'Before-and-after check: fewer rows on /admin/config/control (241 before, 216 after; at least 200), named by the release: <its reason>.' One line per page and kind, at most five; only entries above their floor; the reason without markup.",
+   "where": "https://traversence.com/admin/config/releases"
+  },
+  {
+   "what": "FAQ: 'What is the before-and-after check?' says a release can name an intended drop with its reason and floor, and that below the floor or at none it still stops.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "review": false,
+ "notes": "Backend only (no page draws differently: the line goes through Releases::noteFromCheck, as farLines' do). Tests: tools/piece3-tests/named-lines.php 15 (php named-lines.php <app>); the check's side in this repo, tools/piece3-tests/compare-fewer.test.mjs 32 and compare-closed.test.mjs 10. Built on Sync: 2026-12-03 16:57 UTC (BeforeAfter.php = #403's, faq.md = #403's).",
+ "replaces": [],
+ "also_changes": []
+}
