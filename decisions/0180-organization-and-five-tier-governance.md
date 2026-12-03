@@ -5,7 +5,7 @@
 Status: **accepted** (Jason, 2026-11-26, in chat: "Accepted … Proceed with the rollout steps as sequenced"). Drafted by the session manager from his "Organizational Architecture, Role Mandates & 5-Tier Governance" specification and his final calls. His two clarifications are in §4 and §6, and his answers to the open questions are at the end.
 
 **In force today (2026-12-02, the ADR manager; the notes below govern where they differ):** §1–§4's five tiers and
-§4.1's hard money line stand. The roster is the 32 roles of his Nov 26 spec, all active, with the 12 advocates; roles 4,
+§4.1's hard money line stand. The roster is V12's 36 roles (his Tier 5 ruling of 2026-12-02; the note of 2026-12-03), with the 12 advocates; roles 4,
 5, 9, 14, 18 and 20 are retired; role 25 is a background auditor, never in the release path (correction of 2026-12-02).
 Agents work code first, then a session; there is no paid-API tier for agents and the agents' $40 isn't built; a stall is
 12 hours (notes of 2026-12-02). Budgets: sessions (Claude Max), the platform's $40, the CEO's $20. The advocates audit
@@ -526,3 +526,34 @@ approval, a failed check, an agent's help request); the Project Manager's stall 
 escalation of an unanswered approval, an agent working a ticket at most once an hour (§7), and the queue's drain run are
 thresholds checked on each event, with the timed run only catching what no event reached. An agent's judgement is asked
 at once, never queued for a cadence.
+
+**Note (Jason, 2026-12-03, on the approval matrix's gaps G1–G14 (queue move 78, through the CEO): 'refunds and credits should always be authorized by a real person. Suggestions from agents will be accepted or denied. Approved plans/agent reach: if agents can create plans, the tiers should keep them from making changes to their own roles, so if this is the case, then plans approved can change agents reach. I am fine with everything else outlined.') The approval matrix's rulings for this decision (gaps G1, G2, G7, G9–G14).**
+1. **V12 is the roster of record (G1;** Jason's Tier 5 ruling of 2026-12-02: "V12 (36 roles, dedicated department middle
+   management, and no IT Manager) is now the roster of record, superseding the Nov 26 32-role count in 0180"; source his
+   Organizational & Governance Job Manual V12). Eight middle managers: Project Manager, Customer Service Manager,
+   Accounting Manager, **Release & QA Engineering Lead** (CTO), **Data & Trust Governance Lead** (CIO), Editorial
+   Director, Marketing Director, Sales Director. New Layer 4 roles: Intake, Backlog & Prioritization Lead (under the PM),
+   Data & Ingestion Quality Specialist and Trust, Safety & Dispute Specialist (under the Data & Trust Governance Lead).
+   The IT Manager (11) is retired, kept for history; its lane splits by the CTO/CIO note (~13:35): roles 20–22 to the
+   Release & QA Engineering Lead, 23–25 to the Data & Trust Governance Lead. Role-by-role map:
+   `research/ai-results/w6-wave1/tv12-roster-map.md` (where it says "inferred", the CTO/CIO note governs). §5's
+   "seven middle managers" reads eight; §1's Tier 2 "IT Manager" verifying crawler fixes reads the Data & Trust
+   Governance Lead.
+2. **The tree's approval (G2):** the "run it now" note's "one time only … his own press again" is replaced by R3a and
+   queue moves 63–65: the tree and roles are locked to what an approved plan set; an approved plan authorizes its whole
+   chain with no re-press; a change outside a plan is a confirmed action (R23) with History; either route is always open.
+3. **Agents and plans (G12):** agents may create plans, but no agent proposes or approves a plan that changes its own
+   role, reach or tier, nor one in its own chain. A plan approved at the right tier may change agents' reach; for the
+   decision tree, roles, tiers and fences that tier is the Founder.
+4. **Territory owners (G7):** mission alignment (territory 6) is the CMO's (7).
+5. **A new outside service or connector (G9):** the CTO (5) approves; the CFO (4) too if it's paid (R36); the Data &
+   Trust Governance Lead too if private data goes to it (0164).
+6. **Staff accounts and role grants (G10):** the CIO (6) grants roles within the approved roster; executive or owner
+   level, and any new role, are the Founder's.
+7. **Intake (G11):** the ~22:20 note's "nothing is queued until Jason approves" covers only his own drafts and true Tier 5;
+   other tickets follow their tier.
+8. **Design fidelity (G13):** §8 checks against "the mockup approved by the specialists and the PM" (the note of
+   2026-12-03, design before build).
+9. **Who approves a plan (G14):** Tiers 1–2 the Project Manager (8); Tier 3 the area's middle manager; Tier 4 its
+   executive; Tier 5 the Founder.
+Money stays under §4.1 and 0178 (0178's note of 2026-12-03); 0066 and access checks always apply. The whole table: `handoffs/approval-matrix/matrix-2026-12-03.md` (approved, locked, changed only by a plan).

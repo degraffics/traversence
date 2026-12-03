@@ -4,7 +4,7 @@ Status: **accepted** (Jason, 2026-11-25, in chat, after a review with Gemini; wr
 
 **In force today (2026-12-02, the ADR manager; the notes below govern where they differ):** rule 1's daily batch is
 replaced: a release goes live the moment its checks pass (notes of 2026-11-28), data fixes and high-risk areas included,
-each with its Tier 4 executive's review where it needs one; real money moving goes to the CFO by 0178's rules (0178's note of 2026-12-02 ~13:55). Rule 2's check looks only at pages that run the changed code and blocks
+each with its Tier 4 executive's review where it needs one; real money moving needs a real person by 0178's rules (0178's note of 2026-12-03: Finance access up to $50 per customer per month, Jason above). Rule 2's check looks only at pages that run the changed code and blocks
 only on what got worse; the advocates are an audit outside the release path; the access and 0066 check blocks on every
 page it looks at (notes of 2026-11-28). Rule 3's tiers are 0180's five (Tier 5, Founder ruling). Questions reach Jason
 through the session manager and the CEO (note of 2026-11-27). Open: the 2026-12-02 note's orders 1–8.
@@ -296,3 +296,11 @@ decision acts on its event; the timer is only a fallback. `releases_tick`'s 10-m
 release-ping and a look's run starting or finishing, each of which moves a release at once. The daily summary and digest
 are reports, not waits; alarms stay immediate (order 6). GitHub Actions' own pacing (DB4's minutes) is an outside service:
 as fast as it allows.
+
+**Note (Jason, 2026-12-03, on the approval matrix's gaps G1–G14 (queue move 78, through the CEO): 'refunds and credits should always be authorized by a real person. Suggestions from agents will be accepted or denied. Approved plans/agent reach: if agents can create plans, the tiers should keep them from making changes to their own roles, so if this is the case, then plans approved can change agents reach. I am fine with everything else outlined.') What it settles here (gaps G3, G6, G8).**
+1. **Real money moving needs a real person** (0178's note of 2026-12-03: Finance access up to $50 per customer per month,
+   Jason above). It replaces "real money moving goes to the CFO" in the In force line and the ~13:45 note (2).
+2. **Rule 3's "refunds above the threshold" is closed:** no threshold applies; 0178 governs every refund.
+3. **Nations' land (0066):** the access and 0066 code check blocks, and the Editor confirms the authorization line (R33).
+   It replaces "0066 to its guard (25)" in the ~13:45 note (2); role 25 stays a background auditor (0180's correction).
+The whole table: `handoffs/approval-matrix/matrix-2026-12-03.md` (approved, locked, changed only by a plan).
