@@ -153,6 +153,7 @@ CAP = 40   # pages a run looks at (the minutes' budget, DB4)
 # each advocate signing in as before, so a page that opens for an account that shouldn't see it, another account's details
 # or a held name still blocks. #383, #386 and #388, all backend, walked 206 to 280 views (15 to 23 minutes) a look.
 ACCESS_PAGES = ['/', '/dashboard.php', '/admin/']
+SHARED_MIN = 20   # a file is shared only when it reaches at least this many pages as well as SHARED of them
 VIEW = re.compile(r'^(?:app/ui/|app/admin/|trvgo/|website/(?!api/|admin/api\.php$|(?:.*/)?api/).+\.(?:php|js|css|html)$)')
 
 def draws_pages(files):
@@ -172,35 +173,36 @@ def for_release(mirror, zpath):
     rel = json.loads(z.read('release.json')) if 'release.json' in z.namelist() else {}
     if not draws_pages(files):   # backend only (order 2): the access and 0066 look only
         return list(ACCESS_PAGES), {'pages': [], 'drawn': [], 'shared': [], 'also_changes': [], 'canaries': [], 'files': files, 'backend_only': True, 'access_pages': list(ACCESS_PAGES)}
-    own = ['/', '/faq.php'] + [u for u in (page_url(f) for f in files) if u]
+    # the pages this release's own page files render (the CEO's order of 2026-12-03, from Jason, after C's look walked 218
+    # views in 33 minutes): only its page files decide where the look goes, never a library or endpoint it also changes, and
+    # only the pages within NEAR steps of them; a file nearly every page loads (tv-ask.js, the shell) adds none of its pages
+    # (its own pages, what the release names and the access pages are looked at). The access pages stay on every release.
+    own = ['/'] + (['/faq.php'] if 'app/ui/faq.md' in files else []) + [u for u in (page_url(f) for f in files) if u]
     named = []
     for c in rel.get('changes') or []:
         w = str(c.get('where') or '')
         m = re.match(r'https://(?:traversence\.com|staging\.trvgo\.us)(/[^\s#]*)', w)
-        if m:
+        if m and not m.group(1).startswith('/faq.php'):
             named.append(m.group(1))
     texts, used_by = index(mirror)
     total = len({u for u in (page_url(p) for p in texts) if u}) or 1
-    best, drawn_near, shared = {}, set(), []
+    best, shared = {}, []
     for f in files:
+        if not VIEW.match(f):
+            continue
         reached = pages_of_changed(f, used_by, texts, z.read(f).decode('utf-8', 'replace'))
-        for u, n in reached.items():
-            best[u] = min(n, best.get(u, n))
-        near = {u for u, n in reached.items() if n <= NEAR}
-        # a file nearly every page loads (tv-ask.js, the shell: SHARED of the site's pages or more within NEAR) reaches them
-        # all, but draws none of them: its pages are looked at, and a change there isn't drift (they stay expected), yet a
-        # timeout there is staging's slowness, not this change's (the session manager, 2026-11-27: #318 withdrawn on
-        # /admin/crawler-review.php at 390, reached only through tv-ask.js)
-        if len(near) >= SHARED * total:
+        near = {u: n for u, n in reached.items() if n <= NEAR}
+        if len(near) >= max(SHARED * total, SHARED_MIN):   # nearly every page, and many of them
             shared.append(f)
-        else:
-            drawn_near |= near
+            continue
+        for u, n in near.items():
+            best[u] = min(n, best.get(u, n))
     reach_order = [u for u in sorted(best, key=lambda u: (best[u], u)) if u not in ('/admin/router.php', '/business/router.php')]
-    pages = list(dict.fromkeys(own + named + reach_order))[:CAP]
     also = [x for x in rel.get('also_changes') or [] if isinstance(x, dict) and x.get('page') and x.get('why')]
-    expected = list(dict.fromkeys(own + named + [u for u in reach_order if best[u] <= NEAR]))
-    drawn = list(dict.fromkeys(own + named + [u for u in reach_order if u in drawn_near] + [x['page'] for x in also]))
-    return pages, {'pages': expected, 'drawn': drawn, 'shared': shared, 'also_changes': also, 'canaries': [], 'files': files}
+    expected = list(dict.fromkeys(own + named + reach_order))
+    pages = list(dict.fromkeys(expected + ACCESS_PAGES))[:CAP]
+    drawn = list(dict.fromkeys(expected + [x['page'] for x in also]))
+    return pages, {'pages': expected, 'drawn': drawn, 'shared': shared, 'also_changes': also, 'canaries': [], 'files': files, 'access_pages': list(ACCESS_PAGES)}
 
 # ---- the fence (P3-6; decisions/0179's note "agents work on the backend first", Jason, 2026-11-26) -------------------------
 # Backend: every /admin/ page and its parts, the site's internal code and the workers, where a change reaches no public page
