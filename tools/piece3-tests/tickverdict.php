@@ -174,7 +174,7 @@ $t('(b) an after block on main reaches the same decision step as a block (it wit
 $src = (string) file_get_contents($root . '/website/api/releases-pull.php');
 $t('(b) the endpoint runs advance under the ping\'s grant and reads nothing from the request', str_contains($src, 'Releases::asPing(fn () => BeforeAfter::advance($pdo))') && !preg_match('/\$_(GET|POST|REQUEST|COOKIE)|php:\/\/input|Response::(json|input|unwrap)/', $src));
 $stage(true);
-$t('never on staging: advance and tickLine do nothing', BeforeAfter::advance($pdo) === [] && BeforeAfter::tickLine($pdo) === '');
+$t('never on staging: advance and tickPace do nothing', BeforeAfter::advance($pdo) === [] && BeforeAfter::tickPace($pdo) === '');
 $stage(false);
 
 // the far timeouts on the release's card (the CEO's Tier 4 condition, 2026-11-27): each "after the look" note, once
@@ -195,22 +195,36 @@ $t('… a block\'s entry isn\'t written there (its block says it), and an entry 
 $t('… and Site health\'s notes aren\'t copied there', !preg_grep('/already missed/', $m), $m);
 $t('… then its verdict as before', (bool) preg_grep('/before-and-after check: passed/', $m), $m);
 
-// (a) releases_tick's cron line: to every 10 minutes once; a person's later Change stays
+// (a) releases_tick's cron line (BeforeAfter::tickPace, 2026-12-03; it replaced tickLine's one-time */10): every minute
+// while a release is in flight, every 10 when none is; cPanel read and changed only when the pace wanted changes
+$pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'ba:%' OR k LIKE 'autopub:%' OR k = 'tick_pace'");
+$pdo->exec("UPDATE site_releases SET state = 'withdrawn' WHERE state IN ('approved', 'scheduled', 'live')");
 $lines = [['line' => 7, 'linekey' => 'k', 'minute' => '*/24', 'hour' => '*', 'day' => '*', 'month' => '*', 'weekday' => '*', 'command' => '/usr/local/bin/php /home/x/app/scripts/releases_tick.php >/dev/null 2>&1']];
+$changes = []; $reads = 0;
+BeforeAfter::$linesFn = function () use (&$lines, &$reads) { $reads++; return $lines; };
+BeforeAfter::$changeFn = function ($job, $preset) use (&$changes, &$lines) { $changes[] = [$job, $preset]; $lines[0]['minute'] = $preset === 'minute' ? '*' : '*/10'; };
+$l = BeforeAfter::tickPace($pdo);
+$t('(a) nothing in flight, live\'s line read */24: to every 10 minutes, through Scheduler::change\'s preset', !BeforeAfter::inFlight($pdo) && $changes === [['releases_tick', '10min']] && $l === 'releases_tick: now every 10 minutes (no release in flight).', [$changes, $l]);
+$st = $pdo->query("SELECT v FROM site_release_settings WHERE k = 'tick_pace'")->fetchColumn();
+$t('(a) … remembered, with what it was', ($w = json_decode((string) $st, true)) && $w['preset'] === '10min' && $w['was'] === '*/24 *', $st);
+$changes = []; $reads = 0;
+$t('(a) … the next run: cPanel isn\'t read or changed (the pace wanted is the one set)', BeforeAfter::tickPace($pdo) === '' && $changes === [] && $reads === 0, [$changes, $reads]);
+$pdo->exec("REPLACE INTO site_release_settings (k, v) VALUES ('ba:9999', '{\"phase\":\"before\",\"asked_at\":1}')");
+$l = BeforeAfter::tickPace($pdo);
+$t('(a) a release waiting for its look: to every minute', BeforeAfter::inFlight($pdo) && $changes === [['releases_tick', 'minute']] && $l === 'releases_tick: now every minute (a release is in flight).', [$changes, $l]);
 $changes = [];
-BeforeAfter::$linesFn = function () use (&$lines) { return $lines; };
-BeforeAfter::$changeFn = function ($job, $preset) use (&$changes, &$lines) { $changes[] = [$job, $preset]; $lines[0]['minute'] = '*/10'; };
-$l = BeforeAfter::tickLine($pdo);
-$t('(a) live\'s line read */24: changed to every 10 minutes, through Scheduler::change\'s preset', $changes === [['releases_tick', '10min']] && $l === 'releases_tick: its cron line moved from */24 to */10.', [$changes, $l]);
-$st = $pdo->query("SELECT v FROM site_release_settings WHERE k = 'tick_line_10min'")->fetchColumn();
-$t('(a) … remembered, with what it was', ($w = json_decode((string) $st, true)) && $w['was'] === '*/24', $st);
-$lines[0]['minute'] = '*/15'; $changes = [];
-$t('(a) a person changes it later on Scheduled tasks: it stays theirs', BeforeAfter::tickLine($pdo) === '' && $changes === [], $changes);
-$pdo->exec("DELETE FROM site_release_settings WHERE k = 'tick_line_10min'"); $lines[0]['minute'] = '*/10'; $changes = [];
-$t('(a) already every 10 minutes: nothing changed, only remembered', BeforeAfter::tickLine($pdo) === '' && $changes === [] && $pdo->query("SELECT COUNT(*) FROM site_release_settings WHERE k = 'tick_line_10min'")->fetchColumn() == 1, $changes);
-$pdo->exec("DELETE FROM site_release_settings WHERE k = 'tick_line_10min'"); BeforeAfter::$linesFn = null; BeforeAfter::$changeFn = null;
+$t('(a) … still in flight: nothing changed', BeforeAfter::tickPace($pdo) === '' && $changes === []);
+$pdo->exec("DELETE FROM site_release_settings WHERE k = 'ba:9999'");
+$pdo->exec("REPLACE INTO site_release_settings (k, v) VALUES ('autopub:9998', '1')");
+$t('(a) a pass waiting for the pipeline to resume counts as in flight', BeforeAfter::inFlight($pdo) && BeforeAfter::tickPace($pdo) === '' && $changes === []);
+$pdo->exec("DELETE FROM site_release_settings WHERE k = 'autopub:9998'");
+$l = BeforeAfter::tickPace($pdo);
+$t('(a) none in flight again: back to every 10 minutes', $changes === [['releases_tick', '10min']] && $l === 'releases_tick: now every 10 minutes (no release in flight).', [$changes, $l]);
+$pdo->exec("DELETE FROM site_release_settings WHERE k = 'tick_pace'"); $changes = [];
+$t('(a) already every 10 minutes: nothing changed, only remembered', BeforeAfter::tickPace($pdo) === '' && $changes === [] && $pdo->query("SELECT COUNT(*) FROM site_release_settings WHERE k = 'tick_pace'")->fetchColumn() == 1, $changes);
+$pdo->exec("DELETE FROM site_release_settings WHERE k = 'tick_pace'"); BeforeAfter::$linesFn = null; BeforeAfter::$changeFn = null;
 putenv('CPANEL_HOST=');
-$t('(a) cPanel not connected: waits, saying nothing, and isn\'t remembered (tried next run)', BeforeAfter::tickLine($pdo) === '' && $pdo->query("SELECT COUNT(*) FROM site_release_settings WHERE k = 'tick_line_10min'")->fetchColumn() == 0);
+$t('(a) cPanel not connected: waits, saying nothing, and isn\'t remembered (tried next run)', BeforeAfter::tickPace($pdo) === '' && $pdo->query("SELECT COUNT(*) FROM site_release_settings WHERE k = 'tick_pace'")->fetchColumn() == 0);
 // the ping acts as the 10-minute job does (2026-11-27: every ping was refused "Sign in with your staff login first"):
 // publish and schedule while it runs, never turning off or rolling back, and nothing granted after it
 $g = new ReflectionProperty(Releases::class, 'grant'); $g->setAccessible(true);

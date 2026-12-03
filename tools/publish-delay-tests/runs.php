@@ -37,15 +37,15 @@ Switches::set($pdo, 'before_after', 'test', 0, false, 'tickwait test', 1);
 $runs = []; BeforeAfter::$runsFn = function (int $id, string $phase, int $since) use (&$runs) { return array_key_exists($id, $runs) ? $runs[$id] : null; };
 $ago = fn (int $id, int $min) => (function () use ($pdo, $id, $min) { $d = BeforeAfter::state($pdo, $id); $d['asked_at'] = time() - $min * 60; $pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['ba:' . $id, json_encode($d)]); })();
 $msgs = fn (int $id, int $from) => array_column(array_slice($rel($id)['log'], $from), 'msg');
-// 1. asked 4 minutes ago, no run yet: nothing done, nothing said
-$a = $mk('rd-a.zip'); BeforeAfter::begin($pdo, $a, 'rd-a.zip', $sha, false); $ago($a, 4); $n0 = count($asks); $l0 = count($rel($a)['log']);
+// 1. asked 2 minutes ago, no run yet: nothing done, nothing said (NOSTART_MINUTES 3 since 2026-12-03)
+$a = $mk('rd-a.zip'); BeforeAfter::begin($pdo, $a, 'rd-a.zip', $sha, false); $ago($a, 2); $n0 = count($asks); $l0 = count($rel($a)['log']);
 BeforeAfter::advance($pdo);
-$t('no run 4 minutes after asking: not asked again yet', count($asks) === $n0 && ($ba($a)['tries'] ?? 1) === 1);
+$t('no run 2 minutes after asking: not asked again yet', count($asks) === $n0 && ($ba($a)['tries'] ?? 1) === 1);
 $t('… its state is "none" for the card', ($ba($a)['run_state'] ?? '') === 'none' && str_contains(BeforeAfter::words($pdo, $a), 'no run started on GitHub yet'), BeforeAfter::words($pdo, $a));
-// 2. 11 minutes on, still no run: asked again now (not after 60), said on its card, once
-$ago($a, 11); BeforeAfter::advance($pdo);
-$t('no run 11 minutes after asking: asked again at once', count($asks) === $n0 + 1 && end($asks)[1]['phase'] === 'before' && (int) $ba($a)['tries'] === 2);
-$t('… its card says why', (bool) preg_grep('/no run had started on GitHub 11 minutes after/', $msgs($a, $l0)), $msgs($a, $l0));
+// 2. 4 minutes on, still no run: asked again now (not after 60, nor 10), said on its card, once
+$ago($a, 4); BeforeAfter::advance($pdo);
+$t('no run 4 minutes after asking: asked again at once', count($asks) === $n0 + 1 && end($asks)[1]['phase'] === 'before' && (int) $ba($a)['tries'] === 2);
+$t('… its card says why', (bool) preg_grep('/no run had started on GitHub 4 minutes after/', $msgs($a, $l0)), $msgs($a, $l0));
 $ago($a, 25); BeforeAfter::advance($pdo);
 $t('… and never a third time before the give-up ticket (the rule: asked again once)', count($asks) === $n0 + 1);
 // 3. a run going: its card says it started, once; nothing asked
@@ -79,5 +79,23 @@ $r = BeforeAfter::runFrom([['display_title' => 'before-after #5 before', 'status
     ['display_title' => 'before-after #5 before', 'status' => 'in_progress', 'run_started_at' => '2026-12-02T11:00:00Z', 'html_url' => 'https://github.com/degraffics/traversence/actions/runs/2'],
     ['display_title' => 'before-after #5 after', 'status' => 'queued', 'run_started_at' => '2026-12-02T12:00:00Z'], ['display_title' => 'before-after #55 before', 'status' => 'queued', 'run_started_at' => '2026-12-02T13:00:00Z']], 5, 'before');
 $t('runFrom: the newest run of #5 before, not #55 or its after', $r && $r['status'] === 'in_progress' && str_ends_with($r['url'], '/2'), $r);
-$t('runFrom: none named for it is null', BeforeAfter::runFrom([['display_title' => 'before-after']], 5, 'before') === null);
+$t('runFrom: none named for it is null', BeforeAfter::runFrom([['display_title' => 'before-after #6 before']], 5, 'before') === null);
+// 8. (2026-12-03, #388) a run asked for through repository_dispatch is named "before-after" only: GitHub doesn't apply run-name
+$asked = (int) strtotime('2026-12-03T00:08:24Z');
+$disp = ['display_title' => 'before-after', 'event' => 'repository_dispatch', 'status' => 'in_progress', 'created_at' => '2026-12-03T00:08:26Z', 'run_started_at' => '2026-12-03T00:08:30Z', 'html_url' => 'https://github.com/degraffics/traversence/actions/runs/47000757595'];
+$r = BeforeAfter::runFrom([$disp], 388, 'before', $asked, true);
+$t('runFrom: #388\'s own run, named "before-after", is found when it is the only release waiting', $r && $r['status'] === 'in_progress' && str_ends_with($r['url'], '/47000757595'), $r);
+$t('runFrom: … with several waiting it can\'t be told whose: undecided (false), so nothing is asked again from it', BeforeAfter::runFrom([$disp], 388, 'before', $asked, false) === false);
+$t('runFrom: … a "before-after" run created over 2 minutes before the ask isn\'t this look\'s', BeforeAfter::runFrom([$disp], 388, 'before', $asked + 600, true) === null);
+$t('runFrom: … a named run still wins with several waiting', ($r = BeforeAfter::runFrom([$disp, ['display_title' => 'before-after #388 before', 'status' => 'queued', 'created_at' => '2026-12-03T00:09:00Z']], 388, 'before', $asked, false)) && $r['status'] === 'queued', $r);
+$t('runFrom: … another workflow event named "before-after" (a push) isn\'t counted', BeforeAfter::runFrom([['event' => 'push'] + $disp], 388, 'before', $asked, true) === null);
+// 9. the step passes "alone": two releases waiting for their before look, an unnamed run: nothing decided, nothing asked again
+$seen = []; BeforeAfter::$runsFn = function (int $id, string $phase, int $since, bool $alone = true) use (&$seen, $disp) { $seen[$id] = $alone; return BeforeAfter::runFrom([['created_at' => gmdate('c', $since + 5)] + $disp], $id, $phase, $since, $alone); };
+$pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'ba:%'");
+$e = $mk('rd-e.zip'); BeforeAfter::begin($pdo, $e, 'rd-e.zip', $sha, false); $ago($e, 5); $n0 = count($asks);
+BeforeAfter::advance($pdo);
+$t('one release waiting, its unnamed run going 5 minutes on: found, not asked again', $seen[$e] === true && count($asks) === $n0 && str_starts_with((string) ($ba($e)['run_state'] ?? ''), 'in_progress'), [$seen, $ba($e)]);
+$f = $mk('rd-f.zip'); BeforeAfter::begin($pdo, $f, 'rd-f.zip', $sha, false); $ago($f, 5); $n0 = count($asks); $seen = [];
+BeforeAfter::advance($pdo);
+$t('two waiting for their before look: each read as not alone, and neither asked again from an unnamed run', $seen === [$e => false, $f => false] && count($asks) === $n0, [$seen, count($asks) - $n0]);
 echo "\n$pass passed, $fail failed\n"; exit($fail ? 1 : 0);

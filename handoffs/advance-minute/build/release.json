@@ -1,0 +1,26 @@
+{
+ "ticket": "Approved releases advance within a minute: no 10-minute wait",
+ "title": "Approved releases advance within a minute: the release job runs every minute while a release is on its way, and a look's run is found by its real name",
+ "why": "Jason, 2026-12-03 ~00:45 UTC: \"10 minutes is to long for things already approved\" (the CEO's order; ADR manager: already set by 0179's note of 2026-11-28 15:55 and Piece 3, recorded as 0179's note of 2026-12-03, c686d18). Measured: #388's before look ran 23 minutes on GitHub unseen, because repository_dispatch runs are named \"before-after\" (run-name isn't applied to them), so at 10 minutes the site asked again and a duplicate run was cancelled.",
+ "changes": [
+  {
+   "what": "releases_tick runs every minute while any release is on its way (waiting for a look, approved, scheduled within 10 minutes, passed while the pipeline is paused, or stepping live), and every 10 minutes when none is. cPanel's line is changed only when that flips (BeforeAfter::tickPace, replacing tickLine); the ping from git flips it at once when a build is taken.",
+   "where": "https://traversence.com/admin/config/scheduler#job-releases_tick"
+  },
+  {
+   "what": "A look whose run hasn't started on GitHub is asked for again after 3 minutes, not 10 (the one re-ask; NOSTART_MINUTES).",
+   "where": "https://traversence.com/admin/config/releases"
+  },
+  {
+   "what": "The look's run is found though GitHub names it only \"before-after\": a run created from 2 minutes before the ask counts when it's the only release waiting in that phase; with several waiting nothing is decided from an unnamed run (the late rule stays the fallback).",
+   "where": "https://traversence.com/admin/config/releases"
+  },
+  {
+   "what": "FAQ: What is the before-and-after check? says a missed verdict call is picked up within a minute, the site checks every minute while a release is on its way, and a look not started is asked again after 3 minutes.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Admin's test: with a release waiting for its look, Scheduled tasks shows releases_tick Every minute; once nothing is in flight, Every 10 minutes (its run note says 'releases_tick: now every minute (a release is in flight).' / '…every 10 minutes (no release in flight).'). A waiting release's card says 'Its before look is running on GitHub, since HH:MM UTC: <link>' within a minute of its run starting. Tests (MariaDB 10.11, GitHub and cPanel stubbed): tools/publish-delay-tests/runs.php 23 passed (6 of them fail on the live lib: the #388 cases); tools/piece3-tests/tickverdict.php 54 passed (tickPace: idle to 10, in flight to every minute, back, cPanel not read when unchanged, not connected); pipeline 22, tickwait 6, ruling1 42, closed 10, rule2 25, kind 35, held 14 pass the same as on the live lib. Cost: at most one cPanel edit per flip; GitHub reads as before, once a minute while a look waits. Way back: Roll back (the previous BeforeAfter.php, releases_tick.php, releases-pull.php); if Scheduled tasks then shows releases_tick Every minute, Change it to Every 10 minutes (https://traversence.com/admin/config/scheduler#job-releases_tick): the old code doesn't move it back."
+}
