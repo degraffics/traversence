@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T21:37:47.323Z",
+ "at": "2026-12-03T21:41:33.821Z",
  "ready_to_run": [
   {
    "id": 22,
@@ -6247,6 +6247,64 @@
    "ready": false,
    "priority": null,
    "hold": "Still missing in its conversation: What should happen instead of what you see now?",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 280,
+   "at_utc": "2026-12-03T21:41:08Z",
+   "gauge": "area:control-board",
+   "build": "",
+   "item": "Before-and-after check: a section missing from the live manifest is new, never a drop",
+   "what": "Before-and-after check: a section missing from the live manifest is new, never a drop",
+   "was": "task",
+   "why": "Release #408 (#218 company identity) withdrew itself on staging 2026-12-03 21:16 UTC: /admin/config/identity is a section #218 adds (absent from live manifests.php's 'config' block), so the before look read the fallback Control Board and the check saw cards 67->3, rows 56->0, a list 200->0 as missing data. also_changes can't name a drop to 0 (beforeafter.mjs fewerNamed). Fix in the check (R0): a p",
+   "source": "CEO and session manager, 2026-12-03 ~21:40 UTC",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "lane": "",
+   "ready": false,
+   "priority": 1,
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 280 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 281,
+   "at_utc": "2026-12-03T21:41:09Z",
+   "gauge": "area:control-board",
+   "build": "",
+   "item": "Intake follows 0180 G11: only the Founder's drafts and Tier 5 wait for him",
+   "what": "Intake follows 0180 G11: only the Founder's drafts and Tier 5 wait for him",
+   "was": "task",
+   "why": "TicketIntake::fromSession holds a session's draft of Tier 3+, a territory or a conflict 'for the Founder under New tickets'. 0180's G11 note: 'nothing is queued until Jason approves' covers only his own drafts and true Tier 5; other tickets follow their tier. Fix: session drafts below Tier 5 are queued by their tier (Tier 3-4 to their lane's review), never parked on the Founder. Also: queue.py and",
+   "source": "CEO, 2026-12-03 ~21:40 UTC",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "lane": "",
+   "ready": false,
+   "priority": 1,
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
