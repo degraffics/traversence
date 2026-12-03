@@ -1,360 +1,6 @@
 {
  "moves": [
   {
-   "id": 185,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): fix.\nPM (8): R5 item 3 (\u00a72) says the Work queue generates the work that ticks the checklist, so the dispatch links to the checklist indirectly, and that link must be stated on the ticket. Its goal, done_when, due and checklist item are missing, which \u00a75 requires before build.\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, due, checklist_item, adrs\nProposed: goal: Gap: the goal is missing; it must cite the Work-queue checklist item it serves (\u00a72 item 3); done when: Gap: suggested, dispatch sends each new ticket to the PM and no work starts without a ticket id.\nCognitive Load & Simplicity Guardian (15): Too big: push dispatch, auto-advance, holds, hourly drain, published ids and gates are several releases.; plainer title: Send approved tickets to the Project Manager\nSuggestions (not applied): Suggest a change to R5 (\u00a72) item 3: state the indirect link to the Work-queue checklist item on this ticket\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 319,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 188,
-   "adrs": [
-    "0180"
-   ],
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 320,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 188,
-   "lane": "accounting-manager",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 321,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 188,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): fix.\nPM (8): The ticket's words name money releases and the Tier 4 review, which rest on 0180 \u00a74's seven high-risk territories (Money and billing) and the Tier 4 review rule, so 0180 is cited. Its goal, done_when, due and checklist item are missing.\nMissing: goal, done_when, due, checklist_item\nProposed: goal: Gap: the goal is missing; it must name the money it protects (\u00a75); done when: Gap: suggested, a money release cannot publish until its Tier 4 record is read by the site.\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): The title and ticket hold two jobs: adding Bookkeeper and every money territory to the money list, and giving the Tier 4 review a record the site reads before publishing.; plainer title: Money releases wait for the CFO's Tier 4 review\nSuggestions (not applied): Suggest a change to 0180 (\u00a74): the Bookkeeper counts as money in the Money territory, if the territory list is to name it\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 322,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 201,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): fix.\nPM (8): The ticket names a live harm (Needs Founder showed Jason 13 empty briefs, incident #200), and standard \u00a78 sets that nothing goes to Needs Founder without a complete brief. Its design review from the UI/UX reviewer and the PM's design approval are still missing before Building (\u00a78 design before build).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: design, goal, done_when, checklist_item, adrs\nProposed: goal: Gap: the goal is missing; it must name the Needs Founder brief rule it enforces; done when: Gap: suggested, each Needs Founder item carries a complete brief before it appears.\nBlocking: live harm.\nCognitive Load & Simplicity Guardian (15): The title lists three separate jobs: one brief at a time, a single Decide button, and routing site health findings to the Release & QA lead.; plainer title: Needs Founder shows only complete briefs\nSuggestions (not applied): Suggest a change to 0180 (\u00a78 rule, Nothing to Needs Founder without a complete brief): name the decision number that carries it\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 323,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 42,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): fix.\nPM (8): The ticket names a checklist item and it touches data migrations, which are Tier 4 territory 2 (standard.md \u00a74), so Tier 4 review must be recorded before release. The role 'Release & QA Engineering Lead' is not in TeamRoster::LANES, so the lane is unconfirmed.\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, adrs, lane\nProposed: goal: -; done when: A migration file is marked run only by its own db_updates_log entry, never by its tables existing..\nBlocking: data.\nSuggestions (not applied): Suggest a change to 0181 (priority note): confirm the lane mapping for 'Release & QA Engineering Lead' to a TeamRoster lane. | Suggest a change to 0180 \u00a74: record the Tier 4 review for this data-migration change before live release.\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 324,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 43,
-   "lane": "accounting-manager",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 325,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 43,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): fix.\nPM (8): The ticket protects money (its cap is the prepaid balance), which is the R5 money link (standard.md \u00a72); billing and Gemini spend fall under territory 1, so Tier 4 review applies (\u00a74). No decision is named.\nPriority proposed: 2 (the code levels; a person accepts).\nMissing: goal, done_when, adrs\nProposed: goal: -; done when: Gemini is in the Service register as Paid tier, its cap the prepaid balance, shown on the Ledger..\nBlocking: money.\nSuggestions (not applied): Suggest a change to 0180 \u00a74: record the Tier 4 review for the Gemini paid-tier spend before live release.\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 326,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 5,
-   "hold": "Parked by the PM (8): After launch (provisional) with no checklist item, live harm, money or revenue link (standard.md \u00a72, R5), so it is logged and parked per 0181 \u00a73(D). The ticket asks for a report to Jason first; that is a Founder-facing step and is not actioned now.",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 327,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 5,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): park.\nPM (8): After launch (provisional) with no checklist item, live harm, money or revenue link (standard.md \u00a72, R5), so it is logged and parked per 0181 \u00a73(D). The ticket asks for a report to Jason first; that is a Founder-facing step and is not actioned now.\nPriority proposed: 3 (the code levels; a person accepts).\nMissing: goal, adrs, done_when\nSuggestions (not applied): Suggest a change to 0180 (roster): Release & QA Engineering Lead is not in TeamRoster::LANES; confirm the lane for this role.\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 328,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 6,
-   "lane": "accounting-manager",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 329,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 6,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): fix.\nPM (8): Ledger of paid accounts' caps and spend is a money link (protects spend against caps, standard.md \u00a72 R5 'money'), so it may be built. Fields missing: goal (standard.md \u00a75) and done_when. Territory 1 (money and billing, \u00a74) applies, so Tier 4 review is needed before live release.\nPriority proposed: 2 (the code levels; a person accepts).\nMissing: goal, adrs, done_when\nProposed: goal: Set by the Accounting Manager from the Money goal in the Work queue; done when: Set by the Accounting Manager; one row per paid account showing cap, spend, bills and source, checked on staging.\nBlocking: money.\nSuggestions (not applied): Suggest a change to 0180 \u00a74 (Tier 4 review): record the Tier 4 review before live release, since this touches money.\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 330,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 7,
-   "hold": "Parked by the PM (8): A Find box is a board feature, not a launch item; R5 says no new board features unless one blocks a gate, and it is After launch (provisional), so it is logged and parked (standard.md \u00a72). It changes a page, so mockup review is needed before any build.",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 331,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 7,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): park.\nPM (8): A Find box is a board feature, not a launch item; R5 says no new board features unless one blocks a gate, and it is After launch (provisional), so it is logged and parked (standard.md \u00a72). It changes a page, so mockup review is needed before any build.\nPriority proposed: 3 (the code levels; a person accepts).\nMissing: goal, adrs, done_when, design\nCognitive Load & Simplicity Guardian (15): The title joins two jobs: the Find box and each card's top line.; plainer title: Find box in System Configuration\nSuggestions (not applied): Suggest a change to 0180 (roster): Release & QA Engineering Lead is not in TeamRoster::LANES; confirm the lane for this role.\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 332,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 9,
-   "hold": "Parked by the PM (8): After launch (provisional); a link-style and hint change with no checklist item, live harm or money link, so it is logged and parked (standard.md \u00a72, R5). It changes what a page shows, so mockup review applies before any build.",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 333,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 9,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): park.\nPM (8): After launch (provisional); a link-style and hint change with no checklist item, live harm or money link, so it is logged and parked (standard.md \u00a72, R5). It changes what a page shows, so mockup review applies before any build.\nPriority proposed: 3 (the code levels; a person accepts).\nMissing: goal, adrs, done_when, design\nCognitive Load & Simplicity Guardian (15): The title joins two jobs: the \u2197 mark on outside links and the first-tap hint on phones.; plainer title: Outside links open in the browser with a \u2197 mark\nSuggestions (not applied): Suggest a change to 0180 (roster): Release & QA Engineering Lead is not in TeamRoster::LANES; confirm the lane for this role.\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 334,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 10,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): fix.\nPM (8): Ticks a Launch Checklist item (launch: a Launch Checklist item, provisional), so it is built under R5 (standard.md \u00a72). Missing goal (standard.md \u00a75) and done_when. Lane is a best fit: Release & QA Engineering Lead is not in TeamRoster::LANES.\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, adrs, done_when\nProposed: goal: Set by the Release & QA lead from the launch checklist item it ticks; done when: A batch answered 503 retries after a pause and the whole task does not fail, checked on live.\nSuggestions (not applied): Suggest a change to 0180 (roster): Release & QA Engineering Lead is not in TeamRoster::LANES; confirm the lane for this role.\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 335,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 11,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): fix.\nPM (8): Ticks a Launch Checklist item (launch: a Launch Checklist item, provisional), so it is built (standard.md \u00a72). It touches the crawler ledger's data; a data mutation would need \u00a74 territory 2 review. Missing goal and done_when. Lane is a best fit: Data & Trust Governance Lead is not in TeamRoster::LANES.\nPriority proposed: 3 (the code levels; a person accepts).\nMissing: goal, adrs, done_when\nProposed: goal: Set by the Data & Trust lead from the launch checklist item it ticks; done when: The receipt line reads the true received and accounted-for counts, checked on live.\nBlocking: data.\nCognitive Load & Simplicity Guardian (15): Bundles several fixes: the receipt counts, plus W2's places, refresh and identity warnings. That is more than one release.; plainer title: Receipt line shows the true received and accounted-for counts\nSuggestions (not applied): Suggest a change to 0180 (roster): Data & Trust Governance Lead is not in TeamRoster::LANES; confirm the lane for this role.\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 336,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 12,
-   "hold": "Parked by the PM (8): After launch (provisional); a plain-name label is not a checklist item, live harm or money link, so R5 logs it, not builds it (standard.md \u00a72). Parked per 0181 \u00a73(D).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 337,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 12,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): park.\nPM (8): After launch (provisional); a plain-name label is not a checklist item, live harm or money link, so R5 logs it, not builds it (standard.md \u00a72). Parked per 0181 \u00a73(D).\nPriority proposed: 3 (the code levels; a person accepts).\nMissing: goal, adrs, done_when\nSuggestions (not applied): Suggest a change to 0180 (roster): Data & Trust Governance Lead is not in TeamRoster::LANES; confirm the lane for this role.\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 338,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 17,
-   "lane": "accounting-manager",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 339,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 17,
-   "hold": "Parked by the PM (8): After launch (provisional); several destinations is a feature with no checklist item, live harm or money link named in its words, so R5 logs it, not builds it (standard.md \u00a72). Parked per 0181 \u00a73(D).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 340,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 17,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): park.\nPM (8): After launch (provisional); several destinations is a feature with no checklist item, live harm or money link named in its words, so R5 logs it, not builds it (standard.md \u00a72). Parked per 0181 \u00a73(D).\nPriority proposed: 3 (the code levels; a person accepts).\nMissing: goal, adrs, done_when\nCognitive Load & Simplicity Guardian (15): The title 'several destinations' is unclear. The checklist line says the real scope: one order, several ship-tos, one invoice each.; plainer title: One order can ship to several addresses, with one invoice each\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 341,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 18,
-   "lane": "customer-service-manager",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 342,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 18,
-   "hold": "Parked by the PM (8): After launch (provisional); a services and categories list is not a checklist item, live harm or money link named in its words, so it is logged and parked (standard.md \u00a72). Parked per 0181 \u00a73(D).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 343,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 18,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): park.\nPM (8): After launch (provisional); a services and categories list is not a checklist item, live harm or money link named in its words, so it is logged and parked (standard.md \u00a72). Parked per 0181 \u00a73(D).\nPriority proposed: 3 (the code levels; a person accepts).\nMissing: goal, adrs, done_when, design\nCognitive Load & Simplicity Guardian (15): Two lists, Services and Categories, are two pieces of work. The title is also jargon-like ('the catalog').; plainer title: Keep services and categories as their own lists\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 344,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 20,
-   "lane": "customer-service-manager",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 345,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 20,
-   "hold": "Parked by the PM (8): Held: still missing a goal and done_when. After launch (provisional) with no checklist item, live harm or money link, so it is logged and parked (standard.md \u00a72, R5). It may return to the queue once its goal and done_when are filled.",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 346,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 20,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): park.\nPM (8): Held: still missing a goal and done_when. After launch (provisional) with no checklist item, live harm or money link, so it is logged and parked (standard.md \u00a72, R5). It may return to the queue once its goal and done_when are filled.\nPriority proposed: 3 (the code levels; a person accepts).\nMissing: goal, done_when, adrs\nCognitive Load & Simplicity Guardian (15): Held: missing a goal and done when. The title is plain.; plainer title: Client order emails go through one dispatcher\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 347,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 21,
-   "lane": "accounting-manager",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 348,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 21,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): fix.\nPM (8): Bills coded to the vendor's own category touch bills and the books, a money link under R5 and territory 1 (QuickBooks, \u00a74). It waits on sandbox confirmation as its words say. Missing goal and done_when.\nPriority proposed: 3 (the code levels; a person accepts).\nMissing: goal, adrs, done_when\nProposed: goal: Set by the Accounting Manager from the money link it protects; done when: Bills use the vendor's own category first, once the QuickBooks default is confirmed in the sandbox, checked on staging.\nBlocking: money.\nSuggestions (not applied): Suggest a change to 0180 \u00a74 (Tier 4 review): record the Tier 4 review before live release, since this touches QuickBooks.\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 349,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 28,
-   "adrs": [
-    "0180",
-    "0178"
-   ],
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 350,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 28,
-   "lane": "accounting-manager",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 351,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 28,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): fix.\nPM (8): The ticket names real money (0180 \u00a74.1, 0178) so its money check is set, but it is After launch. A person confirms whether it protects money before any build (R5).\nPriority proposed: 3 (the code levels; a person accepts).\nMissing: done_when\nProposed: goal: -; done when: Set by the Accounting Manager, with the real-money check named in the ticket.\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): Too big: it bundles QuickBooks, Stripe, Facebook, Storefront and outside mailboxes into one ticket. Done when is missing, and the real-money check is not yet named.; plainer title: Connect the app store apps, one at a time\nSuggestions (not applied): Suggest a change to 0180 \u00a74.1: a money-touching ticket that is After launch still needs its Tier 4 review recorded before any release.\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 352,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 29,
-   "hold": "Parked by the PM (8): After launch (provisional) with no checklist item or live harm named (R5). It also lacks a goal and Done when (\u00a75).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 353,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 29,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): park.\nPM (8): After launch (provisional) with no checklist item or live harm named (R5). It also lacks a goal and Done when (\u00a75).\nPriority proposed: 3 (the code levels; a person accepts).\nMissing: goal, done_when\nCognitive Load & Simplicity Guardian (15): No goal and no done-when. The scope, \"W15 Funnel\", does not say what the funnel should do.; plainer title: W15 funnel: define the goal first\nSuggestions (not applied): Suggest a change to 0181 (priority note): add a goal and Done when before any re-sequencing.\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 354,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 30,
-   "hold": "Parked by the PM (8): After launch (provisional) with no checklist item, live harm or money link (R5). It lacks a goal, Done when and a decision.",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 355,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 30,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): park.\nPM (8): After launch (provisional) with no checklist item, live harm or money link (R5). It lacks a goal, Done when and a decision.\nPriority proposed: 3 (the code levels; a person accepts).\nMissing: goal, done_when, adrs\nCognitive Load & Simplicity Guardian (15): No goal, no done-when and no decision attached. \"State licence lists\" covers several states without saying which.; plainer title: Publish the state licence lists\nSuggestions (not applied): Suggest a change to 0181 (priority note): state the decision for state licence lists or record \"No decision applies\".\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 356,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 31,
-   "hold": "Parked by the PM (8): After launch with no checklist item or live harm (R5). Its scope, \"leftovers\", is undefined and lacks a goal, Done when and a decision (\u00a75).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 357,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
    "id": 31,
    "record": {
     "kind": "decision",
@@ -3728,7 +3374,436 @@
    "note": "Live: release #409 at 21:30 UTC; 11 files byte-match Sync 21:32 UTC (ff3bfac). Confirm after Jason's keys and test text: the staging look at 1280/390 and the 10DLC notice. Hand-off: handoffs/twilio-verify/handoff.md",
    "n": 718,
    "at": "2026-12-03T21:33:15Z"
+  },
+  {
+   "id": "221",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t221 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 719,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "222",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t222 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 720,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "223",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t223 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 721,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "224",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t224 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 722,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "225",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t225 (claude-haiku-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 723,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "226",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t226 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 724,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "227",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t227 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 725,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "228",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t228 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 726,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "229",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t229 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 727,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "230",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t230 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 728,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "231",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t231 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 729,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "232",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t232 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 730,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "233",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t233 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 731,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "234",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t234 (claude-haiku-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 732,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "235",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t235 (claude-haiku-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 733,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "236",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t236 (claude-haiku-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 734,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "238",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t238 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 735,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "239",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t239 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 736,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "240",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t240 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 737,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "241",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t241 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 738,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "242",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t242 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 739,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "243",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t243 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 740,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "244",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t244 (claude-haiku-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 741,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "245",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t245 (claude-haiku-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 742,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "246",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t246 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 743,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "247",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t247 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 744,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "248",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t248 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 745,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "249",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t249 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 746,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "250",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t250 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 747,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "251",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t251 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 748,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "252",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t252 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 749,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "253",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t253 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 750,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "254",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_01JmzcWnZBgMHByyNgxrKFz6 job t254 (claude-opus-5-5), submitted 2026-12-03 21:19 UTC; fetched about 22:30 UTC into research/ai-results/w7-wave3-fixes/; verified, tested and sent by a session after the reset, or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 751,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "271",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_0184hdaWW8V4SKvfTkMth1JW job b2-lanes (claude-opus-5-5), submitted 2026-12-03 ~21:45 UTC; fetched into research/ai-results/w7-batch2/; verified before use or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 752,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "42",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_0184hdaWW8V4SKvfTkMth1JW job b2-42 (claude-opus-5-5), submitted 2026-12-03 ~21:45 UTC; fetched into research/ai-results/w7-batch2/; verified before use or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 753,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "149",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_0184hdaWW8V4SKvfTkMth1JW job b2-149 (claude-opus-5-5), submitted 2026-12-03 ~21:45 UTC; fetched into research/ai-results/w7-batch2/; verified before use or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 754,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "47",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_0184hdaWW8V4SKvfTkMth1JW job b2-47 (claude-opus-5-5), submitted 2026-12-03 ~21:45 UTC; fetched into research/ai-results/w7-batch2/; verified before use or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 755,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "43",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_0184hdaWW8V4SKvfTkMth1JW job b2-43 (claude-haiku-5-5), submitted 2026-12-03 ~21:45 UTC; fetched into research/ai-results/w7-batch2/; verified before use or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 756,
+   "at": "2026-12-03T21:39:47Z"
+  },
+  {
+   "id": "10",
+   "record": {
+    "kind": "start",
+    "body": "Batch draft (Batch API, API credit): msgbatch_0184hdaWW8V4SKvfTkMth1JW job b2-10 (claude-haiku-5-5), submitted 2026-12-03 ~21:45 UTC; fetched into research/ai-results/w7-batch2/; verified before use or discarded within 48 h.",
+    "role": ""
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 757,
+   "at": "2026-12-03T21:39:47Z"
   }
  ],
- "last_n": 718
+ "last_n": 757
 }
