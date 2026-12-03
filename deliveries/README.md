@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `create-new-ticket-afix.zip` | daf11fb Sync: 2026-12-03 02:11 UTC | pending |  | `app/admin/control-console.php`, `app/lib/TicketIntake.php`, `app/lib/staging-tables.php`, `app/lib/upload-targets.php`, `app/migrations/2026-12-03_ticket_thread.sql` (can't be checked from the mirror; live per the release record) … | The A-fix: Create new ticket as a conversation with the Project Manager (decisions/0180 note 2026-12-02 ~22:20), built on Sync: 2026-12-03 02:11 UTC Sent through git (releases/inbox). |
 | `staging-preview.zip` | fd3ec12 Sync: 2026-12-03 01:30 UTC | live | daf11fb Sync: 2026-12-03 02:11 UTC |  | Staging preview (C) with the Work queue's queue-pull (never live till now); built on Sync: 2026-12-03 01:30 UTC Sent through git (releases/inbox). |
 | `advance-minute.zip` | 919e203 Sync: 2026-12-03 00:47 UTC | live | fd3ec12 Sync: 2026-12-03 01:30 UTC |  | Approved releases advance within a minute; built on Sync: 2026-12-03 00:47 UTC Sent through git (releases/inbox). |
 | `create-new-ticket-rollback-2.zip` | 8ba7e17 Sync: 2026-12-02 23:07 UTC | live | 919e203 Sync: 2026-12-03 00:47 UTC |  | Create new ticket rolled back, rebuilt on the live copy after #386 (#387 refused at publish: faq.md changed live); built on Sync: 2026-12-02 23:07 UTC Sent through git (releases/inbox). |
