@@ -3,20 +3,6 @@
   {
    "new": {
     "gauge": "area:gate-security",
-    "what": "S14: Password reset and register can be used to mail-bomb",
-    "why": "Wave 3 live check 2026-12-03 (s14 f14, extract-security.md): Only the captcha guards these (off without keys); no per-address, per-IP or per-session throttle. Evidence: traverse-3way-sync main sync-storage/api/auth/password/request-reset.php:14,21-35; sync-storage/api/auth/register.php:15; sync-app/lib/Auth.php:405-418.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-request-reset-php/f14",
-    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/auth/password/request-reset.php:14,21-35 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 244,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-security",
     "what": "S15: Resend-confirmation limit is per session only",
     "why": "Wave 3 live check 2026-12-03 (s15 f15, extract-security.md): Limit is 3/hour in $_SESSION only (a new cookie resets it); no captcha, no per-address limit. Evidence: traverse-3way-sync main sync-storage/api/auth/resend-confirmation.php:14-16.",
     "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-resend-confirmation-php/f15",
@@ -3767,7 +3753,18 @@
    "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
    "n": 643,
    "at": "2026-12-03T20:24:58Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
+   "id": 200,
+   "record": {
+    "kind": "result",
+    "body": "Confirmed action: the CEO disabled the hourly scheduled task trig_01RUjTxT7batJBjcUbPHKp5n at 20:26 UTC, as #200's approved plan named once releases 1\u20132 passed live (#403/#404, #407). Undo: re-enable it. O2 is set: option (a), the CEO's ruling at moves 115\u2013116; the r3 hand-off's 'open' is corrected in handoffs/session-manager.md (PR #1955). #200 closed: releases 1\u20133 done.",
+    "role": ""
+   },
+   "n": 644,
+   "at": "2026-12-03T20:26:05Z"
   }
  ],
- "last_n": 643
+ "last_n": 644
 }
