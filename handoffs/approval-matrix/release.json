@@ -32,5 +32,11 @@
  "switch": "",
  "review": false,
  "notes": "Backend only (no page changes). Money: no money moves in this release; Orders::credit and refundThroughQuickBooks become private (their only caller is approveRefund). Tests: tools/approval-matrix-tests/matrix.php 178 (a test per row, the hard rules, the code table = the locked file's 52 rows), money.php 24 (MariaDB: refunds and credits, the Executives' shortcut), goal.php 4; dispatch.php 51 and the design gate's gate.php 34 with this GaugeTasks. Next parts wire the queue (plans by tier, the self-role rule), the release gates and the agents' runner. DesignGate gains ui-ux-reviewer and release-qa-lead (gate.php 35). Rebuilt as approval-matrix-2 after #399's look: config.env (Settings' non-secret values) was wrongly mapped to the secrets row; removed.",
- "replaces": []
+ "replaces": [],
+ "also_changes": [
+  {
+   "page": "/admin/config/permissions",
+   "why": "Expected (the CEO, 2026-12-03): 'Change these permissions' is greyed for Directors and Executives with 'Only Jason… Ways forward: Open a ticket for this change (to his Needs Founder through the PM)'. A role's permissions are the decision tree, the Founder's under the approved matrix (row 'Decision-tree rules, tier definitions, a role's permissions'; 0180 §2 and notes of 2026-11-28 and 2026-12-03 (2), (3); moves 62–65 and 78). Granting a person a role within the roster stays the CIO's (G10)."
+  }
+ ]
 }

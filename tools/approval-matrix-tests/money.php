@@ -44,6 +44,7 @@ $t('… the Founder on a plan at Tier 5, allowed', Access::matrix('ticket.plan',
 $as(['id' => 5, 'status' => 'active', 'level' => 'executive', 'department' => 'ops']);
 [$c1, $w1] = Access::can('config.permissions.edit'); [$c2] = Access::can('config.env', ['min' => 'executive', 'depts' => []]); [$c3] = Access::can('config.scheduler.edit');
 $t('an Executive can\'t change a role\'s permissions any more (rule.tree, Founder-only), with who can and the way forward', !$c1 && str_contains($w1, 'Only Jason') && str_contains($w1, 'Ways forward'), $w1);
+$t('… the way forward is a ticket to Jason\'s Needs Founder through the PM, never "change it now"', str_contains($w1, 'Open a ticket for this change') && str_contains($w1, 'Needs Founder') && !str_contains($w1, 'Change it now'), $w1);
 $t('… and still edits Settings\' plain values (config.env, not a secret: #399\'s look) and everything else an Executive did', $c2 && $c3);
 $as(['id' => 1, 'status' => 'active', 'level' => 'founder', 'department' => '']);
 $t('the Founder on his own staff login: both, as before', Access::can('config.permissions.edit')[0] && Access::can('config.env')[0]);
