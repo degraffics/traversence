@@ -2052,6 +2052,17 @@
    "due": "2026-12-15",
    "n": 201,
    "at": "2026-12-03T19:14:59Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
+   "id": 200,
+   "record": {
+    "kind": "result",
+    "body": "Live harm (CEO 19:22 UTC): alarms pushed to Jason at 18:15 UTC, 'site:envdup' and 'The vector index', both 'Down: nothing could be held'. site:envdup (Preflight.php:757) means a .env name is set on more than one line, and the site uses the FIRST line (Database::loadEnv). Most likely cause: Jason's ~17:35 GITHUB_SYNC_TOKEN edit added a second line below the old one. If so, the OLD token is still in use and the new one is ignored, so the #201 re-probe would still fail. Jason's step: in cPanel File Manager (https://my.bluehost.com/hosting/app#/cpanel), open .env in the home folder, keep one GITHUB_SYNC_TOKEN line holding the new value, delete the other, then re-check at https://traversence.com/admin/config/preflight#pf-site-envdup. The vector index line (Preflight 'supabase' check) fails on any of: Supabase paused or unanswering, a key refused, its task off after Start, or nothing indexed for 24 h. Read-only from here I can't tell which; its own line on the preflight page names the reason. If the duplicate was a SUPABASE_* line, both alarms share one cause.",
+    "role": ""
+   },
+   "n": 202,
+   "at": "2026-12-03T19:22:43Z"
   }
  ]
 }
