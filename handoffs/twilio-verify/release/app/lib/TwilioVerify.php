@@ -87,7 +87,7 @@ final class TwilioVerify
 
     /**
      * One text received (signed, from Twilio). Returns [outcome, reply]: outcome verified | waiting | no_code | no_claim |
-     * help | stop | seen. Each message is handled once (its MessageSid).
+     * locked | help | stop | seen. Each message is handled once (its MessageSid).
      */
     public static function inbound(PDO $pdo, string $sid, string $from, string $to, string $body): array
     {
@@ -98,6 +98,7 @@ final class TwilioVerify
             $st->execute([$sid]);
             if ($st->fetchColumn() !== false) return ['seen', ''];
         }
+        self::forget($pdo);
         $word = strtoupper(trim($body));
         $code = self::code($body);
         $claimId = null;
@@ -107,6 +108,9 @@ final class TwilioVerify
             [$out, $reply] = ['help', 'Traversence claims: text the code from your claim page, like TV-1234. Help: ' . self::HELP_EMAIL . '. Reply STOP to opt out.'];
         } elseif ($code === '') {
             [$out, $reply] = ['no_code', 'Traversence: no claim code found. Text the code from your claim page, like TV-1234, or write to ' . self::HELP_EMAIL . '.'];
+        } elseif (self::guessing($pdo, $from10)) {
+            // the CIO's F1 (#203): after 3 codes in 24 hours that match no waiting claim, no more lookups for that sender
+            [$out, $reply] = ['locked', self::lockedToday($pdo, $from10) ? '' : 'Traversence: too many codes that don\'t match a claim. Please write to ' . self::HELP_EMAIL . ' and our team will help.'];
         } else {
             $st = $pdo->prepare("SELECT * FROM listing_claims WHERE text_code = ? AND status = 'managed' ORDER BY id DESC LIMIT 1");
             $st->execute([$code]);
@@ -127,11 +131,39 @@ final class TwilioVerify
         }
         if (self::ready($pdo)) {
             try {
-                $pdo->prepare('INSERT IGNORE INTO twilio_texts (sid, from_phone, to_phone, code, claim_id, outcome) VALUES (?, ?, ?, ?, ?, ?)')
-                    ->execute([mb_substr($sid, 0, 64), $from10 !== '' ? $from10 : mb_substr(preg_replace('/[^\d+]/', '', $from), 0, 20), $to10, $code !== '' ? $code : null, $claimId, $out]);
+                $pdo->prepare('INSERT IGNORE INTO twilio_texts (sid, from_phone, to_phone, code, claim_id, outcome, received_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+                    ->execute([mb_substr($sid, 0, 64), $from10 !== '' ? $from10 : mb_substr(preg_replace('/[^\d+]/', '', $from), 0, 20), $to10, $code !== '' ? $code : null, $claimId, $out, date('Y-m-d H:i:s')]);
             } catch (Throwable $t) { error_log('twilio texts: ' . $t->getMessage()); }
         }
         return [$out, $reply];
+    }
+
+    /** Codes texted from this sender in the last 24 hours that matched no waiting claim (the CIO's F1: 4-digit codes). */
+    public const GUESSES = 3;
+
+    public static function guessing(PDO $pdo, string $from10): bool
+    {
+        if ($from10 === '' || !self::ready($pdo)) return false;
+        $st = $pdo->prepare("SELECT COUNT(*) FROM twilio_texts WHERE from_phone = ? AND outcome = 'no_claim' AND received_at > ?");
+        $st->execute([$from10, date('Y-m-d H:i:s', time() - 86400)]);
+        return (int) $st->fetchColumn() >= self::GUESSES;
+    }
+
+    /** Already told today that lookups stopped: later texts get no reply. */
+    private static function lockedToday(PDO $pdo, string $from10): bool
+    {
+        $st = $pdo->prepare("SELECT COUNT(*) FROM twilio_texts WHERE from_phone = ? AND outcome = 'locked' AND received_at > ?");
+        $st->execute([$from10, date('Y-m-d H:i:s', time() - 86400)]);
+        return (int) $st->fetchColumn() > 0;
+    }
+
+    /** Senders' numbers on texts that reached no claim are blanked after 30 days (the CIO's F3; decisions/0011), as each
+     *  text arrives: the rows stay as counts, the number goes. */
+    public static function forget(PDO $pdo): void
+    {
+        if (!self::ready($pdo)) return;
+        try { $pdo->prepare("UPDATE twilio_texts SET from_phone = '' WHERE claim_id IS NULL AND from_phone <> '' AND received_at < ?")->execute([date('Y-m-d H:i:s', time() - 30 * 86400)]); }
+        catch (Throwable $t) { error_log('twilio texts forget: ' . $t->getMessage()); }
     }
 
     /** A code from another number (0070 §3): the sender goes on the claim as the claimant's phone, a contact-log line says

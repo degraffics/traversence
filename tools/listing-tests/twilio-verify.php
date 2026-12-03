@@ -86,6 +86,22 @@ ok($o === 'help' && str_contains($r, 'STOP'), 'HELP answered');
 ok($o === 'stop' && $r === '', 'STOP left to Twilio\'s opt-out, no reply');
 ok($pdo->query('SELECT COUNT(*) FROM twilio_texts')->fetchColumn() == 6, 'each message recorded once');
 
+// 4b. code guessing (the CIO's F1): 3 codes in 24 h that match no waiting claim stop the lookups for that sender
+foreach (['SM10' => 'TV-0001', 'SM11' => 'TV-0002', 'SM12' => 'TV-0003'] as $sid => $g) TwilioVerify::inbound($pdo, $sid, '+15205550000', '+19285550100', $g);
+[$o, $r] = TwilioVerify::inbound($pdo, 'SM13', '+15205550000', '+19285550100', 'TV-5678');
+ok($o === 'locked' && str_contains($r, 'support@traversence.com') && strlen($r) < 160, 'fourth code: locked, one reply naming support');
+ok(Claims::$verified === [[1, null, 'text', Claims::$verified[0][3]]] && count(Claims::$told) === 1, 'a locked sender reaches no claim, even a real code');
+[$o, $r] = TwilioVerify::inbound($pdo, 'SM14', '+15205550000', '+19285550100', 'TV-5678');
+ok($o === 'locked' && $r === '', 'then no more replies');
+[$o] = TwilioVerify::inbound($pdo, 'SM15', '+16025559999', '+19285550100', 'TV-5678');
+ok($o === 'waiting', 'another sender is not locked');
+$pdo->exec("UPDATE twilio_texts SET received_at = '2000-01-01 00:00:00' WHERE from_phone = '5205550000'");
+[$o] = TwilioVerify::inbound($pdo, 'SM16', '+19285552000', '+19285550100', 'TV-5678');
+ok($o === 'verified', 'the lock lasts 24 hours only (and a listed phone still verifies)');
+// F3: numbers on texts that reached no claim are blanked after 30 days, as the next text arrives
+ok((int) $pdo->query("SELECT COUNT(*) FROM twilio_texts WHERE from_phone = '5205550000'")->fetchColumn() === 0, 'old unclaimed senders forgotten');
+ok((int) $pdo->query("SELECT COUNT(*) FROM twilio_texts WHERE from_phone = '9285551000'")->fetchColumn() === 1, 'texts with a claim keep their number');
+
 // 5. the reply
 ok(TwilioVerify::twiml('') === '<?xml version="1.0" encoding="UTF-8"?><Response></Response>', 'empty reply: empty Response');
 ok(str_contains(TwilioVerify::twiml('a < b & "c"'), '<Message>a &lt; b &amp; &quot;c&quot;</Message>'), 'reply escaped');

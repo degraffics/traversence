@@ -1,14 +1,37 @@
 {
   "title": "Claims: the Twilio Verify number (switched off until its keys exist)",
   "ticket": 203,
-  "why": "decisions/0070's note of 2026-12-03 (#128, \"B works\"): the claim page's Verify number moves to Twilio; a text from the listing's own phone verifies the claim by itself, the rest go to the claims queue, and once it's live the pilot's personal number comes off the claim page. Cost under decisions/0163's note of the same date (under about $5 a month). Switched off until TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN and TWILIO_VERIFY_NUMBER exist (Jason's step, R35); the claim page keeps today's number until a signed text reaches the new one.",
+  "why": "decisions/0070's note of 2026-12-03 (#128, \"B works\"): the claim page's Verify number moves to Twilio; a text from the listing's own phone verifies the claim by itself, the rest go to the claims queue, and once it's live the pilot's personal number comes off the claim page. Cost under decisions/0163's note of the same date (under about $5 a month). Switched off until TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN and TWILIO_VERIFY_NUMBER exist (Jason's step, R35); the claim page keeps today's number until a signed text reaches the new one. Tier 4 (CIO, queue move 666): pass with F1-F3 fixed (code guessing stopped per sender, privacy.php names Twilio, twilio_texts never on staging and unclaimed numbers forgotten after 30 days).",
   "proposals": "",
   "switch": "",
   "changes": [
-    {"what": "Texts to the Verify number read by the site (signed by Twilio, each handled once)", "where": "/api/twilio-webhook.php"},
-    {"what": "The claim page shows the Twilio number once it has answered a text; until then today's number", "where": "/claim.php, step 2 (Or confirm by text)"},
-    {"what": "The text step's way forward: text again, or the team's email", "where": "/claim.php, Or confirm by text"},
-    {"what": "Twilio's card: what it's for, its approved costs, its three keys and its 10DLC status", "where": "/admin/config/services#svc-twilio"},
-    {"what": "FAQ: the text step from a claimant's view", "where": "/faq.php#how-do-i-claim-my-business"}
+    {
+      "what": "Texts to the Verify number read by the site (signed by Twilio, each handled once)",
+      "where": "/api/twilio-webhook.php"
+    },
+    {
+      "what": "The claim page shows the Twilio number once it has answered a text; until then today's number",
+      "where": "/claim.php, step 2 (Or confirm by text)"
+    },
+    {
+      "what": "The text step's way forward: text again, or the team's email",
+      "where": "/claim.php, Or confirm by text"
+    },
+    {
+      "what": "Twilio's card: what it's for, its approved costs, its three keys and its 10DLC status",
+      "where": "/admin/config/services#svc-twilio"
+    },
+    {
+      "what": "FAQ: the text step from a claimant's view",
+      "where": "/faq.php#how-do-i-claim-my-business"
+    },
+    {
+      "what": "Privacy: Twilio named, and what a text to the Verify number shares and keeps",
+      "where": "/privacy.php#share"
+    },
+    {
+      "what": "A sender whose 3 codes in 24 hours match no claim gets no more lookups (one reply naming the team's email); unclaimed senders' numbers blanked after 30 days; twilio_texts never copied to staging",
+      "where": "/api/twilio-webhook.php"
+    }
   ]
 }
