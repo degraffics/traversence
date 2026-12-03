@@ -457,7 +457,9 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
   // failed, the change was admin only, and it read pass)
   const SOLE = { member: ['member', 'public', 'admin'], executive: ['admin'], 'ops-staff': ['admin'] };
   const failed = new Set([...Object.entries(b1.signins || {}), ...Object.entries(a.signins || {})].filter(([, s]) => s !== 'ok').map(([w]) => w));
-  const unchecked = [...failed].filter(w => SOLE[w] && [...expected].some(u => SOLE[w].includes(kindOf(u))));
+  // a backend-only release (reach.py, order 2) looks only for access and 0066 on its access pages: an account that alone checks
+  // a kind of them and couldn't sign in leaves that role unchecked, so the look is incomplete there too (2026-12-03)
+  const unchecked = [...failed].filter(w => SOLE[w] && [...expected, ...(exp.access_pages || [])].some(u => SOLE[w].includes(kindOf(u))));
   if (unchecked.length) notes.unshift('Not checked as ' + unchecked.join(' and ') + ' (couldn\'t sign in), though the change names its pages: a person looks before it goes on');
   const incomplete = !a.results.length || !compared || Object.values(a.signins || {}).every(s => s !== 'ok') || heldUnread || unchecked.length > 0;
   if (!compared && a.results.length) notes.unshift('No view had a usable before look (staging was closed or erroring when it was taken): a person looks before it goes on');

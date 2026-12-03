@@ -80,4 +80,16 @@ t('narrowed: a change in tv_admin_counts reaches people.php through the side men
 e5 = rel3("<?php\nrequire_once 'x.php';\n" + DASH[6:])
 t('narrowed: a change to the file\'s top-level code reaches every page that loads it, as before', '/admin/people.php' in e5['pages'] and '/admin/dashboard.php' in e5['pages'], e5)
 t('changed_functions: closed over the file\'s own calls', R.changed_functions(DASH, DASH.replace("return 'a';", "return 'b';")) == {'tv_admin_status', 'tv_admin_dashboard'})
+# Look only where it matters (0179 order 2; the CEO's order of 2026-12-03): a release whose files draw no page skips the looks
+# at the pages its code reaches; only the access and 0066 look, on one public, one member and one admin page
+z6 = os.path.join(tempfile.mkdtemp(), 'r6.zip')
+with zipfile.ZipFile(z6, 'w') as f:
+    f.writestr('app/lib/Lanes.php', 'x'); f.writestr('app/scripts/releases_tick.php', 'x'); f.writestr('website/api/releases-pull.php', 'x')
+    f.writestr('app/migrations/2026-12-03_x.sql', 'x'); f.writestr('release.json', json.dumps({'changes': [{'what': 'w', 'where': 'https://traversence.com/admin/config/releases'}]}))
+p6, e6 = R.for_release(m2, z6)
+t('backend only: its pages are the access pages alone, not the four admin pages Lanes reaches, nor what it names', p6 == ['/', '/dashboard.php', '/admin/'], p6)
+t('… nothing expected or drawn (layout, data and drift there go to the audit), its access pages and backend_only said', e6['pages'] == [] and e6['drawn'] == [] and e6['backend_only'] is True and e6['access_pages'] == p6, e6)
+t('draws_pages: a page, a script, a UI part, an admin section, the FAQ, a storefront do', all(R.draws_pages([f]) for f in ('website/index.php', 'website/js/a.js', 'website/css/a.css', 'app/ui/faq.md', 'app/admin/sections.php', 'website/admin/router.php', 'trvgo/index.php')))
+t('draws_pages: libraries, scripts, migrations, data and endpoints don\'t', not any(R.draws_pages([f]) for f in ('app/lib/X.php', 'app/scripts/a.php', 'app/migrations/x.sql', 'app/data/x.json', 'website/api/x.php', 'website/admin/api.php', 'website/user/api/x.php', 'release.json')))
+t('a release with one page file and a library: looked at as before (its reach, nearest first)', R.for_release(m2, z2)[0] != ['/', '/dashboard.php', '/admin/'])
 print('\n%d passed, %d failed' % (ok, bad)); sys.exit(1 if bad else 0)
