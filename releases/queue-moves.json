@@ -1,24 +1,6 @@
 {
  "moves": [
   {
-   "id": 35,
-   "hold": "Parked by the PM (8): After launch (provisional); no checklist item, live harm or money link (R5). Done when and a decision are missing (\u00a75).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 364,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
-   "id": 35,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): park.\nPM (8): After launch (provisional); no checklist item, live harm or money link (R5). Done when and a decision are missing (\u00a75).\nPriority proposed: 3 (the code levels; a person accepts).\nMissing: done_when, adrs\nCognitive Load & Simplicity Guardian (15): Two measures in one ticket (real visitors apart from bots, and new vs returning). Done when and the decision are missing.; plainer title: Insights: separate real visitors from bots\nSuggestions (not applied): Suggest a change to 0181 (priority note): log under After launch with its date.\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 365,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
    "id": 36,
    "lane": "accounting-manager",
    "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
@@ -3815,7 +3797,35 @@
    "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
    "n": 763,
    "at": "2026-12-03T21:40:31Z"
+  },
+  {
+   "new": {
+    "gauge": "area:control-board",
+    "what": "Before-and-after check: a section missing from the live manifest is new, never a drop",
+    "why": "Release #408 (#218 company identity) withdrew itself on staging 2026-12-03 21:16 UTC: /admin/config/identity is a section #218 adds (absent from live manifests.php's 'config' block), so the before look read the fallback Control Board and the check saw cards 67->3, rows 56->0, a list 200->0 as missing data. also_changes can't name a drop to 0 (beforeafter.mjs fewerNamed). Fix in the check (R0): a page whose section isn't in the live manifest before, or that the release names as new, is compared as new (its standards checked; no drop or drift against the fallback). Evidence: https://github.com/degraffics/traversence/actions/runs/47204118528 ; site-audit/results/beforeafter/screens/408/. R5: blocks #218 (Launch Checklist F.6, payments go-live). Owner: Release & QA Engineering Lead (0180 G1). Replaces intake draft move 700 (filed there in error).",
+    "source": "CEO and session manager, 2026-12-03 ~21:40 UTC",
+    "goal": "",
+    "priority": "1",
+    "done_when": "Release #408's page set compared again passes with /admin/config/identity read as new; a test covers a new manifest section"
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 764,
+   "at": "2026-12-03T21:41:00Z"
+  },
+  {
+   "new": {
+    "gauge": "area:control-board",
+    "what": "Intake follows 0180 G11: only the Founder's drafts and Tier 5 wait for him",
+    "why": "TicketIntake::fromSession holds a session's draft of Tier 3+, a territory or a conflict 'for the Founder under New tickets'. 0180's G11 note: 'nothing is queued until Jason approves' covers only his own drafts and true Tier 5; other tickets follow their tier. Fix: session drafts below Tier 5 are queued by their tier (Tier 3-4 to their lane's review), never parked on the Founder. Also: queue.py and the PM agent can discard a session's own intake draft with its reason, so drafts filed in error (moves 680, 700 and the six incident drafts of 2026-12-03 ~21:20 UTC, moves 701-714) are cleared in code when this ships, without asking Jason to press Discard. Owner: Project Manager (8), with the Release & QA Engineering Lead. Cite 0180 G11.",
+    "source": "CEO, 2026-12-03 ~21:40 UTC",
+    "goal": "",
+    "priority": "1",
+    "done_when": "A session's Tier 3 draft queues to its lane, not Needs Founder; queue.py discard <draft> --note withdraws a session's own draft; the 2026-12-03 drafts are cleared"
+   },
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "n": 765,
+   "at": "2026-12-03T21:41:00Z"
   }
  ],
- "last_n": 763
+ "last_n": 765
 }
