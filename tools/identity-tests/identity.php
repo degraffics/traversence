@@ -136,7 +136,10 @@ $t('its check refuses the CTO before anything is sent', $throws(fn () => ($tg['c
 
 // 9. the page
 require_once "$S/app/admin/widgets.php";
-if (!function_exists('tv_admin_fold')) { function tv_admin_fold(string $title, string $status, string $tone, string $actions, string $body, bool $open): string { return '<div class="ak-fold"><b>' . tv_w_e($title) . '</b><small class="' . $tone . '">' . tv_w_e($status) . '</small><div' . ($open ? '' : ' hidden') . '>' . $body . '</div></div>'; } }
+if (!function_exists('tv_admin_fold')) {   // the admin's own fold, as app/admin/sections.php has it (sections.php itself needs the whole admin)
+    $src = (string) file_get_contents("$S/app/admin/sections.php"); $a = strpos($src, 'function tv_admin_fold('); $b = strpos($src, "\n}\n", $a);
+    eval(substr($src, $a, $b - $a + 2));
+}
 if (!class_exists('Auth', false)) { class Auth { public static function currentUserId(): ?int { return 1; } } }
 require_once "$S/app/admin/identity-console.php";
 $who(['id' => 8, 'level' => 'manager', 'department' => 'svc', 'status' => 'active', 'name' => 'Sam Service']);
@@ -146,7 +149,7 @@ $_SESSION['csrf_token'] = 'tok';
 $who($FOUNDER);
 $page = tv_admin_mod_identity($pdo);
 $t('the page never holds the number', !str_contains($page, '5550199') && !str_contains($page, '7654321'));
-$t('the last 4, the date line, Show, Put back and the CP 575 are there', str_contains($page, 'ending <b>0199</b>') && str_contains($page, 'Dec 17') && str_contains($page, 'data-ci-show') && !str_contains($page, 'data-ci-show disabled') && str_contains($page, 'Put back the one ending 4321') && str_contains($page, 'Open the CP 575'));
+$t('the last 4, the date line, Show, Put back and the CP 575 are there', str_contains($page, 'ending 0199 is sealed') && str_contains($page, 'Dec 17') && str_contains($page, 'data-ci-show') && !str_contains($page, 'data-ci-show disabled') && str_contains($page, 'Put back the one ending 4321') && str_contains($page, 'Open the CP 575'));
 $t('the entry box is a password box (Show/Hide, R30), not remembered by the browser', preg_match('/<input id="ci-ein-in"[^>]*type="password"[^>]*autocomplete="off"/', $page) === 1);
 $t('a replace asks first, inline (data-confirm, no browser dialog)', str_contains($page, 'data-confirm="Replace the EIN ending 0199?') && !preg_match('/[^.]\b(alert|confirm|prompt)\(/', $page));
 $t('every state line is kept (no ×), every time labelled', substr_count($page, 'data-tv-status=') === substr_count($page, 'data-tv-keep data-tv-status=') && substr_count($page, 'data-tv-time') >= 3);
@@ -154,10 +157,10 @@ $t('the legal identity reads Settings, edited there in a panel', str_contains($p
 $t('the file box opens the uploader\'s Upload tab, never the Gallery\'s keep', str_contains($page, 'data-art="upload"') && str_contains($page, 'target:"company_doc"'));
 $who($CFO);
 $p2 = tv_admin_mod_identity($pdo);
-$t('the CFO: Show works; the entry box and Put back greyed with the reason', !str_contains($p2, 'data-ci-show disabled') && str_contains($p2, 'disabled title="Only the Founder enters or changes the company&#039;s EIN"'));
+$t('the CFO: Show works; no entry box or Put back, the line says whose they are (R26)', !str_contains($p2, 'data-ci-show disabled') && !str_contains($p2, 'id="ci-ein-in"') && !str_contains($p2, 'Put back the one') && str_contains($p2, 'Only the Founder enters or changes the company&#039;s EIN, and only the Founder can put back'));
 $who(['id' => 9, 'level' => 'staff', 'department' => 'fin', 'status' => 'active', 'name' => 'Fin Staff']);
 $p3 = tv_admin_mod_identity($pdo);
-$t('Finance staff see the last 4; Show and Open greyed with the reason', str_contains($p3, 'ending <b>0199</b>') && str_contains($p3, 'data-ci-show disabled title="Only the Founder and the CFO') && !str_contains($p3, 'href="/admin/api/config/identity?action=doc"'));
+$t('Finance staff see the last 4; Show and Open greyed with the reason; no entry box', str_contains($p3, 'ending 0199 is sealed') && str_contains($p3, 'data-ci-show disabled title="Only the Founder and the CFO') && !str_contains($p3, 'href="/admin/api/config/identity?action=doc"') && !str_contains($p3, 'id="ci-ein-in"'));
 $who($FOUNDER);
 $_SERVER['REQUEST_METHOD'] = 'POST'; $_POST = ['csrf' => 'tok', 'ci_do' => 'set', 'ein' => '12-34', 'tz' => 'America/Phoenix'];
 $p4 = tv_admin_mod_identity($pdo);
@@ -170,7 +173,9 @@ $t('Put back answers on the page', str_contains($p5, 'data-tv-flash="ok"') && Co
 $_POST = ['csrf' => 'tok', 'ci_do' => 'putback', 'tz' => ''];
 tv_admin_mod_identity($pdo);   // and back, so the page shows 0199 again
 $_SERVER['REQUEST_METHOD'] = 'GET'; $_POST = [];
-$t('the log lists who did and saw what, newest first', str_contains(tv_admin_mod_identity($pdo), 'Saw the full EIN'));
+$pl = tv_admin_mod_identity($pdo);
+$t('the log lists who did and saw what, in the admin\'s fold (▸, its count apart from its title)', str_contains($pl, 'Saw the full EIN') && str_contains($pl, 'class="ak-foldt"') && str_contains($pl, '<b>Who did what, and who saw it</b><small'));
+$t('US spelling, one word for both cards', !str_contains($pl, 'licences') && substr_count($pl, 'data-tv-label="On record:"') === 2);
 if ($outDir !== '') {
     @mkdir($outDir, 0775, true);
     $who($FOUNDER); file_put_contents("$outDir/identity-founder.html", tv_admin_mod_identity($pdo));
