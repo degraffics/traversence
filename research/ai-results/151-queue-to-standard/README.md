@@ -9,3 +9,27 @@ Operator: session_01CXLi5jjqnkL1P98damESiu, for the session manager. Roles: Proj
 - Applied by `apply.py` (rules in its docstring) through queue.py batch as "Project Manager (8) (system agent, batch …)": 85 tickets (53 fix, 32 park → hold), 169 moves (`moves-01.json`, `moves-02.json`). Fields only where empty; lanes only confirming the lane the queue shows; no priority changed.
 - For the CEO (`for-ceo.json`, 126): flagged by the Operations & Policy Director 91; park proposed for a priority 2 ticket 11; park proposed for an Active ticket 8; Jason created or ruled on it 5; park proposed for a priority 1 ticket 5; merge_into proposed 5; split proposed into ["Part 1 1.
 - Top 10 by what is set (the queue's priority, then due date): `top10.json`.
+
+## What the system learned
+
+- **The standard, reusable:** `standard.md` is the per-ticket standard built only from what's SET (the ADR manager's corrected
+  check, 2026-12-03 ~20:04 UTC): the code's priority 1/2/3 (GaugeTasks.php:214), R5, 0181 §2's note of 2026-12-02, 0180 §1
+  tiers and §4 territories, ticket fields (playbook:240–245, queue move 25, TeamRoster::LANES), R6 sizing, R3/R20, today's
+  rulings. Anything not set (the P1–P4 bands, scope in/out, a severity scale, "obsolete" drafts) appears only as
+  "Suggest a change to <source>". The PM agent's own ranking step should read this, not re-derive it.
+- **Size the output per chunk:** 11 of the 12 first-pass answers stopped at max_tokens (about 450 tokens a ticket, with
+  Haiku's thinking taking 30–75% of the output). The 8-ticket re-run at 12,000 tokens and the 15-ticket checks at 350 a
+  ticket plus 3,000 all finished. For a per-ticket JSON verdict: about 1,000–1,500 output tokens a ticket, chunks of 8–15.
+  `build_jobs.py` salvages each complete object with a raw JSON decoder, so a cut-off answer loses only its tail.
+- **The export in the log is masked:** live-read's `QUEUEJSON` line in the run log comes back with `{`/`},{` replaced by
+  `***` (GitHub's secret masking), and the run's artifact is on a blob host this environment's proxy refuses. The fix used
+  here: replace `***` with `},{`, repair the start and the array edges, parse, then check the count against the log's
+  "queue: N open tickets" line (212). A durable fix is for live-read to print the export base64-encoded.
+- **The export carries no ticket body or creator:** only title, stage, lane, due, priority, Checklist item and owner. Words
+  came from queue-moves.json's "new" moves where still held. Without the creator, no merge or withdraw can be shown not to be
+  Jason's, so all go to the CEO. Adding `why`, `done_when` and `created_by` to the export would let more apply by rule.
+- **queue.py has no priority move for an existing ticket:** priorities were proposed in each ticket's record only. Until
+  the site computes rank (0181's R0 follow-up), a ranking job can't apply a priority; it needs a `priority` move (with
+  "never over a priority a person set") or the site's own rank.
+- **queue-moves.json keeps 400 moves:** batches were cut to 110 moves and sent after the site's ping finished, so no unapplied
+  move fell out of the window.
