@@ -1,11 +1,13 @@
 // tools/page-audit/page-check.mjs — one page in a real browser, held to the build standards (decisions/0145 §1): the check
 // rendered.mjs has always made, moved here (Piece 3, P3-1) so the before-and-after check (beforeafter.mjs) makes the very
 // same one. Nothing here changes anything on the site: it only reads.
+import { DESIGN_STANDARDS, designReadings } from './design-rules.mjs';   // the design rules as code (queue move 25, part b)
 export const SIZES = { phone: { width: 390, height: 844 }, desktop: { width: 1280, height: 900 } };
 
 export const STANDARDS = {
   status: 'The page opens (no 4xx or 5xx)', console: 'No script errors', requests: 'Its own requests succeed', scroll: 'No sideways scroll at 390px (0058 §11)',
   edges: 'Cards 3px from the screen edge at 390px (0058 §11)', dialogs: 'No browser dialogs (alert, confirm, prompt)', alt: 'Images have alt text', names: 'Buttons and links have a name',
+  ...DESIGN_STANDARDS,   // brand icons, palette, the table standard, folds, contrast, type size, reading level (design-rules.mjs)
 };
 /** One page as `who` at `size`: the standards' readings. opts: site (required), must(url) (a 4xx must not happen), shots,
  * shotDir, allSizes (screenshots at both sizes, whole page), extra(page, size) (more readings from the loaded page). */
@@ -43,6 +45,8 @@ export async function pageCheck(ctx, who, url, size, opts = {}) {
       for (const el of document.querySelectorAll('a[href], button')) if (vis(el) && !(el.innerText || el.textContent || '').trim() && !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby') && !el.querySelector('svg title') && !el.getAttribute('title') && !el.querySelector('img[alt]:not([alt=""])')) { out.names++; eg('names', el); }
       return out;
     }, size === 'phone'));
+    f.design = await designReadings(p, size, url).catch(e => ({ error: String(e).slice(0, 200) }));   // every look reads the design rules
+    if (f.design?.error) f.design = null;
     if (shots && (size === 'phone' || opts.allSizes)) await p.screenshot({ path: `${shotDir}/${who}-${url.replace(/[^a-z0-9]+/gi, '_').slice(0, 80)}${opts.allSizes ? '-' + size : ''}.png`, fullPage: !!opts.allSizes }).catch(() => {});
     if (opts.extra) Object.assign(f, await opts.extra(p, size).catch(e => ({ extra_error: String(e).slice(0, 200) })));   // more of the same loaded page (the before-and-after check, Piece 3)
   } catch (e) { f.error = String(e).slice(0, 200); }
