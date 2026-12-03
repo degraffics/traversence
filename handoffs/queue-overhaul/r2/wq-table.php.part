@@ -1,0 +1,164 @@
+
+/**
+ * The Work queue as a table (Jason, 2026-12-03, "System Control Board & Work Queue Overhaul" §2; handoffs/queue-overhaul/
+ * frd-2026-12-03.md): four sections, each the admin's one table (tv_table, design/table-standard.md; the ADR manager's
+ * check: paging, sort, search, filters and the count from the server): Needs Founder, Active Now, Ready to Run, Backlog/Stale,
+ * then Done and withdrawn this week. Columns in his order: ID, Title, Stage, Assigned role, Area, Status, Last activity,
+ * Next action (one button) and ⋯. The role pill always says who owns it now (the Project Manager owns every ticket, R1) and
+ * who works it; the Area says where it belongs and its area role, routed by what it is (money and bookkeeping → the
+ * Accounting Manager; engineering and UI → the Release & QA Engineering Lead; never by default the Customer Service Manager).
+ */
+const TV_WQ_SECTIONS = [
+    'needs' => ['Needs Founder', 'Only the Founder decides these: a Tier 5 ruling waiting for your answer.', true],
+    'active' => ['Active Now', 'A session or a person is working these now, with how long it has had them.', true],
+    'ready' => ['Ready to Run', 'Building · ready to run: the Project Manager\'s scope gate passed; a build session takes it next.', false],
+    'backlog' => ['Backlog / Stale', 'Waiting with the Project Manager, each with what it still needs; stale ones (7 days quiet and past due, or a duplicate) last.', false],
+    'done' => ['Done and withdrawn this week', 'Closed in the last 7 days, by its own check or withdrawn with a reason.', false],
+];
+
+/** Where a ticket belongs and who should have it: [area words, area key, suggested roles (3–4, best first)]. */
+function tv_cb_wq_route(array $t): array
+{
+    $text = implode(' ', [(string) ($t['what'] ?? ''), (string) ($t['why'] ?? ''), (string) ($t['goal'] ?? ''), (string) ($t['gauge'] ?? ''), (string) ($t['source'] ?? '')]);
+    $lane = (string) ($t['lane'] ?? '') ?: (string) ($t['_lane'] ?? '');
+    $pm = 'Project Manager';
+    if ($lane === 'accounting-manager' || (string) ($t['flag'] ?? '') === 'money' || preg_match('~\b(money|bookkeep\w*|ledger|quickbooks|billing|invoices?|refunds?|payouts?|tax|accounting)\b|/admin/backoffice/money~i', $text))
+        return ['Money and bookkeeping', 'money', ['Accounting Manager', $pm, 'Chief Financial Officer', 'Finance, Tax & Billing Ops']];
+    if ($lane === 'customer-service-manager') return ['Orders and customers', 'service', ['Customer Service Manager', $pm, 'Release & QA Engineering Lead']];
+    if ($lane === 'sales-director') return ['Sales and businesses', 'sales', ['Sales Director', $pm, 'Release & QA Engineering Lead']];
+    if ($lane === 'marketing-director') return ['Marketing and SEO', 'marketing', ['Marketing Director', $pm, 'Release & QA Engineering Lead']];
+    if (($t['gauge'] ?? '') === 'area:decisions' || preg_match('/\b(decision|ADR|rule|policy|0\d{3})\b/', $text)) return ['Decisions and rules', 'rules', ['Operations & Policy Director', $pm, 'Chief Executive Officer']];
+    if ($lane === 'editorial-director' && !preg_match('/\b(page|layout|button|table|css|390|phone)\b/i', $text)) return ['Words and guides', 'editorial', ['Editorial Director', 'Front-End Content Writers', $pm]];
+    // engineering and UI: the Release & QA Engineering Lead (V12, adopted by Jason 2026-12-02; the CEO's ruling (a): no IT Manager)
+    return ['Engineering and UI', 'engineering', ['Release & QA Engineering Lead', $pm, 'UI/UX Designers', 'Staging & Release Workers']];
+}
+
+/** Every role the Assign menu can show (Show all roles): the Team's working roles, and V12's engineering lead. */
+function tv_cb_wq_roles(PDO $pdo): array
+{
+    $out = [];
+    try { require_once __DIR__ . '/../lib/TeamRoster.php';
+        foreach (TeamRoster::all($pdo) as $r) if (!in_array((string) ($r['kind'] ?? ''), ['founder', 'advocate'], true) && (string) ($r['status'] ?? '') === 'active') $out[] = (string) $r['name']; } catch (Throwable $x) {}
+    foreach (['Project Manager', 'Release & QA Engineering Lead', 'Accounting Manager'] as $n) if (!in_array($n, $out, true)) $out[] = $n;
+    return array_values(array_unique($out));
+}
+
+/** Launch or After launch (Jason's Tier 5 ruling, 2026-12-03, 0181's note): provisional while the Launch Checklist is built. */
+function tv_cb_wq_launch(array $t, string $parentWhat = ''): string
+{
+    $text = (string) $t['what'] . ' ' . (string) $t['why'] . ' ' . $parentWhat;
+    if (preg_match('/\blaunch gate\b|\bgate [1-6]\b|^Launch gate/i', $text)) return 'Launch (provisional)';
+    if ((string) ($t['flag'] ?? '') === 'money' || preg_match('/\b(money|refunds?|payments?|charges?|billing)\b/i', $text)) return 'Launch: protects money (provisional)';
+    if (preg_match('/\b(live harm|broken|down|outage|fails? on live|data loss|security|leak)\b/i', $text)) return 'Launch: a live harm (provisional)';
+    return 'After launch (provisional)';
+}
+
+/** One ticket as a table row, and the section it sits in. */
+function tv_cb_wq_trow(PDO $pdo, array $t, array $places, array $openQ, array $parents): array
+{
+    $id = (int) $t['id']; $st = (string) $t['state']; $closed = in_array($st, ['done', 'withdrawn'], true);
+    $tk = (string) ($t['ticket'] ?? 'work') ?: 'work'; $sg = (string) ($t['stage'] ?? '');
+    $owner = (string) $t['owner_now']; $sess = (string) ($t['session'] ?? ''); $rel = (string) $t['rel_now'];
+    $ready = class_exists('QueueDispatch') && QueueDispatch::ready($t); $hold = trim((string) ($t['hold'] ?? ''));
+    $role = fn ($o) => preg_replace('/^system · /', '', $o);
+    $now = time(); $ts = fn ($d) => $d ? (int) strtotime($d . ' UTC') : 0;
+    $last = max($ts($t['at']), $ts($t['owner_at'] ?? null), $ts($t['stage_at'] ?? null), $ts($t['session_at'] ?? null), $ts($t['cleared_at'] ?? null), $ts($t['undone_at'] ?? null));
+    $ago = function (int $s): string { $s = max(0, $s); return $s < 3600 ? max(1, intdiv($s, 60)) . ' min' : ($s < 86400 * 2 ? intdiv($s, 3600) . ' h' : intdiv($s, 86400) . ' days'); };
+    $due = (string) ($t['due_on'] ?? ''); $quiet = $now - $last > 7 * 86400;
+    $dupOf = (int) ($t['_dup'] ?? 0);
+    $stale = !$closed && ($dupOf > 0 || ($quiet && $due !== '' && $due < gmdate('Y-m-d')));
+    $tier5 = $st === 'waiting' || ($hold !== '' && str_contains($hold, 'Tier 5'));
+    $sec = $closed ? 'done' : ($tier5 ? 'needs' : ($sess !== '' || $st === 'fixing' || ($owner !== '' && !str_starts_with($owner, 'system · ')) ? 'active' : ($ready ? 'ready' : 'backlog')));
+    $route = tv_cb_wq_route($t);
+    $laneName = (string) ($t['_laneName'] ?? '');
+    // its status: a mark, a colour and a word (never colour alone); a hold in Grounded Amber with its exact reason
+    $status = $closed ? ['tone' => 'ok', 'word' => $st === 'done' ? 'Done' : 'Withdrawn', 'sub' => (string) $t['done_how']]
+        : ($tier5 ? ['tone' => 'held', 'word' => 'Waiting for you', 'sub' => $hold !== '' ? $hold : 'A Founder ruling: its brief is ready']
+        : ($stale ? ['tone' => 'held', 'word' => 'Stale', 'sub' => $dupOf ? 'A duplicate of #' . $dupOf : 'Quiet 7 days and past its due date (' . $due . ')']
+        : ($ready ? ['tone' => 'ok', 'word' => 'Ready to run', 'sub' => 'Offered to the session manager for a build session']
+        : ($hold !== '' ? ['tone' => 'held', 'word' => 'Held', 'sub' => $hold]
+        : ($st === 'late' ? ['tone' => 'held', 'word' => 'Late', 'sub' => $due !== '' ? 'Was due ' . $due : 'A day old and nobody had it']
+        : ['tone' => $st === 'fixing' ? 'info' : 'info', 'word' => ['open' => 'Open', 'taken' => 'Taken', 'fixing' => 'Being fixed'][$st] ?? ucfirst($st), 'sub' => $rel !== '' ? 'In ' . $rel : ''])))));
+    if (!$closed && ($openQ[$id] ?? 0)) $status['sub'] = trim($status['sub'] . ' · ' . $openQ[$id] . ' open question' . ($openQ[$id] === 1 ? '' : 's'), ' ·');
+    $gate = !$closed ? (array) ($t['_gate'] ?? []) : [];
+    $next = $closed ? ['state' => '', 'label' => 'History', 'act' => 'hist']
+        : ($tier5 ? ['state' => 'Your answer', 'label' => 'Answer it', 'act' => 'page']
+        : ($ready ? ['state' => 'A build session takes it', 'label' => 'Assign…', 'act' => 'assign']
+        : ($hold !== '' || $stale ? ['state' => $stale ? 'Close it or bring it up to date' : 'Fix what it names', 'label' => 'Open it', 'act' => 'page']
+        : ($st === 'fixing' ? ['state' => 'Done by itself once ' . $rel . ' is live', 'label' => 'Open it', 'act' => 'page']
+        : ($owner === '' ? ['state' => $gate ? 'Needs ' . $gate[0] : 'Nobody has it yet', 'label' => 'Take it', 'act' => 'take']
+        : ($sg === 'building' || $st === 'taken' && $sg === '' ? ['state' => 'Being built', 'label' => 'Name its release', 'act' => 'rel']
+        : ['state' => $gate ? 'Needs ' . $gate[0] : 'Its next step', 'label' => 'Assign…', 'act' => 'assign']))))));
+    $sgName = GaugeTasks::stagesOf($tk)[$sg][0] ?? ($closed ? '' : 'No stage');
+    $row = ['id' => $id, 'ref' => '#' . $id, 'title' => (string) ($t['what'] !== '' ? $t['what'] : $t['item']),
+        'stage' => ($tk !== 'work' ? GaugeTasks::TICKETS[$tk][0] . ' · ' : '') . ($ready ? 'Building · ready to run' : $sgName) . ((int) ($t['priority'] ?? 0) ? ' · P' . (int) $t['priority'] : ''),
+        'role' => ($owner !== '' ? $role($owner) : 'Nobody yet') . ($sess !== '' ? ' · worked by ' . $sess : ''),
+        'area' => $route[0] . ($laneName !== '' ? ' · ' . $laneName : ''),
+        'status' => $status, 'last' => $last ? gmdate('c', $last) : '', 'age' => $ago($now - $ts($t['at'])) . ' old' . ($sess !== '' && $ts($t['session_at'] ?? null) ? ' · worked ' . $ago($now - $ts($t['session_at'])) : ''),
+        'next' => $next, 'launch' => tv_cb_wq_launch($t, (string) ($parents[(int) ($t['parent_id'] ?? 0)] ?? '')),
+        'place' => (string) ($places[(string) $t['gauge']][1] ?? $t['gauge']), 'gauge' => (string) $t['gauge'], 'lane' => (string) ($t['_lane'] ?? ''),
+        '_sug' => $route[2], '_owner' => $owner, '_state' => $st, '_tk' => $tk, '_stage' => $sg, '_stale' => $stale,
+        '_off' => $closed ? ['assign' => 'It\'s closed', 'take' => 'It\'s closed', 'rel' => 'It\'s closed', 'withdraw' => 'It\'s closed', 'move' => 'It\'s closed', 'handoff' => 'It\'s closed'] : []];
+    return [$sec, $row];
+}
+
+/** The queue's rows by section, for the table (config/wq) and the section counts. */
+function tv_cb_wq_sections(PDO $pdo): array
+{
+    $q = ControlGauges::queueGauge($pdo); $tasks = $q['tasks']; $places = tv_cb_wq_places($pdo, $tasks);
+    if (is_file(__DIR__ . '/../lib/QueueDispatch.php')) require_once __DIR__ . '/../lib/QueueDispatch.php';
+    $openQ = class_exists('QueueDispatch') ? QueueDispatch::openQuestions($pdo) : [];
+    $laneNames = [];
+    try { require_once __DIR__ . '/../lib/TeamRoster.php'; foreach (TeamRoster::LANES as $l) $laneNames[$l] = TeamRoster::laneName($pdo, $l); } catch (Throwable $x) {}
+    $laneNames['it-manager'] = 'Release & QA Engineering Lead';   // V12 (Jason, 2026-12-02); the CEO's ruling (a): no IT Manager
+    $parents = []; try { foreach ($pdo->query("SELECT id, what FROM control_gauge_tasks WHERE gauge = 'area:goals'")->fetchAll(PDO::FETCH_KEY_PAIR) as $k => $v) $parents[(int) $k] = (string) $v; } catch (Throwable $x) {}
+    $seen = [];   // a duplicate: the same title open twice; the later one is stale, pointing at the first
+    foreach ($tasks as $t) if (!in_array($t['state'], ['done', 'withdrawn'], true)) { $k = mb_strtolower(trim((string) $t['what'])); if (!isset($seen[$k])) $seen[$k] = (int) $t['id']; }
+    $out = array_fill_keys(array_keys(TV_WQ_SECTIONS), []);
+    foreach ($tasks as $t) {
+        $closed = in_array($t['state'], ['done', 'withdrawn'], true);
+        $t['_gate'] = $closed ? [] : GaugeTasks::gate($pdo, $t);
+        try { $t['_lane'] = class_exists('TeamRoster') ? TeamRoster::lane($pdo, $t) : ''; } catch (Throwable $x) { $t['_lane'] = ''; }
+        $t['_laneName'] = $laneNames[$t['_lane']] ?? '';
+        $k = mb_strtolower(trim((string) $t['what'])); $t['_dup'] = !$closed && isset($seen[$k]) && $seen[$k] !== (int) $t['id'] ? $seen[$k] : 0;
+        [$sec, $row] = tv_cb_wq_trow($pdo, $t, $places, $openQ, $parents);
+        $out[$sec][] = $row;
+    }
+    $rank = fn ($r) => [$r['_stale'] ? 1 : 0, ['late' => 0, 'waiting' => 0, 'open' => 1, 'taken' => 2, 'fixing' => 3][$r['_state']] ?? 4, -strtotime($r['last'] ?: '1970-01-01')];
+    foreach ($out as &$rows) usort($rows, fn ($a, $b) => $rank($a) <=> $rank($b)); unset($rows);
+    return $out;
+}
+
+/** config/wq's list (tools.php): one section's rows, its search (#id, title, role, area) and its Show filter; counts per filter. */
+function tv_cb_wq_list(PDO $pdo, array $in): array
+{
+    $all = tv_cb_wq_sections($pdo); $sec = (string) ($in['sec'] ?? 'backlog');
+    if ($sec === 'counts') return [[], 0, array_map('count', $all)];
+    $rows = $all[$sec] ?? [];
+    $show = (string) ($in['show'] ?? '');
+    $counts = ['' => count($rows)];
+    $tests = ['held' => fn ($r) => $r['status']['word'] === 'Held', 'late' => fn ($r) => $r['_state'] === 'late', 'stale' => fn ($r) => $r['_stale'], 'mine' => fn ($r) => str_contains($r['role'], 'Project Manager'),
+        'launch' => fn ($r) => str_starts_with($r['launch'], 'Launch'), 'after' => fn ($r) => str_starts_with($r['launch'], 'After'),
+        'money' => fn ($r) => str_starts_with($r['area'], 'Money'), 'engineering' => fn ($r) => str_starts_with($r['area'], 'Engineering'),
+        'work' => fn ($r) => $r['_tk'] === 'work', 'audit' => fn ($r) => $r['_tk'] === 'audit', 'resolution' => fn ($r) => $r['_tk'] === 'resolution'];
+    foreach ($tests as $k => $f) $counts[$k] = count(array_filter($rows, $f));
+    if ($show !== '' && isset($tests[$show])) $rows = array_values(array_filter($rows, $tests[$show]));
+    $s = mb_strtolower(trim((string) ($in['q'] ?? '')));
+    if ($s !== '') $rows = array_values(array_filter($rows, fn ($r) => str_contains(mb_strtolower($r['ref'] . ' ' . $r['title'] . ' ' . $r['role'] . ' ' . $r['area'] . ' ' . $r['place']), ltrim($s))));
+    return [$rows, count($rows), $counts];
+}
+
+/** One section: a fold with its count, and the table. */
+function tv_cb_wq_section(string $key, int $n): string
+{
+    $e = 'tv_w_e'; [$name, $say, $open] = TV_WQ_SECTIONS[$key];
+    $cols = [['ref', 'ID', 'text'], ['title', 'Title', 'name'], ['stage', 'Stage', 'text'], ['role', 'Assigned role', 'text'], ['area', 'Area', 'text'], ['status', 'Status', 'status'], ['last', 'Last activity', 'when'], ['age', 'Age', 'text'], ['next', 'Next action', 'action']];
+    if ($key === 'ready') $cols = [['ref', 'ID', 'text'], ['title', 'Title', 'name'], ['role', 'Assigned role', 'text'], ['area', 'Area', 'text'], ['last', 'Last activity', 'when'], ['next', 'Next action', 'action']];   // compact
+    if ($key === 'backlog') array_splice($cols, 6, 0, [['launch', 'Launch', 'text']]);
+    $show = [['', 'Everything'], ['held', 'Held, with its reason'], ['late', 'Late'], ['stale', 'Stale'], ['mine', 'With the Project Manager'], ['launch', 'Launch'], ['after', 'After launch'], ['money', 'Money and bookkeeping'], ['engineering', 'Engineering and UI'], ['work', 'Work tickets'], ['audit', 'Audit tickets'], ['resolution', 'Resolution tickets']];
+    return '<details class="wq-sec" data-wq-sec="' . $e($key) . '"' . ($open ? ' open' : '') . '><summary><span class="wq-gc" aria-hidden="true">▾</span><b>' . $e($name) . '</b> <span class="wq-sn" data-wq-sn="' . $e($key) . '">' . $n . '</span><small>' . $e($say) . '</small></summary>'
+        . tv_table(['tool' => 'config/wq', 'src' => '/admin/api/config/wq?sec=' . $key, 'title' => $name, 'open' => 'lead', 'search' => 'Search ' . strtolower($name) . ': #id, title, role or area (press /)',
+            'columns' => $cols, 'filters' => [['show', 'Show', $show]], 'countBy' => 'show', 'noData' => 'none yet',
+            'menu' => [['assign', 'Assign to a role…'], ['take', 'Take it myself'], ['move', 'Move to a session…'], ['rel', 'Name its release…'], ['edit', 'Edit it (its page)'], ['hist', 'History'], ['handoff', 'Hand off to another lane…'], ['withdraw', 'Withdraw, with a reason…']]])
+        . '</details>';
+}
