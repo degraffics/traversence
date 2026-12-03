@@ -189,6 +189,8 @@ Nothing above raises a stage ceiling or the reach fence. Those stay the Founder'
 
 ## Appendix: the 32 roles mapped to today's roster
 
+> **Superseded by G1 (V12), see the note of 2026-12-03 (Jason's Tier 5 ruling of 2026-12-02).** This table is the Nov 26 32-role count, kept for history. The roster of record is V12 (36 roles; eight middle managers; no IT Manager, its lane split between the Release & QA Engineering Lead and the Data & Trust Governance Lead): `research/ai-results/w6-wave1/tv12-roster-map.md`. Read §5's "seven middle managers" as eight.
+
 "Today" is the roster seeded in Piece 2 (`handoffs/piece2-team.md` §7; Jason's spec numbers in `handoffs/piece2/jason-spec.md` §11).
 
 | # | Role (0180) | Layer and reports to | Today's role (spec #) | Status at rollout |
