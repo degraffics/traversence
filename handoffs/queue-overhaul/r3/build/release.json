@@ -1,0 +1,24 @@
+{
+ "ticket": 187,
+ "title": "The ADR check by the system: every new ticket checked against what is already set (\"already set: <source>\" or \"open: <what>\"), recorded on its ticket",
+ "why": "Jason, 2026-12-03 (the overhaul's R3, relayed by the CEO 11:25 UTC): the site checks each new ticket against the decisions, FAQ and rules inside the one intake path both ways use; a code index first, the site's AI only for real conflicts within its cap, the ADR manager session only when the site can't decide or for Tier 4-5, the result recorded on the ticket. ADR manager's check (12:23 UTC): decision bodies fetched from GitHub free (R36) and cached (R38), the AI inside the cap, answers worded 'already set: <source>' or 'open: <what>' (R3, R20, R3a).",
+ "changes": [
+  {
+   "what": "Create new ticket's plan (and a session's queue.py new, the same path) shows the ADR check first under Conflicts and what is already set: 'already set: <decision or FAQ answer>' or 'open: nothing set covers it…', and its Needs carry the answer. A ticket that names a standing decision builds on it; one naming a replaced decision, or matching several sources, is a real conflict: the site's AI reads them within the month's cap (TicketIntake's own feature and day limit, an answer reused for the same words), else the ADR manager is asked. Tier 4-5 and high-risk territories always go to the ADR manager.",
+   "where": "https://traversence.com/admin/config/control#cb-wq"
+  },
+  {
+   "what": "Once approved, the answer is recorded on the ticket (Sessions on it, kind decision, by 'system · ADR check'); a question for the ADR manager is recorded there too and holds the ticket at Planning ('The ADR manager's check (asked on ticket #N)…') until answered (queue.py record N answer); an answer runs the ticket's scope gate again at once (R38), no drain wait.",
+   "where": "https://traversence.com/admin/config/control#cb-wq"
+  },
+  {
+   "what": "FAQ: 'What is the ADR check on my ticket?' (R16).",
+   "where": "https://traversence.com/faq.php#i-m-on-the-traversence-team-what-is-the-adr-check-on-my-tick"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "review": false,
+ "notes": "Admin's test: Create new ticket with words naming decisions/0179 shows 'ADR check: already set: 0179 (…)' first under Conflicts; approve it and its ticket's Sessions on it shows the record by system · ADR check. Tests: tools/adr-check-tests/check.php 23 (MariaDB bench, fake GitHub); create-new-ticket-tests/afix.php 57; queue-dispatch-tests/dispatch.php 51 (with R1's migration). No schema change (the check rides in the draft's conflicts). No AI spend unless a real conflict, inside the cap (R36).",
+ "replaces": []
+}

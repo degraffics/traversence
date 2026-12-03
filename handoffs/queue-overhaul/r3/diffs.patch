@@ -1,0 +1,280 @@
+--- ../undo/app/lib/TicketIntake.php	2026-12-03 13:01:19.277425017 +0000
++++ app/lib/TicketIntake.php	2026-12-03 12:59:11.828110485 +0000
+@@ -241,7 +241,10 @@
+         try { self::ensure($pdo); $st = $pdo->prepare("SELECT id FROM control_ticket_drafts WHERE task_id = ? AND state = 'queued' ORDER BY id DESC LIMIT 1"); $st->execute([$taskId]); $id = (int) $st->fetchColumn(); }
+         catch (Throwable $x) { return []; }
+         if (!$id || !($d = self::get($pdo, $id))) return [];
+-        return self::gaps($d, self::text($pdo, $d));
++        $q = self::gaps($d, self::text($pdo, $d));
++        // the ADR manager's check, while its question on the ticket is unanswered (#187): it holds the ticket at Planning
++        try { require_once __DIR__ . '/AdrCheck.php'; $c = AdrCheck::of((array) $d['conflicts']); if (($c['answer'] ?? '') === 'ask' && AdrCheck::waiting($pdo, $taskId) !== '') $q[] = 'The ADR manager\'s check (asked on ticket #' . $taskId . '): ' . $c['why'] . '.'; } catch (Throwable $x) {}
++        return $q;
+     }
+ 
+     /** The PM's answer in the thread: Claude's words where the site's AI may run (counted), else its rules' words ($0). */
+@@ -346,8 +349,14 @@
+         foreach (self::RULE_WORDS as $re => [$r, $line]) if (preg_match($re, $text)) $conf[] = ['kind' => 'rule', 'what' => $r . ': ' . $line . '.', 'src' => 'CLAUDE.md ' . $r];
+         foreach (self::claims($text) as $c) $conf[] = ['kind' => 'claim', 'what' => $c['file'] . ' is checked out for ' . $c['kind'] . ' by ' . $c['session'] . ' (' . $c['why'] . ') until ' . gmdate('M j, H:i', $c['until']) . ' UTC: build beside it or wait for its release.', 'src' => 'releases/checkouts.json'];
+         if ($area !== '') $conf[] = ['kind' => 'rule', 'what' => ($terr !== '' ? 'It touches' : 'Its words suggest') . ' a high-risk territory: ' . (GaugeTasks::BOUNDARIES[$area] ?? $area) . ($terr !== '' ? ' (a Tier 4 review before live, 0180 §4).' : ': a person checks (0180 §4, words alone only flag).'), 'src' => 'decisions/0180 §4'];
++        // the ADR check by the system (#187): "already set: <source>" or "open: <what>", from the code index, the AI only for a
++        // real conflict within its cap, the ADR manager for what the site can't decide and for Tier 4–5 (R3, R3a, R20)
++        $chk = [];
++        try { require_once __DIR__ . '/AdrCheck.php'; $chk = AdrCheck::run($pdo, $d, $text, $conf, $tier, $area, AdrCheck::of((array) ($d['conflicts'] ?? []))); array_unshift($conf, AdrCheck::conflict($chk)); }
++        catch (Throwable $x) { error_log('adr check: ' . $x->getMessage()); }
+         $set = ['conflicts' => json_encode($conf), 'territory' => $area, 'pm_tier' => $raw];
+-        $draft = self::drafted($d, $tier, $area, array_merge($named, $near));
++        $draft = self::drafted($d, $tier, $area, array_merge($named, $near), $chk);
++        if ($chk && !in_array('needs', array_filter(explode(',', (string) ($d['kept'] ?? ''))), true)) $set['needs'] = $draft['needs'];   // the check's line follows its answer, unless a person set the needs
+         $kept = array_filter(explode(',', (string) ($d['kept'] ?? '')));   // what a person set stays theirs as the conversation goes on
+         foreach ($draft as $k => $v) if (($all && !in_array($k, $kept, true)) || trim((string) ($d[$k] ?? '')) === '') $set[$k] = $v;
+         $cols = implode(', ', array_map(fn ($k) => $k . ' = ?', array_keys($set)));
+@@ -356,12 +365,12 @@
+     }
+ 
+     /** The plan's words, by intent (the defaults a person edits). */
+-    private static function drafted(array $d, int $tier, string $area, array $adrs): array
++    private static function drafted(array $d, int $tier, string $area, array $adrs, array $chk = []): array
+     {
+         $what = (string) $d['what']; $i = (string) $d['intent'];
+         $out = ['Nothing outside the admin\'s manifests: no new sidebar item or page (R14).', 'No money moves and nothing is spent (R29, R36).'];
+         if ($area !== '') $out[] = 'Anything in ' . (GaugeTasks::BOUNDARIES[$area] ?? $area) . ' beyond what this names: its own ticket, with its review (0180 §4).';
+-        $needs = ['The ADR manager\'s check: "already set" with its source, or "open" (R3, R20).', 'Someone to have it (Take it) once it is queued.'];
++        $needs = [$chk ? AdrCheck::needs($chk) : 'The ADR manager\'s check: "already set" with its source, or "open" (R3, R20).', 'Someone to have it (Take it) once it is queued.'];
+         $checks = ['Its tests and zipcheck.py, then the release\'s own checks on staging (R10).'];
+         $done = $what . ': live, synced and byte-checked, its steps confirmed.';
+         if ($i === 'rules') { $needs[] = 'The decision it changes or records, cited (a "Suggest a change to <decision>" if it changes one, R3).';
+@@ -513,6 +522,7 @@
+         $pdo->prepare('UPDATE control_gauge_tasks SET tier = ? WHERE id = ?')->execute([(int) ($d['tier'] ?: 2), $tid]);
+         if ((string) $d['territory'] !== '') GaugeTasks::flag($pdo, $tid, (string) $d['territory']);
+         foreach (array_filter(explode(',', (string) $d['adrs'])) as $n) { try { GaugeTasks::adrAttach($pdo, $tid, $n, $who, $tz); } catch (Throwable $x) {} }
++        try { require_once __DIR__ . '/AdrCheck.php'; AdrCheck::record($pdo, $tid, AdrCheck::of((array) $d['conflicts'])); } catch (Throwable $x) { error_log('adr check record: ' . $x->getMessage()); }   // the ADR check, on the ticket (#187)
+         $pdo->prepare('UPDATE control_ticket_refs SET task_id = ? WHERE draft_id = ? AND removed_at IS NULL')->execute([$tid, $id]);
+         self::remember($pdo, $d, 'Approved as task #' . $tid);
+         $pdo->prepare("UPDATE control_ticket_drafts SET state = 'queued', task_id = ?, updated_at = UTC_TIMESTAMP() WHERE id = ?")->execute([$tid, $id]);
+--- ../undo/app/lib/QueueDispatch.php	2026-12-03 13:01:19.277464740 +0000
++++ app/lib/QueueDispatch.php	2026-12-03 12:59:04.760629854 +0000
+@@ -237,6 +237,8 @@
+         $rid = (int) $pdo->lastInsertId();
+         if ($kind === 'answer') $pdo->prepare("UPDATE control_ticket_sessions SET answered_at = UTC_TIMESTAMP() WHERE task_id = ? AND kind = 'question' AND answered_at IS NULL")->execute([$id]);
+         ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' · ' . $session . ' ' . self::RECORD_KINDS[$kind] . ': ' . mb_strimwidth($body, 0, 300, '…'), $session);
++        // an answer can free a ticket held at Planning (the ADR manager's check, #187): its scope gate runs again at once (R38)
++        if ($kind === 'answer' && (string) (GaugeTasks::task($pdo, $id)['stage'] ?? '') === 'planning') { try { self::dispatch($pdo, $id, $session, '', false); } catch (Throwable $x) {} }
+         return $rid;
+     }
+ 
+--- ../undo/app/ui/faq.md	2026-12-03 14:22:46.048269954 +0000
++++ app/ui/faq.md	2026-12-03 14:22:46.042149718 +0000
+@@ -502,6 +502,9 @@
+ 
+ Nothing is queued or claimed until the **Founder** presses **Approve and queue it** (only the Founder's own login can). It then becomes one Work ticket at Planning, with its plan, tier, decisions and files linked, and it goes at once to the Project Manager, which checks it (Dec 3, 2026; see "What happens to a ticket once it's approved?"). Everyone else's conversations wait under **New tickets** for the Founder. **Undo** takes back the last change, a file added or removed, a discard, and for a day the approval itself, unless someone has already started the ticket. **×** or Esc closes the conversation and keeps it under **New tickets**. **Discard** asks first.
+ 
++### I'm on the Traversence team. What is the ADR check on my ticket?
++Since Dec 3, 2026, the site checks every new ticket against what's already decided before it's built: the decisions (ADRs), the FAQ and the build rules. It's the same check whether the ticket starts in **Create new ticket** or from a Claude session. It answers in one of two ways. **Already set** names the decision or FAQ answer the work builds on, like "already set: 0179 (Work queue tickets and the release batch)". **Open** says nothing settled covers it yet, so anything new it adds is suggested as a change to a decision and decided at its tier before it's built. You'll see the answer first under **Conflicts and what is already set**, and in the plan's needs. Most tickets are answered by the site's own index of the decisions at no cost. When the index finds a real conflict (it names a decision that's been replaced, or more than one decision could cover it), the site's AI reads them, inside the month's AI cap, and each answer is counted. When the site still can't tell, or the ticket is Tier 4 or 5 or touches a high-risk area, it asks the **ADR manager**. Once the ticket is approved, the answer is recorded on it under **Sessions on it**. A question for the ADR manager waits there too. Until it's answered, the ticket stays at Planning with "The ADR manager's check" as its reason. The moment the ADR manager answers, the ticket is checked again and moves on if nothing else holds it.
++
+ ### I'm on the Traversence team. What happens to a ticket once it's approved, and what does "ready to run" mean?
+ The moment the Founder presses **Approve and queue it**, or someone gives a ticket to a person or a role (**Take it**, **Move**, **Give it to the Team**), it's dispatched (Dec 3, 2026). If nobody has it, the **Project Manager** takes it. Only one can hold a ticket, and it never takes one a person or a session already has. The Project Manager then runs its **Pre-Build Scope Gate** at once. The gate checks that the ticket has a goal, a Done when, a decision (or "No decision applies") and someone who has it, and that its conversation is **still missing nothing**. It also checks that it's Tier 1 or 2, touches no high-risk territory (those get an executive's Tier 4 review first), isn't a Founder ruling (Tier 5), moves no real money, and that the release pipeline isn't paused (a charge, refund or payout always keeps a person's check). When everything passes, the ticket moves from Planning to **Building** by itself and its row says **Building · ready to run**. When something doesn't, it stays at Planning and its row says **Held**, in amber, with the exact reason, like "Still missing: Done when". Fix what it names and give it to someone again, or wait: every 10 minutes the queue's drain checks each held ticket again, at most once an hour each, and moves it on once it passes. The drain costs nothing (no AI). The site can't start a Claude session itself, so a Ready to Run ticket is offered to the session manager. It's on the hourly list the session manager reads, written again within minutes when a ticket becomes ready, and offered again each hour until a build session takes it. That session names its release and the ticket moves on as before. The Project Manager stays the owner of every ticket from start to finish; a Claude session that takes one shows as **worked by** that session beside it, and its **area role** (like the Accounting Manager for money work) is set from the page or by a session. Each session records its work on the ticket (when it started and finished, what it decided and why, its files, releases and results, and any question it asks about the ticket, which waits there until it's answered); open the ticket to see them under **Sessions on it**. A session can also open a ticket itself: it goes through the same Project Manager and the same checks as **Create new ticket**, so a Tier 1 or 2 ticket with nothing to check is queued and dispatched the same way, and anything else waits under **New tickets** for the Founder. Changed your mind? **✎** beside its stages sends it back to Planning with your reason, and the approval's **Undo** still works for a day while only the Project Manager has touched it.
+ 
+--- /dev/null	2026-12-02 22:51:38.478055969 +0000
++++ app/lib/AdrCheck.php	2026-12-03 13:00:32.233168159 +0000
+@@ -0,0 +1,201 @@
++<?php
++// app/lib/AdrCheck.php: the ADR check by the system (Jason, 2026-12-03, the overhaul's R3; Work ticket #187). Every new
++// ticket's plan (TicketIntake::plan, the one intake path both ways in use) is checked against what is already set before
++// it is built (R3, R3a, R20): a code index first (the decision register and the decisions' own words, read from GitHub and
++// kept, R36 and R38; the FAQ; the rules), the site's AI only for a real conflict and within its cap (TicketIntake's own
++// feature and day limit), and the ADR manager session only when the site can't decide or for Tier 4–5. The answer is
++// worded "already set: <source>" or "open: <what>" (the ADR manager's check, 2026-12-03), shown with the plan's
++// conflicts, and recorded on the ticket once it is queued (a session record, kind decision; a question to the ADR manager
++// when it is theirs, which holds the ticket at Planning until it is answered).
++declare(strict_types=1);
++
++final class AdrCheck
++{
++    /** Who records the answer on the ticket (a role of the system, not a person). */
++    public const BY = 'system · ADR check';
++    /** A source covering this share of a ticket title's words (at least MIN of them) answers "already set". */
++    private const STRONG = 0.6;
++    private const MIN = 2;
++    /** How many decisions' own words are read per check (the register's nearest by title, then those it names). */
++    private const READ = 6;
++
++    /**
++     * The check: ['answer' => set|open|ask, 'line' => the answer's words, 'by' => code|ai, 'src' => [sources], 'why' =>
++     * why the ADR manager is asked (ask only), 'key' => what it was decided on (a later plan reuses an AI answer for it)].
++     * $d: the draft (what, why); $text: all its words; $conf: the plan's conflicts so far; $prev: the last check.
++     */
++    public static function run(PDO $pdo, array $d, string $text, array $conf, int $tier, string $area, array $prev = []): array
++    {
++        $what = trim((string) $d['what']);
++        $kw = self::words($what); if (count($kw) < self::MIN) $kw = self::words($what . ' ' . (string) ($d['why'] ?? ''));
++        $all = self::decisions();
++        // the decisions its words name: standing ones are what it builds on; a replaced or unknown one is a real conflict
++        $named = []; $bad = [];
++        if (preg_match_all('/\b(?:decisions\/|ADR\s*|decision\s+)?(0\d{3})\b/i', $text, $m)) foreach (array_unique($m[1]) as $n) {
++            if (!isset($all[$n])) { $bad[] = 'decision ' . $n . ' isn\'t in the register'; continue; }
++            $rb = trim((string) ($all[$n]['replaced_by'] ?? '')); $st = (string) ($all[$n]['status'] ?? '');
++            if ($rb !== '' || stripos($st, 'replaced') !== false || stripos($st, 'superseded') !== false) $bad[] = $n . ' is ' . ($rb !== '' ? 'replaced by ' . $rb : strtolower($st));
++            else $named[] = $n;
++        }
++        // the code index: each source scored by how much of the ticket's words it covers
++        $need = max(self::MIN, (int) ceil(count($kw) * self::STRONG)); $cand = [];
++        foreach ($all as $n => $x) {
++            $hit = count(array_intersect($kw, self::words((string) $x['title'])));
++            if ($hit >= 1 || in_array((string) $n, $named, true)) $cand['d' . $n] = ['kind' => 'decision', 'num' => (string) $n, 'title' => (string) $x['title'], 'src' => (string) ($x['file'] ?? ''), 'hit' => $hit, 'body' => ''];
++        }
++        uasort($cand, fn ($a, $b) => $b['hit'] <=> $a['hit']);
++        $read = 0;
++        foreach ($cand as $k => $c) {   // the nearest decisions' own words (kept 10 minutes by DocsRepo; nothing read twice)
++            if ($read >= self::READ && !in_array($c['num'], $named, true)) continue;
++            $body = self::body($c['src']); $read++;
++            if ($body === '') continue;
++            $cand[$k]['body'] = mb_substr($body, 0, 1500);
++            $bw = self::words(mb_substr($body, 0, 20000)); $cand[$k]['hit'] = max($c['hit'], min($need - 1, count(array_intersect($kw, $bw)) >= $need + 1 ? $need - 1 : 0));   // its words alone make it near, never set: a decision's body uses many words
++        }
++        foreach (self::faq() as $q) {
++            $hit = count(array_intersect($kw, self::words($q['q'])));
++            if ($hit >= 1) $cand['f' . $q['id']] = ['kind' => 'faq', 'num' => '', 'title' => $q['q'], 'src' => 'faq.md#' . $q['id'], 'hit' => $hit, 'body' => mb_substr($q['a'], 0, 1200)];
++        }
++        uasort($cand, fn ($a, $b) => $b['hit'] <=> $a['hit']);
++        $strong = array_values(array_filter($cand, fn ($c) => $c['hit'] >= $need));
++        $near = array_values(array_filter($cand, fn ($c) => $c['hit'] >= self::MIN && $c['hit'] < $need));
++        $rules = array_values(array_filter($conf, fn ($c) => ($c['kind'] ?? '') === 'rule' && str_starts_with((string) ($c['src'] ?? ''), 'CLAUDE.md')));
++        $key = md5(json_encode([$kw, array_map(fn ($c) => $c['src'], array_slice($cand, 0, 8)), $bad, $named]));
++        $say = fn ($c) => ($c['kind'] === 'decision' ? $c['num'] . ' (' . $c['title'] . '), ' . $c['src'] : '"' . $c['title'] . '", ' . $c['src']);
++        // Tier 4–5 or a high-risk territory: the ADR manager session checks it (R20), with what the index found
++        if ($tier >= 4 || $area !== '') {
++            $why = ($tier >= 5 ? 'a Founder ruling (Tier 5)' : 'Tier 4' . ($area !== '' ? ', it touches ' . (class_exists('GaugeTasks') ? (GaugeTasks::BOUNDARIES[$area] ?? $area) : $area) : ''))
++                . ': the ADR manager checks it' . ($strong || $near ? ' (the site found ' . implode('; ', array_map($say, array_slice($strong ?: $near, 0, 3))) . ')' : '');
++            return self::out('ask', 'for the ADR manager: ' . $why, 'code', array_column(array_slice($strong ?: $near, 0, 3), 'src'), $why, $key);
++        }
++        // one clear answer from the index: what it names and stands, or one source that covers it
++        if (!$bad && $named) {   // what it names and stands is what it builds on; other sources are for its reader
++            $src = array_map(fn ($n) => $n . ' (' . $all[$n]['title'] . '), ' . ($all[$n]['file'] ?? ''), $named);
++            return self::out('set', 'already set: ' . implode('; ', $src) . ($rules ? '; ' . implode('; ', array_map(fn ($r) => (string) $r['src'], $rules)) : ''), 'code', array_map(fn ($n) => (string) ($all[$n]['file'] ?? ''), $named), '', $key);
++        }
++        if (!$bad && count($strong) === 1) return self::out('set', 'already set: ' . $say($strong[0]) . ($rules ? '; ' . implode('; ', array_map(fn ($r) => (string) $r['src'], $rules)) : ''), 'code', [$strong[0]['src']], '', $key);
++        if (!$bad && !$strong && !$near) {
++            return self::out('open', 'open: nothing set covers "' . $what . '"' . ($rules ? ' beyond ' . implode(', ', array_map(fn ($r) => (string) $r['src'], $rules)) : '') . '; anything it adds is a "Suggest a change to <decision>" decided by its tier before Building (R3a)', 'code', [], '', $key);
++        }
++        // a real conflict: several sources cover it, or only in part, or it names a decision that doesn't stand. The site's
++        // AI reads them (within its cap); an answer already given for the same words and sources stands, nothing asked twice
++        if (($prev['key'] ?? '') === $key && ($prev['by'] ?? '') === 'ai' && in_array($prev['answer'] ?? '', ['set', 'open'], true)) return $prev;
++        $pick = array_slice($strong ?: $near, 0, 4);
++        $ai = self::askAi($pdo, $d, $text, $pick, $bad, (int) ($d['id'] ?? 0));
++        if ($ai !== null) return self::out($ai['answer'], $ai['line'], 'ai', $ai['src'], '', $key);
++        $why = ($bad ? implode('; ', $bad) . '. ' : '') . ($pick ? 'The site can\'t tell which of these sets it: ' . implode('; ', array_map($say, $pick)) : 'The site can\'t decide it alone');
++        return self::out('ask', 'for the ADR manager: ' . $why, 'code', array_column($pick, 'src'), $why, $key);
++    }
++
++    /** The needs line the plan carries for the check. */
++    public static function needs(array $c): string
++    {
++        if (($c['answer'] ?? '') === 'ask') return 'The ADR manager\'s check, asked on the ticket once it is queued (R20): ' . $c['why'] . '.';
++        return 'The ADR check (by the site' . (($c['by'] ?? '') === 'ai' ? '\'s AI' : '') . '): ' . $c['line'] . ' (R3).';
++    }
++
++    /** The plan's conflicts line for it (shown with the others under "Conflicts and what is already set"). */
++    public static function conflict(array $c): array
++    {
++        return ['kind' => 'check', 'what' => 'ADR check: ' . $c['line'] . '.', 'src' => implode(', ', array_slice((array) $c['src'], 0, 3)) ?: 'decisions/index.md, faq.md, CLAUDE.md',
++            'answer' => $c['answer'], 'by' => $c['by'], 'why' => $c['why'], 'key' => $c['key'], 'line' => $c['line']];
++    }
++
++    /** The last check among a plan's conflicts ([] when none). */
++    public static function of(array $conf): array
++    {
++        foreach ($conf as $c) if (($c['kind'] ?? '') === 'check') return ['answer' => (string) ($c['answer'] ?? ''), 'line' => (string) ($c['line'] ?? ''), 'by' => (string) ($c['by'] ?? ''), 'src' => array_filter(explode(', ', (string) ($c['src'] ?? ''))), 'why' => (string) ($c['why'] ?? ''), 'key' => (string) ($c['key'] ?? '')];
++        return [];
++    }
++
++    /** Recorded on the ticket once it is queued: the answer (kind decision), and the ADR manager's question when it is theirs. */
++    public static function record(PDO $pdo, int $tid, array $c): void
++    {
++        if (!$c || ($c['answer'] ?? '') === '') return;
++        require_once __DIR__ . '/QueueDispatch.php';
++        QueueDispatch::record($pdo, $tid, self::BY, 'decision', 'ADR check (' . (($c['by'] ?? '') === 'ai' ? 'the site\'s AI, within its cap' : 'the site\'s code index') . '): ' . $c['line'] . '.', 'ADR manager');
++        if ($c['answer'] === 'ask') QueueDispatch::record($pdo, $tid, self::BY, 'question', 'For the ADR manager: ' . $c['why'] . '. Answer with "already set: <source>" or "open: <what>" (queue.py record ' . $tid . ' answer --as "ADR manager (<session>)" --note "…").', 'ADR manager');
++    }
++
++    /** The ADR manager's question on a ticket, while it is unanswered ('' when there is none). */
++    public static function waiting(PDO $pdo, int $tid): string
++    {
++        try {
++            $st = $pdo->prepare("SELECT body FROM control_ticket_sessions WHERE task_id = ? AND session = ? AND kind = 'question' AND answered_at IS NULL ORDER BY id DESC LIMIT 1");
++            $st->execute([$tid, self::BY]); return (string) ($st->fetchColumn() ?: '');
++        } catch (Throwable $x) { return ''; }
++    }
++
++    private static function out(string $answer, string $line, string $by, array $src, string $why, string $key): array
++    {
++        return ['answer' => $answer, 'line' => mb_substr($line, 0, 700), 'by' => $by, 'src' => array_values(array_filter($src)), 'why' => mb_substr($why, 0, 600), 'key' => $key];
++    }
++
++    /** The site's AI, for a real conflict only, within the month's cap and TicketIntake's own day limit. null: not asked or no clear answer. */
++    private static function askAi(PDO $pdo, array $d, string $text, array $pick, array $bad, int $draft): ?array
++    {
++        if (!$pick && !$bad) return null;
++        try {
++            require_once __DIR__ . '/AiClient.php'; require_once __DIR__ . '/TicketIntake.php';
++            [$ok] = AiClient::allow($pdo, TicketIntake::AI_FEATURE);
++            if (!$ok || AiClient::used($pdo, TicketIntake::AI_FEATURE)['today'] >= TicketIntake::AI_PER_DAY) return null;
++            $srcs = ''; foreach ($pick as $i => $c) $srcs .= "\n[" . ($i + 1) . '] ' . $c['src'] . ' · ' . $c['title'] . "\n" . $c['body'] . "\n";
++            $ask = "You are Traversence's ADR manager's first look. A new Work ticket is checked against what is already set before it is built. "
++                . "Ticket: " . $d['what'] . "\nIts words: " . mb_substr($text, 0, 3000) . "\n" . ($bad ? 'Decisions it names that do not stand: ' . implode('; ', $bad) . "\n" : '')
++                . "What the index found:" . $srcs . "\nAnswer 'set' only when one of these sources already decides what the ticket asks (cite it by its number in brackets); "
++                . "'open' when none decides it (say in a few words what is open); 'unsure' when you can't tell. Never invent a source.";
++            $schema = ['type' => 'object', 'properties' => ['answer' => ['type' => 'string', 'enum' => ['set', 'open', 'unsure']], 'source' => ['type' => 'integer'], 'what' => ['type' => 'string']], 'required' => ['answer', 'source', 'what'], 'additionalProperties' => false];
++            $f = AiClient::feature($pdo, TicketIntake::AI_FEATURE);
++            $r = AiClient::claudeAsk($ask, $schema, (string) $f['model'], 0, 400, 'low');
++            AiClient::record($pdo, TicketIntake::AI_FEATURE, $draft, 'done', $r, 0, 'staff');
++            $a = (array) ($r['data'] ?? []); $ans = (string) ($a['answer'] ?? ''); $w = trim((string) ($a['what'] ?? ''));
++            if ($ans === 'set' && isset($pick[(int) ($a['source'] ?? 0) - 1])) { $c = $pick[(int) $a['source'] - 1];
++                return ['answer' => 'set', 'line' => 'already set: ' . ($c['kind'] === 'decision' ? $c['num'] . ' (' . $c['title'] . '), ' : '"' . $c['title'] . '", ') . $c['src'] . ($w !== '' ? ' (' . mb_strimwidth($w, 0, 200, '…') . ')' : ''), 'src' => [$c['src']]]; }
++            if ($ans === 'open' && $w !== '') return ['answer' => 'open', 'line' => 'open: ' . mb_strimwidth($w, 0, 300, '…') . '; it is a "Suggest a change to <decision>" decided by its tier before Building (R3a)', 'src' => array_column($pick, 'src')];
++        } catch (Throwable $x) { error_log('adr check ai: ' . $x->getMessage()); }
++        return null;
++    }
++
++    /** The register (GaugeTasks::decisions: DocsRepo's, else the bundled list). */
++    private static function decisions(): array
++    {
++        try { return class_exists('GaugeTasks') ? GaugeTasks::decisions() : []; } catch (Throwable $x) { return []; }
++    }
++
++    /** A decision's own words, from DocsRepo (kept 10 minutes; '' when GitHub can't be read, as on staging). */
++    private static function body(string $file): string
++    {
++        if ($file === '') return '';
++        try { require_once __DIR__ . '/DocsRepo.php'; return (string) (DocsRepo::raw($file) ?? ''); } catch (Throwable $x) { return ''; }
++    }
++
++    /** The FAQ's questions and answers, with faq.php's anchors (read once per request). */
++    public static function faq(?string $file = null): array
++    {
++        static $kept = [];
++        $file = $file ?? __DIR__ . '/../ui/faq.md'; if (isset($kept[$file])) return $kept[$file];
++        $out = []; $used = []; $cur = null;
++        foreach (is_file($file) ? (array) file($file, FILE_IGNORE_NEW_LINES) : [] as $line) {
++            if (str_starts_with($line, '### ')) {
++                if ($cur) $out[] = $cur;
++                $q = trim(substr($line, 4)); $id = substr(trim(preg_replace('/[^a-z0-9]+/', '-', strtolower(html_entity_decode(strip_tags($q)))), '-') ?: 'q', 0, 60);
++                $b = $id; $n = 2; while (isset($used[$id])) $id = $b . '-' . $n++; $used[$id] = true;
++                $cur = ['q' => $q, 'id' => $id, 'a' => ''];
++            } elseif (str_starts_with($line, '## ')) { if ($cur) $out[] = $cur; $cur = null; }
++            elseif ($cur) $cur['a'] .= $line . "\n";
++        }
++        if ($cur) $out[] = $cur;
++        return $kept[$file] = $out;
++    }
++
++    /** Significant words (a ticket's, a title's, a question's), with simple plurals folded. */
++    public static function words(string $s): array
++    {
++        static $stop = ['the', 'and', 'for', 'with', 'from', 'that', 'this', 'into', 'its', 'are', 'was', 'not', 'one', 'all', 'any', 'how', 'what', 'when', 'who', 'why', 'new', 'our',
++            'out', 'can', 'each', 'every', 'only', 'more', 'than', 'they', 'them', 'his', 'her', 'has', 'have', 'been', 'will', 'should', 'would', 'about', 'page', 'site', 'make', 'need',
++            'needs', 'does', 'did', 'where', 'which', 'there', 'their', 'your', 'you', 'get', 'see', 'use', 'it\'s', 'add', 'fix', 'show', 'way', 'like', 'also', 'just', 'then', 'once'];
++        preg_match_all('/[a-z][a-z0-9-]{2,}/', mb_strtolower($s), $m);
++        $w = array_map(fn ($x) => strlen($x) > 4 && str_ends_with($x, 's') && !str_ends_with($x, 'ss') ? substr($x, 0, -1) : $x, array_diff($m[0], $stop));
++        return array_values(array_unique($w));
++    }
++}
