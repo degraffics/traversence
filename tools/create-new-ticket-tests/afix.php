@@ -91,7 +91,8 @@ $t('Approve without the Founder is refused, the draft kept', str_contains($throw
 [$tid] = TicketIntake::approve($pdo, $d1, 'Jason', 7, '', true);
 $T = GaugeTasks::task($pdo, $tid);
 $t('the Founder\'s Approve makes one Work ticket at Planning, Tier 3', $tasks() === $n0 + 1 && $T['stage'] === 'planning' && (int) $T['tier'] === 3);
-$t('nothing is claimed', !preg_match('/checkout|claim/i', (string) ($T['owner'] ?? '')) && (string) $T['owner'] === '');
+// no check-out claim; since the dispatch (Jason, 2026-12-03 §1) the Project Manager holds the approved ticket, where QueueDispatch is in the build
+$t('nothing is claimed', !preg_match('/checkout|claim/i', (string) ($T['owner'] ?? '')) && in_array((string) $T['owner'], ['', 'system · Project Manager'], true));
 $t('a reply on an approved one is refused (Undo first)', str_contains($throws(fn () => TicketIntake::say($pdo, $d1, 'more', 'Jason', 7)), 'queued as task'));
 
 // 6. learning from outcomes: issues read at Tier 2 that he approved at Tier 3

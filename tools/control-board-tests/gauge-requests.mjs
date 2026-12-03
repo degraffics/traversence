@@ -12,5 +12,10 @@ t('no name in either file', !/who|Jason/.test(JSON.stringify([req, ap])));
 const [rq] = shape({ requests: [{ id: 3, at_utc: '2026-11-22T11:00:00Z', what: 'a task', owner: 'Orders session', release: '' }, { id: 4, at_utc: '2026-11-22T11:00:00Z', what: 'b task', owner: '', release: 'x.zip' }, { id: 5, at_utc: '2026-11-22T11:00:00Z', what: 'c task', owner: '', release: '', why: 'w', source: 's' }] }, now);
 t('Work queue: a task someone has, or with its release named, is never late', rq.requests[0].late === false && rq.requests[1].late === false);
 t('Work queue: a day old with nobody on it is late, its why and source carried', rq.requests[2].late === true && rq.requests[2].why === 'w' && rq.requests[2].source === 's');
+const [rr] = shape({ requests: [{ id: 8, at_utc: '2026-12-03T10:00:00Z', what: 'later', owner: 'system · Project Manager', release: '', ready: true, priority: 2, tier: 2 },
+  { id: 9, at_utc: '2026-12-03T10:00:00Z', what: 'first', owner: 'system · Project Manager', release: '', ready: true, priority: 1, tier: 1, offered_utc: '2026-12-03T10:01:00Z' },
+  { id: 7, at_utc: '2026-12-03T10:00:00Z', what: 'held', owner: 'system · Project Manager', release: '', ready: false, hold: 'Still missing: Done when' }] }, now);
+t('Ready to Run: only the ready ones, priority first, for the session manager', rr.ready_to_run.map(x => x.id).join() === '9,8' && rr.ready_to_run[0].offered_utc === '2026-12-03T10:01:00Z' && rr.requests.length === 3);
+t('a held one stays in requests with its hold', rr.requests[2].hold === 'Still missing: Done when');
 const [r0] = shape({}, now); t('no section: empty lists, never a throw', Array.isArray(r0.requests) && r0.requests.length === 0);
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

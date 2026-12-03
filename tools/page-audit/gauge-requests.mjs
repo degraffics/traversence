@@ -19,7 +19,12 @@ const keep = (file, body) => {   // written only when what it holds changed
 export function shape(gt, now = Date.now()) {   // the report's section as the two files hold it (exported for its test)
   // late as the Work queue says it (GaugeTasks::queue): a day old and nobody has it (no owner, no release named)
   const requests = (gt.requests || []).map(r => ({ ...r, late: !r.owner && !r.release && now - Date.parse(r.at_utc) > DAY }));
-  return [{ at: new Date(now).toISOString(), requests }, { at: new Date(now).toISOString(), approvals: gt.approvals || [] }];
+  // Ready to Run (Jason, 2026-12-03 §1; QueueDispatch on the site): Work tickets the Project Manager's Pre-Build Scope Gate moved to
+  // Building, held by a role, no release named. The site can't start a Claude session, so the session manager takes them from
+  // here, in this order (priority, then oldest), and assigns a build session (queue.py take / release on the ticket)
+  const ready_to_run = requests.filter(r => r.ready).sort((a, b) => ((a.priority || 4) - (b.priority || 4)) || (a.id - b.id))
+    .map(r => ({ id: r.id, what: r.what, owner: r.owner, tier: r.tier, offered_utc: r.offered_utc || '', at_utc: r.at_utc }));
+  return [{ at: new Date(now).toISOString(), ready_to_run, requests }, { at: new Date(now).toISOString(), approvals: gt.approvals || [] }];
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {   // run, not imported by its test
   if (!TOKEN) { console.log('No health token: neither HEALTH_TOKEN nor CHECK_ACCOUNTS (with its health_token) is set.'); process.exit(0); }
