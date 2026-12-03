@@ -2223,6 +2223,19 @@
    },
    "n": 218,
    "at": "2026-12-03T19:37:56Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
+   "new": {
+    "gauge": "area:data-content",
+    "what": "Vector index: alarm says 'Behind', not 'Down'; find why it fills at 8 an hour",
+    "why": "Live read 2026-12-03 (run 47186567225): 3,365 vectors for 15,695 listings, 13,270 waiting, about 8 an hour (about 74 days); Jason got 'SYSTEM ALARM: The vector index. Down: nothing could be held' at 18:15 UTC. ADR check (19:37): (1) Live harm, fix set: 0164 \u00a75.2's note of 2026-11-17 says everything works without the index (keyword fallback), so an incomplete index is behind, not down. Fix ControlE",
+    "source": "decisions/0164 \u00a75.2; decisions/0163 line 517 and \u00a77; ControlEngine.php:500; Vectors.php:64,114; Scheduler.php:53; Thresholds.php:64",
+    "goal": "Live harm: an alarm that tells the truth (R7); throughput logged behind the launch gates (R5)",
+    "done_when": "The alarm reads 'Behind: N to go, about X days' when the index is behind; the 8-an-hour cause is named; any settings fix is applied within the free tier and AI cap"
+   },
+   "n": 219,
+   "at": "2026-12-03T19:38:06Z"
   }
  ]
 }
