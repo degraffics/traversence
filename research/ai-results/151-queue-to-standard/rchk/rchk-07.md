@@ -1,0 +1,14 @@
+```json
+[
+  {"id": 235, "ok": false, "rule": "standard §4 (last paragraph): no severity scale is set; a value must not be assigned. The reason's \"rated low\" assigns one.", "fix": "Remove \"rated low\" from the reason. Keep priority 1 as set. Output a gap with a suggestion if a severity is needed: \"Suggest a change to 0181 (priority note): a severity scale for live-harm tickets.\""},
+  {"id": 236, "ok": false, "rule": "standard §4 (last paragraph): no severity scale is set; a value must not be assigned. The reason's \"rated low\" assigns one.", "fix": "Remove \"rated low\" from the reason. Keep priority 1 as set. Output a gap with a suggestion if a severity is needed: \"Suggest a change to 0181 (priority note): a severity scale for live-harm tickets.\""},
+  {"id": 237, "ok": false, "rule": "standard §5 (goal with owner, measure, due date and decision); standard §4 territory 1 (ledger entries need Tier 4 review before live)", "fix": "due: set a real due date (currently null). Add \"Tier 4 review recorded before live\" to done_when. adrs: left empty until the ADR manager names the decision the fix rests on."},
+  {"id": 238, "ok": false, "rule": "standard §5 (goal with owner, measure, due date)", "fix": "due: set a real due date (currently null). Goal, owner, measure and Tier 4 review in done_when are otherwise in order."},
+  {"id": 239, "ok": false, "rule": "standard §5 (due date); standard §8 (design before build: mockup at 1280 and 390 from UI/UX designer 27, approved by PM 8 before Building)", "fix": "due: set a real due date (currently null). design: add the mockup at 1280 and 390 from designer 27 and the PM's approval before Building. Done_when's Tier 4 review stays."},
+  {"id": 240, "ok": false, "rule": "standard §5 (due date)", "fix": "due: set a real due date (currently null). Tier 4 review in done_when and the dropped band_suggestion are correct."},
+  {"id": 241, "ok": false, "rule": "standard §5 (due date)", "fix": "due: set a real due date (currently null). Tier 4 review for territories 1 and 2 in done_when is correct."},
+  {"id": 242, "ok": false, "rule": "standard §5 (due date); standard §8 (design before build)", "fix": "due: set a real due date (currently null). Mockup and design approval stay as the gate before Building; Tier 4 review in done_when is correct."},
+  {"id": 243, "ok": false, "rule": "standard §5 (due date); standard §8 (design before build)", "fix": "due: set a real due date (currently null). Add the mockup at 1280 and 390 from designer 27 and the PM's approval before Building. Tier 4 review in done_when is correct."},
+  {"id": 244, "ok": false, "rule": "standard §5 (due date)", "fix": "due: set a real due date (currently null). adrs stays empty until the ADR manager names the decision (standard §7, R3)."}
+]
+```

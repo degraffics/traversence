@@ -33,3 +33,14 @@ Operator: session_01CXLi5jjqnkL1P98damESiu, for the session manager. Roles: Proj
   "never over a priority a person set") or the site's own rank.
 - **queue-moves.json keeps 400 moves:** batches were cut to 110 moves and sent after the site's ping finished, so no unapplied
   move fell out of the window.
+
+## Round 2 (the CEO's routing of for-ceo.json, 2026-12-03)
+
+- PM (8) revise of 16's 91 flags (msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, $0.0294; all 12 ended cleanly at about 1,500 output
+  tokens a ticket), then 16's re-check of those 91 plus the 5 merges (msgbatch_01QUXozXL4gxpAqQEkEoWa6K, $0.0145).
+- Applied (queue moves up to 588): 28 tickets (22 fix, 4 park on hold, 2 keep) and 7 merges as withdraw "Duplicate of #N"
+  with a record on the target: #154→205, 190→212, 197→213, 209→158, 210→182, 156→206, 157→207. No dates on wave-3
+  tickets (asked of the CTO and CFO instead: 35 `ask` moves, up to 509).
+- Still disputed: 52 (`r2/disputed.json`). Not applied: splits #41 and #192 (they passed 16, but new tickets need the ADR
+  check, R3), #194 (a Builder has it), Jason's #198 (the PM wants a split). Jason's 13 tickets untouched.
+- Round 1 + round 2 cost: $0.1489.
