@@ -1,0 +1,51 @@
+{
+    "id": 389,
+    "title": "Approved releases advance within a minute: the release job runs every minute while a release is on its way, and a look's run is found by its real name",
+    "why": "Jason, 2026-12-03 ~00:45 UTC: \"10 minutes is to long for things already approved\" (the CEO's order; ADR manager: already set by 0179's note of 2026-11-28 15:55 and Piece 3, recorded as 0179's note of 2026-12-03, c686d18). Measured: #388's before look ran 23 minutes on GitHub unseen, because repository_dispatch runs are named \"before-after\" (run-name isn't applied to them), so at 10 minutes the site asked again and a duplicate run was cancelled.",
+    "proposals": "",
+    "zip": "advance-minute.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/migrations/2026-12-03_task_seed_16.sql": {
+            "sha": "7095315b4716a0e048e4eba7d2c74d6a46ad17327eb42b5ed39c0544184e0da2",
+            "size": 3443,
+            "live_was": null
+        },
+        "app/scripts/releases_tick.php": {
+            "sha": "7c95f0d893c516ed9bf42398d6a28ecf4980612ecc3d1e6873ce6a1962cbe529",
+            "size": 3093,
+            "live_was": "c64e26284f86bdc0ae7b03737a54dfef18c5f834c59212bc8f570a96077468c9"
+        },
+        "app/lib/BeforeAfter.php": {
+            "sha": "2e16e5df7bded9141102d09dd170bb905d203cd69452e361ce4777f40cdf7ff5",
+            "size": 34202,
+            "live_was": "55452e500e6e29b95211eb28b81be3db9e61107ad6c69a89a3047bc95637502f"
+        },
+        "website/api/releases-pull.php": {
+            "sha": "c132658fbe684f10ccab30366baf91881c09f8b813752182fd3fc6217730b4f1",
+            "size": 3373,
+            "live_was": "6e9a802bcdea6ba57fe26709a68f10923e96c4faf13da615e512793093acdc28"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-03_task_seed_16.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-03T00:50:35+00:00",
+            "by": 0,
+            "msg": "Uploaded advance-minute.zip: 4 files."
+        }
+    ]
+}
