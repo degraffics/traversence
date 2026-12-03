@@ -3,20 +3,6 @@
   {
    "new": {
     "gauge": "area:gate-security",
-    "what": "S16: Current password can be guessed without limit",
-    "why": "Wave 3 live check 2026-12-03 (s16 f16, extract-security.md): password_verify of the current password with no failure counter or lockout on either endpoint. Evidence: traverse-3way-sync main sync-storage/api/auth/change-password.php:24-28; sync-app/lib/Auth.php:377; sync-storage/api/auth/email/request-change.php:29-34.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-change-password-php/f16",
-    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/auth/change-password.php:24-28 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 246,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-security",
     "what": "S18: Claim locations listed for withdrawn or released claims",
     "why": "Wave 3 live check 2026-12-03 (s18 f18, extract-security.md): The locations action checks only user_id, not claim status, so withdrawn or released claims still list sibling addresses (low). Evidence: traverse-3way-sync main sync-storage/listing/api/claim.php:108-111.",
     "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-claim-php/f18",
@@ -3758,7 +3744,18 @@
    "note": "All three releases done: r1 #403/#404, r2 #407, r3 docs PR #1952; trigger disabled 20:26 UTC.",
    "n": 645,
    "at": "2026-12-03T20:26:07Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
+   "what": "Traversence's identity: TRVGO LLC entity facts and the sealed EIN",
+   "record": {
+    "kind": "decision",
+    "body": "ADR correction (20:25 UTC; replaces 'CFO holds Tier 4' in move 198): this is territory 5 (Privacy and identity), so the CIO holds Tier 4 under the approval matrix's rule 5. The CIO reviews before live, and the CFO is consulted. Plan checks: the new section through the manifests is set (R14/0109); Founder-only entry, with full view for the Founder or CFO and CLI refused, is set by move 198's scope; the entity facts go as 'Suggest a change to 0142 \u00a71'.",
+    "role": ""
+   },
+   "n": 646,
+   "at": "2026-12-03T20:26:44Z"
   }
  ],
- "last_n": 645
+ "last_n": 646
 }
