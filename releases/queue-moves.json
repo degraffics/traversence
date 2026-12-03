@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kntsJMoy7fLgSSyhy)",
-   "id": 200,
-   "record": {
-    "kind": "release",
-    "body": "queue-silence.zip sent (PR #1942, merged), built on Sync 19:49. ADR answers applied (SILENT_MINUTES 720, tests per O-b, R6); UI/UX pass with plain-words badge. Tests: silence.php 49/49 passed, watch.php 38/38, preflight-stall 12/12. live-read queue export split out: PR #1940.",
-    "role": ""
-   },
-   "n": 276,
-   "at": "2026-12-03T20:04:47Z"
-  },
-  {
    "new": {
     "gauge": "area:gate-release",
     "what": "Suggest a change to 0181/0180: P1-P4 priority bands and within-band order",
@@ -3657,7 +3646,21 @@
    },
    "n": 675,
    "at": "2026-12-03T20:42:31Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "Queue lanes follow 0180 G1: eight lanes, it-manager retired (read-only), release-qa-lead and data-trust-lead added",
+    "why": "TeamRoster::LANES (TeamRoster.php:136) is still the Nov 26 list of seven; GaugeTasks.php:138 refuses any other lane, so no ticket can be laned to the Release & QA Engineering Lead (CTO) or the Data & Trust Governance Lead (CIO), and the retired it-manager is still offered. Carry out 0180 G1 (set): swap it-manager for release-qa-lead and data-trust-lead, keep it-manager read-only for history, and r",
+    "source": "CEO 2026-12-03 ~20:48 UTC on Jason's ruling ('the IT Manager was replaced completely'); ADR manager: G1 set, #1960",
+    "goal": "",
+    "priority": "1",
+    "done_when": "The queue's lane list shows eight lanes with release-qa-lead and data-trust-lead; it-manager can't be chosen; a test refuses a retired lane"
+   },
+   "n": 676,
+   "at": "2026-12-03T20:48:55Z"
   }
  ],
- "last_n": 675
+ "last_n": 676
 }
