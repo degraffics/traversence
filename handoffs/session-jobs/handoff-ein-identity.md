@@ -75,3 +75,20 @@ Changed by adding only: `app/admin/manifests.php` ('config' → 'identity'), `ap
   the test EIN was the placeholder `12-3456789`.
 - **The admin kit's `.ak-b` overrides `[hidden]`.** A button toggled with `hidden` needs `display:none!important` in its
   own scope. Found in the 390 render, fixed before review.
+
+## Resend steps (a fresh session, once the before-and-after check treats a new section as new)
+
+1. Fetch `main` and the mirror. If `sync-app`/`sync-storage` changed since 5fc2218 in any file under
+   `handoffs/company-identity/release/` (other than the new `CompanyIdentity.php`, `identity-console.php` and the
+   migration), rebuild that file on the live copy, re-applying only this release's lines (see the PR #1966 diff).
+2. Claim the files again (`checkout.py claim … --ticket 218`).
+3. Run `php tools/identity-tests/identity.php <mirror>/sync-app handoffs/company-identity/release` on a bench MariaDB
+   (expect 64/64).
+4. Zip the folder as `company-identity-2.zip`. Its `release.json` already says `"replaces": ["company-identity.zip"]`.
+   `cd handoffs/company-identity/release && zip -r -X /tmp/company-identity-2.zip release.json app website`.
+5. `python3 tools/page-audit/send.py /tmp/company-identity-2.zip --mirror <mirror> --note "…"`, with no override
+   flags, then PR and merge. The CIO's Tier 4 (move 671) and the design pass (move 663) still apply: the code is the
+   same.
+6. Once it's live: queue.py stage 218 confirmation. The Founder's steps are under "Left for Jason".
+
+Claims were released at 21:19 UTC so #203 can send first.
