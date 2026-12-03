@@ -13,7 +13,8 @@
 //      it touches privacy or nations' land;
 //   4. the Project Manager has approved it after all of them (queue move 29: the specialists' and the PM's, never Jason's;
 //      a high-risk area escalates by tier, which QueueDispatch::scope already holds as Tier 4).
-// It builds on what's set, never beside it (R3; the ADR manager's check and the CEO, 2026-12-03): R7's design review before
+// Set by decisions/0180's note "Jason, 2026-12-03 … design before build, signed off by the specialists" (PR #1864). It builds
+// on what's set, never beside it (R3; the ADR manager's check and the CEO, 2026-12-03): R7's design review before
 // release (the UI/UX manager, at 1280 and 390) moves earlier, to the mockup before Building; decisions/0180 §8's fidelity to
 // the approved mockup and its simplicity veto (the Cognitive Load & Simplicity Guardian 15 and the Editorial Director 12, both
 // named on every page change) apply here at the mockup and again at release, where the before-and-after check reads the

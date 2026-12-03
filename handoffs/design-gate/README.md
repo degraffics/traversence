@@ -14,8 +14,8 @@ mockups, the Builder builds to them (move 30). Built by the Design-gate Builder 
 
 Builds on what's set (the ADR manager's check, 2026-12-03): R7's design review before release moves earlier, to the mockup
 before Building; 0180 §8's fidelity to the approved mockup and the simplicity veto (15 and 12) apply at the mockup and again
-at release (the design rules in code); 0180's note of 2026-12-02 (Planning cites what's set). The hard gate itself is new in
-form: Jason's words (queue move 25; "push the design before build to the next so everything from here on is done right",
+at release (the design rules in code); 0180's note of 2026-12-02 (Planning cites what's set). The hard gate is set by 0180's note
+"Jason, 2026-12-03 … design before build, signed off by the specialists" (PR #1864, the ADR manager, from Jason's words (queue move 25; "push the design before build to the next so everything from here on is done right",
 2026-12-03) sent to the ADR manager to record as a 0180 note.
 
 Who is named (the PM's rule, `DesignGate::proposed`): the Simplicity Guardian (15), the Editorial Director (12) and the Editor (26) on every page change;
