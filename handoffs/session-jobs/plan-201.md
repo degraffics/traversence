@@ -40,10 +40,14 @@ Ticket: #201 (queue move 131; its Done when is the acceptance list below). Brief
 5. **Records at Brief.** `queue.py record`, `ask`, `brief`, `hold` and `unhold` take a ticket at any open stage (Brief,
    Waiting for you, On hold); `take`, `release`, `stage` and `design` keep the open-stage rule (ticket.py).
 6. **Site health to the Release & QA lead.** `SiteHealth::dispatch` no longer sends each finding to the founders as a Pulse
-   item. Each open finding becomes one Work ticket ("Site health: <title>", source `Site health (sh:<id>)`), lane
-   `it-manager`, Tier 3 (its lane manager triages it first, so no build session starts on its own), made once per finding;
+   item. Each open finding becomes one Work ticket ("Site health: <title>", source `Site health (sh:<id>)`) in its
+   owning lane by its area (TeamRoster's routes over its page and words; `it-manager`, the Release & QA Engineering Lead's,
+   when no area owns it: the ADR manager's correction, 17:18 UTC), its harm named as its goal when it blocks a path (R5), Tier 3 (its lane manager triages it first, so no build session starts on its own), made once per finding;
    a finding the audit no longer shows closes its ticket by its own check when no release or session is on it. On the
-   board, Site health's list folds under its count: "N open findings, each a ticket with the Release & QA Engineering Lead".
+   board, Site health's list folds under its count: "N open findings · each a ticket in its owning lane".
+
+**ADR manager's check (17:18 UTC):** (a) set, with the owning-lane correction above; (b) the hold implements Jason's
+"parked, not withdrawn" ruling under this plan (R3a), no new decision; (c) set (role 28 active).
 7. FAQ entries (R16); tests on the bench (Needs Founder sections, one at a time, park/unpark, fromGit brief/hold moves,
    Site health tickets made once, closed when gone, no founders' Pulse send); queue.py tests (`--local`).
 

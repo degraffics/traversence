@@ -100,11 +100,14 @@ ok(end($mv)['to_stage'] === 'planning' && str_starts_with((string) end($mv)['why
 require_once $app . '/lib/SiteHealth.php';
 $f = fn ($id, $blocks, $title) => ['id' => $id, 'who' => [], 'paths' => [], 'page' => '/x', 'shot_url' => '', 'kind' => 'k', 'rule' => 'R17', 'title' => $title, 'detail' => 'detail of ' . $id,
     'severity' => 'alert', 'sig' => 's-' . $id, 'blocks' => $blocks, 'proposal' => '', 'proposal_url' => '', 'verdict' => '', 'decided' => '', 'first_seen' => '2026-12-01', 'last_seen' => '2026-12-03'];
-$d = ['ok' => true, 'error' => '', 'at' => '2026-12-03T10:00:00Z', 'run_url' => '', 'findings' => [$f('f-1', 2, 'Sideways scroll at 390'), $f('f-2', 0, 'A dead link')]];
+$f3 = $f('f-3', 0, 'The order page cuts off its total'); $f3['page'] = '/admin/orders';
+$d = ['ok' => true, 'error' => '', 'at' => '2026-12-03T10:00:00Z', 'run_url' => '', 'findings' => [$f('f-1', 2, 'Sideways scroll at 390'), $f('f-2', 0, 'A dead link'), $f3]];
 $made = SiteHealth::tickets($pdo, $d);
 $sh = $pdo->query("SELECT * FROM control_gauge_tasks WHERE source LIKE 'Site health (sh:%' ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
-ok($made === 2 && count($sh) === 2, 'each open finding is one Work ticket');
-ok($sh[0]['lane'] === 'it-manager' && (int) $sh[0]['tier'] === 3 && $sh[0]['ticket'] === 'work' && $sh[0]['what'] === 'Site health: R17: Sideways scroll at 390' && str_starts_with($sh[0]['why'], 'In the way of 2 paths. Alert'), 'in lane it-manager, Tier 3, its words from the finding');
+ok($made === 3 && count($sh) === 3, 'each open finding is one Work ticket');
+ok($sh[0]['lane'] === 'it-manager' && (int) $sh[0]['tier'] === 3 && $sh[0]['ticket'] === 'work' && $sh[0]['what'] === 'Site health: R17: Sideways scroll at 390' && str_starts_with($sh[0]['why'], 'On /x. In the way of 2 paths. Alert'), 'no area owns it: the Release & QA lane (it-manager), Tier 3, its words from the finding');
+ok($sh[2]['lane'] === 'customer-service-manager', 'a finding on an orders page goes to its owning lane (Customer Service)');
+ok($sh[0]['goal'] === 'Live harm (R5): in the way of 2 paths (Site health)' && (string) $sh[1]['goal'] === '', 'its harm is named when it blocks a path; otherwise its lane manager names it');
 ok(SiteHealth::tickets($pdo, $d) === 0, 'made once: a second look makes none');
 $secs = tv_cb_wq_sections($pdo); $roleOf = []; foreach ($secs as $s => $rows) foreach ($rows as $r) $roleOf[$r['id']] = [$s, $r['role']['name']];
 ok(($roleOf[(int) $sh[0]['id']] ?? [])[1] === 'Release & QA Engineering Lead' && $roleOf[(int) $sh[0]['id']][0] !== 'needs', 'it shows with the Release & QA Engineering Lead, not in Needs Founder');
@@ -112,16 +115,17 @@ QueueDispatch::dispatch($pdo, (int) $sh[0]['id'], 'test', '', false);
 $h = (string) GaugeTasks::task($pdo, (int) $sh[0]['id'])['hold'];
 ok(str_contains($h, 'Tier 3: its lane manager triages it first') && (string) GaugeTasks::task($pdo, (int) $sh[0]['id'])['stage'] === 'planning', 'its scope gate holds it for the lane manager: no session starts on its own');
 SiteHealth::tickets($pdo, ['ok' => false, 'error' => 'timeout', 'at' => '', 'run_url' => '', 'findings' => []]);
-ok((int) $pdo->query("SELECT COUNT(*) FROM control_gauge_tasks WHERE source LIKE 'Site health (sh:%' AND cleared_at IS NULL")->fetchColumn() === 2, 'a failed read closes nothing');
+ok((int) $pdo->query("SELECT COUNT(*) FROM control_gauge_tasks WHERE source LIKE 'Site health (sh:%' AND cleared_at IS NULL")->fetchColumn() === 3, 'a failed read closes nothing');
 $pdo->exec("UPDATE control_gauge_tasks SET rel = 'fix.zip' WHERE id = " . (int) $sh[0]['id']);
 SiteHealth::tickets($pdo, ['ok' => true, 'error' => '', 'at' => '2026-12-03T12:00:00Z', 'run_url' => '', 'findings' => []]);
 $left = $pdo->query("SELECT id, done_how FROM control_gauge_tasks WHERE source LIKE 'Site health (sh:%' ORDER BY id")->fetchAll(PDO::FETCH_KEY_PAIR);
+$pdo->exec("UPDATE control_gauge_tasks SET cleared_at = NULL WHERE id = " . (int) $sh[2]['id']);
 ok($left[(int) $sh[0]['id']] === null || $left[(int) $sh[0]['id']] === '', 'a finding gone whose ticket has a release on it stays open');
 ok(str_starts_with((string) $left[(int) $sh[1]['id']], 'Done: off Site health\'s open list'), 'a finding gone closes its own ticket');
 $src = file_get_contents($app . '/lib/SiteHealth.php');
 ok(!str_contains($src, "Notify::send(\$pdo, 'sitehealth.finding'"), 'no Pulse send to the founders one by one');
 $cc = file_get_contents($app . '/admin/control-console.php');
-ok(str_contains($cc, '<details class="cb-shf"><summary>') && str_contains($cc, ' · with the Release & QA Engineering Lead</summary>'), 'the board folds the list under its count');
+ok(str_contains($cc, '<details class="cb-shf"><summary>') && str_contains($cc, ' · each a ticket in its owning lane</summary>'), 'the board folds the list under its count');
 
 echo "\n" . ($n - $fails) . '/' . $n . " passed\n";
 $root->exec('DROP DATABASE IF EXISTS nf');

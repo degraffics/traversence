@@ -7,6 +7,6 @@ sample rows only. `node design/needs-founder/shoot.cjs` writes `needs-founder-12
 - **Needs Founder**: one row, the oldest waiting ruling, "1 of 3 waiting: the next shows once you decide"; its one button
   Decide (the ⋯ menu's other moves greyed: "A Founder ruling: Decide opens its brief"); the fold's count stays 3.
 - **Backlog**: a brief still being written ("Brief: still missing …", with the Executive Translator & Briefing Lead); a
-  parked ticket ("On hold: <reason>"); a Site health finding as a Work ticket with the Release & QA Engineering Lead, held
-  for its lane manager's triage (Tier 3).
+  parked ticket ("On hold: <reason>"); a Site health finding as a Work ticket in its owning lane (the Release & QA
+  Engineering Lead's when no area owns it), held for its lane manager's triage (Tier 3).
 - **Site health**: its list folded under one line with the count.
