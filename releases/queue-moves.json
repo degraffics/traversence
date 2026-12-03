@@ -3,20 +3,6 @@
   {
    "new": {
     "gauge": "area:gate-money",
-    "what": "M09: AI credit count fails open on DB error",
-    "why": "Wave 3 live check 2026-12-03 (m09 f09, extract-money.md): count() catch returns 0, so a DB error shows full credits and free asks (fails open). Evidence: traverse-3way-sync main sync-app/lib/AiCredits.php:88.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-AiCredits-php/f09",
-    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/AiCredits.php:88 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 260,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-money",
     "what": "M10: AI spend backstop fails open on DB error",
     "why": "Wave 3 live check 2026-12-03 (m10 f10, extract-money.md): A failed spend query leaves $spent=0.0, so the cover backstop never trips. Evidence: traverse-3way-sync main sync-app/lib/AiCredits.php:56-57,63.",
     "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-AiCredits-php/f10",
@@ -3693,7 +3679,19 @@
    "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
    "n": 659,
    "at": "2026-12-03T20:33:47Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jwKMD5BeM7zQyYqFk)",
+   "id": 203,
+   "design": {
+    "kind": "review",
+    "role": "uiux-manager",
+    "verdict": "pass",
+    "note": "No new layout: the claim page's step-2 number reuses claim.js's slot; the Twilio card comes from service-defs.php through the existing renderer; FAQ step 2 gains two sentences. No mockup needed. At Confirm, after the keys and the first signed text: look at the claim page step 2 and #svc-twilio at 1280 and 390 on staging. The reply texts (match, other number, no match with the team's email per R26, HELP) stay plain, under 160 characters each, and name Traversence."
+   },
+   "n": 660,
+   "at": "2026-12-03T20:33:51Z"
   }
  ],
- "last_n": 659
+ "last_n": 660
 }
