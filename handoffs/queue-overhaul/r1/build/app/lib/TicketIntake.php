@@ -522,6 +522,36 @@ final class TicketIntake
         return [$tid, 'Approved: task #' . $tid . ' is in the queue' . ($sent !== '' ? '. ' . $sent : ' at ' . (GaugeTasks::stagesOf((string) ($d['ticket'] ?: 'work'))[(string) (GaugeTasks::task($pdo, $tid)['stage'] ?? '')][0] ?? 'its first stage') . '.') . ' Undo takes it back out for a day.'];
     }
 
+    /**
+     * The session way in (Jason, 2026-12-03, through the CEO: "a two setup, system way, and session way but they reach the same
+     * conclusion, a ticket getting worked on accurately"): a session's queue.py new with the intake's fields (what = the title,
+     * type = one of the four, words = the conversation, refs = [{name, text}] for its references' words) goes through the same
+     * path as Create new ticket: start() (the plan, the tier, the conflicts, the PM's answer), then the same rule decides. Tier 1
+     * or 2 with nothing to check (no rule, decision or claim conflict, no territory) is queued as the Founder's Approve queues
+     * it, and dispatched; anything else stays here under New tickets for the Founder (Needs Founder), never skipping him.
+     * Returns [task id, or 0 while it waits for the Founder; the line for the move's result].
+     */
+    public static function fromSession(PDO $pdo, array $x, string $who): array
+    {
+        $type = trim((string) ($x['type'] ?? '')); $byName = array_flip(array_map('strtolower', array_column(self::INTENTS, 0)));
+        $intent = isset(self::INTENTS[$type]) ? $type : (array_keys(self::INTENTS)[$byName[strtolower($type)] ?? -1] ?? '');
+        $words = trim((string) ($x['words'] ?? '')) ?: trim((string) ($x['why'] ?? ''));
+        foreach ((array) ($x['refs'] ?? []) as $rf) if (is_array($rf) && trim((string) ($rf['text'] ?? '')) !== '') $words .= "\n\nReference " . mb_substr((string) ($rf['name'] ?? 'file'), 0, 120) . ":\n" . mb_substr((string) $rf['text'], 0, 20000);
+        $did = self::start($pdo, (string) ($x['what'] ?? ''), $intent, $words, $who, 0);
+        $set = []; foreach (['goal' => 'goal_words', 'done_when' => 'done_when', 'adrs' => 'adrs'] as $k => $src) if (trim((string) ($x[$src] ?? '')) !== '') $set[$k] = (string) $x[$src];
+        if ($set) self::edit($pdo, $did, $set, $who);
+        $d = self::get($pdo, $did); $tier = (int) ($d['tier'] ?: 2);
+        $stop = array_values(array_filter((array) $d['conflicts'], fn ($c) => in_array((string) ($c['kind'] ?? ''), ['rule', 'adr', 'claim'], true)));
+        $why = $tier > 2 ? self::TIERS[$tier] : ((string) $d['territory'] !== '' ? 'it touches ' . (GaugeTasks::BOUNDARIES[(string) $d['territory']] ?? $d['territory']) : ($stop ? count($stop) . ' conflict' . (count($stop) === 1 ? '' : 's') . ' to check (' . mb_strimwidth((string) $stop[0]['what'], 0, 120, '…') . ')' : ''));
+        if ($why !== '') {
+            ControlLog::add($pdo, 'control', '', 'Ticket draft #' . $did . ' (opened by ' . $who . ') waits for the Founder: ' . $why, $who);
+            return [0, 'draft #' . $did . ' waits for the Founder under New tickets (Needs Founder): ' . $why . '.'];
+        }
+        [$tid, $msg] = self::approve($pdo, $did, $who, 0, '', true);   // the same queueing the Founder's press does; the rule above stands in for it (Tier 1–2, nothing to check)
+        ControlLog::add($pdo, 'control', '', 'Ticket draft #' . $did . ' queued the session way (Tier ' . $tier . ', nothing to check): task #' . $tid, $who);
+        return [$tid, 'made task #' . $tid . ' the session way (draft #' . $did . ', ' . self::TIERS[$tier] . '). ' . $msg];
+    }
+
     /** Undo an approval: the ticket withdrawn (its History says why) and the draft back as it was, while nobody has started it. */
     private static function unqueue(PDO $pdo, int $id, string $who, string $tz): string
     {

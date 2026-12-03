@@ -444,7 +444,7 @@ final class GaugeTasks
                     'build_brief' => (string) ($r['build_brief'] ?? ''),   // the System Architect's brief for the session manager (Piece 2, P2-3)
                     // Ready to Run, and a hold's reason (QueueDispatch; Jason, 2026-12-03 §1): the session manager picks a Ready to Run
                     // ticket up from build-requests.json's ready_to_run, since the site can't start a session itself
-                    'ready' => self::readyToRun($r), 'priority' => isset($r['priority']) ? (int) $r['priority'] : null, 'hold' => (string) ($r['hold'] ?? ''), 'offered_utc' => !empty($r['offered_at']) ? str_replace(' ', 'T', (string) $r['offered_at']) . 'Z' : ''];
+                    'session' => (string) ($r['session'] ?? ''), 'lane' => (string) ($r['lane'] ?? ''), 'ready' => self::readyToRun($r), 'priority' => isset($r['priority']) ? (int) $r['priority'] : null, 'hold' => (string) ($r['hold'] ?? ''), 'offered_utc' => !empty($r['offered_at']) ? str_replace(' ', 'T', (string) $r['offered_at']) . 'Z' : ''];
             // where the System Architect's briefs go (Jason, 2026-11-25): a build session takes them itself from Implementation on
             // … behind the fence (P3-6): "founder" for a brief whose change reaches a public page while Implementation reaches Backend only
             try {
@@ -795,7 +795,15 @@ final class GaugeTasks
                     // one, never a second
                     $st = $pdo->prepare("SELECT id FROM control_gauge_tasks WHERE kind = 'fix' AND item = ? AND cleared_at IS NULL AND undone_at IS NULL ORDER BY id LIMIT 1"); $st->execute([trim(preg_replace('/\s+/', ' ', (string) ($x['what'] ?? '')))]);
                     if ($id = (int) $st->fetchColumn()) $res[] = 'already task #' . $id . ' (not made twice)';
-                    else {
+                    elseif (trim((string) ($x['type'] ?? '')) !== '' && is_file(__DIR__ . '/TicketIntake.php')) {
+                        // the session way (Jason, 2026-12-03: "a two setup, system way, and session way but they reach the same
+                        // conclusion"): the intake's fields (title, type, words, references) through the SAME path as Create new
+                        // ticket: its plan, tier and conflicts; Tier 1–2 with nothing to check is queued and dispatched; anything
+                        // else waits under New tickets for the Founder (Needs Founder), never skipping him
+                        require_once __DIR__ . '/TicketIntake.php';
+                        [$id, $said] = TicketIntake::fromSession($pdo, $x, $who);
+                        $res[] = $said;
+                    } else {
                         $id = self::add($pdo, (string) ($x['gauge'] ?? ''), (string) ($x['what'] ?? ''), (string) ($x['why'] ?? ''), (string) ($x['source'] ?? ''), $who, 0, '', 'work', $parent);
                         $ed = array_intersect_key($x, array_flip(['goal_words', 'done_when', 'priority', 'due_on'])); if (isset($ed['goal_words'])) { $ed['goal'] = $ed['goal_words']; unset($ed['goal_words']); }
                         $ed = array_map('strval', $ed); if ($ed) self::edit($pdo, $id, $ed, $who);
@@ -806,7 +814,19 @@ final class GaugeTasks
                     if ($id <= 0 && trim((string) ($m['what'] ?? '')) !== '') { $st = $pdo->prepare("SELECT id FROM control_gauge_tasks WHERE kind = 'fix' AND item = ? AND cleared_at IS NULL AND undone_at IS NULL ORDER BY id LIMIT 1"); $st->execute([trim((string) $m['what'])]); $id = (int) $st->fetchColumn(); }
                     if ($id <= 0 || !self::task($pdo, $id)) throw new RuntimeException('no open ticket by that id or title');
                 }
-                if (!empty($m['take'])) $res[] = self::assign($pdo, $id, $who, $who);
+                if (!$id) { $line = 'Move ' . $n . ' (' . $who . '): ' . implode(' ', $res);   // the session way's ticket waits for the Founder: nothing else applies yet
+                    $pdo->prepare('UPDATE control_gauge_task_git SET result = ? WHERE n = ?')->execute([mb_substr($line, 0, 400), $n]); $out[] = $line; continue; }
+                if (is_file(__DIR__ . '/QueueDispatch.php')) require_once __DIR__ . '/QueueDispatch.php';
+                $qd = class_exists('QueueDispatch');
+                // a session takes it: the Project Manager stays its owner, the session is recorded as working it (Jason, 2026-12-03)
+                if (!empty($m['take'])) $res[] = $qd ? QueueDispatch::takeBySession($pdo, $id, $who) : self::assign($pdo, $id, $who, $who);
+                if ($qd && trim((string) ($m['lane'] ?? '')) !== '') $res[] = QueueDispatch::setLane($pdo, $id, trim((string) $m['lane']), $who);   // its area role
+                if ($qd && is_array($m['record'] ?? null)) { QueueDispatch::record($pdo, $id, $who, (string) ($m['record']['kind'] ?? ''), (string) ($m['record']['body'] ?? ''), (string) ($m['record']['role'] ?? '')); $res[] = 'recorded (' . (string) ($m['record']['kind'] ?? '') . ')'; }
+                if ($qd && trim((string) ($m['ask'] ?? '')) !== '') { QueueDispatch::record($pdo, $id, $who, 'question', (string) $m['ask']); $res[] = 'asked on the ticket'; }   // a question goes to the ticket (Jason, 2026-12-03)
+                if (!empty($m['free']) && $qd) { $r = self::task($pdo, $id);   // given back: the session stops working it; the PM keeps it
+                    if ($r && (string) ($r['session'] ?? '') !== '') { $pdo->prepare("UPDATE control_gauge_tasks SET session = '', session_at = NULL WHERE id = ?")->execute([$id]);
+                        QueueDispatch::record($pdo, $id, $who, 'end', 'gave it back to the queue' . (trim((string) ($m['note'] ?? '')) !== '' ? ': ' . mb_substr(trim((string) $m['note']), 0, 200) : '')); $res[] = 'given back'; }
+                    $m['free'] = false; }
                 if (!empty($m['free'])) { $r = self::task($pdo, $id);
                     if ($r && $r['owner'] !== '') { $pdo->prepare("UPDATE control_gauge_tasks SET owner = '', owner_at = NULL WHERE id = ?")->execute([$id]);
                         ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' given back to the queue by ' . $who . (trim((string) ($m['note'] ?? '')) !== '' ? ': ' . mb_substr(trim((string) $m['note']), 0, 200) : ''), $who); $res[] = 'given back'; } }
@@ -816,6 +836,7 @@ final class GaugeTasks
                 foreach ((array) ($m['adrs'] ?? []) as $a) { $a = (string) $a; $res[] = $a === 'none' ? self::noDecision($pdo, $id, $who) : self::adrAttach($pdo, $id, $a, $who); }   // the decisions it rests on
                 if (trim((string) ($m['release'] ?? '')) !== '') $res[] = self::release($pdo, $id, (string) $m['release'], $who);
                 if (trim((string) ($m['stage'] ?? '')) !== '') $res[] = self::move($pdo, $id, (string) $m['stage'], $who, (string) ($m['note'] ?? ''));
+                if ($qd && is_array($m['new'] ?? null) && trim((string) ($m['new']['type'] ?? '')) === '') { $d = QueueDispatch::dispatch($pdo, $id, $who); if ($d['message'] !== '') $res[] = $d['message']; }   // dispatched, as the system way's Approve is
                 $line = 'Move ' . $n . ' (' . $who . '), task #' . $id . ': ' . implode(' ', $res);
             } catch (Throwable $x) { $line = 'Move ' . $n . ' (' . ($who ?: 'no session') . ')' . ($id ? ', task #' . $id : '') . ' refused: ' . $x->getMessage(); }
             $pdo->prepare('UPDATE control_gauge_task_git SET task_id = ?, result = ? WHERE n = ?')->execute([$id ?: null, mb_substr($line, 0, 400), $n]);
