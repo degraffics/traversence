@@ -85,6 +85,21 @@
    "session": "CEO (session_01CXLi5iCdnq53AU3mLSTS9w)",
    "n": 8,
    "at": "2026-12-02T22:42:18Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5mJNewFpKkcETkxHtA)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Approved releases advance within a minute: no 10-minute wait",
+    "why": "Jason 2026-12-03 ~00:45: \"10 minutes is to long for things already approved\". Gate: releases reach live; #388's before look went unmatched (runFrom title bug) and a duplicate run was started.",
+    "source": "decisions/0179 note 2026-11-28 15:55 and Piece 3; ADR manager check 2026-12-03 00:40; handoffs/builder-2026-12-03-advance.md",
+    "goal": "records",
+    "priority": "1",
+    "done_when": "releases_tick runs every minute while a release is in flight and every 10 when idle; verdict/release pings advance at once; a dispatch that has not started is re-asked after 3 min; runFrom finds repository_dispatch runs; FAQ updated; live and byte-checked"
+   },
+   "take": true,
+   "n": 9,
+   "at": "2026-12-03T00:40:17Z"
   }
  ]
 }
