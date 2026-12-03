@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 77,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): fix.\nPM (8): Standard \u00a75 needs a goal with owner, measure, due date and decision. The owner is set, but the measure and decision are not, and the due date (2026-11-30) has passed. Goal ticket fields are not complete.\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: done_when, adrs\nProposed: goal: Goals and records live with the roles in the Work queue (\u00a75, \u00a76); done when: Each goal has owner, measure, due date and decision on the Work queue, and every ticket links to its goal.\nCognitive Load & Simplicity Guardian (15): The due date (2026-11-30) has already passed, and the measure and decision are not named on the ticket.; plainer title: Goals and records on the Work queue, each with an owner\nSuggestions (not applied): Suggest a change to 0181 (priority note): the due date 2026-11-30 has passed; the CEO to set a new one\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 300,
-   "at": "2026-12-03T20:15:11Z"
-  },
-  {
    "id": 80,
    "lane": "project-manager",
    "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
@@ -3676,7 +3665,23 @@
    },
    "n": 699,
    "at": "2026-12-03T21:17:24Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "Before-and-after check: a page new in its release is compared as new, not as a drop from the fallback page",
+    "why": "Release #408 (#218 company identity) withdrew itself on staging 2026-12-03 21:16 UTC: /admin/config/identity is new, so before the release that address fell back to the System Control Board; the check read cards 67->3, rows 56->0, a list 200->0 as missing data. also_changes can't name a drop to 0 (beforeafter.mjs fewerNamed). Fix: a page the release adds (its release.json or reach.py names it new)",
+    "source": "Session manager and #218's Builder, 2026-12-03 ~21:18 UTC",
+    "goal": "",
+    "priority": "1",
+    "type": "issue",
+    "words": "Release #408 (#218 company identity) withdrew itself on staging 2026-12-03 21:16 UTC: /admin/config/identity is new, so before the release that address fell back to the System Control Board; the check read cards 67->3, rows 56->0, a list 200->0 as missing data. also_changes can't name a drop to 0 (beforeafter.mjs fewerNamed). Fix: a page the release adds (its release.json or reach.py names it new) is compared as new. Run, evidence: https://github.com/degraffics/traversence/actions/runs/47204118528 ; screens site-audit/results/beforeafter/screens/408/. R5: blocks #218 (Launch Checklist F.6, payments go-live). Owner: Release & QA Engineering Lead (0180 G1), Tier 3. ADR check pending (usage hold).",
+    "refs": []
+   },
+   "n": 700,
+   "at": "2026-12-03T21:17:52Z"
   }
  ],
- "last_n": 699
+ "last_n": 700
 }
