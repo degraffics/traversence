@@ -1863,6 +1863,19 @@
    },
    "n": 184,
    "at": "2026-12-03T17:41:50Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
+   "new": {
+    "gauge": "area:gate-release",
+    "what": "Before-and-after check: a release can name an intended drop in rows on its own pages",
+    "why": "#405 (#201) blocked on 'Fewer rows: 241 before, 216 after' at /admin/config/control, an intended move to the closed Backlog (CEO ruling as Tier 3, 17:41 UTC). beforeafter.mjs:406/438 blocks fewer cards/rows/pins with no exemption. Fix: release.json also_changes [{page, why, fewer: 'rows'|'cards'|'pins'}] turns that one data block into a note, for the named page and kind only; every other page and ",
+    "source": "tools/page-audit/beforeafter.mjs:406,438; #201 move 183",
+    "goal": "Release checks strict and scope-only (moves 106\u2013108)",
+    "done_when": "#201's resend passes with the key; a release without it still blocks"
+   },
+   "n": 185,
+   "at": "2026-12-03T17:41:53Z"
   }
  ]
 }
