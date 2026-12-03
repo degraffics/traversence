@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `adr-check.zip` | 692e6a1 Sync: 2026-12-03 13:06 UTC | pending |  | `app/lib/AdrCheck.php`, `app/lib/QueueDispatch.php`, `app/lib/TicketIntake.php`, `app/ui/faq.md` | #187 the ADR check by the system; built on Sync: 2026-12-03 13:06 UTC Sent through git (releases/inbox). |
 | `money-review.zip` | 8814204 Sync: 2026-12-03 12:52 UTC | live | 692e6a1 Sync: 2026-12-03 13:06 UTC |  | #188 money releases wait for their Tier 4 review; built on Sync: 2026-12-03 12:52 UTC Sent through git (releases/inbox). |
 | `ba-screens.zip` | 8eb461d Sync: 2026-12-03 12:37 UTC | live | 8814204 Sync: 2026-12-03 12:52 UTC |  | #189 (d): before-and-after screens on the release card and the ticket; built on Sync: 2026-12-03 12:37 UTC (8eb461d), after #395; Releases.php left to money-review. Allowed pending: withdrawn #384, #372, #353, #355, #392; queue-table (R2's claim) rebuilds on this. Sent through git (releases/inbox). |
 | `design-gate.zip` | 03e7e01 Sync: 2026-12-03 12:25 UTC | live | 8eb461d Sync: 2026-12-03 12:37 UTC |  | #189 (a): the design gate before Building; built on Sync: 2026-12-03 12:25 UTC (03e7e01), after #394. Allowed pending: withdrawn #384, #372, #353, #355, #392 (never publish); queue-table is R2's claim, it rebuilds on this once live (agreed). Sent through git (releases/inbox). |
