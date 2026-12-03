@@ -1428,6 +1428,17 @@
    },
    "n": 143,
    "at": "2026-12-03T16:34:45Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5k3RTcmUJbBS8puE9u)",
+   "id": 200,
+   "record": {
+    "kind": "result",
+    "body": "Incident: R7 (end to end, verified, before anything ships) \u00b7 release #403 (release-watch.zip) \u00b7 #200 \u00b7 2026-12-03 16:40 UTC \u00b7 the watch never ran after #403 went live at 16:07: app/scripts/releases_tick.php exits 'Nothing scheduled or stepping on.' before Releases::tick, where the watch was called; my tests drove ReleaseWatch directly and missed the script \u00b7 evidence: live-read run https://github.com/degraffics/traversence/actions/runs/47151416758 (0 sw: rows) and #403's record deliveries/releases/2026-12-03-403-release-watch-the-site-starts-the-3-way-.json (no watch line) \u00b7 action: the sync started by hand 16:28 UTC (Sync: 16:29, 9cf57a3, all 5 files byte-match); fix release-watch-2.zip (PR #1906) runs the watch before the early exit, with a test of the script's order.",
+    "role": ""
+   },
+   "n": 144,
+   "at": "2026-12-03T16:36:28Z"
   }
  ]
 }
