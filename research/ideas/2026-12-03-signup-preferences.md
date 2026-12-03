@@ -54,3 +54,12 @@ automatic capture, one step per screen, and a clear end state.
 space and capitals). The message named both versions and said how to fix it, so it took one retry, but a match that
 ignored spaces, capitals and punctuation would have passed first time. If we ever compare names (claims, INFORM, the
 Seller Agreement's identity), compare them normalised and show both versions when they differ.
+
+## Third example: consent to official notices by email (Jason, 2026-12-03)
+
+When a business email is entered, a pop-up (red !), "Acknowledgment": "By providing a business email address, the
+business consents to receiving official notices from the ACC to that email address." Cancel / I Agree.
+
+For us: when a business gives its email (claim, E-commerce setup, the Seller Agreement), one acknowledgement that
+official notices (a paused shop, INFORM requests, policy changes, plan lapses) go there, recorded in the acceptance log
+(0142). Builds on 0142, 0108 (INFORM), 0169's lapse notices.
