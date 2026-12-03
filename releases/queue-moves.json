@@ -3,20 +3,6 @@
   {
    "new": {
     "gauge": "area:gate-security",
-    "what": "S15: Resend-confirmation limit is per session only",
-    "why": "Wave 3 live check 2026-12-03 (s15 f15, extract-security.md): Limit is 3/hour in $_SESSION only (a new cookie resets it); no captcha, no per-address limit. Evidence: traverse-3way-sync main sync-storage/api/auth/resend-confirmation.php:14-16.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-resend-confirmation-php/f15",
-    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/auth/resend-confirmation.php:14-16 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 245,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-security",
     "what": "S16: Current password can be guessed without limit",
     "why": "Wave 3 live check 2026-12-03 (s16 f16, extract-security.md): password_verify of the current password with no failure counter or lockout on either endpoint. Evidence: traverse-3way-sync main sync-storage/api/auth/change-password.php:24-28; sync-app/lib/Auth.php:377; sync-storage/api/auth/email/request-change.php:29-34.",
     "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-change-password-php/f16",
@@ -3764,7 +3750,15 @@
    },
    "n": 644,
    "at": "2026-12-03T20:26:05Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
+   "id": 200,
+   "stage": "confirmation",
+   "note": "All three releases done: r1 #403/#404, r2 #407, r3 docs PR #1952; trigger disabled 20:26 UTC.",
+   "n": 645,
+   "at": "2026-12-03T20:26:07Z"
   }
  ],
- "last_n": 644
+ "last_n": 645
 }
