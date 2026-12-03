@@ -1771,18 +1771,30 @@ final class Releases
     public static function touchesBookkeeper(array $paths): bool { return (bool) array_intersect($paths, self::BOOKKEEPER_FILES); }
 
     /**
-     * The Bookkeeper's guard: any write from its files to order, payment or ledger tables, or any call to QuickBooks, fails
-     * the release's checks (Jason, 2026-12-03, recorded on #184; the CEO's order on #188). '' when none; else why it fails.
+     * The Bookkeeper's guard (Jason, 2026-12-03, on #184: it documents money; and "we should be able to write in the ledger"):
+     * its own bookkeeping entries are fine (its tables: ledger entries, reconciliation records, attributions, notes; each with
+     * who and why, undone by a reversing entry, never deleted). What moves or changes money, or its operational state, fails the
+     * release's checks: a write to orders, their lines, events, payment states or operational ledger rows (order_ledger),
+     * refunds, payment cancels, subscriptions and their charges, wallets and cards, payments, credits or domains bought; a
+     * DELETE of any row (an entry is reversed, never deleted); any call to QuickBooks or a payment provider. '' when none.
      */
+    public const MONEY_OPS_TABLES = '(orders|order_lines|order_events|order_ledger|order_refund_requests|order_payment_cancels|order_files|subscriptions|subscription_\w+|wallet\w*|payments?\w*|credits?\w*|payouts?\w*|refunds?\w*|account_domains)';
+
+    /** The provider calls that only read whether it's connected: allowed from the Bookkeeper. */
+    public const PROVIDER_READS = ['env', 'connection', 'needsreconnect', 'connected', 'isconnected', 'status', 'mode', 'testhere'];
+
     public static function bookkeeperWrites(array $files): string
     {
         $hits = [];
         foreach (self::BOOKKEEPER_FILES as $p) {
-            if (!isset($files[$p])) continue; $src = (string) $files[$p][0];
-            if (preg_match_all('/\b(INSERT\s+INTO|UPDATE|DELETE\s+FROM|REPLACE\s+INTO)\s+`?(orders|order_\w+|subscription\w*|wallet_\w+|payments?\w*|\w*ledger\w*|account_domains)`?/i', $src, $m)) foreach ($m[2] as $t) $hits[] = basename($p) . ' writes to ' . strtolower($t);
-            if (preg_match('/\b(QuickBooksPay|QuickBooks)::|quickbooks\.api\.intuit\.com/i', $src)) $hits[] = basename($p) . ' calls QuickBooks';
+            if (!isset($files[$p])) continue; $src = (string) $files[$p][0]; $f = basename($p);
+            if (preg_match_all('/\b(INSERT\s+(?:IGNORE\s+)?INTO|UPDATE|REPLACE\s+INTO)\s+`?' . self::MONEY_OPS_TABLES . '`?\b/i', $src, $m)) foreach ($m[2] as $t) $hits[] = $f . ' changes ' . strtolower($t) . ' (money or its operational state)';
+            if (preg_match_all('/\bDELETE\s+FROM\s+`?([a-z_0-9]+)/i', $src, $m)) foreach ($m[1] as $t) $hits[] = $f . ' deletes from ' . strtolower($t) . ' (an entry is reversed, never deleted)';
+            // a call to QuickBooks or a payment provider, other than asking whether it's connected (Books::requirements' own reads)
+            if (preg_match_all('/\b(QuickBooksPay|QuickBooks|MarketPay|Wallet|Stripe\w*|Square\w*)::(\w+)/i', $src, $m)) foreach ($m[2] as $i => $fn) if (!in_array(strtolower($fn), self::PROVIDER_READS, true)) $hits[] = $f . ' calls ' . $m[1][$i] . '::' . $fn . ' (QuickBooks or a payment provider)';
+            if (preg_match('/quickbooks\.api\.intuit\.com|api\.stripe\.com|connect\.squareup\.com/i', $src)) $hits[] = $f . ' calls QuickBooks or a payment provider directly';
         }
-        return $hits ? 'Fails its checks: the Bookkeeper only documents money, it never writes or posts it (Jason, 2026-12-03, on #184): ' . implode('; ', array_unique($hits)) . '.' : '';
+        return $hits ? 'Fails its checks: the Bookkeeper writes bookkeeping entries, never money or its operational state (Jason, 2026-12-03, on #184): ' . implode('; ', array_unique($hits)) . '.' : '';
     }
 
     public static function tier4Review(PDO $pdo, int $rid): ?array
@@ -1807,7 +1819,7 @@ final class Releases
         if ($rv === null) return 'it touches a high-risk territory (' . $area . ') and names no Work ticket for its Tier 4 review: send it again with "ticket" in its release.json (no ticket, no work).';
         $by = $rv['by'] !== '' ? $rv['by'] : '';
         $okRole = $by !== '' && (stripos($by, $exec) === 0 || stripos((string) $rv['role'], $exec) === 0);   // only the territory's own executive's record counts
-        if ($area === 'bookkeeper' && ($rv['verdict'] === '' || !$okRole)) return 'Held: it changes the Bookkeeper\'s calculations, so it waits for the Accounting Manager\'s review (Jason, 2026-12-03, on #184), recorded on ticket #' . $rv['ticket'] . ' (queue.py record ' . $rv['ticket'] . ' decision --as "Accounting Manager (<session>)" --note "Review of release #' . $rid . ': pass. <what was checked>").';
+        if ($area === 'bookkeeper' && ($rv['verdict'] === '' || !$okRole)) return 'Held: it changes the Bookkeeper\'s calculations or entries (what its reports show), so it waits for the Accounting Manager\'s review (Jason, 2026-12-03, on #184), recorded on ticket #' . $rv['ticket'] . ' (queue.py record ' . $rv['ticket'] . ' decision --as "Accounting Manager (<session>)" --note "Review of release #' . $rid . ': pass. <what was checked>").';
         if ($rv['verdict'] === '' || !$okRole) return 'Held: it touches ' . $area . ', so it waits for the ' . $exec . '\'s Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #' . $rv['ticket'] . ' (queue.py record ' . $rv['ticket'] . ' decision --as "' . $exec . ' (<session>)" --note "Tier 4 review of release #' . $rid . ': pass. Prior Ruling Check: <ADR §>").';
         if ($rv['verdict'] === 'ruling') { self::briefFor($pdo, $r, $area); return 'the ' . $exec . '\'s Tier 4 review found it needs a Founder ruling (Tier 5): a Decision Brief in the Work queue.' . ($rv['words'] !== '' ? ' (' . mb_substr($rv['words'], 0, 200) . ')' : ''); }
         if ($rv['verdict'] === 'hold') return 'Held by the ' . $exec . '\'s Tier 4 review' . ($rv['words'] !== '' ? ': ' . mb_substr($rv['words'], 0, 240) : '') . ' (ticket #' . $rv['ticket'] . ').';

@@ -34,9 +34,15 @@ $t('git releases remember their Work ticket (wqticket)', str_contains($src, "'wq
 // the Bookkeeper documents money, never handles it (Jason, 2026-12-03, on #184)
 $f = fn ($src) => ['app/lib/Bookkeeper.php' => [$src, null]];
 $t('a Bookkeeper read is fine', Releases::bookkeeperWrites($f("<?php \$pdo->query('SELECT * FROM order_ledger');")) === '');
-$t('a Bookkeeper write to the ledger fails its checks', str_contains(Releases::bookkeeperWrites($f("<?php \$pdo->exec('INSERT INTO order_ledger (a) VALUES (1)');")), 'writes to order_ledger'));
-$t('a Bookkeeper UPDATE of orders fails', str_contains(Releases::bookkeeperWrites($f("<?php \$pdo->exec('UPDATE orders SET paid = 1');")), 'writes to orders'));
-$t('a Bookkeeper call to QuickBooks fails', str_contains(Releases::bookkeeperWrites($f("<?php QuickBooksPay::charge(1);")), 'calls QuickBooks'));
+$t('its own bookkeeping entries are allowed (\"we should be able to write in the ledger\")', Releases::bookkeeperWrites($f("<?php \$pdo->exec('INSERT INTO money_review_items (a) VALUES (1)'); \$pdo->exec('INSERT INTO bookkeeper_ledger (amount, who, why) VALUES (1, 2, 3)'); \$pdo->exec('UPDATE money_review_items SET note = 1');")) === '');
+$t('a write to order_ledger\'s operational rows fails its checks', str_contains(Releases::bookkeeperWrites($f("<?php \$pdo->exec('INSERT INTO order_ledger (a) VALUES (1)');")), 'changes order_ledger'));
+$t('changing an order\'s payment state fails', str_contains(Releases::bookkeeperWrites($f("<?php \$pdo->exec('UPDATE orders SET paid = 1');")), 'changes orders'));
+$t('a refund, a wallet or a subscription change fails', str_contains(Releases::bookkeeperWrites($f("<?php \$pdo->exec('INSERT INTO order_refund_requests (a) VALUES (1)'); \$pdo->exec('UPDATE wallet_cards SET b = 1'); \$pdo->exec('UPDATE subscriptions SET s = 1');")), 'wallet_cards'));
+$t('deleting an entry fails (reversed, never deleted)', str_contains(Releases::bookkeeperWrites($f("<?php \$pdo->exec('DELETE FROM money_review_items WHERE id = 1');")), 'never deleted'));
+$t('a call to QuickBooks or a payment provider fails', str_contains(Releases::bookkeeperWrites($f("<?php QuickBooksPay::charge(1);")), 'QuickBooksPay::charge') && Releases::bookkeeperWrites($f("<?php QuickBooksPay::env(); QuickBooksPay::connection(\$pdo);")) === '' && str_contains(Releases::bookkeeperWrites($f("<?php \$u = 'https://api.stripe.com/v1/refunds';")), 'payment provider'));
+$live = rtrim($argv[3] ?? '', '/');   // the live mirror's sync-app: today's Bookkeeper passes its own guard
+if ($live !== '' && is_file("$live/lib/Bookkeeper.php")) { $lf = []; foreach (['app/lib/Bookkeeper.php' => 'lib/Bookkeeper.php', 'app/admin/bookkeeper-console.php' => 'admin/bookkeeper-console.php'] as $k => $v) if (is_file("$live/$v")) $lf[$k] = [(string) file_get_contents("$live/$v"), null];
+    $t('the live Bookkeeper passes its guard (its entries are documentation)', Releases::bookkeeperWrites($lf) === ''); }
 $t('another file\'s write is not the Bookkeeper\'s guard', Releases::bookkeeperWrites(['app/lib/Orders.php' => ["<?php \$pdo->exec('UPDATE orders SET a = 1');", null]]) === '');
 $t('the Bookkeeper\'s files are known', Releases::touchesBookkeeper(['app/admin/bookkeeper-console.php']) && !Releases::touchesBookkeeper(['app/lib/Orders.php']));
 $rb = $rid + 10; $pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['wqticket:' . $rb, (string) $tid]);
