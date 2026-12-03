@@ -15,3 +15,14 @@ logins and their 2FA). Not set: a member's 2FA, and channel preferences chosen a
 
 Status: an idea, logged (R5), not built. A natural follow-on once Twilio (#142) is live; text options only where the
 person has consented to texts (0108).
+
+## Second example: identity verification by phone (Jason, 2026-12-03)
+
+The same site, after sign-up (screenshot not kept: it shows his own account name). A pop-up, "Identity Verification
+Required": to keep using the account and protect the business, the person scans a QR code and follows the steps on their
+phone; until verified, the rest of the site stays limited. A note says that if the profile's name doesn't match the ID,
+they can update the name and then start verification.
+
+Already set, to build on: 0070 (claiming and verifying a business: the Verify number, a rep's in-person visit since
+#128), 0108 (INFORM data for high-volume sellers), 0142 (the Seller Agreement's records and verification). Not set: ID
+verification of the person (a paid outside service: R36, Tier 5). Logged, not built.
