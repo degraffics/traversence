@@ -483,3 +483,23 @@ here):
    by its tier (the executives, or Jason at Tier 5) before Building starts.
 2. **Building** and 3. **Implementation** follow the cited rules.
 4. **Confirmation** checks the result against those same rules.
+
+**Note (Jason, 2026-12-02, ~22:20 UTC, through the CEO): the Work queue's intake is a conversation, not a form;
+extends the note of 2026-11-26 ("+ Add") and his spec's light intake (`handoffs/piece2/jason-spec.md` §8).** #385
+("Create new ticket") was rejected because it was a clerk-style form: it made him fill out rigid fields by hand. In
+substance, his rules:
+1. **A conversational PM intake:** a Title, a Type, and a Conversation thread taking .md files, other files and
+   screenshots through the one uploader (R31). The Project Manager (8) and the supporting agents infer the structured
+   metadata (tier, scope and boundaries, needs and checks, Done when), flag conflicts with the decisions, rules and active
+   claims, and learn from sessions' outcomes behind the scenes. **Nothing is queued and nothing is claimed until Jason
+   approves.**
+2. **The Type is one of four request models:** Fixing or Finding Issues; New Ideas; ADR / Vision / Rules; Asking for a
+   Report. The Type frames the request and decides which agents support it. One list, no second one.
+3. **No raw "Gauge or area" dropdown** of runtime gauges and internal gates in the Founder's view. The PM infers the area;
+   any choice shown is grouped and explained in plain words.
+4. **It can take the Bookkeeper Ledger request** (`/admin/backoffice/money`) under Tier 4 read and prepare: no money
+   moves and nothing is posted to QuickBooks (§4.1, 0178). Jason submits that ticket himself through the intake; no
+   session seeds it.
+
+Guardrails: AI calls on the site's own AI, inside the cap, every call counted (R36); one uploader (R31); no new sidebar item
+or orphan page (R14). Ticket: the A-fix, "Create new ticket" as a conversational intake.
