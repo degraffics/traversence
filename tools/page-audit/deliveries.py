@@ -14,7 +14,7 @@ verify: for every pending delivery, compares each file with the live mirror. All
         never reaches the mirror. Such a file can't be checked from the mirror; it is live per the release record
         (deliveries/releases/<id>*.json whose zip is this delivery and whose state is live), else pending.
 """
-import argparse, datetime, glob, hashlib, json, os, sys, zipfile
+import argparse, datetime, glob, hashlib, json, os, re, sys, zipfile
 
 MAP = {'website': 'sync-storage', 'app': 'sync-app', 'trvgo': 'sync-trvgo'}
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -88,6 +88,8 @@ def verify(a):
             d['status'] = 'live'
             d['live_in'] = d.get('live_in') or 'Release #%s (its files since changed by later releases)' % rel
         json.dump(d, open(p, 'w'), indent=1)
+    for p, d in mark_replaced():
+        print('Replaced: %s by %s' % (d['zip'], d['replaced_by']))
     write_readme()
     if not getattr(a, 'keep_claims', False):
         sys.path.insert(0, HERE)
@@ -100,6 +102,89 @@ def verify(a):
                 print('Lapsed: ' + checkout.describe(c))
         except SystemExit as e:
             print('Check-out claims not released (%s): run checkout.py release-live later.' % e)
+
+REPLACES = re.compile(r'\breplaces\b([^():;\n]*)', re.I)
+REBUILT = re.compile(r'^(.+)-(\d+)$')
+
+def _release_zips():
+    """Release id -> zip stem, from the site's release records (deliveries/releases/)."""
+    out = {}
+    for p in glob.glob(os.path.join(DIR, 'releases', '*.json')):
+        try:
+            r = json.load(open(p))
+        except (OSError, ValueError):
+            continue
+        if isinstance(r, dict) and r.get('id') is not None and r.get('zip'):
+            out[str(r['id'])] = os.path.splitext(r['zip'])[0]
+    return out
+
+def successors(recs):
+    """old stem -> [(newer stem, why)], derived from the records themselves (move 667; fixes 0161 §6's in-flight view):
+    - a newer record's note says it replaces the old one ("replaces x.zip", "replaces #353": the release record names
+      the zip), sharing at least one file with it (a wrong number in a note never retires unrelated work);
+    - a rebuilt name (x-2, x-3 …) now live, sharing a file: it replaces x and every lower-numbered x-k.
+    The old one must be recorded no later than its successor."""
+    ids = _release_zips()
+    edges = {}
+    def add(old, new, why):
+        o, n = recs.get(old), recs.get(new)
+        if not o or not n or old == new or o['recorded'] > n['recorded']:
+            return
+        if not set(o.get('files') or {}) & set(n.get('files') or {}):
+            return
+        if all(e[0] != new for e in edges.get(old, [])):
+            edges.setdefault(old, []).append((new, why))
+    for new, d in recs.items():
+        for seg in REPLACES.findall(d.get('note') or ''):
+            for z in re.findall(r'([\w.-]+?)\.zip\b', seg):
+                add(z, new, 'its note says it replaces %s.zip' % z)
+            for i in re.findall(r'#(\d+)', seg):
+                if i in ids:
+                    add(ids[i], new, 'its note says it replaces #%s (%s.zip)' % (i, ids[i]))
+        m = REBUILT.match(new)
+        if m and d.get('status') == 'live':
+            base, k = m.group(1), int(m.group(2))
+            for old in [base] + ['%s-%d' % (base, j) for j in range(2, k)]:
+                add(old, new, 'rebuilt as %s.zip, live' % new)
+    return edges
+
+def final_successor(old, edges, recs):
+    """Follows the newest successor (by recorded time) until one has none: the record that now carries the old one's work."""
+    seen, cur, why = {old}, old, ''
+    while edges.get(cur):
+        nxt, w = max(edges[cur], key=lambda e: (recs[e[0]]['recorded'], e[0]))
+        if nxt in seen:
+            break
+        why = why or w
+        seen.add(nxt); cur = nxt
+    return (cur, why) if cur != old else (None, '')
+
+def mark_replaced():
+    """Sets replaced_by and status "replaced" on each record not live whose work a newer record carries, so a rebuilt
+    zip's predecessor is never treated as in flight again (zipcheck.others_pending). A record with no successor keeps
+    its status (a withdrawal is decided by its ticket, not here). Returns [(path, record)] changed."""
+    recs, paths = {}, {}
+    for p in glob.glob(os.path.join(DIR, '*.json')):
+        try:
+            d = json.load(open(p))
+        except (OSError, ValueError):
+            continue
+        n = os.path.splitext(os.path.basename(p))[0]
+        recs[n], paths[n] = d, p
+    edges = successors(recs)
+    changed = []
+    for old in sorted(edges):
+        d = recs[old]
+        if d.get('status') in ('live', 'replaced') or d.get('replaced_by'):
+            continue
+        new, why = final_successor(old, edges, recs)
+        if not new:
+            continue
+        d['replaced_by'] = '%s.zip (derived by verify: %s)' % (new, why)
+        d['status'] = 'replaced'
+        json.dump(d, open(paths[old], 'w'), indent=1)
+        changed.append((paths[old], d))
+    return changed
 
 def _label(f):
     return f'`{f}`' + (f' ({MIGRATION_NOTE})' if f.startswith(MIGRATIONS) else '')
