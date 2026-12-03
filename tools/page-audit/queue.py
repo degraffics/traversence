@@ -28,6 +28,12 @@ No release per move. New work is a ticket first.
                                                                         # approve, name / unname (--role), page / notpage (--note why)
     python3 tools/page-audit/queue.py new ... --type issue|idea|rules|report --words "…" [--ref file.md …]
                                                                         # the session way: the same intake path as Create new ticket
+    python3 tools/page-audit/queue.py brief   <id> <field> --note "…"   # a Founder ruling's brief, one field (#201; GaugeTasks::briefEdit):
+                                                                        # decision, why_you, boundary, a_text, a_pros, a_cons, b_text, b_pros,
+                                                                        # b_cons, recommend (a|b), delay_impact, cost
+    python3 tools/page-audit/queue.py brief   <id> send                 # sent to the Founder: refused until every required field is filled
+    python3 tools/page-audit/queue.py hold    <id> --note "why"         # parked (On hold), not withdrawn: never in Needs Founder, never dispatched
+    python3 tools/page-audit/queue.py unhold  <id> [--note "why"]       # back to the stage it was parked from
     python3 tools/page-audit/queue.py list                              # the moves on main, newest last
 
 <id> is the ticket's number on the queue (https://traversence.com/admin/config/control#cb-wq), or --what "<exact title>".
@@ -44,6 +50,8 @@ REL = 'releases/queue-moves.json'
 STAGES = ('planning', 'building', 'implementation', 'confirmation')
 RECORDS = ('start', 'end', 'decision', 'question', 'answer', 'files', 'release', 'result', 'outcome')   # QueueDispatch::RECORD_KINDS
 DESIGN = ('mockup', 'review', 'approve', 'name', 'unname', 'page', 'notpage')   # DesignGate::KINDS
+BRIEF = ('decision', 'why_you', 'boundary', 'a_text', 'a_pros', 'a_cons', 'b_text', 'b_pros', 'b_cons', 'recommend', 'delay_impact', 'cost')   # GaugeTasks::BRIEF
+ANY_STAGE = ('record', 'ask', 'brief', 'hold', 'unhold')   # documenting a ticket works at Brief, Waiting and On hold too (#201)
 KEEP = 400   # moves kept in the file (the site has applied the older ones; it remembers each number it applied)
 
 
@@ -84,10 +92,10 @@ def move_of(a):
         m['what'] = a.what
     else:
         raise SystemExit('Which ticket? Its number, or --what "<its exact title>".')
-    if a.cmd in ('take', 'release', 'stage', 'lane', 'record', 'ask', 'design', 'goal'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
+    if a.cmd in ('take', 'release', 'stage', 'lane', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
         import ticket as ticket_rule
         why = ticket_rule.check(m.get('id') or m.get('what'), ticket_rule.DOCS if not a.local else os.getcwd())
-        if why and not (a.cmd == 'stage' and 'is at' in why):
+        if why and not ((a.cmd == 'stage' or a.cmd in ANY_STAGE) and 'is at' in why):
             raise SystemExit('Refused: ' + why)
     if a.cmd == 'take':
         m['take'] = True
@@ -147,6 +155,22 @@ def move_of(a):
             raise SystemExit('Ask with --note "the question" (it goes into the ticket; the Project Manager answers there).')
         m['ask'] = a.note[:4000]
         a.note = ''
+    elif a.cmd == 'brief':
+        if a.arg == 'send':
+            m['brief'] = {'send': True}
+        elif a.arg in BRIEF and (a.note or '').strip():
+            m['brief'] = {'fields': {a.arg: a.note[:4000]}}
+        else:
+            raise SystemExit('A brief move is brief <id> <field> --note "…" (fields: %s), or brief <id> send.' % ', '.join(BRIEF))
+        a.note = ''
+    elif a.cmd == 'hold':
+        if not (a.note or '').strip():
+            raise SystemExit('Say why it goes on hold: --note "…" (it shows on its row and stays in its History).')
+        m['hold'] = a.note[:300]
+        a.note = ''
+    elif a.cmd == 'unhold':
+        m['unhold'] = (a.note or '')[:300]
+        a.note = ''
     elif a.cmd == 'stage':
         if a.stage not in STAGES:
             raise SystemExit('A stage is one of: ' + ', '.join(STAGES))
@@ -185,7 +209,7 @@ def commit(apply, msg, local):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
-    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'batch', 'list'])
+    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'batch', 'list'])
     p.add_argument('--type', choices=['issue', 'idea', 'rules', 'report'])
     p.add_argument('--words')
     p.add_argument('--ref', action='append')
