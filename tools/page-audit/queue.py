@@ -20,7 +20,9 @@ No release per move. New work is a ticket first.
     python3 tools/page-audit/queue.py batch <moves.json>                # several moves in one commit: a list of moves as above
     python3 tools/page-audit/queue.py lane    <id> <lane>                # its area role (accounting-manager, it-manager, …: TeamRoster::LANES)
     python3 tools/page-audit/queue.py record  <id> <kind> --note "…"    # documented back to the ticket: start, end, decision, question,
-                                                                        # answer, files, release, result, outcome (Jason, 2026-12-03)
+                                                                        # answer, files, release, result, outcome (Jason, 2026-12-03),
+                                                                        # incident ("R6: …": a rule broken; #200 r2); the hand-off:
+                                                                        # record <id> end --context <k> --cost <usd> --note "…" (spend totalled on the ticket)
     python3 tools/page-audit/queue.py ask     <id> --note "…"           # a question about the ticket goes to the ticket (the PM answers there)
     python3 tools/page-audit/queue.py design  <id> <kind> [--role <slug>] [--verdict pass|changes] [--note "…"] [--link "…"]
                                                                         # a step of its design review (queue move 25; DesignGate): mockup
@@ -48,7 +50,7 @@ import checkout  # noqa: E402  (its git helpers and the commit straight to main)
 
 REL = 'releases/queue-moves.json'
 STAGES = ('planning', 'building', 'implementation', 'confirmation')
-RECORDS = ('start', 'end', 'decision', 'question', 'answer', 'files', 'release', 'result', 'outcome')   # QueueDispatch::RECORD_KINDS
+RECORDS = ('start', 'end', 'decision', 'question', 'answer', 'files', 'release', 'result', 'outcome', 'incident')   # QueueDispatch::RECORD_KINDS (incident: #200 r2)
 DESIGN = ('mockup', 'review', 'approve', 'name', 'unname', 'page', 'notpage')   # DesignGate::KINDS
 BRIEF = ('decision', 'why_you', 'boundary', 'a_text', 'a_pros', 'a_cons', 'b_text', 'b_pros', 'b_cons', 'recommend', 'delay_impact', 'cost')   # GaugeTasks::BRIEF
 ANY_STAGE = ('record', 'ask', 'brief', 'hold', 'unhold')   # documenting a ticket works at Brief, Waiting and On hold too (#201)
@@ -130,6 +132,16 @@ def move_of(a):
         if a.arg not in RECORDS or not (a.note or '').strip():
             raise SystemExit('A record is one of %s, with --note "what happened".' % ', '.join(RECORDS))
         m['record'] = {'kind': a.arg, 'body': a.note[:8000], 'role': (a.as_ or '').split(' (')[0][:80]}
+        if a.context is not None or a.cost is not None:   # a hand-off's spend, totalled on the ticket (#200 r2; plan O3)
+            if a.arg != 'end':
+                raise SystemExit('--context and --cost go on the hand-off move: record <id> end --context <k tokens> --cost <usd>.')
+            if a.context is not None:
+                m['record']['context_k'] = max(0, min(int(a.context), 100000))
+            if a.cost is not None:
+                m['record']['cost_usd'] = round(max(0.0, min(float(a.cost), 100000.0)), 2)
+        if a.arg == 'incident':   # a rule broken: its rule first, as the site keeps its history per rule and per session
+            if not re.match(r'^(R\d{1,2}[a-z]?|0\d{3})\b', a.note.strip()):
+                raise SystemExit('An incident starts with its rule ("R6: …", or a decision "0179: …"), then who, the evidence link and the action.')
         a.note = ''
     elif a.cmd == 'design':
         if a.arg not in DESIGN:
@@ -219,6 +231,8 @@ def main(argv=None):
         p.add_argument(f)
     p.add_argument('--priority', type=int, choices=[1, 2, 3])
     p.add_argument('--take', action='store_true')
+    p.add_argument('--context', type=int, help='record end: the session\'s context at hand-off, in thousands of tokens')
+    p.add_argument('--cost', type=float, help='record end: the session\'s cost in US dollars (get_session)')
     p.add_argument('--as', dest='as_')
     p.add_argument('--local', action='store_true')
     a = p.parse_args(argv)

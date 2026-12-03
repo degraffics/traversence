@@ -47,7 +47,7 @@ function mk(PDO $pdo, int $id, string $state, int $agoMin, array $files = [], ar
     return Releases::get($pdo, $id);
 }
 $tickets = function () use ($pdo) { return $pdo->query("SELECT id, what, owner, lane FROM control_gauge_tasks WHERE gauge = 'area:releases' ORDER BY id")->fetchAll(PDO::FETCH_ASSOC); };
-$records = function (int $task) use ($pdo) { $st = $pdo->prepare('SELECT kind, body FROM control_ticket_sessions WHERE task_id = ? ORDER BY id'); $st->execute([$task]); return $st->fetchAll(PDO::FETCH_ASSOC); };
+$records = function (int $task) use ($pdo) { $st = $pdo->prepare('SELECT kind, body, rule FROM control_ticket_sessions WHERE task_id = ? ORDER BY id'); $st->execute([$task]); return $st->fetchAll(PDO::FETCH_ASSOC); };
 
 // 1. O1: the probe
 $p = ReleaseWatch::probe($pdo, true);
@@ -126,7 +126,7 @@ $l = ReleaseWatch::check($pdo, $r9, $root);
 $tk = array_values(array_filter($tickets(), fn ($x) => str_contains($x['what'], '#9409')));
 ok(count($tk) === 1 && ($tk[0]['owner'] ?? '') === ReleaseWatch::OWNER && ($tk[0]['lane'] ?? '') === ReleaseWatch::LANE, 'still mismatched on the next sync: one ticket, for the Release & QA Engineering Lead (it-manager)');
 $rec = $records((int) ($tk[0]['id'] ?? 0));
-ok(count($rec) === 1 && $rec[0]['kind'] === 'result' && str_starts_with($rec[0]['body'], 'Incident: R10') && str_contains($rec[0]['body'], 'evidence: https://github.com/x/commit/bbb2222') && str_contains($rec[0]['body'], ' UTC · '), 'and an incident on it: rule, release, ticket, time, evidence, action: ' . mb_substr($rec[0]['body'] ?? '', 0, 160));
+ok(count($rec) === 1 && $rec[0]['kind'] === 'incident' && $rec[0]['rule'] === 'R10' && str_starts_with($rec[0]['body'], 'R10') && str_contains($rec[0]['body'], 'evidence: https://github.com/x/commit/bbb2222') && str_contains($rec[0]['body'], ' UTC · '), 'and an incident on it: rule, release, ticket, time, evidence, action: ' . mb_substr($rec[0]['body'] ?? '', 0, 160));
 ReleaseWatch::check($pdo, $r9, $root);
 ok(count($records((int) $tk[0]['id'])) === 1, 'a later tick records no second incident');
 
@@ -140,7 +140,7 @@ $calls = []; ReleaseWatch::$now = $now + 3600; $l = ReleaseWatch::check($pdo, $r
 $tk = array_values(array_filter($tickets(), fn ($x) => str_contains($x['what'], '#9410')));
 ok($dispatches() === 0 && count($tk) === 1 && str_contains($tk[0]['what'], 'no 3-way sync'), 'no sync commit an hour after the publish: a ticket (and no third request): ' . $l);
 $rec = $records((int) ($tk[0]['id'] ?? 0));
-ok(count($rec) === 1 && str_starts_with($rec[0]['body'], 'Incident: R10 (the sync after each publish)'), 'with its incident');
+ok(count($rec) === 1 && str_starts_with($rec[0]['body'], 'R10 (the sync after each publish)'), 'with its incident');
 ReleaseWatch::$now = $now;
 
 // 7. stuck and withdrawn
