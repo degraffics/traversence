@@ -31,3 +31,9 @@ on the live copy (re-add the 2 NEVER names, the 2 FAQ entries) and send (steps i
 After #218 is live, as part of its Confirmation, put TRVGO LLC's Articles of Organization
 (`handoffs/company-identity/source/trvgo-llc-articles-of-organization-2026-12-03.pdf`; Business ID 25154308, filing
 12032612034316) on the company record through the uploader (R31), next to the CP 575.
+
+## Update, 22:03 UTC: #218 sent
+
+#203 went live (release #409) and the zip check passed with no override flags. `company-identity-2.zip` (replaces
+`company-identity.zip`), built on ff3bfac, is in `releases/inbox/`. Next: the site takes it onto staging; then #218's
+Confirmation (the Articles step above).
