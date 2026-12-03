@@ -3,20 +3,6 @@
   {
    "new": {
     "gauge": "area:gate-money",
-    "what": "M16: Deposit skips the 65% fallback for unchecked costs",
-    "why": "Wave 3 live check 2026-12-03 (m16 f16, extract-money.md): Any cost_cents>0 counts as COGS; Costing::isChecked never consulted, against 0177 \u00a73 (unchecked: 65%). Evidence: traverse-3way-sync main sync-app/lib/ClientOrders.php:139-140; sync-app/lib/Costing.php:192.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-ClientOrders-php/f16",
-    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/ClientOrders.php:139-140 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 266,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-money",
     "what": "M18: Refunded orders keep their downloads",
     "why": "Wave 3 live check 2026-12-03 (m18 f18, extract-money.md): Same root as m04: refunded orders stay paid and keep downloading. Evidence: traverse-3way-sync main sync-app/lib/KindCheckout.php:289.",
     "source": "Draft, verify, never apply blind: research/ai-results/w3-4b-security-money-fixes/ready-fix-money-KindCheckout-php.md (no f18 draft; file-level only)",
@@ -3671,7 +3657,18 @@
    },
    "n": 665,
    "at": "2026-12-03T20:37:50Z"
+  },
+  {
+   "session": "CIO (6) (session_01CXLi5iHitR3ARae2pLCZ8F)",
+   "id": 203,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CIO): pass once F1-F3 are fixed. Kept in Tier 4 by the Prior Ruling Check: 0070 \u00a73 and its note of 2026-12-03 item 2 (Tier 5: the Verify number on Twilio, verifying by itself from the listed number); 0163's note of 2026-12-03 (the spend: $1.15 + $1.50 a month and $19.50 once, inside \"about $20 once\" and under $5 a month); 0108 Messaging (STOP, HELP, 10DLC). Nothing in it creates policy.\nReviewed: plan.md, handoff.md, jason-steps.md, release/ (TwilioVerify.php, twilio-webhook.php, the migration) and tools/listing-tests/twilio-verify.php on claude/twilio-verify-203, against the live Claims.php, privacy.php, staging-tables.php (sync 5fc2218).\nConfirmed: no message bodies kept; the signature checked (hash_equals) before anything is read; each MessageSid once; staging and missing keys refuse; a claimant's own phone never overwritten (COALESCE); replies by TwiML only, no API send (R29); verified by itself only on an exact listed-phone match; error_log lines carry no From or Body.\nFindings the Builder fixes before send.py:\nF1. Code guessing: claim codes are 4 digits (Claims.php:322) and any number can text guesses. A match from another number gets a different reply than no_claim (it tells the guesser the code is real), puts the sender on the claim when the claimant gave no phone, and the admins then contact the guesser; each reply is also a billed text (0163's cap). Fix: per sender, after 3 code texts in 24 hours that match no waiting claim, stop looking codes up for that sender (one last reply naming support@, then none), counted from twilio_texts; tested.\nF2. The Privacy page still says \"text-message codes ([SMS provider])\" (sync-storage/privacy.php:118). Name Twilio there and say what a text to the Verify number shares: the sender's number and the code, kept with the claim; the message itself isn't kept. It only fills in what 0070's and 0163's notes approved (words kept true, R7; R16).\nF3. Retention and staging: twilio_texts keeps the sender's number for every text, including those tied to no claim (no_code, no_claim, help, stop). Set: decisions/0011 (keep only what's needed). Suggested: a Scheduler::JOBS job (R35) that blanks from_phone on rows with no claim_id after 30 days (sid and outcome stay for the once-only check). And name twilio_texts in staging-tables.php as never (it holds phone numbers; an unnamed table is blocked by the zip check).",
+    "role": "CIO"
+   },
+   "n": 666,
+   "at": "2026-12-03T20:37:52Z"
   }
  ],
- "last_n": 665
+ "last_n": 666
 }
