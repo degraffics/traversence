@@ -49,7 +49,9 @@ final class ApprovalMatrix
         'never' => 'never autonomous: revenue covers it first, then Jason',
     ];
     /** The admin's Access actions that are a matrix row (Access::can reads it: a Founder-only row isn't an Executive's). */
-    public const ACCESS = ['config.permissions.edit' => 'rule.tree', 'config.env' => 'access.secrets'];
+    // config.env isn't here: it guards Settings' plain, non-secret values (EnvSettings::EDITABLE); the secrets have their own
+    // Founder-only writer (EnvSettings::secrets(), 0167 §4, 0173 §3), which is the matrix's access.secrets (#399's look, 2026-12-03)
+    public const ACCESS = ['config.permissions.edit' => 'rule.tree'];
     /** Roles by their V12 slugs (decisions/0180 §5's numbers) for the approver tokens that are one role. */
     /** The design review's roles, the same slugs as DesignGate::ROLES (the gate and the matrix agree; #189's fix, the CEO 2026-12-03). */
     public const DESIGN_ROLES = ['ux-prototyper', 'ui-ux-reviewer', 'cognitive-load', 'editorial-director', 'content-editor', 'privacy-guards', 'release-qa-lead', 'project-manager'];
@@ -237,7 +239,7 @@ final class ApprovalMatrix
         if (in_array('closed', $r['flags'], true)) return [false, $r['kind'] . ': ' . self::WHO['nobody'] . ' (' . $r['source'] . ')'];
         if ($a['kind'] === 'agent' && (in_array('no_agent_self', $r['flags'], true) || $key === 'ticket.plan') && self::touchesSelf($a, $ctx)) return [false, self::selfWords($r, $ctx)];
         if (in_array('human', $r['flags'], true) && in_array($a['kind'], ['agent', 'system'], true)) return [false, $r['kind'] . ' is approved by a real person, never an agent or the system: ' . self::approver($key, $ctx) . '. ' . self::forward($r, $ctx)];
-        if (in_array('founder_only', $r['flags'], true) && $a['kind'] !== 'founder') return [false, 'Only Jason (the Founder) ' . (str_starts_with($key, 'money.') ? 'authorizes it, any amount, signed in on his own Founder staff login; Finance, staff and agents only request it, and he accepts or denies it, recorded' : 'approves it, on his own Founder staff login') . ' (' . $r['kind'] . '). ' . self::forward($r, $ctx)];
+        if (in_array('founder_only', $r['flags'], true) && $a['kind'] !== 'founder') return [false, 'Only Jason (the Founder) ' . (str_starts_with($key, 'money.') ? 'authorizes it, any amount, signed in on his own Founder staff login; Finance, staff and agents only request it, and he accepts or denies it, recorded' : 'approves it, on his own Founder staff login') . ' (' . $r['kind'] . '). ' . self::forward($r, $ctx + ['founder_only' => true])];
         foreach ($r['approve'] as $tok) if (self::fits($tok, $a, $ctx)) return [true, ''];
         return [false, 'Who can approve: ' . self::approver($key, $ctx) . '. ' . self::forward($r, $ctx)];
     }
@@ -246,8 +248,9 @@ final class ApprovalMatrix
     public static function forward(array $r, array $ctx = []): string
     {
         $w = [];
-        if (in_array('a', $r['routes'], true)) $w[] = 'Open a ticket for this change (its plan, approved by ' . self::approver($r['key'], $ctx) . ', carries it through)';
-        if (in_array('b', $r['routes'], true)) $w[] = 'Change it now (confirm), if your role allows it';
+        $fo = !empty($ctx['founder_only']);   // only Jason may: the ticket goes to his Needs Founder through the PM; no direct change offered
+        if (in_array('a', $r['routes'], true) || $fo) $w[] = $fo ? 'Open a ticket for this change (the Project Manager routes it to Jason\'s Needs Founder; his approval of its plan carries it through)' : 'Open a ticket for this change (its plan, approved by ' . self::approver($r['key'], $ctx) . ', carries it through)';
+        if (in_array('b', $r['routes'], true) && !$fo) $w[] = 'Change it now (confirm), if your role allows it';
         if (str_starts_with($r['key'], 'money.refund') || $r['key'] === 'money.credit') $w = ['Request it: it waits in Pulse for Jason\'s Approve or Decline'];
         if (!$w) $w[] = 'Ask the Project Manager on its ticket (the Work queue)';
         return 'Ways forward: ' . implode('; or ', $w) . '.';
