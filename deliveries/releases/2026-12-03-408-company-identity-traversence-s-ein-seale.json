@@ -1,0 +1,86 @@
+{
+    "id": 408,
+    "title": "Company identity: Traversence's EIN sealed, its full view logged, and the CP 575 on the record",
+    "why": "Work-queue #218 (queue moves 198-201; Jason, 2026-12-03 ~19:25 UTC: 'I want our system to have the EIN on record'). Launch Checklist F.6 (tax) and payments go-live: QuickBooks, Stripe, Square and 1099s need the company EIN. Set: 0142 §1 (Traversence's identity in System Configuration) and its INFORM note of 2026-11-04 (a tax ID sealed with MarketPay::seal, only its last 4 shown); move 198 (never in .env or Settings); R30, R31, R14, R27. Tier 4: the CIO's (0180 §4 territory 5, Privacy and identity; the approval matrix's rule 5), the CFO consulted, both recorded on #218. ADR manager's check, 2026-12-03 20:25 UTC: set; plan handoffs/session-jobs/plan-ein-identity.md.",
+    "proposals": "",
+    "zip": "company-identity.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/DataMove.php": {
+            "sha": "0e95ca5cb80196afe43e2a8eda554ba941e3702f7c9ca74289f747865b4be68b",
+            "size": 10816,
+            "live_was": "a8a20d5ba9608c5340bb975dac4f059c7926b46c3292c92e864d82c0160cb1d2"
+        },
+        "app/admin/sections.php": {
+            "sha": "9b90f8f6020f3220d48e070dd22f2245d21d8732cf429e17e89eef2f3d91344d",
+            "size": 264743,
+            "live_was": "9e0a3ab913c1ec03b8223e350d9a54eb62157f724ac115e9d86c6eb495f86f35"
+        },
+        "app/admin/manifests.php": {
+            "sha": "03fbfdd3509a2edade8a8bccd6b2ff40de357bcafbc9514fefc481566b0bf2cb",
+            "size": 24215,
+            "live_was": "c07c964e7fbd9e78dafe3553cd849af5624f1025344260b6e993adacb3cc25b2"
+        },
+        "app/admin/section-about.php": {
+            "sha": "8baffb331aaa2418859144de55ede5377cfd8480d204b268404e769d25508742",
+            "size": 12541,
+            "live_was": "357499a51cafb7cb06083f81618020b66cbd46126b895eef69332a0ca10e4cd9"
+        },
+        "app/admin/identity-console.php": {
+            "sha": "4598b425be622b23b32050cc89c9682aa49b664745402ae0a0931db2ac264cda",
+            "size": 14530,
+            "live_was": null
+        },
+        "app/ui/faq.md": {
+            "sha": "a9333905147f2e9042957758230484de05395733d4d22c5fc1270b3fd3b10a9b",
+            "size": 524094,
+            "live_was": "3c76c3745cdce2bfc4b8f6fd51c2ae0c2040e0712c320ecba104816dac07bfab"
+        },
+        "app/migrations/2026-12-03_company_identity.sql": {
+            "sha": "eecf46b68db22d8d2ba38b3bfb9571e4f2519fbd33877e4d7f71359a2067bd3d",
+            "size": 1321,
+            "live_was": null
+        },
+        "app/lib/upload-targets.php": {
+            "sha": "0bb72b5e67a366bccd39b0fa66e13e660217dd7d9cc6a22378a4a32dae17ffd9",
+            "size": 45187,
+            "live_was": "12ae76ef4f8f3e73eba56f9d2b9f46069d92432feeccc3b4b18a2b736ca7f631"
+        },
+        "app/lib/CompanyIdentity.php": {
+            "sha": "6a075bc07dc31a9e8ad6dbb1ee2d4a02b205a8db84dc7c83a6d21b2b2077da93",
+            "size": 20345,
+            "live_was": null
+        },
+        "app/lib/staging-tables.php": {
+            "sha": "bd9779c60a5deaab196230a26551fda306b9a2192f7d33a86844944eb4950061",
+            "size": 32628,
+            "live_was": "cb87686b90f55d8148c35fa265d12423ae2c7ea11c55da03606f165c6a2ae0e5"
+        },
+        "website/admin/api.php": {
+            "sha": "61ab48e8c2269bf4126d5a80481ca43a9800e2904f1ea8f4e5f033983e9b925d",
+            "size": 64775,
+            "live_was": "3dc48ccb97485790a5dd814c5678d2d53aa3c947b4d8d0cd1ea668ef5d0bbae6"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-03_company_identity.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-03T21:04:00+00:00",
+            "by": 0,
+            "msg": "Uploaded company-identity.zip: 11 files."
+        }
+    ]
+}
