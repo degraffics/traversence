@@ -487,7 +487,7 @@ Open **Location and map pin** from Business in your Dashboard (or from the listi
 A few reasons:
 - The address is a PO box or mail-only, so there's no place to pin.
 - We haven't confirmed the spot yet.
-- The business asked to keep its address confidential. Those listings show a phone number only and never appear on the map.
+- The business asked to keep its address confidential. Those listings show a phone number only and never appear on the map, however you search or zoom.
 
 ### Where does a business's information come from?
 From the evidence. Each listing's details (name, address, phone, website, hours) come from what we can find about the business: its own website, official registries, and other pages that match it by name and address or phone. When those disagree with what we had, **the evidence wins**: the value with the most independent sources goes on the listing by itself. Our team can see every change and undo it. Google, Yelp and Facebook pages only confirm what we found; we never copy from them. Every source we use is on our list with its licence, and the licence decides what we may do with it: keep its facts, show it with credit, link to it, or only use it to confirm. OpenStreetMap, for example, only tells us a place exists and links to it; Wikipedia gives us facts, never its words.
