@@ -6,7 +6,7 @@
 // Read-only by construction: after the sign-in, every request that isn't a GET or HEAD is refused in the browser.
 // TO_LOG=1 also prints each page's text into the run's log, for a session whose network can't fetch the artifact; that
 // session deletes the run's log once it has read it (Actions → the run → Delete logs; the MCP's delete_workflow_run_logs).
-// READ (one per run): board (the board, W1's page, the alarms); orders (Back-Office → Orders) or order (one order, ORDER_ID); meta: one table's columns and their
+// READ (one per run): board (the board, W1's page, the alarms); preflight (Pre-flight's lines); orders (Back-Office → Orders) or order (one order, ORDER_ID); meta: one table's columns and their
 // types from the admin's data API, TABLE its name only (letters, digits and _; the session manager, 2026-11-24, for M2's
 // order_ledger.kind).
 import { chromium } from 'playwright';
@@ -37,6 +37,8 @@ const PAGES = { orders: () => ['/admin/backoffice/orders'], order: () => (/^\d{1
   // the register and the workflows (the Data & Content session, 2026-11-27, at the CEO's ask: D.1 across 0181's area):
   // Modules (Service register), each service's stage, caps and paces; the Workflows page and each workflow's own page
   register: () => ['/admin/config/register'],
+  // Pre-flight (the CEO, 2026-12-03, #200 move 216): every line, as site:envdup and the GitHub tokens' expiry, read without Jason
+  preflight: () => ['/admin/config/preflight'],
   workflows: () => ['/admin/config/workflows', ...Array.from({ length: 16 }, (_, i) => `/admin/config/control/wf-W${i}`)],
   // one service's card on the register, opened in the page (its <details> set open; nothing pressed), by the name in the
   // order/run field ("Amazon Web Services"): the CEO's ask, 2026-11-27, for SES's stage, mode, cap and notices
