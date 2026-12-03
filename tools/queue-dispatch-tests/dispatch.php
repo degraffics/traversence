@@ -44,7 +44,8 @@ $PM = QueueDispatch::pm($pdo);
 $t('the Project Manager acts as "system · Project Manager"', $PM === 'system · Project Manager');
 
 // 2. the Founder's Approve dispatches at once: Tier 2, nothing missing → Building, Ready to Run
-$d1 = TicketIntake::start($pdo, 'Filter menu overlaps on phones', 'issue', 'On /admin/config/control at 390 the filter menu covers the list; it should open below the button instead.', 'Jason', 7);
+// (design before build, queue move 25: a ticket that changes a page waits for its design review, so this one changes none)
+$d1 = TicketIntake::start($pdo, 'The nightly crawl merge runs twice', 'issue', 'The crawl merge job\'s record shows a second run starting before the first ends; it should run once a night.', 'Jason', 7);
 TicketIntake::edit($pdo, $d1, ['adrs' => '0179'], 'Jason');
 [$tid, $msg] = TicketIntake::approve($pdo, $d1, 'Jason', 7, '', true); $T = GaugeTasks::task($pdo, $tid);
 $t('approved: the PM has it (the lock), at Building', $T['owner'] === $PM && $T['stage'] === 'building');
@@ -68,7 +69,7 @@ $mk = function (string $what, string $why, ?int $tier, string $adr = '0179', str
     if ($owner !== '') GaugeTasks::assign($pdo, $id, $owner, 'Jason');
     return $id;
 };
-$h1 = $mk('Tidy the board labels', 'wording on the board', 2, '');
+$h1 = $mk('Trim the board\'s old log rows', 'the log table grows', 2, '');
 $d = QueueDispatch::dispatch($pdo, $h1, 'Jason'); $H = GaugeTasks::task($pdo, $h1);
 $t('no decision attached: held, "Still missing: a decision attached"', $d['state'] === 'held' && $H['stage'] === 'planning' && str_contains($H['hold'], 'Still missing: a decision attached') && $H['owner'] === $PM);
 $t('the hold is its badge, "Held", with the reason', QueueDispatch::badge($H)[0] === 'Held' && QueueDispatch::badge($H)[1] === $H['hold']);

@@ -1,0 +1,266 @@
+<?php
+// app/lib/DesignGate.php — design before build, with the specialists (the Work-queue ticket of queue move 25, part a; Jason,
+// 2026-12-03, through the CEO: "Design before build. this should include the agent specialists that ensure the site design is
+// being built right, not just UI/UX"; his direction is the ruling, CLAUDE.md R20). A Work ticket that changes a page can't
+// leave Planning for Building until:
+//   1. its specialists are named: the Project Manager's rule names them from the V12 roster (decisions/0180 §5, Jason adopted
+//      V12 2026-12-02) by what the ticket touches, and the PM may add or take one off with its reason ("name", "unname");
+//   2. the UI/UX designer (role 27, ux-prototyper) has recorded its mockup at 1280 and 390, in the brand's CSS and the site's
+//      components, from the ticket's Done when (queue move 30: the designer crafts the mockups, never the Builder);
+//   3. every named specialist has passed that mockup (a newer mockup asks each again): the Simplicity Guardian (15) for one
+//      screen and one clear next action, the Editor (26) for content, legibility and readability on every page whose words
+//      people read (queue move 27), the advocates of the account types the pages serve, the Privacy & 0066 Guards (25) where
+//      it touches privacy or nations' land;
+//   4. the Project Manager has approved it after all of them (queue move 29: the specialists' and the PM's, never Jason's;
+//      a high-risk area escalates by tier, which QueueDispatch::scope already holds as Tier 4).
+// Set by decisions/0180's note "Jason, 2026-12-03 … design before build, signed off by the specialists" (PR #1864). It builds
+// on what's set, never beside it (R3; the ADR manager's check and the CEO, 2026-12-03): R7's design review before
+// release (the UI/UX manager, at 1280 and 390) moves earlier, to the mockup before Building; decisions/0180 §8's fidelity to
+// the approved mockup and its simplicity veto (the Cognitive Load & Simplicity Guardian 15 and the Editorial Director 12, both
+// named on every page change) apply here at the mockup and again at release, where the before-and-after check reads the
+// design rules in code (tools/page-audit/design-rules.mjs); 0180's note of 2026-12-02 (Planning cites what's set before
+// Building) is where this runs. Instant: each record is judged as it lands, an approval dispatches at once (no cadence).
+// GaugeTasks::gate asks missing() for a Work ticket at Planning, so a person's move and QueueDispatch's Pre-Build Scope Gate
+// both see the same hold, in words a person acts on. The PM can say a ticket changes no page ("notpage", with its reason) or
+// that one does ("page"); otherwise the ticket's words decide (EditorialDirector::SCREEN and the paths it names). Records
+// come from a session's "design" move (queue.py design, applied by GaugeTasks::fromGit) or the page; each is kept, with who
+// and when, in control_design_reviews and the ticket's History. Nothing here spends money or calls an AI ($0, R36).
+declare(strict_types=1);
+
+require_once __DIR__ . '/Database.php';
+require_once __DIR__ . '/ControlLog.php';
+
+final class DesignGate
+{
+    /** What a record is: kind => its words in the History. */
+    public const KINDS = ['mockup' => 'recorded the mockup', 'review' => 'reviewed the mockup', 'approve' => 'approved the design', 'name' => 'named a specialist',
+        'unname' => 'took a specialist off', 'notpage' => 'said it changes no page', 'page' => 'said it changes a page'];
+    /** The roles in the design review (decisions/0180 §5's numbers): slug => [name, what it checks]. */
+    public const ROLES = [
+        'ux-prototyper' => ['UI/UX designer (27)', 'crafts the mockups at 1280 and 390 from Done when'],
+        'cognitive-load' => ['Simplicity Guardian (15)', 'one screen, one clear next action, nothing that crowds it'],
+        'content-editor' => ['Editor (26)', 'content, legibility and readability: plain words, reading level, headings, labels, contrast and type size'],
+        'privacy-guards' => ['Privacy & 0066 Guards (25)', 'what the page could expose: private data, held names (0066)'],
+        'editorial-director' => ['Editorial Director (12)', 'the simplicity veto and the brand\'s voice'],
+        'advocate-guest' => ['Guest advocate (A1)', 'the page as a visitor signed out sees it'],
+        'advocate-member' => ['Member advocate', 'the page as a member sees it'],
+        'advocate-new-member' => ['New member advocate', 'the page as a new member sees it'],
+        'advocate-business-owner' => ['Business owner advocate', 'the page as a business owner sees it'],
+        'advocate-staff-views' => ['Staff Views advocate (A12)', 'the admin page as staff see it'],
+        'project-manager' => ['Project Manager (8)', 'approves once every specialist has passed'],
+    ];
+    public const DESIGNER = 'ux-prototyper';
+    public const PM = 'project-manager';
+    /** Words that say a ticket reaches private data or nations' land: the Privacy & 0066 Guards review it. */
+    public const PRIVACY_WORDS = '/\b(privacy|private|personal data|email address|phone number|held names?|0066|tribal|nations?|sacred|landmarks?)\b/i';
+    /** A path a ticket names: /admin/…, /user/…, a .php page. */
+    public const PATHS = '#(?<![\w.])/(?:[a-z0-9_-]+/)*[a-z0-9_-]+(?:\.php|/)?#i';
+    private static bool $ready = false;
+    private static array $memo = [];
+
+    public static function ensure(PDO $pdo): void
+    {
+        if (self::$ready) return;
+        $pdo->exec("CREATE TABLE IF NOT EXISTS control_design_reviews (id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, task_id INT UNSIGNED NOT NULL, at DATETIME NOT NULL,
+            tz VARCHAR(64) NOT NULL DEFAULT '', kind VARCHAR(10) NOT NULL, role VARCHAR(40) NOT NULL DEFAULT '', verdict VARCHAR(10) NOT NULL DEFAULT '', note TEXT NULL,
+            ref VARCHAR(1000) NOT NULL DEFAULT '', who VARCHAR(120) NOT NULL DEFAULT '', KEY task_at (task_id, id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        self::$ready = true;
+    }
+
+    /** A ticket's design records, oldest first. */
+    public static function records(PDO $pdo, int $id): array
+    {
+        if (isset(self::$memo[$id])) return self::$memo[$id];
+        try { self::ensure($pdo); $st = $pdo->prepare('SELECT * FROM control_design_reviews WHERE task_id = ? ORDER BY id'); $st->execute([$id]); return self::$memo[$id] = $st->fetchAll(PDO::FETCH_ASSOC); }
+        catch (Throwable $x) { error_log('design gate: ' . $x->getMessage()); return []; }
+    }
+
+    /** The ticket's words (what, why, goal, scope, Done when). */
+    public static function words(array $r): string
+    {
+        // its scope's own words only: the intake's standing "Needs:" and "Checks:" lines (TicketIntake) name pages for every ticket
+        $scope = (string) preg_replace('/(^|\n)(Needs|Checks):.*$/s', '', (string) ($r['in_scope'] ?? ''));
+        return implode("\n", [(string) ($r['what'] ?? ''), (string) ($r['why'] ?? ''), (string) ($r['goal'] ?? ''), $scope, (string) ($r['done_when'] ?? ''), (string) ($r['build_brief'] ?? '')]);
+    }
+
+    /** The paths a ticket names (/admin/…, /user/…, /faq.php), file paths turned into pages (website/x.php → /x.php). */
+    public static function paths(string $words): array
+    {
+        $words = (string) preg_replace(['#https?://[^/\s]+#i', '#\b(?:website|sync-storage)/#'], ['', '/'], $words);
+        preg_match_all(self::PATHS, $words, $m);
+        return array_values(array_unique(array_filter($m[0], fn ($p) => !preg_match('#^/(api|app|lib|migrations|scripts|tools|workers|decisions|handoffs|design)(/|$)#', $p) && strlen($p) > 1)));
+    }
+
+    /** Does the ticket change a page? The PM's last say ("page" / "notpage"), else its words: a screen word or a page path. */
+    public static function changesPage(array $r, array $recs): bool
+    {
+        for ($i = count($recs) - 1; $i >= 0; $i--) if (in_array($recs[$i]['kind'], ['page', 'notpage'], true)) return $recs[$i]['kind'] === 'page';
+        $w = self::words($r);
+        require_once __DIR__ . '/EditorialDirector.php';
+        return (bool) preg_match(EditorialDirector::SCREEN, $w) || self::paths($w) !== [];
+    }
+
+    /** The specialists the PM's rule names for a page-changing ticket, before its own adds and take-offs: slug => why. */
+    public static function proposed(array $r): array
+    {
+        $w = self::words($r); $out = ['cognitive-load' => 'every page change: the simplicity veto (0180 §8)', 'editorial-director' => 'every page change: the simplicity veto (0180 §8)', 'content-editor' => 'every page whose words people read'];
+        $kinds = [];
+        foreach (self::paths($w) as $p) $kinds[str_starts_with($p, '/admin') ? 'admin' : (preg_match('#^/(user/|business/|dashboard\.php)#', $p) ? 'member' : 'public')] = true;
+        if (preg_match('/\b(admin|staff|control board|work queue|pulse)\b/i', $w)) $kinds['admin'] = true;
+        if (preg_match('/\b(members?|sign(?:ed)? in|account|dashboard)\b/i', $w)) $kinds['member'] = true;
+        if (preg_match('/\b(business(?:es)?|storefront|listing owner|owners?)\b/i', $w)) $kinds['business'] = true;
+        if (preg_match('/\b(visitors?|public|guests?|signed out|home page)\b/i', $w) || !$kinds) $kinds['public'] = true;
+        if (isset($kinds['public'])) $out['advocate-guest'] = 'its pages are public';
+        if (isset($kinds['member'])) $out['advocate-member'] = 'members use its pages';
+        if (isset($kinds['business'])) $out['advocate-business-owner'] = 'businesses use its pages';
+        if (isset($kinds['admin'])) $out['advocate-staff-views'] = 'staff use its pages';
+        if (preg_match(self::PRIVACY_WORDS, $w)) $out['privacy-guards'] = 'it touches private data or nations\' land';
+        return $out;
+    }
+
+    /**
+     * The design review's state: ['page' => bool, 'named' => slug => why, 'mockup' => record|null, 'reviews' => slug => record
+     * (the latest since the mockup), 'approved' => record|null, 'missing' => [words]].
+     */
+    public static function state(PDO $pdo, array $r): array
+    {
+        $recs = self::records($pdo, (int) $r['id']);
+        $out = ['page' => self::changesPage($r, $recs), 'named' => [], 'mockup' => null, 'reviews' => [], 'approved' => null, 'missing' => []];
+        if (!$out['page']) return $out;
+        $named = self::proposed($r);
+        foreach ($recs as $x) {
+            if ($x['kind'] === 'name' && isset(self::ROLES[$x['role']]) && $x['role'] !== self::PM && $x['role'] !== self::DESIGNER) $named[$x['role']] = 'named by the Project Manager' . (trim((string) $x['note']) !== '' ? ': ' . $x['note'] : '');
+            if ($x['kind'] === 'unname') unset($named[$x['role']]);
+            if ($x['kind'] === 'mockup') { $out['mockup'] = $x; $out['reviews'] = []; $out['approved'] = null; }   // a new mockup asks every specialist again
+            if ($x['kind'] === 'review' && $out['mockup']) $out['reviews'][$x['role']] = $x;
+            if ($x['kind'] === 'approve') $out['approved'] = $x;
+        }
+        $out['named'] = $named;
+        $m = [];
+        if (!$out['mockup']) $m[] = 'a mockup at 1280 and 390 from the ' . self::ROLES[self::DESIGNER][0] . ' (design before build)';
+        else {
+            foreach ($named as $slug => $why) {
+                $v = $out['reviews'][$slug] ?? null;
+                if (!$v) $m[] = 'a design review from the ' . self::ROLES[$slug][0];
+                elseif ($v['verdict'] !== 'pass') $m[] = 'a new mockup with the changes the ' . self::ROLES[$slug][0] . ' asked for: ' . mb_strimwidth(trim((string) $v['note']), 0, 120, '…');
+            }
+        }
+        // the approval counts only after the mockup and every review it follows
+        $last = 0; foreach (array_merge([$out['mockup']], array_values($out['reviews'])) as $x) if ($x) $last = max($last, (int) $x['id']);
+        if ($out['approved'] && (int) $out['approved']['id'] < $last) $out['approved'] = null;
+        if (!$out['approved']) $m[] = 'design approval from the ' . self::ROLES[self::PM][0];
+        $out['missing'] = $m;
+        return $out;
+    }
+
+    /**
+     * Who is asked now (R38, Jason 2026-12-03: "instant inside"; an agent's judgement is asked at once, never on a cycle):
+     * [{role, name, ask}] for a page-changing ticket at Planning: the designer while there's no mockup; each named specialist
+     * that hasn't reviewed the newest one; the PM once they've all passed. GaugeTasks::report carries it to
+     * build-requests.json ("design_due"), where the session manager starts or asks those roles' sessions.
+     */
+    public static function due(PDO $pdo, array $r): array
+    {
+        if ((string) ($r['ticket'] ?? 'work') !== 'work' || (string) ($r['stage'] ?? '') !== 'planning') return [];
+        try { $s = self::state($pdo, $r); } catch (Throwable $x) { return []; }
+        if (!$s['page'] || !$s['missing']) return [];
+        $one = fn ($slug, $ask) => ['role' => $slug, 'name' => self::ROLES[$slug][0], 'ask' => $ask];
+        if (!$s['mockup']) return [$one(self::DESIGNER, 'Craft the mockup at 1280 and 390 from Done when; record it: queue.py design ' . (int) $r['id'] . ' mockup --link "…-1280.png …-390.png"')];
+        $out = [];
+        foreach ($s['named'] as $slug => $why) { $v = $s['reviews'][$slug] ?? null;
+            if (!$v) $out[] = $one($slug, 'Review the mockup (' . $s['mockup']['ref'] . ') for ' . self::ROLES[$slug][1] . '; record it: queue.py design ' . (int) $r['id'] . ' review --role ' . $slug . ' --verdict pass|changes');
+            elseif ($v['verdict'] !== 'pass') $out[] = $one(self::DESIGNER, 'A new mockup with the ' . self::ROLES[$slug][0] . '\'s changes: ' . (string) $v['note']); }
+        if (!$out) $out[] = $one(self::PM, 'Every specialist passed: approve it (queue.py design ' . (int) $r['id'] . ' approve)');
+        return array_values(array_unique($out, SORT_REGULAR));
+    }
+
+    /** Ask at once (R38): the site has GitHub write build-requests.json now, so the session manager sees who's due within minutes. */
+    public static function askNow(string $why): void
+    {
+        try { require_once __DIR__ . '/AuditClock.php'; $w = AuditClock::dispatch('gauge-requests', 'design'); if ($w !== '') error_log('design ask (' . $why . '): ' . $w); } catch (Throwable $x) { error_log('design ask: ' . $x->getMessage()); }
+    }
+
+    /**
+     * Ask the roles due now once per change of who's due (R38: on the event, never a cycle). GaugeTasks::gate calls it when a
+     * page-changing ticket's design review holds it: the first time, and after each step that changes who's due, the site has
+     * GitHub write build-requests.json at once; the same due list again asks nobody. Kept as an "asked" row (not a step).
+     */
+    public static function askOnce(PDO $pdo, array $r): void
+    {
+        $due = self::due($pdo, $r); if (!$due) return;
+        $sig = substr(sha1(json_encode(array_column($due, 'role')) . '|' . (string) (self::state($pdo, $r)['mockup']['id'] ?? 0)), 0, 16);
+        $last = ''; foreach (self::records($pdo, (int) $r['id']) as $x) if ($x['kind'] === 'asked') $last = (string) $x['ref'];
+        if ($last === $sig) return;
+        try { $pdo->prepare("INSERT INTO control_design_reviews (task_id, at, kind, role, ref, note, who) VALUES (?, UTC_TIMESTAMP(), 'asked', '', ?, ?, 'the system')")
+                ->execute([(int) $r['id'], $sig, mb_substr(implode(', ', array_column($due, 'name')), 0, 4000)]); unset(self::$memo[(int) $r['id']]); } catch (Throwable $x) { error_log('design ask: ' . $x->getMessage()); return; }
+        self::askNow('task #' . (int) $r['id'] . ': ' . implode(', ', array_column($due, 'name')));
+    }
+
+    /** What GaugeTasks::gate adds for a Work ticket at Planning: [] when its design review is done or it changes no page. */
+    public static function missing(PDO $pdo, array $r): array
+    {
+        if ((string) ($r['ticket'] ?? 'work') !== 'work' || (string) ($r['stage'] ?? '') !== 'planning' || empty($r['id'])) return [];
+        try { return self::state($pdo, $r)['missing']; } catch (Throwable $x) { error_log('design gate #' . (int) $r['id'] . ': ' . $x->getMessage()); return ['its design review (it couldn\'t be read: ' . mb_strimwidth($x->getMessage(), 0, 80, '…') . ')']; }
+    }
+
+    /**
+     * Record one step of the design review. $role is the role the record is for: a mockup is the designer's, an approval,
+     * a naming or a page/notpage say the PM's; a review any named specialist's. Returns the line for the History.
+     */
+    public static function record(PDO $pdo, int $id, string $kind, string $role, string $who, string $verdict = '', string $note = '', string $ref = '', string $tz = ''): string
+    {
+        self::ensure($pdo);
+        if (!isset(self::KINDS[$kind])) throw new RuntimeException('A design record is one of: ' . implode(', ', array_keys(self::KINDS)) . '.');
+        require_once __DIR__ . '/GaugeTasks.php';
+        $r = GaugeTasks::task($pdo, $id);
+        if (!$r || $r['cleared_at'] !== null || $r['undone_at'] !== null) throw new RuntimeException('No open ticket #' . $id . '.');
+        $note = trim($note); $ref = trim($ref); $verdict = strtolower(trim($verdict));
+        if ($kind === 'mockup') {
+            $role = self::DESIGNER;
+            if ($ref === '' || !preg_match('/1280/', $ref) || !preg_match('/390/', $ref)) throw new RuntimeException('A mockup names its files or links at 1280 and at 390 (in "ref").');
+        } elseif (in_array($kind, ['approve', 'name', 'unname', 'notpage', 'page'], true)) {
+            if (in_array($kind, ['name', 'unname'], true)) { if (!isset(self::ROLES[$role]) || in_array($role, [self::PM, self::DESIGNER], true)) throw new RuntimeException('Name a specialist by its role: ' . implode(', ', array_diff(array_keys(self::ROLES), [self::PM, self::DESIGNER])) . '.'); }
+            else $role = self::PM;
+            if (in_array($kind, ['unname', 'notpage'], true) && $note === '') throw new RuntimeException('Say why: it\'s kept in its History.');
+            if ($kind === 'approve') { $s = self::state($pdo, $r); $open = array_filter($s['missing'], fn ($x) => !str_starts_with($x, 'design approval'));
+                if (!$s['page']) throw new RuntimeException('It changes no page: there\'s no design to approve.');
+                if ($open) throw new RuntimeException('Not yet: it still needs ' . implode(', ', $open) . '.'); }
+        } else {   // a review
+            if (!isset(self::ROLES[$role]) || in_array($role, [self::PM, self::DESIGNER], true)) throw new RuntimeException('A review is by a named specialist\'s role.');
+            if (!in_array($verdict, ['pass', 'changes'], true)) throw new RuntimeException('A review passes the mockup or asks for changes ("pass" or "changes").');
+            if ($verdict === 'changes' && $note === '') throw new RuntimeException('Say which changes: the designer works from them.');
+            $s = self::state($pdo, $r);
+            if (!$s['mockup']) throw new RuntimeException('There\'s no mockup to review yet: the UI/UX designer records it first.');
+            if (!isset($s['named'][$role])) throw new RuntimeException('The ' . self::ROLES[$role][0] . ' isn\'t named on this ticket: the Project Manager names it first.');
+        }
+        $pdo->prepare('INSERT INTO control_design_reviews (task_id, at, tz, kind, role, verdict, note, ref, who) VALUES (?, UTC_TIMESTAMP(), ?, ?, ?, ?, ?, ?, ?)')
+            ->execute([$id, mb_substr($tz, 0, 64), $kind, $role, $kind === 'review' ? $verdict : '', mb_substr($note, 0, 4000), mb_substr($ref, 0, 1000), mb_substr($who, 0, 120)]);
+        unset(self::$memo[$id]);
+        $line = self::ROLES[$role][0] . ' ' . self::KINDS[$kind] . ($kind === 'review' ? ': ' . ($verdict === 'pass' ? 'passed' : 'changes asked') : '') . ($note !== '' ? ' (' . mb_strimwidth($note, 0, 200, '…') . ')' : '');
+        ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' design: ' . $line, $who, '', $tz);
+        if (!in_array($kind, ['approve', 'notpage'], true)) { $r2 = GaugeTasks::task($pdo, $id); if ($r2) self::askOnce($pdo, $r2); }   // the next role is asked at once (R38)
+        $then = '';   // approved, or no page after all: its Pre-Build Scope Gate runs again now, not at the drain's next hour
+        if (in_array($kind, ['approve', 'notpage'], true)) { try { require_once __DIR__ . '/QueueDispatch.php'; if (class_exists('QueueDispatch')) { $d = QueueDispatch::dispatch($pdo, $id, $who, $tz); $then = (string) ($d['message'] ?? ''); } } catch (Throwable $x) { error_log('design gate dispatch #' . $id . ': ' . $x->getMessage()); } }
+        return 'Saved: ' . $line . '.' . ($then !== '' ? ' ' . $then : '');
+    }
+
+    /** A session's "design" move (queue.py design; GaugeTasks::fromGit): {"kind", "role", "verdict", "note", "ref"}. */
+    public static function fromMove(PDO $pdo, int $id, array $d, string $who): string
+    {
+        return self::record($pdo, $id, (string) ($d['kind'] ?? ''), (string) ($d['role'] ?? ''), $who, (string) ($d['verdict'] ?? ''), (string) ($d['note'] ?? ''), (string) ($d['ref'] ?? ''));
+    }
+
+    /** For the ticket's page: [line, tone] per step, in order, and the one line that says what's next. */
+    public static function lines(PDO $pdo, array $r): array
+    {
+        $s = self::state($pdo, $r); $L = [];
+        if (!$s['page']) return ['steps' => [], 'next' => 'Changes no page: no design review.', 'state' => $s];
+        // each step: [the role and where it stands, its tone, the mockup's files, what it checks · why it's named]
+        $L[] = [self::ROLES[self::DESIGNER][0] . ': ' . ($s['mockup'] ? 'mockup recorded' : 'mockup to come'), $s['mockup'] ? 'ok' : 'wait', (string) ($s['mockup']['ref'] ?? ''), 'At 1280 and 390, in the brand\'s CSS and the site\'s components, from Done when'];
+        foreach ($s['named'] as $slug => $why) { $v = $s['reviews'][$slug] ?? null;
+            $L[] = [self::ROLES[$slug][0] . ': ' . (!$v ? 'review to come' : ($v['verdict'] === 'pass' ? 'passed' : 'asked for changes: ' . (string) $v['note'])), !$v ? 'wait' : ($v['verdict'] === 'pass' ? 'ok' : 'held'), '', 'Checks ' . self::ROLES[$slug][1] . ' · named: ' . $why];
+        }
+        $L[] = [self::ROLES[self::PM][0] . ': ' . ($s['approved'] ? 'approved' : 'approval to come'), $s['approved'] ? 'ok' : 'wait', '', 'Approves once every specialist has passed; a high-risk area goes to its Tier 4 executive first'];
+        return ['steps' => $L, 'next' => $s['missing'] ? 'Before Building: ' . $s['missing'][0] . '.' : 'Design approved: it may enter Building.', 'state' => $s];
+    }
+}

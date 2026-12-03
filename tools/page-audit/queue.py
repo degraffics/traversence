@@ -21,6 +21,10 @@ No release per move. New work is a ticket first.
     python3 tools/page-audit/queue.py record  <id> <kind> --note "…"    # documented back to the ticket: start, end, decision, question,
                                                                         # answer, files, release, result, outcome (Jason, 2026-12-03)
     python3 tools/page-audit/queue.py ask     <id> --note "…"           # a question about the ticket goes to the ticket (the PM answers there)
+    python3 tools/page-audit/queue.py design  <id> <kind> [--role <slug>] [--verdict pass|changes] [--note "…"] [--link "…"]
+                                                                        # a step of its design review (queue move 25; DesignGate): mockup
+                                                                        # (--link: the files or links at 1280 and 390), review (--role, --verdict),
+                                                                        # approve, name / unname (--role), page / notpage (--note why)
     python3 tools/page-audit/queue.py new ... --type issue|idea|rules|report --words "…" [--ref file.md …]
                                                                         # the session way: the same intake path as Create new ticket
     python3 tools/page-audit/queue.py list                              # the moves on main, newest last
@@ -38,6 +42,7 @@ import checkout  # noqa: E402  (its git helpers and the commit straight to main)
 REL = 'releases/queue-moves.json'
 STAGES = ('planning', 'building', 'implementation', 'confirmation')
 RECORDS = ('start', 'end', 'decision', 'question', 'answer', 'files', 'release', 'result', 'outcome')   # QueueDispatch::RECORD_KINDS
+DESIGN = ('mockup', 'review', 'approve', 'name', 'unname', 'page', 'notpage')   # DesignGate::KINDS
 KEEP = 400   # moves kept in the file (the site has applied the older ones; it remembers each number it applied)
 
 
@@ -78,7 +83,7 @@ def move_of(a):
         m['what'] = a.what
     else:
         raise SystemExit('Which ticket? Its number, or --what "<its exact title>".')
-    if a.cmd in ('take', 'release', 'stage', 'lane', 'record', 'ask'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
+    if a.cmd in ('take', 'release', 'stage', 'lane', 'record', 'ask', 'design'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
         import ticket as ticket_rule
         why = ticket_rule.check(m.get('id') or m.get('what'), ticket_rule.DOCS if not a.local else os.getcwd())
         if why and not (a.cmd == 'stage' and 'is at' in why):
@@ -113,6 +118,25 @@ def move_of(a):
             raise SystemExit('A record is one of %s, with --note "what happened".' % ', '.join(RECORDS))
         m['record'] = {'kind': a.arg, 'body': a.note[:8000], 'role': (a.as_ or '').split(' (')[0][:80]}
         a.note = ''
+    elif a.cmd == 'design':
+        if a.arg not in DESIGN:
+            raise SystemExit('A design step is one of: ' + ', '.join(DESIGN) + '.')
+        d = {'kind': a.arg}
+        if a.arg == 'mockup' and not (re.search(r'1280', a.link or '') and re.search(r'390', a.link or '')):
+            raise SystemExit('A mockup names its files or links at 1280 and at 390: --link "design/<name>-1280.png design/<name>-390.png".')
+        if a.arg in ('review', 'name', 'unname') and not re.fullmatch(r'[a-z-]{3,40}', a.role or ''):
+            raise SystemExit('Say whose: --role <slug> (cognitive-load, content-editor, privacy-guards, advocate-guest, …).')
+        if a.arg == 'review' and a.verdict not in ('pass', 'changes'):
+            raise SystemExit('A review passes or asks for changes: --verdict pass|changes.')
+        if (a.arg in ('unname', 'notpage') or a.verdict == 'changes') and not (a.note or '').strip():
+            raise SystemExit('Say why: --note "…" (kept with the ticket).')
+        for k, v in (('role', a.role), ('verdict', a.verdict), ('ref', a.link)):
+            if v:
+                d[k] = v[:1000]
+        if (a.note or '').strip():
+            d['note'] = a.note[:4000]
+        a.note = ''
+        m['design'] = d
     elif a.cmd == 'ask':
         if not (a.note or '').strip():
             raise SystemExit('Ask with --note "the question" (it goes into the ticket; the Project Manager answers there).')
@@ -156,13 +180,13 @@ def commit(apply, msg, local):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
-    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'batch', 'list'])
+    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'batch', 'list'])
     p.add_argument('--type', choices=['issue', 'idea', 'rules', 'report'])
     p.add_argument('--words')
     p.add_argument('--ref', action='append')
     p.add_argument('id', nargs='?')
     p.add_argument('arg', nargs='?')
-    for f in ('--gauge', '--goal', '--what', '--why', '--source', '--due', '--done-when', '--note'):
+    for f in ('--gauge', '--goal', '--what', '--why', '--source', '--due', '--done-when', '--note', '--role', '--verdict', '--link'):
         p.add_argument(f)
     p.add_argument('--priority', type=int, choices=[1, 2, 3])
     p.add_argument('--take', action='store_true')
@@ -188,6 +212,12 @@ def main(argv=None):
         a.zip = a.arg
     if a.cmd == 'stage':
         a.stage = a.arg
+    if a.what and a.id and a.arg is None and not re.fullmatch(r'#?\d+', a.id):   # named by --what: the one positional is its kind
+        a.id, a.arg = None, a.id
+        if a.cmd == 'release':
+            a.zip = a.arg
+        if a.cmd == 'stage':
+            a.stage = a.arg
     if a.id and not re.fullmatch(r'#?\d+', a.id):
         raise SystemExit('A ticket\'s number is digits (e.g. 151).')
     a.id = a.id.lstrip('#') if a.id else None
