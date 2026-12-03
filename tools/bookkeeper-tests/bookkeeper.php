@@ -158,6 +158,7 @@ $t('then this month\'s spend, then money in and out, then the flags', $p('This m
 $t('the ~$9.60 drawdown is on the page, flagged', str_contains($page, 'Unattributed: $9.60'));
 $t('the bridge\'s figures are kept (this month and last: sales, tax, refunds, credits, disputes, kept)', str_contains($page, 'of it tax') && str_contains($page, 'given') && str_contains($page, 'card dispute') && str_contains($page, 'kept, after refunds and disputes'));
 $t('the control ledger\'s counts are there', str_contains($page, 'The control ledger') && str_contains($page, 'To Review'));
+$t('every state line is kept (data-tv-keep: no × drawn over the page, #392\'s withdrawal)', substr_count($page, 'data-tv-status=') === substr_count($page, 'data-tv-keep data-tv-status='));
 $t('no browser dialogs, every time labelled', !preg_match('/\b(alert|confirm|prompt)\(/', $page) && substr_count($page, 'data-tv-time') >= 3);
 $_SERVER['REQUEST_METHOD'] = 'POST'; $_POST = ['csrf' => 'tok', 'bk_do' => 'status', 'key' => $key, 'status' => 'accepted', 'note' => 'Accepted: the batch spend is the API credit\'s', 'tz' => 'America/Phoenix'];
 $page2 = tv_admin_mod_money($pdo);

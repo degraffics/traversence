@@ -14,7 +14,7 @@ function tv_admin_mod_money(PDO $pdo): string
     require_once __DIR__ . '/../lib/Bookkeeper.php';
     $e = 'tv_w_e';
     [$see, $seeWhy] = Access::can(Bookkeeper::VIEW[0], Bookkeeper::VIEW[1]);
-    if (!$see) return '<div class="ak-card tv-bleed"><p data-tv-status="info" data-tv-label="Money:">' . $e($seeWhy) . '. The Bookkeeper shows our money in and out, so it\'s open to the CFO\'s lane (Finance) and the Founder.</p>'
+    if (!$see) return '<div class="ak-card tv-bleed"><p data-tv-keep data-tv-status="info" data-tv-label="Money:">' . $e($seeWhy) . '. The Bookkeeper shows our money in and out, so it\'s open to the CFO\'s lane (Finance) and the Founder.</p>'
         . '<p class="ak-note">To see it, ask the Founder or an Executive to give your login Finance, or to widen <b>' . $e(Bookkeeper::VIEW[0]) . '</b> in <a class="underline" href="/admin/config/permissions">System Configuration → Permissions</a>.</p></div>';
     [$can, $why] = Access::can(Bookkeeper::REVIEW[0], Bookkeeper::REVIEW[1]);
     $csrf = (string) ($_SESSION['csrf_token'] ?? '');
@@ -65,9 +65,9 @@ function tv_admin_mod_money(PDO $pdo): string
     // 0. standalone, or what's connected
     $con = Bookkeeper::connectors($pdo);
     $h .= '<div class="ak-card tv-bleed">' . ($con['standalone']
-        ? '<p data-tv-status="ok" data-tv-label="Standalone:">No connectors active. Every figure here is from our own records (the order ledger, AI jobs, the crawler\'s cost ledger and calls, the Service register, the control ledger). Nothing waits on an outside service.</p>'
-        : '<p data-tv-status="ok" data-tv-label="Connected:">QuickBooks is connected: payments recorded here are checked against it. Nothing is posted to it from this page; QuickBooks stays the books of record.</p>');
-    foreach ($con['lines'] as [$name, $on, $words]) $h .= '<p data-tv-status="' . ($on ? 'ok' : 'info') . '" data-tv-label="' . $e($name . ':') . '">' . $e($words) . '</p>';
+        ? '<p data-tv-keep data-tv-status="ok" data-tv-label="Standalone:">No connectors active. Every figure here is from our own records (the order ledger, AI jobs, the crawler\'s cost ledger and calls, the Service register, the control ledger). Nothing waits on an outside service.</p>'
+        : '<p data-tv-keep data-tv-status="ok" data-tv-label="Connected:">QuickBooks is connected: payments recorded here are checked against it. Nothing is posted to it from this page; QuickBooks stays the books of record.</p>');
+    foreach ($con['lines'] as [$name, $on, $words]) $h .= '<p data-tv-keep data-tv-status="' . ($on ? 'ok' : 'info') . '" data-tv-label="' . $e($name . ':') . '">' . $e($words) . '</p>';
     $h .= '<p class="ak-note">Read only: no money moves and nothing is posted or fixed from here. What doesn\'t add up is listed under Unmatched and flagged items for the Accounting Manager to explain.</p></div>';
 
     // 1. this month's spend by service against its cap
@@ -75,16 +75,16 @@ function tv_admin_mod_money(PDO $pdo): string
     $cm = $now['community'];
     $h .= '<div class="ak-metrics"><div class="ak-metric"><b>' . $usd($now['total']) . '</b><span>Spent this month (' . $e(date('F')) . ')</span></div><div class="ak-metric"><b>' . $usd($now['revenue']) . '</b><span>Revenue last month</span></div>'
         . ($cm ? '<div class="ak-metric"><b>' . $usd($cm['spent'] ?? 0) . ' of ' . $usd($cm['budget'] ?? 0) . '</b><span>Community budget</span></div>' : '') . '</div>';
-    $h .= $now['covered'] ? '<p data-tv-status="ok" data-tv-label="Covered:">This month\'s spend so far is within last month\'s revenue (no income, no expense).</p>'
-        : '<p data-tv-status="bad" data-tv-label="Not covered:">This month\'s spend is past last month\'s revenue: it\'s flagged below. The caps are in the <a class="underline" href="/admin/config/register">Service register</a>.</p>';
-    if (!$now['register']) $h .= '<p data-tv-status="info" data-tv-label="Caps:">The Service register couldn\'t be read just now, so the caps aren\'t shown; the spend is from our own ledgers. Reload to try again.</p>';
+    $h .= $now['covered'] ? '<p data-tv-keep data-tv-status="ok" data-tv-label="Covered:">This month\'s spend so far is within last month\'s revenue (no income, no expense).</p>'
+        : '<p data-tv-keep data-tv-status="bad" data-tv-label="Not covered:">This month\'s spend is past last month\'s revenue: it\'s flagged below. The caps are in the <a class="underline" href="/admin/config/register">Service register</a>.</p>';
+    if (!$now['register']) $h .= '<p data-tv-keep data-tv-status="info" data-tv-label="Caps:">The Service register couldn\'t be read just now, so the caps aren\'t shown; the spend is from our own ledgers. Reload to try again.</p>';
     $rows = [];
     foreach ($now['rows'] as $k => $r) {
         $capW = []; $useW = [];
         foreach ($r['caps'] as $c) {
             $capW[] = $e($c['money'] ? $usd($c['cap']) : number_format($c['cap']) . ' ' . $c['unit']);
             $tone = $c['pct'] >= 95 ? 'bad' : ($c['pct'] >= 50 ? 'info' : 'ok');
-            $useW[] = '<span data-tv-status="' . $tone . '" title="' . $e($c['what']) . '">' . (int) $c['pct'] . '%' . ($c['money'] ? '' : ' (' . $e(number_format($c['used']) . ' ' . $c['unit']) . ')') . '</span>';
+            $useW[] = '<span class="ak-pill' . ($tone === 'ok' ? ' ok' : ($tone === 'bad' ? ' red' : '')) . '" title="' . $e($c['what']) . '">' . (int) $c['pct'] . '%' . ($c['money'] ? '' : ' (' . $e(number_format($c['used']) . ' ' . $c['unit']) . ')') . '</span>';
         }
         $rows[] = [$e(Bookkeeper::name($k)), $e($usd($r['usd'])), $capW ? implode('<br>', $capW) : '<span class="bk-src">No cap set</span>', $useW ? implode('<br>', $useW) : '<span class="bk-src">—</span>', '<span class="bk-src">' . $e($r['source']) . '</span>'];
     }
@@ -100,7 +100,7 @@ function tv_admin_mod_money(PDO $pdo): string
         $out = array_sum($spend['spend'][$m] ?? []); if ($i === 0) $out = max($out, (float) $now['total']);
         $net = $k['net'] / 100;
         $rows[] = [$e(Bookkeeper::monthWord($m)), $e($cents($k['charge']['c'] + $k['deposit']['c'])), $e($cents($k['refund']['c'] + $k['chargeback']['c'] - $k['chargeback_reversed']['c'])), $e($cents($k['net'])), $e($usd($out)),
-                   '<span data-tv-status="' . ($out <= $net || $out == 0.0 ? 'ok' : 'info') . '">' . $e($usd($net - $out)) . '</span>'];
+                   '<span class="ak-pill' . ($out <= $net || $out == 0.0 ? ' ok' : '') . '">' . $e($usd($net - $out)) . '</span>'];
     }
     $h .= '<div class="ak-card tv-bleed">' . $table(['Month', 'Paid in', 'Refunds and disputes', 'Kept', 'Out (our count)', 'Kept less out'], $rows)
         . '<p class="ak-note">In: the order ledger, test orders left out; sales include tax collected for the state. Out: our counts of what outside services cost (failed calls included); this month also counts flat plans and email. QuickBooks has the books: payment fees, cost of goods and what\'s paid out.</p></div>';
@@ -133,8 +133,8 @@ function tv_admin_mod_money(PDO $pdo): string
     $items = Bookkeeper::items($pdo, $flags);
     $open = count(array_filter($items, fn ($x) => $x['status'] === 'open'));
     $h .= '<h2 class="bk-h" id="bk-flags">Unmatched and flagged items</h2>';
-    $h .= $items ? '<p data-tv-status="' . ($open ? 'bad' : 'ok') . '" data-tv-label="' . ($open ? 'For the Accounting Manager:' : 'All looked at:') . '">' . ($open ? $open . ' item' . ($open === 1 ? '' : 's') . ' need' . ($open === 1 ? 's' : '') . ' a look: explain each, or accept it as it is. Nothing is adjusted by itself.' : 'Every flagged item has been explained or accepted.') . '</p>'
-        : '<p data-tv-status="ok" data-tv-label="Nothing flagged:">Our records add up in these months. A provider\'s own figure, recorded below, is checked against our count.</p>';
+    $h .= $items ? '<p data-tv-keep data-tv-status="' . ($open ? 'bad' : 'ok') . '" data-tv-label="' . ($open ? 'For the Accounting Manager:' : 'All looked at:') . '">' . ($open ? $open . ' item' . ($open === 1 ? '' : 's') . ' need' . ($open === 1 ? 's' : '') . ' a look: explain each, or accept it as it is. Nothing is adjusted by itself.' : 'Every flagged item has been explained or accepted.') . '</p>'
+        : '<p data-tv-keep data-tv-status="ok" data-tv-label="Nothing flagged:">Our records add up in these months. A provider\'s own figure, recorded below, is checked against our count.</p>';
     $opts = function (string $cur) use ($e): string { $o = ''; foreach (Bookkeeper::STATES as $k => [$w]) if ($k !== 'withdrawn') $o .= '<option value="' . $k . '"' . ($k === $cur ? ' selected' : '') . '>' . $e($w) . '</option>'; return $o; };
     $hist = function (string $key) use ($pdo, $e, $time): string {
         $l = Bookkeeper::history($pdo, $key); if (!$l) return '';
@@ -144,7 +144,7 @@ function tv_admin_mod_money(PDO $pdo): string
     foreach ($items as $k => $it) {
         [$word, $tone] = Bookkeeper::STATES[$it['status']] ?? ['Needs a look', 'bad'];
         $body = '<p>' . $e($it['why']) . '</p><p class="bk-src">Source: ' . $e($it['source']) . ' · ' . $e(Bookkeeper::monthWord($it['month'])) . '</p>'
-            . ($it['who'] !== '' ? '<p data-tv-status="' . $tone . '" data-tv-label="' . $e($word . ':') . '">' . ($it['note'] !== '' ? '“' . $e($it['note']) . '” ' : '') . '· ' . $e($it['who']) . ', ' . $time($it['at'], $it['tz']) . '</p>' : '')
+            . ($it['who'] !== '' ? '<p data-tv-keep data-tv-status="' . $tone . '" data-tv-label="' . $e($word . ':') . '">' . ($it['note'] !== '' ? '“' . $e($it['note']) . '” ' : '') . '· ' . $e($it['who']) . ', ' . $time($it['at'], $it['tz']) . '</p>' : '')
             . $form('status', '<input type="hidden" name="key" value="' . $e($k) . '"><select class="ak-in" name="status" aria-label="Its status">' . $opts($it['status']) . '</select><textarea class="ak-in" name="note" data-spell placeholder="What explains it, or why it\'s accepted as it is" aria-label="Note" maxlength="1000"></textarea>', 'Save its status')
             . $hist($k);
         $h .= tv_admin_fold($it['what'], $word . ($it['usd'] != 0.0 ? ' · ' . $usd($it['usd']) : ''), $tone, '', $body, $it['status'] === 'open');
