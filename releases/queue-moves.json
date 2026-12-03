@@ -2907,6 +2907,17 @@
    },
    "n": 272,
    "at": "2026-12-03T20:00:45Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
+   "what": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
+   "record": {
+    "kind": "result",
+    "body": "Live check (2026-12-03 20:02 UTC, read-only HEAD with no credentials): https://staging.trvgo.us/api/stg-csp.php answers 401, as does the staging root, so staging's .htaccess password does cover /api/. The unauthenticated-write path isn't reachable from outside today. Defence in depth (a token on the endpoint) is still worth doing: lower severity, for the PM agent's banding. staging.traversence.com doesn't resolve.",
+    "role": ""
+   },
+   "n": 273,
+   "at": "2026-12-03T20:01:51Z"
   }
  ]
 }
