@@ -706,3 +706,9 @@ steps 2–7 (#130–#147).
   - (4) Every session started names its ticket (#189, or the ticket under review), and the CEO is told before any start.
 
 - 2026-12-03 15:04 UTC, Jason's ruling, relayed by the CEO: "Notice should alert and trigger response so only what info is required to do that." No session (CEO, session manager or Builder) sends Jason a push or an email unless he must act. That means a Tier 5 ruling, a step only he can take, or something broken that only he can fix. Each notice holds only what he needs to act, plus the link to the exact place. No status or "it's live" notices. The site-side template change is ticketed (the newest queue move). Every new session's opening order carries this rule.
+
+- 2026-12-03 15:09 UTC, the CEO's usage order (Jason: "a session can chew up a lot of usage in an hour"). On every event it handles (a release change or a message), the session manager runs get_session for each working session. This is event-driven, not a timer (R38).
+  - Over 200k context: the session hands off at its next break.
+  - Cost rising more than about $10 within an hour, or a session looping on the same step: interrupt it and tell the CEO.
+  - Builder opening orders stay short and point to files.
+  - The overhaul Builder (472k) and the design-gate Builder (630k) were told to finish what's in flight, write a hand-off and be archived. Fresh Builders follow, one at a time, only for the next ticket.
