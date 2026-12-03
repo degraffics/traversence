@@ -6,12 +6,13 @@
 // Read-only by construction: after the sign-in, every request that isn't a GET or HEAD is refused in the browser.
 // TO_LOG=1 also prints each page's text into the run's log, for a session whose network can't fetch the artifact; that
 // session deletes the run's log once it has read it (Actions → the run → Delete logs; the MCP's delete_workflow_run_logs).
-// READ (one per run): board (the board, W1's page, the alarms); orders (Back-Office → Orders) or order (one order, ORDER_ID); meta: one table's columns and their
+// READ (one per run): board (the board, W1's page, the alarms); preflight (Pre-flight's lines); orders (Back-Office → Orders) or order (one order, ORDER_ID); meta: one table's columns and their
 // types from the admin's data API, TABLE its name only (letters, digits and _; the session manager, 2026-11-24, for M2's
 // order_ledger.kind).
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { SITE, ACC, staffIn, checkContext } from './check-kit.mjs';
+import { readQueue, OPEN_SECTIONS } from './live-read-queue.mjs';
 
 const READ = process.env.READ || 'orders';
 const ID = String(process.env.ORDER_ID || '').trim();
@@ -37,6 +38,8 @@ const PAGES = { orders: () => ['/admin/backoffice/orders'], order: () => (/^\d{1
   // the register and the workflows (the Data & Content session, 2026-11-27, at the CEO's ask: D.1 across 0181's area):
   // Modules (Service register), each service's stage, caps and paces; the Workflows page and each workflow's own page
   register: () => ['/admin/config/register'],
+  // Pre-flight (the CEO, 2026-12-03, #200 move 216): every line, as site:envdup and the GitHub tokens' expiry, read without Jason
+  preflight: () => ['/admin/config/preflight'],
   workflows: () => ['/admin/config/workflows', ...Array.from({ length: 16 }, (_, i) => `/admin/config/control/wf-W${i}`)],
   // one service's card on the register, opened in the page (its <details> set open; nothing pressed), by the name in the
   // order/run field ("Amazon Web Services"): the CEO's ask, 2026-11-27, for SES's stage, mode, cap and notices
@@ -102,16 +105,16 @@ try {
     }
   }
   if (READ === 'queue') {
-    const q = await p.evaluate(async () => {
+    const q = await p.evaluate(async ([secs, src]) => {
+      const readQueue = (0, eval)('(' + src + ')');   // live-read-queue.mjs's readQueue, run in the signed-in page
       const get = async (u) => { try { const r = await fetch(u, { credentials: 'same-origin' }); return await r.json(); } catch (e) { return { error: String(e) }; } };
-      const li = [...document.querySelectorAll('li.wq-it[data-wq-id]')].map((x) => ({ id: +x.dataset.wqId, st: x.dataset.wqSt, lane: x.dataset.wqLane || '' }));
-      const seen = new Set(); const tickets = [];
-      for (const t of li) { if (seen.has(t.id)) continue; seen.add(t.id); const r = await get(`/admin/api/data.php?action=row&table=control_gauge_tasks&id=${t.id}`); tickets.push({ ...t, row: r.row || r.data?.row || r }); }
+      const out = await readQueue(secs);
       const rel = []; for (let pg = 1; pg <= 30; pg++) { const r = await get(`/admin/api/data.php?action=rows&table=site_releases&sort=id&dir=desc&page=${pg}`); const rows = r.rows || r.data?.rows || []; rel.push(...rows); if (rows.length < 25) break; }
-      return { at: new Date().toISOString(), n: tickets.length, tickets, releases: rel };
-    });
+      return { at: new Date().toISOString(), ...out, releases: rel };
+    }, [OPEN_SECTIONS, readQueue.toString()]);
     writeFileSync(`${OUT}/queue.json`, JSON.stringify(q));
-    console.log(`queue: ${q.n} tickets on the board, ${q.releases.length} release records`);
+    console.log(`queue: ${q.n} open tickets, ${q.releases.length} release records${q.errors.length ? '; not read: ' + q.errors.slice(0, 5).join('; ') : ''}`);
+    if (!q.n) fail('The queue export read no tickets: ' + (q.errors[0] || 'no rows'));
     if (process.env.TO_LOG === '1') { console.log('::group::queue.json'); console.log('QUEUEJSON ' + JSON.stringify(q)); console.log('::endgroup::'); }
   }
   await ctx.close();
