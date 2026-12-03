@@ -31,4 +31,17 @@ QueueDispatch::record($pdo, $tid, 'CIO (session_I)', 'decision', 'Tier 4 review 
 $src = (string) file_get_contents("$S/app/lib/Releases.php");
 $t('a ruling opens the Founder\'s Decision Brief (briefFor), never a straight Tier 5 for every territory', str_contains($src, "if (\$rv['verdict'] === 'ruling') { self::briefFor(") && !str_contains($src, "if (\$t3 !== '') { self::briefFor("));
 $t('git releases remember their Work ticket (wqticket)', str_contains($src, "'wqticket:' . \$id"));
+// the Bookkeeper documents money, never handles it (Jason, 2026-12-03, on #184)
+$f = fn ($src) => ['app/lib/Bookkeeper.php' => [$src, null]];
+$t('a Bookkeeper read is fine', Releases::bookkeeperWrites($f("<?php \$pdo->query('SELECT * FROM order_ledger');")) === '');
+$t('a Bookkeeper write to the ledger fails its checks', str_contains(Releases::bookkeeperWrites($f("<?php \$pdo->exec('INSERT INTO order_ledger (a) VALUES (1)');")), 'writes to order_ledger'));
+$t('a Bookkeeper UPDATE of orders fails', str_contains(Releases::bookkeeperWrites($f("<?php \$pdo->exec('UPDATE orders SET paid = 1');")), 'writes to orders'));
+$t('a Bookkeeper call to QuickBooks fails', str_contains(Releases::bookkeeperWrites($f("<?php QuickBooksPay::charge(1);")), 'calls QuickBooks'));
+$t('another file\'s write is not the Bookkeeper\'s guard', Releases::bookkeeperWrites(['app/lib/Orders.php' => ["<?php \$pdo->exec('UPDATE orders SET a = 1');", null]]) === '');
+$t('the Bookkeeper\'s files are known', Releases::touchesBookkeeper(['app/admin/bookkeeper-console.php']) && !Releases::touchesBookkeeper(['app/lib/Orders.php']));
+$rb = $rid + 10; $pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['wqticket:' . $rb, (string) $tid]);
+$w = Releases::tier4Gate($pdo, ['id' => $rb] + $r, 'bookkeeper');
+$t('its calculations wait for the Accounting Manager\'s review, not the CFO', str_contains($w, 'Accounting Manager') && !str_contains($w, 'CFO'));
+QueueDispatch::record($pdo, $tid, 'Accounting Manager (session_A)', 'decision', 'Review of release #' . $rb . ': pass. Totals match the ledger report.');
+$t('the Accounting Manager\'s pass lets it go on', Releases::tier4Gate($pdo, ['id' => $rb] + $r, 'bookkeeper') === '');
 echo "\n$ok passed, $bad failed\n"; exit($bad ? 1 : 0);

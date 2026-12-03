@@ -1738,7 +1738,9 @@ final class Releases
         // themselves once staging's checks and the advocates pass; one that touches a high-risk territory waits for its Tier 4
         // executive's review (decisions/0180 §3-§4, tier4Gate; #188), and comes to the Founder as a Decision Brief only when
         // that review says it needs a Founder ruling (Tier 5).
+        if (($bw = self::bookkeeperWrites($files)) !== '') return $bw;   // the Bookkeeper only documents (Jason, 2026-12-03, on #184)
         $t3 = ReleaseKind::territory(array_keys($files), $files);
+        if ($t3 === '' && self::touchesBookkeeper(array_keys($files))) $t3 = 'bookkeeper';   // its calculations: the Accounting Manager's review
         if ($t3 !== '' && ($why4 = self::tier4Gate($pdo, $r, $t3)) !== '') return $why4;   // its Tier 4 review first (decisions/0180 §3-§4; #188)
         // Jason's ruling 1 (2026-11-28): only a migration that changes or removes rows (its "data_reason") waits as data; adding rows goes live on its checks
         if (ReleaseKind::changesRows($files)) return 'its migration changes or removes rows (UPDATE or DELETE, with its data_reason): it waits in the daily batch for the Founder.';
@@ -1761,17 +1763,37 @@ final class Releases
      * the executive's words; ruling → today's Decision Brief for the Founder (Tier 5). None yet → it waits, the hold naming who
      * reviews it and how. Real money moving keeps 0178's person (§4.1): this only lets code go live. '' to go on; else why it waits.
      */
-    public const TIER4_EXEC = ['money' => 'CFO', 'data' => 'CIO', 'privacy' => 'CIO', 'address' => 'CTO', 'nations' => 'Privacy & 0066 Guards', 'mission' => 'CMO', 'deadlock' => 'CEO'];
+    public const TIER4_EXEC = ['bookkeeper' => 'Accounting Manager', 'money' => 'CFO', 'data' => 'CIO', 'privacy' => 'CIO', 'address' => 'CTO', 'nations' => 'Privacy & 0066 Guards', 'mission' => 'CMO', 'deadlock' => 'CEO'];
+
+    /** The Bookkeeper's own files (Jason's ruling of 2026-12-03 on #184: it documents, it never handles money). */
+    public const BOOKKEEPER_FILES = ['app/lib/Bookkeeper.php', 'app/admin/bookkeeper-console.php'];
+
+    public static function touchesBookkeeper(array $paths): bool { return (bool) array_intersect($paths, self::BOOKKEEPER_FILES); }
+
+    /**
+     * The Bookkeeper's guard: any write from its files to order, payment or ledger tables, or any call to QuickBooks, fails
+     * the release's checks (Jason, 2026-12-03, recorded on #184; the CEO's order on #188). '' when none; else why it fails.
+     */
+    public static function bookkeeperWrites(array $files): string
+    {
+        $hits = [];
+        foreach (self::BOOKKEEPER_FILES as $p) {
+            if (!isset($files[$p])) continue; $src = (string) $files[$p][0];
+            if (preg_match_all('/\b(INSERT\s+INTO|UPDATE|DELETE\s+FROM|REPLACE\s+INTO)\s+`?(orders|order_\w+|subscription\w*|wallet_\w+|payments?\w*|\w*ledger\w*|account_domains)`?/i', $src, $m)) foreach ($m[2] as $t) $hits[] = basename($p) . ' writes to ' . strtolower($t);
+            if (preg_match('/\b(QuickBooksPay|QuickBooks)::|quickbooks\.api\.intuit\.com/i', $src)) $hits[] = basename($p) . ' calls QuickBooks';
+        }
+        return $hits ? 'Fails its checks: the Bookkeeper only documents money, it never writes or posts it (Jason, 2026-12-03, on #184): ' . implode('; ', array_unique($hits)) . '.' : '';
+    }
 
     public static function tier4Review(PDO $pdo, int $rid): ?array
     {
         $tid = 0; try { $st = $pdo->prepare('SELECT v FROM site_release_settings WHERE k = ?'); $st->execute(['wqticket:' . $rid]); $tid = (int) $st->fetchColumn(); } catch (Throwable $e) {}
         if ($tid < 1) return null;
         try {
-            $st = $pdo->prepare("SELECT session, role, at, body FROM control_ticket_sessions WHERE task_id = ? AND kind = 'decision' AND body LIKE ? ORDER BY id DESC LIMIT 1");
-            $st->execute([$tid, 'Tier 4 review of release #' . $rid . ':%']);
+            $st = $pdo->prepare("SELECT session, role, at, body FROM control_ticket_sessions WHERE task_id = ? AND kind = 'decision' AND (body LIKE ? OR body LIKE ?) ORDER BY id DESC LIMIT 1");
+            $st->execute([$tid, 'Tier 4 review of release #' . $rid . ':%', 'Review of release #' . $rid . ':%']);
             if ($x = $st->fetch(PDO::FETCH_ASSOC)) {
-                $v = preg_match('/^Tier 4 review of release #\d+:\s*(pass|hold|ruling)\b\.?\s*(.*)$/is', (string) $x['body'], $m) ? strtolower($m[1]) : 'hold';
+                $v = preg_match('/^(?:Tier 4 review|Review) of release #\d+:\s*(pass|hold|ruling)\b\.?\s*(.*)$/is', (string) $x['body'], $m) ? strtolower($m[1]) : 'hold';
                 return ['ticket' => $tid, 'verdict' => $v, 'words' => trim((string) ($m[2] ?? '')), 'by' => (string) $x['session'], 'role' => (string) $x['role'], 'at' => (string) $x['at']];
             }
         } catch (Throwable $e) {}
@@ -1785,6 +1807,7 @@ final class Releases
         if ($rv === null) return 'it touches a high-risk territory (' . $area . ') and names no Work ticket for its Tier 4 review: send it again with "ticket" in its release.json (no ticket, no work).';
         $by = $rv['by'] !== '' ? $rv['by'] : '';
         $okRole = $by !== '' && (stripos($by, $exec) === 0 || stripos((string) $rv['role'], $exec) === 0);   // only the territory's own executive's record counts
+        if ($area === 'bookkeeper' && ($rv['verdict'] === '' || !$okRole)) return 'Held: it changes the Bookkeeper\'s calculations, so it waits for the Accounting Manager\'s review (Jason, 2026-12-03, on #184), recorded on ticket #' . $rv['ticket'] . ' (queue.py record ' . $rv['ticket'] . ' decision --as "Accounting Manager (<session>)" --note "Review of release #' . $rid . ': pass. <what was checked>").';
         if ($rv['verdict'] === '' || !$okRole) return 'Held: it touches ' . $area . ', so it waits for the ' . $exec . '\'s Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #' . $rv['ticket'] . ' (queue.py record ' . $rv['ticket'] . ' decision --as "' . $exec . ' (<session>)" --note "Tier 4 review of release #' . $rid . ': pass. Prior Ruling Check: <ADR §>").';
         if ($rv['verdict'] === 'ruling') { self::briefFor($pdo, $r, $area); return 'the ' . $exec . '\'s Tier 4 review found it needs a Founder ruling (Tier 5): a Decision Brief in the Work queue.' . ($rv['words'] !== '' ? ' (' . mb_substr($rv['words'], 0, 200) . ')' : ''); }
         if ($rv['verdict'] === 'hold') return 'Held by the ' . $exec . '\'s Tier 4 review' . ($rv['words'] !== '' ? ': ' . mb_substr($rv['words'], 0, 240) : '') . ' (ticket #' . $rv['ticket'] . ').';
@@ -1825,7 +1848,9 @@ final class Releases
         if ($ba !== true) return 'task #' . (int) $tk . '\'s build hasn\'t been passed by the advocates (the before-and-after check' . (BeforeAfter::on($pdo) ? '' : ' is off') . '), and an agent\'s release never goes live unchecked.';
         $files = [];
         foreach (array_keys($r['files']) as $p) { $new = @file_get_contents(self::dir((int) $r['id']) . '/new/' . $p); $old = is_file(self::liveRoot() . '/' . $p) ? @file_get_contents(self::liveRoot() . '/' . $p) : null; $files[$p] = [(string) $new, $old === false ? null : $old]; }
-        if (($t3 = ReleaseKind::territory(array_keys($files), $files)) !== '' && ($why4 = self::tier4Gate($pdo, $r, $t3)) !== '') return 'task #' . (int) $tk . '\'s build: ' . $why4;   // its Tier 4 review first (#188)
+        if (($bw = self::bookkeeperWrites($files)) !== '') return 'task #' . (int) $tk . '\'s build: ' . $bw;
+        $t3 = ReleaseKind::territory(array_keys($files), $files); if ($t3 === '' && self::touchesBookkeeper(array_keys($files))) $t3 = 'bookkeeper';
+        if ($t3 !== '' && ($why4 = self::tier4Gate($pdo, $r, $t3)) !== '') return 'task #' . (int) $tk . '\'s build: ' . $why4;   // its Tier 4 review first (#188)
         if (TeamRunner::reach($pdo) === 'backend') {
             $front = array_values(array_filter(array_keys($files), fn ($p) => !TeamRunner::backendFile($pdo, $p, $files[$p][1] === null, (string) $files[$p][0])));
             if ($front) return 'task #' . (int) $tk . '\'s build reaches past the backend (' . mb_substr(implode(', ', $front), 0, 200) . ') while the Team says Backend only.';

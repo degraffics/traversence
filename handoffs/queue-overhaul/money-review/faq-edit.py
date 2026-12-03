@@ -9,7 +9,7 @@ n = ("Those never go live by themselves. Since Dec 3, 2026 each waits for its ex
      "Its line on the Releases page says it's held, who reviews it and on which Work ticket. The executive records the review on the release's ticket: "
      "a pass lets it go live on its checks (its record says \"Kept in Tier 4 by the Prior Ruling Check\"), a hold keeps it with the executive's reason, "
      "and only a review that finds it needs a Founder ruling sends it to the Founder as a Decision Brief (Tier 5) in the Work queue. "
-     "Real money moving still always needs a person (decisions/0178).")
+     "Real money moving still always needs a person (decisions/0178). The Bookkeeper only documents money: a release that would make it write to orders, payments or the ledger, or call QuickBooks, fails its checks, and a change to its calculations waits for the Accounting Manager's review.")
 assert s.count(o) == 1
 open(out, 'w', encoding='utf-8').write(s.replace(o, n))
 print('faq: 1 edit')
