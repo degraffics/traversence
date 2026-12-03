@@ -26,7 +26,7 @@ That is part of the fix ticket below. Until it's live, the CEO or PM copies each
 |---|---|---|---|
 | 135 | Hosting, after B.6's test | The brief's options depend on B.6's capacity test (launch plan B.6), which hasn't run; 0163 already sets the fallback (a read-only copy served from Cloudflare or the Fly edge when Bluehost is down) | Back to Planning; briefed only if B.6 fails |
 
-## Open: briefed (6), one screen each, recommended option first
+## Open: briefed (6 written; 4 remain for Jason: #127, #128, #131, #134. #124 is on hold and #133 already set), one screen each, recommended option first
 
 ### #124 Which priced items sell on Jan 1 (F.3)
 > **On hold (Jason, 2026-12-03 ~16:05 UTC):** "I am actually reworking this so it needs to be pulled and I will bring my thoughts to CEO once I am ready." Pulled from Needs Founder and parked, not withdrawn. Nothing is built or briefed on plan sales until he brings it to the CEO. The brief below is kept for the record only.
@@ -66,6 +66,7 @@ That is part of the fix ticket below. Until it's live, the CEO or PM copies each
 - **Cost:** A $0 now; B the attorney's fee.
 
 ### #133 The revenue mix (H.3)
+> **Already set; withdrawn (Jason, 2026-12-03 ~16:12 UTC):** "133 was addressed, it should have the new tiers and all of the shop details for adding and upgrades." Sources: commercial.md §1.1 (five tiers), 0108, 0169. This brief should not have been written (it was logged as an incident on #201). What's left is a Tier 1–2 doc fix: commercial.md §4/§6 are rewritten from those sources. That has its own ticket, which waits behind #124's hold. Kept here for the record only.
 - **Decision:** the target revenue mix across the five tiers, for commercial.md §4/§6 (out of date since 10-15).
 - **Why it needs you:** commercial targets are the Founder's (0180 §2: new policy).
 - **High-risk line:** The mission's boundaries (zero-commission commitment).
