@@ -55,7 +55,7 @@ $t('a page change: held at Planning, the hold names the mockup first', $d['state
 $t('… and the PM\'s approval', str_contains($T['hold'], 'design approval from the Project Manager (8)'));
 $t('a person\'s move is held the same way (GaugeTasks::gate)', str_contains($throws(fn () => GaugeTasks::move($pdo, $p, 'building', 'Jason')), 'mockup at 1280 and 390'));
 $s = DesignGate::state($pdo, GaugeTasks::task($pdo, $p));
-$t('the PM\'s rule names the Simplicity Guardian, the Editor and the member and guest advocates', isset($s['named']['cognitive-load'], $s['named']['content-editor'], $s['named']['advocate-member'], $s['named']['advocate-guest']) && !isset($s['named']['advocate-staff-views']));
+$t('the PM\'s rule names the UI/UX reviewer, the Simplicity Guardian, the Editor and the member and guest advocates', isset($s['named']['ui-ux-reviewer'], $s['named']['cognitive-load'], $s['named']['content-editor'], $s['named']['advocate-member'], $s['named']['advocate-guest']) && !isset($s['named']['advocate-staff-views']));
 $t('a review before any mockup is refused', str_contains($throws(fn () => DesignGate::record($pdo, $p, 'review', 'cognitive-load', 'S1', 'pass')), 'no mockup'));
 $t('a mockup without both sizes is refused', str_contains($throws(fn () => DesignGate::record($pdo, $p, 'mockup', '', 'Designer', '', '', 'design/plans-1280.png')), '1280 and at 390'));
 DesignGate::record($pdo, $p, 'mockup', '', 'Designer (s-d)', '', 'from Done when', 'design/plans-renew-1280.png design/plans-renew-390.png');
@@ -89,6 +89,9 @@ $t('an admin page: the Staff Views advocate is named, not the guest', isset($s['
 DesignGate::record($pdo, $a, 'name', 'privacy-guards', 'PM', '', 'the session id is shown');
 DesignGate::record($pdo, $a, 'unname', 'content-editor', 'PM', '', 'no words change, a column only');
 $s = DesignGate::state($pdo, GaugeTasks::task($pdo, $a));
+DesignGate::record($pdo, $a, 'name', 'release-qa-lead', 'PM', '', 'its failure states');
+$s = DesignGate::state($pdo, GaugeTasks::task($pdo, $a));
+$t('the PM can name the Release & QA Engineering Lead', isset($s['named']['release-qa-lead']));
 $t('the PM adds the Privacy Guards and takes the Editor off, with its reason', isset($s['named']['privacy-guards']) && !isset($s['named']['content-editor']));
 $t('taking one off needs a reason', str_contains($throws(fn () => DesignGate::record($pdo, $a, 'unname', 'cognitive-load', 'PM')), 'Say why'));
 $w = $mk('Rename the cards on the crawler page', 'clearer', 'the word cards');

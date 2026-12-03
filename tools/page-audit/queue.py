@@ -14,6 +14,7 @@ No release per move. New work is a ticket first.
     python3 tools/page-audit/queue.py stage   <id> <planning|building|implementation|confirmation> [--note "why"]
     python3 tools/page-audit/queue.py free    <id> [--note "why"]       # given back to the queue
     python3 tools/page-audit/queue.py due     <id> <YYYY-MM-DD|none>    # its due date
+    python3 tools/page-audit/queue.py goal    <id> "<its goal>"          # its goal, e.g. its Launch Checklist item (#185, #194)
     python3 tools/page-audit/queue.py adr     <id> <0179[,0180…]|none>  # the decisions it rests on (none: No decision applies)
     python3 tools/page-audit/queue.py withdraw <id> --note "why"         # withdrawn with its reason (a duplicate, not needed)
     python3 tools/page-audit/queue.py batch <moves.json>                # several moves in one commit: a list of moves as above
@@ -83,7 +84,7 @@ def move_of(a):
         m['what'] = a.what
     else:
         raise SystemExit('Which ticket? Its number, or --what "<its exact title>".')
-    if a.cmd in ('take', 'release', 'stage', 'lane', 'record', 'ask', 'design'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
+    if a.cmd in ('take', 'release', 'stage', 'lane', 'record', 'ask', 'design', 'goal'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
         import ticket as ticket_rule
         why = ticket_rule.check(m.get('id') or m.get('what'), ticket_rule.DOCS if not a.local else os.getcwd())
         if why and not (a.cmd == 'stage' and 'is at' in why):
@@ -100,6 +101,10 @@ def move_of(a):
         if not (a.note or '').strip():
             raise SystemExit('Say why it is withdrawn: --note "…" (kept with the ticket).')
         m['withdraw'] = a.note[:300]
+    elif a.cmd == 'goal':
+        if not (a.arg or '').strip():
+            raise SystemExit('Say its goal: goal <id> "<its Launch Checklist item or goal>".')
+        m['goal'] = a.arg.strip()[:400]
     elif a.cmd == 'due':
         if a.arg != 'none':
             datetime.date.fromisoformat(a.arg or '')
@@ -180,7 +185,7 @@ def commit(apply, msg, local):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
-    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'batch', 'list'])
+    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'batch', 'list'])
     p.add_argument('--type', choices=['issue', 'idea', 'rules', 'report'])
     p.add_argument('--words')
     p.add_argument('--ref', action='append')

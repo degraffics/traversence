@@ -2278,13 +2278,20 @@ return [
         'filters' => [['what', 'Show', ['' => 'Everything', 'stored' => 'Stored', 'updated' => 'Updated', 'review' => 'Sent to Review', 'refused' => 'Refused']]],
         'list' => function (PDO $pdo, array $q) { require_once __DIR__ . '/control-console.php'; return tv_cb_proc_records($pdo, $q); },
     ],
-    // the Work queue as a table (Jason, 2026-12-03, the overhaul's §2): one section's rows (?sec=needs|active|ready|backlog|done),
-    // searched and filtered here, sorted and paged by the kit's list; its presses go to the board's own control API (qassign …)
+    // the Work queue as a table (#186; design/work-queue-table revision 2): its rows by section, the search and Filters, and
+    // their counts, from the server (tv_cb_wq_list); the page draws them. Acts: Request session, and an assign's Undo.
     'config/wq' => [
-        'title' => 'Work queue', 'view' => ['min' => 'executive', 'depts' => []], 'open' => 'lead', 'count_by' => 'show',
-        'columns' => [['ref', 'ID', 'text'], ['title', 'Title', 'name'], ['stage', 'Stage', 'text'], ['role', 'Assigned role', 'text'], ['area', 'Area', 'text'], ['status', 'Status', 'status'], ['last', 'Last activity', 'when'], ['launch', 'Launch', 'text'], ['age', 'Age', 'text'], ['next', 'Next action', 'action']],
-        'filters' => [['show', 'Show', ['' => 'Everything', 'held' => 'Held, with its reason', 'late' => 'Late', 'stale' => 'Stale', 'mine' => 'With the Project Manager', 'launch' => 'Launch', 'after' => 'After launch', 'money' => 'Money and bookkeeping', 'engineering' => 'Engineering and UI', 'work' => 'Work tickets', 'audit' => 'Audit tickets', 'resolution' => 'Resolution tickets']]],
+        'title' => 'Work queue', 'view' => ['min' => 'executive', 'depts' => []], 'edit' => ['min' => 'executive', 'depts' => []], 'open' => 'lead',
+        'columns' => [['status', 'Status', 'status'], ['ref', 'ID', 'text'], ['title', 'Title', 'name'], ['stage', 'Stage', 'text'], ['role', 'Assigned role', 'text'], ['area', 'Area', 'text'], ['age', 'Age', 'text'], ['next', 'Next action', 'action']],
         'list' => function (PDO $pdo, array $q) { require_once __DIR__ . '/control-console.php'; return tv_cb_wq_list($pdo, $q); },
+        'get' => function (PDO $pdo, int $id) { require_once __DIR__ . '/../lib/GaugeTasks.php'; $t = GaugeTasks::task($pdo, $id); return $t ? ['title' => '#' . $id . ' ' . (string) $t['what']] : null; },
+        'act' => function (PDO $pdo, int $id, string $key, array $in, int $uid = 0) {
+            require_once __DIR__ . '/control-console.php'; require_once __DIR__ . '/../lib/GaugeTasks.php';
+            $who = (string) (Access::staff()['name'] ?? ''); if ($who === '') { require_once __DIR__ . '/../lib/TeamRoster.php'; $who = TeamRoster::whoName($pdo, $uid); }
+            if ($key === 'request') return tv_cb_wq_request($pdo, $id, $who);
+            if ($key === 'unassign') return tv_cb_wq_unassign($pdo, $id, (string) ($in['was'] ?? ''), (string) ($in['now'] ?? ''), $who);
+            throw new InvalidArgumentException('Unknown action.');
+        },
     ],
     'config/ledger' => [
         'title' => 'Ledger', 'view' => ['min' => 'executive', 'depts' => []], 'open' => 'detail', 'count_by' => 'show',

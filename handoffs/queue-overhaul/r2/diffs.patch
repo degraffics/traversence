@@ -1,0 +1,630 @@
+--- ../undo/app/admin/control-console.php	2026-12-03 14:45:52.823621134 +0000
++++ app/admin/control-console.php	2026-12-03 14:44:59.508446586 +0000
+@@ -1717,6 +1717,295 @@
+     return $h . '</div></div></div>';
+ }
+ 
++/**
++ * The Work queue as a table (Jason, 2026-12-03, the overhaul's §2; Work ticket #186), built to its approved mockup
++ * (design/work-queue-table, revision 2: the design gate's passes, queue moves 96–99, and Release & QA's map, move 93).
++ * One search and one Filters over four folds (Needs Founder and Active now open; Ready to run and Backlog and stale
++ * closed), then the week's closed ones. Each row: status, ID, title (with its sub-line, and the session working it),
++ * stage, the assigned role's pill (with "· PM": the Project Manager is on every ticket), area, its age, the next action
++ * and ⋯. The rows, the filters' counts and paging come from the server (the config/wq tool, tv_cb_wq_list); the page
++ * draws them (admin-control.js), as cards on a phone.
++ */
++const TV_WQ_SECTIONS = [
++    // key => [name, what it holds, open by default, its age column]
++    'needs' => ['Needs Founder', 'Tier 5: rulings only you can make', true, 'Waiting for'],
++    'active' => ['Active now', 'a session is working on it', true, 'Working for'],
++    'ready' => ['Ready to run', 'Building and held by a role; Request session asks the session manager to start one', false, 'Ready for'],
++    'backlog' => ['Backlog and stale', 'Planning with no session. Stale: no activity for 7+ days and past due, or a duplicate', false, 'Quiet for'],
++    'done' => ['Done and withdrawn this week', 'closed in the last 7 days, by its own check or withdrawn with a reason', false, 'Closed'],
++];
++
++/**
++ * The roster of record, V12 (Jason's Tier 5 ruling of 2026-12-02: 36 roles, eight middle managers, no IT Manager; 0180's note
++ * of 2026-12-03 (1); research/ai-results/w6-wave1/tv12-roster-map.md): name => layer. Until ticket #177 writes V12 into the
++ * Team (TeamRoster), the Team's own active names are read beside it and any V12 doesn't name is left out.
++ */
++const TV_WQ_V12 = ['Founder' => 1, 'CEO' => 2, 'COO' => 2, 'CFO' => 2, 'CTO' => 2, 'CIO' => 2, 'CMO' => 2,
++    'Project Manager' => 3, 'Customer Service Manager' => 3, 'Accounting Manager' => 3, 'Release & QA Engineering Lead' => 3, 'Data & Trust Governance Lead' => 3,
++    'Editorial Director' => 3, 'Marketing Director' => 3, 'Sales Director' => 3,
++    'Intake, Backlog & Prioritization Lead' => 4, 'Cognitive Load & Simplicity Guardian' => 4, 'Operations & Policy Director' => 4, 'Order & Fulfillment Lead' => 4,
++    'Customer Support Specialists' => 4, 'Finance, Tax & Billing Ops' => 4, 'System Architect' => 4, 'Build & QA Sessions' => 4, 'Staging & Release Workers' => 4,
++    'Operations & Reconciliation Manager' => 4, 'Schema & Migration Guards' => 4, 'Privacy & Decision 0066 Guards' => 4, 'Data & Ingestion Quality Specialist' => 4,
++    'Trust, Safety & Dispute Specialist' => 4, 'Front-End Content Writers' => 4, 'Public UI/UX Designers' => 4, 'Executive Translator & Briefing Lead' => 4,
++    'Brand & Campaign Strategists' => 4, 'SEO, Taxonomy & Funnel Analysts' => 4, 'Merchant Onboarding Specialists' => 4, 'Partnerships & Retention Leads' => 4];
++/** The Team's older names for the same V12 roles (a stored owner or lane shows its V12 name). */
++const TV_WQ_ALIAS = ['Chief Executive Officer' => 'CEO', 'Chief Operating Officer' => 'COO', 'Chief Financial Officer' => 'CFO', 'Chief Technology Officer' => 'CTO',
++    'Chief Information Officer' => 'CIO', 'Chief Marketing Officer' => 'CMO', 'Founder / Chair' => 'Founder', 'Founder/Chair' => 'Founder', 'IT Manager' => 'Release & QA Engineering Lead',
++    'Ops & Reconciliation Manager' => 'Operations & Reconciliation Manager', 'UI/UX Designers' => 'Public UI/UX Designers'];
++/**
++ * Area → who should have it (Release & QA's map, queue move 93, from the V12 map; the FRD's §2): the area's Tier 3 manager
++ * first, the Project Manager second, then its two Tier 4 reports; never the Customer Service Manager by default. key =>
++ * [the Area column's word, what it's about (words), its roles]. Engineering is the default; the first that matches wins.
++ */
++const TV_WQ_AREAS = [
++    'crawler' => ['Crawler', '~\b(crawl\w*|common crawl|ingest\w*|indexer|research queue|datasets?)\b~i', ['Data & Trust Governance Lead', 'Project Manager', 'Data & Ingestion Quality Specialist', 'Schema & Migration Guards']],
++    'money' => ['Money', '~\b(money|bookkeep\w*|ledger|quickbooks|billing|invoices?|refunds?|payouts?|payments?|pric(e|es|ing)|purchases?|tax|accounting)\b|\$\d|/admin/backoffice/money~i', ['Accounting Manager', 'Project Manager', 'Finance, Tax & Billing Ops', 'CFO']],
++    'privacy' => ['Privacy', '~\b(privacy|private data|personal data|0066|nations?|tribal|sacred)\b~i', ['Data & Trust Governance Lead', 'Project Manager', 'Privacy & Decision 0066 Guards', 'Trust, Safety & Dispute Specialist']],
++    'launch' => ['Launch', '~\b(launch gates?|go or no-go|launch checklist|jan(uary)? 1)\b~i', ['Project Manager', 'Intake, Backlog & Prioritization Lead', 'Operations & Policy Director', 'COO']],
++    'search' => ['Search', '~\b(seo|search console|sitemaps?|search lock|rankings?|campaigns?|marketing)\b~i', ['Marketing Director', 'Project Manager', 'SEO, Taxonomy & Funnel Analysts', 'Brand & Campaign Strategists']],
++    'sales' => ['Sales', '~\b(storefronts?|merchants?|sales|partners?(hips?)?|trvgo|listing plans?)\b~i', ['Sales Director', 'Project Manager', 'Merchant Onboarding Specialists', 'Partnerships & Retention Leads']],
++    'support' => ['Support', '~\b(orders?|customers?|fulfil\w*|shipping|support requests?)\b~i', ['Customer Service Manager', 'Project Manager', 'Customer Support Specialists', 'Order & Fulfillment Lead']],
++    'guides' => ['Guides', '~\b(guides?|articles?|wording|copy ?writ\w*|editorial|faq)\b~i', ['Editorial Director', 'Project Manager', 'Front-End Content Writers', 'Public UI/UX Designers']],
++    'queue' => ['Queue', '~\b(work queue|tickets?|dispatch\w*|backlog|roster|intake)\b~i', ['Project Manager', 'Intake, Backlog & Prioritization Lead', 'Operations & Policy Director', 'COO']],
++    'engineering' => ['Engineering', '', ['Release & QA Engineering Lead', 'Project Manager', 'Build & QA Sessions', 'Staging & Release Workers']],
++];
++/** The lanes the Team routes by (TeamRoster::LANES) → their area. */
++const TV_WQ_LANE_AREA = ['accounting-manager' => 'money', 'customer-service-manager' => 'support', 'sales-director' => 'sales', 'marketing-director' => 'search', 'editorial-director' => 'guides', 'it-manager' => 'engineering', 'project-manager' => ''];
++
++/** A role's one V12 name ('' when it isn't a role: a session or a person). */
++function tv_cb_wq_v12(string $name): string
++{
++    $n = trim(preg_replace('/^system · /', '', $name)); $n = TV_WQ_ALIAS[$n] ?? $n;
++    return isset(TV_WQ_V12[$n]) ? $n : '';
++}
++
++/** Where a ticket belongs: [area key, the Area column's word, its suggested roles (4, best first)]. */
++function tv_cb_wq_route(array $t): array
++{
++    $lane = (string) ($t['lane'] ?? '');   // a lane set on it (queue.py lane), never one guessed from its path
++    if (($k = TV_WQ_LANE_AREA[$lane] ?? '') !== '' && $lane !== 'it-manager') return [$k, TV_WQ_AREAS[$k][0], TV_WQ_AREAS[$k][2]];
++    if ((string) ($t['flag'] ?? '') === 'money') return ['money', 'Money', TV_WQ_AREAS['money'][2]];
++    $text = implode(' ', [(string) ($t['what'] ?? ''), (string) ($t['why'] ?? ''), (string) ($t['goal'] ?? '')]);
++    foreach (TV_WQ_AREAS as $k => [$word, $re, $roles]) if ($re !== '' && preg_match($re, $text)) return [$k, $word, $roles];
++    $roles = TV_WQ_AREAS['engineering'][2];
++    if (preg_match('/\b(page|layout|button|table|css|390|phone|mockup|design)\b/i', $text)) $roles = ['Release & QA Engineering Lead', 'Project Manager', 'Public UI/UX Designers', 'Build & QA Sessions'];
++    return ['engineering', 'Engineering', $roles];
++}
++
++/**
++ * Every role the Assign menu can show (Show all N roles), in V12's order, each [name, why it can't be chosen here or '']:
++ * an executive is the CEO's to assign (0180 §5) and the Founder is reached only through a Tier 5 brief (R20).
++ */
++function tv_cb_wq_roles(PDO $pdo): array
++{
++    $have = [];
++    try { require_once __DIR__ . '/../lib/TeamRoster.php'; foreach (TeamRoster::all($pdo) as $r) if ((string) ($r['status'] ?? '') === 'active' && ($v = tv_cb_wq_v12((string) $r['name'])) !== '') $have[$v] = true; } catch (Throwable $x) {}
++    $out = [];
++    foreach (TV_WQ_V12 as $n => $layer) $out[] = [$n, $n === 'Founder' ? 'Only a Tier 5 ruling goes to the Founder, through the CEO (R20)' : ($layer === 2 ? 'Only the CEO assigns an executive (0180 §5)' : '')];
++    return $out;
++}
++
++/** Two letters for a role's mark (Release & QA Engineering Lead → RQ; CFO → CF). */
++function tv_cb_wq_ini(string $n): string
++{
++    $w = array_values(array_filter(preg_split('/[\s,&\/]+/', $n), fn ($x) => $x !== '' && !in_array(strtolower($x), ['and', 'of', 'the'], true)));
++    if (count($w) === 1) return strtoupper(substr($w[0], 0, 2));
++    return strtoupper(substr($w[0], 0, 1) . substr($w[1], 0, 1));
++}
++
++/** Launch or After launch (Jason's Tier 5 ruling, 2026-12-03, 0181's note): provisional until the Launch Checklist exists. */
++function tv_cb_wq_launch(array $t, string $parentWhat = ''): string
++{
++    $text = (string) $t['what'] . ' ' . (string) $t['why'] . ' ' . $parentWhat;
++    if (preg_match('/\blaunch (gate|checklist)\b|\bgate [1-6]\b|^Launch gate/i', $text)) return 'Launch: a Launch Checklist item (provisional)';
++    if ((string) ($t['flag'] ?? '') === 'money' || preg_match('/\b(money|refunds?|payments?|charges?|billing)\b/i', $text)) return 'Launch: protects money (provisional)';
++    if (preg_match('/\b(live harm|broken|down|outage|fails? on live|data loss|security|leak)\b/i', $text)) return 'Launch: a live harm (provisional)';
++    return 'After launch (provisional)';
++}
++
++/** An age in a few characters: 14 min, 1 h 05, 3 d. */
++function tv_cb_wq_ago(int $s): string
++{
++    $s = max(0, $s);
++    if ($s < 3600) return max(1, intdiv($s, 60)) . ' min';
++    if ($s < 86400) { $h = intdiv($s, 3600); $m = intdiv($s % 3600, 60); return $h . ' h' . ($h < 10 && $m ? ' ' . str_pad((string) $m, 2, '0', STR_PAD_LEFT) : ''); }
++    return intdiv($s, 86400) . ' d';
++}
++
++/** One ticket as a row, and the section it sits in. */
++function tv_cb_wq_trow(PDO $pdo, array $t, array $places, array $openQ, array $parents): array
++{
++    $id = (int) $t['id']; $st = (string) $t['state']; $closed = in_array($st, ['done', 'withdrawn'], true);
++    $tk = (string) ($t['ticket'] ?? 'work') ?: 'work'; $sg = (string) ($t['stage'] ?? '');
++    $owner = (string) $t['owner_now']; $sess = (string) ($t['session'] ?? ''); $rel = (string) $t['rel_now'];
++    $ready = class_exists('QueueDispatch') && QueueDispatch::ready($t); $hold = trim((string) ($t['hold'] ?? ''));
++    $now = time(); $ts = fn ($d) => $d ? (int) strtotime($d . ' UTC') : 0;
++    $last = max($ts($t['at']), $ts($t['owner_at'] ?? null), $ts($t['stage_at'] ?? null), $ts($t['session_at'] ?? null), $ts($t['cleared_at'] ?? null), $ts($t['undone_at'] ?? null));
++    $due = (string) ($t['due_on'] ?? ''); $quiet = $now - $last > 7 * 86400; $dupOf = (int) ($t['_dup'] ?? 0);
++    $stale = !$closed && ($dupOf > 0 || ($quiet && $due !== '' && $due < gmdate('Y-m-d')));   // Jason's R2 addition: 7+ days quiet and past due, or a duplicate
++    $tier5 = !$closed && ($tk === 'resolution' || $st === 'waiting' || ($hold !== '' && str_contains($hold, 'Tier 5')) || (int) ($t['tier'] ?? 0) === 5);
++    $byPerson = $owner !== '' && !str_starts_with($owner, 'system · ') && tv_cb_wq_v12($owner) === '';
++    $sec = $closed ? 'done' : ($tier5 ? 'needs' : ($sess !== '' || $st === 'fixing' || $byPerson ? 'active' : ($ready ? 'ready' : 'backlog')));
++    [$area, $areaWord, $sug] = tv_cb_wq_route($t);
++    // the pill: the role that has it (an assigned role, else the area's own), "· PM" beside it: the PM is on every ticket
++    $ownRole = tv_cb_wq_v12($owner);
++    $role = $tier5 ? 'Founder' : ($ownRole !== '' && $ownRole !== 'Project Manager' ? $ownRole : (tv_cb_wq_v12((string) ($t['_laneName'] ?? '')) ?: $sug[0]));
++    // the session working it, as a link to it (R26: never a dead end), or the person who has it
++    $who = null;
++    if ($sess !== '' || ($owner !== '' && $ownRole === '')) {
++        $s = $sess !== '' ? $sess : $owner;
++        $sid = preg_match('/session_[A-Za-z0-9]+/', $s, $m) ? $m[0] : '';
++        $who = ['who' => trim(preg_replace('/\s*\(?session_[A-Za-z0-9]+\)?/', '', $s)) ?: 'A session', 'id' => $sid, 'href' => $sid !== '' ? 'https://claude.ai/code/' . $sid : ''];
++    }
++    // its status: a mark, a colour and a word (never colour alone); a hold in amber with its exact reason
++    $status = $closed ? ['tone' => 'ok', 'word' => $st === 'done' ? 'Done' : 'Withdrawn']
++        : ($tier5 ? ['tone' => 'call', 'word' => 'Your ruling']
++        : ($sec === 'active' ? ['tone' => 'run', 'word' => 'Working']
++        : ($ready ? ['tone' => 'ok', 'word' => 'Ready']
++        : ($stale ? ['tone' => 'held', 'word' => 'Stale']
++        : ($hold !== '' ? ['tone' => 'held', 'word' => 'Held']
++        : ($st === 'late' ? ['tone' => 'held', 'word' => 'Late'] : ['tone' => 'info', 'word' => 'Open']))))));
++    $sub = $closed ? (string) $t['done_how']
++        : ($tier5 ? ($hold !== '' ? $hold : 'Tier 5: its brief is ready')
++        : ($stale ? ($dupOf ? 'A duplicate of #' . $dupOf : 'Quiet 7+ days and past its due date (' . $due . ')')
++        : ($hold !== '' ? $hold : ($rel !== '' ? 'In ' . $rel : ''))));
++    if ($sec === 'backlog') $sub = trim($sub . ($sub !== '' ? ' · ' : '') . tv_cb_wq_launch($t, (string) ($parents[(int) ($t['parent_id'] ?? 0)] ?? '')));
++    if (!$closed && ($openQ[$id] ?? 0)) $sub = trim($sub . ' · ' . $openQ[$id] . ' open question' . ($openQ[$id] === 1 ? '' : 's'), ' ·');
++    $gate = !$closed ? (array) ($t['_gate'] ?? []) : [];
++    // one button: the next step, its verb what happens now (R23)
++    $next = $closed ? ['label' => 'History', 'act' => 'hist']
++        : ($tier5 ? ['label' => 'Decide', 'act' => 'page']
++        : ($sec === 'active' ? ['label' => 'Open', 'act' => 'page']
++        : ($ready ? ['label' => 'Request session', 'act' => 'request']
++        : ($hold !== '' || $stale ? ['label' => 'Open', 'act' => 'page']
++        : ($owner === '' ? ['label' => 'Take it', 'act' => 'take'] : ['label' => 'Assign', 'act' => 'assign'])))));
++    $sgName = GaugeTasks::stagesOf($tk)[$sg][0] ?? ($closed ? ($st === 'done' ? 'Done' : 'Withdrawn') : 'Planning');
++    $design = '';
++    try { if (!$closed && $sg === 'planning' && is_file(__DIR__ . '/../lib/DesignGate.php')) { require_once __DIR__ . '/../lib/DesignGate.php'; if (class_exists('DesignGate') && method_exists('DesignGate', 'due') && DesignGate::due($pdo, $t)) $design = ' · design'; } } catch (Throwable $x) {}
++    $at = $sec === 'active' ? max($ts($t['session_at'] ?? null), $ts($t['owner_at'] ?? null)) : ($sec === 'done' ? max($ts($t['cleared_at'] ?? null), $ts($t['undone_at'] ?? null)) : ($sec === 'backlog' ? $last : max($ts($t['stage_at'] ?? null), $ts($t['at']))));
++    $at = $at ?: $ts($t['at']);
++    $off = $closed ? array_fill_keys(['assign', 'take', 'move', 'rel', 'handoff', 'withdraw', 'request'], 'It\'s closed') : ['request' => $ready ? '' : 'Only a Ready to run ticket: the Project Manager\'s scope gate passes it first'];
++    $row = ['id' => $id, 'ref' => '#' . $id, 'title' => (string) ($t['what'] !== '' ? $t['what'] : $t['item']), 'sub' => $sub, 'sess' => $who,
++        'stage' => ($tk !== 'work' ? GaugeTasks::TICKETS[$tk][0] . ' · ' : '') . $sgName . $design,
++        'role' => ['name' => $role, 'ini' => tv_cb_wq_ini($role), 'pm' => $role !== 'Project Manager'],
++        'area' => $areaWord, 'areaKey' => $area, 'status' => $status,
++        'at' => gmdate('c', $at), 'age' => tv_cb_wq_ago($now - $at), 'last' => $last ? gmdate('c', $last) : '',
++        'next' => $next, 'launch' => tv_cb_wq_launch($t, (string) ($parents[(int) ($t['parent_id'] ?? 0)] ?? '')), 'owner' => $owner,
++        '_sug' => $sug, '_state' => $st, '_tk' => $tk, '_stage' => $sg, '_stale' => $stale, '_hold' => $hold !== '', '_off' => array_filter($off)];
++    return [$sec, $row];
++}
++
++/** The queue's rows by section (each in its order: stale last, then late, oldest activity first within a state). */
++function tv_cb_wq_sections(PDO $pdo): array
++{
++    $q = ControlGauges::queueGauge($pdo); $tasks = $q['tasks']; $places = tv_cb_wq_places($pdo, $tasks);
++    if (is_file(__DIR__ . '/../lib/QueueDispatch.php')) require_once __DIR__ . '/../lib/QueueDispatch.php';
++    $openQ = class_exists('QueueDispatch') ? QueueDispatch::openQuestions($pdo) : [];
++    $laneNames = [];
++    try { require_once __DIR__ . '/../lib/TeamRoster.php'; foreach (TeamRoster::LANES as $l) $laneNames[$l] = TeamRoster::laneName($pdo, $l); } catch (Throwable $x) {}
++    $parents = []; try { foreach ($pdo->query("SELECT id, what FROM control_gauge_tasks WHERE gauge = 'area:goals'")->fetchAll(PDO::FETCH_KEY_PAIR) as $k => $v) $parents[(int) $k] = (string) $v; } catch (Throwable $x) {}
++    $seen = [];   // a duplicate: the same title open twice; the later one is stale, pointing at the first
++    foreach ($tasks as $t) if (!in_array($t['state'], ['done', 'withdrawn'], true)) { $k = mb_strtolower(trim((string) $t['what'])); if (!isset($seen[$k])) $seen[$k] = (int) $t['id']; }
++    $out = array_fill_keys(array_keys(TV_WQ_SECTIONS), []);
++    foreach ($tasks as $t) {
++        $closed = in_array($t['state'], ['done', 'withdrawn'], true);
++        $t['_gate'] = $closed ? [] : GaugeTasks::gate($pdo, $t);
++        try { $t['_lane'] = class_exists('TeamRoster') ? TeamRoster::lane($pdo, $t) : ''; } catch (Throwable $x) { $t['_lane'] = ''; }
++        $t['_laneName'] = (string) ($t['lane'] ?? '') !== '' ? ($laneNames[(string) $t['lane']] ?? '') : '';   // a lane set on it (queue.py lane), not one guessed from its path
++        $k = mb_strtolower(trim((string) $t['what'])); $t['_dup'] = !$closed && isset($seen[$k]) && $seen[$k] !== (int) $t['id'] ? $seen[$k] : 0;
++        [$sec, $row] = tv_cb_wq_trow($pdo, $t, $places, $openQ, $parents);
++        $out[$sec][] = $row;
++    }
++    $rank = fn ($r) => [$r['_stale'] ? 1 : 0, ['late' => 0, 'waiting' => 0, 'open' => 1, 'taken' => 2, 'fixing' => 3][$r['_state']] ?? 4, strtotime($r['at'])];
++    foreach ($out as $s => &$rows) usort($rows, fn ($a, $b) => $s === 'done' ? strtotime($b['at']) <=> strtotime($a['at']) : $rank($a) <=> $rank($b)); unset($rows);
++    return $out;
++}
++
++/** The Filters: group => [its name, [value => [label, test]]]. Several groups at once; one value per group. */
++function tv_cb_wq_filters(): array
++{
++    $areas = []; foreach (TV_WQ_AREAS as $k => [$w]) $areas[$k] = [$w, fn ($r) => $r['areaKey'] === $k];
++    return [
++        'area' => ['Area', $areas],
++        'status' => ['Status', ['held' => ['Held', fn ($r) => $r['_hold']], 'late' => ['Late', fn ($r) => $r['_state'] === 'late'], 'stale' => ['Stale', fn ($r) => $r['_stale']]]],
++        'launch' => ['Launch', ['launch' => ['Launch', fn ($r) => str_starts_with($r['launch'], 'Launch')], 'after' => ['After launch', fn ($r) => str_starts_with($r['launch'], 'After')]]],
++        'type' => ['Type', ['work' => ['Work', fn ($r) => $r['_tk'] === 'work'], 'audit' => ['Audit', fn ($r) => $r['_tk'] === 'audit'], 'resolution' => ['Resolution', fn ($r) => $r['_tk'] === 'resolution']]],
++    ];
++}
++
++/**
++ * config/wq's list (tools.php): one section's rows after the search (#id, title, role, area) and the Filters. sec=counts:
++ * each section's count after them, how many match of how many in all, and each filter's count (for its menu).
++ */
++function tv_cb_wq_list(PDO $pdo, array $in): array
++{
++    $all = tv_cb_wq_sections($pdo); $F = tv_cb_wq_filters();
++    $raw = trim((string) ($in['q'] ?? '')); $s = mb_strtolower(ltrim($raw, '#')); $byId = preg_match('/^#?\d+$/', $raw) === 1;   // "#12" or "12": that ticket
++    $hit = function (array $r, string $skip = '') use ($s, $F, $in, $byId) {
++        if ($byId && (string) $r['id'] !== $s) return false;
++        if (!$byId && $s !== '' && !str_contains(mb_strtolower($r['title'] . ' ' . $r['role']['name'] . ' ' . $r['area'] . ' ' . $r['sub'] . ' ' . (string) ($r['sess']['who'] ?? '')), $s)) return false;
++        foreach ($F as $g => [, $opts]) if ($g !== $skip && ($v = (string) ($in[$g] ?? '')) !== '' && isset($opts[$v]) && !($opts[$v][1])($r)) return false;
++        return true;
++    };
++    $sec = (string) ($in['sec'] ?? 'backlog');
++    if ($sec === 'counts') {
++        $c = []; $m = 0; $n = 0; $open = [];
++        foreach ($all as $k => $rows) { $c[$k] = 0; foreach ($rows as $r) { if ($k !== 'done') { $n++; $open[] = $r; } if ($hit($r)) { $c[$k]++; if ($k !== 'done') $m++; } } }
++        $c['_match'] = $m; $c['_total'] = $n;
++        foreach ($F as $g => [, $opts]) foreach ($opts as $v => [, $f]) $c[$g . ':' . $v] = count(array_filter($open, fn ($r) => $hit($r, $g) && $f($r)));
++        return [[], 0, $c];
++    }
++    $rows = array_values(array_filter($all[$sec] ?? [], $hit));
++    return [$rows, count($rows), []];
++}
++
++/** Request session (Ready to run): the session manager is asked now, through build-requests.json (QueueDispatch::request). */
++function tv_cb_wq_request(PDO $pdo, int $id, string $who): string
++{
++    require_once __DIR__ . '/../lib/QueueDispatch.php';
++    return QueueDispatch::request($pdo, $id, $who);
++}
++
++/** Undo an assign (its toast's Undo): back to the owner it had, while nobody has moved it since. */
++function tv_cb_wq_unassign(PDO $pdo, int $id, string $was, string $now, string $who): string
++{
++    $t = GaugeTasks::task($pdo, $id); if (!$t) throw new RuntimeException('No ticket #' . $id . '.');
++    if ((string) $t['owner'] !== $now) throw new RuntimeException('Task #' . $id . ' has moved on since (it\'s with ' . ((string) $t['owner'] ?: 'nobody') . '): assign it again from its row.');
++    if ($was !== '') return GaugeTasks::assign($pdo, $id, $was, $who) . ' (undone)';
++    $pdo->prepare("UPDATE control_gauge_tasks SET owner = '', owner_at = NULL WHERE id = ? AND owner = ?")->execute([$id, $now]);
++    ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' given back by ' . $now . ' (Undo of its assign): nobody has it', $who);
++    return 'Undone: nobody has #' . $id . ' again.';
++}
++
++/** The queue's top and its folds: one search (/), one Filters with its tags and the count, the sections, the Assign menu. */
++function tv_cb_wq_tables(PDO $pdo, string $newBtn): array
++{
++    $e = 'tv_w_e';
++    try { $cnt = tv_cb_wq_list($pdo, ['sec' => 'counts'])[2]; } catch (Throwable $x) { $cnt = []; }
++    $fl = []; foreach (tv_cb_wq_filters() as $g => [$name, $opts]) { $o = []; foreach ($opts as $v => [$label]) $o[] = [$v, $label]; $fl[] = [$g, $name, $o]; }
++    $areas = []; foreach (TV_WQ_AREAS as $k => [$w, , $roles]) $areas[$k] = [$w, $roles];
++    $h = '<div class="wq-tb"><label class="wq-srch"><span class="wq-si" aria-hidden="true">⌕</span><input type="search" data-wq-q placeholder="Search tickets: id, title, role, area" aria-label="Search tickets: id, title, role, area" spellcheck="false"><kbd title="Press / to search">/</kbd></label>'
++        . '<span class="wq-fw"><button type="button" class="wq-fb" data-wq-flt aria-haspopup="true" aria-expanded="false">' . tv_icon('filter', 'cbg-svg') . ' Filters <b data-wq-fcount hidden>0</b> ▾</button>'
++        . '<div class="wq-fl" data-wq-flist hidden role="dialog" aria-label="Filters"></div></span>' . $newBtn . '</div>'
++        . '<div class="wq-tags"><span data-wq-tags></span><span class="wq-cnt" data-wq-cnt>' . (int) ($cnt['_match'] ?? 0) . ' of ' . (int) ($cnt['_total'] ?? 0) . ' tickets</span></div>';
++    $top = $h;
++    $h = '<div class="wq-secs" data-wq-filters="' . $e(json_encode($fl, JSON_UNESCAPED_UNICODE)) . '" data-wq-roles="' . $e(json_encode(tv_cb_wq_roles($pdo), JSON_UNESCAPED_UNICODE)) . '" data-wq-areas="' . $e(json_encode($areas, JSON_UNESCAPED_UNICODE)) . '"'
++        . ' data-wq-lanes="' . $e(json_encode(array_map(fn ($l) => [$l[0], $l[0] === 'it-manager' ? 'Release & QA Engineering Lead' : $l[1]], (array) ($GLOBALS['tv_wq_lanes'] ?? [])), JSON_UNESCAPED_UNICODE)) . '">';
++    foreach (TV_WQ_SECTIONS as $k => [$name, $say, $open, $ageCol]) {
++        $h .= '<details class="wq-sec" data-wq-sec="' . $e($k) . '" data-wq-age="' . $e($ageCol) . '"' . ($open ? ' open' : '') . '><summary><span class="wq-tw" aria-hidden="true">▸</span><b>' . $e($name) . '</b> <span class="wq-sn" data-wq-sn="' . $e($k) . '">' . (int) ($cnt[$k] ?? 0) . '</span><small>' . $e($say) . '</small></summary>'
++            . '<div class="wq-rows" data-wq-rows aria-busy="true"><div class="wq-sk" aria-label="Loading ' . $e(strtolower($name)) . '"><i></i><i></i><i></i></div></div></details>';
++    }
++    return [$top, $h . '</div>'
++        // the Assign menu (one): the area's suggested roles first (the current one marked), a role the viewer can't assign greyed
++        // with its reason, then Search roles and Show all N roles; ×, Esc and a click outside close it; a sheet from the bottom on a phone
++        . '<div class="wq-am" role="dialog" aria-label="Assign" hidden><h4><span data-wq-amt>Assign</span><button type="button" class="wq-amx" aria-label="Close (Esc)" title="Close (Esc)">×</button></h4>'
++        . '<p class="wq-amh">Suggested for <b data-wq-ama></b></p><div class="wq-ams" data-wq-amsug></div>'
++        . '<input type="search" data-wq-amq placeholder="Search roles" aria-label="Search roles" spellcheck="false"><div class="wq-ams" data-wq-amall hidden></div>'
++        . '<button type="button" class="wq-amall" data-wq-amshow>Show all ' . count(TV_WQ_V12) . ' roles ▸</button>'
++        . '<div class="wq-amo"><button type="button" data-wq-amme>Take it myself</button><button type="button" data-wq-amsess>A session…</button></div></div>'
++        . '<div class="wq-toast" aria-live="polite"><span data-wq-ta></span></div>'];
++}
++
+ function tv_cb_workqueue(PDO $pdo): string
+ {
+     $e = 'tv_w_e';
+@@ -1797,35 +2086,19 @@
+         . '<label>Why (what it fixes, or who asked)<textarea name="why" rows="2" maxlength="400" required data-spell></textarea></label>'
+         . '<label>Source<input name="source" maxlength="255" spellcheck="false" placeholder="a decision, a hand-off, or whose words and when"></label>'
+         . '<div class="cbg-acts"><button type="submit" class="cbg-b">Add the task</button><button type="button" class="cbg-b cbg-o" data-wq="cancel">Cancel</button></div></form>';
+-    // the first 10, then Show all (the gauge panel's paging, handoffs/gauge-panel.md); a filter shows all its rows
+-    $active = array_values($active); $top = []; $grp = [];
+-    foreach ($active as $t) {
+-        if ($t['state'] !== 'taken') { $top[] = tv_cb_wq_row($t, $places); continue; }
+-        $o = (string) $t['owner_now']; if (!isset($grp[$o])) { $grp[$o] = ['rows' => '', 'n' => 0, 'since' => (string) $t['owner_at']]; $top[] = ['grp' => $o]; }
+-        $grp[$o]['rows'] .= tv_cb_wq_row($t, $places, true); $grp[$o]['n']++;
+-        if ((string) $t['owner_at'] !== '' && ($grp[$o]['since'] === '' || $t['owner_at'] < $grp[$o]['since'])) $grp[$o]['since'] = (string) $t['owner_at'];
+-    }
+-    $rows = '';
+-    foreach ($top as $i => $r) {
+-        if (is_array($r)) { $g = $grp[$r['grp']]; $sn = $g['since'] !== '' ? ' · since <time datetime="' . $e(gmdate('c', (int) strtotime($g['since'] . ' UTC'))) . '">' . $e(gmdate('M j', (int) strtotime($g['since'] . ' UTC'))) . '</time>' : '';
+-            $r = '<li class="wq-grp" data-wq-grp="' . $e($r['grp']) . '"><details><summary><span class="wq-gc" aria-hidden="true">▾</span><span class="wq-gn">' . $e($r['grp']) . '</span> · <b>' . $g['n'] . '</b> taken' . $sn . '</summary>'
+-                . '<p class="wq-gl">With ' . $e($r['grp']) . '. Each is being fixed once its release is named (Name its release).</p><ul class="wq-list wq-in">' . $g['rows'] . '</ul></details></li>'; }
+-        $rows .= $i >= 10 ? preg_replace('/^<li /', '<li data-wq-more ', $r) : $r;
+-    }
+-    $nTop = count($top);
+-    $list = $active ? '<ul class="wq-list wq-main">' . $rows . '</ul>' . ($nTop > 10 ? '<button type="button" class="cbg-b cbg-o cbg-sm wq-all" data-wq="all">Show ' . ($nTop - 10) . ' more</button>' : '')
+-        : '<p data-tv-status="ok" data-tv-label="All clear:">Nothing in the queue. Create a new ticket when something needs doing.</p>';
+-    $list .= '<p class="wq-none" hidden>Nothing here for this filter.</p>';
+-    $done = $closed ? '<details class="wq-closed"><summary>Done and withdrawn this week (' . count($closed) . ')</summary><ul class="wq-list">' . implode('', array_map(fn ($t) => tv_cb_wq_row($t, $places), $closed)) . '</ul></details>' : '';
+-    static $css = false; $style = $css ? '' : '<style>#cb .cb-wq .wq-top{display:flex;gap:.9rem;align-items:center;flex-wrap:wrap;margin:.3rem 0 .6rem}#cb .wq-read{flex:1 1 16rem;min-width:0}#cb .wq-read p{margin:.2rem 0;font-size:13.5px}#cb .wq-why2{color:var(--tv-meta,#6b5d49)}#cb .wq-tg{display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;font-size:13.5px}#cb .wq-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin:.4rem 0}#cb .wq-bar .cbg-b[hidden]{display:none}#cb .wq-fm{position:relative}#cb .wq-fm .akt-rml{right:0;left:auto;min-width:13rem;max-width:calc(100vw - 6px)}#cb .wq-fm .akt-rml button{white-space:normal}#cb .wq-fm .akt-rml button span{flex-shrink:0}#cb .wq-fm .akt-rml button,#cb .wq-it .akt-rml button{display:flex;justify-content:space-between;gap:.6rem;width:100%;border:0;background:none;text-align:left;padding:.42rem .55rem;border-radius:.4rem;font:500 .9rem var(--tv-font-ui,inherit);color:var(--tv-ink,#2A1D14);cursor:pointer}#cb .wq-fm .akt-rml button[aria-checked=true]{font-weight:700;background:var(--tv-card-b,#EFE7D3)}#cb .wq-it .akt-rml button:disabled{opacity:.55;cursor:not-allowed;flex-direction:column}#cb .wq-it .akt-rml small{font-size:11.5px;color:var(--tv-meta,#6b5d49)}#cb .wq-form{position:relative;display:grid;gap:.45rem;background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-card-edge,#E3DBC6);border-radius:.5rem;padding:.7rem 2.2rem .7rem .7rem;margin:.4rem 0}#cb .wq-form[hidden],#cb .wq-form label[hidden]{display:none}#cb .wq-form label{display:grid;gap:.2rem;font-size:13px;font-weight:600}#cb .wq-form input,#cb .wq-form select,#cb .wq-form textarea{font:400 14px var(--tv-font-ui,inherit);padding:.4rem .5rem;border:1px solid var(--tv-line-strong,#CBB98D);border-radius:.4rem;background:#FFFBF2;color:var(--tv-ink,#2A1D14);max-width:100%;min-width:0}#cb .wq-x{position:absolute;top:.3rem;right:.4rem}#cb .wq-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:3px}#cb .wq-it{background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-card-edge,#E3DBC6);border-left:4px solid var(--tv-taupe,#7A6A52);border-radius:.5rem;padding:.45rem .6rem}#cb .wq-it[hidden],#cb .wq-main:not(.wq-showall) > [data-wq-more],#cb .wq-grp[hidden],#cb .wq-all[hidden]{display:none}#cb .wq-all{margin-top:.4rem}#cb .wq-go{border:0;background:none;padding:0;text-align:left;font:600 14px var(--tv-font-ui,inherit);color:var(--tv-link,#92400E);text-decoration:underline;cursor:pointer}#cb .wq-pri{font:700 11.5px var(--tv-font-ui,inherit);border-radius:999px;padding:.05rem .45rem;background:var(--tv-btn,#92400E);color:var(--tv-btn-text,#E4DCC5)}#cb .wq-goal{color:var(--tv-ink,#2A1D14)}#cb .wqp-st{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:13.5px}#cb .wqp-h{margin:.9rem 0 .35rem;font:700 14px var(--tv-font-ui,inherit)}#cb .wqp-h small{font-weight:400;color:var(--tv-meta,#6b5d49)}#cb .wqp-scope{margin:0;display:grid;gap:.4rem}#cb .wqp-f{background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-card-edge,#E3DBC6);border-radius:.5rem;padding:.45rem .6rem}#cb .wqp-f dt{font:600 12.5px var(--tv-font-ui,inherit);color:var(--tv-meta,#6b5d49)}#cb .wqp-f dd{margin:.15rem 0 0;display:flex;gap:.5rem;align-items:flex-start;justify-content:space-between;font-size:13.5px}#cb .wqp-v{overflow-wrap:anywhere}#cb .wqp-none{color:var(--tv-meta,#6b5d49);font-style:italic}#cb .wqp-pr{display:flex;gap:.5rem;align-items:center;justify-content:space-between;font-size:13.5px}#cb .wqp-steps{margin:0;padding:0;list-style:none;display:grid;gap:3px}#cb .wqp-step{background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-card-edge,#E3DBC6);border-left:4px solid var(--tv-taupe,#7A6A52);border-radius:.5rem;padding:.45rem .6rem;font-size:13px}#cb .wqp-step.wqp-done{border-left-color:#3f6b55}#cb .wqp-step p{margin:.15rem 0}#cb .wqp-sh{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}#cb .wqp-n{font-weight:700;min-width:1.2rem}#cb .wqp-do{flex:1 1 12rem;font-weight:600}#cb .wqp-ok{color:#3f6b55}#cb .wqp-foot{display:flex;gap:.5rem;align-items:center;margin-top:.9rem;font-size:12.5px;color:var(--tv-meta,#6b5d49)}#cb .wqp-body .cbg-b[data-wqp=sadd]{margin-top:.4rem}#cb .wqp-ef{margin-top:.35rem}#cb .wqp-h .cbg-ic{margin-left:.4rem;vertical-align:middle}#cb .wqp-adrs{list-style:none;margin:0 0 .4rem;padding:0;display:grid;gap:3px}#cb .wqp-adrs li{background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-card-edge,#E3DBC6);border-radius:.5rem;padding:.4rem .6rem;font-size:13.5px}#cb .wqp-adrs a{color:var(--tv-link,#92400E)}#cb .wqp-adrs small{color:var(--tv-meta,#6b5d49)}#cb .wqp-ares{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:16rem;overflow:auto}#cb .wqp-ares button{width:100%;text-align:left;border:1px solid var(--tv-card-edge,#E3DBC6);background:#FFFBF2;border-radius:.4rem;padding:.35rem .5rem;font:13px var(--tv-font-ui,inherit);color:var(--tv-ink,#2A1D14);cursor:pointer}#cb .wqp-ares button:disabled{opacity:.6;cursor:default}#cb .wqp-ch{border:0;margin:0;padding:0;display:grid;gap:.3rem}#cb .wqp-ch legend{font:600 13px var(--tv-font-ui,inherit);margin-bottom:.2rem}#cb .wqp-ch label{display:flex;gap:.4rem;align-items:baseline;font-weight:400;flex-wrap:wrap}#cb .wqp-ch small{color:var(--tv-meta,#6b5d49)}#cb .wqp-ck{display:flex!important;gap:.4rem;align-items:center;font-weight:400!important}#cb .wqp-ef textarea{width:100%}#cb .wq-grp{border:1px solid var(--tv-card-edge,#E3DBC6);border-left:4px solid #8a5a00;border-radius:.5rem;background:#FFFBF2}#cb .wq-grp summary{cursor:pointer;padding:.5rem .6rem;font-size:14px}#cb .wq-gn{font-weight:700}#cb .wq-grp summary{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem;align-items:baseline}#cb .wq-grp summary::-webkit-details-marker{display:none}#cb .wq-gc{display:inline-block;width:1rem;color:var(--tv-meta,#6b5d49);transform:rotate(-90deg);transition:transform 150ms ease-out}#cb .wq-grp details[open] .wq-gc{transform:none}#cb .wq-gl{margin:0 .6rem .4rem;font-size:13px;color:var(--tv-meta,#6b5d49)}#cb .wq-in{padding:0 .3rem .3rem}#cb .wq-it.wq-new{box-shadow:0 0 0 2px var(--tv-btn,#92400E)}#cb details.wq-ws{margin:.1rem 0 0}#cb details.wq-ws summary{cursor:pointer;font-size:12.5px;color:var(--tv-link,#92400E)}#cb .wq-late{border-left-color:var(--cb-hold)}#cb .wq-fixing{border-left-color:var(--tv-river,#3B5A6B)}#cb .wq-done{border-left-color:#3f6b55}#cb .wq-withdrawn{opacity:.8}#cb .wq-it.cbg-flash{box-shadow:0 0 0 2px var(--tv-btn,#92400E)}#cb .wq-h{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}#cb .wq-nm{flex:1 1 12rem;min-width:0;font-weight:600;font-size:14px}#cb .wq-acts{display:flex;gap:.3rem;align-items:center;margin-left:auto}#cb .wq-pill{border-radius:999px;padding:.05rem .5rem;font:600 11.5px var(--tv-font-ui,inherit);border:1px solid currentColor;white-space:nowrap}#cb .wq-p-late{color:var(--cb-hold)}#cb .wq-p-n{color:var(--tv-taupe,#7A6A52)}#cb .wq-p-a{color:#8a5a00}#cb .wq-p-r{color:var(--tv-river,#3B5A6B)}#cb .wq-p-g{color:#3f6b55}#cb .wq-p-w{color:var(--tv-meta,#6b5d49)}#cb .wq-it p{margin:.15rem 0;font-size:13px}#cb .wq-meta{color:var(--tv-meta,#6b5d49);font-size:12.5px}#cb .wq-why,#cb .wq-src{color:var(--tv-ink,#2A1D14)}#cb .wq-src{overflow-wrap:anywhere}#cb .wq-hist{border-top:1px dashed var(--tv-card-edge,#E3DBC6);margin-top:.35rem;padding-top:.3rem;font-size:12.5px}#cb .wq-hist ol{margin:0;padding-left:1.1rem}#cb .wq-hist span{color:var(--tv-meta,#6b5d49)}#cb .wq-hh{font-weight:700}#cb details.wq-closed{margin-top:.6rem}#cb details.wq-closed summary{cursor:pointer;font-size:13.5px}#cb .wq-tk{font:600 11.5px var(--tv-font-ui,inherit);border-radius:999px;padding:.05rem .5rem;background:var(--tv-tag,#EDE6D5);border:1px solid var(--tv-card-edge,#E3DBC6);color:var(--tv-ink,#2A1D14)}#cb .wq-lane{font:500 11.5px var(--tv-font-ui,inherit);border-radius:999px;padding:.05rem .5rem;border:1px solid var(--tv-card-edge,#E3DBC6);color:var(--tv-meta,#6B5A4A)}#cb .wq-stg{font-size:12.5px;color:var(--tv-meta,#6b5d49)}#cb .wq-bar2{display:flex;gap:.4rem;align-items:center}#cb .wq-waiting{border-left-color:var(--cb-hold)}#cb .wqp-strip{display:flex;margin:.5rem 0 .3rem;padding:0;list-style:none}#cb .wqp-strip li{flex:1;text-align:center;font-size:12px;padding:.3rem .2rem;border:1px solid var(--tv-line-strong,#CBB98D);background:var(--tv-card-a,#F6F1E4);min-width:0;overflow-wrap:anywhere}#cb .wqp-strip li:first-child{border-radius:999px 0 0 999px}#cb .wqp-strip li:last-child{border-radius:0 999px 999px 0}#cb .wqp-strip li+li{border-left:0}#cb .wqp-strip .wqp-sd{background:color-mix(in srgb,var(--tv-sage,#92BEA5) 35%,var(--tv-card-a,#F6F1E4))}#cb .wqp-strip .wqp-sn{background:var(--tv-umber,#3E2B1F);color:var(--tv-on-umber,#EFE3C8);font-weight:600}#cb .wqp-gate{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.3rem 0}#cb .wqp-gate p{flex:1 1 100%;margin:0}.wqp-flag{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.3rem 0}.wqp-flag p{flex:1 1 100%;margin:0}#cb .wqp-opt{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}#cb .wqp-opt>div{border:1px solid var(--tv-card-edge,#E3DBC6);border-radius:.5rem;padding:.5rem .6rem;background:var(--tv-card-a,#F6F1E4)}#cb .wqp-opt .wqp-rec{border:2px solid var(--tv-btn,#92400E)}#cb .wqp-opt dl{margin:.2rem 0 0}#cb .wqp-ans{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}#cb .wq-ag{color:var(--tv-hold,#8f5600);font-size:12.5px;font-weight:600}#cb .wq-hb{border-radius:999px;padding:.05rem .5rem;font:600 11.5px var(--tv-font-ui,inherit);white-space:nowrap;border:1px solid currentColor}#cb .wq-hb-h{color:var(--tv-hold,#8f5600);background:color-mix(in srgb,var(--tv-hold,#8f5600) 10%,transparent)}#cb .wq-hb-r{color:var(--tv-umber,#3E2B1F);background:color-mix(in srgb,var(--tv-sage,#92BEA5) 40%,transparent);border-color:var(--tv-sage,#92BEA5)}#cb .wq-hold{color:var(--tv-hold,#8f5600);font-size:12.5px;overflow-wrap:anywhere}#cb .wq-batch{margin:.3rem 0 .5rem}#cb .wq-bl{margin:.3rem 0;padding-left:1.2rem;font-size:13px}#cb .wq-bl li{margin:.25rem 0}#cb .wq-bl small{color:var(--tv-meta,#6b5d49)}.wq-blive{display:inline-block;margin-left:.3rem;padding:0 .45rem;border-radius:999px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--tv-sage,#8FBCA8) 35%,transparent);color:var(--tv-ink,#2A1D14)}#cb .wq-batch .cbg-acts{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}#cb .wq-batch small{font-size:12.5px}#cb .wqp-runs{list-style:none;margin:0;padding:0;display:grid;gap:3px}#cb .wqp-run{background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-card-edge,#E3DBC6);border-radius:.5rem;padding:.45rem .6rem;font-size:13px}#cb .wqp-run p{margin:.15rem 0}#cb .wqp-rh{display:flex;gap:.5rem;align-items:flex-start;justify-content:space-between}#cb .wqp-tag{font:600 11.5px var(--tv-font-ui,inherit);border-radius:999px;padding:.05rem .45rem;background:var(--tv-tag,#EDE6D5);border:1px solid var(--tv-card-edge,#E3DBC6)}#cb .wq-intent label{display:block;font-weight:400}#cb .wq-intent small{display:block;margin-left:1.5rem;color:var(--tv-meta,#6b5d49)}#cb .wqi-box{position:relative;background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-card-edge,#E3DBC6);border-left:4px solid var(--tv-btn,#92400E);border-radius:.5rem;padding:.7rem 2.2rem .7rem .7rem;margin:.4rem 0}#cb .wqi-box[hidden]{display:none}#cb .wqi-box h4{margin:0 0 .3rem;font:700 14.5px var(--tv-font-ui,inherit)}#cb .wqi-box h5{margin:.7rem 0 .3rem;font:700 13.5px var(--tv-font-ui,inherit)}#cb .wqi-box p{margin:.2rem 0;font-size:13.5px}#cb .wqi-cf,#cb .wqi-refs,#cb .wqi-dl{list-style:none;margin:0;padding:0;display:grid;gap:3px}#cb .wqi-cf li,#cb .wqi-refs li,#cb .wqi-dl li{background:#FFFBF2;border:1px solid var(--tv-card-edge,#E3DBC6);border-radius:.4rem;padding:.35rem .5rem;font-size:13px;display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere;min-width:0}#cb .wqi-cf li span,#cb .wqi-refs li span,#cb .wqi-dl li span{flex:1 1 12rem;min-width:0}#cb .wqi-k{font:600 11.5px var(--tv-font-ui,inherit);border-radius:999px;padding:.05rem .45rem;border:1px solid currentColor;white-space:nowrap}#cb .wqi-k-rule,#cb .wqi-k-claim,#cb .wqi-k-adr{color:var(--cb-hold,#8f5600)}#cb .wqi-k-set{color:var(--tv-river,#3B5A6B)}#cb .wqi-plan{display:grid;gap:.45rem}#cb .wqi-plan label{display:grid;gap:.2rem;font-size:13px;font-weight:600}#cb .wqi-plan textarea,#cb .wqi-plan input,#cb .wqi-plan select{font:400 14px var(--tv-font-ui,inherit);padding:.4rem .5rem;border:1px solid var(--tv-line-strong,#CBB98D);border-radius:.4rem;background:#FFFBF2;color:var(--tv-ink,#2A1D14);max-width:100%;min-width:0;box-sizing:border-box;width:100%}#cb .wqi-acts{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-top:.6rem}#cb .wqi-up{display:grid;gap:.2rem;font-size:13px;font-weight:600;margin-top:.35rem}#cb .wqi-up input{max-width:100%;font-size:13px}#cb details.wqi-drafts{margin:.3rem 0 .5rem}#cb details.wqi-drafts summary{cursor:pointer;font-size:13.5px}#cb .wqi-form{display:grid;gap:.5rem}#cb .wqi-form[hidden]{display:none}#cb .wqi-form label,#cb .wqi-say label{display:grid;gap:.2rem;font-size:13px;font-weight:600}#cb .wqi-form input[type=text],#cb .wqi-form textarea,#cb .wqi-say textarea{font:400 14px var(--tv-font-ui,inherit);padding:.45rem .55rem;border:1px solid var(--tv-line-strong,#CBB98D);border-radius:.4rem;background:#FFFBF2;color:var(--tv-ink,#2A1D14);width:100%;max-width:100%;min-width:0;box-sizing:border-box}#cb .wqi-th{list-style:none;margin:.3rem 0;padding:0;display:grid;gap:.4rem}#cb .wqi-m{border-radius:.5rem;padding:.45rem .6rem;font-size:13.5px;max-width:92%;min-width:0;overflow-wrap:anywhere;border:1px solid var(--tv-card-edge,#E3DBC6)}#cb .wqi-m p{margin:.15rem 0;white-space:pre-line}#cb .wqi-m small{display:block;color:var(--tv-meta,#6b5d49);font-size:12px}#cb .wqi-m-person{justify-self:end;background:#FFFBF2}#cb .wqi-m-pm{justify-self:start;background:#EEF3F5;border-color:#C9D6DC}#cb .wqi-m-file{justify-self:end;background:transparent;border-style:dashed;font-size:12.5px}#cb .wqi-say{display:grid;gap:.4rem;margin:.4rem 0}#cb .wqi-say .wqi-acts{margin-top:0}#cb .wqi-u{display:grid;gap:.15rem;margin:.3rem 0;padding:0}#cb .wqi-u div{display:flex;gap:.4rem;flex-wrap:wrap;font-size:13.5px}#cb .wqi-u dt{font-weight:700;min-width:6.5rem}#cb .wqi-u dd{margin:0;flex:1 1 12rem;min-width:0;white-space:pre-line;overflow-wrap:anywhere}#cb .wqi-cf li .wqi-k{flex:0 0 auto}#cb .wqi-adj summary{cursor:pointer;font-weight:600;font-size:13.5px;margin:.4rem 0}#cb .wqi-up input,#cb .wqi-form input[type=file]{max-width:100%;font-size:13px}@media (max-width:767px){#cb .wq-acts{margin-left:0;flex-basis:100%;justify-content:flex-start}#cb .wq-fm .akt-rml{right:auto;left:0}#cb .wqp-opt{grid-template-columns:1fr}#cb .wqp-strip li{font-size:11px}}</style>'; $css = true;
++    // the table (Jason, 2026-12-03 §2; #186, design/work-queue-table revision 2): one search and one Filters over the folds,
++    // each fold's rows from the server (config/wq, tv_cb_wq_list), drawn by the page (admin-control.js), cards on a phone
++    $newBtn = ($intake !== '' ? '<button type="button" class="wq-new" data-wqi="new">' . tv_icon('plus', 'cbg-svg') . ' New ticket</button>' : '<button type="button" class="wq-new" data-wq="add">' . tv_icon('plus', 'cbg-svg') . ' Add a task</button>')
++        . '<a class="cbg-ic wq-team" href="/admin/config/team" data-peek-frame title="Open the Team: the roles that work this queue" aria-label="Open the Team: the roles that work this queue">' . tv_icon('users', 'cbg-svg') . '</a>';
++    [$tbar, $list] = tv_cb_wq_tables($pdo, $newBtn);
++    $done = '';
++    static $css = false; $style = $css ? '' : '<style>#cb .cb-wq .wq-top{display:flex;gap:.9rem;align-items:center;flex-wrap:wrap;margin:.3rem 0 .6rem}#cb .wq-read{flex:1 1 16rem;min-width:0}#cb .wq-read p{margin:.2rem 0;font-size:13.5px}#cb .wq-why2{color:var(--tv-meta,#6b5d49)}#cb .wq-tg{display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;font-size:13.5px}#cb .wq-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin:.4rem 0}#cb .wq-bar .cbg-b[hidden]{display:none}#cb .wq-fm{position:relative}#cb .wq-fm .akt-rml{right:0;left:auto;min-width:13rem;max-width:calc(100vw - 6px)}#cb .wq-fm .akt-rml button{white-space:normal}#cb .wq-fm .akt-rml button span{flex-shrink:0}#cb .wq-fm .akt-rml button,#cb .wq-it .akt-rml button{display:flex;justify-content:space-between;gap:.6rem;width:100%;border:0;background:none;text-align:left;padding:.42rem .55rem;border-radius:.4rem;font:500 .9rem var(--tv-font-ui,inherit);color:var(--tv-ink,#2A1D14);cursor:pointer}#cb .wq-fm .akt-rml button[aria-checked=true]{font-weight:700;background:var(--tv-card-b,#EFE7D3)}#cb .wq-it .akt-rml button:disabled{opacity:.55;cursor:not-allowed;flex-direction:column}#cb .wq-it .akt-rml small{font-size:11.5px;color:var(--tv-meta,#6b5d49)}#cb .wq-form{position:relative;display:grid;gap:.45rem;background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-card-edge,#E3DBC6);border-radius:.5rem;padding:.7rem 2.2rem .7rem .7rem;margin:.4rem 0}#cb .wq-form[hidden],#cb .wq-form label[hidden]{display:none}#cb .wq-form label{display:grid;gap:.2rem;font-size:13px;font-weight:600}#cb .wq-form input,#cb .wq-form select,#cb .wq-form textarea{font:400 14px var(--tv-font-ui,inherit);padding:.4rem .5rem;border:1px solid var(--tv-line-strong,#CBB98D);border-radius:.4rem;background:#FFFBF2;color:var(--tv-ink,#2A1D14);max-width:100%;min-width:0}#cb .wq-x{position:absolute;top:.3rem;right:.4rem}#cb .wq-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:3px}#cb .wq-it{background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-card-edge,#E3DBC6);border-left:4px solid var(--tv-taupe,#7A6A52);border-radius:.5rem;padding:.45rem .6rem}#cb .wq-it[hidden],#cb .wq-main:not(.wq-showall) > [data-wq-more],#cb .wq-grp[hidden],#cb .wq-all[hidden]{display:none}#cb .wq-all{margin-top:.4rem}#cb .wq-go{border:0;background:none;padding:0;text-align:left;font:600 14px var(--tv-font-ui,inherit);color:var(--tv-link,#92400E);text-decoration:underline;cursor:pointer}#cb .wq-pri{font:700 11.5px var(--tv-font-ui,inherit);border-radius:999px;padding:.05rem .45rem;background:var(--tv-btn,#92400E);color:var(--tv-btn-text,#E4DCC5)}#cb .wq-goal{color:var(--tv-ink,#2A1D14)}#cb .wqp-st{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:13.5px}#cb .wqp-h{margin:.9rem 0 .35rem;font:700 14px var(--tv-font-ui,inherit)}#cb .wqp-h small{font-weight:400;color:var(--tv-meta,#6b5d49)}#cb .wqp-scope{margin:0;display:grid;gap:.4rem}#cb .wqp-f{background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-card-edge,#E3DBC6);border-radius:.5rem;padding:.45rem .6rem}#cb .wqp-f dt{font:600 12.5px var(--tv-font-ui,inherit);color:var(--tv-meta,#6b5d49)}#cb .wqp-f dd{margin:.15rem 0 0;display:flex;gap:.5rem;align-items:flex-start;justify-content:space-between;font-size:13.5px}#cb .wqp-v{overflow-wrap:anywhere}#cb .wqp-none{color:var(--tv-meta,#6b5d49);font-style:italic}#cb .wqp-pr{display:flex;gap:.5rem;align-items:center;justify-content:space-between;font-size:13.5px}#cb .wqp-steps{margin:0;padding:0;list-style:none;display:grid;gap:3px}#cb .wqp-step{background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-card-edge,#E3DBC6);border-left:4px solid var(--tv-taupe,#7A6A52);border-radius:.5rem;padding:.45rem .6rem;font-size:13px}#cb .wqp-step.wqp-done{border-left-color:#3f6b55}#cb .wqp-step p{margin:.15rem 0}#cb .wqp-sh{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}#cb .wqp-n{font-weight:700;min-width:1.2rem}#cb .wqp-do{flex:1 1 12rem;font-weight:600}#cb .wqp-ok{color:#3f6b55}#cb .wqp-foot{display:flex;gap:.5rem;align-items:center;margin-top:.9rem;font-size:12.5px;color:var(--tv-meta,#6b5d49)}#cb .wqp-body .cbg-b[data-wqp=sadd]{margin-top:.4rem}#cb .wqp-ef{margin-top:.35rem}#cb .wqp-h .cbg-ic{margin-left:.4rem;vertical-align:middle}#cb .wqp-adrs{list-style:none;margin:0 0 .4rem;padding:0;display:grid;gap:3px}#cb .wqp-adrs li{background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-card-edge,#E3DBC6);border-radius:.5rem;padding:.4rem .6rem;font-size:13.5px}#cb .wqp-adrs a{color:var(--tv-link,#92400E)}#cb .wqp-adrs small{color:var(--tv-meta,#6b5d49)}#cb .wqp-ares{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:16rem;overflow:auto}#cb .wqp-ares button{width:100%;text-align:left;border:1px solid var(--tv-card-edge,#E3DBC6);background:#FFFBF2;border-radius:.4rem;padding:.35rem .5rem;font:13px var(--tv-font-ui,inherit);color:var(--tv-ink,#2A1D14);cursor:pointer}#cb .wqp-ares button:disabled{opacity:.6;cursor:default}#cb .wqp-ch{border:0;margin:0;padding:0;display:grid;gap:.3rem}#cb .wqp-ch legend{font:600 13px var(--tv-font-ui,inherit);margin-bottom:.2rem}#cb .wqp-ch label{display:flex;gap:.4rem;align-items:baseline;font-weight:400;flex-wrap:wrap}#cb .wqp-ch small{color:var(--tv-meta,#6b5d49)}#cb .wqp-ck{display:flex!important;gap:.4rem;align-items:center;font-weight:400!important}#cb .wqp-ef textarea{width:100%}#cb .wq-grp{border:1px solid var(--tv-card-edge,#E3DBC6);border-left:4px solid #8a5a00;border-radius:.5rem;background:#FFFBF2}#cb .wq-grp summary{cursor:pointer;padding:.5rem .6rem;font-size:14px}#cb .wq-gn{font-weight:700}#cb .wq-grp summary{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem;align-items:baseline}#cb .wq-grp summary::-webkit-details-marker{display:none}#cb .wq-gc{display:inline-block;width:1rem;color:var(--tv-meta,#6b5d49);transform:rotate(-90deg);transition:transform 150ms ease-out}#cb .wq-grp details[open] .wq-gc{transform:none}#cb .wq-gl{margin:0 .6rem .4rem;font-size:13px;color:var(--tv-meta,#6b5d49)}#cb .wq-in{padding:0 .3rem .3rem}#cb .wq-it.wq-new{box-shadow:0 0 0 2px var(--tv-btn,#92400E)}#cb details.wq-ws{margin:.1rem 0 0}#cb details.wq-ws summary{cursor:pointer;font-size:12.5px;color:var(--tv-link,#92400E)}#cb .wq-late{border-left-color:var(--cb-hold)}#cb .wq-fixing{border-left-color:var(--tv-river,#3B5A6B)}#cb .wq-done{border-left-color:#3f6b55}#cb .wq-withdrawn{opacity:.8}#cb .wq-it.cbg-flash{box-shadow:0 0 0 2px var(--tv-btn,#92400E)}#cb .wq-h{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}#cb .wq-nm{flex:1 1 12rem;min-width:0;font-weight:600;font-size:14px}#cb .wq-acts{display:flex;gap:.3rem;align-items:center;margin-left:auto}#cb .wq-pill{border-radius:999px;padding:.05rem .5rem;font:600 11.5px var(--tv-font-ui,inherit);border:1px solid currentColor;white-space:nowrap}#cb .wq-p-late{color:var(--cb-hold)}#cb .wq-p-n{color:var(--tv-taupe,#7A6A52)}#cb .wq-p-a{color:#8a5a00}#cb .wq-p-r{color:var(--tv-river,#3B5A6B)}#cb .wq-p-g{color:#3f6b55}#cb .wq-p-w{color:var(--tv-meta,#6b5d49)}#cb .wq-it p{margin:.15rem 0;font-size:13px}#cb .wq-meta{color:var(--tv-meta,#6b5d49);font-size:12.5px}#cb .wq-why,#cb .wq-src{color:var(--tv-ink,#2A1D14)}#cb .wq-src{overflow-wrap:anywhere}#cb .wq-hist{border-top:1px dashed var(--tv-card-edge,#E3DBC6);margin-top:.35rem;padding-top:.3rem;font-size:12.5px}#cb .wq-hist ol{margin:0;padding-left:1.1rem}#cb .wq-hist span{color:var(--tv-meta,#6b5d49)}#cb .wq-hh{font-weight:700}#cb details.wq-closed{margin-top:.6rem}#cb details.wq-closed summary{cursor:pointer;font-size:13.5px}#cb .wq-tk{font:600 11.5px var(--tv-font-ui,inherit);border-radius:999px;padding:.05rem .5rem;background:var(--tv-tag,#EDE6D5);border:1px solid var(--tv-card-edge,#E3DBC6);color:var(--tv-ink,#2A1D14)}#cb .wq-lane{font:500 11.5px var(--tv-font-ui,inherit);border-radius:999px;padding:.05rem .5rem;border:1px solid var(--tv-card-edge,#E3DBC6);color:var(--tv-meta,#6B5A4A)}#cb .wq-stg{font-size:12.5px;color:var(--tv-meta,#6b5d49)}#cb .wq-bar2{display:flex;gap:.4rem;align-items:center}#cb .wq-waiting{border-left-color:var(--cb-hold)}#cb .wqp-strip{display:flex;margin:.5rem 0 .3rem;padding:0;list-style:none}#cb .wqp-strip li{flex:1;text-align:center;font-size:12px;padding:.3rem .2rem;border:1px solid var(--tv-line-strong,#CBB98D);background:var(--tv-card-a,#F6F1E4);min-width:0;overflow-wrap:anywhere}#cb .wqp-strip li:first-child{border-radius:999px 0 0 999px}#cb .wqp-strip li:last-child{border-radius:0 999px 999px 0}#cb .wqp-strip li+li{border-left:0}#cb .wqp-strip .wqp-sd{background:color-mix(in srgb,var(--tv-sage,#92BEA5) 35%,var(--tv-card-a,#F6F1E4))}#cb .wqp-strip .wqp-sn{background:var(--tv-umber,#3E2B1F);color:var(--tv-on-umber,#EFE3C8);font-weight:600}#cb .wqp-gate{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.3rem 0}#cb .wqp-gate p{flex:1 1 100%;margin:0}.wqp-flag{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.3rem 0}.wqp-flag p{flex:1 1 100%;margin:0}#cb .wqp-opt{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}#cb .wqp-opt>div{border:1px solid var(--tv-card-edge,#E3DBC6);border-radius:.5rem;padding:.5rem .6rem;background:var(--tv-card-a,#F6F1E4)}#cb .wqp-opt .wqp-rec{border:2px solid var(--tv-btn,#92400E)}#cb .wqp-opt dl{margin:.2rem 0 0}#cb .wqp-ans{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}#cb .wq-ag{color:var(--tv-hold,#8f5600);font-size:12.5px;font-weight:600}#cb .wq-hb{border-radius:999px;padding:.05rem .5rem;font:600 11.5px var(--tv-font-ui,inherit);white-space:nowrap;border:1px solid currentColor}#cb .wq-hb-h{color:var(--tv-hold,#8f5600);background:color-mix(in srgb,var(--tv-hold,#8f5600) 10%,transparent)}#cb .wq-hb-r{color:var(--tv-umber,#3E2B1F);background:color-mix(in srgb,var(--tv-sage,#92BEA5) 40%,transparent);border-color:var(--tv-sage,#92BEA5)}#cb .wq-hold{color:var(--tv-hold,#8f5600);font-size:12.5px;overflow-wrap:anywhere}#cb .wq-batch{margin:.3rem 0 .5rem}#cb .wq-bl{margin:.3rem 0;padding-left:1.2rem;font-size:13px}#cb .wq-bl li{margin:.25rem 0}#cb .wq-bl small{color:var(--tv-meta,#6b5d49)}.wq-blive{display:inline-block;margin-left:.3rem;padding:0 .45rem;border-radius:999px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--tv-sage,#8FBCA8) 35%,transparent);color:var(--tv-ink,#2A1D14)}#cb .wq-batch .cbg-acts{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}#cb .wq-batch small{font-size:12.5px}#cb .wqp-runs{list-style:none;margin:0;padding:0;display:grid;gap:3px}#cb .wqp-run{background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-card-edge,#E3DBC6);border-radius:.5rem;padding:.45rem .6rem;font-size:13px}#cb .wqp-run p{margin:.15rem 0}#cb .wqp-rh{display:flex;gap:.5rem;align-items:flex-start;justify-content:space-between}#cb .wqp-tag{font:600 11.5px var(--tv-font-ui,inherit);border-radius:999px;padding:.05rem .45rem;background:var(--tv-tag,#EDE6D5);border:1px solid var(--tv-card-edge,#E3DBC6)}#cb .wq-intent label{display:block;font-weight:400}#cb .wq-intent small{display:block;margin-left:1.5rem;color:var(--tv-meta,#6b5d49)}#cb .wqi-box{position:relative;background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-card-edge,#E3DBC6);border-left:4px solid var(--tv-btn,#92400E);border-radius:.5rem;padding:.7rem 2.2rem .7rem .7rem;margin:.4rem 0}#cb .wqi-box[hidden]{display:none}#cb .wqi-box h4{margin:0 0 .3rem;font:700 14.5px var(--tv-font-ui,inherit)}#cb .wqi-box h5{margin:.7rem 0 .3rem;font:700 13.5px var(--tv-font-ui,inherit)}#cb .wqi-box p{margin:.2rem 0;font-size:13.5px}#cb .wqi-cf,#cb .wqi-refs,#cb .wqi-dl{list-style:none;margin:0;padding:0;display:grid;gap:3px}#cb .wqi-cf li,#cb .wqi-refs li,#cb .wqi-dl li{background:#FFFBF2;border:1px solid var(--tv-card-edge,#E3DBC6);border-radius:.4rem;padding:.35rem .5rem;font-size:13px;display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere;min-width:0}#cb .wqi-cf li span,#cb .wqi-refs li span,#cb .wqi-dl li span{flex:1 1 12rem;min-width:0}#cb .wqi-k{font:600 11.5px var(--tv-font-ui,inherit);border-radius:999px;padding:.05rem .45rem;border:1px solid currentColor;white-space:nowrap}#cb .wqi-k-rule,#cb .wqi-k-claim,#cb .wqi-k-adr{color:var(--cb-hold,#8f5600)}#cb .wqi-k-set{color:var(--tv-river,#3B5A6B)}#cb .wqi-plan{display:grid;gap:.45rem}#cb .wqi-plan label{display:grid;gap:.2rem;font-size:13px;font-weight:600}#cb .wqi-plan textarea,#cb .wqi-plan input,#cb .wqi-plan select{font:400 14px var(--tv-font-ui,inherit);padding:.4rem .5rem;border:1px solid var(--tv-line-strong,#CBB98D);border-radius:.4rem;background:#FFFBF2;color:var(--tv-ink,#2A1D14);max-width:100%;min-width:0;box-sizing:border-box;width:100%}#cb .wqi-acts{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-top:.6rem}#cb .wqi-up{display:grid;gap:.2rem;font-size:13px;font-weight:600;margin-top:.35rem}#cb .wqi-up input{max-width:100%;font-size:13px}#cb details.wqi-drafts{margin:.3rem 0 .5rem}#cb details.wqi-drafts summary{cursor:pointer;font-size:13.5px}#cb .wqi-form{display:grid;gap:.5rem}#cb .wqi-form[hidden]{display:none}#cb .wqi-form label,#cb .wqi-say label{display:grid;gap:.2rem;font-size:13px;font-weight:600}#cb .wqi-form input[type=text],#cb .wqi-form textarea,#cb .wqi-say textarea{font:400 14px var(--tv-font-ui,inherit);padding:.45rem .55rem;border:1px solid var(--tv-line-strong,#CBB98D);border-radius:.4rem;background:#FFFBF2;color:var(--tv-ink,#2A1D14);width:100%;max-width:100%;min-width:0;box-sizing:border-box}#cb .wqi-th{list-style:none;margin:.3rem 0;padding:0;display:grid;gap:.4rem}#cb .wqi-m{border-radius:.5rem;padding:.45rem .6rem;font-size:13.5px;max-width:92%;min-width:0;overflow-wrap:anywhere;border:1px solid var(--tv-card-edge,#E3DBC6)}#cb .wqi-m p{margin:.15rem 0;white-space:pre-line}#cb .wqi-m small{display:block;color:var(--tv-meta,#6b5d49);font-size:12px}#cb .wqi-m-person{justify-self:end;background:#FFFBF2}#cb .wqi-m-pm{justify-self:start;background:#EEF3F5;border-color:#C9D6DC}#cb .wqi-m-file{justify-self:end;background:transparent;border-style:dashed;font-size:12.5px}#cb .wqi-say{display:grid;gap:.4rem;margin:.4rem 0}#cb .wqi-say .wqi-acts{margin-top:0}#cb .wqi-u{display:grid;gap:.15rem;margin:.3rem 0;padding:0}#cb .wqi-u div{display:flex;gap:.4rem;flex-wrap:wrap;font-size:13.5px}#cb .wqi-u dt{font-weight:700;min-width:6.5rem}#cb .wqi-u dd{margin:0;flex:1 1 12rem;min-width:0;white-space:pre-line;overflow-wrap:anywhere}#cb .wqi-cf li .wqi-k{flex:0 0 auto}#cb .wqi-adj summary{cursor:pointer;font-weight:600;font-size:13.5px;margin:.4rem 0}#cb .wqi-up input,#cb .wqi-form input[type=file]{max-width:100%;font-size:13px}@media (max-width:767px){#cb .wq-acts{margin-left:0;flex-basis:100%;justify-content:flex-start}#cb .wq-fm .akt-rml{right:auto;left:0}#cb .wqp-opt{grid-template-columns:1fr}#cb .wqp-strip li{font-size:11px}}#cb .cb-wq{position:relative}#cb .wq-fb,#cb .wq-new{white-space:nowrap;flex:0 0 auto}#cb .wq-fb .cbg-svg,#cb .wq-new .cbg-svg{width:16px;height:16px;flex:0 0 16px}#cb .wq-tb{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.5rem 0 .45rem}#cb .wq-srch{flex:1 1 18rem;min-width:0;display:flex;align-items:center;gap:.45rem;background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-line-strong,#CBB98D);border-radius:.6rem;padding:.2rem .6rem;color:var(--tv-meta,#6B5B45)}#cb .wq-srch input{flex:1;min-width:0;border:0;background:none;font:400 14px var(--tv-font-ui,inherit);color:var(--tv-ink,#2A1D14);padding:.3rem 0;outline:none}#cb .wq-srch:focus-within{border-color:var(--tv-btn,#92400E);box-shadow:0 0 0 2px color-mix(in srgb,var(--tv-btn,#92400E) 25%,transparent)}#cb .wq-srch kbd{font:600 .72rem var(--tv-font-ui,inherit);border:1px solid var(--tv-line-strong,#CBB98D);border-radius:.3rem;padding:0 .35rem}#cb .wq-fw{position:relative}#cb .wq-fb{display:inline-flex;align-items:center;gap:.35rem;background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-line-strong,#CBB98D);border-radius:.6rem;padding:.45rem .8rem;font:600 .88rem var(--tv-font-ui,inherit);color:var(--tv-ink,#2A1D14);cursor:pointer}#cb .wq-fb b{background:var(--tv-sage,#92BEA5);color:var(--tv-umber,#3E2B1F);border-radius:999px;padding:0 .4rem;font-size:.75rem}#cb .wq-fb b[hidden]{display:none}#cb .wq-fl{position:absolute;right:0;top:calc(100% + 4px);z-index:30;width:min(20rem,calc(100vw - 6px));background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-line-strong,#CBB98D);border-radius:.8rem;box-shadow:0 14px 34px -14px rgba(42,29,20,.5);padding:.5rem;display:grid;gap:.35rem}#cb .wq-fl[hidden]{display:none}#cb .wq-fl fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem}#cb .wq-fl legend{font:600 .72rem var(--tv-font-ui,inherit);color:var(--tv-meta,#6B5B45);text-transform:uppercase;letter-spacing:.05em;margin:.2rem 0}#cb .wq-fl button{border:1px solid var(--tv-line-strong,#CBB98D);background:#FFFBF2;border-radius:999px;padding:.15rem .6rem;font:500 .82rem var(--tv-font-ui,inherit);color:var(--tv-ink,#2A1D14);cursor:pointer}#cb .wq-fl button[aria-pressed=true]{background:var(--tv-umber,#3E2B1F);color:#F6F1E4;border-color:var(--tv-umber,#3E2B1F)}#cb .wq-fl button i{font-style:normal;color:inherit;opacity:.75;margin-left:.25rem}#cb .wq-new{display:inline-flex;align-items:center;gap:.3rem;background:none;border:1px solid var(--tv-link,#92400E);color:var(--tv-link,#92400E);border-radius:.6rem;padding:.45rem .8rem;font:600 .88rem var(--tv-font-ui,inherit);cursor:pointer}#cb .wq-tags{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin:0 0 .6rem}#cb .wq-tags [data-wq-tags]{display:contents}#cb .wq-tag{background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-line-strong,#CBB98D);border-radius:999px;padding:.1rem .2rem .1rem .65rem;font-size:.8rem;display:inline-flex;align-items:center;max-width:100%}#cb .wq-tag button{border:0;background:none;width:24px;height:24px;border-radius:999px;color:var(--tv-meta,#6B5B45);cursor:pointer;font-size:1rem;line-height:1}#cb .wq-cnt{color:var(--tv-meta,#6B5B45);font-size:.82rem;margin-left:auto}#cb .wq-secs{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}#cb details.wq-sec{background:var(--tv-sec,#EDE6D5);border:1px solid var(--tv-card-edge,#D9CDAF);border-radius:.9rem;overflow:hidden;min-width:0}#cb details.wq-sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.55rem;padding:.6rem .9rem;font:700 .95rem var(--tv-font-ui,inherit);color:var(--tv-ink,#2A1D14)}#cb details.wq-sec>summary::-webkit-details-marker{display:none}#cb details.wq-sec>summary small{font:400 .8rem var(--tv-font-ui,inherit);color:var(--tv-meta,#6B5B45);margin-left:.2rem}#cb .wq-tw{width:18px;color:var(--tv-meta,#6B5B45);display:inline-block;transition:transform 150ms ease-out}#cb details.wq-sec[open] .wq-tw{transform:rotate(90deg)}#cb .wq-sn{font:600 .78rem var(--tv-font-ui,inherit);background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-line-strong,#CBB98D);border-radius:999px;padding:0 .5rem;color:var(--tv-meta,#6B5B45)}#cb .wq-t{width:100%;border-collapse:collapse;background:var(--tv-card-a,#F6F1E4)}#cb .wq-t th{font:600 .74rem var(--tv-font-ui,inherit);color:var(--tv-meta,#6B5B45);text-align:left;padding:.45rem .6rem;background:var(--tv-sec,#EDE6D5);border-top:1px solid var(--tv-card-edge,#D9CDAF);border-bottom:1px solid var(--tv-card-edge,#D9CDAF);white-space:nowrap}#cb .wq-t .r{text-align:right}#cb .wq-t td{padding:.45rem .6rem;border-bottom:1px solid var(--tv-card-edge,#D9CDAF);vertical-align:middle;height:44px;font-size:13.5px}#cb .wq-t tr:hover td{background:#F1EAD8}#cb .wq-t.compact td{height:36px;padding-top:.25rem;padding-bottom:.25rem}#cb .wq-t tr.cbg-flash td{background:color-mix(in srgb,var(--tv-sage,#92BEA5) 30%,var(--tv-card-a,#F6F1E4))}#cb .wq-st{display:inline-flex;align-items:center;gap:.35rem;font:600 .78rem var(--tv-font-ui,inherit);white-space:nowrap}#cb .wq-st i{width:10px;height:10px;border-radius:999px;display:inline-block;background:var(--tv-taupe,#7A6A52)}#cb .wq-st.call{color:#8A3A0C}#cb .wq-st.call i{background:#C85A17}#cb .wq-st.run{color:#2F5A45}#cb .wq-st.run i{background:var(--tv-sage,#92BEA5);box-shadow:0 0 0 3px #92BEA544}#cb .wq-st.ok{color:#2F5A45}#cb .wq-st.ok i{background:#fff;border:2px solid #2F5A45;box-sizing:border-box}#cb .wq-st.held{color:var(--tv-hold,#8f5600)}#cb .wq-st.held i{background:var(--tv-hold,#8f5600)}#cb .wq-st.info{color:var(--tv-meta,#6B5B45)}#cb .wq-id{font:600 .8rem ui-monospace,Menlo,monospace;color:var(--tv-meta,#6B5B45);white-space:nowrap}#cb .wq-tt{border:0;background:none;padding:0;text-align:left;font:600 14px var(--tv-font-ui,inherit);color:var(--tv-ink,#2A1D14);cursor:pointer}#cb .wq-tt:hover{text-decoration:underline}#cb .wq-sub{display:block;color:var(--tv-meta,#6B5B45);font-size:.78rem;margin-top:.1rem;overflow:hidden;text-overflow:ellipsis;max-width:34rem;white-space:nowrap}#cb .wq-ss{display:block;font:500 .74rem ui-monospace,Menlo,monospace;color:#2F5A45}#cb .wq-ss a{color:#2F5A45;font-weight:700}#cb .wq-stg{font-size:.82rem;white-space:nowrap}#cb .wq-pill{display:inline-flex;align-items:center;gap:.3rem;background:#fff;border:1px solid var(--tv-line-strong,#CBB98D);border-radius:999px;padding:.12rem .55rem .12rem .25rem;font:600 .78rem var(--tv-font-ui,inherit);white-space:nowrap;max-width:100%}#cb .wq-av{width:20px;height:20px;flex:0 0 20px;border-radius:999px;background:var(--tv-umber,#3E2B1F);color:#F6F1E4;font:700 .62rem var(--tv-font-ui,inherit);display:grid;place-items:center}#cb .wq-pm{color:var(--tv-meta,#6B5B45);font-weight:400}#cb .wq-ar{font-size:.82rem;color:var(--tv-meta,#6B5B45)}#cb .wq-age{font-size:.8rem;color:var(--tv-meta,#6B5B45);white-space:nowrap;border-bottom:1px dotted currentColor;cursor:help}#cb .wq-act{white-space:nowrap;text-align:right}#cb .wq-b1{background:none;border:1px solid var(--tv-link,#92400E);color:var(--tv-link,#92400E);border-radius:.5rem;padding:.3rem .65rem;font:600 .8rem var(--tv-font-ui,inherit);cursor:pointer}#cb .wq-b1.fill{background:var(--tv-btn,#92400E);color:var(--tv-btn-text,#F6F1E4);border-color:var(--tv-btn,#92400E)}#cb .wq-b1:disabled{opacity:.55;cursor:not-allowed}#cb .wq-ic{width:30px;height:30px;border-radius:999px;border:1px solid var(--tv-line-strong,#CBB98D);background:var(--tv-card-a,#F6F1E4);color:var(--tv-ink,#2A1D14);display:inline-grid;place-items:center;vertical-align:middle;margin-left:.3rem;font-weight:700;cursor:pointer}#cb .wq-mw{position:relative;display:inline-block}#cb .wq-mm{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:15rem;background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-line-strong,#CBB98D);border-radius:.6rem;box-shadow:0 14px 34px -14px rgba(42,29,20,.5);padding:.3rem;display:grid;text-align:left}#cb .wq-mm[hidden]{display:none}#cb .wq-mm.up{top:auto;bottom:calc(100% + 4px)}#cb .wq-mm button{border:0;background:none;text-align:left;padding:.42rem .55rem;border-radius:.4rem;font:500 .86rem var(--tv-font-ui,inherit);color:var(--tv-ink,#2A1D14);cursor:pointer;white-space:normal}#cb .wq-mm button:hover{background:#EDE3CC}#cb .wq-mm button:disabled{opacity:.6;cursor:not-allowed}#cb .wq-mm small{display:block;color:var(--tv-meta,#6B5B45);font-size:.72rem}#cb .wq-empty{margin:0;padding:.8rem 1rem;background:var(--tv-card-a,#F6F1E4);border-top:1px solid var(--tv-card-edge,#D9CDAF);color:var(--tv-meta,#6B5B45);font-size:.9rem}#cb .wq-sk{background:var(--tv-card-a,#F6F1E4);padding:.6rem .8rem;display:grid;gap:.6rem}#cb .wq-sk i{display:block;height:14px;border-radius:.3rem;background:linear-gradient(90deg,#E9DFC8,#F3ECDC,#E9DFC8);background-size:200% 100%;animation:wqsk 1.2s linear infinite}@keyframes wqsk{to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){#cb .wq-sk i{animation:none}}#cb .wq-more{display:block;margin:0;width:100%;border:0;border-top:1px solid var(--tv-card-edge,#D9CDAF);background:var(--tv-sec,#EDE6D5);padding:.5rem;font:600 .84rem var(--tv-font-ui,inherit);color:var(--tv-link,#92400E);cursor:pointer}#cb .wq-am{position:absolute;z-index:40;width:19rem;max-width:calc(100vw - 6px);background:var(--tv-card-a,#F6F1E4);border:1px solid var(--tv-line-strong,#CBB98D);border-radius:.8rem;box-shadow:0 14px 34px -14px rgba(42,29,20,.5);padding:.5rem;box-sizing:border-box}#cb .wq-am[hidden]{display:none}#cb .wq-am h4{margin:.1rem .3rem .35rem;font:700 .82rem var(--tv-font-ui,inherit);display:flex;justify-content:space-between;align-items:center}#cb .wq-amx{border:0;background:none;font-size:1.1rem;color:var(--tv-meta,#6B5B45);cursor:pointer;width:30px;height:30px;border-radius:999px}#cb .wq-amh{font:600 .7rem var(--tv-font-ui,inherit);color:var(--tv-meta,#6B5B45);text-transform:uppercase;letter-spacing:.06em;margin:.35rem .35rem .15rem}#cb .wq-ams{display:grid;max-height:15rem;overflow:auto}#cb .wq-ams[hidden]{display:none}#cb .wq-ams button,#cb .wq-amo button{display:flex;align-items:center;gap:.5rem;width:100%;text-align:left;border:0;background:none;padding:.42rem .45rem;border-radius:.45rem;font:500 .86rem var(--tv-font-ui,inherit);color:var(--tv-ink,#2A1D14);cursor:pointer}#cb .wq-ams button:hover,#cb .wq-ams button:focus,#cb .wq-ams button.hi{background:#EDE3CC}#cb .wq-ams button small{margin-left:auto;color:var(--tv-meta,#6B5B45);font-size:.72rem}#cb .wq-ams button:disabled{opacity:.6;cursor:not-allowed}#cb .wq-ams .why{display:block;font-size:.72rem;color:var(--tv-meta,#6B5B45);margin:-.25rem .45rem .2rem 2.2rem}#cb .wq-am input{width:100%;box-sizing:border-box;border:1px solid var(--tv-line-strong,#CBB98D);background:#fff;border-radius:.45rem;padding:.4rem .55rem;font:400 14px var(--tv-font-ui,inherit);margin:.3rem 0}#cb .wq-amall{border:0;background:none;color:var(--tv-link,#92400E);font:600 .86rem var(--tv-font-ui,inherit);padding:.42rem .45rem;cursor:pointer}#cb .wq-amall[hidden]{display:none}#cb .wq-amo{display:flex;gap:.3rem;border-top:1px solid var(--tv-card-edge,#D9CDAF);margin-top:.3rem;padding-top:.3rem}#cb .wq-amo button{width:auto;color:var(--tv-link,#92400E);font-weight:600}.wq-toast{position:fixed;right:1rem;bottom:1rem;z-index:60;max-width:26rem;display:grid;gap:.4rem}.wq-toast:empty{display:none}.wq-toast .tv-note{margin:0;box-shadow:0 10px 26px -10px rgba(0,0,0,.5)}.wq-toast .wq-tu{margin-left:.5rem;background:none;border:1px solid currentColor;border-radius:.45rem;padding:.2rem .55rem;font:600 .82rem var(--tv-font-ui,inherit);color:var(--tv-link,#92400E);cursor:pointer}@media (max-width:767px){#cb .wq-srch kbd{display:none}#cb .wq-srch{flex-basis:100%}#cb .wq-tags{gap:.3rem}#cb details.wq-sec{border-radius:.5rem}#cb details.wq-sec>summary small{display:none}#cb .wq-t thead{display:none}#cb .wq-t,#cb .wq-t tbody{display:block}#cb .wq-t tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .5rem;padding:.6rem .7rem;border-bottom:1px solid var(--tv-card-edge,#D9CDAF)}#cb .wq-t td{display:block;height:auto;padding:0;border:0;min-width:0}#cb .wq-t td.wq-c-st{grid-column:1;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}#cb .wq-t td.wq-c-id{display:none}#cb .wq-t td.wq-c-act{grid-column:2;grid-row:1/3;align-self:start}#cb .wq-t td.wq-c-t{grid-column:1}#cb .wq-t td.wq-c-t .wq-tt{font-size:.95rem}#cb .wq-t td.wq-c-ro{grid-column:1/-1;display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;font-size:.78rem;color:var(--tv-meta,#6B5B45)}#cb .wq-t td.wq-c-sg,#cb .wq-t td.wq-c-ar,#cb .wq-t td.wq-c-ag{display:none}#cb .wq-t td.wq-c-ss{grid-column:1/-1}#cb .wq-cm{display:inline-flex;gap:.3rem;white-space:nowrap}#cb .wq-sub{max-width:none;white-space:normal}#cb .wq-fl{position:fixed;left:3px;right:3px;top:auto;bottom:0;width:auto;border-radius:.8rem .8rem 0 0;max-height:80vh;overflow:auto}#cb .wq-am{position:fixed;left:3px!important;right:3px;bottom:0;top:auto!important;width:auto;border-radius:.8rem .8rem 0 0;max-height:80vh;overflow:auto}.wq-toast{left:.5rem;right:.5rem;bottom:.5rem;max-width:none}}@media (min-width:768px){#cb .wq-cm,#cb .wq-t td.wq-c-ss{display:none}#cb .wq-t .wq-id-p{display:none}}</style>'; $css = true;
+     return $style . '<section class="ak-card tv-bleed cb-box cb-wq" id="cb-wq" data-copy="Work queue">'
+         . '<h3 class="cb-title">Work queue <small>what we found needs doing, so nothing is forgotten</small></h3>'
+         . '<div class="wq-top">' . tv_score_gauge($score, $label, $stage) . '<div class="wq-read">' . tv_score_stage_pill($stage)
+         . '<p class="wq-r1"><b>' . $e($q['reading_text']) . '</b> · ' . $e($sum) . '</p>' . ($q['target_approved'] ? '<p class="wq-why2">' . $e(ucfirst($q['stage']) . ': ' . $q['why']) . '.</p>' : '') . $target . '</div></div>'
+         . tv_cb_wq_batch($pdo, $active)
+-        . '<div class="wq-bar">' . ($intake !== '' ? '<button type="button" class="cbg-b" data-wqi="new">' . tv_icon('plus', 'cbg-svg') . ' Create new ticket</button>' : '<button type="button" class="cbg-b" data-wq="add">' . tv_icon('plus', 'cbg-svg') . ' Add a task</button>')
+-        . '<span class="wq-bar2"><a class="cbg-ic wq-team" href="/admin/config/team" data-peek-frame title="Open the Team: the roles that work this queue" aria-label="Open the Team: the roles that work this queue">' . tv_icon('users', 'cbg-svg') . '</a>'
+-        . '<span class="akt-rm wq-fm"><button type="button" class="ak-b cb-xs wq-fb" data-wq-fb aria-haspopup="menu" aria-expanded="false">' . tv_icon('filter', 'cbg-svg') . ' <span data-wq-fl>Everything open</span> <span data-wq-fn>' . count($active) . '</span> ▾</button><span class="akt-rml" role="menu" hidden>' . $fmenu . '</span></span></span></div>'
++        . $tbar
+         . $intake . $form . $list . $done . '</section>'
+         // a task's page: its panel beside the section, so reading the section again leaves an open page in place
+         . '<aside class="cb-sp wqp-sp" id="cb-sp-wq" role="dialog" aria-label="A Work queue task" hidden><button type="button" class="cb-spx" data-cb-spx aria-label="Close">×</button><div class="wqp-body"><p class="ak-note">Its scope, priority and steps load as this opens.</p></div></aside>';
+--- ../undo/app/admin/tools.php	2026-12-03 14:45:52.823751643 +0000
++++ app/admin/tools.php	2026-12-03 14:37:00.134748343 +0000
+@@ -2278,6 +2278,21 @@
+         'filters' => [['what', 'Show', ['' => 'Everything', 'stored' => 'Stored', 'updated' => 'Updated', 'review' => 'Sent to Review', 'refused' => 'Refused']]],
+         'list' => function (PDO $pdo, array $q) { require_once __DIR__ . '/control-console.php'; return tv_cb_proc_records($pdo, $q); },
+     ],
++    // the Work queue as a table (#186; design/work-queue-table revision 2): its rows by section, the search and Filters, and
++    // their counts, from the server (tv_cb_wq_list); the page draws them. Acts: Request session, and an assign's Undo.
++    'config/wq' => [
++        'title' => 'Work queue', 'view' => ['min' => 'executive', 'depts' => []], 'edit' => ['min' => 'executive', 'depts' => []], 'open' => 'lead',
++        'columns' => [['status', 'Status', 'status'], ['ref', 'ID', 'text'], ['title', 'Title', 'name'], ['stage', 'Stage', 'text'], ['role', 'Assigned role', 'text'], ['area', 'Area', 'text'], ['age', 'Age', 'text'], ['next', 'Next action', 'action']],
++        'list' => function (PDO $pdo, array $q) { require_once __DIR__ . '/control-console.php'; return tv_cb_wq_list($pdo, $q); },
++        'get' => function (PDO $pdo, int $id) { require_once __DIR__ . '/../lib/GaugeTasks.php'; $t = GaugeTasks::task($pdo, $id); return $t ? ['title' => '#' . $id . ' ' . (string) $t['what']] : null; },
++        'act' => function (PDO $pdo, int $id, string $key, array $in, int $uid = 0) {
++            require_once __DIR__ . '/control-console.php'; require_once __DIR__ . '/../lib/GaugeTasks.php';
++            $who = (string) (Access::staff()['name'] ?? ''); if ($who === '') { require_once __DIR__ . '/../lib/TeamRoster.php'; $who = TeamRoster::whoName($pdo, $uid); }
++            if ($key === 'request') return tv_cb_wq_request($pdo, $id, $who);
++            if ($key === 'unassign') return tv_cb_wq_unassign($pdo, $id, (string) ($in['was'] ?? ''), (string) ($in['now'] ?? ''), $who);
++            throw new InvalidArgumentException('Unknown action.');
++        },
++    ],
+     'config/ledger' => [
+         'title' => 'Ledger', 'view' => ['min' => 'executive', 'depts' => []], 'open' => 'detail', 'count_by' => 'show',
+         'columns' => [['title', 'Call', 'name'], ['code', 'Answer', 'pill'], ['received', 'Received', 'count'], ['stored', 'Stored', 'count'], ['refused', 'Refused', 'count'], ['ms', 'ms', 'count'], ['at', 'When', 'date']],
+--- ../undo/app/lib/QueueDispatch.php	2026-12-03 14:45:52.825444011 +0000
++++ app/lib/QueueDispatch.php	2026-12-03 14:36:45.751688648 +0000
+@@ -143,6 +143,21 @@
+         } finally { $pdo->query("SELECT RELEASE_LOCK('wq_dispatch_" . $id . "')"); }
+     }
+ 
++    /**
++     * Request session (the Work queue's Ready to run, #186): the session manager is asked now for a build session, through
++     * build-requests.json's ready_to_run, written at once (R38), not at the hourly offer. Only a Ready to run ticket.
++     */
++    public static function request(PDO $pdo, int $id, string $who, string $tz = ''): string
++    {
++        self::ensure($pdo);
++        $r = GaugeTasks::task($pdo, $id); if (!$r) throw new RuntimeException('No ticket #' . $id . '.');
++        if (!self::ready($r)) throw new RuntimeException('Task #' . $id . ' isn\'t Ready to run: the Project Manager\'s scope gate passes it first' . (trim((string) ($r['hold'] ?? '')) !== '' ? ' (held: ' . trim((string) $r['hold']) . ')' : '') . '.');
++        $pdo->prepare('UPDATE control_gauge_tasks SET offered_at = NULL WHERE id = ?')->execute([$id]);
++        $n = self::offer($pdo, [GaugeTasks::task($pdo, $id)]);
++        ControlLog::add($pdo, 'control', '', 'Task #' . $id . ': a build session requested from the session manager', $who, '', $tz);
++        return $n ? 'Requested: the session manager is asked for a build session for #' . $id . ' (its list of ready tickets is written now).' : 'Task #' . $id . ' couldn\'t be offered just now: try again in a minute.';
++    }
++
+     private static function setHold(PDO $pdo, int $id, string $h): void
+     {
+         $pdo->prepare('UPDATE control_gauge_tasks SET hold = ?, hold_at = UTC_TIMESTAMP() WHERE id = ?')->execute([$h, $id]);
+--- ../undo/app/ui/faq.md	2026-12-03 14:45:52.826984903 +0000
++++ app/ui/faq.md	2026-12-03 14:45:38.092878568 +0000
+@@ -491,7 +491,7 @@
+ Open the item on its gauge's panel: it shows the issue and its evidence in place. Everything a gauge shows is fixed by building something, so its button says what it does: **Request a fix** (or **Request the build**, **Request the check**). The row then reads "Requested · waiting for a build to take it" with who and when, and **Undo**, which withdraws it at any age. Within the hour the request reaches the session manager, who hands it to the build session that owns it; the row then names that session ("Requested: the Control Board build session has it"), and the release once it's named ("Being fixed in …"). If no build has taken it after a day, the row says "Not picked up yet" and the session manager is alerted. You never mark it done: it clears by itself once its check passes again, and the gauge's counts drop with it. The item's other moves (its evidence, its page, its row in Site health, where it comes from) are under **⋯**. **Fix it** is kept for what the site can do on the spot, like an alarm's (2026-11-23).
+ 
+ ### I'm on the Traversence team. What is the Work queue, and how do I add a task to it?
+-It's the first thing on the System Control Board's **Development** page (2026-11-24): everything we've found that needs doing, so nothing is forgotten and no gauge slips. Its gauge reads how many open tasks are on time (a task is **late** when it's a day old and nobody has it); until Jason approves its target (proposed: nothing late, with **Approve the target**) it shows how much of its setup is done, like every gauge. Under it, **Create new ticket** (Dec 3, 2026): you talk a request through with the Project Manager, and it goes in the queue once the Founder approves it (see "How do I create a new ticket?"). Sessions add their tasks through git. The list shows what needs you first, late at the top, the first 10 then **Show all**; **Everything open ▾** filters it (Late, Open, Taken, Being fixed). Each task says where it stands: **Open** (nobody has it yet), **Late**, **Taken** (with whom), **Being fixed** in a named release, and it's **Done** by itself once its stages are through (below), or, for a gauge's **Request a fix**, once its check passes. Its one button is the next step (**Take it**, then **Name its release**); **✎** edits what it says, the old words kept in its **History** (the clock icon); **⋯** has the other moves: **Move to a session…**, **Name its release…** and **Withdraw, with a reason…**. Press a task's name to open its page beside the list (2026-11-24): its **Scope** (goal, in scope, out of scope, done when), its **Priority** (1 first, 2 next, 3 when there's room; open and late tasks are listed by it) and its **Steps**, each saying what to see, what to do and how it's confirmed, with **Confirm it's done**. Every field has **✎** to edit it, the old words kept in the task's **History**; a step confirmed by mistake is corrected with ✎ too. Under **Decisions**, the task names the decision records it rests on, each with its number and title; press one to read it on System Configuration → Decisions beside the board. **Attach a decision** finds one by its number or a word from its title, in the same list that page has; **✎** detaches one, kept in the task's History. The list shows each task's priority, its goal how many of its steps are confirmed and its decisions. Done and withdrawn tasks stay a week under **Done and withdrawn this week**. Since 2026-11-25 each task is one of three ticket types (a new ticket you approve is a Work ticket). A **Work** ticket moves through four stages: **Planning**, **Building**, **Implementation** and **Confirmation**. It moves from Planning to Building with **Move to Building** once it has a goal, a Done when, a decision attached (or **No decision applies**) and someone who has it; until then the button is greyed and the line above it says what's missing. Claude's sessions take and move their own tickets the same way (taking one, naming its release, its stage), each move in the ticket's History within a minute of the session making it (Dec 3, 2026). It moves on by itself once its release is named (Implementation), once that release is live (Confirmation), and once every step is confirmed (Done; a task with no steps is Done as soon as its release is live). **✎** beside the stages sends it back one or more stages, with your reason kept in its History. An **Audit** ticket is a finding from the daily check, looked at twice before it reaches anyone. A **Resolution** ticket is a decision only the Founder makes: its **Decision Brief** says the decision, why it needs the Founder, the line it crosses, options A and B with their pros and cons and which is recommended, the impact if it waits, and the cost. Each part has **✎** while it's a draft; **Send to the Founder** once it's whole. It then reads **Waiting for you** at the top of the queue and goes in the daily summary; the Founder answers with **Choose A**, **Choose B** or **Answer in my words**, on the task or in reply to the summary. A new task then records the answer as standing precedent, and the decision closes once that's done. The filter (one button) also shows each type and each stage, with counts, and the round people icon beside it opens the **Team**. Every hour the open tasks reach the session manager with the gauge's requests, and a late one is flagged to it.
++It's the first thing on the System Control Board's **Development** page (2026-11-24): everything we've found that needs doing, so nothing is forgotten and no gauge slips. Its gauge reads how many open tasks are on time (a task is **late** when it's a day old and nobody has it); until Jason approves its target (proposed: nothing late, with **Approve the target**) it shows how much of its setup is done, like every gauge. Under it, **Create new ticket** (Dec 3, 2026): you talk a request through with the Project Manager, and it goes in the queue once the Founder approves it (see "How do I create a new ticket?"). Sessions add their tasks through git. Since Dec 3, 2026 the queue is a table in folds. **Needs Founder** holds only Tier 5 rulings, the ones only the Founder can make (open). **Active now** shows what a session is working on, with how long and a link to that session (open). **Ready to run** holds tickets the Project Manager's check has passed; **Request session** asks the session manager to start a build session for one now. **Backlog and stale** holds the rest, each with what it's waiting for; a ticket with no activity for 7 days or more that is past its due date, or a duplicate, is marked **Stale**. **Done and withdrawn this week** comes last. The folds you open or close stay that way in your browser. Each row shows its status, ID, title, stage, the role that has it (with **· PM**, because the Project Manager is on every ticket), its area and how long it has waited; point at the age to see the exact time. One search over the whole queue finds a ticket by its number, title, role or area (press **/** to jump to it), and **Filters** narrows it by area, status (Held, Late, Stale), Launch or After launch, and type, each with its count; each filter shows as a tag with × and the count says how many tickets match. On a phone each row is a card. Each task says where it stands: **Open** (nobody has it yet), **Late**, **Taken** (with whom), **Being fixed** in a named release, and it's **Done** by itself once its stages are through (below), or, for a gauge's **Request a fix**, once its check passes. Its one button is the next step, its word saying what happens now: **Decide**, **Open**, **Request session**, **Take it** or **Assign**. **⋯** has the other moves: **Assign to a role…**, **Take it myself**, **Move to a session…**, **Request session**, **Name its release…**, **Open its page**, **History**, **Hand off to another lane…** and **Withdraw, with a reason…**; a move that can't be made is greyed with the reason. **Assign** lists the four roles that fit its area first (money: the Accounting Manager, the Project Manager, Finance, Tax & Billing Ops and the CFO; engineering and pages: the Release & QA Engineering Lead and the Project Manager; crawler work: the Data & Trust Governance Lead), the current one marked, then **Search roles** and **Show all 36 roles** (the V12 roster). An executive is greyed: only the CEO assigns one. It closes with ×, Esc or a click outside; on a phone it opens from the bottom. The answer shows in the corner and the rows update where you are, with no page reload: after an assign it has **Undo**, and if the site didn't answer it says nothing changed, with **Try again**. In the Backlog each ticket is marked **Launch** (it ticks a Launch Checklist item, fixes a live harm or protects money) or **After launch**; until the executives' Launch Checklist is ready the label says provisional. Press a task's name to open its page beside the list (2026-11-24): its **Scope** (goal, in scope, out of scope, done when), its **Priority** (1 first, 2 next, 3 when there's room; open and late tasks are listed by it) and its **Steps**, each saying what to see, what to do and how it's confirmed, with **Confirm it's done**. Every field has **✎** to edit it, the old words kept in the task's **History**; a step confirmed by mistake is corrected with ✎ too. Under **Decisions**, the task names the decision records it rests on, each with its number and title; press one to read it on System Configuration → Decisions beside the board. **Attach a decision** finds one by its number or a word from its title, in the same list that page has; **✎** detaches one, kept in the task's History. A ticket's page (press its title) shows its priority, its goal, how many of its steps are confirmed and its decisions. Done and withdrawn tasks stay a week under **Done and withdrawn this week**. Since 2026-11-25 each task is one of three ticket types (a new ticket you approve is a Work ticket). A **Work** ticket moves through four stages: **Planning**, **Building**, **Implementation** and **Confirmation**. It moves from Planning to Building with **Move to Building** once it has a goal, a Done when, a decision attached (or **No decision applies**) and someone who has it; until then the button is greyed and the line above it says what's missing. Claude's sessions take and move their own tickets the same way (taking one, naming its release, its stage), each move in the ticket's History within a minute of the session making it (Dec 3, 2026). It moves on by itself once its release is named (Implementation), once that release is live (Confirmation), and once every step is confirmed (Done; a task with no steps is Done as soon as its release is live). **✎** beside the stages sends it back one or more stages, with your reason kept in its History. An **Audit** ticket is a finding from the daily check, looked at twice before it reaches anyone. A **Resolution** ticket is a decision only the Founder makes: its **Decision Brief** says the decision, why it needs the Founder, the line it crosses, options A and B with their pros and cons and which is recommended, the impact if it waits, and the cost. Each part has **✎** while it's a draft; **Send to the Founder** once it's whole. It then reads **Waiting for you** at the top of the queue and goes in the daily summary; the Founder answers with **Choose A**, **Choose B** or **Answer in my words**, on the task or in reply to the summary. A new task then records the answer as standing precedent, and the decision closes once that's done. The round people icon beside **New ticket** opens the **Team**. Every hour the open tasks reach the session manager with the gauge's requests, and a late one is flagged to it.
+ 
+ ### I'm on the Traversence team. How do I create a new ticket?
+ On the System Control Board's **Development** page, the Work queue's **Create new ticket** (Dec 3, 2026). It's a conversation, not a form. Give it a **Title** (a few words for what it is), choose its **Type**, and tell the Project Manager about it in your own words. The four Types are **Fixing or Finding Issues** (something broken or suspected), **New Ideas** (something new to build, naming the launch gate it serves), **ADR / Vision / Rules** (a decision, the vision or a rule) and **Asking for a Report** (read from our own records, nothing on the site changes). Each Type says what it means. You can add .md, .txt, .pdf or .docx files and screenshots (.png, .jpg, .webp, .gif), up to 5 MB each, through the site's one uploader. Press **Start the conversation**.
+--- ../undo/website/js/admin-control.js	2026-12-03 14:45:52.828664816 +0000
++++ website/js/admin-control.js	2026-12-03 14:40:38.106756138 +0000
+@@ -541,6 +541,7 @@
+       var d = new DOMParser().parseFromString(html, 'text/html'), n = d.getElementById('cb-wq'); if (!n) { location.reload(); return; }
+       sec.replaceWith(n); n.querySelectorAll('[data-tv-status]').length && window.TvAsk && TvAsk.statuses && TvAsk.statuses();
+       if (window.TvTime) TvTime.paint(n); n._all = sa; wqFilter(n, f);
++      wqtInit(n, sec._wqt);   // the table (#186) reads its rows again, its search and filters kept
+       var row = focusId && n.querySelector('#wq-' + focusId); if (row) { row.scrollIntoView({ block: 'nearest' }); row.classList.add('cbg-flash'); setTimeout(function () { row.classList.remove('cbg-flash'); }, 1400); }
+       return n;
+     });
+@@ -697,6 +698,218 @@
+     var nfx = sec.querySelector('[data-wqi-form]:not([hidden])'); if (nfx && nfx.contains(document.activeElement)) { e.stopImmediatePropagation(); nfx.querySelector('[data-wqi=cancel]').click(); return; }
+     var dbx = sec.querySelector('[data-wq-draft]:not([hidden])'); if (dbx && dbx.contains(document.activeElement)) { e.stopImmediatePropagation(); wiClose(sec); }   // the conversation is kept
+   }, true);
++  // ---- the Work queue as a table (#186; design/work-queue-table revision 2, the design gate's passes, queue moves 95–99):
++  // one search (/) and one Filters (its tags with ×, the count "N of M tickets") over the folds; each open fold reads its rows
++  // from the server (config/wq, tv_cb_wq_list) and draws them (a card per row on a phone). A press acts through the board's
++  // control API; the rows are read again in place, the row is marked, and the answer shows in the corner (TvAsk.say), with
++  // Undo after an assign and Try again after a failure. Folds open or closed are kept in this browser (localStorage).
++  var WQ_EMPTY = { needs: 'Nothing needs your ruling. Only Tier 5 decisions land here; everything else goes to its owner.',
++    active: 'No session is working a ticket right now. Ready to run tickets wait below for one.',
++    ready: 'Nothing is ready to run. The Project Manager moves a ticket here once its scope gate passes.',
++    backlog: 'Nothing waits in the backlog: every open ticket is with a session or ready to run.',
++    done: 'Nothing was closed this week yet.' };
++  var WQ_MENU = [['assign', 'Assign to a role…'], ['take', 'Take it myself'], ['move', 'Move to a session…'], ['request', 'Request session'], ['rel', 'Name its release…'], ['page', 'Open its page'], ['hist', 'History'], ['handoff', 'Hand off to another lane…'], ['withdraw', 'Withdraw, with a reason…']];
++  function wqGet(q) {   // the config/wq tool's list, as the admin's lists read it (GET, the same answer)
++    return fetch('/admin/api/config/wq?' + Object.keys(q).filter(function (k) { return q[k] !== '' && q[k] != null; }).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(q[k]); }).join('&'), { credentials: 'include', headers: { Accept: 'application/json' } })
++      .then(function (r) { return r.json().catch(function () { return { ok: false, error: { message: 'The server didn\'t answer clearly.' } }; }); })
++      .then(function (j) { if (!j.ok) throw new Error((j.error && j.error.message) || 'The rows didn\'t load.'); return j; });
++  }
++  function wqJ(sec, a) { var w = sec.querySelector('.wq-secs'); try { return JSON.parse((w && w.getAttribute(a)) || 'null'); } catch (x) { return null; } }
++  function wqStore(v) { try { if (v === undefined) return JSON.parse(localStorage.getItem('tv-wq-open') || 'null'); localStorage.setItem('tv-wq-open', JSON.stringify(v)); } catch (x) { return null; } }
++  function wqtQ(sec, more) { var s = sec._wqt, q = { action: 'list', per: 25 }; if (s.q) q.q = s.q; Object.keys(s.f).forEach(function (k) { if (s.f[k]) q[k] = s.f[k]; }); return Object.assign(q, more || {}); }
++  function wqAge(iso) { try { return window.TvTime && TvTime.fmt ? TvTime.fmt(iso) : new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }); } catch (x) { return iso; } }
++  function wqtRow(sec, key, r, first) {
++    var E = cbgEsc, off = r._off || {}, ses = r.sess, ro = r.role || {};
++    var pill = '<span class="wq-pill" title="' + E(ro.name) + '"><span class="wq-av" aria-hidden="true">' + E(ro.ini) + '</span>' + E(ro.name) + (ro.pm ? ' <span class="wq-pm">· PM</span>' : '') + '</span>';
++    var age = '<span class="wq-age" title="' + E(wqAge(r.at)) + '">' + E(r.age) + '</span>';
++    var menu = WQ_MENU.map(function (m) { var o = off[m[0]]; return '<button type="button" role="menuitem" data-wqt-act="' + m[0] + '"' + (o ? ' disabled' : '') + '>' + E(m[1]) + (o ? '<small>' + E(o) + '</small>' : '') + '</button>'; }).join('');
++    var nx = r.next || {};
++    return '<tr data-wqt-id="' + r.id + '">'
++      + '<td class="wq-c-st"><span class="wq-st ' + E((r.status || {}).tone) + '"><i aria-hidden="true"></i>' + E((r.status || {}).word) + '</span> <span class="wq-id wq-id-p">#' + r.id + '</span></td>'
++      + '<td class="wq-c-id"><span class="wq-id">#' + r.id + '</span></td>'
++      + '<td class="wq-c-t"><button type="button" class="wq-tt" data-wqt-open="' + r.id + '">' + E(r.title) + '</button>' + (r.sub ? '<span class="wq-sub" title="' + E(r.sub) + '">' + E(r.sub) + '</span>' : '')
++      + (ses ? '<span class="wq-ss">' + E(ses.who) + (ses.id ? ' · <a href="' + E(ses.href) + '" target="_blank" rel="noopener" title="Open ' + E(ses.id) + '">' + E(ses.id.slice(0, 14)) + '…</a>' : '') + '</span>' : '') + '</td>'
++      + '<td class="wq-c-sg"><span class="wq-stg">' + E(r.stage) + '</span></td>'
++      + '<td class="wq-c-ro">' + pill + '<span class="wq-cm">' + E(r.stage) + ' · ' + E(r.area) + ' · ' + age + '</span></td>'
++      + '<td class="wq-c-ar"><span class="wq-ar">' + E(r.area) + '</span></td>'
++      + '<td class="wq-c-ag r">' + age + '</td>'
++      + '<td class="wq-c-act wq-act"><button type="button" class="wq-b1' + (first && key === 'needs' ? ' fill' : '') + '" data-wqt-act="' + E(nx.act) + '">' + E(nx.label) + '</button>'
++      + '<span class="wq-mw"><button type="button" class="wq-ic" data-wqt-more aria-haspopup="menu" aria-expanded="false" aria-label="More for #' + r.id + '" title="More">⋯</button><span class="wq-mm" role="menu" hidden>' + menu + '</span></span></td></tr>';
++  }
++  function wqtLoad(sec, key, more) {
++    var d = sec.querySelector('details.wq-sec[data-wq-sec="' + key + '"]'); if (!d) return Promise.resolve();
++    var slot = d.querySelector('[data-wq-rows]'), st = sec._wqt.sec[key] || (sec._wqt.sec[key] = { page: 0, rows: [] });
++    if (!more) { st.page = 0; slot.setAttribute('aria-busy', 'true'); }
++    return wqGet(wqtQ(sec, { sec: key, page: more ? st.page + 1 : 0 })).then(function (j) {
++      if (more) { st.page++; st.rows = st.rows.concat(j.rows || []); } else st.rows = j.rows || [];
++      st.total = j.total || 0; slot.removeAttribute('aria-busy');
++      if (!st.rows.length) {
++        var filtered = sec._wqt.q || Object.keys(sec._wqt.f).some(function (k) { return sec._wqt.f[k]; });
++        slot.innerHTML = '<p class="wq-empty">' + cbgEsc(filtered ? 'Nothing here matches the search or the filters.' : WQ_EMPTY[key]) + (filtered ? ' <button type="button" class="wq-b1" data-wqt-clear>Clear them</button>' : '') + '</p>';
++        return;
++      }
++      var cols = ['Status', 'ID', 'Title', 'Stage', 'Assigned role', 'Area', d.getAttribute('data-wq-age') || 'Age', 'Next action'];
++      slot.innerHTML = '<table class="wq-t' + (key === 'ready' ? ' compact' : '') + '"><thead><tr>' + cols.map(function (c, i) { return '<th' + (i >= 6 ? ' class="r"' : '') + ' scope="col">' + cbgEsc(c) + '</th>'; }).join('') + '</tr></thead><tbody>'
++        + st.rows.map(function (r, i) { return wqtRow(sec, key, r, i === 0); }).join('') + '</tbody></table>'
++        + (st.rows.length < st.total ? '<button type="button" class="wq-more" data-wqt-more-rows>Show ' + Math.min(25, st.total - st.rows.length) + ' more (' + st.rows.length + ' of ' + st.total + ' shown)</button>' : '');
++    }).catch(function (x) { slot.removeAttribute('aria-busy'); slot.innerHTML = '<p class="wq-empty">' + cbgEsc(x.message || 'The rows didn\'t load.') + ' <button type="button" class="wq-b1" data-wqt-retry>Try again</button></p>'; });
++  }
++  function wqtCounts(sec) {
++    return wqGet(wqtQ(sec, { sec: 'counts' })).then(function (j) {
++      var c = j.counts || {}; sec._wqt.counts = c;
++      Object.keys(c).forEach(function (k) { var n = sec.querySelector('[data-wq-sn="' + k + '"]'); if (n) n.textContent = String(c[k]); });
++      var cn = sec.querySelector('[data-wq-cnt]'); if (cn) cn.textContent = (c._match || 0) + ' of ' + (c._total || 0) + ' tickets';
++      wqtFilters(sec);
++    }).catch(function () {});
++  }
++  function wqtRefresh(sec, id) {
++    var open = [].slice.call(sec.querySelectorAll('details.wq-sec[open]')).map(function (d) { return wqtLoad(sec, d.getAttribute('data-wq-sec')); });
++    return Promise.all(open.concat([wqtCounts(sec)])).then(function () {
++      var tr = id && sec.querySelector('tr[data-wqt-id="' + id + '"]'); if (!tr) return;
++      tr.classList.add('cbg-flash'); try { tr.scrollIntoView({ block: 'nearest' }); } catch (x) {}
++      setTimeout(function () { tr.classList.remove('cbg-flash'); }, 1600);
++    });
++  }
++  function wqtFilters(sec) {   // the Filters menu (one value per group, each with its count) and its tags with ×
++    var F = wqJ(sec, 'data-wq-filters') || [], s = sec._wqt, c = s.counts || {}, fl = sec.querySelector('[data-wq-flist]'), tags = sec.querySelector('[data-wq-tags]'), n = 0, th = '';
++    if (fl) fl.innerHTML = F.map(function (g) { return '<fieldset><legend>' + cbgEsc(g[1]) + '</legend>' + g[2].map(function (o) {
++      return '<button type="button" data-wqt-f="' + cbgEsc(g[0]) + '" data-v="' + cbgEsc(o[0]) + '" aria-pressed="' + (s.f[g[0]] === o[0]) + '">' + cbgEsc(o[1]) + '<i>' + (c[g[0] + ':' + o[0]] != null ? c[g[0] + ':' + o[0]] : '') + '</i></button>'; }).join('') + '</fieldset>'; }).join('');
++    F.forEach(function (g) { var v = s.f[g[0]]; if (!v) return; n++; var o = g[2].filter(function (x) { return x[0] === v; })[0];
++      th += '<span class="wq-tag">' + cbgEsc(g[1] + ': ' + (o ? o[1] : v)) + '<button type="button" data-wqt-untag="' + cbgEsc(g[0]) + '" aria-label="Remove the ' + cbgEsc(g[1]) + ' filter" title="Remove">×</button></span>'; });
++    if (s.q) th = '<span class="wq-tag">' + cbgEsc('Search: ' + s.q) + '<button type="button" data-wqt-untag="q" aria-label="Clear the search" title="Clear">×</button></span>' + th;
++    if (tags) tags.innerHTML = th;
++    var b = sec.querySelector('[data-wq-fcount]'); if (b) { b.textContent = String(n); b.hidden = !n; }
++  }
++  function wqtInit(sec, keep) {
++    if (!sec || !sec.querySelector('.wq-secs') || sec._wqt) return;
++    sec._wqt = keep ? { q: keep.q, f: keep.f, sec: {} } : { q: '', f: {}, sec: {} };
++    var saved = wqStore();
++    if (saved) sec.querySelectorAll('details.wq-sec').forEach(function (d) { var k = d.getAttribute('data-wq-sec'); if (k in saved) d.open = !!saved[k]; });
++    var qi = sec.querySelector('[data-wq-q]'); if (qi) qi.value = sec._wqt.q || '';
++    sec.querySelectorAll('details.wq-sec').forEach(function (d) {
++      d.addEventListener('toggle', function () { var o = wqStore() || {}; o[d.getAttribute('data-wq-sec')] = d.open; wqStore(o); if (d.open) wqtLoad(sec, d.getAttribute('data-wq-sec')); });
++    });
++    wqtFilters(sec); wqtRefresh(sec);
++  }
++  function wqtSay(sec, msg, bad, label, fn) {   // the answer in the corner (TvAsk.say, R24), with Undo or Try again
++    var at = sec.querySelector('[data-wq-ta]'), b = TvAsk.say(msg, { anchor: at, bad: !!bad });
++    if (b && label) { var u = document.createElement('button'); u.type = 'button'; u.className = 'wq-tu'; u.textContent = label; u.addEventListener('click', function () { b.remove(); fn(); }); b.appendChild(u); }
++    if (b && !bad) setTimeout(function () { if (b.isConnected) b.remove(); }, 8000);
++    return b;
++  }
++  function wqtRowOf(sec, id) { var r = null; Object.keys(sec._wqt.sec).forEach(function (k) { (sec._wqt.sec[k].rows || []).forEach(function (x) { if (String(x.id) === String(id)) r = x; }); }); return r; }
++  function wqtDo(sec, btn, body, id, ok) {   // a press: the control API, the rows read again in place, the answer in the corner
++    body.tz = wqTz(); if (btn) TvAsk.busy(btn, true);
++    return post('/admin/api/config/control', body).then(function (j) {
++      if (btn) TvAsk.busy(btn, false);
++      return wqtRefresh(sec, id).then(function () { if (ok) ok(j); else wqtSay(sec, j.message || 'Done.'); });
++    }, function (err) { if (btn) TvAsk.busy(btn, false); wqtSay(sec, '#' + id + ' didn\'t change: ' + err.message + ' Nothing changed on the row.', true, 'Try again', function () { wqtDo(sec, null, body, id, ok); }); });
++  }
++  function wqtAssign(sec, id, role, was) {
++    var owner = 'system · ' + role, body = { action: 'qassign', id: id, owner: owner }, tryIt = function () {
++      body.tz = wqTz();
++      post('/admin/api/config/control', body).then(function (j) {
++        wqtRefresh(sec, id).then(function () { wqtSay(sec, '#' + id + ' assigned to ' + role + '. The row is updated.', false, 'Undo', function () {
++          post('/admin/api/config/wq', { action: 'act', id: id, act: 'unassign', input: { was: was, now: owner } }).then(function (k) { wqtRefresh(sec, id).then(function () { wqtSay(sec, k.message || 'Undone.'); }); },
++            function (err) { wqtSay(sec, err.message, true); }); }); });
++      }, function (err) { wqtSay(sec, '#' + id + ' wasn\'t assigned: ' + (err.message || 'the site didn\'t answer') + ' Nothing changed on the row.', true, 'Try again', tryIt); });
++    };
++    tryIt();
++  }
++  function wqAmClose(sec) { var m = sec.querySelector('.wq-am'); if (m && !m.hidden) { m.hidden = true; if (m._from) { m._from.setAttribute('aria-expanded', 'false'); try { m._from.focus(); } catch (x) {} } } }
++  function wqAmOpen(sec, btn, r) {
++    var m = sec.querySelector('.wq-am'); if (!m || !r) return;
++    var areas = wqJ(sec, 'data-wq-areas') || {}, roles = wqJ(sec, 'data-wq-roles') || [], a = areas[r.areaKey] || ['', []], sug = (a[1] || []).slice(0, 4), cur = (r.role || {}).name;
++    if (cur && sug.indexOf(cur) < 0 && cur !== 'Founder') sug = [cur].concat(sug).slice(0, 4);
++    var why = {}; roles.forEach(function (x) { why[x[0]] = x[1]; });
++    var b = function (n) { var w = why[n] || ''; return '<button type="button" data-wq-role="' + cbgEsc(n) + '"' + (n === cur ? ' class="hi"' : '') + (w ? ' disabled' : '') + ' title="' + cbgEsc(n) + '"><span class="wq-pill"><span class="wq-av" aria-hidden="true">' + cbgEsc(wqIni(n)) + '</span>' + cbgEsc(n) + '</span>'
++      + (n === cur ? '<small>current</small>' : n === 'Project Manager' ? '<small>on every ticket</small>' : '') + '</button>' + (w ? '<span class="why">' + cbgEsc(w) + '</span>' : ''); };
++    m.querySelector('[data-wq-amt]').textContent = 'Assign #' + r.id;
++    m.querySelector('[data-wq-ama]').textContent = a[0] || r.area || 'this ticket';
++    m.querySelector('[data-wq-amsug]').innerHTML = sug.map(b).join('');
++    var all = m.querySelector('[data-wq-amall]'); all.innerHTML = roles.map(function (x) { return x[0]; }).filter(function (n) { return sug.indexOf(n) < 0; }).map(b).join(''); all.hidden = true;
++    m.querySelector('[data-wq-amq]').value = ''; m.querySelector('[data-wq-amshow]').hidden = false;
++    m._r = r; m._from = btn; m.hidden = false; btn.setAttribute('aria-expanded', 'true');
++    if (document.documentElement.clientWidth >= 768) {   // under its button, wholly inside the window (0058 §11); a sheet from the bottom on a phone
++      var s = sec.getBoundingClientRect(), rb = btn.getBoundingClientRect(), W = document.documentElement.clientWidth, w = m.offsetWidth || 300;
++      m.style.left = Math.round(Math.min(Math.max(3 - s.left, rb.right - s.left - w), W - 3 - w - s.left)) + 'px'; m.style.top = Math.round(rb.bottom - s.top + 6) + 'px';
++    } else { m.style.left = ''; m.style.top = ''; }
++    var f = m.querySelector('[data-wq-amsug] button:not([disabled])'); if (f) f.focus();
++  }
++  function wqIni(n) { var w = String(n).split(/[\s,&\/]+/).filter(function (x) { return x && !/^(and|of|the)$/i.test(x); }); return (w.length === 1 ? w[0].slice(0, 2) : w[0].charAt(0) + w[1].charAt(0)).toUpperCase(); }
++  function wqtAct(sec, key, id, btn) {   // one press, from the row's button or its ⋯
++    var r = wqtRowOf(sec, id) || { id: id, role: {}, areaKey: 'engineering' };
++    if (key === 'assign') { wqAmOpen(sec, btn, r); return; }
++    if (key === 'take') { wqtDo(sec, btn, { action: 'qassign', id: id }, id); return; }
++    if (key === 'request') { TvAsk.busy(btn, true); post('/admin/api/config/wq', { action: 'act', id: id, act: 'request', input: {} }).then(function (j) { TvAsk.busy(btn, false); wqtRefresh(sec, id).then(function () { wqtSay(sec, j.message || 'Requested.'); }); },
++      function (err) { TvAsk.busy(btn, false); wqtSay(sec, err.message, true, 'Try again', function () { wqtAct(sec, 'request', id, btn); }); }); return; }
++    if (key === 'rel') { TvAsk.ask('The release that fixes task #' + id + ' (its zip\'s name, e.g. work-queue.zip). The task is done by itself once it\'s live.', '').then(function (v) { if (v && v.trim()) wqtDo(sec, btn, { action: 'qrelease', id: id, rel: v.trim() }, id); }); return; }
++    if (key === 'move') { TvAsk.ask('Move task #' + id + ' to which session? (its name, as the session manager lists it)', '').then(function (v) { if (v && v.trim()) wqtDo(sec, btn, { action: 'qassign', id: id, owner: v.trim() }, id); }); return; }
++    if (key === 'withdraw') { TvAsk.ask('Why withdraw task #' + id + '? (kept with it, in its History)', '', { multiline: true, yes: 'Withdraw it' }).then(function (v) { if (v && v.trim()) wqtDo(sec, btn, { action: 'qwithdraw', id: id, reason: v.trim() }, id); }); return; }
++    if (key === 'handoff') {
++      var lanes = (wqJ(sec, 'data-wq-lanes') || []).map(function (l) { return [l[0], l[1], '']; });
++      TvAsk.choose('Hand task #' + id + ' to which lane?', lanes, '', { yes: 'Next', note: 'One lane at a time (decisions/0180 §7): the lane it goes to takes it up with your note.' }).then(function (to) {
++        if (!to) return; var nm = (lanes.filter(function (x) { return x[0] === to; })[0] || [to, to])[1];
++        TvAsk.ask('Your note for ' + nm + ' (what it needs to know; it goes with the ticket)', '', { multiline: true, yes: 'Hand it off', required: 'Add a note for ' + nm + ': what it needs to know.' }).then(function (n) { if (n && n.trim()) wqtDo(sec, btn, { action: 'qhandoff', id: id, lane: to, note: n.trim() }, id); });
++      });
++      return;
++    }
++    // its page beside the queue (Decide, Open, History): ✎ on each field there, its History at the foot
++    if (!document.getElementById('cb-sp-wq')) return;
++    spOpen('cb-sp-wq', btn); wqpLoad(String(id)).then(function () { if (key === 'hist') { var h = document.querySelector('#cb-sp-wq [data-wqp="hist"]'); if (h) h.click(); } });
++  }
++  function wqtMenus(sec, except) { sec.querySelectorAll('.wq-mm:not([hidden])').forEach(function (m) { if (m !== except) { m.hidden = true; m.previousSibling.setAttribute('aria-expanded', 'false'); } }); }
++  function wqtFl(sec, open) { var l = sec.querySelector('[data-wq-flist]'), b = sec.querySelector('[data-wq-flt]'); if (!l) return; l.hidden = !open; b.setAttribute('aria-expanded', String(open)); }
++  document.addEventListener('click', function (e) {
++    var sec = e.target.closest('#cb-wq'); if (!sec || !sec._wqt) { document.querySelectorAll('#cb-wq').forEach(function (s) { if (s._wqt) { wqtMenus(s); wqtFl(s, false); var m = s.querySelector('.wq-am'); if (m && !m.hidden) wqAmClose(s); } }); return; }
++    var t = e.target;
++    if (!t.closest('.wq-mw')) wqtMenus(sec);
++    if (!t.closest('.wq-fw')) wqtFl(sec, false);
++    var am = sec.querySelector('.wq-am');
++    if (am && !am.hidden && !am.contains(t) && !(am._from && am._from.contains(t))) wqAmClose(sec);
++    var b = t.closest('button'); if (!b || b.disabled) return;
++    if (b.hasAttribute('data-wq-flt')) { wqtFl(sec, b.getAttribute('aria-expanded') !== 'true'); return; }
++    if (b.hasAttribute('data-wqt-f')) { var g = b.getAttribute('data-wqt-f'), v = b.getAttribute('data-v'); sec._wqt.f[g] = sec._wqt.f[g] === v ? '' : v; wqtFilters(sec); wqtRefresh(sec); return; }
++    if (b.hasAttribute('data-wqt-untag')) { var k = b.getAttribute('data-wqt-untag'); if (k === 'q') { sec._wqt.q = ''; var qi = sec.querySelector('[data-wq-q]'); if (qi) qi.value = ''; } else sec._wqt.f[k] = ''; wqtFilters(sec); wqtRefresh(sec); return; }
++    if (b.hasAttribute('data-wqt-clear')) { sec._wqt.q = ''; sec._wqt.f = {}; var q2 = sec.querySelector('[data-wq-q]'); if (q2) q2.value = ''; wqtFilters(sec); wqtRefresh(sec); return; }
++    if (b.hasAttribute('data-wqt-retry')) { wqtRefresh(sec); return; }
++    if (b.hasAttribute('data-wqt-more-rows')) { var d = b.closest('details.wq-sec'); TvAsk.busy(b, true); wqtLoad(sec, d.getAttribute('data-wq-sec'), true); return; }
++    if (b.hasAttribute('data-wqt-more')) { var mm = b.nextSibling, was = !mm.hidden; wqtMenus(sec, mm); mm.hidden = was; b.setAttribute('aria-expanded', String(!was));
++      if (!was) { mm.classList.remove('up'); var mb = mm.getBoundingClientRect(); if (mb.bottom > window.innerHeight - 8 && b.getBoundingClientRect().top - mb.height > 8) mm.classList.add('up'); } return; }
++    if (b.hasAttribute('data-wqt-act')) { var tr = b.closest('tr[data-wqt-id]'); if (!tr) return; e.preventDefault(); wqtMenus(sec); var from = b.closest('.wq-mm') ? b.closest('.wq-mw').firstChild : b; wqtAct(sec, b.getAttribute('data-wqt-act'), +tr.getAttribute('data-wqt-id'), from); return; }
++    if (b.hasAttribute('data-wqt-open')) { e.preventDefault(); spOpen('cb-sp-wq', b); wqpLoad(b.getAttribute('data-wqt-open')); return; }
++    if (am && am.contains(b)) {
++      if (b.classList.contains('wq-amx')) { wqAmClose(sec); return; }
++      if (b.hasAttribute('data-wq-amshow')) { am.querySelector('[data-wq-amall]').hidden = false; b.hidden = true; return; }
++      var r = am._r; if (!r) return;
++      if (b.hasAttribute('data-wq-amme')) { wqAmClose(sec); wqtDo(sec, null, { action: 'qassign', id: r.id }, r.id); return; }
++      if (b.hasAttribute('data-wq-amsess')) { wqAmClose(sec); wqtAct(sec, 'move', r.id, am._from); return; }
++      if (b.hasAttribute('data-wq-role')) { var role = b.getAttribute('data-wq-role'); wqAmClose(sec); if (role === (r.role || {}).name && r.owner === 'system · ' + role) { wqtSay(sec, '#' + r.id + ' is already with ' + role + '.'); return; } wqtAssign(sec, r.id, role, r.owner || ''); }
++    }
++  });
++  document.addEventListener('input', function (e) {
++    var q = e.target.closest('#cb-wq [data-wq-q]');
++    if (q) { var sec = q.closest('#cb-wq'); clearTimeout(sec._wqtT); sec._wqtT = setTimeout(function () { sec._wqt.q = q.value.trim(); wqtFilters(sec); wqtRefresh(sec); }, 300); return; }
++    var aq = e.target.closest('#cb-wq [data-wq-amq]'); if (!aq) return;
++    var m = aq.closest('.wq-am'), v = aq.value.trim().toLowerCase(), all = m.querySelector('[data-wq-amall]');
++    all.hidden = false; m.querySelector('[data-wq-amshow]').hidden = true;
++    m.querySelectorAll('[data-wq-role]').forEach(function (x) { var hide = v !== '' && x.getAttribute('data-wq-role').toLowerCase().indexOf(v) < 0; x.hidden = hide; var w = x.nextSibling; if (w && w.classList && w.classList.contains('why')) w.hidden = hide; });
++  });
++  document.addEventListener('keydown', function (e) {
++    var sec = document.getElementById('cb-wq'); if (!sec || !sec._wqt) return;
++    if (e.key === 'Escape') {
++      var m = sec.querySelector('.wq-am'); if (m && !m.hidden) { e.stopImmediatePropagation(); wqAmClose(sec); return; }
++      var fl = sec.querySelector('[data-wq-flist]:not([hidden])'); if (fl) { e.stopImmediatePropagation(); wqtFl(sec, false); sec.querySelector('[data-wq-flt]').focus(); return; }
++      var mm = sec.querySelector('.wq-mm:not([hidden])'); if (mm) { e.stopImmediatePropagation(); wqtMenus(sec); mm.previousSibling.focus(); return; }
++      return;
++    }
++    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
++    var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
++    if (!sec.getClientRects().length) return;   // the queue isn't on screen (another tab of the board)
++    var qi = sec.querySelector('[data-wq-q]'); if (!qi) return; e.preventDefault(); qi.focus(); try { qi.select(); } catch (x) {}
++  }, true);
++  wqtInit(document.getElementById('cb-wq'));
++
+   // ---- a Work queue task's page, in the side panel (Jason, 2026-11-24: "Each task must open and allow me to scope and set
+   // priorities and work that needs to be done"): its scope, priority and steps, each ✎ Edit with its History; after each
+   // press the page and the queue are read again, so both say the state now

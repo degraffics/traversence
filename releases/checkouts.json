@@ -4,13 +4,14 @@
   {
    "path": "app/admin/control-console.php",
    "functions": [
+    "tv_cb_view_assets",
     "tv_cb_workqueue"
    ],
    "kind": "change",
    "session": "session_01CXLi5jFMGtQ3afM6jcjgh3",
-   "why": "#186 \u00b7 R2: the Work queue as a table (four sections, routing, Assign menu), the backlog triage's History lines",
+   "why": "#186 \u00b7 #186: the Work queue table (design rev 2)",
    "since": "2026-12-03T12:20:21Z",
-   "expires": "2026-12-03T16:20:21Z",
+   "expires": "2026-12-03T18:32:49Z",
    "release": "queue-table.zip",
    "callers": {}
   },
@@ -28,38 +29,15 @@
    "callers": {}
   },
   {
-   "path": "app/lib/QueueDispatch.php",
-   "functions": [
-    "dispatch",
-    "record"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5jFMGtQ3afM6jcjgh3",
-   "why": "#187 \u00b7 #187: the system's ADR check inside the ticket plan",
-   "since": "2026-12-03T12:20:21Z",
-   "expires": "2026-12-03T16:57:35Z",
-   "release": "adr-check.zip",
-   "callers": {
-    "dispatch": [
-     "app/lib/GaugeTasks.php",
-     "app/lib/TicketIntake.php",
-     "website/admin/api.php"
-    ],
-    "record": [
-     "app/lib/GaugeTasks.php"
-    ]
-   }
-  },
-  {
    "path": "website/js/admin-control.js",
    "functions": [
     "wqReload"
    ],
    "kind": "change",
    "session": "session_01CXLi5jFMGtQ3afM6jcjgh3",
-   "why": "#186 \u00b7 R2: the Work queue as a table (four sections, routing, Assign menu), the backlog triage's History lines",
+   "why": "#186 \u00b7 #186: the Work queue table (design rev 2)",
    "since": "2026-12-03T12:20:21Z",
-   "expires": "2026-12-03T16:20:21Z",
+   "expires": "2026-12-03T18:32:49Z",
    "release": "queue-table.zip",
    "callers": {}
   },
@@ -97,47 +75,13 @@
    "callers": {}
   },
   {
-   "path": "app/lib/TicketIntake.php",
-   "functions": [
-    "approve",
-    "drafted",
-    "plan",
-    "stillMissing"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5jFMGtQ3afM6jcjgh3",
-   "why": "#187 \u00b7 #187: the system's ADR check inside the ticket plan",
-   "since": "2026-12-03T12:57:35Z",
-   "expires": "2026-12-03T16:57:35Z",
-   "release": "adr-check.zip",
-   "callers": {
-    "approve": [
-     "website/admin/api.php"
-    ],
-    "stillMissing": [
-     "app/lib/QueueDispatch.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/AdrCheck.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5jFMGtQ3afM6jcjgh3",
-   "why": "#187 \u00b7 #187: the system's ADR check",
-   "since": "2026-12-03T12:57:42Z",
-   "expires": "2026-12-03T16:57:42Z",
-   "release": "adr-check.zip",
-   "callers": {}
-  },
-  {
    "path": "app/lib/ApprovalMatrix.php",
    "functions": [],
    "kind": "add",
    "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
    "why": "#194 \u00b7 #194: the approval matrix as one code table",
    "since": "2026-12-03T13:17:05Z",
-   "expires": "2026-12-03T17:17:58Z",
+   "expires": "2026-12-03T18:36:09Z",
    "release": "approval-matrix.zip",
    "callers": {}
   },
@@ -154,7 +98,7 @@
    "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
    "why": "#194 \u00b7 #194: refunds and credits decided by the matrix; the money paths private",
    "since": "2026-12-03T13:17:08Z",
-   "expires": "2026-12-03T17:17:58Z",
+   "expires": "2026-12-03T18:36:09Z",
    "release": "approval-matrix.zip",
    "callers": {
     "approveRefund": [
@@ -171,17 +115,57 @@
   {
    "path": "app/admin/Access.php",
    "functions": [
+    "can",
     "save"
    ],
    "kind": "change",
    "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
-   "why": "#194 \u00b7 #194: refunds and credits decided by the matrix; the money paths private",
+   "why": "#194 \u00b7 #194: the goal move (#185); Founder-only matrix rows out of the Executives' shortcut",
    "since": "2026-12-03T13:17:08Z",
-   "expires": "2026-12-03T17:17:08Z",
+   "expires": "2026-12-03T18:36:09Z",
    "release": "approval-matrix.zip",
    "callers": {
     "save": [
      "website/admin/api.php"
+    ],
+    "can": [
+     "app/admin/AdminModules.php",
+     "app/admin/Workflow.php",
+     "app/admin/automation-console.php",
+     "app/admin/bookkeeper-console.php",
+     "app/admin/cleanup-console.php",
+     "app/admin/comms-console.php",
+     "app/admin/control-console.php",
+     "app/admin/crawler-console.php",
+     "app/admin/index-console.php",
+     "app/admin/job-line.php",
+     "app/admin/module-cards.php",
+     "app/admin/operations-console.php",
+     "app/admin/sections.php",
+     "app/admin/widgets.php",
+     "app/lib/Blocks.php",
+     "app/lib/ClientOrders.php",
+     "app/lib/ControlBoard.php",
+     "app/lib/Operations.php",
+     "app/lib/Preflight.php",
+     "app/lib/Pulse.php",
+     "app/lib/RecordFiles.php",
+     "app/lib/Releases.php",
+     "app/lib/StagingSite.php",
+     "app/lib/SystemStart.php",
+     "app/lib/VendorBills.php",
+     "app/lib/upload-targets.php",
+     "app/ui/outside-services.php",
+     "app/ui/qb-merge.php",
+     "app/ui/vault.php",
+     "website/admin/api.php",
+     "website/admin/api/comms.php",
+     "website/admin/api/env-setting.php",
+     "website/admin/api/find.php",
+     "website/admin/api/vault.php",
+     "website/admin/client-order.php",
+     "website/admin/content-template.php",
+     "website/admin/settings.php"
     ]
    }
   },
@@ -194,6 +178,72 @@
    "since": "2026-12-03T13:17:58Z",
    "expires": "2026-12-03T17:17:58Z",
    "release": "approval-matrix.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/GaugeTasks.php",
+   "functions": [
+    "fromGit"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
+   "why": "#194 \u00b7 #194: the goal move (#185); Founder-only matrix rows out of the Executives' shortcut",
+   "since": "2026-12-03T14:23:42Z",
+   "expires": "2026-12-03T18:23:42Z",
+   "release": "approval-matrix.zip",
+   "callers": {
+    "fromGit": [
+     "website/api/queue-pull.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/GaugeTasks.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
+   "why": "release approval-matrix.zip",
+   "since": "2026-12-03T14:24:17Z",
+   "expires": "2026-12-03T18:36:09Z",
+   "release": "approval-matrix.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/DesignGate.php",
+   "functions": [
+    "(top)",
+    "proposed"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
+   "why": "#194 \u00b7 #189 fix in #194 part 1: the UI/UX reviewer and Release & QA Lead roles",
+   "since": "2026-12-03T14:27:06Z",
+   "expires": "2026-12-03T18:36:09Z",
+   "release": "approval-matrix.zip",
+   "callers": {}
+  },
+  {
+   "path": "website/js/admin-kit.js",
+   "functions": [
+    "cell"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jFMGtQ3afM6jcjgh3",
+   "why": "#186 \u00b7 #186: the Work queue table (design rev 2)",
+   "since": "2026-12-03T14:32:49Z",
+   "expires": "2026-12-03T18:32:49Z",
+   "release": "queue-table.zip",
+   "callers": {}
+  },
+  {
+   "path": "website/js/admin-kit.js",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5jFMGtQ3afM6jcjgh3",
+   "why": "#186 \u00b7 #186: the Work queue table (design rev 2)",
+   "since": "2026-12-03T14:33:02Z",
+   "expires": "2026-12-03T18:33:02Z",
+   "release": "queue-table.zip",
    "callers": {}
   }
  ],
