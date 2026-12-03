@@ -3,20 +3,6 @@
   {
    "new": {
     "gauge": "area:gate-money",
-    "what": "M13: recordPayment takes no payment lock",
-    "why": "Wave 3 live check 2026-12-03 (m13 f13, extract-money.md): recordPayment reads what's left and records with no tv-pay- lock, racing pay(). Evidence: traverse-3way-sync main sync-app/lib/ClientOrders.php:2184-2194.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-ClientOrders-php/f13",
-    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/ClientOrders.php:2184-2194 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 263,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-money",
     "what": "M14: Payment dedupe key is per minute",
     "why": "Wave 3 live check 2026-12-03 (m14 f14, extract-money.md): Duplicate key uses the minute: double-posts across a minute boundary, merges identical real payments; the event is logged again. Evidence: traverse-3way-sync main sync-app/lib/ClientOrders.php:2193,2194,2202.",
     "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-ClientOrders-php/f14",
@@ -3681,7 +3667,20 @@
    },
    "n": 662,
    "at": "2026-12-03T20:35:34Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jwKMD5BeM7zQyYqFk)",
+   "id": 218,
+   "design": {
+    "kind": "review",
+    "role": "uiux-manager",
+    "verdict": "pass",
+    "ref": "https://github.com/degraffics/traversence/tree/claude/ein-identity/design/company-identity",
+    "note": "Revision 2 (cedd35f6): all 8 fixes confirmed at 1280 and 390. Headings use the kit's display face, which matches the board's page titles. The log is a proper fold with its count under the title. Finance sees no entry box, only whose box it is. Wording is fixed, and times go through data-tv-time. Cards sit near the edge with the admin's phone bleed."
+   },
+   "n": 663,
+   "at": "2026-12-03T20:35:50Z"
   }
  ],
- "last_n": 662
+ "last_n": 663
 }
