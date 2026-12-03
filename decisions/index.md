@@ -1,6 +1,6 @@
 # Decision register
 
-Decision 0145 §1a. Generated on 2026-12-03 07:17 UTC from `decisions/` and the live mirror (`7b4b544`). Don't edit by hand:
+Decision 0145 §1a. Generated on 2026-12-03 19:17 UTC from `decisions/` and the live mirror (`9edb045`). Don't edit by hand:
 edit the decision, and this follows. "Missing files" are files a decision names that the site no longer has: the
 decision may be stale, or the file moved.
 
@@ -75,7 +75,7 @@ decision may be stale, or the file moved.
 | 0067 | [0067. What words mean: from a word to the kinds of place that serve it](0067-what-words-mean-concepts.md) | accepted | 0133 | 2 | 0 |  |
 | 0068 | [0068. Plain names for categories](0068-plain-names-for-categories.md) | accepted |  |  | 0 |  |
 | 0069 | [0069. Frontend and backend folders: website/ and app/](0069-frontend-and-backend-folders.md) | accepted |  |  | 4 |  |
-| 0070 | [0070. Claiming a listing: a quick way in, a text to finish, an admin when needed](0070-claiming-a-listing.md) | accepted |  | 3 | 1 |  |
+| 0070 | [0070. Claiming a listing: a quick way in, a text to finish, an admin when needed](0070-claiming-a-listing.md) | accepted |  | 4 | 1 |  |
 | 0071 | [0071. Adding a business: live in minutes, verified with one tap](0071-adding-a-business.md) | accepted |  | 1 | 0 |  |
 | 0072 | [0072. Acting on visitors' suggestions in one step](0072-acting-on-suggestions.md) | accepted |  | 1 | 5 |  |
 | 0073 | [0073. Listing categories: one main, up to four more, and offerings](0073-listing-categories.md) | proposed |  | 1 | 6 |  |
@@ -168,7 +168,7 @@ decision may be stale, or the file moved.
 | 0160 | [The crawler as one service, and each creation workflow start to finish](0160-the-crawler-as-a-service-and-the-creation-workflows.md) | accepted |  | 4 | 0 |  |
 | 0161 | [Check-out for site files: the page manager](0161-check-out-for-site-files-the-page-manager.md) | accepted |  |  | 5 |  |
 | 0162 | [Migrations at publish, copied first; leftovers after a rollback tracked and removed by release](0162-migrations-at-publish-copied-first-leftovers-tracked.md) | accepted |  | 2 | 0 |  |
-| 0163 | [Operations: one view of outside services, workflows and spend](0163-operations-one-view-of-services-workflows-and-spend.md) | accepted |  | 11 | 4 |  |
+| 0163 | [Operations: one view of outside services, workflows and spend](0163-operations-one-view-of-services-workflows-and-spend.md) | accepted |  | 12 | 4 |  |
 | 0164 | [The Knowledge Engine: rule book, phases, workflows and sources](0164-the-knowledge-engine-rule-book-phases-workflows-and-sources.md) | accepted |  | 15 | 1 |  |
 | 0165 | [Staging is the live site in safe mode; Publish merges it into live](0165-staging-is-live-in-safe-mode-publish-merges-it.md) | accepted |  | 1 | 2 |  |
 | 0166 | [0166: Provider-neutral payments and bookkeeping: our own ledger, connectors, and QuickBooks set up once](0166-provider-neutral-payments-and-bookkeeping.md) | accepted |  | 1 | 1 |  |
@@ -183,7 +183,7 @@ decision may be stale, or the file moved.
 | 0175 | [0175: One lifecycle for every module: our services and account apps, from selection to removal, acted on from the board](0175-one-lifecycle-for-every-module.md) | accepted |  | 11 | 1 |  |
 | 0176 | [0176: The dispatcher presents and routes every thread](0176-the-dispatcher-presents-and-routes-every-thread.md) | accepted |  | 9 | 2 |  |
 | 0177 | [0177: One order, several destinations: invoices, tax and the deposit](0177-one-order-several-destinations.md) | accepted |  | 1 | 0 |  |
-| 0178 | [0178: Order money policy: refunds, cancelling, credit, terms, cards and delivery with a balance](0178-order-money-policy.md) | accepted |  | 13 | 1 |  |
-| 0179 | [0179: Publish authority and escalation: what the team finishes alone, and what comes to Jason](0179-publish-authority-and-escalation.md) | accepted |  | 1 | 0 |  |
-| 0180 | [0180: The organization and five-tier governance: who decides what, and the hard money line](0180-organization-and-five-tier-governance.md) | accepted |  | 13 | 0 |  |
-| 0181 | [0181: The Jan 1 launch: its gates, its area and the search lock](0181-the-jan-1-launch-gates-area-and-search-lock.md) | accepted |  | 2 | 0 |  |
+| 0178 | [0178: Order money policy: refunds, cancelling, credit, terms, cards and delivery with a balance](0178-order-money-policy.md) | accepted |  | 14 | 1 |  |
+| 0179 | [0179: Publish authority and escalation: what the team finishes alone, and what comes to Jason](0179-publish-authority-and-escalation.md) | accepted |  | 3 | 0 |  |
+| 0180 | [0180: The organization and five-tier governance: who decides what, and the hard money line](0180-organization-and-five-tier-governance.md) | accepted |  | 15 | 0 |  |
+| 0181 | [0181: The Jan 1 launch: its gates, its area and the search lock](0181-the-jan-1-launch-gates-area-and-search-lock.md) | accepted |  | 3 | 0 |  |
