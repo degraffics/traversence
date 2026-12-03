@@ -3,20 +3,6 @@
   {
    "new": {
     "gauge": "area:gate-money",
-    "what": "M15: Card charged before the ledger write",
-    "why": "Wave 3 live check 2026-12-03 (m15 f15, extract-money.md): Card charged before the ledger write; if received() throws nothing is recorded. Evidence: traverse-3way-sync main sync-app/lib/ClientOrders.php:1735,1738,1744.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-ClientOrders-php/f15",
-    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/ClientOrders.php:1735,1738,1744 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 265,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-money",
     "what": "M16: Deposit skips the 65% fallback for unchecked costs",
     "why": "Wave 3 live check 2026-12-03 (m16 f16, extract-money.md): Any cost_cents>0 counts as COGS; Costing::isChecked never consulted, against 0177 \u00a73 (unchecked: 65%). Evidence: traverse-3way-sync main sync-app/lib/ClientOrders.php:139-140; sync-app/lib/Costing.php:192.",
     "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-ClientOrders-php/f16",
@@ -3674,7 +3660,18 @@
    "note": "Built and tested (30 checks); held for the CIO's Tier 4 review and the faq.md in-flight block. Hand-off: handoffs/twilio-verify/handoff.md (branch claude/twilio-verify-203)",
    "n": 664,
    "at": "2026-12-03T20:36:30Z"
+  },
+  {
+   "session": "CIO (6) (session_01CXLi5iHitR3ARae2pLCZ8F)",
+   "id": 218,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CIO): pass, on condition F1 (the source read before send.py). Kept in Tier 4 by the Prior Ruling Check: 0142's INFORM note of 2026-11-04 (a tax ID sealed with MarketPay::seal, only its last 4 shown), with queue move 198 setting who enters and who sees it; territory 5, 0180 \u00a74. The suggested change to 0142 \u00a71 (TRVGO LLC facts) is not carried by this release and stays a suggestion for its tier. The CFO (4) consulted: the CFO's role is the only reader besides the Founder; the CFO records \"consulted\" here.\nReviewed: plan-ein-identity.md, handoff-ein-identity.md, tools/identity-tests/identity.php (branch claude/ein-identity, cedd35f) against the live MarketPay.php, Access.php, Claims.php, admin/api.php, staging-tables.php (sync 5fc2218).\nConfirmed: sealed, last 4 only; the table and the log never hold the number; entry and Put back by the Founder's own login only (Access::isFounder() reads staff(), not who(): an Assistant can't borrow it, Access.php:111-115); the full view narrowed past can()'s every-Executive pass; the command line refused; every view and refusal logged; both tables Never on staging; the entry box a password box, autocomplete off; reveal's answer no-store (api.php:14).\nFindings the Builder fixes before send.py:\nF1. The source isn't on the branch: CompanyIdentity.php, identity-console.php, the migration and api.php's config/identity block are only in the Builder's container. Put the release folder on claude/ein-identity (as #203 did under handoffs/twilio-verify/release/) and ask the CIO's source read; the pass is final when it finds nothing new.\nF2. Seal key: MarketPay::sealKey falls back to DB_PASSWORD when APP_SECRET is empty (sync-app/lib/MarketPay.php:120). setEin and the CP 575 add refuse, saying why, when APP_SECRET isn't set, so the database password alone never opens the EIN and changing it never strands the seal; tested. Suggested (MarketPay unchanged; set: 0142's INFORM note).\nF3. The CP 575's private copy: the plan says locked folder, 0600 and private S3 like a claim's (Store::keep, and Store::remove of the replaced copy: Claims.php:495-496; decisions/0123); the test checks only the local folder. Show both, and test them.\nF4. CompanyIdentity::$cliTest switches off the command-line refusal; honour it only when TV_TEST is set, so no production path can open the full number from a job.\nF5. Name both tables' database in DataMove::GROUPS (R34, 0110) and check the backup carries them sealed; the CP 575 GET sends Cache-Control: no-store and Content-Disposition: attachment.",
+    "role": "CIO"
+   },
+   "n": 665,
+   "at": "2026-12-03T20:37:50Z"
   }
  ],
- "last_n": 664
+ "last_n": 665
 }
