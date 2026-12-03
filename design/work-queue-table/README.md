@@ -34,7 +34,37 @@ What it follows:
 - **Buttons:** one filled brand-brown button per view (Decide). New ticket is outlined.
 - No sideways scroll at 390 or 1280.
 
-Open for the build:
-- Which role names the Assign menu suggests for each area comes from the area-to-role routing table in R1/R2. The mockup
-  uses V12's names, as the ADR manager cleared at 11:30.
-- "Stale" means untouched for 3 days in the mockup. The number is the PM's to set (0180 §7).
+## Revision 2 (2026-12-03, after the specialist review, queue moves 89–94)
+
+Each change follows the review, by number:
+1. **Role names and count:**
+   - Each role carries its one V12 name everywhere: the pill, the menu and the toast. The full name is also its title=.
+   - "Show all 36 roles" takes its count from the roster.
+   - Crawler work goes to the Data & Trust Governance Lead.
+2. **Needs Founder** holds only Tier 5 rulings. Its subtitle reads "Tier 5: rulings only you can make", and its samples are:
+   - #160: go or no-go
+   - #170: lift the search lock
+   - #163: the $4.95 purchase and refund
+3. **Default view:** only Needs Founder and Active now are open. Ready to run is closed, and compact when opened (`#ready`).
+4. **Stale** means no activity for 7+ days and past due, or a duplicate. That is Jason's R2 addition and is already set.
+5. **Words:**
+   - "Request session" replaces "Start".
+   - "current" replaces "now".
+   - "on every ticket" replaces "always on it".
+6. The toast after Assign carries **Undo** (`#toast`).
+7. **At 390:** every card keeps the owner pill with "· PM", and Filters keeps its word.
+8. **New states:**
+   - `#empty`: an empty Needs Founder, with its way forward.
+   - In the Assign menu: a role the viewer can't assign, greyed with its reason.
+   - `#fail`: a failed assign, with the red border on the notice only, the row unchanged, and Try again.
+   - `#loading`: skeleton rows, aria-busy.
+9. The footer paragraph is cut.
+10. **Ages and session ids:**
+    - Each age shows the exact moment in the viewer's zone on hover. On the site it comes from data-tv-time and TvTime.fmt (R27).
+    - The session id is a link to that session.
+
+**Area-to-role suggestions (for the build):** the area's Tier 3 manager first, then the PM, then its two Tier 4 reports, and
+never the Customer Service Manager by default. The table is in #186's Release & QA record (queue move 93). The build makes
+it one table in code from TeamRoster's V12 roles.
+
+Shots at 1280 and 390, as `work-queue[-state]-<width>.png`: the page, then each of assign, toast, fail, empty, loading and ready.
