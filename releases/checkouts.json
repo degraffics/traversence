@@ -166,6 +166,50 @@
    "expires": "2026-12-03T17:17:05Z",
    "release": "approval-matrix.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/Orders.php",
+   "functions": [
+    "approveRefund",
+    "canDecideRefund",
+    "credit",
+    "declineRefund",
+    "refundThroughQuickBooks"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
+   "why": "#194 \u00b7 #194: refunds and credits decided by the matrix; the money paths private",
+   "since": "2026-12-03T13:17:08Z",
+   "expires": "2026-12-03T17:17:08Z",
+   "release": "approval-matrix.zip",
+   "callers": {
+    "approveRefund": [
+     "app/lib/Pulse.php"
+    ],
+    "canDecideRefund": [
+     "app/lib/Pulse.php"
+    ],
+    "declineRefund": [
+     "app/lib/Pulse.php"
+    ]
+   }
+  },
+  {
+   "path": "app/admin/Access.php",
+   "functions": [
+    "save"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
+   "why": "#194 \u00b7 #194: refunds and credits decided by the matrix; the money paths private",
+   "since": "2026-12-03T13:17:08Z",
+   "expires": "2026-12-03T17:17:08Z",
+   "release": "approval-matrix.zip",
+   "callers": {
+    "save": [
+     "website/admin/api.php"
+    ]
+   }
   }
  ],
  "lapsed": [
