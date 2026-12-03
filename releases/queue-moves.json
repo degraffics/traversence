@@ -2,48 +2,6 @@
  "moves": [
   {
    "new": {
-    "gauge": "area:gate-security",
-    "what": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
-    "why": "Wave 3 live check 2026-12-03 (s25 f25, extract-security.md): No auth or token on writes to the Held ledger (relies on staging .htaccess; verify it covers /api/). Stored-XSS part obsolete: both renderers escape via tv_w_e. Evidence: traverse-3way-sync main sync-storage/api/stg-csp.php:8-16; sync-app/admin/sections.php:1585,1756.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-stg-csp-php/f25",
-    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/stg-csp.php:8-16 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 253,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-money",
-    "what": "M01: paidInQuickBooks records the whole balance with no lock",
-    "why": "Wave 3 live check 2026-12-03 (m01 f01, extract-money.md): When fromQuickBooks returns '' the whole balance is recorded, no tv-pay- lock; only caller today is the mock-only mockpaid action (latent). Evidence: traverse-3way-sync main sync-app/lib/ClientOrders.php:1751-1759; sync-app/lib/QrIssue.php:503-507.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-ClientOrders-php/f01",
-    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/ClientOrders.php:1751-1759 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 254,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-money",
-    "what": "M03: Rental card hold can lapse before capture",
-    "why": "Wave 3 live check 2026-12-03 (m03 f03, extract-money.md): Hold allowed by rental length (<=6 days) though the start can be any future day, so the authorization can lapse before capture. Evidence: traverse-3way-sync main sync-app/lib/KindCheckout.php:100,171.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-KindCheckout-php/f03",
-    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/KindCheckout.php:100,171 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 255,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
     "gauge": "area:gate-money",
     "what": "M04: Refunded orders' tickets still admit",
     "why": "Wave 3 live check 2026-12-03 (m04 f04, extract-money.md): No code sets status=refunded; a gateway refund leaves the order paid, so its tickets still admit at check-in. Evidence: traverse-3way-sync main sync-app/lib/KindCheckout.php:273; sync-app/lib/MarketCheckout.php:518,574,810.",
@@ -3723,7 +3681,33 @@
    },
    "n": 652,
    "at": "2026-12-03T20:32:45Z"
+  },
+  {
+   "id": "218",
+   "stage": "building",
+   "note": "Plan with the ADR manager; the build waits on its answer before send.",
+   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
+   "n": 653,
+   "at": "2026-12-03T20:33:06Z"
+  },
+  {
+   "id": "218",
+   "record": {
+    "kind": "files",
+    "body": "Built (branch claude/ein-identity, on the 20:21 UTC sync 5fc2218): app/lib/CompanyIdentity.php, app/admin/identity-console.php, app/migrations/2026-12-03_company_identity.sql (new); app/admin/manifests.php ('config' \u2192 identity), sections.php, section-about.php, app/lib/staging-tables.php (NEVER), upload-targets.php (company_doc), website/admin/api.php (config/identity reveal, doc), app/ui/faq.md (2 entries). Tests: tools/identity-tests/identity.php 56/56 on MariaDB. Screens: design/company-identity/.",
+    "role": "Builder"
+   },
+   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
+   "n": 654,
+   "at": "2026-12-03T20:33:06Z"
+  },
+  {
+   "id": "218",
+   "ask": "For the CFO (4), Tier 4 (0180 \u00a74 territory 1, money and identity): please review release company-identity (plan handoffs/session-jobs/plan-ein-identity.md, branch claude/ein-identity) and record it: queue.py record 218 decision --as \"CFO (<session>)\" --note \"Tier 4 review of company-identity: pass|hold. Prior Ruling Check: 0142's INFORM note (seal), R30, R31\". What protects the money: the EIN is sealed with MarketPay::seal; only the Founder's own login enters it; the full number goes only to the Founder or an Executive in Finance, never from the CLI or an agent; every view is logged; the CP 575 is private, 0600. Nothing moves money. The session manager couldn't be reached (inactive), so this is asked here.",
+   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
+   "n": 655,
+   "at": "2026-12-03T20:33:06Z"
   }
  ],
- "last_n": 652
+ "last_n": 655
 }
