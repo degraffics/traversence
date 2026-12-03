@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `staging-preview.zip` | fd3ec12 Sync: 2026-12-03 01:30 UTC | pending |  | `app/admin/sections.php`, `app/lib/GaugeTasks.php`, `app/lib/Releases.php`, `app/lib/staging-tables.php`, `app/migrations/2026-12-02_task_seed_15.sql` (can't be checked from the mirror; live per the release record) … | Staging preview (C) with the Work queue's queue-pull (never live till now); built on Sync: 2026-12-03 01:30 UTC Sent through git (releases/inbox). |
 | `advance-minute.zip` | 919e203 Sync: 2026-12-03 00:47 UTC | live | fd3ec12 Sync: 2026-12-03 01:30 UTC |  | Approved releases advance within a minute; built on Sync: 2026-12-03 00:47 UTC Sent through git (releases/inbox). |
 | `create-new-ticket-rollback-2.zip` | 8ba7e17 Sync: 2026-12-02 23:07 UTC | live | 919e203 Sync: 2026-12-03 00:47 UTC |  | Create new ticket rolled back, rebuilt on the live copy after #386 (#387 refused at publish: faq.md changed live); built on Sync: 2026-12-02 23:07 UTC Sent through git (releases/inbox). |
 | `create-new-ticket-rollback.zip` | 445a5a8 Sync: 2026-12-02 22:18 UTC | live | 919e203 Sync: 2026-12-03 00:47 UTC |  | Create new ticket rolled back (Jason 2026-12-02 ~22:20 UTC via the CEO): the pre-#385 copies of control-console.php, upload-targets.php, api.php and admin-control.js, and of faq.md with #386's line; built on Sync: 2026-12-02 22:18 UTC Sent through git (releases/inbox). |
