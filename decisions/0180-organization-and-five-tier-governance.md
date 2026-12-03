@@ -299,6 +299,7 @@ Nothing above raises a stage ceiling or the reach fence. Those stay the Founder'
   - **The CEO is the one agent with paid AI.** It shares a small budget with the Founder for Claude and Google AI,
     used when answering him and building out the team. Every other agent stays at $0.
   - The amount is the Founder's to set. Until he names it, the CEO keeps to the minutes route and spends nothing extra.
+  - **Note (Jason, 2026-12-03 ~20:15 UTC, his ruling "A" on the batch ceiling Decision Brief):** the Claude Batch API has **$50 a month** of API credit, to be reviewed when #151's "Queue to standard" results are in. Every job is estimated first, names its ticket and records its real cost there. Month-to-date spend is tracked against the $50, and new submits stop at the ceiling. This replaces the $5-a-submit and $25-a-week working figures (withdrawn).
 - **The CEO builds the team; the budget is $20 a month** (Jason, 2026-11-26: "CEO builds it. $20 a month").
   - **R1's roster:** active are the CEO (2) and today's working seats: Founder (1), Project Manager (8), System Architect
     (20), Build & QA Sessions (21), Operations & Reconciliation Manager (23), Front-End Content Writers (26) and
