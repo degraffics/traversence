@@ -1,0 +1,91 @@
+{
+    "id": 409,
+    "title": "Claims: the Twilio Verify number (switched off until its keys exist)",
+    "why": "decisions/0070's note of 2026-12-03 (#128, \"B works\"): the claim page's Verify number moves to Twilio; a text from the listing's own phone verifies the claim by itself, the rest go to the claims queue, and once it's live the pilot's personal number comes off the claim page. Cost under decisions/0163's note of the same date (under about $5 a month). Switched off until TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN and TWILIO_VERIFY_NUMBER exist (Jason's step, R35); the claim page keeps today's number until a signed text reaches the new one. Tier 4 (CIO, queue move 666): pass with F1-F3 fixed (code guessing stopped per sender, privacy.php names Twilio, twilio_texts never on staging and unclaimed numbers forgotten after 30 days).",
+    "proposals": "",
+    "zip": "twilio-verify.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq.md": {
+            "sha": "38660216ebb41ba6a6c4442a17e78efeab34a243fa0b3c7a9bea7741a692e0f0",
+            "size": 522641,
+            "live_was": "3c76c3745cdce2bfc4b8f6fd51c2ae0c2040e0712c320ecba104816dac07bfab"
+        },
+        "app/migrations/2026-12-03_twilio_texts.sql": {
+            "sha": "cc49b24828854a417180c6258eb145478eaacf72b0922a72593ba89b1bced08e",
+            "size": 847,
+            "live_was": null
+        },
+        "app/lib/Operations.php": {
+            "sha": "e4b90da734f16792706edbb4390502d2d415b8dfea7fb1bb1b3c31c895b60e47",
+            "size": 79680,
+            "live_was": "459d5d14107a18ab6dec2a9078179d55c19f7ba8caa17c469458164bb5bb8a10"
+        },
+        "app/lib/TwilioVerify.php": {
+            "sha": "ab6588e2feb64ae3dbcd9080637d9b792d37b7316e89541afeb70ea3b6604c9f",
+            "size": 10964,
+            "live_was": null
+        },
+        "app/lib/StagingGate.php": {
+            "sha": "b4a86ac95b4547fd69418a8eedab3ba9ddefd264ccdd1a01bd280d94ab2e89cc",
+            "size": 24555,
+            "live_was": "1e2d5f0570d02ec900dcba1005437ce3efe24a0942fd8d447fb4d2c352465999"
+        },
+        "app/lib/OutsideServices.php": {
+            "sha": "1235f3795221106759c7b94c364fb703d4f8f4cc868ecdabf71c61f82eb1c344",
+            "size": 90019,
+            "live_was": "f3e4c3561f9b775c843a15250d7fd00cabf428fff85765d30ac658f6f4ec3ac7"
+        },
+        "app/lib/service-defs.php": {
+            "sha": "67c63549db9b51aeb9ef277144b572e7ebd6012c55acc10568b545743e1dae59",
+            "size": 43634,
+            "live_was": "c936833282aadff48b9cfe39e01dd27d0480927322b2586db55466e9ca700aad"
+        },
+        "app/lib/staging-tables.php": {
+            "sha": "6e91a9220a891a8062b965de9b7a2577aaeb3ae0f0c1978d8df2c3d5f24d31a6",
+            "size": 32573,
+            "live_was": "cb87686b90f55d8148c35fa265d12423ae2c7ea11c55da03606f165c6a2ae0e5"
+        },
+        "app/lib/Claims.php": {
+            "sha": "3230ce2465cf580388aa53881cc2d82bb920864a17222af45957ab8d0e535528",
+            "size": 70895,
+            "live_was": "03aa6eaa9a9445791db75def514ae4aad8c4d94543db908ce9adce9ff4e9a082"
+        },
+        "website/api/twilio-webhook.php": {
+            "sha": "fcaddc233e6136d070ed737d1ad1602c60f2657b7bdb80795c9cb3ae4eae1199",
+            "size": 2555,
+            "live_was": null
+        },
+        "website/privacy.php": {
+            "sha": "1196548c934f19da3228e53eb6db22a598d13f00ea3be727a64a2e0986cc3413",
+            "size": 20774,
+            "live_was": "91560b14501900152e2ef396d1e00fe7fe72b8d694de858e78363c56f2e46e60"
+        },
+        "website/js/claim.js": {
+            "sha": "26a538f047d82753522fe5f83b4286957bd8fd9bc3d95d138fa813f4bed322c0",
+            "size": 32447,
+            "live_was": "365f8e01cb5a0a2e689949d45a2a3efd1138802810de59369b44c28d222d1b76"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-03_twilio_texts.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-03T21:21:32+00:00",
+            "by": 0,
+            "msg": "Uploaded twilio-verify.zip: 12 files."
+        }
+    ]
+}
