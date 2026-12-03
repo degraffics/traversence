@@ -5,15 +5,16 @@ Ticket #203 (queue move 142). Plan: `plan.md`, ADR-checked (all already set, 20:
 new files and `service-defs.php`; the regenerated lists, `Claims.php`, `claim.js` and `faq.md` are rebuilt from the live
 copy at send time). Test: `tools/listing-tests/twilio-verify.php <release dir>` (30 checks, all pass).
 
-## State
-- Built on `Sync: 2026-12-03 20:21 UTC`. Claims held: TwilioVerify.php, twilio-webhook.php, service-defs 'twilio',
-  Claims.php::verifyNumber, claim.js. (A stale add claim on `website/api/twilio-sms.php`, the endpoint's first name,
-  lapses by itself.)
-- **Not sent yet**, two holds: (1) the CIO's Tier 4 review (territory 5), asked on #203 (move 661) and through the
-  session manager; (2) the zip check blocks `app/ui/faq.md`: seven zips not yet live carry it (create-new-ticket,
-  needs-founder, needs-founder-2, queue-silence, releases-parallel, team-agent-02-fix, team-agent-02-fix-2).
-- To send: rebuild faq.md, Claims.php, claim.js and the generated lists (`php tools/page-audit/service-defs.php --write`)
-  on the newest sync, zip as `twilio-verify.zip`, `send.py --mirror …`, merge.
+## State (2026-12-03 21:33 UTC)
+- **Live:** release #409 (`twilio-verify.zip`, PR #1968), live 21:30 UTC; all 11 site files byte-match Sync 21:32 UTC
+  (ff3bfac), the session manager's check. Ticket #203 at Confirmation.
+- Switched off until Jason's three keys exist. Still to do at Confirm, after his keys and test text (jason-steps.md step 6):
+  the UI/UX manager's staging look at claim step 2 and https://traversence.com/admin/config/services#svc-twilio at
+  1280 and 390; take the 10DLC notice off the Twilio card once Twilio approves the campaign.
+- jason-steps.md: the CEO's conditions 1–3 met (CIO pass, move 673; legal name and sealed EIN; $19.50 inside #128's
+  spend); the session manager sends its link on main to the CEO.
+- Checks: ADR manager (all already set), UI/UX design pass (move 660), CIO Tier 4 final pass (move 673; F1–F3 fixed);
+  37 tests in `tools/listing-tests/twilio-verify.php`.
 
 ## Behaviours and their sources
 - Switched off until all three keys exist (CEO's order 17:14 UTC; R35): `TwilioVerify::on()`; the webhook answers 503.
@@ -39,5 +40,8 @@ Jason's steps; the claims queue shows a text from another number as a contact-lo
   over 0163's $5 cap; Low Volume Mixed is $1.50. The first draft of the steps had the costly one.
 - An endpoint under `/api/` that checks a vendor's signature in a library still trips the audit's R07 unless its name
   says webhook (TOKENLESS in audit.py): name vendor endpoints `*-webhook.php`, as qb-webhook and market-webhook do.
+- The zip check's in-flight list keeps withdrawn and superseded zips as "not live yet" (7 stale, plus company-identity once
+  it withdrew itself); each needed `--allow-pending` with a byte-check. Ticketed (moves 667/668, the CTO's lane).
+- checkout.py `release` matches the path only: naming an entry (`::NEVER`) releases nothing.
 - `faq.md` blocks every release while several unpublished zips carry it. 0179 order 1 (FAQ entries at publish) removes
   this; until then a release that only adds an FAQ line queues behind all of them.
