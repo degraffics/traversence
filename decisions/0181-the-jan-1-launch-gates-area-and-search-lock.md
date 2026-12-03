@@ -311,3 +311,13 @@ the outer limits, caught by a fallback run.
 tier (Tiers 1–2 the PM, 3 the area manager, 4 the executive, 5 Jason); money items under 0178's note of 2026-12-03
 (Jason authorizes every refund and credit, Finance and agents only request (queue move 79), as in the real $4.95
 purchase and refund). The whole table: `handoffs/approval-matrix/matrix-2026-12-03.md` (approved, locked, changed only by a plan).
+
+**Note (Jason, 2026-12-03 ~19:55 UTC, through the CEO: "Prioritize the queue with the pm. Set how new work gets Prioritized. Use batch for what we can under the credit threshold and get this work moving"):** the Work queue's priority rule, under R5. The CEO set it within Jason's direction.
+- **P1, now:** a live harm on the site, or a Launch Checklist item due within 7 days or blocking another item.
+- **P2, next:** the other Launch Checklist items, by due date.
+- **P3:** money protected or the revenue goal, with the link stated (R5).
+- **P4:** logged, not built until the Checklist is complete (ideas, tooling, refinements, process).
+- **Within a band:** earliest due first, then whatever unblocks the most, then the smallest. Jason's own rulings take the place he gives them.
+- **Intake:** every new ticket gets its band, due date and Checklist item at creation, from the PM after the ADR check. Nothing waits unranked.
+- **R0 follow-up (P2, after #200 r2):** the site computes the rank from band, due date and blocks, so ranking stops being agent work.
+- **Batch:** non-urgent analysis (ADR checks and plan drafts for upcoming tickets, brief drafts, FAQ entries, test-case lists, design-review prep, ranking) goes through `tools/batch/batch.py`, with every job naming its ticket. Haiku by default, Sonnet only where Haiku's answer fails review. At most $5 per submit and $15 a day; the real cost is recorded on the ticket. Sessions only apply and verify the answers.
