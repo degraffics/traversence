@@ -1,37 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "new": {
-    "gauge": "area:data-content",
-    "what": "Vector index: alarm says 'Behind', not 'Down'; find why it fills at 8 an hour",
-    "why": "Live read 2026-12-03 (run 47186567225): 3,365 vectors for 15,695 listings, 13,270 waiting, about 8 an hour (about 74 days); Jason got 'SYSTEM ALARM: The vector index. Down: nothing could be held' at 18:15 UTC. ADR check (19:37): (1) Live harm, fix set: 0164 \u00a75.2's note of 2026-11-17 says everything works without the index (keyword fallback), so an incomplete index is behind, not down. Fix ControlE",
-    "source": "decisions/0164 \u00a75.2; decisions/0163 line 517 and \u00a77; ControlEngine.php:500; Vectors.php:64,114; Scheduler.php:53; Thresholds.php:64",
-    "goal": "Live harm: an alarm that tells the truth (R7); throughput logged behind the launch gates (R5)",
-    "done_when": "The alarm reads 'Behind: N to go, about X days' when the index is behind; the 8-an-hour cause is named; any settings fix is applied within the free tier and AI cap"
-   },
-   "n": 219,
-   "at": "2026-12-03T19:38:06Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "what": "Vector index: alarm says 'Behind', not 'Down'; find why it fills at 8 an hour",
-   "lane": "data-content-manager",
-   "n": 220,
-   "at": "2026-12-03T19:38:10Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 200,
-   "record": {
-    "kind": "decision",
-    "body": "Standing order (Jason ~19:40 UTC, via CEO 19:47): the queue moves by itself. The next ready ticket starts on every lane-freeing event; a blocked ticket is parked, not idling the lane; planning, ADR checks and design reviews run in parallel for the next 2\u20133 tickets, with staging one release at a time (R10); the hourly checker is the backstop. Usage guard until Dec 9 01:00 UTC: launch-gate tickets only, one-shot Builders; pause new Builders at about 90%. Recorded in handoffs/session-manager.md (PR #1932).",
-    "role": ""
-   },
-   "n": 221,
-   "at": "2026-12-03T19:48:13Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jnfhRqmB5a63jJJmU)",
    "id": 201,
    "record": {
@@ -3799,7 +3768,33 @@
    },
    "n": 618,
    "at": "2026-12-03T20:24:17Z"
+  },
+  {
+   "what": "Traversence's identity: TRVGO LLC entity facts and the sealed EIN",
+   "take": true,
+   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
+   "n": 619,
+   "at": "2026-12-03T20:24:23Z"
+  },
+  {
+   "what": "Traversence's identity: TRVGO LLC entity facts and the sealed EIN",
+   "stage": "planning",
+   "note": "One-shot Builder; plan to the ADR manager first (R3a).",
+   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
+   "n": 620,
+   "at": "2026-12-03T20:24:23Z"
+  },
+  {
+   "what": "Traversence's identity: TRVGO LLC entity facts and the sealed EIN",
+   "record": {
+    "kind": "start",
+    "body": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw) started on the 20:21 UTC sync (5fc2218): the sealed EIN, its logged full view and the CP 575 on the record; the entity facts as a suggested change to 0142 \u00a71.",
+    "role": "Builder"
+   },
+   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
+   "n": 621,
+   "at": "2026-12-03T20:24:23Z"
   }
  ],
- "last_n": 618
+ "last_n": 621
 }
