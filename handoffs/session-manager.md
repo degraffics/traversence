@@ -721,3 +721,5 @@ steps 2–7 (#130–#147).
   5. Queue move 108: the stray-page cleanup.
   6. Queue move 72: the Bookkeeper Project, stage 1 standards.
   - #194 part 2 and the approval matrix's remaining wiring go with whichever Builder finishes approval-matrix-2.
+
+- 2026-12-03 15:11 UTC, Jason's rule, now part of R6, relayed by the CEO: builds are scoped to hand-off points. Each ticket is split into releases small enough to finish under 200k context, with one fresh Builder per release. A session hands off only at a release boundary (live, synced, claims returned, hand-off file written), never mid-build. A session nearing 200k finishes its current release, then hands off. The session manager splits each next ticket into releases when it plans the Builder.
