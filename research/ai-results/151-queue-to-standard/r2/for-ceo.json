@@ -1,0 +1,717 @@
+[
+ {
+  "id": 114,
+  "title": "Launch gate 6: per-page noindex holds on live, then the lock lifts on Jason's date",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard.md §2 item 2 (each Launch Checklist item cites the decision it rests on); §5 (done when)",
+  "pm_reason": "Standard §2 item 2 requires each Launch Checklist item to cite the decision it rests on, and none is named here. Standard §5 requires done when, which is also missing, so the ticket stays in Planning until both are set.",
+  "ops": {
+   "id": 114,
+   "ok": false,
+   "rule": "standard.md §2 item 2 (each Launch Checklist item cites the decision it rests on); §5 (done when)",
+   "fix": "adrs: name the decision that governs the per-page noindex and the lock lift, or hold the ticket in Planning until one is named. done_when: keep 'Per-page noindex holds on live, then the lock lifts on Jason's date' and record the lock-lift date as Jason's ruling. Suggestions for CLAUDE.md R5 and 0181 may be output only as 'Suggest a change to <source>'."
+  }
+ },
+ {
+  "id": 137,
+  "title": "The pilot's success ladder: 4a 10 Core trials convert by ~Apr 2027, 4b ~73 paying (~$69,800 a year) by ~Oct 2027",
+  "action": "split",
+  "why": "flagged by the Operations & Policy Director (16): standard.md §5 (goal with due date and decision; each split child needs its own due date); R6 (split into releases that each fit)",
+  "pm_reason": "Standard §5 requires the due date to fit the goal, and 4b (~73 paying by ~Oct 2027) falls after the stored due of 2027-04-30. Splitting 4a and 4b under R6 gives each its own due date, and the revenue link (CLAUDE.md #1554) stays named.",
+  "ops": {
+   "id": 137,
+   "ok": false,
+   "rule": "standard.md §5 (goal with due date and decision; each split child needs its own due date); R6 (split into releases that each fit)",
+   "fix": "Split into two tickets under R6, each with its own due date and its revenue link (CLAUDE.md #1554) named: 4a 'Pilot: 10 Core trials convert by ~Apr 2027' due 2027-04-30 (the stored due), and 4b '~73 paying by ~Oct 2027' due 2027-10-31. Do not leave the split children without due dates or move the parent's due to cover 4b."
+  }
+ },
+ {
+  "id": 169,
+  "title": "Pulse: the open case stays a modal dialog under a tool's pop-up (two dialogs)",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard.md §8 (design before build: mockup review before Building); §2 R5 (checklist item named before build)",
+  "pm_reason": "Standard §5 requires a due date, and the stored 2026-12-14 is kept. Standard §2 R5 requires the checklist item to be named, and standard §8 requires the mockup review before Building, which is already in Implementation and must be confirmed.",
+  "ops": {
+   "id": 169,
+   "ok": false,
+   "rule": "standard.md §8 (design before build: mockup review before Building); §2 R5 (checklist item named before build)",
+   "fix": "Hold the ticket from further Building until a mockup review is recorded before Building and the checklist item is named; keep due 2026-12-14 and record design as a gap until confirmed."
+  }
+ },
+ {
+  "id": 13,
+  "title": "The :17 crowd: spread the hourly jobs over more minutes, and Scheduler::sync moves existing lines",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard.md §4 (territory 2: Scheduler::sync moves existing records; Tier 4 review must be recorded before live release)",
+  "pm_reason": "It ticks a Launch Checklist item, so it is built (R5, §2). Scheduler::sync moves existing records, which is territory 2 (§4), so its Tier 4 review must be recorded on the ticket before live release.",
+  "ops": {
+   "id": 13,
+   "ok": false,
+   "rule": "standard.md §4 (territory 2: Scheduler::sync moves existing records; Tier 4 review must be recorded before live release)",
+   "fix": "action: fix; add to required steps: Tier 4 review of Scheduler::sync recorded on the ticket before live release; adrs [\"0180\"]"
+  }
+ },
+ {
+  "id": 14,
+  "title": "M2b: how an order goes: two legs on 0101's fields, a shipping work order with no ship-to comes to us",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard.md §8 (design before build: the order page changes, so mockup review must be recorded before Building) and §4 (Tier 4 review before live release, territory 1)",
+  "pm_reason": "The order flow and shipping work order touch orders, a money link under R5 and territory 1 (§4), so it may be built only with Tier 4 review recorded before live. Changing an order page needs its mockup review recorded before Building (§8), so Building waits until then.",
+  "ops": {
+   "id": 14,
+   "ok": false,
+   "rule": "standard.md §8 (design before build: the order page changes, so mockup review must be recorded before Building) and §4 (Tier 4 review before live release, territory 1)",
+   "fix": "hold Building until the mockup review is recorded; set design; add Tier 4 review before live release; adrs [\"0101\"]"
+  }
+ },
+ {
+  "id": 15,
+  "title": "M3: the Money section: Outstanding with aging, Take a payment across orders, Credits on account",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard.md §8 (design before build: a new Money section page needs mockup review before Building) and §4 (Tier 4 review before live release)",
+  "pm_reason": "Outstanding, take-a-payment and credits touch money (territory 1, §4), so it is a money link under R5 and needs Tier 4 review recorded before live. A new Money section page needs its mockup review recorded before Building (§8).",
+  "ops": {
+   "id": 15,
+   "ok": false,
+   "rule": "standard.md §8 (design before build: a new Money section page needs mockup review before Building) and §4 (Tier 4 review before live release)",
+   "fix": "hold Building until the mockup review is recorded; set design; add Tier 4 review before live release; adrs [\"0180\"]"
+  }
+ },
+ {
+  "id": 16,
+  "title": "M4: Place an order, guided, the archived E-Commerce orders page retired",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard.md §8 (design before build: a guided page needs mockup review before Building); §5/§7 (retiring the archived page needs a decision attached)",
+  "pm_reason": "Placing an order touches orders and checkout (territory 1, §4), a money link under R5 needing Tier 4 review before live. A guided page needs its mockup review recorded before Building (§8), and retiring the archived page needs a decision attached (§5, §7).",
+  "ops": {
+   "id": 16,
+   "ok": false,
+   "rule": "standard.md §8 (design before build: a guided page needs mockup review before Building); §5/§7 (retiring the archived page needs a decision attached)",
+   "fix": "set design; hold Building until the mockup review is recorded; attach the decision on retiring the archived E-Commerce orders page and cite its ADR in adrs; add Tier 4 review before live release"
+  }
+ },
+ {
+  "id": 24,
+  "title": "Order #12's books",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard.md §5 (Goal with owner and Done when are required fields)",
+  "pm_reason": "This is a money discrepancy under territory 1 (§4), so Tier 4 review must be recorded before any money posts. It has no done-when or goal, and it is not merged into 202 until 202 is confirmed in the queue to carry this scope (§5, §7).",
+  "ops": {
+   "id": 24,
+   "ok": false,
+   "rule": "standard.md §5 (Goal with owner and Done when are required fields)",
+   "fix": "action: fix (no merge); set goal with owner Accounting Manager, done_when, and a decision or \"No decision applies\"; merge into 202 only after 202 is confirmed to carry this scope"
+  }
+ },
+ {
+  "id": 41,
+  "title": "Your cleanup, visual fixes, purge lists",
+  "action": "split",
+  "why": "split proposed into [\"Your cleanup\", \"Visual fixes\", \"Purge lists\"]: new tickets need the ADR check first (R3)",
+  "pm_reason": "The ticket bundles cleanup, visual fixes and purge lists, which R6 (standard §6) says must be split into named tickets sized to one release each. Each part is After launch under R5 (0181 §2), so none is built before the checklist is complete.",
+  "ops": {
+   "id": 41,
+   "ok": true,
+   "rule": null,
+   "fix": null
+  }
+ },
+ {
+  "id": 89,
+  "title": "New paths in paths.mjs: each 1A town, the Shop, plan-buy and Marketplace-buy (C.3)",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard.md §5 (Goal with owner, measure, due date and decision is required)",
+  "pm_reason": "Shop and Marketplace-buy paths change money flows, so the Tier 4 money review and its Prior Ruling Check must be recorded before live release (standard §4; 0180 §4). Priority 1 stays as the person set it; the Tier 4 review step is added and a goal is still missing.",
+  "ops": {
+   "id": 89,
+   "ok": false,
+   "rule": "standard.md §5 (Goal with owner, measure, due date and decision is required)",
+   "fix": "set goal with owner Accounting Manager, measure and decision; keep the Tier 4 money review step and priority 1 as set"
+  }
+ },
+ {
+  "id": 90,
+  "title": "Plans and the Shop buyable end to end: the QR plan and the Maps add-on (F.3)",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard.md §5: every ticket needs a goal with owner, measure, due date and decision; the proposal leaves goal null.",
+  "pm_reason": "Plans and the Shop involve buying, which is money, so Tier 4 review must be recorded before live release (standard §4; 0180 §4). Priority 2 stays as the person set it; the review step is added and a goal is still missing.",
+  "ops": {
+   "id": 90,
+   "ok": false,
+   "rule": "standard.md §5: every ticket needs a goal with owner, measure, due date and decision; the proposal leaves goal null.",
+   "fix": "goal: set the goal with owner, measure, due date and decision before fix. Keep the Tier 4 money review in done_when and adrs [\"0180\"]; the money link satisfies R5."
+  }
+ },
+ {
+  "id": 92,
+  "title": "Winslow: the wrong \"We have no listings in …\" note above its stay (17) and see (1) results",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): R5 (standard.md §2): no Launch Checklist item is named and no live harm is stated, so the ticket is logged, not built. §8: the page change needs its design review before Building, and the proposal has no design step.",
+  "pm_reason": "It is launch-provisional but names no Launch Checklist item, so R5 (standard §2) can't confirm the link yet. The priority-1 band is only a suggestion (standard §3a), so band_suggestion is null, and design review must come before Building (§8).",
+  "ops": {
+   "id": 92,
+   "ok": false,
+   "rule": "R5 (standard.md §2): no Launch Checklist item is named and no live harm is stated, so the ticket is logged, not built. §8: the page change needs its design review before Building, and the proposal has no design step.",
+   "fix": "r5_link: name the live harm (the wrong note showing on live results) or the checklist item it ticks; action: fix only once one is named. Route the design mockup to the UI/UX manager and record approval before Building. Keep adrs [\"0181\"]; band_suggestion stays null."
+  }
+ },
+ {
+  "id": 93,
+  "title": "Winslow: a guide (searching \"Winslow, AZ\" offers none)",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): R5 (standard.md §2): no checklist item named, so it is logged, not built; action 'fix' is wrong. §8: adding a guide page needs its design review before Building, and the proposal has none.",
+  "pm_reason": "It is launch-provisional with no Launch Checklist item named, so R5 (standard §2) can't confirm it ticks one. Because it adds a guide page, its design review comes before Building (§8); the P1 band is only a suggestion (§3a).",
+  "ops": {
+   "id": 93,
+   "ok": false,
+   "rule": "R5 (standard.md §2): no checklist item named, so it is logged, not built; action 'fix' is wrong. §8: adding a guide page needs its design review before Building, and the proposal has none.",
+   "fix": "action: park until its Launch Checklist item is named by its executive. Before any build, record the design review (§8). band_suggestion stays null."
+  }
+ },
+ {
+  "id": 94,
+  "title": "Build the 341 towns within 200 miles of Four Corners, 1A first, from free sources (D.1)",
+  "action": "split",
+  "why": "flagged by the Operations & Policy Director (16): R5 (standard.md §2): the split and build proceed with no Launch Checklist item named, so the work is logged, not built. The R6 split itself is correct (§6).",
+  "pm_reason": "Building 341 towns is more than one release, so R6 (standard §6) requires a split into releases that each fit a session. The launch link still needs a named Launch Checklist item (§2), and the P1 band is only a suggestion (§3a).",
+  "ops": {
+   "id": 94,
+   "ok": false,
+   "rule": "R5 (standard.md §2): the split and build proceed with no Launch Checklist item named, so the work is logged, not built. The R6 split itself is correct (§6).",
+   "fix": "keep split_into as proposed; action: park the split until the checklist item is named by its executive. band_suggestion stays null; 0181 P1 band remains a suggestion only."
+  }
+ },
+ {
+  "id": 95,
+  "title": "1A's staged backlog and Review cleared, and the identity check on its duplicates (D.2)",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): R5 (standard.md §2): no checklist item is named, so it cannot be built; action 'fix' is wrong. The Tier 4 review in done_when meets §4.",
+  "pm_reason": "The identity check on duplicates is a major data mutation in a high-risk territory, so Tier 4 review must be recorded before live release (standard.md §4; 0180 §4). No Launch Checklist item is named, so R5 bars building it until one is (standard.md §2).",
+  "ops": {
+   "id": 95,
+   "ok": false,
+   "rule": "R5 (standard.md §2): no checklist item is named, so it cannot be built; action 'fix' is wrong. The Tier 4 review in done_when meets §4.",
+   "fix": "action: park until the checklist item is named. Keep adrs [\"0180\"], the Tier 4 review and band_suggestion null."
+  }
+ },
+ {
+  "id": 96,
+  "title": "W15: every find and listing in its real area, the duplicate areas merged with Undo (D.3)",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): R5 (standard.md §2): no checklist item named, so it cannot be built; action 'fix' is wrong. The Tier 4 review in done_when meets §4.",
+  "pm_reason": "Merging duplicate areas with Undo is a major data mutation, and the ticket's own text requires Tier 4 review before live (standard.md §4; 0180 §4). No Launch Checklist item is named, so it cannot be built under R5 (standard.md §2).",
+  "ops": {
+   "id": 96,
+   "ok": false,
+   "rule": "R5 (standard.md §2): no checklist item named, so it cannot be built; action 'fix' is wrong. The Tier 4 review in done_when meets §4.",
+   "fix": "action: park until the checklist item is named by its executive. Keep adrs [\"0180\"] and band_suggestion null."
+  }
+ },
+ {
+  "id": 97,
+  "title": "Colorado and Utah open on team-reviewed records, every law read against its official text",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): R5 (standard.md §2): no checklist item named, so it is logged, not built; action 'fix' is wrong. §7/R3: the ticket cites no decision, so the ADR check is not satisfied.",
+  "pm_reason": "Opening two states is launch work, but no Launch Checklist item is named (R5, standard.md §2). It cites no decision, so R3 and the ADR check (standard.md §7) cannot yet be satisfied.",
+  "ops": {
+   "id": 97,
+   "ok": false,
+   "rule": "R5 (standard.md §2): no checklist item named, so it is logged, not built; action 'fix' is wrong. §7/R3: the ticket cites no decision, so the ADR check is not satisfied.",
+   "fix": "action: park until the checklist item is named. adrs stays empty until the ADR manager cites the decisions the state law check rests on; no ADR number is to be invented."
+  }
+ },
+ {
+  "id": 98,
+  "title": "The nations' boundaries in CO and UT under 0066 (G1)",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): R5 (standard.md §2): no checklist item named, so it is logged, not built; action 'fix' is wrong. The claim that priority 2 'cannot be parked' is not a rule in the standard; R5 governs.",
+  "pm_reason": "Changing nations' boundaries is a high-risk nations change needing Tier 4 review (standard.md §4). It is priority 2 and so cannot be parked, and no Launch Checklist item is named (R5, standard.md §2).",
+  "ops": {
+   "id": 98,
+   "ok": false,
+   "rule": "R5 (standard.md §2): no checklist item named, so it is logged, not built; action 'fix' is wrong. The claim that priority 2 'cannot be parked' is not a rule in the standard; R5 governs.",
+   "fix": "action: park (log it) until its Launch Checklist item is named by its executive. Keep adrs [\"0066\"] and the Tier 4 nations review in done_when."
+  }
+ },
+ {
+  "id": 102,
+  "title": "FAQ truth: faq.md:983, an entry on the lock, the repo's faq.md in step with live (E.3)",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): R5 (standard.md §2): no checklist item named, so it is logged, not built; action 'fix' is wrong. §7/R20: the live FAQ change must first be checked by the ADR manager against faq.md.",
+  "pm_reason": "No Launch Checklist item is named, so R5 bars building it (standard.md §2). Its live FAQ change must first be checked by the ADR manager against faq.md (standard.md §7; R20).",
+  "ops": {
+   "id": 102,
+   "ok": false,
+   "rule": "R5 (standard.md §2): no checklist item named, so it is logged, not built; action 'fix' is wrong. §7/R20: the live FAQ change must first be checked by the ADR manager against faq.md.",
+   "fix": "action: park until the checklist item is named. ADR manager checks and cites faq.md:983 and the lock entry before any build; adrs stays empty until then."
+  }
+ },
+ {
+  "id": 103,
+  "title": "Laws read from their sources: GovInfo's API (api.data.gov key), the eCFR and Federal Register",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): §5 (lane must be one of TeamRoster::LANES; 'Release & QA Engineering Lead' maps to none, so it-manager is unconfirmed); §2 R5 (no checklist item named, so no build); §5 (goal is a placeholder, not a goal with owner, measure and decision)",
+  "pm_reason": "No Launch Checklist item is named, so R5 bars building it (standard.md §2). Its rule source is not cited, so the R3 check (standard.md §7) is not yet satisfied.",
+  "ops": {
+   "id": 103,
+   "ok": false,
+   "rule": "§5 (lane must be one of TeamRoster::LANES; 'Release & QA Engineering Lead' maps to none, so it-manager is unconfirmed); §2 R5 (no checklist item named, so no build); §5 (goal is a placeholder, not a goal with owner, measure and decision)",
+   "fix": "lane: null pending a person's confirmation of the mapping; action: park as logged until its executive names a Launch Checklist item; goal to name that item with owner, measure, due date and the ADR manager's cited law-source decision"
+  }
+ },
+ {
+  "id": 105,
+  "title": "notify-founder: each batch.json message carries its own link, the email's \"Open it\" uses it, else the message on the Work queue",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): R5 (no checklist item named, so logged not built); §3 order (only launch-gate and live-harm work is built now); the PM's reason that P1 'cannot be parked' has no basis in the standard",
+  "pm_reason": "No Launch Checklist item is named, so R5 bars building it (standard.md §2). Its decision is not cited, so the R3 check (standard.md §7) is not yet met; it is priority 1, so it cannot be parked.",
+  "ops": {
+   "id": 105,
+   "ok": false,
+   "rule": "R5 (no checklist item named, so logged not built); §3 order (only launch-gate and live-harm work is built now); the PM's reason that P1 'cannot be parked' has no basis in the standard",
+   "fix": "action: park as After launch with a date; keep lane project-manager; do not treat priority 1 as a reason to build without a named checklist item"
+  }
+ },
+ {
+  "id": 106,
+  "title": "Mail: SES_MODE into the Service register, DKIM verified on both domains, DMARC to quarantine (B.5)",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): §5 (lane 'Release & QA Engineering Lead' is not a TeamRoster lane, so it-manager is unconfirmed); §7 R3 (the DKIM/DMARC decision is not cited); R5 (no checklist item named)",
+  "pm_reason": "No Launch Checklist item is named, so under R5 (standard.md §2) it is logged, not built, until its executive names one. Its goal is missing (§5) and no decision is cited for the DKIM/DMARC change (§7, R3).",
+  "ops": {
+   "id": 106,
+   "ok": false,
+   "rule": "§5 (lane 'Release & QA Engineering Lead' is not a TeamRoster lane, so it-manager is unconfirmed); §7 R3 (the DKIM/DMARC decision is not cited); R5 (no checklist item named)",
+   "fix": "lane: null pending confirmation; adrs: the ADR manager's cited mail decision; goal: the named checklist item it ticks, or park"
+  }
+ },
+ {
+  "id": 107,
+  "title": "Capacity: one test of many visitors at once on staging, W0 paced in busy hours (B.6)",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): §5 (lane it-manager is an unconfirmed mapping for 'Release & QA Engineering Lead'); R5 (no checklist item named; capacity test is check work that blocks no gate); §7 R3 (no decision cited)",
+  "pm_reason": "No checklist item is named, and R5 (standard.md §2) allows no new tooling or check work unless it blocks a gate. Its goal is missing (§5), so it stays logged until a named item requires the capacity test.",
+  "ops": {
+   "id": 107,
+   "ok": false,
+   "rule": "§5 (lane it-manager is an unconfirmed mapping for 'Release & QA Engineering Lead'); R5 (no checklist item named; capacity test is check work that blocks no gate); §7 R3 (no decision cited)",
+   "fix": "lane: null pending confirmation; action: park until a named checklist item requires the capacity test; ADR manager to cite the decision that sets it"
+  }
+ },
+ {
+  "id": 108,
+  "title": "releases_tick every 10 minutes, in the Scheduler bundle (A.2)",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): R5 (a scheduler change is new tooling, allowed only if it blocks a gate; no checklist item named); §5 (lane it-manager unconfirmed); §7 R3 (10-minute cadence decision not cited); the 2026-12-04 due date is set against a parked item",
+  "pm_reason": "A scheduler change is new tooling, which R5 (standard.md §2) allows only when it blocks a gate, and no checklist item is named. Its goal and decision for the 10-minute cadence are missing (§5, §7).",
+  "ops": {
+   "id": 108,
+   "ok": false,
+   "rule": "R5 (a scheduler change is new tooling, allowed only if it blocks a gate; no checklist item named); §5 (lane it-manager unconfirmed); §7 R3 (10-minute cadence decision not cited); the 2026-12-04 due date is set against a parked item",
+   "fix": "action: park until a named checklist item requires it; lane: null pending confirmation; due: none until unparked; ADR manager to cite the cadence decision"
+  }
+ },
+ {
+  "id": 112,
+  "title": "Sales tax: Automated Sales Tax in QuickBooks, plan taxability, Arizona TPT (F.6)",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): §4 (Money: Tier 4 review and a person's check required before Building); §7 R3 (no decision attached and adrs empty; must be attached or recorded 'No decision applies' before Building); R5 (no checklist item named)",
+  "pm_reason": "Sales tax moves money, so the Tier 4 review and a person's check apply (standard.md §4). No decision is attached and no checklist item is named (§7, R3; §2, R5), so the ADR manager must attach the sales-tax decision or record 'No decision applies' before Building.",
+  "ops": {
+   "id": 112,
+   "ok": false,
+   "rule": "§4 (Money: Tier 4 review and a person's check required before Building); §7 R3 (no decision attached and adrs empty; must be attached or recorded 'No decision applies' before Building); R5 (no checklist item named)",
+   "fix": "adrs: the ADR manager's sales-tax decision or 'No decision applies', recorded before any Building; Tier 4 review recorded; keep logged until a checklist item is named"
+  }
+ },
+ {
+  "id": 113,
+  "title": "Legal texts: the Terms and Seller Agreement reviewed, then published (F.7)",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): §5 (lane project-manager set without confirmation; the role maps to no TeamRoster lane); §8 (the Terms are page changes, so the mockup and PM approval come before Building); §4 (Tier 4 review if the Terms change how money moves, still unresolved); R5 (no checklist item named)",
+  "pm_reason": "Its launch link is only 'provisional', so no checklist item is ticked yet (standard.md §2, R5). Its role maps to no TeamRoster lane (§5), so the lane is set to project-manager pending a person's confirmation; the priority a person set is kept.",
+  "ops": {
+   "id": 113,
+   "ok": false,
+   "rule": "§5 (lane project-manager set without confirmation; the role maps to no TeamRoster lane); §8 (the Terms are page changes, so the mockup and PM approval come before Building); §4 (Tier 4 review if the Terms change how money moves, still unresolved); R5 (no checklist item named)",
+   "fix": "lane: null pending a person's confirmation; design: 1280/390 mockup and PM approval before Building; record Tier 4 review or confirm none applies; name the checklist item or park; priority 2 kept as set"
+  }
+ },
+ {
+  "id": 115,
+  "title": "Per-page holds: trial and unverified listings, first-look guides, drafts, story-only places, posts and results (G.2)",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): §8 (page change: the 1280 and 390 mockup and PM approval must exist before Building; the proposal leaves design unattached); §7 R3 (per-page noindex decision not cited, adrs empty); R5 (no checklist item named)",
+  "pm_reason": "Per-page holds are a page change, so design before build applies: the 1280 and 390 mockup and the PM's approval must exist before Building (standard.md §8). No checklist item is named (§2, R5) and the goal's decision is not cited (§5, §7).",
+  "ops": {
+   "id": 115,
+   "ok": false,
+   "rule": "§8 (page change: the 1280 and 390 mockup and PM approval must exist before Building; the proposal leaves design unattached); §7 R3 (per-page noindex decision not cited, adrs empty); R5 (no checklist item named)",
+   "fix": "keep design as a required field with no Building until the mockup and PM approval exist; ADR manager to cite the per-page noindex decision in the goal; name the checklist item; priority 1 kept as set"
+  }
+ },
+ {
+  "id": 146,
+  "title": "Role queues as the agents' inbox: each department and role a queue view with counts and SLA",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): 0181 §3 (D) and CLAUDE.md R5: a ticket with no checklist, live-harm or money link is parked 'after launch' with a date, not held open with a pre-freeze due date.",
+  "pm_reason": "The recorded priority 2 is kept, since standard §1 and §9 forbid clearing or changing it through a proposal, so the ticket is not parked on this pass. Under standard §2 (R5) it has no checklist, live-harm or money link, so it is held out of Building until one applies and its missing goal and decision are supplied (standard §5).",
+  "ops": {
+   "id": 146,
+   "ok": false,
+   "rule": "0181 §3 (D) and CLAUDE.md R5: a ticket with no checklist, live-harm or money link is parked 'after launch' with a date, not held open with a pre-freeze due date.",
+   "fix": "action: park 'After launch' with a post-launch date set by a person; priority stays 2 as recorded; lane stays it-manager pending confirmation of the role mapping (§5)"
+  }
+ },
+ {
+  "id": 147,
+  "title": "The Executive channel: + Add with To: the CEO, answered in its thread",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): 0181 §3 (D) and CLAUDE.md R5: a ticket with no checklist, live-harm or money link is parked 'after launch' with a date, not held open with a pre-freeze due date.",
+  "pm_reason": "The recorded priority 2 is kept under standard §1 and §9, so the proposal does not clear it. Under standard §2 (R5) no checklist, live-harm or money link applies, so the ticket is held, not built, until a goal and decision are supplied (standard §5).",
+  "ops": {
+   "id": 147,
+   "ok": false,
+   "rule": "0181 §3 (D) and CLAUDE.md R5: a ticket with no checklist, live-harm or money link is parked 'after launch' with a date, not held open with a pre-freeze due date.",
+   "fix": "action: park 'After launch' with a post-launch date set by a person; priority stays 2 as recorded; lane stays it-manager pending confirmation of the role mapping (§5)"
+  }
+ },
+ {
+  "id": 148,
+  "title": "task-notes.json and task-rulings.json carried into phase 2 release 1",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): 0181 §3 (D) and CLAUDE.md R5: a ticket with no checklist, live-harm or money link is parked 'after launch' with a date, not held open with a pre-freeze due date.",
+  "pm_reason": "The recorded priority 2 is kept under standard §1 and §9, so the proposal does not clear it. Under standard §2 (R5) no checklist, live-harm or money link applies, so the ticket is held, not built, until a goal and decision are supplied (standard §5).",
+  "ops": {
+   "id": 148,
+   "ok": false,
+   "rule": "0181 §3 (D) and CLAUDE.md R5: a ticket with no checklist, live-harm or money link is parked 'after launch' with a date, not held open with a pre-freeze due date.",
+   "fix": "action: park 'After launch' with a post-launch date set by a person; priority stays 2 as recorded; lane stays customer-service-manager pending confirmation (§5)"
+  }
+ },
+ {
+  "id": 156,
+  "title": "Release #372 was stopped by the before-and-after check: Missing data or a broken flow: A list holds fewer: 152 before, 151 after (executive, /admin/w.php, desktop)",
+  "action": "merge_into",
+  "why": "merge_into proposed (into #206): needs the CEO (who created it is not in the export)",
+  "pm_reason": "Release #372 withdrew itself (ticket 206), and the launch field names a live harm, so the fix belongs with that release's fixed build (standard §2 R5). The lane stays null because its role is not in TeamRoster::LANES, pending a person's confirmation (standard §5); the proposed priority 1 is for a person to accept.",
+  "ops": {
+   "id": 156,
+   "ok": true,
+   "rule": null,
+   "fix": null
+  }
+ },
+ {
+  "id": 157,
+  "title": "Release #373 was stopped by the before-and-after check: Missing data or a broken flow: A list holds fewer: 152 before, 151 after (executive, /admin/dashboard/stream, desktop)",
+  "action": "merge_into",
+  "why": "merge_into proposed (into #207): needs the CEO (who created it is not in the export)",
+  "pm_reason": "Release #373 withdrew itself (ticket 207), carrying the same missing-rows stop, and the launch field names a live harm (standard §2 R5). The lane stays null because its role is not in TeamRoster::LANES, pending a person's confirmation (standard §5); the proposed priority 1 is for a person to accept.",
+  "ops": {
+   "id": 157,
+   "ok": true,
+   "rule": null,
+   "fix": null
+  }
+ },
+ {
+  "id": 175,
+  "title": "Release #380 was stopped by the before-and-after check: Access or privacy (0066 included): This test account could sign in before and can't after (ops-staff, (sign-in), -)",
+  "action": "merge_into",
+  "why": "flagged by the Operations & Policy Director (16): standard.md §5: lane must be a confirmed mapping to TeamRosterLANES; 'Data & Trust Governance Lead' has no confirmed mapping, so the proposal's lane 'project-manager' (pm.lane) conflicts with its own proposed_fields lane null.",
+  "pm_reason": "Release #380 withdrew itself (ticket 209), and this stop is the same privacy failure (0066 included), so it merges there per standard.md §7 (R3). No priority or due date is set, and the lane is held as project-manager pending a person's confirmation of the Data & Trust Governance Lead mapping (standard.md §5).",
+  "ops": {
+   "id": 175,
+   "ok": false,
+   "rule": "standard.md §5: lane must be a confirmed mapping to TeamRosterLANES; 'Data & Trust Governance Lead' has no confirmed mapping, so the proposal's lane 'project-manager' (pm.lane) conflicts with its own proposed_fields lane null.",
+   "fix": "lane: null, pending a person's confirmation of the mapping; the merge into 209 may stand"
+  }
+ },
+ {
+  "id": 192,
+  "title": "R38 on the site: every timed job that serves our own system moves on events (instant), and outside-service jobs run as fast as each service allows",
+  "action": "split",
+  "why": "split proposed into [\"Audit list of the 53 timed jobs (first step, no build)\", \"Internal event-driven jobs move on events\", \"Outside-service jobs run as fast as each service allows\"]: new tickets need the ADR check first (R3)",
+  "pm_reason": "It is named as a live harm and states Jason's R38 direction (0179's note), so it takes priority 1 as proposed. The 53 timed jobs are too big for one release, so it splits by job group under standard.md §6 (R6), starting with the audit list.",
+  "ops": {
+   "id": 192,
+   "ok": true,
+   "rule": null,
+   "fix": null
+  }
+ },
+ {
+  "id": 205,
+  "title": "Release #369 (Nine Work-queue tickets: launch gate 1's failures at 390, each with its cause an) withdrew itself: send its fixed build",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): R5 and standard §2: with checklist_item null and no live harm or money link, the ticket is logged, not built; its done_when ('Fixed build of #369 sent, checks pass, live') directs building before an item is named.",
+  "pm_reason": "Its checklist item is not named by an executive, so it is logged and not built until one is set (standard.md §2, R5). The gate-1 wording is removed from the goal, since 0181 §2 holds it only as a candidate, and the ticket takes priority 3.",
+  "ops": {
+   "id": 205,
+   "ok": false,
+   "rule": "R5 and standard §2: with checklist_item null and no live harm or money link, the ticket is logged, not built; its done_when ('Fixed build of #369 sent, checks pass, live') directs building before an item is named.",
+   "fix": "action: log (not build) until the owning executive names a checklist item; checklist_item stays null; done_when: 'Checklist item named, then fixed build of #369 sent and live'."
+  }
+ },
+ {
+  "id": 206,
+  "title": "Release #372 (Releases in parallel: published in order, rebased on the release they're built o) withdrew itself: send its fixed build",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): R5 and standard §2: release speed is an order step (0181 §3), not a named live harm or checklist item, so the ticket is logged, not built; done_when directs building.",
+  "pm_reason": "Release speed is an order step in 0181 §3, not a named live harm, so it is logged and not built until a harm or checklist item is named (standard.md §2, R5). It takes priority 3 as proposed.",
+  "ops": {
+   "id": 206,
+   "ok": false,
+   "rule": "R5 and standard §2: release speed is an order step (0181 §3), not a named live harm or checklist item, so the ticket is logged, not built; done_when directs building.",
+   "fix": "action: log (not build); r5_link: none; done_when: 'A named live harm or checklist item is set, then fixed build of #372 sent and live'."
+  }
+ },
+ {
+  "id": 229,
+  "title": "S15: Resend-confirmation limit is per session only",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard §3(6): 0 late P1 by Dec 9; §5: goal needs owner, measure, due date and decision; ADR number must be one the ticket rests on (0181 is the triage/order decision, not a rate-limit decision)",
+  "pm_reason": "R5 (standard §2) allows this as a live harm: the resend-confirmation limit is per session only, so a new session resets it. Due set to the Dec 22 code freeze (standard §2.4), with the goal owned by the it-manager lane and measured by a live test.",
+  "ops": {
+   "id": 229,
+   "ok": false,
+   "rule": "standard §3(6): 0 late P1 by Dec 9; §5: goal needs owner, measure, due date and decision; ADR number must be one the ticket rests on (0181 is the triage/order decision, not a rate-limit decision)",
+   "fix": "due: 2026-12-09 (P1); adrs: cite the decision the resend limit rests on (0180), confirmed by the ADR manager"
+  }
+ },
+ {
+  "id": 230,
+  "title": "S16: Current password can be guessed without limit",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard §3(6): 0 late P1 by Dec 9; §5 due date for a P1",
+  "pm_reason": "R5 (standard §2) allows this as a live harm: current-password checks have no failure limit. Its Privacy territory needs the Tier 4 review recorded before live release (standard §4), due by the Dec 22 freeze (§2.4).",
+  "ops": {
+   "id": 230,
+   "ok": false,
+   "rule": "standard §3(6): 0 late P1 by Dec 9; §5 due date for a P1",
+   "fix": "due: 2026-12-09 (P1); Tier 4 privacy review recorded before live release"
+  }
+ },
+ {
+  "id": 231,
+  "title": "S18: Claim locations listed for withdrawn or released claims",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard §3(6): 0 late P1 by Dec 9; §8 design before build (mockup at 1280 and 390 from UI/UX designer (27) and PM (8) approval must be recorded before Building)",
+  "pm_reason": "R5 (standard §2) allows this as a live harm: withdrawn or released claims still list sibling addresses. The page changes, so design before build applies (standard §8), with the mockup and PM approval before Building, and a Tier 4 privacy review (standard §4).",
+  "ops": {
+   "id": 231,
+   "ok": false,
+   "rule": "standard §3(6): 0 late P1 by Dec 9; §8 design before build (mockup at 1280 and 390 from UI/UX designer (27) and PM (8) approval must be recorded before Building)",
+   "fix": "due: 2026-12-09 (P1); record the design mockup and PM approval in the design field before any Building"
+  }
+ },
+ {
+  "id": 232,
+  "title": "S19: Evidence \"use\" skips dispute freeze and admin queue",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard §3(6): 0 late P1 by Dec 9; §8 design before build (mockup and PM approval before Building)",
+  "pm_reason": "R5 (standard §2) allows this as a live harm: evidence use skips the dispute freeze and admin queue. The page changes, so design before build applies (standard §8), and the mockup and PM approval are needed before Building.",
+  "ops": {
+   "id": 232,
+   "ok": false,
+   "rule": "standard §3(6): 0 late P1 by Dec 9; §8 design before build (mockup and PM approval before Building)",
+   "fix": "due: 2026-12-09 (P1); design: mockup at 1280 and 390 from UI/UX designer (27), approved by PM (8), recorded before Building"
+  }
+ },
+ {
+  "id": 233,
+  "title": "S20: Guest message codes: per-session limit only, resend has no cooldown",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard §3(6): 0 late P1 by Dec 9; ADR number must be one the ticket rests on (0181 is the triage/order decision, not a rate-limit decision); §8 design before build",
+  "pm_reason": "R5 (standard §2) allows this as a live harm: guest code guessing is limited per session only and resend has no cooldown. Its pages change, so design before build applies (standard §8) with the mockup and PM approval first.",
+  "ops": {
+   "id": 233,
+   "ok": false,
+   "rule": "standard §3(6): 0 late P1 by Dec 9; ADR number must be one the ticket rests on (0181 is the triage/order decision, not a rate-limit decision); §8 design before build",
+   "fix": "due: 2026-12-09 (P1); adrs: cite the decision the guest code limit rests on (0180), confirmed by the ADR manager; design: mockup and PM approval recorded before Building"
+  }
+ },
+ {
+  "id": 234,
+  "title": "S21: Upload echoes database error text",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard §3(6): 0 late P1 by Dec 9; §5 due date for a P1",
+  "pm_reason": "R5 (standard §2) allows this as a live harm: the upload error JSON returns database error text. Standard §5 needs a goal with owner, measure and due date, set here to the Dec 22 freeze (§2.4).",
+  "ops": {
+   "id": 234,
+   "ok": false,
+   "rule": "standard §3(6): 0 late P1 by Dec 9; §5 due date for a P1",
+   "fix": "due: 2026-12-09 (P1)"
+  }
+ },
+ {
+  "id": 235,
+  "title": "S22: Upload error JSON shows file name and line",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard §4 (last paragraph): no severity scale is set; a value must not be assigned. The reason's \"rated low\" assigns one.",
+  "pm_reason": "R5 (standard §2) allows this as a live harm, rated low: the fatal upload error JSON shows the file name and line. Standard §5 needs a goal with owner, measure and due date, set here to the Dec 22 freeze (§2.4).",
+  "ops": {
+   "id": 235,
+   "ok": false,
+   "rule": "standard §4 (last paragraph): no severity scale is set; a value must not be assigned. The reason's \"rated low\" assigns one.",
+   "fix": "Remove \"rated low\" from the reason. Keep priority 1 as set. Output a gap with a suggestion if a severity is needed: \"Suggest a change to 0181 (priority note): a severity scale for live-harm tickets.\""
+  }
+ },
+ {
+  "id": 236,
+  "title": "S24: Staging bar: CR/LF can reach the Cookie header",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard §4 (last paragraph): no severity scale is set; a value must not be assigned. The reason's \"rated low\" assigns one.",
+  "pm_reason": "R5 (standard §2) allows this as a live harm, rated low: CR/LF can reach the staging bar's Cookie header. Because it sits near money, its charge, refund and payout checks stay with their person (standard §4.1), and standard §5 needs owner, measure and due date, set to the Dec 22 freeze.",
+  "ops": {
+   "id": 236,
+   "ok": false,
+   "rule": "standard §4 (last paragraph): no severity scale is set; a value must not be assigned. The reason's \"rated low\" assigns one.",
+   "fix": "Remove \"rated low\" from the reason. Keep priority 1 as set. Output a gap with a suggestion if a severity is needed: \"Suggest a change to 0181 (priority note): a severity scale for live-harm tickets.\""
+  }
+ },
+ {
+  "id": 237,
+  "title": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard §5 (goal with owner, measure, due date and decision); standard §4 territory 1 (ledger entries need Tier 4 review before live)",
+  "pm_reason": "Live harm under R5 (standard §2): the staging CSP endpoint writes the Held ledger without auth, and priority 1 is kept as set (standard §1). Goal, due, checklist item, decision and done-when are missing under §5, so the Accounting Manager must set them and confirm .htaccess covers /api/ before done-when is final.",
+  "ops": {
+   "id": 237,
+   "ok": false,
+   "rule": "standard §5 (goal with owner, measure, due date and decision); standard §4 territory 1 (ledger entries need Tier 4 review before live)",
+   "fix": "due: set a real due date (currently null). Add \"Tier 4 review recorded before live\" to done_when. adrs: left empty until the ADR manager names the decision the fix rests on."
+  }
+ },
+ {
+  "id": 238,
+  "title": "M01: paidInQuickBooks records the whole balance with no lock",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard §5 (goal with owner, measure, due date)",
+  "pm_reason": "Protects money (R5, standard §2) and touches the Money territory, so a Tier 4 review must be recorded before live (0180 §4, standard §4). Goal, done-when and due are still missing under §5, and priority 1 is kept as set (standard §1); the P1 band is suggestion-only (§3a).",
+  "ops": {
+   "id": 238,
+   "ok": false,
+   "rule": "standard §5 (goal with owner, measure, due date)",
+   "fix": "due: set a real due date (currently null). Goal, owner, measure and Tier 4 review in done_when are otherwise in order."
+  }
+ },
+ {
+  "id": 239,
+  "title": "M03: Rental card hold can lapse before capture",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard §5 (due date); standard §8 (design before build: mockup at 1280 and 390 from UI/UX designer 27, approved by PM 8 before Building)",
+  "pm_reason": "Protects money (R5, standard §2) under the Money territory, so the Tier 4 review applies before live (0180 §4.1, 0178). Goal, due and design are missing: a mockup from the UI/UX designer and approval by the Project Manager are required before Building (§8), and priority 1 is kept as set (§1).",
+  "ops": {
+   "id": 239,
+   "ok": false,
+   "rule": "standard §5 (due date); standard §8 (design before build: mockup at 1280 and 390 from UI/UX designer 27, approved by PM 8 before Building)",
+   "fix": "due: set a real due date (currently null). design: add the mockup at 1280 and 390 from designer 27 and the PM's approval before Building. Done_when's Tier 4 review stays."
+  }
+ },
+ {
+  "id": 240,
+  "title": "M04: Refunded orders' tickets still admit",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard §5 (due date)",
+  "pm_reason": "Refunded orders admitting tickets is a Money territory item (standard §2, §4.1), so a Tier 4 review must be recorded before live, and it is missing from done-when. Goal, owner and due remain open under §5, and the P1 band is suggestion-only (§3a) so band_suggestion is null.",
+  "ops": {
+   "id": 240,
+   "ok": false,
+   "rule": "standard §5 (due date)",
+   "fix": "due: set a real due date (currently null). Tier 4 review in done_when and the dropped band_suggestion are correct."
+  }
+ },
+ {
+  "id": 241,
+  "title": "M05: Rental deposit refund or capture can run twice",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard §5 (due date)",
+  "pm_reason": "A deposit refund or capture running twice touches Money (territory 1) and an unconditional UPDATE of existing records (territory 2), so Tier 4 review is needed for both before live (standard §2, §4). Goal, owner, due and done-when are missing (§5), and priority 1 is kept as set (§1).",
+  "ops": {
+   "id": 241,
+   "ok": false,
+   "rule": "standard §5 (due date)",
+   "fix": "due: set a real due date (currently null). Tier 4 review for territories 1 and 2 in done_when is correct."
+  }
+ },
+ {
+  "id": 242,
+  "title": "M06: Cancelled pending card order stays payable",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard §5 (due date); standard §8 (design before build)",
+  "pm_reason": "A cancelled pending card order staying payable is an orders and checkout item under the Money territory (standard §2, §4.1), so Tier 4 review must be recorded before live. Goal, owner, due, done-when and the design mockup are still missing (§5, §8), and priority 1 is kept as set (§1).",
+  "ops": {
+   "id": 242,
+   "ok": false,
+   "rule": "standard §5 (due date); standard §8 (design before build)",
+   "fix": "due: set a real due date (currently null). Mockup and design approval stay as the gate before Building; Tier 4 review in done_when is correct."
+  }
+ },
+ {
+  "id": 243,
+  "title": "M07: Square retry after timeout can double-charge",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard §5 (due date); standard §8 (design before build)",
+  "pm_reason": "A Square retry can double-charge a customer, which is Money and billing under the territory list and needs a Tier 4 review (0180 §4, standard §4). Goal, owner, due, done-when and the design mockup are missing (§5, §8), and priority 1 is kept as set (§1) with the P1 band only suggested (§3a).",
+  "ops": {
+   "id": 243,
+   "ok": false,
+   "rule": "standard §5 (due date); standard §8 (design before build)",
+   "fix": "due: set a real due date (currently null). Add the mockup at 1280 and 390 from designer 27 and the PM's approval before Building. Tier 4 review in done_when is correct."
+  }
+ },
+ {
+  "id": 244,
+  "title": "M09: AI credit count fails open on DB error",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): standard §5 (due date)",
+  "pm_reason": "AI credits failing open on a DB error is a money-protecting fix under R5 (standard §2), and priority 1 is kept as set (§1). Its decision is not yet named, so adrs stays empty until the ADR manager's check (§7, R3), and goal, owner, due and done-when remain open (§5).",
+  "ops": {
+   "id": 244,
+   "ok": false,
+   "rule": "standard §5 (due date)",
+   "fix": "due: set a real due date (currently null). adrs stays empty until the ADR manager names the decision (standard §7, R3)."
+  }
+ },
+ {
+  "id": 250,
+  "title": "M16: Deposit skips the 65% fallback for unchecked costs",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): R3 and standard §7: an ADR number the ticket doesn't rest on. The ticket's sub cites only the Tier 4 review (0180 §4); nothing on the ticket cites 0177.",
+  "pm_reason": "The deposit fallback is a money item under Tier 4 review (§4, territory 1), and it stays priority 1 with no band set (§3a). Goal, done-when and due are still missing (§5).",
+  "ops": {
+   "id": 250,
+   "ok": false,
+   "rule": "R3 and standard §7: an ADR number the ticket doesn't rest on. The ticket's sub cites only the Tier 4 review (0180 §4); nothing on the ticket cites 0177.",
+   "fix": "adrs: [\"0180\"]. Leave 0177 out until the ADR manager's check names it as the decision this ticket rests on."
+  }
+ },
+ {
+  "id": 253,
+  "title": "M21: Late-paid expired market orders never reconciled",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): Standard §5: the due date must be set by a person (the PM may not set it), and the 2026-12-22 date is only a proposal. Standard §3 also sets the 0181 targets (0 late P1 by Dec 9), so a P1 due date needs a person to set it.",
+  "pm_reason": "Protects money under R5 (standard §2), so it stays priority 1 as already set (§1). Its done_when omits the Tier 4 review that the Money and billing territory requires before live (§4), and goal, due and decision are missing (§5); the 2026-12-22 date is the code freeze (§2.4), proposed for a person to accept.",
+  "ops": {
+   "id": 253,
+   "ok": false,
+   "rule": "Standard §5: the due date must be set by a person (the PM may not set it), and the 2026-12-22 date is only a proposal. Standard §3 also sets the 0181 targets (0 late P1 by Dec 9), so a P1 due date needs a person to set it.",
+   "fix": "due: null, with the freeze date (2026-12-22) noted as a suggestion for a person to accept."
+  }
+ },
+ {
+  "id": 254,
+  "title": "M22: Rental hold booked as paid before capture",
+  "action": "fix",
+  "why": "flagged by the Operations & Policy Director (16): Standard §5: the due date must be set by a person, not proposed by the PM. Same issue as 253; the 0181 targets for P1 apply.",
+  "pm_reason": "Protects money under R5 (standard §2), and its own sub requires a Tier 4 review, which decisions/0180 §4 and §4.1 set and 0178 keeps for real money. The done_when omits that review, so it is added; the goal is still a placeholder and needs its owner's measure (§5).",
+  "ops": {
+   "id": 254,
+   "ok": false,
+   "rule": "Standard §5: the due date must be set by a person, not proposed by the PM. Same issue as 253; the 0181 targets for P1 apply.",
+   "fix": "due: null, with the freeze date (2026-12-22) noted as a suggestion for a person to accept. Keep the goal, adrs and done_when as proposed."
+  }
+ }
+]
