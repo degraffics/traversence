@@ -312,7 +312,7 @@ tier (Tiers 1–2 the PM, 3 the area manager, 4 the executive, 5 Jason); money i
 (Jason authorizes every refund and credit, Finance and agents only request (queue move 79), as in the real $4.95
 purchase and refund). The whole table: `handoffs/approval-matrix/matrix-2026-12-03.md` (approved, locked, changed only by a plan).
 
-**Note (Jason, 2026-12-03 ~19:55 UTC, through the CEO: "Prioritize the queue with the pm. Set how new work gets Prioritized. Use batch for what we can under the credit threshold and get this work moving"):** the Work queue's priority rule, under R5. The CEO set it within Jason's direction.
+**Note (Jason, 2026-12-03 ~19:55 UTC, through the CEO: "Prioritize the queue with the pm. Set how new work gets Prioritized. Use batch for what we can under the credit threshold and get this work moving"):** **Suggest a change to 0181/0180 (proposed, NOT in force; Jason 2026-12-03 ~20:20 UTC: "You've been told you can suggest, not invent"):** a priority rule for the Work queue. Until its tier decides it, ranking uses only what's already set (the ADR manager's cited list: the queue's priority 1/2/3 and "next, once the 1s are taken", R5's checklist-item rule, due dates, 0180's tiers). The suggestion:
 - **P1, now:** a live harm on the site, or a Launch Checklist item due within 7 days or blocking another item.
 - **P2, next:** the other Launch Checklist items, by due date.
 - **P3:** money protected or the revenue goal, with the link stated (R5).
