@@ -11,7 +11,8 @@ Screens: `design/company-identity/` (1280 and 390).
 | ADR manager's check | Set (20:25 UTC). Tier 4 corrected to the CIO (territory 5), with the CFO consulted |
 | Design review (UI/UX manager) | Pass (move 663), after 8 changes (move 656) |
 | Tier 4 (CIO, with the CFO consulted) | Pass, final (move 671; source read at ff63186; F1-F5 fixed) |
-| Sent (send.py) | Not yet. The zip check blocks on six zips the session manager says aren't in flight; `--allow-pending` was refused by this session's permission check (move 675). The zip is ready: `handoffs/company-identity/release/`, built on 5fc2218 |
+| Sent (send.py) | Sent with no override flags once moves 667/668 fixed the delivery records: PR #1966 (964c222), release #408 |
+| On staging | Withdrawn by itself 21:16 UTC: the before-and-after check compared the new /admin/config/identity with the Control Board it fell back to before (move 699). company-identity-2.zip is ready (`replaces`), waiting on that check's fix |
 | Live, synced, claims returned | — |
 
 ## What's in the release
@@ -52,6 +53,10 @@ Changed by adding only: `app/admin/manifests.php` ('config' → 'identity'), `ap
    suggested change to 0142 §1 is decided.
 
 ## What the system learned
+
+- **The before-and-after check reads a brand-new admin section as a drop.** Before the release, its address falls back to
+  another section (here the System Control Board's 67 cards), so the new page reads as "fewer cards, rows, list". It
+  should treat a section new in the release as new. Recorded on #218 (move 699), for the Release & QA lane (Tier 3).
 
 - **A withdrawn zip stays "pending" in the zip check until its delivery record says so.** Six zips that are no longer in
   flight blocked this release (moves 667/668 ticket the cause). An agent overriding that with `--allow-pending` on
