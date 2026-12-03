@@ -49,6 +49,8 @@ $t('its due date and "No decision applies" set by a move, each in its History', 
 $t('a day that doesn\'t exist is refused, the date left as it was', str_contains($l3[1], 'refused: Give the due date as a day') && GaugeTasks::task($pdo, $old)['due_on'] === '2026-12-05');
 $l4 = GaugeTasks::fromGit($pdo, $file([['n' => 11, 'session' => $me, 'id' => $old, 'withdraw' => 'not needed']]));
 $t('withdrawn with its reason', str_contains($l4[0], 'Withdrawn') && GaugeTasks::task($pdo, $old)['undone_at'] !== null && str_contains(GaugeTasks::task($pdo, $old)['done_how'], 'not needed'));
+$l5 = GaugeTasks::fromGit($pdo, $file([['n' => 12, 'session' => $me, 'new' => ['gauge' => 'area:records', 'goal' => 'Goals and records', 'what' => 'New  work', 'why' => 'asked again'], 'take' => true]]));
+$t('a new ticket whose title is already open (a seed made it first, 2026-12-03): that one, never a second', str_contains($l5[0], 'already task #' . $new['id']) && (int) $pdo->query("SELECT COUNT(*) FROM control_gauge_tasks WHERE item = 'New work'")->fetchColumn() === 1, $l5);
 $t('no file or a broken one: nothing, no error', GaugeTasks::fromGit($pdo, '{oops') === [] && GaugeTasks::fromGit($pdo, '{}') === []);
 $root->exec('DROP DATABASE qm'); array_map('unlink', glob($tmp . '/*')); @rmdir($tmp);
 echo "\n$ok passed, $bad failed\n"; exit($bad ? 1 : 0);

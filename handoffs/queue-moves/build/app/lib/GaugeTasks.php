@@ -781,10 +781,16 @@ final class GaugeTasks
                 if (is_array($m['new'] ?? null)) {   // new work is a ticket first
                     $x = $m['new']; $parent = null;
                     if (trim((string) ($x['goal'] ?? '')) !== '') { $st = $pdo->prepare("SELECT id FROM control_gauge_tasks WHERE kind = 'fix' AND gauge = 'area:goals' AND item = ? ORDER BY id LIMIT 1"); $st->execute([trim((string) $x['goal'])]); $parent = ($p = $st->fetchColumn()) ? (int) $p : null; }
-                    $id = self::add($pdo, (string) ($x['gauge'] ?? ''), (string) ($x['what'] ?? ''), (string) ($x['why'] ?? ''), (string) ($x['source'] ?? ''), $who, 0, '', 'work', $parent);
-                    $ed = array_intersect_key($x, array_flip(['goal_words', 'done_when', 'priority', 'due_on'])); if (isset($ed['goal_words'])) { $ed['goal'] = $ed['goal_words']; unset($ed['goal_words']); }
-                    $ed = array_map('strval', $ed); if ($ed) self::edit($pdo, $id, $ed, $who);
-                    $res[] = 'made task #' . $id;
+                    // a ticket already open with its title (a seed in a release made it while the move waited, 2026-12-03): that
+                    // one, never a second
+                    $st = $pdo->prepare("SELECT id FROM control_gauge_tasks WHERE kind = 'fix' AND item = ? AND cleared_at IS NULL AND undone_at IS NULL ORDER BY id LIMIT 1"); $st->execute([trim(preg_replace('/\s+/', ' ', (string) ($x['what'] ?? '')))]);
+                    if ($id = (int) $st->fetchColumn()) $res[] = 'already task #' . $id . ' (not made twice)';
+                    else {
+                        $id = self::add($pdo, (string) ($x['gauge'] ?? ''), (string) ($x['what'] ?? ''), (string) ($x['why'] ?? ''), (string) ($x['source'] ?? ''), $who, 0, '', 'work', $parent);
+                        $ed = array_intersect_key($x, array_flip(['goal_words', 'done_when', 'priority', 'due_on'])); if (isset($ed['goal_words'])) { $ed['goal'] = $ed['goal_words']; unset($ed['goal_words']); }
+                        $ed = array_map('strval', $ed); if ($ed) self::edit($pdo, $id, $ed, $who);
+                        $res[] = 'made task #' . $id;
+                    }
                 } else {
                     $id = (int) ($m['id'] ?? 0);
                     if ($id <= 0 && trim((string) ($m['what'] ?? '')) !== '') { $st = $pdo->prepare("SELECT id FROM control_gauge_tasks WHERE kind = 'fix' AND item = ? AND cleared_at IS NULL AND undone_at IS NULL ORDER BY id LIMIT 1"); $st->execute([trim((string) $m['what'])]); $id = (int) $st->fetchColumn(); }
