@@ -3,76 +3,6 @@
   {
    "new": {
     "gauge": "area:gate-security",
-    "what": "S18: Claim locations listed for withdrawn or released claims",
-    "why": "Wave 3 live check 2026-12-03 (s18 f18, extract-security.md): The locations action checks only user_id, not claim status, so withdrawn or released claims still list sibling addresses (low). Evidence: traverse-3way-sync main sync-storage/listing/api/claim.php:108-111.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-claim-php/f18",
-    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/listing/api/claim.php:108-111 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 247,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-security",
-    "what": "S19: Evidence \"use\" skips dispute freeze and admin queue",
-    "why": "Wave 3 live check 2026-12-03 (s19 f19, extract-security.md): ownerUse writes via setListing with no Claims::frozen check and no PROTECTED/queueChange (unlike update-metadata.php:33,46-47). Evidence: traverse-3way-sync main sync-storage/listing/api/evidence.php:30; sync-app/lib/Identity.php:370-377.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-evidence-php/f19",
-    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/listing/api/evidence.php:30 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 248,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-security",
-    "what": "S20: Guest message codes: per-session limit only, resend has no cooldown",
-    "why": "Wave 3 live check 2026-12-03 (s20 f20, extract-security.md): Bearer-code guessing limited per session only (12/hour); resend mails again with no cooldown. (The contact-details part is wrong: check returns no email or phone.) Evidence: traverse-3way-sync main sync-storage/listing/api/leave.php:46,48,57; sync-app/lib/GuestInquiries.php:225-235; sync-app/lib/ListingMessages.php:174-184.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-leave-php/f20",
-    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/listing/api/leave.php:46,48,57 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 249,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-security",
-    "what": "S21: Upload echoes database error text",
-    "why": "Wave 3 live check 2026-12-03 (s21 f21, extract-security.md): catch (RuntimeException) returns getMessage() in the 409 JSON; PDOException is a RuntimeException. Evidence: traverse-3way-sync main sync-storage/api/upload.php:52-54.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-upload-php/f21",
-    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/upload.php:52-54 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 250,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-security",
-    "what": "S22: Upload error JSON shows file name and line",
-    "why": "Wave 3 live check 2026-12-03 (s22 f22, extract-security.md): The fatal-error JSON includes basename(file) and the line number (low). Evidence: traverse-3way-sync main sync-storage/api/upload.php:24.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-upload-php/f22",
-    "goal": "Launch Checklist: Safety, access closed (gate 4; 0181 P1 live harm): https://github.com/degraffics/traversence/blob/main/research/launch-plan-jan1-2026-11-26.md#b-safety-backend-launch-critical",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-storage/api/upload.php:24 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 251,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-security",
     "what": "S24: Staging bar: CR/LF can reach the Cookie header",
     "why": "Wave 3 live check 2026-12-03 (s24 f24, extract-security.md): The [^;\"']* capture lets CR/LF from the upstream body into the Cookie header (upstream is our own site; low). Evidence: traverse-3way-sync main sync-storage/api/stg-bar.php:31-32.",
     "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-stg-bar-php/f24",
@@ -3755,7 +3685,48 @@
    },
    "n": 646,
    "at": "2026-12-03T20:26:44Z"
+  },
+  {
+   "cmd": "take",
+   "id": 203,
+   "session": "Session (session_01CXLi5k72kgy5ZvE5C1LVgf)",
+   "n": 647,
+   "at": "2026-12-03T20:29:54Z"
+  },
+  {
+   "cmd": "goal",
+   "id": 203,
+   "value": "Claims verify by a text to our own Twilio number, and Jason's personal number comes off the claim page (0070 note 2026-12-03)",
+   "session": "Session (session_01CXLi5k72kgy5ZvE5C1LVgf)",
+   "n": 648,
+   "at": "2026-12-03T20:29:54Z"
+  },
+  {
+   "cmd": "adr",
+   "id": 203,
+   "value": "0070,0163,0108,0173",
+   "session": "Session (session_01CXLi5k72kgy5ZvE5C1LVgf)",
+   "n": 649,
+   "at": "2026-12-03T20:29:54Z"
+  },
+  {
+   "cmd": "stage",
+   "id": 203,
+   "value": "planning",
+   "note": "Plan: handoffs/twilio-verify/plan.md (branch claude/twilio-verify-203); ADR manager checking",
+   "session": "Session (session_01CXLi5k72kgy5ZvE5C1LVgf)",
+   "n": 650,
+   "at": "2026-12-03T20:29:54Z"
+  },
+  {
+   "cmd": "record",
+   "id": 203,
+   "kind": "start",
+   "note": "Builder session_01CXLi5k72kgy5ZvE5C1LVgf on the CEO's order (17:14 UTC): built switched off until its three .env keys exist; fees and steps confirmed in jason-steps.md",
+   "session": "Session (session_01CXLi5k72kgy5ZvE5C1LVgf)",
+   "n": 651,
+   "at": "2026-12-03T20:29:54Z"
   }
  ],
- "last_n": 646
+ "last_n": 651
 }
