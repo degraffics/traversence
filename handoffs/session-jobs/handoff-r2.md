@@ -2,7 +2,9 @@
 
 Plan: `handoffs/session-jobs/plan-200-r2.md` (the ADR manager's answers in it; UI/UX manager: pass, move 234).
 
-## Sent
+## Live
+- **#407 `queue-silence.zip`** (PR #1942), live 20:19:16 UTC, its live checks passed (PHP parses, 4 pages answer, no new
+  fatal errors). The sync and the byte check are the session manager's (R10); claims returned at Live.
 - **`queue-silence.zip`**, built on Sync 19:49 UTC (`8eb682b`), 8 files: `app/lib/QueueDispatch.php` (silence → queue at
   `SILENT_MINUTES` 720, `incident` kind with `incident()`/`incidents()`, `spend()`, `returns()`, `RULE_WORDS`),
   `DesignGate.php` (`autoApprove()` waits for the ADR check and tests; `testsPassed()`), `Preflight.php`
@@ -19,7 +21,7 @@ Plan: `handoffs/session-jobs/plan-200-r2.md` (the ADR manager's answers in it; U
   `incident` kind and `record end --context --cost` come with this release's PR.
 
 ## Left
-- Watch `queue-silence.zip` to Live; the session manager's sync and byte check; claims returned; this file's "Live" line.
+- The session manager's sync and byte check of #407.
 - Release 3 (R6/R10 docs, retiring the hourly trigger) per the plan.
 
 ## What the system learned
