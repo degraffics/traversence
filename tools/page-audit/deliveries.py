@@ -7,8 +7,9 @@
 record: writes deliveries/<zip name>.json with each file's SHA-256 and the sync it was built on, status "pending".
 verify: for every pending delivery, compares each file with the live mirror. All match: "live", with the sync that
         brought it. Some match: "partial", listing the files still missing (a missed upload). Then rewrites
-        deliveries/README.md, newest first. Then releases the check-out claims (decisions/0161 §6) of every release now
-        live and reports lapsed ones (`checkout.py release-live`), unless --keep-claims (the scheduled audit does that
+        deliveries/README.md, newest first. A delivery not live whose release record's last state is "withdrawn" (no
+        later live record) is closed as "withdrawn", naming the release (move 668; 0179 DB2, 0161 §6). Then releases
+        the check-out claims (decisions/0161 §6) of every release now live and reports lapsed ones (`checkout.py release-live`), unless --keep-claims (the scheduled audit does that
         step itself, after its commit, so a claim made meanwhile is never overwritten).
         Files under app/migrations/ are never compared with the mirror: a migration runs once and is deleted, so it
         never reaches the mirror. Such a file can't be checked from the mirror; it is live per the release record
@@ -57,6 +58,29 @@ def released_live(zipname):
             return str(r.get('id') or '?')
     return None
 
+def released_withdrawn(zipname):
+    """The release id whose record (deliveries/releases/) says this zip was withdrawn, when no record of the same zip
+    with a later id went live; else None (move 668: a withdrawn release is never in flight again, 0179 DB2, 0161 §6).
+    A zip sent again under the same name opens a new release record, so only the latest state counts."""
+    if not zipname:
+        return None
+    seen = []
+    for p in glob.glob(os.path.join(DIR, 'releases', '*.json')):
+        try:
+            r = json.load(open(p))
+        except (OSError, ValueError):
+            continue
+        if isinstance(r, dict) and r.get('zip') == zipname and r.get('state') in ('live', 'withdrawn'):
+            try:
+                k = int(r.get('id'))
+            except (TypeError, ValueError):
+                k = -1
+            seen.append((k, r['state'], str(r.get('id') or '?')))
+    if not seen:
+        return None
+    k, state, rid = max(seen)
+    return rid if state == 'withdrawn' else None
+
 def verify(a):
     s = sync_of(a.mirror)
     for p in sorted(glob.glob(os.path.join(DIR, '*.json'))):
@@ -87,6 +111,13 @@ def verify(a):
         elif rel is not None:   # its release went live and later releases changed its files: never pending again
             d['status'] = 'live'
             d['live_in'] = d.get('live_in') or 'Release #%s (its files since changed by later releases)' % rel
+        else:
+            wd = released_withdrawn(d.get('zip', ''))
+            if wd is not None:   # withdrawn on staging and never sent live again: closed, never in flight
+                d['status'] = 'withdrawn'
+                d['withdrawn_as'] = 'Release #%s (per the release record, derived by verify)' % wd
+        if d['status'] != 'withdrawn':
+            d.pop('withdrawn_as', None)
         json.dump(d, open(p, 'w'), indent=1)
     for p, d in mark_replaced():
         print('Replaced: %s by %s' % (d['zip'], d['replaced_by']))
@@ -162,7 +193,7 @@ def final_successor(old, edges, recs):
 def mark_replaced():
     """Sets replaced_by and status "replaced" on each record not live whose work a newer record carries, so a rebuilt
     zip's predecessor is never treated as in flight again (zipcheck.others_pending). A record with no successor keeps
-    its status (a withdrawal is decided by its ticket, not here). Returns [(path, record)] changed."""
+    its status (live, pending, or "withdrawn" per its release record). Returns [(path, record)] changed."""
     recs, paths = {}, {}
     for p in glob.glob(os.path.join(DIR, '*.json')):
         try:
@@ -200,7 +231,8 @@ def write_readme():
          f'Files under `{MIGRATIONS}` {MIGRATION_NOTE} (`deliveries/releases/<id>*.json`), else pending.', '',
          '| Zip | Built on | Status | Live in | Not live yet | What |', '|---|---|---|---|---|---|']
     for _, d, missing in sorted(rows, key=lambda r: r[0], reverse=True):
-        L.append(f'| `{d["zip"]}` | {d["built_on"]} | {d["status"]} | {d["live_in"]} | ' + ', '.join(_label(m) for m in missing[:5])
+        where = d['live_in'] or ('withdrawn as ' + d['withdrawn_as'] if d.get('withdrawn_as') else '')
+        L.append(f'| `{d["zip"]}` | {d["built_on"]} | {d["status"]} | {where} | ' + ', '.join(_label(m) for m in missing[:5])
                  + (' …' if len(missing) > 5 else '') + f' | {d.get("note", "")} |')
     open(os.path.join(DIR, 'README.md'), 'w').write('\n'.join(L) + '\n')
 
