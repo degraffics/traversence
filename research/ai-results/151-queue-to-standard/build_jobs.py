@@ -54,7 +54,7 @@ PM_TASK = """Ticket #151, job 1, "Queue to standard". Check each open Work-queue
 Rules for your answer:
 - priority (1/2/3) and due come only from what standard.md marks SET; checklist_item is the Launch Checklist item it
   ticks, else r5_link names the live harm, money or revenue link, else "none" (logged, not built: action park).
-- band_suggestion only if standard.md §3 says it may be used; never invent a scale. blocking names a high-risk territory
+- band_suggestion is SUGGESTED only (standard.md §3a): put it in suggestions as "Suggest a change to 0181 (priority note)"; never invent a scale. blocking names a high-risk territory
   (0180 §4) or live harm only from the ticket's own words; where nothing set applies, "gap: <suggestion>".
 - Anything not set is a "Suggest a change to <source>" in suggestions, never a field value.
 - adrs: only decisions the ticket's own words or fields name or plainly rest on; never invent a number. If the ticket

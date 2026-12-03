@@ -1,5 +1,5 @@
 # The standard each open ticket is checked against (#151, job 1)
-Each item is marked SET: <source> (used) per the ADR manager's check of 2026-12-03 ~20:03 UTC. SUGGESTED items are not used to judge a ticket; anything new is output only as "Suggest a change to <source>" (R3, R3a).
+Each item is marked SET: <source> (used) per the ADR manager's corrected check of 2026-12-03 ~20:04 UTC (after #1941). SUGGESTED items are not used to judge a ticket; anything new is output only as "Suggest a change to <source>" (R3, R3a).
 
 ## 1. Priority — SET: the code's priority 1/2/3 (GaugeTasks.php:214): 1 'first: the next one taken', 2 'next, once the 1s are taken', 3 'when there's room'. Never over a priority a person set (TeamRunner CHARTERS project-manager 'never').
 
@@ -14,16 +14,25 @@ Each item is marked SET: <source> (used) per the ADR manager's check of 2026-12-
    fixes a live harm or protects money; the rest is "After launch".
 4. The Dec 22 code freeze and the Dec 31 go/no-go stand (go means every item ticked) until Jason says otherwise.
 
-## 3. P1–P4 bands — PRIORITY_NOTE_STATUS
+## 3. Order and triage — SET: decisions/0181 §2's note (Jason, 2026-12-02 ~13:25 UTC, lines 56–71)
 
-**Note (Jason, 2026-12-03 ~19:55 UTC, through the CEO: "Prioritize the queue with the pm. Set how new work gets Prioritized. Use batch for what we can under the credit threshold and get this work moving"):** the Work queue's priority rule, under R5. The CEO set it within Jason's direction.
-- **P1, now:** a live harm on the site, or a Launch Checklist item due within 7 days or blocking another item.
-- **P2, next:** the other Launch Checklist items, by due date.
-- **P3:** money protected or the revenue goal, with the link stated (R5).
-- **P4:** logged, not built until the Checklist is complete (ideas, tooling, refinements, process).
-- **Within a band:** earliest due first, then whatever unblocks the most, then the smallest. Jason's own rulings take the place he gives them.
-- **Intake:** every new ticket gets its band, due date and Checklist item at creation, from the PM after the ADR check. Nothing waits unranked.
-- **R0 follow-up (P2, after #200 r2):** the site computes the rank from band, due date and blocks, so ranking stops being agent work.
+**Note (Jason, 2026-12-02, ~13:25 UTC, through the CEO): five focused sessions, and the Work queue back under control;
+lifts "no new sessions before launch".** Five sessions fix the delays: ADR manager, UI/UX manager (replaces the archived
+Design reviewer), Builder (the release line, renamed), CEO, Session manager (oversight of fast, efficient implementation).
+Jason: "address our Work Queue and how it has become out of control. Then plan a way to fix it prioritizing our team, the
+site, and our progress." On 2026-12-02: 146 open, 98 late, 47 "taken" with nobody working, 0 done this week. The plan, on
+the ticket "The Work queue back under control": (1) today, no new tickets except launch-gate work and live harm; (2) triage
+all 146, by code where possible: close what's already live (release records), merge duplicates, return every claim idle
+over 12 hours to unassigned, give each a real due date; (3) order: (A) release speed (parallel releases, looks only where
+pages change), (B) the team working (the code-first rules release with the 12-hour stall and no agent in the release path,
+the PM assigns, the escalation flow, the roster decisions), (C) the site: §1's six gates, the worst-failing first, before
+the Dec 22 freeze, (D) everything else parked "after launch" with a date; (4) lanes: Builder = gate code and agent code;
+UI/UX manager = gate 1 paths and page fixes, design review within 15 minutes; ADR manager = decision drift, release-delay
+rules, decision links; the PM agent = sorting and 12-hour stalls by code; the session manager = oversight and the numbers;
+(5) one ticket in Building per session at a time, and a claim idle 12 hours returns to the queue; (6) targets: open at or
+under 60 by Dec 6, 0 late P1 by Dec 9; the daily digest shows open, late, done today, releases live, median inbox to Live.
+
+## 3a. P1–P4 bands — SUGGESTED (0181 lines 315–323 are a proposed note, not in force): never used to judge; output only as "Suggest a change to 0181 (priority note)".
 
 ## 4. Tiers and high-risk territories — SET: decisions/0180 §1 and §4
 | **4: Executive suite** | Guides Tier 3; filters word-only false alarms; authorizes operational boundary adjustments (§2); reviews **every** change that touches one of the seven high-risk territories (§4) and runs its **Prior Ruling Check** | The executive suite: CEO, COO, CFO, CTO, CIO, CMO | It stays in Tiers 2–4 when the Prior Ruling Check passes (§3). Otherwise it goes to Tier 5. |
@@ -65,7 +74,7 @@ The seven territories:
 - It moves R7's design review earlier, to the mockup before Building; §8's fidelity check then holds the build to that
 - Nothing to Needs Founder without a complete brief (#201; GaugeTasks::briefEdit; queue.py brief send refuses until every required field is filled).
 - Stall: 12 hours (decisions/0180 note of 2026-12-02, line 447).
-- The queue moves by itself; launch-gate tickets only until Dec 9 01:00 UTC (handoffs/session-manager.md:733–736).
-- Obsolete: drafts on the shelf are marked 'use on ticket N' or 'obsolete' (handoffs/session-manager.md:744).
+- The queue moves on its own events, not on being asked (Jason, 2026-12-03 ~19:40; R38). Launch-gate and live-harm work only (0181 §2's note; R5).
+- Duplicates are merged (0181 §2's note; R3). Marking shelf drafts 'obsolete' is SUGGESTED (the CEO's review of 19:54): a proposal only.
 
 ## 9. Moves the queue supports (tools/page-audit/queue.py): goal, due, adr, lane, withdraw, hold, record, new. No move sets an existing ticket's priority: a priority proposal is recorded, a person accepts.
