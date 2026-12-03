@@ -121,13 +121,14 @@
    "path": "app/lib/GaugeTasks.php",
    "functions": [
     "fromGit",
-    "gate"
+    "gate",
+    "report"
    ],
    "kind": "change",
    "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
-   "why": "#189 \u00b7 queue move 25 (a): GaugeTasks::gate asks DesignGate; fromGit applies design moves; the ticket page draws its Design review",
+   "why": "#189 \u00b7 #189 (a), R38: build-requests.json carries each ticket's design step due (design_due)",
    "since": "2026-12-03T12:13:19Z",
-   "expires": "2026-12-03T16:13:19Z",
+   "expires": "2026-12-03T16:21:05Z",
    "release": "design-gate.zip",
    "callers": {
     "fromGit": [
@@ -137,6 +138,9 @@
      "app/admin/control-console.php",
      "app/lib/QueueDispatch.php",
      "app/lib/TeamRunner.php"
+    ],
+    "report": [
+     "website/api/health.php"
     ]
    }
   },
