@@ -181,3 +181,18 @@ renewal, never mid-period, and the yearly plan's 7-day renewal reminder shows th
 
 **Note (2026-12-02, ~15:05 UTC):** the ~14:45 plan-price note is refined by 0108's note of ~15:05: auto-renew is off by
 default, and a changed plan or price charges at renewal only after the customer accepts the new terms (0142).
+
+**Note (Jason, 2026-12-03, on the approval matrix's gaps G1–G14 (queue move 78, through the CEO): 'refunds and credits should always be authorized by a real person. Suggestions from agents will be accepted or denied. Approved plans/agent reach: if agents can create plans, the tiers should keep them from making changes to their own roles, so if this is the case, then plans approved can change agents reach. I am fine with everything else outlined.') Refunds and credits: a person authorizes each, Jason (move 79); no Undo (gaps G3, G4, G5).**
+1. **Every refund and every credit is authorized by a real person.** Code or an agent may suggest one (the ~14:20 note's
+   "a fix or a credit within the rules" is now a suggestion, never issued by itself); a person accepts or denies it, and
+   the answer is recorded with who and why.
+2. **Who (corrected; Jason, 2026-12-03, correcting G4 (queue move 79): 'A person with Finance access can authorize up to $50 per customer per month… not authorized, may request for authorization.'):** **Jason authorizes every refund and every credit**, recorded (Tier 5, within 24 hours as
+   the ~14:20 note sets). A person with Finance access, or an agent, may only request authorization; no Finance role
+   authorizes one at any amount, and no dollar limit applies. The ~14:20 note's Finance (19) and CFO (4) limit is
+   therefore none: they investigate and request.
+3. **Money never has Undo.** §3's "with Undo" on applying a credit is replaced: a mistaken credit or refund record is
+   reversed by a cancelling entry (Cancel the record), as the 2026-11-23 note sets.
+4. **Read-and-report records are not money handling** (Jason, 2026-12-03, queue move 71): the Bookkeeper's ledger that
+   only reads and reports is documentation; the Accounting Manager (10) reviews its calculation changes (Tier 3). Money
+   handling (moves, posts, refunds, credits) stays Tier 4 CFO with 0180 §4's human check, and refunds and credits Jason's.
+`QuickBooksPay::guardReal()`, the connector guard (0180 §4.1) and R29 stand. The whole table: `handoffs/approval-matrix/matrix-2026-12-03.md` (approved, locked, changed only by a plan).

@@ -97,32 +97,6 @@
    "callers": {}
   },
   {
-   "path": "app/lib/Releases.php",
-   "functions": [
-    "agentGate",
-    "fromGitLocked",
-    "rule2"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5jFMGtQ3afM6jcjgh3",
-   "why": "#188 \u00b7 #188: a territory waits for its Tier 4 executive's review, recorded on its ticket",
-   "since": "2026-12-03T12:26:14Z",
-   "expires": "2026-12-03T16:54:40Z",
-   "release": "money-review.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/Releases.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5jFMGtQ3afM6jcjgh3",
-   "why": "#188 \u00b7 #188: tier4Review, tier4Gate, TIER4_EXEC",
-   "since": "2026-12-03T12:26:19Z",
-   "expires": "2026-12-03T16:26:19Z",
-   "release": "money-review.zip",
-   "callers": {}
-  },
-  {
    "path": "app/lib/TicketIntake.php",
    "functions": [
     "approve",
@@ -154,6 +128,72 @@
    "since": "2026-12-03T12:57:42Z",
    "expires": "2026-12-03T16:57:42Z",
    "release": "adr-check.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/ApprovalMatrix.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
+   "why": "#194 \u00b7 #194: the approval matrix as one code table",
+   "since": "2026-12-03T13:17:05Z",
+   "expires": "2026-12-03T17:17:58Z",
+   "release": "approval-matrix.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Orders.php",
+   "functions": [
+    "approveRefund",
+    "canDecideRefund",
+    "credit",
+    "declineRefund",
+    "refundThroughQuickBooks"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
+   "why": "#194 \u00b7 #194: refunds and credits decided by the matrix; the money paths private",
+   "since": "2026-12-03T13:17:08Z",
+   "expires": "2026-12-03T17:17:58Z",
+   "release": "approval-matrix.zip",
+   "callers": {
+    "approveRefund": [
+     "app/lib/Pulse.php"
+    ],
+    "canDecideRefund": [
+     "app/lib/Pulse.php"
+    ],
+    "declineRefund": [
+     "app/lib/Pulse.php"
+    ]
+   }
+  },
+  {
+   "path": "app/admin/Access.php",
+   "functions": [
+    "save"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
+   "why": "#194 \u00b7 #194: refunds and credits decided by the matrix; the money paths private",
+   "since": "2026-12-03T13:17:08Z",
+   "expires": "2026-12-03T17:17:08Z",
+   "release": "approval-matrix.zip",
+   "callers": {
+    "save": [
+     "website/admin/api.php"
+    ]
+   }
+  },
+  {
+   "path": "app/admin/Access.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
+   "why": "release approval-matrix.zip",
+   "since": "2026-12-03T13:17:58Z",
+   "expires": "2026-12-03T17:17:58Z",
+   "release": "approval-matrix.zip",
    "callers": {}
   }
  ],
