@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T14:32:22.071Z",
+ "at": "2026-12-03T15:04:29.652Z",
  "ready_to_run": [
   {
    "id": 22,
@@ -3549,7 +3549,7 @@
     }
    ],
    "offered_utc": "",
-   "late": false
+   "late": true
   },
   {
    "id": 163,
@@ -3574,7 +3574,7 @@
    "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\") · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [],
    "offered_utc": "",
-   "late": false
+   "late": true
   },
   {
    "id": 164,
@@ -3852,14 +3852,8 @@
    "lane": "",
    "ready": false,
    "priority": 1,
-   "hold": "",
-   "design_due": [
-    {
-     "role": "project-manager",
-     "name": "Project Manager (8)",
-     "ask": "Every specialist passed: approve it (queue.py design 186 approve)"
-    }
-   ],
+   "hold": "Still missing: a goal",
+   "design_due": [],
    "offered_utc": "",
    "late": false
   },
@@ -4067,7 +4061,7 @@
    "why": "Jason, 2026-12-03: 'the biggest addition to what we are working on right now is the who can approve what. This must be ironclad so our system and agents can work autonomously.' (1) The ADR manager compiles the matrix from what's already set, citing each source: 0180's five tiers, V12 roles and the decision tree, 0178 money, 0180 §4 and §4.1, 0179 publishing, 0066, R5, R20, R3a (an approved plan au",
    "source": "CEO session_01CXLi5iCdnq53AU3mLSTS9w",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "approval-matrix-2.zip",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
@@ -4103,6 +4097,124 @@
    "priority": null,
    "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
    "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 196,
+   "at_utc": "2026-12-03T14:53:54Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Release checks are strict and scoped to what the code touches; the full audit runs after live and opens tickets",
+   "what": "Release checks are strict and scoped to what the code touches; the full audit runs after live and opens tickets",
+   "was": "task",
+   "why": "Jason, 2026-12-03: 'Stiffen checks for accurate before live, but dont include anything other than what the code scope touches. Once live the audit queue can issue tickets to address issues found.' Before live, blocking and strict, only within the release's scope (its changed files and the pages, endpoints, jobs and data they reach): the tests, parse, migrations safe twice, the changed pages and en",
+   "source": "CEO session_01CXLi5iCdnq53AU3mLSTS9w",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "lane": "",
+   "ready": false,
+   "priority": null,
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 196 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 197,
+   "at_utc": "2026-12-03T14:54:38Z",
+   "gauge": "area:audit",
+   "build": "",
+   "item": "Release #399 was stopped by the before-and-after check: Layout or phone: A control that worked is greyed now: Edit (executive, /admin/settings.php, desktop)",
+   "what": "Release #399 was stopped by the before-and-after check: Layout or phone: A control that worked is greyed now: Edit (executive, /admin/settings.php, desktop)",
+   "was": "task",
+   "why": "An advocate's view was worse after it (decisions/0179 rule 2's four rules): Layout or phone: A control that worked is greyed now: Edit (executive, /admin/settings.php, desktop). It withdrew itself; nothing on the live site changed. Fix it and send it again. The report: https://github.com/degraffics/traversence/actions/runs/47130967195",
+   "source": "the daily audit (ba:399)",
+   "owner": "system · before-and-after check",
+   "release": "",
+   "ticket": "audit",
+   "stage": "found",
+   "tier": 2,
+   "build_brief": "",
+   "session": "",
+   "lane": "",
+   "ready": false,
+   "priority": null,
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 198,
+   "at_utc": "2026-12-03T14:55:27Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Every existing page in its place: audit the site for orphan, duplicate and stray pages and fold each into the navigation structure or retire it",
+   "what": "Every existing page in its place: audit the site for orphan, duplicate and stray pages and fold each into the navigation structure or retire it",
+   "was": "task",
+   "why": "Jason, 2026-12-03: 'I am tired of searching and dealing with random pages.' One audit of every live page (website/, the admin manifests, trvgo/) against site-audit/pages.md and the navigation: orphan pages (no link in), duplicates, pages outside the manifests (R14), and stray test or one-off files (R11). The report goes first; then each page is folded into its place or retired (a redirect, an arch",
+   "source": "CEO session_01CXLi5iCdnq53AU3mLSTS9w",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "lane": "",
+   "ready": false,
+   "priority": null,
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 198 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 199,
+   "at_utc": "2026-12-03T15:04:02Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Notices to Jason only when he must act, carrying only what he needs to act",
+   "what": "Notices to Jason only when he must act, carrying only what he needs to act",
+   "was": "task",
+   "why": "Jason, 2026-12-03, on the 'today's releases' push: 'Notice should alert and trigger response so only what info is required to do that.' Every push and email to the Founder (FounderMail, Notify's founder kinds, the session manager's and the CEO's messages): sent only when a response from him is needed (a Tier 5 ruling, his own step, something broken that only he can fix); the title says what's need",
+   "source": "CEO session_01CXLi5iCdnq53AU3mLSTS9w",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "lane": "",
+   "ready": false,
+   "priority": null,
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 199 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   }

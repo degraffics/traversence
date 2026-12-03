@@ -704,3 +704,22 @@ steps 2–7 (#130–#147).
   - (2) On the first design_due that names specialists, the session manager starts one "Specialist reviewer" session (not one per role). It takes each named role in turn and records each verdict separately on the ticket, every veto kept (0180 §8). It may draft with the Batch API. It is archived after a day idle and restarted on the next design_due.
   - (3) The PM's approval is the site's code once every role has passed; there is no PM session.
   - (4) Every session started names its ticket (#189, or the ticket under review), and the CEO is told before any start.
+
+- 2026-12-03 15:04 UTC, Jason's ruling, relayed by the CEO: "Notice should alert and trigger response so only what info is required to do that." No session (CEO, session manager or Builder) sends Jason a push or an email unless he must act. That means a Tier 5 ruling, a step only he can take, or something broken that only he can fix. Each notice holds only what he needs to act, plus the link to the exact place. No status or "it's live" notices. The site-side template change is ticketed (the newest queue move). Every new session's opening order carries this rule.
+
+- 2026-12-03 15:09 UTC, the CEO's usage order (Jason: "a session can chew up a lot of usage in an hour"). On every event it handles (a release change or a message), the session manager runs get_session for each working session. This is event-driven, not a timer (R38).
+  - Over 200k context: the session hands off at its next break.
+  - Cost rising more than about $10 within an hour, or a session looping on the same step: interrupt it and tell the CEO.
+  - Builder opening orders stay short and point to files.
+  - The overhaul Builder (472k) and the design-gate Builder (630k) were told to finish what's in flight, write a hand-off and be archived. Fresh Builders follow, one at a time, only for the next ticket.
+
+- 2026-12-03 15:10 UTC, the CEO's next tickets, in order, one fresh lean Builder at a time. Each opening order is short and points to the ticket and its files. The first starts once both current Builders are archived, and the CEO is told in one line before each start.
+  1. Queue move 106: scope-only release checks, plus the page-structure check.
+  2. Queue move 110: notices to Jason only when he must act.
+  3. Queue move 49: the Launch Checklist as the first Project, with the executives' items drafted by Batch at half price.
+  4. Queue move 57: R38 applied to the site's timed jobs.
+  5. Queue move 108: the stray-page cleanup.
+  6. Queue move 72: the Bookkeeper Project, stage 1 standards.
+  - #194 part 2 and the approval matrix's remaining wiring go with whichever Builder finishes approval-matrix-2.
+
+- 2026-12-03 15:11 UTC, Jason's rule, now part of R6, relayed by the CEO: builds are scoped to hand-off points. Each ticket is split into releases small enough to finish under 200k context, with one fresh Builder per release. A session hands off only at a release boundary (live, synced, claims returned, hand-off file written), never mid-build. A session nearing 200k finishes its current release, then hands off. The session manager splits each next ticket into releases when it plans the Builder.

@@ -6,13 +6,13 @@
     "zip": "approval-matrix.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "planned",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
-    "plan_at": null,
-    "staged_at": null,
+    "plan_at": "2026-12-03 14:48:26",
+    "staged_at": "2026-12-03 14:48:28",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -48,12 +48,79 @@
         }
     },
     "migrations": [],
-    "checks": [],
+    "checks": {
+        "ok": false,
+        "where": "staging",
+        "at": "2026-12-03T14:54:36+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "5 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "5 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ],
+            [
+                "Before and after (advocates)",
+                false,
+                "2 problems: Layout or phone: A control that worked is greyed now: Edit (executive, /admin/settings.php, desktop) · https://github.com/degraffics/traversence/actions/runs/47130967195"
+            ]
+        ],
+        "first_fail": "Before and after (advocates): 2 problems: Layout or phone: A control that worked is greyed now: Edit (executive, /admin/settings.php, desktop) · https://github.com/degraffics/traversence/actions/runs/47130967195"
+    },
     "log": [
         {
             "at": "2026-12-03T14:37:08+00:00",
             "by": 0,
             "msg": "Uploaded approval-matrix.zip: 6 files."
+        },
+        {
+            "at": "2026-12-03T14:37:09+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/approval-matrix.zip (git 462855934f)."
+        },
+        {
+            "at": "2026-12-03T14:37:10+00:00",
+            "by": 0,
+            "msg": "Waiting for its before look: the advocates look at staging as it is, then it goes on staging (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-03T14:38:02+00:00",
+            "by": 0,
+            "msg": "Its before look is running on GitHub, since 14:37 UTC: https://github.com/degraffics/traversence/actions/runs/47128754157."
+        },
+        {
+            "at": "2026-12-03T14:48:26+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-03T14:48:29+00:00",
+            "by": 0,
+            "msg": "Put on staging (6 files); its checks passed."
+        },
+        {
+            "at": "2026-12-03T14:48:31+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-03T14:54:36+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: blocked it: Layout or phone: A control that worked is greyed now: Edit (executive, /admin/settings.php, desktop)"
+        },
+        {
+            "at": "2026-12-03T14:54:36+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Before and after (advocates): 2 problems: Layout or phone: A control that worked is greyed now: Edit (executive, /admin/settings.php, desktop) · https://github.com/degraffics/traversence/actions/runs/47130967195). Nothing on the live site changed; the session that built it sends a fixed build (5 files back to live's copy on staging; 1 taken off staging (its migrations, and files that were new))."
         }
     ]
 }
