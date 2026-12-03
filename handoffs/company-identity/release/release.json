@@ -1,0 +1,35 @@
+{
+ "ticket": 218,
+ "title": "Company identity: Traversence's EIN sealed, its full view logged, and the CP 575 on the record",
+ "why": "Work-queue #218 (queue moves 198-201; Jason, 2026-12-03 ~19:25 UTC: 'I want our system to have the EIN on record'). Launch Checklist F.6 (tax) and payments go-live: QuickBooks, Stripe, Square and 1099s need the company EIN. Set: 0142 §1 (Traversence's identity in System Configuration) and its INFORM note of 2026-11-04 (a tax ID sealed with MarketPay::seal, only its last 4 shown); move 198 (never in .env or Settings); R30, R31, R14, R27. Tier 4: the CIO's (0180 §4 territory 5, Privacy and identity; the approval matrix's rule 5), the CFO consulted, both recorded on #218. ADR manager's check, 2026-12-03 20:25 UTC: set; plan handoffs/session-jobs/plan-ein-identity.md.",
+ "changes": [
+  {
+   "what": "A new section, System Configuration → Company identity: our legal identity as Settings holds it (Edit in Settings opens it in a panel), the EIN as its last 4 with who entered it and when, and the CP 575.",
+   "where": "https://traversence.com/admin/config/identity"
+  },
+  {
+   "what": "Only the Founder's own login enters or replaces the EIN (a password box with Show/Hide). It's sealed as it's saved and never kept in .env or Settings. A replace keeps the one before, so Put back undoes it.",
+   "where": "https://traversence.com/admin/config/identity#ci-ein"
+  },
+  {
+   "what": "Show full number for the Founder and the CFO's role (an Executive in Finance) only. It's never offered to another Executive, an Assistant, a scheduled job or an agent; every view is logged first, and the number hides itself after 60 seconds.",
+   "where": "https://traversence.com/admin/config/identity#ci-ein"
+  },
+  {
+   "what": "The CP 575 is added through the one uploader (target company_doc) into a locked private folder; opening it is logged.",
+   "where": "https://traversence.com/admin/config/identity#ci-doc"
+  },
+  {
+   "what": "Until about Dec 17 the card says banking works now and TIN matching waits for the IRS; from Dec 17 it says ready.",
+   "where": "https://traversence.com/admin/config/identity#ci-ein"
+  },
+  {
+   "what": "FAQ: how tax IDs are kept safe; where the company's EIN is and who can see it.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "review": false,
+ "notes": "Tests: tools/identity-tests/identity.php 56/56 (bench MariaDB, the live app with this build over it). Tables company_identity and company_identity_log: the migration, add-only and safe twice, and CompanyIdentity::ensure(); both Never on staging. Nothing moves money. The entity facts (TRVGO LLC, an Arizona LLC formed 2026-12-03, perpetual, member-managed) are a suggested change to 0142 §1, not in this release. Admin's test: Not on record yet → the Founder types it from the CP 575 and presses Save it sealed; On record → the last 4, and Show full number for the two roles; Until about Dec 17 → nothing to press, a TIN check failing before then isn't a wrong number; a greyed button → its reason on hover and in the line under it."
+}
