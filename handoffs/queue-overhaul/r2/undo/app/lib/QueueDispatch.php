@@ -1,0 +1,264 @@
+<?php
+// app/lib/QueueDispatch.php — the Work queue's push dispatch (Jason, 2026-12-03, "System Control Board & Work Queue Overhaul"
+// §1, through the CEO; handoffs/queue-overhaul/frd-2026-12-03.md; his direction is the ruling, CLAUDE.md R20). A ticket the
+// Founder approves ("Approve and queue it", TicketIntake::approve), or a person gives to someone (Take it, Move, Give it to
+// the Team), is dispatched at once: the Project Manager (8) takes it when nobody has it (a single-owner lock: one UPDATE that
+// only takes an empty owner, under a named database lock so two presses never both take it), then runs its Pre-Build Scope
+// Gate in code ($0, no AI): the Planning gate (GaugeTasks::gate: a goal, Done when, a decision or "none", someone who has it),
+// what the conversation still misses (TicketIntake::stillMissing: "Still missing: nothing"), and the invariants (decisions/
+// 0180 §1, §4, §4.1): Tier 1 or 2, no high-risk territory (its Tier 4 review), not a Founder ruling (Tier 5), no real-money
+// action, and the release pipeline not paused (the guard STOP, #383; the ADR manager's check, 2026-12-03). All pass:
+// Planning → Building by the Project Manager (already set: 0179's "Building: the Project Manager moves tickets by itself",
+// 0180's note of 2026-11-26), and it reads "Building · ready to run": no release named, owned by a role, no session working
+// it yet (a reading of the one state model, never a stage of its own). Any fails: it stays at Planning and its hold says
+// exactly why (the amber badge on its row; a person's fix lifts it).
+// The drain (queue_drain_tick, every 10 minutes, live only, $0) checks again each held ticket a role has, and each Planning
+// ticket nobody has, at most once an hour (0180 §7: "work any one ticket at most once an hour"), and offers each ready
+// ticket to the session manager at most once an hour: GaugeTasks::report carries it to build-requests.json (ready_to_run),
+// and a ticket newly ready asks GitHub to write that file at once (AuditClock::dispatch 'gauge-requests'). The site can't
+// start a Claude session: the session manager picks the ticket up from there and starts a Builder with its id.
+// The Project Manager owns every ticket from intake to Confirmation (Jason, 2026-12-03); a session that takes one is recorded
+// as working it (session), never as its owner; its area role is its lane (setLane, from the page or a "lane" move); and every
+// session documents its work back to the ticket (record(): start, end, decisions, questions and answers, files, releases,
+// results, the outcome), kept in control_ticket_sessions and its History, for the PM's learning.
+// Every move is the ticket's History; the way back is ✎ Back to Planning, or giving it to someone else. Nothing here spends
+// money, moves money or calls an AI (R29, R36).
+declare(strict_types=1);
+
+require_once __DIR__ . '/Database.php';
+require_once __DIR__ . '/ControlLog.php';
+require_once __DIR__ . '/GaugeTasks.php';
+
+final class QueueDispatch
+{
+    /** The role a dispatched ticket goes to (decisions/0180 §5, row 8: queue order and the Planning gate are its). */
+    public const PM_SLUG = 'project-manager';
+    /** Each ticket is checked again, and offered again, at most once an hour (the 1-hour per-ticket cadence). */
+    public const CADENCE_MIN = 60;
+    /** Words that mean real money would move (CLAUDE.md R29; 0180 §4.1): a person's check, never automatic. */
+    public const MONEY_WORDS = '/\b(charge|refund|payout|transfer|invoice|payment|pay out|capture)s?\b/i';
+    private static bool $ready = false;
+
+    /** The columns it keeps on a ticket (2026-12-03_queue_dispatch.sql adds them; here where it hasn't run yet). */
+    public static function ensure(PDO $pdo): void
+    {
+        if (self::$ready) return;
+        GaugeTasks::ensure($pdo);
+        $have = array_flip(array_map('strtolower', array_column($pdo->query("SHOW COLUMNS FROM control_gauge_tasks")->fetchAll(PDO::FETCH_ASSOC), 'Field')));
+        foreach (['hold' => "VARCHAR(400) NOT NULL DEFAULT ''", 'hold_at' => 'DATETIME NULL', 'offered_at' => 'DATETIME NULL', 'session' => "VARCHAR(120) NOT NULL DEFAULT ''", 'session_at' => 'DATETIME NULL', 'lane' => "VARCHAR(40) NOT NULL DEFAULT ''"] as $c => $def)
+            if (!isset($have[$c])) { try { $pdo->exec("ALTER TABLE control_gauge_tasks ADD COLUMN $c $def"); } catch (Throwable $x) { error_log('queue dispatch: ' . $x->getMessage()); } }
+        self::$ready = true;
+    }
+
+    /** The Project Manager as a ticket's owner ("system · Project Manager", TeamRoster::actor). */
+    public static function pm(PDO $pdo): string
+    {
+        try { require_once __DIR__ . '/TeamRoster.php'; $r = TeamRoster::bySlug($pdo, self::PM_SLUG); if ($r && trim((string) $r['name']) !== '') return TeamRoster::actor($r); } catch (Throwable $x) {}
+        return 'system · Project Manager';
+    }
+
+    /** Is the owner a Team role (a role holds it for the queue), not a person or a session? */
+    public static function isRole(string $owner): bool { return str_starts_with($owner, 'system · '); }
+
+    /** Ready to Run: a Work ticket at Building, no release named, held by a role (waiting for a build session to take it). */
+    public static function ready(array $r): bool
+    {
+        return ($r['cleared_at'] ?? null) === null && ($r['undone_at'] ?? null) === null && (string) ($r['ticket'] ?? 'work') === 'work'
+            && (string) ($r['stage'] ?? '') === 'building' && trim((string) ($r['rel'] ?? '')) === '' && self::isRole(trim((string) ($r['owner'] ?? '')))
+            && trim((string) ($r['session'] ?? '')) === '';   // no build session has taken it yet
+    }
+
+    /**
+     * The Pre-Build Scope Gate (code, $0): [] when the ticket may leave Planning by itself, else each reason, in words a person
+     * acts on. $owner: who will have it (the lock's answer), so "someone to have it" isn't asked when the PM is taking it.
+     */
+    public static function scope(PDO $pdo, array $r, string $owner = ''): array
+    {
+        $why = []; $tk = (string) ($r['ticket'] ?? 'work') ?: 'work';
+        if ($tk === 'resolution') return ['A Founder ruling (Tier 5): only the Founder decides it (decisions/0180 §3)'];
+        if ($tk !== 'work') return ['An Audit ticket moves by its own second look'];
+        $gate = GaugeTasks::gate($pdo, $owner !== '' ? ['owner' => $owner] + $r : $r);
+        if ($gate) $why[] = 'Still missing: ' . implode(', ', $gate);
+        try { require_once __DIR__ . '/TicketIntake.php'; if (class_exists('TicketIntake') && method_exists('TicketIntake', 'stillMissing') && ($m = TicketIntake::stillMissing($pdo, (int) $r['id']))) $why[] = 'Still missing in its conversation: ' . implode(' ', $m); } catch (Throwable $x) {}
+        $text = implode("\n", [(string) $r['what'], (string) $r['why'], (string) ($r['goal'] ?? ''), (string) ($r['in_scope'] ?? ''), (string) ($r['done_when'] ?? '')]);
+        $tier = isset($r['tier']) && $r['tier'] !== null && $r['tier'] !== '' ? (int) $r['tier'] : 0; $terr = '';
+        try { require_once __DIR__ . '/TeamRunner.php'; [$t2, $terr] = TeamRunner::tier($text, TeamRunner::targetsOf('', [], $text)); if ($tier === 0) $tier = $terr !== '' ? 4 : (int) $t2; } catch (Throwable $x) { if ($tier === 0) $tier = 2; }
+        $fl = (string) ($r['flag'] ?? '');
+        if ($tier >= 5) $why[] = 'Tier 5: a Founder ruling first (decisions/0180 §3)';
+        elseif ($terr !== '' || $tier === 4) $why[] = 'Tier 4 review: it touches ' . (GaugeTasks::BOUNDARIES[$terr ?: $fl] ?? 'a high-risk territory') . ', so an executive reviews it first (decisions/0180 §4)';
+        elseif ($tier === 3) $why[] = 'Tier 3: its lane manager triages it first (decisions/0180 §1)';
+        if ($fl !== '' && $terr === '') $why[] = 'Its words suggest ' . (GaugeTasks::BOUNDARIES[$fl] ?? $fl) . ': a person checks the flag first (decisions/0180 §4)';
+        if (preg_match(self::MONEY_WORDS, $text)) $why[] = 'Real money: a charge, refund or payout keeps its person\'s check (decisions/0180 §4.1, 0178)';
+        // the guard STOP (the ADR manager's check, 2026-12-03): the release pipeline's one switch (#383) holds what would move on
+        try { require_once __DIR__ . '/Releases.php'; if (class_exists('Releases') && method_exists('Releases', 'held') && ($p = Releases::held($pdo)) !== '') $why[] = 'Guard STOP: ' . $p; } catch (Throwable $x) {}
+        return $why;
+    }
+
+    /**
+     * Dispatch one ticket now (on approval, on being given to someone, or by the drain). Returns ['state' => ready|held|
+     * moving|skip, 'hold' => words, 'message' => the line for its toast]. Never throws for a hold: a hold is an answer.
+     */
+    public static function dispatch(PDO $pdo, int $id, string $by, string $tz = '', bool $take = true): array
+    {
+        self::ensure($pdo);
+        $r = GaugeTasks::task($pdo, $id);
+        if (!$r || $r['cleared_at'] !== null || $r['undone_at'] !== null) return ['state' => 'skip', 'hold' => '', 'message' => ''];
+        if ((string) ($r['ticket'] ?? 'work') !== 'work' && (string) ($r['ticket'] ?? '') !== '') return ['state' => 'skip', 'hold' => '', 'message' => ''];
+        if ((int) $pdo->query("SELECT GET_LOCK('wq_dispatch_" . $id . "', 5)")->fetchColumn() !== 1) return ['state' => 'skip', 'hold' => '', 'message' => 'Task #' . $id . ' is being dispatched already.'];
+        try {
+            $pm = self::pm($pdo);
+            if ($take && trim((string) $r['owner']) === '') {   // the single-owner lock: only an empty owner is taken
+                $st = $pdo->prepare("UPDATE control_gauge_tasks SET owner = ?, owner_at = UTC_TIMESTAMP() WHERE id = ? AND owner = '' AND cleared_at IS NULL AND undone_at IS NULL");
+                $st->execute([mb_substr($pm, 0, 80), $id]);
+                if ($st->rowCount() === 1) ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' dispatched to ' . $pm . ' (' . $by . '): it runs the Pre-Build Scope Gate', $by, '', $tz);
+                $r = GaugeTasks::task($pdo, $id);
+            }
+            $sg = (string) $r['stage'];
+            if ($sg === 'building') {   // already past Planning: Ready to Run while a role holds it and no release is named
+                self::setHold($pdo, $id, '');
+                return self::ready($r) ? ['state' => 'ready', 'hold' => '', 'message' => 'Task #' . $id . ' is Ready to Run: offered to the session manager for a build session.'] : ['state' => 'skip', 'hold' => '', 'message' => ''];
+            }
+            if ($sg !== 'planning') return ['state' => 'skip', 'hold' => '', 'message' => ''];
+            $holds = self::scope($pdo, $r, trim((string) $r['owner']) === '' ? $pm : '');   // nobody has it: the PM would, if its gate passes
+            if ($holds) {
+                $h = mb_substr(implode(' · ', $holds), 0, 400);
+                if ($h !== (string) ($r['hold'] ?? '') && $take) ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' held at Planning: ' . $h, $pm, '', $tz);
+                self::setHold($pdo, $id, $h);
+                return ['state' => 'held', 'hold' => $h, 'message' => 'Task #' . $id . ' stays at Planning: ' . $h . '.'];
+            }
+            if (trim((string) $r['owner']) === '') {   // the drain found it ready but nobody has it: the PM takes it now, under the same lock
+                $pdo->prepare("UPDATE control_gauge_tasks SET owner = ?, owner_at = UTC_TIMESTAMP() WHERE id = ? AND owner = ''")->execute([mb_substr($pm, 0, 80), $id]);
+                ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' dispatched to ' . $pm . ' (' . $by . '): its Pre-Build Scope Gate passes', $by, '', $tz);
+            }
+            GaugeTasks::move($pdo, $id, 'building', $pm, 'the Pre-Build Scope Gate passed: Tier 1–2, still missing nothing, the pipeline not paused, no Tier 4 or 5 hold, no real money (Jason, 2026-12-03)', $tz);
+            self::setHold($pdo, $id, '');
+            $pdo->prepare('UPDATE control_gauge_tasks SET offered_at = NULL WHERE id = ?')->execute([$id]);
+            $r = GaugeTasks::task($pdo, $id);
+            self::offer($pdo, [$r]);
+            return ['state' => 'ready', 'hold' => '', 'message' => 'Task #' . $id . ' passed the Pre-Build Scope Gate: Building · ready to run, offered to the session manager for a build session.'];
+        } catch (Throwable $x) {
+            error_log('queue dispatch #' . $id . ': ' . $x->getMessage());
+            self::setHold($pdo, $id, mb_substr('The dispatch stopped: ' . $x->getMessage(), 0, 400));
+            return ['state' => 'held', 'hold' => $x->getMessage(), 'message' => 'Task #' . $id . ' stays at Planning: ' . $x->getMessage()];
+        } finally { $pdo->query("SELECT RELEASE_LOCK('wq_dispatch_" . $id . "')"); }
+    }
+
+    private static function setHold(PDO $pdo, int $id, string $h): void
+    {
+        $pdo->prepare('UPDATE control_gauge_tasks SET hold = ?, hold_at = UTC_TIMESTAMP() WHERE id = ?')->execute([$h, $id]);
+    }
+
+    /** Offer Ready to Run tickets to the session manager: offered_at stamped; GitHub asked once to write build-requests.json now. */
+    private static function offer(PDO $pdo, array $rows): int
+    {
+        $n = 0;
+        foreach ($rows as $r) { if (!$r || !self::ready($r)) continue;
+            $pdo->prepare('UPDATE control_gauge_tasks SET offered_at = UTC_TIMESTAMP() WHERE id = ?')->execute([(int) $r['id']]); $n++; }
+        if ($n) { try { require_once __DIR__ . '/AuditClock.php'; $w = AuditClock::dispatch('gauge-requests', 'queue'); if ($w !== '') error_log('queue offer: ' . $w); } catch (Throwable $x) { error_log('queue offer: ' . $x->getMessage()); } }
+        return $n;
+    }
+
+    /**
+     * The drain (queue_drain_tick, every 10 minutes): held tickets a role has, and Planning tickets nobody has, checked again
+     * (at most once an hour each); Ready to Run tickets offered again (at most once an hour each). Lines for its run.
+     */
+    public static function drain(PDO $pdo): array
+    {
+        self::ensure($pdo);
+        if ((int) $pdo->query("SELECT GET_LOCK('queue_drain', 0)")->fetchColumn() !== 1) return ['Another drain is running: this one did nothing.'];
+        try {
+            $out = []; $moved = 0; $held = 0; $cad = self::CADENCE_MIN;
+            $st = $pdo->query("SELECT * FROM control_gauge_tasks WHERE kind = 'fix' AND cleared_at IS NULL AND undone_at IS NULL AND COALESCE(ticket, 'work') = 'work' AND stage = 'planning'
+                AND (owner = '' OR owner LIKE 'system · %') AND (hold_at IS NULL OR hold_at < UTC_TIMESTAMP() - INTERVAL $cad MINUTE) ORDER BY COALESCE(priority, 4), id LIMIT 40");
+            foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+                // nobody has it: checked, and taken only when its gate passes (a hold is shown, nobody's queue changes)
+                $d = self::dispatch($pdo, (int) $r['id'], 'the queue\'s drain', '', trim((string) $r['owner']) !== '');
+                if ($d['state'] === 'ready') { $moved++; $out[] = 'Task #' . $r['id'] . ': Building, Ready to Run.'; } elseif ($d['state'] === 'held') $held++;
+            }
+            $st = $pdo->query("SELECT * FROM control_gauge_tasks WHERE kind = 'fix' AND cleared_at IS NULL AND undone_at IS NULL AND stage = 'building' AND rel = '' AND owner LIKE 'system · %'
+                AND (offered_at IS NULL OR offered_at < UTC_TIMESTAMP() - INTERVAL $cad MINUTE) ORDER BY COALESCE(priority, 4), id LIMIT 40");
+            $again = self::offer($pdo, $st->fetchAll(PDO::FETCH_ASSOC));
+            if ($again) $out[] = $again . ' Ready to Run ticket' . ($again === 1 ? '' : 's') . ' offered to the session manager (build-requests.json).';
+            if ($held) $out[] = $held . ' held at Planning, each with its reason on its row.';
+            return $out ?: ['Nothing to move: no ticket due its hourly check.'];
+        } finally { $pdo->query("SELECT RELEASE_LOCK('queue_drain')"); }
+    }
+
+    // ---- the sessions on a ticket (Jason, 2026-12-03, through the CEO: "Every session is documented back to its ticket"; "the
+    // Project Manager is assigned on every ticket") -------------------------------------------------------------------------
+    /** What a session records on a ticket: kind => its words in the History. */
+    public const RECORD_KINDS = ['start' => 'started work', 'end' => 'finished work', 'decision' => 'decided', 'question' => 'asked', 'answer' => 'answered',
+        'files' => 'claimed files', 'release' => 'sent a release', 'result' => 'reported a result', 'outcome' => 'recorded the outcome'];
+
+    /** The table of session records (2026-12-03_queue_dispatch.sql makes it; here where it hasn't run). */
+    public static function ensureRecords(PDO $pdo): void
+    {
+        $pdo->exec("CREATE TABLE IF NOT EXISTS control_ticket_sessions (id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, task_id INT UNSIGNED NOT NULL, at DATETIME NOT NULL,
+            session VARCHAR(120) NOT NULL DEFAULT '', role VARCHAR(80) NOT NULL DEFAULT '', kind VARCHAR(12) NOT NULL DEFAULT 'start', body TEXT NULL, answered_at DATETIME NULL,
+            KEY task_at (task_id, at), KEY open_q (kind, answered_at)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    }
+
+    /**
+     * A session takes a ticket: the Project Manager stays its owner (it has every ticket from intake to Confirmation), the
+     * session is recorded as the one working it. A ticket nobody owned gets the PM first (the lock). Returns its line.
+     */
+    public static function takeBySession(PDO $pdo, int $id, string $session, string $tz = ''): string
+    {
+        self::ensure($pdo); $r = GaugeTasks::task($pdo, $id);
+        if (!$r || $r['cleared_at'] !== null || $r['undone_at'] !== null) throw new RuntimeException('That task is done or withdrawn.');
+        $pm = self::pm($pdo);
+        $pdo->prepare("UPDATE control_gauge_tasks SET owner = ?, owner_at = COALESCE(owner_at, UTC_TIMESTAMP()) WHERE id = ? AND owner = ''")->execute([mb_substr($pm, 0, 80), $id]);
+        if ((string) ($r['session'] ?? '') === $session) return 'It\'s already with ' . $session . '.';
+        $pdo->prepare('UPDATE control_gauge_tasks SET session = ?, session_at = UTC_TIMESTAMP() WHERE id = ?')->execute([mb_substr($session, 0, 120), $id]);
+        self::record($pdo, $id, $session, 'start', 'took it' . ((string) ($r['session'] ?? '') !== '' ? ' from ' . $r['session'] : ''));
+        return 'Working it: ' . $session . ' (the Project Manager stays its owner).';
+    }
+
+    /** Set a ticket's area role (its lane, TeamRoster::LANES), from either way in (the page, or a session's "lane" move). */
+    public static function setLane(PDO $pdo, int $id, string $lane, string $who, string $tz = ''): string
+    {
+        self::ensure($pdo); require_once __DIR__ . '/TeamRoster.php';
+        if (!in_array($lane, TeamRoster::LANES, true)) throw new RuntimeException('An area role is one of: ' . implode(', ', TeamRoster::LANES) . '.');
+        $r = GaugeTasks::task($pdo, $id); if (!$r) throw new RuntimeException('No open ticket by that id.');
+        if ((string) ($r['lane'] ?? '') === $lane) return 'Its area role is ' . TeamRoster::laneName($pdo, $lane) . ' already.';
+        $pdo->prepare('UPDATE control_gauge_tasks SET lane = ? WHERE id = ?')->execute([$lane, $id]);
+        ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' area role: ' . ((string) ($r['lane'] ?? '') !== '' ? TeamRoster::laneName($pdo, (string) $r['lane']) . ' → ' : '') . TeamRoster::laneName($pdo, $lane), $who, '', $tz);
+        return 'Area role: ' . TeamRoster::laneName($pdo, $lane) . '.';
+    }
+
+    /** One session record on a ticket: kept in its table and as a History line (the PM's learning reads the table). */
+    public static function record(PDO $pdo, int $id, string $session, string $kind, string $body, string $role = ''): int
+    {
+        self::ensureRecords($pdo);
+        if (!isset(self::RECORD_KINDS[$kind])) throw new RuntimeException('A record is one of: ' . implode(', ', array_keys(self::RECORD_KINDS)) . '.');
+        $body = trim($body); if ($body === '') throw new RuntimeException('Say what to record.');
+        if (!GaugeTasks::task($pdo, $id)) throw new RuntimeException('No ticket #' . $id . '.');
+        $pdo->prepare('INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES (?, UTC_TIMESTAMP(), ?, ?, ?, ?)')->execute([$id, mb_substr($session, 0, 120), mb_substr($role, 0, 80), $kind, mb_substr($body, 0, 8000)]);
+        $rid = (int) $pdo->lastInsertId();
+        if ($kind === 'answer') $pdo->prepare("UPDATE control_ticket_sessions SET answered_at = UTC_TIMESTAMP() WHERE task_id = ? AND kind = 'question' AND answered_at IS NULL")->execute([$id]);
+        ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' · ' . $session . ' ' . self::RECORD_KINDS[$kind] . ': ' . mb_strimwidth($body, 0, 300, '…'), $session);
+        // an answer can free a ticket held at Planning (the ADR manager's check, #187): its scope gate runs again at once (R38)
+        if ($kind === 'answer' && (string) (GaugeTasks::task($pdo, $id)['stage'] ?? '') === 'planning') { try { self::dispatch($pdo, $id, $session, '', false); } catch (Throwable $x) {} }
+        return $rid;
+    }
+
+    /** A ticket's session records, oldest first; open questions: those not answered yet. */
+    public static function records(PDO $pdo, int $id): array
+    {
+        try { self::ensureRecords($pdo); $st = $pdo->prepare('SELECT * FROM control_ticket_sessions WHERE task_id = ? ORDER BY id'); $st->execute([$id]); return $st->fetchAll(PDO::FETCH_ASSOC); } catch (Throwable $x) { return []; }
+    }
+
+    /** Open questions per ticket: id => count (for Needs Founder and Active Now). */
+    public static function openQuestions(PDO $pdo): array
+    {
+        try { self::ensureRecords($pdo); $out = []; foreach ($pdo->query("SELECT task_id, COUNT(*) n FROM control_ticket_sessions WHERE kind = 'question' AND answered_at IS NULL GROUP BY task_id")->fetchAll(PDO::FETCH_ASSOC) as $x) $out[(int) $x['task_id']] = (int) $x['n']; return $out; } catch (Throwable $x) { return []; }
+    }
+
+    /** For a row: [the badge's words, its title] when held, or Ready to Run; null otherwise. */
+    public static function badge(array $r): ?array
+    {
+        if (self::ready($r)) return ['Building · ready to run', 'Building, with ' . trim((string) $r['owner']) . ': offered to the session manager for a build session' . (!empty($r['offered_at']) ? ' (last offered ' . gmdate('M j, H:i', (int) strtotime($r['offered_at'] . ' UTC')) . ' UTC)' : '')];
+        $h = trim((string) ($r['hold'] ?? ''));
+        return $h !== '' && (string) ($r['stage'] ?? '') === 'planning' ? ['Held', $h] : null;
+    }
+}

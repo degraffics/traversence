@@ -1,106 +1,212 @@
 
-  // ---- the Work queue as a table (Jason, 2026-12-03, the overhaul's §2): each section is the admin's one table (config/wq);
-  // its one button and its ⋯ act here through the board's control API, then every section's table reads its rows again in
-  // place (no page reload), the counts follow, the row is marked, and the answer shows as a toast in view (TvAsk.say).
-  // The Assign menu: the row's area's top roles first, then Find a role and Show all roles; ×, Esc and a click outside close it.
-  // "/" anywhere outside a field searches the first open section.
-  function wqJson(sec, attr) { var w = sec.querySelector('.wq-secs'); try { return JSON.parse((w && w.getAttribute(attr)) || 'null'); } catch (x) { return null; } }
-  function wqRefresh(sec, id) {
-    var lists = [].slice.call(sec.querySelectorAll('.wq-secs [data-ak-table]')).map(function (el) { return el.__list; }).filter(Boolean);
-    var counts = window.TvAdmin ? TvAdmin.get('config/wq', { action: 'list', sec: 'counts' }).then(function (j) {
-      var c = (j && j.counts) || {}; Object.keys(c).forEach(function (k) { var n = sec.querySelector('[data-wq-sn="' + k + '"]'); if (n) n.textContent = String(c[k]); }); }).catch(function () {}) : Promise.resolve();
-    return Promise.all(lists.map(function (l) { return l.load(); }).concat([counts])).then(function () {
-      if (!id) return;
-      sec.querySelectorAll('.wq-secs tbody tr').forEach(function (tr) {
-        if (!tr.cells[0] || tr.cells[0].textContent.trim() !== '#' + id) return;
-        var d = tr.closest('details'); if (d) d.open = true;
-        tr.classList.add('cbg-flash'); try { tr.scrollIntoView({ block: 'nearest' }); } catch (x) {}
-        setTimeout(function () { tr.classList.remove('cbg-flash'); }, 1600);
-      });
+  // ---- the Work queue as a table (#186; design/work-queue-table revision 2, the design gate's passes, queue moves 95–99):
+  // one search (/) and one Filters (its tags with ×, the count "N of M tickets") over the folds; each open fold reads its rows
+  // from the server (config/wq, tv_cb_wq_list) and draws them (a card per row on a phone). A press acts through the board's
+  // control API; the rows are read again in place, the row is marked, and the answer shows in the corner (TvAsk.say), with
+  // Undo after an assign and Try again after a failure. Folds open or closed are kept in this browser (localStorage).
+  var WQ_EMPTY = { needs: 'Nothing needs your ruling. Only Tier 5 decisions land here; everything else goes to its owner.',
+    active: 'No session is working a ticket right now. Ready to run tickets wait below for one.',
+    ready: 'Nothing is ready to run. The Project Manager moves a ticket here once its scope gate passes.',
+    backlog: 'Nothing waits in the backlog: every open ticket is with a session or ready to run.',
+    done: 'Nothing was closed this week yet.' };
+  var WQ_MENU = [['assign', 'Assign to a role…'], ['take', 'Take it myself'], ['move', 'Move to a session…'], ['request', 'Request session'], ['rel', 'Name its release…'], ['page', 'Open its page'], ['hist', 'History'], ['handoff', 'Hand off to another lane…'], ['withdraw', 'Withdraw, with a reason…']];
+  function wqGet(q) {   // the config/wq tool's list, as the admin's lists read it (GET, the same answer)
+    return fetch('/admin/api/config/wq?' + Object.keys(q).filter(function (k) { return q[k] !== '' && q[k] != null; }).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(q[k]); }).join('&'), { credentials: 'include', headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: { message: 'The server didn\'t answer clearly.' } }; }); })
+      .then(function (j) { if (!j.ok) throw new Error((j.error && j.error.message) || 'The rows didn\'t load.'); return j; });
+  }
+  function wqJ(sec, a) { var w = sec.querySelector('.wq-secs'); try { return JSON.parse((w && w.getAttribute(a)) || 'null'); } catch (x) { return null; } }
+  function wqStore(v) { try { if (v === undefined) return JSON.parse(localStorage.getItem('tv-wq-open') || 'null'); localStorage.setItem('tv-wq-open', JSON.stringify(v)); } catch (x) { return null; } }
+  function wqtQ(sec, more) { var s = sec._wqt, q = { action: 'list', per: 25 }; if (s.q) q.q = s.q; Object.keys(s.f).forEach(function (k) { if (s.f[k]) q[k] = s.f[k]; }); return Object.assign(q, more || {}); }
+  function wqAge(iso) { try { return window.TvTime && TvTime.fmt ? TvTime.fmt(iso) : new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }); } catch (x) { return iso; } }
+  function wqtRow(sec, key, r, first) {
+    var E = cbgEsc, off = r._off || {}, ses = r.sess, ro = r.role || {};
+    var pill = '<span class="wq-pill" title="' + E(ro.name) + '"><span class="wq-av" aria-hidden="true">' + E(ro.ini) + '</span>' + E(ro.name) + (ro.pm ? ' <span class="wq-pm">· PM</span>' : '') + '</span>';
+    var age = '<span class="wq-age" title="' + E(wqAge(r.at)) + '">' + E(r.age) + '</span>';
+    var menu = WQ_MENU.map(function (m) { var o = off[m[0]]; return '<button type="button" role="menuitem" data-wqt-act="' + m[0] + '"' + (o ? ' disabled' : '') + '>' + E(m[1]) + (o ? '<small>' + E(o) + '</small>' : '') + '</button>'; }).join('');
+    var nx = r.next || {};
+    return '<tr data-wqt-id="' + r.id + '">'
+      + '<td class="wq-c-st"><span class="wq-st ' + E((r.status || {}).tone) + '"><i aria-hidden="true"></i>' + E((r.status || {}).word) + '</span> <span class="wq-id wq-id-p">#' + r.id + '</span></td>'
+      + '<td class="wq-c-id"><span class="wq-id">#' + r.id + '</span></td>'
+      + '<td class="wq-c-t"><button type="button" class="wq-tt" data-wqt-open="' + r.id + '">' + E(r.title) + '</button>' + (r.sub ? '<span class="wq-sub" title="' + E(r.sub) + '">' + E(r.sub) + '</span>' : '')
+      + (ses ? '<span class="wq-ss">' + E(ses.who) + (ses.id ? ' · <a href="' + E(ses.href) + '" target="_blank" rel="noopener" title="Open ' + E(ses.id) + '">' + E(ses.id.slice(0, 14)) + '…</a>' : '') + '</span>' : '') + '</td>'
+      + '<td class="wq-c-sg"><span class="wq-stg">' + E(r.stage) + '</span></td>'
+      + '<td class="wq-c-ro">' + pill + '<span class="wq-cm">' + E(r.stage) + ' · ' + E(r.area) + ' · ' + age + '</span></td>'
+      + '<td class="wq-c-ar"><span class="wq-ar">' + E(r.area) + '</span></td>'
+      + '<td class="wq-c-ag r">' + age + '</td>'
+      + '<td class="wq-c-act wq-act"><button type="button" class="wq-b1' + (first && key === 'needs' ? ' fill' : '') + '" data-wqt-act="' + E(nx.act) + '">' + E(nx.label) + '</button>'
+      + '<span class="wq-mw"><button type="button" class="wq-ic" data-wqt-more aria-haspopup="menu" aria-expanded="false" aria-label="More for #' + r.id + '" title="More">⋯</button><span class="wq-mm" role="menu" hidden>' + menu + '</span></span></td></tr>';
+  }
+  function wqtLoad(sec, key, more) {
+    var d = sec.querySelector('details.wq-sec[data-wq-sec="' + key + '"]'); if (!d) return Promise.resolve();
+    var slot = d.querySelector('[data-wq-rows]'), st = sec._wqt.sec[key] || (sec._wqt.sec[key] = { page: 0, rows: [] });
+    if (!more) { st.page = 0; slot.setAttribute('aria-busy', 'true'); }
+    return wqGet(wqtQ(sec, { sec: key, page: more ? st.page + 1 : 0 })).then(function (j) {
+      if (more) { st.page++; st.rows = st.rows.concat(j.rows || []); } else st.rows = j.rows || [];
+      st.total = j.total || 0; slot.removeAttribute('aria-busy');
+      if (!st.rows.length) {
+        var filtered = sec._wqt.q || Object.keys(sec._wqt.f).some(function (k) { return sec._wqt.f[k]; });
+        slot.innerHTML = '<p class="wq-empty">' + cbgEsc(filtered ? 'Nothing here matches the search or the filters.' : WQ_EMPTY[key]) + (filtered ? ' <button type="button" class="wq-b1" data-wqt-clear>Clear them</button>' : '') + '</p>';
+        return;
+      }
+      var cols = ['Status', 'ID', 'Title', 'Stage', 'Assigned role', 'Area', d.getAttribute('data-wq-age') || 'Age', 'Next action'];
+      slot.innerHTML = '<table class="wq-t' + (key === 'ready' ? ' compact' : '') + '"><thead><tr>' + cols.map(function (c, i) { return '<th' + (i >= 6 ? ' class="r"' : '') + ' scope="col">' + cbgEsc(c) + '</th>'; }).join('') + '</tr></thead><tbody>'
+        + st.rows.map(function (r, i) { return wqtRow(sec, key, r, i === 0); }).join('') + '</tbody></table>'
+        + (st.rows.length < st.total ? '<button type="button" class="wq-more" data-wqt-more-rows>Show ' + Math.min(25, st.total - st.rows.length) + ' more (' + st.rows.length + ' of ' + st.total + ' shown)</button>' : '');
+    }).catch(function (x) { slot.removeAttribute('aria-busy'); slot.innerHTML = '<p class="wq-empty">' + cbgEsc(x.message || 'The rows didn\'t load.') + ' <button type="button" class="wq-b1" data-wqt-retry>Try again</button></p>'; });
+  }
+  function wqtCounts(sec) {
+    return wqGet(wqtQ(sec, { sec: 'counts' })).then(function (j) {
+      var c = j.counts || {}; sec._wqt.counts = c;
+      Object.keys(c).forEach(function (k) { var n = sec.querySelector('[data-wq-sn="' + k + '"]'); if (n) n.textContent = String(c[k]); });
+      var cn = sec.querySelector('[data-wq-cnt]'); if (cn) cn.textContent = (c._match || 0) + ' of ' + (c._total || 0) + ' tickets';
+      wqtFilters(sec);
+    }).catch(function () {});
+  }
+  function wqtRefresh(sec, id) {
+    var open = [].slice.call(sec.querySelectorAll('details.wq-sec[open]')).map(function (d) { return wqtLoad(sec, d.getAttribute('data-wq-sec')); });
+    return Promise.all(open.concat([wqtCounts(sec)])).then(function () {
+      var tr = id && sec.querySelector('tr[data-wqt-id="' + id + '"]'); if (!tr) return;
+      tr.classList.add('cbg-flash'); try { tr.scrollIntoView({ block: 'nearest' }); } catch (x) {}
+      setTimeout(function () { tr.classList.remove('cbg-flash'); }, 1600);
     });
   }
-  function wqDo(sec, btn, body, id) {   // a press: the control API, a toast in view, every table read again in place
+  function wqtFilters(sec) {   // the Filters menu (one value per group, each with its count) and its tags with ×
+    var F = wqJ(sec, 'data-wq-filters') || [], s = sec._wqt, c = s.counts || {}, fl = sec.querySelector('[data-wq-flist]'), tags = sec.querySelector('[data-wq-tags]'), n = 0, th = '';
+    if (fl) fl.innerHTML = F.map(function (g) { return '<fieldset><legend>' + cbgEsc(g[1]) + '</legend>' + g[2].map(function (o) {
+      return '<button type="button" data-wqt-f="' + cbgEsc(g[0]) + '" data-v="' + cbgEsc(o[0]) + '" aria-pressed="' + (s.f[g[0]] === o[0]) + '">' + cbgEsc(o[1]) + '<i>' + (c[g[0] + ':' + o[0]] != null ? c[g[0] + ':' + o[0]] : '') + '</i></button>'; }).join('') + '</fieldset>'; }).join('');
+    F.forEach(function (g) { var v = s.f[g[0]]; if (!v) return; n++; var o = g[2].filter(function (x) { return x[0] === v; })[0];
+      th += '<span class="wq-tag">' + cbgEsc(g[1] + ': ' + (o ? o[1] : v)) + '<button type="button" data-wqt-untag="' + cbgEsc(g[0]) + '" aria-label="Remove the ' + cbgEsc(g[1]) + ' filter" title="Remove">×</button></span>'; });
+    if (s.q) th = '<span class="wq-tag">' + cbgEsc('Search: ' + s.q) + '<button type="button" data-wqt-untag="q" aria-label="Clear the search" title="Clear">×</button></span>' + th;
+    if (tags) tags.innerHTML = th;
+    var b = sec.querySelector('[data-wq-fcount]'); if (b) { b.textContent = String(n); b.hidden = !n; }
+  }
+  function wqtInit(sec, keep) {
+    if (!sec || !sec.querySelector('.wq-secs') || sec._wqt) return;
+    sec._wqt = keep ? { q: keep.q, f: keep.f, sec: {} } : { q: '', f: {}, sec: {} };
+    var saved = wqStore();
+    if (saved) sec.querySelectorAll('details.wq-sec').forEach(function (d) { var k = d.getAttribute('data-wq-sec'); if (k in saved) d.open = !!saved[k]; });
+    var qi = sec.querySelector('[data-wq-q]'); if (qi) qi.value = sec._wqt.q || '';
+    sec.querySelectorAll('details.wq-sec').forEach(function (d) {
+      d.addEventListener('toggle', function () { var o = wqStore() || {}; o[d.getAttribute('data-wq-sec')] = d.open; wqStore(o); if (d.open) wqtLoad(sec, d.getAttribute('data-wq-sec')); });
+    });
+    wqtFilters(sec); wqtRefresh(sec);
+  }
+  function wqtSay(sec, msg, bad, label, fn) {   // the answer in the corner (TvAsk.say, R24), with Undo or Try again
+    var at = sec.querySelector('[data-wq-ta]'), b = TvAsk.say(msg, { anchor: at, bad: !!bad });
+    if (b && label) { var u = document.createElement('button'); u.type = 'button'; u.className = 'wq-tu'; u.textContent = label; u.addEventListener('click', function () { b.remove(); fn(); }); b.appendChild(u); }
+    if (b && !bad) setTimeout(function () { if (b.isConnected) b.remove(); }, 8000);
+    return b;
+  }
+  function wqtRowOf(sec, id) { var r = null; Object.keys(sec._wqt.sec).forEach(function (k) { (sec._wqt.sec[k].rows || []).forEach(function (x) { if (String(x.id) === String(id)) r = x; }); }); return r; }
+  function wqtDo(sec, btn, body, id, ok) {   // a press: the control API, the rows read again in place, the answer in the corner
     body.tz = wqTz(); if (btn) TvAsk.busy(btn, true);
     return post('/admin/api/config/control', body).then(function (j) {
-      if (btn) TvAsk.busy(btn, false); TvAsk.say(j.message || 'Done.');
-      return wqRefresh(sec, id);
-    }, function (err) { if (btn) TvAsk.busy(btn, false); TvAsk.say(err.message, { anchor: btn, bad: true }); });
+      if (btn) TvAsk.busy(btn, false);
+      return wqtRefresh(sec, id).then(function () { if (ok) ok(j); else wqtSay(sec, j.message || 'Done.'); });
+    }, function (err) { if (btn) TvAsk.busy(btn, false); wqtSay(sec, '#' + id + ' didn\'t change: ' + err.message + ' Nothing changed on the row.', true, 'Try again', function () { wqtDo(sec, null, body, id, ok); }); });
+  }
+  function wqtAssign(sec, id, role, was) {
+    var owner = 'system · ' + role, body = { action: 'qassign', id: id, owner: owner }, tryIt = function () {
+      body.tz = wqTz();
+      post('/admin/api/config/control', body).then(function (j) {
+        wqtRefresh(sec, id).then(function () { wqtSay(sec, '#' + id + ' assigned to ' + role + '. The row is updated.', false, 'Undo', function () {
+          post('/admin/api/config/wq', { action: 'act', id: id, act: 'unassign', input: { was: was, now: owner } }).then(function (k) { wqtRefresh(sec, id).then(function () { wqtSay(sec, k.message || 'Undone.'); }); },
+            function (err) { wqtSay(sec, err.message, true); }); }); });
+      }, function (err) { wqtSay(sec, '#' + id + ' wasn\'t assigned: ' + (err.message || 'the site didn\'t answer') + ' Nothing changed on the row.', true, 'Try again', tryIt); });
+    };
+    tryIt();
   }
   function wqAmClose(sec) { var m = sec.querySelector('.wq-am'); if (m && !m.hidden) { m.hidden = true; if (m._from) { m._from.setAttribute('aria-expanded', 'false'); try { m._from.focus(); } catch (x) {} } } }
-  function wqAmOpen(sec, btn, id, area) {
-    var m = sec.querySelector('.wq-am'); if (!m) return;
-    var routes = wqJson(sec, 'data-wq-routes') || {}, roles = wqJson(sec, 'data-wq-roles') || [], key = Object.keys(routes).filter(function (k) { return area.indexOf(k) === 0; })[0];
-    var sug = (routes[key] || roles.slice(0, 3)).slice(0, 4), b = function (n) { return '<button type="button" role="menuitem" data-wq-role="' + cbgEsc(n) + '">' + cbgEsc(n) + '</button>'; };
-    m.querySelector('[data-wq-ama]').textContent = key || 'this ticket';
+  function wqAmOpen(sec, btn, r) {
+    var m = sec.querySelector('.wq-am'); if (!m || !r) return;
+    var areas = wqJ(sec, 'data-wq-areas') || {}, roles = wqJ(sec, 'data-wq-roles') || [], a = areas[r.areaKey] || ['', []], sug = (a[1] || []).slice(0, 4), cur = (r.role || {}).name;
+    if (cur && sug.indexOf(cur) < 0 && cur !== 'Founder') sug = [cur].concat(sug).slice(0, 4);
+    var why = {}; roles.forEach(function (x) { why[x[0]] = x[1]; });
+    var b = function (n) { var w = why[n] || ''; return '<button type="button" data-wq-role="' + cbgEsc(n) + '"' + (n === cur ? ' class="hi"' : '') + (w ? ' disabled' : '') + ' title="' + cbgEsc(n) + '"><span class="wq-pill"><span class="wq-av" aria-hidden="true">' + cbgEsc(wqIni(n)) + '</span>' + cbgEsc(n) + '</span>'
+      + (n === cur ? '<small>current</small>' : n === 'Project Manager' ? '<small>on every ticket</small>' : '') + '</button>' + (w ? '<span class="why">' + cbgEsc(w) + '</span>' : ''); };
+    m.querySelector('[data-wq-amt]').textContent = 'Assign #' + r.id;
+    m.querySelector('[data-wq-ama]').textContent = a[0] || r.area || 'this ticket';
     m.querySelector('[data-wq-amsug]').innerHTML = sug.map(b).join('');
-    var all = m.querySelector('[data-wq-amall]'); all.innerHTML = roles.filter(function (n) { return sug.indexOf(n) < 0; }).map(b).join(''); all.hidden = true;
+    var all = m.querySelector('[data-wq-amall]'); all.innerHTML = roles.map(function (x) { return x[0]; }).filter(function (n) { return sug.indexOf(n) < 0; }).map(b).join(''); all.hidden = true;
     m.querySelector('[data-wq-amq]').value = ''; m.querySelector('[data-wq-amshow]').hidden = false;
-    m._id = id; m._from = btn; m.hidden = false; btn.setAttribute('aria-expanded', 'true');
-    var s = sec.getBoundingClientRect(), r = btn.getBoundingClientRect(), W = document.documentElement.clientWidth, w = Math.min(m.offsetWidth || 300, W - 6);
-    var left = Math.min(Math.max(3 - s.left, r.left - s.left), W - 3 - w - s.left);   // wholly inside the window (0058 §11)
-    m.style.left = Math.round(left) + 'px'; m.style.top = Math.round(r.bottom - s.top + 4) + 'px';
-    var first = m.querySelector('[data-wq-amsug] button'); if (first) first.focus();
+    m._r = r; m._from = btn; m.hidden = false; btn.setAttribute('aria-expanded', 'true');
+    if (document.documentElement.clientWidth >= 768) {   // under its button, wholly inside the window (0058 §11); a sheet from the bottom on a phone
+      var s = sec.getBoundingClientRect(), rb = btn.getBoundingClientRect(), W = document.documentElement.clientWidth, w = m.offsetWidth || 300;
+      m.style.left = Math.round(Math.min(Math.max(3 - s.left, rb.right - s.left - w), W - 3 - w - s.left)) + 'px'; m.style.top = Math.round(rb.bottom - s.top + 6) + 'px';
+    } else { m.style.left = ''; m.style.top = ''; }
+    var f = m.querySelector('[data-wq-amsug] button:not([disabled])'); if (f) f.focus();
   }
-  function wqAct(sec, key, id, btn, area) {   // one press, from the row's button or its ⋯
-    if (key === 'assign') { wqAmOpen(sec, btn, id, area || ''); return; }
-    if (key === 'take') { wqDo(sec, btn, { action: 'qassign', id: id }, id); return; }
-    if (key === 'rel') { TvAsk.ask('The release that fixes task #' + id + ' (its zip\'s name, e.g. work-queue.zip). The task is done by itself once it\'s live.', '').then(function (v) { if (v && v.trim()) wqDo(sec, btn, { action: 'qrelease', id: id, rel: v.trim() }, id); }); return; }
-    if (key === 'move') { TvAsk.ask('Move task #' + id + ' to which session? (its name, as the session manager lists it)', '').then(function (v) { if (v && v.trim()) wqDo(sec, btn, { action: 'qassign', id: id, owner: v.trim() }, id); }); return; }
-    if (key === 'withdraw') { TvAsk.ask('Why withdraw task #' + id + '? (kept with it, in its History)', '', { multiline: true, yes: 'Withdraw it' }).then(function (v) { if (v && v.trim()) wqDo(sec, btn, { action: 'qwithdraw', id: id, reason: v.trim() }, id); }); return; }
+  function wqIni(n) { var w = String(n).split(/[\s,&\/]+/).filter(function (x) { return x && !/^(and|of|the)$/i.test(x); }); return (w.length === 1 ? w[0].slice(0, 2) : w[0].charAt(0) + w[1].charAt(0)).toUpperCase(); }
+  function wqtAct(sec, key, id, btn) {   // one press, from the row's button or its ⋯
+    var r = wqtRowOf(sec, id) || { id: id, role: {}, areaKey: 'engineering' };
+    if (key === 'assign') { wqAmOpen(sec, btn, r); return; }
+    if (key === 'take') { wqtDo(sec, btn, { action: 'qassign', id: id }, id); return; }
+    if (key === 'request') { TvAsk.busy(btn, true); post('/admin/api/config/wq', { action: 'act', id: id, act: 'request', input: {} }).then(function (j) { TvAsk.busy(btn, false); wqtRefresh(sec, id).then(function () { wqtSay(sec, j.message || 'Requested.'); }); },
+      function (err) { TvAsk.busy(btn, false); wqtSay(sec, err.message, true, 'Try again', function () { wqtAct(sec, 'request', id, btn); }); }); return; }
+    if (key === 'rel') { TvAsk.ask('The release that fixes task #' + id + ' (its zip\'s name, e.g. work-queue.zip). The task is done by itself once it\'s live.', '').then(function (v) { if (v && v.trim()) wqtDo(sec, btn, { action: 'qrelease', id: id, rel: v.trim() }, id); }); return; }
+    if (key === 'move') { TvAsk.ask('Move task #' + id + ' to which session? (its name, as the session manager lists it)', '').then(function (v) { if (v && v.trim()) wqtDo(sec, btn, { action: 'qassign', id: id, owner: v.trim() }, id); }); return; }
+    if (key === 'withdraw') { TvAsk.ask('Why withdraw task #' + id + '? (kept with it, in its History)', '', { multiline: true, yes: 'Withdraw it' }).then(function (v) { if (v && v.trim()) wqtDo(sec, btn, { action: 'qwithdraw', id: id, reason: v.trim() }, id); }); return; }
     if (key === 'handoff') {
-      var lanes = (wqJson(sec, 'data-wq-lanes') || []).map(function (l) { return [l[0], l[1], '']; });
+      var lanes = (wqJ(sec, 'data-wq-lanes') || []).map(function (l) { return [l[0], l[1], '']; });
       TvAsk.choose('Hand task #' + id + ' to which lane?', lanes, '', { yes: 'Next', note: 'One lane at a time (decisions/0180 §7): the lane it goes to takes it up with your note.' }).then(function (to) {
         if (!to) return; var nm = (lanes.filter(function (x) { return x[0] === to; })[0] || [to, to])[1];
-        TvAsk.ask('Your note for ' + nm + ' (what it needs to know; it goes with the ticket)', '', { multiline: true, yes: 'Hand it off', required: 'Add a note for ' + nm + ': what it needs to know.' }).then(function (n) { if (n && n.trim()) wqDo(sec, btn, { action: 'qhandoff', id: id, lane: to, note: n.trim() }, id); });
+        TvAsk.ask('Your note for ' + nm + ' (what it needs to know; it goes with the ticket)', '', { multiline: true, yes: 'Hand it off', required: 'Add a note for ' + nm + ': what it needs to know.' }).then(function (n) { if (n && n.trim()) wqtDo(sec, btn, { action: 'qhandoff', id: id, lane: to, note: n.trim() }, id); });
       });
       return;
     }
-    // its page beside the queue: Answer it, Open it, Edit and History live there (✎ on each field, its History at the foot)
-    var p = document.getElementById('cb-sp-wq'); if (!p) return;
-    spOpen('cb-sp-wq', btn); wqpLoad(String(id)).then(function () { if (key === 'hist') { var h = p.querySelector('[data-wqp="hist"]'); if (h) h.click(); } });
+    // its page beside the queue (Decide, Open, History): ✎ on each field there, its History at the foot
+    if (!document.getElementById('cb-sp-wq')) return;
+    spOpen('cb-sp-wq', btn); wqpLoad(String(id)).then(function () { if (key === 'hist') { var h = document.querySelector('#cb-sp-wq [data-wqp="hist"]'); if (h) h.click(); } });
   }
-  // the row's one button (the kit's action cell): handled here before the kit's own, which would post to config/wq
+  function wqtMenus(sec, except) { sec.querySelectorAll('.wq-mm:not([hidden])').forEach(function (m) { if (m !== except) { m.hidden = true; m.previousSibling.setAttribute('aria-expanded', 'false'); } }); }
+  function wqtFl(sec, open) { var l = sec.querySelector('[data-wq-flist]'), b = sec.querySelector('[data-wq-flt]'); if (!l) return; l.hidden = !open; b.setAttribute('aria-expanded', String(open)); }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('#cb-wq .wq-secs button[data-akt-act]'); if (!b) return;
-    e.preventDefault(); e.stopImmediatePropagation();
-    var sec = b.closest('#cb-wq'), tr = b.closest('tr'), area = tr && tr.cells[4] ? tr.cells[4].textContent.trim() : '';
-    if (tr) [].forEach.call(tr.cells, function (c) { if (c.getAttribute('data-l') === 'Area' || /Area/.test(c.getAttribute('data-l') || '')) area = c.textContent.trim(); });
-    wqAct(sec, b.getAttribute('data-akt-act'), +b.getAttribute('data-akt-id'), b, area);
-  }, true);
-  // its ⋯ (tv-table:act): handled here, the kit's own post cancelled
-  document.addEventListener('tv-table:act', function (e) {
-    var sec = e.target.closest && e.target.closest('#cb-wq'); if (!sec) return;
-    e.preventDefault(); var d = e.detail || {}, row = d.row || {};
-    wqAct(sec, d.key, +d.id, d.button, String(row.area || ''));
-  });
-  // a row's name: its page in the side panel
-  document.addEventListener('click', function (e) {
-    var n = e.target.closest('#cb-wq .wq-secs [data-lead]'); if (!n) return;
-    e.preventDefault(); e.stopImmediatePropagation(); spOpen('cb-sp-wq', n); wqpLoad(n.getAttribute('data-lead'));
-  }, true);
-  // the Assign menu's presses, its search and its ways to close
-  document.addEventListener('click', function (e) {
-    var sec = document.getElementById('cb-wq'); if (!sec) return; var m = sec.querySelector('.wq-am'); if (!m || m.hidden) return;
-    if (!m.contains(e.target)) { if (!(m._from && m._from.contains(e.target))) wqAmClose(sec); return; }
-    if (e.target.closest('.wq-amx')) { wqAmClose(sec); return; }
-    if (e.target.closest('[data-wq-amshow]')) { m.querySelector('[data-wq-amall]').hidden = false; e.target.closest('[data-wq-amshow]').hidden = true; return; }
-    var id = m._id, from = m._from;
-    if (e.target.closest('[data-wq-amme]')) { wqAmClose(sec); wqDo(sec, from, { action: 'qassign', id: id }, id); return; }
-    if (e.target.closest('[data-wq-amsess]')) { wqAmClose(sec); wqAct(sec, 'move', id, from, ''); return; }
-    var r = e.target.closest('[data-wq-role]'); if (r) { wqAmClose(sec); wqDo(sec, from, { action: 'qassign', id: id, owner: 'system · ' + r.getAttribute('data-wq-role') }, id); }
+    var sec = e.target.closest('#cb-wq'); if (!sec || !sec._wqt) { document.querySelectorAll('#cb-wq').forEach(function (s) { if (s._wqt) { wqtMenus(s); wqtFl(s, false); var m = s.querySelector('.wq-am'); if (m && !m.hidden) wqAmClose(s); } }); return; }
+    var t = e.target;
+    if (!t.closest('.wq-mw')) wqtMenus(sec);
+    if (!t.closest('.wq-fw')) wqtFl(sec, false);
+    var am = sec.querySelector('.wq-am');
+    if (am && !am.hidden && !am.contains(t) && !(am._from && am._from.contains(t))) wqAmClose(sec);
+    var b = t.closest('button'); if (!b || b.disabled) return;
+    if (b.hasAttribute('data-wq-flt')) { wqtFl(sec, b.getAttribute('aria-expanded') !== 'true'); return; }
+    if (b.hasAttribute('data-wqt-f')) { var g = b.getAttribute('data-wqt-f'), v = b.getAttribute('data-v'); sec._wqt.f[g] = sec._wqt.f[g] === v ? '' : v; wqtFilters(sec); wqtRefresh(sec); return; }
+    if (b.hasAttribute('data-wqt-untag')) { var k = b.getAttribute('data-wqt-untag'); if (k === 'q') { sec._wqt.q = ''; var qi = sec.querySelector('[data-wq-q]'); if (qi) qi.value = ''; } else sec._wqt.f[k] = ''; wqtFilters(sec); wqtRefresh(sec); return; }
+    if (b.hasAttribute('data-wqt-clear')) { sec._wqt.q = ''; sec._wqt.f = {}; var q2 = sec.querySelector('[data-wq-q]'); if (q2) q2.value = ''; wqtFilters(sec); wqtRefresh(sec); return; }
+    if (b.hasAttribute('data-wqt-retry')) { wqtRefresh(sec); return; }
+    if (b.hasAttribute('data-wqt-more-rows')) { var d = b.closest('details.wq-sec'); TvAsk.busy(b, true); wqtLoad(sec, d.getAttribute('data-wq-sec'), true); return; }
+    if (b.hasAttribute('data-wqt-more')) { var mm = b.nextSibling, was = !mm.hidden; wqtMenus(sec, mm); mm.hidden = was; b.setAttribute('aria-expanded', String(!was));
+      if (!was) { mm.classList.remove('up'); var mb = mm.getBoundingClientRect(); if (mb.bottom > window.innerHeight - 8 && b.getBoundingClientRect().top - mb.height > 8) mm.classList.add('up'); } return; }
+    if (b.hasAttribute('data-wqt-act')) { var tr = b.closest('tr[data-wqt-id]'); if (!tr) return; e.preventDefault(); wqtMenus(sec); var from = b.closest('.wq-mm') ? b.closest('.wq-mw').firstChild : b; wqtAct(sec, b.getAttribute('data-wqt-act'), +tr.getAttribute('data-wqt-id'), from); return; }
+    if (b.hasAttribute('data-wqt-open')) { e.preventDefault(); spOpen('cb-sp-wq', b); wqpLoad(b.getAttribute('data-wqt-open')); return; }
+    if (am && am.contains(b)) {
+      if (b.classList.contains('wq-amx')) { wqAmClose(sec); return; }
+      if (b.hasAttribute('data-wq-amshow')) { am.querySelector('[data-wq-amall]').hidden = false; b.hidden = true; return; }
+      var r = am._r; if (!r) return;
+      if (b.hasAttribute('data-wq-amme')) { wqAmClose(sec); wqtDo(sec, null, { action: 'qassign', id: r.id }, r.id); return; }
+      if (b.hasAttribute('data-wq-amsess')) { wqAmClose(sec); wqtAct(sec, 'move', r.id, am._from); return; }
+      if (b.hasAttribute('data-wq-role')) { var role = b.getAttribute('data-wq-role'); wqAmClose(sec); if (role === (r.role || {}).name && r.owner === 'system · ' + role) { wqtSay(sec, '#' + r.id + ' is already with ' + role + '.'); return; } wqtAssign(sec, r.id, role, r.owner || ''); }
+    }
   });
   document.addEventListener('input', function (e) {
-    var q = e.target.closest('#cb-wq [data-wq-amq]'); if (!q) return; var m = q.closest('.wq-am'), v = q.value.trim().toLowerCase(), all = m.querySelector('[data-wq-amall]');
+    var q = e.target.closest('#cb-wq [data-wq-q]');
+    if (q) { var sec = q.closest('#cb-wq'); clearTimeout(sec._wqtT); sec._wqtT = setTimeout(function () { sec._wqt.q = q.value.trim(); wqtFilters(sec); wqtRefresh(sec); }, 300); return; }
+    var aq = e.target.closest('#cb-wq [data-wq-amq]'); if (!aq) return;
+    var m = aq.closest('.wq-am'), v = aq.value.trim().toLowerCase(), all = m.querySelector('[data-wq-amall]');
     all.hidden = false; m.querySelector('[data-wq-amshow]').hidden = true;
-    m.querySelectorAll('[data-wq-role]').forEach(function (b) { b.hidden = v !== '' && b.textContent.toLowerCase().indexOf(v) < 0; });
+    m.querySelectorAll('[data-wq-role]').forEach(function (x) { var hide = v !== '' && x.getAttribute('data-wq-role').toLowerCase().indexOf(v) < 0; x.hidden = hide; var w = x.nextSibling; if (w && w.classList && w.classList.contains('why')) w.hidden = hide; });
   });
   document.addEventListener('keydown', function (e) {
-    var sec = document.getElementById('cb-wq'); if (!sec) return;
-    var m = sec.querySelector('.wq-am');
-    if (e.key === 'Escape' && m && !m.hidden) { e.stopImmediatePropagation(); wqAmClose(sec); return; }
+    var sec = document.getElementById('cb-wq'); if (!sec || !sec._wqt) return;
+    if (e.key === 'Escape') {
+      var m = sec.querySelector('.wq-am'); if (m && !m.hidden) { e.stopImmediatePropagation(); wqAmClose(sec); return; }
+      var fl = sec.querySelector('[data-wq-flist]:not([hidden])'); if (fl) { e.stopImmediatePropagation(); wqtFl(sec, false); sec.querySelector('[data-wq-flt]').focus(); return; }
+      var mm = sec.querySelector('.wq-mm:not([hidden])'); if (mm) { e.stopImmediatePropagation(); wqtMenus(sec); mm.previousSibling.focus(); return; }
+      return;
+    }
     if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     if (!sec.getClientRects().length) return;   // the queue isn't on screen (another tab of the board)
-    var d = sec.querySelector('details.wq-sec[open] .ak-q') ? sec.querySelector('details.wq-sec[open]') : sec.querySelector('details.wq-sec');
-    if (!d) return; e.preventDefault(); d.open = true; var i = d.querySelector('.ak-q'); if (i) { i.focus(); try { i.select(); } catch (x) {} }
+    var qi = sec.querySelector('[data-wq-q]'); if (!qi) return; e.preventDefault(); qi.focus(); try { qi.select(); } catch (x) {}
   }, true);
+  wqtInit(document.getElementById('cb-wq'));

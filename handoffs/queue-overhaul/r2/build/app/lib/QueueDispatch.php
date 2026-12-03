@@ -122,8 +122,7 @@ final class QueueDispatch
             $holds = self::scope($pdo, $r, trim((string) $r['owner']) === '' ? $pm : '');   // nobody has it: the PM would, if its gate passes
             if ($holds) {
                 $h = mb_substr(implode(' · ', $holds), 0, 400);
-                // every new reading goes on its History, the drain's too (the backlog triage, Jason 2026-12-03 ~11:56 UTC): what it still needs, said once
-                if ($h !== (string) ($r['hold'] ?? '')) ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' held at Planning' . ($take ? '' : ' (the Project Manager\'s check)') . ': ' . $h, $pm, '', $tz);
+                if ($h !== (string) ($r['hold'] ?? '') && $take) ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' held at Planning: ' . $h, $pm, '', $tz);
                 self::setHold($pdo, $id, $h);
                 return ['state' => 'held', 'hold' => $h, 'message' => 'Task #' . $id . ' stays at Planning: ' . $h . '.'];
             }
@@ -142,6 +141,21 @@ final class QueueDispatch
             self::setHold($pdo, $id, mb_substr('The dispatch stopped: ' . $x->getMessage(), 0, 400));
             return ['state' => 'held', 'hold' => $x->getMessage(), 'message' => 'Task #' . $id . ' stays at Planning: ' . $x->getMessage()];
         } finally { $pdo->query("SELECT RELEASE_LOCK('wq_dispatch_" . $id . "')"); }
+    }
+
+    /**
+     * Request session (the Work queue's Ready to run, #186): the session manager is asked now for a build session, through
+     * build-requests.json's ready_to_run, written at once (R38), not at the hourly offer. Only a Ready to run ticket.
+     */
+    public static function request(PDO $pdo, int $id, string $who, string $tz = ''): string
+    {
+        self::ensure($pdo);
+        $r = GaugeTasks::task($pdo, $id); if (!$r) throw new RuntimeException('No ticket #' . $id . '.');
+        if (!self::ready($r)) throw new RuntimeException('Task #' . $id . ' isn\'t Ready to run: the Project Manager\'s scope gate passes it first' . (trim((string) ($r['hold'] ?? '')) !== '' ? ' (held: ' . trim((string) $r['hold']) . ')' : '') . '.');
+        $pdo->prepare('UPDATE control_gauge_tasks SET offered_at = NULL WHERE id = ?')->execute([$id]);
+        $n = self::offer($pdo, [GaugeTasks::task($pdo, $id)]);
+        ControlLog::add($pdo, 'control', '', 'Task #' . $id . ': a build session requested from the session manager', $who, '', $tz);
+        return $n ? 'Requested: the session manager is asked for a build session for #' . $id . ' (its list of ready tickets is written now).' : 'Task #' . $id . ' couldn\'t be offered just now: try again in a minute.';
     }
 
     private static function setHold(PDO $pdo, int $id, string $h): void
@@ -238,6 +252,8 @@ final class QueueDispatch
         $rid = (int) $pdo->lastInsertId();
         if ($kind === 'answer') $pdo->prepare("UPDATE control_ticket_sessions SET answered_at = UTC_TIMESTAMP() WHERE task_id = ? AND kind = 'question' AND answered_at IS NULL")->execute([$id]);
         ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' · ' . $session . ' ' . self::RECORD_KINDS[$kind] . ': ' . mb_strimwidth($body, 0, 300, '…'), $session);
+        // an answer can free a ticket held at Planning (the ADR manager's check, #187): its scope gate runs again at once (R38)
+        if ($kind === 'answer' && (string) (GaugeTasks::task($pdo, $id)['stage'] ?? '') === 'planning') { try { self::dispatch($pdo, $id, $session, '', false); } catch (Throwable $x) {} }
         return $rid;
     }
 
