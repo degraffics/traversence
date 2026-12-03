@@ -6,42 +6,49 @@
     "zip": "adr-check.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-03 14:29:27",
     "staged_at": "2026-12-03 14:29:28",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-03 14:32:56",
+    "live_at": "2026-12-03 14:32:56",
     "files": {
         "app/ui/faq.md": {
             "sha": "8ca344a5c534b0d7d43b6bb43383aac67e2a9f7add1d804fcb176a91761d5b67",
             "size": 513645,
-            "live_was": "316b28e4a047042262a7372d3a5739a6fc286f9fb17e6614c093c1d4713ed2d6"
+            "live_was": "316b28e4a047042262a7372d3a5739a6fc286f9fb17e6614c093c1d4713ed2d6",
+            "existed": true,
+            "old_sha": "316b28e4a047042262a7372d3a5739a6fc286f9fb17e6614c093c1d4713ed2d6"
         },
         "app/lib/TicketIntake.php": {
             "sha": "f9ad5d11ff909bdddeab2459e2c8e49e900550d9261ffce36070911e9362dcdf",
             "size": 55097,
-            "live_was": "175a03d5c076da871dfc5eaf7b7013608a2f073d85abd5a1a49f56f6d63a751b"
+            "live_was": "175a03d5c076da871dfc5eaf7b7013608a2f073d85abd5a1a49f56f6d63a751b",
+            "existed": true,
+            "old_sha": "175a03d5c076da871dfc5eaf7b7013608a2f073d85abd5a1a49f56f6d63a751b"
         },
         "app/lib/AdrCheck.php": {
             "sha": "0633a15a6583cf97dbbbab0a3d9ec35772fcd3d2759f509aa69d0592a2931782",
             "size": 16359,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/QueueDispatch.php": {
             "sha": "8d2e3c161cff9e4368ec6c1e6d40dd8f7781d10d8f83a5d7213cd4e018306dd5",
             "size": 22681,
-            "live_was": "7c17dd44736ba439896cea46ef1dad7892d82020c3da877131784b82a8bb9ba9"
+            "live_was": "7c17dd44736ba439896cea46ef1dad7892d82020c3da877131784b82a8bb9ba9",
+            "existed": true,
+            "old_sha": "7c17dd44736ba439896cea46ef1dad7892d82020c3da877131784b82a8bb9ba9"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-03T14:29:29+00:00",
+        "where": "live",
+        "at": "2026-12-03T14:32:56+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,7 +58,7 @@
             [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -91,6 +98,26 @@
             "at": "2026-12-03T14:29:29+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-03T14:29:31+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-03T14:32:56+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-03T14:32:56+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-03T14:32:56+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
         }
     ]
 }
