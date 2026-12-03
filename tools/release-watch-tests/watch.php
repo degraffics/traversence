@@ -175,6 +175,13 @@ require_once $app . '/lib/BeforeAfter.php';
 $pdo->exec("UPDATE site_releases SET state = 'withdrawn' WHERE id >= 9401 AND id < 9500 AND id <> 9417");
 ok(BeforeAfter::inFlight($pdo), 'a live release whose sync waits for its byte check keeps releases_tick in flight (every minute, R38)');
 
+// 10. the cron script runs the watch on every run, before its early exit (release #403 went live at 16:07 UTC and the watch never
+// ran: releases_tick.php exits "Nothing scheduled or stepping on." before Releases::tick)
+$src = (string) file_get_contents($app . '/scripts/releases_tick.php');
+$w = strpos($src, 'ReleaseWatch::tick('); $x = strpos($src, 'Nothing scheduled or stepping on');
+ok($w !== false && $x !== false && $w < $x, 'releases_tick.php runs ReleaseWatch::tick before its early exit');
+ok(!str_contains((string) file_get_contents($app . '/lib/Releases.php'), 'ReleaseWatch::tick('), 'and Releases::tick doesn\'t run it a second time');
+
 // clean up
 $pdo->exec("DELETE FROM site_releases WHERE id >= 9401 AND id < 9500");
 $pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'sw:%' OR k LIKE 'ba:94%'");
