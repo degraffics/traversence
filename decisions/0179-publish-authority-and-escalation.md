@@ -219,6 +219,7 @@ changed code runs):
   email, an error on a view that worked, and 0066's held names.
 - Tests: `tools/piece3-tests/reach_test.py` (5 new checks) and `beforeafter.test.mjs` (its cases for unreached pages now
   expect the audit).
+- **Note (Jason, 2026-12-03 ~21:50 UTC, through the CEO: "This damn before and after.... I've addressed it multiple times"; #408, R0):** any finding that isn't a regression on a page the release changes goes to the audit as a Work-queue fix and never blocks the release. The code fix is ticket #280.
 
 ## Note (Jason, 2026-11-28): the advocates leave the release path; amends rule 2
 
