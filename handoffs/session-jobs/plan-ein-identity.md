@@ -1,7 +1,8 @@
 # Plan: Traversence's identity, the sealed EIN (Work queue, queue moves 198–201)
 
 Builder session_01CXLi5h6GHGHKnWpVKCaJGw, 2026-12-03, on the 20:21 UTC sync (5fc2218). Ticket: "Traversence's identity:
-TRVGO LLC entity facts and the sealed EIN" (due 2026-12-15; lane accounting-manager; CFO Tier 4, money and identity).
+TRVGO LLC entity facts and the sealed EIN" (due 2026-12-15; lane accounting-manager). Tier 4: the CIO's (6), territory 5 Privacy and identity, with the CFO (4) consulted
+(the ADR manager's correction, 20:25 UTC: `handoffs/approval-matrix/matrix-2026-12-03.md` rule 5, from 0180 §4).
 Goal: Launch Checklist F.6 (tax) and payments go-live (move 198). Done when: Jason enters the EIN once; only its last 4
 show; a full view by the CFO's role is logged; the CP 575 is on the record (move 198).
 
@@ -19,6 +20,7 @@ show; a full view by the CFO's role is logged; the CP 575 is on the record (move
 | The admin's one endpoint for GETs/POSTs of a section | 0109 A5; `sync-storage/admin/api.php` |
 | E-file, e-pay and TIN matching only from about Dec 17 | move 200; `design/ein-application-reference.md` §1.11, §4 |
 | Times stored with the device's zone and shown labelled | R27 |
+| How the EIN process and an identity check trip people up (checked at Confirm) | `design/ein-application-reference.md` §3; `design/identity-verification-reference.md` §2 |
 
 ## Build (one release, `company-identity.zip`)
 
@@ -46,6 +48,12 @@ show; a full view by the CFO's role is logged; the CP 575 is on the record (move
 6. **`faq.md`**: "How do you keep tax ID numbers safe?" (ours and sellers': sealed, last 4, every full view logged).
 7. Tests: `tools/identity-tests/identity.php` (sealing, last 4, who may set and see, every view logged, CLI refused,
    put back, the document gate, the date line, the page at 1280 and 390).
+
+## ADR manager's check (2026-12-03 20:25 UTC)
+
+Plan checked. The section through the manifests is SET (R14, 0109). Who enters it and who sees it is SET by move 198, and
+the CLI refusal fits 0180's note G12. The 60-second hide sits within R30 and is stated in faq.md. The entity facts are
+right as a suggestion only. One correction: Tier 4 is the CIO's (territory 5), with the CFO consulted.
 
 ## Suggest a change to 0142 §1 (not applied; its tier decides)
 
