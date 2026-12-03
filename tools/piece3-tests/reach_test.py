@@ -37,8 +37,8 @@ with zipfile.ZipFile(z, 'w') as f:
     f.writestr('app/lib/Orders.php', 'x'); f.writestr('website/index.php', 'x')
     f.writestr('release.json', json.dumps({'changes': [{'what': 'w', 'where': 'https://traversence.com/admin/backoffice/orders'}], 'also_changes': [{'page': '/shop.php', 'why': 'its cart line'}, {'page': '/x.php'}]}))
 pages, exp = R.for_release(m, z)
-t('a release: / and /faq.php first, its own page, what it names, then the reach', pages[:4] == ['/', '/faq.php', '/admin/backoffice/orders', '/cart.php'] or pages[:3] == ['/', '/faq.php', '/admin/backoffice/orders'], pages)
-t('… expected: its pages, what it names, the near reach; also_changes only with a reason', '/cart.php' in exp['pages'] and '/admin/backoffice/orders' in exp['pages'] and exp['also_changes'] == [{'page': '/shop.php', 'why': 'its cart line'}], exp)
+t('a release: its own page (/), what it names, then the access pages; not /cart.php, which only its library reaches (2026-12-03)', pages == ['/', '/admin/backoffice/orders', '/dashboard.php', '/admin/'], pages)
+t('… expected: its pages and what it names; also_changes only with a reason; no /faq.php unless faq.md changes', exp['pages'] == ['/', '/admin/backoffice/orders'] and exp['also_changes'] == [{'page': '/shop.php', 'why': 'its cart line'}], exp)
 # #318 (2026-11-27): a file nearly every page loads (the shell's tv-ask.js) reaches them all but draws none of them
 m2 = tempfile.mkdtemp()
 def w2(p, s):
@@ -46,7 +46,7 @@ def w2(p, s):
 w2('sync-app/ui/admin-shell.php', "<?php\nfunction tv_admin_shell() { echo '<script src=\"/js/tv-ask.js\"></script>'; }\n")
 w2('sync-app/lib/Lanes.php', "<?php\nfinal class Lanes { public static function all() {} }\n")
 w2('sync-storage/js/tv-ask.js', "window.TvAsk = {};\n")
-for n in ('a', 'b', 'c', 'd'):
+for n in ('a', 'b', 'c', 'd') + tuple('p%02d' % i for i in range(20)):
     w2('sync-storage/admin/%s.php' % n, "<?php\nrequire_once __DIR__ . '/../../app/ui/admin-shell.php'; tv_admin_shell();\n" + ("Lanes::all();\n" if n == 'a' else ''))
 w2('sync-storage/admin/e.php', "<?php\necho 'no shell';\n")
 z2 = os.path.join(m2, 'r.zip')
@@ -54,8 +54,8 @@ with zipfile.ZipFile(z2, 'w') as f:
     f.writestr('website/js/tv-ask.js', 'x'); f.writestr('app/lib/Lanes.php', 'x'); f.writestr('release.json', '{}')
 _, e2 = R.for_release(m2, z2)
 t('a file within NEAR of half the pages or more is shared', e2['shared'] == ['website/js/tv-ask.js'], e2)
-t('… its pages stay expected (a change there isn\'t drift)', all(u in e2['pages'] for u in ('/admin/a.php', '/admin/b.php', '/admin/c.php', '/admin/d.php')), e2['pages'])
-t('… but only what the release\'s own files draw is drawn: the page Lanes reaches, not the others', '/admin/a.php' in e2['drawn'] and not any(u in e2['drawn'] for u in ('/admin/b.php', '/admin/c.php', '/admin/d.php')), e2['drawn'])
+t('… none of its pages is walked (2026-12-03): the look is its own pages and the access pages', e2['pages'] == ['/'] and _ == ['/', '/dashboard.php', '/admin/'], [_, e2['pages']])
+t('… and the library\'s reach (Lanes, /admin/a.php) isn\'t looked at either', '/admin/a.php' not in _ and '/admin/a.php' not in e2['drawn'], e2['drawn'])
 t('the earlier release: no shared file, so drawn is expected', exp['shared'] == [] and set(exp['drawn']) >= set(exp['pages']) - {'/shop.php'}, exp)
 
 # the narrowed reach (Jason, 2026-11-28): a functions file the release changes reaches only the callers of what changed
@@ -91,5 +91,8 @@ t('backend only: its pages are the access pages alone, not the four admin pages 
 t('… nothing expected or drawn (layout, data and drift there go to the audit), its access pages and backend_only said', e6['pages'] == [] and e6['drawn'] == [] and e6['backend_only'] is True and e6['access_pages'] == p6, e6)
 t('draws_pages: a page, a script, a UI part, an admin section, the FAQ, a storefront do', all(R.draws_pages([f]) for f in ('website/index.php', 'website/js/a.js', 'website/css/a.css', 'app/ui/faq.md', 'app/admin/sections.php', 'website/admin/router.php', 'trvgo/index.php')))
 t('draws_pages: libraries, scripts, migrations, data and endpoints don\'t', not any(R.draws_pages([f]) for f in ('app/lib/X.php', 'app/scripts/a.php', 'app/migrations/x.sql', 'app/data/x.json', 'website/api/x.php', 'website/admin/api.php', 'website/user/api/x.php', 'release.json')))
-t('a release with one page file and a library: looked at as before (its reach, nearest first)', R.for_release(m2, z2)[0] != ['/', '/dashboard.php', '/admin/'])
+z7 = os.path.join(tempfile.mkdtemp(), 'r7.zip')
+with zipfile.ZipFile(z7, 'w') as f:
+    f.writestr('sync-x', ''); f.writestr('website/admin/a.php', 'x'); f.writestr('release.json', '{}')
+t('a small file (not shared) still brings the pages within NEAR of it', '/admin/a.php' in R.for_release(m2, z7)[0], R.for_release(m2, z7)[0])
 print('\n%d passed, %d failed' % (ok, bad)); sys.exit(1 if bad else 0)
