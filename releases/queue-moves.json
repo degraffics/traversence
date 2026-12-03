@@ -1404,6 +1404,19 @@
    },
    "n": 141,
    "at": "2026-12-03T16:19:35Z"
+  },
+  {
+   "new": {
+    "gauge": "area:records",
+    "what": "Claim verification by the Twilio Verify number: listed-number matches verify themselves, the rest go to the claims queue; a rep's visit verifies; the personal number comes off the claim page",
+    "why": "Launch Checklist: claim and verification (R5). Jason, 2026-12-03 ~16:20 'B works' (#201 move 141). Set: 0070 \u00a73 'Later' and its note of 2026-12-03; 0108 Messaging (Twilio first, consent, STOP/HELP, quiet hours, 10DLC status); 0163 note (Twilio, under ~$5/mo); R35 keys in .env (TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_VERIFY_NUMBER); Jason's steps: handoffs/twilio-verify/jason-steps.md",
+    "source": "ADR manager for the session manager, 2026-12-03",
+    "priority": "1",
+    "done_when": "An inbound text (webhook, Twilio signature checked) with a claim code from the listed number marks the claim Verified at once; any other sender goes to the claims queue with sender and code; STOP/HELP handled; a rep's visit with photo and Sales record verifies through the admin; the claim page shows the Twilio number and no personal number once a test text passes on live; FAQ updated; tests per path"
+   },
+   "session": "ADR manager (session_01CXLi5hxQXYM7BMVvok45Yt)",
+   "n": 142,
+   "at": "2026-12-03T16:20:55Z"
   }
  ]
 }
