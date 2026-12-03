@@ -519,3 +519,10 @@ and the Project Manager approve); "shouldnt we be using the graphic/UI/UX design
   `reach.py` still narrows the release's own look (0179's notes of 2026-11-28).
 - Suggested numbers for the design rules in code (with the UI/UX manager, on #189): text at least 11px, public pages at
   reading grade 8 or below.
+
+**R38 note (2026-12-03, the ADR manager, under CLAUDE.md R38 and Jason's ruling of that date):** the timers here are fallbacks; each
+step acts on its event. A ticket is offered, escalated or dispatched the moment its state changes (the Founder's
+approval, a failed check, an agent's help request); the Project Manager's stall (12 hours, Jason's threshold), the 1-hour
+escalation of an unanswered approval, an agent working a ticket at most once an hour (§7), and the queue's drain run are
+thresholds checked on each event, with the timed run only catching what no event reached. An agent's judgement is asked
+at once, never queued for a cadence.

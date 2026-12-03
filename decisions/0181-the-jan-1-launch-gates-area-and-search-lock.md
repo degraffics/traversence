@@ -301,3 +301,8 @@ that check off all ticks on the checklist."
    fixes a live harm or protects money; the rest is "After launch".
 4. The Dec 22 code freeze and the Dec 31 go/no-go stand (go means every item ticked) until Jason says otherwise.
 Recorded in CLAUDE.md R5.
+
+**R38 note (2026-12-03, the ADR manager, under CLAUDE.md R38 and Jason's ruling of that date):** the Work queue plan's
+"design review within 15 minutes" and "a claim idle 12 hours returns to the queue" (§2's note of 2026-12-02) act on
+their events: a review is asked the moment a design is ready and answered at once; the 15 minutes and the 12 hours are
+the outer limits, caught by a fallback run.

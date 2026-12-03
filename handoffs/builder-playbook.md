@@ -290,7 +290,7 @@ at 6:00 and 18:00 UTC or on demand (its workflow's Run button), committing the r
 - **Every build is a release, sent through git** (Jason, 2026-11-13; decisions/0159 §5): its zip (with a `release.json`:
   title, why, proposals, switch) goes in with `tools/page-audit/send.py <zip> --mirror <checkout> --note …` (zip check,
   delivery log, `releases/inbox/`); merge it into `main`; it goes live once its checks pass (Jason, 2026-11-28: "Rollout can be upon release passing its checks"; 0179's note). The live site takes it onto
-  staging within 10 minutes, runs its checks, and publishes it by itself when they pass (Jason, 2026-11-13; kept by
+  staging at once on the release-ping (the 10-minute run is only a fallback; CLAUDE.md R38), runs its checks, and publishes it by itself when they pass (Jason, 2026-11-13; kept by
   decisions/0165's correction, 2026-11-15). The site manager's **Publish** is for what Jason makes on staging: its data
   and zips he uploads there, merged into live. `"review": true` in `release.json`, only when he asked to see it, sends it for review: an email and a
   Pulse case take him to staging, where UI, UX and Functional each need Approve before Publish opens; his "needs changes"
@@ -473,8 +473,8 @@ whatever an ADR or his past rulings settle, cited; Jason, 2026-11-27: "I wont be
 if there is a question I need you to answer them as best you can, if you cant email me the questions"). What it can't
 (Tier 5, real money, his own presses) goes to him as a Decision Brief through the site's own email (`releases/batch.json`
 "messages") and push, **written for him and Gemini to review, never a pop-up** (0179), never a Pulse case, noting
-"reviewed by the session manager"; never answered or approved in his name. Jason reads only the CEO session. Not forwarded in
-10 minutes, the asking session reminds the session manager; in 30, it goes to the CEO marked "not reviewed". The CEO sends
+"reviewed by the session manager"; never answered or approved in his name. Jason reads only the CEO session. The session manager reviews it the moment it arrives (R38); only if it
+hasn't answered in 10 minutes does the asking session remind it, and in 30 it goes to the CEO marked "not reviewed". The CEO sends
 his answer, in his words, to the session manager and the asking session. The session manager never asks the same
 question again; it lists what's still open at the top of its replies as **"Waiting for your OK:"** (with each session's
 name). **Sessions merge their own PR** once Jason approves it (Jason, 2026-11-18), then tell the session manager the
@@ -493,7 +493,7 @@ he redirects; never a yes/no question. The review checks for both.
 
 **Decision or release: said every time** (Jason, 2026-11-24: "make the decisions vs work to live very clear"). Every
 question's first words say which it is: **"Decision (nothing changes on the site yet): goes live in <release>, <its
-place in the queue>"** or **"Release (live about 10 minutes after merge): <what you'll see, and where>"**. Replies say
+place in the queue>"** or **"Release (live within minutes of its checks passing): <what you'll see, and where>"**. Replies say
 "live" only for what's synced and byte-checked. The session manager keeps `handoffs/decided-not-live.md` (each
 decision, its release, its place) current with every approval and every release, and its top line in each reply.
 
