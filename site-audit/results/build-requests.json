@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T17:34:23.557Z",
+ "at": "2026-12-03T17:42:24.408Z",
  "ready_to_run": [
   {
    "id": 22,
@@ -4481,6 +4481,93 @@
    "priority": null,
    "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
    "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 215,
+   "at_utc": "2026-12-03T17:40:00Z",
+   "gauge": "area:audit",
+   "build": "",
+   "item": "Release #405 was stopped by the before-and-after check: Missing data or a broken flow: Fewer rows: 241 before, 216 after (executive, /admin/config/control, desktop)",
+   "what": "Release #405 was stopped by the before-and-after check: Missing data or a broken flow: Fewer rows: 241 before, 216 after (executive, /admin/config/control, desktop)",
+   "was": "task",
+   "why": "An advocate's view was worse after it (decisions/0179 rule 2's four rules): Missing data or a broken flow: Fewer rows: 241 before, 216 after (executive, /admin/config/control, desktop). It withdrew itself; nothing on the live site changed. Fix it and send it again. The report: https://github.com/degraffics/traversence/actions/runs/47164143050",
+   "source": "the daily audit (ba:405)",
+   "owner": "system · before-and-after check",
+   "release": "",
+   "ticket": "audit",
+   "stage": "found",
+   "tier": 2,
+   "build_brief": "",
+   "session": "",
+   "lane": "",
+   "ready": false,
+   "priority": null,
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 216,
+   "at_utc": "2026-12-03T17:40:02Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "Release #405 (Needs Founder only with a complete brief, one at a time; Site health to the Rele) withdrew itself: send its fixed build",
+   "what": "Release #405 (Needs Founder only with a complete brief, one at a time; Site health to the Rele) withdrew itself: send its fixed build",
+   "was": "task",
+   "why": "Withdrawn by itself: its checks on staging failed (Before and after (advocates): 4 problems: Missing data or a broken flow: Fewer rows: 241 before, 216 after (executive, /admin/config/control, desktop) · https://github.com/degraffics/traversence/actions/runs/47164143050). Nothing on the live site ch Its builder sends a fixed build as a new name (-2) with \"replaces\" (builder-playbook §3). Record: h",
+   "source": "the release watch (#200)",
+   "owner": "a staff member",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "lane": "it-manager",
+   "ready": false,
+   "priority": null,
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 216 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 217,
+   "at_utc": "2026-12-03T17:41:59Z",
+   "gauge": "area:gate-release",
+   "build": "",
+   "item": "Before-and-after check: a release can name an intended drop in rows on its own pages",
+   "what": "Before-and-after check: a release can name an intended drop in rows on its own pages",
+   "was": "task",
+   "why": "#405 (#201) blocked on 'Fewer rows: 241 before, 216 after' at /admin/config/control, an intended move to the closed Backlog (CEO ruling as Tier 3, 17:41 UTC). beforeafter.mjs:406/438 blocks fewer cards/rows/pins with no exemption. Fix: release.json also_changes [{page, why, fewer: 'rows'|'cards'|'pins'}] turns that one data block into a note, for the named page and kind only; every other page and",
+   "source": "tools/page-audit/beforeafter.mjs:406,438; #201 move 183",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "lane": "",
+   "ready": false,
+   "priority": null,
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 217 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   }
