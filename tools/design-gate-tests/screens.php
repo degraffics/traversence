@@ -1,7 +1,7 @@
 <?php
 // tools/design-gate-tests/screens.php: a release's before-and-after screens on the site (queue move 25, part d) on a real
 // MariaDB, with the live app and this build's files over it, GitHub faked: the verdict's screens kept only under the
-// release's own folder; the release record keeps them; Releases::screen reads one from GitHub once, a JPEG only, then from
+// release's own folder; the release record keeps them; BeforeAfter::screen reads one from GitHub once, a JPEG only, then from
 // its own copy; a path from elsewhere is never read; the card's and the ticket's fold draws each page at 1280 and 390.
 //   php screens.php <live sync-app> <this build's folder>    (database bs_test)
 declare(strict_types=1);
@@ -30,20 +30,22 @@ $v = [['page' => '/plans.php', 'size' => 1280, 'who' => 'guest', 'before' => $P 
       ['page' => '/n', 'size' => 1280, 'before' => '', 'after' => $P . 'notjpeg-1280-after.jpg']];
 $sc = BeforeAfter::screensOf($v, 7);
 $t('the verdict\'s screens: kept only under the release\'s own folder, 1280 or 390', count($sc) === 3 && $sc[0]['before'] !== '' && $sc[1]['before'] === '' && $sc[2]['page'] === '/n');
-$pdo->exec("INSERT INTO site_releases (id, created_at, updated_at, title, state, checks, files, log, zip_name) VALUES (7, NOW(), NOW(), 'Plans renew', 'staged', " . $pdo->quote(json_encode(['items' => [], 'screens' => $sc])) . ", '[]', '[]', 'plans-renew.zip')");
-$img = Releases::screen($pdo, 7, 0, 'after');
-$t('Releases::screen reads one from GitHub: a JPEG', $img === $jpeg && $reads === [$P . 'plans-php-1280-after.jpg']);
-Releases::screen($pdo, 7, 0, 'after');
+$pdo->exec("INSERT INTO site_releases (id, created_at, updated_at, title, state, checks, files, log, zip_name) VALUES (7, NOW(), NOW(), 'Plans renew', 'staged', '[]', '[]', '[]', 'plans-renew.zip')");
+BeforeAfter::keepScreens(7, $v);
+$t('kept with the release: the same three, from the raw verdict', BeforeAfter::screens(7) == $sc && BeforeAfter::screens(8) === []);
+$img = BeforeAfter::screen(7, 0, 'after');
+$t('BeforeAfter::screen reads one from GitHub: a JPEG', $img === $jpeg && $reads === [$P . 'plans-php-1280-after.jpg']);
+BeforeAfter::screen(7, 0, 'after');
 $t('… once: the second read is its own copy', count($reads) === 1 && is_file("$S/app/storage/ba-screens/7-plans-php-1280-after.jpg"));
-$t('not a JPEG: nothing', Releases::screen($pdo, 7, 2, 'after') === null);
-$t('no such row or side: nothing', Releases::screen($pdo, 7, 9, 'after') === null && Releases::screen($pdo, 7, 1, 'before') === null && Releases::screen($pdo, 7, 0, 'x') === null);
-$pdo->exec("UPDATE site_releases SET checks = " . $pdo->quote(json_encode(['screens' => [['page' => '/z', 'size' => 1280, 'before' => '/etc/passwd', 'after' => 'app/.env']]])) . " WHERE id = 7");
-$n = count($reads); $t('a path from outside its folder in the record is never read', Releases::screen($pdo, 7, 0, 'after') === null && Releases::screen($pdo, 7, 0, 'before') === null && count($reads) === $n);
+$t('not a JPEG: nothing', BeforeAfter::screen(7, 2, 'after') === null);
+$t('no such row or side: nothing', BeforeAfter::screen(7, 9, 'after') === null && BeforeAfter::screen(7, 1, 'before') === null && BeforeAfter::screen(7, 0, 'x') === null);
+file_put_contents("$S/app/storage/ba-screens/7.json", json_encode([['page' => '/z', 'size' => 1280, 'before' => '/etc/passwd', 'after' => 'app/.env']]));
+$n = count($reads); $t('a path from outside its folder in the kept list is never read', BeforeAfter::screen(7, 0, 'after') === null && BeforeAfter::screen(7, 0, 'before') === null && count($reads) === $n);
 $h = tv_ba_screens(7, $sc);
 $t('the fold: one line naming the pages and the sizes', str_contains($h, '<details') && str_contains($h, 'Before and after: 2 pages at 1280 and 390'));
 $t('… each screen through the staff endpoint, with its words as alt text, lazy', substr_count($h, '<img ') === 4 && str_contains($h, '/admin/api/config/releases?action=screen&amp;id=7&amp;i=0&amp;w=after') && str_contains($h, 'alt="After: /plans.php at 1280 wide"') && str_contains($h, 'loading="lazy"'));
 $t('… a new page says so instead of an empty box', str_contains($h, 'Before at 390: a new page, nothing before'));
 $t('none: nothing drawn', tv_ba_screens(7, []) === '');
-$pdo->exec("UPDATE site_releases SET checks = " . $pdo->quote(json_encode(['screens' => $sc])) . " WHERE id = 7");
+BeforeAfter::keepScreens(7, $v);
 $t('the ticket\'s release by its zip: the same fold', str_contains(tv_ba_screens_for_zip($pdo, 'plans-renew.zip'), 'Before and after: 2 pages') && tv_ba_screens_for_zip($pdo, 'nope.zip') === '');
 echo "\n$ok passed, $bad failed\n"; exit($bad ? 1 : 0);

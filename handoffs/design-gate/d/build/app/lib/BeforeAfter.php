@@ -193,6 +193,38 @@ final class BeforeAfter
                 'screens' => self::screensOf((array) ($v['screens'] ?? []), $id)];
     }
 
+    private static function screensFile(int $id): string { return __DIR__ . '/../storage/ba-screens/' . $id . '.json'; }
+
+    /** Keep a release's screens list (paths only) where its card and its ticket read it. */
+    public static function keepScreens(int $id, array $screens): void
+    {
+        $f = self::screensFile($id); if (!is_dir(dirname($f))) @mkdir(dirname($f), 0775, true);
+        @file_put_contents($f, json_encode(self::screensOf($screens, $id), JSON_UNESCAPED_SLASHES));
+    }
+
+    /** A release's kept screens: [] when its look wrote none. */
+    public static function screens(int $id): array
+    {
+        $f = self::screensFile($id); $v = is_file($f) ? json_decode((string) file_get_contents($f), true) : null;
+        return is_array($v) ? self::screensOf($v, $id) : [];
+    }
+
+    /**
+     * One kept screen's bytes (#189, part d): from the release's own list (never a path from the request), read once from
+     * GitHub (DocsRepo) and kept beside the list. $i: its row, $w: before or after. Null when it isn't there.
+     */
+    public static function screen(int $id, int $i, string $w): ?string
+    {
+        $row = self::screens($id)[$i] ?? null;
+        if (!is_array($row) || !in_array($w, ['before', 'after'], true) || (string) ($row[$w] ?? '') === '') return null;
+        $path = (string) $row[$w]; $f = dirname(self::screensFile($id)) . '/' . $id . '-' . basename($path);
+        if (is_file($f) && filesize($f) > 0) return (string) file_get_contents($f);
+        require_once __DIR__ . '/DocsRepo.php'; $raw = DocsRepo::now($path);
+        if ($raw === null || strncmp($raw, "\xFF\xD8\xFF", 3) !== 0) return null;   // a JPEG, or nothing
+        @file_put_contents($f, $raw);
+        return $raw;
+    }
+
     /** The verdict's screens, each {page, size 1280|390, who, before, after} with paths only under its release's own folder. */
     public static function screensOf(array $list, int $id): array
     {
@@ -349,6 +381,7 @@ final class BeforeAfter
             return $why === '' ? 'Release #' . $id . ': asked for its ' . $d['phase'] . ' look.' : 'Release #' . $id . ': GitHub still not asked (' . $why . ').';
         }
         $v = self::verdict($id);
+        if ($v && !empty($v['screens'])) self::keepScreens($id, $v['screens']);   // its before-and-after screens, for its card and its ticket (#189, part d)
         if ($d['phase'] === 'before' && $v && $v['phase'] === 'before-done') {
             if (empty($d['counted_before'])) { self::spend($pdo, $v['seconds']); $d['counted_before'] = 1; self::put($pdo, $id, $d); }   // once, though staging may not take it this run
             // already on staging (put there some other way): nothing to approve again, straight to its after look (#304's
