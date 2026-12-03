@@ -145,7 +145,7 @@ $t('the email is once per token and expiry date, with the token page and its lin
 // 7. the console's ticket panel draws spend and the incident tag
 $cc = (string) file_get_contents("$S/app/admin/control-console.php");
 $t('Sessions on it shows the spend', str_contains($cc, 'QueueDispatch::spend($pdo, $id)') && str_contains($cc, 'largest context'));
-$t('an incident shows its rule', str_contains($cc, "' broken'"));
+$t('an incident shows its rule in plain words, the code in its title', str_contains($cc, 'QueueDispatch::RULE_WORDS') && QueueDispatch::RULE_WORDS['R6'] === 'Hand-off rule' && QueueDispatch::SILENT_MINUTES === 720);
 
 // 8. queue.py and live-read (this repo)
 $repo = dirname(__DIR__, 2);

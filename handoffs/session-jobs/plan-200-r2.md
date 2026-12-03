@@ -42,7 +42,16 @@ Scope: `plan-2026-12-03.md` Releases item 2, as changed by #200's moves 162, 171
 6. **live-read** (move 216): `preflight: () => ['/admin/config/preflight']`, and `preflight` in live-read.yml's options.
 7. faq.md entries (R16) for 1–5, from a visitor's (staff) view.
 
-## Open: for the ADR manager (suggestions, nothing built on them until answered)
+## The ADR manager's answers (2026-12-03 ~19:51 UTC)
+
+- O-a: open as suggested; built with the set value, `SILENT_MINUTES = 720` (Jason's 12-hour stall, 0180's note of
+  2026-12-02). A shorter value is "Suggest a change to 0180's note of 2026-12-02", the PM's call at Tier 3.
+- O-b: set, as the first option ("Tests: … passed" result; none needed when Done when names no tests).
+- O-c: confirmed, R6.
+- UI/UX manager: pass (move 234); its suggestion taken: the badge reads "Hand-off rule broken", the rule's code in its title.
+- Split by the CEO (19:58): live-read's queue export and preflight read shipped on their own (PR #1940).
+
+## Open, as first asked (kept for the record)
 
 - **O-a, the silence threshold.** No decision sets it. Suggest `SILENT_MINUTES = 120`, the same as 0179's
   `GIVE_UP_MINUTES` ("nothing heard for 2 hours"); a Builder waiting on purpose (staging is one release at a time) writes
