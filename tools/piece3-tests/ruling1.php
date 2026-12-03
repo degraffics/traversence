@@ -120,7 +120,7 @@ $t('only a migration counts, never a page with the word in it', !ReleaseKind::ch
 $t('the fence still knows an insert (TeamRunner::backendFile reads insertsRows)', ReleaseKind::insertsRows($m("INSERT INTO t (a) VALUES (1)")));
 $src = (string) file_get_contents($app . '/lib/Releases.php');
 $t('rule 2 holds on changesRows alone: no insertsRows, no data_fix kind', substr_count($src, 'ReleaseKind::changesRows($files)') === 1 && !str_contains($src, 'ReleaseKind::insertsRows') && !str_contains($src, "\$kind === 'data_fix' ||"));
-$t('a high-risk territory still stops first, as a Decision Brief', strpos($src, "if (\$t3 !== '') { self::briefFor(") < strpos($src, 'ReleaseKind::changesRows($files)') && ReleaseKind::territory(['app/lib/Orders.php'], ['app/lib/Orders.php' => ["<?php\n", "<?php\n"]]) !== '');
+$t('a high-risk territory still stops first, for its Tier 4 review (a Decision Brief only on its ruling, #188)', (int) strpos($src, "if (\$t3 !== '' && (\$why4 = self::tier4Gate(") > 0 && strpos($src, "if (\$t3 !== '' && (\$why4 = self::tier4Gate(") < strpos($src, 'ReleaseKind::changesRows($files)') && ReleaseKind::territory(['app/lib/Orders.php'], ['app/lib/Orders.php' => ["<?php\n", "<?php\n"]]) !== '');
 $t('a migration that changes rows is still a high-risk territory (data), unchanged', ReleaseKind::territory(['app/migrations/2026-11-28_x.sql'], $m("UPDATE t SET a = 2")) !== '' && ReleaseKind::territory(['app/migrations/2026-11-28_x.sql'], $m("INSERT INTO t (a) VALUES (1)")) === '');
 
 // ---- (3) the review email's words
