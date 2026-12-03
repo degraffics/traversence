@@ -13,6 +13,12 @@
 //      it touches privacy or nations' land;
 //   4. the Project Manager has approved it after all of them (queue move 29: the specialists' and the PM's, never Jason's;
 //      a high-risk area escalates by tier, which QueueDispatch::scope already holds as Tier 4).
+// It builds on what's set, never beside it (R3; the ADR manager's check and the CEO, 2026-12-03): R7's design review before
+// release (the UI/UX manager, at 1280 and 390) moves earlier, to the mockup before Building; decisions/0180 §8's fidelity to
+// the approved mockup and its simplicity veto (the Cognitive Load & Simplicity Guardian 15 and the Editorial Director 12, both
+// named on every page change) apply here at the mockup and again at release, where the before-and-after check reads the
+// design rules in code (tools/page-audit/design-rules.mjs); 0180's note of 2026-12-02 (Planning cites what's set before
+// Building) is where this runs. Instant: each record is judged as it lands, an approval dispatches at once (no cadence).
 // GaugeTasks::gate asks missing() for a Work ticket at Planning, so a person's move and QueueDispatch's Pre-Build Scope Gate
 // both see the same hold, in words a person acts on. The PM can say a ticket changes no page ("notpage", with its reason) or
 // that one does ("page"); otherwise the ticket's words decide (EditorialDirector::SCREEN and the paths it names). Records
@@ -96,7 +102,7 @@ final class DesignGate
     /** The specialists the PM's rule names for a page-changing ticket, before its own adds and take-offs: slug => why. */
     public static function proposed(array $r): array
     {
-        $w = self::words($r); $out = ['cognitive-load' => 'every page change', 'content-editor' => 'every page whose words people read'];
+        $w = self::words($r); $out = ['cognitive-load' => 'every page change: the simplicity veto (0180 §8)', 'editorial-director' => 'every page change: the simplicity veto (0180 §8)', 'content-editor' => 'every page whose words people read'];
         $kinds = [];
         foreach (self::paths($w) as $p) $kinds[str_starts_with($p, '/admin') ? 'admin' : (preg_match('#^/(user/|business/|dashboard\.php)#', $p) ? 'member' : 'public')] = true;
         if (preg_match('/\b(admin|staff|control board|work queue|pulse)\b/i', $w)) $kinds['admin'] = true;
