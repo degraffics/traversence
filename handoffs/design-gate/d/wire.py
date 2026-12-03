@@ -14,7 +14,7 @@ old = """                . '</summary><ul class="ak-note" style="list-style:none
 assert s.count(old) == 1, 'sections: the checks fold'
 s = s.replace(old, """                . '</summary><ul class="ak-note" style="list-style:none;padding-left:.2rem;margin:.3rem 0">' . $cl . '</ul></details>';
             // its pages at 1280 and 390, before and after, as the check saw them (queue move 25, part d)
-            if (!empty($c['screens'])) { require_once __DIR__ . '/ba-screens.php'; $h .= tv_ba_screens((int) $r['id'], (array) $c['screens']); }
+            require_once __DIR__ . '/../lib/BeforeAfter.php'; if ($sc = BeforeAfter::screens((int) $r['id'])) { require_once __DIR__ . '/ba-screens.php'; $h .= tv_ba_screens((int) $r['id'], $sc); }
         }
         // what can be done now""")
 open(os.path.join(build, 'app', 'admin', 'sections.php'), 'w', encoding='utf-8').write(s)

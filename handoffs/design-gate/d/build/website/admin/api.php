@@ -507,7 +507,7 @@ try {
                 exit;
             }
             if ($act === 'screen') {   // a before-and-after screen at 1280 or 390 (queue move 25, part d): staff, from the release's own record
-                $img = Releases::screen($pdo, (int) ($in['id'] ?? 0), (int) ($in['i'] ?? -1), (string) ($in['w'] ?? ''));
+                require_once __DIR__ . '/../../app/lib/BeforeAfter.php'; $img = BeforeAfter::screen((int) ($in['id'] ?? 0), (int) ($in['i'] ?? -1), (string) ($in['w'] ?? ''));
                 if ($img === null) Response::error('That screen isn\'t kept for this release (screens are kept for the newest 40 releases).', 404);
                 header('Content-Type: image/jpeg'); header('Content-Length: ' . strlen($img)); header('Cache-Control: private, max-age=86400'); header('X-Content-Type-Options: nosniff');
                 echo $img;

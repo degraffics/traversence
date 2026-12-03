@@ -619,6 +619,81 @@
    },
    "n": 66,
    "at": "2026-12-03T12:39:12Z"
+  },
+  {
+   "session": "UI/UX manager (session_01CXLi5iFFo2GAJHGaCpbpQK)",
+   "id": 186,
+   "design": {
+    "kind": "mockup",
+    "ref": "design/work-queue-table/work-queue-1280.png design/work-queue-table/work-queue-390.png design/work-queue-table/work-queue-assign-1280.png design/work-queue-table/work-queue-assign-390.png design/work-queue-table/work-queue-toast-1280.png design/work-queue-table/work-queue-toast-390.png",
+    "note": "Mockup: page, Assign menu and toast at 1280 and 390; notes in design/work-queue-table/README.md"
+   },
+   "n": 67,
+   "at": "2026-12-03T12:41:14Z"
+  },
+  {
+   "session": "Design-gate Builder (session_01CXLi5m7Hf5kGC9q9DnCuXJ)",
+   "id": 189,
+   "record": {
+    "kind": "release",
+    "body": "ba-screens.zip sent (PR #1871 merged): part d, site side",
+    "role": ""
+   },
+   "n": 68,
+   "at": "2026-12-03T12:41:47Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5iCdnq53AU3mLSTS9w)",
+   "new": {
+    "gauge": "area:records",
+    "what": "The approval matrix: one ironclad table of who can propose and approve each kind of change, read by every gate, so agents and the system work on their own",
+    "why": "Jason, 2026-12-03: 'the biggest addition to what we are working on right now is the who can approve what. This must be ironclad so our system and agents can work autonomously.' (1) The ADR manager compiles the matrix from what's already set, citing each source: 0180's five tiers, V12 roles and the decision tree, 0178 money, 0180 \u00a74 and \u00a74.1, 0179 publishing, 0066, R5, R20, R3a (an approved plan au",
+    "source": "CEO session_01CXLi5iCdnq53AU3mLSTS9w",
+    "goal": "",
+    "done_when": "The matrix is approved by Jason once and lives in one code table; every gate reads it; every refusal names who can approve; a test per row proves it"
+   },
+   "n": 69,
+   "at": "2026-12-03T12:43:33Z"
+  },
+  {
+   "id": 184,
+   "record": "decision",
+   "note": "Jason, 2026-12-03: 'bookkeeper is documentation not money handling.' The Bookkeeper stays out of the money territory: it only reads and reports (T4 read/prep, no money moves, no QuickBooks posting), so its changes take the normal release path, with the Accounting Manager reviewing any change to how figures are calculated (Tier 3, its lane) and no CFO hold. It joins the money territory, by a plan, only if it ever gains a write: posting, marking paid or reconciled, refunds or credits. The guard: any write to order, payment or ledger tables or to QuickBooks from its files fails its checks. No tree change is needed now.",
+   "session": "CEO (session_01CXLi5iCdnq53AU3mLSTS9w)",
+   "n": 70,
+   "at": "2026-12-03T12:44:53Z"
+  },
+  {
+   "what": "The approval matrix: one ironclad table of who can propose and approve each kind of change, read by every gate, so agents and the system work on their own",
+   "record": "decision",
+   "note": "Row to carry (Jason, 2026-12-03): financial records that only read and report (the Bookkeeper) are documentation, not money handling: the Accounting Manager reviews calculation changes (Tier 3); money handling (moves, posts, refunds, credits) stays Tier 4 CFO plus 0180 \u00a74's human check.",
+   "session": "CEO (session_01CXLi5iCdnq53AU3mLSTS9w)",
+   "n": 71,
+   "at": "2026-12-03T12:44:53Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5iCdnq53AU3mLSTS9w)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Project: the Bookkeeper module, standalone to industry standard first, then plugged into our platform and outside services",
+    "why": "Jason, 2026-12-03: 'we must have industry standard practices in place because it is a standalone module as well as a module capable of plugging into outside services. We must look at this first as a self-containing module with its abilities and standards, then as how it plugs into our own system/platform and conforms to how we process, support, and require it to interact.' Builds on 0166 (our own ",
+    "source": "CEO session_01CXLi5iCdnq53AU3mLSTS9w",
+    "goal": "",
+    "done_when": "The standard is written and approved; the module passes its own tests on its own; it conforms to the platform's rules; each connector works through its adapter within the service's limits; every stage has its tickets and passed checks"
+   },
+   "n": 72,
+   "at": "2026-12-03T12:51:47Z"
+  },
+  {
+   "session": "Design-gate Builder (session_01CXLi5m7Hf5kGC9q9DnCuXJ)",
+   "id": 189,
+   "record": {
+    "kind": "outcome",
+    "body": "All four parts out. (a) design gate live #395 (Sync 12:37); (d) screens on the card and ticket live #396 (Sync 12:52); (b) design rules in every look, (c) Done-when checks (release.json done_when), (d) screens written by the look: merged in main via PR #1859 (beforeafter.yml, design-rules.mjs, ba-screens.mjs; full suite 50/50). Tests: gate 34, screens 12, design-rules 33, done-when 10, ba-screens 6. Open suggestions for the UI/UX manager: text \u226511px, public reading level \u2264 grade 8; white on #C85A17 is 4.26:1 (a UI/UX ticket). Ready for Confirmation.",
+    "role": ""
+   },
+   "n": 73,
+   "at": "2026-12-03T12:54:04Z"
   }
  ]
 }

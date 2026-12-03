@@ -296,6 +296,10 @@ at 6:00 and 18:00 UTC or on demand (its workflow's Run button), committing the r
   Pulse case take him to staging, where UI, UX and Functional each need Approve before Publish opens; his "needs changes"
   notes come back in its record (`deliveries/releases/`). Watch for its
   "Release #N: Live" record commit, then run the sync. Upload on the site manager is the fallback.
+- **A release that draws pages names its ticket's Done when as checks** (queue move 25, part c, 2026-12-03): `release.json`'s
+  `"done_when": [{"page": "/admin/…", "shows" | "absent" | "selector": "…", "what": "the Done-when line", "size": "both",
+  "who": "executive"}]` (`reach.py`'s `done_when_checks`; `send.py` refuses malformed ones and notes a page release without
+  any). The look runs them on staging with "nothing got worse" and the design rules (`design-rules.mjs`); one failing blocks.
 - **Staging is live in safe mode** (decisions/0165): every new table names its class in `app/lib/staging-tables.php`
   (zip check R14) and every new outside call asks `StagingGate::hold()` first (R13); tests in `tools/staging-tests/`.
 - **Delivering:** the release's publish writes to the server; the sync updates OneDrive. Since 2026-11-13 only releases change the

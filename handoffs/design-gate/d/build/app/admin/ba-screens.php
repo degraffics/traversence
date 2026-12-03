@@ -1,7 +1,7 @@
 <?php
 // app/admin/ba-screens.php — a release's before-and-after screens at 1280 and 390 (the Work-queue ticket of queue move 25,
 // part d): the pages it draws, as the before-and-after check saw them on staging just before the change and after it
-// (tools/page-audit/ba-screens.mjs; BeforeAfter::screensOf; Releases::screen serves each to staff). Shown on the release's
+// (tools/page-audit/ba-screens.mjs; BeforeAfter keeps the list and serves each to staff). Shown on the release's
 // card (the Releases page) and on its ticket (the Work queue's ticket page). Folded: one line until opened.
 declare(strict_types=1);
 
@@ -35,10 +35,9 @@ function tv_ba_screens_for_zip(PDO $pdo, string $zip): string
 {
     if (trim($zip) === '') return '';
     try {
-        require_once __DIR__ . '/../lib/Releases.php';
+        require_once __DIR__ . '/../lib/BeforeAfter.php';
         $st = $pdo->prepare('SELECT id FROM site_releases WHERE zip_name = ? ORDER BY id DESC LIMIT 1'); $st->execute([trim($zip)]);
         $id = (int) $st->fetchColumn(); if (!$id) return '';
-        $r = Releases::get($pdo, $id);
-        return tv_ba_screens($id, (array) ($r['checks']['screens'] ?? []));
+        return tv_ba_screens($id, BeforeAfter::screens($id));
     } catch (Throwable $x) { error_log('ba screens: ' . $x->getMessage()); return ''; }
 }
