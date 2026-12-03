@@ -424,6 +424,28 @@
    "session": "CEO (session_01CXLi5iCdnq53AU3mLSTS9w)",
    "n": 46,
    "at": "2026-12-03T11:59:25Z"
+  },
+  {
+   "what": "Design before build, with the specialists: each ticket's plan and mockups are checked by the right specialist roles before any code, and the look checks that the release does what was asked",
+   "record": {
+    "kind": "decision",
+    "role": "Design-gate Builder",
+    "body": "Suggest a change to decisions/0058 \u00a711: two numbers the design rules need aren't set: (1) the smallest text, 11px (the design reference's smallest, design/control-board-layout-reference.html); (2) plain words on public pages at US grade 8 or below (Flesch\u2013Kincaid), the Editor's reading level (move 27). Coded in tools/page-audit/design-rules.mjs (TYPE_MIN, READING_MAX) as worse-only: they block only what a release makes worse, never a page as it stands. Also found: white on Burnished Copper #C85A17 is 4.26:1, under the 4.5:1 css-theme-brand.md sets: the brand's primary button text fails its own contrast rule (Site health will list it; a fix is a ticket for the UI/UX lane)."
+   },
+   "session": "Design-gate Builder (session_01CXLi5m7Hf5kGC9q9DnCuXJ)",
+   "n": 47,
+   "at": "2026-12-03T12:06:11Z"
+  },
+  {
+   "what": "Design before build, with the specialists: each ticket's plan and mockups are checked by the right specialist roles before any code, and the look checks that the release does what was asked",
+   "record": {
+    "kind": "files",
+    "role": "Design-gate Builder",
+    "body": "Part b\u2013d, look side (PR #1859, https://github.com/degraffics/traversence/pull/1859): tools/page-audit/design-rules.mjs (new), page-check.mjs, rendered.mjs, beforeafter.mjs (rules design and done), reach.py (done_when_checks), send.py (refuses malformed done_when), ba-screens.mjs (new), .github/workflows/beforeafter.yml (screens with the verdict), tests design-rules (33), done-when (10), ba-screens (6), playbook line. Site part next: (a) the design gate in GaugeTasks::gate / QueueDispatch::scope, and the screens on the release card and the ticket, once queue-dispatch.zip is live (its files are the overhaul Builder's claims)."
+   },
+   "session": "Design-gate Builder (session_01CXLi5m7Hf5kGC9q9DnCuXJ)",
+   "n": 48,
+   "at": "2026-12-03T12:06:11Z"
   }
  ]
 }
