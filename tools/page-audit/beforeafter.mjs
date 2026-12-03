@@ -9,7 +9,9 @@
 //            [--expected exp.json] [--release N] [--out verdict.json]
 //            two looks before (what differs between them moves on its own and never counts) against the look after; the
 //            four rules (§2). A problem already there before is noted, never blocking. exp.json: {"pages": [...],
-//            "also_changes": [{"page", "why"}], "held": {"hashes": [...]} | {"error": why}}.
+//            "also_changes": [{"page", "why"[, "fewer": "rows"|"cards"|"pins"|[...], "at_least": n]}], "held": {"hashes": [...]} |
+//            {"error": why}}. "fewer" with "at_least" names an intended drop on that page: a note ("named"), not a block, while
+//            the page keeps at least n (move 185); below n, or at 0, it blocks.
 //   held     node tools/page-audit/beforeafter.mjs held --out held.json
 //            the names the site holds back (0066) as keyed hashes only, from staging's /api/held-hashes.php (P3-5; Jason,
 //            2026-11-25, Brief B: "a locked read against live-protected places rather than adding fake test records").
@@ -327,6 +329,41 @@ export function priorMissed(dir, release) {
   return out;
 }
 
+// A page as the release names it, the way the look names it: its path (the CEO's Tier 3 review, 2026-12-03: a page and any ?tab
+// view of it are the same page). A full address on our sites (traversence.com, staging.trvgo.us) counts as its path; a trailing
+// slash, /index.php, a query, a #anchor and %-escapes don't make it another page. A full address elsewhere, //host/…, a
+// relative path or anything unreadable names nothing ('')
+export const OUR_HOSTS = /^(www\.)?(traversence\.com|staging\.trvgo\.us)$/i;
+export function pageKey(u) {
+  const s = String(u ?? '').trim(); if (!s) return '';
+  let x; try { x = new URL(s, 'http://x'); } catch { return ''; }
+  if (/^[a-z][a-z0-9+.-]*:/i.test(s) && !(/^https?:$/.test(x.protocol) && OUR_HOSTS.test(x.hostname))) return '';
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(s) && (!s.startsWith('/') || s.startsWith('//'))) return '';   // //host/… is another site
+  let p = x.pathname.replace(/\/index\.php$/, '/'); if (p.length > 1) p = p.replace(/\/+$/, '');
+  try { p = decodeURI(p); } catch { /* kept as it is */ }
+  return p;
+}
+export const samePage = (named, url) => { const a = pageKey(named); return a !== '' && a === pageKey(url); };
+// The release's also_changes entry that names fewer <kind> on this page: null when none does (the drop blocks as ever);
+// {ok, at_least, why} when the drop is named and above its floor; {miss} when it's named but still blocks (no floor, below
+// the floor, none left). Each entry needs a page, a reason ("why"), the kinds ("fewer": "rows", or a list of rows, cards,
+// pins) and "at_least", a whole number of 1 or more: what the page must still hold after
+export function fewerNamed(also, url, kind, after) {
+  for (const x of Array.isArray(also) ? also : []) {
+    if (!x || typeof x !== 'object' || !samePage(x.page, url)) continue;
+    const kinds = [].concat(x.fewer ?? []).map(String);
+    if (!kinds.includes(kind)) continue;
+    const why = String(x.why ?? '').trim().slice(0, 200);
+    if (!why) return { miss: 'with no reason ("why")' };
+    const floor = typeof x.at_least === 'number' ? x.at_least : (/^\d+$/.test(String(x.at_least ?? '')) ? Number(x.at_least) : NaN);
+    if (!Number.isInteger(floor) || floor < 1) return { miss: 'with no "at_least" floor of 1 or more' };
+    if (after <= 0) return { miss: 'none are left' };
+    if (after < floor) return { miss: `below its floor of ${floor}` };
+    return { ok: true, at_least: floor, why };
+  }
+  return null;
+}
+
 export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.token || CHECK_TOKEN) {
   const B = new Map(b1.results.map(f => [key(f), f])), B2 = new Map(b2.results.map(f => [key(f), f]));
   const A = new Map(a.results.map(f => [key(f), f]));
@@ -342,6 +379,18 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
   if (heldUnread) notes.push('0066 not checked: the held names couldn\'t be read (' + String(exp.held.error).slice(0, 120) + ')');
   else if (!exp.held) notes.push('0066: no held names given to this run (held.json)');
   const block = (rule, f, what, before = '', after = '') => blocks.push({ rule, rule_name: RULES[rule], advocate: f.advocate, who: f.who, page: f.url, size: f.size, what, before: String(before).slice(0, 300), after: String(after).slice(0, 300) });
+  // fewer cards, rows or pins: missing data (rule 3), unless the release named that drop on that page with a floor (also_changes
+  // [{page, why, fewer, at_least}], move 185; #201's Builder's v2, accepted in the CEO's Tier 3 review, 2026-12-03): then a note,
+  // "named by the release", and an entry in the verdict's "named" (the release's card shows them later, move 209). Below the floor,
+  // or none left, it still blocks
+  const named = [];
+  const fewer = (f, k, n0, n1) => {
+    const m = fewerNamed(exp.also_changes, f.url, k, n1);
+    if (m && m.ok) {
+      named.push({ who: f.who, page: f.url, size: f.size, kind: k, before: n0, after: n1, at_least: m.at_least, why: m.why });
+      notes.unshift(`${key(f)}: fewer ${k} (${n0} before, ${n1} after, at least ${m.at_least}), named by the release: ${m.why}`);
+    } else block('data', f, `Fewer ${k}: ${n0} before, ${n1} after` + (m ? ` (named by the release, but ${m.miss})` : ''), n0, n1);
+  };
   for (const who of Object.keys(a.signins || {})) {
     if (a.signins[who] !== 'ok' && (b1.signins || {})[who] === 'ok') blocks.push({ rule: 'access', rule_name: RULES.access, who, page: '(sign-in)', size: '-', what: 'This test account could sign in before and can\'t after', before: 'ok', after: a.signins[who] });
     else if (a.signins[who] !== 'ok') notes.push(`${who} couldn't sign in before or after (${a.signins[who]}): its views weren't checked`);
@@ -403,7 +452,7 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
       const n = 1 + ((exp.skips || {})[key(f)] || 0);
       notes.push(`${key(f)}: its before looks timed out (part of the page drawn) and it opened in full after, on a page this release doesn't reach: access, 0066 and errors read; drift and layout not compared (${n} in a row${n >= 3 ? ': a ticket for the IT Manager\'s (11) lane' : ''}; staging is slow there)`);
       if (n >= 3) tickets.push({ lane: 'IT Manager (11)', what: `${f.url} (${f.who}, ${f.size}): its before look timed out ${n} releases in a row, so drift and layout there go unchecked`, why: 'the CTO\'s Tier 4, 2026-11-27: no page unchecked forever', release: String(release) });
-      for (const k of ['cards', 'rows', 'pins']) if ((f.ba?.[k] || 0) < (b.ba?.[k] || 0)) block('data', f, `Fewer ${k}: ${b.ba[k]} before, ${f.ba[k]} after`, b.ba[k], f.ba[k]);
+      for (const k of ['cards', 'rows', 'pins']) if ((f.ba?.[k] || 0) < (b.ba?.[k] || 0)) block('data', f, `Fewer ${k}: ${b.ba[k]} before, ${f.ba[k]} after`, b.ba[k], f.ba[k]);   // strict: a named drop is read only on a full look
       continue;
     }
     // 2. layout or phone
@@ -435,7 +484,7 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
     const bc = new Map((b.ba?.controls || []).map(c => [c.n + '→' + c.h, c])); const fc = new Map((f.ba?.controls || []).map(c => [c.n + '→' + c.h, c]));
     for (const [k2, c] of bc) if (!c.d && fc.has(k2) && fc.get(k2).d && !(bb && new Map((bb.ba?.controls || []).map(x => [x.n + '→' + x.h, x])).get(k2)?.d)) block('layout', f, 'A control that worked is greyed now: ' + c.n, 'enabled', 'disabled');
     // 3. missing data
-    for (const k of ['cards', 'rows', 'pins']) if ((f.ba?.[k] || 0) < (b.ba?.[k] || 0) && !moving(x => x.ba?.[k])) block('data', f, `Fewer ${k}: ${b.ba[k]} before, ${f.ba[k]} after`, b.ba[k], f.ba[k]);
+    for (const k of ['cards', 'rows', 'pins']) if ((f.ba?.[k] || 0) < (b.ba?.[k] || 0) && !moving(x => x.ba?.[k])) fewer(f, k, b.ba[k] || 0, f.ba?.[k] || 0);
     const t0 = b.ba?.totals || [], t1 = f.ba?.totals || [];
     if (t0.length && Math.max(...t1, 0) < Math.max(...t0) && !moving(x => x.ba?.totals)) block('data', f, `A list holds fewer: ${Math.max(...t0)} before, ${Math.max(...t1, 0)} after`, Math.max(...t0), Math.max(...t1, 0));
     // 4. drift: a page that changed (beyond what moves on its own) that the change doesn't name
@@ -504,7 +553,7 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
   return { release: String(release), at: new Date().toISOString(), verdict: uniq.length ? 'block' : (incomplete ? 'incomplete' : 'pass'),
     first: uniq[0] ? `${uniq[0].rule_name}: ${uniq[0].what} (${uniq[0].who}, ${uniq[0].page}, ${uniq[0].size})` : '',
     blocks: uniq.slice(0, 50), blocks_total: uniq.length,
-    done_when: dw.map((c, i) => ({ what: c.what, page: c.page, ok: doneRead[i] ? doneOk[i] : null })), notes: notes.slice(0, 30), far: far.slice(0, 10), tickets: tickets.slice(0, 10), audit: audit.slice(0, 50), views: a.results.length, seconds: (b1.seconds || 0) + (b2.seconds || 0) + (a.seconds || 0) };
+    done_when: dw.map((c, i) => ({ what: c.what, page: c.page, ok: doneRead[i] ? doneOk[i] : null })), notes: notes.slice(0, 30), named: named.slice(0, 20), far: far.slice(0, 10), tickets: tickets.slice(0, 10), audit: audit.slice(0, 50), views: a.results.length, seconds: (b1.seconds || 0) + (b2.seconds || 0) + (a.seconds || 0) };
 }
 
 // ---- command line ----------------------------------------------------------------------------------------------------
