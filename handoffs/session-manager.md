@@ -704,3 +704,5 @@ steps 2–7 (#130–#147).
   - (2) On the first design_due that names specialists, the session manager starts one "Specialist reviewer" session (not one per role). It takes each named role in turn and records each verdict separately on the ticket, every veto kept (0180 §8). It may draft with the Batch API. It is archived after a day idle and restarted on the next design_due.
   - (3) The PM's approval is the site's code once every role has passed; there is no PM session.
   - (4) Every session started names its ticket (#189, or the ticket under review), and the CEO is told before any start.
+
+- 2026-12-03 15:04 UTC, Jason's ruling, relayed by the CEO: "Notice should alert and trigger response so only what info is required to do that." No session (CEO, session manager or Builder) sends Jason a push or an email unless he must act. That means a Tier 5 ruling, a step only he can take, or something broken that only he can fix. Each notice holds only what he needs to act, plus the link to the exact place. No status or "it's live" notices. The site-side template change is ticketed (the newest queue move). Every new session's opening order carries this rule.
