@@ -723,3 +723,5 @@ steps 2–7 (#130–#147).
   - #194 part 2 and the approval matrix's remaining wiring go with whichever Builder finishes approval-matrix-2.
 
 - 2026-12-03 15:11 UTC, Jason's rule, now part of R6, relayed by the CEO: builds are scoped to hand-off points. Each ticket is split into releases small enough to finish under 200k context, with one fresh Builder per release. A session hands off only at a release boundary (live, synced, claims returned, hand-off file written), never mid-build. A session nearing 200k finishes its current release, then hands off. The session manager splits each next ticket into releases when it plans the Builder.
+
+- 2026-12-03 15:28 UTC, Jason's direction (R4; from a screenshot of a Builder writing chat text: "This does not look like its working silently"), relayed by the CEO and recorded on #200. Silence is enforced when a session starts. Every `create_session` carries `append_system_prompt`: "R4: write nothing in your own chat; end every turn with no text; status only via tool calls, ticket record moves, and one short send_message to the session manager per result." The opening prompt repeats it. The session manager follows it too.
