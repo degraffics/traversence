@@ -1,0 +1,54 @@
+{
+    "id": 403,
+    "title": "Release watch: the site starts the 3-way sync on Live, byte-checks it, and tickets stuck or withdrawn releases",
+    "why": "#200 release 1 (handoffs/session-jobs/plan-2026-12-03.md, Releases 1, O1 and Incidents; queue moves 115-118): R0, the platform's code does the routine work; R10, the sync after each publish, one run at a time; R20, 'live' only when synced and byte-checked; R38, events first, the timer only as the fallback. Moves what the session manager and the hourly check did by hand into releases_tick.",
+    "proposals": "",
+    "zip": "release-watch.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq.md": {
+            "sha": "81ebbfd0067e88b6d95d9ed7f6e5c8b1143cf05f44a4f9ea54e5388f9b41ac88",
+            "size": 518309,
+            "live_was": "382d61ba5f55a4a80db78127da2d0f4ae443c3efa81e7906461180efae8f823a"
+        },
+        "app/lib/ReleaseWatch.php": {
+            "sha": "1f372d4233d0303c04e7b05e311ebccd9ec9e8a5b2a3212272e0e157d4eec425",
+            "size": 30521,
+            "live_was": null
+        },
+        "app/lib/Scheduler.php": {
+            "sha": "ca820fb4a8d50bd6418dc9b7244eb7a26d824535f03d9990d401aa5f115f63d7",
+            "size": 38853,
+            "live_was": "76a794bb5d9652c54a13ab808cda346347c6e3788b2410eacb1dfa884be3cab3"
+        },
+        "app/lib/BeforeAfter.php": {
+            "sha": "1680990df5717c72dab724d575c821170d99fccef7769a915ea65d4d6a25d20c",
+            "size": 37611,
+            "live_was": "b872cce298d3b4481d502ac7ab959c10fa259025e57303be8839d6882d3cccda"
+        },
+        "app/lib/Releases.php": {
+            "sha": "79752d6dc392f40432d0fabfe4e36caf0ef7bd9a1d4f38dba42395ad7bbc15df",
+            "size": 172199,
+            "live_was": "be6a46fbca96ef40a197d7667da590873a62b2b979785070590effd6693d3226"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-03T15:58:28+00:00",
+            "by": 0,
+            "msg": "Uploaded release-watch.zip: 5 files."
+        }
+    ]
+}
