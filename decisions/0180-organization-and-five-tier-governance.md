@@ -558,3 +558,5 @@ at once, never queued for a cadence.
 9. **Who approves a plan (G14):** Tiers 1–2 the Project Manager (8); Tier 3 the area's middle manager; Tier 4 its
    executive; Tier 5 the Founder.
 Money stays under §4.1 and 0178 (0178's note of 2026-12-03); 0066 and access checks always apply. The whole table: `handoffs/approval-matrix/matrix-2026-12-03.md` (approved, locked, changed only by a plan).
+
+**Note (Jason, 2026-12-03 ~20:45 UTC, through the CEO: "there is no it manager"; recorded under CLAUDE.md R0, the system builds its own knowledge):** a ticket is never laned to a standby role (Jason, 2026-12-03). The IT Manager (11) is retired (G1 above), so `it-manager` is no lane for new work, whatever `TV_WQ_ALIAS` shows. Open, not set here: how a lane maps to an active role while its middle manager is on standby (`TeamRoster::LANES` admits only the seven middle-manager lanes, and of them only the Project Manager (8) is active, per R1's roster). Bringing a role online stays the Founder's with the CEO (R1's roster; the approval matrix's standby/active row).
