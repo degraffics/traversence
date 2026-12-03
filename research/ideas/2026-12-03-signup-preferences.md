@@ -44,3 +44,13 @@ domain with the Commission's seal):
 Worth copying if we ever verify people (a Tier 5 spend, R36; biometric data is high-risk territory, 0180): our seal
 over a provider's flow, consent split into required vs voluntary, our own explainer before the browser's camera prompt,
 automatic capture, one step per screen, and a clear end state.
+6. **Back of the ID**, then **a selfie** (taken automatically; "neutral expression, balanced light, no glasses or
+   hats"), then **Verifying identity** (selfie beside the ID photo) → **Matched! Liveness success** → "see your account
+   screen for your status".
+7. On the account screen: a progress ring (email and phone verified → identity verified) and, at the end, a
+   "Congratulations, your account is now verified" with a badge on the account.
+
+**A lesson from Jason's own run:** it first failed because the profile said "DeGraff" and the ID said "DE GRAFF" (a
+space and capitals). The message named both versions and said how to fix it, so it took one retry, but a match that
+ignored spaces, capitals and punctuation would have passed first time. If we ever compare names (claims, INFORM, the
+Seller Agreement's identity), compare them normalised and show both versions when they differ.
