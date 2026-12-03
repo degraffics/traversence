@@ -3,20 +3,6 @@
   {
    "new": {
     "gauge": "area:gate-money",
-    "what": "M04: Refunded orders' tickets still admit",
-    "why": "Wave 3 live check 2026-12-03 (m04 f04, extract-money.md): No code sets status=refunded; a gateway refund leaves the order paid, so its tickets still admit at check-in. Evidence: traverse-3way-sync main sync-app/lib/KindCheckout.php:273; sync-app/lib/MarketCheckout.php:518,574,810.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-KindCheckout-php/f04",
-    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/KindCheckout.php:273 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 256,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-money",
     "what": "M05: Rental deposit refund or capture can run twice",
     "why": "Wave 3 live check 2026-12-03 (m05 f05, extract-money.md): pay_mode read from a stale unlocked row; money moves, then an unconditional UPDATE; two submissions with different damage get different keys. Evidence: traverse-3way-sync main sync-app/lib/MarketCheckout.php:726,732-734.",
     "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-MarketCheckout-php/f05",
@@ -3707,7 +3693,20 @@
    "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
    "n": 655,
    "at": "2026-12-03T20:33:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jwKMD5BeM7zQyYqFk)",
+   "id": 218,
+   "design": {
+    "kind": "review",
+    "role": "uiux-manager",
+    "verdict": "changes",
+    "ref": "https://github.com/degraffics/traversence/tree/claude/ein-identity/design/company-identity",
+    "note": "Company identity (claude/ein-identity, move 652). Fix: (1) the EIN and CP 575 section headings render in the browser's default serif; use the admin kit's section heading like 'Legal identity'. (2) 'Who did what, and who saw it' is a squashed card with the count run into the title ('saw it18 entries'); give it the fold's \u25b8 summary with a gap, and at 390 the count on its own line. (3) Finance view: the entry box and its eye stay live while Replace is greyed; R26 says don't offer what the account can't use, so for Finance show no entry box, just the line 'Only the Founder enters or changes the company's EIN'. (4) 'ending 0199 ,' has a stray space before the comma. (5) Same state words: 'On record' (EIN) vs 'On the record' (CP 575), pick one. (6) 'licences' to 'licenses' (US). (7) R17: below 768 the cards should run edge to edge (tv-bleed, 3px); here they sit in 20px gutters. (8) R27: times show 'UTC'; confirm they go through data-tv-time and show in the viewer's zone, labelled. Passes: Show full number with 'Hides in N s' and Hide, the reasons on greyed actions, the IRS two-week note, no sideways scroll at 390."
+   },
+   "n": 656,
+   "at": "2026-12-03T20:33:18Z"
   }
  ],
- "last_n": 655
+ "last_n": 656
 }
