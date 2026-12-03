@@ -304,6 +304,9 @@ final class BeforeAfter
         return $msg;
     }
 
+    /** The one-time move to every 10 minutes it was (2026-11-27), now tickPace's: kept so callers of the old name still work. */
+    public static function tickLine(PDO $pdo): string { return self::tickPace($pdo); }
+
     private static function staging(): bool { require_once __DIR__ . '/Staging.php'; return Staging::here(); }
 
     /** Why staging can't be looked at now ('' when it can): a fresh copy going in, or one that stopped part way. */
