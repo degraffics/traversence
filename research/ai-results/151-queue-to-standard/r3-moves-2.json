@@ -1,0 +1,159 @@
+[
+ {
+  "id": 103,
+  "lane": "it-manager"
+ },
+ {
+  "id": 106,
+  "lane": "it-manager"
+ },
+ {
+  "id": 107,
+  "lane": "it-manager"
+ },
+ {
+  "id": 113,
+  "lane": "it-manager"
+ },
+ {
+  "id": 175,
+  "lane": "it-manager"
+ },
+ {
+  "id": 175,
+  "record": {
+   "kind": "decision",
+   "body": "Lane it-manager (the ADR manager: no Data & Trust Governance slug in TeamRoster::LANES; 0180 G1 gives roles 23–25 to that Lead, the IT Manager's other half). Gap: the V12 lanes in code, already its own ticket. #151.",
+   "role": "Project Manager (8)"
+  }
+ },
+ {
+  "id": 103,
+  "record": {
+   "kind": "decision",
+   "body": "Lane it-manager: set (the ADR manager; live TV_WQ_ALIAS maps IT Manager to Release & QA Engineering Lead, sync-app/admin/control-console.php:1753; 0180 G1 note, roles 20–22). #151.",
+   "role": "Project Manager (8)"
+  }
+ },
+ {
+  "id": 106,
+  "record": {
+   "kind": "decision",
+   "body": "Lane it-manager: set (the ADR manager; live TV_WQ_ALIAS maps IT Manager to Release & QA Engineering Lead, sync-app/admin/control-console.php:1753; 0180 G1 note, roles 20–22). #151.",
+   "role": "Project Manager (8)"
+  }
+ },
+ {
+  "id": 107,
+  "record": {
+   "kind": "decision",
+   "body": "Lane it-manager: set (the ADR manager; live TV_WQ_ALIAS maps IT Manager to Release & QA Engineering Lead, sync-app/admin/control-console.php:1753; 0180 G1 note, roles 20–22). #151.",
+   "role": "Project Manager (8)"
+  }
+ },
+ {
+  "id": 113,
+  "record": {
+   "kind": "decision",
+   "body": "Lane it-manager: set (the ADR manager; live TV_WQ_ALIAS maps IT Manager to Release & QA Engineering Lead, sync-app/admin/control-console.php:1753; 0180 G1 note, roles 20–22). #151.",
+   "role": "Project Manager (8)"
+  }
+ },
+ {
+  "id": 13,
+  "adrs": [
+   "0179"
+  ]
+ },
+ {
+  "id": 13,
+  "record": {
+   "kind": "decision",
+   "body": "Rests on CLAUDE.md R35 (cron jobs in Scheduler::JOBS through the cPanel API) and R38 with 0179's R38 note (fixed timers are fallbacks). Respreading cron times is not territory 2 (0180 §4): Tier 2–3, unless it runs a migration or data UPDATE, then Tier 4 (the ADR manager, #151).",
+   "role": "Project Manager (8)"
+  }
+ },
+ {
+  "id": 114,
+  "adrs": [
+   "0181"
+  ]
+ },
+ {
+  "id": 114,
+  "record": {
+   "kind": "decision",
+   "body": "Rests on 0181 §1 gate 6 (line 45: the per-page noindex holds on live, then the lock is lifted on Jason's date) and 0181 §4, the search lock (lines 86–91: lifting it is Jason's call alone). The ADR manager, #151.",
+   "role": "Project Manager (8)"
+  }
+ },
+ {
+  "new": {
+   "gauge": "area:gate-paths",
+   "what": "Stray pages: the audit report of orphan, duplicate and stray pages (part 1 of #198)",
+   "why": "Reads 0145 §1a page tree's own flags (unlisted, missing, archived but in a menu, removed but reachable, dead links; 0145 lines 125–137); no new checks. Split of #198 under R6.",
+   "source": "Split of #198 by the Project Manager (8) (R6; #151, ADR-checked)",
+   "goal": ""
+  }
+ },
+ {
+  "new": {
+   "gauge": "area:gate-paths",
+   "what": "Stray pages: each page folded into its place, one fold per release (part 2 of #198)",
+   "why": "Each fold's mockup passes the design gate before Building (DesignGate, queue move 25; 0180 note of 2026-12-03). Follows part 1's report. Split of #198 under R6.",
+   "source": "Split of #198 by the Project Manager (8) (R6; #151, ADR-checked)",
+   "goal": ""
+  }
+ },
+ {
+  "new": {
+   "gauge": "area:control-board",
+   "what": "R38 jobs: the audit list of the timed jobs (part 1 of #192, no build)",
+   "why": "The list of Scheduler::JOBS timed jobs, each marked internal or outside service. Applies R38 and 0179/0180's R38 notes. Split of #192 under R6.",
+   "source": "Split of #192 by the Project Manager (8) (R6; #151, ADR-checked)",
+   "goal": ""
+  }
+ },
+ {
+  "new": {
+   "gauge": "area:control-board",
+   "what": "R38 jobs: internal jobs move on their events (part 2 of #192)",
+   "why": "Our own system acts at once: events, not timers; the timed run only as a fallback (R38; 0179/0180 R38 notes). Split of #192 under R6.",
+   "source": "Split of #192 by the Project Manager (8) (R6; #151, ADR-checked)",
+   "goal": ""
+  }
+ },
+ {
+  "new": {
+   "gauge": "area:control-board",
+   "what": "R38 jobs: outside-service jobs run as fast as each service allows (part 3 of #192)",
+   "why": "Within rate limits, cached, batched and backed off on errors (R38). Split of #192 under R6.",
+   "source": "Split of #192 by the Project Manager (8) (R6; #151, ADR-checked)",
+   "goal": ""
+  }
+ },
+ {
+  "id": 198,
+  "record": {
+   "kind": "decision",
+   "body": "Split by the Project Manager (8) under R6 into two tickets (ADR-checked, #151): the audit report of stray pages (reads 0145 §1a's flags), then one fold per release with its mockup through the design gate. \"To Jason first\" dropped: no source.",
+   "role": "Project Manager (8)"
+  }
+ },
+ {
+  "id": 192,
+  "record": {
+   "kind": "decision",
+   "body": "Split by the Project Manager (8) under R6 into three tickets (ADR-checked, #151): the audit list of timed jobs, internal jobs on events, outside-service jobs as fast as allowed (R38).",
+   "role": "Project Manager (8)"
+  }
+ },
+ {
+  "id": 41,
+  "record": {
+   "kind": "decision",
+   "body": "Split proposed (Your cleanup, Visual fixes, Purge lists) is held: the ADR manager needs this ticket's text to check it; a purge that DELETEs records is territory 2, Tier 4, with data_reason (R11) and Undo. #151.",
+   "role": "Project Manager (8)"
+  }
+ }
+]

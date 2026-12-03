@@ -44,3 +44,24 @@ Operator: session_01CXLi5jjqnkL1P98damESiu, for the session manager. Roles: Proj
 - Still disputed: 52 (`r2/disputed.json`). Not applied: splits #41 and #192 (they passed 16, but new tickets need the ADR
   check, R3), #194 (a Builder has it), Jason's #198 (the PM wants a split). Jason's 13 tickets untouched.
 - Round 1 + round 2 cost: $0.1489.
+
+## Final round (the CEO's resolution of the 52, 2026-12-03)
+
+- Applied (moves up to 643, `r3-moves.json`, `r3-moves-2.json`): 15 held under R5 (#92–98, 102, 105, 108, 146–148, 205,
+  206); 5 to the design gate (#14, 15, 16, 115, 169); 5 asks for missing fields (#24, 89, 90, 137, 189); #235 a recorded
+  gap; #112 held for the CFO's Tier 4; lanes it-manager on #103, 106, 107, 113, 175 (175 with the V12-lanes gap); cites on
+  #13 (0179, R35, R38; Tier 2–3 unless it updates data) and #114 (0181 §1 gate 6, §4); splits #198 (2 new tickets) and #192
+  (3 new tickets), each ADR-checked. #41's split is held: the ADR manager needs its text. #229–234 wait on the CTO and CFO.
+- No new batch in this round; job total stays $0.1489.
+
+## What the system learned (final)
+
+- Run the ADR manager's "set or suggested" check before building the standard, not after: two rebuilds of `standard.md`
+  came from starting with a list that wasn't yet confirmed as set.
+- A rule-breaking proposal is better routed by rules already set (R5 hold, the design gate, an `ask` on the ticket's thread,
+  a recorded gap) than sent back for more model passes: the revise pass fixed 39 of 91, and the CEO's rules settled the 52.
+- The export should carry each ticket's text and creator. Without them, merges, splits (#41) and Jason's tickets can't be
+  decided by rule.
+- V12's lanes aren't in TeamRoster::LANES yet. Until they are, the queue's TV_WQ_ALIAS mapping (control-console.php:1753) is
+  the cited source for lanes.
+- Output size: about 1,500 output tokens a ticket for a revise, and 600 for a check, ran clean. The first pass's 450 did not.
