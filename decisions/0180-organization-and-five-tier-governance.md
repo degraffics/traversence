@@ -503,3 +503,19 @@ substance, his rules:
 
 Guardrails: AI calls on the site's own AI, inside the cap, every call counted (R36); one uploader (R31); no new sidebar item
 or orphan page (R14). Ticket: the A-fix, "Create new ticket" as a conversational intake.
+
+**Note (Jason, 2026-12-03, through the Work queue and the CEO): design before build, signed off by the specialists.**
+His words: "Design before build. this should include the agent specialists that ensure the site design is being built
+right, not just UI/UX." (queue move 25, #189); "push the design before build to the next so everything from here on is
+done right." (relayed by the CEO, ~12:15 UTC); and, recorded by the CEO for moves 27, 29 and 30: the Editor joins for
+content, legibility and readability; "I wont see it. I am not included in the visual sign off process" (the specialists
+and the Project Manager approve); "shouldnt we be using the graphic/UI/UX designer to craft mockups?".
+- A ticket that changes a page doesn't enter Building until its mockup (crafted by the UI/UX designers, 27) has a
+  recorded review by the named specialists (the Cognitive Load & Simplicity Guardian 15 and the Editorial Director 12,
+  §8's veto roles; the Editor for words, legibility and readability) and the Project Manager's (8) approval. Jason isn't
+  in the visual sign-off.
+- It moves R7's design review earlier, to the mockup before Building; §8's fidelity check then holds the build to that
+  mockup. Whether a ticket changes a page is decided from its words and paths at Planning, with the PM able to override;
+  `reach.py` still narrows the release's own look (0179's notes of 2026-11-28).
+- Suggested numbers for the design rules in code (with the UI/UX manager, on #189): text at least 11px, public pages at
+  reading grade 8 or below.
