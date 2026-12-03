@@ -25,3 +25,9 @@ on the live copy (re-add the 2 NEVER names, the 2 FAQ entries) and send (steps i
   `company-identity (this copy, origin/main)` as a block. For the Release & QA lane to ticket.
 - **Two releases touching `staging-tables.php` and `faq.md` serialise** until the first is live and synced.
 - The browser test `beforeafter.test.mjs` is too slow to gate on in a cloud session.
+
+## Added to #218 (session manager, 21:58 UTC)
+
+After #218 is live, as part of its Confirmation, put TRVGO LLC's Articles of Organization
+(`handoffs/company-identity/source/trvgo-llc-articles-of-organization-2026-12-03.pdf`; Business ID 25154308, filing
+12032612034316) on the company record through the uploader (R31), next to the CP 575.
