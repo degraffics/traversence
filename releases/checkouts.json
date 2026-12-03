@@ -172,17 +172,57 @@
   {
    "path": "app/admin/Access.php",
    "functions": [
+    "can",
     "save"
    ],
    "kind": "change",
    "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
-   "why": "#194 \u00b7 #194: refunds and credits decided by the matrix; the money paths private",
+   "why": "#194 \u00b7 #194: the goal move (#185); Founder-only matrix rows out of the Executives' shortcut",
    "since": "2026-12-03T13:17:08Z",
-   "expires": "2026-12-03T17:17:08Z",
+   "expires": "2026-12-03T18:23:42Z",
    "release": "approval-matrix.zip",
    "callers": {
     "save": [
      "website/admin/api.php"
+    ],
+    "can": [
+     "app/admin/AdminModules.php",
+     "app/admin/Workflow.php",
+     "app/admin/automation-console.php",
+     "app/admin/bookkeeper-console.php",
+     "app/admin/cleanup-console.php",
+     "app/admin/comms-console.php",
+     "app/admin/control-console.php",
+     "app/admin/crawler-console.php",
+     "app/admin/index-console.php",
+     "app/admin/job-line.php",
+     "app/admin/module-cards.php",
+     "app/admin/operations-console.php",
+     "app/admin/sections.php",
+     "app/admin/widgets.php",
+     "app/lib/Blocks.php",
+     "app/lib/ClientOrders.php",
+     "app/lib/ControlBoard.php",
+     "app/lib/Operations.php",
+     "app/lib/Preflight.php",
+     "app/lib/Pulse.php",
+     "app/lib/RecordFiles.php",
+     "app/lib/Releases.php",
+     "app/lib/StagingSite.php",
+     "app/lib/SystemStart.php",
+     "app/lib/VendorBills.php",
+     "app/lib/upload-targets.php",
+     "app/ui/outside-services.php",
+     "app/ui/qb-merge.php",
+     "app/ui/vault.php",
+     "website/admin/api.php",
+     "website/admin/api/comms.php",
+     "website/admin/api/env-setting.php",
+     "website/admin/api/find.php",
+     "website/admin/api/vault.php",
+     "website/admin/client-order.php",
+     "website/admin/content-template.php",
+     "website/admin/settings.php"
     ]
    }
   },
@@ -207,6 +247,23 @@
    "expires": "2026-12-03T18:23:03Z",
    "release": "adr-check.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/GaugeTasks.php",
+   "functions": [
+    "fromGit"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
+   "why": "#194 \u00b7 #194: the goal move (#185); Founder-only matrix rows out of the Executives' shortcut",
+   "since": "2026-12-03T14:23:42Z",
+   "expires": "2026-12-03T18:23:42Z",
+   "release": "approval-matrix.zip",
+   "callers": {
+    "fromGit": [
+     "website/api/queue-pull.php"
+    ]
+   }
   }
  ],
  "lapsed": [
