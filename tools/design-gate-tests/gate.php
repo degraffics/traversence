@@ -73,13 +73,19 @@ $t('… a step that changes who\'s due asks again', $asked($p) >= 2);
 $t('R38: each named specialist is asked now, with how to record it', count($due) === count($s['named']) && str_contains($due[0]['ask'], 'queue.py design ' . $p . ' review --role'));
 $rep = array_values(array_filter(GaugeTasks::report($pdo)['requests'], fn ($x) => $x['id'] === $p))[0] ?? [];
 $t('… and build-requests.json carries them (design_due) for the session manager', count($rep['design_due'] ?? []) === count($s['named']));
-foreach (array_keys($s['named']) as $slug) DesignGate::record($pdo, $p, 'review', $slug, 'S (' . $slug . ')', 'pass');
+$roles = array_keys($s['named']); $last = array_pop($roles);
+foreach ($roles as $slug) DesignGate::record($pdo, $p, 'review', $slug, 'S (' . $slug . ')', 'pass');
 $T = GaugeTasks::task($pdo, $p);
-$t('… then only the Project Manager is asked', array_column(DesignGate::due($pdo, $T), 'role') === ['project-manager']);
-$t('every specialist passed: only the PM\'s approval left', DesignGate::missing($pdo, $T) === ['design approval from the Project Manager (8)']);
-$msg = DesignGate::record($pdo, $p, 'approve', '', 'PM (s-pm)');
+$t('one role still to pass: it waits, nothing approved', $T['stage'] === 'planning' && (int) $pdo->query("SELECT COUNT(*) FROM control_design_reviews WHERE task_id = $p AND kind = 'approve'")->fetchColumn() === 0);
+DesignGate::record($pdo, $p, 'review', $last, 'S (' . $last . ')', 'changes', 'the button reads Submit: say what it does');
+$t('… that role asks for changes: still held, never approved', GaugeTasks::task($pdo, $p)['stage'] === 'planning' && (int) $pdo->query("SELECT COUNT(*) FROM control_design_reviews WHERE task_id = $p AND kind = 'approve'")->fetchColumn() === 0);
+DesignGate::record($pdo, $p, 'mockup', '', 'Designer (s-d)', '', 'v3: the button says what it does', 'design/plans-renew-v3-1280.png design/plans-renew-v3-390.png');
+foreach ($roles as $slug) DesignGate::record($pdo, $p, 'review', $slug, 'S (' . $slug . ')', 'pass');
 $T = GaugeTasks::task($pdo, $p);
-$t('the PM approves: dispatched at once, Building · ready to run', $T['stage'] === 'building' && QueueDispatch::ready($T) && str_contains($msg, 'ready to run'));
+$lastMsg = DesignGate::record($pdo, $p, 'review', $last, 'S (' . $last . ')', 'pass');
+$T = GaugeTasks::task($pdo, $p);
+$t('the last pass: the PM\'s approval is the site\'s own, at once, and it dispatches (no approve move needed)', $T['stage'] === 'building' && QueueDispatch::ready($T) && str_contains($lastMsg, 'Approved by the PM (system): every role passed') && str_contains($lastMsg, 'ready to run'), $lastMsg);
+$t('… recorded on the ticket as the PM\'s, by the system', (int) $pdo->query("SELECT COUNT(*) FROM control_design_reviews WHERE task_id = $p AND kind = 'approve' AND who = 'system · Project Manager' AND note = 'Approved by the PM (system): every role passed'")->fetchColumn() === 1);
 $t('… its History names each step', (int) $pdo->query("SELECT COUNT(*) FROM control_log WHERE what LIKE 'Task #$p design:%'")->fetchColumn() >= 6);
 
 // 4. the PM names and takes off; an admin page; "notpage" with its reason
