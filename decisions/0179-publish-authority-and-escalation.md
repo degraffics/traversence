@@ -289,3 +289,10 @@ sources and API's but when it comes to running our system, I want things instant
 outside services/api's I want them as fast as possible, without creating backlash or down time." Our own system (releases,
 the queue, dispatch, reviews, checks) moves on events, not timers or cadences; an agent's judgement is asked at once.
 Outside services are used as fast as they allow: within their limits, cached, batched, backed off on errors. CLAUDE.md R38.
+
+**R38 note (2026-12-03, the ADR manager, under CLAUDE.md R38 and Jason's ruling of that date):** every fixed wait in this
+decision acts on its event; the timer is only a fallback. `releases_tick`'s 10-minute run, `LATE_MINUTES` (60),
+`GIVE_UP_MINUTES` (120) and `NOSTART_MINUTES` (3, note of 2026-12-03) are the fallbacks behind the verdict ping, the
+release-ping and a look's run starting or finishing, each of which moves a release at once. The daily summary and digest
+are reports, not waits; alarms stay immediate (order 6). GitHub Actions' own pacing (DB4's minutes) is an outside service:
+as fast as it allows.

@@ -715,3 +715,8 @@ should count (a bulk task runs only 1–5 AM Arizona, so a second try can't come
 `control_fix_minutes` (60) with no fix, it's a trip. Found with it: the trip only happened when the same failure was
 raised again, so a warning whose hour ran out with no new failure stayed a warning, its words saying a time that had
 passed. The board's watch now trips a warning whose tries or time ran out, and its words follow the state.
+
+**R38 note (2026-12-03, the ADR manager, under CLAUDE.md R38 and Jason's ruling of that date):** §5 already acts "at the moment of the event for
+anything that calls in". The 5-minute watch (`control_tick`) stays only for silence, which no event can report; the
+nightly pre-flight and staging's nightly pass are fallbacks behind running on each release and change. Outside
+services' backoff (`ServiceHealth`, 10 minutes up to 6 hours) is outside pacing and stays as the services allow.
