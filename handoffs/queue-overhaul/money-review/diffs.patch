@@ -1,0 +1,96 @@
+--- live/app/lib/Releases.php
++++ new/app/lib/Releases.php
+@@ -913,6 +913,8 @@
+                 // BeforeAfter::advance() puts it on staging and decides it (checkedByAdvocates); off, it goes on as always
+                 $kind = (string) (self::planOf($data)['kind'] ?? '');   // rule 2's low-risk kind it says it is (ReleaseKind proves it at publish)
+                 if ($kind !== '') { try { $pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['kind:' . $id, mb_substr($kind, 0, 20)]); } catch (Throwable $e) {} }
++                $wt = self::planOf($data)['ticket'] ?? null;   // its Work ticket (no ticket, no work): where its Tier 4 review is recorded (#188)
++                if (is_int($wt) || (is_string($wt) && preg_match('/^#?\d+$/', trim($wt)))) { try { $pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['wqticket:' . $id, (string) (int) ltrim(trim((string) $wt), '#')]); } catch (Throwable $e) {} }
+                 $tk = (int) (self::planOf($data)['team_ticket'] ?? 0);   // an agent's release (P3-6, the fence): the Work queue ticket it builds
+                 if ($tk > 0) { try { $pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['ticket:' . $id, (string) $tk]); } catch (Throwable $e) {} }
+                 require_once __DIR__ . '/BeforeAfter.php';
+@@ -1733,10 +1735,11 @@
+         $files = [];
+         foreach (array_keys($r['files']) as $p) { $new = @file_get_contents(self::dir((int) $r['id']) . '/new/' . $p); $old = is_file(self::liveRoot() . '/' . $p) ? @file_get_contents(self::liveRoot() . '/' . $p) : null; $files[$p] = [(string) $new, $old === false ? null : $old]; }
+         // Jason, 2026-11-25 (0179's note "Tier 2 publishes on its own once Piece 3 is live"): Tier 1 and Tier 2 both go live by
+-        // themselves once staging's checks and the advocates pass; one that touches a high-risk territory stops (decisions/0180
+-        // §4) and, until R3's Tier 4 review, comes to the Founder as a Decision Brief (a Founder ruling, Tier 5).
++        // themselves once staging's checks and the advocates pass; one that touches a high-risk territory waits for its Tier 4
++        // executive's review (decisions/0180 §3-§4, tier4Gate; #188), and comes to the Founder as a Decision Brief only when
++        // that review says it needs a Founder ruling (Tier 5).
+         $t3 = ReleaseKind::territory(array_keys($files), $files);
+-        if ($t3 !== '') { self::briefFor($pdo, $r, $t3); return 'it touches a high-risk territory (' . $t3 . '): it waits for a Founder ruling (Tier 5), as a Decision Brief in the Work queue.'; }
++        if ($t3 !== '' && ($why4 = self::tier4Gate($pdo, $r, $t3)) !== '') return $why4;   // its Tier 4 review first (decisions/0180 §3-§4; #188)
+         // Jason's ruling 1 (2026-11-28): only a migration that changes or removes rows (its "data_reason") waits as data; adding rows goes live on its checks
+         if (ReleaseKind::changesRows($files)) return 'its migration changes or removes rows (UPDATE or DELETE, with its data_reason): it waits in the daily batch for the Founder.';
+         $k = ReleaseKind::prove($kind, $files);
+@@ -1748,6 +1751,49 @@
+         return '';
+     }
+ 
++    /**
++     * A release that touches a high-risk territory waits for its Tier 4 review (decisions/0180 §3-§4: every territory change
++     * gets its executive's review and Prior Ruling Check; Tier 5 only on §3's triggers; 0179's note of 2026-12-02 ~13:45: "High-
++     * risk territories go to their Tier 4 executive, not to him"; the CEO's ticket #188). The review is recorded on the release's
++     * Work ticket as a session record, kind decision, by the territory's executive (the ADR manager's check, 2026-12-03):
++     *   queue.py record <ticket> decision --as "CFO (<session>)" --note "Tier 4 review of release #<id>: pass. Prior Ruling Check: <ADR §>"
++     * pass → it goes on to publish on its checks (the note says "Kept in Tier 4 by the Prior Ruling Check"); hold → it waits, with
++     * the executive's words; ruling → today's Decision Brief for the Founder (Tier 5). None yet → it waits, the hold naming who
++     * reviews it and how. Real money moving keeps 0178's person (§4.1): this only lets code go live. '' to go on; else why it waits.
++     */
++    public const TIER4_EXEC = ['money' => 'CFO', 'data' => 'CIO', 'privacy' => 'CIO', 'address' => 'CTO', 'nations' => 'Privacy & 0066 Guards', 'mission' => 'CMO', 'deadlock' => 'CEO'];
++
++    public static function tier4Review(PDO $pdo, int $rid): ?array
++    {
++        $tid = 0; try { $st = $pdo->prepare('SELECT v FROM site_release_settings WHERE k = ?'); $st->execute(['wqticket:' . $rid]); $tid = (int) $st->fetchColumn(); } catch (Throwable $e) {}
++        if ($tid < 1) return null;
++        try {
++            $st = $pdo->prepare("SELECT session, role, at, body FROM control_ticket_sessions WHERE task_id = ? AND kind = 'decision' AND body LIKE ? ORDER BY id DESC LIMIT 1");
++            $st->execute([$tid, 'Tier 4 review of release #' . $rid . ':%']);
++            if ($x = $st->fetch(PDO::FETCH_ASSOC)) {
++                $v = preg_match('/^Tier 4 review of release #\d+:\s*(pass|hold|ruling)\b\.?\s*(.*)$/is', (string) $x['body'], $m) ? strtolower($m[1]) : 'hold';
++                return ['ticket' => $tid, 'verdict' => $v, 'words' => trim((string) ($m[2] ?? '')), 'by' => (string) $x['session'], 'role' => (string) $x['role'], 'at' => (string) $x['at']];
++            }
++        } catch (Throwable $e) {}
++        return ['ticket' => $tid, 'verdict' => '', 'words' => '', 'by' => '', 'role' => '', 'at' => ''];
++    }
++
++    public static function tier4Gate(PDO $pdo, array $r, string $area): string
++    {
++        $exec = self::TIER4_EXEC[$area] ?? 'its Tier 4 executive'; $rid = (int) $r['id'];
++        $rv = self::tier4Review($pdo, $rid);
++        if ($rv === null) return 'it touches a high-risk territory (' . $area . ') and names no Work ticket for its Tier 4 review: send it again with "ticket" in its release.json (no ticket, no work).';
++        $by = $rv['by'] !== '' ? $rv['by'] : '';
++        $okRole = $by !== '' && (stripos($by, $exec) === 0 || stripos((string) $rv['role'], $exec) === 0);   // only the territory's own executive's record counts
++        if ($rv['verdict'] === '' || !$okRole) return 'Held: it touches ' . $area . ', so it waits for the ' . $exec . '\'s Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #' . $rv['ticket'] . ' (queue.py record ' . $rv['ticket'] . ' decision --as "' . $exec . ' (<session>)" --note "Tier 4 review of release #' . $rid . ': pass. Prior Ruling Check: <ADR §>").';
++        if ($rv['verdict'] === 'ruling') { self::briefFor($pdo, $r, $area); return 'the ' . $exec . '\'s Tier 4 review found it needs a Founder ruling (Tier 5): a Decision Brief in the Work queue.' . ($rv['words'] !== '' ? ' (' . mb_substr($rv['words'], 0, 200) . ')' : ''); }
++        if ($rv['verdict'] === 'hold') return 'Held by the ' . $exec . '\'s Tier 4 review' . ($rv['words'] !== '' ? ': ' . mb_substr($rv['words'], 0, 240) : '') . ' (ticket #' . $rv['ticket'] . ').';
++        $k = 'tier4note:' . $rid;   // pass: kept in Tier 4, said once on the release
++        try { $st = $pdo->prepare('SELECT v FROM site_release_settings WHERE k = ?'); $st->execute([$k]); if ($st->fetchColumn() === false) { $pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute([$k, '1']);
++            $r2 = self::get($pdo, $rid); if ($r2) { self::note($r2, 'Kept in Tier 4 by the Prior Ruling Check: the ' . $exec . ' passed it' . ($rv['words'] !== '' ? ' (' . mb_substr($rv['words'], 0, 200) . ')' : '') . ', ' . $rv['at'] . ' UTC, ticket #' . $rv['ticket'] . '.', 0); self::save($pdo, $r2); } } } catch (Throwable $e) {}
++        return '';
++    }
++
+     /** A release that touches a high-risk territory: its Decision Brief for a Founder ruling (Tier 5, decisions/0180 §1): one Resolution ticket in the Work queue, once per release, for its brief to be written and the Founder to answer. */
+     private static function briefFor(PDO $pdo, array $r, string $area): void
+     {
+@@ -1779,7 +1825,7 @@
+         if ($ba !== true) return 'task #' . (int) $tk . '\'s build hasn\'t been passed by the advocates (the before-and-after check' . (BeforeAfter::on($pdo) ? '' : ' is off') . '), and an agent\'s release never goes live unchecked.';
+         $files = [];
+         foreach (array_keys($r['files']) as $p) { $new = @file_get_contents(self::dir((int) $r['id']) . '/new/' . $p); $old = is_file(self::liveRoot() . '/' . $p) ? @file_get_contents(self::liveRoot() . '/' . $p) : null; $files[$p] = [(string) $new, $old === false ? null : $old]; }
+-        if (($t3 = ReleaseKind::territory(array_keys($files), $files)) !== '') return 'task #' . (int) $tk . '\'s build touches a high-risk territory (' . $t3 . '): it comes to the Founder as a Decision Brief (Tier 5 · Founder ruling).';
++        if (($t3 = ReleaseKind::territory(array_keys($files), $files)) !== '' && ($why4 = self::tier4Gate($pdo, $r, $t3)) !== '') return 'task #' . (int) $tk . '\'s build: ' . $why4;   // its Tier 4 review first (#188)
+         if (TeamRunner::reach($pdo) === 'backend') {
+             $front = array_values(array_filter(array_keys($files), fn ($p) => !TeamRunner::backendFile($pdo, $p, $files[$p][1] === null, (string) $files[$p][0])));
+             if ($front) return 'task #' . (int) $tk . '\'s build reaches past the backend (' . mb_substr(implode(', ', $front), 0, 200) . ') while the Team says Backend only.';
+--- live/app/ui/faq.md
++++ new/app/ui/faq.md
+@@ -522,7 +522,7 @@
+ 
+ 
+ ### I'm on the Traversence team. Which releases can go live without the daily batch?
+-Most of them, since Nov 28, 2026 (decisions/0179 rule 2 and its note of that day). A release goes live by itself once staging's checks and the before-and-after check pass (see "What is the before-and-after check?"), unless it touches one of the high-risk territories: money, data, public addresses, tribal nations' land or privacy (decisions/0180 §4). Those never go live by themselves. Until the executive suite's Tier 4 review is built, each comes to the Founder as a Founder ruling (Tier 5) in the Work queue. A data change counts as high-risk when its database update changes, deletes, drops, modifies or renames something; one that only adds a new table, column or index doesn't. Data fixes (updates that write rows) still wait for the batch. A release that says it's a low-risk kind (a FAQ change, a wording change, a phone-layout tweak or a safe additive change) is also proved by comparing each file with the live copy, and is marked Tier 1. Each release that went live this way shows under **Published alone today** at the top of the Work queue (System Control Board → **Development**), marked Tier 1 with its kind or Tier 2, with **Undo**, which rolls it back.
++Most of them, since Nov 28, 2026 (decisions/0179 rule 2 and its note of that day). A release goes live by itself once staging's checks and the before-and-after check pass (see "What is the before-and-after check?"), unless it touches one of the high-risk territories: money, data, public addresses, tribal nations' land or privacy (decisions/0180 §4). Those never go live by themselves. Since Dec 3, 2026 each waits for its executive's Tier 4 review first (decisions/0180 §3-§4): money for the CFO, data and privacy for the CIO, public addresses for the CTO, the mission for the CMO, tribal nations' land for the Privacy & 0066 Guards. Its line on the Releases page says it's held, who reviews it and on which Work ticket. The executive records the review on the release's ticket: a pass lets it go live on its checks (its record says "Kept in Tier 4 by the Prior Ruling Check"), a hold keeps it with the executive's reason, and only a review that finds it needs a Founder ruling sends it to the Founder as a Decision Brief (Tier 5) in the Work queue. Real money moving still always needs a person (decisions/0178). A data change counts as high-risk when its database update changes, deletes, drops, modifies or renames something; one that only adds a new table, column or index doesn't. Data fixes (updates that write rows) still wait for the batch. A release that says it's a low-risk kind (a FAQ change, a wording change, a phone-layout tweak or a safe additive change) is also proved by comparing each file with the live copy, and is marked Tier 1. Each release that went live this way shows under **Published alone today** at the top of the Work queue (System Control Board → **Development**), marked Tier 1 with its kind or Tier 2, with **Undo**, which rolls it back.
+ 
+ ### I'm on the Traversence team. How does the Founder hear about the daily batch and decisions?
+ The site emails the Founder itself, through its own system email, so nothing outside has to be allowed to send mail. Three things are sent, each once. Today's batch of releases waiting for approval goes out when the session manager writes it, with the link to approve it. A Founder ruling (Tier 5) goes out when its brief is sent and it's waiting for an answer, with the options and the link to its page. Messages from the session manager go out as it writes them. Each also lands in the Founder's Pulse. Only the Founder gets them, and the staging copy never sends them.
