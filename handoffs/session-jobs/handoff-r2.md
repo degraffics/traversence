@@ -21,3 +21,18 @@ Plan: `handoffs/session-jobs/plan-200-r2.md` (the ADR manager's answers in it; U
 ## Left
 - Watch `queue-silence.zip` to Live; the session manager's sync and byte check; claims returned; this file's "Live" line.
 - Release 3 (R6/R10 docs, retiring the hourly trigger) per the plan.
+
+## What the system learned
+- Checks added to the site's code: session silence on claimed tickets (`QueueDispatch::silent`, run by `queue_drain_tick`,
+  `SILENT_MINUTES` 720 from 0180's 12-hour stall); the PM's design approval waits for the ADR check and the tests
+  (`DesignGate::autoApprove`, `testsPassed`); GitHub tokens warned at 30 days with a Founder email
+  (`Preflight::TOKEN_WARN_DAYS`, `FounderMail::tokenExpiry`).
+- Records added: the `incident` kind with per-rule and per-session history (`QueueDispatch::incident`, `incidents`,
+  `RULE_WORDS`); hand-off spend per ticket (`QueueDispatch::spend`; `queue.py record <id> end --context --cost`).
+- Tests added: `tools/queue-dispatch-tests/silence.php`, `tools/page-audit/test_live_read_queue.mjs`; the release watch's
+  test follows the incident kind (`tools/release-watch-tests/watch.php`).
+- Decision notes: the ADR manager's answers (O-a: 12 h is the set value, 120 min only as a "Suggest a change to 0180's note
+  of 2026-12-02", the PM's Tier 3 call; O-b: a "Tests: … passed" record; O-c: R6) in `handoffs/session-jobs/plan-200-r2.md`.
+- Reference: live-read's queue export reads the Work-queue table's own list (`tools/page-audit/live-read-queue.mjs`).
+- Assumption to watch: `queue_drain_tick` is the only check for silence (no event reports it; 0171's note), so a return
+  can come up to 10 minutes after the 12 hours.
