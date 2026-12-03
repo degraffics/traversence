@@ -12,6 +12,7 @@
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { SITE, ACC, staffIn, checkContext } from './check-kit.mjs';
+import { readQueue, OPEN_SECTIONS } from './live-read-queue.mjs';
 
 const READ = process.env.READ || 'orders';
 const ID = String(process.env.ORDER_ID || '').trim();
@@ -104,16 +105,16 @@ try {
     }
   }
   if (READ === 'queue') {
-    const q = await p.evaluate(async () => {
+    const q = await p.evaluate(async ([secs, src]) => {
+      const readQueue = (0, eval)('(' + src + ')');   // live-read-queue.mjs's readQueue, run in the signed-in page
       const get = async (u) => { try { const r = await fetch(u, { credentials: 'same-origin' }); return await r.json(); } catch (e) { return { error: String(e) }; } };
-      const li = [...document.querySelectorAll('li.wq-it[data-wq-id]')].map((x) => ({ id: +x.dataset.wqId, st: x.dataset.wqSt, lane: x.dataset.wqLane || '' }));
-      const seen = new Set(); const tickets = [];
-      for (const t of li) { if (seen.has(t.id)) continue; seen.add(t.id); const r = await get(`/admin/api/data.php?action=row&table=control_gauge_tasks&id=${t.id}`); tickets.push({ ...t, row: r.row || r.data?.row || r }); }
+      const out = await readQueue(secs);
       const rel = []; for (let pg = 1; pg <= 30; pg++) { const r = await get(`/admin/api/data.php?action=rows&table=site_releases&sort=id&dir=desc&page=${pg}`); const rows = r.rows || r.data?.rows || []; rel.push(...rows); if (rows.length < 25) break; }
-      return { at: new Date().toISOString(), n: tickets.length, tickets, releases: rel };
-    });
+      return { at: new Date().toISOString(), ...out, releases: rel };
+    }, [OPEN_SECTIONS, readQueue.toString()]);
     writeFileSync(`${OUT}/queue.json`, JSON.stringify(q));
-    console.log(`queue: ${q.n} tickets on the board, ${q.releases.length} release records`);
+    console.log(`queue: ${q.n} open tickets, ${q.releases.length} release records${q.errors.length ? '; not read: ' + q.errors.slice(0, 5).join('; ') : ''}`);
+    if (!q.n) fail('The queue export read no tickets: ' + (q.errors[0] || 'no rows'));
     if (process.env.TO_LOG === '1') { console.log('::group::queue.json'); console.log('QUEUEJSON ' + JSON.stringify(q)); console.log('::endgroup::'); }
   }
   await ctx.close();
