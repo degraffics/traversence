@@ -161,6 +161,42 @@ def draws_pages(files):
     the FAQ? Endpoints, libraries, scripts, migrations and data don't."""
     return any(VIEW.match(f) for f in files)
 
+DW_KEYS = ('shows', 'absent', 'selector')
+DW_WHO = re.compile(r'^(guest|new|member|contributor|steward|client|owner|manager|accountant|sales|viewer|executive|ops-staff)$')
+
+def done_when_checks(rel):
+    """release.json's "done_when": the ticket's Done when as checks the look runs on staging (queue move 25, part c). Each
+    {"page": "/admin/…", "shows": "words on the page"} or "absent": "words that must be gone" or "selector": "a CSS selector
+    drawn and visible", with "size": "desktop" | "phone" | "both" (default both), "who": an advocate's account key (guest,
+    member, owner, executive, …; default any) and "what": the Done-when line it checks. Malformed entries are dropped and
+    send.py refuses them first."""
+    out = []
+    for c in rel.get('done_when') or []:
+        if not isinstance(c, dict):
+            continue
+        page = str(c.get('page') or '')
+        kinds = [k for k in DW_KEYS if str(c.get(k) or '').strip()]
+        size = str(c.get('size') or 'both')
+        who = str(c.get('who') or '')
+        if not re.fullmatch(r'/[^\s#]{0,300}', page) or len(kinds) != 1 or size not in ('both', 'desktop', 'phone') or (who and not DW_WHO.match(who)):
+            continue
+        out.append({'page': page, kinds[0]: str(c[kinds[0]]).strip()[:300], 'size': size, 'who': who, 'what': str(c.get('what') or '').strip()[:300]})
+    return out[:20]
+
+def done_when_problems(rel):
+    """Why release.json's "done_when" is refused ('' when it's fine or absent): send.py's check."""
+    raw = rel.get('done_when')
+    if raw is None:
+        return ''
+    if not isinstance(raw, list) or not raw:
+        return '"done_when" is a list of checks: [{"page": "/…", "shows" | "absent" | "selector": "…", "what": "the Done-when line"}]'
+    ok = done_when_checks(rel)
+    if len(ok) != len(raw):
+        return '%d of its %d "done_when" checks are malformed: each names a "page" (a path), exactly one of shows, absent or selector, and maybe "size" (desktop, phone, both) and "who" (an advocate\'s account key)' % (len(raw) - len(ok), len(raw))
+    if any(not c['what'] for c in ok):
+        return 'each "done_when" check says which Done-when line it checks ("what")'
+    return ''
+
 def for_release(mirror, zpath):
     """A release zip's pages and expected list for beforeafter.mjs: its own pages (Releases::pagesOf's rule, with / and
     /faq.php), the pages its files reach (nearest first), and every address its release.json's changes name; an admin
@@ -171,8 +207,10 @@ def for_release(mirror, zpath):
     z = zipfile.ZipFile(zpath)
     files = [n for n in z.namelist() if not n.endswith('/') and n != 'release.json']
     rel = json.loads(z.read('release.json')) if 'release.json' in z.namelist() else {}
-    if not draws_pages(files):   # backend only (order 2): the access and 0066 look only
-        return list(ACCESS_PAGES), {'pages': [], 'drawn': [], 'shared': [], 'also_changes': [], 'canaries': [], 'files': files, 'backend_only': True, 'access_pages': list(ACCESS_PAGES)}
+    dw = done_when_checks(rel)   # the ticket's Done-when checks (queue move 25, part c): their pages are always looked at
+    dwp = list(dict.fromkeys(c['page'] for c in dw))
+    if not draws_pages(files):   # backend only (order 2): the access and 0066 look only, and the Done-when checks' pages
+        return list(dict.fromkeys(dwp + ACCESS_PAGES)), {'pages': dwp, 'drawn': dwp, 'shared': [], 'also_changes': [], 'canaries': [], 'files': files, 'backend_only': True, 'access_pages': list(ACCESS_PAGES), 'done_when': dw}
     # the pages this release's own page files render (the CEO's order of 2026-12-03, from Jason, after C's look walked 218
     # views in 33 minutes): only its page files decide where the look goes, never a library or endpoint it also changes, and
     # only the pages within NEAR steps of them; a file nearly every page loads (tv-ask.js, the shell) adds none of its pages
@@ -199,10 +237,10 @@ def for_release(mirror, zpath):
             best[u] = min(n, best.get(u, n))
     reach_order = [u for u in sorted(best, key=lambda u: (best[u], u)) if u not in ('/admin/router.php', '/business/router.php')]
     also = [x for x in rel.get('also_changes') or [] if isinstance(x, dict) and x.get('page') and x.get('why')]
-    expected = list(dict.fromkeys(own + named + reach_order))
+    expected = list(dict.fromkeys(own + dwp + named + reach_order))
     pages = list(dict.fromkeys(expected + ACCESS_PAGES))[:CAP]
     drawn = list(dict.fromkeys(expected + [x['page'] for x in also]))
-    return pages, {'pages': expected, 'drawn': drawn, 'shared': shared, 'also_changes': also, 'canaries': [], 'files': files, 'access_pages': list(ACCESS_PAGES)}
+    return pages, {'pages': expected, 'drawn': drawn, 'shared': shared, 'also_changes': also, 'canaries': [], 'files': files, 'access_pages': list(ACCESS_PAGES), 'done_when': dw}
 
 # ---- the fence (P3-6; decisions/0179's note "agents work on the backend first", Jason, 2026-11-26) -------------------------
 # Backend: every /admin/ page and its parts, the site's internal code and the workers, where a change reaches no public page

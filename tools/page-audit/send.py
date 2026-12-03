@@ -74,6 +74,15 @@ def guard(a, name, plan, z):
         if not known:
             sys.exit('release.json\'s "switch" is "' + sw + '", which isn\'t a switch on the live site or in this zip\'s '
                      'Switches.php: the release would stop at Planned. Use "" for a release without one.')
+    # the ticket's Done-when checks the look runs on staging (queue move 25, part c): malformed ones are refused here, and a
+    # release that draws pages without any is said plainly (its verdict reads only "nothing got worse")
+    import reach
+    why = reach.done_when_problems(plan)
+    if why:
+        sys.exit('release.json: ' + why + '.')
+    if not plan.get('done_when') and reach.draws_pages([n for n in z.namelist() if not n.endswith('/') and n != 'release.json']):
+        print('Note: this release draws pages and its release.json names no "done_when" checks: its look checks only that '
+              'nothing got worse, not that it does what the ticket asked (queue move 25, part c).')
     removes = plan.get('removes') or []
     for p in z.namelist():
         if not (p.startswith('app/migrations/') and p.endswith('.sql')):

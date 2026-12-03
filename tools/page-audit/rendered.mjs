@@ -13,7 +13,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { SITE, ACC, memberIn, staffIn, checkContext } from './check-kit.mjs';   // the site, the accounts and signing in, shared with paths.mjs
 
 const FULL = process.env.FULL === '1';
-import { SIZES, STANDARDS, pageCheck } from './page-check.mjs';   // the page check itself, shared with beforeafter.mjs (Piece 3, P3-1)
+import { SIZES, STANDARDS, pageCheck } from './page-check.mjs';
+import { designMisses } from './design-rules.mjs';   // the design rules (queue move 25, part b)   // the page check itself, shared with beforeafter.mjs (Piece 3, P3-1)
 
 // ---- which pages ----------------------------------------------------------------------------------------------------
 // Public pages: the page tree's front-end pages that open without an id, plus the guide paths found on Discovery
@@ -107,6 +108,7 @@ const fails = f => {
   if (f.dialogs?.length) why.push(['dialogs', f.dialogs[0]]);
   if (f.alt) why.push(['alt', f.alt + ' image(s)']);
   if (f.names) why.push(['names', f.names + ' control(s)' + (f.eg?.names ? ' e.g. ' + f.eg.names[0] : '')]);
+  why.push(...designMisses(f));
   return why;
 };
 const rows = results.map(f => ({ ...f, why: fails(f) }));

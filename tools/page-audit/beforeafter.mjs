@@ -22,6 +22,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { createHmac } from 'node:crypto';
 import { ACC, STAGING, CHECK_TOKEN, memberIn, staffIn, checkContext } from './check-kit.mjs';
 import { STANDARDS, pageCheck } from './page-check.mjs';
+import { designWorse } from './design-rules.mjs';   // the design rules, worse only (queue move 25, part b)
 
 export const ADVOCATES = [
   // [advocate slug, test account key ('' = signed out), kind]
@@ -159,6 +160,30 @@ export async function extra(p, size) {
   return { ba: r };
 }
 
+/**
+ * The ticket's Done-when checks on one loaded view (queue move 25, part c; reach.py's done_when_checks, from release.json):
+ * those naming this page, this size and this account. [{i, ok, why}]: shows (its words on the page), absent (gone from it),
+ * selector (drawn and visible). Read only.
+ */
+export const pathOf = u => { try { return new URL(u, 'http://x').pathname.replace(/\/index\.php$/, '/'); } catch { return u; } };
+export function doneFor(checks, url, size, who) {
+  return (checks || []).map((c, i) => [c, i]).filter(([c]) => (c.page === url || pathOf(c.page) === pathOf(url) && !c.page.includes('?'))
+    && (c.size || 'both') !== (size === 'phone' ? 'desktop' : 'phone') && (!c.who || c.who === who));
+}
+export async function doneChecks(p, checks, url, size, who) {
+  const mine = doneFor(checks, url, size, who); if (!mine.length) return [];
+  return p.evaluate(list => {
+    const vis = el => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
+    const norm = t => String(t || '').replace(/\s+/g, ' ').trim().toLowerCase(); const text = norm(document.body.innerText);
+    return list.map(([c, i]) => {
+      if (c.shows) { const ok = text.includes(norm(c.shows)); return { i, ok, why: ok ? '' : `"${c.shows}" isn't on the page` }; }
+      if (c.absent) { const ok = !text.includes(norm(c.absent)); return { i, ok, why: ok ? '' : `"${c.absent}" is still on the page` }; }
+      let els = []; try { els = [...document.querySelectorAll(c.selector)]; } catch { return { i, ok: false, why: `"${c.selector}" isn't a selector` }; }
+      const ok = els.some(vis); return { i, ok, why: ok ? '' : `nothing drawn matches ${c.selector}` };
+    });
+  }, mine);
+}
+
 /** The views that timed out in a look (its file), as "who|page|size": a later look doesn't try them twice. */
 export function slowViews(file) {
   if (!file) return new Set();
@@ -196,6 +221,8 @@ async function capture(pages, out, shotDir, slow = new Set(), exp = {}, before =
   // a pass one view after another, 6.4 s a view on an open staging; the 1.79 s it was planned at was a closed staging's 503s).
   // Results keep the plan's order, so a look compares view for view as before.
   const groups = Object.values(byWho); const done = groups.map(() => []);
+  // the ticket's Done-when checks ride on the same page loads (queue move 25, part c): no extra views
+  const withDone = (url, who) => async (p, size) => { const r = await extra(p, size); const d = await doneChecks(p, exp.done_when, url, size, who).catch(e => [{ i: -1, ok: false, why: String(e).slice(0, 120) }]); return d.length ? { ...r, done: d } : r; };
   const one = async (gi) => {
     const rows = groups[gi]; const [slug, key, kind] = rows[0]; const who = key || 'guest';
     const ctx = await checkContext(browser, { site, token, staging: st });
@@ -206,7 +233,7 @@ async function capture(pages, out, shotDir, slow = new Set(), exp = {}, before =
         signins[who] = 'ok';
       } catch (e) { signins[who] = String(e).slice(0, 200); return; }
       for (const [, , , url, sizes] of rows) for (const size of sizes) {
-        const opts = { site, shots: !!shotDir, shotDir, allSizes: true, must: () => false, extra };
+        const opts = { site, shots: !!shotDir, shotDir, allSizes: true, must: () => false, extra: withDone(url, who) };
         let f = await pageCheck(ctx, who, url, size, opts);
         // a view that timed out in the first before look isn't tried again in a later look (the session manager, 2026-11-26:
         // #305's two slow pages cost half of each pass); it's noted slow on staging, never a block, since it timed out before too
@@ -219,7 +246,7 @@ async function capture(pages, out, shotDir, slow = new Set(), exp = {}, before =
       }
       // once the advocate's whole look is done: a far timeout (farTimeouts) once more, same account and width
       for (const i of farTimeouts(done[gi], exp, slow)) {
-        const f = done[gi][i]; const opts = { site, shots: !!shotDir, shotDir, allSizes: true, must: () => false, extra, timeout: LATE_MS };
+        const f = done[gi][i]; const opts = { site, shots: !!shotDir, shotDir, allSizes: true, must: () => false, extra: withDone(f.url, f.who), timeout: LATE_MS };
         const again = await pageCheck(ctx, f.who, f.url, f.size, opts); again.retried = f.retried; again.late = f.error.split('\n')[0].slice(0, 120); again.advocate = f.advocate;
         console.log(`tried again after the look: ${f.who} ${f.url} ${f.size} (reached only through ${(exp.shared || []).join(', ')}): ${again.error ? 'timed out again' : again.status}`);
         done[gi][i] = again;
@@ -230,7 +257,7 @@ async function capture(pages, out, shotDir, slow = new Set(), exp = {}, before =
         const B1 = new Map((before.results || []).map(x => [k(x), x])), B2 = new Map(((before2 || before).results || []).map(x => [k(x), x]));
         for (let i = 0; i < done[gi].length; i++) {
           const f = done[gi][i]; const gone = partsGone(B1.get(k(f)), B2.get(k(f)), f, exp); if (!gone.length) continue;
-          const opts = { site, shots: !!shotDir, shotDir, allSizes: true, must: () => false, extra };
+          const opts = { site, shots: !!shotDir, shotDir, allSizes: true, must: () => false, extra: withDone(f.url, f.who) };
           const again = await pageCheck(ctx, f.who, f.url, f.size, opts); again.retried = f.retried; again.late = f.late; again.relook = gone.slice(0, 5); again.advocate = f.advocate;
           const still = partsGone(B1.get(k(f)), B2.get(k(f)), again, exp);
           console.log(`looked again: ${f.who} ${f.url} ${f.size}, gone ${gone.slice(0, 2).join(', ')}: ${again.error ? 'didn\'t open' : still.length ? 'still gone' : 'back'}`);
@@ -247,7 +274,7 @@ async function capture(pages, out, shotDir, slow = new Set(), exp = {}, before =
 }
 
 // ---- compare ---------------------------------------------------------------------------------------------------------
-const RULES = { access: 'Access or privacy (0066 included)', layout: 'Layout or phone', data: 'Missing data or a broken flow', drift: 'Out-of-scope drift' };
+const RULES = { access: 'Access or privacy (0066 included)', layout: 'Layout or phone', data: 'Missing data or a broken flow', drift: 'Out-of-scope drift', done: 'Done when: what the ticket asked for', design: 'Design rules (brand, table standard, folds, contrast, type, reading level)' };
 const key = f => `${f.who}|${f.url}|${f.size}`;
 
 /** A name or a phrase reduced as HeldNames::norm does it (lower case, letters and digits, single spaces). */
@@ -399,6 +426,8 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
         }
         else block('layout', f, STANDARDS[k], 'met', 'missed');
       }
+    // 2b. the design rules (queue move 25, part b): what the release made worse, never what was there before
+    for (const w of designWorse(b, bb, f)) block('design', f, w.what, w.before, w.after);
     const more = (k, what) => { const n0 = (b.ba?.[k] || []).length, n1 = (f.ba?.[k] || []).length; if (n1 > n0 && !moving(x => (x.ba?.[k] || []).length)) block('layout', f, what + ': ' + (f.ba[k] || []).slice(0, 2).join('; '), n0, n1); };
     more('overlap', 'Controls drawn over each other'); more('clipped', 'Text cut off'); more('offscreen', 'A control off the screen');
     for (const pmy of b.ba?.primary || []) if (!(f.ba?.primary || []).includes(pmy)) block('layout', f, 'The page\'s main action is gone: ' + pmy, pmy, '');
@@ -440,6 +469,15 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
     }
     for (const [k] of Object.entries({ scroll: 1, edges: 1, names: 1 })) if (b[k] && f[k]) notes.push(`${key(f)}: already missed "${STANDARDS[k]}" before (Site health's, not this change's)`);
   }
+  // the ticket's Done-when checks (queue move 25, part c): each must hold on every view of the after look that reads it, and
+  // at least one view must read it; one not read leaves the look incomplete (a person looks), never a pass
+  const dw = exp.done_when || []; const doneRead = dw.map(() => 0); const doneOk = dw.map(() => true);
+  for (const f of a.results) for (const d of f.done || []) {
+    if (d.i < 0 || d.i >= dw.length) continue; doneRead[d.i]++;
+    if (!d.ok) { doneOk[d.i] = false; block('done', f, `${dw[d.i].what || 'Done when'}: ${d.why}`, '', d.why); }
+  }
+  const doneUnread = dw.map((c, i) => doneRead[i] ? '' : `${c.what || c.page} (${c.page}${c.who ? ', ' + c.who : ''}${c.size && c.size !== 'both' ? ', ' + c.size : ''})`).filter(Boolean);
+  if (doneUnread.length) notes.unshift('Done-when checks not read (no view of the after look opened their page as their account): ' + doneUnread.slice(0, 3).join('; ') + ': a person looks before it goes on');
   // one block per rule, page and size is enough to read (the rest are counted)
   const all = []; const seen = new Set(); for (const x of blocks) { const k = [x.rule, x.who, x.page, x.size, x.what].join('|'); if (!seen.has(k)) { seen.add(k); all.push(x); } }
   // Jason, 2026-11-28 ("The found issue should be passed to the audit and the specific issue should be addressed in a
@@ -447,7 +485,7 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
   // (reach.py's expected, narrowed to the callers of what changed). Layout, data and drift found anywhere else go to the
   // daily audit as a Work-queue ticket for the owning lane, never a block. Access (an account's reach, another account's
   // email, an error, 0066's held names) still blocks on every page: no check of security, private data or 0066 is weakened.
-  const reached = (x) => x.rule === 'access' || x.page === '(sign-in)' || expected.has(x.page);
+  const reached = (x) => x.rule === 'access' || x.rule === 'done' || x.page === '(sign-in)' || expected.has(x.page);
   const uniq = all.filter(reached);
   const audit = all.filter(x => !reached(x)).map(x => ({ lane: 'IT Manager (11)', rule: x.rule, who: x.who, page: x.page, size: x.size, what: x.what, before: x.before, after: x.after, release: String(release), why: 'found by the before-and-after check on a page this release\'s changed code doesn\'t run: the audit, a Work-queue fix' }));
   for (const x of audit) notes.push(`${x.who}|${x.page}|${x.size}: ${x.what} (on a page this release's changed code doesn't run: passed to the audit, a Work-queue ticket, not a block)`);
@@ -461,11 +499,12 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
   // a kind of them and couldn't sign in leaves that role unchecked, so the look is incomplete there too (2026-12-03)
   const unchecked = [...failed].filter(w => SOLE[w] && [...expected, ...(exp.access_pages || [])].some(u => SOLE[w].includes(kindOf(u))));
   if (unchecked.length) notes.unshift('Not checked as ' + unchecked.join(' and ') + ' (couldn\'t sign in), though the change names its pages: a person looks before it goes on');
-  const incomplete = !a.results.length || !compared || Object.values(a.signins || {}).every(s => s !== 'ok') || heldUnread || unchecked.length > 0;
+  const incomplete = !a.results.length || !compared || Object.values(a.signins || {}).every(s => s !== 'ok') || heldUnread || unchecked.length > 0 || doneUnread.length > 0;
   if (!compared && a.results.length) notes.unshift('No view had a usable before look (staging was closed or erroring when it was taken): a person looks before it goes on');
   return { release: String(release), at: new Date().toISOString(), verdict: uniq.length ? 'block' : (incomplete ? 'incomplete' : 'pass'),
     first: uniq[0] ? `${uniq[0].rule_name}: ${uniq[0].what} (${uniq[0].who}, ${uniq[0].page}, ${uniq[0].size})` : '',
-    blocks: uniq.slice(0, 50), blocks_total: uniq.length, notes: notes.slice(0, 30), far: far.slice(0, 10), tickets: tickets.slice(0, 10), audit: audit.slice(0, 50), views: a.results.length, seconds: (b1.seconds || 0) + (b2.seconds || 0) + (a.seconds || 0) };
+    blocks: uniq.slice(0, 50), blocks_total: uniq.length,
+    done_when: dw.map((c, i) => ({ what: c.what, page: c.page, ok: doneRead[i] ? doneOk[i] : null })), notes: notes.slice(0, 30), far: far.slice(0, 10), tickets: tickets.slice(0, 10), audit: audit.slice(0, 50), views: a.results.length, seconds: (b1.seconds || 0) + (b2.seconds || 0) + (a.seconds || 0) };
 }
 
 // ---- command line ----------------------------------------------------------------------------------------------------
