@@ -6,30 +6,35 @@
     "zip": "design-gate.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-03 12:32:41",
     "staged_at": "2026-12-03 12:32:43",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-03 12:36:16",
+    "live_at": "2026-12-03 12:36:16",
     "files": {
         "app/admin/control-console.php": {
             "sha": "62a59a9a8ad168202269da6e04550ddeaac88488748bf615da15abcca0de9710",
             "size": 330553,
-            "live_was": "5c772c467d8714ca195a930d76a32b96a1f86ef855c7fdd87092d4ce190ecdd3"
+            "live_was": "5c772c467d8714ca195a930d76a32b96a1f86ef855c7fdd87092d4ce190ecdd3",
+            "existed": true,
+            "old_sha": "5c772c467d8714ca195a930d76a32b96a1f86ef855c7fdd87092d4ce190ecdd3"
         },
         "app/admin/design-review.php": {
             "sha": "76f53d6d062e141aa92b69d99b804973544c4cfcacc6109ace12ec381478611b",
             "size": 2518,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/ui/faq.md": {
             "sha": "c47e0e04a83a41e03c7d0360d1b047a6c0678f8245a96300666ef5d47dffc9e9",
             "size": 511038,
-            "live_was": "92e8ca952e9841720ca6dae7d4797628f87ab8743fc96c98cff794db50a91180"
+            "live_was": "92e8ca952e9841720ca6dae7d4797628f87ab8743fc96c98cff794db50a91180",
+            "existed": true,
+            "old_sha": "92e8ca952e9841720ca6dae7d4797628f87ab8743fc96c98cff794db50a91180"
         },
         "app/migrations/2026-12-03_design_gate.sql": {
             "sha": "95c4aa94622484fc9818fbc9a946cb2fb7ed2a46e1ac944a373a964b6b23fbcc",
@@ -39,17 +44,22 @@
         "app/lib/GaugeTasks.php": {
             "sha": "d8a3886b89f5e565e797a1fd17420a8b751e0a827b873f98ae2f6dd099f85777",
             "size": 74738,
-            "live_was": "64fc21d3f95126995dad9d926d9ba8098b4508eefeea55e9201db0b16dd244ff"
+            "live_was": "64fc21d3f95126995dad9d926d9ba8098b4508eefeea55e9201db0b16dd244ff",
+            "existed": true,
+            "old_sha": "64fc21d3f95126995dad9d926d9ba8098b4508eefeea55e9201db0b16dd244ff"
         },
         "app/lib/DesignGate.php": {
             "sha": "606462feb6530ef30d6402ef20211ed9c8abd0ba0bad3f3dd2c31026459daa2a",
             "size": 22624,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/staging-tables.php": {
             "sha": "cb87686b90f55d8148c35fa265d12423ae2c7ea11c55da03606f165c6a2ae0e5",
             "size": 32480,
-            "live_was": "d9eceb1b1d09ad7154962ff4eb0d1ba4b4d0183b60e030fbf8661c91b6ed2c60"
+            "live_was": "d9eceb1b1d09ad7154962ff4eb0d1ba4b4d0183b60e030fbf8661c91b6ed2c60",
+            "existed": true,
+            "old_sha": "d9eceb1b1d09ad7154962ff4eb0d1ba4b4d0183b60e030fbf8661c91b6ed2c60"
         }
     },
     "migrations": [
@@ -57,8 +67,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-03T12:32:44+00:00",
+        "where": "live",
+        "at": "2026-12-03T12:36:16+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -66,19 +76,9 @@
                 "5 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-03_design_gate.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -118,6 +118,26 @@
             "at": "2026-12-03T12:32:44+00:00",
             "by": 0,
             "msg": "Put on staging (7 files); its checks passed."
+        },
+        {
+            "at": "2026-12-03T12:32:47+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-03T12:36:16+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-03T12:36:16+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-03T12:36:16+00:00",
+            "by": 0,
+            "msg": "Published: 6 files, after its 1 migration ran first (2026-12-03_design_gate.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
         }
     ]
 }
