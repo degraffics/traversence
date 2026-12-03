@@ -712,3 +712,12 @@ steps 2–7 (#130–#147).
   - Cost rising more than about $10 within an hour, or a session looping on the same step: interrupt it and tell the CEO.
   - Builder opening orders stay short and point to files.
   - The overhaul Builder (472k) and the design-gate Builder (630k) were told to finish what's in flight, write a hand-off and be archived. Fresh Builders follow, one at a time, only for the next ticket.
+
+- 2026-12-03 15:10 UTC, the CEO's next tickets, in order, one fresh lean Builder at a time. Each opening order is short and points to the ticket and its files. The first starts once both current Builders are archived, and the CEO is told in one line before each start.
+  1. Queue move 106: scope-only release checks, plus the page-structure check.
+  2. Queue move 110: notices to Jason only when he must act.
+  3. Queue move 49: the Launch Checklist as the first Project, with the executives' items drafted by Batch at half price.
+  4. Queue move 57: R38 applied to the site's timed jobs.
+  5. Queue move 108: the stray-page cleanup.
+  6. Queue move 72: the Bookkeeper Project, stage 1 standards.
+  - #194 part 2 and the approval matrix's remaining wiring go with whichever Builder finishes approval-matrix-2.
