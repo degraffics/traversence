@@ -57,21 +57,27 @@ $t('… once today\'s approved batch names its zip, it goes', $why($d2) === '');
 $m = $mk('r2-create.zip', ['app/migrations/2026-12-01_r2x.sql' => "CREATE TABLE IF NOT EXISTS r2x (id INT, at DATETIME ON UPDATE CURRENT_TIMESTAMP);", 'app/lib/R2X.php' => "<?php\n"], 'additive', true);
 $t('a CREATE TABLE IF NOT EXISTS migration with a new library, kind additive: proved Tier 1, it goes alone (the add-only ruling)', $why($m) === '' && str_starts_with($last($m), 'Published alone (low-risk: additive)'), [$why($m), $last($m)]);
 $g = $mk('r2-drop.zip', ['app/migrations/2026-12-01_r2d.sql' => "CREATE TABLE IF NOT EXISTS r2y (id INT);\nDROP TABLE r2_old;"], 'additive', true);
-$t('a migration that DROPs: high-risk (data), it waits for a Founder ruling for the Founder as a Decision Brief', str_contains($why($g), 'high-risk territory (data)') && str_contains($why($g), 'Decision Brief'), $why($g));
+$t('a migration that DROPs: high-risk (data), it waits for its Tier 4 review first (the CIO; decisions/0180 §3-§4, #188)', str_contains($why($g), 'high-risk territory (data)') && str_contains($why($g), 'Tier 4 review'), $why($g));
 $h0 = $mk('r2-insert.zip', ['app/migrations/2026-12-01_r2i.sql' => "INSERT INTO team_roster (slug) SELECT 'x' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM team_roster WHERE slug = 'x');"], '', true);
 $t('a migration that only adds rows (INSERT): no hold since ruling 1 (2026-11-28); passed by the advocates, it goes alone', $why($h0) === '', $why($h0));
 $h1 = $mk('r2-update.zip', ['app/migrations/2026-12-01_r2u.sql' => "UPDATE team_roster SET name = 'y' WHERE slug = 'x';"], '', true);
-$t('a migration that changes rows (UPDATE, its data_reason): it waits for the Founder, as a high-risk territory (data)', str_contains($why($h1), 'high-risk territory (data)') && str_contains($why($h1), 'Decision Brief'), $why($h1));
+$t('a migration that changes rows (UPDATE, its data_reason): it waits, as a high-risk territory (data), for its Tier 4 review', str_contains($why($h1), 'high-risk territory (data)') && str_contains($why($h1), 'Tier 4 review'), $why($h1));
 $e = $mk('r2-order.zip', ['website/order.php' => "<?php echo 'x';"], 'additive', true);
 $n0 = (int) $pdo->query("SELECT COUNT(*) FROM control_gauge_tasks WHERE ticket = 'resolution'")->fetchColumn();
 $t('a high-risk territory (money) is never published alone, whatever its kind says', str_contains($why($e), 'high-risk territory (money)'), $why($e));
-$why($e); $rs = $pdo->query("SELECT what FROM control_gauge_tasks WHERE ticket = 'resolution' ORDER BY id DESC")->fetchAll(PDO::FETCH_COLUMN);
+// its Tier 4 review (#188): the CFO's record on its Work ticket; "ruling" opens the Founder's Decision Brief
+require_once $app . '/lib/QueueDispatch.php'; QueueDispatch::ensureRecords($pdo);
+$tk = GaugeTasks::add($pdo, 'area:issues', 'Order page change', 'test', 'test', 'Jason', 7);
+$pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['wqticket:' . $e, (string) $tk]);
+$t('… with its ticket and no review yet: held for the CFO, saying how to record it', str_starts_with($why($e), 'Held: it touches money') && str_contains($why($e), 'CFO'), $why($e));
+QueueDispatch::record($pdo, $tk, 'CFO (session_F)', 'decision', 'Tier 4 review of release #' . $e . ': ruling. It changes a price rule.');
+$why($e); $why($e); $rs = $pdo->query("SELECT what FROM control_gauge_tasks WHERE ticket = 'resolution' ORDER BY id DESC")->fetchAll(PDO::FETCH_COLUMN);
 $t('… its Decision Brief: one Resolution ticket in the Work queue, once however often it\'s asked, and its record says so', count($rs) === $n0 + 1 && str_contains($rs[0], 'Release #' . $e) && str_contains($rs[0], 'money') && str_contains($last($e), 'Decision Brief #'), [$rs, $last($e)]);
 // through checkedByAdvocates → autoPublish: one that must wait goes for review, never live
 $f = $mk('r2-wait.zip', ['website/order.php' => "<?php echo 'y';"], '', false);
 $out = Releases::checkedByAdvocates($pdo, $f, ['verdict' => 'pass', 'first' => '', 'views' => 5, 'run' => '', 'blocks' => 0, 'seconds' => 0], false);
 $lg = array_column((array) Releases::get($pdo, $f)['log'], 'msg');
-$t('passed by the advocates but high-risk and not in the batch: it waits for review, its record saying why', (bool) preg_grep('/^Waits for the daily batch: .*Founder ruling \(Tier 5\)/', $lg) && Releases::get($pdo, $f)['state'] === 'staged', [$out, $lg]);
+$t('passed by the advocates but high-risk and not in the batch: it waits for review, its record saying why', (bool) preg_grep('/^Waits for the daily batch: .*Tier 4 review/', $lg) && Releases::get($pdo, $f)['state'] === 'staged', [$out, $lg]);
 // the Work queue's strip
 $pdo->prepare("UPDATE site_releases SET state = 'live', live_at = UTC_TIMESTAMP() WHERE id IN (?, ?)")->execute([$a, $d]);
 if (!function_exists('tv_icon')) { function tv_icon(string $n, $c = ''): string { return ''; } }

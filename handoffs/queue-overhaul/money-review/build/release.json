@@ -1,0 +1,14 @@
+{
+ "ticket": 188,
+ "title": "Money releases wait for the CFO's Tier 4 review: every high-risk territory waits for its executive's review, recorded on its ticket",
+ "why": "The CEO's ticket #188 (queue move 24, Jason's order of 2026-12-03 through the CEO). ADR manager's check (2026-12-03 12:23 UTC): territory → its Tier 4 review and Prior Ruling Check first, Tier 5 only on 0180 §3's triggers (already set: 0180 §3-§4; 0179's note of 2026-12-02 ~13:45); today's straight-to-Tier-5 brief was the deviation. Executives: money → CFO 4, data/privacy → CIO 6, public addresses → CTO 5, mission → CMO 7, nations → the Privacy & 0066 Guards with the code check. Recorded on the release's ticket (a session record, kind decision). Adding the Bookkeeper to TeamRunner's money territory changes the rules' fingerprint (0179 rule 2): it goes with the next rules release (V12's) as one Founder press, not here.",
+ "changes": [
+  {"what": "A release that touches a high-risk territory waits on staging for its executive's Tier 4 review: its line says Held, who reviews it and on which Work ticket, with the exact queue.py line. The executive's record on the ticket (Tier 4 review of release #N: pass, hold or ruling) decides: pass → it goes live on its checks, noted 'Kept in Tier 4 by the Prior Ruling Check'; hold → it waits with the reason; ruling → the Founder's Decision Brief (Tier 5). Only the territory's own executive's record counts. A release from git remembers its Work ticket.", "where": "https://traversence.com/admin/config/releases"},
+  {"what": "FAQ: Do releases go live by themselves? says the Tier 4 review, who does it and what each answer does.", "where": "https://traversence.com/faq.php"}
+ ],
+ "proposals": ["Add Bookkeeper.php, bookkeeper-console.php and /admin/backoffice/money to TeamRunner::TERRITORIES['money'] in the next rules release (V12's), as one Founder press (0179 rule 2; the ADR manager's check)."],
+ "switch": "",
+ "review": false,
+ "notes": "Admin's test: a money release on staging reads 'Held: it touches money, so it waits for the CFO's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #N (queue.py record N decision --as \"CFO (<session>)\" --note \"Tier 4 review of release #ID: pass. Prior Ruling Check: <ADR §>\")'; after the CFO's pass it publishes on its checks with 'Kept in Tier 4…' in its record; after 'ruling' a Resolution ticket for the Founder. Real money moving still needs a person (0178). Tests: tools/money-review-tests/tier4.php 9 (MariaDB bench); tools/piece3-tests rule2.php 26 (updated: a territory now waits for its Tier 4 review; a ruling opens the brief once), ruling1.php 42, pipeline.php 22, closed.php 10.",
+ "replaces": []
+}
