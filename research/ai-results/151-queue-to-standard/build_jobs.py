@@ -16,13 +16,14 @@ CHUNK = 20
 MODEL = 'claude-haiku-5-5'
 LONG = 1200   # characters kept per text field
 
-SCHEMA = ('{"id": <ticket id>, "band": "P1|P2|P3|P4", "due": "YYYY-MM-DD or null", "checklist_item": "<item or null>", '
-          '"lane": "<lane slug>", "adrs": ["0181", ...], "action": "keep|fix|split|merge_into|withdraw|park", '
-          '"merge_into": <id or null>, "reason": "<one or two sentences citing the standard section>", '
-          '"missing_fields": ["goal"|"scope_in"|"scope_out"|"done_when"|"lane"|"owner"|"due"|"checklist_item"|"adrs"|"band"], '
-          '"proposed_fields": {"goal": "...", "scope_in": "...", "scope_out": "...", "done_when": "...", "due": "...", '
-          '"lane": "...", "adrs": [...], "split_into": ["<part 1 title>", ...]}, "person_set_priority": true|false, '
-          '"founder_created_or_ruled": true|false}')
+SCHEMA = ('{"id": <ticket id>, "priority": 1|2|3 (the code levels, standard.md §1), "band_suggestion": "P1|P2|P3|P4 or null", '
+          '"due": "YYYY-MM-DD or null", "checklist_item": "<item or null>", "r5_link": "checklist|live harm|money|revenue|none", '
+          '"lane": "<one of TeamRoster::LANES>", "adrs": ["0181", ...], "blocking": "money|data|address|nations|privacy|live harm|none|gap: <suggestion>", '
+          '"action": "keep|fix|split|merge_into|withdraw|park", "merge_into": <id or null>, '
+          '"reason": "<one or two sentences citing the standard section>", '
+          '"missing_fields": ["goal"|"owner"|"done_when"|"lane"|"due"|"checklist_item"|"adrs"|"design"], '
+          '"proposed_fields": {"goal": "...", "done_when": "...", "due": "...", "lane": "...", "adrs": [...], "split_into": ["<part 1 title>", ...]}, '
+          '"suggestions": ["Suggest a change to <source>: ..."], "person_set_priority": true|false, "founder_created_or_ruled": true|false}')
 
 
 def slim(row):
@@ -51,8 +52,11 @@ PM_TASK = """Ticket #151, job 1, "Queue to standard". Check each open Work-queue
 {schema}
 
 Rules for your answer:
-- band and due come from 0181's priority note; checklist_item is the Launch Checklist item it ticks, else the R5 link
-  (live harm, money protected, revenue goal) in the reason, else band P4.
+- priority (1/2/3) and due come only from what standard.md marks SET; checklist_item is the Launch Checklist item it
+  ticks, else r5_link names the live harm, money or revenue link, else "none" (logged, not built: action park).
+- band_suggestion only if standard.md §3 says it may be used; never invent a scale. blocking names a high-risk territory
+  (0180 §4) or live harm only from the ticket's own words; where nothing set applies, "gap: <suggestion>".
+- Anything not set is a "Suggest a change to <source>" in suggestions, never a field value.
 - adrs: only decisions the ticket's own words or fields name or plainly rest on; never invent a number. If the ticket
   restates something already set, say "already set: <source>" in the reason (R3, R20).
 - action: keep (meets the standard), fix (fields missing or wrong: fill proposed_fields), split (bigger than one release,
@@ -117,6 +121,8 @@ def job(jid, role, prompt, max_tokens):
 def main(a):
     cmd, qpath = a[0], a[1]
     ts = tickets(qpath)
+    w3 = [t for t in ts if str(t.get('area', '')).startswith(('gate-security', 'gate-money', 'area:gate-'))]   # wave 3 first (session manager, 20:01)
+    ts = w3 + [t for t in ts if t not in w3]
     others = json.dumps(titles(ts), ensure_ascii=False)
     jobs = []
     if cmd == 'pm':
