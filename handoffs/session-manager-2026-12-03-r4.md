@@ -9,9 +9,8 @@ even when the app asks for visible output (incident: #201 move 143).
 - Live and byte-checked: #400 (approval-matrix-2, PR #1890), #401 (design-autoapprove, PR #1895), #402 (#186 queue table).
 - In flight: #200 release 1, Builder session_01CXLi5k3RTcmUJbBS8puE9u (release watch, sync on Live, GITHUB_SYNC_TOKEN probe).
   When it reports: byte-check its release after the sync, send the probe's result to the CEO, and archive it.
-- Being restarted, R4 in the system prompt (CEO 16:36): the ADR manager (old: session_01CXLi5hxQXYM7BMVvok45Yt) and the
-  UI/UX manager (old: session_01CXLi5iFFo2GAJHGaCpbpQK). Each writes a short hand-off and reports its path. Start the new
-  session from that file, then archive the old one. If the old managers have not done this, do it.
+- Restarted with R4 in the system prompt (CEO 16:36), old ones archived: ADR manager session_01CXLi5jAz6nhy4VKLFGvtmt;
+  UI/UX manager session_01CXLi5jwKMD5BeM7zQyYqFk. Send each a one-line message with your session id first.
 - Blocked on Jason: session_01CXLi5ijK1EArAocfTuRAiN (the Dec 2 Builder). Leave it.
 
 ## Queue, in order: one one-shot Builder per release (one release, its hand-off, archived)
