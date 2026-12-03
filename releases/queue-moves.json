@@ -3,20 +3,6 @@
   {
    "new": {
     "gauge": "area:gate-money",
-    "what": "M11: Parallel AI asks overrun credits",
-    "why": "Wave 3 live check 2026-12-03 (m11 f11, extract-money.md): The ai_jobs row is written after the AI call, nothing reserved, so parallel asks all pass state(). Evidence: traverse-3way-sync main sync-app/lib/AiCredits.php:87; sync-app/lib/AiAssist.php:38,45; sync-app/lib/ItemWriter.php:38,49.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-AiCredits-php/f11",
-    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/AiCredits.php:87 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 262,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-money",
     "what": "M13: recordPayment takes no payment lock",
     "why": "Wave 3 live check 2026-12-03 (m13 f13, extract-money.md): recordPayment reads what's left and records with no tv-pay- lock, racing pay(). Evidence: traverse-3way-sync main sync-app/lib/ClientOrders.php:2184-2194.",
     "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-ClientOrders-php/f13",
@@ -3684,7 +3670,18 @@
    "ask": "Tier 4 review needed before live (ADR manager, 20:29 UTC: territory 5, Privacy and identity, the CIO's; approval matrix rule 5, 0180 \u00a74): sender phone numbers stored on claims and twilio_texts (sid, from, to, code, claim, outcome; no message bodies kept), auto-verify from the listed number. Plan: handoffs/twilio-verify/plan.md on claude/twilio-verify-203.",
    "n": 661,
    "at": "2026-12-03T20:34:24Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
+   "id": 218,
+   "design": {
+    "kind": "mockup",
+    "ref": "https://github.com/degraffics/traversence/blob/claude/ein-identity/design/company-identity/company-identity-founder-1280.png https://github.com/degraffics/traversence/blob/claude/ein-identity/design/company-identity/company-identity-founder-390.png https://github.com/degraffics/traversence/blob/claude/ein-identity/design/company-identity/company-identity-finance-1280.png https://github.com/degraffics/traversence/blob/claude/ein-identity/design/company-identity/company-identity-finance-390.png https://github.com/degraffics/traversence/blob/claude/ein-identity/design/company-identity/company-identity-shown-390.png",
+    "note": "Reshot with move 656's 8 changes: the kit's heading (ak-h), the admin's own fold, no entry box or eye for anyone but the Founder (a line says whose), 'is sealed' wording, 'On record' on both cards, licenses, edge to edge at 390 (the admin's phone bleed), times through tv-time.js. Tests 57/57."
+   },
+   "n": 662,
+   "at": "2026-12-03T20:35:34Z"
   }
  ],
- "last_n": 661
+ "last_n": 662
 }
