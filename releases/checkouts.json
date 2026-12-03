@@ -30,19 +30,23 @@
   {
    "path": "app/lib/QueueDispatch.php",
    "functions": [
-    "dispatch"
+    "dispatch",
+    "record"
    ],
    "kind": "change",
    "session": "session_01CXLi5jFMGtQ3afM6jcjgh3",
-   "why": "#186 \u00b7 R2: the Work queue as a table (four sections, routing, Assign menu), the backlog triage's History lines",
+   "why": "#187 \u00b7 #187: the system's ADR check inside the ticket plan",
    "since": "2026-12-03T12:20:21Z",
-   "expires": "2026-12-03T16:20:21Z",
-   "release": "queue-table.zip",
+   "expires": "2026-12-03T16:57:35Z",
+   "release": "adr-check.zip",
    "callers": {
     "dispatch": [
      "app/lib/GaugeTasks.php",
      "app/lib/TicketIntake.php",
      "website/admin/api.php"
+    ],
+    "record": [
+     "app/lib/GaugeTasks.php"
     ]
    }
   },
@@ -116,6 +120,40 @@
    "since": "2026-12-03T12:26:19Z",
    "expires": "2026-12-03T16:26:19Z",
    "release": "money-review.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/TicketIntake.php",
+   "functions": [
+    "approve",
+    "drafted",
+    "plan",
+    "stillMissing"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jFMGtQ3afM6jcjgh3",
+   "why": "#187 \u00b7 #187: the system's ADR check inside the ticket plan",
+   "since": "2026-12-03T12:57:35Z",
+   "expires": "2026-12-03T16:57:35Z",
+   "release": "adr-check.zip",
+   "callers": {
+    "approve": [
+     "website/admin/api.php"
+    ],
+    "stillMissing": [
+     "app/lib/QueueDispatch.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/AdrCheck.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5jFMGtQ3afM6jcjgh3",
+   "why": "#187 \u00b7 #187: the system's ADR check",
+   "since": "2026-12-03T12:57:42Z",
+   "expires": "2026-12-03T16:57:42Z",
+   "release": "adr-check.zip",
    "callers": {}
   }
  ],
