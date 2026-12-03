@@ -1,16 +1,6 @@
 {
  "moves": [
   {
-   "what": "Suggest a change to 0181 \u00a72/R6: usage guard (launch-gate only until Dec 9, pause new Builders at ~90%)",
-   "adrs": [
-    "0181",
-    "0180"
-   ],
-   "session": "ADR manager (session_01CXLi5jAz6nhy4VKLFGvtmt)",
-   "n": 294,
-   "at": "2026-12-03T20:05:15Z"
-  },
-  {
    "new": {
     "gauge": "area:gate-release",
     "what": "queue.py: a move to set an existing ticket's priority",
@@ -3671,7 +3661,18 @@
    },
    "n": 693,
    "at": "2026-12-03T20:59:17Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
+   "what": "Suggest a change to 0161 \u00a76: a withdrawn release's delivery record is closed as withdrawn",
+   "record": {
+    "kind": "decision",
+    "body": "ADR manager re-check 2026-12-03 ~21:00 UTC: SET, a fix, not a suggestion. 'Withdrawn' is a decided release state (0179 DB2, line 117), written by the site on the release record (deliveries/releases/2026-12-02-372-\u2026json); 0161 \u00a76 (line 97) closes a claim when work is dropped. Fix: deliveries.py verify follows the release record's withdrawn state as it follows live (released_live()), and zipcheck's others_pending skips withdrawn. Cite 0179 DB2, 0161 \u00a76, R10.",
+    "role": ""
+   },
+   "n": 694,
+   "at": "2026-12-03T21:00:00Z"
   }
  ],
- "last_n": 693
+ "last_n": 694
 }
