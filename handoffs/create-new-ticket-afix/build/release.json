@@ -1,0 +1,31 @@
+{
+ "ticket": "Create new ticket: founder intake with four intents, reference uploads and a draft preview before anything is queued",
+ "title": "Create new ticket as a conversation: Title, Type and a thread with the Project Manager; nothing queued until the Founder approves",
+ "why": "The A-fix. Jason, 2026-12-02 ~22:20 UTC, through the CEO: #385 was rejected as a clerk-style form; the intake is a conversation (decisions/0180's note of 2026-12-02 ~22:20 UTC, recorded by the ADR manager, #1844). ADR check: already set, cited: that note, 0180's 2026-11-26 \"+ Add\" note, jason-spec §8, R31 (one uploader), R36 (the site's own AI inside the cap, every call counted), R14 (no new page), 0180 §4.1 and 0178 (Bookkeeper Ledger request only as Tier 4 read/prep). Reuses #385's TicketIntake.php (on the server, uncalled), extended in place.",
+ "changes": [
+  {
+   "what": "Development → Work queue: Create new ticket opens a Title, a Type (the four request models, each said in plain words) and Tell the Project Manager, with files and screenshots through the one uploader. No gauge list. Start the conversation; nothing is queued.",
+   "where": "https://traversence.com/admin/config/control#cb-wq"
+  },
+  {
+   "what": "The conversation: the Founder's words, files and the Project Manager's answers in a thread, with Reply and Add files or screenshots. The PM says the tier, where it goes in plain words and Done when, flags conflicts (rules, decisions, active claims) and asks only for what its Type still needs. Its rules answer at $0; where the site's AI is connected and inside the cap, Claude words the reply (40 a day at most), each answer showing its cost, counted in ai_jobs.",
+   "where": "https://traversence.com/admin/config/control#cb-wq"
+  },
+  {
+   "what": "What the Project Manager understood, Conflicts and what is already set, and Adjust what it understood (tier, where it goes as a grouped and explained choice, goal, scope, boundaries, needs, checks, Done when, decisions); what a person sets stays as the conversation goes on. It learns: when two or more approved tickets of a Type ended at another tier than it read, it starts there and says so.",
+   "where": "https://traversence.com/admin/config/control#cb-wq"
+  },
+  {
+   "what": "Approve and queue it is the Founder's only (greyed with its reason for anyone else; refused on the server too): one Work ticket at Planning with its plan, tier, decisions and files. Undo (a day), Discard (asks first), × and Esc keep the way back. New tickets lists the conversations still open and today's approved or discarded with Undo.",
+   "where": "https://traversence.com/admin/config/control#cb-wq"
+  },
+  {
+   "what": "FAQ: How do I create a new ticket? (new), and the Work queue entry now says Create new ticket.",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "notes": "Admin's test: a conversation says 'Nothing is queued or claimed until the Founder approves it' (reply, adjust, Discard or ×); the PM's answer ends with its question or 'I have what I need'; Approve greyed: 'Only the Founder approves…'; Approved: 'It is task #N' with Undo. Tests: tools/create-new-ticket-tests/afix.php (57 checks, MariaDB, the live app with this build over it, fake GitHub: both migrations twice, start refused without Title/Type/words, thread, the PM's tier/area/gaps per Type, replies redraft and keep what a person set, Undo, Founder-only Approve, learning from approvals, files in the thread, the page has no gauge list); tools/create-new-ticket-tests/afix-press.js (28 presses at 390 and 1280, server stubbed, no sideways scroll). Screens: handoffs/create-new-ticket-afix/screens. Migration 2026-12-03_ticket_thread.sql: create table and guarded add column only, no rows changed. staging-tables.php names control_ticket_msgs (records, carried with the queue). zipcheck run with --allow-pending releases-parallel, team-agent-02-fix, team-agent-02-fix-2: stale pending records (#372 withdrawn; team-agent-02-fix replaced by -3, live), built on the live faq.md that followed them. Built on Sync: 2026-12-03 02:11 UTC (daf11fb).",
+ "replaces": []
+}
