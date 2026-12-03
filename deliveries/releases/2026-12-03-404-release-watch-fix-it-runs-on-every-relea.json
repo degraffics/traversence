@@ -1,0 +1,39 @@
+{
+    "id": 404,
+    "title": "Release watch, fix: it runs on every releases_tick run, before the job's early exit",
+    "why": "#200 release 1. Release #403 (release-watch.zip) went live at 16:07 UTC and its watch never ran: app/scripts/releases_tick.php exits with 'Nothing scheduled or stepping on.' before Releases::tick, where the watch was called (live read 16:40 UTC: no sw: rows in site_release_settings). R38: events first, the timer the fallback; the fallback has to run.",
+    "proposals": "",
+    "zip": "release-watch-2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/scripts/releases_tick.php": {
+            "sha": "09e990e17508f91f600fdca452efe606d99156e00d88fd8d2f92465ffce09c3d",
+            "size": 3670,
+            "live_was": "7c95f0d893c516ed9bf42398d6a28ecf4980612ecc3d1e6873ce6a1962cbe529"
+        },
+        "app/lib/Releases.php": {
+            "sha": "696ed0864240356b67ed2c0ad1e1d0592dc621abf073f70f51963059143565db",
+            "size": 171812,
+            "live_was": "79752d6dc392f40432d0fabfe4e36caf0ef7bd9a1d4f38dba42395ad7bbc15df"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-03T16:36:29+00:00",
+            "by": 0,
+            "msg": "Uploaded release-watch-2.zip: 2 files."
+        }
+    ]
+}
