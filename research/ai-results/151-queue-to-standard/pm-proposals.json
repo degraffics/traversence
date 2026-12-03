@@ -1,1199 +1,5 @@
 [
  {
-  "id": 221,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "live harm",
-  "lane": "it-manager",
-  "adrs": [
-   "0180"
-  ],
-  "blocking": "privacy",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Live harm: the Wave 3 check found confidential listings' exact location and phone exposed on the map to signed-out callers (standard §1, R5; §4 privacy). Missing goal, decision, due date and done-when (standard §5); the 0180 §4 cite is the ticket's own privacy territory note, not a new decision.",
-  "missing_fields": [
-   "goal",
-   "due",
-   "checklist_item",
-   "adrs",
-   "done_when",
-   "lane"
-  ],
-  "proposed_fields": {
-   "goal": "Stop exposing confidential listings' exact location on the map (owner, measure and due date to be set by the lane)",
-   "done_when": "On live, a signed-out Map view request returns no exact lat/lon or phone for a confidential listing, checked by the path checker",
-   "due": null,
-   "lane": "it-manager",
-   "adrs": [
-    "0180"
-   ],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
-   "Suggest a change to standard §5: name the owner of the goal this ticket serves"
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 222,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "live harm",
-  "lane": "it-manager",
-  "adrs": [],
-  "blocking": "live harm",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Live harm (R5): the email revert does not force the password reset its comment promises, per the Wave 3 check. Standard §5 fields are missing: goal, decision, due and done-when.",
-  "missing_fields": [
-   "goal",
-   "due",
-   "checklist_item",
-   "adrs",
-   "done_when",
-   "lane"
-  ],
-  "proposed_fields": {
-   "goal": "Make the email revert force a password reset as its comment states (owner, measure and due date to be set)",
-   "done_when": "On live, an email revert forces a password reset, checked on the live revert path",
-   "due": null,
-   "lane": "it-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
-   "Suggest a change to standard §5: the decision attached to this ticket is not named in the ticket; the ADR manager should check"
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 223,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "live harm",
-  "lane": "it-manager",
-  "adrs": [],
-  "blocking": "live harm",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Live harm (R5): sign-in has no failure limiter and captcha is off while keys are unset, per the Wave 3 check. Standard §5 fields are missing.",
-  "missing_fields": [
-   "goal",
-   "due",
-   "checklist_item",
-   "adrs",
-   "done_when",
-   "lane"
-  ],
-  "proposed_fields": {
-   "goal": "Limit sign-in failures on live (owner, measure and due date to be set)",
-   "done_when": "On live, repeated failed sign-ins are throttled, checked on the sign-in path",
-   "due": null,
-   "lane": "it-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
-   "Suggest a change to standard §5: name the goal and decision"
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 224,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "live harm",
-  "lane": "it-manager",
-  "adrs": [],
-  "blocking": "live harm",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Live harm (R5): the staff block on search is a GET with no CSRF token, per the Wave 3 check. Standard §5 fields are missing.",
-  "missing_fields": [
-   "goal",
-   "due",
-   "checklist_item",
-   "adrs",
-   "done_when",
-   "lane"
-  ],
-  "proposed_fields": {
-   "goal": "Require a CSRF token for the staff search block (owner, measure and due date to be set)",
-   "done_when": "On live, the ?removed= block refuses a request with no valid token",
-   "due": null,
-   "lane": "it-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
-   "Suggest a change to standard §5: name the goal and decision"
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 225,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "live harm",
-  "lane": "it-manager",
-  "adrs": [],
-  "blocking": "live harm",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Live harm (R5): the trips API echoes database error text to guests, per the Wave 3 check. Standard §5 fields are missing.",
-  "missing_fields": [
-   "goal",
-   "due",
-   "checklist_item",
-   "adrs",
-   "done_when",
-   "lane"
-  ],
-  "proposed_fields": {
-   "goal": "Stop the trips API echoing database error text (owner, measure and due date to be set)",
-   "done_when": "On live, a failing trips request returns a generic error, with no database text, checked as a guest",
-   "due": null,
-   "lane": "it-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
-   "Suggest a change to standard §5: name the goal and decision"
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 226,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "live harm",
-  "lane": "it-manager",
-  "adrs": [],
-  "blocking": "live harm",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Live harm (R5): tag cards serve hidden or held things from cache for up to about 70 minutes, per the Wave 3 check. The ticket changes a page, so design before build applies (standard §8) and the design field is missing.",
-  "missing_fields": [
-   "goal",
-   "due",
-   "checklist_item",
-   "adrs",
-   "done_when",
-   "lane",
-   "design"
-  ],
-  "proposed_fields": {
-   "goal": "Stop tag cards serving hidden or held things from cache (owner, measure and due date to be set)",
-   "done_when": "On live, a hidden or held thing disappears from its tag card at once, checked on the tag-card page",
-   "due": null,
-   "lane": "it-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
-   "Suggest a change to standard §8: the mockup at 1280 and 390 from the UI/UX designer (27) and the PM's design approval are needed before Building"
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 227,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "live harm",
-  "lane": "it-manager",
-  "adrs": [],
-  "blocking": "live harm",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Live harm (R5): the email revert can create a duplicate address, with no collision check and no unique key found, per the Wave 3 check. Standard §5 fields are missing.",
-  "missing_fields": [
-   "goal",
-   "due",
-   "checklist_item",
-   "adrs",
-   "done_when",
-   "lane"
-  ],
-  "proposed_fields": {
-   "goal": "Stop the email revert creating a duplicate address (owner, measure and due date to be set)",
-   "done_when": "On live, an email revert to an address in use is refused, checked on the revert path",
-   "due": null,
-   "lane": "it-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
-   "Suggest a change to standard §5: name the goal and decision"
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 228,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "live harm",
-  "lane": "it-manager",
-  "adrs": [
-   "0180"
-  ],
-  "blocking": "privacy",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Live harm (R5): password reset and register can be used to mail-bomb, with only the captcha guarding them. The ticket's own note says it touches Privacy, so 0180 §4's Tier 4 review applies first. Standard §5 fields are missing.",
-  "missing_fields": [
-   "goal",
-   "due",
-   "checklist_item",
-   "adrs",
-   "done_when",
-   "lane"
-  ],
-  "proposed_fields": {
-   "goal": "Throttle mail sent by password reset and register (owner, measure and due date to be set)",
-   "done_when": "On live, repeated reset or register requests to one address or IP are throttled, with the Tier 4 review recorded",
-   "due": null,
-   "lane": "it-manager",
-   "adrs": [
-    "0180"
-   ],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
-   "Suggest a change to standard §5: name the goal and decision"
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 229,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "live harm",
-  "lane": "it-manager",
-  "adrs": [],
-  "blocking": "live harm",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Live harm (R5): the resend-confirmation limit is per session only, so a new cookie resets it, per the Wave 3 check. Standard §5 fields are missing.",
-  "missing_fields": [
-   "goal",
-   "due",
-   "checklist_item",
-   "adrs",
-   "done_when",
-   "lane"
-  ],
-  "proposed_fields": {
-   "goal": "Make the resend-confirmation limit hold across sessions (owner, measure and due date to be set)",
-   "done_when": "On live, resend-confirmation is limited per address as well as per session",
-   "due": null,
-   "lane": "it-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
-   "Suggest a change to standard §5: name the goal and decision"
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 230,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "live harm",
-  "lane": "it-manager",
-  "adrs": [
-   "0180"
-  ],
-  "blocking": "privacy",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Live harm (R5): the current password can be guessed with no failure limit, per the Wave 3 check. The ticket's own note says it touches Privacy, so 0180 §4's Tier 4 review applies first. Standard §5 fields are missing.",
-  "missing_fields": [
-   "goal",
-   "due",
-   "checklist_item",
-   "adrs",
-   "done_when",
-   "lane"
-  ],
-  "proposed_fields": {
-   "goal": "Add a failure limit to current-password checks (owner, measure and due date to be set)",
-   "done_when": "On live, repeated wrong current-password attempts are locked out on both endpoints, with the Tier 4 review recorded",
-   "due": null,
-   "lane": "it-manager",
-   "adrs": [
-    "0180"
-   ],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
-   "Suggest a change to standard §5: name the goal and decision"
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 231,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "live harm",
-  "lane": "it-manager",
-  "adrs": [],
-  "blocking": "privacy",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Live harm (R5): withdrawn or released claims still list sibling addresses, a privacy exposure per the Wave 3 check. The page changes, so design before build applies (standard §8) and the design field is missing.",
-  "missing_fields": [
-   "goal",
-   "due",
-   "checklist_item",
-   "adrs",
-   "done_when",
-   "lane",
-   "design"
-  ],
-  "proposed_fields": {
-   "goal": "Stop listing locations for withdrawn or released claims (owner, measure and due date to be set)",
-   "done_when": "On live, a withdrawn or released claim lists no sibling addresses, checked on the locations action",
-   "due": null,
-   "lane": "it-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
-   "Suggest a change to standard §8: the mockup at 1280 and 390 and the PM's design approval are needed before Building"
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 232,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "live harm",
-  "lane": "it-manager",
-  "adrs": [],
-  "blocking": "live harm",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Live harm (R5): the evidence 'use' path skips the dispute freeze and the admin queue, per the Wave 3 check. The page changes, so design before build applies (standard §8) and the design field is missing.",
-  "missing_fields": [
-   "goal",
-   "due",
-   "checklist_item",
-   "adrs",
-   "done_when",
-   "lane",
-   "design"
-  ],
-  "proposed_fields": {
-   "goal": "Make evidence use respect the dispute freeze and the admin queue (owner, measure and due date to be set)",
-   "done_when": "On live, evidence use is refused while a claim is frozen and is queued as the other update paths are",
-   "due": null,
-   "lane": "it-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
-   "Suggest a change to standard §8: the mockup at 1280 and 390 and the PM's design approval are needed before Building"
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 233,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "live harm",
-  "lane": "it-manager",
-  "adrs": [],
-  "blocking": "live harm",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Live harm (R5): bearer-code guessing is limited per session only and resend has no cooldown, per the Wave 3 check. The ticket's pages change, so design before build applies (standard §8) and the design field is missing.",
-  "missing_fields": [
-   "goal",
-   "due",
-   "checklist_item",
-   "adrs",
-   "done_when",
-   "lane",
-   "design"
-  ],
-  "proposed_fields": {
-   "goal": "Limit guest message code guessing and resends across sessions (owner, measure and due date to be set)",
-   "done_when": "On live, guest code guesses and resends are limited per address and carry a cooldown",
-   "due": null,
-   "lane": "it-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
-   "Suggest a change to standard §8: the mockup at 1280 and 390 and the PM's design approval are needed before Building"
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 234,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "live harm",
-  "lane": "it-manager",
-  "adrs": [],
-  "blocking": "live harm",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Live harm (R5): the upload 409 JSON returns database error text, per the Wave 3 check. Standard §5 fields are missing.",
-  "missing_fields": [
-   "goal",
-   "due",
-   "checklist_item",
-   "adrs",
-   "done_when",
-   "lane"
-  ],
-  "proposed_fields": {
-   "goal": "Stop upload errors echoing database text (owner, measure and due date to be set)",
-   "done_when": "On live, a failing upload returns a generic error with no database text",
-   "due": null,
-   "lane": "it-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
-   "Suggest a change to standard §5: name the goal and decision"
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 235,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "live harm",
-  "lane": "it-manager",
-  "adrs": [],
-  "blocking": "live harm",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Live harm (R5, low): the fatal-error JSON shows the file name and line, per the Wave 3 check. Standard §5 fields are missing.",
-  "missing_fields": [
-   "goal",
-   "due",
-   "checklist_item",
-   "adrs",
-   "done_when",
-   "lane"
-  ],
-  "proposed_fields": {
-   "goal": "Stop upload fatal errors showing file name and line (owner, measure and due date to be set)",
-   "done_when": "On live, a fatal upload error returns a generic message with no file name or line",
-   "due": null,
-   "lane": "it-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
-   "Suggest a change to standard §5: name the goal and decision"
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 236,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "live harm",
-  "lane": "it-manager",
-  "adrs": [],
-  "blocking": "money",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Live harm (R5, low): CR/LF can reach the Cookie header through the staging bar, per the Wave 3 check. The ticket's own note keeps real money charges, refunds and payouts under their person's check (standard §4.1). Standard §5 fields are missing.",
-  "missing_fields": [
-   "goal",
-   "due",
-   "checklist_item",
-   "adrs",
-   "done_when",
-   "lane"
-  ],
-  "proposed_fields": {
-   "goal": "Stop CR/LF reaching the staging bar's Cookie header (owner, measure and due date to be set)",
-   "done_when": "On live, the staging bar strips CR/LF from its upstream body before the Cookie header",
-   "due": null,
-   "lane": "it-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
-   "Suggest a change to standard §5: name the goal and decision"
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 237,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "live harm",
-  "lane": "accounting-manager",
-  "adrs": [],
-  "blocking": "money",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Live harm (R5): the staging CSP endpoint writes the Held ledger with no auth, per the Wave 3 check; the area is Money, so the Accounting Manager's lane holds it. Standard §5 fields are missing, and whether .htaccess covers /api/ must be verified first.",
-  "missing_fields": [
-   "goal",
-   "due",
-   "checklist_item",
-   "adrs",
-   "done_when"
-  ],
-  "proposed_fields": {
-   "goal": "Require auth for writes to the Held ledger from the staging CSP endpoint (owner, measure and due date to be set)",
-   "done_when": "On live, an unauthenticated write to the Held ledger endpoint is refused, checked on /api/",
-   "due": null,
-   "lane": "accounting-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
-   "Suggest a change to standard §5: name the goal and decision",
-   "Suggest a change to standard §4: confirm whether the Held ledger is a money territory"
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 239,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "money",
-  "lane": "accounting-manager",
-  "adrs": [
-   "0180",
-   "0178"
-  ],
-  "blocking": "money",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Protects money (R5 link: money, provisional; standard §2). It touches the money territory, so the §4 review applies (0180 §4.1, 0178 named in its own words). Goal, decision, design and done-when are missing (§5, §8 design before build).",
-  "missing_fields": [
-   "goal",
-   "done_when",
-   "due",
-   "checklist_item",
-   "adrs",
-   "design"
-  ],
-  "proposed_fields": {
-   "goal": "Rental card holds stay valid until capture on any future start date (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
-   "done_when": "The hold check passes on live with the Tier 4 review recorded",
-   "due": null,
-   "lane": "accounting-manager",
-   "adrs": [
-    "0180",
-    "0178"
-   ],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets; the band is suggested only (§3a)."
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 240,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "money",
-  "lane": "accounting-manager",
-  "adrs": [
-   "0180",
-   "0178"
-  ],
-  "blocking": "money",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Protects money (R5 link: money, provisional; standard §2). Refunded orders still admit, a money territory item (§4.1; 0180 §4.1, 0178 named). Goal, decision, done-when and due are missing (§5).",
-  "missing_fields": [
-   "goal",
-   "done_when",
-   "due",
-   "checklist_item",
-   "adrs"
-  ],
-  "proposed_fields": {
-   "goal": "Refunded orders stop admitting tickets at check-in (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
-   "done_when": "A refunded order is refused at check-in on live, with the check recorded",
-   "due": null,
-   "lane": "accounting-manager",
-   "adrs": [
-    "0180",
-    "0178"
-   ],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 241,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "money",
-  "lane": "accounting-manager",
-  "adrs": [
-   "0180",
-   "0178"
-  ],
-  "blocking": "money",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Protects money (R5 link: money; standard §2). A deposit refund or capture can run twice, a money territory item (0180 §4.1, 0178 named). Goal, decision, done-when and due are missing (§5). Its own words cite a data update (territory 2 check may also apply).",
-  "missing_fields": [
-   "goal",
-   "done_when",
-   "due",
-   "checklist_item",
-   "adrs"
-  ],
-  "proposed_fields": {
-   "goal": "A rental deposit moves money once only (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
-   "done_when": "Deposit refund and capture run once on live, with the check recorded",
-   "due": null,
-   "lane": "accounting-manager",
-   "adrs": [
-    "0180",
-    "0178"
-   ],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 242,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "money",
-  "lane": "accounting-manager",
-  "adrs": [
-   "0180",
-   "0178"
-  ],
-  "blocking": "money",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Protects money (R5 link: money; standard §2). A cancelled pending card order stays payable, a money territory item (0180 §4.1, 0178 named). Goal, decision, mockup, design approval, done-when and due are missing (§5, §8).",
-  "missing_fields": [
-   "goal",
-   "done_when",
-   "due",
-   "checklist_item",
-   "adrs",
-   "design"
-  ],
-  "proposed_fields": {
-   "goal": "A cancelled pending card order can't be paid (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
-   "done_when": "A cancelled order refuses a later payment on live, with the check recorded and the mockup approved",
-   "due": null,
-   "lane": "accounting-manager",
-   "adrs": [
-    "0180",
-    "0178"
-   ],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 243,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "money",
-  "lane": "accounting-manager",
-  "adrs": [
-   "0180"
-  ],
-  "blocking": "money",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Protects money (R5 link: money; standard §2). A Square retry can double-charge; the money territory and Tier 4 review apply (0180 §4, named in its own words). Goal, decision, mockup, design approval, done-when and due are missing (§5, §8).",
-  "missing_fields": [
-   "goal",
-   "done_when",
-   "due",
-   "checklist_item",
-   "adrs",
-   "design"
-  ],
-  "proposed_fields": {
-   "goal": "A payment retry can't charge a customer twice (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
-   "done_when": "A retry after timeout is shown to charge once on live, with the Tier 4 review recorded and the mockup approved",
-   "due": null,
-   "lane": "accounting-manager",
-   "adrs": [
-    "0180"
-   ],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 244,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "money",
-  "lane": "accounting-manager",
-  "adrs": [],
-  "blocking": "money",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Protects money (R5 link: money; standard §2). AI credits fail open on a DB error, which shows free asks. Its own words name no decision, so the ADR check is needed (R3; §5). Goal, decision, done-when and due are missing.",
-  "missing_fields": [
-   "goal",
-   "done_when",
-   "due",
-   "checklist_item",
-   "adrs"
-  ],
-  "proposed_fields": {
-   "goal": "AI credit count fails closed on a DB error (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
-   "done_when": "A forced DB error refuses the ask on live, with the check recorded",
-   "due": null,
-   "lane": "accounting-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a).",
-   "Suggest a change to the ADR manager's check: name the decision this credit check rests on (R3)."
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 245,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "money",
-  "lane": "accounting-manager",
-  "adrs": [],
-  "blocking": "money",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Protects money (R5 link: money; standard §2). The AI spend backstop fails open on a DB error. Its own words name no decision (R3). Goal, decision, done-when and due are missing (§5).",
-  "missing_fields": [
-   "goal",
-   "done_when",
-   "due",
-   "checklist_item",
-   "adrs"
-  ],
-  "proposed_fields": {
-   "goal": "The AI spend backstop trips on a DB error (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
-   "done_when": "A failed spend query trips the backstop on live, with the check recorded",
-   "due": null,
-   "lane": "accounting-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 246,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "money",
-  "lane": "accounting-manager",
-  "adrs": [],
-  "blocking": "money",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Protects money (R5 link: money; standard §2). Parallel AI asks overrun credits. Its own words name no decision (R3). Goal, decision, done-when and due are missing (§5).",
-  "missing_fields": [
-   "goal",
-   "done_when",
-   "due",
-   "checklist_item",
-   "adrs"
-  ],
-  "proposed_fields": {
-   "goal": "Parallel AI asks can't overrun credits (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
-   "done_when": "Parallel asks are refused past the credit limit on live, with the check recorded",
-   "due": null,
-   "lane": "accounting-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 247,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "money",
-  "lane": "accounting-manager",
-  "adrs": [
-   "0180",
-   "0178"
-  ],
-  "blocking": "money",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Protects money (R5 link: money; standard §2). recordPayment takes no payment lock. It touches the money territory and Tier 4 review (0180 §4, §4.1, 0178 named). Goal, decision, done-when and due are missing (§5).",
-  "missing_fields": [
-   "goal",
-   "done_when",
-   "due",
-   "checklist_item",
-   "adrs"
-  ],
-  "proposed_fields": {
-   "goal": "Recording a payment takes the payment lock (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
-   "done_when": "Concurrent payments are recorded once on live, with the Tier 4 review recorded",
-   "due": null,
-   "lane": "accounting-manager",
-   "adrs": [
-    "0180",
-    "0178"
-   ],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 248,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "money",
-  "lane": "accounting-manager",
-  "adrs": [
-   "0180",
-   "0178"
-  ],
-  "blocking": "money",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Protects money (R5 link: money; standard §2). The payment dedupe key is per minute, a money territory item needing Tier 4 review (0180 §4, §4.1, 0178 named). Goal, decision, done-when and due are missing (§5).",
-  "missing_fields": [
-   "goal",
-   "done_when",
-   "due",
-   "checklist_item",
-   "adrs"
-  ],
-  "proposed_fields": {
-   "goal": "Payment dedupe keys don't merge real payments or double-post across a minute (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
-   "done_when": "Dedupe holds across a minute boundary on live, with the Tier 4 review recorded",
-   "due": null,
-   "lane": "accounting-manager",
-   "adrs": [
-    "0180",
-    "0178"
-   ],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 249,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "money",
-  "lane": "accounting-manager",
-  "adrs": [
-   "0180"
-  ],
-  "blocking": "money",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Protects money (R5 link: money; standard §2). The card is charged before the ledger write; Tier 4 review applies (0180 §4, named in its own words). Goal, decision, mockup, design approval, done-when and due are missing (§5, §8).",
-  "missing_fields": [
-   "goal",
-   "done_when",
-   "due",
-   "checklist_item",
-   "adrs",
-   "design"
-  ],
-  "proposed_fields": {
-   "goal": "A card is never charged before its ledger entry is written (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
-   "done_when": "A failed ledger write refuses the charge on live, with the Tier 4 review recorded and the mockup approved",
-   "due": null,
-   "lane": "accounting-manager",
-   "adrs": [
-    "0180"
-   ],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 250,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "money",
-  "lane": "accounting-manager",
-  "adrs": [
-   "0180",
-   "0177"
-  ],
-  "blocking": "money",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Protects money (R5 link: money; standard §2). The deposit skips the 65% fallback for unchecked costs, against 0177 §3 as its own why states; Tier 4 review applies (0180 §4). Goal, done-when and due are missing (§5).",
-  "missing_fields": [
-   "goal",
-   "done_when",
-   "due",
-   "checklist_item",
-   "adrs"
-  ],
-  "proposed_fields": {
-   "goal": "Unchecked costs take the 65% fallback in a deposit (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
-   "done_when": "A deposit with unchecked costs uses 65% on live, with the Tier 4 review recorded",
-   "due": null,
-   "lane": "accounting-manager",
-   "adrs": [
-    "0180",
-    "0177"
-   ],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 251,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "money",
-  "lane": "accounting-manager",
-  "adrs": [],
-  "blocking": "money",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Protects money (R5 link: money; standard §2). Its own why says it shares m04's root cause; kept separate because the symptom (downloads) differs. Decision, goal, done-when and due are missing (§5).",
-  "missing_fields": [
-   "goal",
-   "done_when",
-   "due",
-   "checklist_item",
-   "adrs"
-  ],
-  "proposed_fields": {
-   "goal": "Refunded orders stop their downloads (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
-   "done_when": "A refunded order's downloads are refused on live, with the check recorded",
-   "due": null,
-   "lane": "accounting-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a).",
-   "Suggest a change to the ADR manager's check: decide whether this shares 240's fix (both cite the same root)."
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 252,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "money",
-  "lane": "accounting-manager",
-  "adrs": [],
-  "blocking": "money",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Protects money (R5 link: money; standard §2). Seats and rental dates can be oversold, a money item. Its own words name no decision (R3). Goal, decision, done-when and due are missing (§5).",
-  "missing_fields": [
-   "goal",
-   "done_when",
-   "due",
-   "checklist_item",
-   "adrs"
-  ],
-  "proposed_fields": {
-   "goal": "Seats and rental dates can't be oversold (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
-   "done_when": "Concurrent buyers can't oversell on live, with the check recorded",
-   "due": null,
-   "lane": "accounting-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
-  "id": 253,
-  "priority": 1,
-  "band_suggestion": "P1",
-  "due": null,
-  "checklist_item": null,
-  "r5_link": "money",
-  "lane": "accounting-manager",
-  "adrs": [],
-  "blocking": "money",
-  "action": "fix",
-  "merge_into": null,
-  "reason": "Protects money (R5 link: money; standard §2). Late-paid expired market orders are never reconciled. Its own words name no decision (R3). Goal, decision, done-when and due are missing (§5).",
-  "missing_fields": [
-   "goal",
-   "done_when",
-   "due",
-   "checklist_item",
-   "adrs"
-  ],
-  "proposed_fields": {
-   "goal": "Late-paid expired market orders are reconciled (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
-   "done_when": "A late payment reconciles on live, with the check recorded",
-   "due": null,
-   "lane": "accounting-manager",
-   "adrs": [],
-   "split_into": []
-  },
-  "suggestions": [
-   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
-  ],
-  "person_set_priority": false,
-  "founder_created_or_ruled": false
- },
- {
   "id": 77,
   "priority": 1,
   "band_suggestion": null,
@@ -1583,6 +389,276 @@
   "founder_created_or_ruled": false
  },
  {
+  "id": 158,
+  "priority": 1,
+  "band_suggestion": null,
+  "due": "2026-12-03",
+  "checklist_item": null,
+  "r5_link": "none",
+  "lane": "project-manager",
+  "adrs": [],
+  "blocking": "none",
+  "action": "park",
+  "merge_into": null,
+  "reason": "Parked under R5 (standard.md §2): it names no checklist item, live harm, money or revenue link, and a board feature is not built unless it blocks a gate. Release #380 carrying this same title already withdrew itself (ticket 209), so it is not repeated.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "checklist_item",
+   "adrs",
+   "design"
+  ],
+  "proposed_fields": {
+   "goal": null,
+   "done_when": null,
+   "due": "2026-12-03",
+   "lane": "project-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): the due date 2026-12-03 conflicts with its park; a person should decide the date once it is taken off the board."
+  ],
+  "person_set_priority": true,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 159,
+  "priority": 1,
+  "band_suggestion": null,
+  "due": "2026-12-04",
+  "checklist_item": null,
+  "r5_link": "none",
+  "lane": "customer-service-manager",
+  "adrs": [],
+  "blocking": "none",
+  "action": "park",
+  "merge_into": null,
+  "reason": "Parked under R5 (standard.md §2): a process release for release speed names no checklist item, live harm, money or revenue link, and R5 forbids process releases unless one blocks a gate. The 0181 §2 note's order (A) is a sequence hint, not a checklist link.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": null,
+   "done_when": null,
+   "due": "2026-12-04",
+   "lane": "customer-service-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): if release speed is meant to block a gate, the ticket should name that gate and its checklist item instead of being parked."
+  ],
+  "person_set_priority": true,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 160,
+  "priority": 1,
+  "band_suggestion": null,
+  "due": "2026-12-05",
+  "checklist_item": null,
+  "r5_link": "none",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "none",
+  "action": "park",
+  "merge_into": null,
+  "reason": "Parked under R5 (standard.md §2): the code-first jobs and escalation flow name no checklist item, live harm, money or revenue link. The 0181 §2 note places the team-working rules in its order (B), which orders the work but does not satisfy R5.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": null,
+   "done_when": null,
+   "due": "2026-12-05",
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): if the escalation flow blocks a Launch Checklist item, name that item on the ticket so it can be kept rather than parked."
+  ],
+  "person_set_priority": true,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 161,
+  "priority": 1,
+  "band_suggestion": null,
+  "due": "2026-12-09",
+  "checklist_item": null,
+  "r5_link": "checklist",
+  "lane": "accounting-manager",
+  "adrs": [],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Keep the launch link (R5, standard.md §2): the ticket is a Launch Checklist item (provisional) and touches refunds, a money territory (standard.md §4, territory 1), which needs a recorded Tier 4 review. The checklist item is not named, so it cannot be ticked yet.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "checklist_item",
+   "adrs",
+   "design"
+  ],
+  "proposed_fields": {
+   "goal": null,
+   "done_when": null,
+   "due": "2026-12-09",
+   "lane": "accounting-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0180 (§4): record the Tier 4 review for the refund section before live release, since it touches money.",
+   "Suggest a change to 0181 (priority note): check overlap with tickets 113 and 131 (legal texts) before building."
+  ],
+  "person_set_priority": true,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 164,
+  "priority": 2,
+  "band_suggestion": null,
+  "due": "2026-12-04",
+  "checklist_item": null,
+  "r5_link": "none",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "none",
+  "action": "park",
+  "merge_into": null,
+  "reason": "Parked under R5 (standard.md §2): recording ADR drift batches names no checklist item, live harm, money or revenue link, and R5 logs it rather than builds it. The 0181 §2 note assigns decision drift to the ADR manager, which is process work.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": null,
+   "done_when": null,
+   "due": "2026-12-04",
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): a decision-drift batch that blocks a checklist item should name that item."
+  ],
+  "person_set_priority": true,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 165,
+  "priority": 2,
+  "band_suggestion": null,
+  "due": "2026-12-04",
+  "checklist_item": null,
+  "r5_link": "none",
+  "lane": "project-manager",
+  "adrs": [],
+  "blocking": "none",
+  "action": "park",
+  "merge_into": null,
+  "reason": "Parked under R5 (standard.md §2): attaching a decision to every ticket is board and process work with no checklist item, live harm, money or revenue link. R3a and R20 already require the ADR check on intake, so the check is in place without this ticket.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": null,
+   "done_when": null,
+   "due": "2026-12-04",
+   "lane": "project-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): ticket 187 covers a system ADR check, so this may be a merge candidate once its scope is confirmed."
+  ],
+  "person_set_priority": true,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 166,
+  "priority": 1,
+  "band_suggestion": null,
+  "due": "2026-12-10",
+  "checklist_item": null,
+  "r5_link": "checklist",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "none",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Keep the launch link (R5, standard.md §2): the ticket is a Launch Checklist item (provisional) on the sign-up page. Its checklist item is not named, its done-when and decision are absent, and a page change needs its mockup review before Building (standard.md §8, design before build).",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "checklist_item",
+   "adrs",
+   "design"
+  ],
+  "proposed_fields": {
+   "goal": null,
+   "done_when": null,
+   "due": "2026-12-10",
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0180 (design before build): the UI/UX manager's mockup review must be recorded before the sign-up change is built."
+  ],
+  "person_set_priority": true,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 170,
+  "priority": 2,
+  "band_suggestion": null,
+  "due": "2026-12-14",
+  "checklist_item": null,
+  "r5_link": "checklist",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "none",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Keep the launch link (R5, standard.md §2): the listing page is a Launch Checklist item (provisional) and it names C.8 without giving the checklist item. Its page change needs mockup review before Building (standard.md §8, design before build).",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "checklist_item",
+   "adrs",
+   "design"
+  ],
+  "proposed_fields": {
+   "goal": null,
+   "done_when": null,
+   "due": "2026-12-14",
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): name the checklist item behind C.8 on this ticket, since C.8 is not in the open queue.",
+   "Suggest a change to 0180 (design before build): the UI/UX manager's mockup review must be recorded before the listing change is built."
+  ],
+  "person_set_priority": true,
+  "founder_created_or_ruled": false
+ },
+ {
   "id": 171,
   "priority": 3,
   "band_suggestion": null,
@@ -1815,6 +891,420 @@
   },
   "suggestions": [
    "Suggest a change to 0180 §8 (design before build): confirm the mockup review happened before Implementation."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 153,
+  "priority": 1,
+  "band_suggestion": null,
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "none",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "gap: the ticket doesn't name a live harm; it should say which release or check the stall holds (nightly pre-flight at 0 of 193 since Nov 29)",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "R5 (§2) needs each ticket to name its checklist item, live harm, or money link, and this one names none, so it can't be built until it does. Its role says Customer Service Manager but the pre-flight stall is a machinery job, so the lane needs confirming (§5). The ticket's own due of 2026-12-04 isn't a date the standard sets, so it's kept as the ticket's own, not standard-set.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "Gap: the goal is missing; the ticket's owner, measure and due date need a parent goal (§5)",
+   "done_when": "Gap: the pre-flight run completes on schedule for 7 days (suggested, not set)",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to R5 (§2): the ticket names the live harm or checklist item it ticks, or it is parked",
+   "Suggest a change to the ticket's role: confirm Customer Service Manager or it-manager as the owning lane"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 185,
+  "priority": 1,
+  "band_suggestion": null,
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "checklist",
+  "lane": "project-manager",
+  "adrs": [],
+  "blocking": "none",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "R5 item 3 (§2) says the Work queue generates the work that ticks the checklist, so the dispatch links to the checklist indirectly, and that link must be stated on the ticket. Its goal, done_when, due and checklist item are missing, which §5 requires before build.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "Gap: the goal is missing; it must cite the Work-queue checklist item it serves (§2 item 3)",
+   "done_when": "Gap: suggested, dispatch sends each new ticket to the PM and no work starts without a ticket id",
+   "due": null,
+   "lane": "project-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to R5 (§2) item 3: state the indirect link to the Work-queue checklist item on this ticket"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 187,
+  "priority": null,
+  "band_suggestion": null,
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "none",
+  "lane": "project-manager",
+  "adrs": [],
+  "blocking": "none",
+  "action": "park",
+  "merge_into": null,
+  "reason": "R5 (§2) says no new tooling or meters unless it blocks a gate, and this ticket adds an automated check whose stated purpose is saving session usage, with no checklist item, live harm or money link named. It is logged, not built, until its link is stated.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "checklist_item",
+   "adrs",
+   "due"
+  ],
+  "proposed_fields": {
+   "goal": null,
+   "done_when": null,
+   "due": null,
+   "lane": "project-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to R5 (§2): the ADR check stays with the ADR manager until a checklist item needs it automated",
+   "Suggest a change to 0181 (priority note): give this ticket a priority once it is un-parked"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 188,
+  "priority": null,
+  "band_suggestion": null,
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [
+   "0180"
+  ],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "The ticket's words name money releases and the Tier 4 review, which rest on 0180 §4's seven high-risk territories (Money and billing) and the Tier 4 review rule, so 0180 is cited. Its goal, done_when, due and checklist item are missing.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item"
+  ],
+  "proposed_fields": {
+   "goal": "Gap: the goal is missing; it must name the money it protects (§5)",
+   "done_when": "Gap: suggested, a money release cannot publish until its Tier 4 record is read by the site",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [
+    "0180"
+   ],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0180 (§4): the Bookkeeper counts as money in the Money territory, if the territory list is to name it"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 189,
+  "priority": null,
+  "band_suggestion": null,
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "checklist",
+  "lane": "project-manager",
+  "adrs": [],
+  "blocking": "none",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Design before build is already set (standard §8, 0180 note of 2026-12-03; R3 says already set is not ticketed as new), so this ticket must cite that source rather than restate it. It is linked indirectly to the checklist through the UI/UX review of gate 1 page work (§3, item 4). Its goal, done_when, due and checklist item are missing.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "Gap: the goal is missing; it must name the gate-1 page work it reviews",
+   "done_when": "Gap: suggested, each page ticket has a mockup review recorded before Building",
+   "due": null,
+   "lane": "project-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0180 (design before build note, 2026-12-03): cite it on the ticket as already set"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 194,
+  "priority": null,
+  "band_suggestion": null,
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [],
+  "blocking": "money",
+  "action": "split",
+  "merge_into": null,
+  "reason": "The ticket covers a full approval table read by every gate, which is bigger than one release (R6, §6). Its first part (the table for money and refunds) is already attempted in withdrawn release #213, so it is not a duplicate but a part of this ticket; the money link (refund approvals) is stated. Its goal, done_when, due and checklist item are missing.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "Gap: the goal is missing; it must name the money it protects",
+   "done_when": null,
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [],
+   "split_into": [
+    "Part 1: the approval table in code, money and refund approvals first",
+    "Part 2: every gate reads the table"
+   ]
+  },
+  "suggestions": [
+   "Suggest a change to 0180 (§4): the approval table's money rows cite the Tier 4 review",
+   "Suggest a change to 0181 (priority note): decide the band once the split parts are named"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 201,
+  "priority": 1,
+  "band_suggestion": null,
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "project-manager",
+  "adrs": [],
+  "blocking": "live harm",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "The ticket names a live harm (Needs Founder showed Jason 13 empty briefs, incident #200), and standard §8 sets that nothing goes to Needs Founder without a complete brief. Its design review from the UI/UX reviewer and the PM's design approval are still missing before Building (§8 design before build).",
+  "missing_fields": [
+   "design",
+   "goal",
+   "done_when",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "Gap: the goal is missing; it must name the Needs Founder brief rule it enforces",
+   "done_when": "Gap: suggested, each Needs Founder item carries a complete brief before it appears",
+   "due": null,
+   "lane": "project-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0180 (§8 rule, Nothing to Needs Founder without a complete brief): name the decision number that carries it"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 22,
+  "priority": 1,
+  "band_suggestion": null,
+  "due": "2026-12-08",
+  "checklist_item": null,
+  "r5_link": "none",
+  "lane": "project-manager",
+  "adrs": [],
+  "blocking": "none",
+  "action": "park",
+  "merge_into": null,
+  "reason": "Work queue board tooling with no Launch Checklist item, live harm or money link; R5 says it is logged, not built, until the checklist is complete (standard.md §2). The 'Launch' field is absent, so the parked date is the only cited due date.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "adrs",
+   "checklist_item"
+  ],
+  "proposed_fields": {
+   "goal": null,
+   "done_when": null,
+   "due": "2026-12-08",
+   "lane": "project-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm whether a 'Work queue phase 2' item is a launch gate or stays parked after launch."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 42,
+  "priority": 1,
+  "band_suggestion": null,
+  "due": "2026-12-05",
+  "checklist_item": "A file counts as run only by its own db_updates_log entry, never because its tables exist",
+  "r5_link": "checklist",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "data",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "The ticket names a checklist item and it touches data migrations, which are Tier 4 territory 2 (standard.md §4), so Tier 4 review must be recorded before release. The role 'Release & QA Engineering Lead' is not in TeamRoster::LANES, so the lane is unconfirmed.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "adrs",
+   "lane"
+  ],
+  "proposed_fields": {
+   "goal": null,
+   "done_when": "A migration file is marked run only by its own db_updates_log entry, never by its tables existing.",
+   "due": "2026-12-05",
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm the lane mapping for 'Release & QA Engineering Lead' to a TeamRoster lane.",
+   "Suggest a change to 0180 §4: record the Tier 4 review for this data-migration change before live release."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 43,
+  "priority": 2,
+  "band_suggestion": null,
+  "due": "2027-01-15",
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "The ticket protects money (its cap is the prepaid balance), which is the R5 money link (standard.md §2); billing and Gemini spend fall under territory 1, so Tier 4 review applies (§4). No decision is named.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": null,
+   "done_when": "Gemini is in the Service register as Paid tier, its cap the prepaid balance, shown on the Ledger.",
+   "due": "2027-01-15",
+   "lane": "accounting-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0180 §4: record the Tier 4 review for the Gemini paid-tier spend before live release."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 48,
+  "priority": 2,
+  "band_suggestion": null,
+  "due": "2027-01-15",
+  "checklist_item": "The order page reads on a phone",
+  "r5_link": "none",
+  "lane": "customer-service-manager",
+  "adrs": [],
+  "blocking": "money",
+  "action": "park",
+  "merge_into": null,
+  "reason": "The launch field says 'After launch (provisional)' and no executive's Launch Checklist item is shown for it, so R5 logs it rather than builds it (standard.md §2). Orders fall under territory 1, which needs Tier 4 review (§4).",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "adrs",
+   "design"
+  ],
+  "proposed_fields": {
+   "goal": null,
+   "done_when": null,
+   "due": "2027-01-15",
+   "lane": "customer-service-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm whether 'The order page reads on a phone' is a Launch Checklist item.",
+   "Suggest a change to 0180 §4: a mockup at 1280 and 390 from the UI/UX designer is needed before Building, as this changes a page."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 3,
+  "priority": 2,
+  "band_suggestion": null,
+  "due": "2027-01-15",
+  "checklist_item": "\"Seen by …\" as a state line",
+  "r5_link": "none",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "none",
+  "action": "park",
+  "merge_into": null,
+  "reason": "The launch field says 'After launch (provisional)' and the ticket is in the Backlog section, so R5 logs it rather than builds it (standard.md §2). The checklist text is a state line, not a named Launch Checklist item.",
+  "missing_fields": [
+   "goal",
+   "owner",
+   "done_when",
+   "adrs",
+   "design"
+  ],
+  "proposed_fields": {
+   "goal": null,
+   "done_when": null,
+   "due": "2027-01-15",
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm the lane mapping for 'Release & QA Engineering Lead'.",
+   "Suggest a change to 0180 §4: a mockup is needed before Building because this changes an alarm state line on a page."
   ],
   "person_set_priority": false,
   "founder_created_or_ruled": false
@@ -2394,6 +1884,78 @@
   },
   "suggestions": [
    "Suggest a change to 0180 §4 (Tier 4 review): record the Tier 4 review before live release, since this touches QuickBooks."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 24,
+  "priority": 1,
+  "band_suggestion": null,
+  "due": "2026-12-18",
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [],
+  "blocking": "money",
+  "action": "merge_into",
+  "merge_into": 202,
+  "reason": "The ticket is a money discrepancy ($1,111.14 in QuickBooks vs $809.10 on the order), and ticket 202 names Order #12 as its first case of correcting a money record end to end. The ticket is held with no done-when or decision attached (standard.md §5), and Tier 4 review applies to money (§4).",
+  "missing_fields": [
+   "goal",
+   "owner",
+   "done_when",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": null,
+   "done_when": null,
+   "due": "2026-12-18",
+   "lane": "accounting-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0180 §4: record the Tier 4 review for the Order #12 correction before any money posts.",
+   "Suggest a change to 0181 (priority note): confirm that ticket 202 absorbs this ticket's scope before merging."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 25,
+  "priority": 2,
+  "band_suggestion": null,
+  "due": "2027-01-15",
+  "checklist_item": null,
+  "r5_link": "none",
+  "lane": "it-manager",
+  "adrs": [
+   "0175"
+  ],
+  "blocking": "none",
+  "action": "park",
+  "merge_into": null,
+  "reason": "The title names decision 0175 (R3), but the launch field says 'After launch (provisional)' and no Launch Checklist item or live harm is shown, so R5 logs it rather than builds it (standard.md §2). The eight-stage strip changes module pages, so mockup review is needed before Building (§8).",
+  "missing_fields": [
+   "goal",
+   "owner",
+   "done_when",
+   "design"
+  ],
+  "proposed_fields": {
+   "goal": null,
+   "done_when": null,
+   "due": "2027-01-15",
+   "lane": "it-manager",
+   "adrs": [
+    "0175"
+   ],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm the lane mapping for 'Release & QA Engineering Lead'.",
+   "Suggest a change to 0180 §4: a mockup review is needed before Building for the eight-stage strip."
   ],
   "person_set_priority": false,
   "founder_created_or_ruled": false
@@ -2994,6 +2556,41 @@
   },
   "suggestions": [
    "Suggest a change to 0180 §4.1: record the Tier 4 review before the order tests' fix goes live."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 49,
+  "priority": 3,
+  "band_suggestion": null,
+  "due": "2027-01-15",
+  "checklist_item": null,
+  "r5_link": "none",
+  "lane": "customer-service-manager",
+  "adrs": [],
+  "blocking": "money",
+  "action": "park",
+  "merge_into": null,
+  "reason": "The launch field says 'After launch (provisional)', and the proof of order releases is not a named Launch Checklist item, so R5 logs it (standard.md §2). Orders are territory 1, so the Tier 4 review applies (§4), and the ticket's own sub-line lists a missing decision and mockup.",
+  "missing_fields": [
+   "goal",
+   "owner",
+   "done_when",
+   "adrs",
+   "design"
+  ],
+  "proposed_fields": {
+   "goal": null,
+   "done_when": null,
+   "due": "2027-01-15",
+   "lane": "customer-service-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm whether order-release proof is a Launch Checklist item.",
+   "Suggest a change to 0180 §4: a mockup at 1280 and 390 from the UI/UX designer (27) and design approval from the Project Manager (8) are needed before Building."
   ],
   "person_set_priority": false,
   "founder_created_or_ruled": false
@@ -4301,6 +3898,40 @@
   "founder_created_or_ruled": false
  },
  {
+  "id": 113,
+  "priority": 2,
+  "band_suggestion": null,
+  "due": "2026-12-13",
+  "checklist_item": null,
+  "r5_link": "checklist",
+  "lane": null,
+  "adrs": [],
+  "blocking": "gap: the ticket's words name no high-risk territory or live harm; if the Terms change how money moves, Tier 4 review applies (standard.md §4)",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Its launch link is only \"a Launch Checklist item (provisional)\", so no named item is ticked yet (standard.md §2, R5). Its role, Release & QA Engineering Lead, maps to no TeamRoster lane (§5), and no decision is attached (§5, R3).",
+  "missing_fields": [
+   "goal",
+   "lane",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "",
+   "done_when": "",
+   "due": "2026-12-13",
+   "lane": "",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): none; the existing priority 2 is kept.",
+   "Suggest a change to the Launch Checklist (0181 §1): name the checklist item this ticks in place of 'provisional'."
+  ],
+  "person_set_priority": true,
+  "founder_created_or_ruled": false
+ },
+ {
   "id": 115,
   "priority": 1,
   "band_suggestion": null,
@@ -4919,6 +4550,39 @@
   },
   "suggestions": [
    "Suggest a change to 0180 (§4): name the Tier 4 review for Native-maker relationships."
+  ],
+  "person_set_priority": true,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 144,
+  "priority": 3,
+  "band_suggestion": null,
+  "due": "2027-01-15",
+  "checklist_item": null,
+  "r5_link": "none",
+  "lane": null,
+  "adrs": [],
+  "blocking": "none",
+  "action": "park",
+  "merge_into": null,
+  "reason": "Its launch link is \"After launch (provisional)\", so it ticks no checklist item and protects no live harm, money or revenue (standard.md §2, R5, R3 'logged, not built'). Parked on that basis; its due date stays as recorded.",
+  "missing_fields": [
+   "goal",
+   "lane",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "",
+   "done_when": "",
+   "due": "2027-01-15",
+   "lane": "",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): none; the existing priority 3 is kept."
   ],
   "person_set_priority": true,
   "founder_created_or_ruled": false
@@ -5591,6 +5255,39 @@
   "founder_created_or_ruled": true
  },
  {
+  "id": 202,
+  "priority": 1,
+  "band_suggestion": null,
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "It protects money (\"Launch: protects money\"), so it passes R5 as a money link (standard.md §2). Per 0180 §4 a money correction is in the Money territory and needs its Tier 4 review recorded, and the ticket still lacks a goal and an attached decision (§5).",
+  "missing_fields": [
+   "goal",
+   "adrs",
+   "due",
+   "checklist_item"
+  ],
+  "proposed_fields": {
+   "goal": "",
+   "done_when": "",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0180 (Tier 4 record): attach the Tier 4 review and Prior Ruling Check before live release (0180 §4)."
+  ],
+  "person_set_priority": true,
+  "founder_created_or_ruled": false
+ },
+ {
   "id": 203,
   "priority": 1,
   "band_suggestion": null,
@@ -5953,6 +5650,1550 @@
   },
   "suggestions": [
    "Suggest a change to 0180 (Tier 4): record the CFO's review; confirm the overlap with 194 before Building."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 214,
+  "priority": null,
+  "band_suggestion": null,
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "It protects money (\"Launch: protects money\"), so it passes R5 as a money link (standard.md §2). It has no priority set by a person, and it lacks a goal and an attached decision (§5, R3).",
+  "missing_fields": [
+   "goal",
+   "adrs",
+   "due",
+   "design"
+  ],
+  "proposed_fields": {
+   "goal": "",
+   "done_when": "",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): a priority level for this money item, for a person to accept (§1, §3a)."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 215,
+  "priority": 1,
+  "band_suggestion": null,
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "data",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "The before-and-after check stopped release #405 for fewer rows (241 before, 216 after) on an admin config page, so it names a live harm (standard.md §2, R5; 0180 §4 urgent path). Its lane is not set: the Release & QA Engineering Lead role maps to no TeamRoster lane.",
+  "missing_fields": [
+   "goal",
+   "lane",
+   "adrs",
+   "done_when",
+   "due"
+  ],
+  "proposed_fields": {
+   "goal": "",
+   "done_when": "",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0180 §4 (data): confirm whether the 241→216 row drop is intended before any release goes live."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 216,
+  "priority": 1,
+  "band_suggestion": null,
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "live harm",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "This is the fixed build for release #405, which withdrew itself, and it names a live harm (standard.md §2, R5). Its title names the Needs Founder brief rule (#201), but no ADR is attached (§5, R3).",
+  "missing_fields": [
+   "goal",
+   "adrs",
+   "done_when",
+   "due"
+  ],
+  "proposed_fields": {
+   "goal": "",
+   "done_when": "",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): none beyond the live-harm priority proposed above."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 217,
+  "priority": null,
+  "band_suggestion": null,
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "none",
+  "lane": "project-manager",
+  "adrs": [],
+  "blocking": "none",
+  "action": "park",
+  "merge_into": null,
+  "reason": "It adds a check refinement (an intended drop in rows named on a release's own pages). R5 says no new check refinements unless they block a gate, and it names no checklist item or live harm (standard.md §2). Its mockup and design approval are also missing (§8, design before build).",
+  "missing_fields": [
+   "goal",
+   "adrs",
+   "design",
+   "checklist_item",
+   "due"
+  ],
+  "proposed_fields": {
+   "goal": "",
+   "done_when": "",
+   "due": null,
+   "lane": "project-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 §2 (R5): park until the Launch Checklist names a gate it blocks; related ticket #219 is the same area and is not merged here."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 218,
+  "priority": null,
+  "band_suggestion": null,
+  "due": "2026-12-15",
+  "checklist_item": null,
+  "r5_link": "none",
+  "lane": "accounting-manager",
+  "adrs": [],
+  "blocking": "privacy",
+  "action": "park",
+  "merge_into": null,
+  "reason": "It is \"After launch (provisional)\", so it ticks no checklist item and names no live harm, money or revenue link (standard.md §2, R5). Its words name a sealed EIN, a privacy-sensitive item, so Tier 4 review applies if it moves to build (0180 §4). Parked; the existing due date stays as recorded.",
+  "missing_fields": [
+   "goal",
+   "adrs",
+   "design",
+   "checklist_item"
+  ],
+  "proposed_fields": {
+   "goal": "",
+   "done_when": "",
+   "due": "2026-12-15",
+   "lane": "accounting-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0180 §4 (privacy): confirm the sealed EIN is not exposed by any page before the mockup review."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 219,
+  "priority": 3,
+  "band_suggestion": "P4",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "none",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "none",
+  "action": "park",
+  "merge_into": null,
+  "reason": "Not a checklist item, live harm, money or revenue link: R5 (standard.md §2) logs it, not builds it, until the Launch Checklist is complete; it is marked 'After launch (provisional)'. Parked on missing goal, Done when, decision and design (§5, §2 and design before build in §8).",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "adrs",
+   "design"
+  ],
+  "proposed_fields": {
+   "goal": "Owner to name the goal it serves; none stated on the ticket. Parked as after launch.",
+   "done_when": "Owner to write the check; none stated on the ticket.",
+   "due": null,
+   "lane": "it-manager (by role Release & QA Engineering Lead; confirm)",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): none set for a P4 band; the band is a suggestion only (standard.md §3a).",
+   "Suggest a change to 0180 (§5 ticket fields): the mockup at 1280 and 390 is needed before Building, per design before build (standard.md §8)."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 220,
+  "priority": 2,
+  "band_suggestion": null,
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "live harm",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Tagged 'Launch: a live harm (provisional)', so it is a live-harm link under R5 (standard.md §2) and can be built. Fields missing: goal and a decision (or 'No decision applies') (§5). Priority 2 is proposed from its live-harm link (§1); no person priority is shown.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "Owner to name the launch goal the live harm protects; not stated on the ticket.",
+   "done_when": "Owner to write the check on live; not stated on the ticket.",
+   "due": null,
+   "lane": "it-manager (by role Release & QA Engineering Lead; confirm)",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): a band for a live-harm item is a suggestion only (standard.md §3a)."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 221,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [
+   "0180"
+  ],
+  "blocking": "privacy",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Live harm: the Wave 3 check found confidential listings' exact location and phone exposed on the map to signed-out callers (standard §1, R5; §4 privacy). Missing goal, decision, due date and done-when (standard §5); the 0180 §4 cite is the ticket's own privacy territory note, not a new decision.",
+  "missing_fields": [
+   "goal",
+   "due",
+   "checklist_item",
+   "adrs",
+   "done_when",
+   "lane"
+  ],
+  "proposed_fields": {
+   "goal": "Stop exposing confidential listings' exact location on the map (owner, measure and due date to be set by the lane)",
+   "done_when": "On live, a signed-out Map view request returns no exact lat/lon or phone for a confidential listing, checked by the path checker",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [
+    "0180"
+   ],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
+   "Suggest a change to standard §5: name the owner of the goal this ticket serves"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 222,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "live harm",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Live harm (R5): the email revert does not force the password reset its comment promises, per the Wave 3 check. Standard §5 fields are missing: goal, decision, due and done-when.",
+  "missing_fields": [
+   "goal",
+   "due",
+   "checklist_item",
+   "adrs",
+   "done_when",
+   "lane"
+  ],
+  "proposed_fields": {
+   "goal": "Make the email revert force a password reset as its comment states (owner, measure and due date to be set)",
+   "done_when": "On live, an email revert forces a password reset, checked on the live revert path",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
+   "Suggest a change to standard §5: the decision attached to this ticket is not named in the ticket; the ADR manager should check"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 223,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "live harm",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Live harm (R5): sign-in has no failure limiter and captcha is off while keys are unset, per the Wave 3 check. Standard §5 fields are missing.",
+  "missing_fields": [
+   "goal",
+   "due",
+   "checklist_item",
+   "adrs",
+   "done_when",
+   "lane"
+  ],
+  "proposed_fields": {
+   "goal": "Limit sign-in failures on live (owner, measure and due date to be set)",
+   "done_when": "On live, repeated failed sign-ins are throttled, checked on the sign-in path",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
+   "Suggest a change to standard §5: name the goal and decision"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 224,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "live harm",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Live harm (R5): the staff block on search is a GET with no CSRF token, per the Wave 3 check. Standard §5 fields are missing.",
+  "missing_fields": [
+   "goal",
+   "due",
+   "checklist_item",
+   "adrs",
+   "done_when",
+   "lane"
+  ],
+  "proposed_fields": {
+   "goal": "Require a CSRF token for the staff search block (owner, measure and due date to be set)",
+   "done_when": "On live, the ?removed= block refuses a request with no valid token",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
+   "Suggest a change to standard §5: name the goal and decision"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 225,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "live harm",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Live harm (R5): the trips API echoes database error text to guests, per the Wave 3 check. Standard §5 fields are missing.",
+  "missing_fields": [
+   "goal",
+   "due",
+   "checklist_item",
+   "adrs",
+   "done_when",
+   "lane"
+  ],
+  "proposed_fields": {
+   "goal": "Stop the trips API echoing database error text (owner, measure and due date to be set)",
+   "done_when": "On live, a failing trips request returns a generic error, with no database text, checked as a guest",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
+   "Suggest a change to standard §5: name the goal and decision"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 226,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "live harm",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Live harm (R5): tag cards serve hidden or held things from cache for up to about 70 minutes, per the Wave 3 check. The ticket changes a page, so design before build applies (standard §8) and the design field is missing.",
+  "missing_fields": [
+   "goal",
+   "due",
+   "checklist_item",
+   "adrs",
+   "done_when",
+   "lane",
+   "design"
+  ],
+  "proposed_fields": {
+   "goal": "Stop tag cards serving hidden or held things from cache (owner, measure and due date to be set)",
+   "done_when": "On live, a hidden or held thing disappears from its tag card at once, checked on the tag-card page",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
+   "Suggest a change to standard §8: the mockup at 1280 and 390 from the UI/UX designer (27) and the PM's design approval are needed before Building"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 227,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "live harm",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Live harm (R5): the email revert can create a duplicate address, with no collision check and no unique key found, per the Wave 3 check. Standard §5 fields are missing.",
+  "missing_fields": [
+   "goal",
+   "due",
+   "checklist_item",
+   "adrs",
+   "done_when",
+   "lane"
+  ],
+  "proposed_fields": {
+   "goal": "Stop the email revert creating a duplicate address (owner, measure and due date to be set)",
+   "done_when": "On live, an email revert to an address in use is refused, checked on the revert path",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
+   "Suggest a change to standard §5: name the goal and decision"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 228,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [
+   "0180"
+  ],
+  "blocking": "privacy",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Live harm (R5): password reset and register can be used to mail-bomb, with only the captcha guarding them. The ticket's own note says it touches Privacy, so 0180 §4's Tier 4 review applies first. Standard §5 fields are missing.",
+  "missing_fields": [
+   "goal",
+   "due",
+   "checklist_item",
+   "adrs",
+   "done_when",
+   "lane"
+  ],
+  "proposed_fields": {
+   "goal": "Throttle mail sent by password reset and register (owner, measure and due date to be set)",
+   "done_when": "On live, repeated reset or register requests to one address or IP are throttled, with the Tier 4 review recorded",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [
+    "0180"
+   ],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
+   "Suggest a change to standard §5: name the goal and decision"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 229,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "live harm",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Live harm (R5): the resend-confirmation limit is per session only, so a new cookie resets it, per the Wave 3 check. Standard §5 fields are missing.",
+  "missing_fields": [
+   "goal",
+   "due",
+   "checklist_item",
+   "adrs",
+   "done_when",
+   "lane"
+  ],
+  "proposed_fields": {
+   "goal": "Make the resend-confirmation limit hold across sessions (owner, measure and due date to be set)",
+   "done_when": "On live, resend-confirmation is limited per address as well as per session",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
+   "Suggest a change to standard §5: name the goal and decision"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 230,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [
+   "0180"
+  ],
+  "blocking": "privacy",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Live harm (R5): the current password can be guessed with no failure limit, per the Wave 3 check. The ticket's own note says it touches Privacy, so 0180 §4's Tier 4 review applies first. Standard §5 fields are missing.",
+  "missing_fields": [
+   "goal",
+   "due",
+   "checklist_item",
+   "adrs",
+   "done_when",
+   "lane"
+  ],
+  "proposed_fields": {
+   "goal": "Add a failure limit to current-password checks (owner, measure and due date to be set)",
+   "done_when": "On live, repeated wrong current-password attempts are locked out on both endpoints, with the Tier 4 review recorded",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [
+    "0180"
+   ],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
+   "Suggest a change to standard §5: name the goal and decision"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 231,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "privacy",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Live harm (R5): withdrawn or released claims still list sibling addresses, a privacy exposure per the Wave 3 check. The page changes, so design before build applies (standard §8) and the design field is missing.",
+  "missing_fields": [
+   "goal",
+   "due",
+   "checklist_item",
+   "adrs",
+   "done_when",
+   "lane",
+   "design"
+  ],
+  "proposed_fields": {
+   "goal": "Stop listing locations for withdrawn or released claims (owner, measure and due date to be set)",
+   "done_when": "On live, a withdrawn or released claim lists no sibling addresses, checked on the locations action",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
+   "Suggest a change to standard §8: the mockup at 1280 and 390 and the PM's design approval are needed before Building"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 232,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "live harm",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Live harm (R5): the evidence 'use' path skips the dispute freeze and the admin queue, per the Wave 3 check. The page changes, so design before build applies (standard §8) and the design field is missing.",
+  "missing_fields": [
+   "goal",
+   "due",
+   "checklist_item",
+   "adrs",
+   "done_when",
+   "lane",
+   "design"
+  ],
+  "proposed_fields": {
+   "goal": "Make evidence use respect the dispute freeze and the admin queue (owner, measure and due date to be set)",
+   "done_when": "On live, evidence use is refused while a claim is frozen and is queued as the other update paths are",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
+   "Suggest a change to standard §8: the mockup at 1280 and 390 and the PM's design approval are needed before Building"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 233,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "live harm",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Live harm (R5): bearer-code guessing is limited per session only and resend has no cooldown, per the Wave 3 check. The ticket's pages change, so design before build applies (standard §8) and the design field is missing.",
+  "missing_fields": [
+   "goal",
+   "due",
+   "checklist_item",
+   "adrs",
+   "done_when",
+   "lane",
+   "design"
+  ],
+  "proposed_fields": {
+   "goal": "Limit guest message code guessing and resends across sessions (owner, measure and due date to be set)",
+   "done_when": "On live, guest code guesses and resends are limited per address and carry a cooldown",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
+   "Suggest a change to standard §8: the mockup at 1280 and 390 and the PM's design approval are needed before Building"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 234,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "live harm",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Live harm (R5): the upload 409 JSON returns database error text, per the Wave 3 check. Standard §5 fields are missing.",
+  "missing_fields": [
+   "goal",
+   "due",
+   "checklist_item",
+   "adrs",
+   "done_when",
+   "lane"
+  ],
+  "proposed_fields": {
+   "goal": "Stop upload errors echoing database text (owner, measure and due date to be set)",
+   "done_when": "On live, a failing upload returns a generic error with no database text",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
+   "Suggest a change to standard §5: name the goal and decision"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 235,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "live harm",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Live harm (R5, low): the fatal-error JSON shows the file name and line, per the Wave 3 check. Standard §5 fields are missing.",
+  "missing_fields": [
+   "goal",
+   "due",
+   "checklist_item",
+   "adrs",
+   "done_when",
+   "lane"
+  ],
+  "proposed_fields": {
+   "goal": "Stop upload fatal errors showing file name and line (owner, measure and due date to be set)",
+   "done_when": "On live, a fatal upload error returns a generic message with no file name or line",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
+   "Suggest a change to standard §5: name the goal and decision"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 236,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "it-manager",
+  "adrs": [],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Live harm (R5, low): CR/LF can reach the Cookie header through the staging bar, per the Wave 3 check. The ticket's own note keeps real money charges, refunds and payouts under their person's check (standard §4.1). Standard §5 fields are missing.",
+  "missing_fields": [
+   "goal",
+   "due",
+   "checklist_item",
+   "adrs",
+   "done_when",
+   "lane"
+  ],
+  "proposed_fields": {
+   "goal": "Stop CR/LF reaching the staging bar's Cookie header (owner, measure and due date to be set)",
+   "done_when": "On live, the staging bar strips CR/LF from its upstream body before the Cookie header",
+   "due": null,
+   "lane": "it-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
+   "Suggest a change to standard §5: name the goal and decision"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 237,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "live harm",
+  "lane": "accounting-manager",
+  "adrs": [],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Live harm (R5): the staging CSP endpoint writes the Held ledger with no auth, per the Wave 3 check; the area is Money, so the Accounting Manager's lane holds it. Standard §5 fields are missing, and whether .htaccess covers /api/ must be verified first.",
+  "missing_fields": [
+   "goal",
+   "due",
+   "checklist_item",
+   "adrs",
+   "done_when"
+  ],
+  "proposed_fields": {
+   "goal": "Require auth for writes to the Held ledger from the staging CSP endpoint (owner, measure and due date to be set)",
+   "done_when": "On live, an unauthenticated write to the Held ledger endpoint is refused, checked on /api/",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket",
+   "Suggest a change to standard §5: name the goal and decision",
+   "Suggest a change to standard §4: confirm whether the Held ledger is a money territory"
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 238,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [
+   "0180"
+  ],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Protects money under R5 (standard.md §2), and it is Money and billing, a Tier 4 review item (already set: decisions/0180 §4), so the review must be recorded before release. Fields missing: goal and a decision attached (§5). Priority 1 is already on the ticket; the source is not shown, so it is kept and not changed.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "adrs",
+   "checklist_item"
+  ],
+  "proposed_fields": {
+   "goal": "Owner to name the money protected by fixing paidInQuickBooks' whole-balance write; not stated on the ticket.",
+   "done_when": "Owner to write the check on live; not stated on the ticket.",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [
+    "0180"
+   ],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): P1 band as a suggestion only (standard.md §3a).",
+   "Suggest a change to 0180 (§4): Tier 4 review recorded before live release."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 239,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [
+   "0180",
+   "0178"
+  ],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Protects money (R5 link: money, provisional; standard §2). It touches the money territory, so the §4 review applies (0180 §4.1, 0178 named in its own words). Goal, decision, design and done-when are missing (§5, §8 design before build).",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item",
+   "adrs",
+   "design"
+  ],
+  "proposed_fields": {
+   "goal": "Rental card holds stay valid until capture on any future start date (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
+   "done_when": "The hold check passes on live with the Tier 4 review recorded",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [
+    "0180",
+    "0178"
+   ],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets; the band is suggested only (§3a)."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 240,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [
+   "0180",
+   "0178"
+  ],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Protects money (R5 link: money, provisional; standard §2). Refunded orders still admit, a money territory item (§4.1; 0180 §4.1, 0178 named). Goal, decision, done-when and due are missing (§5).",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "Refunded orders stop admitting tickets at check-in (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
+   "done_when": "A refunded order is refused at check-in on live, with the check recorded",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [
+    "0180",
+    "0178"
+   ],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 241,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [
+   "0180",
+   "0178"
+  ],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Protects money (R5 link: money; standard §2). A deposit refund or capture can run twice, a money territory item (0180 §4.1, 0178 named). Goal, decision, done-when and due are missing (§5). Its own words cite a data update (territory 2 check may also apply).",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "A rental deposit moves money once only (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
+   "done_when": "Deposit refund and capture run once on live, with the check recorded",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [
+    "0180",
+    "0178"
+   ],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 242,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [
+   "0180",
+   "0178"
+  ],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Protects money (R5 link: money; standard §2). A cancelled pending card order stays payable, a money territory item (0180 §4.1, 0178 named). Goal, decision, mockup, design approval, done-when and due are missing (§5, §8).",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item",
+   "adrs",
+   "design"
+  ],
+  "proposed_fields": {
+   "goal": "A cancelled pending card order can't be paid (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
+   "done_when": "A cancelled order refuses a later payment on live, with the check recorded and the mockup approved",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [
+    "0180",
+    "0178"
+   ],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 243,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [
+   "0180"
+  ],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Protects money (R5 link: money; standard §2). A Square retry can double-charge; the money territory and Tier 4 review apply (0180 §4, named in its own words). Goal, decision, mockup, design approval, done-when and due are missing (§5, §8).",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item",
+   "adrs",
+   "design"
+  ],
+  "proposed_fields": {
+   "goal": "A payment retry can't charge a customer twice (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
+   "done_when": "A retry after timeout is shown to charge once on live, with the Tier 4 review recorded and the mockup approved",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [
+    "0180"
+   ],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 244,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Protects money (R5 link: money; standard §2). AI credits fail open on a DB error, which shows free asks. Its own words name no decision, so the ADR check is needed (R3; §5). Goal, decision, done-when and due are missing.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "AI credit count fails closed on a DB error (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
+   "done_when": "A forced DB error refuses the ask on live, with the check recorded",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a).",
+   "Suggest a change to the ADR manager's check: name the decision this credit check rests on (R3)."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 245,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Protects money (R5 link: money; standard §2). The AI spend backstop fails open on a DB error. Its own words name no decision (R3). Goal, decision, done-when and due are missing (§5).",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "The AI spend backstop trips on a DB error (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
+   "done_when": "A failed spend query trips the backstop on live, with the check recorded",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 246,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Protects money (R5 link: money; standard §2). Parallel AI asks overrun credits. Its own words name no decision (R3). Goal, decision, done-when and due are missing (§5).",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "Parallel AI asks can't overrun credits (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
+   "done_when": "Parallel asks are refused past the credit limit on live, with the check recorded",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 247,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [
+   "0180",
+   "0178"
+  ],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Protects money (R5 link: money; standard §2). recordPayment takes no payment lock. It touches the money territory and Tier 4 review (0180 §4, §4.1, 0178 named). Goal, decision, done-when and due are missing (§5).",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "Recording a payment takes the payment lock (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
+   "done_when": "Concurrent payments are recorded once on live, with the Tier 4 review recorded",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [
+    "0180",
+    "0178"
+   ],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 248,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [
+   "0180",
+   "0178"
+  ],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Protects money (R5 link: money; standard §2). The payment dedupe key is per minute, a money territory item needing Tier 4 review (0180 §4, §4.1, 0178 named). Goal, decision, done-when and due are missing (§5).",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "Payment dedupe keys don't merge real payments or double-post across a minute (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
+   "done_when": "Dedupe holds across a minute boundary on live, with the Tier 4 review recorded",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [
+    "0180",
+    "0178"
+   ],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 249,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [
+   "0180"
+  ],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Protects money (R5 link: money; standard §2). The card is charged before the ledger write; Tier 4 review applies (0180 §4, named in its own words). Goal, decision, mockup, design approval, done-when and due are missing (§5, §8).",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item",
+   "adrs",
+   "design"
+  ],
+  "proposed_fields": {
+   "goal": "A card is never charged before its ledger entry is written (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
+   "done_when": "A failed ledger write refuses the charge on live, with the Tier 4 review recorded and the mockup approved",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [
+    "0180"
+   ],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 250,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [
+   "0180",
+   "0177"
+  ],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Protects money (R5 link: money; standard §2). The deposit skips the 65% fallback for unchecked costs, against 0177 §3 as its own why states; Tier 4 review applies (0180 §4). Goal, done-when and due are missing (§5).",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "Unchecked costs take the 65% fallback in a deposit (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
+   "done_when": "A deposit with unchecked costs uses 65% on live, with the Tier 4 review recorded",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [
+    "0180",
+    "0177"
+   ],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 251,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Protects money (R5 link: money; standard §2). Its own why says it shares m04's root cause; kept separate because the symptom (downloads) differs. Decision, goal, done-when and due are missing (§5).",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "Refunded orders stop their downloads (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
+   "done_when": "A refunded order's downloads are refused on live, with the check recorded",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a).",
+   "Suggest a change to the ADR manager's check: decide whether this shares 240's fix (both cite the same root)."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 252,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Protects money (R5 link: money; standard §2). Seats and rental dates can be oversold, a money item. Its own words name no decision (R3). Goal, decision, done-when and due are missing (§5).",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "Seats and rental dates can't be oversold (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
+   "done_when": "Concurrent buyers can't oversell on live, with the check recorded",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 253,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Protects money (R5 link: money; standard §2). Late-paid expired market orders are never reconciled. Its own words name no decision (R3). Goal, decision, done-when and due are missing (§5).",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "checklist_item",
+   "adrs"
+  ],
+  "proposed_fields": {
+   "goal": "Late-paid expired market orders are reconciled (owner: Accounting Manager; measure: check passes on live; due to be set by a person)",
+   "done_when": "A late payment reconciles on live, with the check recorded",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (§3a)."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 254,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [
+   "0180",
+   "0178"
+  ],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Protects money under R5 (standard.md §2); Money and billing needs a Tier 4 review recorded (already set: decisions/0180 §4). Real money keeps its person's check (already set: decisions/0180 §4.1, 0178). Fields missing: goal and a decision (§5). Priority 1 is already on the ticket; source not shown, so kept.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "adrs",
+   "checklist_item"
+  ],
+  "proposed_fields": {
+   "goal": "Owner to name the money protected by the rental hold fix; not stated on the ticket.",
+   "done_when": "Owner to write the check on live; not stated on the ticket.",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [
+    "0180",
+    "0178"
+   ],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): P1 band as a suggestion only (standard.md §3a).",
+   "Suggest a change to 0180 (§4.1): the person's check stays for any real charge, refund or payout before live."
+  ],
+  "person_set_priority": false,
+  "founder_created_or_ruled": false
+ },
+ {
+  "id": 255,
+  "priority": 1,
+  "band_suggestion": "P1",
+  "due": null,
+  "checklist_item": null,
+  "r5_link": "money",
+  "lane": "accounting-manager",
+  "adrs": [],
+  "blocking": "money",
+  "action": "fix",
+  "merge_into": null,
+  "reason": "Protects money under R5 (standard.md §2). The title says 'confirm intent', so the intended behaviour is not yet set; a change to AI cover amounts is a money-rule question and may need Tier 4 review or Tier 5 if it changes a billing rule (§4). Fields missing: goal and a decision (§5). Priority 1 is already on the ticket; source not shown, so kept.",
+  "missing_fields": [
+   "goal",
+   "done_when",
+   "due",
+   "adrs",
+   "checklist_item"
+  ],
+  "proposed_fields": {
+   "goal": "Owner to name the money protected and confirm the intended cover split across co-owners; not stated on the ticket.",
+   "done_when": "Owner to write the check on live once intent is confirmed; not stated on the ticket.",
+   "due": null,
+   "lane": "accounting-manager",
+   "adrs": [],
+   "split_into": []
+  },
+  "suggestions": [
+   "Suggest a change to 0181 (priority note): P1 band as a suggestion only (standard.md §3a).",
+   "Suggest a change to 0180 (§4): if the fix changes a billing rule, route it to Tier 5 for Jason's ruling."
   ],
   "person_set_priority": false,
   "founder_created_or_ruled": false

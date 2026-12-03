@@ -153,8 +153,8 @@ def main(a):
         ids = [i for i in byid if i in props]
         for i in range(0, len(ids), CHUNK):
             pairs = [{'ticket': byid[x], 'pm': props[x]} for x in ids[i:i + CHUNK]]
-            jobs.append(job('ops-%02d' % (i // CHUNK), 'ops-policy', CHECK_TASK.format(pairs=json.dumps(pairs, ensure_ascii=False)), 120 * len(pairs) + 1000))
-            jobs.append(job('simp-%02d' % (i // CHUNK), 'cognitive-load', SIMPLE_TASK.format(pairs=json.dumps(pairs, ensure_ascii=False)), 160 * len(pairs) + 1000))
+            jobs.append(job('ops-%02d' % (i // CHUNK), 'ops-policy', CHECK_TASK.format(pairs=json.dumps(pairs, ensure_ascii=False)), 350 * len(pairs) + 3000))
+            jobs.append(job('simp-%02d' % (i // CHUNK), 'cognitive-load', SIMPLE_TASK.format(pairs=json.dumps(pairs, ensure_ascii=False)), 350 * len(pairs) + 3000))
         out = 'jobs-check.jsonl'
     with open(os.path.join(HERE, out), 'w') as fh:
         for j in jobs:
