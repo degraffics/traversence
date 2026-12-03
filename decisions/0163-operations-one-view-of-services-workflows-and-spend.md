@@ -629,3 +629,10 @@ of the crawl's URL Index files whose key ranges the worker reads in one run whil
 derived from today's numbers, not a new rule: the Common Crawl task's `CC_TIME` (60 seconds a run) at the worker's pace of
 one request a second leaves room for about 40. A Railway variable like `CC_TIME`, `CC_PER_SITE` (50), `CC_PAGES` (40) and
 `CC_COPY_MAX` (12). The map is whole after about 8 runs on a new crawl's 300 files, and is then read from the site.
+
+**Note (Jason, 2026-12-03 ~16:20 UTC, to the CEO, on #128's brief: "B works" (recorded on #201, queue move 141)): Twilio approved as a paid service (Tier 5 spend; recorded for the CFO (4)).** Twilio, as the claim
+page's Verify number (0070's note of the same date). Approved at about $1.15 a month for the number, about $0.01 per text,
+about $1.50–2 a month for a low-volume 10DLC campaign, and about $20 once for brand and campaign registration: under
+about $5 a month at pilot volume (the figures as approved on #201, move 141). It joins the service register (§1) with
+those caps; the CFO (4) tracks it against the figures and opens a ticket if a month goes over $5. R36's rule stands for
+anything beyond it.

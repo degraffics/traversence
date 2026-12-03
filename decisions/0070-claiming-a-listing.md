@@ -238,3 +238,14 @@ hard-coded "Are you the owner?" (listing/view.php:564). Two existing rules appli
 editor", never Claim (CLAUDE.md "Never a dead end": never offer what their account should use elsewhere); individual
 providers stay out (0164: people aren't places). Gate 3 (hours and services kept current by the people who run them);
 Frontend & Shop, after Monday's four and search release 1, Design review first, tests at 1280 and 390.
+
+**Note (Jason, 2026-12-03 ~16:20 UTC, to the CEO, on #128's brief: "B works" (recorded on #201, queue move 141)): a rep's visit verifies, and the Twilio Verify number now (Tier 5; amends §3 and §4).**
+1. **A rep's in-person visit, with evidence, counts as verification** (✓ Verified): a photo taken at the business and the
+   rep's record of the visit in Sales (0108's "Met in person" stage). It joins §4's other ways to confirm; the admin's
+   judgement still decides (§3).
+2. **The Verify number moves to Twilio now,** not "Later" (§3): spend approved, recorded with the CFO (0163's note of the
+   same date). It reads the sender and the code, approves matches with the listed number by itself and puts the rest in
+   the claims queue (§3's "Later", 0108's Messaging: consent, STOP and HELP, 10DLC status). Once it's live, the pilot's
+   personal number comes off the claim page.
+Not changed: §4's other ways, the 48-hour admin contact for another number, and "Later, once the pilot is running"
+(codes sent out by text or call, postcards).

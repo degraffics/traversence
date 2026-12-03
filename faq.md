@@ -590,6 +590,11 @@ Someone has added or claimed the listing and confirmed it by email, and it's wai
 ### I texted from a different number. What happens?
 That's fine: in a lot of small businesses the owner's own cell is the business phone. Someone from our team will contact you at that number within 48 hours to confirm who you are and your role with the business. If you can't text, you can instead use an email at your business's own website domain (when your listing has a website), send a document such as a business license or utility bill (only our team sees it, and it's deleted as soon as your claim is decided), or ask for a call or a visit at a time that suits you.
 
+### Can someone from Traversence verify my business in person?
+Yes. If one of our team visits your business, they can verify your claim on the spot: they take a photo at the business
+and record the visit, and your listing shows **✓ Verified** once our team confirms it. You can also ask for a visit
+when you claim (choose a call or a visit and a time that suits you).
+
 ### Why did Traversence contact my business?
 Your business is listed on Traversence from public information, and claiming it is free. Someone from Traversence may
 call, stop by, or email the address your business publishes, to offer you the listing: once it's yours you can
