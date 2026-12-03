@@ -2,101 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/ApprovalMatrix.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
-   "why": "#194 \u00b7 #194: the approval matrix as one code table",
-   "since": "2026-12-03T13:17:05Z",
-   "expires": "2026-12-03T18:56:54Z",
-   "release": "approval-matrix-2.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/Orders.php",
-   "functions": [
-    "approveRefund",
-    "canDecideRefund",
-    "credit",
-    "declineRefund",
-    "refundThroughQuickBooks"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
-   "why": "#194 \u00b7 #194: refunds and credits decided by the matrix; the money paths private",
-   "since": "2026-12-03T13:17:08Z",
-   "expires": "2026-12-03T18:56:54Z",
-   "release": "approval-matrix-2.zip",
-   "callers": {
-    "approveRefund": [
-     "app/lib/Pulse.php"
-    ],
-    "canDecideRefund": [
-     "app/lib/Pulse.php"
-    ],
-    "declineRefund": [
-     "app/lib/Pulse.php"
-    ]
-   }
-  },
-  {
-   "path": "app/admin/Access.php",
-   "functions": [
-    "can",
-    "save"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
-   "why": "#194 \u00b7 #194: the goal move (#185); Founder-only matrix rows out of the Executives' shortcut",
-   "since": "2026-12-03T13:17:08Z",
-   "expires": "2026-12-03T18:56:54Z",
-   "release": "approval-matrix-2.zip",
-   "callers": {
-    "save": [
-     "website/admin/api.php"
-    ],
-    "can": [
-     "app/admin/AdminModules.php",
-     "app/admin/Workflow.php",
-     "app/admin/automation-console.php",
-     "app/admin/bookkeeper-console.php",
-     "app/admin/cleanup-console.php",
-     "app/admin/comms-console.php",
-     "app/admin/control-console.php",
-     "app/admin/crawler-console.php",
-     "app/admin/index-console.php",
-     "app/admin/job-line.php",
-     "app/admin/module-cards.php",
-     "app/admin/operations-console.php",
-     "app/admin/sections.php",
-     "app/admin/widgets.php",
-     "app/lib/Blocks.php",
-     "app/lib/ClientOrders.php",
-     "app/lib/ControlBoard.php",
-     "app/lib/Operations.php",
-     "app/lib/Preflight.php",
-     "app/lib/Pulse.php",
-     "app/lib/RecordFiles.php",
-     "app/lib/Releases.php",
-     "app/lib/StagingSite.php",
-     "app/lib/SystemStart.php",
-     "app/lib/VendorBills.php",
-     "app/lib/upload-targets.php",
-     "app/ui/outside-services.php",
-     "app/ui/qb-merge.php",
-     "app/ui/vault.php",
-     "website/admin/api.php",
-     "website/admin/api/comms.php",
-     "website/admin/api/env-setting.php",
-     "website/admin/api/find.php",
-     "website/admin/api/vault.php",
-     "website/admin/client-order.php",
-     "website/admin/content-template.php",
-     "website/admin/settings.php"
-    ]
-   }
-  },
-  {
    "path": "app/admin/Access.php",
    "functions": [],
    "kind": "add",
@@ -123,31 +28,6 @@
      "website/api/queue-pull.php"
     ]
    }
-  },
-  {
-   "path": "app/lib/GaugeTasks.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
-   "why": "release approval-matrix.zip",
-   "since": "2026-12-03T14:24:17Z",
-   "expires": "2026-12-03T18:56:54Z",
-   "release": "approval-matrix-2.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/DesignGate.php",
-   "functions": [
-    "(top)",
-    "proposed"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
-   "why": "#194 \u00b7 #189 fix in #194 part 1: the UI/UX reviewer and Release & QA Lead roles",
-   "since": "2026-12-03T14:27:06Z",
-   "expires": "2026-12-03T18:56:54Z",
-   "release": "approval-matrix-2.zip",
-   "callers": {}
   }
  ],
  "lapsed": [
