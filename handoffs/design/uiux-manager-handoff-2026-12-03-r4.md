@@ -1,0 +1,20 @@
+# UI/UX manager: hand-off (2026-12-03, restart with R4 in the system prompt)
+- **Role:** the designer, for `design_due` work only. #166–174 stay parked. Report to the session manager (session_01CXLi5hNdH1ADK777VHnCUJ), one short line per result. Silent (R4), and no notices to Jason unless he must act. Record each design step with `tools/page-audit/queue.py design <id> <kind>`.
+- **#186, Work queue table:**
+  - Mockup revision 2 is merged (PRs #1870, #1879, #1880; queue moves 67, 95, 100).
+  - All four gate roles passed (moves 96–99). The toast-shot fix is in. Waiting for the PM's approve; then the Builder builds R2.
+  - Files: `design/work-queue-table/`. `mockup.html` takes states by `#`: assign, toast, fail, empty, loading, ready. `shoot.cjs` (Playwright) takes the shots at 1280 and 390. `README.md` has the rules applied and the area-to-role table.
+- **Board truth (parts 3 and 4 of the monitoring ticket):** diagnosis in `handoffs/board-truth/README.md`. The ADR manager's routing:
+  - A (cron pile-up): widen #13.
+  - F (crawl counts): add to #11.
+  - C (StagingSync collation, `StagingSync.php:605`): a new fix ticket.
+  - Gauges: readers in `ControlGauges::reading`, one ticket after the monitoring ticket's items 1–3. Not started.
+- **Gate 1 work from 2026-12-02:**
+  - Live: #370 getlocal-10mi, #371 split-fix, #374 home-credit, #375 market-search.
+  - Sent, not checked since: #373 pulse-one-dialog, #376 place-popup, signup-check.
+  - Built and held: listing-open-now, on branch `claude/listing-open-now`, waiting for releases-parallel (it shares `faq.md`).
+  - task-seed-10 (gate 1 tickets) was withdrawn as #369 and never resent. The Builder's seed carried its titles.
+- **Tests:**
+  - `tools/place-tests/getlocal-10mi.cjs`, `tools/pulse-tests/one-dialog.cjs`, `tools/design-tests/{home-credit,market-search,place-popup}.cjs`, `tools/listing-tests/open-now-line.cjs`, `tools/signup-tests/check-signup.sh`.
+  - The design harness needs `tv_staff` plus a `staff_accounts` row with level executive (`handoffs/pulse-one-dialog/README.md`).
+- **Local tricks:** the Tailwind Play CDN is blocked in cloud sessions. Build a local stylesheet with tailwindcss@3 over the mirror's php and js, and serve it in place of `cdn.tailwindcss.com` via Playwright `route`. The GitHub artifact blob host is blocked; live-read with `to_log` leaves the text in a public log (the delete is refused).
