@@ -123,6 +123,26 @@ $t('the CFO opens it: a PDF, logged', is_file($file) && $mime === 'application/p
 $who($CTO);
 $t('the CTO can\'t open it, and that\'s logged', $throws(fn () => CompanyIdentity::openDoc($pdo, 5, 'Terry CTO', '')) !== '' && $logN('doc_open') === 1);
 
+// 6b. the CIO's F2-F5
+putenv('APP_SECRET='); $who($FOUNDER);
+$t('F2: no APP_SECRET: the EIN is refused with the fix, nothing saved', str_contains($throws(fn () => CompanyIdentity::setEin($pdo, '31-0000777', 1, 'Jason', '')), 'APP_SECRET') && CompanyIdentity::ein($pdo)['last4'] === '0199');
+$who($FOUNDER);
+$t('F2: no APP_SECRET: the CP 575 is refused too', str_contains($throws(fn () => CompanyIdentity::document($pdo, $f(), 1, 'Jason', '')), 'APP_SECRET'));
+putenv('APP_SECRET=bench-secret');
+$before = glob("$S/private/company/cp575-*.pdf");
+CompanyIdentity::document($pdo, $f(), 1, 'Jason', '');
+$after = glob("$S/private/company/cp575-*.pdf");
+$t('F3: a replace keeps the new file (Store::keep) and removes the old one (Store::remove)', count($after) === 1 && $after !== $before && !is_file($before[0]));
+$src = (string) file_get_contents("$S/app/lib/CompanyIdentity.php");
+$t('F3: the CP 575 goes through Store::keep and Store::remove, as a claim\'s document does (0123)', str_contains($src, 'Store::keep("$dir/$name")') && str_contains($src, "Store::remove(self::storage() . '/' . \$r['doc_path'])"));
+putenv('TV_TEST'); CompanyIdentity::$cliTest = false; CompanyIdentity::$staffTest = $FOUNDER;
+$t('F4: off the bench (no TV_TEST) the seams are ignored: the command line is refused', str_contains($throws(fn () => CompanyIdentity::reveal($pdo, 1, 'Jason', '')), 'never for a scheduled job or an agent'));
+putenv('TV_TEST=1'); CompanyIdentity::$staffTest = null;
+$dm = (string) file_get_contents("$S/app/admin/DataMove.php");
+$t('F5: both tables are named in DataMove::GROUPS and read through Database::t()', str_contains($dm, "'company_identity', 'company_identity_log'") && substr_count($src, "Database::t('company_identity") >= 8);
+$api = (string) file_get_contents("$build/website/admin/api.php");
+$t('F5: the CP 575 is sent no-store, as an attachment', str_contains($api, "Content-Disposition: attachment; filename=") && str_contains($api, "Cache-Control: no-store, private"));
+
 // 7. the date line
 $t('before Dec 17: banking now, TIN matching waits, with the date', CompanyIdentity::tinLine('2026-12-10')[0] === 'info' && str_contains(CompanyIdentity::tinLine('2026-12-10')[1], 'Dec 17, 2026') && str_contains(CompanyIdentity::tinLine('2026-12-10')[1], 'isn\'t a wrong number'));
 $t('from Dec 17: ready', CompanyIdentity::tinLine('2026-12-17')[0] === 'ok');
@@ -149,7 +169,7 @@ $_SESSION['csrf_token'] = 'tok';
 $who($FOUNDER);
 $page = tv_admin_mod_identity($pdo);
 $t('the page never holds the number', !str_contains($page, '5550199') && !str_contains($page, '7654321'));
-$t('the last 4, the date line, Show, Put back and the CP 575 are there', str_contains($page, 'ending 0199 is sealed') && str_contains($page, 'Dec 17') && str_contains($page, 'data-ci-show') && !str_contains($page, 'data-ci-show disabled') && str_contains($page, 'Put back the one ending 4321') && str_contains($page, 'Open the CP 575'));
+$t('the last 4, the date line, Show, Put back and the CP 575 are there', str_contains($page, 'ending 0199 is sealed') && str_contains($page, 'Dec 17') && str_contains($page, 'data-ci-show') && !str_contains($page, 'data-ci-show disabled') && str_contains($page, 'Put back the one ending 4321') && str_contains($page, 'Download the CP 575'));
 $t('the entry box is a password box (Show/Hide, R30), not remembered by the browser', preg_match('/<input id="ci-ein-in"[^>]*type="password"[^>]*autocomplete="off"/', $page) === 1);
 $t('a replace asks first, inline (data-confirm, no browser dialog)', str_contains($page, 'data-confirm="Replace the EIN ending 0199?') && !preg_match('/[^.]\b(alert|confirm|prompt)\(/', $page));
 $t('every state line is kept (no ×), every time labelled', substr_count($page, 'data-tv-status=') === substr_count($page, 'data-tv-keep data-tv-status=') && substr_count($page, 'data-tv-time') >= 3);
