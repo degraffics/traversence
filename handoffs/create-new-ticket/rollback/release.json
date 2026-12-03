@@ -18,5 +18,5 @@
  ],
  "proposals": [],
  "switch": "",
- "notes": "To test, as admin: the Work queue's button reads Add a task and opens the old form; adding a task works as before. app/lib/TicketIntake.php stays on the server with nothing calling it, and the A-fix reuses or removes it. Every file here (staging-tables.php is left as it is) is byte-for-byte the 51e34e6 mirror copy, except faq.md, which is that copy plus #386's before-and-after line. To undo this release, Roll back, which brings back #385's copies."
+ "notes": "To test, as admin: the Work queue's button reads Add a task and opens the old form; adding a task works as before. app/lib/TicketIntake.php stays on the server with nothing calling it, and the A-fix reuses or removes it. Every file here (staging-tables.php is left as it is) is byte-for-byte the 51e34e6 mirror copy, except faq.md, which is that copy plus #386's before-and-after line. To undo this release, Roll back, which brings back #385's copies. Rebuilt as -2 on Sync 23:07 UTC: #387 passed its before-and-after check, but publishing refused it because app/ui/faq.md had changed live (#386 went live at 23:05, after #387 was built on Sync 22:18). The contents are byte for byte the same as #387."
 }
