@@ -50,7 +50,7 @@ def build(path):
         if not line.strip():
             continue
         j = json.loads(line)
-        why = ticket_rule.check(j.get("ticket"))   # no job without its Work-queue ticket; checked before anything is sent
+        why = ticket_rule.check(j.get("ticket"), ids_only=True)   # no job without its Work-queue ticket; checked before anything is sent
         if why:
             sys.exit(f"Refused (nothing was sent): line {n} ({j.get('id', '?')}) has {why}")
         model = j.get("model", "claude-haiku-5-5")

@@ -54,6 +54,9 @@ class Base(unittest.TestCase):
         os.makedirs(os.path.join(self.docs, 'site-audit'))
         os.makedirs(os.path.join(self.docs, 'deliveries'))
         os.makedirs(os.path.join(self.docs, 'releases'))
+        os.makedirs(os.path.join(self.docs, 'site-audit', 'results'))   # the site's list of tickets: #1 open (no ticket, no work, 2026-12-03)
+        json.dump({'requests': [{'id': 1, 'what': 'The test ticket', 'stage': 'building', 'ticket': 'work'}]}, open(os.path.join(self.docs, 'site-audit', 'results', 'build-requests.json'), 'w'))
+        os.environ['TICKET_DOCS'] = self.docs
         open(os.path.join(self.docs, 'site-audit', 'pages.md'), 'w').write(
             '# Pages\n\n## 1. Public\n\n| Route | Purpose |\n|---|---|\n| `/directory/` | Get Local |\n| `/` (`index.php`) | Home |\n\n'
             '## Editor zones\n\n| Zone | Files |\n|---|---|\n| `home.after-doors` | `website/index.php` |\n')
@@ -191,10 +194,15 @@ class Cli(Base):
         # the CLI writes the working copy of REPO in local mode: point it at a copy
         shutil.copytree(os.path.join(HERE), os.path.join(self.docs, 'tools', 'page-audit'))
         t = os.path.join(self.docs, 'tools', 'page-audit', 'checkout.py')
+        json.dump({'requests': [{'id': 7, 'what': 'Fix the words', 'stage': 'building', 'ticket': 'work'}]}, open(os.path.join(self.docs, 'site-audit', 'results', 'build-requests.json'), 'w'))
         r = run([t, 'claim', 'app/lib/LocalWords.php::match', '--change', '--why', 'fix', '--session', 'A', '--mirror', self.mirror], cwd=cwd)
+        self.assertEqual(r.returncode, 1); self.assertIn('No ticket, no work', r.stdout + r.stderr)
+        r = run([t, 'claim', 'app/lib/LocalWords.php::match', '--change', '--why', 'fix', '--session', 'A', '--mirror', self.mirror, '--ticket', '99'], cwd=cwd)
+        self.assertEqual(r.returncode, 1); self.assertIn('isn\'t open on the Work queue', r.stdout + r.stderr)
+        r = run([t, 'claim', 'app/lib/LocalWords.php::match', '--change', '--why', 'fix', '--session', 'A', '--mirror', self.mirror, '--ticket', '7'], cwd=cwd)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn('called on the live site by 1 file', r.stdout)
-        r = run([t, 'claim', 'app/lib/LocalWords.php::match', '--change', '--why', 'mine', '--session', 'B'], cwd=cwd)
+        r = run([t, 'claim', 'app/lib/LocalWords.php::match', '--change', '--why', 'mine', '--session', 'B', '--ticket', '#7'], cwd=cwd)
         self.assertEqual(r.returncode, 1)
         self.assertIn('being changed by A', r.stdout)
         r = run([t, 'list'], cwd=cwd)

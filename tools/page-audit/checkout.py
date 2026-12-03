@@ -628,6 +628,11 @@ def cmd_claim(a):
         sys.exit('No session id: pass --session <id>.')
     if not a.why:
         sys.exit('Say why in one line: --why "…".')
+    import ticket as ticket_rule   # no ticket, no work (Jason, 2026-12-03): a claim names its open ticket, refused before anything is written
+    tid, tpend, why = ticket_rule.resolve(getattr(a, 'ticket', '') or os.environ.get('QUEUE_TICKET', ''), ticket_rule.DOCS if not getattr(a, 'local', False) else os.getcwd())
+    if why:
+        sys.exit('Refused (nothing was claimed): ' + why + ' Name it with --ticket <id>.')
+    a.why = ('#%d · ' % tid if tid else 'pending "%s" · ' % tpend[:60]) + a.why
     kind = 'change' if a.change else 'add'
     items = []
     for spec in a.paths:
@@ -738,6 +743,7 @@ def main(argv=None):
     c = sp.add_parser('claim'); c.add_argument('paths', nargs='*')
     g = c.add_mutually_exclusive_group(required=True); g.add_argument('--add', action='store_true'); g.add_argument('--change', action='store_true')
     c.add_argument('--why', required=True); c.add_argument('--page'); c.add_argument('--mirror'); c.add_argument('--release')
+    c.add_argument('--ticket', default='', help='the Work-queue ticket this claim is for: its id (or, while its id is pending, its exact title); no ticket, no work (Jason, 2026-12-03)')
     r = sp.add_parser('release'); r.add_argument('paths', nargs='*'); r.add_argument('--release')
     sp.add_parser('renew'); l = sp.add_parser('list'); l.add_argument('--json', action='store_true')
     sp.add_parser('expire'); sp.add_parser('release-live')
