@@ -24,6 +24,15 @@ HOW = NO   # kept for the callers that print it
 
 
 def _load(docs, rel):
+    """main's copy when docs is a git checkout (the list and the moves are written straight to main), else the file."""
+    if not os.environ.get('TICKET_DOCS'):
+        try:
+            import subprocess
+            r = subprocess.run(['git', '-C', docs, 'show', 'origin/main:' + rel.replace(os.sep, '/')], capture_output=True, text=True, timeout=20)
+            if r.returncode == 0 and r.stdout.strip():
+                return json.loads(r.stdout)
+        except (OSError, ValueError, subprocess.SubprocessError):
+            pass
     try:
         with open(os.path.join(docs, rel), encoding='utf-8') as f:
             return json.load(f)
