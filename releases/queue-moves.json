@@ -3,20 +3,6 @@
   {
    "new": {
     "gauge": "area:gate-money",
-    "what": "M14: Payment dedupe key is per minute",
-    "why": "Wave 3 live check 2026-12-03 (m14 f14, extract-money.md): Duplicate key uses the minute: double-posts across a minute boundary, merges identical real payments; the event is logged again. Evidence: traverse-3way-sync main sync-app/lib/ClientOrders.php:2193,2194,2202.",
-    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-ClientOrders-php/f14",
-    "goal": "Launch Checklist: payments checklist (gate 5; money it protects): https://github.com/degraffics/traversence/blob/main/site-audit/payments-checklist.md",
-    "priority": "1",
-    "done_when": "Fixed on live, synced and byte-checked; re-check of sync-app/lib/ClientOrders.php:2193,2194,2202 finds the defect gone"
-   },
-   "session": "Auditor (session_01CXLi5gj1MaduFfyVvGucKG)",
-   "n": 264,
-   "at": "2026-12-03T19:59:52Z"
-  },
-  {
-   "new": {
-    "gauge": "area:gate-money",
     "what": "M15: Card charged before the ledger write",
     "why": "Wave 3 live check 2026-12-03 (m15 f15, extract-money.md): Card charged before the ledger write; if received() throws nothing is recorded. Evidence: traverse-3way-sync main sync-app/lib/ClientOrders.php:1735,1738,1744.",
     "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-money-ClientOrders-php/f15",
@@ -3680,7 +3666,15 @@
    },
    "n": 663,
    "at": "2026-12-03T20:35:50Z"
+  },
+  {
+   "session": "Session (session_01CXLi5k72kgy5ZvE5C1LVgf)",
+   "id": 203,
+   "stage": "building",
+   "note": "Built and tested (30 checks); held for the CIO's Tier 4 review and the faq.md in-flight block. Hand-off: handoffs/twilio-verify/handoff.md (branch claude/twilio-verify-203)",
+   "n": 664,
+   "at": "2026-12-03T20:36:30Z"
   }
  ],
- "last_n": 663
+ "last_n": 664
 }
