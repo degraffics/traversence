@@ -146,6 +146,20 @@ SHARED = 0.5   # a changed file within NEAR of this share of the site's pages is
 
 CAP = 40   # pages a run looks at (the minutes' budget, DB4)
 
+# Look only where it matters (decisions/0179's note of 2026-12-02, order 2; the CEO's order of 2026-12-03 from Jason): a
+# release whose files draw no page (backend only: app/lib/, app/scripts/, app/migrations/, app/data/, the endpoints) skips
+# the browser looks at the pages its code reaches; its code tests decide it. The access and 0066 check stays on every
+# release, as small as it can be while every role still looks: one public, one member and one admin page (ACCESS_PAGES),
+# each advocate signing in as before, so a page that opens for an account that shouldn't see it, another account's details
+# or a held name still blocks. #383, #386 and #388, all backend, walked 206 to 280 views (15 to 23 minutes) a look.
+ACCESS_PAGES = ['/', '/dashboard.php', '/admin/']
+VIEW = re.compile(r'^(?:app/ui/|app/admin/|trvgo/|website/(?!api/|admin/api\.php$|(?:.*/)?api/).+\.(?:php|js|css|html)$)')
+
+def draws_pages(files):
+    """Does any of a release's files draw a page: a page itself, its scripts or styles, the UI parts, the admin's sections,
+    the FAQ? Endpoints, libraries, scripts, migrations and data don't."""
+    return any(VIEW.match(f) for f in files)
+
 def for_release(mirror, zpath):
     """A release zip's pages and expected list for beforeafter.mjs: its own pages (Releases::pagesOf's rule, with / and
     /faq.php), the pages its files reach (nearest first), and every address its release.json's changes name; an admin
@@ -156,6 +170,8 @@ def for_release(mirror, zpath):
     z = zipfile.ZipFile(zpath)
     files = [n for n in z.namelist() if not n.endswith('/') and n != 'release.json']
     rel = json.loads(z.read('release.json')) if 'release.json' in z.namelist() else {}
+    if not draws_pages(files):   # backend only (order 2): the access and 0066 look only
+        return list(ACCESS_PAGES), {'pages': [], 'drawn': [], 'shared': [], 'also_changes': [], 'canaries': [], 'files': files, 'backend_only': True, 'access_pages': list(ACCESS_PAGES)}
     own = ['/', '/faq.php'] + [u for u in (page_url(f) for f in files) if u]
     named = []
     for c in rel.get('changes') or []:
