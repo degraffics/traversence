@@ -2014,6 +2014,19 @@
    },
    "n": 197,
    "at": "2026-12-03T19:12:25Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
+   "new": {
+    "gauge": "area:gate-money",
+    "what": "Traversence's identity: TRVGO LLC entity facts and the sealed EIN",
+    "why": "Jason 2026-12-03 ~19:25 UTC: 'I want our system to have the EIN on record.' ADR check (19:14): the legal name is already set (0142 \u00a71, EnvSettings LEGAL_* at EnvSettings.php:50-55; Jason enters 'TRVGO LLC, DBA Traversence' himself at https://traversence.com/admin/config/settings). OPEN: Traversence's own EIN has no field. Don't put it in Settings, because .env values are plain text. Scope: the EIN",
+    "source": "decisions/0142 \u00a71 and its 2026-11-04 note; sync-app/lib/EnvSettings.php:50-55; MarketPay.php:124",
+    "goal": "Launch Checklist F.6 (tax) and payments go-live: QuickBooks, Stripe, Square and 1099s need the company EIN",
+    "done_when": "Jason enters the EIN once; only its last 4 show; a full view by the CFO's role is logged; the CP 575 is on the record"
+   },
+   "n": 198,
+   "at": "2026-12-03T19:14:31Z"
   }
  ]
 }
