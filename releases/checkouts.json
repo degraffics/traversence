@@ -2,90 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/DesignGate.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
-   "why": "#189 \u00b7 queue move 25 (a): the design gate before Building",
-   "since": "2026-12-03T12:13:17Z",
-   "expires": "2026-12-03T16:27:19Z",
-   "release": "design-gate.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/migrations/2026-12-03_design_gate.sql",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
-   "why": "#189 \u00b7 queue move 25 (a): the design gate before Building",
-   "since": "2026-12-03T12:13:17Z",
-   "expires": "2026-12-03T16:27:19Z",
-   "release": "design-gate.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/admin/design-review.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
-   "why": "#189 \u00b7 queue move 25 (a): the design gate before Building",
-   "since": "2026-12-03T12:13:17Z",
-   "expires": "2026-12-03T16:27:19Z",
-   "release": "design-gate.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/GaugeTasks.php",
-   "functions": [
-    "fromGit",
-    "gate",
-    "report"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
-   "why": "#189 \u00b7 #189 (a), R38: build-requests.json carries each ticket's design step due (design_due)",
-   "since": "2026-12-03T12:13:19Z",
-   "expires": "2026-12-03T16:27:19Z",
-   "release": "design-gate.zip",
-   "callers": {
-    "fromGit": [
-     "website/api/queue-pull.php"
-    ],
-    "gate": [
-     "app/admin/control-console.php",
-     "app/lib/QueueDispatch.php",
-     "app/lib/TeamRunner.php"
-    ],
-    "report": [
-     "website/api/health.php"
-    ]
-   }
-  },
-  {
-   "path": "app/admin/control-console.php",
-   "functions": [
-    "tv_cb_wq_page"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
-   "why": "#189 \u00b7 queue move 25 (a): GaugeTasks::gate asks DesignGate; fromGit applies design moves; the ticket page draws its Design review",
-   "since": "2026-12-03T12:13:19Z",
-   "expires": "2026-12-03T16:13:19Z",
-   "release": "design-gate.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/staging-tables.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
-   "why": "#189 \u00b7 queue move 25 (a): control_design_reviews as records",
-   "since": "2026-12-03T12:13:24Z",
-   "expires": "2026-12-03T16:13:24Z",
-   "release": "design-gate.zip",
-   "callers": {}
-  },
-  {
    "path": "app/admin/ba-screens.php",
    "functions": [],
    "kind": "add",
@@ -241,30 +157,6 @@
    "since": "2026-12-03T12:20:25Z",
    "expires": "2026-12-03T16:20:25Z",
    "release": "queue-table.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/admin/control-console.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
-   "why": "release design-gate.zip",
-   "since": "2026-12-03T12:25:49Z",
-   "expires": "2026-12-03T16:27:19Z",
-   "release": "design-gate.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/staging-tables.php",
-   "functions": [
-    "(top)"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5m7Hf5kGC9q9DnCuXJ",
-   "why": "release design-gate.zip",
-   "since": "2026-12-03T12:25:49Z",
-   "expires": "2026-12-03T16:27:19Z",
-   "release": "design-gate.zip",
    "callers": {}
   },
   {
