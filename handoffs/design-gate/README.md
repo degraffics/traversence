@@ -10,7 +10,7 @@ mockups, the Builder builds to them (move 30). Built by the Design-gate Builder 
 | a | The design gate: a page-changing Work ticket can't leave Planning until the UI/UX designer's mockup at 1280 and 390, each named specialist's pass and the PM's approval are recorded (`DesignGate`, asked by `GaugeTasks::gate`, so a person's move and `QueueDispatch::scope` alike); sessions record with `queue.py design`; the ticket page's **Design review** | `a/build/` (design-gate.zip), `tools/design-gate-tests/gate.php` (28 checks), `tools/queue-dispatch-tests/dispatch.php` (51, two tickets reworded to change no page) | built, waits for #394 (staging-tables.php in flight) |
 | b | The design rules as code in every look (`tools/page-audit/design-rules.mjs`) | PR #1859 | look side |
 | c | Done-when checks on staging (`release.json` `"done_when"`) | PR #1859 | look side |
-| d | Before-and-after screens at 1280 and 390 (`ba-screens.mjs`, the verdict's `"screens"`); on the release card and the ticket | PR #1859; the site's display next | look side done |
+| d | Before-and-after screens at 1280 and 390 (`ba-screens.mjs`, the verdict's `"screens"`); on the release card and the ticket (`Releases::screen`, `app/admin/ba-screens.php`, `wire.py`) | PR #1859; `d/build/` (ba-screens.zip), `tools/design-gate-tests/screens.php` (11) | built, after part a |
 
 Who is named (the PM's rule, `DesignGate::proposed`): the Simplicity Guardian (15) and the Editor (26) on every page change;
 the advocates of the account types its pages serve (guest, member, business owner, Staff Views); the Privacy & 0066 Guards
