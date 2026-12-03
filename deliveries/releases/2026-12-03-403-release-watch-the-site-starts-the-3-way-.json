@@ -6,47 +6,56 @@
     "zip": "release-watch.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-03 16:03:47",
     "staged_at": "2026-12-03 16:03:48",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-03 16:07:50",
+    "live_at": "2026-12-03 16:07:50",
     "files": {
         "app/ui/faq.md": {
             "sha": "81ebbfd0067e88b6d95d9ed7f6e5c8b1143cf05f44a4f9ea54e5388f9b41ac88",
             "size": 518309,
-            "live_was": "382d61ba5f55a4a80db78127da2d0f4ae443c3efa81e7906461180efae8f823a"
+            "live_was": "382d61ba5f55a4a80db78127da2d0f4ae443c3efa81e7906461180efae8f823a",
+            "existed": true,
+            "old_sha": "382d61ba5f55a4a80db78127da2d0f4ae443c3efa81e7906461180efae8f823a"
         },
         "app/lib/ReleaseWatch.php": {
             "sha": "1f372d4233d0303c04e7b05e311ebccd9ec9e8a5b2a3212272e0e157d4eec425",
             "size": 30521,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/Scheduler.php": {
             "sha": "ca820fb4a8d50bd6418dc9b7244eb7a26d824535f03d9990d401aa5f115f63d7",
             "size": 38853,
-            "live_was": "76a794bb5d9652c54a13ab808cda346347c6e3788b2410eacb1dfa884be3cab3"
+            "live_was": "76a794bb5d9652c54a13ab808cda346347c6e3788b2410eacb1dfa884be3cab3",
+            "existed": true,
+            "old_sha": "76a794bb5d9652c54a13ab808cda346347c6e3788b2410eacb1dfa884be3cab3"
         },
         "app/lib/BeforeAfter.php": {
             "sha": "1680990df5717c72dab724d575c821170d99fccef7769a915ea65d4d6a25d20c",
             "size": 37611,
-            "live_was": "b872cce298d3b4481d502ac7ab959c10fa259025e57303be8839d6882d3cccda"
+            "live_was": "b872cce298d3b4481d502ac7ab959c10fa259025e57303be8839d6882d3cccda",
+            "existed": true,
+            "old_sha": "b872cce298d3b4481d502ac7ab959c10fa259025e57303be8839d6882d3cccda"
         },
         "app/lib/Releases.php": {
             "sha": "79752d6dc392f40432d0fabfe4e36caf0ef7bd9a1d4f38dba42395ad7bbc15df",
             "size": 172199,
-            "live_was": "be6a46fbca96ef40a197d7667da590873a62b2b979785070590effd6693d3226"
+            "live_was": "be6a46fbca96ef40a197d7667da590873a62b2b979785070590effd6693d3226",
+            "existed": true,
+            "old_sha": "be6a46fbca96ef40a197d7667da590873a62b2b979785070590effd6693d3226"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-03T16:03:49+00:00",
+        "where": "live",
+        "at": "2026-12-03T16:07:51+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -56,7 +65,7 @@
             [
                 "Pages answer",
                 true,
-                "4 pages answered on staging.trvgo.us"
+                "4 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -96,6 +105,31 @@
             "at": "2026-12-03T16:03:49+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-03T16:03:51+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-03T16:05:03+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 16:04 UTC: https://github.com/degraffics/traversence/actions/runs/47146112619."
+        },
+        {
+            "at": "2026-12-03T16:07:50+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-03T16:07:50+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-03T16:07:50+00:00",
+            "by": 0,
+            "msg": "Published: 5 files; everyone at once (no switch)."
         }
     ]
 }
