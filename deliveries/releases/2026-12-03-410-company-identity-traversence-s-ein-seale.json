@@ -1,0 +1,86 @@
+{
+    "id": 410,
+    "title": "Company identity: Traversence's EIN sealed, its full view logged, and the CP 575 on the record",
+    "why": "Work-queue #218 (queue moves 198-201; Jason, 2026-12-03 ~19:25 UTC: 'I want our system to have the EIN on record'). Launch Checklist F.6 (tax) and payments go-live: QuickBooks, Stripe, Square and 1099s need the company EIN. Set: 0142 §1 (Traversence's identity in System Configuration) and its INFORM note of 2026-11-04 (a tax ID sealed with MarketPay::seal, only its last 4 shown); move 198 (never in .env or Settings); R30, R31, R14, R27. Tier 4: the CIO's (0180 §4 territory 5, Privacy and identity; the approval matrix's rule 5), the CFO consulted, both recorded on #218. ADR manager's check, 2026-12-03 20:25 UTC: set; plan handoffs/session-jobs/plan-ein-identity.md.",
+    "proposals": "",
+    "zip": "company-identity-2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/DataMove.php": {
+            "sha": "0e95ca5cb80196afe43e2a8eda554ba941e3702f7c9ca74289f747865b4be68b",
+            "size": 10816,
+            "live_was": "a8a20d5ba9608c5340bb975dac4f059c7926b46c3292c92e864d82c0160cb1d2"
+        },
+        "app/admin/sections.php": {
+            "sha": "9b90f8f6020f3220d48e070dd22f2245d21d8732cf429e17e89eef2f3d91344d",
+            "size": 264743,
+            "live_was": "9e0a3ab913c1ec03b8223e350d9a54eb62157f724ac115e9d86c6eb495f86f35"
+        },
+        "app/admin/manifests.php": {
+            "sha": "03fbfdd3509a2edade8a8bccd6b2ff40de357bcafbc9514fefc481566b0bf2cb",
+            "size": 24215,
+            "live_was": "c07c964e7fbd9e78dafe3553cd849af5624f1025344260b6e993adacb3cc25b2"
+        },
+        "app/admin/section-about.php": {
+            "sha": "8baffb331aaa2418859144de55ede5377cfd8480d204b268404e769d25508742",
+            "size": 12541,
+            "live_was": "357499a51cafb7cb06083f81618020b66cbd46126b895eef69332a0ca10e4cd9"
+        },
+        "app/admin/identity-console.php": {
+            "sha": "4598b425be622b23b32050cc89c9682aa49b664745402ae0a0931db2ac264cda",
+            "size": 14530,
+            "live_was": null
+        },
+        "app/ui/faq.md": {
+            "sha": "5d7b1d63d28fb722ed7412596fc3c2ad2bc07d530df2353098b1ff09203a54ba",
+            "size": 524475,
+            "live_was": "38660216ebb41ba6a6c4442a17e78efeab34a243fa0b3c7a9bea7741a692e0f0"
+        },
+        "app/migrations/2026-12-03_company_identity.sql": {
+            "sha": "eecf46b68db22d8d2ba38b3bfb9571e4f2519fbd33877e4d7f71359a2067bd3d",
+            "size": 1321,
+            "live_was": null
+        },
+        "app/lib/upload-targets.php": {
+            "sha": "0bb72b5e67a366bccd39b0fa66e13e660217dd7d9cc6a22378a4a32dae17ffd9",
+            "size": 45187,
+            "live_was": "12ae76ef4f8f3e73eba56f9d2b9f46069d92432feeccc3b4b18a2b736ca7f631"
+        },
+        "app/lib/CompanyIdentity.php": {
+            "sha": "6a075bc07dc31a9e8ad6dbb1ee2d4a02b205a8db84dc7c83a6d21b2b2077da93",
+            "size": 20345,
+            "live_was": null
+        },
+        "app/lib/staging-tables.php": {
+            "sha": "88c041152d381a667bbe344cdd4692cfdd1e4e317c831f48ed32ce77a03e5f17",
+            "size": 32721,
+            "live_was": "6e91a9220a891a8062b965de9b7a2577aaeb3ae0f0c1978d8df2c3d5f24d31a6"
+        },
+        "website/admin/api.php": {
+            "sha": "61ab48e8c2269bf4126d5a80481ca43a9800e2904f1ea8f4e5f033983e9b925d",
+            "size": 64775,
+            "live_was": "3dc48ccb97485790a5dd814c5678d2d53aa3c947b4d8d0cd1ea668ef5d0bbae6"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-03_company_identity.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-03T22:00:59+00:00",
+            "by": 0,
+            "msg": "Uploaded company-identity-2.zip: 11 files."
+        }
+    ]
+}
