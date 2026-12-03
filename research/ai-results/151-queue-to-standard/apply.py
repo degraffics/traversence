@@ -43,6 +43,8 @@ def main(pm, ops, simp, exp, batch_ids):
             why = 'split proposed into %s: new tickets need the ADR check first (R3)' % json.dumps((p.get('proposed_fields') or {}).get('split_into') or [])
         elif act == 'park' and t.get('section') == 'active':
             why = 'park proposed for an Active ticket (someone has it)'
+        elif act == 'park' and t.get('priority') in (1, 2):
+            why = 'park proposed for a priority %s ticket (a priority a person set is never overridden)' % t.get('priority')
         if why:
             ceo.append({'id': i, 'title': t.get('title'), 'action': act, 'why': why, 'pm_reason': p.get('reason'), 'ops': o})
             continue
@@ -58,7 +60,8 @@ def main(pm, ops, simp, exp, batch_ids):
         if adrs:
             ms.append({'id': i, 'adrs': [a.zfill(4) for a in adrs]})
         lane = p.get('lane') or pf.get('lane')
-        if lane in LANES and not t.get('lane'):
+        shown = re.sub(r'[^a-z]+', '-', str(t.get('role') or '').lower()).strip('-')
+        if lane in LANES and not t.get('lane') and lane == shown:   # confirms the lane the queue already shows; a change is only suggested
             ms.append({'id': i, 'lane': lane})
         if act == 'park' and t.get('section') in ('backlog', 'ready'):
             ms.append({'id': i, 'hold': ('Parked by the PM (8): ' + (p.get('reason') or ''))[:300]})
