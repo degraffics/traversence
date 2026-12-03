@@ -273,3 +273,12 @@ on the Work queue. A session found working off-queue stops and tickets that work
 Today one seed release puts all work in progress or ordered on the queue, each with its session and state; the Builder's
 next build is "The Work queue shows what each session is doing, within a minute". Recorded in CLAUDE.md's top box and
 0180's note of the same time.
+
+## Note (Jason, 2026-12-03, ~00:45 UTC, through the CEO): approved releases advance within a minute
+
+Jason: "10 minutes is to long for things already approved." It extends the note of 2026-11-28 15:55 ("Push to live should
+be done immediately, upon pass") from the verdict to every step of an approved release: while one is in flight, the site
+moves it on within a minute of each event (the verdict, the release-ping, a look's run starting or finishing), and the
+10-minute run is only the fallback when nothing is in flight. Piece 3's one re-ask then a ticket is unchanged. Ticket:
+"Approved releases advance within a minute: no 10-minute wait". The before-look reuse (DB1's note of 2026-12-02) still waits
+for order 2, which isn't live.
