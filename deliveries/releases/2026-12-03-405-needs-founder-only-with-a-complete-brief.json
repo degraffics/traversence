@@ -6,7 +6,7 @@
     "zip": "needs-founder.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -44,9 +44,9 @@
     },
     "migrations": [],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-03T17:35:26+00:00",
+        "at": "2026-12-03T17:39:58+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -62,9 +62,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "4 logs read"
+            ],
+            [
+                "Before and after (advocates)",
+                false,
+                "4 problems: Missing data or a broken flow: Fewer rows: 241 before, 216 after (executive, /admin/config/control, desktop) · https://github.com/degraffics/traversence/actions/runs/47164143050"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Before and after (advocates): 4 problems: Missing data or a broken flow: Fewer rows: 241 before, 216 after (executive, /admin/config/control, desktop) · https://github.com/degraffics/traversence/actions/runs/47164143050"
     },
     "log": [
         {
@@ -96,6 +101,21 @@
             "at": "2026-12-03T17:35:26+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-03T17:35:28+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-03T17:39:58+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: blocked it: Missing data or a broken flow: Fewer rows: 241 before, 216 after (executive, /admin/config/control, desktop)"
+        },
+        {
+            "at": "2026-12-03T17:39:58+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Before and after (advocates): 4 problems: Missing data or a broken flow: Fewer rows: 241 before, 216 after (executive, /admin/config/control, desktop) · https://github.com/degraffics/traversence/actions/runs/47164143050). Nothing on the live site changed; the session that built it sends a fixed build (5 files back to live's copy on staging)."
         }
     ]
 }
