@@ -1,0 +1,14 @@
+{
+  "title": "Claims: the Twilio Verify number (switched off until its keys exist)",
+  "ticket": 203,
+  "why": "decisions/0070's note of 2026-12-03 (#128, \"B works\"): the claim page's Verify number moves to Twilio; a text from the listing's own phone verifies the claim by itself, the rest go to the claims queue, and once it's live the pilot's personal number comes off the claim page. Cost under decisions/0163's note of the same date (under about $5 a month). Switched off until TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN and TWILIO_VERIFY_NUMBER exist (Jason's step, R35); the claim page keeps today's number until a signed text reaches the new one.",
+  "proposals": "",
+  "switch": "",
+  "changes": [
+    {"what": "Texts to the Verify number read by the site (signed by Twilio, each handled once)", "where": "/api/twilio-webhook.php"},
+    {"what": "The claim page shows the Twilio number once it has answered a text; until then today's number", "where": "/claim.php, step 2 (Or confirm by text)"},
+    {"what": "The text step's way forward: text again, or the team's email", "where": "/claim.php, Or confirm by text"},
+    {"what": "Twilio's card: what it's for, its approved costs, its three keys and its 10DLC status", "where": "/admin/config/services#svc-twilio"},
+    {"what": "FAQ: the text step from a claimant's view", "where": "/faq.php#how-do-i-claim-my-business"}
+  ]
+}

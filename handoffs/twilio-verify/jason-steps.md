@@ -1,11 +1,12 @@
 # Twilio Verify number: Jason's own steps
 
 Your steps only (R35: an outside account and `.env` secrets are yours; no agent creates accounts or holds the keys).
-Approved 2026-12-03 (#128, "B works"; decisions/0070 and 0163, notes of that date). The build ticket reads the three
+Approved 2026-12-03 (#128, "B works"; decisions/0070 and 0163, notes of that date). **Cost, all part of #128's approved spend (decisions/0163's note of 2026-12-03), not a new ask:** $19.50 once
+($4.50 brand + $15 campaign vetting), then under about $5 a month. The build ticket reads the three
 `.env` names below; nothing else is needed from you for the build.
 
 1. **Create the Twilio account** (or sign in): https://www.twilio.com/try-twilio , then upgrade it from trial (add the
-   payment method) in the console's Billing page (console menu: Admin → Billing; https://console.twilio.com/ , then the menu)
+   payment method) on the console's Billing page (https://console.twilio.com/ , then Billing in its menu)
 2. **Buy one local number with SMS** (Arizona area code, e.g. 928 for the Four Corners area):
    console menu Phone Numbers → Manage → Buy a number (newer console: Numbers & senders → Phone Numbers → Set up a new
    phone number); Capabilities: SMS; from $1.15 a month. Twilio's guide:
@@ -15,8 +16,9 @@ Approved 2026-12-03 (#128, "B works"; decisions/0070 and 0163, notes of that dat
    registration"); guide: https://www.twilio.com/docs/messaging/compliance/a2p-10dlc/quickstart . Fees
    (https://help.twilio.com/articles/1260803965530): $4.50 once for the Low-Volume Standard brand, $15 once for the
    campaign's vetting (not refunded if it fails), then $1.50 a month for a Low Volume Mixed campaign.
-   - **Brand:** Low-Volume Standard; your legal business name, EIN, business address, website https://traversence.com ,
-     and your contact email and phone.
+   - **Brand:** Low-Volume Standard; legal business name **TRVGO LLC (DBA Traversence)**; the EIN from the sealed record
+     (the EIN identity ticket; it isn't written here); business address, website https://traversence.com , and your
+     contact email and phone.
    - **Campaign use case:** Low Volume Mixed (Account Notification and 2FA are standard use cases at $10 a month,
      over the approved $5 cap).
    - **Description:** "Business owners claiming their Traversence listing text a one-time claim code to this number to
@@ -35,7 +37,7 @@ Approved 2026-12-03 (#128, "B works"; decisions/0070 and 0163, notes of that dat
    ```
 5. **Point the number's incoming texts at the site:** on the number's page
    (console menu Phone Numbers → Manage → Active numbers, then the number), "A message comes in" → Webhook →
-   https://traversence.com/api/twilio-sms.php , method HTTP POST.
+   https://traversence.com/api/twilio-webhook.php , method HTTP POST.
 6. **Send one test text:** from your phone, text TEST to the new number. Its reply proves the keys, the webhook and the
    number together; from that moment the claim page shows the Twilio number and your personal number comes off it. Until
    then nothing changes on the site.

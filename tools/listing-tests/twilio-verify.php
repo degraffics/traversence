@@ -1,6 +1,6 @@
 <?php
 // Work queue #203: the Twilio Verify number (decisions/0070 §3 and its note of 2026-12-03; app/lib/TwilioVerify.php,
-// website/api/twilio-sms.php). TwilioVerify runs as shipped; Claims, Database and StagingGate are stand-ins (SQLite in
+// website/api/twilio-webhook.php). TwilioVerify runs as shipped; Claims, Database and StagingGate are stand-ins (SQLite in
 // memory, the claim decisions recorded), so this checks the Verify number's own logic, not MySQL.
 //   Run: php tools/listing-tests/twilio-verify.php <the release dir, with app/ and website/>
 declare(strict_types=1);
@@ -49,7 +49,7 @@ ok(TwilioVerify::number() === '(928) 555-0100', 'number formatted');
 ok(!TwilioVerify::live($pdo), 'on but not live until a text arrives');
 
 // 2. the signature, against an independent HMAC (Python's, when there is one)
-$url = 'https://traversence.com/api/twilio-sms.php';
+$url = 'https://traversence.com/api/twilio-webhook.php';
 $post = ['To' => '+19285550100', 'From' => '+19285551000', 'Body' => 'TV-1234', 'MessageSid' => 'SM1'];
 $sig = TwilioVerify::signature($url, $post, 'secret-token');
 $py = trim((string) shell_exec('python3 -c ' . escapeshellarg('import hmac,hashlib,base64,sys,json;p=json.loads(sys.argv[1]);s=sys.argv[2]+"".join(k+p[k] for k in sorted(p));print(base64.b64encode(hmac.new(b"secret-token",s.encode(),hashlib.sha1).digest()).decode())') . ' ' . escapeshellarg(json_encode($post)) . ' ' . escapeshellarg($url) . ' 2>/dev/null'));

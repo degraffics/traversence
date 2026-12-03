@@ -26,7 +26,7 @@ Ticket: Work queue #203 ("Claim verification by the Twilio Verify number…"; qu
    - no matching code → one reply saying so, and how to reach the team (R26);
    - STOP/HELP: Twilio's own opt-out handles STOP; HELP gets the help line (0108).
    The first signed text received records `twilio_live_at`; until then the claim page keeps the pilot number.
-3. `website/api/twilio-sms.php` (new): the webhook. Off (no keys) → 503 "not switched on"; bad signature → 403; each
+3. `website/api/twilio-webhook.php` (new): the webhook. Off (no keys) → 503 "not switched on"; bad signature → 403; each
    message handled once (its MessageSid).
 4. `Claims::verifyNumber()`: the Twilio number once `TwilioVerify::live()` (keys present and a signed text received),
    else the pilot number as today. Nothing else on the claim page changes.
