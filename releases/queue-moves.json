@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "new": {
-    "gauge": "area:gate-release",
-    "what": "queue.py: a move to set an existing ticket's priority",
-    "why": "queue.py sets priority only on 'new' (tools/page-audit/queue.py); GaugeTasks takes 1/2/3 (GaugeTasks.php:112,214). No move changes an existing ticket's priority. The PM's lane.",
-    "source": "Proposed in decisions/0181 note lines 315-323 (marked NOT in force by #1941, Jason ~20:20 UTC: suggest, not invent); ADR manager's check 2026-12-03 ~20:05",
-    "goal": "0181 \u00a72's note (Jason 2026-12-02): the Work queue back under control, order (B) the team working"
-   },
-   "session": "ADR manager (session_01CXLi5jAz6nhy4VKLFGvtmt)",
-   "n": 295,
-   "at": "2026-12-03T20:05:15Z"
-  },
-  {
    "what": "queue.py: a move to set an existing ticket's priority",
    "lane": "project-manager",
    "session": "ADR manager (session_01CXLi5jAz6nhy4VKLFGvtmt)",
@@ -3672,7 +3660,18 @@
    },
    "n": 694,
    "at": "2026-12-03T21:00:00Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5gn68xyVuJThxc7GS9)",
+   "what": "Suggest a change to 0161 \u00a76: a withdrawn release's delivery record is closed as withdrawn",
+   "record": {
+    "kind": "result",
+    "body": "Built as a fix (0179 DB2, 0161 \u00a76, R10): deliveries.py verify closes a delivery as 'withdrawn' when its zip's latest release record is withdrawn; zipcheck.others_pending treats withdrawn as done. Tests pass (test_deliveries 35, test_zipcheck_inflight 10, test_zipcheck_lost). Verify on Sync 5fc2218: releases-parallel (#372), pulse-one-dialog, queue-moves, task-seed-10, task-seed-11, release-b5 now withdrawn. PR #1965 merged (3dbda2e, in main). Hand-off: handoffs/session-jobs/handoff-668-delivery-withdrawn.md",
+    "role": "Builder"
+   },
+   "n": 695,
+   "at": "2026-12-03T21:02:44Z"
   }
  ],
- "last_n": 694
+ "last_n": 695
 }
