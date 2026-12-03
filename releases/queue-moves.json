@@ -1,41 +1,6 @@
 {
  "moves": [
   {
-   "session": "CEO (session_01CXLi5iCdnq53AU3mLSTS9w)",
-   "new": {
-    "gauge": "area:records",
-    "what": "Project: the Bookkeeper module, standalone to industry standard first, then plugged into our platform and outside services",
-    "why": "Jason, 2026-12-03: 'we must have industry standard practices in place because it is a standalone module as well as a module capable of plugging into outside services. We must look at this first as a self-containing module with its abilities and standards, then as how it plugs into our own system/platform and conforms to how we process, support, and require it to interact.' Builds on 0166 (our own ",
-    "source": "CEO session_01CXLi5iCdnq53AU3mLSTS9w",
-    "goal": "",
-    "done_when": "The standard is written and approved; the module passes its own tests on its own; it conforms to the platform's rules; each connector works through its adapter within the service's limits; every stage has its tickets and passed checks"
-   },
-   "n": 72,
-   "at": "2026-12-03T12:51:47Z"
-  },
-  {
-   "session": "Design-gate Builder (session_01CXLi5m7Hf5kGC9q9DnCuXJ)",
-   "id": 189,
-   "record": {
-    "kind": "outcome",
-    "body": "All four parts out. (a) design gate live #395 (Sync 12:37); (d) screens on the card and ticket live #396 (Sync 12:52); (b) design rules in every look, (c) Done-when checks (release.json done_when), (d) screens written by the look: merged in main via PR #1859 (beforeafter.yml, design-rules.mjs, ba-screens.mjs; full suite 50/50). Tests: gate 34, screens 12, design-rules 33, done-when 10, ba-screens 6. Open suggestions for the UI/UX manager: text \u226511px, public reading level \u2264 grade 8; white on #C85A17 is 4.26:1 (a UI/UX ticket). Ready for Confirmation.",
-    "role": ""
-   },
-   "n": 73,
-   "at": "2026-12-03T12:54:04Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jFMGtQ3afM6jcjgh3)",
-   "id": 188,
-   "record": {
-    "kind": "release",
-    "body": "money-review.zip sent 12:55 UTC (PR #1874), built on Sync 12:52; tier4 21, rule2 26, ruling1 42, pipeline 22, closed 10; zipcheck clean",
-    "role": "Builder"
-   },
-   "n": 74,
-   "at": "2026-12-03T13:01:39Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jFMGtQ3afM6jcjgh3)",
    "id": 188,
    "release": "money-review.zip",
@@ -4093,7 +4058,35 @@
    "session": "ADR manager (session_01CXLi5jAz6nhy4VKLFGvtmt)",
    "n": 471,
    "at": "2026-12-03T20:16:00Z"
+  },
+  {
+   "new": {
+    "gauge": "area:gate-release",
+    "what": "Suggest a change to tools/batch/batch.py: warn or refuse when a job's expected output exceeds its max_tokens",
+    "why": "Evidence: #151's first pass, 11 of 12 answers hit max_tokens and 37 tickets were rerun (#151's README, PR #1947). batch.py estimates cost (--max-usd) but doesn't check expected output against max_tokens. CTO's lane; proposed, not decided (R3).",
+    "source": "CLAUDE.md R0 (Jason 2026-12-03: the system builds its own knowledge); #151 README, PR #1947",
+    "goal": "After the launch gates (R5: tooling) unless the CTO links it to one"
+   },
+   "session": "ADR manager (session_01CXLi5jAz6nhy4VKLFGvtmt)",
+   "n": 472,
+   "at": "2026-12-03T20:17:28Z"
+  },
+  {
+   "what": "Suggest a change to tools/batch/batch.py: warn or refuse when a job's expected output exceeds its max_tokens",
+   "lane": "it-manager",
+   "session": "ADR manager (session_01CXLi5jAz6nhy4VKLFGvtmt)",
+   "n": 473,
+   "at": "2026-12-03T20:17:28Z"
+  },
+  {
+   "what": "Suggest a change to tools/batch/batch.py: warn or refuse when a job's expected output exceeds its max_tokens",
+   "adrs": [
+    "0180"
+   ],
+   "session": "ADR manager (session_01CXLi5jAz6nhy4VKLFGvtmt)",
+   "n": 474,
+   "at": "2026-12-03T20:17:28Z"
   }
  ],
- "last_n": 471
+ "last_n": 474
 }
