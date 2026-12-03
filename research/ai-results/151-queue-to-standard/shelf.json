@@ -1,0 +1,541 @@
+[
+ {
+  "draft": "before-after-narrowing",
+  "name": "before-after-narrowing",
+  "what": "(a) The before-and-after check's site side keeps a block only on 0179's four rules: a listed block whose rule is report-only (alt text, unnamed control, dialog, a territory named) goes on the release's card; plan drift (files the build brief didn't name) opens one Work ticket; any other or unknown rule still blocks, and a block list short of its total keeps the block. (b) The advocates' own audit: Scheduler::JOBS 'advocates_tick' (hourly, asks GitHub once a day from 4:00 UTC, switch advocates_au",
+  "gate": "Tier 2, backend only (app/lib, app/scripts, an add-only migration; no public page). Prior Ruling Check: implements decisions/0179's note 'How the Team's capacity grows' §4 (the four block rules) and 0180 §5 (advocates) and §8 (plan drift opens a ticket, never a rollback). It changes what the publish check blocks, so a Tier 4 review is recommended before live (verify). Touches no 0180 §4 territory by its files."
+ },
+ {
+  "draft": "care-claim-kind",
+  "name": "care-claim-kind",
+  "what": "Health & Medical listings take their own claim kind, 'care' (decisions/0070 note, 2026-11-27/28). It brings their own roles, tip and title, proof by the listing's own domain first, and Free only (refused server-side in Claims::activate). claim.php step 3 says plans for health care listings are coming. DRAFT from job 17b, reviewed against the live files: not run, not applied, not tested.",
+  "gate": "Gate 3 (hours and services kept current by the people who run them). Frontend & Shop, after Monday's four and search release 1. Design review first. Tests at 1280 and 390."
+ },
+ {
+  "draft": "dnl-client-order-emails",
+  "name": "client-order-emails (0172: client order emails through the one dispatcher)",
+  "what": "Client order emails to a member client go through Notify::send: two new kinds, order.client (Notice: sent for review, resent, each stage, cancelled) and order.invoice (Alert: an invoice due now, invoiceLaterChoose). The email can't be turned off (0172 §1.6 'email (always)') and lands in the member's Pulse too. A client who isn't a member, a member whose account email isn't the order's billing email, or any time Notify can't take it (update not run, kind unknown, an error) is emailed by ClientOrd",
+  "gate": "Lane checks first that the Work queue task 'Client order emails through the one dispatcher (0172)' is open and not paused (the Work queue lives in the database, not attached). Then the lane verifies and tests, and it goes to Jason's daily batch (0179 rule 1)."
+ },
+ {
+  "draft": "dnl-no-undo",
+  "name": "no-undo-ack (DRAFT, job 19 reviewed; compare-only against handoffs/no-undo/)",
+  "what": "No Undo on an alarm's acknowledgement (CLAUDE.md #1314; decided-not-live Control board item 2). ControlAlarms::unack() becomes a no-op that always returns false, so an acknowledgement can't be cleared. ack()'s docblock says it is final. No schema change, no migration.",
+  "gate": "HELD: needs a Design look and Jason's pop-up before it is sent (handoffs/decided-not-live.md, Building now: 'built and tested, not sent … needs a Design look and Jason's pop-up'). The tested build in handoffs/no-undo/ (branch claude/no-undo) is preferred; this draft is for comparison. Also blocked until the UI callers of unack() are removed (test check 2)."
+ },
+ {
+  "draft": "dnl-order-m2b",
+  "name": "dnl-order-m2b (skipped: paused by Jason)",
+  "what": "Nothing is changed. The item 'Change how an order goes: two legs on 0101's existing fields (M2b; PR #1346 merged as the record)' is paused by Jason, and the brief says to skip anything paused. No site files, no tests, no FAQ entries, no migration. The build stays in handoffs/order-m2b/order-m2b.zip (built on Sync 02:52 UTC, 2eab529) as the record.",
+  "gate": "SKIPPED. Not for release. handoffs/decided-not-live.md: \"Paused by Jason 2026-11-24 (\\\"Pause for now. add to work queue.\\\")\"; handoffs/order-management-m2.md (Final hand-off): \"M2b, decided, built, reviewed, paused (not in flight)\"."
+ },
+ {
+  "draft": "dnl-orders-m3-money",
+  "name": "orders-m3-money",
+  "what": "Orders M3, the library half of Back-Office → Money: Outstanding with aging (current, 1–30, 31–60, 61–90, 90+, due later) by client; Take a payment across one client's orders (deposits first, then balances, oldest first, 0177 §4), each part received on its QuickBooks invoice when it has one (0178 note (b)); Credits on account and their use (credit_used written for the first time, 0178 §3), corrected by Cancel the record, never Undo. Orders::money now counts applied credit as paid, never as refund",
+  "gate": "Money (decisions/0180's hard money line): the session manager sets the tier; Design reviewer at 1280 and 390, then Jason's pop-up before it ships"
+ },
+ {
+  "draft": "dnl-orders-m4-place-order",
+  "name": "orders-m4-place-order-groundwork",
+  "what": "Orders M4 (research/order-management-design-2026-11-23.md §4.2, §6), groundwork only. ClientOrders::placeSteps(), a pure function giving Place an order's five guided steps (Client, Items, Where it goes and tax, Payment terms, Review and send): which are done, which is current, a one-line summary for a folded step, and routing by the choices made (pickup asks no address; nothing to deliver; deposit shown as cost + 15%). Several destinations and credit terms are said as coming. NOT wired into any ",
+  "gate": "not set: no gate scheme is attached; the lane session sets it. This is groundwork, not M4 complete"
+ },
+ {
+  "draft": "dnl-orders-m5-destinations",
+  "name": "orders-m5-destinations-part1",
+  "what": "Skipped first: M2b ('how an order goes', paused by Jason 2026-11-24: 'Pause for now. add to work queue.') and Order #12's books (waiting for Jason after the holiday) are untouched. Nothing in decisions/0177 is paused. The attached job-19 draft was empty, so this is built from the live files. Part 1 of M5: (1) app/lib/OrderDestinations.php, pure arithmetic for 0177: each line's destination (its own address, the order's Ship to, or our address for pickup, nothing-to-deliver and GO Codes), one invo",
+  "gate": "Not before M3 and M4 are live and the Orders queue's item 0 (the order tests green again) is done: decisions/0177 note of 2026-11-25 ('after M3 and M4'), order-management design §6, handoffs/decided-not-live.md Orders 0-4. Even then this zip turns nothing on for clients: an order with more than one address still says to send each address as its own order (0177 status) until the wiring release (QuickBooks invoice per destination, approval, payment) is drafted against files not attached here. Sess"
+ },
+ {
+  "draft": "dnl-orders-m6-catalog",
+  "name": "orders-m6-catalog-categories-backend",
+  "what": "DRAFT, partial M6 (research/order-management-design-2026-11-23.md §4.5 and §6 M6). It adds catalog Categories and a Services/Products split by kind as a new, self-contained library (app/lib/Catalog.php) and a twice-safe migration with two new tables. No attached live file is changed. Not included: the Back-Office Catalog tabs (Products · Services · Categories) and the category picker on New product or service. Also not included: Place an order's search grouping, the Shop grouping, and the 'cost ",
+  "gate": "Lane session checks the Work queue first: M6 is 5th in the Orders queue (handoffs/decided-not-live.md), after M3's test fix, M2b (paused), M3, M4 and M5. The attached documents do not mark M6 itself as paused or waiting for Jason. Its Work-queue parent is in the live database, which isn't attached, so it is not seen here. Do not ship ahead of the queue unless the session manager says so."
+ },
+ {
+  "draft": "dnl-orders-m7-credit-terms",
+  "name": "orders-m7-credit-terms",
+  "what": "SKIPPED FIRST, as the attached documents say: (1) M2b, how an order goes in two legs (PR #1346), paused by Jason 2026-11-24 ('Pause for now. add to work queue.'): nothing here touches its fields or flow; (2) Order #12's books ($1,111.14 invoiced against $809.10 of lines), waiting for Jason after the holiday: nothing here reads or changes Order #12; (3) Work-queue parents are in the live database and not attached, so this release doesn't link to them. The attached draft (job 19, dnl-orders-m7-cre",
+  "gate": "5 (money policy, decisions/0178 §4: Jason's pop-up; the session manager to confirm the gate)"
+ },
+ {
+  "draft": "dnl-piece3",
+  "name": "piece3-spend-undo",
+  "what": "Piece 3's spending limit per agent and Undo per agent action, made to work as P3-4 wrote them. (1) TeamRunner::log() now writes cost_micros. Before this, run() checked a step's cost against the role's limit, but no run ever recorded a cost, so spentThisMonth() always read $0. (2) TeamRunner::undo() claims the run before it acts and gives the claim back if the Undo fails. Before this, two presses at once could both act (a double move back, a double withdraw), even though a second Undo is meant to",
+  "gate": "Daily batch (decisions/0179 rule 1; its note 'Piece 3's decisions': Piece 3's releases are not pre-approved). Tier 2 backend bug fix: one internal file (app/lib/TeamRunner.php); it touches no high-risk territory (TeamRunner and team_runs are not in TERRITORIES) and changes no rule the decision tree's fingerprint covers."
+ },
+ {
+  "draft": "dnl-publish-authority-0179",
+  "name": "dnl-0179-safe-additive-proof",
+  "what": "SKIPPED FIRST, as the attached documents require. (1) Switching rule 2 on (the before_after and rule2_autopublish switches) waits for Piece 3 and for Jason, who presses staging's switches himself (0179, note 'Piece 3's decisions'). (2) The before-and-after check is paused for four releases (0179, note 2026-11-26 18:30 UTC). This release leaves that pause and the switch alone. (3) A row limit for data fixes is 'Jason's choice' (DB3). data_fix stays in the batch. (4) Brief A, whether a staging Pub",
+  "gate": "Daily batch (0179 rule 1). This release changes how ReleaseKind decides what counts as low-risk, so it is not a low-risk kind itself: it names no kind and needs Jason's approval in the batch. It is not sent to releases/inbox/ until the batch with it is approved. It is not agent-built, and it is not one of the four releases the before-and-after check was paused for."
+ },
+ {
+  "draft": "dnl-role-queues",
+  "name": "role-queues",
+  "what": "SKIPPED FIRST, as the attached documents require: (1) Per-stage SLA or stall limits. The session manager's Q-B ('no stall limit per stage (none decided), so no stall step') is kept for Jason's return, so none is invented. The only SLA shown is the decided rule: late means a day old and nobody has it (GaugeTasks::LATE_HOURS). (2) 'An alarm or report emailed to Jason also a row in its owning role's queue'. The mail and alarm code (FounderMail, Notify, ControlAlarms, Mailer) is not attached. Q-A's ",
+  "gate": "Tier 3, in the Project Manager's (8) lane: a non-protected workflow view (decisions/0180 §1). Read only: no migration, no table or column, no money, no address, no 0066 surface. The Prior Ruling Check finds no high-risk territory under 0180 §4, so there is no Tier 4 review; Tier 4 is still needed if the lane finds that wiring the page touches one. Sequenced with the transition plan's phase 2 release 1 (handoffs/decided-not-live.md), after the pipeline release and R2. Launch work comes first unde"
+ },
+ {
+  "draft": "dnl-stylesheet-tailwind",
+  "name": "dnl-stylesheet-tailwind (DRAFT: a plan for the session manager, not a release to send)",
+  "what": "SKIPPED FIRST (paused or waiting for Jason, per the attached handoff): (1) M2b, how an order goes: 'Paused by Jason 2026-11-24'. (2) No Undo on an alarm's acknowledgement: 'needs a Design look and Jason's pop-up'. (3) Order #12's books: 'I will address this after holiday' (Jason, 2026-11-27). This draft touches none of them. THE ITEM: the site's stylesheet, built once with the tailwindcss CLI over the site's files and served as /css/site.css, in place of the Play CDN (cdn.tailwindcss.com). It is",
+  "gate": "Not to be sent. Per handoffs/decided-not-live.md this is its own release, after C.5a and C.5b. A plan goes to the session manager first, then the Design reviewer checks it at 1280 and 390 on every page kind. The Frontend & Shop session builds it with the design releases, in the session manager's order. It moves to Live only when synced and byte-checked."
+ },
+ {
+  "draft": "dnl-vendor-default-category",
+  "name": "dnl-vendor-default-category",
+  "what": "Reads a vendor's default category (default expense account) from QuickBooks, read only, when a vendor bill on an order is created in QuickBooks (decisions/0178 note (c)). The bill posts to that category when the vendor has a usable one (active, and of type Cost of Goods Sold, Expense or Other Expense). Otherwise it posts to the setting 'Vendor bills post to' (VendorBills::account()). createBill() also returns 'from' => 'vendor'|'setting'. Nothing is stored, no migration is needed, nothing is wri",
+  "gate": "Ships switched OFF. The item's own condition ('once confirmed in the sandbox', handoffs/decided-not-live.md, Later) has no recorded confirmation in the attached files. QuickBooksPay::VENDOR_CATEGORY_FIELD stays '' until the lane session confirms in the QuickBooks sandbox which Vendor field holds the default category. While it is '', every vendor bill posts to the setting 'Vendor bills post to' exactly as today. The Tier and gate number for this release are not stated in the attached files; the s"
+ },
+ {
+  "draft": "dnl-work-queue-phase2",
+  "name": "work-queue-phase2-r1-thread",
+  "what": "Work queue phase 2, release 1: a task's thread. Staff posts in a new additive table (control_gauge_task_posts), with Edit (old words in History) and Undo within a day. The system's lines are read from the task's existing History (GaugeTasks::history), with no second record. The build session's notes come from releases/task-notes.json. The session manager's rulings (releases/task-rulings.json) become Work queue tasks, once each. No AI, no notifications, no money. The attached DRAFT (job 19) was e",
+  "gate": "Tier 3 (decisions/0180 §1 'non-protected workflow redesigns'; Jason 2026-11-27 'this doesn't seem like a t5 concern'), Project Manager (8) lane through jason-spec §8's four stages. Before live: the Project Manager decides whether 0180 §4 territory 5 (privacy: staff messages) applies; if it does, Tier 4 records its review and Prior Ruling Check (0180 §4: implements handoffs/work-queue-phase2.md release 1). Jason sees it as a line in the daily batch (0179). Sequencing: after task-seed-4, the pipel"
+ },
+ {
+  "draft": "events",
+  "parts": [],
+  "files": [
+   "TRUNCATED.md",
+   "files/app/lib/Events.php",
+   "files/app/lib/LiveEvents.php"
+  ],
+  "truncated": true
+ },
+ {
+  "draft": "fix-money-AiCredits-php",
+  "parts": [
+   "f11",
+   "f09",
+   "f10"
+  ],
+  "what": "AiCredits::count() counted only 'done' jobs, so asks sent in parallel each saw the same free ask or credit unused and could overrun the daily free asks and the plan's credits. It now counts every job that isn't 'failed', including waiting and working ones. count() feeds both pots() (credits used) and state() (free asks today), so this fixes both.",
+  "files": [
+   "TRUNCATED.md",
+   "f11/release.json",
+   "f11/files/app/lib/AiCredits.php",
+   "f11/tests/ai-credits-f11-inflight.php",
+   "f11/faq/faq-entries.md",
+   "f09/release.json",
+   "f09/files/app/lib/AiCredits.php",
+   "f09/tests/ai-credits-f09-count-fails-closed.php"
+  ],
+  "truncated": true
+ },
+ {
+  "draft": "fix-money-ClientOrders-php",
+  "parts": [
+   "f02",
+   "f01",
+   "f15",
+   "f13",
+   "f14",
+   "f16",
+   "f12",
+   "f17"
+  ],
+  "what": "Adds ClientOrders::testEnvBlock() and ClientOrders::inOrderEnv(). A test copy (name starts 'TEST · ' or Orders::isTest) whose qb_env is not sandbox/mock is refused, and QuickBooks work runs in the order's own qb_env, never the mode Payments is in now. Still to be done by the lane (code not shown): in cantInvoice add `if (($w = self::testEnvBlock($o)) !== '') return $w;`; wrap invoiceFor (around :1",
+  "files": [
+   "f02/release.json",
+   "f02/files/app/lib/ClientOrders.php.region-1.php",
+   "f02/tests/f02_test_copy_env.php",
+   "f02/faq/faq-entries.md",
+   "f01/release.json",
+   "f01/tests/f01_paid_in_quickbooks_acceptance.php",
+   "f01/faq/faq-entries.md",
+   "f15/release.json"
+  ]
+ },
+ {
+  "draft": "fix-money-KindCheckout-php",
+  "parts": [
+   "f04",
+   "f03"
+  ],
+  "files": [
+   "TRUNCATED.md",
+   "f04/files/app/lib/KindCheckout.php",
+   "f03/release.json",
+   "f03/files/app/lib/KindCheckout.php",
+   "f03/tests/f03-rental-hold-window.php",
+   "f03/faq/faq-entries.md"
+  ],
+  "truncated": true
+ },
+ {
+  "draft": "fix-money-MarketCheckout-php",
+  "parts": [
+   "f06",
+   "f05"
+  ],
+  "files": [
+   "TRUNCATED.md",
+   "f06/files/app/lib/MarketCheckout.php.region-2.php",
+   "f06/files/app/lib/MarketCheckout.php.region-1.php",
+   "f06/tests/f06-no-cancel-open-card.php",
+   "f05/release.json",
+   "f05/files/app/lib/MarketCheckout.php.region-1.php",
+   "f05/tests/f05-rental-return-once.php",
+   "f05/faq/faq-entries.md"
+  ],
+  "truncated": true
+ },
+ {
+  "draft": "fix-money-MarketPay-php",
+  "parts": [
+   "f07"
+  ],
+  "files": [
+   "TRUNCATED.md",
+   "f07/files/app/lib/MarketPay.php"
+  ],
+  "truncated": true
+ },
+ {
+  "draft": "fix-security-change-password-php",
+  "parts": [
+   "f16"
+  ],
+  "what": "Adds a per-user limit on current-password guesses in sync-storage/api/auth/change-password.php: 5 attempts per 15-minute window, with HTTP 429, Retry-After and code too_many_attempts once exceeded. Attempts are reserved atomically before verification so parallel requests cannot bypass the limit. The counter resets on success and the attempt is refunded on validation or DB errors. Also adds a reusa",
+  "files": [
+   "f16/release.json",
+   "f16/files/app/lib/PasswordAttemptLimiter.php",
+   "f16/files/migrations/2025_f16_password_attempt_counters.sql",
+   "f16/files/sync-storage/api/auth/change-password.php",
+   "f16/tests/password-attempt-limiter-test.php",
+   "f16/faq/faq-entries.md"
+  ]
+ },
+ {
+  "draft": "fix-security-claim-php",
+  "parts": [
+   "f04",
+   "f18",
+   "f17"
+  ],
+  "what": "listing/api/claim.php: one ownership guard runs before the switch for every action that takes a claim_id (details, domain_start, domain_confirm, appointment, locations, add_locations, activate, withdraw, verify_request). The guard loads the claim with Claims::get and returns 404 'Claim not found.' unless claim.user_id is the signed-in user. This happens before any library call and before $out() re",
+  "files": [
+   "f04/release.json",
+   "f04/files/listing/api/claim.php",
+   "f04/tests/claim-ownership-test.php",
+   "f04/faq/faq-entries.md",
+   "f18/release.json",
+   "f18/files/listing/api/claim.php",
+   "f18/tests/claim-sibling-address-test.php",
+   "f18/faq/faq-entries.md"
+  ]
+ },
+ {
+  "draft": "fix-security-evidence-php",
+  "parts": [
+   "f19"
+  ],
+  "what": "listing/api/evidence.php: the 'use' action is now refused with 409 claim_frozen while a dispute freezes the claim. The freeze check fails closed if Claims::frozen is missing or throws. 'use' is also refused with 409 needs_admin for protected facts (name, website, phone, email, address). Unknown fact_ids are refused before Identity::ownerUse runs. 'dismiss' is unchanged because it does not change t",
+  "files": [
+   "f19/release.json",
+   "f19/files/listing/api/evidence.php",
+   "f19/tests/evidence-freeze-test.php",
+   "f19/faq/faq-entries.md"
+  ]
+ },
+ {
+  "draft": "fix-security-leave-php",
+  "parts": [
+   "f20"
+  ],
+  "what": "Rate-limits bearer-code actions on /listing/api/leave.php. Each connection (IP) may have at most 10 failed codes per 15 minutes and 30 'check' reads per hour. Confirm-link resends are limited to 1 per code per 10 minutes, 3 per code per day, and 10 per IP per hour. Requests over a limit get 429 rate_limited with Retry-After. Counters are stored only as sha256 hashes in a new table, listing_leave_t",
+  "files": [
+   "f20/release.json",
+   "f20/files/listing/api/leave.php",
+   "f20/files/app/lib/LeaveThrottle.php",
+   "f20/files/migrations/f20_listing_leave_throttle.sql",
+   "f20/tests/leave-throttle-tests/leave_throttle_test.php",
+   "f20/faq/faq-entries.md"
+  ]
+ },
+ {
+  "draft": "fix-security-login-php",
+  "parts": [
+   "f13",
+   "f12",
+   "f03"
+  ],
+  "what": "The 409 'closing' and 403 'unconfirmed' responses no longer reveal account status before the password is known to be right. By default, every Auth::attemptLogin failure returns one 401 'invalid_credentials' with the fixed message 'Incorrect email or password.', and each counts toward the f03 limiter. The 409 and 403 responses come back only if a person confirms that Auth verifies the password befo",
+  "files": [
+   "f13/release.json",
+   "f13/files/app/lib/LoginErrorMap.php",
+   "f13/files/sync-storage/api/auth/login.php",
+   "f13/tests/login-error-map-test.php",
+   "f13/faq/faq-entries.md",
+   "f12/release.json",
+   "f12/files/app/lib/TestLoginSecret.php",
+   "f12/files/sync-storage/api/auth/login.php"
+  ]
+ },
+ {
+  "draft": "fix-security-request-reset-php",
+  "parts": [
+   "f14"
+  ],
+  "what": "Adds per-IP and per-target throttling to the password-reset request endpoint. The limits apply whether or not the captcha is on, which stops mail bombing. The per-IP limit returns 429 with Retry-After. The per-target (email) limit silently skips token creation and email sending and returns the same generic success, so account existence is still not revealed. The new reusable app/lib/RateLimiter.ph",
+  "files": [
+   "f14/release.json",
+   "f14/files/app/lib/RateLimiter.php",
+   "f14/files/sync-storage/api/auth/password/request-reset.php",
+   "f14/tests/request-reset-static-test.php",
+   "f14/tests/ratelimiter-test.php",
+   "f14/faq/faq-entries.md"
+  ]
+ },
+ {
+  "draft": "fix-security-resend-confirmation-php",
+  "parts": [
+   "f15"
+  ],
+  "what": "resend-confirmation.php was limited per session only, so clearing the cookie gave unlimited sends and allowed mail-bombing any address. This adds a database-backed rolling-hour limit: 3 sends per email address (counted whether or not the address has an account, so the 429 does not reveal registrations) and 10 per client IP (IPv6 grouped per /64). The existing per-session limit and all messages are",
+  "files": [
+   "f15/release.json",
+   "f15/files/database/migrations/20261106_resend_confirmation_attempts.sql",
+   "f15/files/app/lib/ResendLimiter.php",
+   "f15/files/sync-storage/api/auth/resend-confirmation.php",
+   "f15/tests/resend-limiter-tests.php",
+   "f15/faq/faq-entries.md"
+  ]
+ },
+ {
+  "draft": "fix-security-revert-php",
+  "parts": [
+   "f02",
+   "f11"
+  ],
+  "what": "revert.php promised a mandatory password reset but never enforced it, so an attacker who knew the password could sign straight back in after the revert. Inside the existing transaction, users.password_hash is now replaced with a valid bcrypt/default hash of a 64-hex-char random secret that is never stored or shown. The old password stops working at the same moment as the email rollback and session",
+  "files": [
+   "f02/release.json",
+   "f02/files/sync-storage/api/auth/email/revert.php",
+   "f02/tests/email-revert-forced-reset.php",
+   "f02/faq/faq-entries.md",
+   "f11/release.json",
+   "f11/files/sync-storage/api/auth/email/revert.php",
+   "f11/tests/email-revert-collision.php",
+   "f11/faq/faq-entries.md"
+  ]
+ },
+ {
+  "draft": "fix-security-search-php",
+  "parts": [
+   "f05"
+  ],
+  "what": "api/search.php: GET ?removed= now always passes a null user id to SuggestionFlags::remove, so it only counts and never makes a staff block. A staff block now needs a POST (form or JSON) with removed/q/rk plus this session's CSRF token (X-CSRF-Token header or csrf_token field). The request must not be marked Sec-Fetch-Site: cross-site, and the person must pass the existing $canTeach check. A POST w",
+  "files": [
+   "f05/release.json",
+   "f05/files/app/lib/SuggestionRemoveGuard.php",
+   "f05/files/api/search.php",
+   "f05/tests/suggestion-remove-guard-test.php",
+   "f05/tests/search-removed-get-test.php",
+   "f05/faq/faq-entries.md"
+  ]
+ },
+ {
+  "draft": "fix-security-search_listings-php",
+  "parts": [
+   "f01"
+  ],
+  "what": "api/search_listings.php map view (view=map) returned the exact lat/lon and phone of confidential listings (ListingSafety::isConfidential, decisions/0044) to anyone, signed in or not. The pin SELECT now carries x.category_id. Each pin row goes through the same ListingSafety::isConfidential(category_id, raw business_name) test the cards use, and confidential rows are dropped whole before pins (and m",
+  "files": [
+   "f01/release.json",
+   "f01/files/api/search_listings.php",
+   "f01/tests/search_map_confidential_test.php",
+   "f01/faq/faq-entries.md"
+  ]
+ },
+ {
+  "draft": "fix-security-stg-bar-php",
+  "parts": [
+   "f24",
+   "f08"
+  ],
+  "what": "In website/api/stg-bar.php, a cookie value read from the host's 409 bot-check page is used only if the whole value matches [A-Za-z0-9._-]*. The check uses \\A...\\z, because '$' would allow a trailing newline. Otherwise the retry is skipped and the 409 answer is handled as before. This keeps CR/LF, spaces and ';' out of the outgoing Cookie header.",
+  "files": [
+   "f24/release.json",
+   "f24/files/website/api/stg-bar.php",
+   "f24/tests/stg-bar-cookie-value.php",
+   "f24/faq/faq-entries.md",
+   "f08/release.json",
+   "f08/files/website/api/stg-bar.php",
+   "f08/tests/stg-bar-empty-key.php",
+   "f08/faq/faq-entries.md"
+  ]
+ },
+ {
+  "draft": "fix-security-stg-csp-php",
+  "parts": [
+   "f25"
+  ],
+  "what": "stg-csp.php (staging CSP report sink) now accepts only application/csp-report or application/json bodies (else 415), only reports whose document-uri host and Origin (if sent) match this host (else silent 204), allows at most 30 ledger writes per minute across all senders (file-locked counter, fails closed), and reduces blocked-uri, page path and directive to inert URL characters before StagingGate",
+  "files": [
+   "f25/release.json",
+   "f25/files/app/lib/CspReport.php",
+   "f25/files/website/api/stg-csp.php",
+   "f25/tests/csp-report-tests.php",
+   "f25/faq/faq-entries.md"
+  ]
+ },
+ {
+  "draft": "fix-security-tag-card-php",
+  "parts": [
+   "f09"
+  ],
+  "what": "Hidden or held things could keep appearing in tag preview cards for up to about 70 minutes: a 3600s server cache plus 600s public HTTP caching. This draft cuts the server cache to 300s and switches the browser header to 'private, max-age=60', so shared caches and CDNs no longer store cards. It also adds TagCardCache::forget() so hide/hold actions can clear a card immediately. Until forget() is wir",
+  "files": [
+   "f09/release.json",
+   "f09/files/app/lib/TagCardCache.php",
+   "f09/files/api/tag-card.php",
+   "f09/tests/tag-card-cache-static-tests.php",
+   "f09/tests/tag-card-cache-forget-tests.php",
+   "f09/faq/faq-entries.md"
+  ]
+ },
+ {
+  "draft": "fix-security-trips-php",
+  "parts": [
+   "f23",
+   "f07"
+  ],
+  "what": "api/trips.php: tz from the client was stored unchecked by add (:77), from_plan (:134), copy_journey (:147) and claim (:152). Only from_plan pattern-checked it, and that check let names like 'Foo/Bar' through, which then threw in new DateTimeZone. tz is now checked once at :44 against DateTimeZone::listIdentifiers(ALL_WITH_BC), at most 64 bytes and a string only. Anything else becomes '', the same ",
+  "files": [
+   "f23/release.json",
+   "f23/files/api/trips.php",
+   "f23/tests/trips-tz-checked.php",
+   "f23/faq/faq-entries.md",
+   "f07/release.json",
+   "f07/files/api/trips.php",
+   "f07/tests/trips-pdo-error-hidden.php",
+   "f07/faq/faq-entries.md"
+  ]
+ },
+ {
+  "draft": "fix-security-upload-php",
+  "parts": [
+   "f06",
+   "f21",
+   "f22"
+  ],
+  "what": "api/upload.php line 38: the CSRF check compared the page's X-CSRF-Token with $_SESSION['csrf_token'] using hash_equals on two strings, so a signed-in session with no token (or an empty one) matched an empty or missing header and any form post was accepted. The check now refuses when the session token is missing, empty or not a string, before comparing. Guest targets (the guest photo drop) are unch",
+  "files": [
+   "TRUNCATED.md",
+   "f06/release.json",
+   "f06/files/api/upload.php",
+   "f06/tests/upload-csrf-empty-token.php",
+   "f06/faq/faq-entries.md",
+   "f21/release.json",
+   "f21/files/api/upload.php",
+   "f21/tests/upload-pdo-message-hidden.php"
+  ],
+  "truncated": true
+ },
+ {
+  "draft": "fix-security-wire-card-php",
+  "parts": [
+   "f10"
+  ],
+  "what": "Finding f10 (med): the wire-card picture was served to anyone holding the order link once the code had been entered anywhere. Now the code-entry step marks the browser's session with a hash of the order token, and wire-card.php serves the picture only when that marker is present and younger than ClientOrders::WIRE_MINUTES. All existing checks (pending, wireLeft, pay_method wire) are unchanged. Eve",
+  "files": [
+   "f10/release.json",
+   "f10/files/app/lib/WireCardGate.php",
+   "f10/files/website/api/wire-card.php",
+   "f10/tests/wire-card-gate-test.php",
+   "f10/faq/faq-entries.md"
+  ]
+ },
+ {
+  "draft": "promise-faq-part-00",
+  "name": "faq-promise-fixes-part-00",
+  "what": "Was meant to replace FAQ and page wording that promises more than the code does, based on the job 6 promise check. The findings file is empty, so this release has no replacement blocks. It only lists what to verify.",
+  "gate": "HOLD: no findings to apply. The job 6 promise-check answer for faq-part-00 came through empty."
+ },
+ {
+  "draft": "promise-faq-part-01",
+  "name": "faq-part-01-promise-fixes (held: no findings attached)",
+  "what": "Was to apply the job 6 promise-check fixes to FAQ lines 276-382 and to the plans, our-approach, privacy, terms, takedown, data-deletion and claim pages. The promise-check file arrived empty, so no wording is changed. This release carries only notes for the lane session.",
+  "gate": "hold"
+ },
+ {
+  "draft": "promise-faq-part-02",
+  "name": "faq-part-02 promise fixes (job 6): held, no findings received",
+  "what": "Draft only. The promise check meant to drive this release was attached empty, so no FAQ entry or page wording is changed. faq/faq-entries.md and faq/page-wording.md hold no replacement blocks. They list possible mismatches noticed on a plain read, for the lane session to compare with the real findings.",
+  "gate": "HOLD: the job 6 promise-check input is empty; nothing to apply until it is re-attached"
+ },
+ {
+  "draft": "promise-faq-part-03",
+  "name": "faq-part-03-promise-fixes",
+  "what": "Was meant to turn the job 6 promise-check findings for faq-part-03 (lines 514–751) and the seven pages into OLD/NEW replacement blocks. The attached job 6 answer is empty, so this release changes no files and drafts no rewording. It records the gap and lists possible mismatches seen across the attached pages for the lane session to verify.",
+  "gate": "blocked: job 6 promise-check input is empty; no fixes drafted"
+ },
+ {
+  "draft": "promise-faq-part-04",
+  "name": "faq-part-04 promise fixes (job 6 follow-up)",
+  "what": "Was meant to turn the job 6 promise-check findings for FAQ lines 752–1054 into OLD/NEW replacement blocks (faq/faq-entries.md) and page-wording blocks (faq/page-wording.md). The findings file arrived empty, so both files contain no blocks. Nothing was invented; observed candidates are listed under verify only.",
+  "gate": "blocked: the promise check input (job 6 answer) was attached empty; re-run with the findings file attached"
+ },
+ {
+  "draft": "promise-faq-part-05",
+  "name": "faq-part-05-promise-fixes",
+  "what": "Meant to apply the job 6 promise-check findings to FAQ lines 1055-1406 and to the plans, our-approach, privacy, terms, takedown, data-deletion and claim pages. The findings file was empty, so this draft has no replacement blocks and changes no live files. Places where the attached pages disagree are listed under verify, unfixed.",
+  "gate": "hold: the job 6 promise-check answer for faq-part-05 was attached empty; nothing to apply until it is re-attached"
+ },
+ {
+  "draft": "promise-faq-part-06",
+  "name": "faq-part-06-promise-fixes",
+  "what": "Was meant to apply the job 6 promise-check findings to FAQ lines 1407-1724 and the plans/our-approach/privacy/terms/takedown/data-deletion/claim pages as OLD/NEW replacement blocks. The findings file was attached with no content, so this draft has no replacement blocks and changes no live files.",
+  "gate": "blocked: input missing (job 6 promise-check answer for faq-part-06 attached empty)"
+ },
+ {
+  "draft": "promise-faq-part-07",
+  "name": "faq-part-07-promise-fixes",
+  "what": "Intended: OLD/NEW replacement blocks fixing promises the job 6 promise check found in FAQ slice faq-part-07 (lines 1725-2065) and in the plans, our-approach, privacy, terms, takedown, data-deletion and claim pages. Delivered: no replacement blocks, because there are no findings to act on. Possible mismatches seen in the attached code are listed under verify for the lane session.",
+  "gate": "HOLD: input missing. The job 6 promise-check answer (/tmp/claude-0/.../promise-faq-part-07.md.c40000) was attached empty. Re-run this task with the real findings before any FAQ or page wording ships."
+ },
+ {
+  "draft": "search-release-1",
+  "name": "search-release-1",
+  "what": "(a) 'urgent care', 'walk in clinic', 'emergency room' read as a new urgent situation, Urgent care (open now first, known-closed left out), and taken out of Feeling sick; SEED_VERSION 13 -> 14. (b) Situations::solutions orders by the need's own category order and its words ahead of weight (SQL, so LIMIT 400 keeps the right rows) and, in the place, ahead of distance; urgent care before clinics (audit C7); interim C5 guard: NPI 'Last, First' person names aren't offered as answers to a need. (c) Sea",
+  "gate": "1 (live harm; decisions/0181's note, #1620)"
+ },
+ {
+  "draft": "team-advocates",
+  "parts": [],
+  "files": [
+   "TRUNCATED.md",
+   "files/app/lib/TeamAdvocates.php",
+   "files/app/lib/TeamRunner.php"
+  ],
+  "truncated": true
+ },
+ {
+  "draft": "team-data-and-content",
+  "name": "team-content-writers",
+  "what": "The agent for the Front-End Content Writers role (0180 row 26), which is the Data & Content lane's role on the platform. It adds one $0 step, 'content', that only ever proposes. On an unowned or role-held Work ticket at Planning in the Editorial Director's lane, it proposes the goal, in scope, out of scope and Done when that are still empty. Its kinds are FAQ entry, words on a page, guide quality and listing accuracy, each with fixed templates. Its checks: lane, stage, no high-risk territory, no",
+  "gate": "decisions/0181 launch gates: guides are named as gate 3's critical path in 0180's budget notes. 0181 itself is not shown; the gate is unconfirmed."
+ },
+ {
+  "draft": "team-editorial-12",
+  "name": "team-role-12-editorial-director",
+  "what": "Role 12, the Editorial Director, gets its agent step 'editorial'. It runs on Work tickets in its own lane (TeamRoster::lane === 'editorial-director') at Planning or Building, and only on tickets no person owns. It proposes steps only, at every ceiling. Its code-first checks: the FAQ entry (0057), 390px (0058 §11), one clear next action (0180 §8), the words against brand.md and the design standards, a territory's Tier 4 review (0180 §4), held names (0066), and never overwriting a person's words (",
+  "gate": "Tier 5 (Founder ruling): adding the 'editorial' step changes TeamRunner::ruleData(), and so the decision tree's fingerprint. That is a change to the tree's rules (decisions/0180 §2). On deploy, treeApproval() clears the approval and drops the ceiling to Planning for every role. A new approval must be the Founder's own press or written words (0180's 'one-time setup' correction). Otherwise it touches no high-risk territory and is backend only (app/lib)."
+ },
+ {
+  "draft": "team-it-manager-11",
+  "name": "team-it-manager-agent",
+  "what": "The IT Manager (0180 role 11) gets its agent.\n- It has one $0 step in TeamRunner, 'triage'. The step only proposes, at every ceiling.\n- It applies to Work tickets in the IT Manager's lane (TeamRoster::LANE_ROUTES, unchanged) at Planning or Building, before a release is named.\n- It proposes four things: the tier by what the ticket touches; the checklist steps its specialists record (22 staging and before-and-after, 24 migration rules, 25 privacy and 0066, its own crawler-batch verification, and t",
+  "gate": "Founder ruling (Tier 5) before publish. This release adds a step and an Access action ('team.triage') to the decision tree. Under decisions/0180 §2 that is a change to the tree's rules and to a role's permissions. The change to TeamRunner::ruleData() changes the fingerprint, so treeApproval() clears Jason's one-time approval and drops the ceiling to Planning until he approves the new tree himself (0180 note: never a carried-over approval). Also subject to the 0181 launch-gate rule of at most one"
+ },
+ {
+  "draft": "team-pm-8",
+  "name": "team-role-08-project-manager",
+  "what": "The Project Manager (role 8, slug project-manager; decisions/0180 §5 and appendix row 8; jason-spec §8) now has a working $0 agent in TeamRunner. (1) Charter: TeamRunner::CHARTERS['project-manager'] and charter(), covering 0180 §6's four groundings: follows, job, knowledge and escalation, plus 'never'. (2) Lane: project-manager, the fallback lane in TeamRoster::LANE_ROUTES. Each run's 'seen' line names the ticket's lane. (3) Ticket types: Work only. (4) Steps: gate (unchanged behaviour; the lane",
+  "gate": "Tier 5 · Founder ruling. This release changes the decision tree's rules: two new Project Manager steps (sequence, stall), STEP_AI, AGENTS_API_LIVE and STALL_DAYS are all in TeamRunner::ruleData. On staging it clears the tree's approval and drops agents to Planning (treeApproval). Only the Founder's own press or his written words re-approve it (decisions/0180 §2; the note 'It is one time only'). It also sits behind R2 (lanes), which the vetting doc of 2026-11-27 says is held on claude/r2-design, "
+ }
+]
