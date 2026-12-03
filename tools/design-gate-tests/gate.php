@@ -1,0 +1,109 @@
+<?php
+// tools/design-gate-tests/gate.php: design before build, with the specialists (queue move 25, part a; DesignGate) on a real
+// MariaDB, with the live app (lib, admin, ui, data, scripts) and this build's files over it, GitHub faked (DocsRepo::$fake).
+//   php gate.php <live sync-app> <this build's folder>    (DB_HOST, DB_USERNAME, DB_PASSWORD: a bench login; database dg_test)
+// A page-changing ticket can't leave Planning (a person's move or the dispatch) until the UI/UX designer's mockup at 1280 and
+// 390, every named specialist's pass and the Project Manager's approval are recorded, in that order; a newer mockup asks them
+// again; "changes" holds it with the specialist's words; the PM names and takes off specialists, says it changes no page; a
+// ticket with no page change is never held; a session's "design" move records through fromGit, a bad one refused with why;
+// the migration runs twice, add-only; the table is in staging's register.
+declare(strict_types=1);
+[$app, $build] = [rtrim($argv[1] ?? '', '/'), rtrim($argv[2] ?? '', '/')];
+if (!is_file("$app/lib/GaugeTasks.php") || !is_file("$build/app/lib/DesignGate.php")) { fwrite(STDERR, "usage: php gate.php <live sync-app> <build folder>\n"); exit(2); }
+$S = sys_get_temp_dir() . '/dg-' . getmypid(); @mkdir("$S/app/storage", 0775, true); @mkdir("$S/website", 0775, true);
+foreach (['lib', 'admin', 'ui', 'data', 'scripts'] as $d) exec('cp -r ' . escapeshellarg("$app/$d") . ' ' . escapeshellarg("$S/app/$d"));
+exec('cp -r ' . escapeshellarg("$build/app") . '/. ' . escapeshellarg("$S/app"));
+$root = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';charset=utf8mb4', getenv('DB_USERNAME') ?: 't', getenv('DB_PASSWORD') ?: 't', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$root->exec('DROP DATABASE IF EXISTS dg_test'); $root->exec('CREATE DATABASE dg_test CHARACTER SET utf8mb4');
+putenv('TV_TEST=1'); putenv('DB_DATABASE=dg_test');
+foreach (['DB_HOST' => 'localhost', 'DB_USERNAME' => 't', 'DB_PASSWORD' => 't'] as $k => $v) if (!getenv($k)) putenv("$k=$v");
+require_once "$S/app/lib/Database.php"; require_once "$S/app/lib/DocsRepo.php";
+$ok = 0; $bad = 0; $t = function (string $w, bool $p) use (&$ok, &$bad) { $p ? $ok++ : $bad++; echo ($p ? 'ok   ' : 'FAIL ') . "$w\n"; };
+$throws = function (callable $f): string { try { $f(); return ''; } catch (Throwable $e) { return $e->getMessage(); } };
+DocsRepo::$fake = function ($m, $url, $json) { if ($m === 'GET' && str_ends_with($url, '/releases/checkouts.json')) return [200, '{"claims":[]}']; return [404, '{"message":"Not Found"}']; };
+$pdo = Database::connection();
+require_once "$S/app/lib/GaugeTasks.php"; require_once "$S/app/lib/QueueDispatch.php"; require_once "$S/app/lib/DesignGate.php";
+GaugeTasks::ensure($pdo); QueueDispatch::ensure($pdo);
+foreach (['ALTER TABLE control_gauge_tasks ADD COLUMN due_on DATE NULL', "ALTER TABLE control_gauge_tasks ADD COLUMN handoff VARCHAR(400) NOT NULL DEFAULT ''"] as $q) { try { $pdo->exec($q); } catch (Throwable $x) {} }
+
+// 1. the migration: twice, no error, add-only; staging's register names the table
+$sql = (string) file_get_contents("$build/app/migrations/2026-12-03_design_gate.sql");
+foreach ([1, 2] as $run) { $e = ''; try { foreach (array_filter(array_map('trim', explode(";\n", preg_replace('/^--.*$/m', '', $sql)))) as $q) $pdo->exec($q); } catch (Throwable $x) { $e = $x->getMessage(); } $t("the migration runs (run $run)", $e === ''); }
+$t('the migration changes no rows', !preg_match('/\b(UPDATE|DELETE|DROP|TRUNCATE|MODIFY|ALTER)\b/i', preg_replace('/^--.*$/m', '', $sql)));
+$reg = (string) file_get_contents("$build/app/lib/staging-tables.php");
+$t('staging\'s register names control_design_reviews as records, linked to its ticket', str_contains($reg, "'control_design_reviews'") && str_contains($reg, "'control_design_reviews.task_id' => 'control_gauge_tasks'"));
+
+$PM = QueueDispatch::pm($pdo);
+$mk = function (string $what, string $why, string $done = 'its check passes') use ($pdo) {
+    $id = GaugeTasks::add($pdo, 'area:issues', $what, $why, 'test', 'Jason', 7);
+    GaugeTasks::edit($pdo, $id, ['goal' => $what, 'done_when' => $done], 'Jason'); GaugeTasks::noDecision($pdo, $id, 'Jason');
+    $pdo->prepare('UPDATE control_gauge_tasks SET tier = 2 WHERE id = ?')->execute([$id]);
+    return $id;
+};
+// 2. no page change: never held by the design gate
+$n = $mk('Speed up the nightly crawl merge', 'the crawl job runs long');
+$d = QueueDispatch::dispatch($pdo, $n, 'Jason');
+$t('a ticket that changes no page: no design review, Ready to Run as before', $d['state'] === 'ready' && GaugeTasks::task($pdo, $n)['stage'] === 'building');
+
+// 3. a page change: held at Planning until the review is done, with its next step in words
+$p = $mk('The plans page says when a plan renews', 'members ask when they pay next', 'On /plans.php a member sees the renewal date at 1280 and 390');
+$d = QueueDispatch::dispatch($pdo, $p, 'Jason'); $T = GaugeTasks::task($pdo, $p);
+$t('a page change: held at Planning, the hold names the mockup first', $d['state'] === 'held' && $T['stage'] === 'planning' && str_contains($T['hold'], 'a mockup at 1280 and 390 from the UI/UX designer (27)'));
+$t('… and the PM\'s approval', str_contains($T['hold'], 'design approval from the Project Manager (8)'));
+$t('a person\'s move is held the same way (GaugeTasks::gate)', str_contains($throws(fn () => GaugeTasks::move($pdo, $p, 'building', 'Jason')), 'mockup at 1280 and 390'));
+$s = DesignGate::state($pdo, GaugeTasks::task($pdo, $p));
+$t('the PM\'s rule names the Simplicity Guardian, the Editor and the member and guest advocates', isset($s['named']['cognitive-load'], $s['named']['content-editor'], $s['named']['advocate-member'], $s['named']['advocate-guest']) && !isset($s['named']['advocate-staff-views']));
+$t('a review before any mockup is refused', str_contains($throws(fn () => DesignGate::record($pdo, $p, 'review', 'cognitive-load', 'S1', 'pass')), 'no mockup'));
+$t('a mockup without both sizes is refused', str_contains($throws(fn () => DesignGate::record($pdo, $p, 'mockup', '', 'Designer', '', '', 'design/plans-1280.png')), '1280 and at 390'));
+DesignGate::record($pdo, $p, 'mockup', '', 'Designer (s-d)', '', 'from Done when', 'design/plans-renew-1280.png design/plans-renew-390.png');
+$t('an approval before the specialists pass is refused, naming who\'s missing', str_contains($e = $throws(fn () => DesignGate::record($pdo, $p, 'approve', '', 'PM')), 'Not yet') && str_contains($e, 'Simplicity Guardian'));
+$t('a review by a role not named on the ticket is refused', str_contains($throws(fn () => DesignGate::record($pdo, $p, 'review', 'privacy-guards', 'S', 'pass')), 'isn\'t named'));
+$t('"changes" needs its words', str_contains($throws(fn () => DesignGate::record($pdo, $p, 'review', 'content-editor', 'S', 'changes')), 'Say which changes'));
+DesignGate::record($pdo, $p, 'review', 'content-editor', 'Editor (s-e)', 'changes', 'the date reads "renewal anniversary": say "Renews on Jan 1"');
+$h = GaugeTasks::gate($pdo, GaugeTasks::task($pdo, $p));
+$t('changes asked: held with the Editor\'s own words', (bool) array_filter($h, fn ($x) => str_contains($x, 'changes the Editor (26) asked for') && str_contains($x, 'Renews on Jan 1')));
+DesignGate::record($pdo, $p, 'mockup', '', 'Designer (s-d)', '', 'v2: the Editor\'s words', 'design/plans-renew-v2-1280.png design/plans-renew-v2-390.png');
+$s = DesignGate::state($pdo, GaugeTasks::task($pdo, $p));
+$t('a new mockup asks every specialist again', $s['reviews'] === [] && count(array_filter($s['missing'], fn ($x) => str_starts_with($x, 'a design review from'))) === count($s['named']));
+foreach (array_keys($s['named']) as $slug) DesignGate::record($pdo, $p, 'review', $slug, 'S (' . $slug . ')', 'pass');
+$T = GaugeTasks::task($pdo, $p);
+$t('every specialist passed: only the PM\'s approval left', DesignGate::missing($pdo, $T) === ['design approval from the Project Manager (8)']);
+$msg = DesignGate::record($pdo, $p, 'approve', '', 'PM (s-pm)');
+$T = GaugeTasks::task($pdo, $p);
+$t('the PM approves: dispatched at once, Building · ready to run', $T['stage'] === 'building' && QueueDispatch::ready($T) && str_contains($msg, 'ready to run'));
+$t('… its History names each step', (int) $pdo->query("SELECT COUNT(*) FROM control_log WHERE what LIKE 'Task #$p design:%'")->fetchColumn() >= 6);
+
+// 4. the PM names and takes off; an admin page; "notpage" with its reason
+$a = $mk('Work queue rows show the session working each', 'the PM sees who works it', 'On /admin/config/control#cb-wq each row names its session');
+$s = DesignGate::state($pdo, GaugeTasks::task($pdo, $a));
+$t('an admin page: the Staff Views advocate is named, not the guest', isset($s['named']['advocate-staff-views']) && !isset($s['named']['advocate-guest']));
+DesignGate::record($pdo, $a, 'name', 'privacy-guards', 'PM', '', 'the session id is shown');
+DesignGate::record($pdo, $a, 'unname', 'content-editor', 'PM', '', 'no words change, a column only');
+$s = DesignGate::state($pdo, GaugeTasks::task($pdo, $a));
+$t('the PM adds the Privacy Guards and takes the Editor off, with its reason', isset($s['named']['privacy-guards']) && !isset($s['named']['content-editor']));
+$t('taking one off needs a reason', str_contains($throws(fn () => DesignGate::record($pdo, $a, 'unname', 'cognitive-load', 'PM')), 'Say why'));
+$w = $mk('Rename the cards on the crawler page', 'clearer', 'the word cards');
+DesignGate::record($pdo, $w, 'notpage', '', 'PM', '', 'a data label only; no layout or words a person reads change');
+$T = GaugeTasks::task($pdo, $w);
+$t('"changes no page" lifts the gate and dispatches it', $T['stage'] === 'building' && DesignGate::missing($pdo, $T) === []);
+
+// 5. a session's "design" move through fromGit; a bad one refused with why
+$b = $mk('The login page shows Show/Hide on the password box', 'R30', 'On /login.php the box has Show/Hide at 390');
+$moves = ['moves' => [
+    ['n' => 1, 'session' => 'Designer (session_x)', 'id' => $b, 'design' => ['kind' => 'mockup', 'ref' => 'design/login-1280.png design/login-390.png', 'note' => 'from Done when']],
+    ['n' => 2, 'session' => 'Simplicity (session_y)', 'id' => $b, 'design' => ['kind' => 'review', 'role' => 'cognitive-load', 'verdict' => 'pass']],
+    ['n' => 3, 'session' => 'Somebody (session_z)', 'id' => $b, 'design' => ['kind' => 'review', 'role' => 'cognitive-load', 'verdict' => 'maybe']],
+]];
+$lines = GaugeTasks::fromGit($pdo, json_encode($moves));
+$t('a session\'s mockup and review moves are recorded', str_contains($lines[0] ?? '', 'mockup') && str_contains($lines[1] ?? '', 'passed'));
+$t('a bad one is refused with why', str_contains($lines[2] ?? '', 'refused') && str_contains($lines[2] ?? '', '"pass" or "changes"'));
+$s = DesignGate::state($pdo, GaugeTasks::task($pdo, $b));
+$t('… and the state reads them', $s['mockup'] && ($s['reviews']['cognitive-load']['verdict'] ?? '') === 'pass');
+$L = DesignGate::lines($pdo, GaugeTasks::task($pdo, $b));
+$t('the page\'s lines: the designer done, each specialist, the PM; the next step in words', $L['steps'][0][1] === 'ok' && end($L['steps'])[1] === 'wait' && str_starts_with($L['next'], 'Before Building: '));
+
+// 6. a ticket already at Building isn't touched; an Audit ticket isn't
+$x = $mk('A new map card on the home page', 'more to see', 'the card shows at 390');
+$pdo->prepare("UPDATE control_gauge_tasks SET stage = 'building' WHERE id = ?")->execute([$x]);
+$t('a ticket already past Planning: no design hold', DesignGate::missing($pdo, GaugeTasks::task($pdo, $x)) === []);
+echo "\n$ok passed, $bad failed\n"; exit($bad ? 1 : 0);
