@@ -7,7 +7,7 @@ cp $H/build/app/lib/ApprovalMatrix.php $B/app/lib/
 python3 - "$MR/sync-app" "$H/build/app" "$B/app" <<'P'
 import sys, difflib
 live, build, out = sys.argv[1:4]
-for rel in ('lib/Orders.php', 'admin/Access.php', 'lib/GaugeTasks.php'):
+for rel in ('lib/Orders.php', 'admin/Access.php', 'lib/GaugeTasks.php', 'lib/DesignGate.php'):
     # the build copy is live + this release's edits; refuse if live moved since it was taken
     b = open(f'{build}/{rel}').read(); l = open(f'{live}/{rel}').read()
     removed = [x for x in difflib.unified_diff(l.splitlines(), b.splitlines(), n=0) if x.startswith('-') and not x.startswith('---')]

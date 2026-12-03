@@ -37,7 +37,7 @@ final class ApprovalMatrix
         'tier4' => 'its Tier 4 executive, with the Prior Ruling Check',
         'cfo' => 'the CFO (4)', 'cio' => 'the CIO (6)', 'cto' => 'the CTO (5)', 'cmo' => 'the CMO (7)', 'ceo' => 'the CEO (2)', 'coo' => 'the COO (3)',
         'accounting-manager' => 'the Accounting Manager (10)',
-        'design' => 'the named specialists (15, 12, the Editor) and then the Project Manager (8); never Jason',
+        'design' => 'the named specialists (the UI/UX reviewer, 15, 12, the Editor, and the Release & QA Engineering Lead where named) and then the Project Manager (8); never Jason',
         'editor' => 'the Editor, with 15 and 12 and the Project Manager (8)',
         'staff' => 'a staff member, pressing it',
         'admin' => 'an admin, with a reason',
@@ -51,6 +51,8 @@ final class ApprovalMatrix
     /** The admin's Access actions that are a matrix row (Access::can reads it: a Founder-only row isn't an Executive's). */
     public const ACCESS = ['config.permissions.edit' => 'rule.tree', 'config.env' => 'access.secrets'];
     /** Roles by their V12 slugs (decisions/0180 §5's numbers) for the approver tokens that are one role. */
+    /** The design review's roles, the same slugs as DesignGate::ROLES (the gate and the matrix agree; #189's fix, the CEO 2026-12-03). */
+    public const DESIGN_ROLES = ['ux-prototyper', 'ui-ux-reviewer', 'cognitive-load', 'editorial-director', 'content-editor', 'privacy-guards', 'release-qa-lead', 'project-manager'];
     public const ROLE_OF = ['pm' => 'project-manager', 'cfo' => 'cfo', 'cio' => 'cio', 'cto' => 'cto', 'cmo' => 'cmo', 'ceo' => 'ceo', 'coo' => 'coo', 'accounting-manager' => 'accounting-manager'];
     /** Executive roles (Tier 4) and middle managers (Tier 3), by slug. */
     public const EXECUTIVES = ['ceo', 'coo', 'cfo', 'cto', 'cio', 'cmo'];

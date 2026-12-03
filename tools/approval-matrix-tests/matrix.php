@@ -106,6 +106,9 @@ $t('plans: Tier 2 the PM, Tier 3 the area manager, Tier 4 the territory\'s execu
     && ApprovalMatrix::can('ticket.plan', $A('cfo', 'executive'), ['tier' => 4, 'territory' => 'money'])[0] && !ApprovalMatrix::can('ticket.plan', $A('cto', 'executive'), ['tier' => 4, 'territory' => 'money'])[0]
     && !ApprovalMatrix::can('ticket.plan', $A('ceo', 'executive'), ['tier' => 5])[0] && ApprovalMatrix::can('ticket.plan', $F, ['tier' => 5])[0]);
 $t('a row that isn\'t in the matrix: refused, with the way forward', !ApprovalMatrix::can('nope', $F)[0] && str_contains(ApprovalMatrix::can('nope', $F)[1], 'open a ticket'));
+// the design review's roles are the gate's (DesignGate::ROLES) where the gate is in this build
+if (is_file("$b/app/lib/DesignGate.php")) { $g = file_get_contents("$b/app/lib/DesignGate.php"); $miss = array_filter(ApprovalMatrix::DESIGN_ROLES, fn ($r) => !str_contains($g, "'$r' => ["));
+    $t('the matrix\'s design roles are DesignGate\'s (the UI/UX reviewer and the Release & QA Lead included)', !$miss, $miss); }
 // 3. the code table matches the locked file, row for row
 $md = (string) @file_get_contents(dirname(__DIR__, 2) . '/handoffs/approval-matrix/matrix-2026-12-03.md');
 preg_match_all('/^\| (?!Kind|Gap|---)([^|]+?) \| [^|]+\| [^|]+\| [^|]+\| [^|]*\| [^|]*\| [^|]+\|$/m', $md, $m);

@@ -20,6 +20,10 @@
    "where": "https://traversence.com/admin/config/control#cb-wq"
   },
   {
+   "what": "The design review gets two V12 roles (#189's fix, the CEO 2026-12-03): the UI/UX reviewer (R7's design review, moved to the mockup), named on every page change, and the Release & QA Engineering Lead, named by the Project Manager; the approval matrix names the same roles.",
+   "where": "https://traversence.com/admin/config/control#cb-wq"
+  },
+  {
    "what": "FAQ: Who can approve a change? (new); the refund answer names the matrix.",
    "where": "https://traversence.com/faq.php"
   }
@@ -27,6 +31,6 @@
  "proposals": [],
  "switch": "",
  "review": false,
- "notes": "Backend only (no page changes). Money: no money moves in this release; Orders::credit and refundThroughQuickBooks become private (their only caller is approveRefund). Tests: tools/approval-matrix-tests/matrix.php 178 (a test per row, the hard rules, the code table = the locked file's 52 rows), money.php 24 (MariaDB: refunds and credits, the Executives' shortcut), goal.php 4; dispatch.php 51 and the design gate's gate.php 34 with this GaugeTasks. Next parts wire the queue (plans by tier, the self-role rule), the release gates and the agents' runner.",
+ "notes": "Backend only (no page changes). Money: no money moves in this release; Orders::credit and refundThroughQuickBooks become private (their only caller is approveRefund). Tests: tools/approval-matrix-tests/matrix.php 178 (a test per row, the hard rules, the code table = the locked file's 52 rows), money.php 24 (MariaDB: refunds and credits, the Executives' shortcut), goal.php 4; dispatch.php 51 and the design gate's gate.php 34 with this GaugeTasks. Next parts wire the queue (plans by tier, the self-role rule), the release gates and the agents' runner. DesignGate gains ui-ux-reviewer and release-qa-lead (gate.php 35).",
  "replaces": []
 }
