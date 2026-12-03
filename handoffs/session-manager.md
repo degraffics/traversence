@@ -698,3 +698,9 @@ steps 2–7 (#130–#147).
 - 2026-12-03 11:35 UTC (CEO): Jason added PR permissions for Builders in `.claude/settings.json`. They can open a PR, update its branch and merge it through `gh api`, in this repo only. Every new Builder's opening order tells it to use them. Opening orders also carry the ticket number and the "tell the CEO before spawning" rule (above).
 
 - 2026-12-03 12:20 UTC, R38 (Jason; PR #1862): the session manager keeps no timed cadences. The 4-hourly and hourly checks are disabled, and no 15-minute review or hourly id list remains. It acts on events: CEO and Builder messages, a release record landing on main, a sync run finishing. A wait on GitHub is a background watcher that polls politely and backs off, not a timer. R38 was passed to the live Builders (overhaul, design gate, #184) and the #184 reviewer. #184's 20-minute "check bookkeeper-2" reminder is to be replaced by a watch on its release record.
+
+- 2026-12-03 12:21 UTC, CEO's decision on design_due roles (#189). It applies once design-gate.zip is live and byte-checked:
+  - (1) The UI/UX manager (session_01CXLi5iFFo2GAJHGaCpbpQK) resumes as the designer, for design_due work only. Its first job is #186's mockups; #166–174 stay parked.
+  - (2) On the first design_due that names specialists, the session manager starts one "Specialist reviewer" session (not one per role). It takes each named role in turn and records each verdict separately on the ticket, every veto kept (0180 §8). It may draft with the Batch API. It is archived after a day idle and restarted on the next design_due.
+  - (3) The PM's approval is the site's code once every role has passed; there is no PM session.
+  - (4) Every session started names its ticket (#189, or the ticket under review), and the CEO is told before any start.
