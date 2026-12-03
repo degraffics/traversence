@@ -4,7 +4,7 @@
 // {page, why, fewer: 'rows'|'cards'|'pins' (or a list), at_least: n}: that drop on that page is a note, "named by the release",
 // kept in the verdict's "named" for the release's record and the digest. It still blocks below the floor, at 0, with no floor,
 // with no reason, for a kind or a page not named, and for a release without the key. The page matches however it's written
-// (a full address on our sites, a trailing slash, /index.php, an anchor); a full address on another site names nothing.
+// (a full address on our sites, a trailing slash, /index.php, a ?query view, an anchor); another site names nothing.
 // Run: node tools/piece3-tests/compare-fewer.test.mjs
 import { compare, pageKey, samePage, fewerNamed } from '../page-audit/beforeafter.mjs';
 let fails = 0, n = 0; const ok = (c, w) => { n++; console.log((c ? '  ok  ' : 'FAIL  ') + w); if (!c) fails++; };
@@ -44,19 +44,22 @@ v = compare(shot([view(P, 241), view('/admin/other', 50)]), shot([view(P, 241), 
 ok(v.verdict === 'block' && v.blocks.some(b => b.page === '/admin/other' && b.what.startsWith('Fewer rows')) && !v.blocks.some(b => b.page === P), 'another page the release reaches, not named: still blocks there');
 
 // 4. the page however it's written (the CEO's point 2)
-for (const u of ['https://traversence.com/admin/config/control', 'https://staging.trvgo.us/admin/config/control/', 'https://www.traversence.com/admin/config/control#cb-wq', '/admin/config/control/', ' /admin/config/control '])
+for (const u of ['https://traversence.com/admin/config/control', 'https://staging.trvgo.us/admin/config/control/', 'https://www.traversence.com/admin/config/control#cb-wq', '/admin/config/control/', ' /admin/config/control ', '/admin/config/control?tab=development'])
   ok(run(216, named({ page: u })).verdict === 'pass', 'named as ' + JSON.stringify(u) + ': it matches');
-for (const u of ['https://example.com/admin/config/control', 'admin/config/control', '/admin/config', '/admin/config/control?tab=2', 'javascript:/admin/config/control', '//example.com/admin/config/control', ''])
+for (const u of ['https://example.com/admin/config/control', 'admin/config/control', '/admin/config', 'javascript:/admin/config/control', '//example.com/admin/config/control', ''])
   ok(run(216, named({ page: u })).verdict === 'block', 'named as ' + JSON.stringify(u) + ': names something else, it blocks');
-ok(pageKey('/x/index.php') === '/x' && pageKey('/') === '/' && pageKey('/index.php') === '/' && pageKey('/a%20b?q=1#z') === '/a b?q=1', 'pageKey: /index.php, the root, %-escapes, the query kept and the anchor dropped');
-ok(samePage('https://traversence.com/shop.php?x=1', '/shop.php?x=1') && !samePage('/shop.php?x=1', '/shop.php?x=2'), 'samePage: a query must match');
+ok(pageKey('/x/index.php') === '/x' && pageKey('/') === '/' && pageKey('/index.php') === '/' && pageKey('/a%20b?q=1#z') === '/a b', 'pageKey: /index.php, the root, %-escapes; the query and the anchor dropped');
+ok(samePage('https://traversence.com/shop.php', '/shop.php?tab=2') && !samePage('/shop.php', '/shop2.php'), 'samePage: a page and its ?query view are one page');
+v = compare(shot([view(P, 241), view(P + '?tab=development', 241)]), shot([view(P, 241), view(P + '?tab=development', 241)]), shot([view(P, 216), view(P + '?tab=development', 216)]), { pages: [P, P + '?tab=development'], also_changes: named(), held }, '405');
+ok(v.verdict === 'pass' && v.named.length === 2, 'the page and its ?tab view, both named by the one entry: pass, two in "named"');
+v = compare(shot([view('https://staging.trvgo.us' + P, 241)]), shot([view('https://staging.trvgo.us' + P, 241)]), shot([view('https://staging.trvgo.us' + P, 216)]), { pages: ['https://staging.trvgo.us' + P], also_changes: named(), held }, '405');
+ok(v.verdict === 'pass', 'a view with an absolute URL matches the named path');
 ok(fewerNamed(null, P, 'rows', 216) === null && fewerNamed('x', P, 'rows', 216) === null, 'fewerNamed: no list names nothing');
 
-// 5. the partial path (a before look that timed out, on a page the release doesn't name in its pages): the same rule
+// 5. the partial path (a before look that timed out, on a page the release doesn't reach) stays strict: a page named in also_changes
+// is reached, so its look is a full one; one not named is found as ever
 const slow = view(P, 241, { error: 'Timeout 45000ms exceeded' });
-v = compare(shot([slow]), shot([slow]), shot([view(P, 216)]), { pages: [], also_changes: named(), held }, '405');
-ok(!v.blocks.some(b => b.what.startsWith('Fewer rows')) && v.named.length === 1, 'partial look, named above its floor: a note (' + v.verdict + ')');
 v = compare(shot([slow]), shot([slow]), shot([view(P, 216)]), { pages: [], held }, '405');
-ok(v.audit.some(b => b.what.startsWith('Fewer rows')), 'partial look, not named: found as ever (to the audit, off the release\'s pages)');
+ok(v.audit.some(b => b.what.startsWith('Fewer rows')) && v.named.length === 0, 'partial look, not named: found as ever (to the audit, off the release\'s pages)');
 
 console.log(`\n${n - fails} of ${n} checks pass`); process.exit(fails ? 1 : 0);

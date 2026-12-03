@@ -329,9 +329,10 @@ export function priorMissed(dir, release) {
   return out;
 }
 
-// A page as the release names it, the way the look names it: a path with its query. A full address on our sites (traversence.com,
-// staging.trvgo.us) counts as its path; a trailing slash, /index.php, a #anchor and %-escapes don't make it another page. A
-// full address elsewhere, or anything unreadable, names nothing ('')
+// A page as the release names it, the way the look names it: its path (the CEO's Tier 3 review, 2026-12-03: a page and any ?tab
+// view of it are the same page). A full address on our sites (traversence.com, staging.trvgo.us) counts as its path; a trailing
+// slash, /index.php, a query, a #anchor and %-escapes don't make it another page. A full address elsewhere, //host/…, a
+// relative path or anything unreadable names nothing ('')
 export const OUR_HOSTS = /^(www\.)?(traversence\.com|staging\.trvgo\.us)$/i;
 export function pageKey(u) {
   const s = String(u ?? '').trim(); if (!s) return '';
@@ -340,7 +341,7 @@ export function pageKey(u) {
   if (!/^[a-z][a-z0-9+.-]*:/i.test(s) && (!s.startsWith('/') || s.startsWith('//'))) return '';   // //host/… is another site
   let p = x.pathname.replace(/\/index\.php$/, '/'); if (p.length > 1) p = p.replace(/\/+$/, '');
   try { p = decodeURI(p); } catch { /* kept as it is */ }
-  return p + x.search;
+  return p;
 }
 export const samePage = (named, url) => { const a = pageKey(named); return a !== '' && a === pageKey(url); };
 // The release's also_changes entry that names fewer <kind> on this page: null when none does (the drop blocks as ever);
@@ -379,8 +380,9 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
   else if (!exp.held) notes.push('0066: no held names given to this run (held.json)');
   const block = (rule, f, what, before = '', after = '') => blocks.push({ rule, rule_name: RULES[rule], advocate: f.advocate, who: f.who, page: f.url, size: f.size, what, before: String(before).slice(0, 300), after: String(after).slice(0, 300) });
   // fewer cards, rows or pins: missing data (rule 3), unless the release named that drop on that page with a floor (also_changes
-  // [{page, why, fewer, at_least}], move 185; the CEO's Tier 3 review, 2026-12-03): then a note, "named by the release", kept in
-  // the verdict's "named" for the release's record and the digest. Below the floor, or none left, it still blocks
+  // [{page, why, fewer, at_least}], move 185; #201's Builder's v2, accepted in the CEO's Tier 3 review, 2026-12-03): then a note,
+  // "named by the release", and an entry in the verdict's "named" (the release's card shows them later, move 209). Below the floor,
+  // or none left, it still blocks
   const named = [];
   const fewer = (f, k, n0, n1) => {
     const m = fewerNamed(exp.also_changes, f.url, k, n1);
@@ -450,7 +452,7 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
       const n = 1 + ((exp.skips || {})[key(f)] || 0);
       notes.push(`${key(f)}: its before looks timed out (part of the page drawn) and it opened in full after, on a page this release doesn't reach: access, 0066 and errors read; drift and layout not compared (${n} in a row${n >= 3 ? ': a ticket for the IT Manager\'s (11) lane' : ''}; staging is slow there)`);
       if (n >= 3) tickets.push({ lane: 'IT Manager (11)', what: `${f.url} (${f.who}, ${f.size}): its before look timed out ${n} releases in a row, so drift and layout there go unchecked`, why: 'the CTO\'s Tier 4, 2026-11-27: no page unchecked forever', release: String(release) });
-      for (const k of ['cards', 'rows', 'pins']) if ((f.ba?.[k] || 0) < (b.ba?.[k] || 0)) fewer(f, k, b.ba[k] || 0, f.ba?.[k] || 0);
+      for (const k of ['cards', 'rows', 'pins']) if ((f.ba?.[k] || 0) < (b.ba?.[k] || 0)) block('data', f, `Fewer ${k}: ${b.ba[k]} before, ${f.ba[k]} after`, b.ba[k], f.ba[k]);   // strict: a named drop is read only on a full look
       continue;
     }
     // 2. layout or phone
