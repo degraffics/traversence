@@ -139,3 +139,16 @@ its last task is to hand its open items to tickets. Builder and reviewer session
 6. **Progress:** the Work queue page (#282) and each ticket's timeline, the PM's conversation answering from the
    records, and the daily digest.
 7. **Retire the session manager:** its open items become tickets.
+
+**Note (Jason, 2026-12-04 ~02:35 UTC, "A", on the CEO's brief after consulting the Dec 3 CEO): the bootstrap and the order.**
+(1) **Bootstrap rule, until release 3 is live (then it closes by itself):** Tier 3–4 verdicts (the CFO, the Release & QA
+Lead, any Tier 4 role) run as batch review jobs, each written from that role's `TeamRunner::CHARTERS` text. The one
+applier session submits them mechanically, as the system's hands, and the verdict is recorded on the ticket as that role's.
+This is the one exception to "no session submits batches". (2) **Release 0 comes first:** the site reports the
+`team_runner` switch state (read from the site, never assumed), and one test ticket runs end to end on staging (PM gate →
+Tier 4 batch verdict → publish on pass → sync). Nothing ships on "the system will approve" until that has passed once.
+(3) **Tier 4 reviews as batch jobs** move from build step 5 into step 1. (4) **#410:** the existing verdict event is
+re-fired, with no hand publish. If it still holds, a read-only look names the gate (`Releases::agentGate` or the event),
+and the cause becomes a P1 code fix. (5) **No session does an agent's job.** What an agent can't do yet waits, visibly, on
+the Work-queue page. The session review of #286 (5f0ace80) is advisory only. (6) **No session chains.** Jason opens the next
+CEO himself, and the CEO hands off under 200k.
