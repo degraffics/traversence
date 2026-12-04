@@ -2,15 +2,6 @@
  "moves": [
   {
    "id": 225,
-   "adrs": [
-    "0181"
-   ],
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 548,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
-   "id": 225,
    "record": {
     "kind": "decision",
     "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): The trips API echoes database error text to guests, which is a live harm (standard \u00a72, R5), so priority 1 is kept as already on the ticket. The due date is set to 2026-12-09, the zero-late-P1 target in 0181 \u00a73 (step 2), and the goal still needs an owner and measure (\u00a75).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, checklist_item, adrs, done_when, lane\nProposed: goal: Stop the trips API echoing database error text; owner: IT Manager; measure: a failing trips request returns generic text on live, checked as a guest; done when: On live, a failing trips request returns a generic error with no database text, checked as a guest.\nBlocking: live harm.\nCognitive Load & Simplicity Guardian (15): The title uses internal jargon (Trips API, echoes database error text) that a guest or manager would not read as a plain problem.; plainer title: Stop trip errors showing guests database text\nSuggestions (not applied): Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket | Suggest a change to standard \u00a75: name the goal and decision\nOperations & Policy Director (16): no rule broken.",
@@ -4112,7 +4103,18 @@
    "session": "Batch (msgbatch_01MskSRM1om2VkreU45rwKFp)",
    "n": 947,
    "at": "2026-12-04T01:47:53Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "id": 286,
+   "record": {
+    "kind": "result",
+    "body": "Release 1 (0182) applied from research/ai-results/0182-releases/r1b/r1-batch-yml-286-b.md as written: batch.py --defer-records, .github/workflows/batch.yml, tools/batch/pm_batch.py, tests; AuditClock::batch as zip batch-request-286. Two changes: batch.yml was invalid YAML (PyYAML: mapping values are not allowed, lines 57 and 75), so Haiku batch msgbatch_01MskSRM1om2VkreU45rwKFp ($0.0009) fixed it, applied as written; and the draft's PHP test is placed in tools/batch-tests/ (R11: no tests in app/) with its require path pointing at sync-app/lib. All tools/batch Python tests and the PHP test pass. Open per the draft: the queue-ping step waits for queue-ping.yml and queue-pull.php; BATCH_API_KEY must be a repository secret; Suggest a change to 0182 (Settled 2): one ledger for every Batch API dollar.",
+    "role": "Builder"
+   },
+   "n": 948,
+   "at": "2026-12-04T01:49:09Z"
   }
  ],
- "last_n": 947
+ "last_n": 948
 }
