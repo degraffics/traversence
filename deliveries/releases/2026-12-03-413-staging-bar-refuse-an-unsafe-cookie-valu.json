@@ -1,0 +1,34 @@
+{
+    "id": 413,
+    "title": "Staging bar: refuse an unsafe cookie value from the host's challenge",
+    "why": "stg-bar.php put a cookie value read from the host's 409 challenge into a Cookie header unchecked, so CR/LF could split the header. The retry is now refused unless the value has no control characters, bytes >= 0x7F, space, semicolon or quotes. The empty-value and name rules are unchanged.",
+    "proposals": "",
+    "zip": "stg-bar-236.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "website/api/stg-bar.php": {
+            "sha": "cf7efe2e40547cdc69c6e77cea5a26287fd781714d71a7120b1f5910d25a95a0",
+            "size": 3399,
+            "live_was": "93aaafd6f52a3730d070852d160af6f562cc6ce17c8048479601072728ea2253"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-04T00:28:52+00:00",
+            "by": 0,
+            "msg": "Uploaded stg-bar-236.zip: 1 files."
+        }
+    ]
+}
