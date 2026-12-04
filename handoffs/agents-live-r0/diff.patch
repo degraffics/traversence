@@ -1,125 +1,5 @@
-diff --git a/sync-app/lib/GaugeTasks.php b/sync-app/lib/GaugeTasks.php
-index fcbd2dc..22d478d 100644
---- a/sync-app/lib/GaugeTasks.php
-+++ b/sync-app/lib/GaugeTasks.php
-@@ -435,7 +435,7 @@ final class GaugeTasks
-             self::ensure($pdo);
-             $req = [];
-             // claims returned for silence in the last day (#200 r2): the session manager sees which tickets lost their session
--            $ret = []; if (is_file(__DIR__ . '/QueueDispatch.php')) { try { require_once __DIR__ . '/QueueDispatch.php'; $ret = QueueDispatch::returns($pdo); } catch (Throwable $x) {} }
-+            $ret = []; $help = []; if (is_file(__DIR__ . '/QueueDispatch.php')) { try { require_once __DIR__ . '/QueueDispatch.php'; $ret = QueueDispatch::returns($pdo); $help = QueueDispatch::openHelp($pdo); } catch (Throwable $x) {} }
-             // the Work queue's tasks travel the same way (why, source, owner, release: words and session names, no member's)
-             foreach ($pdo->query("SELECT * FROM control_gauge_tasks WHERE kind = 'fix' AND undone_at IS NULL AND cleared_at IS NULL ORDER BY id")->fetchAll(PDO::FETCH_ASSOC) as $r)
-                 $req[] = ['id' => (int) $r['id'], 'at_utc' => str_replace(' ', 'T', (string) $r['at']) . 'Z', 'gauge' => $r['gauge'], 'build' => $r['value'], 'item' => $r['item'], 'what' => $r['what'], 'was' => $r['bucket'],
-@@ -446,7 +446,7 @@ final class GaugeTasks
-                     'build_brief' => (string) ($r['build_brief'] ?? ''),   // the System Architect's brief for the session manager (Piece 2, P2-3)
-                     // Ready to Run, and a hold's reason (QueueDispatch; Jason, 2026-12-03 §1): the session manager picks a Ready to Run
-                     // ticket up from build-requests.json's ready_to_run, since the site can't start a session itself
--                    'session' => (string) ($r['session'] ?? ''), 'returned' => $ret[(int) $r['id']] ?? '', 'lane' => (string) ($r['lane'] ?? ''), 'ready' => self::readyToRun($r), 'priority' => isset($r['priority']) ? (int) $r['priority'] : null, 'hold' => (string) ($r['hold'] ?? ''), 'design_due' => (function () use ($pdo, $r) { try { require_once __DIR__ . '/DesignGate.php'; return DesignGate::due($pdo, $r); } catch (Throwable $x) { return []; } })(), 'offered_utc' => !empty($r['offered_at']) ? str_replace(' ', 'T', (string) $r['offered_at']) . 'Z' : ''];
-+                    'session' => (string) ($r['session'] ?? ''), 'returned' => $ret[(int) $r['id']] ?? '', 'help' => $help[(int) $r['id']] ?? [] /* the PM's open help requests (an agent's ask, a failed task call; decisions/0182 release 0) */, 'lane' => (string) ($r['lane'] ?? ''), 'ready' => self::readyToRun($r), 'priority' => isset($r['priority']) ? (int) $r['priority'] : null, 'hold' => (string) ($r['hold'] ?? ''), 'design_due' => (function () use ($pdo, $r) { try { require_once __DIR__ . '/DesignGate.php'; return DesignGate::due($pdo, $r); } catch (Throwable $x) { return []; } })(), 'offered_utc' => !empty($r['offered_at']) ? str_replace(' ', 'T', (string) $r['offered_at']) . 'Z' : ''];
-             // where the System Architect's briefs go (Jason, 2026-11-25): a build session takes them itself from Implementation on
-             // … behind the fence (P3-6): "founder" for a brief whose change reaches a public page while Implementation reaches Backend only
-             try {
-diff --git a/sync-app/lib/QueueDispatch.php b/sync-app/lib/QueueDispatch.php
-index fc6ca3c..68231f4 100644
---- a/sync-app/lib/QueueDispatch.php
-+++ b/sync-app/lib/QueueDispatch.php
-@@ -115,6 +115,20 @@ final class QueueDispatch
-      * moving|skip, 'hold' => words, 'message' => the line for its toast]. Never throws for a hold: a hold is an answer.
-      */
-     public static function dispatch(PDO $pdo, int $id, string $by, string $tz = '', bool $take = true): array
-+    {
-+        $res = self::gateRun($pdo, $id, $by, $tz, $take);
-+        self::teamStep($pdo, $id);   // the event (decisions/0182 Settled 1, R38): the ticket's next agent step runs now
-+        return $res;
-+    }
-+
-+    /** The Team's runner, one step on this one ticket (TeamRunner::onEvent: its switch, lock and once-an-hour rule). Never throws. */
-+    private static function teamStep(PDO $pdo, int $id): void
-+    {
-+        try { require_once __DIR__ . '/TeamRunner.php'; TeamRunner::onEvent($pdo, $id); } catch (Throwable $x) { error_log('team step #' . $id . ': ' . $x->getMessage()); }
-+    }
-+
-+    /** dispatch()'s Pre-Build Scope Gate run, before the ticket's agent step. */
-+    private static function gateRun(PDO $pdo, int $id, string $by, string $tz, bool $take): array
-     {
-         self::ensure($pdo);
-         $r = GaugeTasks::task($pdo, $id);
-@@ -299,6 +313,7 @@ final class QueueDispatch
-         if ($kind === 'answer' && (string) (GaugeTasks::task($pdo, $id)['stage'] ?? '') === 'planning') { try { self::dispatch($pdo, $id, $session, '', false); } catch (Throwable $x) {} }
-         // a task call's outcome, a fetched batch answer, an answered help request: the PM acts at once (decisions/0182 §2, R38)
-         if (in_array($kind, ['outcome', 'result', 'answer'], true)) { try { require_once __DIR__ . '/TaskCall.php'; TaskCall::onRecord($pdo, $id, $session, $kind, $body); } catch (Throwable $x) { error_log('task call #' . $id . ': ' . $x->getMessage()); } }
-+        self::teamStep($pdo, $id);   // a record is an event too: the ticket's next agent step runs now (decisions/0182 release 0)
-         return $rid;
-     }
- 
-@@ -382,6 +397,12 @@ final class QueueDispatch
-         try { self::ensureRecords($pdo); $st = $pdo->prepare('SELECT * FROM control_ticket_sessions WHERE task_id = ? ORDER BY id'); $st->execute([$id]); return $st->fetchAll(PDO::FETCH_ASSOC); } catch (Throwable $x) { return []; }
-     }
- 
-+    /** Open help requests per ticket (a "question" that starts "Help request"): id => [their words], for build-requests.json. */
-+    public static function openHelp(PDO $pdo): array
-+    {
-+        try { self::ensureRecords($pdo); $out = []; foreach ($pdo->query("SELECT task_id, body FROM control_ticket_sessions WHERE kind = 'question' AND answered_at IS NULL AND body LIKE 'Help request%' ORDER BY id")->fetchAll(PDO::FETCH_ASSOC) as $x) $out[(int) $x['task_id']][] = mb_substr((string) $x['body'], 0, 2000); return $out; } catch (Throwable $x) { return []; }
-+    }
-+
-     /** Open questions per ticket: id => count (for Needs Founder and Active Now). */
-     public static function openQuestions(PDO $pdo): array
-     {
-diff --git a/sync-app/lib/Scheduler.php b/sync-app/lib/Scheduler.php
-index da784bd..c50fbc8 100644
---- a/sync-app/lib/Scheduler.php
-+++ b/sync-app/lib/Scheduler.php
-@@ -17,8 +17,8 @@ final class Scheduler
-         'control_tick' => ['The System Control Board\'s watch', 'Every 5 minutes: takes out and puts back the maintenance windows set ahead, and catches what goes quiet (W0 Indexer, a crawler run that never reported, a site job that stopped or never finished) as alarms on the board, and emails a warning left unacknowledged a day (decisions/0171 §5).', '5min', 30],
-         'team_audit_tick' => ['The Team\'s daily audit', 'On the staging copy only, while the Team\'s runner is switched on: the Operations & Reconciliation Manager reads Site health\'s findings, late or failed jobs and open alarms, opens one Audit ticket per new finding, and a day later confirms it (opening the Work or Resolution ticket it calls for) or clears it as noise (decisions/0179\'s Piece 2). On the live site it does nothing and logs nothing.', 'daily', 1560],
-         'founder_mail_tick' => ['Email to the Founder', 'Every 10 minutes on the live site: today\'s daily batch and the session manager\'s messages, each emailed once to the Founder through the site\'s own email (FounderMail, Notify). Logs only when it sends.', '10min', 60],
--        'queue_drain_tick' => ['The Work queue\'s drain', 'Every 10 minutes on the live site, $0 (no AI): checks again each Planning ticket a role has, or nobody has, at most once an hour, and moves it to Building (Ready to Run) once its Pre-Build Scope Gate passes (Tier 1 or 2, still missing nothing, no guard\'s check open, no Tier 4 or 5 hold, no real money); offers each Ready to Run ticket to the session manager at most once an hour (build-requests.json), since the site can\'t start a build session itself (Jason, 2026-12-03; QueueDispatch).', '10min', 60],
--        'team_tick' => ['The Team\'s runner', 'On the staging copy only, while its switch is on: takes one ticket from the Work queue, does one step for one working role, logs it with Undo, and stops (decisions/0179\'s Piece 2). On the live site it does nothing and logs nothing.', '10min', 60],
-+        'queue_drain_tick' => ['The Work queue\'s drain', 'Every 5 minutes on the live site (the backstop: decisions/0182 Settled 1), $0 (no AI): checks again each Planning ticket a role has, or nobody has, at most once an hour, and moves it to Building (Ready to Run) once its Pre-Build Scope Gate passes (Tier 1 or 2, still missing nothing, no guard\'s check open, no Tier 4 or 5 hold, no real money); offers each Ready to Run ticket to the session manager at most once an hour (build-requests.json), since the site can\'t start a build session itself (Jason, 2026-12-03; QueueDispatch).', '5min', 60],
-+        'team_tick' => ['The Team\'s runner', 'Every 5 minutes, the backstop (decisions/0182 Settled 1), on the live site and on staging, while its switch is on: takes one ticket from the Work queue, does one step for one working role within its tier (a Tier 1–2 role acts; a Tier 4 review is recorded as that role\'s verdict; a Founder ruling is never answered), logs it, and stops. Each ticket\'s own events (dispatched, recorded on) run its step at once; this catches what no event reached.', '5min', 60],
-         'ai_worker' => ['AI worker', 'Reads queued AI jobs: scanned business cards now, menus and brochures with the Studio.', 'minute', 15],
-         'standing_tick' => ['Notices of action', 'Moves notices whose 24 hours ran out (page loads do it too, every few minutes).', '10min', 60],
-         'sales_tick' => ['Lead scores', 'Scores the listings worth a call and gives new listings in a territory to its rep.', 'hourly', 180],
-@@ -202,7 +202,7 @@ final class Scheduler
-     /** Jobs that only talk to the outside world, or run staging itself: never copied to staging. */
-     /** Jobs that log a run only when they have work (a staging refresh going, live's changes to push, a release waiting):
-      *  long quiet isn't a fault, so the site audit doesn't count their silence (Site health D03, 2026-11-18). */
--    public const QUIET = ['founder_mail_tick' /* emails the Founder: logs only when it sends */, 'team_tick' /* the Team's runner: staging only, so on live it never logs (Piece 2) */, 'team_audit_tick' /* and its daily audit, the same */, 'staging_carry_tick', 'staging_push_tick', 'releases_tick', 'system_start_tick' /* logs only while Start the system is going (its script: "does nothing (and logs nothing) until the button is pressed"); 2026-11-20, Automation read "last ran 2 days ago … and is late" */];
-+    public const QUIET = ['founder_mail_tick' /* emails the Founder: logs only when it sends */, 'team_audit_tick' /* and its daily audit, the same */, 'staging_carry_tick', 'staging_push_tick', 'releases_tick', 'system_start_tick' /* logs only while Start the system is going (its script: "does nothing (and logs nothing) until the button is pressed"); 2026-11-20, Automation read "last ran 2 days ago … and is late" */];
-     /** Jobs kept in the list but no longer run (their description says why): never late. */
-     public const RETIRED = ['staging_tick'];
-     public const NOT_ON_STAGING = ['founder_mail_tick', 'queue_drain_tick', 'ses_setup_tick', 'domains_tick', 'audit_clock_tick', 'staging_tick', 'staging_carry_tick', 'staging_push_tick', 'staging_night_tick', 'staging_publish_tick', 'releases_tick'];
-diff --git a/sync-app/lib/Staging.php b/sync-app/lib/Staging.php
-index 1fc2981..4259fc4 100644
---- a/sync-app/lib/Staging.php
-+++ b/sync-app/lib/Staging.php
-@@ -25,7 +25,7 @@ final class Staging
-     public const SWITCHES = ['ai' => 'staging_ai', 'crawler' => 'staging_crawler'];
-     /**
-      * Switches that act only on the staging copy: catch-up never brings live's row for them, and Publish never carries
--     * staging's to live (StagingSync::catchUpKey, StagingPublish::candidates). The Team's runner is one (TeamRunner::blocked).
-+     * staging's to live (StagingSync::catchUpKey, StagingPublish::candidates). The Team's runner is one: live and staging each keep their own state (decisions/0182 release 0).
-      */
-     public const STAGING_ONLY = ['staging_ai', 'staging_crawler', 'team_runner'];
-     /**
-diff --git a/sync-app/lib/Switches.php b/sync-app/lib/Switches.php
-index 8ae315f..858720a 100644
---- a/sync-app/lib/Switches.php
-+++ b/sync-app/lib/Switches.php
-@@ -18,7 +18,7 @@ final class Switches
-         'before_after' => ['The before-and-after check', 'Each release from git waits on staging for the advocates (decisions/0179 rule 2, Piece 3): before the change and after it, they look at the pages it touches as each test account and the staff test logins, at 1280 and 390, and a page made worse stops it (it withdraws itself, and the failure goes in the Work queue). Off: releases go on staging and publish as before. A background job, so it\'s on or off for everyone.', 'off'],
-         'rule2_autopublish' => ['Rule 2: low-risk releases publish alone', 'decisions/0179: on, the site itself keeps rule 1 and rule 2. A release from git goes live by itself only when it\'s in a daily batch the Founder approved, or when it\'s a low-risk kind (the FAQ, wording, a phone-layout tweak, a safe additive change) proved on the server and passed by the advocates; anything else waits for the batch. Off: releases from git publish once their checks pass, as before. Only the Founder turns it on (0179 rule 2).', 'off'],
-         // the staging copy only (decisions/0145 Phase 3): they do nothing on the live site, and each refresh turns them off again
--        'team_runner' => ['Staging: the Team\'s runner', 'On the staging copy only: the Team\'s agents take one ticket at a time from the Work queue, do one step (move it through its gate, write a build brief, propose a brief\'s words), log it with Undo, and stop (decisions/0179\'s Piece 2). Nothing it does reaches live until staging is published in an approved batch. Off: nothing runs. A background job, so only Everyone runs it.', 'off'],
-+        'team_runner' => ['The Team\'s runner', 'The Team\'s agents work the Work queue, on the live site against the live queue and on the staging copy (decisions/0182 release 0): each ticket\'s events run its next step at once, and every 5 minutes a backstop takes one ticket; one step a run, within the role\'s tier (a Tier 1–2 role acts, a Tier 4 review is recorded as that role\'s verdict, a Founder ruling is never answered), logged on the ticket, and never a ticket a person has. Off: nothing runs. Live and staging each keep their own state. A background job, so only Everyone runs it.', 'off'],
-         'staging_ai' => ['Staging: paid AI', 'On the staging copy only: lets Claude, Document AI and Textract run there for a test (they cost money). Off: AI tools there say it isn\'t connected.', 'off'],
-         'staging_crawler' => ['Staging: the crawler', 'On the staging copy only: lets its crawl queue hand out jobs for a test. Off: the queue there stays paused.', 'off'],
-     ];
-diff --git a/sync-app/lib/TeamRunner.php b/sync-app/lib/TeamRunner.php
-index 44f17b8..c3db1bd 100644
---- a/sync-app/lib/TeamRunner.php
-+++ b/sync-app/lib/TeamRunner.php
+--- a/app/lib/TeamRunner.php	2026-12-04 02:52:43.746174587 +0000
++++ b/app/lib/TeamRunner.php	2026-12-04 02:56:14.141562409 +0000
 @@ -5,9 +5,14 @@
  // Work queue's tables are records).
  //
@@ -137,7 +17,7 @@ index 44f17b8..c3db1bd 100644
  //   - Never a ticket a person has (owner a person's name): only unowned ones, or ones a Team role has ("system · <role>").
  //   - Never a Founder ruling (Tier 5, decisions/0180 §1): on a Resolution ticket it may only propose the brief's words; only
  //     the Founder answers.
-@@ -45,7 +50,7 @@ final class TeamRunner
+@@ -45,7 +50,7 @@
          // the 42 agents' steps, in the four waves' order (handoffs/team-agents-rules.md; Jason's ruling B, decisions/0180 §2: one approval for the
          // listed rule changes). An entry here is a rule only: a step works once its agent's release adds its code and names it in BUILT.
          'sequence' => ['project-manager', 'Proposes a Work ticket\'s priority from what it depends on: its goal, or the tickets waiting on it. Never over a priority a person set', 'team.sequence', ['min' => 'manager', 'depts' => ['ops']]],
@@ -146,7 +26,7 @@ index 44f17b8..c3db1bd 100644
          'release-watch' => ['staging-release', 'Proposes the next step for a release that stopped on staging (a failed check, a look that didn\'t finish): send again, withdraw, or Roll back by the rules', 'team.release-watch', ['min' => 'staff', 'depts' => []]],
          'policy' => ['ops-policy', 'Proposes the operating procedure and time limit that apply to a ticket, from the routing policy', 'team.policy', ['min' => 'staff', 'depts' => []]],
          'triage' => ['it-manager', 'Proposes a triage for a Work ticket in the IT Manager\'s lane: its tier, the checks its specialists record, and where any reasoning goes', 'team.triage', ['min' => 'manager', 'depts' => ['eng']]],
-@@ -93,39 +98,41 @@ final class TeamRunner
+@@ -93,39 +98,41 @@
          'backend' => ['Backend only', 'A brief whose change stays in the backend (the admin, the site\'s internal code, the workers) goes to a build session; one that reaches a page a visitor, member or business sees stops at its brief and waits for you.'],
          'everywhere' => ['Everywhere', 'Briefs go to a build session wherever their change reaches.'],
      ];
@@ -216,7 +96,7 @@ index 44f17b8..c3db1bd 100644
      ];
      /**
       * The high-risk territories (decisions/0180 §4, which kept 0179's note: "detected by what a change or finding touches"), each
-@@ -169,8 +176,19 @@ final class TeamRunner
+@@ -169,8 +176,19 @@
      public const AGENTS_API_LIVE = false;
      /** The only task kinds a session is called for (decisions/0182 §2.1): the decision's list, not a tunable, so not in ruleData. */
      public const SESSION_TASKS = ['apply', 'verify', 'collect'];
@@ -238,7 +118,7 @@ index 44f17b8..c3db1bd 100644
  
      /**
       * The steps whose code is live. Not a rule (it is not in ruleData): each agent's release adds its step here with its code,
-@@ -247,7 +265,7 @@ final class TeamRunner
+@@ -247,7 +265,7 @@
       */
      public const PROMPTS = [
          'stall' => "Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\n"
@@ -247,7 +127,7 @@ index 44f17b8..c3db1bd 100644
              . "Its gate still needs: {missing}.\nIts Unstick ticket, task #{child}, is idle too.\nDecisions attached: {adrs}.\n"
              . "Answer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\n"
              . "If it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else.",
-@@ -287,7 +305,7 @@ final class TeamRunner
+@@ -287,7 +305,7 @@
      {
          $steps = []; foreach (self::STEPS as $k => [$role, , $action, $def]) $steps[$k] = [$role, $action, $def];
          return ['steps' => $steps, 'step_at' => self::STEP_AT, 'ceilings' => array_keys(self::CEILINGS), 'territories' => self::TERRITORIES, 'tier5_words' => self::TIER5_WORDS, 'tier1_words' => self::TIER1, 'step_cost' => self::STEP_COST_MICROS,
@@ -256,7 +136,7 @@ index 44f17b8..c3db1bd 100644
      }
      /** With $pdo, the reach setting joins the rules (P3-6: changing it clears the tree's approval). */
      public static function fingerprint(?PDO $pdo = null): string { return hash('sha256', json_encode(self::ruleData() + ($pdo ? ['reach' => self::reach($pdo)] : []))); }
-@@ -494,7 +512,7 @@ final class TeamRunner
+@@ -494,7 +512,7 @@
              $acc = $q("SELECT COUNT(*) FROM team_runs WHERE state = 'proposed' AND settled_at IS NOT NULL AND undone_at IS NULL"); $dis = $q("SELECT COUNT(*) FROM team_runs WHERE state = 'proposed' AND undone_at IS NOT NULL"); $open = $q("SELECT COUNT(*) FROM team_runs WHERE state = 'proposed' AND settled_at IS NULL");
              $noUndo = $q("SELECT COUNT(*) FROM team_runs WHERE state = 'done' AND undo_how = ''");
              return [['Planning\'s suggestions', $acc === null ? 'No runs table here' : $acc . ' accepted · ' . $dis . ' dismissed · ' . $open . ' open', 'team_runs on ' . $here],
@@ -265,7 +145,7 @@ index 44f17b8..c3db1bd 100644
                  ['Every run logged with its Undo', $runs === null ? 'No runs table here' : (int) $runs . ' runs · ' . (int) $noUndo . ' that did something without an Undo', 'team_runs.undo_how']];
          }
          if ($to === 'implementation') {
-@@ -571,10 +589,9 @@ final class TeamRunner
+@@ -571,10 +589,9 @@
      /** May it run here, now? null when yes, else why not (in words). */
      public static function blocked(PDO $pdo): ?string
      {
@@ -278,7 +158,7 @@ index 44f17b8..c3db1bd 100644
          if (!TeamRoster::ready($pdo)) return 'The Team isn\'t set up yet (its migration hasn\'t run).';
          return null;
      }
-@@ -583,28 +600,51 @@ final class TeamRunner
+@@ -583,28 +600,53 @@
      public static function tick(PDO $pdo): string
      {
          $why = self::blocked($pdo);
@@ -289,7 +169,7 @@ index 44f17b8..c3db1bd 100644
          if ((int) $pdo->query("SELECT GET_LOCK('team_tick', 0)")->fetchColumn() !== 1) return 'Another run is going: this one did nothing.';
 +        self::$busy = true;
          try {
-+            foreach (self::sessionAsks($pdo) as $a) self::askHelp($pdo, (int) $a['run']);   // an ask left from before: the PM's help request now
++            foreach (array_slice(self::sessionAsks($pdo), 0, 10) as $a) self::askHelp($pdo, (int) $a['run']);   // asks left from before: the PM's help requests now, 10 a run at most
              $back = self::applyRefusals($pdo);
              $pick = self::pick($pdo);
              if (!$pick) return $back ? $back . ' ticket' . ($back === 1 ? '' : 's') . ' back at the brief (the fence); nothing else to do.' : 'Nothing to do: no ticket a working role has a step for.';
@@ -304,10 +184,11 @@ index 44f17b8..c3db1bd 100644
 +
 +    /**
 +     * The event step (decisions/0182 Settled 1, R38): a ticket was dispatched or recorded on, so its one next step runs now,
-+     * under the same switch, lock and once-an-hour rule as the backstop. Never throws: the caller's own work always stands.
++     * under the same switch, lock and once-an-hour rule as the backstop; an answer recorded on it ($answered) isn't kept waiting
++     * the hour (the Release & QA Lead's review, 2026-12-04). Never throws: the caller's own work always stands.
 +     * '' when nothing ran; else the run's line.
 +     */
-+    public static function onEvent(PDO $pdo, int $id): string
++    public static function onEvent(PDO $pdo, int $id, bool $answered = false): string
 +    {
 +        if (self::$busy || $id <= 0) return '';
 +        try {
@@ -315,14 +196,14 @@ index 44f17b8..c3db1bd 100644
 +            self::ensure($pdo);
 +            if ((int) $pdo->query("SELECT GET_LOCK('team_tick', 0)")->fetchColumn() !== 1) return '';   // a run is going: the backstop takes it
 +            self::$busy = true;
-+            try { $pick = self::pick($pdo, $id); return $pick ? self::run($pdo, $pick[0], $pick[1], $pick[2]) : ''; }
++            try { $pick = self::pick($pdo, $id, $answered); return $pick ? self::run($pdo, $pick[0], $pick[1], $pick[2]) : ''; }
 +            finally { self::$busy = false; $pdo->query("SELECT RELEASE_LOCK('team_tick')"); }
 +        } catch (Throwable $x) { error_log('team step #' . $id . ': ' . $x->getMessage()); return ''; }
      }
  
      /** The ticket and step for this run: [task row, step, role row], or null. Priority first, then age (the queue's own order). */
 -    public static function pick(PDO $pdo): ?array
-+    public static function pick(PDO $pdo, int $only = 0): ?array
++    public static function pick(PDO $pdo, int $only = 0, bool $answered = false): ?array
      {
          $roles = [];
          foreach (self::STEPS as $step => [$slug, , $act, $def]) { if ($step === 'audit' || !self::built($step) || self::mode($pdo, $step) === 'off') continue; $d = TeamRoster::doer($pdo, $slug, $act, $def); if ($d) $roles[$step] = $d[0]; }   // a step off at this ceiling gets no work; a role on standby's step goes up its line (0180 §5)
@@ -330,11 +211,12 @@ index 44f17b8..c3db1bd 100644
          $recent = [];
          try { $st = $pdo->prepare('SELECT DISTINCT task_id FROM team_runs WHERE at > UTC_TIMESTAMP() - INTERVAL ' . self::GAP_MINUTES . ' MINUTE'); $st->execute(); foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $x) $recent[(int) $x] = true; } catch (Throwable $x) {}
 -        $q = array_filter(GaugeTasks::queue($pdo), fn ($t) => !in_array($t['state'], ['done', 'withdrawn'], true) && !isset($recent[(int) $t['id']]) && self::mayWork($t));
++        if ($only > 0 && $answered) unset($recent[$only]);   // a person's answer on it: its next step needn't wait the hour
 +        $q = array_filter(GaugeTasks::queue($pdo), fn ($t) => ($only === 0 || (int) $t['id'] === $only) && !in_array($t['state'], ['done', 'withdrawn'], true) && !isset($recent[(int) $t['id']]) && self::mayWork($t));
          usort($q, fn ($a, $b) => [((int) ($a['priority'] ?? 0)) ?: 4, (int) $a['id']] <=> [((int) ($b['priority'] ?? 0)) ?: 4, (int) $b['id']]);
          foreach ($q as $t) foreach ($roles as $step => $role) if (self::mayWork($t, $role) && self::applies($pdo, $step, $t)) return [$t, $step, $role];
          return null;
-@@ -640,7 +680,8 @@ final class TeamRunner
+@@ -640,7 +682,8 @@
          if (!self::built($step)) return false;   // a rule entry without its code: nothing to do until its agent's release
          $tk = (string) ($t['ticket'] ?? 'work'); $sg = (string) ($t['stage'] ?? '');
          if ($step === 'gate') return $tk === 'work' && $sg === 'planning' && !self::openProposal($pdo, (int) $t['id'], 'gate')
@@ -344,7 +226,7 @@ index 44f17b8..c3db1bd 100644
          if ($step === 'handoff') return $tk === 'work' && $sg === 'building' && trim((string) $t['goal']) !== '' && trim((string) ($t['build_brief'] ?? '')) === '' && (string) $t['rel'] === '';
          if ($step === 'audit') return false;   // the audit is its own daily job, not one ticket's step
          if ($step === 'brief') { if ($tk !== 'resolution' || $sg !== 'brief') return false; return self::briefDraft($pdo, $t) !== []; }
-@@ -707,6 +748,14 @@ final class TeamRunner
+@@ -707,6 +750,14 @@
          return false;
      }
  
@@ -359,7 +241,7 @@ index 44f17b8..c3db1bd 100644
      /**
       * [tier, territory, flag] for a finding (0180 §4: detected "by what a change or finding touches"). Its targets come first:
       * a page or file path (by its start), a job, a service, a library or a table named in TERRITORIES makes it Tier 5 (a Founder
-@@ -787,7 +836,8 @@ final class TeamRunner
+@@ -787,7 +838,8 @@
       */
      public static function audit(PDO $pdo, string $how = 'the daily run'): string
      {
@@ -369,7 +251,7 @@ index 44f17b8..c3db1bd 100644
          self::ensure($pdo);
          $d = TeamRoster::doer($pdo, 'ops-reconciliation', self::STEPS['audit'][2], self::STEPS['audit'][3]);   // on standby, the next active role above it runs the audit (0180 §5)
          if (!$d) return 'The Operations & Reconciliation Manager and every role above it are on standby: the audit waits for the Founder.';
-@@ -866,16 +916,18 @@ final class TeamRunner
+@@ -866,16 +918,18 @@
                  $seen = 'its stage, its age and its gate' . self::laneSeen($pdo, $t);
                  if ($s['level'] === 'session') {   // code couldn't unstick it: the next rung of STEP_AI (the API only once its counter is live)
                      $via = self::route('stall', false);
@@ -392,7 +274,7 @@ index 44f17b8..c3db1bd 100644
                      'Withdraws task #' . $cid, ['withdraw' => $cid], 'task:' . $cid);
              }
              if ($step === 'content') {   // the Front-End Content Writers (role 26): scope from fixed templates, $0; a proposal only, never a person's words
-@@ -929,7 +981,7 @@ final class TeamRunner
+@@ -929,7 +983,7 @@
                      ['check' => $c], 'A proposal changes nothing until a person accepts it', null, 'task:' . $id);
              }
              if ($step === 'flow') {   // proposes at every ceiling (STEP_AT); code only, $0; a person accepts it as a step on the ticket
@@ -401,7 +283,7 @@ index 44f17b8..c3db1bd 100644
                  $f = self::flowFor($pdo, $t); if (!$f) return '';
                  return self::log($pdo, $role, $id, $step, 'the screens it names and its words' . self::laneSeen($pdo, $t), 'Proposed a ' . $f['kind'] . ' step: ' . mb_substr($f['step']['do_what'], 0, 200), 'proposed', '', $f,
                      'A proposal changes nothing until a person accepts it', null, 'task:' . $id);
-@@ -970,7 +1022,7 @@ final class TeamRunner
+@@ -970,7 +1024,7 @@
                      'A proposal changes nothing until a person accepts it', null, 'task:' . $id);
              }
              if ($step === 'tier4-mission') {   // proposes at every ceiling (STEP_AT); code only, $0; it writes nothing on the ticket
@@ -410,7 +292,7 @@ index 44f17b8..c3db1bd 100644
                  $r = self::tier4MissionFor($pdo, $t); if (!$r) return '';
                  $n = count($r['rulings']);
                  return self::log($pdo, $role, $id, $step, 'its lane, what it touches, the mission and earlier Founder rulings' . self::laneSeen($pdo, $t),
-@@ -1008,7 +1060,7 @@ final class TeamRunner
+@@ -1008,7 +1062,7 @@
                      'A proposal changes nothing until a person accepts it', null, 'task:' . $id);
              }
              if ($step === 'triage-sales') {   // proposes at every ceiling (STEP_AT); code only (not in STEP_AI); writes nothing on the ticket
@@ -419,7 +301,7 @@ index 44f17b8..c3db1bd 100644
                  $s = self::salesTriageFor($pdo, $t); if (!$s) return '';
                  return self::log($pdo, $role, $id, $step, 'its words and what it names' . self::laneSeen($pdo, $t), 'Proposed triage: ' . $s['area_name'] . ', Tier ' . $s['tier'] . ', to the ' . $s['to_name'] . ' (' . count($s['checks']) . ' checks)', 'proposed', '', $s,
                      'A proposal changes nothing until a person accepts it', null, 'task:' . $id);
-@@ -1031,7 +1083,7 @@ final class TeamRunner
+@@ -1031,7 +1085,7 @@
                      'A proposal changes nothing until a person accepts it', null, 'task:' . $id);
              }
              if ($step === 'retention') {   // proposes at every ceiling (STEP_AT), code only, $0: a person's Accept opens the next step
@@ -428,7 +310,7 @@ index 44f17b8..c3db1bd 100644
                  $s = self::retentionFor($pdo, $t); if (!$s) return '';
                  return self::log($pdo, $role, $id, $step, 'its words, stage, age and gate' . self::laneSeen($pdo, $t), 'Proposed the next step for this ' . ($s['kind'] === 'partner' ? 'partner' : 'retention case') . ': "' . mb_substr($s['what'], 0, 160) . '"', 'proposed', '',
                      ['kind' => $s['kind'], 'next' => ['what' => $s['what'], 'why' => $s['why']]], 'A proposal changes nothing until a person accepts it', null, 'task:' . $id);
-@@ -1646,7 +1698,7 @@ final class TeamRunner
+@@ -1646,7 +1700,7 @@
      /**
       * The operating procedure and time limit the routing policy sets for a Work ticket (the Operations & Policy Director's policy
       * step, role 16): its lane (TeamRoster::lane), its tier by what it names (tier), its gate to Building, and the idle limit
@@ -437,7 +319,7 @@ index 44f17b8..c3db1bd 100644
       */
      public static function policyFor(PDO $pdo, array $t): ?array
      {
-@@ -1669,9 +1721,7 @@ final class TeamRunner
+@@ -1669,9 +1723,7 @@
          elseif ($n === 1) $how = 'Tier 1: a low-risk kind (wording, the FAQ, tests, layout)';
          else $how = 'Tier 2: worked within its lane';
          $proc = $laneName . '\'s lane (decisions/0180 §5) · ' . $how . ($stage === 'planning' && $missing ? ' · its gate to Building needs ' . implode(', ', $missing) : '');
@@ -448,7 +330,7 @@ index 44f17b8..c3db1bd 100644
          return ['lane' => $lane, 'tier' => $n, 'territory' => $b !== '' ? $b : $flag, 'procedure' => mb_substr($proc, 0, 300), 'limit' => $limit];
      }
  
-@@ -1683,7 +1733,7 @@ final class TeamRunner
+@@ -1683,7 +1735,7 @@
      }
  
      /**
@@ -457,7 +339,7 @@ index 44f17b8..c3db1bd 100644
       * of the Project Manager's own Unstick tickets. 'ticket' when no Unstick ticket is open for it; 'session' when its Unstick
       * ticket is idle as long too and no question was asked about that one. Else null.
       */
-@@ -1691,17 +1741,17 @@ final class TeamRunner
+@@ -1691,17 +1743,17 @@
      {
          if ((string) ($t['ticket'] ?? 'work') !== 'work' || ($t['cleared_at'] ?? null) !== null || ($t['undone_at'] ?? null) !== null) return null;
          if (str_starts_with((string) ($t['source'] ?? ''), self::PM_SOURCE)) return null;
@@ -481,7 +363,7 @@ index 44f17b8..c3db1bd 100644
              $st = $pdo->prepare("SELECT 1 FROM team_runs WHERE task_id = ? AND step = 'stall' AND proposal LIKE ? LIMIT 1"); $st->execute([$id, '%"child":' . (int) $c['id'] . ',%']);
              if ($st->fetchColumn()) return null;   // one question per Unstick ticket
              return ['level' => 'session', 'child' => (int) $c['id']] + $base;
-@@ -1869,7 +1919,7 @@ final class TeamRunner
+@@ -1869,7 +1921,7 @@
      private static function unstickWords(array $t, array $s): array
      {
          return ['what' => 'Unstick task #' . (int) $t['id'] . ': ' . mb_substr((string) $t['what'], 0, 200),
@@ -490,7 +372,7 @@ index 44f17b8..c3db1bd 100644
      }
  
      /** Open the Unstick ticket, a child of the stalled one (so it keeps that lane, TeamRoster::lane), at the same priority. */
-@@ -1909,7 +1959,7 @@ final class TeamRunner
+@@ -1909,7 +1961,7 @@
      /**
       * retentionFor's rule, without the database. Partner onboarding is the Merchant Onboarding Specialists' step (onboarding), so
       * it is left to them. In order: what its gate still needs; money words go to the Accounting lane (this step never moves
@@ -499,7 +381,7 @@ index 44f17b8..c3db1bd 100644
       */
      public static function retentionFrom(string $words, string $stageName, int $days, array $missing, int $id, string $laneName): ?array
      {
-@@ -1920,7 +1970,7 @@ final class TeamRunner
+@@ -1920,7 +1972,7 @@
          $money = (bool) preg_match(self::TIER5_WORDS['money'], $words);
          if ($missing) $next = 'Gather what it needs before anyone reaches out: ' . implode(', ', $missing);
          elseif ($money) $next = 'Ask the Accounting Manager\'s lane about any charge, credit or refund it mentions; this step never moves money';
@@ -508,7 +390,7 @@ index 44f17b8..c3db1bd 100644
          else $next = $kind === 'partner' ? 'Check the partner\'s record, agree the next thing to do with them, and note it here'
              : 'Read why the account is leaving from its own record (its plan, orders and reports), then a person chooses what to offer';
          return ['kind' => $kind, 'what' => mb_substr('Next step for task #' . $id . ': ' . $next, 0, 240),
-@@ -2189,9 +2239,60 @@ final class TeamRunner
+@@ -2189,9 +2241,60 @@
          $rid = (int) $pdo->lastInsertId();
          $line = TeamRoster::actor($role) . ' · task #' . $task . ' · ' . ($state === 'done' || $state === 'proposed' ? $did : $state . ': ' . $why);
          ControlLog::add($pdo, 'control', '', 'Task #' . $task . ' run #' . $rid . ' (' . $step . '): ' . ($state === 'done' || $state === 'proposed' ? $did : $state . ', ' . $why), TeamRoster::actor($role));
@@ -569,25 +451,103 @@ index 44f17b8..c3db1bd 100644
      /** A ticket's runs, newest first. */
      public static function runs(PDO $pdo, int $task, int $limit = 10): array
      {
-diff --git a/sync-app/scripts/queue_drain_tick.php b/sync-app/scripts/queue_drain_tick.php
-index 711abd7..a233c57 100644
---- a/sync-app/scripts/queue_drain_tick.php
-+++ b/sync-app/scripts/queue_drain_tick.php
-@@ -1,8 +1,8 @@
- <?php
--// app/scripts/queue_drain_tick.php — the Work queue's drain (QueueDispatch::drain; Jason, 2026-12-03 §1): every 10 minutes on
-+// app/scripts/queue_drain_tick.php — the Work queue's drain (QueueDispatch::drain; Jason, 2026-12-03 §1): every 5 minutes on
- // the live site, $0 (no AI), each ticket at most once an hour. Live only: it exits on staging (Scheduler::NOT_ON_STAGING), where
- // the Team's runner works instead.
--//   */10 * * * * php /path/to/app/scripts/queue_drain_tick.php   (Scheduler::JOBS 'queue_drain_tick', added by Scheduler::sync())
-+//   */5 * * * * php /path/to/app/scripts/queue_drain_tick.php   (Scheduler::JOBS 'queue_drain_tick', added by Scheduler::sync())
- declare(strict_types=1);
+--- a/app/lib/QueueDispatch.php	2026-12-04 02:52:43.746174587 +0000
++++ b/app/lib/QueueDispatch.php	2026-12-04 02:56:14.140676698 +0000
+@@ -116,6 +116,20 @@
+      */
+     public static function dispatch(PDO $pdo, int $id, string $by, string $tz = '', bool $take = true): array
+     {
++        $res = self::gateRun($pdo, $id, $by, $tz, $take);
++        self::teamStep($pdo, $id);   // the event (decisions/0182 Settled 1, R38): the ticket's next agent step runs now
++        return $res;
++    }
++
++    /** The Team's runner, one step on this one ticket (TeamRunner::onEvent: its switch, lock and once-an-hour rule). Never throws. */
++    private static function teamStep(PDO $pdo, int $id, bool $answered = false): void
++    {
++        try { require_once __DIR__ . '/TeamRunner.php'; TeamRunner::onEvent($pdo, $id, $answered); } catch (Throwable $x) { error_log('team step #' . $id . ': ' . $x->getMessage()); }
++    }
++
++    /** dispatch()'s Pre-Build Scope Gate run, before the ticket's agent step. */
++    private static function gateRun(PDO $pdo, int $id, string $by, string $tz, bool $take): array
++    {
+         self::ensure($pdo);
+         $r = GaugeTasks::task($pdo, $id);
+         if (!$r || $r['cleared_at'] !== null || $r['undone_at'] !== null) return ['state' => 'skip', 'hold' => '', 'message' => ''];
+@@ -210,7 +224,7 @@
+                 AND (owner = '' OR owner LIKE 'system · %') AND (hold_at IS NULL OR hold_at < UTC_TIMESTAMP() - INTERVAL $cad MINUTE) ORDER BY COALESCE(priority, 4), id LIMIT 40");
+             foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+                 // nobody has it: checked, and taken only when its gate passes (a hold is shown, nobody's queue changes)
+-                $d = self::dispatch($pdo, (int) $r['id'], 'the queue\'s drain', '', trim((string) $r['owner']) !== '');
++                $d = self::gateRun($pdo, (int) $r['id'], 'the queue\'s drain', '', trim((string) $r['owner']) !== '');   // the drain is the backstop's: team_tick takes the agents' steps, not one per ticket here
+                 if ($d['state'] === 'ready') { $moved++; $out[] = 'Task #' . $r['id'] . ': Building, Ready to Run.'; } elseif ($d['state'] === 'held') $held++;
+             }
+             $st = $pdo->query("SELECT * FROM control_gauge_tasks WHERE kind = 'fix' AND cleared_at IS NULL AND undone_at IS NULL AND stage = 'building' AND rel = '' AND owner LIKE 'system · %'
+@@ -299,6 +313,7 @@
+         if ($kind === 'answer' && (string) (GaugeTasks::task($pdo, $id)['stage'] ?? '') === 'planning') { try { self::dispatch($pdo, $id, $session, '', false); } catch (Throwable $x) {} }
+         // a task call's outcome, a fetched batch answer, an answered help request: the PM acts at once (decisions/0182 §2, R38)
+         if (in_array($kind, ['outcome', 'result', 'answer'], true)) { try { require_once __DIR__ . '/TaskCall.php'; TaskCall::onRecord($pdo, $id, $session, $kind, $body); } catch (Throwable $x) { error_log('task call #' . $id . ': ' . $x->getMessage()); } }
++        self::teamStep($pdo, $id, $kind === 'answer');   // a record is an event too: the ticket's next agent step runs now (decisions/0182 release 0)
+         return $rid;
+     }
  
- if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
-diff --git a/sync-app/scripts/team_tick.php b/sync-app/scripts/team_tick.php
-index 8dc9af1..e500fa0 100644
---- a/sync-app/scripts/team_tick.php
-+++ b/sync-app/scripts/team_tick.php
+@@ -382,6 +397,12 @@
+         try { self::ensureRecords($pdo); $st = $pdo->prepare('SELECT * FROM control_ticket_sessions WHERE task_id = ? ORDER BY id'); $st->execute([$id]); return $st->fetchAll(PDO::FETCH_ASSOC); } catch (Throwable $x) { return []; }
+     }
+ 
++    /** Open help requests per ticket (a "question" that starts "Help request"): id => [their words], for build-requests.json. */
++    public static function openHelp(PDO $pdo): array
++    {
++        try { self::ensureRecords($pdo); $out = []; foreach ($pdo->query("SELECT task_id, body FROM control_ticket_sessions WHERE kind = 'question' AND answered_at IS NULL AND body LIKE 'Help request%' ORDER BY id")->fetchAll(PDO::FETCH_ASSOC) as $x) $out[(int) $x['task_id']][] = mb_substr((string) $x['body'], 0, 2000); return $out; } catch (Throwable $x) { return []; }
++    }
++
+     /** Open questions per ticket: id => count (for Needs Founder and Active Now). */
+     public static function openQuestions(PDO $pdo): array
+     {
+--- a/app/lib/GaugeTasks.php	2026-12-04 02:52:43.746174587 +0000
++++ b/app/lib/GaugeTasks.php	2026-12-04 02:56:14.140118133 +0000
+@@ -435,7 +435,7 @@
+             self::ensure($pdo);
+             $req = [];
+             // claims returned for silence in the last day (#200 r2): the session manager sees which tickets lost their session
+-            $ret = []; if (is_file(__DIR__ . '/QueueDispatch.php')) { try { require_once __DIR__ . '/QueueDispatch.php'; $ret = QueueDispatch::returns($pdo); } catch (Throwable $x) {} }
++            $ret = []; $help = []; if (is_file(__DIR__ . '/QueueDispatch.php')) { try { require_once __DIR__ . '/QueueDispatch.php'; $ret = QueueDispatch::returns($pdo); $help = QueueDispatch::openHelp($pdo); } catch (Throwable $x) {} }
+             // the Work queue's tasks travel the same way (why, source, owner, release: words and session names, no member's)
+             foreach ($pdo->query("SELECT * FROM control_gauge_tasks WHERE kind = 'fix' AND undone_at IS NULL AND cleared_at IS NULL ORDER BY id")->fetchAll(PDO::FETCH_ASSOC) as $r)
+                 $req[] = ['id' => (int) $r['id'], 'at_utc' => str_replace(' ', 'T', (string) $r['at']) . 'Z', 'gauge' => $r['gauge'], 'build' => $r['value'], 'item' => $r['item'], 'what' => $r['what'], 'was' => $r['bucket'],
+@@ -446,7 +446,7 @@
+                     'build_brief' => (string) ($r['build_brief'] ?? ''),   // the System Architect's brief for the session manager (Piece 2, P2-3)
+                     // Ready to Run, and a hold's reason (QueueDispatch; Jason, 2026-12-03 §1): the session manager picks a Ready to Run
+                     // ticket up from build-requests.json's ready_to_run, since the site can't start a session itself
+-                    'session' => (string) ($r['session'] ?? ''), 'returned' => $ret[(int) $r['id']] ?? '', 'lane' => (string) ($r['lane'] ?? ''), 'ready' => self::readyToRun($r), 'priority' => isset($r['priority']) ? (int) $r['priority'] : null, 'hold' => (string) ($r['hold'] ?? ''), 'design_due' => (function () use ($pdo, $r) { try { require_once __DIR__ . '/DesignGate.php'; return DesignGate::due($pdo, $r); } catch (Throwable $x) { return []; } })(), 'offered_utc' => !empty($r['offered_at']) ? str_replace(' ', 'T', (string) $r['offered_at']) . 'Z' : ''];
++                    'session' => (string) ($r['session'] ?? ''), 'returned' => $ret[(int) $r['id']] ?? '', 'help' => $help[(int) $r['id']] ?? [] /* the PM's open help requests (an agent's ask, a failed task call; decisions/0182 release 0) */, 'lane' => (string) ($r['lane'] ?? ''), 'ready' => self::readyToRun($r), 'priority' => isset($r['priority']) ? (int) $r['priority'] : null, 'hold' => (string) ($r['hold'] ?? ''), 'design_due' => (function () use ($pdo, $r) { try { require_once __DIR__ . '/DesignGate.php'; return DesignGate::due($pdo, $r); } catch (Throwable $x) { return []; } })(), 'offered_utc' => !empty($r['offered_at']) ? str_replace(' ', 'T', (string) $r['offered_at']) . 'Z' : ''];
+             // where the System Architect's briefs go (Jason, 2026-11-25): a build session takes them itself from Implementation on
+             // … behind the fence (P3-6): "founder" for a brief whose change reaches a public page while Implementation reaches Backend only
+             try {
+--- a/app/lib/Switches.php	2026-12-04 02:52:43.746174587 +0000
++++ b/app/lib/Switches.php	2026-12-04 02:56:14.141123305 +0000
+@@ -18,7 +18,7 @@
+         'before_after' => ['The before-and-after check', 'Each release from git waits on staging for the advocates (decisions/0179 rule 2, Piece 3): before the change and after it, they look at the pages it touches as each test account and the staff test logins, at 1280 and 390, and a page made worse stops it (it withdraws itself, and the failure goes in the Work queue). Off: releases go on staging and publish as before. A background job, so it\'s on or off for everyone.', 'off'],
+         'rule2_autopublish' => ['Rule 2: low-risk releases publish alone', 'decisions/0179: on, the site itself keeps rule 1 and rule 2. A release from git goes live by itself only when it\'s in a daily batch the Founder approved, or when it\'s a low-risk kind (the FAQ, wording, a phone-layout tweak, a safe additive change) proved on the server and passed by the advocates; anything else waits for the batch. Off: releases from git publish once their checks pass, as before. Only the Founder turns it on (0179 rule 2).', 'off'],
+         // the staging copy only (decisions/0145 Phase 3): they do nothing on the live site, and each refresh turns them off again
+-        'team_runner' => ['Staging: the Team\'s runner', 'On the staging copy only: the Team\'s agents take one ticket at a time from the Work queue, do one step (move it through its gate, write a build brief, propose a brief\'s words), log it with Undo, and stop (decisions/0179\'s Piece 2). Nothing it does reaches live until staging is published in an approved batch. Off: nothing runs. A background job, so only Everyone runs it.', 'off'],
++        'team_runner' => ['The Team\'s runner', 'The Team\'s agents work the Work queue, on the live site against the live queue and on the staging copy (decisions/0182 release 0): each ticket\'s events run its next step at once, and every 5 minutes a backstop takes one ticket; one step a run, within the role\'s tier (a Tier 1–2 role acts, a Tier 4 review is recorded as that role\'s verdict, a Founder ruling is never answered), logged on the ticket, and never a ticket a person has. Off: nothing runs. Live and staging each keep their own state. A background job, so only Everyone runs it.', 'off'],
+         'staging_ai' => ['Staging: paid AI', 'On the staging copy only: lets Claude, Document AI and Textract run there for a test (they cost money). Off: AI tools there say it isn\'t connected.', 'off'],
+         'staging_crawler' => ['Staging: the crawler', 'On the staging copy only: lets its crawl queue hand out jobs for a test. Off: the queue there stays paused.', 'off'],
+     ];
+--- a/app/lib/Staging.php	2026-12-04 02:52:43.746174587 +0000
++++ b/app/lib/Staging.php	2026-12-04 02:56:14.140676698 +0000
+@@ -25,7 +25,7 @@
+     public const SWITCHES = ['ai' => 'staging_ai', 'crawler' => 'staging_crawler'];
+     /**
+      * Switches that act only on the staging copy: catch-up never brings live's row for them, and Publish never carries
+-     * staging's to live (StagingSync::catchUpKey, StagingPublish::candidates). The Team's runner is one (TeamRunner::blocked).
++     * staging's to live (StagingSync::catchUpKey, StagingPublish::candidates). The Team's runner is one: live and staging each keep their own state (decisions/0182 release 0).
+      */
+     public const STAGING_ONLY = ['staging_ai', 'staging_crawler', 'team_runner'];
+     /**
+--- a/app/scripts/team_tick.php	2026-12-04 02:52:43.750174588 +0000
++++ b/app/scripts/team_tick.php	2026-12-04 02:56:14.142864428 +0000
 @@ -1,15 +1,13 @@
  <?php
 -// app/scripts/team_tick.php — the Team's runner (decisions/0179's Piece 2, P2-3; TeamRunner): on the staging copy only, while
@@ -609,3 +569,16 @@ index 8dc9af1..e500fa0 100644
 +Scheduler::run('team_tick');   // its runs show in System Configuration → Scheduled tasks
  require_once __DIR__ . '/../lib/TeamRunner.php';
  echo TeamRunner::tick(Database::connection()) . "\n";
+--- a/app/scripts/queue_drain_tick.php	2026-12-04 02:52:43.750174588 +0000
++++ b/app/scripts/queue_drain_tick.php	2026-12-04 02:56:14.141562409 +0000
+@@ -1,8 +1,8 @@
+ <?php
+-// app/scripts/queue_drain_tick.php — the Work queue's drain (QueueDispatch::drain; Jason, 2026-12-03 §1): every 10 minutes on
++// app/scripts/queue_drain_tick.php — the Work queue's drain (QueueDispatch::drain; Jason, 2026-12-03 §1): every 5 minutes on
+ // the live site, $0 (no AI), each ticket at most once an hour. Live only: it exits on staging (Scheduler::NOT_ON_STAGING), where
+ // the Team's runner works instead.
+-//   */10 * * * * php /path/to/app/scripts/queue_drain_tick.php   (Scheduler::JOBS 'queue_drain_tick', added by Scheduler::sync())
++//   */5 * * * * php /path/to/app/scripts/queue_drain_tick.php   (Scheduler::JOBS 'queue_drain_tick', added by Scheduler::sync())
+ declare(strict_types=1);
+ 
+ if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
