@@ -1,0 +1,78 @@
+name: PM task call
+# decisions/0182 §2.3–2.4 (release 2, move 923): the Project Manager calls a session for one task on one ticket.
+on:
+  repository_dispatch:
+    types: [pm-task]
+concurrency:
+  group: pm-task-${{ github.event.client_payload.ticket }}
+  cancel-in-progress: false
+permissions: {}
+jobs:
+  task:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ github.event.client_payload.minutes || 30 }}
+    permissions:
+      contents: write
+      id-token: write
+      actions: read
+    outputs:
+      status: ${{ steps.outcome.outputs.status }}
+      line: ${{ steps.outcome.outputs.line }}
+    env:
+      TICKET: ${{ github.event.client_payload.ticket }}
+      KIND: ${{ github.event.client_payload.kind }}
+      CALL: ${{ github.event.client_payload.call }}
+      AS: ${{ github.event.client_payload.as }}
+      MAX_TURNS: ${{ github.event.client_payload.max_turns }}
+      MINUTES: ${{ github.event.client_payload.minutes }}
+      QUEUE_AS: ${{ github.event.client_payload.as }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Check the brief's payload
+        run: python3 tools/pm-task/outcome.py check
+      - uses: actions/checkout@v6
+        with:
+          repository: degraffics/traverse-3way-sync
+          token: ${{ secrets.SYNC_REPO_TOKEN }}
+          path: traverse-3way-sync
+      - name: Git identity for the call's queue records
+        run: |
+          git config --global user.name "PM task call"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - id: claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: ${{ github.event.client_payload.brief }}
+          claude_args: --max-turns ${{ github.event.client_payload.max_turns }} --allowedTools "Bash,Read,Edit,Write,Glob,Grep"
+      - id: outcome
+        if: always()
+        env:
+          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: python3 tools/pm-task/outcome.py read "$EXEC_FILE"
+  report:
+    needs: task
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      TICKET: ${{ github.event.client_payload.ticket }}
+      CALL: ${{ github.event.client_payload.call }}
+      AS: ${{ github.event.client_payload.as }}
+      JOB_RESULT: ${{ needs.task.result }}
+      STATUS: ${{ needs.task.outputs.status }}
+      LINE: ${{ needs.task.outputs.line }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - run: |
+          git config --global user.name "PM task call"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Post the outcome to the ticket (a queue record)
+        run: python3 tools/pm-task/outcome.py post
