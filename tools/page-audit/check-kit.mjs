@@ -62,7 +62,9 @@ export async function staffIn(ctx, a, site = SITE) {
     // the code box sends itself on the 6th digit (js/code-link.js, 3f A11, 2026-11-22), so wait for that first; press
     // Sign in only if the page is still on the code step with the code in it (an older page, or the script not loaded)
     await Promise.all([p.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 10000 }).catch(() => {}), p.fill('#code', code)]);
-    if (await p.$('#code') && (await p.inputValue('#code').catch(() => '')) === code) await Promise.all([p.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {}), p.click('button.b')]);
+    // the 6th digit's auto-send navigates while we look (live-read run 47393680512: "page.$: Execution context was destroyed"), so let the page settle and read it without throwing
+    await p.waitForLoadState('domcontentloaded').catch(() => {});
+    if ((await p.locator('#code').count().catch(() => 0)) && (await p.inputValue('#code').catch(() => '')) === code) await Promise.all([p.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {}), p.click('button.b')]);
     if (!/\/admin\/login\.php/.test(p.url())) break;
   }
   const ok = !/\/admin\/login\.php/.test(p.url());
