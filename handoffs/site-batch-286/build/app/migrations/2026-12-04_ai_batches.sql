@@ -19,5 +19,6 @@ CREATE TABLE IF NOT EXISTS ai_batches (
   done_at DATETIME NULL,
   KEY status_next (status, next_at),
   KEY month (created_at),
-  KEY ticket (ticket)
+  KEY ticket (ticket),
+  KEY ticket_file (ticket, jobs_path)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
