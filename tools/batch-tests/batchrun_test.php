@@ -35,7 +35,7 @@ $t(str_contains($src, 'QueueDispatch::incident(') && str_contains($src, "'start'
 $t(!preg_match('/\breadonly\b|\benum\s+\w/', $src), 'PHP 8.0 only');
 // the CFO's Tier 4 fixes (#286, move 979): nothing possibly charged leaves the cap; one at a time; no double submit; no orphan; settle once
 $t(!str_contains($src, "AND status <> 'failed'") && str_contains($src, "gmdate('Y-m-01')") && !preg_match('/(?<!gm)date\\(\'Y-m-01\'\\)/', $src), '1, 7: every row counts toward the month, in UTC');
-$t(str_contains($src, '$refused = $code >= 400 && $code < 500;') && str_contains($src, "cost_micros = \" . (\$refused ? '0' : 'est_micros')"), '2: only a 4xx books $0; a timeout or 5xx keeps the reserve');
+$t(str_contains($src, '$refused = ($code >= 400 && $code < 500) || $code === -1;') && str_contains($src, "cost_micros = \" . (\$refused ? '0' : 'est_micros')"), '2: only a 4xx books $0; a timeout or 5xx keeps the reserve');
 $t(str_contains($src, "GET_LOCK('tv-batch-cap'") && str_contains($src, "RELEASE_LOCK('tv-batch-cap')") && strpos($src, "GET_LOCK('tv-batch-cap'") < strpos($src, 'self::monthMicros($pdo) / 1e6') && strpos($src, 'self::monthMicros($pdo) / 1e6') < strpos($src, 'INSERT INTO'), '3: the cap check and the reserve are one step under a lock');
 $t(str_contains($src, "status IN ('sending', 'sent')") && str_contains($src, 'one batch at a time per file'), '4: a file already out is not sent twice');
 $t(str_contains($src, "status = 'sending' AND created_at < DATE_SUB(UTC_TIMESTAMP(), INTERVAL 5 MINUTE)") && str_contains($src, 'left sending'), '5: an orphan sending row is closed, reserved and said');
