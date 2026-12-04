@@ -6,20 +6,22 @@
     "zip": "site-batch-286.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-04 05:32:01",
     "staged_at": "2026-12-04 05:32:03",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-04 05:35:09",
+    "live_at": "2026-12-04 05:35:09",
     "files": {
         "app/admin/DataMove.php": {
             "sha": "f12ef888a4f2804baeb2da7ad21c92a5e0aec1e3274d3ebd7b09a79e2845e833",
             "size": 10830,
-            "live_was": "0e95ca5cb80196afe43e2a8eda554ba941e3702f7c9ca74289f747865b4be68b"
+            "live_was": "0e95ca5cb80196afe43e2a8eda554ba941e3702f7c9ca74289f747865b4be68b",
+            "existed": true,
+            "old_sha": "0e95ca5cb80196afe43e2a8eda554ba941e3702f7c9ca74289f747865b4be68b"
         },
         "app/migrations/2026-12-04_ai_batches.sql": {
             "sha": "e9dcb545abbd126cefcf2b7046e18cb6502566cdbe173a1961db10b1753bc279",
@@ -29,37 +31,49 @@
         "app/scripts/batch_tick.php": {
             "sha": "861a0b414caee3a46721f9743088bb63b617976d3da4593afb2bdb99893a4b34",
             "size": 893,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/Scheduler.php": {
             "sha": "1bec3920f9a144ad11813c93a1028f62e944aa45e6f68759d1055c1149e8271f",
             "size": 39343,
-            "live_was": "ca820fb4a8d50bd6418dc9b7244eb7a26d824535f03d9990d401aa5f115f63d7"
+            "live_was": "ca820fb4a8d50bd6418dc9b7244eb7a26d824535f03d9990d401aa5f115f63d7",
+            "existed": true,
+            "old_sha": "ca820fb4a8d50bd6418dc9b7244eb7a26d824535f03d9990d401aa5f115f63d7"
         },
         "app/lib/DocsRepo.php": {
             "sha": "53da90ace7659be74bb2355353135dfd5f4bbe65fff1eacf040ae8dc782e7cf5",
             "size": 22638,
-            "live_was": "7fb7fca083476ce16c5e607dcc815542723d536dc184028c6e95e797bb532a1b"
+            "live_was": "7fb7fca083476ce16c5e607dcc815542723d536dc184028c6e95e797bb532a1b",
+            "existed": true,
+            "old_sha": "7fb7fca083476ce16c5e607dcc815542723d536dc184028c6e95e797bb532a1b"
         },
         "app/lib/BatchRun.php": {
             "sha": "3ab6cfeb9e29b6542078742d24dc0e095c2b77662fedfd35752789e40fca3114",
             "size": 22279,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/staging-tables.php": {
             "sha": "4a9b8db4f6537e03dafc93f80a99f80565b5cdb3433be2b920404ed873e6a687",
             "size": 32735,
-            "live_was": "88c041152d381a667bbe344cdd4692cfdd1e4e317c831f48ed32ce77a03e5f17"
+            "live_was": "88c041152d381a667bbe344cdd4692cfdd1e4e317c831f48ed32ce77a03e5f17",
+            "existed": true,
+            "old_sha": "88c041152d381a667bbe344cdd4692cfdd1e4e317c831f48ed32ce77a03e5f17"
         },
         "app/lib/AiClient.php": {
             "sha": "7c2f03f30b28a76ad00617dc71ecb671ed07a900bb96e94c5b0a82dd95413298",
             "size": 38804,
-            "live_was": "6c91909ee33a95badca51ee8b553c3fec63ab878b6eb0bd852accbca2b5830b9"
+            "live_was": "6c91909ee33a95badca51ee8b553c3fec63ab878b6eb0bd852accbca2b5830b9",
+            "existed": true,
+            "old_sha": "6c91909ee33a95badca51ee8b553c3fec63ab878b6eb0bd852accbca2b5830b9"
         },
         "app/lib/AuditClock.php": {
             "sha": "a00cec001ad62f7303599cd5bf6fc5c270d41034e4bd1a8776464a3d5dabb761",
             "size": 14405,
-            "live_was": "85e6024eb7ba9bc3df979cabfb459c5df0f4909437649901ecb408d69b3fe56b"
+            "live_was": "85e6024eb7ba9bc3df979cabfb459c5df0f4909437649901ecb408d69b3fe56b",
+            "existed": true,
+            "old_sha": "85e6024eb7ba9bc3df979cabfb459c5df0f4909437649901ecb408d69b3fe56b"
         }
     },
     "migrations": [
@@ -67,8 +81,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-04T05:32:03+00:00",
+        "where": "live",
+        "at": "2026-12-04T05:35:12+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -76,19 +90,9 @@
                 "8 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-04_ai_batches.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -128,6 +132,31 @@
             "at": "2026-12-04T05:32:03+00:00",
             "by": 0,
             "msg": "Put on staging (9 files); its checks passed."
+        },
+        {
+            "at": "2026-12-04T05:32:06+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-04T05:35:09+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-04T05:35:09+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-04T05:35:09+00:00",
+            "by": 0,
+            "msg": "Published: 8 files, after its 1 migration ran first (2026-12-04_ai_batches.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-04T05:35:12+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
