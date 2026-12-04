@@ -1,0 +1,15 @@
+VERDICT: fail
+
+1. **Ticket fit: `StagingSync::passTable` (the stated fix) is only half done.** The two joins that cause the mismatch got `COLLATE utf8mb4_unicode_ci` on both sides, but `catchUpKey` and `baseTable` are left unfixed. The `stg_*` tables use `DEFAULT CHARSET=utf8mb4`, with no collation named in `StagingSync::ensure`, so they take the server default, which may differ from live's tables. `baseTable` joins `l.pk <=> s.pk` across the two databases without a COLLATE. `passTable` also compares `b.tbl = $tn` against a literal, so it depends on the same default. Either pin the collation in `ensure` (and migrate existing tables) or cover every cross-database comparison. As written, the fix is partial and the mismatch can resurface.
+
+2. **Collation fix defeats indexing: `StagingSync::passTable`.** Wrapping `b.k` in `COLLATE` in the ON clause prevents use of the (tbl,k) primary key. On large Records tables each chunk scan becomes a full join. The nightly pass may not finish. Collate the literal or the cheaper side, or fix the column definition instead.
+
+3. **Not idempotent / double-run risk: `StagingSync::passTable` chunking.** For tables without an integer key (`$m['int']` false), the do-while runs once and ignores `$chunk`, loading all differing keys into memory. This is not safe for large composite-key tables and breaks the "safe to run twice" and bounded-run expectation.
+
+4. **Deleted-row detection is wrong for composite keys: `passTable`, second query.** It tests `l.<pk[0]> IS NULL`, which is fine for the first column. But the join compares `b.k` to `keySql(...)`, and `CONCAT_WS` skips NULLs, so keys can collide silently. Also, `b.lh <> ''` excludes base rows recorded with live absent. That is probably intended, but it needs a test.
+
+5. **`data_reason` missing on writes.** Every write path (`applyLive`, `renumber`, `rewriteRefs`, `settle`, `followTables`, and the `stg_*` inserts) does raw `INSERT/UPDATE/DELETE` with no `data_reason`. This violates the release rule that writes need one. The file may predate the rule, but the release has to meet it or carry a documented exemption.
+
+6. **Undo/rollback not shown for destructive actions.** `followTables` does `DROP TABLE` and re-creates it from live. `renumber` rewrites keys and references. `settle('live')` discards staging's row. None has an Undo path. Only `renumber` logs to `stg_renumber`, and that log has no reverse operation. Also, `catchUpKey` sets `@stg_sync` without per-statement reset on exception paths (it does use `finally`, which is good), but this is untested for the collation change.
+
+Conditions to re-submit: pin collations once in `ensure`, fix `baseTable`, add a test showing mixed-collation databases sync cleanly and a second run is a no-op, address `data_reason`, and document Undo or exemptions.
