@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `resend-limit-229.zip` | 438ca83 Sync: 2026-12-04 00:58 UTC | pending |  | `website/api/auth/resend-confirmation.php` | Ticket #229: resend-confirmation capped per account, built on Sync: 2026-12-04 00:58 UTC Sent through git (releases/inbox). |
 | `upload-shutdown-235.zip` | 4e39744 Sync: 2026-12-04 00:55 UTC | pending |  | `website/api/upload.php` | Ticket #235: upload stop message hides file and line, built on Sync: 2026-12-04 00:55 UTC Sent through git (releases/inbox). |
 | `mail-throttle-228.zip` | 4e1b47a Sync: 2026-12-04 00:39 UTC | pending |  | `app/lib/Auth.php` | Ticket #228: reset links capped per account, built on Sync: 2026-12-04 00:39 UTC Sent through git (releases/inbox). |
 | `email-revert-collision-227.zip` | 09dff3d Sync: 2026-12-03 22:23 UTC | live | Release #416 (its files since changed by later releases) | `website/api/auth/email/revert.php` | Ticket #227: email revert refuses a taken address, built on Sync: 2026-12-03 22:23 UTC Sent through git (releases/inbox). |
