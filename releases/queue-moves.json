@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 246,
-   "ask": "For the CFO (4), Tier 4 for money (0180 \u00a74, territory 1): please set this ticket's due date, within the Dec 22 code freeze already set (decisions/0181's note of 2026-12-03, item 4). Wave 3 live check (2026-12-03), area:gate-money. #151 job 1 sets no date itself (R3).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 500,
-   "at": "2026-12-03T20:17:59Z"
-  },
-  {
    "id": 247,
    "ask": "For the CFO (4), Tier 4 for money (0180 \u00a74, territory 1): please set this ticket's due date, within the Dec 22 code freeze already set (decisions/0181's note of 2026-12-03, item 4). Wave 3 live check (2026-12-03), area:gate-money. #151 job 1 sets no date itself (R3).",
    "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
@@ -4025,7 +4018,20 @@
    },
    "n": 899,
    "at": "2026-12-04T00:56:11Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "The PM's stall step uses 12 hours, as Jason ruled: TeamRunner::STALL_DAYS = 3 replaced by a 12-hour limit",
+    "why": "Set, not new (ADR check: decisions/0180's note of 2026-12-02 ~13:40 UTC, (1): 'anything stalled 12 hours' replaces TeamRunner::STALL_DAYS = 3). The live mirror still has STALL_DAYS = 3 (sync-app/lib/TeamRunner.php:171, used at 288 and 1642-1667), so stalled tickets wait 3 days. No ticket on the queue covers it (CEO, 2026-12-04 ~00:55 UTC).",
+    "source": "decisions/0180-organization-and-five-tier-governance.md (note 2026-12-02 13:40)",
+    "goal": "",
+    "done_when": "The stall step and its wording use 12 hours on the live site, byte-checked; a test proves a ticket idle 12 h at Priority 1 or 2 opens its Unstick ticket and one idle 11 h doesn't"
+   },
+   "n": 900,
+   "at": "2026-12-04T00:56:45Z"
   }
  ],
- "last_n": 899
+ "last_n": 900
 }
