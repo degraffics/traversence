@@ -35,6 +35,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Who commits
+        run: |
+          git config user.name "pm-batch"
+          git config user.email "pm-batch@users.noreply.github.com"
+
       - name: BATCH_API_KEY is set
         env:
           BATCH_API_KEY: ${{ secrets.BATCH_API_KEY }}
@@ -44,11 +49,6 @@ jobs:
             echo "::error::BATCH_API_KEY missing"
             exit 1
           fi
-
-      - name: Who commits
-        run: |
-          git config user.name "pm-batch"
-          git config user.email "pm-batch@users.noreply.github.com"
 
       - name: What was asked
         run: python3 tools/batch/pm_batch.py check

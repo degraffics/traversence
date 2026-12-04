@@ -106,7 +106,10 @@ class Workflow(unittest.TestCase):
     def test_key_check_step_names_the_error(self):
         y = (ROOT / '.github/workflows/batch.yml').read_text()
         self.assertIn('BATCH_API_KEY missing', y)
-        self.assertLess(y.index('name: BATCH_API_KEY is set'), y.index('name: Who commits'))
+        key = y.index('name: BATCH_API_KEY is set')
+        self.assertLess(y.index('name: Who commits'), key)
+        for step in ('name: What was asked', 'name: Submit', 'name: Poll', 'name: Fetch'):
+            self.assertLess(key, y.index(step))
 
 
 class Defer(unittest.TestCase):
