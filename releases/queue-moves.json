@@ -1,60 +1,6 @@
 {
  "moves": [
   {
-   "id": 205,
-   "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 603,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
-   "id": 206,
-   "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 604,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
-   "id": 14,
-   "design": {
-    "kind": "page",
-    "note": "Changes a page: no build until its mockup passes the design gate (decisions/0180 note of 2026-12-03, design before build; #151)."
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 605,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
-   "id": 15,
-   "design": {
-    "kind": "page",
-    "note": "Changes a page: no build until its mockup passes the design gate (decisions/0180 note of 2026-12-03, design before build; #151)."
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 606,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
-   "id": 16,
-   "design": {
-    "kind": "page",
-    "note": "Changes a page: no build until its mockup passes the design gate (decisions/0180 note of 2026-12-03, design before build; #151)."
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 607,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
-   "id": 115,
-   "design": {
-    "kind": "page",
-    "note": "Changes a page: no build until its mockup passes the design gate (decisions/0180 note of 2026-12-03, design before build; #151)."
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 608,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
    "id": 169,
    "design": {
     "kind": "page",
@@ -4217,7 +4163,79 @@
    },
    "n": 1002,
    "at": "2026-12-04T02:41:33Z"
+  },
+  {
+   "id": 218,
+   "record": {
+    "kind": "start",
+    "body": "Batch msgbatch_018yMpdyikDMUdUUUwe1wDQE submitted. Model(s): claude-sonnet-5-5. Jobs: cto-t4-218. Estimated cost: $0.09 (--max-usd 1.00)."
+   },
+   "session": "Batch (msgbatch_018yMpdyikDMUdUUUwe1wDQE)",
+   "n": 1003,
+   "at": "2026-12-04T02:43:23Z"
+  },
+  {
+   "id": 218,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_018yMpdyikDMUdUUUwe1wDQE ended 2026-12-04T02:46:53.204445+00:00. Cost for this ticket's jobs: $0.1000. BLANK: 0.\nOutput: research/ai-results/0182-releases/retake-410/cto-t4-218.md.\n[cto-t4-218] VERDICT: CHANGES\n\nPass:\n- (1) New look only. `retake` (BeforeAfter.php, retake body) requires `$v['phase'] === 'after-done'`, a verdict of pass or block (so never 'incomplete', 'waiting' or 'before-done'), a non-empty run URL, and a run URL not already in the item's detail. The tests cover each case (retake-410.php lines 33-40).\n- (2) Block withdraws. It goes through `Releases::checkedByAdvocates`, whose `ok === false` branch calls `selfWithdraw` and opens the ticket (Releases.php, checkedByAdvocates).\n- (3) Gates. A pass reaches `autoPublish`, which applies the pause (`held`), `agentGate`, `r"
+   },
+   "spend": {
+    "channel": "batch",
+    "usd": 0.1,
+    "note": "batch msgbatch_018yMpdyikDMUdUUUwe1wDQE"
+   },
+   "session": "Batch (msgbatch_018yMpdyikDMUdUUUwe1wDQE)",
+   "n": 1004,
+   "at": "2026-12-04T02:46:57Z"
+  },
+  {
+   "session": "CTO (5) (system agent, batch msgbatch_018yMpdyikDMUdUUUwe1wDQE)",
+   "id": 218,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO 5, bootstrap batch review under 0182's note A; Sonnet, $0.1000; research/ai-results/0182-releases/retake-410/cto-t4-218.md) of the #410 pipeline fix (BeforeAfter::retake, handoffs/retake-410/build): CHANGES. Holds: only a new after-done pass or block from a run the item doesn't name is taken; a block still withdraws; every autoPublish gate applies; no double publish; a failure in it never stops the check's own releases; PHP 8.0. Fix before live: (1) a verdict whose decision throws before the release is saved is decided every run: keep the taken run first; (2) honour the paused pipeline (Releases::held); (3) test that a release with no check item is left alone. Applied by the applier session; re-review follows.",
+    "role": "CTO"
+   },
+   "n": 1005,
+   "at": "2026-12-04T02:47:26Z"
+  },
+  {
+   "id": 218,
+   "record": {
+    "kind": "start",
+    "body": "Batch msgbatch_01VyciaUcjBnV3ARYx14wwhA submitted. Model(s): claude-sonnet-5-5. Jobs: cto-t4-218-recheck. Estimated cost: $0.09 (--max-usd 1.00)."
+   },
+   "session": "Batch (msgbatch_01VyciaUcjBnV3ARYx14wwhA)",
+   "n": 1006,
+   "at": "2026-12-04T02:47:30Z"
+  },
+  {
+   "id": 218,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_01VyciaUcjBnV3ARYx14wwhA ended 2026-12-04T02:48:47.106177+00:00. Cost for this ticket's jobs: $0.1006. BLANK: 0.\nOutput: research/ai-results/0182-releases/retake-410-recheck/cto-t4-218-recheck.md.\n[cto-t4-218-recheck] VERDICT: PASS\n\nPass:\n- Fix 1 (taken once). BeforeAfter.php, `retake` body: the run is written to `ba-retake:<id>` with REPLACE before `decideFn` or `Releases::checkedByAdvocates` is called, and a stored value equal to `$v['run']` skips the release. A decision that throws is therefore not repeated each run. Test: retake-410.php, the \"decision threw\" case (three runs, `$n === 1`).\n- Fix 2 (pause). `retake` skips a release when `Releases::held($pdo, $r) !== ''`, before it reads the verdict or the marker. A block therefore cannot withdraw while the pipeline is paused, and nothing is marked taken, "
+   },
+   "spend": {
+    "channel": "batch",
+    "usd": 0.1006,
+    "note": "batch msgbatch_01VyciaUcjBnV3ARYx14wwhA"
+   },
+   "session": "Batch (msgbatch_01VyciaUcjBnV3ARYx14wwhA)",
+   "n": 1007,
+   "at": "2026-12-04T02:48:53Z"
+  },
+  {
+   "session": "CTO (5) (system agent, batch msgbatch_01VyciaUcjBnV3ARYx14wwhA)",
+   "id": 218,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO 5, bootstrap batch review, second pass, $0.1006; research/ai-results/0182-releases/retake-410-recheck/): PASS. Fix before live: none. All three fixes hold (a verdict taken once even if deciding it throws, a paused pipeline takes none, a release with no check item is left alone). Suggested: keep the review hold flag; count a retaken look's minutes. Not tested: the real database and Releases gates. Sending the zip retake-410 now.",
+    "role": "CTO"
+   },
+   "n": 1008,
+   "at": "2026-12-04T02:49:11Z"
   }
  ],
- "last_n": 1002
+ "last_n": 1008
 }
