@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `evidence-use-232.zip` | 7e70581 Sync: 2026-12-04 01:00 UTC | pending |  | `app/lib/Identity.php`, `website/listing/api/evidence.php` | Ticket #232: evidence use follows freeze and queue, built on Sync: 2026-12-04 01:00 UTC Sent through git (releases/inbox). |
 | `claim-locations-231.zip` | 7e70581 Sync: 2026-12-04 01:00 UTC | pending |  | `website/listing/api/claim.php` | Ticket #231: closed claims list no locations, built on Sync: 2026-12-04 01:00 UTC Sent through git (releases/inbox). |
 | `resend-limit-229.zip` | 438ca83 Sync: 2026-12-04 00:58 UTC | pending |  | `website/api/auth/resend-confirmation.php` | Ticket #229: resend-confirmation capped per account, built on Sync: 2026-12-04 00:58 UTC Sent through git (releases/inbox). |
 | `upload-shutdown-235.zip` | 4e39744 Sync: 2026-12-04 00:55 UTC | pending |  | `website/api/upload.php` | Ticket #235: upload stop message hides file and line, built on Sync: 2026-12-04 00:55 UTC Sent through git (releases/inbox). |
