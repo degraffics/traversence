@@ -1,0 +1,49 @@
+{
+    "id": 423,
+    "title": "The Project Manager calls a session for one task (decisions/0182 release 2)",
+    "why": "decisions/0182 section 2. A new TaskCall builds the Task Brief for a Ready to run ticket and asks GitHub (repository_dispatch pm-task) to run .github/workflows/pm-task.yml, which runs one session for one task (apply, verify or collect) with turn, time and dollar limits, and posts the outcome back to the ticket. TeamRunner::route() routes code, then batch, then a session; QueueDispatch starts a call on a fetched answer, on a ticket becoming ready, and at the hourly offer; a task call may not stage, take, free, lane or withdraw a ticket. A timeout, refusal or failed check becomes an incident plus the PM's help request, never a retry. Kill switch pm_task_calls. No migration, no visitor-visible change.",
+    "proposals": "",
+    "zip": "pm-task-292.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/GaugeTasks.php": {
+            "sha": "ab0d31fb7214157c4a9aad49accc0394f5b93bad3105d8f0ca15137aefac852e",
+            "size": 79843,
+            "live_was": "7ae00a78a84c1dc416d324e58bd956a811433f2c7d24b3a70fd5c242201b7c5d"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "fb1d478750c6cfe653ab44f0e6d4180cf3ec768e6f92f25723c07c63e23172d4",
+            "size": 227952,
+            "live_was": "585d196da7cc7f0d71280a519508acfed61f5058649e5c6238944ac8d0eebc5c"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "0a575f2016c35652dd55e4739d5ff934cd29e86a2d0752515b8315538b862b3e",
+            "size": 17706,
+            "live_was": null
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "52044583e320e50add7499b59f3dab1620e9404132c926cb7060fc3b71e3ed55",
+            "size": 36053,
+            "live_was": "f29badf595f316818183e1e248361eb2c7948b439d29f1eb9504b0f63b596d9f"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-04T01:55:02+00:00",
+            "by": 0,
+            "msg": "Uploaded pm-task-292.zip: 4 files."
+        }
+    ]
+}
