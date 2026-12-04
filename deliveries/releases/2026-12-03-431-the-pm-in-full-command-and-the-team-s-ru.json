@@ -1,0 +1,66 @@
+{
+    "id": 431,
+    "title": "The PM in full command, and the Team's runner on by default (decisions/0182 release 3)",
+    "why": "decisions/0182 release 3 (#293, move 924), from Builder 2's applied batch answer (research/ai-results/0182-releases/r23b/r3-pm-command-924-b.md), on top of release 0 (agents-live-r0, #297, release #425). New PmCommand: the PM hears every record and stage move (onEvent), its backstop rides the drain, it obtains and chases Tier 3–5 approvals and acts when one is recorded, it reconciles on each event (a stalled stage, Live without a byte-check, an answer not applied) and flags the mismatch, and it counts every call's spend inside the set limits (pm_spend). A claim's silence returns by priority (P1 1 h, P2 4 h, else 12 h). Done needs the byte-check when a release is named. CHARTERS: 'spends only inside the set limits, every call counted'. Add-only migration (4 tables, safe twice). No visitor change; no money moves (R29). The 5-minute backstop: team_tick and queue_drain_tick at 5min in Scheduler::JOBS, team_tick out of QUIET (release 0's second half, held for #286's Scheduler.php).",
+    "proposals": "",
+    "zip": "pm-command-293.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/migrations/2026-12-04_pm_command.sql": {
+            "sha": "022fc3da5c15f5758eef77af897bde8d95bb6ed2f083291c6e8f63f157cad6d8",
+            "size": 1428,
+            "live_was": null
+        },
+        "app/lib/GaugeTasks.php": {
+            "sha": "0dbba735628e899e598b36c0ca427d0049456ce598b41f93d2075f5f14ff9f95",
+            "size": 81663,
+            "live_was": "c525df17773603e3f9e14134230efd9099ca59bf99861f3dc610c67f23cdae88"
+        },
+        "app/lib/Scheduler.php": {
+            "sha": "82df476ccdbfe01673cb04166835b359d5cc50bbcfdafdc0355f1d96097603ce",
+            "size": 39565,
+            "live_was": "1bec3920f9a144ad11813c93a1028f62e944aa45e6f68759d1055c1149e8271f"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "f1cbd92df27996cc9b304796536ea72b5e45ef9333fe7c7c25e79c370531c1e1",
+            "size": 236361,
+            "live_was": "f68b0e012067febc542935cf45806dced485fd621fe0b831c3f2dd44d8e224ee"
+        },
+        "app/lib/staging-tables.php": {
+            "sha": "19bc61b0c74e4883bc32398fb7e13d260ac0caaaff1ce9d67fd3a169cd3fc842",
+            "size": 32965,
+            "live_was": "4a9b8db4f6537e03dafc93f80a99f80565b5cdb3433be2b920404ed873e6a687"
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "872897a5fc870efaccb6846a0b1e59f51bb39fcc6679f5eeec44b30a7dcc5d88",
+            "size": 38678,
+            "live_was": "2fa97847d298e50fceda99550fe049e8f20b288880b7856a1a833abb0f3ba3d4"
+        },
+        "app/lib/PmCommand.php": {
+            "sha": "1c15cd414fb2240adb0386c8ce4b97487cbe358828528676d3c30ccdb2e57c98",
+            "size": 25320,
+            "live_was": null
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-04_pm_command.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-04T05:38:14+00:00",
+            "by": 0,
+            "msg": "Uploaded pm-command-293.zip: 7 files."
+        }
+    ]
+}
