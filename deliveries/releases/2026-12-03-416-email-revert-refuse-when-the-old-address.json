@@ -1,0 +1,34 @@
+{
+    "id": 416,
+    "title": "Email revert: refuse when the old address now belongs to another account",
+    "why": "revert.php wrote the pre-change address back without checking whether another account has taken it since. It now checks inside the same transaction (id != self, FOR UPDATE) before any write; on a hit nothing changes and the person gets a 409 telling them to contact support. Only the collision block; no other behaviour changes.",
+    "proposals": "",
+    "zip": "email-revert-collision-227.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "website/api/auth/email/revert.php": {
+            "sha": "772d2adb8463ceb3361d8498d6d127a9ee0cd5e2779d16d45dc01f27a78b6deb",
+            "size": 5694,
+            "live_was": "81879c7d32b51c1604d70757f332a9e8eb2e07cee01cc2d9e63799f52d9e5244"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-04T00:38:51+00:00",
+            "by": 0,
+            "msg": "Uploaded email-revert-collision-227.zip: 1 files."
+        }
+    ]
+}
