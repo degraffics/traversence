@@ -1280,6 +1280,9 @@ Videos come from YouTube or Vimeo, and once one plays, they can see your visit a
 ### Where do I change my privacy choices?
 On the [Privacy page](/privacy.php#choices), signed in or not, or in Privacy Settings → Your tools when you're signed in. Signed in, your choices follow you to any device you sign in on.
 
+### I used the link to undo an email change, but it said the address is now used by another account. What happened?
+The address you asked us to put back has since been registered to a different account, so we couldn't restore it to yours. Nothing on your account was changed by that click. Please email support@traversence.com and we'll help you secure your account.
+
 ### Can I sign in with Google?
 Yes, and with Apple, Microsoft or Facebook too. Their buttons are under the email and password on the sign-in and sign-up pages (each shows once it's switched on). Each tells us only your name, your email address and an ID for your account with them, never your password or anything else in that account. Apple may give a "Hide My Email" address that forwards to you. If you already have an account with the same confirmed email, you're signed into it. If you're new, you finish signing up as everyone does: confirm you're 18 or older, choose about verification and privacy, and agree to the terms. With a work or school Microsoft account, we email you a link to confirm your address, the same as signing up with a password. There's no password to choose; to sign in another way too, use **Forgot password?** to set one. To disconnect one, or to have your data deleted, see [Deleting your data](/data-deletion.php).
 
