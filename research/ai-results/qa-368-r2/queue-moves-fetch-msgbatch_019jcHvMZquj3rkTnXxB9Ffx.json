@@ -1,0 +1,14 @@
+[
+ {
+  "id": 368,
+  "record": {
+   "kind": "result",
+   "body": "Batch msgbatch_019jcHvMZquj3rkTnXxB9Ffx ended 2026-12-04T18:24:12.616184+00:00. Cost for this ticket's jobs: $0.0006. BLANK: 0.\nOutput: research/ai-results/qa-368-r2/qa-368-r2.md.\n[qa-368-r2] PASS\n\n1. Retired lanes never get set. `areaLane` maps it-manager to release-qa-lead, and any unknown or still-retired result falls to project-manager. A ticket on a retired lane is re-laned because the guard only skips tickets whose current lane is live.\n2. The first-read gap is closed. A ticket already on a live lane now reaches `holdMissing` and `continue`s, so it gets a hold if it lacks a goal or Done when. The hold is only written when the wording changes, so repeated runs don't churn `hold_at`.\n3. Gate rules are untouched. The diff changes no gate code; `gateRun` still clears the hold whe"
+  },
+  "spend": {
+   "channel": "batch",
+   "usd": 0.0006,
+   "note": "batch msgbatch_019jcHvMZquj3rkTnXxB9Ffx"
+  }
+ }
+]
