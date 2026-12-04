@@ -2,16 +2,6 @@
  "moves": [
   {
    "id": 213,
-   "adrs": [
-    "0180",
-    "0181"
-   ],
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 454,
-   "at": "2026-12-03T20:15:49Z"
-  },
-  {
-   "id": 213,
    "record": {
     "kind": "decision",
     "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): fix.\nPM (8): Rework for release #399 (approval matrix part 1, refunds). It protects money and touches 0180 \u00a74 territory 1, so Tier 4 review is required (standard \u00a74). Missing goal, done-when and due. Related to 194.\nMissing: goal, done_when, due, checklist_item\nProposed: goal: Money protected: refunds approved by the matrix; done when: Fixed build of #399 sent, CFO Tier 4 review recorded, checks pass, live.\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): Title is cut off. The ticket may overlap with 194, which is not yet resolved. Due date is missing.; plainer title: Refund approvals: fixed build of approval matrix part 1 (#399)\nSuggestions (not applied): Suggest a change to 0180 (Tier 4): record the CFO's review; confirm the overlap with 194 before Building.\nOperations & Policy Director (16): no rule broken.",
@@ -3934,7 +3924,18 @@
    },
    "n": 853,
    "at": "2026-12-04T00:30:46Z"
+  },
+  {
+   "session": "CIO (6) (session_01CXLi5kVHTohSH3VmMtz8Bz)",
+   "id": 227,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CIO): pass (condition F1 met: the Builder states revert.php carries only the collision block, no f02 password lock; the test's 'three original writes kept' still holds). F2 (admin-review item on a 409) stays a suggestion for Tier 3. Confirm at Implement: diff the shipped revert.php against the live copy shows no password_hash change.",
+    "role": ""
+   },
+   "n": 854,
+   "at": "2026-12-04T00:30:51Z"
   }
  ],
- "last_n": 853
+ "last_n": 854
 }
