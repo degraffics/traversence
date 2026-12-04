@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 235,
-   "record": {
-    "kind": "decision",
-    "body": "gap: no severity scale is set; see the suggestion route (#151; decisions/0180 line 428: audit findings never block). Not a blocker.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 615,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
    "id": 112,
    "hold": "Held until the CFO records the Tier 4 review (money, decisions/0180 \u00a74 territory 1; 0179). #151.",
    "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
@@ -4261,7 +4250,22 @@
    "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
    "n": 1014,
    "at": "2026-12-04T02:59:54Z"
+  },
+  {
+   "id": 297,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_012QQEuBGVVXZ6GU7CmNJAfZ ended 2026-12-04T03:01:26.434099+00:00. Cost for this ticket's jobs: $0.0368. BLANK: 0.\nOutput: research/ai-results/0182-releases/rqa-r0/rqa-t4-agents-live-r0-recheck2.md.\n[rqa-t4-agents-live-r0-recheck2] VERDICT: PASS\n\nPass:\n- recheck-excerpts.md:212 defines `public const RETENTION_QUIET_DAYS = 3;`. It is already on the live mirror and the release ships it. `TeamRunner::retentionFrom` (diff, the `$days >= self::RETENTION_QUIET_DAYS` line) and `applies()` for retention (lines 748-749) both resolve to it, so there is no undefined-constant fatal. This closes the one open finding.\n- The `applies()` guards (lines 684-749) hold against a second proposal. Each step checks `openProposal`, `dismissedBefore`, `proposedBefore` or `settledBefore`. This carries findings 1\u20136 from the earlier re-check unchan"
+   },
+   "spend": {
+    "channel": "batch",
+    "usd": 0.0368,
+    "note": "batch msgbatch_012QQEuBGVVXZ6GU7CmNJAfZ"
+   },
+   "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
+   "n": 1015,
+   "at": "2026-12-04T03:01:39Z"
   }
  ],
- "last_n": 1014
+ "last_n": 1015
 }
