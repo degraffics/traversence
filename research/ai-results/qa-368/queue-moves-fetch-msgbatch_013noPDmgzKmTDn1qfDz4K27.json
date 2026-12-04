@@ -1,0 +1,14 @@
+[
+ {
+  "id": 368,
+  "record": {
+   "kind": "result",
+   "body": "Batch msgbatch_013noPDmgzKmTDn1qfDz4K27 ended 2026-12-04T18:21:10.412963+00:00. Cost for this ticket's jobs: $0.0006. BLANK: 0.\nOutput: research/ai-results/qa-368/qa-368.md.\n[qa-368] FAIL\n\n1. **Hold coverage is partial.** `holdMissing` runs only after a ticket is laned in this pass. A planning ticket that already has a live lane hits the `continue` first and never gets a hold, even if its goal or Done when is blank. Ticket #368 requires that any such ticket gets a hold naming what's missing.\n2. **Tickets past the limit are skipped for holds.** The `$n >= $limit` break also stops hold checks for those tickets in that pass. They are picked up on a later pass only if they stay unlaned, so the hold is not guaranteed.\n3. **Stale comment and count.** `TeamRoster::LANES` now has "
+  },
+  "spend": {
+   "channel": "batch",
+   "usd": 0.0006,
+   "note": "batch msgbatch_013noPDmgzKmTDn1qfDz4K27"
+  }
+ }
+]
