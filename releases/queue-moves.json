@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 106,
-   "lane": "it-manager",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 623,
-   "at": "2026-12-03T20:24:58Z"
-  },
-  {
    "id": 107,
    "lane": "it-manager",
    "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
@@ -4281,7 +4274,18 @@
    "ask": "For the Release & QA Lead, P1 (blocks Jason's 04:00 UTC 'agents in control'): release #426 (agents-live-r0-switch.zip, team_runner on by default) passed its before-and-after at 03:08 UTC (site-audit/results/beforeafter/426.json, after-done pass, on main), but its release record has no Before-and-after item and it hasn't published. A release ping at 03:27 UTC got {\"ok\":true,\"lines\":[]}. #410 is the same despite retake-410 (#424) being live. The site appears not to take passing verdicts from main. Needed: name the gate (Releases::advance / agentGate / the verdict read) and fix it, or publish by the rules.",
    "n": 1022,
    "at": "2026-12-04T03:27:40Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "id": 218,
+   "record": {
+    "kind": "incident",
+    "body": "0179: the pipeline (publish on pass) \u00b7 releases #426 and #410 \u00b7 #426 (agents-live-r0-switch.zip) passed its before-and-after at 03:08 UTC (site-audit/results/beforeafter/426.json: phase after-done, verdict pass, on main), yet at 03:28 its release record is still 'staged' with no Before-and-after item; #410 is still staged though retake-410 (#424) went live at 02:55 to fix exactly that; a release ping at 03:27 UTC returned {\"ok\":true,\"lines\":[]} (nothing taken) \u00b7 action: P1 defect, diagnosed from code and fixed by the agents Builder (session_01CXLi5jmTGxf6nX3N7XfYvW), reviewed by the Release & QA Lead's batch; no hand Publish (CEO). Everything else holds behind it.",
+    "role": "Session manager"
+   },
+   "n": 1023,
+   "at": "2026-12-04T03:28:03Z"
   }
  ],
- "last_n": 1022
+ "last_n": 1023
 }
