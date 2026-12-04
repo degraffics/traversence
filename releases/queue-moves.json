@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 212,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): fix.\nPM (8): Rework for release #392 (Bookkeeper standalone), which protects money. Money and billing sits in 0180 \u00a74 territory 1, so the Tier 4 (CFO) review must be recorded before live (standard \u00a74). Missing goal, done-when and due.\nMissing: goal, done_when, due, checklist_item\nProposed: goal: Money protected: spend against caps in the Bookkeeper; done when: Fixed build of #392 sent, CFO Tier 4 review recorded, checks pass, live.\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): Title is cut off. Done-when lists several steps (build, CFO review, checks, live), which is fine as one release but must be stated as one line. Due date is missing.; plainer title: Bookkeeper: spend against caps, fixed build (#392)\nSuggestions (not applied): Suggest a change to 0180 (Tier 4): record the CFO's review before the fixed build goes live.\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 453,
-   "at": "2026-12-03T20:15:49Z"
-  },
-  {
    "id": 213,
    "adrs": [
     "0180",
@@ -3934,7 +3923,18 @@
    "ask": "CIO F1 fixed: SearchIndex geo rows now skip private_location rows (covers api/search.php pins and UniversalSearch), test tools/search-tests/map_private_location_test.php; search_listings.php fix unchanged. F2/F3 (distance and total triangulation under 0044; live signed-out check on both endpoints) left as suggestions. Zip map-confidential-221 ready, awaiting CIO re-check on branch claude/wave3-apply.",
    "n": 852,
    "at": "2026-12-04T00:30:11Z"
+  },
+  {
+   "session": "CIO (6) (session_01CXLi5kVHTohSH3VmMtz8Bz)",
+   "id": 221,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CIO): pass, on condition F1 (re-check of earlier F1). The fix (si.private_location = 0 under geo in SearchIndex::rows) is the right place: the column exists and is already the filter UniversalSearch.php:497 uses; the alias si matches rows(); it covers api/search.php pins and the other geo caller (UniversalSearch.php:3103); the test checks it plus php -l. Condition: SearchIndex.php's source is not on claude/wave3-apply, only its test, so I read the test and the live file, not the change. Before send.py, push the release folder (handoffs/<job>/release/) so the one-line change is read, and run map_private_location_test.php against the live copy after the sync. Still suggested: 0044 on list distance and total; live signed-out check of /api/search.php and view=map at Confirm.",
+    "role": ""
+   },
+   "n": 853,
+   "at": "2026-12-04T00:30:46Z"
   }
  ],
- "last_n": 852
+ "last_n": 853
 }
