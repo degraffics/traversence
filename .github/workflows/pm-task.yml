@@ -41,6 +41,17 @@ jobs:
         run: |
           git config --global user.name "PM task call"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: A verify call reads the live site first (read-only, as the test Executive)
+        if: github.event.client_payload.kind == 'verify'
+        env:
+          SITE: https://traversence.com
+          CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
+          READ: ${{ github.event.client_payload.read || 'queue' }}
+          OUT: live-read
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.48.2
+          npx playwright install --with-deps chromium
+          node tools/page-audit/live-read.mjs
       - id: claude
         uses: anthropics/claude-code-action@v1
         with:
