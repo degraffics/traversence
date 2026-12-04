@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "what": "Queue lanes follow 0180 G1: eight lanes, it-manager retired (read-only), release-qa-lead and data-trust-lead added",
-   "record": {
-    "kind": "decision",
-    "body": "Acceptance added (CEO on Jason's 'Is this not the PM's job?', 2026-12-03 ~20:51 UTC; 0180 lines 320, 325): when this ships, the PM agent (R2) re-routes every open it-manager ticket in code by G1's split (roles 20-22 to release-qa-lead, 23-25 to data-trust-lead), including moves 667/668. No session hand-moves them.",
-    "role": ""
-   },
-   "n": 686,
-   "at": "2026-12-03T20:51:18Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
    "what": "Incident: the CEO called the retired IT Manager (11) 'on standby' (0180 \u00a75 table read without its G1 note)",
    "record": {
     "kind": "decision",
@@ -4406,7 +4395,22 @@
    "session": "Batch (msgbatch_019jcHvMZquj3rkTnXxB9Ffx)",
    "n": 1085,
    "at": "2026-12-04T18:22:27Z"
+  },
+  {
+   "id": 368,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_019jcHvMZquj3rkTnXxB9Ffx ended 2026-12-04T18:24:12.616184+00:00. Cost for this ticket's jobs: $0.0006. BLANK: 0.\nOutput: research/ai-results/qa-368-r2/qa-368-r2.md.\n[qa-368-r2] PASS\n\n1. Retired lanes never get set. `areaLane` maps it-manager to release-qa-lead, and any unknown or still-retired result falls to project-manager. A ticket on a retired lane is re-laned because the guard only skips tickets whose current lane is live.\n2. The first-read gap is closed. A ticket already on a live lane now reaches `holdMissing` and `continue`s, so it gets a hold if it lacks a goal or Done when. The hold is only written when the wording changes, so repeated runs don't churn `hold_at`.\n3. Gate rules are untouched. The diff changes no gate code; `gateRun` still clears the hold whe"
+   },
+   "spend": {
+    "channel": "batch",
+    "usd": 0.0006,
+    "note": "batch msgbatch_019jcHvMZquj3rkTnXxB9Ffx"
+   },
+   "session": "Batch (msgbatch_019jcHvMZquj3rkTnXxB9Ffx)",
+   "n": 1086,
+   "at": "2026-12-04T18:24:31Z"
   }
  ],
- "last_n": 1085
+ "last_n": 1086
 }
