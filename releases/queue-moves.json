@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kntsJMoy7fLgSSyhy)",
-   "id": 200,
-   "record": {
-    "kind": "end",
-    "body": "r2 Builder hands off at the release boundary: #407 live; release 3 (R6/R10 docs, retire the hourly trigger) is next per the plan.",
-    "role": "",
-    "context_k": 160
-   },
-   "n": 512,
-   "at": "2026-12-03T20:20:28Z"
-  },
-  {
    "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
    "id": 200,
    "record": {
@@ -4074,7 +4062,21 @@
    },
    "n": 911,
    "at": "2026-12-04T01:11:19Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "Rules in the system (0182 \u00a73): one system_rules table generated from CLAUDE.md's R-lines and the decisions' dated notes, scoped into each Task Brief, with 'rule without a check' tickets",
+    "why": "decisions/0182 build order 3 (Jason, 2026-12-04 ~01:10 UTC: 'Move rules ... to the system'; CEO's order 01:11). Duplicate check: no open ticket covers a rules table; #187 (the site's ADR check of new tickets) is related, not the same.",
+    "source": "decisions/0182 \u00a73; open point: rules.json in this repo vs a site table (default: generated rules.json read by the site and send.py)",
+    "goal": "",
+    "priority": "1",
+    "done_when": "rules.json (or system_rules) is generated from CLAUDE.md and the decisions by a tested script; replaced rules are marked; a Task Brief lists only its in-scope rules with sources; each rule without a check opens one ticket"
+   },
+   "n": 912,
+   "at": "2026-12-04T01:12:19Z"
   }
  ],
- "last_n": 911
+ "last_n": 912
 }
