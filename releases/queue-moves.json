@@ -3,17 +3,6 @@
   {
    "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
    "id": 200,
-   "record": {
-    "kind": "result",
-    "body": "Confirmed action: the CEO disabled the hourly scheduled task trig_01RUjTxT7batJBjcUbPHKp5n at 20:26 UTC, as #200's approved plan named once releases 1\u20132 passed live (#403/#404, #407). Undo: re-enable it. O2 is set: option (a), the CEO's ruling at moves 115\u2013116; the r3 hand-off's 'open' is corrected in handoffs/session-manager.md (PR #1955). #200 closed: releases 1\u20133 done.",
-    "role": ""
-   },
-   "n": 644,
-   "at": "2026-12-03T20:26:05Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 200,
    "stage": "confirmation",
    "note": "All three releases done: r1 #403/#404, r2 #407, r3 docs PR #1952; trigger disabled 20:26 UTC.",
    "n": 645,
@@ -4310,7 +4299,22 @@
    "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
    "n": 1043,
    "at": "2026-12-04T05:38:42Z"
+  },
+  {
+   "id": 293,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_016FAEuoKzBqonbRS3hadstV ended 2026-12-04T05:39:23.856252+00:00. Cost for this ticket's jobs: $0.0158. BLANK: 0.\nOutput: research/ai-results/0182-releases/rqa-431/rqa-t4-431.md.\n[rqa-t4-431] VERDICT: PASS\n\nPass:\n- `staging-tables.php`, `OWN`: `pm_approvals`, `pm_flags`, `pm_watch` and `pm_spend` are added as staging's own, so staging refreshes never overwrite live's approvals, flags, watch list or spend ledger. This matters now that the runner runs on both sites. The change is a constant only and has no runtime effect or crash path.\n- `staging-tables.php`, `OWN`: the `team_runs` comment now says the runner runs on each site (live since decisions/0182 release 0). That matches the Scheduler change and the earlier ruling.\n- `Scheduler.php`, `team_tick` and `queue_drain_tick`: both mo"
+   },
+   "spend": {
+    "channel": "batch",
+    "usd": 0.0158,
+    "note": "batch msgbatch_016FAEuoKzBqonbRS3hadstV"
+   },
+   "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
+   "n": 1044,
+   "at": "2026-12-04T05:39:29Z"
   }
  ],
- "last_n": 1043
+ "last_n": 1044
 }
