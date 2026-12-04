@@ -1,13 +1,13 @@
 # Page tree
 
-Decision 0145 §1a. Generated from the live mirror on 2026-12-03 19:17 UTC (`9edb045`). Checked against the
+Decision 0145 §1a. Generated from the live mirror on 2026-12-04 07:17 UTC (`843aaad`). Checked against the
 register `site-audit/pages.md` (it replaced `routes.md`, P6). Columns: does the page load the session and the shell, does it draw the account bar, is it in
 `pages.md` / `archive.md`, and which decisions name its file.
 
 | Address | File | Session | Account bar | Listed | Decisions |
 |---|---|---|---|---|---|
 | `/admin/adminportal.php` | `website/admin/adminportal.php` | redirect | — | yes |  |
-| `/admin/api.php` | `website/admin/api.php` | redirect | yes | yes | 0143 |
+| `/admin/api.php` | `website/admin/api.php` | yes | yes | yes | 0143 |
 | `/admin/auto-imports.php` | `website/admin/auto-imports.php` | yes | yes | yes |  |
 | `/admin/chamber-builder.php` | `website/admin/chamber-builder.php` | **no** | **no** | yes |  |
 | `/admin/claims.php` | `website/admin/claims.php` | yes | yes | yes |  |
