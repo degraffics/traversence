@@ -146,7 +146,9 @@ def fetch_moves(batch_id, ended, per_ticket, out):
                  "Output: " + (", ".join(sorted(d['paths'])) or "none") + "."]
         for jid, txt in d['texts']:
             lines.append(f"[{jid}] {txt[:SNIPPET]}")
-        moves.append({"id": t, "record": {"kind": "result", "body": "\n".join(lines)[:8000]}})
+        # every call counted on its ticket (decisions/0182 Settled 2): the site's ledger counts it, or refuses it past $50 a month
+        moves.append({"id": t, "record": {"kind": "result", "body": "\n".join(lines)[:8000]},
+                      "spend": {"channel": "batch", "usd": round(d["cost"], 4), "note": f"batch {batch_id}"}})
     return moves
 
 
