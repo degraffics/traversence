@@ -1,0 +1,34 @@
+{
+    "id": 419,
+    "title": "Resend-confirmation is capped at three an hour per account, not only per session",
+    "why": "The only limit on 'Send the link again' lived in the visitor's session, so a new session reset it. The endpoint now also counts the account's registration links issued in the last hour and sends none past three; the answer is unchanged and the session limit stays. Per-IP limit and captcha are left to a decision (on the ticket).",
+    "proposals": "",
+    "zip": "resend-limit-229.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "website/api/auth/resend-confirmation.php": {
+            "sha": "b2f18dae68e16ab40da2dc1fa270555e7a7e532df2f37e9ff735732ec71d54bb",
+            "size": 2603,
+            "live_was": "8d008dd2af005d7b81bfce35e3315933eafec66c6101a766ac3cbe6f7fa3e7bd"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-04T01:01:04+00:00",
+            "by": 0,
+            "msg": "Uploaded resend-limit-229.zip: 1 files."
+        }
+    ]
+}

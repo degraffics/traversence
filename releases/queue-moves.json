@@ -1,31 +1,6 @@
 {
  "moves": [
   {
-   "id": 254,
-   "ask": "For the CFO (4), Tier 4 for money (0180 \u00a74, territory 1): please set this ticket's due date, within the Dec 22 code freeze already set (decisions/0181's note of 2026-12-03, item 4). Wave 3 live check (2026-12-03), area:gate-money. #151 job 1 sets no date itself (R3).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 508,
-   "at": "2026-12-03T20:17:59Z"
-  },
-  {
-   "id": 255,
-   "ask": "For the CFO (4), Tier 4 for money (0180 \u00a74, territory 1): please set this ticket's due date, within the Dec 22 code freeze already set (decisions/0181's note of 2026-12-03, item 4). Wave 3 live check (2026-12-03), area:gate-money. #151 job 1 sets no date itself (R3).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 509,
-   "at": "2026-12-03T20:17:59Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 200,
-   "record": {
-    "kind": "result",
-    "body": "Incident (R20): the Dec 2 CEO hand-off carried the Dec 2 Builder (session_01CXLi5ijK1EArAocfTuRAiN) as 'blocked on Jason', and the session managers since kept it there without a tier check. It wasn't Tier 5: its quarantine push needed no ruling, and Jason had to type 'push' himself (~20:15 UTC). The branch (claude/quarantine-wq-batch-line) is now pushed, and its files are byte-identical to PR #1816 in main (a9fd0abd), so there's nothing to merge. Session archived. Standing check added: every 'waiting on Jason' item is tier-checked before it reaches him (handoffs/session-manager.md, PR #1950).",
-    "role": ""
-   },
-   "n": 510,
-   "at": "2026-12-03T20:20:20Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kntsJMoy7fLgSSyhy)",
    "id": 200,
    "record": {
@@ -4062,7 +4037,40 @@
    },
    "n": 907,
    "at": "2026-12-04T00:59:30Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "id": 282,
+   "record": {
+    "kind": "start",
+    "body": "Batch msgbatch_012RyzQFEh29GNvoP3NH7Ctp submitted 01:01 UTC (Haiku, under $0.01): the draft only describes, in prose, tv_cb_wq_groups taking a list of sections for the View dropdown; this job writes that one function and its test. Everything else in t282b is applied as written, except the draft's own New ticket button and drafts markup, which are replaced by the live tv_cb_wq_tables/tv_cb_wq_drafts/TicketIntake (manager's instruction).",
+    "role": "Builder"
+   },
+   "n": 908,
+   "at": "2026-12-04T01:01:37Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "id": 285,
+   "record": {
+    "kind": "result",
+    "body": "Raw-JSON fix live: release #414 (releases-pages.zip) Live 00:59 UTC, byte-checked against Sync 01:00 UTC (deliveries/releases-pages.json, #2012); claims returned. #410's before-and-after re-run dispatched one at a time (before, then after), waiting until no other before-after run is in progress so staff one-time codes aren't shared (the overlap cause, move 855). Still held: the nav-json hardening (website/admin/api.php claim, handoffs/session-jobs/nav-json-fix.md) until #410 is judged.",
+    "role": "Session manager"
+   },
+   "n": 909,
+   "at": "2026-12-04T01:01:53Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "id": 282,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_012RyzQFEh29GNvoP3NH7Ctp fetched 01:05 UTC, cost $0.0008, no BLANK. Applied t282b (msgbatch_01RPQiGC7y8cBtzpwVcYW6Lq) as written, built in handoffs/work-queue-282/build; tests tools/wq282-tests pass. Dropped or changed against the live mirror: (1) the draft's own New ticket button, drafts and add form: the page calls the live forms, which I moved unchanged out of tv_cb_workqueue into tv_cb_wq_forms (pure move, shared by the card and the section); (2) the draft's tv_cb_wq_groups prose for the View dropdown, written by batch t282c; (3) one CSS rule hiding the card's folds (.wq2 .wq-secs) so the section shows one list, no folds; (4) the 'Mine' view has no mapping in code and shows the default groups: Suggest a change to decisions/0171 section 12: say what Mine means. Landing after sign-in and menu order not coded. Zip held: company-identity-2 (staged) carries manifests.php; sending when it is live.",
+    "role": "Builder"
+   },
+   "n": 910,
+   "at": "2026-12-04T01:05:42Z"
   }
  ],
- "last_n": 907
+ "last_n": 910
 }
