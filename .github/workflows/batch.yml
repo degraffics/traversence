@@ -1,6 +1,6 @@
 name: Batch on the record
 # decisions/0182 release 1, ticket #286 (widens move 879). The PM asks (AuditClock::batch → repository_dispatch 'pm-batch'
-# {jobs, ticket, max_usd}), or a person does (workflow_dispatch). Submit, record it on the ticket, poll with backoff
+# {jobs, ticket, max_usd, by, batch?}), or a person does (workflow_dispatch). Submit, record it on the ticket, poll with backoff
 # (1, 2, 4… min, capped at 10, 3 h), fetch, BLANK check, then commit the answers under research/ai-results/<name>/ with
 # the ticket's records (cost, BLANK, paths) in releases/queue-moves.json, the way beforeafter.yml commits its verdict.
 # A failure or timeout becomes an incident on the ticket (0182 §2.4), never a retry. Resume: batch=<id>.
@@ -34,6 +34,16 @@ jobs:
       RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: BATCH_API_KEY is set
+        env:
+          BATCH_API_KEY: ${{ secrets.BATCH_API_KEY }}
+        run: |
+          if [ -z "$BATCH_API_KEY" ]; then
+            echo "BATCH_API_KEY missing" > "$RUNNER_TEMP/pm-batch-why.txt"
+            echo "::error::BATCH_API_KEY missing"
+            exit 1
+          fi
 
       - name: Who commits
         run: |

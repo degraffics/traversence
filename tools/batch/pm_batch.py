@@ -22,6 +22,8 @@ TIMEOUT_MIN = 180
 CAP_MIN = 10
 RESULTS = 'research/ai-results'
 REL = 'releases/queue-moves.json'   # queue.py's REL
+MISSING_KEY = 'BATCH_API_KEY missing'
+SECRETS_URL = 'https://github.com/degraffics/traversence/settings/secrets/actions/new'
 
 
 def _tmp():
@@ -146,8 +148,12 @@ def blank(out):
 
 def incident_move(ticket, bid, why, run):
     who = f'Batch ({bid})' if bid else f'Batch (task #{ticket}, not sent)'
-    body = (f'0182: {who} · task #{ticket} · {why} · evidence: {run or "the workflow run"} · '
-            f'action: recorded for the Project Manager; batch.yml retries nothing (0182 §2.4)')
+    tail = 'action: recorded for the Project Manager; batch.yml retries nothing (0182 §2.4)'
+    if why == MISSING_KEY:
+        body = (f'0182: {who} · task #{ticket} · {MISSING_KEY} · evidence: {run or "the workflow run"} · '
+                f'Founder step (add the secret BATCH_API_KEY): {SECRETS_URL} · {tail}')
+    else:
+        body = (f'0182: {who} · task #{ticket} · {why} · evidence: {run or "the workflow run"} · {tail}')
     return {'id': int(ticket), 'session': who, 'record': {'kind': 'incident', 'body': body[:8000], 'role': 'batch.yml'}}
 
 
