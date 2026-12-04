@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 247,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): recordPayment touches the money territory, so Tier 4 review applies before live (\u00a74, territory 1), and it stays priority 1 with no band set (\u00a73a). Goal, done-when and due still need a person to set them (\u00a75).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, due, checklist_item, adrs\nProposed: goal: Recording a payment takes the payment lock (owner: Accounting Manager; measure: check passes on live; due to be set by a person); done when: Concurrent payments are recorded once on live, with the Tier 4 review recorded.\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): 'Payment lock' and 'recordPayment' are code names. The done-when adds the Tier 4 review, which is a gate, not the outcome.; plainer title: Two payments recorded at the same moment can clash\nSuggestions (not applied): Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (\u00a73a).\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 562,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
    "id": 248,
    "adrs": [
     "0180",
@@ -4124,7 +4113,17 @@
    "session": "Batch (msgbatch_013bujHhaprbfvuHCBPJWC4f)",
    "n": 961,
    "at": "2026-12-04T01:57:22Z"
+  },
+  {
+   "id": 286,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_013bujHhaprbfvuHCBPJWC4f ended 2026-12-04T01:59:06.932414+00:00. Cost for this ticket's jobs: $0.0009. BLANK: 0.\nOutput: research/ai-results/0182-releases/key2/t286key2.md.\n[t286key2] ```python\nimport json, os, pathlib, re, sys, tempfile, unittest\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\nimport pm_batch as pb\n\nROOT = pathlib.Path(__file__).resolve().parents[2]\n\n\nclass Inputs(unittest.TestCase):\n    def env(self, **k):\n        e = {'JOBS': 'research/batch/a.jsonl', 'TICKET': '286', 'MAX_USD': '10', 'BATCH_IN': ''}\n        e.update(k)\n        return e\n\n    def test_ok(self):\n        i = pb.inputs(self.env())\n        self.assertEqual((i['ticket'], i['name'], i['out']), (286, 'a', 'research/ai-results/a'))\n\n    def test_refused(self):\n        for k in ({'J"
+   },
+   "session": "Batch (msgbatch_013bujHhaprbfvuHCBPJWC4f)",
+   "n": 962,
+   "at": "2026-12-04T01:59:13Z"
   }
  ],
- "last_n": 961
+ "last_n": 962
 }
