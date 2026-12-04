@@ -6,13 +6,13 @@
     "zip": "evidence-use-232.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "planned",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
-    "plan_at": null,
-    "staged_at": null,
+    "plan_at": "2026-12-04 01:21:55",
+    "staged_at": "2026-12-04 01:21:57",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -28,12 +28,54 @@
         }
     },
     "migrations": [],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2026-12-04T01:21:57+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "2 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "4 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2026-12-04T01:08:03+00:00",
             "by": 0,
             "msg": "Uploaded evidence-use-232.zip: 2 files."
+        },
+        {
+            "at": "2026-12-04T01:08:05+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/evidence-use-232.zip (git 2d9991b479)."
+        },
+        {
+            "at": "2026-12-04T01:08:05+00:00",
+            "by": 0,
+            "msg": "Waiting for its before look: the advocates look at staging as it is, then it goes on staging (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-04T01:21:55+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-04T01:21:57+00:00",
+            "by": 0,
+            "msg": "Put on staging (2 files); its checks passed."
         }
     ]
 }

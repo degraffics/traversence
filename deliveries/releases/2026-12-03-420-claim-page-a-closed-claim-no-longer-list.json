@@ -6,13 +6,13 @@
     "zip": "claim-locations-231.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "planned",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
-    "plan_at": null,
-    "staged_at": null,
+    "plan_at": "2026-12-04 01:20:38",
+    "staged_at": "2026-12-04 01:20:40",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -23,12 +23,54 @@
         }
     },
     "migrations": [],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2026-12-04T01:20:41+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "1 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "4 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2026-12-04T01:07:02+00:00",
             "by": 0,
             "msg": "Uploaded claim-locations-231.zip: 1 files."
+        },
+        {
+            "at": "2026-12-04T01:07:03+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/claim-locations-231.zip (git c7d865f6c5)."
+        },
+        {
+            "at": "2026-12-04T01:07:04+00:00",
+            "by": 0,
+            "msg": "Waiting for its before look: the advocates look at staging as it is, then it goes on staging (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-04T01:20:38+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-04T01:20:41+00:00",
+            "by": 0,
+            "msg": "Put on staging (1 files); its checks passed."
         }
     ]
 }
