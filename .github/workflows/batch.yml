@@ -76,7 +76,21 @@ jobs:
         run: |
           python3 tools/batch/pm_batch.py commit --out "$OUT" --msg "Batch: task #$TICKET answers ($BATCH), $OUT"
 
-      # Tell the site the answer is ready (/api/queue-pull.php): waits for queue-ping.yml and queue-pull.php (see #286's note).
+      - name: Tell the site the answer is ready (/api/queue-pull.php)
+        if: always()
+        continue-on-error: true
+        run: |
+          url=https://traversence.com/api/queue-pull.php
+          cookie='humans_21909=1'   # the host's bot check (research/bluehost-bot-check-2026-11-15.md)
+          for try in 1 2 3; do
+            code=$(curl -sS -o out.txt -w '%{http_code}' -X POST --max-time 60 -A 'Mozilla/5.0 (compatible; TraversenceQueuePing/1.0)' -H 'Content-Type: application/json' -H 'Accept: application/json, */*' --data '{}' -b "$cookie" "$url" || echo 000)
+            echo "try $try: $code"; head -c 1500 out.txt; echo
+            if [ "$code" = 200 ] || [ "$code" = 404 ]; then exit 0; fi
+            if [ "$code" = 409 ]; then n=$(grep -o 'humans_[0-9]*=[0-9]*' out.txt | head -1); [ -n "$n" ] && cookie="$n"; fi
+            if [ "$code" = 429 ]; then sleep 25; continue; fi
+            sleep 10
+          done
+          echo "::warning::The site didn't apply the moves now; the next ping (10 minutes) will."
 
       - name: On a failure, an incident on the ticket (answers kept)
         if: failure()
