@@ -136,3 +136,8 @@ each, and archives each when its task ends.
   PM to keep things moving." The PM approves Tiers 1–2 itself. For Tiers 3–5 it obtains the approval: it asks the area's
   manager, the executive, or the Founder through a Decision Brief, chases it on the event and at the backstop, and acts
   the moment it is recorded. An approved plan authorizes its whole chain (R3a), so nothing waits for a second approval.
+
+**2026-12-04 ~01:30 UTC, Jason: "Settled."** He settled the two open parts on the CEO's defaults:
+(1) a task session starts through GitHub Actions (`claude-code-action` on the Max token), with the PM's brief and a limit
+on turns, time and cost per task; (2) the rules list is generated in this repo (`rules.json`) from CLAUDE.md and the
+decisions, and read by the site and by `send.py`, so both apply the same list.
