@@ -1,0 +1,34 @@
+{
+    "id": 432,
+    "title": "A passed release whose publish is refused is said and ticketed, never left Vetted (#218)",
+    "why": "P1 (the CEO, 2026-12-04): #410 (its review unfinished) and #426 (a file changed on live since it was built) passed their checks, but Releases::autoPublish had already set them Vetted when publish() refused them. The refusal was only returned as a line, so both sat Vetted with nothing retrying or saying it. Releases::refusedAtPublish now puts such a release back On staging (unless its migrations paused it, which shows as before), says the refusal on its record, and raises one Work-queue ticket under the release's own ticket with the way forward (build it again on the live copy and send it, naming the old zip under 'replaces'). Test: tools/piece3-tests/publish-refused.php 7/7. No migration, nothing a visitor sees, no money.",
+    "proposals": "",
+    "zip": "vetted-refusal.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Releases.php": {
+            "sha": "ed4f1075327d5b0f75b55457598f8e33bd876506cb0abeff2613d365d70b60ac",
+            "size": 174599,
+            "live_was": "96943a1523211e53e873c46bb012f8007740a155e2b5196cfb3ee4408bca457f"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-04T05:49:37+00:00",
+            "by": 0,
+            "msg": "Uploaded vetted-refusal.zip: 1 files."
+        }
+    ]
+}
