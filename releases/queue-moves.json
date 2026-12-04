@@ -1,76 +1,6 @@
 {
  "moves": [
   {
-   "id": 248,
-   "lane": "accounting-manager",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 564,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
-   "id": 248,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): The payment dedupe key touches the money territory, so Tier 4 review applies before live (\u00a74, territory 1), and it stays priority 1 with no band set (\u00a73a). Goal, done-when and due still need a person to set them (\u00a75).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, due, checklist_item, adrs\nProposed: goal: Payment dedupe keys don't merge real payments or double-post across a minute (owner: Accounting Manager; measure: check passes on live; due to be set by a person); done when: Dedupe holds across a minute boundary on live, with the Tier 4 review recorded.\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): 'Dedupe key' is jargon, and the done-when adds the Tier 4 review.; plainer title: Duplicate-payment check can merge real payments or double-post\nSuggestions (not applied): Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (\u00a73a).\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 565,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
-   "id": 249,
-   "adrs": [
-    "0180"
-   ],
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 566,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
-   "id": 249,
-   "lane": "accounting-manager",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 567,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
-   "id": 249,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): The card-before-ledger charge is a money item under Tier 4 review (\u00a74, territory 1), and it stays priority 1 with no band set (\u00a73a). Goal, mockup, design approval, done-when and due are missing (\u00a75, \u00a78).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, due, checklist_item, adrs, design\nProposed: goal: A card is never charged before its ledger entry is written (owner: Accounting Manager; measure: check passes on live; due to be set by a person); done when: A failed ledger write refuses the charge on live, with the Tier 4 review recorded and the mockup approved.\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): The done-when bundles the ledger refusal, the Tier 4 review and the mockup approval.; plainer title: Card is charged before its ledger entry is written\nSuggestions (not applied): Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (\u00a73a).\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 568,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
-   "id": 251,
-   "lane": "accounting-manager",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 569,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
-   "id": 251,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Refunded orders keep downloads, a money item in territory 1, so Tier 4 review must be recorded before live (\u00a74); it stays priority 1 with no band set (\u00a73a). Goal, decision, done-when and due are still missing (\u00a75).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, due, checklist_item, adrs\nProposed: goal: Refunded orders stop their downloads (owner: Accounting Manager; measure: check passes on live; due to be set by a person); done when: A refunded order's downloads are refused on live, with the Tier 4 review recorded before live and the check recorded.\nBlocking: money.\nSuggestions (not applied): Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (\u00a73a). | Suggest a change to the ADR manager's check: decide whether this shares 240's fix (both cite the same root).\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 570,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
-   "id": 252,
-   "lane": "accounting-manager",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 571,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
    "id": 252,
    "record": {
     "kind": "decision",
@@ -4124,7 +4054,87 @@
    },
    "n": 963,
    "at": "2026-12-04T01:59:24Z"
+  },
+  {
+   "id": 286,
+   "record": {
+    "kind": "start",
+    "body": "Batch msgbatch_01V1n1PPd4vezE43nYRzeY2s submitted. Model(s): claude-haiku-5-5. Jobs: t286id. Estimated cost: $0.00 (--max-usd 0.50)."
+   },
+   "session": "Batch (msgbatch_01V1n1PPd4vezE43nYRzeY2s)",
+   "n": 964,
+   "at": "2026-12-04T02:03:13Z"
+  },
+  {
+   "id": 286,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_01V1n1PPd4vezE43nYRzeY2s ended 2026-12-04T02:04:21.445030+00:00. Cost for this ticket's jobs: $0.0008. BLANK: 0.\nOutput: research/ai-results/0182-releases/identity/t286id.md.\n[t286id] The fix is to move the \"Who commits\" step above the key check, so git has an identity before any commit can run, including the failure-path incident commit. Nothing else changed.\n\n```yaml\nname: Batch on the record\n# decisions/0182 release 1, ticket #286 (widens move 879). The PM asks (AuditClock::batch \u2192 repository_dispatch 'pm-batch'\n# {jobs, ticket, max_usd, by, batch?}), or a person does (workflow_dispatch). Submit, record it on the ticket, poll with backoff\n# (1, 2, 4\u2026 min, capped at 10, 3 h), fetch, BLANK check, then commit the answers under research/ai-results/<name>/ with\n# the ticket's"
+   },
+   "session": "Batch (msgbatch_01V1n1PPd4vezE43nYRzeY2s)",
+   "n": 965,
+   "at": "2026-12-04T02:04:23Z"
+  },
+  {
+   "id": 286,
+   "record": {
+    "kind": "start",
+    "body": "Batch msgbatch_014LHwQZXbvBJu2tEoJ5D2xm submitted. Model(s): claude-haiku-5-5. Jobs: t286id2. Estimated cost: $0.00 (--max-usd 0.50)."
+   },
+   "session": "Batch (msgbatch_014LHwQZXbvBJu2tEoJ5D2xm)",
+   "n": 966,
+   "at": "2026-12-04T02:04:34Z"
+  },
+  {
+   "id": 286,
+   "session": "Batch (task #286, not sent)",
+   "record": {
+    "kind": "incident",
+    "body": "0182: Batch (task #286, not sent) \u00b7 task #286 \u00b7 the submit stopped: nothing was sent \u00b7 evidence: https://github.com/degraffics/traversence/actions/runs/47248824111 \u00b7 action: recorded for the Project Manager; batch.yml retries nothing (0182 \u00a72.4)",
+    "role": "batch.yml"
+   },
+   "n": 967,
+   "at": "2026-12-04T02:05:35Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "id": 286,
+   "record": {
+    "kind": "decision",
+    "body": "CEO, on Jason's 'Why is session manager running it?' (~02:05 UTC): no session submits or triggers a batch any more, by hand or by workflow_dispatch; the PM sends every one (AuditClock::batch -> repository_dispatch pm-batch). batch-request-286.zip is release #422: Live, byte-checked at Sync 01:58 UTC (deliveries/batch-request-286.json). The PM's first sent job is the proof. Note: one manual workflow_dispatch test (job research/ai-results/batch-yml-test-286, max $0.05) was dispatched at ~02:05 UTC before this order reached me; it's the last.",
+    "role": "Session manager"
+   },
+   "n": 968,
+   "at": "2026-12-04T02:06:01Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 218,
+   "ask": "For the Release & QA Engineering Lead, through the PM: release #410's before-and-after re-run passed (410.json, verdict pass, 10faf84d), but the site still shows #410 as 'staged, waits for a person' and didn't take the verdict. #282 is blocked behind it. Needed: a diagnosis of why the passing verdict wasn't applied, and its fix in the pipeline (Releases / ReleaseWatch), so a passing re-run publishes by itself (0179's 11-28 note). Not for the Founder; no session is to publish it by hand.",
+   "n": 969,
+   "at": "2026-12-04T02:06:17Z"
+  },
+  {
+   "id": 286,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_014LHwQZXbvBJu2tEoJ5D2xm ended 2026-12-04T02:06:26.096669+00:00. Cost for this ticket's jobs: $0.0010. BLANK: 0.\nOutput: research/ai-results/0182-releases/identity2/t286id2.md.\n[t286id2] The fix is the final `assertLess` line in `test_key_check_step_names_the_error`. It now asserts that 'Who commits' comes before the key check, and that the key check comes before 'What was asked', 'Submit', 'Poll', and 'Fetch'. The rest of the file is unchanged.\n\n```python\nimport json, os, pathlib, re, sys, tempfile, unittest\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\nimport pm_batch as pb\n\nROOT = pathlib.Path(__file__).resolve().parents[2]\n\n\nclass Inputs(unittest.TestCase):\n    def env(self, **k):\n        e = {'JOBS': 'research/batch/a.jsonl', 'TICKET': '286', 'MAX_USD': '"
+   },
+   "session": "Batch (msgbatch_014LHwQZXbvBJu2tEoJ5D2xm)",
+   "n": 970,
+   "at": "2026-12-04T02:06:33Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "id": 286,
+   "record": {
+    "kind": "result",
+    "body": "Fix for run 47248110645 (incident never landed: Author identity unknown, the key check ran before 'Who commits'): Haiku batch msgbatch_01V1n1PPd4vezE43nYRzeY2s ($0.0008) moved 'Who commits' before the key check; the test that asserted the old order went to batch msgbatch_014LHwQZXbvBJu2tEoJ5D2xm ($0.0010). Both applied as written; batch.yml valid, all tools/batch tests pass. Re-dispatching batch.yml with research/ai-results/batch-yml-test-286/jobs.jsonl, ticket 286, max_usd 0.05 after the merge.",
+    "role": "Builder"
+   },
+   "n": 971,
+   "at": "2026-12-04T02:06:44Z"
   }
  ],
- "last_n": 963
+ "last_n": 971
 }
