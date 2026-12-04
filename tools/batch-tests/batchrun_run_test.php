@@ -22,7 +22,7 @@ putenv('TV_TEST=1');
 /** A PDO that records every statement and answers the few queries BatchRun makes. */
 class StubStmt extends PDOStatement { public $v; public $rc = 1; public function __construct() {} public function execute($a = null): bool { return true; } public function fetch($m = 0, $o = 0, $x = 0): mixed { return $this->v; } public function fetchColumn($c = 0): mixed { return $this->v; } public function fetchAll($m = 0, ...$a): array { return $this->v ?? []; } public function rowCount(): int { return $this->rc; } }
 class StubPDO extends PDO {
-    public array $log = []; public int $month = 0; public $open = false; public int $rc = 1; public array $due = [];
+    public array $log = []; public int $month = 0; public $open = false; public int $rc = 1; public ?int $rcSettle = null; public array $due = [];
     public function __construct() {}
     private function stmt(string $sql, array $a = []): StubStmt {
         $this->log[] = [$sql, $a]; $s = new StubStmt();
@@ -35,7 +35,7 @@ class StubPDO extends PDO {
         return $s;
     }
     #[\ReturnTypeWillChange] public function query($sql, $m = null, ...$a) { return $this->stmt($sql); }
-    #[\ReturnTypeWillChange] public function prepare($sql, $o = []) { $self = $this; return new class($self, $sql) extends StubStmt { public function __construct(public $p, public $q) {} public function execute($a = null): bool { $this->p->log[] = [$this->q, (array) $a]; $this->p->last = $this->q; return true; } public function fetch($m = 0, $o = 0, $x = 0): mixed { return str_contains($this->q, 'ticket = ? AND jobs_path = ?') ? $this->p->open : false; } public function rowCount(): int { return str_starts_with(ltrim($this->q), 'UPDATE') ? $this->p->rc : 1; } }; }
+    #[\ReturnTypeWillChange] public function prepare($sql, $o = []) { $self = $this; return new class($self, $sql) extends StubStmt { public function __construct(public $p, public $q) {} public function execute($a = null): bool { $this->p->log[] = [$this->q, (array) $a]; $this->p->last = $this->q; return true; } public function fetch($m = 0, $o = 0, $x = 0): mixed { return str_contains($this->q, 'ticket = ? AND jobs_path = ?') ? $this->p->open : false; } public function rowCount(): int { if (!str_starts_with(ltrim($this->q), 'UPDATE')) return 1; return str_contains($this->q, "status = 'done'") && $this->p->rcSettle !== null ? $this->p->rcSettle : $this->p->rc; } }; }
     public function lastInsertId($n = null): string|false { return '7'; }
     public ?string $last = null;
     public function sqls(): string { return implode("\n", array_map(fn ($l) => $l[0], $this->log)); }
@@ -68,6 +68,8 @@ $t(str_contains($pdo->sqls(), 'cost_micros = 0') && !str_contains($pdo->sqls(), 
 $t(str_contains($why, 'limit') && !str_contains($pdo->sqls(), 'INSERT INTO'), 'the month\'s $50 stops a submit that would pass it');
 [$why, $pdo] = $run(fn ($m, $u, $j) => [200, json_encode(['id' => 'b'])], ['month' => 0]);
 $t($why === '', 'an empty month sends');
+[$why, $pdo] = $run(fn ($m, $u, $j) => [200, json_encode(['id' => 'b'])], ['month' => 49000000]);
+$t($why === '', 'a month with room for the estimate still sends (the estimate here is about $0.0006)');
 // a file already out is not sent twice
 [$why, $pdo] = $run(fn ($m, $u, $j) => [200, '{}'], ['open' => ['batch_id' => 'msgbatch_old', 'status' => 'sent']]);
 $t(str_contains($why, 'already out') && !str_contains($pdo->sqls(), 'INSERT INTO'), 'a duplicate submit is refused before anything is reserved');
@@ -78,8 +80,8 @@ $t(str_contains(BatchRun::submit($p2, 'r/j.jsonl', 286, 1.0), 'ticket 5'), 'a jo
 $batchBody = json_encode(['processing_status' => 'ended', 'results_url' => 'https://r/u']);
 $answers = json_encode(['custom_id' => 'a', 'result' => ['type' => 'succeeded', 'message' => ['stop_reason' => 'end_turn', 'usage' => ['input_tokens' => 1000, 'output_tokens' => 500], 'content' => [['type' => 'text', 'text' => 'an answer']]]]]);
 $due = [['id' => 7, 'ticket' => 286, 'batch_id' => 'msgbatch_x', 'name' => 'j', 'jobs' => json_encode(['a' => 'claude-haiku-5-5']), 'tries' => 0, 'created_at' => gmdate('Y-m-d H:i:s'), 'est_micros' => 500000]];
-$tick = function (int $rc) use ($batchBody, $answers, $due) {
-    $GLOBALS['pdo'] = $pdo = new StubPDO(); $GLOBALS['notes'] = []; $pdo->due = $due; $pdo->rc = $rc;
+$tick = function (int $rc, ?int $rcSettle = null) use ($batchBody, $answers, $due) {
+    $GLOBALS['pdo'] = $pdo = new StubPDO(); $GLOBALS['notes'] = []; $pdo->due = $due; $pdo->rc = $rc; $pdo->rcSettle = $rcSettle;
     BatchRun::$fake = fn ($m, $u, $j) => str_contains($u, 'https://r/u') ? [200, $answers] : [200, $batchBody];
     BatchRun::$save = fn ($p, $t, $m) => ['ok' => true];
     return [BatchRun::tick($pdo), $pdo];
@@ -87,7 +89,9 @@ $tick = function (int $rc) use ($batchBody, $answers, $due) {
 [$out, $pdo] = $tick(1);
 $t(count(array_filter($GLOBALS['notes'], fn ($n) => $n[1] === 'result')) === 1 && str_contains($pdo->sqls(), "status = 'done'"), 'an ended batch is settled and the result recorded once');
 [$out, $pdo] = $tick(0);
-$t(count(array_filter($GLOBALS['notes'], fn ($n) => $n[1] === 'result')) === 0, 'a claim or settle that lost the race records nothing');
+$t(count(array_filter($GLOBALS['notes'], fn ($n) => $n[1] === 'result')) === 0 && !str_contains($pdo->sqls(), "status = 'done'"), 'a claim that lost the race works on nothing');
+[$out, $pdo] = $tick(1, 0);   // the claim wins, the settle loses: nothing is recorded twice
+$t(count(array_filter($GLOBALS['notes'], fn ($n) => $n[1] === 'result')) === 0 && str_contains($pdo->sqls(), "status = 'done'") && str_contains(implode(' ', $out), 'already settled'), 'a settle that lost the race records nothing and says it was already settled');
 // the backoff and a batch still running
 $GLOBALS['pdo'] = $pdo = new StubPDO(); $pdo->due = $due; BatchRun::$fake = fn () => [200, json_encode(['processing_status' => 'in_progress'])];
 $o = BatchRun::tick($pdo);
