@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 247,
-   "ask": "For the CFO (4), Tier 4 for money (0180 \u00a74, territory 1): please set this ticket's due date, within the Dec 22 code freeze already set (decisions/0181's note of 2026-12-03, item 4). Wave 3 live check (2026-12-03), area:gate-money. #151 job 1 sets no date itself (R3).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 501,
-   "at": "2026-12-03T20:17:59Z"
-  },
-  {
    "id": 248,
    "ask": "For the CFO (4), Tier 4 for money (0180 \u00a74, territory 1): please set this ticket's due date, within the Dec 22 code freeze already set (decisions/0181's note of 2026-12-03, item 4). Wave 3 live check (2026-12-03), area:gate-money. #151 job 1 sets no date itself (R3).",
    "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
@@ -4031,7 +4024,18 @@
    },
    "n": 900,
    "at": "2026-12-04T00:56:45Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "id": 282,
+   "record": {
+    "kind": "decision",
+    "body": "CEO correction (2026-12-04 ~00:55 UTC), recorded here because move 879's ticket has no number yet: items 2 and 3 of the earlier order are cancelled. The PM agent is live (QueueDispatch.php owns tickets, gates Planning->Building, drains every 10 minutes, offers ready tickets via build-requests.json; TicketIntake.php has the PM's conversation at Create new ticket). Order stays: batch-visibility (move 879), then #282. Sessions stop moving tickets by hand where the PM does it (take, stage, lane) and only record; work is picked up from build-requests.json's ready_to_run. msgbatch_019yWwkah6SDbQirpACsVmaS (submitted before the correction) is read against the live mirror under R3; only what isn't live is applied.",
+    "role": "Session manager"
+   },
+   "n": 901,
+   "at": "2026-12-04T00:56:48Z"
   }
  ],
- "last_n": 900
+ "last_n": 901
 }
