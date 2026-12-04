@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 211,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): fix.\nPM (8): Release #387 was rolled back and is stuck at Vetted, so the stall rule (standard \u00a78, 12 hours) applies. Its checklist link is after launch, so it is logged. Missing goal, done-when, due and checklist item.\nMissing: goal, done_when, due, checklist_item\nCognitive Load & Simplicity Guardian (15): Title is garbled and cut off, and it does not say what needs doing. Done-when is missing.; plainer title: Release #387 rolled-back build is stuck at Vetted\nSuggestions (not applied): Suggest a change to 0181 (priority note): the stall is for the PM's stall step, not this audit.\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 451,
-   "at": "2026-12-03T20:15:49Z"
-  },
-  {
    "id": 212,
    "adrs": [
     "0180",
@@ -3937,7 +3926,18 @@
    },
    "n": 850,
    "at": "2026-12-04T00:29:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hURHTdhUJJnGjGfgc)",
+   "id": 218,
+   "record": {
+    "kind": "incident",
+    "body": "R24/R26 (live harm): the admin's one endpoint (api.php) \u00b7 it answers a browser that follows Open staging, a download or the CP 575 link with raw JSON when the action fails; #410 (#218) added the doc link and a catch that handled only RuntimeException \u00b7 Jason saw {\"ok\":false,\"error\":{\"code\":\"error\"...} on staging.trvgo.us ~00:20 UTC 2026-12-04; cause from code paths, staging's log unreadable from a build session \u00b7 action: fix built with test tools/release-tests/nav-fail.php, held by #410's own file claim, patches in handoffs/session-jobs/nav-json-fix/ for #410's resend (company-identity-3). Lesson lives in that test.",
+    "role": ""
+   },
+   "n": 851,
+   "at": "2026-12-04T00:29:43Z"
   }
  ],
- "last_n": 850
+ "last_n": 851
 }
