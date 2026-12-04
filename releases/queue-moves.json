@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 107,
-   "lane": "it-manager",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 624,
-   "at": "2026-12-03T20:24:58Z"
-  },
-  {
    "id": 113,
    "lane": "it-manager",
    "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
@@ -4285,7 +4278,18 @@
    },
    "n": 1023,
    "at": "2026-12-04T03:28:03Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jmTGxf6nX3N7XfYvW)",
+   "id": 218,
+   "record": {
+    "kind": "result",
+    "body": "Publish-on-pass, #426 and #410: diagnosis from the live code (Sync 02:57), not confirmed on live. BeforeAfter::step reads a verdict only while its 'ba:<id>' waiting entry exists. advance() returns [] with no line only when GET_LOCK('tv_rel_ba') is held elsewhere: cause (a), a stuck connection. Or 'ba:426' was cleared undecided, and retake() skips a release with no item (the CTO's fix 3 on #424): cause (b). Needed to settle it: a live read of site_release_settings 'ba:%' and IS_USED_LOCK('tv_rel_ba'). This session can't read live-read artifacts (blob host blocked). The fix for (b) is prepared, not sent: handoffs/ba-retake-noitem/. It reverses fix 3 for that narrow case, so it needs its Tier 4 review first. #410 jammed before release 0, so #425 isn't the cause.",
+    "role": "Builder"
+   },
+   "n": 1024,
+   "at": "2026-12-04T03:39:12Z"
   }
  ],
- "last_n": 1023
+ "last_n": 1024
 }
