@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 146,
-   "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 600,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
    "id": 147,
    "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
    "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
@@ -4201,7 +4194,18 @@
    "session": "Batch (msgbatch_01WeZuEfSqkRLcPd3gJan3iq)",
    "n": 999,
    "at": "2026-12-04T02:39:36Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "what": "0182 release 0: prove the system runs (team_runner state read from the site; one test ticket end to end on staging)",
+   "record": {
+    "kind": "decision",
+    "body": "Send order to hold 04:00 UTC (CEO ~02:39 UTC, on Jason's 'release-0, 1, 2, 3 by 9pm'): one release on staging at a time (0179's parallel order not live), smallest first: (1) the #410 pipeline fix (Builder 2), so #410 publishes itself; (2) R1 #286 site batch path (CFO batch verdict, then send; it needs #410's files free); (3) R3 #293 + agents-in-control (session_01CXLi5jmTGxf6nX3N7XfYvW, building on Builder 2's applied #293); (4) R2 #292 is ALREADY LIVE (release #423, byte-checked at Sync 02:14 UTC), so only additions, if any, go last. ~03:40 UTC: the end-to-end test ticket through what's live (PM gate -> agent step -> Tier 4 batch verdict -> publish -> sync), recorded here. Blocker: the team_runner switch can only be set from staging's Switches page (staff sign-in); no session can set it, and a staging refresh resets it.",
+    "role": "Session manager"
+   },
+   "n": 1000,
+   "at": "2026-12-04T02:39:52Z"
   }
  ],
- "last_n": 999
+ "last_n": 1000
 }
