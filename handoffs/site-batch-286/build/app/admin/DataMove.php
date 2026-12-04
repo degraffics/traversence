@@ -12,7 +12,7 @@ final class DataMove
     /** The groups, in order. Each: [name, tables, ready to move (the code reads them through Database::t())]. */
     public const GROUPS = [
         1 => ['Workflows, Pulse and permissions', ['wf_workflows', 'wf_versions', 'wf_items', 'wf_history', 'pulse_marks', 'pulse_notes', 'pulse_posts', 'pulse_settings', 'admin_permissions', 'admin_edit_log', 'job_runs'], true],
-        2 => ['QuickBooks keys', ['qb_connection', 'qb_settings'], true],
+        2 => ['QuickBooks keys', ['qb_connection', 'qb_settings', 'company_identity', 'company_identity_log' /* the company's sealed EIN and its log (Work-queue #218), read through Database::t() */], true],
         3 => ['Staff and access', ['staff_accounts', 'staff_log', 'staff_recovery_codes', 'staff_settings', 'admin_access', 'role_grants', 'role_log', 'role_perms', 'audit_log'], true],
         4 => ['The data pipeline', ['crawl_jobs', 'crawl_targets', 'crawler_raw_index', 'crawler_sources', 'reference_sources', 'source_facts', 'identity_jobs', 'irs_loads', 'irs_orgs', 'npi_loads', 'npi_orgs', 'rec_loads', 'landmark_loads', 'ai_jobs', 'ai_batches'], true],
         5 => ['Our sales', ['prospects', 'prospect_log', 'sales_cards', 'sales_territories', 'lead_scores', 'vendor_orders', 'vendor_jobs', 'products', 'order_inbox', 'crm_customers', 'crm_tags', 'crm_customer_tags', 'crm_notes', 'crm_sync', 'commerce_settings', 'tax_rates', 'ship_rules', 'price_lists', 'price_list_rules', 'plan_features'], true],

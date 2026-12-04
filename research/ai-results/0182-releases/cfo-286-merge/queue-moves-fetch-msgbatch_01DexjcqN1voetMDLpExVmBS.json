@@ -1,0 +1,14 @@
+[
+ {
+  "id": 286,
+  "record": {
+   "kind": "result",
+   "body": "Batch msgbatch_01DexjcqN1voetMDLpExVmBS ended 2026-12-04T05:25:56.417924+00:00. Cost for this ticket's jobs: $0.0098. BLANK: 0.\nOutput: research/ai-results/0182-releases/cfo-286-merge/cfo-t4-286-merge.md.\n[cfo-t4-286-merge] VERDICT: PASS\n\nPass:\n- merge.patch, app/admin/DataMove.php (group 2, 'QuickBooks keys'): the only change is #429's two identity tables, `company_identity` and `company_identity_log`, added to a table list, alongside `qb_connection` and `qb_settings`. This is data-move bookkeeping and adds no code that touches money. It does not alter how payment keys are held. `QuickBooksPay::guardReal()` and the connector refusal in 0180 §4.1 are untouched, and R29 holds.\n- merge.patch, app/lib/staging-tables.php (`NEVER`): the same two tables are added to the never-copied list, so the sealed EIN, its CP 575 "
+  },
+  "spend": {
+   "channel": "batch",
+   "usd": 0.0098,
+   "note": "batch msgbatch_01DexjcqN1voetMDLpExVmBS"
+  }
+ }
+]

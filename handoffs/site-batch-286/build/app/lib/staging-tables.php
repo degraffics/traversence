@@ -91,6 +91,7 @@ final class StagingTables
 
     /** Never copied: empty on staging (StagingSite::EMPTY_TABLES and live's own records of staging and releases). */
     public const NEVER = ['twilio_texts' /* texts to the claim Verify number: senders' phones (#203, the CIO's F3) */, 'tv_vectors' /* Supabase's, not MySQL: the vector index (Vectors.php), never copied */, 'comms_mailboxes', 'comms_mail', 'push_subs' /* connected mailboxes' sealed passwords and private mail, and push devices (decisions/0172 §4.6, §4.7): staging never connects or pushes */, 'vault_meta', 'vault_creds', 'vault_items', 'vault_ext', 'vault_log', 'email_confirmations', 'user_otp_challenges', 'user_identities', 'two_step_devices',
+        'company_identity', 'company_identity_log' /* the company's sealed EIN, its CP 575 and who saw them (Work-queue #218): never on staging */,
         'staff_recovery_codes', 'staff_mail_requests' /* Can't get the email? requests: sign-in recovery (Release 3f B8) */, 'guest_devices', 'support_grants', 'page_cache', 'staging_state', 'site_releases', 'site_release_settings', 'stg_outbox', 'identities'];
 
     /**
