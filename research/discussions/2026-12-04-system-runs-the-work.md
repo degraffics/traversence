@@ -1,6 +1,6 @@
 # Discussion draft: the system runs the work; sessions are task calls the PM makes
 
-Status: **discussion with Jason, not a decision** (he said 2026-12-04: "It is not a decision yet we are conversational discuss this. Once we form our thoughts and agree we can write it as a decision and issue a ticket."). Started (Jason, 2026-12-04 ~01:10 UTC, to the CEO: "write this for the system to manage, and how the PM calls
+Status: **became decisions/0182 (accepted 2026-12-04)**; was a discussion with Jason (he said 2026-12-04: "It is not a decision yet we are conversational discuss this. Once we form our thoughts and agree we can write it as a decision and issue a ticket."). Started (Jason, 2026-12-04 ~01:10 UTC, to the CEO: "write this for the system to manage, and how the PM calls
 sessions for specific tasks. Move rules, recurring processes, and reporting to the system, so it doesn't tax usage and is
 localized and consistent in a way that sessions fail to be. Consider this the most important concept we need fleshed out
 and built asap."). Drafted by the CEO (session_01CXLi5ikaekh9wqHbiZfE3e). It is his stated direction, so it is the ruling
@@ -121,3 +121,23 @@ each, and archives each when its task ends.
   the Max token, per 0180 §6; the per-task caps bound it either way.
 - Whether `system_rules` lives on the site or as a generated file in this repo that the site reads. Default: generated
   in this repo (`rules.json`), read by the site and by `send.py`, so both apply the same list.
+
+## Discussion log
+
+**2026-12-04 ~01:25 UTC, Jason, on the CEO's seven adjustments to the PM:**
+- "speed is important, action triggers, 5 mins checks, nothing should sit unnecessarily." Every step runs on its event.
+  The backstop sweep runs every 5 minutes, not 10. A fetched batch answer goes to apply the moment it lands, not "within a day".
+- "We've set spend limits, so allowances, review and confirm." The PM spends inside the limits already set, with no new
+  allowance. What's set: sessions on Claude Max (0180 header line 11; R6: about $10 an hour per session, then stopped);
+  the Batch API at $50 a month (0180:306, Jason 2026-12-03, "A"); the platform's $40 AI cap (`Thresholds::ai_month_usd`,
+  0180:389); the CEO's $20. The agents' separate $40 isn't built (0180:10). The `never: spends` line in
+  `TeamRunner::CHARTERS` and "every step is $0" have to change to "spends only inside these limits, every call counted".
+- "the tier process allows PM to get approvals for t3-5 as well the direct t1 and 2 levels, so authorized decisions allow
+  PM to keep things moving." The PM approves Tiers 1–2 itself. For Tiers 3–5 it obtains the approval: it asks the area's
+  manager, the executive, or the Founder through a Decision Brief, chases it on the event and at the backstop, and acts
+  the moment it is recorded. An approved plan authorizes its whole chain (R3a), so nothing waits for a second approval.
+
+**2026-12-04 ~01:30 UTC, Jason: "Settled."** He settled the two open parts on the CEO's defaults:
+(1) a task session starts through GitHub Actions (`claude-code-action` on the Max token), with the PM's brief and a limit
+on turns, time and cost per task; (2) the rules list is generated in this repo (`rules.json`) from CLAUDE.md and the
+decisions, and read by the site and by `send.py`, so both apply the same list.

@@ -6,27 +6,29 @@
     "zip": "upload-shutdown-235.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-04 01:16:56",
     "staged_at": "2026-12-04 01:16:58",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-04 01:29:02",
+    "live_at": "2026-12-04 01:29:02",
     "files": {
         "website/api/upload.php": {
             "sha": "49e674818f4dc0bd0d677d4d85a0ae954c7e5da510d645d72ff13491a715d064",
             "size": 4755,
-            "live_was": "8035ba02fe27010d36cae7e4c1b3d9d9a56d89efc2ce4edab9d2a598bf1f941f"
+            "live_was": "8035ba02fe27010d36cae7e4c1b3d9d9a56d89efc2ce4edab9d2a598bf1f941f",
+            "existed": true,
+            "old_sha": "8035ba02fe27010d36cae7e4c1b3d9d9a56d89efc2ce4edab9d2a598bf1f941f"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-04T01:16:58+00:00",
+        "where": "live",
+        "at": "2026-12-04T01:29:05+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -36,7 +38,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -76,6 +78,31 @@
             "at": "2026-12-04T01:16:58+00:00",
             "by": 0,
             "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2026-12-04T01:17:00+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-04T01:29:02+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-04T01:29:02+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-04T01:29:02+00:00",
+            "by": 0,
+            "msg": "Published: 1 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-04T01:29:05+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
