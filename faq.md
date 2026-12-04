@@ -941,6 +941,7 @@ you tick it. Then sign in. Change any of them later in Privacy Settings.
 ### I didn't get the email to confirm my account.
 Check your spam folder first. Then go to **Sign in**, type your email and password, and tap **Send the link again**. Each
 link works for 24 hours; the newest one is the one to use.
+We send at most three of these an hour for an account (the same for password-reset links), so if one doesn't come, check spam and wait an hour before asking again.
 
 ### Can I use Traversence without an account?
 Yes. Browse, search, share and see a QR code without one, and like a few things: as a guest, a like counts right away,
