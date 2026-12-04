@@ -1,16 +1,6 @@
 {
  "moves": [
   {
-   "id": 14,
-   "design": {
-    "kind": "page",
-    "note": "Changes a page: no build until its mockup passes the design gate (decisions/0180 note of 2026-12-03, design before build; #151)."
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 605,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
    "id": 15,
    "design": {
     "kind": "page",
@@ -4228,7 +4218,18 @@
    "session": "Batch (msgbatch_018yMpdyikDMUdUUUwe1wDQE)",
    "n": 1004,
    "at": "2026-12-04T02:46:57Z"
+  },
+  {
+   "session": "CTO (5) (system agent, batch msgbatch_018yMpdyikDMUdUUUwe1wDQE)",
+   "id": 218,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CTO 5, bootstrap batch review under 0182's note A; Sonnet, $0.1000; research/ai-results/0182-releases/retake-410/cto-t4-218.md) of the #410 pipeline fix (BeforeAfter::retake, handoffs/retake-410/build): CHANGES. Holds: only a new after-done pass or block from a run the item doesn't name is taken; a block still withdraws; every autoPublish gate applies; no double publish; a failure in it never stops the check's own releases; PHP 8.0. Fix before live: (1) a verdict whose decision throws before the release is saved is decided every run: keep the taken run first; (2) honour the paused pipeline (Releases::held); (3) test that a release with no check item is left alone. Applied by the applier session; re-review follows.",
+    "role": "CTO"
+   },
+   "n": 1005,
+   "at": "2026-12-04T02:47:26Z"
   }
  ],
- "last_n": 1004
+ "last_n": 1005
 }
