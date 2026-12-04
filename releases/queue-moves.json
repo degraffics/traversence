@@ -2,13 +2,6 @@
  "moves": [
   {
    "id": 245,
-   "lane": "accounting-manager",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 556,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
-   "id": 245,
    "record": {
     "kind": "decision",
     "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Protects money under R5 (standard \u00a72), so it stays priority 1 with no band set (\u00a73a is suggestion-only). Goal, decision, done-when and due are still missing, and no decision is named until the ADR manager checks (\u00a75, \u00a77).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, due, checklist_item, adrs\nProposed: goal: The AI spend backstop trips on a DB error (owner: Accounting Manager; measure: check passes on live; due to be set by a person); done when: A failed spend query trips the backstop on live, with the check recorded.\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): 'Fails open' and 'backstop' are jargon.; plainer title: AI spend cap does not trip when the database errors\nSuggestions (not applied): Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (\u00a73a).\nOperations & Policy Director (16): no rule broken.",
@@ -4114,7 +4107,18 @@
    },
    "n": 955,
    "at": "2026-12-04T01:53:59Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "id": 292,
+   "record": {
+    "kind": "result",
+    "body": "Per the session manager: pm-task.yml's mirror checkout now uses the existing secret MIRROR_READ_TOKEN (read-only, as in beforeafter.yml) instead of SYNC_REPO_TOKEN; a task that must change the mirror sends through releases/inbox via send.py. No new secret is needed.",
+    "role": "Builder"
+   },
+   "n": 956,
+   "at": "2026-12-04T01:54:46Z"
   }
  ],
- "last_n": 955
+ "last_n": 956
 }
