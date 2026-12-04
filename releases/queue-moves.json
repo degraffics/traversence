@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 207,
-   "record": {
-    "kind": "decision",
-    "body": "#157 merged into this ticket by the Project Manager (8) (#151 job 1; 16 re-check passed): Release #373 withdrew itself (ticket 207), carrying the same missing-rows stop, and the launch field names a live harm (standard \u00a72 R5). The lane stays null because its role is not in TeamRoster::LANES, pending a person's confirmation (standard \u00a75); the proposed priority 1 is for a person to accept.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 588,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
    "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
    "id": 151,
    "record": {
@@ -4152,7 +4141,22 @@
    "ask": "For the Release & QA Lead: is the team_runner switch on, on staging? The system's CFO step (TeamRunner 'tier4-money') only runs there when it is (TeamRunner.php:9, SWITCH='team_runner'). It can't be read from here read-only: live-read.yml reads only the live site, and the switch lives in staging's own settings (System Configuration -> Switches, on staging). Evidence so far: no CFO (4) verdict has appeared on #286 since the PM's ask. If the switch is off, the CFO never ran on #286, and #286 (with #293 behind it) stays blocked.",
    "n": 987,
    "at": "2026-12-04T02:25:00Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "0182 release 0: prove the system runs (team_runner state read from the site; one test ticket end to end on staging)",
+    "why": "decisions/0182's note of 2026-12-04 (Jason, 'A'), point 2. The site reports the team_runner switch state (read from the site, never assumed), and one test ticket runs PM gate \u2192 Tier 4 batch verdict \u2192 publish on pass \u2192 sync on staging. Nothing ships on 'the system will approve' until it has passed once.",
+    "source": "",
+    "goal": "",
+    "priority": "1",
+    "due_on": "2026-12-04",
+    "done_when": "The switch state is visible on the Work queue or health; a test ticket completed the whole chain with each step recorded on it"
+   },
+   "n": 988,
+   "at": "2026-12-04T02:31:58Z"
   }
  ],
- "last_n": 987
+ "last_n": 988
 }
