@@ -19,7 +19,7 @@ Every submit and fetch is written to its ticket's History on the Work queue by i
 commit per step; who: QUEUE_AS, else "Batch (<batch id>)"). If that write fails, the batch and the answers are kept,
 a warning gives the exact queue.py command to run by hand, and the exit code is non-zero. --no-record: tests only.
 """
-import json, os, sys, time, urllib.request, urllib.error, pathlib, argparse
+import json, os, sys, time, tempfile, urllib.request, urllib.error, pathlib, argparse
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'page-audit'))
 import ticket as ticket_rule  # noqa: E402
@@ -171,7 +171,14 @@ def main(a):
         except OSError as e:
             print(f"WARNING: couldn't save the job map {mp}: {e}", file=sys.stderr)
         if not ns.no_record:
-            failed = not write_records(submit_moves(r["id"], jobs, lim), r["id"], f"queue-moves-submit-{r['id']}.json", "submit")
+            # the moves file goes in a temp dir: removed on success, kept (path printed by the warning) on failure
+            tdir = tempfile.mkdtemp(prefix="batch-")
+            mf = os.path.join(tdir, f"queue-moves-submit-{r['id']}.json")
+            failed = not write_records(submit_moves(r["id"], jobs, lim), r["id"], mf, "submit")
+            if not failed:
+                if os.path.exists(mf):
+                    os.remove(mf)
+                os.rmdir(tdir)
     elif ns.cmd == "status":
         r = json.loads(call("GET", f"{API}/{ns.arg}"))
         print(r["processing_status"], json.dumps(r["request_counts"]))
