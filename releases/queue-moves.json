@@ -2,13 +2,6 @@
  "moves": [
   {
    "id": 252,
-   "lane": "accounting-manager",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 571,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
-   "id": 252,
    "record": {
     "kind": "decision",
     "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Overselling seats and rental dates is a money item in territory 1, so Tier 4 review must be recorded before live (\u00a74); it stays priority 1 with no band set (\u00a73a). adrs stays empty until the ADR manager names a decision (\u00a77).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, due, checklist_item, adrs\nProposed: goal: Seats and rental dates can't be oversold (owner: Accounting Manager; measure: check passes on live; due to be set by a person); done when: Concurrent buyers can't oversell on live, with the Tier 4 review recorded before live and the check recorded.\nBlocking: money.\nSuggestions (not applied): Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (\u00a73a).\nOperations & Policy Director (16): no rule broken.",
@@ -4130,7 +4123,18 @@
    "session": "Batch (msgbatch_014LHwQZXbvBJu2tEoJ5D2xm)",
    "n": 970,
    "at": "2026-12-04T02:06:33Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "id": 286,
+   "record": {
+    "kind": "result",
+    "body": "Fix for run 47248110645 (incident never landed: Author identity unknown, the key check ran before 'Who commits'): Haiku batch msgbatch_01V1n1PPd4vezE43nYRzeY2s ($0.0008) moved 'Who commits' before the key check; the test that asserted the old order went to batch msgbatch_014LHwQZXbvBJu2tEoJ5D2xm ($0.0010). Both applied as written; batch.yml valid, all tools/batch tests pass. Re-dispatching batch.yml with research/ai-results/batch-yml-test-286/jobs.jsonl, ticket 286, max_usd 0.05 after the merge.",
+    "role": "Builder"
+   },
+   "n": 971,
+   "at": "2026-12-04T02:06:44Z"
   }
  ],
- "last_n": 970
+ "last_n": 971
 }
