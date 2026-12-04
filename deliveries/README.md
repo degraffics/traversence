@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `ba-retake-noitem.zip` | 342aeef Sync: 2026-12-04 03:05 UTC | pending |  | `app/lib/BeforeAfter.php` | #218 P1: a lost wait's passing verdict publishes; the busy check lock is said; built on Sync: 2026-12-04 03:05 UTC Sent through git (releases/inbox). |
 | `agents-live-r0-switch.zip` | de49c82 Sync: 2026-12-04 02:57 UTC | pending |  | `app/lib/Switches.php` | 0182 release 0 part 2 (#297): team_runner on by default (the CEO's ruling); built on Sync: 2026-12-04 02:57 UTC Sent through git (releases/inbox). |
 | `agents-live-r0.zip` | 7c9b08a Sync: 2026-12-04 02:14 UTC | live | Release #425 (its files since changed by later releases) | `app/lib/GaugeTasks.php`, `app/lib/QueueDispatch.php`, `app/lib/Staging.php`, `app/lib/Switches.php`, `app/lib/TeamRunner.php` … | 0182 release 0 (#297): the agents work the live Work queue on events, within their tier; built on Sync: 2026-12-04 02:14 UTC Sent through git (releases/inbox). |
 | `retake-410.zip` | 7c9b08a Sync: 2026-12-04 02:14 UTC | live | de49c82 Sync: 2026-12-04 02:57 UTC |  | Ticket #218: a later passing before-and-after verdict publishes a release the check couldn't judge, built on Sync: 2026-12-04 02:14 UTC Sent through git (releases/inbox). |
