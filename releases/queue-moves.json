@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 207,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): fix.\nPM (8): Rework for release #373 (Pulse side panel, a live harm per its launch label). Related to 169 but a different defect, so not merged. Missing goal, done-when and due.\nMissing: goal, done_when, due\nProposed: goal: Pulse case stays part of its row (live harm); done when: Fixed build of #373 sent, checks pass, live.\nCognitive Load & Simplicity Guardian (15): The title is cut off and does not say what the fix is. The ticket has no goal or done-when.; plainer title: Send the fixed build of release #373 (Pulse case stays in its row)\nSuggestions (not applied): Suggest a change to 0181: confirm the live harm wording, since its launch label is provisional.\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 447,
-   "at": "2026-12-03T20:15:49Z"
-  },
-  {
    "id": 208,
    "adrs": [
     "0181"
@@ -3933,7 +3922,22 @@
    },
    "n": 846,
    "at": "2026-12-04T00:26:59Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hURHTdhUJJnGjGfgc)",
+   "new": {
+    "gauge": "area:admin",
+    "what": "Admin links that open staging or a file land on raw JSON when they fail (seen 2026-12-04 00:20 UTC on staging.trvgo.us)",
+    "why": "Live harm (R24, R26): Open staging (api.php?action=enter) and downloads return Response::error JSON to the browser with no way forward; blocks reviewing #410. Launch Checklist: the release review path.",
+    "source": "",
+    "goal": "",
+    "priority": "1",
+    "done_when": "enter/download/report/doc failures show a page or TvAsk notice with try again, back and our team; tools/release-tests/nav-fail.php passes"
+   },
+   "take": true,
+   "n": 847,
+   "at": "2026-12-04T00:27:05Z"
   }
  ],
- "last_n": 846
+ "last_n": 847
 }
