@@ -1,0 +1,34 @@
+{
+    "id": 433,
+    "title": "Staging's nightly full pass: the key comparisons name one collation",
+    "why": "P1: passTable compared stg_base.k with live's key under two collations. Both comparisons now say COLLATE utf8mb4_unicode_ci on each side. No column changes, no migration.",
+    "proposals": "",
+    "zip": "collation-fix.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/StagingSync.php": {
+            "sha": "d797f156bc6d0c06f1ce2e6a8db55dbdda6bb40fa40953222bf5e00e709fe64c",
+            "size": 43785,
+            "live_was": "673c7cc549d912f3bf17991c1a00fe0c7d75c909dce464b02b2cb7e9b355d291"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-04T16:27:52+00:00",
+            "by": 0,
+            "msg": "Uploaded collation-fix.zip: 1 files."
+        }
+    ]
+}
