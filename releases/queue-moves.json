@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 107,
-   "record": {
-    "kind": "decision",
-    "body": "Lane it-manager: set (the ADR manager; live TV_WQ_ALIAS maps IT Manager to Release & QA Engineering Lead, sync-app/admin/control-console.php:1753; 0180 G1 note, roles 20\u201322). #151.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 630,
-   "at": "2026-12-03T20:24:58Z"
-  },
-  {
    "id": 113,
    "record": {
     "kind": "decision",
@@ -4303,7 +4292,21 @@
    },
    "n": 1029,
    "at": "2026-12-04T03:45:01Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "Releases advance on events: releases_tick runs every minute while a release is in flight (tickPace), and a verdict landing on main moves its release at once",
+    "why": "Set, not new: R38 (events, not timers) and 0182 Settled 1 ('a recorded approval starts the next step at once'; 5-minute backstop only). Found 2026-12-04 ~03:52 UTC: advance() ran only every 10 minutes while #426/#427 were in flight, and a passing verdict at 03:08 (#426) waited past 03:50; a releases-pull ping returned nothing taken. The live jobs page shows the Releases job at every minute, but ad",
+    "source": "CLAUDE.md R38; decisions/0182 Settled 1; #218 move 1023",
+    "goal": "",
+    "priority": "1",
+    "done_when": "A release with a verdict on main publishes or withdraws within 1 minute of the verdict's commit (tested), with the 5-minute backstop only for what no event reached"
+   },
+   "n": 1030,
+   "at": "2026-12-04T03:52:05Z"
   }
  ],
- "last_n": 1029
+ "last_n": 1030
 }
