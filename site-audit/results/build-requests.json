@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T22:00:30.385Z",
+ "at": "2026-12-04T22:11:58.340Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -4185,9 +4185,11 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (194-261204212402)",
+   "session": "",
    "returned": "Returned to the queue Dec 4, 21:24 UTC: Approval-matrix Builder (session_01CXLi5m7Hf5kGC9q9DnCuXJ) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 task calls on this ticket failed, the latest 194-261204212402 (refused). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session takes it and its release comes back on this ticket. The Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": null,
@@ -8968,9 +8970,11 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (369-261204220004)",
-   "returned": "",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 4, 22:11 UTC: PM task call (369-261204220004) was silent on it.",
+   "help": [
+    "Help request: task call 369-261204220004 ended (refused) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 1,
@@ -9171,13 +9175,15 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (376-261204212403)",
-   "returned": "",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 4, 22:11 UTC: PM task call (376-261204212403) was silent on it.",
+   "help": [
+    "Help request (escalation): 2 task calls on this ticket failed, the latest 376-261204212403 (refused). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session takes it and its release comes back on this ticket. The Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 1,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -9204,9 +9210,11 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (377-261204220003)",
-   "returned": "",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 4, 22:11 UTC: PM task call (377-261204220003) was silent on it.",
+   "help": [
+    "Help request: task call 377-261204220003 ended (refused) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 1,
@@ -9231,13 +9239,15 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (378-261204212403)",
-   "returned": "",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 4, 22:11 UTC: PM task call (378-261204212403) was silent on it.",
+   "help": [
+    "Help request (escalation): 2 task calls on this ticket failed, the latest 378-261204212403 (refused). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session takes it and its release comes back on this ticket. The Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+   ],
    "lane": "editorial-director",
    "ready": false,
    "priority": 1,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -9623,6 +9633,39 @@
    "priority": null,
    "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 393,
+   "at_utc": "2026-12-04T22:11:28Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Confirm checks read the live site: fix live-read's staff sign-in (check-kit.mjs:65, 'didn't get past the sign-in page'), and let a PM task call at Confirm dispatch live-read.yml for the ticket's pages and read the result, so #376, #377, #194, #378 can be ",
+   "what": "Confirm checks read the live site: fix live-read's staff sign-in (check-kit.mjs:65, 'didn't get past the sign-in page'), and let a PM task call at Confirm dispatch live-read.yml for the ticket's pages and read the result, so #376, #377, #194, #378 can be confirmed; a task call never sends a not-built (Planning) ticket to verify (#369)",
+   "was": "task",
+   "why": "Jason 2026-12-04 'Yes' (0182 note): every PM confirm call since 21:24 refused because it couldn't read the live site; work reaches Live and can't be confirmed",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": null,
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 393 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   }
