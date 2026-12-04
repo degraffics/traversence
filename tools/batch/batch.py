@@ -6,16 +6,20 @@ API credit (agents' budget, Jason #1573/#1574), never from the site's own $40 (A
 
   python3 tools/batch/batch.py submit jobs.jsonl --max-usd 10     # estimate, refuse over the limit, send
   python3 tools/batch/batch.py status <batch_id>
-  python3 tools/batch/batch.py fetch <batch_id> --out research/ai-results/<name>/   # answers + real cost
+  python3 tools/batch/batch.py fetch <batch_id> --jobs jobs.jsonl --out research/ai-results/<name>/   # answers + real cost
 
 jobs.jsonl: one JSON per line: {"id": "...", "ticket": 123, "model": "claude-haiku-5-5", "max_tokens": 2000,
 "system": "...", "prompt": "...", "files": ["repo/path", ...]}. Files are read from the repo and attached.
-Every job names its Work-queue ticket ("ticket": its id, or a seeded ticket's exact title; tools/page-audit/ticket.py):
+Every job names its Work-queue ticket ("ticket": its id; tools/page-audit/ticket.py):
 a job without one is refused before anything is sent (Jason, 2026-11-28: "never bypass" the Work queue).
 Rules: public data and repo files only, never members' or owners' private data (decisions/0164); the key comes
 only from BATCH_API_KEY (Jason adds it in the environment's settings; never in the repo or chat).
+
+Every submit and fetch is written to its ticket's History on the Work queue by itself (queue.py's batch path, one
+commit per step; who: QUEUE_AS, else "Batch (<batch id>)"). If that write fails, the batch and the answers are kept,
+a warning gives the exact queue.py command to run by hand, and the exit code is non-zero. --no-record: tests only.
 """
-import json, os, sys, time, urllib.request, urllib.error, pathlib
+import json, os, sys, time, urllib.request, urllib.error, pathlib, argparse
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'page-audit'))
 import ticket as ticket_rule  # noqa: E402
@@ -24,6 +28,7 @@ API = "https://api.anthropic.com/v1/messages/batches"   # explicit: the session'
 # $ per million tokens (input, output), Batch API = half the list price (decisions/0180's envelope note)
 LIST = {"claude-opus-5-5": (4.00, 20.00), "claude-sonnet-5-5": (2.00, 10.00), "claude-haiku-5-5": (0.10, 0.50)}
 PRICE = {m: (i / 2, o / 2) for m, (i, o) in LIST.items()}
+SNIPPET = 600
 
 
 def key():
@@ -45,7 +50,8 @@ def call(method, url, body=None):
 
 
 def build(path):
-    reqs, est = [], 0.0
+    """-> (requests, estimate usd, jobs) where jobs = [{id, ticket, model, est}] in file order."""
+    reqs, est, jobs = [], 0.0, []
     for n, line in enumerate(pathlib.Path(path).read_text().splitlines(), 1):
         if not line.strip():
             continue
@@ -73,54 +79,169 @@ def build(path):
             params["thinking"] = {"type": "between_tools"}
         reqs.append({"custom_id": j["id"], "params": params})
         tin = len(text + j.get("system", "")) / 3.5   # rough tokens, on the high side
-        est += tin / 1e6 * PRICE[model][0] + params["max_tokens"] / 1e6 * PRICE[model][1]
-    return reqs, est
+        e = tin / 1e6 * PRICE[model][0] + params["max_tokens"] / 1e6 * PRICE[model][1]
+        est += e
+        jobs.append({"id": j["id"], "ticket": ticket_rule.resolve(j.get("ticket"), ids_only=True)[0], "model": model, "est": e})
+    return reqs, est, jobs
+
+
+# ---- Work-queue records ------------------------------------------------------------------------------------------
+
+def _queue():
+    import queue as q   # tools/page-audit/queue.py (path set above); the stdlib 'queue' is shadowed on purpose
+    return q
+
+
+def _who(batch_id):
+    return (os.environ.get("QUEUE_AS") or "").strip() or f"Batch ({batch_id})"
+
+
+def _hand_cmd(moves_file):
+    return f"python3 tools/page-audit/queue.py batch {moves_file}"
+
+
+def write_records(moves, batch_id, moves_file, what):
+    """All moves in ONE commit through queue.py. Returns True on success; on failure prints the warning and returns False.
+    The moves are saved to moves_file first, so the hand-run command is exact."""
+    if not moves:
+        return True
+    pathlib.Path(moves_file).parent.mkdir(parents=True, exist_ok=True)
+    pathlib.Path(moves_file).write_text(json.dumps(moves, indent=1, ensure_ascii=False) + "\n")
+    try:
+        q = _queue()
+        me = _who(batch_id)
+        stamped = [dict(m, session=me) for m in moves]
+        q.commit(lambda d: [q.add(d, dict(m)) for m in stamped][-1], f"Queue: {me}, {what} ({len(stamped)} moves)", False)
+        return True
+    except BaseException as e:   # incl. SystemExit from checkout: never lose the batch or the answers
+        print(f"WARNING: the Work-queue record for {what} was NOT written ({type(e).__name__}: {e}).\n"
+              f"  The batch and its answers are saved. Write the record by hand with:\n  {_hand_cmd(moves_file)}", file=sys.stderr)
+        return False
+
+
+def submit_moves(batch_id, jobs, max_usd):
+    by = {}
+    for j in jobs:
+        by.setdefault(j["ticket"], []).append(j)
+    moves = []
+    for t, js in sorted(by.items()):
+        models = sorted({j["model"] for j in js})
+        body = (f"Batch {batch_id} submitted. Model(s): {', '.join(models)}. Jobs: {', '.join(str(j['id']) for j in js)}. "
+                f"Estimated cost: ${sum(j['est'] for j in js):.2f} (--max-usd {max_usd:.2f}).")
+        moves.append({"id": t, "record": {"kind": "start", "body": body[:8000]}})
+    return moves
+
+
+def fetch_moves(batch_id, ended, per_ticket, out):
+    moves = []
+    for t, d in sorted(per_ticket.items()):
+        lines = [f"Batch {batch_id} ended {ended}. Cost for this ticket's jobs: ${d['cost']:.4f}. BLANK: {len(d['blank'])}"
+                 + (f" ({', '.join(d['blank'])})" if d['blank'] else "") + ".",
+                 "Output: " + (", ".join(sorted(d['paths'])) or "none") + "."]
+        for jid, txt in d['texts']:
+            lines.append(f"[{jid}] {txt[:SNIPPET]}")
+        moves.append({"id": t, "record": {"kind": "result", "body": "\n".join(lines)[:8000]}})
+    return moves
 
 
 def main(a):
-    if len(a) < 2:
+    ap = argparse.ArgumentParser(usage=__doc__)
+    ap.add_argument("cmd")
+    ap.add_argument("arg", nargs="?")
+    ap.add_argument("--max-usd", type=float, default=5.0)
+    ap.add_argument("--out")
+    ap.add_argument("--jobs")
+    ap.add_argument("--no-record", action="store_true", help="tests only")
+    ns = ap.parse_args(a)
+    if not ns.arg:
         sys.exit(__doc__)
-    cmd = a[0]
-    if cmd == "submit":
-        lim = float(a[a.index("--max-usd") + 1]) if "--max-usd" in a else 5.0
-        reqs, est = build(a[1])
+    failed = False
+    if ns.cmd == "submit":
+        lim = ns.max_usd
+        reqs, est, jobs = build(ns.arg)
         print(f"{len(reqs)} requests, at most about ${est:.2f} (limit ${lim:.2f})")
         if est > lim:
             sys.exit("Refused: the estimate is over the limit. Split the jobs or raise --max-usd with a reason.")
         r = json.loads(call("POST", API, {"requests": reqs}))
         print(f"batch {r['id']}: {r['processing_status']}")
-    elif cmd == "status":
-        r = json.loads(call("GET", f"{API}/{a[1]}"))
+        # the job-to-ticket map beside the jobs file, so fetch can say which ticket each answer belongs to
+        mp = pathlib.Path(ns.arg).with_suffix(".map.json")
+        try:
+            mp.write_text(json.dumps({"batch": r["id"], "jobs": jobs}, indent=1))
+        except OSError as e:
+            print(f"WARNING: couldn't save the job map {mp}: {e}", file=sys.stderr)
+        if not ns.no_record:
+            failed = not write_records(submit_moves(r["id"], jobs, lim), r["id"], f"queue-moves-submit-{r['id']}.json", "submit")
+    elif ns.cmd == "status":
+        r = json.loads(call("GET", f"{API}/{ns.arg}"))
         print(r["processing_status"], json.dumps(r["request_counts"]))
-    elif cmd == "fetch":
-        r = json.loads(call("GET", f"{API}/{a[1]}"))
+    elif ns.cmd == "fetch":
+        bid = ns.arg
+        r = json.loads(call("GET", f"{API}/{bid}"))
         if r["processing_status"] != "ended":
             sys.exit(f"not ended yet: {r['processing_status']}")
-        out = pathlib.Path(a[a.index("--out") + 1] if "--out" in a else f"research/ai-results/{a[1]}")
+        out = pathlib.Path(ns.out or f"research/ai-results/{bid}")
         out.mkdir(parents=True, exist_ok=True)
+        tmap = {}
+        if ns.jobs:
+            mp = pathlib.Path(ns.jobs).with_suffix(".map.json")
+            try:
+                tmap = {j["id"]: j["ticket"] for j in json.loads(mp.read_text())["jobs"]}
+            except (OSError, ValueError, KeyError):
+                try:   # no map: the ticket is in the jobs file itself
+                    for line in pathlib.Path(ns.jobs).read_text().splitlines():
+                        if line.strip():
+                            j = json.loads(line)
+                            tmap[j["id"]] = ticket_rule.resolve(j.get("ticket"), ids_only=True)[0]
+                except (OSError, ValueError, KeyError):
+                    pass
         cost, raw = 0.0, call("GET", r["results_url"])
         answers, blank = [], []
+        per = {}
+        ended = r.get("ended_at") or time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())
         for line in raw.splitlines():
             j = json.loads(line)
             res = j["result"]
+            cid = j["custom_id"]
+            d = per.setdefault(tmap.get(cid), {"cost": 0.0, "blank": [], "paths": set(), "texts": []})
             if res["type"] != "succeeded":
-                (out / f"{j['custom_id']}.error.json").write_text(json.dumps(res, indent=1))
+                p = out / f"{cid}.error.json"
+                p.write_text(json.dumps(res, indent=1))
+                d["paths"].add(str(p))
                 continue
             m = res["message"]
             pi, po = PRICE.get(m["model"], PRICE["claude-opus-5-5"])
-            cost += m["usage"]["input_tokens"] / 1e6 * pi + m["usage"]["output_tokens"] / 1e6 * po
+            c = m["usage"]["input_tokens"] / 1e6 * pi + m["usage"]["output_tokens"] / 1e6 * po
+            cost += c
+            d["cost"] += c
             text = "".join(b.get("text", "") for b in m["content"])
             meta = {"stop_reason": m.get("stop_reason"), "usage": m.get("usage"), "blocks": [b.get("type") for b in m["content"]]}
-            answers.append({"id": j["custom_id"], "chars": len(text), **meta})
+            answers.append({"id": cid, "chars": len(text), **meta})
             if text.strip():
-                (out / f"{j['custom_id']}.md").write_text(text)
+                p = out / f"{cid}.md"
+                p.write_text(text)
+                d["paths"].add(str(p))
+                d["texts"].append((cid, text))
             else:   # never a 0-byte answer saved as if fetched (jobs 18/18b/18c, 2026-11-28: all output spent thinking)
-                blank.append(j["custom_id"])
-                (out / f"{j['custom_id']}.BLANK.json").write_text(json.dumps(meta, indent=1))
-        (out / "cost.json").write_text(json.dumps({"batch": a[1], "usd": round(cost, 4), "at": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "answers": answers, "blank": blank}, indent=1))
+                blank.append(cid)
+                d["blank"].append(cid)
+                p = out / f"{cid}.BLANK.json"
+                p.write_text(json.dumps(meta, indent=1))
+                d["paths"].add(str(p))
+        (out / "cost.json").write_text(json.dumps({"batch": bid, "usd": round(cost, 4), "at": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "answers": answers, "blank": blank}, indent=1))
         print(f"saved to {out}, cost ${cost:.4f}" + (f"; BLANK (no text, see *.BLANK.json): {', '.join(blank)}" if blank else ""))
+        if not ns.no_record:
+            if None in per:   # answers we can't place on a ticket: say so, record the rest
+                print(f"WARNING: no ticket known for job(s) {', '.join(sorted(set(x[0] for x in per[None]['texts']) | set(per[None]['blank'])))}; "
+                      f"pass --jobs <jobs.jsonl> so every answer reaches its ticket.", file=sys.stderr)
+                failed = True
+                per.pop(None)
+            if not write_records(fetch_moves(bid, ended, per, out), bid, str(out / f"queue-moves-fetch-{bid}.json"), "fetch"):
+                failed = True
     else:
         sys.exit(__doc__)
+    if failed:
+        sys.exit(1)   # only after everything else is saved
 
 
 if __name__ == "__main__":

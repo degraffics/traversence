@@ -26,3 +26,7 @@ folders are added, moved or removed. `page-audit/` and `batch/` are in the root 
 | `tools/config-rail-tests/` | config-rail's test (Jason, 2026-11-25: System Configuration's pages in the side menu): `config-rail.cjs` with `router.php` (the real shell and menu at 1280 and 390: order, current page, greyed with why, 20 checks) |
 | `tools/piece3-tests/` | Piece 3's tests (decisions/0179 rule 2); index in its README |
 | `tools/staging-tests/` | decisions/0165's tests (staging in safe mode); index in its README |
+
+- tools/batch/batch.py now writes its own Work-queue records: submit adds a `start` move (batch id, models, job ids, estimate, --max-usd) and fetch a `result` move (ended, cost, BLANK count, output paths, first ~600 chars) per ticket, one commit each via queue.py, no session step; who = QUEUE_AS, else "Batch (<batch id>)".
+- Pass `fetch --jobs jobs.jsonl` so each answer reaches its ticket. If the record can't be written, answers stay saved, a warning prints `queue.py batch <moves file>` to run by hand, and the exit is non-zero; `--no-record` is for tests only.
+- Tests: `python3 tools/batch/test_batch_records.py` (no network).
