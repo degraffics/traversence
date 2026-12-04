@@ -64,6 +64,24 @@ class Records(unittest.TestCase):
         self.assertEqual(m['record']['kind'], 'incident')
         self.assertTrue(re.match(r'^0182: Batch \(msgbatch_1\)', m['record']['body']))
 
+    def test_missing_key_incident_names_founder_step(self):
+        run = 'https://github.com/degraffics/traversence/actions/runs/1'
+        m = pb.incident_move('286', '', pb.MISSING_KEY, run)
+        b = m['record']['body']
+        self.assertEqual(m['record']['kind'], 'incident')
+        self.assertIn('BATCH_API_KEY missing', b)
+        self.assertIn(run, b)
+        self.assertIn('https://github.com/degraffics/traversence/settings/secrets/actions/new', b)
+        self.assertIn('Founder step', b)
+
+    def test_present_key_failure_has_no_founder_step(self):
+        run = 'https://github.com/degraffics/traversence/actions/runs/1'
+        m = pb.incident_move('286', 'msgbatch_1', 'the fetch of msgbatch_1 stopped', run)
+        b = m['record']['body']
+        self.assertNotIn('BATCH_API_KEY missing', b)
+        self.assertNotIn('Founder step', b)
+        self.assertNotIn('settings/secrets', b)
+
     def test_commit_retries_then_clears(self):
         d = tempfile.mkdtemp(); os.chdir(d)
         mp = pathlib.Path(d, 'm.json'); pb.append_moves(mp, [{'id': 286, 'record': {'kind': 'result', 'body': 'x'}}])
@@ -84,6 +102,11 @@ class Workflow(unittest.TestCase):
             self.assertIn(c, ('check', 'batch-id', 'poll', 'blank', 'incident', 'commit'))
         for s in ('types: [pm-batch]', 'group: pm-batch-${{', 'secrets.BATCH_API_KEY', 'git config user.name "pm-batch"', '--defer-records'):
             self.assertIn(s, y)
+
+    def test_key_check_step_names_the_error(self):
+        y = (ROOT / '.github/workflows/batch.yml').read_text()
+        self.assertIn('BATCH_API_KEY missing', y)
+        self.assertLess(y.index('name: BATCH_API_KEY is set'), y.index('name: Who commits'))
 
 
 class Defer(unittest.TestCase):
