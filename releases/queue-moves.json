@@ -1,29 +1,6 @@
 {
  "moves": [
   {
-   "id": "218",
-   "record": {
-    "kind": "decision",
-    "body": "Suggest a change to 0142 \u00a71 (not applied; its tier decides): Traversence's legal entity is TRVGO LLC, an Arizona LLC (Arizona Corporation Commission, effective 2026-12-03, perpetual, member-managed; Jason Layne De Graff member, organizer and statutory agent), DBA Traversence; EIN issued 2026-12-03 (single-member LLC, disregarded entity), held sealed in System Configuration \u2192 Company identity. LEGAL_NAME becomes 'TRVGO LLC, DBA Traversence' when Jason enters it in Settings. Sources: moves 191, 195-197, 200.",
-    "role": "Builder"
-   },
-   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
-   "n": 659,
-   "at": "2026-12-03T20:33:47Z"
-  },
-  {
-   "session": "Session (session_01CXLi5jwKMD5BeM7zQyYqFk)",
-   "id": 203,
-   "design": {
-    "kind": "review",
-    "role": "uiux-manager",
-    "verdict": "pass",
-    "note": "No new layout: the claim page's step-2 number reuses claim.js's slot; the Twilio card comes from service-defs.php through the existing renderer; FAQ step 2 gains two sentences. No mockup needed. At Confirm, after the keys and the first signed text: look at the claim page step 2 and #svc-twilio at 1280 and 390 on staging. The reply texts (match, other number, no match with the team's email per R26, HELP) stay plain, under 160 characters each, and name Traversence."
-   },
-   "n": 660,
-   "at": "2026-12-03T20:33:51Z"
-  },
-  {
    "session": "Session (session_01CXLi5k72kgy5ZvE5C1LVgf)",
    "id": 203,
    "ask": "Tier 4 review needed before live (ADR manager, 20:29 UTC: territory 5, Privacy and identity, the CIO's; approval matrix rule 5, 0180 \u00a74): sender phone numbers stored on claims and twilio_texts (sid, from, to, code, claim, outcome; no message bodies kept), auto-verify from the listed number. Plan: handoffs/twilio-verify/plan.md on claude/twilio-verify-203.",
@@ -4354,7 +4331,37 @@
    "session": "Batch (msgbatch_016xpnQWTx6KvpNVSMJ9ys6J)",
    "n": 1058,
    "at": "2026-12-04T16:34:43Z"
+  },
+  {
+   "id": 367,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J ended 2026-12-04T16:36:29.937738+00:00. Cost for this ticket's jobs: $0.0253. BLANK: 0.\nOutput: research/ai-results/tier4-0368/collation-fix.md.\n[collation-fix] VERDICT: fail\n\n1. **Ticket fit: `StagingSync::passTable` (the stated fix) is only half done.** The two joins that cause the mismatch got `COLLATE utf8mb4_unicode_ci` on both sides, but `catchUpKey` and `baseTable` are left unfixed. The `stg_*` tables use `DEFAULT CHARSET=utf8mb4`, with no collation named in `StagingSync::ensure`, so they take the server default, which may differ from live's tables. `baseTable` joins `l.pk <=> s.pk` across the two databases without a COLLATE. `passTable` also compares `b.tbl = $tn` against a literal, so it depends on the same default. Either pin the collation i"
+   },
+   "spend": {
+    "channel": "batch",
+    "usd": 0.0253,
+    "note": "batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J"
+   },
+   "session": "Batch (msgbatch_016xpnQWTx6KvpNVSMJ9ys6J)",
+   "n": 1059,
+   "at": "2026-12-04T16:36:44Z"
+  },
+  {
+   "id": 368,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J ended 2026-12-04T16:36:29.937738+00:00. Cost for this ticket's jobs: $0.0365. BLANK: 0.\nOutput: research/ai-results/tier4-0368/queue-truth.md.\n[queue-truth] VERDICT: pass-with-conditions\n\nI could not see control-console.php, TaskCall.php, TeamRunner.php or the SQL migration, so those are unreviewed. Findings:\n\n1. **No Undo for PmCommand::approve() (app/lib/PmCommand.php, approve())**: It writes pm_approvals and, through onEvent\u2192steer 'act', moves a Tier 3-4 ticket to Building. There is no revoke path. The ticket move is covered by \"\u270e Back to Planning\", but approved_at stays set, so approved() keeps returning true and the ticket re-clears the tier gate on the next dispatch. QueueDispatch::scope() also treats approved() as a bypass of the Tier 3/4/5"
+   },
+   "spend": {
+    "channel": "batch",
+    "usd": 0.0365,
+    "note": "batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J"
+   },
+   "session": "Batch (msgbatch_016xpnQWTx6KvpNVSMJ9ys6J)",
+   "n": 1060,
+   "at": "2026-12-04T16:36:44Z"
   }
  ],
- "last_n": 1058
+ "last_n": 1060
 }
