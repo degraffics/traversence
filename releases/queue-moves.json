@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 245,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Protects money under R5 (standard \u00a72), so it stays priority 1 with no band set (\u00a73a is suggestion-only). Goal, decision, done-when and due are still missing, and no decision is named until the ADR manager checks (\u00a75, \u00a77).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, due, checklist_item, adrs\nProposed: goal: The AI spend backstop trips on a DB error (owner: Accounting Manager; measure: check passes on live; due to be set by a person); done when: A failed spend query trips the backstop on live, with the check recorded.\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): 'Fails open' and 'backstop' are jargon.; plainer title: AI spend cap does not trip when the database errors\nSuggestions (not applied): Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (\u00a73a).\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 557,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
    "id": 246,
    "lane": "accounting-manager",
    "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
@@ -4118,7 +4107,18 @@
    },
    "n": 956,
    "at": "2026-12-04T01:54:46Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 286,
+   "record": {
+    "kind": "incident",
+    "body": "R3 and R20 (know what's set before asking; only what truly needs Jason reaches him): the session manager session_01CXLi5mEL5Kcw2wkjvt3Hfn, which wrote it, and the CEO session_01CXLi5ikaekh9wqHbiZfE3e, which relayed it unchecked \u00b7 told Jason to add the BATCH_API_KEY repo secret when it was already set and the key was in use \u00b7 Jason, 2026-12-04 ~01:55 UTC: 'Batch key is already set' \u00b7 action: no request reached him for a step that hadn't been shown missing. Lesson, made code: batch.yml's first step fails with a named 'BATCH_API_KEY missing' error, and only that failed run opens the Founder step (with its link). A session never asks for a setup step that no run has shown missing. It lives in batch.yml's key check (this ticket's release) and the CEO hand-off's lessons.",
+    "role": ""
+   },
+   "n": 957,
+   "at": "2026-12-04T01:54:50Z"
   }
  ],
- "last_n": 956
+ "last_n": 957
 }
