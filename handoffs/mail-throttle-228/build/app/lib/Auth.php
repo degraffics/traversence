@@ -396,22 +396,34 @@ final class Auth
     // ------------------------------------------------------------------
 
     /**
+     * True when this account already has 3 or more password-reset links
+     * issued in the last hour (the same hourly figure resend-confirmation.php
+     * uses, decisions/0014). Counted from email_confirmations, so no new
+     * table. Used by requestPasswordReset() to stop mail-bombing of one inbox.
+     */
+    private static function passwordResetCapReached(PDO $pdo, int $userId): bool
+    {
+        $stmt = $pdo->prepare(
+            "SELECT COUNT(*) FROM email_confirmations
+             WHERE user_id = :user_id
+               AND action_type = 'password_reset'
+               AND created_at >= DATE_SUB(NOW(), INTERVAL 1 HOUR)"
+        );
+        $stmt->execute(['user_id' => $userId]);
+        return (int) $stmt->fetchColumn() >= 3;
+    }
+
+    /**
      * Always appears to succeed to the caller, regardless of whether the
      * email exists — prevents account enumeration via the reset flow.
      * Returns the token only when a matching account was found, so the
      * calling endpoint can send the email; returns null otherwise (still
      * responds success to the client either way).
+     *
+     * At most 3 reset links per account per hour: at the cap this also
+     * returns null, so a capped request is indistinguishable from an
+     * unknown address (no enumeration).
      */
-    /** How many confirmation links of this kind were issued to the account in the last $seconds (the per-account mail cap). */
-    public static function recentConfirmations(int $userId, string $actionType, int $seconds): int
-    {
-        $st = Database::connection()->prepare(
-            'SELECT COUNT(*) FROM email_confirmations WHERE user_id = :u AND action_type = :a AND created_at > DATE_SUB(NOW(), INTERVAL :s SECOND)'
-        );
-        $st->execute(['u' => $userId, 'a' => $actionType, 's' => $seconds]);
-        return (int) $st->fetchColumn();
-    }
-
     public static function requestPasswordReset(string $email): ?string
     {
         $email = strtolower(trim($email));
@@ -424,9 +436,7 @@ final class Auth
             return null;
         }
 
-        // At most 3 reset links an hour per account, counted from the rows already issued (the 3-an-hour figure is
-        // resend-confirmation's, decisions/0014). Over it: null, the same quiet answer as an unknown address. Ticket #228.
-        if (self::recentConfirmations((int) $user['id'], 'password_reset', 3600) >= 3) {
+        if (self::passwordResetCapReached($pdo, (int) $user['id'])) {
             return null;
         }
 

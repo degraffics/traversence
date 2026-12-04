@@ -23,16 +23,18 @@ if ((int) $st->fetchColumn() !== (int) $me['id'] || $id <= 0) Response::error('O
 if (!Identity::ready($pdo)) Response::json(['ok' => true, 'offers' => [], 'csrf' => (string) ($_SESSION['csrf_token'] ?? '')]);
 
 try {
+    $msg = null;
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         Response::requireCsrf();
         $fid = (int) ($body['fact_id'] ?? 0);
         $act = (string) ($body['action'] ?? '');
-        $said = null;
-        if ($act === 'use') $said = Identity::ownerUse($pdo, $id, $fid, (int) $me['id']);
+        if ($act === 'use') $msg = Identity::ownerUse($pdo, $id, $fid, (int) $me['id']);
         elseif ($act === 'dismiss') Identity::ownerDismiss($pdo, $id, $fid, (int) $me['id']);
         else Response::error('Use or dismiss.', 422, 'bad_request');
     }
-    Response::json(['ok' => true, 'offers' => Identity::offers($pdo, $id), 'csrf' => (string) ($_SESSION['csrf_token'] ?? '')] + (($said ?? null) !== null ? ['message' => $said] : []));
+    $out = ['ok' => true, 'offers' => Identity::offers($pdo, $id), 'csrf' => (string) ($_SESSION['csrf_token'] ?? '')];
+    if ($msg !== null) $out['message'] = $msg;
+    Response::json($out);
 } catch (InvalidArgumentException $e) {
     Response::error($e->getMessage(), 422, 'bad_request');
 }
