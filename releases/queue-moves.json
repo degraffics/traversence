@@ -1,42 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
-   "id": 218,
-   "record": {
-    "kind": "result",
-    "body": "company-identity.zip is ready (CIO Tier 4 final pass, move 671; design pass, move 663; tests 64/64; built on the 20:21 sync, which is still the newest). send.py's zip check BLOCKS on in-flight zips the delivery log doesn't yet show live: create-new-ticket (staging-tables, upload-targets, faq, api.php), team-agent-02-fix/-2 (staging-tables, faq), twilio-verify (#203, claimed staging-tables), and needs-founder/-2, queue-silence, releases-parallel (faq). Nothing sent. Next: once those are verified live and synced, rebuild the shared files on the live copies and send. Build folder: handoffs/company-identity/release/.",
-    "role": ""
-   },
-   "n": 674,
-   "at": "2026-12-03T20:41:21Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
-   "id": 218,
-   "record": {
-    "kind": "question",
-    "body": "send.py with --allow-pending for the six names the session manager cleared (move 667/668; its message at 20:42 UTC) was refused by this session's permission check as overriding a safety check on another session's word. Not worked around. company-identity.zip is unchanged and ready (handoffs/company-identity/release/). It needs either a person's OK for --allow-pending, or the delivery log's records for those six zips marked withdrawn so the zip check passes on its own.",
-    "role": ""
-   },
-   "n": 675,
-   "at": "2026-12-03T20:42:31Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "new": {
-    "gauge": "area:control-board",
-    "what": "Queue lanes follow 0180 G1: eight lanes, it-manager retired (read-only), release-qa-lead and data-trust-lead added",
-    "why": "TeamRoster::LANES (TeamRoster.php:136) is still the Nov 26 list of seven; GaugeTasks.php:138 refuses any other lane, so no ticket can be laned to the Release & QA Engineering Lead (CTO) or the Data & Trust Governance Lead (CIO), and the retired it-manager is still offered. Carry out 0180 G1 (set): swap it-manager for release-qa-lead and data-trust-lead, keep it-manager read-only for history, and r",
-    "source": "CEO 2026-12-03 ~20:48 UTC on Jason's ruling ('the IT Manager was replaced completely'); ADR manager: G1 set, #1960",
-    "goal": "",
-    "priority": "1",
-    "done_when": "The queue's lane list shows eight lanes with release-qa-lead and data-trust-lead; it-manager can't be chosen; a test refuses a retired lane"
-   },
-   "n": 676,
-   "at": "2026-12-03T20:48:55Z"
-  },
-  {
    "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
    "what": "Queue lanes follow 0180 G1: eight lanes, it-manager retired (read-only), release-qa-lead and data-trust-lead added",
    "lane": "project-manager",
@@ -4375,7 +4339,46 @@
    },
    "n": 1073,
    "at": "2026-12-04T16:50:31Z"
+  },
+  {
+   "new": {
+    "gauge": "area:control-board",
+    "priority": "1",
+    "due": "2026-12-05",
+    "what": "Board: 'Configuration not read' (gauges.json) so all 23 gauges show 0% and 'not checked yet'",
+    "why": "Jason's screenshot, 2026-12-04 ~16:50 UTC: 'Configuration not read: https://raw.githubusercontent.com/degraffics/traversence/main/site-audit/results/gauges.json couldn't be read'. The file is on main and valid JSON (54 KB, last written 07:17 UTC); the same raw URL answers 200 from outside, so the site's server-side read is failing (timeout, a raw.githubusercontent block or rate limit from the host). Fix: read it through DocsRepo (the GitHub API with the token, cached), keep the last good copy and show its age, and raise a warning (not a blank board) when a read fails.",
+    "done_when": "The board shows the gauges from the last good copy, with its age; a failed read shows a warning naming the cause; tested"
+   },
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1074,
+   "at": "2026-12-04T16:54:18Z"
+  },
+  {
+   "new": {
+    "gauge": "area:control-board",
+    "priority": "1",
+    "due": "2026-12-05",
+    "what": "Active now still lists 37 'Working' rows with ended sessions after #434 (queue truth) went live",
+    "why": "Jason's screenshot, ~16:50 UTC, after #434 went live at 16:37: 'Active now 37 \u00b7 a session is working on it', #77 Working 6 d, #158 and #182 Working 2 d and 1 d under ended Builder sessions, #80, #88 and #91 6 d. #434's sweep was meant to return claims whose session ended. Either the sweep hasn't run, it doesn't match these rows (owner 'system \u00b7 role' with an old session recorded), or the panel reads 'Working' from another field. Diagnose from the live records and fix; recorded as a regression of #368.",
+    "done_when": "Active now lists only tickets with a live worker and a recent event; the 37 stale rows are returned; tested"
+   },
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1075,
+   "at": "2026-12-04T16:54:18Z"
+  },
+  {
+   "new": {
+    "gauge": "area:control-board",
+    "priority": "1",
+    "due": "2026-12-06",
+    "what": "See new work the moment it's entered: a New badge, the entered time on every row, sort by newest, and a notice",
+    "why": "Jason, 2026-12-04: 'There is no way to see when a new work item has been entered.' Every ticket shows when it was entered (R27, the viewer's time zone) and who entered it (person, agent or session); rows new since the viewer's last visit carry a New badge; the table sorts by entered (design/table-standard.md); a new ticket from an agent or session raises a notice in the Founder's feed, with no email for routine work. Joins the grouped, sortable Work queue ticket (move 1054); G13 design first.",
+    "done_when": "A new ticket shows as New with its entered time within a minute; sorting by newest works; checked at 1280 and 390"
+   },
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1076,
+   "at": "2026-12-04T16:54:18Z"
   }
  ],
- "last_n": 1073
+ "last_n": 1076
 }
