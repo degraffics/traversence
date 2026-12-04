@@ -1,58 +1,6 @@
 {
  "moves": [
   {
-   "session": "CIO (6) (session_01CXLi5iHitR3ARae2pLCZ8F)",
-   "id": 218,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CIO): pass, on condition F1 (the source read before send.py). Kept in Tier 4 by the Prior Ruling Check: 0142's INFORM note of 2026-11-04 (a tax ID sealed with MarketPay::seal, only its last 4 shown), with queue move 198 setting who enters and who sees it; territory 5, 0180 \u00a74. The suggested change to 0142 \u00a71 (TRVGO LLC facts) is not carried by this release and stays a suggestion for its tier. The CFO (4) consulted: the CFO's role is the only reader besides the Founder; the CFO records \"consulted\" here.\nReviewed: plan-ein-identity.md, handoff-ein-identity.md, tools/identity-tests/identity.php (branch claude/ein-identity, cedd35f) against the live MarketPay.php, Access.php, Claims.php, admin/api.php, staging-tables.php (sync 5fc2218).\nConfirmed: sealed, last 4 only; the table and the log never hold the number; entry and Put back by the Founder's own login only (Access::isFounder() reads staff(), not who(): an Assistant can't borrow it, Access.php:111-115); the full view narrowed past can()'s every-Executive pass; the command line refused; every view and refusal logged; both tables Never on staging; the entry box a password box, autocomplete off; reveal's answer no-store (api.php:14).\nFindings the Builder fixes before send.py:\nF1. The source isn't on the branch: CompanyIdentity.php, identity-console.php, the migration and api.php's config/identity block are only in the Builder's container. Put the release folder on claude/ein-identity (as #203 did under handoffs/twilio-verify/release/) and ask the CIO's source read; the pass is final when it finds nothing new.\nF2. Seal key: MarketPay::sealKey falls back to DB_PASSWORD when APP_SECRET is empty (sync-app/lib/MarketPay.php:120). setEin and the CP 575 add refuse, saying why, when APP_SECRET isn't set, so the database password alone never opens the EIN and changing it never strands the seal; tested. Suggested (MarketPay unchanged; set: 0142's INFORM note).\nF3. The CP 575's private copy: the plan says locked folder, 0600 and private S3 like a claim's (Store::keep, and Store::remove of the replaced copy: Claims.php:495-496; decisions/0123); the test checks only the local folder. Show both, and test them.\nF4. CompanyIdentity::$cliTest switches off the command-line refusal; honour it only when TV_TEST is set, so no production path can open the full number from a job.\nF5. Name both tables' database in DataMove::GROUPS (R34, 0110) and check the backup carries them sealed; the CP 575 GET sends Cache-Control: no-store and Content-Disposition: attachment.",
-    "role": "CIO"
-   },
-   "n": 665,
-   "at": "2026-12-03T20:37:50Z"
-  },
-  {
-   "session": "CIO (6) (session_01CXLi5iHitR3ARae2pLCZ8F)",
-   "id": 203,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CIO): pass once F1-F3 are fixed. Kept in Tier 4 by the Prior Ruling Check: 0070 \u00a73 and its note of 2026-12-03 item 2 (Tier 5: the Verify number on Twilio, verifying by itself from the listed number); 0163's note of 2026-12-03 (the spend: $1.15 + $1.50 a month and $19.50 once, inside \"about $20 once\" and under $5 a month); 0108 Messaging (STOP, HELP, 10DLC). Nothing in it creates policy.\nReviewed: plan.md, handoff.md, jason-steps.md, release/ (TwilioVerify.php, twilio-webhook.php, the migration) and tools/listing-tests/twilio-verify.php on claude/twilio-verify-203, against the live Claims.php, privacy.php, staging-tables.php (sync 5fc2218).\nConfirmed: no message bodies kept; the signature checked (hash_equals) before anything is read; each MessageSid once; staging and missing keys refuse; a claimant's own phone never overwritten (COALESCE); replies by TwiML only, no API send (R29); verified by itself only on an exact listed-phone match; error_log lines carry no From or Body.\nFindings the Builder fixes before send.py:\nF1. Code guessing: claim codes are 4 digits (Claims.php:322) and any number can text guesses. A match from another number gets a different reply than no_claim (it tells the guesser the code is real), puts the sender on the claim when the claimant gave no phone, and the admins then contact the guesser; each reply is also a billed text (0163's cap). Fix: per sender, after 3 code texts in 24 hours that match no waiting claim, stop looking codes up for that sender (one last reply naming support@, then none), counted from twilio_texts; tested.\nF2. The Privacy page still says \"text-message codes ([SMS provider])\" (sync-storage/privacy.php:118). Name Twilio there and say what a text to the Verify number shares: the sender's number and the code, kept with the claim; the message itself isn't kept. It only fills in what 0070's and 0163's notes approved (words kept true, R7; R16).\nF3. Retention and staging: twilio_texts keeps the sender's number for every text, including those tied to no claim (no_code, no_claim, help, stop). Set: decisions/0011 (keep only what's needed). Suggested: a Scheduler::JOBS job (R35) that blanks from_phone on rows with no claim_id after 30 days (sid and outcome stay for the once-only check). And name twilio_texts in staging-tables.php as never (it holds phone numbers; an unnamed table is blocked by the zip check).",
-    "role": "CIO"
-   },
-   "n": 666,
-   "at": "2026-12-03T20:37:52Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "new": {
-    "gauge": "area:control-board",
-    "what": "Delivery records flip to live on each sync's event, not twice a day (fix to 0161 \u00a76)",
-    "why": "deliveries.py verify runs only in site-audit.yml twice a day, so a live release's record stays pending for hours and zipcheck's others_pending blocks every faq.md release (R16), e.g. queue-silence #407 8/8 byte-live but pending on 2026-12-03. 0161 \u00a76 says verify runs after the sync; R38 says act on the event. Fix in place: run verify (or the site's equivalent) on each sync's event. R5: blocks laun",
-    "source": "Session manager byte-check 2026-12-03 vs mirror 5fc2218; ADR manager: SET, 0161 \u00a76 line 97, deliveries.py:64-88, site-audit.yml:82",
-    "goal": "",
-    "priority": "1",
-    "done_when": "A release's delivery record reads live within minutes of its sync, with no audit run"
-   },
-   "n": 667,
-   "at": "2026-12-03T20:38:23Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "new": {
-    "gauge": "area:control-board",
-    "what": "Suggest a change to 0161 \u00a76: a withdrawn release's delivery record is closed as withdrawn",
-    "why": "deliveries.py has no withdrawn status, so a withdrawn zip stays pending forever and others_pending (zipcheck.py:260) blocks every later release carrying its files (create-new-ticket, releases-parallel, team-agent-02-fix, -fix-2 on 2026-12-03). Suggest: closed as withdrawn on its withdraw event; others_pending skips it. R5: blocks faq.md releases (R16).",
-    "source": "ADR manager: OPEN, 2026-12-03",
-    "goal": "",
-    "priority": "1",
-    "type": "rules",
-    "words": "deliveries.py has no withdrawn status, so a withdrawn zip stays pending forever and others_pending (zipcheck.py:260) blocks every later release carrying its files (create-new-ticket, releases-parallel, team-agent-02-fix, -fix-2 on 2026-12-03). Suggest: closed as withdrawn on its withdraw event; others_pending skips it. R5: blocks faq.md releases (R16).",
-    "refs": []
-   },
-   "n": 668,
-   "at": "2026-12-03T20:38:25Z"
-  },
-  {
    "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
    "what": "Delivery records flip to live on each sync's event, not twice a day (fix to 0161 \u00a76)",
    "lane": "it-manager",
@@ -4366,7 +4314,59 @@
    },
    "n": 1064,
    "at": "2026-12-04T16:41:06Z"
+  },
+  {
+   "new": {
+    "gauge": "area:control-board",
+    "priority": "1",
+    "due": "2026-12-06",
+    "what": "Staging collation done right: align the compared columns' collation (migration, safe twice) so StagingSync's index is used",
+    "why": "#367's Tier 4 (Release & QA bootstrap batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J): FAIL, because #433's partial COLLATE fixes the error but defeats the index. #433 stays live since the old code failed nightly. Fix: one collation on both sides (utf8mb4_unicode_ci) by a migration safe to run twice, guarded through information_schema (R34), then drop the per-query COLLATE.",
+    "done_when": "The nightly full pass runs clean and uses its index (EXPLAIN shows it); migration tested twice"
+   },
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1065,
+   "at": "2026-12-04T16:41:31Z"
+  },
+  {
+   "new": {
+    "gauge": "area:control-board",
+    "priority": "1",
+    "due": "2026-12-06",
+    "what": "Queue truth (#434): its 3 Tier 4 conditions: Undo for approve, R3a never extends a Tier 5 ruling, data_reason exemption stated",
+    "why": "#368's Tier 4 (Release & QA bootstrap batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J): pass with 3 conditions, recorded on #368. #434 went live before they were met.",
+    "done_when": "Each condition is in code with a test, and Release & QA rechecks and records a pass"
+   },
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1066,
+   "at": "2026-12-04T16:41:31Z"
+  },
+  {
+   "new": {
+    "gauge": "area:control-board",
+    "priority": "1",
+    "due": "2026-12-06",
+    "what": "A release never publishes before its Tier 4 review is recorded",
+    "why": "Incident on #367 (move 1064): #433 and #434 went live at 16:35-16:37 UTC before their Release & QA verdicts landed, and #433's verdict was FAIL. 0179 rule 2 and 0180 G14: Tier 4 is recorded before publish. #397 enforces this only for money releases. Extend the publish gate: any release whose ticket's tier is 3-4, or which touches a Tier 4 territory, waits for the recorded verdict; a FAIL withdraws it.",
+    "done_when": "A test shows a Tier 4 release held until its verdict is recorded, and a FAIL withdraws it"
+   },
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1067,
+   "at": "2026-12-04T16:41:31Z"
+  },
+  {
+   "new": {
+    "gauge": "area:control-board",
+    "priority": "2",
+    "due": "2026-12-07",
+    "what": "Stall flags: one per ticket per stall period (pm_flags holds 229 repeats)",
+    "why": "Live read 2026-12-04 16:33 UTC: pm_flags 229 rows, all 'stall', repeating. Part (e) of 'the PM acts', left out because of PmCommand.php's file claim.",
+    "done_when": "One flag per ticket per stall period; old repeats collapsed; tested"
+   },
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1068,
+   "at": "2026-12-04T16:41:31Z"
   }
  ],
- "last_n": 1064
+ "last_n": 1068
 }
