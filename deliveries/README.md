@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `queue-sweep-live-sign-4.zip` | 08704e4 Sync: 2026-12-04 18:31 UTC | pending |  | `app/lib/QueueDispatch.php`, `tools/queue-dispatch-tests/sweep.php` | Queue sweep returns claims with no sign of work, built on Sync: 2026-12-04 Sent through git (releases/inbox). |
 | `lanes.zip` | 9e43b79 Sync: 2026-12-04 17:52 UTC | pending |  | `app/lib/QueueDispatch.php`, `app/lib/TeamRoster.php`, `app/lib/TeamRunner.php` | lanes never retired, #368 built on Sync: 2026-12-04 Sent through git (releases/inbox). |
 | `pm-tick.zip` | b444b25 Sync: 2026-12-04 16:48 UTC | live | Release #436 (its files since changed by later releases) | `app/lib/GaugeTasks.php`, `app/lib/TeamRunner.php` | PM works every ticket each tick, built on Sync: 2026-12-04 Sent through git (releases/inbox). |
 | `pm-acts.zip` | e0759ba Sync: 2026-12-04 16:38 UTC | live | b444b25 Sync: 2026-12-04 16:48 UTC |  | pm-acts, built on Sync: 2026-12-04 16:38 UTC Sent through git (releases/inbox). |
