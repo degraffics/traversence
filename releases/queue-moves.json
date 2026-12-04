@@ -1,62 +1,6 @@
 {
  "moves": [
   {
-   "id": 97,
-   "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 595,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
-   "id": 98,
-   "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 596,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
-   "id": 102,
-   "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 597,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
-   "id": 105,
-   "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 598,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
-   "id": 108,
-   "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 599,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
-   "id": 146,
-   "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 600,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
-   "id": 147,
-   "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 601,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
-   "id": 148,
-   "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 602,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
    "id": 205,
    "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
    "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
@@ -4179,7 +4123,101 @@
    },
    "n": 994,
    "at": "2026-12-04T02:36:11Z"
+  },
+  {
+   "id": 286,
+   "record": {
+    "kind": "start",
+    "body": "Batch msgbatch_01PMMvhLMTTghVrBrknkw5c3 submitted. Model(s): claude-sonnet-5-5. Jobs: cfo-t4-286-recheck. Estimated cost: $0.08 (--max-usd 1.00)."
+   },
+   "session": "Batch (msgbatch_01PMMvhLMTTghVrBrknkw5c3)",
+   "n": 995,
+   "at": "2026-12-04T02:37:07Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "what": "0182 release 0: prove the system runs (team_runner state read from the site; one test ticket end to end on staging)",
+   "record": {
+    "kind": "decision",
+    "body": "Jason, 2026-12-04 ~02:45 UTC (7:45 PM MST): 'Ok. But I want this fixed immediately so by 9pm I want the agents and system in control.' Deadline 04:00 UTC (9 PM MST). He OKs sessions writing directly: (a) the #410 pipeline fix, so a passing re-run publishes by itself; (b) the agent changes (team_tick works the live queue on events, acting within its tier, and agents' session asks go to the PM). Reviews are batch jobs under his A. The runner switch on staging is switched on by a session under 0179's 11-25 note ('The build session may switch on staging's runner switches').",
+    "role": ""
+   },
+   "n": 996,
+   "at": "2026-12-04T02:38:30Z"
+  },
+  {
+   "id": 286,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_01PMMvhLMTTghVrBrknkw5c3 ended 2026-12-04T02:38:59.992051+00:00. Cost for this ticket's jobs: $0.0808. BLANK: 0.\nOutput: research/ai-results/0182-releases/cfo-286-recheck/cfo-t4-286-recheck.md.\n[cfo-t4-286-recheck] VERDICT: CHANGES\n\nPass:\n- BatchRun.php:99 (`monthMicros`): finding 1 and 7 hold. No status filter, it sums `COALESCE(cost_micros, est_micros)`, UTC month via `gmdate`.\n- BatchRun.php:104 and :129-135: fix 1 holds. `http()` returns -1 for no key and for a StagingGate hold, before any request. `submit()` sets `$refused` for 4xx or -1 and books `cost_micros = 0`. Code 0 (a real network failure) and 5xx keep `est_micros`, with an incident.\n- BatchRun.php:162-244: fix 2 holds. `timeout()` takes `$usd`. The save-failure path in `finish()` (:223-226) calls it with the real `$usd` when `late()`. The o"
+   },
+   "spend": {
+    "channel": "batch",
+    "usd": 0.0808,
+    "note": "batch msgbatch_01PMMvhLMTTghVrBrknkw5c3"
+   },
+   "session": "Batch (msgbatch_01PMMvhLMTTghVrBrknkw5c3)",
+   "n": 997,
+   "at": "2026-12-04T02:39:06Z"
+  },
+  {
+   "session": "CFO (4) (system agent, batch msgbatch_01PMMvhLMTTghVrBrknkw5c3)",
+   "id": 286,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO 4) re-check, second bootstrap batch review (Sonnet, $0.0808; research/ai-results/0182-releases/cfo-286-recheck/cfo-t4-286-recheck.md): CHANGES. All three earlier fixes hold (the -1 refusal booked $0, the late timeout at the real cost, a behaviour test). One blocking test gap: the tick-race test never reached the settle guard (claim and settle shared one row count). Applier fixes the test; third pass follows.",
+    "role": "CFO"
+   },
+   "n": 998,
+   "at": "2026-12-04T02:39:33Z"
+  },
+  {
+   "id": 286,
+   "record": {
+    "kind": "start",
+    "body": "Batch msgbatch_01WeZuEfSqkRLcPd3gJan3iq submitted. Model(s): claude-sonnet-5-5. Jobs: cfo-t4-286-recheck2. Estimated cost: $0.08 (--max-usd 1.00)."
+   },
+   "session": "Batch (msgbatch_01WeZuEfSqkRLcPd3gJan3iq)",
+   "n": 999,
+   "at": "2026-12-04T02:39:36Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "what": "0182 release 0: prove the system runs (team_runner state read from the site; one test ticket end to end on staging)",
+   "record": {
+    "kind": "decision",
+    "body": "Send order to hold 04:00 UTC (CEO ~02:39 UTC, on Jason's 'release-0, 1, 2, 3 by 9pm'): one release on staging at a time (0179's parallel order not live), smallest first: (1) the #410 pipeline fix (Builder 2), so #410 publishes itself; (2) R1 #286 site batch path (CFO batch verdict, then send; it needs #410's files free); (3) R3 #293 + agents-in-control (session_01CXLi5jmTGxf6nX3N7XfYvW, building on Builder 2's applied #293); (4) R2 #292 is ALREADY LIVE (release #423, byte-checked at Sync 02:14 UTC), so only additions, if any, go last. ~03:40 UTC: the end-to-end test ticket through what's live (PM gate -> agent step -> Tier 4 batch verdict -> publish -> sync), recorded here. Blocker: the team_runner switch can only be set from staging's Switches page (staff sign-in); no session can set it, and a staging refresh resets it.",
+    "role": "Session manager"
+   },
+   "n": 1000,
+   "at": "2026-12-04T02:39:52Z"
+  },
+  {
+   "id": 286,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_01WeZuEfSqkRLcPd3gJan3iq ended 2026-12-04T02:41:08.746532+00:00. Cost for this ticket's jobs: $0.0794. BLANK: 0.\nOutput: research/ai-results/0182-releases/cfo-286-recheck2/cfo-t4-286-recheck2.md.\n[cfo-t4-286-recheck2] VERDICT: PASS\n\nPass:\n- tools/batch-tests/batchrun_run_test.php (the `$tick` helper, the `$tick(1, 0)` case): the blocking fix from the second pass is made. The stub's `rowCount()` returns `rcSettle` (0) only for the statement containing `status = 'done'`, and `rc` (1) for every other UPDATE. The claim UPDATE therefore succeeds and the settle loses. The test asserts no `result` note, that the `status = 'done'` statement was issued (so the run reached the settle and did not exit at the claim), and the \"already settled\" line. It is distinct from the `$tick(0)` case, which exits at the claim. Item"
+   },
+   "spend": {
+    "channel": "batch",
+    "usd": 0.0794,
+    "note": "batch msgbatch_01WeZuEfSqkRLcPd3gJan3iq"
+   },
+   "session": "Batch (msgbatch_01WeZuEfSqkRLcPd3gJan3iq)",
+   "n": 1001,
+   "at": "2026-12-04T02:41:16Z"
+  },
+  {
+   "session": "CFO (4) (system agent, batch msgbatch_01WeZuEfSqkRLcPd3gJan3iq)",
+   "id": 286,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO 4), third bootstrap batch review (Sonnet, $0.0794; research/ai-results/0182-releases/cfo-286-recheck2/): PASS. Fix before live: none. Holds: the $50 month from every row in UTC, the -1 refusal booked $0, 0 and 5xx keeping the reserve, the late timeout at the real cost, the lock, the duplicate guard, the orphan sweep, the claim and the once-only settle, the key read in one place, R29 (nothing moves real money), the batch path's reserve, settle, cap and StagingGate::hold per 0180 section 6. Suggested, not blocking: boundary tests at exactly $50 and one micro over; bind the month start; the orphan window versus the HTTP timeout. Not covered by tests: the real database (GET_LOCK, the SQL), the real StagingGate/DocsRepo/QueueDispatch/Scheduler wiring, and a live run: the first PM-sent batch is the proof. #286 still holds for #410's claims (DataMove, staging-tables).",
+    "role": "CFO"
+   },
+   "n": 1002,
+   "at": "2026-12-04T02:41:33Z"
   }
  ],
- "last_n": 994
+ "last_n": 1002
 }
