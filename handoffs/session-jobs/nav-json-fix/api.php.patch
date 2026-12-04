@@ -1,0 +1,70 @@
+--- a/website/admin/api.php	2026-12-03 21:44:18.000000000 +0000
++++ b/website/admin/api.php	2026-12-04 00:25:59.996138756 +0000
+@@ -26,6 +26,25 @@
+ if ($post) Response::requireCsrf();
+ $act = (string) ($in['action'] ?? 'list');
+ 
++/**
++ * A link that opens a file or another site in its own tab (enter, download, report, doc) must never land on raw JSON when it
++ * can't (R24, R26): a page that says why, with the way forward. Posted calls and every other action keep the JSON answer.
++ */
++function ak_nav_fail(string $msg, int $code = 422): void
++{
++    http_response_code($code); header('Content-Type: text/html; charset=utf-8');
++    $back = '/admin/config/' . (str_contains((string) ($_SERVER['REQUEST_URI'] ?? ''), '/identity') ? 'identity' : 'releases');
++    echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>It didn\'t open</title>'
++        . '<body style="font:16px/1.5 system-ui,sans-serif;margin:2rem auto;max-width:34rem;padding:0 1rem"><p role="alert">' . htmlspecialchars($msg, ENT_QUOTES) . '</p>'
++        . '<p><a href="' . htmlspecialchars((string) ($_SERVER['REQUEST_URI'] ?? $back), ENT_QUOTES) . '">Try again</a> &middot; <a href="' . $back . '">Back</a> &middot; <a href="mailto:support@traversence.com">Ask our team</a></p>';
++    exit;
++}
++/** True where the caller is a browser following a link (not a posted call, not the page's own fetch). */
++function ak_is_nav(string $act): bool
++{
++    return ($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' && in_array($act, ['enter', 'download', 'report', 'doc'], true) && empty($_GET['check']);
++}
++
+ /** An action's link with {id} and the item's own fields ({user_id}) filled in. */
+ function ak_link(string $u, int $id, array $row): string
+ {
+@@ -511,12 +530,7 @@
+             if (!$post) Response::error('Send it as a POST.', 405);
+             if ($act === 'reveal') Response::success(CompanyIdentity::reveal($pdo, $uid, $who, $tz));
+         } catch (RuntimeException $x) {
+-            if ($act === 'doc') {   // opened in its own tab: a page that says why, with the way back (R26), not raw JSON
+-                http_response_code(403); header('Content-Type: text/html; charset=utf-8');
+-                echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The CP 575</title><body style="font:16px/1.5 system-ui,sans-serif;margin:2rem auto;max-width:34rem;padding:0 1rem">'
+-                    . '<p>' . htmlspecialchars($x->getMessage(), ENT_QUOTES) . '</p><p><a href="/admin/config/identity#ci-doc">Back to Company identity</a></p>';
+-                exit;
+-            }
++            if (ak_is_nav($act)) ak_nav_fail($x->getMessage(), 403);   // opened in its own tab: a page that says why, with the way back (R26), not raw JSON
+             Response::error($x->getMessage(), 403);
+         }
+         Response::error('Unknown action.');
+@@ -533,6 +547,7 @@
+             if ($act === 'enter') {   // Open on staging: past its viewing password, as a test account, with the staging bar
+                 $me3 = Access::staff();
+                 $url = Releases::enterUrl($pdo, (int) ($in['id'] ?? 0), (string) ($in['as'] ?? ''), (string) ($in['to'] ?? '/'), $uid, (string) ($me3['name'] ?? $me['display_name'] ?? ''), (int) ($me3['id'] ?? 0));
++                if (!empty($in['check'])) Response::success(['url' => $url]);   // the page's own button asks first, so a failure is a notice there (R24)
+                 header('Location: ' . $url, true, 302);
+                 exit;
+             }
+@@ -556,7 +571,7 @@
+             if ($act === 'pull') Response::success(['message' => Releases::pullNow($pdo, $uid)]);   // Check for builds (git's inbox, now)
+             if ($act === 'settings') Response::success(['message' => Releases::saveSettings($pdo, (array) ($in['settings'] ?? []))]);
+             Response::success(['message' => Releases::act($pdo, (int) ($in['id'] ?? 0), $act, (array) ($in['args'] ?? []), $uid)]);
+-        } catch (RuntimeException $x) { Response::error($x->getMessage(), 422); }
++        } catch (RuntimeException $x) { if (ak_is_nav($act)) ak_nav_fail($x->getMessage()); Response::error($x->getMessage(), 422); }
+     }
+ 
+     // ---- a tool --------------------------------------------------------------------------------------------------------
+@@ -630,8 +645,10 @@
+     }
+     Response::error('Unknown action.');
+ } catch (InvalidArgumentException | RuntimeException $e) {
++    if (ak_is_nav($act)) ak_nav_fail($e->getMessage());
+     Response::error($e->getMessage());
+ } catch (Throwable $e) {
+     error_log('admin api ' . $path . ': ' . $e->getMessage());
++    if (ak_is_nav($act)) ak_nav_fail('Something went wrong. Try again.', 500);
+     Response::error('Something went wrong. Try again.', 500);
+ }
