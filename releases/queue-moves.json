@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 248,
-   "ask": "For the CFO (4), Tier 4 for money (0180 \u00a74, territory 1): please set this ticket's due date, within the Dec 22 code freeze already set (decisions/0181's note of 2026-12-03, item 4). Wave 3 live check (2026-12-03), area:gate-money. #151 job 1 sets no date itself (R3).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 502,
-   "at": "2026-12-03T20:17:59Z"
-  },
-  {
    "id": 249,
    "ask": "For the CFO (4), Tier 4 for money (0180 \u00a74, territory 1): please set this ticket's due date, within the Dec 22 code freeze already set (decisions/0181's note of 2026-12-03, item 4). Wave 3 live check (2026-12-03), area:gate-money. #151 job 1 sets no date itself (R3).",
    "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
@@ -4035,7 +4028,21 @@
    },
    "n": 901,
    "at": "2026-12-04T00:56:48Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "The PM acts on events, not a 10-minute drain",
+    "why": "Jason, 2026-12-04 ~01:00 UTC, on 'queue every 10 minutes' (R38: events, not polling). QueueDispatch's drain (queue_drain_tick, every 10 minutes) rechecks held tickets and offers ready ones. Fix: each event that can change a ticket's readiness (a record, an answer, a stage, a release's Live) re-runs dispatch for that ticket at once and writes build-requests.json at once; the timer stays only for si",
+    "source": "",
+    "goal": "",
+    "priority": "1",
+    "done_when": "A ticket becomes ready and is offered within seconds of the event that made it ready, with no timer; tests show it"
+   },
+   "n": 902,
+   "at": "2026-12-04T00:57:52Z"
   }
  ],
- "last_n": 901
+ "last_n": 902
 }
