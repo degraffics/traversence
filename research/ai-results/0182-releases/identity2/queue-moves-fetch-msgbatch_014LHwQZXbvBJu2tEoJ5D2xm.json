@@ -1,0 +1,9 @@
+[
+ {
+  "id": 286,
+  "record": {
+   "kind": "result",
+   "body": "Batch msgbatch_014LHwQZXbvBJu2tEoJ5D2xm ended 2026-12-04T02:06:26.096669+00:00. Cost for this ticket's jobs: $0.0010. BLANK: 0.\nOutput: research/ai-results/0182-releases/identity2/t286id2.md.\n[t286id2] The fix is the final `assertLess` line in `test_key_check_step_names_the_error`. It now asserts that 'Who commits' comes before the key check, and that the key check comes before 'What was asked', 'Submit', 'Poll', and 'Fetch'. The rest of the file is unchanged.\n\n```python\nimport json, os, pathlib, re, sys, tempfile, unittest\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\nimport pm_batch as pb\n\nROOT = pathlib.Path(__file__).resolve().parents[2]\n\n\nclass Inputs(unittest.TestCase):\n    def env(self, **k):\n        e = {'JOBS': 'research/batch/a.jsonl', 'TICKET': '286', 'MAX_USD': '"
+  }
+ }
+]
