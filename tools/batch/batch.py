@@ -29,6 +29,7 @@ API = "https://api.anthropic.com/v1/messages/batches"   # explicit: the session'
 LIST = {"claude-opus-5-5": (4.00, 20.00), "claude-sonnet-5-5": (2.00, 10.00), "claude-haiku-5-5": (0.10, 0.50)}
 PRICE = {m: (i / 2, o / 2) for m, (i, o) in LIST.items()}
 SNIPPET = 600
+DEFER = None   # --defer-records: moves go to this file; the caller commits them (batch.yml, #286)
 
 
 def key():
@@ -105,6 +106,11 @@ def write_records(moves, batch_id, moves_file, what):
     The moves are saved to moves_file first, so the hand-run command is exact."""
     if not moves:
         return True
+    if DEFER:
+        p = pathlib.Path(DEFER)
+        prev = json.loads(p.read_text()) if p.exists() and p.read_text().strip() else []
+        p.write_text(json.dumps(prev + [dict(m, session=_who(batch_id)) for m in moves], indent=1, ensure_ascii=False) + "\n")
+        return True
     pathlib.Path(moves_file).parent.mkdir(parents=True, exist_ok=True)
     pathlib.Path(moves_file).write_text(json.dumps(moves, indent=1, ensure_ascii=False) + "\n")
     try:
@@ -152,7 +158,10 @@ def main(a):
     ap.add_argument("--out")
     ap.add_argument("--jobs")
     ap.add_argument("--no-record", action="store_true", help="tests only")
+    ap.add_argument("--defer-records", help="write the ticket's moves to this file; the caller commits them")
     ns = ap.parse_args(a)
+    global DEFER
+    DEFER = ns.defer_records
     if not ns.arg:
         sys.exit(__doc__)
     failed = False
