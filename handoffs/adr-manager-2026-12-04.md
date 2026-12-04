@@ -12,3 +12,22 @@ Role, rules and key files: as in `handoff-2026-12-03-r4.md` (its standing rule: 
 
 ## Lesson
 Read a decision's notes to the end before citing one: a later note on the same date can replace an earlier one (0180 lines 307–310 vs 324; the #133 lesson again).
+
+## Open checks (waiting on others)
+- Admin landing page (Jason 21:45): B (/admin/config/work-queue) recommended; dated notes needed on 0171 §12 and on where the admin opens, under the approved plan.
+- Lanes ticket: V12 Lead slugs in TeamRoster::LANES / GaugeTasks.php:138; filed in project-manager until built.
+- 0181 lines 315–323 (P1–P4, intake, batch) are proposed, not in force, until their tier decides (moves 277–295).
+- Owner-paid expenses: member offset account (equity or loan) is Jason's and his CPA's call (0166 §4.2 change).
+- #41's splits: not checked (its text never arrived).
+
+## Standing reference list (cite in planning; "what tripped us up" at Confirm)
+- design/identity-verification-reference.md: claims and verification (0070, #142/#203), address or name entry.
+- design/guided-filing-reference.md: onboarding and E-commerce setup (0141/0142), Shop checkout (0169), multi-step admin flows (R23).
+- design/ein-application-reference.md: business identity, the sealed tax ID (moves 198–201, #218), strict-field forms.
+- Tier 4 owners: approval matrix rule 5 (territory 1 money → CFO; 5 privacy and identity → CIO).
+
+## What the system learned
+- Read a decision's notes to the end, and newest last, before citing: a later note can replace an earlier one on the same day (0180 lines 307–310 vs 324; G1 over the appendix table, now marked by #1963).
+- The lane slugs in code lag the roster of record (G1): cite G1, not TeamRoster::LANES, for who owns work.
+- "Set" means a decision or Jason's own words; a CEO order recorded only in a hand-off is a suggestion (Jason ~20:20).
+- Check the approval matrix's territory owners before naming a Tier 4 reviewer (CIO for identity, not CFO).
