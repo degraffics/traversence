@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 222,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): fix.\nPM (8): Live harm (R5): the email revert does not force the password reset its comment promises, per the Wave 3 check. Standard \u00a75 fields are missing: goal, decision, due and done-when.\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, due, checklist_item, adrs, done_when, lane\nProposed: goal: Make the email revert force a password reset as its comment states (owner, measure and due date to be set); done when: On live, an email revert forces a password reset, checked on the live revert path.\nBlocking: live harm.\nSuggestions (not applied): Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket | Suggest a change to standard \u00a75: the decision attached to this ticket is not named in the ticket; the ADR manager should check\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 464,
-   "at": "2026-12-03T20:15:49Z"
-  },
-  {
    "id": 223,
    "record": {
     "kind": "decision",
@@ -3921,7 +3910,18 @@
    },
    "n": 863,
    "at": "2026-12-04T00:40:12Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "id": 285,
+   "record": {
+    "kind": "decision",
+    "body": "Jason, 2026-12-04 ~00:35 UTC (via the CEO): 'the system is supposed to be using batch api and sessions only when needed.' Ruling: all building and drafting goes through tools/batch/batch.py (a ticket per job, --max-usd). A session is started only for a step no system path can do: applying a fetched batch draft to the live mirror, sending it with send.py, and verifying it. It never writes code itself. No new sessions for drafting; before asking the CEO to start one, the session manager names the step no batch job or site agent can do. Applied: P1 Builder (sign-in trace already done, #1996) stops; wave-3 Builder 2 only applies and sends existing drafts (t221, t227, t228\u2013t235), re-drafts go to batch.",
+    "role": "Session manager"
+   },
+   "n": 864,
+   "at": "2026-12-04T00:40:14Z"
   }
  ],
- "last_n": 863
+ "last_n": 864
 }
