@@ -8,6 +8,8 @@ $dir = sys_get_temp_dir() . '/retake-' . getmypid(); @mkdir($dir);
 copy($file, $dir . '/BeforeAfter.php');
 file_put_contents($dir . '/Database.php', '<?php');
 file_put_contents($dir . '/Releases.php', '<?php');   // the stand-in is declared below
+file_put_contents($dir . '/Staging.php', '<?php final class Staging { public static function here(): bool { return false; } }');
+file_put_contents($dir . '/Switches.php', '<?php final class Switches { public static function all($p): array { return ["before_after" => ["state" => ($GLOBALS["ba_on"] ?? true) ? "on" : "off", "killed" => false]]; } }');
 $src = file_get_contents($file);
 $fail = 0; $t = function (bool $ok, string $w) use (&$fail) { echo ($ok ? 'ok   ' : 'FAIL ') . $w . "\n"; if (!$ok) $fail++; };
 final class Releases { public static array $rows = []; public static array $notes = [];
@@ -17,6 +19,8 @@ final class Releases { public static array $rows = []; public static array $note
     public static function noteFromCheck(PDO $p, int $id, string $m): void { self::$notes[] = [$id, $m]; } }
 $pdo = new class extends PDO { public array $kv = [];
     public function __construct() {}
+    #[\ReturnTypeWillChange] public function query($sql, $m = null, ...$a) { $rows = []; foreach ($this->kv as $k => $v) if (str_starts_with((string) $k, 'ba:')) $rows[] = ['k' => $k, 'v' => $v];
+        return new class($rows) { public function __construct(public array $rows) {} public function fetchAll($m = 0): array { return $this->rows; } public function fetchColumn($c = 0) { return 0; } }; }
     #[\ReturnTypeWillChange] public function prepare($sql, $o = []) { $self = $this; return new class($self, $sql) extends PDOStatement { public $row = false; public function __construct(public $p, public $q) {}
         public function execute($a = null): bool { if (str_starts_with($this->q, 'REPLACE')) $this->p->kv[$a[0]] = $a[1]; else $this->row = $this->p->kv[$a[0]] ?? false; return true; }
         public function fetchColumn($c = 0): mixed { return $this->row; } }; } };
@@ -54,9 +58,17 @@ $taken = []; $pdo->kv = []; Releases::$held = []; $n = 0; BeforeAfter::$decideFn
 for ($i = 0; $i < 3; $i++) { try { BeforeAfter::retake($pdo); } catch (Throwable $e) {} }
 $t($n === 1, 'a verdict whose decision threw is not decided again each run');
 BeforeAfter::$decideFn = function (int $id, array $v) use (&$taken) { $taken[] = [$id, $v['verdict']]; return 'decided'; };
-// a release with no check item at all is left alone (fix 3)
-$taken = []; $pdo->kv = []; Releases::$rows = [['id' => 410, 'state' => 'staged', 'checks' => ['items' => [['PHP files parse', true, 'ok']]]]]; BeforeAfter::retake($pdo);
-$t($taken === [], 'a release the check never judged is left alone');
+// a release with no check item at all (#426, 2026-12-04): its after verdict is taken only when nothing waits for it and the check is on
+$noItem = [['id' => 410, 'state' => 'staged', 'checks' => ['items' => [['PHP files parse', true, 'ok']]]]];
+$taken = []; $pdo->kv = []; Releases::$rows = $noItem; BeforeAfter::$readFn = fn ($p) => $verdict($new); BeforeAfter::retake($pdo);
+$t($taken === [[410, 'pass']], 'a staged release with no item and nothing waiting takes its after verdict (#426)');
+$taken = []; $pdo->kv = ['ba:410' => '{"phase":"after","asked_at":1}']; Releases::$rows = $noItem; BeforeAfter::retake($pdo);
+$t($taken === [], '… but not while its own look still waits (step decides it)');
+$GLOBALS['ba_on'] = false; $taken = []; $pdo->kv = []; Releases::$rows = $noItem; BeforeAfter::retake($pdo); $GLOBALS['ba_on'] = true;
+$t($taken === [], '… nor with the check off');
+$taken = []; $pdo->kv = []; Releases::$rows = $noItem; BeforeAfter::$readFn = fn ($p) => $verdict($new, 'before-done'); BeforeAfter::retake($pdo);
+$t($taken === [], '… nor on a before verdict');
+$t(str_contains($src, "return [self::lockLine(\$pdo)]") && str_contains($src, "IS_USED_LOCK('tv_rel_ba')"), 'a busy lock is said, with its holder, never silent');
 // it runs inside advance() and a failure in it never stops the check's own releases
 $t(str_contains($src, 'foreach (self::retake($pdo) as $l)') && str_contains($src, "'before-and-after (retake): '"), 'advance() runs it, a failure only said');
 $t(!preg_match('/\breadonly\b|\benum\s+\w/', $src), 'PHP 8.0 only');

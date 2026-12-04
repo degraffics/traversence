@@ -266,7 +266,7 @@ final class BeforeAfter
         require_once __DIR__ . '/Releases.php';
         // one at a time (releases_tick and the ping from beforeafter.yml, 2026-11-27), so a release is never put on staging twice
         $got = 1; try { $got = (int) $pdo->query("SELECT GET_LOCK('tv_rel_ba', 0)")->fetchColumn(); } catch (Throwable $x) { $got = 1; }
-        if ($got !== 1) return [];
+        if ($got !== 1) return [self::lockLine($pdo)];   // never silent (the CEO, 2026-12-04, #426): who holds it and for how long
         $out = []; $held = 0;
         try {
             foreach (self::waiting($pdo) as $id => $d) {
@@ -279,6 +279,15 @@ final class BeforeAfter
         } finally { try { $pdo->query("SELECT RELEASE_LOCK('tv_rel_ba')"); } catch (Throwable $x) {} }
         if ($held) $out[] = $held . ' release' . ($held === 1 ? '' : 's') . ' waiting for the before-and-after check stay' . ($held === 1 ? 's' : '') . ' where ' . ($held === 1 ? 'it is' : 'they are') . ': the release pipeline is paused.';
         return $out;
+    }
+
+    /** The line when another connection holds the check's lock: its connection id and how long it has run (processlist). */
+    public static function lockLine(PDO $pdo): string
+    {
+        $who = 0; $secs = null; $what = '';
+        try { $who = (int) $pdo->query("SELECT IS_USED_LOCK('tv_rel_ba')")->fetchColumn(); } catch (Throwable $x) {}
+        if ($who > 0) { try { $st = $pdo->prepare('SELECT TIME, COALESCE(STATE, \'\'), COALESCE(LEFT(INFO, 80), \'\') FROM information_schema.PROCESSLIST WHERE ID = ?'); $st->execute([$who]); $row = $st->fetch(PDO::FETCH_NUM); if ($row) { $secs = (int) $row[0]; $what = trim($row[1] . ' ' . $row[2]); } } catch (Throwable $x) {} }
+        return 'The before-and-after check\'s lock (tv_rel_ba) is held by another connection' . ($who > 0 ? ' (#' . $who . ($secs !== null ? ', running ' . $secs . ' s' : '') . ($what !== '' ? ': ' . mb_substr($what, 0, 80) : '') . ')' : '') . ': nothing was decided this run.';
     }
 
     /**
