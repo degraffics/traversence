@@ -6,7 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `site-batch-286.zip` | 8c6d264 Sync: 2026-12-04 05:24 UTC | pending |  | `app/admin/DataMove.php`, `app/lib/AiClient.php`, `app/lib/AuditClock.php`, `app/lib/BatchRun.php`, `app/lib/DocsRepo.php` … | #286 (Builder 2's build, CFO PASS and merge re-check PASS on #286), its DataMove.php and staging-tables.php merged onto live #429's; built on Sync: 2026-12-04 05:24 UTC Sent through git (releases/inbox). |
+| `site-batch-286.zip` | 8c6d264 Sync: 2026-12-04 05:24 UTC | partial |  | `app/migrations/2026-12-04_ai_batches.sql` (can't be checked from the mirror; live per the release record) | #286 (Builder 2's build, CFO PASS and merge re-check PASS on #286), its DataMove.php and staging-tables.php merged onto live #429's; built on Sync: 2026-12-04 05:24 UTC Sent through git (releases/inbox). |
 | `company-identity-3.zip` | 400b904 Sync: 2026-12-04 04:54 UTC | live | 8c6d264 Sync: 2026-12-04 05:24 UTC |  | #218: company-identity re-sent unchanged (replaces #410, stuck Vetted by its review); built on Sync: 2026-12-04 04:54 UTC Sent through git (releases/inbox). |
 | `agents-live-r0-switch-2.zip` | 3eac24a Sync: 2026-12-04 03:56 UTC | live | 8c6d264 Sync: 2026-12-04 05:24 UTC |  | #297: team_runner on by default, on the live copy (replaces #426); built on Sync: 2026-12-04 03:56 UTC Sent through git (releases/inbox). |
 | `ba-retake-noitem.zip` | 342aeef Sync: 2026-12-04 03:05 UTC | live | 8c6d264 Sync: 2026-12-04 05:24 UTC |  | #218 P1: a lost wait's passing verdict publishes; the busy check lock is said; built on Sync: 2026-12-04 03:05 UTC Sent through git (releases/inbox). |
