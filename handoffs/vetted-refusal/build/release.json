@@ -1,0 +1,12 @@
+{
+ "title": "A passed release whose publish is refused is said and ticketed, never left Vetted (#218)",
+ "ticket": 218,
+ "switch": "",
+ "why": "P1 (the CEO, 2026-12-04): #410 (its review unfinished) and #426 (a file changed on live since it was built) passed their checks, but Releases::autoPublish had already set them Vetted when publish() refused them. The refusal was only returned as a line, so both sat Vetted with nothing retrying or saying it. Releases::refusedAtPublish now puts such a release back On staging (unless its migrations paused it, which shows as before), says the refusal on its record, and raises one Work-queue ticket under the release's own ticket with the way forward (build it again on the live copy and send it, naming the old zip under 'replaces'). Test: tools/piece3-tests/publish-refused.php 7/7. No migration, nothing a visitor sees, no money.",
+ "changes": [
+  {
+   "what": "refusedAtPublish: back On staging, said, ticketed",
+   "where": "app/lib/Releases.php"
+  }
+ ]
+}

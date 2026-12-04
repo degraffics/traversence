@@ -1,0 +1,37 @@
+--- /home/user/traverse-3way-sync/sync-app/lib/Releases.php	2026-12-04 02:38:56.618145007 +0000
++++ handoffs/vetted-refusal/build/app/lib/Releases.php	2026-12-04 05:47:12.311033656 +0000
+@@ -981,7 +981,33 @@
+         self::note($r, 'Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself.', $uid);
+         self::save($pdo, $r);
+         try { return 'Release #' . $id . ': ' . self::publish($pdo, $r, $uid, ''); }
+-        catch (RuntimeException $e) { return 'Release #' . $id . ' passed on staging but didn\'t go live: ' . $e->getMessage() . ' Publish it from the site manager.'; }
++        catch (RuntimeException $e) { return self::refusedAtPublish($pdo, $id, $e->getMessage()); }
++    }
++
++    /**
++     * A release that passed but whose publish was refused (a file changed on live since it was built, its review unfinished,
++     * a migration stopped): never left Vetted in silence (#410 and #426, 2026-12-04, #218). Unless its migrations paused it,
++     * it goes back to On staging, so the check and Publish still see it as it is. The refusal is said on its record and
++     * raised once as a Work-queue ticket in its own ticket's lane, with the way forward (send it again on the live copy).
++     */
++    public static function refusedAtPublish(PDO $pdo, int $id, string $why): string
++    {
++        error_log('release #' . $id . ' publish refused: ' . $why);   // the whole reason, kept (the record and ticket carry it cut)
++        $r = self::get($pdo, $id);
++        // back On staging: nothing re-vets it by itself (autoPublish runs at intake, on a verdict, once retake's guard allows, and
++        // for an autopub: key set only while the pipeline is paused), so it never flaps or loops; a new build replaces it
++        if ($r && $r['state'] === 'vetted' && !$r['paused']) { $r['state'] = 'staged'; $r['vetted_by'] = null; $r['vetted_at'] = null; }
++        if ($r) { self::note($r, 'Passed on staging, but its publish was refused: ' . mb_substr($why, 0, 300) . ' It stays unpublished; a ticket is in the Work queue.', 0); self::save($pdo, $r); }
++        $t = 0;
++        try {
++            require_once __DIR__ . '/GaugeTasks.php';
++            $t = GaugeTasks::auditOpen($pdo, 'pub-refused:' . $id, 'Release #' . $id . ' passed on staging but its publish was refused',
++                'Release #' . $id . ($r ? ' (' . (string) $r['zip_name'] . ')' : '') . ': ' . mb_substr($why, 0, 400) . ' Nothing on the live site changed. The way forward: ' . (stripos($why, 'review') !== false ? 'finish its review (UI, UX and Functional) and Publish it, or send it again without "review" (#410, 2026-12-04).' : 'build it again on the live copy and send it, naming the old zip under "replaces" (#426, 2026-12-04).'),
++                2, 'system · the release pipeline');
++            $st = $pdo->prepare('SELECT v FROM site_release_settings WHERE k = ?'); $st->execute(['wqticket:' . $id]); $tk = (int) $st->fetchColumn();
++            if ($tk > 0 && $t > 0) $pdo->prepare('UPDATE control_gauge_tasks SET parent_id = ? WHERE id = ? AND parent_id IS NULL')->execute([$tk, $t]);   // in its ticket's lane
++        } catch (Throwable $e) { error_log('publish refusal #' . $id . ': ' . $e->getMessage()); }
++        return 'Release #' . $id . ' passed on staging but its publish was refused: ' . $why . ($t ? ' Task #' . $t . ' in the Work queue.' : '');
+     }
+ 
+     // ---- review (Jason, 2026-11-13): a build sent for review waits on staging until UI, UX and Functional are approved ---
