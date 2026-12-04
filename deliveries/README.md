@@ -6,7 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `pm-tick.zip` | b444b25 Sync: 2026-12-04 16:48 UTC | pending |  | `app/lib/GaugeTasks.php`, `app/lib/TeamRunner.php` | PM works every ticket each tick, built on Sync: 2026-12-04 Sent through git (releases/inbox). |
+| `pm-tick.zip` | b444b25 Sync: 2026-12-04 16:48 UTC | live | Release #436 (its files since changed by later releases) | `app/lib/GaugeTasks.php`, `app/lib/TeamRunner.php` | PM works every ticket each tick, built on Sync: 2026-12-04 Sent through git (releases/inbox). |
 | `pm-acts.zip` | e0759ba Sync: 2026-12-04 16:38 UTC | live | b444b25 Sync: 2026-12-04 16:48 UTC |  | pm-acts, built on Sync: 2026-12-04 16:38 UTC Sent through git (releases/inbox). |
 | `queue-truth.zip` | 8da481a Sync: 2026-12-04 09:34 UTC | live | Release #434 (its files since changed by later releases) | `app/admin/control-console.php` | queue truth, built on Sync: 2026-12-04 09:34 UTC Sent through git (releases/inbox). |
 | `collation-fix.zip` | 8da481a Sync: 2026-12-04 09:34 UTC | live | b444b25 Sync: 2026-12-04 16:48 UTC |  | collation fix, built on Sync: 2026-12-04T09:34:08+00:00 Sent through git (releases/inbox). |
