@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `company-identity-3.zip` | 400b904 Sync: 2026-12-04 04:54 UTC | pending |  | `app/admin/DataMove.php`, `app/admin/identity-console.php`, `app/admin/manifests.php`, `app/admin/section-about.php`, `app/admin/sections.php` … | #218: company-identity re-sent unchanged (replaces #410, stuck Vetted by its review); built on Sync: 2026-12-04 04:54 UTC Sent through git (releases/inbox). |
 | `agents-live-r0-switch-2.zip` | 3eac24a Sync: 2026-12-04 03:56 UTC | pending |  | `app/lib/Switches.php` | #297: team_runner on by default, on the live copy (replaces #426); built on Sync: 2026-12-04 03:56 UTC Sent through git (releases/inbox). |
 | `ba-retake-noitem.zip` | 342aeef Sync: 2026-12-04 03:05 UTC | pending |  | `app/lib/BeforeAfter.php` | #218 P1: a lost wait's passing verdict publishes; the busy check lock is said; built on Sync: 2026-12-04 03:05 UTC Sent through git (releases/inbox). |
 | `agents-live-r0-switch.zip` | de49c82 Sync: 2026-12-04 02:57 UTC | pending |  | `app/lib/Switches.php` | 0182 release 0 part 2 (#297): team_runner on by default (the CEO's ruling); built on Sync: 2026-12-04 02:57 UTC Sent through git (releases/inbox). |
