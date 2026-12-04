@@ -161,3 +161,7 @@ no daily batch, each row's columns saying what the step really does). A rule cha
 accepted keeps his tree approval: the panel names the decision and lists the rules that changed, and the fingerprint
 moves with it. Only a rule change that no accepted decision covers clears the approval and returns the agents to
 Planning. Changing a fence (the stage ceiling or the reach) stays his press.
+
+**Note (Jason, 2026-12-04 22:12 UTC, "Yes"): the PM's confirm checks read the live site themselves.** A task call at
+Confirm may run `live-read.yml` (the test account, read-only, the named admin pages, kept one day) without Jason's call;
+R7's "live-site actions only on Jason's call" still holds for anything that changes the live site. A read is not an action.
