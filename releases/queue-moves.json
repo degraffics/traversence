@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "cmd": "adr",
-   "id": 203,
-   "value": "0070,0163,0108,0173",
-   "session": "Session (session_01CXLi5k72kgy5ZvE5C1LVgf)",
-   "n": 649,
-   "at": "2026-12-03T20:29:54Z"
-  },
-  {
    "cmd": "stage",
    "id": 203,
    "value": "planning",
@@ -4326,7 +4318,22 @@
    "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
    "n": 1048,
    "at": "2026-12-04T05:47:23Z"
+  },
+  {
+   "id": 218,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_01YLpqpCK7wCCicm9ETVCz6P ended 2026-12-04T05:48:42.886829+00:00. Cost for this ticket's jobs: $0.0167. BLANK: 0.\nOutput: research/ai-results/0182-releases/rqa-vetted/rqa-t4-vetted-refusal-recheck.md.\n[rqa-t4-vetted-refusal-recheck] VERDICT: PASS\n\nPass:\n- Releases.php:refusedAtPublish: the demotion to staged applies only to a vetted, unpaused release and clears vetted_by and vetted_at. No unchecked release can go live, and nothing in the diff calls publish().\n- Releases.php:autoPublish: the RuntimeException path now returns refusedAtPublish(). It calls nothing again, so there is no loop. recheck-excerpts.md lists every autoPublish call site: intake (928), checkedByAdvocates on a verdict (1951) and the autopub: key (2020). The key is deleted before the call and is set only while paused. None is a tick re-vetting a staged r"
+   },
+   "spend": {
+    "channel": "batch",
+    "usd": 0.0167,
+    "note": "batch msgbatch_01YLpqpCK7wCCicm9ETVCz6P"
+   },
+   "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
+   "n": 1049,
+   "at": "2026-12-04T05:48:51Z"
   }
  ],
- "last_n": 1048
+ "last_n": 1049
 }
