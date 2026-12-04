@@ -1,0 +1,26 @@
+[
+ {
+  "id": 367,
+  "record": {
+   "kind": "result",
+   "body": "Batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J ended 2026-12-04T16:36:29.937738+00:00. Cost for this ticket's jobs: $0.0253. BLANK: 0.\nOutput: research/ai-results/tier4-0368/collation-fix.md.\n[collation-fix] VERDICT: fail\n\n1. **Ticket fit: `StagingSync::passTable` (the stated fix) is only half done.** The two joins that cause the mismatch got `COLLATE utf8mb4_unicode_ci` on both sides, but `catchUpKey` and `baseTable` are left unfixed. The `stg_*` tables use `DEFAULT CHARSET=utf8mb4`, with no collation named in `StagingSync::ensure`, so they take the server default, which may differ from live's tables. `baseTable` joins `l.pk <=> s.pk` across the two databases without a COLLATE. `passTable` also compares `b.tbl = $tn` against a literal, so it depends on the same default. Either pin the collation i"
+  },
+  "spend": {
+   "channel": "batch",
+   "usd": 0.0253,
+   "note": "batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J"
+  }
+ },
+ {
+  "id": 368,
+  "record": {
+   "kind": "result",
+   "body": "Batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J ended 2026-12-04T16:36:29.937738+00:00. Cost for this ticket's jobs: $0.0365. BLANK: 0.\nOutput: research/ai-results/tier4-0368/queue-truth.md.\n[queue-truth] VERDICT: pass-with-conditions\n\nI could not see control-console.php, TaskCall.php, TeamRunner.php or the SQL migration, so those are unreviewed. Findings:\n\n1. **No Undo for PmCommand::approve() (app/lib/PmCommand.php, approve())**: It writes pm_approvals and, through onEvent→steer 'act', moves a Tier 3-4 ticket to Building. There is no revoke path. The ticket move is covered by \"✎ Back to Planning\", but approved_at stays set, so approved() keeps returning true and the ticket re-clears the tier gate on the next dispatch. QueueDispatch::scope() also treats approved() as a bypass of the Tier 3/4/5"
+  },
+  "spend": {
+   "channel": "batch",
+   "usd": 0.0365,
+   "note": "batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J"
+  }
+ }
+]
