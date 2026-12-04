@@ -1,27 +1,6 @@
 {
  "moves": [
   {
-   "id": 227,
-   "adrs": [
-    "0181",
-    "0180"
-   ],
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 552,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
-   "id": 227,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): The email revert can create a duplicate address, a live harm (standard \u00a72, R5), so priority 1 is kept as already on the ticket. Due is set to 2026-12-09 per 0181 \u00a73 (step 2), and the goal still needs an owner and measure (\u00a75).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, checklist_item, adrs, done_when, lane\nProposed: goal: Stop the email revert creating a duplicate address; owner: IT Manager; measure: a revert to an address in use is refused on live; done when: On live, an email revert to an address in use is refused, checked on the revert path.\nBlocking: live harm.\nSuggestions (not applied): Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket | Suggest a change to standard \u00a75: name the goal and decision\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 553,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
    "id": 228,
    "adrs": [
     "0180"
@@ -4113,7 +4092,27 @@
    },
    "n": 951,
    "at": "2026-12-04T01:51:03Z"
+  },
+  {
+   "id": 292,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_01GBc5MbbgTVyRiQEgM3LtFn ended 2026-12-04T01:50:45.596863+00:00. Cost for this ticket's jobs: $0.7431. BLANK: 0.\nOutput: research/ai-results/0182-releases/r23b/r2-pm-task-923-b.md.\n[r2-pm-task-923-b] # 0182 release 2 (move 923): the PM calls a session for one task\n\n## app/lib/TaskCall.php (new)\n\n```php\n<?php\n// app/lib/TaskCall.php \u2014 the Project Manager calls a session for one task (decisions/0182 \u00a72 and Settled 4; release 2, queue\n// move 923). A Work ticket that is Ready to run and has a fetched batch answer on its record (batch.py fetch's \"result\": \"Batch\n// <id> ended \u2026\") gets a task call at once, on the event (R38): TeamRunner::route() picks code \u2192 batch \u2192 a session task, and a\n// session task is only apply, verify or collect. The Task Brief is built here in code ($0), in \u00a72.2's fixed"
+   },
+   "session": "Batch (msgbatch_01GBc5MbbgTVyRiQEgM3LtFn)",
+   "n": 952,
+   "at": "2026-12-04T01:52:24Z"
+  },
+  {
+   "id": 293,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_01GBc5MbbgTVyRiQEgM3LtFn ended 2026-12-04T01:50:45.596863+00:00. Cost for this ticket's jobs: $0.8431. BLANK: 0.\nOutput: research/ai-results/0182-releases/r23b/r3-pm-command-924-b.md.\n[r3-pm-command-924-b] # 0182 release 3 (move 924): the PM in full command\n\nFour attached files are needed but not here, so those parts stop:\n\n- **`app/lib/Scheduler.php`**: I can't add the 5-minute `pm_backstop_tick` job row without its `JOBS` table. Until it lands, `PmCommand::backstop()` runs inside the drain, which runs every 10 minutes.\n- **`app/lib/ReleaseWatch.php`**: I can't see what record its byte-check writes. Evidence is matched by `PmCommand::BYTE_CHECK` (see the Suggest lines below).\n- **`app/lib/AiClient.php`**: the platform's $40 counter isn't wired to `PmCommand::spend()`. The `platform` channel is "
+   },
+   "session": "Batch (msgbatch_01GBc5MbbgTVyRiQEgM3LtFn)",
+   "n": 953,
+   "at": "2026-12-04T01:52:24Z"
   }
  ],
- "last_n": 951
+ "last_n": 953
 }

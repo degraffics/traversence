@@ -1,0 +1,16 @@
+[
+ {
+  "id": 292,
+  "record": {
+   "kind": "result",
+   "body": "Batch msgbatch_01GBc5MbbgTVyRiQEgM3LtFn ended 2026-12-04T01:50:45.596863+00:00. Cost for this ticket's jobs: $0.7431. BLANK: 0.\nOutput: research/ai-results/0182-releases/r23b/r2-pm-task-923-b.md.\n[r2-pm-task-923-b] # 0182 release 2 (move 923): the PM calls a session for one task\n\n## app/lib/TaskCall.php (new)\n\n```php\n<?php\n// app/lib/TaskCall.php — the Project Manager calls a session for one task (decisions/0182 §2 and Settled 4; release 2, queue\n// move 923). A Work ticket that is Ready to run and has a fetched batch answer on its record (batch.py fetch's \"result\": \"Batch\n// <id> ended …\") gets a task call at once, on the event (R38): TeamRunner::route() picks code → batch → a session task, and a\n// session task is only apply, verify or collect. The Task Brief is built here in code ($0), in §2.2's fixed"
+  }
+ },
+ {
+  "id": 293,
+  "record": {
+   "kind": "result",
+   "body": "Batch msgbatch_01GBc5MbbgTVyRiQEgM3LtFn ended 2026-12-04T01:50:45.596863+00:00. Cost for this ticket's jobs: $0.8431. BLANK: 0.\nOutput: research/ai-results/0182-releases/r23b/r3-pm-command-924-b.md.\n[r3-pm-command-924-b] # 0182 release 3 (move 924): the PM in full command\n\nFour attached files are needed but not here, so those parts stop:\n\n- **`app/lib/Scheduler.php`**: I can't add the 5-minute `pm_backstop_tick` job row without its `JOBS` table. Until it lands, `PmCommand::backstop()` runs inside the drain, which runs every 10 minutes.\n- **`app/lib/ReleaseWatch.php`**: I can't see what record its byte-check writes. Evidence is matched by `PmCommand::BYTE_CHECK` (see the Suggest lines below).\n- **`app/lib/AiClient.php`**: the platform's $40 counter isn't wired to `PmCommand::spend()`. The `platform` channel is "
+  }
+ }
+]
