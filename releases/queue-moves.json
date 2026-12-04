@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 103,
-   "record": {
-    "kind": "decision",
-    "body": "Lane it-manager: set (the ADR manager; live TV_WQ_ALIAS maps IT Manager to Release & QA Engineering Lead, sync-app/admin/control-console.php:1753; 0180 G1 note, roles 20\u201322). #151.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 628,
-   "at": "2026-12-03T20:24:58Z"
-  },
-  {
    "id": 106,
    "record": {
     "kind": "decision",
@@ -4299,7 +4288,22 @@
    "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
    "n": 1027,
    "at": "2026-12-04T03:42:30Z"
+  },
+  {
+   "id": 218,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_01FN5s7bvb7SHK8WXrBZRiEz ended 2026-12-04T03:44:32.314836+00:00. Cost for this ticket's jobs: $0.0139. BLANK: 0.\nOutput: research/ai-results/0182-releases/rqa-r0/rqa-t4-ba-retake-426-recheck.md.\n[rqa-t4-ba-retake-426-recheck] VERDICT: PASS\n\nPass:\n- BeforeAfter.php:retake, once-only order. `REPLACE INTO site_release_settings ('ba-retake:<id>', run)` is written before `decideFn` or `Releases::checkedByAdvocates`, and the no-item branch reaches that same line, so a throwing decision on a no-item release cannot repeat. retake-410.php now has the case (a throwing decision on a no-item release run 3 times, one decide, 18/18). This closes my fix 1.\n- BeforeAfter.php:waiting, the whole read sits in `try { ... } catch (Throwable $x) {}` and returns `[]` on failure. A failed read therefore cannot abort retake(). The `[]` fal"
+   },
+   "spend": {
+    "channel": "batch",
+    "usd": 0.0139,
+    "note": "batch msgbatch_01FN5s7bvb7SHK8WXrBZRiEz"
+   },
+   "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
+   "n": 1028,
+   "at": "2026-12-04T03:44:39Z"
   }
  ],
- "last_n": 1027
+ "last_n": 1028
 }
