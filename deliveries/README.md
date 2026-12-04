@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `releases-pages.zip` | 09dff3d Sync: 2026-12-03 22:23 UTC | pending |  | `app/lib/Releases.php` | Releases::pages skips endpoints: the review email lands on a page (P1), built on Sync: 2026-12-03 22:23 UTC Sent through git (releases/inbox). |
 | `stg-bar-236.zip` | 09dff3d Sync: 2026-12-03 22:23 UTC | pending |  | `website/api/stg-bar.php` | Staging bar cookie value check (#236), built on Sync: 2026-12-03 22:23 UTC Sent through git (releases/inbox). |
 | `upload-pdo-234.zip` | 09dff3d Sync: 2026-12-03 22:23 UTC | pending |  | `website/api/upload.php` | Uploads: database faults not shown to visitors (#234), built on Sync: 2026-12-03 22:23 UTC Sent through git (releases/inbox). |
 | `trips-pdo-225.zip` | ff3bfac Sync: 2026-12-03 21:32 UTC | pending |  | `website/api/trips.php` | Trips: database faults not shown to visitors (#225), built on Sync: 2026-12-03 21:32 UTC Sent through git (releases/inbox). |
