@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `pm-acts.zip` | e0759ba Sync: 2026-12-04 16:38 UTC | pending |  | `app/lib/BatchRun.php`, `app/lib/TeamRunner.php` | pm-acts, built on Sync: 2026-12-04 16:38 UTC Sent through git (releases/inbox). |
 | `queue-truth.zip` | 8da481a Sync: 2026-12-04 09:34 UTC | pending |  | `app/admin/control-console.php`, `app/lib/PmCommand.php`, `app/lib/QueueDispatch.php` | queue truth, built on Sync: 2026-12-04 09:34 UTC Sent through git (releases/inbox). |
 | `collation-fix.zip` | 8da481a Sync: 2026-12-04 09:34 UTC | pending |  | `app/lib/StagingSync.php` | collation fix, built on Sync: 2026-12-04T09:34:08+00:00 Sent through git (releases/inbox). |
 | `vetted-refusal.zip` | 5c16eb0 Sync: 2026-12-04 05:45 UTC | live | 843aaad Sync: 2026-12-04 05:57 UTC |  | #218 P1: a passed release whose publish is refused is said and ticketed, never left Vetted; built on Sync: 2026-12-04 05:45 UTC Sent through git (releases/inbox). |
