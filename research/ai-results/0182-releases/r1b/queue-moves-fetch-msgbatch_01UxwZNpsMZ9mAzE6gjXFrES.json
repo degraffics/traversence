@@ -1,0 +1,9 @@
+[
+ {
+  "id": 286,
+  "record": {
+   "kind": "result",
+   "body": "Batch msgbatch_01UxwZNpsMZ9mAzE6gjXFrES ended 2026-12-04T01:43:28.099275+00:00. Cost for this ticket's jobs: $0.5040. BLANK: 0.\nOutput: research/ai-results/0182-releases/r1b/r1-batch-yml-286-b.md.\n[r1-batch-yml-286-b] # #286 \"Batch on the record\": `batch.yml`, the `pm-batch` request, and the steps' script\n\n## Read this first\n\n1. **The answer-ready event is stopped; its files aren't attached.**\n   - The event is the commit that adds the ticket's `result` record (session `Batch (<id>)`) to `releases/queue-moves.json`.\n   - The site listens at `/api/queue-pull.php`, which `queue-ping.yml` calls on a push. It applies each move through `GaugeTasks::fromGit` and then `QueueDispatch::record`.\n   - A push made with `GITHUB_TOKEN` never starts another workflow, so `batch.yml` must ping the site itself.\n   - That ste"
+  }
+ }
+]
