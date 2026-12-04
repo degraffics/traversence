@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "what": "Incident: the CEO called the retired IT Manager (11) 'on standby' (0180 \u00a75 table read without its G1 note)",
-   "record": {
-    "kind": "decision",
-    "body": "What the system learned (CEO, 2026-12-03 ~20:51 UTC, Jason: 'Is this not the PM's job?'): (1) all roles are on since R1 (0180:320), so 'standby skips upward' was wrong too; (2) R2 routes each ticket to its lane's manager (0180:325): machinery sessions (CEO, session manager) don't lane or route tickets, the PM agent does (R0). The session manager's lane moves 677-679 and 681 are to be re-routed by the PM agent, not by hand.",
-    "role": ""
-   },
-   "n": 687,
-   "at": "2026-12-03T20:51:21Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
    "what": "Queue lanes follow 0180 G1: eight lanes, it-manager retired (read-only), release-qa-lead and data-trust-lead added",
    "record": {
     "kind": "decision",
@@ -4410,7 +4399,18 @@
    "session": "Batch (msgbatch_019jcHvMZquj3rkTnXxB9Ffx)",
    "n": 1086,
    "at": "2026-12-04T18:24:31Z"
+  },
+  {
+   "session": "Session (session_01CXLi5hhsfpfkGCUwJ4EJyo)",
+   "id": 368,
+   "record": {
+    "kind": "decision",
+    "body": "Bootstrap Release & QA re-check of the fixed lanes.zip (decisions/0182 note): PASS (research/ai-results/qa-368-r2). Notes: holdMissing overwrites an existing hold text when a goal or Done when is missing; lane re-set is not undone by a revert; add a test for the live-lane hold path.",
+    "role": ""
+   },
+   "n": 1087,
+   "at": "2026-12-04T18:24:41Z"
   }
  ],
- "last_n": 1086
+ "last_n": 1087
 }
