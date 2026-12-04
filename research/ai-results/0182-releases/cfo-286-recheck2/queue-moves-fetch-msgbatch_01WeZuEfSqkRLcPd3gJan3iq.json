@@ -1,0 +1,14 @@
+[
+ {
+  "id": 286,
+  "record": {
+   "kind": "result",
+   "body": "Batch msgbatch_01WeZuEfSqkRLcPd3gJan3iq ended 2026-12-04T02:41:08.746532+00:00. Cost for this ticket's jobs: $0.0794. BLANK: 0.\nOutput: research/ai-results/0182-releases/cfo-286-recheck2/cfo-t4-286-recheck2.md.\n[cfo-t4-286-recheck2] VERDICT: PASS\n\nPass:\n- tools/batch-tests/batchrun_run_test.php (the `$tick` helper, the `$tick(1, 0)` case): the blocking fix from the second pass is made. The stub's `rowCount()` returns `rcSettle` (0) only for the statement containing `status = 'done'`, and `rc` (1) for every other UPDATE. The claim UPDATE therefore succeeds and the settle loses. The test asserts no `result` note, that the `status = 'done'` statement was issued (so the run reached the settle and did not exit at the claim), and the \"already settled\" line. It is distinct from the `$tick(0)` case, which exits at the claim. Item"
+  },
+  "spend": {
+   "channel": "batch",
+   "usd": 0.0794,
+   "note": "batch msgbatch_01WeZuEfSqkRLcPd3gJan3iq"
+  }
+ }
+]
