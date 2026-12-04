@@ -1,0 +1,34 @@
+{
+    "id": 427,
+    "title": "A passing verdict publishes even when its wait was lost, and a busy check lock is said (#426)",
+    "why": "P1 (the CEO, 2026-12-04 ~03:38 UTC, under Jason's direct-write OK, move 996): #426 passed its after look at 03:08 (426.json on main) but stayed staged with no Before-and-after item, and the release ping answered with no lines. BeforeAfter::retake() now also takes a staged release that has no item, while nothing waits for it and the check is on, from an after-done pass or block on main. This narrows the CTO's fix 3 on #424 for exactly that case. advance() no longer returns silently when GET_LOCK('tv_rel_ba') is busy: it says which connection holds the lock and for how long (IS_USED_LOCK, processlist). Tests: tools/piece3-tests/retake-410.php, 17/17. No migration, nothing a visitor sees, no money.",
+    "proposals": "",
+    "zip": "ba-retake-noitem.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/BeforeAfter.php": {
+            "sha": "75bb901dbfb922651d830f55424a107c1fcbe983b842d14bbba4573e6e37a201",
+            "size": 41363,
+            "live_was": "a3c746bddaeaee1d53e9c1d5f6e0f958260fcb8b1a3f4ecaa3bb473a3d94f6fe"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-04T03:41:56+00:00",
+            "by": 0,
+            "msg": "Uploaded ba-retake-noitem.zip: 1 files."
+        }
+    ]
+}
