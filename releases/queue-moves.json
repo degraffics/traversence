@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 95,
-   "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 593,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
    "id": 96,
    "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
    "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
@@ -4171,7 +4164,18 @@
    },
    "n": 992,
    "at": "2026-12-04T02:35:14Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "what": "0182 release 0: prove the system runs (team_runner state read from the site; one test ticket end to end on staging)",
+   "record": {
+    "kind": "decision",
+    "body": "Scope added (Jason's question, 2026-12-04 ~02:40 UTC: 'What and when makes agents do their work?'). Live code: team_tick runs only on staging, behind the team_runner switch, against staging's copy of the queue, and most steps only propose (STEP_AT), while the tickets live on the live site. Release 0 reports the switch state and names this gap. Release 3 makes the agents act on the live queue, on events, with the 5-minute backstop: acting within their tier instead of proposing, and asking the PM for a session when their code falls short.",
+    "role": ""
+   },
+   "n": 993,
+   "at": "2026-12-04T02:35:17Z"
   }
  ],
- "last_n": 992
+ "last_n": 993
 }
