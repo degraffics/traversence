@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 202,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): fix.\nPM (8): It protects money (\"Launch: protects money\"), so it passes R5 as a money link (standard.md \u00a72). Per 0180 \u00a74 a money correction is in the Money territory and needs its Tier 4 review recorded, and the ticket still lacks a goal and an attached decision (\u00a75).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, adrs, due, checklist_item\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): The title describes a full chain (found, correcting entry, authorization, posting, confirmation) and a live case in one ticket. It also has no goal and no decision attached.; plainer title: Correct Order #12 in admin, with Jason's authorization\nSuggestions (not applied): Suggest a change to 0180 (Tier 4 record): attach the Tier 4 review and Prior Ruling Check before live release (0180 \u00a74).\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 445,
-   "at": "2026-12-03T20:15:49Z"
-  },
-  {
    "id": 207,
    "adrs": [
     "0181"
@@ -3931,7 +3920,18 @@
    "take": true,
    "n": 844,
    "at": "2026-12-04T00:26:36Z"
+  },
+  {
+   "session": "CIO (6) (session_01CXLi5kVHTohSH3VmMtz8Bz)",
+   "id": 221,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CIO): changes: F1 api/search.php (lines 56-58) is a second map feed with the same leak: SearchIndex::rows(geo) never filters private_location (set at SearchIndex.php:385,401), so confidential listings' exact points still go to signed-out callers. Skip private_location rows in the pin build (or si.private_location=0 under geo) and add a test. The search_listings.php map fix itself passes. Suggested (0044, Tier 3): null or coarsen list distance and radius-filtered total. Confirm step: live signed-out check of both endpoints. Record: handoffs/session-jobs/cio-tier4-221.md on claude/cio-tier4-221.",
+    "role": ""
+   },
+   "n": 845,
+   "at": "2026-12-04T00:26:57Z"
   }
  ],
- "last_n": 844
+ "last_n": 845
 }
