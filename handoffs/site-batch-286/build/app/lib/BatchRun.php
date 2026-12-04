@@ -95,12 +95,12 @@ final class BatchRun
     /** One call to the Batch API. [code, body]; the key is never kept or shown. */
     private static function http(string $method, string $url, ?array $json = null): array
     {
-        if (self::$fake !== null && PHP_SAPI === 'cli' && getenv('TV_TEST')) return (self::$fake)($method, $url, $json);
         require_once __DIR__ . '/AiClient.php';
         $key = AiClient::claudeKey();
-        if ($key === '') return [0, 'Claude isn\'t connected (ANTHROPIC_API_KEY in .env).'];
+        if ($key === '') return [-1, 'Claude isn\'t connected (ANTHROPIC_API_KEY in .env).'];   // -1: refused before any request was made
         require_once __DIR__ . '/StagingGate.php';
-        if (($w = StagingGate::hold($url, 'Claude batch ' . $method, 'batch')) !== null) return [0, $w];
+        if (($w = StagingGate::hold($url, 'Claude batch ' . $method, 'batch')) !== null) return [-1, $w];
+        if (self::$fake !== null && PHP_SAPI === 'cli' && getenv('TV_TEST')) return (self::$fake)($method, $url, $json);   // tests only, after the same guards
         $ch = curl_init($url);
         curl_setopt_array($ch, [CURLOPT_CUSTOMREQUEST => $method, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 120, CURLOPT_CONNECTTIMEOUT => 10, CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTPHEADER => ['content-type: application/json', 'x-api-key: ' . $key, 'anthropic-version: 2023-06-01']]
@@ -114,7 +114,7 @@ final class BatchRun
     {
         $j = json_decode($body, true);
         $m = is_array($j) ? (string) ($j['error']['message'] ?? '') : '';
-        if ($m === '') $m = $code === 0 ? $body : 'HTTP ' . $code;
+        if ($m === '') $m = $code <= 0 ? $body : 'HTTP ' . $code;
         return mb_substr(trim(preg_replace('/\s+/', ' ', $m)), 0, 300);
     }
 
@@ -167,7 +167,7 @@ final class BatchRun
         if ($code !== 200 || !is_array($j) || empty($j['id'])) {
             $line = self::errorLine($code, $body);
             // only the API's own refusal (a 4xx) proves nothing was sent: that books $0. A timeout, no answer or a 5xx may have made the batch, so its reserve stays counted (item 2).
-            $refused = $code >= 400 && $code < 500;
+            $refused = ($code >= 400 && $code < 500) || $code === -1;   // -1: stopped before any request was made (no key, held on staging)
             $pdo->prepare('UPDATE ' . Database::t('ai_batches') . " SET status = 'failed', cost_micros = " . ($refused ? '0' : 'est_micros') . ", error = ?, done_at = UTC_TIMESTAMP() WHERE id = ?")->execute([mb_substr($line, 0, 500), $id]);
             self::incident($pdo, $ticket, $refused ? 'the submit stopped: nothing was sent · ' . $line : 'the submit got no clear answer, so the batch may exist and its reserve stays counted · ' . $line);
             return 'Claude said: ' . $line;
@@ -223,9 +223,11 @@ final class BatchRun
     }
 
     /** A batch we can't settle: its reserve stays counted (it may still be charged), an incident says why. */
-    private static function timeout(PDO $pdo, array $r, string $why): void
+    private static function timeout(PDO $pdo, array $r, string $why, ?float $usd = null): void
     {
-        $pdo->prepare('UPDATE ' . Database::t('ai_batches') . " SET status = 'failed', cost_micros = est_micros, error = ?, done_at = UTC_TIMESTAMP() WHERE id = ?")->execute([mb_substr($why, 0, 500), (int) $r['id']]);
+        // the reserve stays counted, unless the batch has ended and its real cost is known: then that is booked (CFO Tier 4, #286)
+        $pdo->prepare('UPDATE ' . Database::t('ai_batches') . " SET status = 'failed', cost_micros = " . ($usd !== null ? '?' : 'est_micros') . ", error = ?, done_at = UTC_TIMESTAMP() WHERE id = ?")
+            ->execute($usd !== null ? [(int) round($usd * 1e6), mb_substr($why, 0, 500), (int) $r['id']] : [mb_substr($why, 0, 500), (int) $r['id']]);
         self::incident($pdo, (int) $r['ticket'], 'batch ' . (string) $r['batch_id'] . ': ' . $why);
     }
 
@@ -266,7 +268,7 @@ final class BatchRun
             $save = self::$save !== null && PHP_SAPI === 'cli' && getenv('TV_TEST') ? (self::$save)($path, $text, 'Batch ' . $bid . ': ticket #' . $ticket . ' answers') : DocsRepo::saveAnswer($path, $text, 'Batch ' . $bid . ': ticket #' . $ticket . ' answers');
             if (empty($save['ok'])) {   // the answers stay at Anthropic for 29 days: look again, and say it if it lasts
                 $why = 'the answers could not be saved to main: ' . (string) ($save['error'] ?? 'unknown');
-                if (self::late($r)) { self::timeout($pdo, $r, $why); return '#' . $ticket . ' ' . $bid . ' ' . $why; }
+                if (self::late($r)) { self::timeout($pdo, $r, $why, $usd); return '#' . $ticket . ' ' . $bid . ' ' . $why; }
                 self::later($pdo, (int) $r['id'], (int) $r['tries'] + 1);
                 return '#' . $ticket . ' ' . $bid . ': ' . $why;
             }
