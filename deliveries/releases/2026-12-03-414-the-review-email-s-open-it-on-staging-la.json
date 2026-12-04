@@ -1,0 +1,34 @@
+{
+    "id": 414,
+    "title": "The review email's \"Open it on staging\" lands on a page, never on an endpoint's JSON",
+    "why": "Live harm (R24, R26; Jason, 2026-12-04 00:20 UTC, screenshots via the CEO): the email for release #410 opened staging.trvgo.us/admin/api.php and showed {\"ok\":false,\"error\":{\"code\":\"error\",...}}. Releases::pages() listed every website/*.php a release changes as a page, and #410 changes website/admin/api.php, so its landing page was the admin endpoint. pages() now skips api.php like reach.py's NOT_PAGE already does. Test tools/release-tests/pages-not-endpoints.php fails on the live copy and passes on this one. The earlier hypothesis (Open staging failures returning JSON) stays a hardening, patches in handoffs/session-jobs/nav-json-fix.md.",
+    "proposals": "",
+    "zip": "releases-pages.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Releases.php": {
+            "sha": "96943a1523211e53e873c46bb012f8007740a155e2b5196cfb3ee4408bca457f",
+            "size": 172016,
+            "live_was": "696ed0864240356b67ed2c0ad1e1d0592dc621abf073f70f51963059143565db"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-04T00:32:03+00:00",
+            "by": 0,
+            "msg": "Uploaded releases-pages.zip: 1 files."
+        }
+    ]
+}
