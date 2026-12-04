@@ -9,4 +9,6 @@ ok(str_contains($q, "t.stage = 'brief'") && str_contains($q, "INTERVAL 1 HOUR"),
 ok(str_contains($q, 'self::sweep($pdo)'), 'the drain runs it (the 5-minute backstop)');
 ok(str_contains($p, 'QueueDispatch::sweep($pdo)'), 'each event runs it');
 ok(!str_contains($c, '. tv_cb_wq_batch($pdo, $active)'), "Today's batch line is off the page");
+ok(str_contains($q, "'team_runs'") && str_contains($q, 'MAX(r.at) FROM team_runs') && str_contains($q, 'shows no sign of work'), 'a claim with no record, move, git sign or team_runs event inside its stall time goes back at any stage or release');
+ok(str_contains($q, "'claim held with no sign of work since '"), 'that return writes an end record and an R6 incident');
 exit($f ? 1 : 0);
