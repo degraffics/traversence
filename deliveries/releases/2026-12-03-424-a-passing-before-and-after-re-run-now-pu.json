@@ -1,0 +1,34 @@
+{
+    "id": 424,
+    "title": "A passing before-and-after re-run now publishes a release the check couldn't judge",
+    "why": "Release #410 sat staged for hours after its before-and-after re-run passed: after three looks the check couldn't judge it, it cleared its own record of the release, so the later passing verdict on main was never taken. BeforeAfter::retake now runs with each look: a staged release whose Before-and-after item still reads 'couldn't be judged' looks at its verdict again, and an after verdict (pass or block) from a run the item doesn't name is decided as any verdict is (a pass publishes by itself, a block withdraws it). Nothing else changes; no visitor-visible change.",
+    "proposals": "",
+    "zip": "retake-410.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/BeforeAfter.php": {
+            "sha": "a3c746bddaeaee1d53e9c1d5f6e0f958260fcb8b1a3f4ecaa3bb473a3d94f6fe",
+            "size": 39980,
+            "live_was": "1680990df5717c72dab724d575c821170d99fccef7769a915ea65d4d6a25d20c"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-04T02:50:10+00:00",
+            "by": 0,
+            "msg": "Uploaded retake-410.zip: 1 files."
+        }
+    ]
+}
