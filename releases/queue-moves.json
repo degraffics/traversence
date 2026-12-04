@@ -1,34 +1,6 @@
 {
  "moves": [
   {
-   "cmd": "record",
-   "id": 203,
-   "kind": "start",
-   "note": "Builder session_01CXLi5k72kgy5ZvE5C1LVgf on the CEO's order (17:14 UTC): built switched off until its three .env keys exist; fees and steps confirmed in jason-steps.md",
-   "session": "Session (session_01CXLi5k72kgy5ZvE5C1LVgf)",
-   "n": 651,
-   "at": "2026-12-03T20:29:54Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
-   "id": 218,
-   "design": {
-    "kind": "mockup",
-    "ref": "https://github.com/degraffics/traversence/blob/claude/ein-identity/design/company-identity/company-identity-founder-1280.png https://github.com/degraffics/traversence/blob/claude/ein-identity/design/company-identity/company-identity-founder-390.png https://github.com/degraffics/traversence/blob/claude/ein-identity/design/company-identity/company-identity-finance-1280.png https://github.com/degraffics/traversence/blob/claude/ein-identity/design/company-identity/company-identity-finance-390.png https://github.com/degraffics/traversence/blob/claude/ein-identity/design/company-identity/company-identity-shown-390.png",
-    "note": "System Configuration \u2192 Company identity, rendered from the build's code with bench data (no real EIN). Tests: tools/identity-tests/identity.php 56/56."
-   },
-   "n": 652,
-   "at": "2026-12-03T20:32:45Z"
-  },
-  {
-   "id": "218",
-   "stage": "building",
-   "note": "Plan with the ADR manager; the build waits on its answer before send.",
-   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
-   "n": 653,
-   "at": "2026-12-03T20:33:06Z"
-  },
-  {
    "id": "218",
    "record": {
     "kind": "files",
@@ -4335,7 +4307,46 @@
    },
    "n": 1050,
    "at": "2026-12-04T05:49:54Z"
+  },
+  {
+   "new": {
+    "gauge": "area:control-board",
+    "priority": "1",
+    "due": "2026-12-04",
+    "what": "Staging's nightly full pass fails 3 nights running: illegal mix of collations at StagingSync.php:608",
+    "why": "Live harm (R5). Control Board alarm 2061, 2026-12-04 09:15 UTC (Jason's screenshot): 'Uncaught PDOException: SQLSTATE[HY000]: General error: 1267 Illegal mix of collations (utf8mb4_general_ci,IMPLICIT) and (utf8mb4_unicode_ci,IMPLICIT) for operation = in app/lib/StagingSync.php:608', 3 failures in a row. Fix at the cause: one collation across the compared columns (migration, safe twice, R34), or an explicit COLLATE on the comparison; plus a check that flags mixed collations before a job breaks.",
+    "done_when": "The nightly full pass runs clean; alarm 2061 clears on its next good run; a check covers mixed collations"
+   },
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1051,
+   "at": "2026-12-04T16:20:49Z"
+  },
+  {
+   "new": {
+    "gauge": "area:control-board",
+    "priority": "1",
+    "due": "2026-12-05",
+    "what": "The Work queue tells the truth: no 'Working' row without a live worker; intake drafts don't sit 'being talked through' for days",
+    "why": "Jason, 2026-12-04: 'not being able to see progress is an issue... I want to know for certain what is happening.' His screenshot of /admin/config/control: 'Active now 36 \u00b7 a session is working on it' with rows such as #77 Working 6 d and #158 Working 2 d, while those sessions are archived; 7 new tickets (#2-#13) 'Being talked through, not queued' since Dec 3; 'Today's batch: No batch from the session manager today' (the session manager no longer makes batches under 0182). decisions/0182 Settled 7 (reconciliation) and 6 (progress). Each row shows its real worker (agent step, task call, batch job, or none) and its last real event; a claim whose session has ended is returned at once; an intake draft idle 1 h is chased by the PM; retired lines (Today's batch) leave the page.",
+    "done_when": "Every 'Working' row names a live worker with a last event under its stall time; archived sessions hold nothing; no draft idles past 1 h without a PM chase; tested"
+   },
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1052,
+   "at": "2026-12-04T16:20:49Z"
+  },
+  {
+   "new": {
+    "gauge": "area:control-board",
+    "priority": "1",
+    "due": "2026-12-05",
+    "what": "Talk with the PM: a conversation on the Work queue page and on each ticket, answered from the records",
+    "why": "Jason, 2026-12-04: 'not having a way to talk with the PM like I do sessions is an issue.' decisions/0182 Settled 6 ('The PM answers questions in its conversation from the records'). Today the PM's conversation exists only at Create new ticket (TicketIntake). Build: an 'Ask the PM' box on the Work queue page and on each ticket. It answers from QueueDispatch/TeamRunner records (what moved, who is on it, what is stuck and why, spend), on the site's own AI inside the cap with every call counted (R36), and a direction from the Founder there becomes a recorded ruling or ticket. Design: page change, so G13 first (specialists and PM approve the mockup).",
+    "done_when": "Jason can ask 'what happened overnight?' or 'why is #X stuck?' on the page and get an answer from the records within seconds; his directions there land as records"
+   },
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1053,
+   "at": "2026-12-04T16:20:49Z"
   }
  ],
- "last_n": 1050
+ "last_n": 1053
 }
