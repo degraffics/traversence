@@ -2,22 +2,6 @@
  "moves": [
   {
    "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "new": {
-    "gauge": "area:control-board",
-    "what": "Incident: the CEO called the retired IT Manager (11) 'on standby' (0180 \u00a75 table read without its G1 note)",
-    "why": "Jason, 2026-12-03 ~20:50 UTC: 'This was a violation in accuracy.' The CEO read 0180's Nov 26 role table (lines ~196-227) and missed the G1 note (V12 roster; IT Manager retired). Lesson: handoffs/ceo-2026-12-03b.md (PR #1961). System fix: 'Suggest a change to 0180: mark the \u00a75 role table superseded by G1 inline', through the ADR manager (R0).",
-    "source": "CEO, 2026-12-03 ~20:50 UTC",
-    "goal": "",
-    "priority": "1",
-    "type": "issue",
-    "words": "Jason, 2026-12-03 ~20:50 UTC: 'This was a violation in accuracy.' The CEO read 0180's Nov 26 role table (lines ~196-227) and missed the G1 note (V12 roster; IT Manager retired). Lesson: handoffs/ceo-2026-12-03b.md (PR #1961). System fix: 'Suggest a change to 0180: mark the \u00a75 role table superseded by G1 inline', through the ADR manager (R0).",
-    "refs": []
-   },
-   "n": 680,
-   "at": "2026-12-03T20:49:35Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
    "what": "Incident: the CEO called the retired IT Manager (11) 'on standby' (0180 \u00a75 table read without its G1 note)",
    "lane": "project-manager",
    "n": 681,
@@ -4393,7 +4377,22 @@
    "session": "Batch (msgbatch_01WKDGxA8DNSGNmHdV7aqM19)",
    "n": 1079,
    "at": "2026-12-04T17:41:03Z"
+  },
+  {
+   "id": 368,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_01WKDGxA8DNSGNmHdV7aqM19 ended 2026-12-04T17:42:18.713833+00:00. Cost for this ticket's jobs: $0.0106. BLANK: 0.\nOutput: research/ai-results/tier4-0368-tick/pm-tick.md.\n[pm-tick] VERDICT: pass-with-conditions\n\nI could only review the diff. I could not see the ticket #368 text, the bodies of `pick()`, `run()`, `actOn`, `QueueDispatch::dispatch` or `setLane`, or the tests. Findings 1 and 2 are the conditions; 3 to 5 are follow-ups.\n\n1. **TeamRunner::tick, the step loop: no guarantee that `pick()` stops returning the same ticket.** The loop ends only on the budget (40s / 15 steps) or when `pick()` returns null. The loop relies on `run()` writing a `team_runs` row, so that the once-an-hour `$recent` rule in `pick()` excludes the ticket on the next iteration. If any `run()`"
+   },
+   "spend": {
+    "channel": "batch",
+    "usd": 0.0106,
+    "note": "batch msgbatch_01WKDGxA8DNSGNmHdV7aqM19"
+   },
+   "session": "Batch (msgbatch_01WKDGxA8DNSGNmHdV7aqM19)",
+   "n": 1080,
+   "at": "2026-12-04T17:42:27Z"
   }
  ],
- "last_n": 1079
+ "last_n": 1080
 }
