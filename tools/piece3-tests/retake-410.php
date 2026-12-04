@@ -68,6 +68,11 @@ $GLOBALS['ba_on'] = false; $taken = []; $pdo->kv = []; Releases::$rows = $noItem
 $t($taken === [], '… nor with the check off');
 $taken = []; $pdo->kv = []; Releases::$rows = $noItem; BeforeAfter::$readFn = fn ($p) => $verdict($new, 'before-done'); BeforeAfter::retake($pdo);
 $t($taken === [], '… nor on a before verdict');
+// the no-item case, deciding it throws: decided once only, its run kept before the decision (the Release & QA re-check, fix 1)
+$n = 0; $pdo->kv = []; Releases::$rows = $noItem; BeforeAfter::$readFn = fn ($p) => $verdict($new); BeforeAfter::$decideFn = function (int $id, array $v) use (&$n) { $n++; throw new RuntimeException('boom'); };
+for ($i = 0; $i < 3; $i++) { try { BeforeAfter::retake($pdo); } catch (Throwable $e) {} }
+$t($n === 1, 'a no-item release whose decision threw is not decided again each run');
+BeforeAfter::$decideFn = function (int $id, array $v) use (&$taken) { $taken[] = [$id, $v['verdict']]; return 'decided'; };
 $t(str_contains($src, "return [self::lockLine(\$pdo)]") && str_contains($src, "IS_USED_LOCK('tv_rel_ba')"), 'a busy lock is said, with its holder, never silent');
 // it runs inside advance() and a failure in it never stops the check's own releases
 $t(str_contains($src, 'foreach (self::retake($pdo) as $l)') && str_contains($src, "'before-and-after (retake): '"), 'advance() runs it, a failure only said');
