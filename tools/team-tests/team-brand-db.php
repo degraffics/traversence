@@ -15,7 +15,7 @@ function check(string $name, bool $ok): void { global $fail; echo ($ok ? 'PASS' 
 // the rule, unchanged (its row in team-agents-rules.md), and the code, without a database
 $s = TeamRunner::STEPS['brand'];
 check('rule: role, action and default as its row', $s[0] === 'brand-strategists' && $s[2] === 'team.brand' && $s[3] === ['min' => 'staff', 'depts' => []]);
-check('rule: proposes at every ceiling', array_values(array_unique(TeamRunner::STEP_AT['brand'])) === ['propose'] && count(TeamRunner::STEP_AT['brand']) === count(TeamRunner::CEILINGS));
+check('rule: acts within its tier at every ceiling (decisions/0182 release 0)', array_values(array_unique(TeamRunner::STEP_AT['brand'])) === ['act'] && count(TeamRunner::STEP_AT['brand']) === count(TeamRunner::CEILINGS));
 check('rule: costs $0', TeamRunner::STEP_COST_MICROS['brand'] === 0);
 check('rule: code only (not in STEP_AI)', !isset(TeamRunner::STEP_AI['brand']) && TeamRunner::route('brand', true) === 'code');
 check('built: brand is in BUILT', TeamRunner::built('brand'));

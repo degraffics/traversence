@@ -17,7 +17,7 @@ function check(string $name, bool $ok): void { global $fail; echo ($ok ? 'PASS' 
 check('tier4-ops is built', TeamRunner::built('tier4-ops'));
 check('its rule: the COO, team.tier4-ops, Executive, no department', TeamRunner::STEPS['tier4-ops'][0] === 'coo' && TeamRunner::STEPS['tier4-ops'][2] === 'team.tier4-ops'
     && TeamRunner::STEPS['tier4-ops'][3] === ['min' => 'executive', 'depts' => []]);
-check('it proposes at every ceiling', array_unique(array_values(TeamRunner::STEP_AT['tier4-ops'])) === ['propose']);
+check('it acts within its tier at every ceiling (decisions/0182 release 0)', array_unique(array_values(TeamRunner::STEP_AT['tier4-ops'])) === ['act']);
 check('it costs $0', TeamRunner::STEP_COST_MICROS['tier4-ops'] === 0);
 check('code only: no STEP_AI entry, no paid API', !isset(TeamRunner::STEP_AI['tier4-ops']) && TeamRunner::AGENTS_API_LIVE === false);
 

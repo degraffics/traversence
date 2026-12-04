@@ -15,7 +15,7 @@ function check(string $name, bool $ok): void { global $fail; echo ($ok ? 'PASS' 
 // the rule, byte for byte as row 35 (no database needed)
 check('rule: role, action and default as row 35', TeamRunner::STEPS['triage-accounting'][0] === 'accounting-manager'
     && TeamRunner::STEPS['triage-accounting'][2] === 'team.triage-accounting' && TeamRunner::STEPS['triage-accounting'][3] === ['min' => 'manager', 'depts' => []]);
-check('rule: proposes at every ceiling', array_unique(array_values(TeamRunner::STEP_AT['triage-accounting'])) === ['propose']);
+check('rule: acts within its tier at every ceiling (decisions/0182 release 0)', array_unique(array_values(TeamRunner::STEP_AT['triage-accounting'])) === ['act']);
 check('rule: costs $0', TeamRunner::STEP_COST_MICROS['triage-accounting'] === 0);
 check('built: named in BUILT', TeamRunner::built('triage-accounting'));
 $pure = TeamRunner::triageAccountingFrom('Refund for order #123: charged twice', [], 9);

@@ -15,7 +15,7 @@ function check(string $name, bool $ok): void { global $fail; echo ($ok ? 'PASS' 
 
 // the rule, as approved: proposes at every ceiling, $0, code only
 check('flow is built', TeamRunner::built('flow'));
-check('flow proposes at every ceiling', array_unique(array_values(TeamRunner::STEP_AT['flow'])) === ['propose']);
+check('flow acts within its tier at every ceiling (decisions/0182 release 0)', array_unique(array_values(TeamRunner::STEP_AT['flow'])) === ['act']);
 check('flow costs $0', (TeamRunner::STEP_COST_MICROS['flow'] ?? -1) === 0);
 check('flow is code only (no API, no session)', TeamRunner::route('flow', true) === 'code' && TeamRunner::route('flow', false) === 'none');
 check('flow\'s row is unchanged', TeamRunner::STEPS['flow'] === ['ux-prototyper', 'Proposes the wireframe or flow a ticket needs, in the brand\'s tokens, as a step for a person', 'team.flow', ['min' => 'staff', 'depts' => []]]);

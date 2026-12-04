@@ -1,0 +1,108 @@
+{
+    "id": 428,
+    "title": "The Team's runner on by default, again on the live copy (decisions/0182 release 0, part 2)",
+    "why": "The CEO's ruling of 2026-12-04 under decisions/0182 (relayed by the session manager, 02:44 and 02:56 UTC): team_runner is on by default for Everyone, so no press is needed and the agents work the live queue once release #425 (agents-live-r0) is live; the off position is the kill switch, kept in History. Staging keeps its own state (STAGING_ONLY; a fresh copy switches it on, Staging::ON_AFTER_COPY). One line's default and its words; nothing a visitor sees; no money. Sent again on the live copy: #426 carried the same line but was built while #425 was pending, so at publish its Switches.php had changed on live since it was built (Releases::publish's 'Changed on the live site' refusal), and it stayed Vetted. This one is built on #425's live Switches.php. #426 is replaced.",
+    "proposals": "",
+    "zip": "agents-live-r0-switch-2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-04 04:51:08",
+    "staged_at": "2026-12-04 04:51:10",
+    "vetted_at": "2026-12-04 04:53:30",
+    "live_at": "2026-12-04 04:53:30",
+    "files": {
+        "app/lib/Switches.php": {
+            "sha": "a55c84b8b4b1467ff703642f45856dbff889d2e49c9a5b4499ff987d7b79521b",
+            "size": 8503,
+            "live_was": "c60a2dad16421433cfbdd6205ed106613e443c18b508279be62dfcbace22d6f9",
+            "existed": true,
+            "old_sha": "c60a2dad16421433cfbdd6205ed106613e443c18b508279be62dfcbace22d6f9"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-04T04:53:35+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "1 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-04T04:23:02+00:00",
+            "by": 0,
+            "msg": "Uploaded agents-live-r0-switch-2.zip: 1 files."
+        },
+        {
+            "at": "2026-12-04T04:23:04+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/agents-live-r0-switch-2.zip (git 94595d6ece)."
+        },
+        {
+            "at": "2026-12-04T04:23:06+00:00",
+            "by": 0,
+            "msg": "Waiting for its before look: the advocates look at staging as it is, then it goes on staging (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-04T04:23:13+00:00",
+            "by": 0,
+            "msg": "Its before look is running on GitHub, since 04:23 UTC: https://github.com/degraffics/traversence/actions/runs/47266174027."
+        },
+        {
+            "at": "2026-12-04T04:51:08+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-04T04:51:11+00:00",
+            "by": 0,
+            "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2026-12-04T04:51:14+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-04T04:53:30+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-04T04:53:30+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-04T04:53:30+00:00",
+            "by": 0,
+            "msg": "Published: 1 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-04T04:53:34+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}

@@ -1,0 +1,36 @@
+{
+ "title": "The PM in full command, and the Team's runner on by default (decisions/0182 release 3)",
+ "ticket": 293,
+ "switch": "",
+ "why": "decisions/0182 release 3 (#293, move 924), from Builder 2's applied batch answer (research/ai-results/0182-releases/r23b/r3-pm-command-924-b.md), on top of release 0 (agents-live-r0, #297, release #425). New PmCommand: the PM hears every record and stage move (onEvent), its backstop rides the drain, it obtains and chases Tier 3–5 approvals and acts when one is recorded, it reconciles on each event (a stalled stage, Live without a byte-check, an answer not applied) and flags the mismatch, and it counts every call's spend inside the set limits (pm_spend). A claim's silence returns by priority (P1 1 h, P2 4 h, else 12 h). Done needs the byte-check when a release is named. CHARTERS: 'spends only inside the set limits, every call counted'. Add-only migration (4 tables, safe twice). No visitor change; no money moves (R29). The 5-minute backstop: team_tick and queue_drain_tick at 5min in Scheduler::JOBS, team_tick out of QUIET (release 0's second half, held for #286's Scheduler.php).",
+ "changes": [
+  {
+   "what": "The PM in full command",
+   "where": "app/lib/PmCommand.php"
+  },
+  {
+   "what": "pm_approvals, pm_flags, pm_watch, pm_spend",
+   "where": "app/migrations/2026-12-04_pm_command.sql"
+  },
+  {
+   "what": "Records are PM events; approved tickets pass the tier hold; silence by priority; backstop in the drain",
+   "where": "app/lib/QueueDispatch.php"
+  },
+  {
+   "what": "Stage moves are PM events; Done needs the byte-check; spend and approve moves",
+   "where": "app/lib/GaugeTasks.php"
+  },
+  {
+   "what": "CHARTERS: spends and approves lines",
+   "where": "app/lib/TeamRunner.php"
+  },
+  {
+   "what": "team_tick and queue_drain_tick every 5 minutes (the backstop); team_tick logs on live",
+   "where": "app/lib/Scheduler.php"
+  },
+  {
+   "what": "pm_approvals, pm_flags, pm_watch, pm_spend: each site's own",
+   "where": "app/lib/staging-tables.php"
+  }
+ ]
+}

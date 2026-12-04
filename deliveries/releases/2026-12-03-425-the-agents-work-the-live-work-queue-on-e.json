@@ -1,0 +1,155 @@
+{
+    "id": 425,
+    "title": "The agents work the live Work queue, on events, within their tier (decisions/0182 release 0)",
+    "why": "Jason, 2026-12-04 ~02:45 UTC: 'by 9pm I want the agents and system in control'; he OKed sessions writing the agent changes directly (queue move 996). team_tick runs on the live site against the live queue (the staging-only exit and blocked('live') removed; the switch, the one-run lock, a ticket at most once an hour and Undo kept). QueueDispatch::dispatch and ::record run that one ticket's step at once (TeamRunner::onEvent); the 5-minute backstop (team_tick and queue_drain_tick at 5min in Scheduler::JOBS) follows in a second zip once #286's Scheduler.php is live (it holds that file's claim); until then team_tick runs every 10 minutes on live too. Steps act within their tier: a role's proposal is accepted by that role itself (acts()), a Tier 4 step's review is recorded on the ticket as that role's verdict; never the brief (a Founder ruling), never release-watch, never a ticket a person has, on a Tier 5 ticket only a Tier 4 review. The gate also needs QueueDispatch's Pre-Build Scope Gate clear. A stall's session ask becomes the PM's help request (a question record), carried in build-requests.json 'help'. Stall by priority: P1 1 h, P2 4 h, else 12 h (STALL_DAYS = 3 replaced). The daily audit stays on staging. No migration; nothing a visitor sees; no money moves (R29), no outside call or paid AI. Changing STEP_AT and the stall rule changes the decision tree's fingerprint: the tree's approval clears and the ceiling reads Planning until the Founder approves the tree again; the steps act at Planning, so the agents still work. The live switch team_runner stays Off until it is set to Everyone (System Configuration → Switches, https://traversence.com/admin/config/switches). STALL_DAYS is dropped by Jason's ruling, 0182 Settled 1 ('Stall times by priority: P1 1 hour, P2 4 hours, everything else 12 hours at most'). The Release & QA Engineering Lead's Tier 4 batch review (msgbatch_01AqHe4LDxiWNfHoai9wAZAN, research/ai-results/0182-releases/rqa-r0/) asked for changes; made: leftover asks 10 a run at most; a person's answer runs the ticket's step without the hour's wait; the drain runs no agent step itself (team_tick's and the events' job). Answered: the Tier 4 verdict record starts 'Tier 4 verdict', never 'Tier 4 review of release #', so Releases::tier4Review never reads it as a release's pass; the fingerprint's clear was named in the brief Jason OKed (move 996).",
+    "proposals": "",
+    "zip": "agents-live-r0.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-04 03:00:53",
+    "staged_at": "2026-12-04 03:00:55",
+    "vetted_at": "2026-12-04 03:04:25",
+    "live_at": "2026-12-04 03:04:25",
+    "files": {
+        "app/scripts/team_tick.php": {
+            "sha": "f588d89b62c31e085fa9e86a84d307858fc2ed45c6ba9ccbdd9c0936694fa817",
+            "size": 889,
+            "live_was": "3d36b559ac84501f3d0e7867e5490b4037d9c8f725cb9c65044bd0e1f6567a3f",
+            "existed": true,
+            "old_sha": "3d36b559ac84501f3d0e7867e5490b4037d9c8f725cb9c65044bd0e1f6567a3f"
+        },
+        "app/scripts/queue_drain_tick.php": {
+            "sha": "fce4bb51270b639f7a2b16927076b3626d00fd18a974e41dc9f8f9003be05366",
+            "size": 847,
+            "live_was": "b9d288b4672cc1e0789ba3bf932f9cce8bfb8f9d46347f6197f4eb089d7e8961",
+            "existed": true,
+            "old_sha": "b9d288b4672cc1e0789ba3bf932f9cce8bfb8f9d46347f6197f4eb089d7e8961"
+        },
+        "app/lib/GaugeTasks.php": {
+            "sha": "c525df17773603e3f9e14134230efd9099ca59bf99861f3dc610c67f23cdae88",
+            "size": 80030,
+            "live_was": "ab0d31fb7214157c4a9aad49accc0394f5b93bad3105d8f0ca15137aefac852e",
+            "existed": true,
+            "old_sha": "ab0d31fb7214157c4a9aad49accc0394f5b93bad3105d8f0ca15137aefac852e"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "f68b0e012067febc542935cf45806dced485fd621fe0b831c3f2dd44d8e224ee",
+            "size": 235894,
+            "live_was": "fb1d478750c6cfe653ab44f0e6d4180cf3ec768e6f92f25723c07c63e23172d4",
+            "existed": true,
+            "old_sha": "fb1d478750c6cfe653ab44f0e6d4180cf3ec768e6f92f25723c07c63e23172d4"
+        },
+        "app/lib/Staging.php": {
+            "sha": "94a9bebd3e1e5e8a44397611120199d322713c6ea7d974f8e0cd9db4af03e60b",
+            "size": 15949,
+            "live_was": "5906ed0934124722a43fb597c33f75dc8f37c7b3a63f0a782b06bb9651ad11da",
+            "existed": true,
+            "old_sha": "5906ed0934124722a43fb597c33f75dc8f37c7b3a63f0a782b06bb9651ad11da"
+        },
+        "app/lib/Switches.php": {
+            "sha": "c60a2dad16421433cfbdd6205ed106613e443c18b508279be62dfcbace22d6f9",
+            "size": 8380,
+            "live_was": "23e5e635ef765d57a3aeba09989c5cdc710779cb3b471a4fd4429d8d9fa1bb9d",
+            "existed": true,
+            "old_sha": "23e5e635ef765d57a3aeba09989c5cdc710779cb3b471a4fd4429d8d9fa1bb9d"
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "2fa97847d298e50fceda99550fe049e8f20b288880b7856a1a833abb0f3ba3d4",
+            "size": 37676,
+            "live_was": "52044583e320e50add7499b59f3dab1620e9404132c926cb7060fc3b71e3ed55",
+            "existed": true,
+            "old_sha": "52044583e320e50add7499b59f3dab1620e9404132c926cb7060fc3b71e3ed55"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-04T03:04:29+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "7 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-04T02:57:02+00:00",
+            "by": 0,
+            "msg": "Uploaded agents-live-r0.zip: 7 files."
+        },
+        {
+            "at": "2026-12-04T02:57:04+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/agents-live-r0.zip (git 01571940f4)."
+        },
+        {
+            "at": "2026-12-04T02:57:04+00:00",
+            "by": 0,
+            "msg": "Waiting for its before look: the advocates look at staging as it is, then it goes on staging (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-04T02:57:40+00:00",
+            "by": 0,
+            "msg": "Its before look is running on GitHub, since 02:57 UTC: https://github.com/degraffics/traversence/actions/runs/47255491748."
+        },
+        {
+            "at": "2026-12-04T03:00:53+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-04T03:00:56+00:00",
+            "by": 0,
+            "msg": "Put on staging (7 files); its checks passed."
+        },
+        {
+            "at": "2026-12-04T03:00:58+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-04T03:02:02+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 03:01 UTC: https://github.com/degraffics/traversence/actions/runs/47255965332."
+        },
+        {
+            "at": "2026-12-04T03:04:25+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-04T03:04:25+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-04T03:04:25+00:00",
+            "by": 0,
+            "msg": "Published: 7 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-04T03:04:29+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}

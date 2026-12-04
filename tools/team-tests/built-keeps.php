@@ -14,7 +14,7 @@ $N = $load($new, 'BKNew'); $L = $load($live, 'BKLive');
 $ok = 0; $bad = 0; $t = function (string $w, bool $p, $got = null) use (&$ok, &$bad) { $p ? $ok++ : $bad++; echo ($p ? '  ok  ' : 'FAIL  ') . $w . (!$p && $got !== null ? ' — ' . json_encode($got) : '') . "\n"; };
 $t('the rules fingerprint is the live one: the Founder\'s approval stays', strlen($N::fingerprint()) === 64 && $N::fingerprint() === $L::fingerprint(), [$N::fingerprint(), $L::fingerprint()]);
 $t('STEPS, STEP_AT and STEP_COST_MICROS are the live ones, word for word', $N::STEPS === $L::STEPS && $N::STEP_AT === $L::STEP_AT && $N::STEP_COST_MICROS === $L::STEP_COST_MICROS);
-$t('STEP_AI, AGENTS_API_LIVE (off) and STALL_DAYS are the live ones', $N::STEP_AI === $L::STEP_AI && $N::AGENTS_API_LIVE === false && $L::AGENTS_API_LIVE === false && $N::STALL_DAYS === $L::STALL_DAYS);
+$t('STEP_AI, AGENTS_API_LIVE (off) and STALL_HOURS are the live ones', $N::STEP_AI === $L::STEP_AI && $N::AGENTS_API_LIVE === false && $L::AGENTS_API_LIVE === false && $N::STALL_HOURS === $L::STALL_HOURS);
 $t('BUILT is the live list plus ' . implode(', ', $steps), $N::BUILT === array_merge($L::BUILT, $steps), $N::BUILT);
 $t('each new built step is a listed rule already', !array_filter($steps, fn ($s) => !isset($L::STEPS[$s]) || in_array($s, $L::BUILT, true)));
 $t('every other listed step is still unbuilt', !array_filter(array_keys($N::STEPS), fn ($s) => $N::built($s) !== in_array($s, array_merge($L::BUILT, $steps), true)));

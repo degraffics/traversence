@@ -15,7 +15,7 @@ function check(string $name, bool $ok): void { global $fail; echo ($ok ? 'PASS' 
 // the rule entries stay as approved (ruleData unchanged)
 check('rule: role cio, team.tier4-data, Executive, no department', TeamRunner::STEPS['tier4-data'][0] === 'cio' && TeamRunner::STEPS['tier4-data'][2] === 'team.tier4-data'
     && TeamRunner::STEPS['tier4-data'][3] === ['min' => 'executive', 'depts' => []]);
-check('rule: proposes at every ceiling', array_unique(array_values(TeamRunner::STEP_AT['tier4-data'])) === ['propose'] && count(TeamRunner::STEP_AT['tier4-data']) === count(TeamRunner::CEILINGS));
+check('rule: acts within its tier at every ceiling (decisions/0182 release 0)', array_unique(array_values(TeamRunner::STEP_AT['tier4-data'])) === ['act'] && count(TeamRunner::STEP_AT['tier4-data']) === count(TeamRunner::CEILINGS));
 check('rule: costs $0, code only', TeamRunner::STEP_COST_MICROS['tier4-data'] === 0 && !isset(TeamRunner::STEP_AI['tier4-data']) && TeamRunner::route('tier4-data', true) === 'code');
 check('built: named in BUILT', TeamRunner::built('tier4-data'));
 

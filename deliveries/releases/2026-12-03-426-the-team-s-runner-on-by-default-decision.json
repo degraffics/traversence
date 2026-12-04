@@ -1,0 +1,116 @@
+{
+    "id": 426,
+    "title": "The Team's runner on by default (decisions/0182 release 0, part 2)",
+    "why": "The CEO's ruling of 2026-12-04 under decisions/0182 (relayed by the session manager, 02:44 and 02:56 UTC): team_runner is on by default for Everyone, so no press is needed and the agents work the live queue once release #425 (agents-live-r0) is live; the off position is the kill switch, kept in History. Staging keeps its own state (STAGING_ONLY; a fresh copy switches it on, Staging::ON_AFTER_COPY). One line's default and its words; nothing a visitor sees; no money.",
+    "proposals": "",
+    "zip": "agents-live-r0-switch.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "withdrawn",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-04 03:05:02",
+    "staged_at": "2026-12-04 03:05:04",
+    "vetted_at": "2026-12-04 03:08:18",
+    "live_at": null,
+    "files": {
+        "app/lib/Switches.php": {
+            "sha": "a55c84b8b4b1467ff703642f45856dbff889d2e49c9a5b4499ff987d7b79521b",
+            "size": 8503,
+            "live_was": "23e5e635ef765d57a3aeba09989c5cdc710779cb3b471a4fd4429d8d9fa1bb9d"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2026-12-04T03:08:18+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "1 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ],
+            [
+                "Before and after (advocates)",
+                true,
+                "45 views by the advocates, before and after: nothing worse · https://github.com/degraffics/traversence/actions/runs/47256486836"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-04T03:00:47+00:00",
+            "by": 0,
+            "msg": "Uploaded agents-live-r0-switch.zip: 1 files."
+        },
+        {
+            "at": "2026-12-04T03:00:51+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/agents-live-r0-switch.zip (git 6431d3d7ee)."
+        },
+        {
+            "at": "2026-12-04T03:00:52+00:00",
+            "by": 0,
+            "msg": "Waiting for its before look: the advocates look at staging as it is, then it goes on staging (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-04T03:00:59+00:00",
+            "by": 0,
+            "msg": "Its before look is running on GitHub, since 03:00 UTC: https://github.com/degraffics/traversence/actions/runs/47255949760."
+        },
+        {
+            "at": "2026-12-04T03:02:03+00:00",
+            "by": 0,
+            "msg": "Its before look is running on GitHub, since 03:01 UTC: https://github.com/degraffics/traversence/actions/runs/47255965332."
+        },
+        {
+            "at": "2026-12-04T03:05:02+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-04T03:05:04+00:00",
+            "by": 0,
+            "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2026-12-04T03:05:06+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-04T03:07:02+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 03:05 UTC: https://github.com/degraffics/traversence/actions/runs/47256486836."
+        },
+        {
+            "at": "2026-12-04T03:08:18+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-04T03:08:18+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-04T04:23:04+00:00",
+            "by": 0,
+            "msg": "Replaced by release #428, a fixed build, and withdrawn by itself (1 file back to live's copy on staging)."
+        }
+    ]
+}

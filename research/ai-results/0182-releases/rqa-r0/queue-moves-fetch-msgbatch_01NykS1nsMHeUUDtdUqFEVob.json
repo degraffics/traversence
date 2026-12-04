@@ -1,0 +1,14 @@
+[
+ {
+  "id": 297,
+  "record": {
+   "kind": "result",
+   "body": "Batch msgbatch_01NykS1nsMHeUUDtdUqFEVob ended 2026-12-04T02:59:16.844582+00:00. Cost for this ticket's jobs: $0.0623. BLANK: 0.\nOutput: research/ai-results/0182-releases/rqa-r0/rqa-t4-agents-live-r0-recheck.md.\n[rqa-t4-agents-live-r0-recheck] VERDICT: CHANGES\n\nPass:\n- TeamRunner::tick: the `array_slice(self::sessionAsks($pdo), 0, 10)` cap resolves finding 1, and the test 'a backlog of asks: 10 a run at most' covers it. The lock is released in finally, and `$busy` stops re-entry.\n- TeamRunner::pick($only, $answered) and QueueDispatch::record: a person's answer ($kind === 'answer') clears that ticket from the hour's gap, and the test checks pick without and with `answered`. This resolves finding 2.\n- Finding 3: the Tier 4 verdict body (\"Tier 4 verdict, <role> (run #n, TeamRunner <step>)\") does not match the reader in Releases::tier4R"
+  },
+  "spend": {
+   "channel": "batch",
+   "usd": 0.0623,
+   "note": "batch msgbatch_01NykS1nsMHeUUDtdUqFEVob"
+  }
+ }
+]

@@ -1,0 +1,145 @@
+--- a/app/lib/QueueDispatch.php	2026-12-04 02:56:14.140676698 +0000
++++ b/app/lib/QueueDispatch.php	2026-12-04 03:00:32.015508580 +0000
+@@ -37,6 +37,7 @@
+ require_once __DIR__ . '/Database.php';
+ require_once __DIR__ . '/ControlLog.php';
+ require_once __DIR__ . '/GaugeTasks.php';
++require_once __DIR__ . '/PmCommand.php';
+ 
+ final class QueueDispatch
+ {
+@@ -44,8 +45,8 @@
+     public const PM_SLUG = 'project-manager';
+     /** Each ticket is checked again, and offered again, at most once an hour (the 1-hour per-ticket cadence). */
+     public const CADENCE_MIN = 60;
+-    /** A claim silent this long on its ticket goes back to the queue: Jason's 12-hour stall (0180's note of 2026-12-02; the ADR
+-     *  manager's check of plan-200-r2.md O-a). A shorter one is a "Suggest a change to 0180's note", the PM's call at Tier 3. */
++    /** The longest a claim stays silent before it goes back to the queue: 12 hours. P1 returns after 1 hour and P2 after 4
++     *  (decisions/0182 Settled 1; PmCommand::stallMinutes, the stall rule's mirror; replaces #287 and #288). */
+     public const SILENT_MINUTES = 720;
+     /** An incident's rule in plain words for its badge (the UI/UX manager's review, #200 r2): the code stays in its title. */
+     public const RULE_WORDS = ['R2' => 'One-copy rule', 'R4' => 'Work-silently rule', 'R6' => 'Hand-off rule', 'R7' => 'End-to-end rule', 'R10' => 'Sync rule', 'R11' => 'Migration rule', 'R20' => 'Asking rule'];
+@@ -100,7 +101,9 @@
+         $tier = isset($r['tier']) && $r['tier'] !== null && $r['tier'] !== '' ? (int) $r['tier'] : 0; $terr = '';
+         try { require_once __DIR__ . '/TeamRunner.php'; [$t2, $terr] = TeamRunner::tier($text, TeamRunner::targetsOf('', [], $text)); if ($tier === 0) $tier = $terr !== '' ? 4 : (int) $t2; } catch (Throwable $x) { if ($tier === 0) $tier = 2; }
+         $fl = (string) ($r['flag'] ?? '');
+-        if ($tier >= 5) $why[] = 'Tier 5: a Founder ruling first (decisions/0180 §3)';
++        $okd = false; try { $okd = PmCommand::approved($pdo, (int) $r['id']); } catch (Throwable $x) {}
++        if ($okd) { /* approved by its approver, or its plan above it (decisions/0182 Settled 3, R3a): the tier holds no more */ }
++        elseif ($tier >= 5) $why[] = 'Tier 5: a Founder ruling first (decisions/0180 §3)';
+         elseif ($terr !== '' || $tier === 4) $why[] = 'Tier 4 review: it touches ' . (GaugeTasks::BOUNDARIES[$terr ?: $fl] ?? 'a high-risk territory') . ', so an executive reviews it first (decisions/0180 §4)';
+         elseif ($tier === 3) $why[] = 'Tier 3: its lane manager triages it first (decisions/0180 §1)';
+         if ($fl !== '' && $terr === '') $why[] = 'Its words suggest ' . (GaugeTasks::BOUNDARIES[$fl] ?? $fl) . ': a person checks the flag first (decisions/0180 §4)';
+@@ -233,6 +236,8 @@
+             if ($again) $out[] = $again . ' Ready to Run ticket' . ($again === 1 ? '' : 's') . ' offered to the session manager (build-requests.json).';
+             if ($held) $out[] = $held . ' held at Planning, each with its reason on its row.';
+             foreach (self::silent($pdo) as $l) $out[] = $l;
++            // the PM's backstop (decisions/0182 Settled 1) rides the drain until Scheduler holds its own 5-minute job
++            try { foreach (PmCommand::backstop($pdo) as $l) $out[] = $l; } catch (Throwable $x) { error_log('pm backstop: ' . $x->getMessage()); }
+             return $out ?: ['Nothing to move: no ticket due its hourly check.'];
+         } finally { $pdo->query("SELECT RELEASE_LOCK('queue_drain')"); }
+     }
+@@ -314,6 +319,8 @@
+         // a task call's outcome, a fetched batch answer, an answered help request: the PM acts at once (decisions/0182 §2, R38)
+         if (in_array($kind, ['outcome', 'result', 'answer'], true)) { try { require_once __DIR__ . '/TaskCall.php'; TaskCall::onRecord($pdo, $id, $session, $kind, $body); } catch (Throwable $x) { error_log('task call #' . $id . ': ' . $x->getMessage()); } }
+         self::teamStep($pdo, $id, $kind === 'answer');   // a record is an event too: the ticket's next agent step runs now (decisions/0182 release 0)
++        // every record is an event for the Project Manager (decisions/0182 Settled 1 and 7, R38)
++        try { PmCommand::onEvent($pdo, $id, 'a ' . $kind . ' record'); } catch (Throwable $x) { error_log('pm event #' . $id . ': ' . $x->getMessage()); }
+         return $rid;
+     }
+ 
+@@ -362,18 +369,18 @@
+      */
+     public static function silent(PDO $pdo): array
+     {
+-        self::ensure($pdo); self::ensureRecords($pdo); $out = []; $mins = self::SILENT_MINUTES;
++        self::ensure($pdo); self::ensureRecords($pdo); $out = []; $mins = self::SILENT_MINUTES; $p1 = PmCommand::stallMinutes(1); $p2 = PmCommand::stallMinutes(2);
+         $hasGit = (bool) $pdo->query("SHOW TABLES LIKE 'control_gauge_task_git'")->fetchColumn();
+         $git = $hasGit ? "(SELECT MAX(g.at) FROM control_gauge_task_git g WHERE g.task_id = t.id AND g.session = t.session)" : 'NULL';
+-        $st = $pdo->query("SELECT t.id, t.session, t.session_at, GREATEST(COALESCE(t.session_at, '1970-01-01'), COALESCE((SELECT MAX(s.at) FROM control_ticket_sessions s WHERE s.task_id = t.id AND s.session = t.session), '1970-01-01'), COALESCE($git, '1970-01-01')) last_sign
++        $st = $pdo->query("SELECT t.id, t.priority, t.session, t.session_at, GREATEST(COALESCE(t.session_at, '1970-01-01'), COALESCE((SELECT MAX(s.at) FROM control_ticket_sessions s WHERE s.task_id = t.id AND s.session = t.session), '1970-01-01'), COALESCE($git, '1970-01-01')) last_sign
+             FROM control_gauge_tasks t WHERE t.kind = 'fix' AND t.cleared_at IS NULL AND t.undone_at IS NULL AND t.session <> '' AND t.rel = '' AND t.stage IN ('planning', 'building')
+-            HAVING last_sign < UTC_TIMESTAMP() - INTERVAL $mins MINUTE ORDER BY t.id LIMIT 40");
++            HAVING last_sign < UTC_TIMESTAMP() - INTERVAL (CASE COALESCE(t.priority, 0) WHEN 1 THEN $p1 WHEN 2 THEN $p2 ELSE $mins END) MINUTE ORDER BY t.id LIMIT 40");
+         foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+             $id = (int) $r['id']; $s = (string) $r['session'];
+             $u = $pdo->prepare("UPDATE control_gauge_tasks SET session = '', session_at = NULL WHERE id = ? AND session = ?"); $u->execute([$id, $s]);
+             if ($u->rowCount() < 1) continue;   // taken or freed meanwhile: nothing to return
+             $since = gmdate('M j, H:i', (int) strtotime($r['last_sign'] . ' UTC')) . ' UTC';
+-            self::record($pdo, $id, self::BY, 'end', 'returned to the queue: ' . $s . ' gave no sign of work on it since ' . $since . ' (' . (int) ($mins / 60) . ' hours with no record or move). The Project Manager still owns it; the session manager can start a Builder for it.', 'the queue');
++            self::record($pdo, $id, self::BY, 'end', 'returned to the queue: ' . $s . ' gave no sign of work on it since ' . $since . ' (' . round(PmCommand::stallMinutes(isset($r['priority']) ? (int) $r['priority'] : null) / 60, 1) . ' hours with no record or move). The Project Manager still owns it; the session manager can start a Builder for it.', 'the queue');
+             self::incident($pdo, $id, 'R6', $s, 'silent on its claimed ticket since ' . $since . ' without a hand-off', 'https://traversence.com/admin/config/control?tab=development#wq-' . $id, 'claim returned to the queue; the session manager told');
+             $out[] = 'Task #' . $id . ': back to the queue (' . $s . ' silent since ' . $since . ').';
+         }
+--- a/app/lib/GaugeTasks.php	2026-12-04 02:56:14.140118133 +0000
++++ b/app/lib/GaugeTasks.php	2026-12-04 03:00:32.014956042 +0000
+@@ -577,6 +577,7 @@
+             ->execute([(int) $r['id'], self::tz($tz), (string) $r['stage'], $to, mb_substr($who, 0, 80), mb_substr($why, 0, 400), $run]);
+         $nm = self::stagesOf((string) $r['ticket']);
+         ControlLog::add($pdo, 'control', '', 'Task #' . $r['id'] . ' moved: ' . ($nm[$r['stage']][0] ?? ($r['stage'] ?: 'no stage')) . ' → ' . ($nm[$to][0] ?? $to) . ($why !== '' ? ' (' . $why . ')' : ''), $who, '', $tz);
++        self::pmEvent($pdo, (int) $r['id']);
+     }
+ 
+     /**
+@@ -625,7 +626,8 @@
+             if ($sg === 'implementation' && $live) { self::setStage($pdo, $r, 'confirmation', 'the system', $rel . ' is live'); $r['stage'] = $sg = 'confirmation'; }
+             if ($sg === 'confirmation') {
+                 $steps = self::steps($pdo, (int) $r['id']); $open = count(array_filter($steps, fn ($s) => $s['done_at'] === null));
+-                if ($open === 0) $done($steps ? 'Done: ' . ($rel !== '' ? $rel . ' is live and ' : '') . 'every step is confirmed' : 'Done: ' . ($rel !== '' ? $rel . ' is live' : 'confirmed'));
++                // Done only on evidence (decisions/0182 Settled 7): a named release also needs its byte-check recorded
++                if ($open === 0 && ($rel === '' || self::pmByteChecked($pdo, (int) $r['id']))) $done($steps ? 'Done: ' . ($rel !== '' ? $rel . ' is live, byte-checked, and ' : '') . 'every step is confirmed' : 'Done: ' . ($rel !== '' ? $rel . ' is live and byte-checked' : 'confirmed'));
+             }
+         } elseif ($tk === 'audit' && $sg === 'confirmed') {
+             $st = $pdo->prepare("SELECT id FROM control_gauge_tasks WHERE parent_id = ? AND cleared_at IS NOT NULL AND undone_at IS NULL LIMIT 1"); $st->execute([(int) $r['id']]);
+@@ -876,6 +878,9 @@
+                 if ($qd && is_array($m['record'] ?? null)) { QueueDispatch::record($pdo, $id, $who, (string) ($m['record']['kind'] ?? ''), (string) ($m['record']['body'] ?? ''), (string) ($m['record']['role'] ?? ''), array_intersect_key($m['record'], ['context_k' => 1, 'cost_usd' => 1])); $res[] = 'recorded (' . (string) ($m['record']['kind'] ?? '') . ')'; }
+                 if (is_array($m['design'] ?? null)) { require_once __DIR__ . '/DesignGate.php'; $res[] = DesignGate::fromMove($pdo, $id, $m['design'], $who); }   // a step of its design review (#189)
+                 if ($qd && trim((string) ($m['ask'] ?? '')) !== '') { QueueDispatch::record($pdo, $id, $who, 'question', (string) $m['ask']); $res[] = 'asked on the ticket'; }   // a question goes to the ticket (Jason, 2026-12-03)
++                // a call's spend, counted on its ticket or refused past its limit; an approval at Tier 3–4 (decisions/0182 Settled 2, 3)
++                if ($qd && is_array($m['spend'] ?? null)) { require_once __DIR__ . '/PmCommand.php'; [, $said] = PmCommand::spend($pdo, $id, (string) ($m['spend']['channel'] ?? ''), (float) ($m['spend']['usd'] ?? 0), $who, (string) ($m['spend']['note'] ?? ''), (float) ($m['spend']['cap'] ?? 0)); $res[] = $said; }
++                if (trim((string) ($m['approve'] ?? '')) !== '') { require_once __DIR__ . '/PmCommand.php'; $res[] = PmCommand::approve($pdo, $id, $who, (string) $m['approve']); }
+                 if (!empty($m['free']) && $qd) { $r = self::task($pdo, $id);   // given back: the session stops working it; the PM keeps it
+                     if ($r && (string) ($r['session'] ?? '') !== '') { $pdo->prepare("UPDATE control_gauge_tasks SET session = '', session_at = NULL WHERE id = ?")->execute([$id]);
+                         QueueDispatch::record($pdo, $id, $who, 'end', 'gave it back to the queue' . (trim((string) ($m['note'] ?? '')) !== '' ? ': ' . mb_substr(trim((string) $m['note']), 0, 200) : '')); $res[] = 'given back'; }
+@@ -904,5 +909,17 @@
+         return $out;
+     }
+ 
++    /** The Project Manager hears every stage move at once (decisions/0182 Settled 1, R38). Never throws. */
++    private static function pmEvent(PDO $pdo, int $id): void
++    {
++        try { if (!class_exists('PmCommand')) require_once __DIR__ . '/PmCommand.php'; PmCommand::onEvent($pdo, $id, 'a stage move'); } catch (Throwable $x) { error_log('pm event #' . $id . ': ' . $x->getMessage()); }
++    }
++
++    /** A byte-check recorded on the ticket (PmCommand::BYTE_CHECK); unreadable: no. */
++    private static function pmByteChecked(PDO $pdo, int $id): bool
++    {
++        try { if (!class_exists('PmCommand')) require_once __DIR__ . '/PmCommand.php'; return PmCommand::byteChecked($pdo, $id); } catch (Throwable $x) { return false; }
++    }
++
+     private static function tz(string $tz): string { return preg_match('~^[A-Za-z_]+(?:/[A-Za-z0-9_+\-]+){0,2}$~', $tz) ? $tz : ''; }
+ }
+--- a/app/lib/TeamRunner.php	2026-12-04 02:56:14.141562409 +0000
++++ b/app/lib/TeamRunner.php	2026-12-04 03:00:32.015508580 +0000
+@@ -287,7 +287,9 @@
+             'follows' => ['decisions/0180 §1, §3, §5, §6, §7', 'decisions/0179 (the runner: staging only, Undo, the ceiling)', 'decisions/0165 (staging)', 'decisions/0145 §3 (never a test account)', 'decisions/0164 (nothing private to a free outside API)'],
+             'knowledge' => 'The Work queue (GaugeTasks): stages and their gates, priorities, parent goals, steps and the decisions attached; the run log (team_runs).',
+             'escalation' => 'A stall opens one Unstick ticket in the ticket\'s own lane (its manager owns it); still stuck, a lean question goes to a session. A priority conflict between lanes goes to the CEO as a deadlock (0180 note, 2026-11-27). A lane hand-off is the PM\'s only for its own lane (TeamRoster::mayHandOff).',
+-            'never' => ['takes a ticket a person has', 'sets a priority a person set (it proposes; a person accepts)', 'answers a Founder ruling', 'moves a ticket past a stage the system moves by its own check', 'spends: every step is $0'],
++            'never' => ['takes a ticket a person has', 'sets a priority a person set (it proposes; a person accepts)', 'answers a Founder ruling', 'moves a ticket past a stage the system moves by its own check', 'moves a stage without its evidence (tests, Live, byte-check)'],
++            'spends' => 'spends only inside the set limits, every call counted (decisions/0182 Settled 2: sessions on Claude Max within each task\'s cap, the Batch API $50 a month, the platform\'s $40 AI cap; PmCommand::spend)',
++            'approves' => 'Tiers 1–2 itself; for Tiers 3–5 it asks the approver, chases on events and at the backstop, and acts the moment the approval is recorded (decisions/0182 Settled 3, R3a)',
+         ],
+     ];
+ 
+--- a/app/lib/Switches.php	2026-12-04 02:56:14.141123305 +0000
++++ b/app/lib/Switches.php	2026-12-04 03:00:32.015508580 +0000
+@@ -18,7 +18,7 @@
+         'before_after' => ['The before-and-after check', 'Each release from git waits on staging for the advocates (decisions/0179 rule 2, Piece 3): before the change and after it, they look at the pages it touches as each test account and the staff test logins, at 1280 and 390, and a page made worse stops it (it withdraws itself, and the failure goes in the Work queue). Off: releases go on staging and publish as before. A background job, so it\'s on or off for everyone.', 'off'],
+         'rule2_autopublish' => ['Rule 2: low-risk releases publish alone', 'decisions/0179: on, the site itself keeps rule 1 and rule 2. A release from git goes live by itself only when it\'s in a daily batch the Founder approved, or when it\'s a low-risk kind (the FAQ, wording, a phone-layout tweak, a safe additive change) proved on the server and passed by the advocates; anything else waits for the batch. Off: releases from git publish once their checks pass, as before. Only the Founder turns it on (0179 rule 2).', 'off'],
+         // the staging copy only (decisions/0145 Phase 3): they do nothing on the live site, and each refresh turns them off again
+-        'team_runner' => ['The Team\'s runner', 'The Team\'s agents work the Work queue, on the live site against the live queue and on the staging copy (decisions/0182 release 0): each ticket\'s events run its next step at once, and every 5 minutes a backstop takes one ticket; one step a run, within the role\'s tier (a Tier 1–2 role acts, a Tier 4 review is recorded as that role\'s verdict, a Founder ruling is never answered), logged on the ticket, and never a ticket a person has. Off: nothing runs. Live and staging each keep their own state. A background job, so only Everyone runs it.', 'off'],
++        'team_runner' => ['The Team\'s runner', 'The Team\'s agents work the Work queue, on the live site against the live queue and on the staging copy (decisions/0182 release 0): each ticket\'s events run its next step at once, and every 5 minutes a backstop takes one ticket; one step a run, within the role\'s tier (a Tier 1–2 role acts, a Tier 4 review is recorded as that role\'s verdict, a Founder ruling is never answered), logged on the ticket, and never a ticket a person has. Off: nothing runs. On by default (the CEO\'s ruling of 2026-12-04 under decisions/0182: the off position is the kill switch, kept in History). Live and staging each keep their own state. A background job, so only Everyone runs it.', 'on'],
+         'staging_ai' => ['Staging: paid AI', 'On the staging copy only: lets Claude, Document AI and Textract run there for a test (they cost money). Off: AI tools there say it isn\'t connected.', 'off'],
+         'staging_crawler' => ['Staging: the crawler', 'On the staging copy only: lets its crawl queue hand out jobs for a test. Off: the queue there stays paused.', 'off'],
+     ];

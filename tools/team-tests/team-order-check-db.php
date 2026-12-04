@@ -17,7 +17,7 @@ function check(string $name, bool $ok): void { global $fail; echo ($ok ? 'PASS' 
 [$slug, , $act, $def] = TeamRunner::STEPS['order-check'];
 check('built: order-check is in BUILT', TeamRunner::built('order-check'));
 check('its row: orders, team.order-check, Staff, no department', $slug === 'orders' && $act === 'team.order-check' && $def === ['min' => 'staff', 'depts' => []]);
-check('proposes at every ceiling', array_values(array_unique(TeamRunner::STEP_AT['order-check'])) === ['propose'] && count(TeamRunner::STEP_AT['order-check']) === count(TeamRunner::CEILINGS));
+check('acts within its tier at every ceiling (decisions/0182 release 0)', array_values(array_unique(TeamRunner::STEP_AT['order-check'])) === ['act'] && count(TeamRunner::STEP_AT['order-check']) === count(TeamRunner::CEILINGS));
 check('costs $0 and is code only', TeamRunner::STEP_COST_MICROS['order-check'] === 0 && !isset(TeamRunner::STEP_AI['order-check']) && TeamRunner::route('order-check', true) === 'code');
 
 // the rule, without a database

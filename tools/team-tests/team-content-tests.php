@@ -26,7 +26,7 @@ check('step exists in STEPS', isset(TeamRunner::STEPS['content']));
 check('step slug matches TeamContent::SLUG', (TeamRunner::STEPS['content'][0] ?? '') === TeamContent::SLUG);
 $at = TeamRunner::STEP_AT['content'] ?? [];
 check('STEP_AT covers every ceiling', array_keys($at) === array_keys(TeamRunner::CEILINGS));
-check('never acts, only proposes', $at !== [] && array_unique(array_values($at)) === ['propose']);
+check('acts within its tier (decisions/0182 release 0)', $at !== [] && array_unique(array_values($at)) === ['act']);
 check('costs $0', (TeamRunner::STEP_COST_MICROS['content'] ?? -1) === 0);
 check('joins the decision tree rules (fingerprint changes: Founder re-approval)', isset(TeamRunner::ruleData()['steps']['content']));
 echo 'INFO new rule fingerprint (no reach): ' . substr(TeamRunner::fingerprint(), 0, 12) . "\n";

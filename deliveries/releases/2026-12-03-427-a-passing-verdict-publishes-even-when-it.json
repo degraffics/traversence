@@ -1,0 +1,108 @@
+{
+    "id": 427,
+    "title": "A passing verdict publishes even when its wait was lost, and a busy check lock is said (#426)",
+    "why": "P1 (the CEO, 2026-12-04 ~03:38 UTC, under Jason's direct-write OK, move 996): #426 passed its after look at 03:08 (426.json on main) but stayed staged with no Before-and-after item, and the release ping answered with no lines. BeforeAfter::retake() now also takes a staged release that has no item, while nothing waits for it and the check is on, from an after-done pass or block on main. This narrows the CTO's fix 3 on #424 for exactly that case. advance() no longer returns silently when GET_LOCK('tv_rel_ba') is busy: it says which connection holds the lock and for how long (IS_USED_LOCK, processlist). Tests: tools/piece3-tests/retake-410.php, 17/17. No migration, nothing a visitor sees, no money.",
+    "proposals": "",
+    "zip": "ba-retake-noitem.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2026-12-04 03:51:30",
+    "staged_at": "2026-12-04 03:51:31",
+    "vetted_at": "2026-12-04 03:54:54",
+    "live_at": "2026-12-04 03:54:54",
+    "files": {
+        "app/lib/BeforeAfter.php": {
+            "sha": "75bb901dbfb922651d830f55424a107c1fcbe983b842d14bbba4573e6e37a201",
+            "size": 41363,
+            "live_was": "a3c746bddaeaee1d53e9c1d5f6e0f958260fcb8b1a3f4ecaa3bb473a3d94f6fe",
+            "existed": true,
+            "old_sha": "a3c746bddaeaee1d53e9c1d5f6e0f958260fcb8b1a3f4ecaa3bb473a3d94f6fe"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-04T03:54:57+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "1 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2026-12-04T03:41:56+00:00",
+            "by": 0,
+            "msg": "Uploaded ba-retake-noitem.zip: 1 files."
+        },
+        {
+            "at": "2026-12-04T03:41:57+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/ba-retake-noitem.zip (git 6e461d704e)."
+        },
+        {
+            "at": "2026-12-04T03:41:58+00:00",
+            "by": 0,
+            "msg": "Waiting for its before look: the advocates look at staging as it is, then it goes on staging (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-04T03:43:02+00:00",
+            "by": 0,
+            "msg": "Its before look is running on GitHub, since 03:42 UTC: https://github.com/degraffics/traversence/actions/runs/47261116606."
+        },
+        {
+            "at": "2026-12-04T03:51:30+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-04T03:51:32+00:00",
+            "by": 0,
+            "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2026-12-04T03:51:34+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-04T03:54:54+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-04T03:54:54+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-04T03:54:54+00:00",
+            "by": 0,
+            "msg": "Published: 1 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-04T03:54:57+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}

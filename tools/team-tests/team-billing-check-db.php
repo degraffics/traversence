@@ -14,7 +14,7 @@ function check(string $name, bool $ok): void { global $fail; echo ($ok ? 'PASS' 
 
 // the rule, as approved (row 36): unchanged
 check('rule: finance role, team.billing-check, Staff, no department', TeamRunner::STEPS['billing-check'][0] === 'finance' && TeamRunner::STEPS['billing-check'][2] === 'team.billing-check' && TeamRunner::STEPS['billing-check'][3] === ['min' => 'staff', 'depts' => []]);
-check('rule: proposes at every ceiling', array_unique(array_values(TeamRunner::STEP_AT['billing-check'])) === ['propose'] && count(TeamRunner::STEP_AT['billing-check']) === 4);
+check('rule: acts within its tier at every ceiling (decisions/0182 release 0)', array_unique(array_values(TeamRunner::STEP_AT['billing-check'])) === ['act'] && count(TeamRunner::STEP_AT['billing-check']) === 4);
 check('rule: costs $0, code only', TeamRunner::STEP_COST_MICROS['billing-check'] === 0 && !isset(TeamRunner::STEP_AI['billing-check']));
 check('built: named in BUILT', TeamRunner::built('billing-check'));
 
