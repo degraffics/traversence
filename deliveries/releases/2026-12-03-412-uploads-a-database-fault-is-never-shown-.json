@@ -1,0 +1,34 @@
+{
+    "id": 412,
+    "title": "Uploads: a database fault is never shown to the visitor",
+    "why": "api/upload.php sent a database fault's message (which can carry SQL text) to the visitor, and a failed connection was outside the try. A fault is now logged and the visitor sees a generic line; status 409 and code 'error' are unchanged, and Uploads' own visitor-facing refusals still show.",
+    "proposals": "",
+    "zip": "upload-pdo-234.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "website/api/upload.php": {
+            "sha": "8035ba02fe27010d36cae7e4c1b3d9d9a56d89efc2ce4edab9d2a598bf1f941f",
+            "size": 4826,
+            "live_was": "95592d73871b41c99dc59e8f7086a19fab64956c2193e0e0702689bf965a77ca"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-04T00:27:38+00:00",
+            "by": 0,
+            "msg": "Uploaded upload-pdo-234.zip: 1 files."
+        }
+    ]
+}
