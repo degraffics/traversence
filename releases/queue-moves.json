@@ -1,41 +1,6 @@
 {
  "moves": [
   {
-   "id": 92,
-   "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 590,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
-   "id": 93,
-   "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 591,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
-   "id": 94,
-   "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 592,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
-   "id": 95,
-   "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 593,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
-   "id": 96,
-   "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 594,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
    "id": 97,
    "hold": "R5: logged, not built until it names a checklist item (CLAUDE.md R5; #151, the CEO's resolution).",
    "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
@@ -4156,7 +4121,65 @@
    },
    "n": 989,
    "at": "2026-12-04T02:32:54Z"
+  },
+  {
+   "id": 286,
+   "record": {
+    "kind": "start",
+    "body": "Batch msgbatch_019uYzpmPDaCYzEo29ZDGJGx submitted. Model(s): claude-sonnet-5-5. Jobs: cfo-t4-286. Estimated cost: $0.07 (--max-usd 1.00)."
+   },
+   "session": "Batch (msgbatch_019uYzpmPDaCYzEo29ZDGJGx)",
+   "n": 990,
+   "at": "2026-12-04T02:33:26Z"
+  },
+  {
+   "id": 286,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_019uYzpmPDaCYzEo29ZDGJGx ended 2026-12-04T02:34:51.449565+00:00. Cost for this ticket's jobs: $0.0750. BLANK: 0.\nOutput: research/ai-results/0182-releases/cfo-286/cfo-t4-286.md.\n[cfo-t4-286] VERDICT: CHANGES\n\nPass:\n- BatchRun.php:99 (`monthMicros`) and :74: every row counts, with no status filter. It sums `COALESCE(cost_micros, est_micros)`, so a row still out reserves its estimate, a settled one carries its real cost, and a 4xx-refused one carries 0. UTC month via `gmdate('Y-m-01')` (finding 7). Verified.\n- BatchRun.php:130-135 (`submit`): finding 2 holds. `$refused = $code >= 400 && $code < 500` books $0 only for the API's own 4xx. A timeout, code 0 or 5xx sets `cost_micros = est_micros`, so the reserve stays counted.\n- BatchRun.php:117-126: finding 3 holds. `GET_LOCK('tv-batch-"
+   },
+   "spend": {
+    "channel": "batch",
+    "usd": 0.075,
+    "note": "batch msgbatch_019uYzpmPDaCYzEo29ZDGJGx"
+   },
+   "session": "Batch (msgbatch_019uYzpmPDaCYzEo29ZDGJGx)",
+   "n": 991,
+   "at": "2026-12-04T02:34:56Z"
+  },
+  {
+   "session": "CFO (4) (system agent, batch msgbatch_019uYzpmPDaCYzEo29ZDGJGx)",
+   "id": 286,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 (CFO 4, the system agent's charter text as a batch review under 0182's note of 2026-12-04 ~02:35; Sonnet batch msgbatch_019uYzpmPDaCYzEo29ZDGJGx, cost $0.0750, submitted and fetched by the applier session as the system's hands; answer research/ai-results/0182-releases/cfo-286/cfo-t4-286.md): CHANGES. Holds: all seven earlier findings, the $50 month counted from every row in UTC, the lock, the duplicate guard, the orphan sweep, the once-only settle, the key read in one place, R29 (nothing moves real money). Fix before live: (1) http() returns 0 for no key or a staging hold as for a network failure, so a refused-before-any-request submit keeps its reserve for no spend: return a distinct code (-1) and book $0; (2) a late timeout after the batch ended should settle at the real cost, not the estimate; (3) the tests for items 2-6 are source-pattern checks: add a fake-driven run. Not covered: the full submit/tick/finish path has not run live.",
+    "role": "CFO"
+   },
+   "n": 992,
+   "at": "2026-12-04T02:35:14Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "what": "0182 release 0: prove the system runs (team_runner state read from the site; one test ticket end to end on staging)",
+   "record": {
+    "kind": "decision",
+    "body": "Scope added (Jason's question, 2026-12-04 ~02:40 UTC: 'What and when makes agents do their work?'). Live code: team_tick runs only on staging, behind the team_runner switch, against staging's copy of the queue, and most steps only propose (STEP_AT), while the tickets live on the live site. Release 0 reports the switch state and names this gap. Release 3 makes the agents act on the live queue, on events, with the 5-minute backstop: acting within their tier instead of proposing, and asking the PM for a session when their code falls short.",
+    "role": ""
+   },
+   "n": 993,
+   "at": "2026-12-04T02:35:17Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "id": 286,
+   "record": {
+    "kind": "result",
+    "body": "CFO (4) changes fixed in the build (BatchRun.php): (1) http() returns -1 for a refusal before any request (no key, held on staging), booked $0, 0 stays a real network failure keeping its reserve; (2) a late timeout after the batch ended books the real cost, not the estimate; (3) new behaviour test tools/batch-tests/batchrun_run_test.php runs BatchRun against stand-ins: the cap boundary, 4xx at $0, timeout and 5xx keeping the reserve, no key at $0, a duplicate refused, the lock, the settle recorded once, the claim, a late timeout at the real cost (14 checks pass), plus the 25 source checks. Needs the system CFO's re-check.",
+    "role": "Builder"
+   },
+   "n": 994,
+   "at": "2026-12-04T02:36:11Z"
   }
  ],
- "last_n": 989
+ "last_n": 994
 }
