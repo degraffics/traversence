@@ -30,7 +30,7 @@ final class PmCommand
     public const LIMITS_USD = ['batch' => 50.0, 'platform' => 40.0];
     public const CHANNELS = ['session', 'batch', 'platform'];
     /** A byte-check's evidence in a ticket's records. ASSUMPTION: ReleaseWatch and checkout.py release-live write it in these words. */
-    public const BYTE_CHECK = '/\bbyte-?check(ed)?\b[^\n]{0,80}\b(pass(ed|es)?|ok|match(es|ed)?)\b/i';
+    public const BYTE_CHECK = '/\b(synced and byte-?checked|byte-?check(ed)?\b[^\n]{0,80}\b(pass(ed|es)?|ok|match(es|ed)?))\b/i';   // ReleaseWatch's outcome: "Release #n synced and byte-checked by the site (…)" (ReleaseWatch.php ~290)
     /** A fetched batch answer (tools/batch/batch.py fetch_moves writes "Batch <id> ended …"). */
     public const BATCH_ANSWER = '/^Batch \S+ ended\b/';
     /** Records by these never count as the ticket's activity. */
@@ -38,6 +38,9 @@ final class PmCommand
     public const FLAG_WORDS = ['stall' => 'a stage with no activity', 'live-no-bytecheck' => 'Live without a byte-check', 'answer-not-applied' => 'a batch answer not applied'];
 
     private static array $busy = [];
+    /** Incidents raised in one request at most (the Release & QA Lead's review, 2026-12-04: no flood on the live queue); the flag still stands. */
+    public const INCIDENTS_A_RUN = 5;
+    private static int $incidents = 0;
     private static bool $ready = false;
 
     private static function need(string $cls): void { if (!class_exists($cls)) require_once __DIR__ . '/' . $cls . '.php'; }
@@ -133,8 +136,13 @@ final class PmCommand
         if ((int) $pdo->query("SELECT GET_LOCK('pm_backstop', 0)")->fetchColumn() !== 1) return [];
         try {
             $m = self::BACKSTOP_MINUTES; $out = [];
+            // the first pass seeds the watch without raising, so tickets stalled before this shipped surface 25 a pass, not at once
+            if ((int) $pdo->query('SELECT COUNT(*) FROM pm_watch')->fetchColumn() === 0) {
+                $n = $pdo->exec("INSERT IGNORE INTO pm_watch (task_id, seen_at) SELECT id, UTC_TIMESTAMP() - INTERVAL $m MINUTE - INTERVAL id SECOND FROM control_gauge_tasks WHERE kind = 'fix' AND cleared_at IS NULL AND undone_at IS NULL AND COALESCE(ticket, 'work') = 'work'");
+                return ['The Project Manager\'s watch began: ' . (int) $n . ' open tickets, looked at 25 a pass from the next.'];
+            }
             $ids = $pdo->query("SELECT t.id FROM control_gauge_tasks t LEFT JOIN pm_watch w ON w.task_id = t.id WHERE t.kind = 'fix' AND t.cleared_at IS NULL AND t.undone_at IS NULL
-                AND COALESCE(t.ticket, 'work') = 'work' AND (w.seen_at IS NULL OR w.seen_at < UTC_TIMESTAMP() - INTERVAL $m MINUTE) ORDER BY COALESCE(t.priority, 4), t.id LIMIT 200")->fetchAll(PDO::FETCH_COLUMN);
+                AND COALESCE(t.ticket, 'work') = 'work' AND (w.seen_at IS NULL OR w.seen_at < UTC_TIMESTAMP() - INTERVAL $m MINUTE) ORDER BY w.seen_at IS NOT NULL, w.seen_at, COALESCE(t.priority, 4), t.id LIMIT 25")->fetchAll(PDO::FETCH_COLUMN);
             foreach ($ids as $id) foreach (self::onEvent($pdo, (int) $id, 'the 5-minute backstop') as $l) $out[] = $l;
             return $out;
         } finally { $pdo->query("SELECT RELEASE_LOCK('pm_backstop')"); }
@@ -163,7 +171,7 @@ final class PmCommand
     {
         if (isset($r['tier']) && $r['tier'] !== null && $r['tier'] !== '' && (int) $r['tier'] > 0) return (int) $r['tier'];
         $text = implode("\n", [(string) ($r['what'] ?? ''), (string) ($r['why'] ?? ''), (string) ($r['goal'] ?? ''), (string) ($r['in_scope'] ?? ''), (string) ($r['done_when'] ?? '')]);
-        try { self::need('TeamRunner'); [$t, $terr] = TeamRunner::tier($text, TeamRunner::targetsOf('', [], $text)); return $terr !== '' ? 4 : (int) $t; } catch (Throwable $x) { return 2; }
+        try { self::need('TeamRunner'); [$t, $terr] = TeamRunner::tier($text, TeamRunner::targetsOf('', [], $text)); return $terr !== '' ? 4 : (int) $t; } catch (Throwable $x) { return 4; }   // fail closed, as QueueDispatch::scope
     }
 
     /** Who approves at this tier: the lane's manager (3), the executive over it (4), the Founder by a Decision Brief (5). */
@@ -196,21 +204,25 @@ final class PmCommand
         switch (self::approvalNext($tier, $a, $now, $p)) {
             case 'ask':
                 $who = self::approverFor($pdo, $r, $tier); $bid = null;
-                if ($tier >= 5) { self::need('GaugeTasks');
+                // the row first, so a failure after it never asks twice (the Release & QA Lead's review, 2026-12-04)
+                $pdo->prepare('INSERT INTO pm_approvals (task_id, tier, approver, asked_at) VALUES (?, ?, ?, UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE tier = VALUES(tier), approver = VALUES(approver), asked_at = VALUES(asked_at)')
+                    ->execute([$id, $tier, mb_substr($who, 0, 160)]);
+                $had = self::approval($pdo, $id);
+                if ($tier >= 5 && empty($had['brief_id'])) { self::need('GaugeTasks');
                     $bid = GaugeTasks::add($pdo, (string) $r['gauge'], 'Decide: ' . mb_substr((string) $r['what'], 0, 300), 'The Project Manager asks the Founder to approve task #' . $id . ' (Tier 5, decisions/0182 Settled 3): ' . mb_substr((string) $r['why'], 0, 250),
-                        'the Project Manager (approval of task #' . $id . ')', self::BY, 0, '', 'resolution', $id); }
+                        'the Project Manager (approval of task #' . $id . ')', self::BY, 0, '', 'resolution', $id);
+                    $pdo->prepare('UPDATE pm_approvals SET brief_id = ? WHERE task_id = ? AND brief_id IS NULL')->execute([$bid, $id]); }
                 QueueDispatch::record($pdo, $id, self::BY, 'question', 'Approval asked of ' . $who . ' (Tier ' . $tier . '): may its plan go to Building? It moves the moment the approval is recorded, and the approval covers its whole chain (decisions/0182 Settled 3, R3a).' . ($bid ? ' Decision Brief: task #' . $bid . '.' : ''), self::ROLE);
-                $pdo->prepare('INSERT INTO pm_approvals (task_id, tier, approver, asked_at, brief_id) VALUES (?, ?, ?, UTC_TIMESTAMP(), ?) ON DUPLICATE KEY UPDATE tier = VALUES(tier), approver = VALUES(approver), asked_at = VALUES(asked_at), brief_id = COALESCE(brief_id, VALUES(brief_id))')
-                    ->execute([$id, $tier, mb_substr($who, 0, 160), $bid]);
                 return ['Task #' . $id . ': approval asked of ' . $who . '.'];
             case 'chase':
                 $n = (int) ($a['chases'] ?? 0) + 1;
+                $pdo->prepare('UPDATE pm_approvals SET chased_at = UTC_TIMESTAMP(), chases = ? WHERE task_id = ?')->execute([$n, $id]);   // first: a failed record never re-chases
                 QueueDispatch::record($pdo, $id, self::BY, 'question', 'Chase ' . $n . ': the approval asked of ' . (string) $a['approver'] . ' (Tier ' . $tier . ') is still open. Task #' . $id . ' waits at Planning until it\'s recorded.', self::ROLE);
-                $pdo->prepare('UPDATE pm_approvals SET chased_at = UTC_TIMESTAMP(), chases = ? WHERE task_id = ?')->execute([$n, $id]);
                 return ['Task #' . $id . ': approval chased (' . $n . ').'];
             case 'act':
-                $d = QueueDispatch::dispatch($pdo, $id, self::BY, '', true);
-                if ($d['state'] !== 'ready') return ['Task #' . $id . ': approved, still held: ' . $d['hold']];
+                try { $d = QueueDispatch::dispatch($pdo, $id, self::BY, '', true); } catch (Throwable $x) { $d = ['state' => 'held', 'hold' => $x->getMessage()]; }
+                $moved = (string) (GaugeTasks::task($pdo, $id)['stage'] ?? 'planning') !== 'planning';   // acted once its stage really moved
+                if ($d['state'] !== 'ready' && !$moved) return ['Task #' . $id . ': approved, still held: ' . $d['hold']];
                 $pdo->prepare('INSERT INTO pm_approvals (task_id, tier, acted_at) VALUES (?, ?, UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE acted_at = VALUES(acted_at)')->execute([$id, $tier]);
                 return ['Task #' . $id . ': approved, moved to Building.'];
         }
@@ -251,6 +263,7 @@ final class PmCommand
         foreach ($mm as $k => $words) {
             if (isset($open[$k])) continue;
             $pdo->prepare('INSERT INTO pm_flags (task_id, kind, words, raised_at) VALUES (?, ?, ?, UTC_TIMESTAMP())')->execute([$id, $k, mb_substr($words, 0, 400)]);
+            if (++self::$incidents > self::INCIDENTS_A_RUN) { $out[] = 'Task #' . $id . ': ' . self::FLAG_WORDS[$k] . ' flagged (its incident waits: ' . self::INCIDENTS_A_RUN . ' a run at most).'; continue; }
             QueueDispatch::incident($pdo, $id, self::RULE, $k === 'live-no-bytecheck' ? 'release ' . trim((string) $r['rel']) : 'ticket #' . $id, $words,
                 'https://traversence.com/admin/config/control?tab=development#wq-' . $id, $act[$k], self::BY, self::ROLE);
             $out[] = 'Task #' . $id . ': ' . self::FLAG_WORDS[$k] . ' raised.';
