@@ -1,213 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "what": "Queue lanes follow 0180 G1: eight lanes, it-manager retired (read-only), release-qa-lead and data-trust-lead added",
-   "record": {
-    "kind": "decision",
-    "body": "The two Leads are on, already set (CEO, 2026-12-03 ~20:51 UTC): 0180:320 (Jason, 2026-11-26) 'All agents should be on and ready to deploy their duties and responsibilities' replaced the standby set, and V12's roles (G1), the Release & QA Engineering Lead and the Data & Trust Governance Lead included, are on under it. 0180:120's 'standby skips upward' is stale.",
-    "role": ""
-   },
-   "n": 688,
-   "at": "2026-12-03T20:51:38Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "what": "Incident: the CEO called the retired IT Manager (11) 'on standby' (0180 \u00a75 table read without its G1 note)",
-   "record": {
-    "kind": "decision",
-    "body": "Second incident (Jason, 2026-12-03 ~20:55 UTC: 'a violation against the tier escalation process'): the CEO asked Jason to OK the delivery-record data fix, which isn't Tier 5 (R20). Lesson: a permission-check refusal is a machinery problem, solved in its own tier's lane, never by asking Jason. Fix routed as move 667's first release (Tier 2 data fix, Release & QA Engineering Lead's lane, backed up, Undo by revert).",
-    "role": ""
-   },
-   "n": 689,
-   "at": "2026-12-03T20:51:52Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "what": "Delivery records flip to live on each sync's event, not twice a day (fix to 0161 \u00a76)",
-   "record": {
-    "kind": "incident",
-    "body": "R10: the session manager (session_01CXLi5irGDK6GuZsSqDZTYx), 2026-12-03 ~20:53 UTC: its permission check refused starting this ticket's Builder for release 1 (the stale-record data fix in the CEO's plan) as 'undermining oversight'; it refused the session manager's own edit of the same records (~20:45) and the #218 Builder's --allow-pending send (~20:42) too. Evidence: this session's transcript. Action: nothing changed, no workaround; sent to the CEO, not Jason (R20).",
-    "role": ""
-   },
-   "n": 690,
-   "at": "2026-12-03T20:52:20Z"
-  },
-  {
-   "session": "Builder, Release & QA (session_01CXLi5kYMzr7c2rQA56A3nN)",
-   "what": "Delivery records flip to live on each sync's event, not twice a day (fix to 0161 \u00a76)",
-   "record": {
-    "kind": "result",
-    "body": "move 667 built: deliveries.py verify closes a record as replaced when a newer record's note says it replaces it (x.zip, or #id via deliveries/releases) or a live rebuilt name x-N carries it, sharing a file; chains followed to the newest. needs-founder, create-new-ticket, team-agent-02-fix, -fix-2 now replaced (also team-agent-04, approval-matrix, bookkeeper, pause-1a..-5, ruling1-holds, -2); releases-parallel stays pending for move 668. Tests: test_deliveries.py VerifyReplaced. PR https://github.com/degraffics/traversence/pull/1964 merged, 20d32d5 in main. zipcheck on #218: the only delivery record still blocking is releases-parallel (app/ui/faq.md); also listed, the twilio-verify check-out claim on app/lib/staging-tables.php.",
-    "role": ""
-   },
-   "n": 691,
-   "at": "2026-12-03T20:57:14Z"
-  },
-  {
-   "session": "Builder, Release & QA (session_01CXLi5kYMzr7c2rQA56A3nN)",
-   "what": "Delivery records flip to live on each sync's event, not twice a day (fix to 0161 \u00a76)",
-   "record": {
-    "kind": "end",
-    "body": "Hand-off: handoffs/session-jobs/handoff-667-delivery-replaced.md (with What the system learned). Builder stops.",
-    "role": "",
-    "context_k": 75,
-    "cost_usd": 3.0
-   },
-   "n": 692,
-   "at": "2026-12-03T20:57:20Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
-   "id": 218,
-   "record": {
-    "kind": "question",
-    "body": "The zip check now blocks only on releases-parallel (faq.md; withdrawn, #372, per move 668). send.py --allow-pending releases-parallel, as the CEO's plan says, was refused again by this session's permission check (overriding a safety check). Not worked around. Needs: releases-parallel's delivery record marked withdrawn (move 668), or a person's OK for the flag. The zip is unchanged and ready: handoffs/company-identity/release/.",
-    "role": ""
-   },
-   "n": 693,
-   "at": "2026-12-03T20:59:17Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "what": "Suggest a change to 0161 \u00a76: a withdrawn release's delivery record is closed as withdrawn",
-   "record": {
-    "kind": "decision",
-    "body": "ADR manager re-check 2026-12-03 ~21:00 UTC: SET, a fix, not a suggestion. 'Withdrawn' is a decided release state (0179 DB2, line 117), written by the site on the release record (deliveries/releases/2026-12-02-372-\u2026json); 0161 \u00a76 (line 97) closes a claim when work is dropped. Fix: deliveries.py verify follows the release record's withdrawn state as it follows live (released_live()), and zipcheck's others_pending skips withdrawn. Cite 0179 DB2, 0161 \u00a76, R10.",
-    "role": ""
-   },
-   "n": 694,
-   "at": "2026-12-03T21:00:00Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5gn68xyVuJThxc7GS9)",
-   "what": "Suggest a change to 0161 \u00a76: a withdrawn release's delivery record is closed as withdrawn",
-   "record": {
-    "kind": "result",
-    "body": "Built as a fix (0179 DB2, 0161 \u00a76, R10): deliveries.py verify closes a delivery as 'withdrawn' when its zip's latest release record is withdrawn; zipcheck.others_pending treats withdrawn as done. Tests pass (test_deliveries 35, test_zipcheck_inflight 10, test_zipcheck_lost). Verify on Sync 5fc2218: releases-parallel (#372), pulse-one-dialog, queue-moves, task-seed-10, task-seed-11, release-b5 now withdrawn. PR #1965 merged (3dbda2e, in main). Hand-off: handoffs/session-jobs/handoff-668-delivery-withdrawn.md",
-    "role": "Builder"
-   },
-   "n": 695,
-   "at": "2026-12-03T21:02:44Z"
-  },
-  {
-   "id": "218",
-   "release": "company-identity.zip",
-   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
-   "n": 696,
-   "at": "2026-12-03T21:03:58Z"
-  },
-  {
-   "id": "218",
-   "stage": "implementation",
-   "note": "Sent: PR #1966 merged (964c222); staging takes it within 10 minutes.",
-   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
-   "n": 697,
-   "at": "2026-12-03T21:03:58Z"
-  },
-  {
-   "id": "218",
-   "record": {
-    "kind": "release",
-    "body": "company-identity.zip sent and merged into main (PR #1966, 964c222), with no override flags after moves 667/668 fixed the delivery records. CIO Tier 4 pass (move 671), design pass (move 663), tests 64/64. Live check and sync to follow.",
-    "role": "Builder"
-   },
-   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
-   "n": 698,
-   "at": "2026-12-03T21:03:58Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
-   "id": 218,
-   "record": {
-    "kind": "result",
-    "body": "Release #408 (company-identity.zip) was withdrawn by itself at 21:16 UTC. Every staging check passed except before-and-after: 6 blocks, all on /admin/config/identity (fewer cards 67\u21923, fewer rows 56\u21920, a list 200\u21920). Diagnosis: a false comparison. The section is new in this release; before it, /admin/config/identity fell back to the System Control Board (screens site-audit/results/beforeafter/screens/408/admin-config-identity-1280-before.jpg vs -after.jpg), so the check compared a new page with a different page. /faq.php and /admin/sitemap.php showed no problems. Per the playbook, it isn't resent unchanged and the check isn't loosened here: the check needs to treat a page that's new in the release (no section before) as new, not as a drop (Release & QA lane, Tier 3). Nothing on live changed.",
-    "role": ""
-   },
-   "n": 699,
-   "at": "2026-12-03T21:17:24Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "new": {
-    "gauge": "area:control-board",
-    "what": "Before-and-after check: a page new in its release is compared as new, not as a drop from the fallback page",
-    "why": "Release #408 (#218 company identity) withdrew itself on staging 2026-12-03 21:16 UTC: /admin/config/identity is new, so before the release that address fell back to the System Control Board; the check read cards 67->3, rows 56->0, a list 200->0 as missing data. also_changes can't name a drop to 0 (beforeafter.mjs fewerNamed). Fix: a page the release adds (its release.json or reach.py names it new)",
-    "source": "Session manager and #218's Builder, 2026-12-03 ~21:18 UTC",
-    "goal": "",
-    "priority": "1",
-    "type": "issue",
-    "words": "Release #408 (#218 company identity) withdrew itself on staging 2026-12-03 21:16 UTC: /admin/config/identity is new, so before the release that address fell back to the System Control Board; the check read cards 67->3, rows 56->0, a list 200->0 as missing data. also_changes can't name a drop to 0 (beforeafter.mjs fewerNamed). Fix: a page the release adds (its release.json or reach.py names it new) is compared as new. Run, evidence: https://github.com/degraffics/traversence/actions/runs/47204118528 ; screens site-audit/results/beforeafter/screens/408/. R5: blocks #218 (Launch Checklist F.6, payments go-live). Owner: Release & QA Engineering Lead (0180 G1), Tier 3. ADR check pending (usage hold).",
-    "refs": []
-   },
-   "n": 700,
-   "at": "2026-12-03T21:17:52Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
-   "id": 218,
-   "record": {
-    "kind": "end",
-    "body": "Builder hands off at a release boundary: #408 withdrew itself (a false before-and-after comparison, move 699); the before-and-after new-page fix is being ticketed by the session manager. company-identity-2 is ready in handoffs/company-identity/release/ (replaces company-identity.zip). Resend steps and 'What the system learned': handoffs/session-jobs/handoff-ein-identity.md (PR #1967, in main). Claims returned.",
-    "role": "",
-    "context_k": 200
-   },
-   "n": 701,
-   "at": "2026-12-03T21:18:38Z"
-  },
-  {
-   "new": {
-    "gauge": "area:control-board",
-    "what": "Incident: Accuracy: the CEO said the IT Manager (11) was on standby (~20:45 UTC)",
-    "why": "R3: CEO (session_01CXLi5jAb2rcgMzvKTYjeam), 2026-12-03 ~20:45 UTC: said the IT Manager (11) was on standby, from 0180's old \u00a75 table; G1 (V12) had retired it. Jason: 'This was a violation in accuracy.' Evidence: handoffs/ceo-2026-12-03b.md (#1961). What the system learned: 0180's old role table now carries a 'Superseded by G1' marker (#1963); read a decision's dated notes before its tables.",
-    "source": "Jason, 2026-12-03 ~21:25 UTC: 'Mark the incidents.' (via the CEO)",
-    "goal": "",
-    "priority": "2",
-    "type": "issue",
-    "words": "R3: CEO (session_01CXLi5jAb2rcgMzvKTYjeam), 2026-12-03 ~20:45 UTC: said the IT Manager (11) was on standby, from 0180's old \u00a75 table; G1 (V12) had retired it. Jason: 'This was a violation in accuracy.' Evidence: handoffs/ceo-2026-12-03b.md (#1961). What the system learned: 0180's old role table now carries a 'Superseded by G1' marker (#1963); read a decision's dated notes before its tables."
-   },
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "n": 702,
-   "at": "2026-12-03T21:20:06Z"
-  },
-  {
-   "what": "Incident: Accuracy: the CEO said the IT Manager (11) was on standby (~20:45 UTC)",
-   "record": {
-    "kind": "incident",
-    "body": "R3: CEO (session_01CXLi5jAb2rcgMzvKTYjeam), 2026-12-03 ~20:45 UTC: said the IT Manager (11) was on standby, from 0180's old \u00a75 table; G1 (V12) had retired it. Jason: 'This was a violation in accuracy.' Evidence: handoffs/ceo-2026-12-03b.md (#1961). What the system learned: 0180's old role table now carries a 'Superseded by G1' marker (#1963); read a decision's dated notes before its tables.",
-    "role": ""
-   },
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "n": 703,
-   "at": "2026-12-03T21:20:06Z"
-  },
-  {
-   "new": {
-    "gauge": "area:control-board",
-    "what": "Incident: Accuracy: the CEO said 'standby skips upward' though all roles are on (~20:50 UTC)",
-    "why": "R3: CEO (session_01CXLi5jAb2rcgMzvKTYjeam), 2026-12-03 ~20:50 UTC: said 'standby skips upward' (0180:120), but all roles are on since R1 (0180:320, Jason 2026-11-26). Evidence: ticket 676's record (move 688). What the system learned: 0180:120 is stale under 0180:320; cite the newest ruling, not the first match.",
-    "source": "Jason, 2026-12-03 ~21:25 UTC: 'Mark the incidents.' (via the CEO)",
-    "goal": "",
-    "priority": "2",
-    "type": "issue",
-    "words": "R3: CEO (session_01CXLi5jAb2rcgMzvKTYjeam), 2026-12-03 ~20:50 UTC: said 'standby skips upward' (0180:120), but all roles are on since R1 (0180:320, Jason 2026-11-26). Evidence: ticket 676's record (move 688). What the system learned: 0180:120 is stale under 0180:320; cite the newest ruling, not the first match."
-   },
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "n": 704,
-   "at": "2026-12-03T21:20:06Z"
-  },
-  {
-   "what": "Incident: Accuracy: the CEO said 'standby skips upward' though all roles are on (~20:50 UTC)",
-   "record": {
-    "kind": "incident",
-    "body": "R3: CEO (session_01CXLi5jAb2rcgMzvKTYjeam), 2026-12-03 ~20:50 UTC: said 'standby skips upward' (0180:120), but all roles are on since R1 (0180:320, Jason 2026-11-26). Evidence: ticket 676's record (move 688). What the system learned: 0180:120 is stale under 0180:320; cite the newest ruling, not the first match.",
-    "role": ""
-   },
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "n": 705,
-   "at": "2026-12-03T21:20:06Z"
-  },
-  {
    "new": {
     "gauge": "area:control-board",
     "what": "Incident: Tier escalation: the CEO asked Jason to OK a delivery-record data fix (~20:52 UTC)",
@@ -4410,7 +4203,133 @@
    },
    "n": 1087,
    "at": "2026-12-04T18:24:41Z"
+  },
+  {
+   "id": 367,
+   "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)",
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1088,
+   "at": "2026-12-04T18:38:35Z"
+  },
+  {
+   "id": 367,
+   "adr": "0182,0180",
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1089,
+   "at": "2026-12-04T18:38:35Z"
+  },
+  {
+   "id": 368,
+   "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)",
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1090,
+   "at": "2026-12-04T18:38:35Z"
+  },
+  {
+   "id": 368,
+   "adr": "0182,0180",
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1091,
+   "at": "2026-12-04T18:38:35Z"
+  },
+  {
+   "id": 369,
+   "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)",
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1092,
+   "at": "2026-12-04T18:38:35Z"
+  },
+  {
+   "id": 369,
+   "adr": "0182,0180",
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1093,
+   "at": "2026-12-04T18:38:35Z"
+  },
+  {
+   "id": 370,
+   "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)",
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1094,
+   "at": "2026-12-04T18:38:35Z"
+  },
+  {
+   "id": 370,
+   "adr": "0182,0180",
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1095,
+   "at": "2026-12-04T18:38:35Z"
+  },
+  {
+   "id": 371,
+   "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)",
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1096,
+   "at": "2026-12-04T18:38:35Z"
+  },
+  {
+   "id": 371,
+   "adr": "0182,0180",
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1097,
+   "at": "2026-12-04T18:38:35Z"
+  },
+  {
+   "id": 372,
+   "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)",
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1098,
+   "at": "2026-12-04T18:38:35Z"
+  },
+  {
+   "id": 372,
+   "adr": "0182,0180",
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1099,
+   "at": "2026-12-04T18:38:35Z"
+  },
+  {
+   "id": 373,
+   "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)",
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1100,
+   "at": "2026-12-04T18:38:35Z"
+  },
+  {
+   "id": 373,
+   "adr": "0182,0180",
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1101,
+   "at": "2026-12-04T18:38:35Z"
+  },
+  {
+   "id": 374,
+   "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)",
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1102,
+   "at": "2026-12-04T18:38:35Z"
+  },
+  {
+   "id": 374,
+   "adr": "0182,0180",
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1103,
+   "at": "2026-12-04T18:38:35Z"
+  },
+  {
+   "id": 379,
+   "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)",
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1104,
+   "at": "2026-12-04T18:38:35Z"
+  },
+  {
+   "id": 379,
+   "adr": "0182,0180",
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "n": 1105,
+   "at": "2026-12-04T18:38:35Z"
   }
  ],
- "last_n": 1087
+ "last_n": 1105
 }
