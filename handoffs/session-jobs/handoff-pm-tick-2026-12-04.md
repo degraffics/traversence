@@ -1,0 +1,4 @@
+# Hand-off: the PM works every ticket each tick (#368), 2026-12-04
+1. Cause: `tick` did one step a run; `settleOpen` took the oldest 25 unsettled proposals (old unsettled ones starved the new); `setLanes` stopped at its first failing ticket; a new ticket was dispatched only on approval. Sent `pm-tick.zip` (TeamRunner, GaugeTasks; `tools/team-tests/pm-tick.php`, 11 checks): tick loops tickets P1/newest first within 40 s / 15 steps, settles in the same pass; lanes and dispatch on creation.
+2. Bootstrap Release & QA batch review (msgbatch_01WKDGxA8DNSGNmHdV7aqM19, $0.01, `research/ai-results/tier4-0368-tick/`): pass-with-conditions; both conditions (once-a-tick skip, per-run try/catch) are in the zip; `data_reason` on actOn's writes is unconfirmed (they predate this).
+3. Next: after Live, run the live read and confirm a P1 (#367–#374, #379) moved stage; if not, read `team_runs` for the first P1's pick.

@@ -1,0 +1,17 @@
+VERDICT: pass-with-conditions
+
+I could only review the diff. I could not see the ticket #368 text, the bodies of `pick()`, `run()`, `actOn`, `QueueDispatch::dispatch` or `setLane`, or the tests. Findings 1 and 2 are the conditions; 3 to 5 are follow-ups.
+
+1. **TeamRunner::tick, the step loop: no guarantee that `pick()` stops returning the same ticket.** The loop ends only on the budget (40s / 15 steps) or when `pick()` returns null. The loop relies on `run()` writing a `team_runs` row, so that the once-an-hour `$recent` rule in `pick()` excludes the ticket on the next iteration. If any `run()` path returns without writing a row (an error, a skipped step, a refusal), the same ticket and step get picked 15 times. That is a rerun-safety hazard and could repeat model calls or proposals. Condition: confirm every `run()` return path records a `team_runs` row, or have the loop track picked ticket ids and skip repeats within a tick.
+
+2. **TeamRunner::tick: the lock, `$busy` and exceptions.** The loop sits inside the existing `GET_LOCK` / `$busy` try/finally, which is good, so concurrent ticks are still excluded. But an exception thrown by `run()` or `settleOpen()` on step N aborts the whole tick, and the lines already collected are lost. The ticket asks for per-ticket resilience in `setLanes`, and the loop does not have the same property. Condition: wrap `run()` and `settleOpen()` in the loop in try/catch with `error_log` and continue, or break with the partial lines returned.
+
+3. **TeamRunner::settleOpen and the data_reason rule.** The ordering change (`ORDER BY id DESC`, limit 200, 20s break) is idempotent, since settled rows are filtered by `settled_at IS NULL`. But settling now runs after every step inside the loop, up to 15 times a tick, and writes via `actOn`. I could not confirm that `actOn` and the approval-request path set `data_reason` on their writes. This needs an explicit check on `actOn`, `askHelp` and the new `GaugeTasks::add` path. I see no new direct writes in the diff itself.
+
+4. **GaugeTasks::add, the new dispatch block.** It is wrapped in try/catch (Throwable) so ticket creation never fails because of dispatch, and `setLanes` is skipped if a lane is already set, so it is safe to run twice. The raw SQL here predates the diff. One concern: `setLanes($pdo, $id)` and `dispatch` run synchronously inside `add`, and the call chain `add -> dispatch -> event step -> run` could recurse into `tick`. The `$busy` guard covers that case. I would confirm `dispatch` does not run a model step inline and slow down ticket creation for the user. There is also a minor style issue: `require_once` inside the method.
+
+5. **TeamRunner::order and pick: ordering changed from oldest first to newest first.** This matches the ticket summary ("newest first"), and `order()` is pure and reusable. It also changes `pick()` for every caller, including the event step with `$only`. The behaviour change is intended, but it should have a unit test for ties and for priority 0 mapping to 4. I saw no test in the diff.
+
+6. **PHP 8.0, secrets, money.** There is no `readonly` or `enum`. The arrow functions and typed `public const` lists are fine for 8.0. `public const TICK_BUDGET_S = 40, TICK_MAX_STEPS = 15;` is valid (no typed constants, which need 8.3). No secrets appear and no money moves. Undo: the change adds no new action types. `settleOpen` honours `undone_at IS NULL`, so existing Undo is preserved.
+
+Conditions to publish: fix 1 and 2, and confirm 3. Items 4 and 5 can follow.

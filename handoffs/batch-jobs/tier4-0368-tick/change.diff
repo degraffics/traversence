@@ -1,0 +1,99 @@
+diff --git a/sync-app/lib/GaugeTasks.php b/sync-app/lib/GaugeTasks.php
+index 007313f..db6aa40 100644
+--- a/sync-app/lib/GaugeTasks.php
++++ b/sync-app/lib/GaugeTasks.php
+@@ -81,6 +81,10 @@ final class GaugeTasks
+         $pdo->prepare('UPDATE control_gauge_tasks SET ticket = ?, stage = ?, stage_at = UTC_TIMESTAMP(), parent_id = ? WHERE id = ?')->execute([$ticket, array_key_first(self::stagesOf($ticket)), $parent, $id]);
+         if ($ticket === 'resolution') $pdo->prepare('INSERT INTO control_gauge_task_briefs (task_id, decision) VALUES (?, ?)')->execute([$id, mb_substr($what, 0, 4000)]);
+         ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' added to the Work queue' . ($ticket !== 'work' ? ' as ' . strtolower(self::TICKETS[$ticket][0]) : '') . ': ' . $what, $who, '', $tz);
++        if ($ticket === 'work') {   // the PM sets the lane and dispatches a new Work ticket the moment it exists (an event, R38; 0182, 2026-12-04)
++            try { require_once __DIR__ . '/TeamRunner.php'; require_once __DIR__ . '/QueueDispatch.php'; TeamRunner::setLanes($pdo, $id); QueueDispatch::dispatch($pdo, $id, QueueDispatch::pm($pdo), $tz); }
++            catch (Throwable $x) { error_log('new ticket #' . $id . ': ' . $x->getMessage()); }
++        }
+         return $id;
+     }
+ 
+diff --git a/sync-app/lib/TeamRunner.php b/sync-app/lib/TeamRunner.php
+index 85e9cb9..1845a44 100644
+--- a/sync-app/lib/TeamRunner.php
++++ b/sync-app/lib/TeamRunner.php
+@@ -611,16 +611,33 @@ final class TeamRunner
+             foreach (array_slice(self::sessionAsks($pdo), 0, 10) as $a) self::askHelp($pdo, (int) $a['run']);   // asks left from before: the PM's help requests now, 10 a run at most
+             $back = self::applyRefusals($pdo);
+             self::setLanes($pdo); self::settleOpen($pdo); self::draftBatch($pdo);
+-            $pick = self::pick($pdo);
+-            if (!$pick) return $back ? $back . ' ticket' . ($back === 1 ? '' : 's') . ' back at the brief (the fence); nothing else to do.' : 'Nothing to do: no ticket a working role has a step for.';
+-            [$t, $step, $role] = $pick;
+-            return self::run($pdo, $t, $step, $role);
++            // every ticket that needs a step, P1 and newest first, within a time budget (not one step a run; the 0182 fix of 2026-12-04)
++            $t0 = time(); $lines = [];
++            while (count($lines) < self::TICK_MAX_STEPS && time() - $t0 < self::TICK_BUDGET_S) {
++                $pick = self::pick($pdo);
++                if (!$pick) break;
++                [$t, $step, $role] = $pick;
++                $lines[] = self::run($pdo, $t, $step, $role);
++                self::settleOpen($pdo);   // a Tier 1–2 proposal settles in the same pass
++            }
++            if (!$lines) return $back ? $back . ' ticket' . ($back === 1 ? '' : 's') . ' back at the brief (the fence); nothing else to do.' : 'Nothing to do: no ticket a working role has a step for.';
++            return implode("\n", array_filter($lines, fn ($l) => $l !== ''));
+         } finally { self::$busy = false; $pdo->query("SELECT RELEASE_LOCK('team_tick')"); }
+     }
+ 
+     /** True while a run is going in this request: an event its own writes raise (a record, a move) never starts a second run. */
+     private static bool $busy = false;
+ 
++    /** A tick's budget: seconds and steps (the 5-minute job's own limit is 60 s of work). */
++    public const TICK_BUDGET_S = 40, TICK_MAX_STEPS = 15;
++
++    /** Pure: the queue's order for work: priority first (none counts as 4), then the newest ticket first. */
++    public static function order(array $q): array
++    {
++        usort($q, fn ($a, $b) => [((int) ($a['priority'] ?? 0)) ?: 4, -(int) $a['id']] <=> [((int) ($b['priority'] ?? 0)) ?: 4, -(int) $b['id']]);
++        return $q;
++    }
++
+     /**
+      * The event step (decisions/0182 Settled 1, R38): a ticket was dispatched or recorded on, so its one next step runs now,
+      * under the same switch, lock and once-an-hour rule as the backstop; an answer recorded on it ($answered) isn't kept waiting
+@@ -650,7 +667,7 @@ final class TeamRunner
+         try { $st = $pdo->prepare('SELECT DISTINCT task_id FROM team_runs WHERE at > UTC_TIMESTAMP() - INTERVAL ' . self::GAP_MINUTES . ' MINUTE'); $st->execute(); foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $x) $recent[(int) $x] = true; } catch (Throwable $x) {}
+         if ($only > 0 && $answered) unset($recent[$only]);   // a person's answer on it: its next step needn't wait the hour
+         $q = array_filter(GaugeTasks::queue($pdo), fn ($t) => ($only === 0 || (int) $t['id'] === $only) && !in_array($t['state'], ['done', 'withdrawn'], true) && !isset($recent[(int) $t['id']]) && self::mayWork($t));
+-        usort($q, fn ($a, $b) => [((int) ($a['priority'] ?? 0)) ?: 4, (int) $a['id']] <=> [((int) ($b['priority'] ?? 0)) ?: 4, (int) $b['id']]);
++        $q = self::order($q);
+         foreach ($q as $t) foreach ($roles as $step => $role) if (self::mayWork($t, $role) && self::applies($pdo, $step, $t)) return [$t, $step, $role];
+         return null;
+     }
+@@ -2293,14 +2310,15 @@ final class TeamRunner
+      * Settle what is open (the PM acts, 0182 Settled 3): each unsettled proposal whose ticket's tier allows it is accepted as its role's
+      * own (actOn), each Tier 3-4 one still unapproved gets its approval request. At most $limit a run; $only: one ticket. Returns how many were settled.
+      */
+-    public static function settleOpen(PDO $pdo, int $only = 0, int $limit = 25): int
++    public static function settleOpen(PDO $pdo, int $only = 0, int $limit = 200): int
+     {
+         $n = 0;
+         try {
+-            $st = $pdo->prepare("SELECT id, task_id, step, role, did, proposal FROM team_runs WHERE state = 'proposed' AND settled_at IS NULL AND undone_at IS NULL" . ($only > 0 ? ' AND task_id = ' . (int) $only : '') . ' ORDER BY id LIMIT ' . (int) $limit);
++            $st = $pdo->prepare("SELECT id, task_id, step, role, did, proposal FROM team_runs WHERE state = 'proposed' AND settled_at IS NULL AND undone_at IS NULL" . ($only > 0 ? ' AND task_id = ' . (int) $only : '') . ' ORDER BY id DESC LIMIT ' . (int) $limit);
+             $st->execute();
+-            $asked = [];
++            $asked = []; $t0 = time();
+             foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
++                if (time() - $t0 > 20) break;   // the budget: the rest next pass (newest first, so the oldest never hold back the new)
+                 $p = json_decode((string) $r['proposal'], true) ?: [];
+                 if (($p['route'] ?? '') !== '') continue;   // a help request: askHelp's
+                 $role = TeamRoster::bySlug($pdo, (string) $r['role']); if (!$role) continue;
+@@ -2320,10 +2338,11 @@ final class TeamRunner
+         $n = 0;
+         try {
+             require_once __DIR__ . '/QueueDispatch.php';
+-            foreach (GaugeTasks::queue($pdo) as $t) {
++            foreach (self::order(GaugeTasks::queue($pdo)) as $t) {
+                 if ($n >= $limit) break;
+                 if (($only > 0 && (int) $t['id'] !== $only) || (string) ($t['ticket'] ?? 'work') !== 'work' || (string) ($t['stage'] ?? '') !== 'planning' || in_array($t['state'] ?? '', ['done', 'withdrawn'], true) || trim((string) ($t['lane'] ?? '')) !== '') continue;
+-                QueueDispatch::setLane($pdo, (int) $t['id'], TeamRoster::lane($pdo, $t), QueueDispatch::pm($pdo)); $n++;
++                try { QueueDispatch::setLane($pdo, (int) $t['id'], TeamRoster::lane($pdo, $t), QueueDispatch::pm($pdo)); $n++; }
++                catch (Throwable $x) { error_log('team lane #' . $t['id'] . ': ' . $x->getMessage()); }   // one ticket's failure never stops the rest
+             }
+         } catch (Throwable $x) { error_log('team lanes: ' . $x->getMessage()); }
+         return $n;
