@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T15:48:31.205Z",
+ "at": "2026-12-04T16:21:31.815Z",
  "ready_to_run": [
   {
    "id": 22,
@@ -8799,6 +8799,99 @@
    "priority": null,
    "hold": "",
    "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 367,
+   "at_utc": "2026-12-04T16:21:04Z",
+   "gauge": "area:control-board",
+   "build": "",
+   "item": "Staging's nightly full pass fails 3 nights running: illegal mix of collations at StagingSync.php:608",
+   "what": "Staging's nightly full pass fails 3 nights running: illegal mix of collations at StagingSync.php:608",
+   "was": "task",
+   "why": "Live harm (R5). Control Board alarm 2061, 2026-12-04 09:15 UTC (Jason's screenshot): 'Uncaught PDOException: SQLSTATE[HY000]: General error: 1267 Illegal mix of collations (utf8mb4_general_ci,IMPLICIT) and (utf8mb4_unicode_ci,IMPLICIT) for operation = in app/lib/StagingSync.php:608', 3 failures in a row. Fix at the cause: one collation across the compared columns (migration, safe twice, R34), or a",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "",
+   "ready": false,
+   "priority": 1,
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 368,
+   "at_utc": "2026-12-04T16:21:04Z",
+   "gauge": "area:control-board",
+   "build": "",
+   "item": "The Work queue tells the truth: no 'Working' row without a live worker; intake drafts don't sit 'being talked through' for days",
+   "what": "The Work queue tells the truth: no 'Working' row without a live worker; intake drafts don't sit 'being talked through' for days",
+   "was": "task",
+   "why": "Jason, 2026-12-04: 'not being able to see progress is an issue... I want to know for certain what is happening.' His screenshot of /admin/config/control: 'Active now 36 · a session is working on it' with rows such as #77 Working 6 d and #158 Working 2 d, while those sessions are archived; 7 new tickets (#2-#13) 'Being talked through, not queued' since Dec 3; 'Today's batch: No batch from the sessi",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "",
+   "ready": false,
+   "priority": 1,
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 368 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 369,
+   "at_utc": "2026-12-04T16:21:05Z",
+   "gauge": "area:control-board",
+   "build": "",
+   "item": "Talk with the PM: a conversation on the Work queue page and on each ticket, answered from the records",
+   "what": "Talk with the PM: a conversation on the Work queue page and on each ticket, answered from the records",
+   "was": "task",
+   "why": "Jason, 2026-12-04: 'not having a way to talk with the PM like I do sessions is an issue.' decisions/0182 Settled 6 ('The PM answers questions in its conversation from the records'). Today the PM's conversation exists only at Create new ticket (TicketIntake). Build: an 'Ask the PM' box on the Work queue page and on each ticket. It answers from QueueDispatch/TeamRunner records (what moved, who is on",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "",
+   "ready": false,
+   "priority": 1,
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 369 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   }
