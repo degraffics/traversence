@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 217,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, batches msgbatch_01SjSuX26TqBaqZnTyJBjhTg, msgbatch_01WEgxpDrSYPhznSCtfkfdCQ, msgbatch_01JffKG4vWi5v5k1nkJfdpV6): park.\nPM (8): It adds a check refinement (an intended drop in rows named on a release's own pages). R5 says no new check refinements unless they block a gate, and it names no checklist item or live harm (standard.md \u00a72). Its mockup and design approval are also missing (\u00a78, design before build).\nMissing: goal, adrs, design, checklist_item, due\nCognitive Load & Simplicity Guardian (15): Scope is one check refinement, which is clear. But it names no checklist item or live harm, so under R5 it is parked, and its mockup and design approval are missing. Done-when is blank.; plainer title: Let a release name an intended row drop on its own pages\nSuggestions (not applied): Suggest a change to 0181 \u00a72 (R5): park until the Launch Checklist names a gate it blocks; related ticket #219 is the same area and is not merged here.\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
-   "n": 458,
-   "at": "2026-12-03T20:15:49Z"
-  },
-  {
    "id": 219,
    "hold": "Parked by the PM (8): Not a checklist item, live harm, money or revenue link: R5 (standard.md \u00a72) logs it, not builds it, until the Launch Checklist is complete; it is marked 'After launch (provisional)'. Parked on missing goal, Done when, decision and design (\u00a75, \u00a72 and design before build in \u00a78).",
    "session": "Project Manager (8) (system agent, batch msgbatch_01SjSuX26TqBaqZnTyJBjhTg)",
@@ -3931,7 +3920,14 @@
    "ask": "Suggest a change to decisions/0052 section 5 and 0172 section 3.3: (1) a guess limit for guest message codes outside the session (ipHash/deviceHash): count and window; (2) a cooldown and daily cap for confirm-link resends; (3) whether a resend may extend the 48-hour life (today it does: resendConfirm overwrites created_at, so an unconfirmed message never expires); (4) the answer when limited (422 or 429, words). The code settles none of these and no limiter exists to extend. Contact details are not exposed (the ticket's note holds).",
    "n": 857,
    "at": "2026-12-04T00:37:52Z"
+  },
+  {
+   "session": "session_01CXLi5mEL5Kcw2wkjvt3Hfn",
+   "id": 228,
+   "ask": "Built, next release: reset links capped at 3 an hour per account (the figure resend-confirmation uses, decisions/0014), same answer when capped. Still open, Suggest a change to decisions/0097: register's spray of verification mail needs a per-IP or per-session limit (count, window), and whether TestAccounts sign-ups are exempt as they are from the captcha.",
+   "n": 858,
+   "at": "2026-12-04T00:37:54Z"
   }
  ],
- "last_n": 857
+ "last_n": 858
 }
