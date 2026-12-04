@@ -163,5 +163,7 @@ moves with it. Only a rule change that no accepted decision covers clears the ap
 Planning. Changing a fence (the stage ceiling or the reach) stays his press.
 
 **Note (Jason, 2026-12-04 22:12 UTC, "Yes"): the PM's confirm checks read the live site themselves.** A task call at
-Confirm may run `live-read.yml` (the test account, read-only, the named admin pages, kept one day) without Jason's call;
-R7's "live-site actions only on Jason's call" still holds for anything that changes the live site. A read is not an action.
+Confirm may run `live-read.yml` (the test account, read-only, the named admin pages, kept one day) without Jason's call.
+Releases already go live by themselves once their checks pass (R5, Settled 4); R7's "live-site actions only on Jason's
+call" covers only a session acting on the live site by hand (pressing the live admin's buttons, changing live records
+outside a release). A read is not an action. (Wording approved by Jason, 2026-12-04.)
