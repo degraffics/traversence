@@ -1,0 +1,14 @@
+[
+ {
+  "id": 368,
+  "record": {
+   "kind": "result",
+   "body": "Batch msgbatch_01WKDGxA8DNSGNmHdV7aqM19 ended 2026-12-04T17:42:18.713833+00:00. Cost for this ticket's jobs: $0.0106. BLANK: 0.\nOutput: research/ai-results/tier4-0368-tick/pm-tick.md.\n[pm-tick] VERDICT: pass-with-conditions\n\nI could only review the diff. I could not see the ticket #368 text, the bodies of `pick()`, `run()`, `actOn`, `QueueDispatch::dispatch` or `setLane`, or the tests. Findings 1 and 2 are the conditions; 3 to 5 are follow-ups.\n\n1. **TeamRunner::tick, the step loop: no guarantee that `pick()` stops returning the same ticket.** The loop ends only on the budget (40s / 15 steps) or when `pick()` returns null. The loop relies on `run()` writing a `team_runs` row, so that the once-an-hour `$recent` rule in `pick()` excludes the ticket on the next iteration. If any `run()`"
+  },
+  "spend": {
+   "channel": "batch",
+   "usd": 0.0106,
+   "note": "batch msgbatch_01WKDGxA8DNSGNmHdV7aqM19"
+  }
+ }
+]
