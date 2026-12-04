@@ -16,6 +16,7 @@ const R = [view('/admin/config/releases'), view('/place/x')];
 let v = compare(shot(R, staffFail), shot(R, staffFail), shot(R, staffFail), { pages: ['/admin/config/releases'], ...held }, '304');
 ok(v.verdict === 'incomplete', "#304's case: both staff logins failed, the change names an admin page: incomplete (" + v.verdict + ')');
 ok(v.notes[0].startsWith('Not checked as executive and ops-staff'), 'and it says so first: ' + v.notes[0]);
+ok(v.notes[0].includes('executive: before fail: code; after fail: code'), 'and says what each sign-in said, in which look (2026-12-04): ' + v.notes[0]);
 v = compare(shot(R, staffFail), shot(R, staffFail), shot(R, staffFail), { pages: ['/place/x'], ...held }, 'a');
 ok(v.verdict === 'pass', 'staff failed but the change names only a public page: pass (the staff look at admin pages only)');
 v = compare(shot(R, { ...all, executive: 'fail' }), shot(R, all), shot(R, all), { pages: ['/admin/config/releases'], ...held }, 'b');
