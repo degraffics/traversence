@@ -3,6 +3,7 @@
 per distinct ticket, all in ONE commit; a failing commit never loses the batch or the answers (exit non-zero afterwards).
 No network: the API client and the commit function are stubbed. Run: python3 tools/batch/test_batch_records.py"""
 import json, os, sys, tempfile, pathlib, unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -114,11 +115,17 @@ class Records(unittest.TestCase):
 
     def test_submit_commit_failure_keeps_the_batch(self):
         self.fail = True
-        with self.assertRaises(SystemExit) as e:
-            self.submit()
+        keep = tempfile.mkdtemp()
+        with mock.patch('tempfile.mkdtemp', return_value=keep):
+            with self.assertRaises(SystemExit) as e:
+                self.submit()
         self.assertEqual(e.exception.code, 1)
         self.assertTrue(pathlib.Path(self.tmp, 'jobs.map.json').exists())   # the batch id is saved: nothing lost
-        self.assertTrue(pathlib.Path(self.tmp, 'queue-moves-submit-msgbatch_1.json').exists())
+        self.assertTrue(pathlib.Path(keep, 'queue-moves-submit-msgbatch_1.json').exists())   # kept for the hand-run fallback
+
+    def test_successful_submit_leaves_no_queue_moves_file(self):
+        self.submit()
+        self.assertEqual(list(pathlib.Path(self.tmp).glob('queue-moves-submit-*')), [])
 
     def test_no_record_writes_nothing(self):
         self.submit('--no-record')
