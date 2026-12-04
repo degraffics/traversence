@@ -119,6 +119,8 @@ The **test-account advocates** sit beside the layers. They do two jobs:
 
 The mapping from the 32 roles to today's roster is in the appendix. Roles stay **standby** until the Founder makes them active (the Team page's switch). A role on standby is skipped upward: its work goes to the next active role above it, and if none is active, to the Founder. Nothing is ever dropped.
 
+> **Note (2026-12-03, Tier 1 wording, R0; #271):** this paragraph's default is superseded. "All roles on at R1" (line 324; Jason, 2026-11-26) replaced the standby set: R1 seeds every role active (the advocates views only), and since G1 (the note of 2026-12-03) the roster is V12's. Standby and active stay the Founder's switch (the same note: "standby and active stay the Founder's (§ Fences)"; the approval matrix's fences row), which agrees with this paragraph; the earlier "the CEO staffs it" note's standby step no longer applies. The skip-upward rule still holds for any role the Founder puts on standby.
+
 ### 6. How roles reason (concern 3)
 
 Each role is grounded in four things, kept on its Team page record:
