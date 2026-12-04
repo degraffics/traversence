@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `mail-throttle-228.zip` | 4e1b47a Sync: 2026-12-04 00:39 UTC | pending |  | `app/lib/Auth.php` | Ticket #228: reset links capped per account, built on Sync: 2026-12-04 00:39 UTC Sent through git (releases/inbox). |
 | `email-revert-collision-227.zip` | 09dff3d Sync: 2026-12-03 22:23 UTC | pending |  | `website/api/auth/email/revert.php` | Ticket #227: email revert refuses a taken address, built on Sync: 2026-12-03 22:23 UTC Sent through git (releases/inbox). |
 | `map-confidential-221.zip` | 09dff3d Sync: 2026-12-03 22:23 UTC | pending |  | `app/lib/SearchIndex.php`, `website/api/search_listings.php` | Ticket #221: map pins skip confidential listings, built on Sync: 2026-12-03 22:23 UTC Sent through git (releases/inbox). |
 | `releases-pages.zip` | 09dff3d Sync: 2026-12-03 22:23 UTC | pending |  | `app/lib/Releases.php` | Releases::pages skips endpoints: the review email lands on a page (P1), built on Sync: 2026-12-03 22:23 UTC Sent through git (releases/inbox). |
