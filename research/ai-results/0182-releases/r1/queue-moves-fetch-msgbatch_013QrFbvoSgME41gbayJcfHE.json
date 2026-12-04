@@ -1,0 +1,9 @@
+[
+ {
+  "id": 286,
+  "record": {
+   "kind": "result",
+   "body": "Batch msgbatch_013QrFbvoSgME41gbayJcfHE ended 2026-12-04T01:41:30.291053+00:00. Cost for this ticket's jobs: $0.6723. BLANK: 0.\nOutput: research/ai-results/0182-releases/r1/r1-batch-yml-286.md.\n[r1-batch-yml-286] # 0182 release 1, #286 \"Batch on the record\" (widened, move 922): `batch.yml`, the PM's `pm-batch` request, tests\n\n## Read this first\n\n1. **The push won't fire the event, and one part is stopped.** You asked for the commit to be the event. The site listens at `/api/queue-pull.php`, and `queue-ping.yml` calls it when `releases/queue-moves.json` changes on main (from `queue.py`'s header). But `batch.yml` pushes with `GITHUB_TOKEN`, and GitHub never starts another workflow from a push made with that token. So `queue-ping.yml` won't run for this commit.\n   - The fix needs files that aren't attache"
+  }
+ }
+]
