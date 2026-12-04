@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- design/work-queue-simple/mockup.html: the Work queue, simplified, as the admin's landing page (/admin/config/work-queue).
+     Jason, 2026-12-03 21:55 UTC: "the layout is not up to my standards for simplicity." The UI/UX manager's mockup, sample rows only.
+     States by the address's #: (none) the page, #filter (the one dropdown open), #more (the ⋯ open), #empty (nothing needs anyone). -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work queue: simplified (mockup)</title>
+<style>
+:root{--page:#E4DCC5;--sec:#EDE6D5;--card:#F6F1E4;--line:#D9CDAF;--line2:#CBB98D;--ink:#2A1D14;--meta:#6B5B45;--umber:#3E2B1F;
+  --btn:#92400E;--btn-text:#F6F1E4;--sage:#92BEA5;--sage-ink:#2F5A45;--amber:#8f5600;--red:#a62b2b;--copper:#C85A17}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:400 14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.bar{background:var(--umber);color:#F6F1E4;height:48px;display:flex;align-items:center;gap:.8rem;padding:0 1rem;font-weight:600}
+.bar small{font-weight:400;opacity:.8}
+main{max-width:1100px;margin:0 auto;padding:1rem}
+.hd{display:flex;align-items:center;gap:.5rem;margin:.2rem 0 .7rem;position:relative}
+h1{font:700 1.35rem/1.2 Merriweather,Georgia,serif;margin:0}
+.n{color:var(--meta);font-size:.9rem;margin-right:auto}
+.fb{display:inline-flex;align-items:center;gap:.35rem;background:var(--card);border:1px solid var(--line2);border-radius:.6rem;padding:.45rem .8rem;font:600 .88rem system-ui;color:var(--ink);cursor:pointer;white-space:nowrap}
+.go{background:var(--btn);color:var(--btn-text);border:0;border-radius:.6rem;padding:.5rem .95rem;font:700 .88rem system-ui;white-space:nowrap}
+.ic{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--meta);font-weight:700;flex:none}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:.6rem;padding:.5rem .75rem;margin:0 0 .7rem;display:flex;gap:.6rem;align-items:center;font-size:.88rem}
+.note .b1{margin-left:auto}
+.list{background:var(--sec);border:1px solid var(--line);border-radius:.9rem;overflow:hidden}
+.row{display:grid;grid-template-columns:1fr 5.5rem auto;gap:.8rem;align-items:center;background:var(--card);border-top:1px solid var(--line);padding:.55rem .8rem;min-height:52px}
+.row:first-of-type{border-top:0}
+.grp{padding:.35rem .8rem;font:600 .75rem system-ui;color:var(--meta);text-transform:none;border-top:1px solid var(--line);background:var(--sec)}
+.grp:first-child{border-top:0}
+.st{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;font-size:.84rem;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:999px;background:currentColor}
+.need{color:var(--copper)}.run{color:var(--sage-ink)}.ready{color:var(--amber)}.held{color:var(--meta)}
+.t a .st{margin-right:.35rem;vertical-align:middle}.t a{color:var(--ink);font-weight:600;text-decoration:none}
+.sub{display:block;color:var(--meta);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.age{color:var(--meta);font-size:.84rem;text-align:right;white-space:nowrap}
+.act{display:flex;gap:.4rem;align-items:center;justify-content:flex-end}
+.b1{background:var(--card);border:1px solid var(--btn);color:var(--btn);border-radius:.5rem;padding:.3rem .7rem;font:700 .82rem system-ui;white-space:nowrap}
+.b1.fill{background:var(--btn);color:var(--btn-text)}
+.foot{display:flex;justify-content:space-between;color:var(--meta);font-size:.8rem;padding:.5rem .8rem;background:var(--sec);border-top:1px solid var(--line)}
+.menu{display:none;position:absolute;right:0;top:2.6rem;z-index:5;background:var(--card);border:1px solid var(--line2);border-radius:.7rem;box-shadow:0 8px 24px rgba(42,29,20,.18);padding:.4rem;min-width:17rem}
+.menu .it{display:flex;justify-content:space-between;gap:1rem;padding:.45rem .6rem;border-radius:.4rem;font-size:.88rem}
+.menu .it.on{background:var(--sec);font-weight:600}.menu .it small{color:var(--meta)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:.3rem 0}
+.menu input{width:100%;border:1px solid var(--line2);border-radius:.45rem;background:#fff;padding:.4rem .55rem;font:inherit;margin-bottom:.3rem}
+#mf{right:9.2rem}
+body.filter #mf,body.more #mm{display:block}
+.empty{display:none;background:var(--card);padding:1.4rem 1rem;text-align:center;color:var(--meta)}
+body.isempty .row,body.isempty .grp,body.isempty .note{display:none}body.isempty .empty{display:block}
+@media (max-width:767px){
+  main{padding:.6rem 3px}
+  .hd{padding:0 .5rem;flex-wrap:wrap}h1{order:1;flex:1 1 calc(100% - 40px);white-space:nowrap}.hd>.ic{order:2}.hd>.fb{order:3;flex:1;justify-content:center}.hd>.go{order:4;flex:1}.n{flex-basis:100%;order:5;margin:0}
+  .note>.st{display:none}
+  h1{font-size:1.2rem}
+  .note,.list{border-radius:.5rem}
+  .note{flex-wrap:wrap}
+  .row{grid-template-columns:1fr auto;grid-template-areas:"t act";gap:.25rem .6rem;padding:.6rem .7rem}
+  .row .t{grid-area:t}.row .act{grid-area:act}.row .age{display:none}
+  .sub{white-space:normal}
+  #mf{right:auto;left:.5rem}#mm{right:.5rem}
+  .menu{min-width:0;width:calc(100vw - 1rem)}
+}
+</style></head><body>
+<div class="bar">☰ <span>System Configuration</span><small>· Work queue</small></div>
+<main>
+<div class="hd">
+  <h1>Work queue</h1><span class="n">8 need someone now · 31 open</span>
+  <span class="fb" title="Filter this list">View: Needs action ▾</span>
+  <button class="go">+ New ticket</button>
+  <span class="ic" title="More">⋯</span>
+  <div class="menu" id="mf">
+    <input placeholder="Find a ticket: number, words or role" aria-label="Find a ticket">
+    <div class="it on">Needs action <small>8</small></div>
+    <div class="it">All open <small>31</small></div>
+    <div class="it">Mine <small>2</small></div>
+    <div class="it">Backlog and on hold <small>24</small></div>
+    <div class="it">Done this week <small>12</small></div>
+    <hr><div class="it">Area: any ▸</div><div class="it">Role: any ▸</div>
+  </div>
+  <div class="menu" id="mm">
+    <div class="it">Score and targets <small>Control Board ↗</small></div>
+    <div class="it">Today's batch <small>Releases ↗</small></div>
+    <div class="it">Incidents (1) <small>Control Board alarms ↗</small></div>
+    <div class="it">Site health (41) <small>Site health ↗</small></div>
+    <hr><div class="it">How tickets come in <small>Help</small></div>
+  </div>
+</div>
+
+<div class="note"><span class="st need"><span class="dot"></span></span><span><b>Your ruling is waiting:</b> The lock's lift date and Search Console · 1 of 3</span><button class="b1 fill">Decide</button></div>
+
+<div class="list">
+  <div class="grp">Needs a session · 4</div>
+  <div class="row"><span class="t"><a href="#"><span class="st ready"><span class="dot"></span></span> The ledger's receipt counts add up at each crawl endpoint</a><span class="sub">#11 · Data &amp; Trust Governance Lead</span></span><span class="age">2 h</span><span class="act"><button class="b1">Start a session</button><span class="ic">⋯</span></span></div>
+  <div class="row"><span class="t"><a href="#"><span class="st ready"><span class="dot"></span></span> Staging's nightly pass compares keys in one collation</a><span class="sub">#190 · Release &amp; QA Engineering Lead</span></span><span class="age">40 min</span><span class="act"><button class="b1">Start a session</button><span class="ic">⋯</span></span></div>
+  <div class="row"><span class="t"><a href="#"><span class="st ready"><span class="dot"></span></span> Invoices show the plan's tax line</a><span class="sub">#177 · Accounting Manager</span></span><span class="age">5 h</span><span class="act"><button class="b1">Start a session</button><span class="ic">⋯</span></span></div>
+  <div class="row"><span class="t"><a href="#"><span class="st ready"><span class="dot"></span></span> Winslow: its guide offered in search</a><span class="sub">#175 · Editorial Director</span></span><span class="age">1 d</span><span class="act"><button class="b1">Start a session</button><span class="ic">⋯</span></span></div>
+  <div class="grp">Needs a review · 1</div>
+  <div class="row"><span class="t"><a href="#"><span class="st need"><span class="dot"></span></span> Company identity: the sealed EIN</a><span class="sub">#218 · UI/UX manager</span></span><span class="age">20 min</span><span class="act"><button class="b1">Review</button><span class="ic">⋯</span></span></div>
+  <div class="grp">Working now · 3</div>
+  <div class="row"><span class="t"><a href="#"><span class="st run"><span class="dot"></span></span> Approve and queue it dispatches to the Project Manager</a><span class="sub">#182 · Builder</span></span><span class="age">1 h 05</span><span class="act"><button class="b1">Open</button><span class="ic">⋯</span></span></div>
+  <div class="row"><span class="t"><a href="#"><span class="st run"><span class="dot"></span></span> The :17 crowd: spread the jobs' start minutes</a><span class="sub">#13 · UI/UX manager</span></span><span class="age">32 min</span><span class="act"><button class="b1">Open</button><span class="ic">⋯</span></span></div>
+  <div class="row"><span class="t"><a href="#"><span class="st run"><span class="dot"></span></span> Twilio Verify for claim texts</a><span class="sub">#203 · Builder</span></span><span class="age">14 min</span><span class="act"><button class="b1">Open</button><span class="ic">⋯</span></span></div>
+  <div class="empty">Nothing needs anyone right now. <a href="#" style="color:var(--btn);font-weight:600">See all 31 open</a></div>
+</div>
+</main>
+<script>
+var h=location.hash.slice(1);if(h==='filter')document.body.className='filter';if(h==='more')document.body.className='more';if(h==='empty')document.body.className='isempty';
+</script>
+</body></html>
