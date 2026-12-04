@@ -2,15 +2,6 @@
  "moves": [
   {
    "id": 13,
-   "adrs": [
-    "0179"
-   ],
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 632,
-   "at": "2026-12-03T20:24:58Z"
-  },
-  {
-   "id": 13,
    "record": {
     "kind": "decision",
     "body": "Rests on CLAUDE.md R35 (cron jobs in Scheduler::JOBS through the cPanel API) and R38 with 0179's R38 note (fixed timers are fallbacks). Respreading cron times is not territory 2 (0180 \u00a74): Tier 2\u20133, unless it runs a migration or data UPDATE, then Tier 4 (the ADR manager, #151).",
@@ -4306,7 +4297,18 @@
    },
    "n": 1031,
    "at": "2026-12-04T03:52:12Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jmTGxf6nX3N7XfYvW)",
+   "id": 218,
+   "record": {
+    "kind": "result",
+    "body": "Cause of #426 sitting Vetted (session manager's live read: state vetted, advance schedule, schedule_at null). Releases::autoPublish (Releases.php ~980) sets state 'vetted' and saves, then calls publish(). publish() refuses when a live file 'Changed on the live site since this release was built' (live_was is stale). #426 was built on #425 while #425 was pending (--allow-pending), and #425 went live first. The refusal is caught ('passed on staging but didn't go live') and the release stays Vetted with nothing retrying it. #410 is likely the same. Workaround sent: agents-live-r0-switch-2.zip on the live copy (replaces #426). Fix needed (P1, the pipeline): when a pending release goes live, re-base the live_was of later staged releases built on it (each file's live_was equal to the earlier release's built sha), or say a vetted refusal on the Work queue and retry it on events.",
+    "role": "Builder"
+   },
+   "n": 1032,
+   "at": "2026-12-04T04:23:09Z"
   }
  ],
- "last_n": 1031
+ "last_n": 1032
 }
