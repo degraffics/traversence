@@ -366,32 +366,35 @@ final class Identity
         return $out;
     }
 
-    /** The owner takes an offered value: it becomes theirs (the owner as its source) and goes on their listing. */
+    /**
+     * The owner takes an offered value. Refused while a dispute freezes the listing. On a listing that isn't verified,
+     * a protected fact (name, phone, address, city, state, website) waits for an admin, as an edit from the portal does;
+     * the waiting message is returned. Anything else becomes theirs at once (the owner as its source) and returns null.
+     */
     public static function ownerUse(PDO $pdo, int $id, int $factId, int $uid): ?string
     {
+        require_once __DIR__ . '/Claims.php';
+        if (Claims::ready($pdo) && Claims::frozen($pdo, $id)) throw new InvalidArgumentException('Editing is paused while an admin looks into a question about this listing.');
         $st = $pdo->prepare("SELECT fact, value FROM " . Database::t('identity_facts') . " WHERE id = ? AND record_kind = 'listing' AND record_id = ?"); $st->execute([$factId, $id]);
         $f = $st->fetch(PDO::FETCH_ASSOC) ?: throw new InvalidArgumentException('That information is gone.');
         if (!isset(self::KNOWABLE[$f['fact']])) throw new InvalidArgumentException('That can\'t be set from here.');
-        // The same two rules as the owner's own edits (update-metadata.php, decisions/0070): nothing saves while an admin is
-        // looking into a dispute, and on a Managed (not yet verified) listing name, phone, address, city, state and website
-        // wait for an admin in claim_changes. Ticket #232.
-        require_once __DIR__ . '/Claims.php';
-        if (Claims::ready($pdo)) {
-            if (Claims::frozen($pdo, $id)) throw new InvalidArgumentException('Editing is paused while an admin looks into a question about this listing.');
-            $q = $pdo->prepare('SELECT status, name FROM entities WHERE id = ?'); $q->execute([$id]);
-            $ent = $q->fetch(PDO::FETCH_ASSOC) ?: [];
-            if (($ent['status'] ?? '') !== 'verified' && in_array((string) $f['fact'], Claims::PROTECTED, true)) {
-                $old = (string) ($ent['name'] ?? '');
-                if ($f['fact'] !== 'name') {
-                    $m = $pdo->prepare('SELECT meta_value FROM entity_metadata WHERE entity_id = ? AND meta_key = ?'); $m->execute([$id, self::KNOWABLE[$f['fact']]]);
-                    $mv = $m->fetchColumn(); $old = $mv === false ? '' : (string) (json_decode((string) $mv, true) ?? $mv);
+        $fact = (string) $f['fact']; $value = (string) $f['value'];
+        if (Claims::ready($pdo) && in_array($fact, Claims::PROTECTED, true)) {
+            $es = $pdo->prepare('SELECT status, name FROM entities WHERE id = ?'); $es->execute([$id]);
+            $e = $es->fetch(PDO::FETCH_ASSOC);
+            if ($e && (string) $e['status'] !== 'verified') {
+                if ($fact === 'name') $old = (string) $e['name'];
+                else {
+                    $q = $pdo->prepare('SELECT meta_value FROM entity_metadata WHERE entity_id = ? AND meta_key = ?'); $q->execute([$id, self::KNOWABLE[$fact]]);
+                    $v = $q->fetchColumn();
+                    $old = $v === false ? '' : (string) (json_decode((string) $v, true) ?? $v);
                 }
-                Claims::queueChange($pdo, $uid, $id, (string) $f['fact'], $old, (string) $f['value']);
-                return 'Sent to our team to approve. It goes on your listing once they do.';
+                if ($value !== $old) Claims::queueChange($pdo, $uid, $id, $fact, $old, $value);
+                return 'Saved. ' . (self::FACTS[$fact][1] ?? $fact) . ' will show once an admin approves, or once you confirm by text.';
             }
         }
         $pdo->prepare("INSERT INTO " . Database::t('identity_fact_sources') . " (fact_id, kind, site, url, label, private, added_by, note) VALUES (?, 'owner', '', '', 'The owner', 0, ?, 'Used from the evidence offered')")->execute([$factId, $uid]);
-        self::setListing($pdo, $id, (string) $f['fact'], (string) $f['value'], false, ['owner', 1]);
+        self::setListing($pdo, $id, $fact, $value, false, ['owner', 1]);
         self::recompute($pdo, 'listing', $id);
         return null;
     }

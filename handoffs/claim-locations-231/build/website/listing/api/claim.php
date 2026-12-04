@@ -107,7 +107,7 @@ try {
         case 'locations':
             $c = Claims::get($pdo, $cid);
             if (!$c || (int) $c['user_id'] !== $uid) Response::error('Claim not found.', 404, 'not_found');
-            // A withdrawn, declined or otherwise closed claim lists nothing: the open statuses are the ones Claims::forUser() lists. Ticket #231.
+            // only an open claim (the set Claims::forUser() lists) may read sibling addresses: withdrawn or declined get the same 404
             if (!in_array((string) $c['status'], ['managed', 'verified', 'on_hold'], true)) Response::error('Claim not found.', 404, 'not_found');
             Response::success(['locations' => array_map(fn ($r) => ['id' => (int) $r['id'], 'name' => $r['name'], 'city' => $r['city'] ?? '', 'address' => $r['address'] ?? ''],
                                                         Claims::siblings($pdo, (int) $c['entity_id']))]);
