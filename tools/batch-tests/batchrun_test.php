@@ -28,9 +28,18 @@ $t(BatchRun::errorLine(0, 'Couldn\'t reach Claude (timeout).') === 'Couldn\'t re
 // the path 0180 sets: the hold, the cap, the reserve, never a retry, no key in the code
 $t(str_contains($src, 'StagingGate::hold(') && str_contains($src, 'Automation::provider(\'claude\')'), 'through StagingGate::hold and the pause switch');
 $t(str_contains($src, 'CAP_USD = 50.0') && str_contains($src, 'monthMicros($pdo) / 1e6') && str_contains($src, 'self::CAP_USD'), 'never past the $50 month');
-$t(str_contains($src, 'est_micros') && str_contains($src, 'cost_micros = ?') && str_contains($src, "status <> 'failed'"), 'reserved at submit, settled at the result');
+$t(str_contains($src, 'est_micros') && str_contains($src, 'cost_micros = ?') && str_contains($src, 'COALESCE(cost_micros, est_micros)'), 'reserved at submit, settled at the result');
 $t(!preg_match('/getMessage\(\)\s*\)?\s*;?\s*return|Response::error/', $src) && !str_contains($src, 'getenv(\'ANTHROPIC'), 'no exception text to users; the key only through AiClient::claudeKey()');
 $t(str_contains($src, 'AiClient::claudeKey()') && !str_contains($src, 'x-api-key: \' . $_'), 'the key is read once, in http()');
 $t(str_contains($src, 'QueueDispatch::incident(') && str_contains($src, "'start'") && str_contains($src, "'result'"), 'start, result and incident on the ticket');
 $t(!preg_match('/\breadonly\b|\benum\s+\w/', $src), 'PHP 8.0 only');
+// the CFO's Tier 4 fixes (#286, move 979): nothing possibly charged leaves the cap; one at a time; no double submit; no orphan; settle once
+$t(!str_contains($src, "AND status <> 'failed'") && str_contains($src, "gmdate('Y-m-01')") && !preg_match('/(?<!gm)date\\(\'Y-m-01\'\\)/', $src), '1, 7: every row counts toward the month, in UTC');
+$t(str_contains($src, '$refused = $code >= 400 && $code < 500;') && str_contains($src, "cost_micros = \" . (\$refused ? '0' : 'est_micros')"), '2: only a 4xx books $0; a timeout or 5xx keeps the reserve');
+$t(str_contains($src, "GET_LOCK('tv-batch-cap'") && str_contains($src, "RELEASE_LOCK('tv-batch-cap')") && strpos($src, "GET_LOCK('tv-batch-cap'") < strpos($src, 'self::monthMicros($pdo) / 1e6') && strpos($src, 'self::monthMicros($pdo) / 1e6') < strpos($src, 'INSERT INTO'), '3: the cap check and the reserve are one step under a lock');
+$t(str_contains($src, "status IN ('sending', 'sent')") && str_contains($src, 'one batch at a time per file'), '4: a file already out is not sent twice');
+$t(str_contains($src, "status = 'sending' AND created_at < DATE_SUB(UTC_TIMESTAMP(), INTERVAL 5 MINUTE)") && str_contains($src, 'left sending'), '5: an orphan sending row is closed, reserved and said');
+$t(str_contains($src, "WHERE id = ? AND status = 'sent' AND next_at <= UTC_TIMESTAMP()") && str_contains($src, "WHERE id = ? AND status = 'sent'\");") && str_contains($src, 'was already settled'), '6: a tick claims the batch; the result is settled once');
+$mig = file_get_contents(($argv[1] ?? __DIR__ . '/../../sync-app') . '/migrations/2026-12-04_ai_batches.sql');
+$t(str_contains($mig, 'KEY ticket_file (ticket, jobs_path)') && str_contains($mig, 'CREATE TABLE IF NOT EXISTS') && !str_contains($mig, 'DELIMITER'), 'the ledger: indexed for the duplicate check, add-only, safe twice');
 echo $fail ? "$fail failing\n" : "all passed\n"; exit($fail ? 1 : 0);

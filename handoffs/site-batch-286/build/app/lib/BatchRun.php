@@ -82,10 +82,14 @@ final class BatchRun
         return [$reqs, $models, $est];
     }
 
-    /** This month's batch spend in micro-dollars: the settled cost, or the reserve while it is still out. */
+    /**
+     * This month's batch spend in micro-dollars (UTC, as created_at is): the settled cost, or the reserve while it is still out. Every row
+     * counts, since a request the API refused is booked at 0 and one that may have been charged (a timeout, a batch we stopped looking at)
+     * keeps its reserve, so nothing possibly charged drops out of the cap (CFO Tier 4, #286, items 1 and 7).
+     */
     public static function monthMicros(PDO $pdo): int
     {
-        return (int) $pdo->query("SELECT COALESCE(SUM(COALESCE(cost_micros, est_micros)), 0) FROM " . Database::t('ai_batches') . " WHERE created_at >= '" . date('Y-m-01') . "' AND status <> 'failed'")->fetchColumn();
+        return (int) $pdo->query("SELECT COALESCE(SUM(COALESCE(cost_micros, est_micros)), 0) FROM " . Database::t('ai_batches') . " WHERE created_at >= '" . gmdate('Y-m-01') . "'")->fetchColumn();
     }
 
     /** One call to the Batch API. [code, body]; the key is never kept or shown. */
@@ -144,18 +148,28 @@ final class BatchRun
         [$reqs, $models, $est, $bwhy] = self::build($text, $ticket, fn ($f) => DocsRepo::now($f)) + [3 => ''];
         if (!$reqs) return $bwhy;
         if ($est > $maxUsd) return sprintf('The estimate $%.2f is over the limit $%.2f. Split the jobs or ask for more with a reason.', $est, $maxUsd);
-        $month = self::monthMicros($pdo) / 1e6;
-        if ($month + $est > self::CAP_USD) return sprintf('This month\'s batch limit is $%.2f: $%.2f is spent or reserved and this one needs about $%.2f.', self::CAP_USD, $month, $est);
-        $name = preg_replace('/\.jsonl$/', '', basename($jobsPath));
-        $pdo->prepare('INSERT INTO ' . Database::t('ai_batches') . " (ticket, name, jobs_path, jobs, status, est_micros, max_micros, by_who, tries, next_at, created_at) VALUES (?, ?, ?, ?, 'sending', ?, ?, ?, 0, UTC_TIMESTAMP(), UTC_TIMESTAMP())")
-            ->execute([$ticket, mb_substr($name, 0, 120), mb_substr($jobsPath, 0, 255), json_encode($models), (int) round($est * 1e6), (int) round($maxUsd * 1e6), mb_substr($by, 0, 80)]);
-        $id = (int) $pdo->lastInsertId();
+        // one at a time: the cap check, the duplicate check and the reserve are one step (CFO Tier 4, items 3 and 4)
+        $lock = (int) $pdo->query("SELECT GET_LOCK('tv-batch-cap', 10)")->fetchColumn();
+        if ($lock !== 1) return 'Another batch is being sent right now; ask again in a minute.';
+        try {
+            $open = $pdo->prepare('SELECT batch_id, status FROM ' . Database::t('ai_batches') . " WHERE ticket = ? AND jobs_path = ? AND (status IN ('sending', 'sent') OR created_at > DATE_SUB(UTC_TIMESTAMP(), INTERVAL 10 MINUTE)) ORDER BY id DESC LIMIT 1");
+            $open->execute([$ticket, $jobsPath]);
+            if (($o = $open->fetch(PDO::FETCH_ASSOC)) !== false) return 'That jobs file is already out for #' . $ticket . ' (' . ((string) ($o['batch_id'] ?? '') !== '' ? 'batch ' . $o['batch_id'] : 'being sent') . '): one batch at a time per file.';
+            $month = self::monthMicros($pdo) / 1e6;
+            if ($month + $est > self::CAP_USD) return sprintf('This month\'s batch limit is $%.2f: $%.2f is spent or reserved and this one needs about $%.2f.', self::CAP_USD, $month, $est);
+            $name = preg_replace('/\.jsonl$/', '', basename($jobsPath));
+            $pdo->prepare('INSERT INTO ' . Database::t('ai_batches') . " (ticket, name, jobs_path, jobs, status, est_micros, max_micros, by_who, tries, next_at, created_at) VALUES (?, ?, ?, ?, 'sending', ?, ?, ?, 0, UTC_TIMESTAMP(), UTC_TIMESTAMP())")
+                ->execute([$ticket, mb_substr($name, 0, 120), mb_substr($jobsPath, 0, 255), json_encode($models), (int) round($est * 1e6), (int) round($maxUsd * 1e6), mb_substr($by, 0, 80)]);
+            $id = (int) $pdo->lastInsertId();
+        } finally { $pdo->query("SELECT RELEASE_LOCK('tv-batch-cap')"); }
         [$code, $body] = self::http('POST', self::API, ['requests' => $reqs]);
         $j = json_decode($body, true);
         if ($code !== 200 || !is_array($j) || empty($j['id'])) {
             $line = self::errorLine($code, $body);
-            $pdo->prepare('UPDATE ' . Database::t('ai_batches') . " SET status = 'failed', cost_micros = 0, error = ?, done_at = UTC_TIMESTAMP() WHERE id = ?")->execute([mb_substr($line, 0, 500), $id]);
-            self::incident($pdo, $ticket, 'the submit stopped: nothing was sent · ' . $line);
+            // only the API's own refusal (a 4xx) proves nothing was sent: that books $0. A timeout, no answer or a 5xx may have made the batch, so its reserve stays counted (item 2).
+            $refused = $code >= 400 && $code < 500;
+            $pdo->prepare('UPDATE ' . Database::t('ai_batches') . " SET status = 'failed', cost_micros = " . ($refused ? '0' : 'est_micros') . ", error = ?, done_at = UTC_TIMESTAMP() WHERE id = ?")->execute([mb_substr($line, 0, 500), $id]);
+            self::incident($pdo, $ticket, $refused ? 'the submit stopped: nothing was sent · ' . $line : 'the submit got no clear answer, so the batch may exist and its reserve stays counted · ' . $line);
             return 'Claude said: ' . $line;
         }
         $pdo->prepare('UPDATE ' . Database::t('ai_batches') . " SET status = 'sent', batch_id = ?, next_at = DATE_ADD(UTC_TIMESTAMP(), INTERVAL 1 MINUTE) WHERE id = ?")->execute([(string) $j['id'], $id]);
@@ -168,9 +182,20 @@ final class BatchRun
     public static function tick(PDO $pdo): array
     {
         $out = [];
+        // a row left 'sending' (a crash between the call and its record): the batch may exist, so its reserve stays counted and the ticket is told (item 5)
+        $orph = $pdo->query('SELECT * FROM ' . Database::t('ai_batches') . " WHERE status = 'sending' AND created_at < DATE_SUB(UTC_TIMESTAMP(), INTERVAL 5 MINUTE)")->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($orph as $o) {
+            $st = $pdo->prepare('UPDATE ' . Database::t('ai_batches') . " SET status = 'failed', cost_micros = est_micros, error = 'left sending: no record of the answer', done_at = UTC_TIMESTAMP() WHERE id = ? AND status = 'sending'");
+            $st->execute([(int) $o['id']]);
+            if ($st->rowCount() === 1) { self::incident($pdo, (int) $o['ticket'], 'a batch from ' . (string) $o['jobs_path'] . ' was left sending with no record of its answer; it may exist at Anthropic and its reserve stays counted'); $out[] = '#' . (int) $o['ticket'] . ' an orphan sending row closed.'; }
+        }
         $rows = $pdo->query('SELECT * FROM ' . Database::t('ai_batches') . " WHERE status = 'sent' AND next_at <= UTC_TIMESTAMP() ORDER BY id LIMIT 10")->fetchAll(PDO::FETCH_ASSOC);
         foreach ($rows as $r) {
             $id = (int) $r['id']; $ticket = (int) $r['ticket']; $bid = (string) $r['batch_id'];
+            // claim it: two overlapping ticks never work on the same batch (item 6)
+            $claim = $pdo->prepare('UPDATE ' . Database::t('ai_batches') . " SET next_at = DATE_ADD(UTC_TIMESTAMP(), INTERVAL 2 MINUTE) WHERE id = ? AND status = 'sent' AND next_at <= UTC_TIMESTAMP()");
+            $claim->execute([$id]);
+            if ($claim->rowCount() !== 1) continue;
             [$code, $body] = self::http('GET', self::API . '/' . rawurlencode($bid));
             $j = json_decode($body, true);
             $tries = (int) $r['tries'] + 1;
@@ -246,7 +271,9 @@ final class BatchRun
                 return '#' . $ticket . ' ' . $bid . ': ' . $why;
             }
         }
-        $pdo->prepare('UPDATE ' . Database::t('ai_batches') . " SET status = 'done', cost_micros = ?, done_at = UTC_TIMESTAMP() WHERE id = ?")->execute([(int) round($usd * 1e6), (int) $r['id']]);
+        $settle = $pdo->prepare('UPDATE ' . Database::t('ai_batches') . " SET status = 'done', cost_micros = ?, done_at = UTC_TIMESTAMP() WHERE id = ? AND status = 'sent'");
+        $settle->execute([(int) round($usd * 1e6), (int) $r['id']]);
+        if ($settle->rowCount() !== 1) return '#' . $ticket . ' ' . $bid . ' was already settled.';   // never recorded twice (item 6)
         self::note($pdo, $ticket, 'result', sprintf("Batch %s ended. Cost for this ticket's jobs: \$%.4f. BLANK: %d%s.\nOutput: %s.\n%s", $bid, $usd, count($blank), $blank ? ' (' . implode(', ', $blank) . ')' : '',
             implode(', ', array_keys($paths)), implode("\n", $first)));
         if ($blank) self::incident($pdo, $ticket, 'batch ' . $bid . ' came back BLANK for ' . implode(', ', $blank) . ' (no text; see the BLANK.json files)');
