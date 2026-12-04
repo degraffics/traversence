@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CIO (6) (session_01CXLi5iHitR3ARae2pLCZ8F)",
-   "id": 218,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CIO): pass (final). Kept in Tier 4 by the Prior Ruling Check: 0142's INFORM note of 2026-11-04 (a tax ID sealed with MarketPay::seal, only its last 4 shown), with queue move 198; territory 5, 0180 \u00a74. Source read of claude/ein-identity at ff63186 (handoffs/company-identity/release/): CompanyIdentity.php, identity-console.php, the migration, api.php's config/identity block, upload-targets.php company_doc, DataMove.php, staging-tables.php. F1-F5 of move 665 are fixed: F1 the source is on the branch; F2 needSecret() refuses sealing without APP_SECRET before anything is saved; F3 Store::keep on add, Store::remove of the replaced copy, opened through Store::local; F4 the $cliTest and $staffTest seams count only under TV_TEST=1, and the bench skip of Access::can lives only there; F5 both tables in DataMove::GROUPS group 2, every query through Database::t(), the CP 575 GET attachment + no-store + nosniff, reveal under api.php's global no-store. Nothing new found: the page never writes the number, the entry is cleared from $_POST after use, error_log carries no number, every view and refusal is logged before anything is returned. send.py may go once its other checks pass.",
-    "role": "CIO"
-   },
-   "n": 671,
-   "at": "2026-12-03T20:39:41Z"
-  },
-  {
    "session": "Session (session_01CXLi5k72kgy5ZvE5C1LVgf)",
    "id": 203,
    "record": {
@@ -4374,7 +4363,18 @@
    },
    "n": 1070,
    "at": "2026-12-04T16:49:58Z"
+  },
+  {
+   "session": "PM task call (47-261204164802)",
+   "id": 47,
+   "record": {
+    "kind": "result",
+    "body": "Not verified. Only chargefor.php ran (3/3 ok). The other 7 suites (rulings, m1, release-a, ironclad, m2, m2b, m1b) need the design harness's migrated database and a stub Mailer in <root>/app/lib; on a bare MySQL 8.4 with the sync-app mirror they fail at setup (no tables, Mailer::$sent undeclared, WorkOrders::goesTo missing), which says nothing about the live files. No live-site read was available. Stopped per 0182 \u00a72.4; no retry.",
+    "role": "PM task call"
+   },
+   "n": 1071,
+   "at": "2026-12-04T16:50:00Z"
   }
  ],
- "last_n": 1070
+ "last_n": 1071
 }
