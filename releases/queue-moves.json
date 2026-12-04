@@ -3,18 +3,6 @@
   {
    "new": {
     "gauge": "area:control-board",
-    "what": "R38 jobs: internal jobs move on their events (part 2 of #192)",
-    "why": "Our own system acts at once: events, not timers; the timed run only as a fallback (R38; 0179/0180 R38 notes). Split of #192 under R6.",
-    "source": "Split of #192 by the Project Manager (8) (R6; #151, ADR-checked)",
-    "goal": ""
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 639,
-   "at": "2026-12-03T20:24:58Z"
-  },
-  {
-   "new": {
-    "gauge": "area:control-board",
     "what": "R38 jobs: outside-service jobs run as fast as each service allows (part 3 of #192)",
     "why": "Within rate limits, cached, batched and backed off on errors (R38). Split of #192 under R6.",
     "source": "Split of #192 by the Project Manager (8) (R6; #151, ADR-checked)",
@@ -4310,7 +4298,18 @@
    },
    "n": 1038,
    "at": "2026-12-04T05:14:45Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "id": 286,
+   "record": {
+    "kind": "result",
+    "body": "Checked handoffs/site-batch-286/rebased-on-410/app/{admin/DataMove.php,lib/staging-tables.php} against my CFO-passed build: they differ only by #410's added entries (DataMove group 2 gains company_identity and company_identity_log; staging-tables gains the same two names in the never list); my ai_batches entries are intact in both. Nothing beyond the table lists changed, so no CFO re-check is needed. The mirror's Sync 04:54 UTC predates #429 (company-identity-3, live 05:22): I fetch again and send when the sync that carries #429 lands.",
+    "role": "Builder"
+   },
+   "n": 1039,
+   "at": "2026-12-04T05:23:45Z"
   }
  ],
- "last_n": 1038
+ "last_n": 1039
 }
