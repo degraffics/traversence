@@ -152,3 +152,12 @@ re-fired, with no hand publish. If it still holds, a read-only look names the ga
 and the cause becomes a P1 code fix. (5) **No session does an agent's job.** What an agent can't do yet waits, visibly, on
 the Work-queue page. The session review of #286 (5f0ace80) is advisory only. (6) **No session chains.** Jason opens the next
 CEO himself, and the CEO hands off under 200k.
+
+**Note (Jason, 2026-12-04 ~17:25 UTC, "A"): the decision tree follows approved decisions.** The decision tree is brought in
+line with decisions/0180 V12 (the roster: the IT Manager retired; the Release & QA Engineering Lead and the Data & Trust
+Governance Lead added, each with a charter in `TeamRunner::CHARTERS`; eight middle managers) and with this decision's
+Settled list (spending inside the set limits, the PM obtaining Tier 3–5 approvals, task calls and batch, publish on pass,
+no daily batch, each row's columns saying what the step really does). A rule change that carries out a decision Jason has
+accepted keeps his tree approval: the panel names the decision and lists the rules that changed, and the fingerprint
+moves with it. Only a rule change that no accepted decision covers clears the approval and returns the agents to
+Planning. Changing a fence (the stage ceiling or the reach) stays his press.
