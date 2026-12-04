@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 206,
-   "record": {
-    "kind": "decision",
-    "body": "#156 merged into this ticket by the Project Manager (8) (#151 job 1; 16 re-check passed): Release #372 withdrew itself (ticket 206), and the launch field names a live harm, so the fix belongs with that release's fixed build (standard \u00a72 R5). The lane stays null because its role is not in TeamRoster::LANES, pending a person's confirmation (standard \u00a75); the proposed priority 1 is for a person to accept.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 586,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
    "id": 157,
    "withdraw": "Duplicate of #207: merged by the Project Manager (8) (#151 job 1; Tier 3; the Operations & Policy Director (16) re-check passed). Release #373 withdrew itself (ticket 207), carrying the same missing-rows stop, and the launch field names a live harm (standard \u00a72 R5). The lane stays null because its r",
    "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
@@ -4152,7 +4141,18 @@
    "ask": "For the Release & QA Lead (0179's 11-28 note: a check that can't judge a release is its diagnosis): release #410 (company-identity-2.zip) has sat 'staged, waits for a person' since 2026-12-03 22:20 UTC. Its before-and-after was re-run at 01:30-01:40 UTC (runs 47243252542 and 47244811015, one at a time) and passed (site-audit/results/beforeafter/410.json, verdict pass, 10faf84d), but the release record never took the new verdict. Its claims on app/admin/manifests.php, DataMove.php and staging-tables.php now block #286 (site batch path, CFO-passed), #282 and the next releases. Needed: the site takes the passing verdict (or says why not) and publishes #410.",
    "n": 985,
    "at": "2026-12-04T02:23:07Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "what": "The PM calls a session for one task: Task Brief, pm-task dispatch, pm-task.yml, results on the ticket (0182 release 2)",
+   "record": {
+    "kind": "decision",
+    "body": "Scope added (Jason, 2026-12-04 ~02:25 UTC: 'System agents are supposed to be able to ask for session help if needed, so why is that not being followed?'). Live code: TeamRunner::sessionAsks lists agents' session requests (team_runs proposals with route 'session'), but only for a report. Nothing delivers them, STEP_AI gives a session rung only to 'stall', and the runner works only on staging behind the team_runner switch. Release 2 takes an agent's help request (0180's escalation flow: agent \u2192 PM \u2192 approval by tier) as a trigger: the PM obtains the approval, starts a task session with a brief, and the answer comes back on the ticket to the asking agent. Each agent step whose code may fall short gets a session rung, starting with tier4-money. Interim: the session manager reads sessionAsks and help requests on each event and answers only those.",
+    "role": ""
+   },
+   "n": 986,
+   "at": "2026-12-04T02:24:28Z"
   }
  ],
- "last_n": 985
+ "last_n": 986
 }
