@@ -4,17 +4,6 @@
    "session": "Builder (session_01CXLi5kntsJMoy7fLgSSyhy)",
    "id": 200,
    "record": {
-    "kind": "result",
-    "body": "Tests: silence.php 49/49 passed, watch.php 38/38 passed, preflight-stall 12/12 passed, test_live_read_queue 11/11 passed. #407 queue-silence.zip live 20:19:16 UTC, its live checks passed; sync and byte check with the session manager. Claims returned. Hand-off: handoffs/session-jobs/handoff-r2.md (PR #1949, in main).",
-    "role": ""
-   },
-   "n": 511,
-   "at": "2026-12-03T20:20:26Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kntsJMoy7fLgSSyhy)",
-   "id": 200,
-   "record": {
     "kind": "end",
     "body": "r2 Builder hands off at the release boundary: #407 live; release 3 (R6/R10 docs, retire the hourly trigger) is next per the plan.",
     "role": "",
@@ -4070,7 +4059,22 @@
    },
    "n": 910,
    "at": "2026-12-04T01:05:42Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "The PM calls a session for one task: Task Brief, pm-task dispatch, pm-task.yml, results on the ticket (0182 \u00a72)",
+    "why": "Jason, 2026-12-04 ~01:10 UTC: 'the most important concept we need fleshed out and built asap'. decisions/0182 \u00a72 and its build order, release 2. QueueDispatch says today 'the site can't start a Claude session'; this closes it: TeamRunner routes code \u2192 batch \u2192 session task, writes a Task Brief (goal, Done when, scope paths, batch answer, in-scope rules, limits, outputs), sends repository_dispatch p",
+    "source": "",
+    "goal": "",
+    "priority": "1",
+    "due_on": "2026-12-06",
+    "done_when": "A ready ticket with a fetched batch answer gets a task call started by the site with no person or session, the release sent and the result on the ticket; a failed call is an incident and a help request; tests cover brief, dispatch and failure"
+   },
+   "n": 911,
+   "at": "2026-12-04T01:11:19Z"
   }
  ],
- "last_n": 910
+ "last_n": 911
 }
