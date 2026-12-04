@@ -1,0 +1,66 @@
+<?php
+declare(strict_types=1);
+require $argv[1] ?? __DIR__ . '/../../sync-app/lib/TaskCall.php';
+
+$fail = 0;
+function ok(bool $c, string $m): void { global $fail; if (!$c) $fail++; echo ($c ? 'ok: ' : 'FAIL: ') . $m . "\n"; }
+
+class StubStmt { public function __construct(public $v) {} public function execute($a = null) { return true; } public function fetch($m = 0) { return $this->v; } public function fetchColumn($c = 0) { return $this->v; } }
+class StubPDO extends PDO {
+    public function __construct(public array $a) {}
+    #[\ReturnTypeWillChange]
+    public function prepare($sql, $o = []) {
+        if (str_contains($sql, "kind = 'result'")) return new StubStmt($this->a['answer']);
+        if (str_contains($sql, 'Called a task session')) return new StubStmt($this->a['calls']);
+        if (str_contains($sql, "AND id > ? AND kind = 'incident'")) return new StubStmt($this->a['fails_since']);
+        if (str_contains($sql, "kind = 'incident'")) return new StubStmt($this->a['fails']);
+        if (str_contains($sql, 'Help request')) return new StubStmt($this->a['help']);
+        throw new RuntimeException('unexpected SQL: ' . $sql);
+    }
+}
+
+// route: code → batch → a session only for apply, verify, collect
+ok(TeamRunner::route('', true, 'apply') === 'code', 'route: code first');
+ok(TeamRunner::route('', false, 'apply') === 'session' && TeamRunner::route('', false, 'collect') === 'session', 'route: apply and collect are session tasks');
+ok(TeamRunner::route('', false, 'draft') === 'batch', 'route: drafting goes to batch, never a session');
+ok(TeamRunner::route('stall', false) === 'session', 'route: step routing unchanged');
+
+// the fetched answer and the state
+$body = "Batch msgbatch_01 ended 2026-12-04T02:00Z. Cost for this ticket's jobs: \$0.0100. BLANK: 0.\nOutput: research/ai-results/x/a.md, research/ai-results/x/b.md.\n[a] diff";
+$s = TaskCall::state(new StubPDO(['answer' => ['id' => 55, 'body' => $body], 'calls' => 0, 'fails_since' => 0, 'fails' => 0, 'help' => 0]), 923);
+ok($s['answer']['batch'] === 'msgbatch_01' && $s['answer']['files'] === ['research/ai-results/x/a.md', 'research/ai-results/x/b.md'], 'state: the fetched answer and its files');
+
+// decide: Done when (a ready ticket with a fetched answer gets a call)
+ok(TaskCall::decide($s, true, 'session', 'apply') === '', 'decide: ready + fetched answer → call');
+ok(TaskCall::decide(['answer' => null] + $s, true, 'session', 'apply') !== '', 'decide: no answer, no call');
+ok(TaskCall::decide($s, false, 'session', 'apply') !== '', 'decide: not ready, no call');
+ok(str_contains(TaskCall::decide(['calls' => 1] + $s, true, 'session', 'apply'), 'already'), 'decide: one call per answer after a success');
+ok(TaskCall::decide(['calls' => 1, 'fails_since' => 1] + $s, true, 'session', 'apply') === '', 'decide: a fresh call once the help request is answered');
+ok(str_contains(TaskCall::decide(['help' => 1, 'fails' => 1] + $s, true, 'session', 'apply'), 'help request'), 'decide: no retry loop while the help request is open');
+ok(str_contains(TaskCall::decide(['fails' => 2] + $s, true, 'session', 'apply'), 'escalated'), 'decide: two failures → escalation');
+
+// the brief, in its fixed format
+$t = ['id' => 923, 'what' => 'Fix the queue badge', 'goal' => 'Badge reads right', 'done_when' => 'Tests pass', 'in_scope' => 'app/lib/QueueDispatch.php; website/admin/x.php.'];
+$b = TaskCall::briefFrom($t, 'apply', $s['answer'], TaskCall::scopeOf($t['in_scope']), '923-261204013500', 'PM task call (923-261204013500)');
+$pos = array_map(fn ($h) => strpos($b, $h), ['1. The ticket', '2. Scope', '3. The rules that apply', '4. Limits', '5. What you leave behind']);
+ok(!in_array(false, $pos, true) && $pos === array_values(array_unique($pos)) && $pos == array_values((function ($p) { sort($p); return $p; })($pos)), 'brief: the five sections in order');
+ok(str_contains($b, '- Goal: Badge reads right') && str_contains($b, '- Done when: Tests pass'), 'brief: goal and Done when');
+ok(str_contains($b, 'app/lib/QueueDispatch.php, website/admin/x.php') && str_contains($b, 'batch msgbatch_01'), 'brief: scope and its answer');
+ok(str_contains($b, 'Max turns: 40 · minutes: 45 · dollars: $7.50'), 'brief: limits per kind');
+ok(str_contains($b, 'R0:') && !str_contains($b, '0164:'), 'brief: only the rules in scope (apply carries no collect rule)');
+ok(str_contains($b, 'RESULT: pass') && str_contains($b, '--as "PM task call (923-261204013500)"'), 'brief: what it leaves behind');
+
+// the dispatch
+$got = null; TaskCall::$sender = function ($e, $p) use (&$got) { $got = [$e, $p]; return ''; };
+ok(TaskCall::send(923, 'apply', '923-261204013500', 'PM task call (923-261204013500)', $b) === '' && $got[0] === 'pm-task', 'dispatch: repository_dispatch pm-task');
+ok($got[1]['ticket'] === 923 && $got[1]['max_turns'] === 40 && $got[1]['minutes'] === 45 && $got[1]['brief'] === $b && count($got[1]) <= 10, 'dispatch: payload carries the brief and its limits (≤ 10 keys)');
+TaskCall::$sender = fn ($e, $p) => 'GitHub said 404.';
+ok(TaskCall::send(923, 'apply', 'c', 'a', $b) === 'GitHub said 404.', 'dispatch: GitHub\'s refusal is returned, not hidden');
+
+// failure
+ok(TaskCall::parseOutcome('Task call 923-1: timeout · the job stopped · run: https://github.com/x') === ['923-1', 'timeout', 'the job stopped · run: https://github.com/x'], 'failure: outcome parsed');
+ok(TaskCall::parseOutcome('started work') === null, 'failure: a non-outcome record is ignored');
+ok(str_starts_with(TaskCall::helpWords(1, 'c', 'timeout'), 'Help request: ') && str_contains(TaskCall::helpWords(1, 'c', 'timeout'), 'not retried'), 'failure: first → help request, no retry');
+ok(str_contains(TaskCall::helpWords(2, 'c', 'failed'), 'escalation flow'), 'failure: second → escalation');
+
+echo $fail ? "$fail failed\n" : "all passed\n"; exit($fail ? 1 : 0);
