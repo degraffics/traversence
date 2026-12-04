@@ -2,13 +2,6 @@
  "moves": [
   {
    "id": 150,
-   "lane": "accounting-manager",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 520,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
-   "id": 150,
    "record": {
     "kind": "decision",
     "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Standard \u00a75 requires a due date, and the stored 2026-12-04 is kept. The money link (standard \u00a72 R5) is named, but goal, done when and adrs are still missing.\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, checklist_item, adrs\nBlocking: money.\nCognitive Load & Simplicity Guardian (15): Title is unclear ('Look only where it matters', 'no browser looks') and the ticket doesn't say what changes for a release.; plainer title: Skip the browser check for releases that change no page\nSuggestions (not applied): Suggest a change to 0181 (priority note): confirm the lane, since the ticket changes release tooling rather than money\nOperations & Policy Director (16): no rule broken.",
@@ -4079,7 +4072,17 @@
    "session": "Batch (msgbatch_01Cgkzut7CT9EL7brxkBfGFH)",
    "n": 919,
    "at": "2026-12-04T01:19:42Z"
+  },
+  {
+   "id": 286,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_01Cgkzut7CT9EL7brxkBfGFH ended 2026-12-04T01:21:48.365272+00:00. Cost for this ticket's jobs: $0.0006. BLANK: 0.\nOutput: research/ai-results/batch-visible-286-fix/t286fix.md.\n[t286fix] tools/batch/test_batch_blank.py\n\n```python\n\"\"\"batch.py fetch: an answer with no text is said as BLANK, never saved as a 0-byte answer (jobs 18/18b/18c, 2026-11-28).\nRun: python3 tools/batch/test_batch_blank.py\"\"\"\nimport json, os, sys, tempfile, pathlib\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\nimport batch as B\nres = [{\"custom_id\": \"full\", \"result\": {\"type\": \"succeeded\", \"message\": {\"model\": \"claude-opus-5-5\", \"stop_reason\": \"end_turn\", \"usage\": {\"input_tokens\": 10, \"output_tokens\": 5}, \"content\": [{\"type\": \"text\", \"text\": \"an answer\"}]}}},\n       {\"custom_id\": \"starved\", "
+   },
+   "session": "Batch (msgbatch_01Cgkzut7CT9EL7brxkBfGFH)",
+   "n": 920,
+   "at": "2026-12-04T01:21:53Z"
   }
  ],
- "last_n": 919
+ "last_n": 920
 }
