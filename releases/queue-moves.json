@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 200,
-   "record": {
-    "kind": "result",
-    "body": "Incident (R20): the Dec 2 CEO hand-off carried the Dec 2 Builder (session_01CXLi5ijK1EArAocfTuRAiN) as 'blocked on Jason', and the session managers since kept it there without a tier check. It wasn't Tier 5: its quarantine push needed no ruling, and Jason had to type 'push' himself (~20:15 UTC). The branch (claude/quarantine-wq-batch-line) is now pushed, and its files are byte-identical to PR #1816 in main (a9fd0abd), so there's nothing to merge. Session archived. Standing check added: every 'waiting on Jason' item is tier-checked before it reaches him (handoffs/session-manager.md, PR #1950).",
-    "role": ""
-   },
-   "n": 510,
-   "at": "2026-12-03T20:20:20Z"
-  },
-  {
    "session": "Builder (session_01CXLi5kntsJMoy7fLgSSyhy)",
    "id": 200,
    "record": {
@@ -4070,7 +4059,18 @@
    },
    "n": 909,
    "at": "2026-12-04T01:01:53Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "id": 282,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_012RyzQFEh29GNvoP3NH7Ctp fetched 01:05 UTC, cost $0.0008, no BLANK. Applied t282b (msgbatch_01RPQiGC7y8cBtzpwVcYW6Lq) as written, built in handoffs/work-queue-282/build; tests tools/wq282-tests pass. Dropped or changed against the live mirror: (1) the draft's own New ticket button, drafts and add form: the page calls the live forms, which I moved unchanged out of tv_cb_workqueue into tv_cb_wq_forms (pure move, shared by the card and the section); (2) the draft's tv_cb_wq_groups prose for the View dropdown, written by batch t282c; (3) one CSS rule hiding the card's folds (.wq2 .wq-secs) so the section shows one list, no folds; (4) the 'Mine' view has no mapping in code and shows the default groups: Suggest a change to decisions/0171 section 12: say what Mine means. Landing after sign-in and menu order not coded. Zip held: company-identity-2 (staged) carries manifests.php; sending when it is live.",
+    "role": "Builder"
+   },
+   "n": 910,
+   "at": "2026-12-04T01:05:42Z"
   }
  ],
- "last_n": 909
+ "last_n": 910
 }
