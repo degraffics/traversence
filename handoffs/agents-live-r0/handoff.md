@@ -41,3 +41,19 @@ Release & QA Engineering Lead, batch msgbatch_01AqHe4LDxiWNfHoai9wAZAN ($0.065):
   Founder's tree approval and the ceiling reads Planning. Steps that should act at once need 'act' in the planning column.
 - Events recorded inside a run must never start a second run in the same request: a static guard, not the MySQL lock,
   because GET_LOCK is re-entrant for the same connection.
+
+## State at 04:02 UTC (deadline 04:00)
+- Live: #425 (agents-live-r0, 03:04) and #427 (ba-retake-noitem, 03:54: a lost wait's verdict is retaken; a busy check lock is said).
+- Not live: #426 (agents-live-r0-switch: team_runner on by default). It passed its after look at 03:08 and #427 is live, but
+  at 04:02 it was still not published, so no agent acts on the live queue yet. A live read of #426's record and its
+  `site_release_settings` keys is needed (an existing item, a `ba:426` entry, or `ba-retake:426`).
+- Ready, not sent: #293 (release 3, `handoffs/pm-command-293/`, Release & QA PASS on #293) with the 5-minute Scheduler lines
+  and the four pm_* tables in staging-tables.php. Both are built on #286's copies and wait for #286 to be live and synced.
+- Not done: confirming one real ticket moved by an agent on the live queue (it needs #426 live).
+
+## What the system learned (2026-12-04)
+- A release's before-and-after wait (`ba:<id>`) can vanish undecided, and nothing re-read the verdict already on main.
+  `retake()` now covers a release with no item (#427). Why the entry vanished isn't known yet (#218).
+- releases_tick's pace and the ping both run `advance()`. A silent `[]` hid which path stopped. A busy lock now says itself.
+- A session can't read live-read's artifacts here (their blob host is blocked). Live facts come from a session that can, or
+  from a check that commits its answer to the repository.
