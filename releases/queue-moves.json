@@ -2,13 +2,6 @@
  "moves": [
   {
    "id": 175,
-   "lane": "it-manager",
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 626,
-   "at": "2026-12-03T20:24:58Z"
-  },
-  {
-   "id": 175,
    "record": {
     "kind": "decision",
     "body": "Lane it-manager (the ADR manager: no Data & Trust Governance slug in TeamRoster::LANES; 0180 G1 gives roles 23\u201325 to that Lead, the IT Manager's other half). Gap: the V12 lanes in code, already its own ticket. #151.",
@@ -4292,7 +4285,22 @@
    "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
    "n": 1025,
    "at": "2026-12-04T03:39:54Z"
+  },
+  {
+   "id": 218,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_018RWDBFQtPY9A8EWg6M48HL ended 2026-12-04T03:41:13.862283+00:00. Cost for this ticket's jobs: $0.0157. BLANK: 0.\nOutput: research/ai-results/0182-releases/rqa-r0/rqa-t4-ba-retake-426.md.\n[rqa-t4-ba-retake-426] VERDICT: CHANGES\n\nPass:\n- BeforeAfter.php:retake, the no-item branch only fires when `isset($waiting[$id])` is false and `self::on($pdo)` is true, then falls through to the unchanged paused-pipeline skip (`Releases::held`), the `after-done` + pass/block + named-run test, and the once-only `ba-retake:<id>` guard. That keeps CTO fix 3's intent (retake only what nothing else will read) and adds no new decision path.\n- BeforeAfter.php:retake, the `str_contains($item[2] ?? '', $v['run'])` test is null-safe for a missing item (`$item[2] ?? ''` on null). That is inside the retake() diff and works as "
+   },
+   "spend": {
+    "channel": "batch",
+    "usd": 0.0157,
+    "note": "batch msgbatch_018RWDBFQtPY9A8EWg6M48HL"
+   },
+   "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
+   "n": 1026,
+   "at": "2026-12-04T03:41:53Z"
   }
  ],
- "last_n": 1025
+ "last_n": 1026
 }
