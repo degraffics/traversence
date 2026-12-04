@@ -15,7 +15,7 @@ function check(string $name, bool $ok): void { global $fail; echo ($ok ? 'PASS' 
 // the rule as its row says it (no database needed)
 $s = TeamRunner::STEPS['support'];
 check('rule: member-support, team.support, Staff, no department', $s[0] === 'member-support' && $s[2] === 'team.support' && $s[3] === ['min' => 'staff', 'depts' => []]);
-check('rule: proposes at every ceiling', array_unique(array_values(TeamRunner::STEP_AT['support'])) === ['propose'] && count(TeamRunner::STEP_AT['support']) === count(TeamRunner::CEILINGS));
+check('rule: acts within its tier at every ceiling (decisions/0182 release 0)', array_unique(array_values(TeamRunner::STEP_AT['support'])) === ['act'] && count(TeamRunner::STEP_AT['support']) === count(TeamRunner::CEILINGS));
 check('rule: costs $0, code only', TeamRunner::STEP_COST_MICROS['support'] === 0 && !isset(TeamRunner::STEP_AI['support']) && TeamRunner::route('support', false) === 'none');
 check('built: support is named in BUILT', TeamRunner::built('support'));
 

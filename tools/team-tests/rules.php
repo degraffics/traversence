@@ -38,13 +38,13 @@ $t('each asks Permissions for its own action, team.<step>', !array_filter($new, 
 $lvl = fn (int $no) => $no <= 7 ? 'executive' : ($no <= 14 ? 'manager' : 'staff');
 $draft = ['sequence' => ['manager', ['ops']], 'stall' => ['manager', ['ops']], 'triage' => ['manager', ['eng']], 'editorial' => ['manager', []], 'content' => ['staff', []]];
 $t('its default is its draft\'s, or the role\'s own layer for a planned step', !array_filter($list, fn ($x, $k) => TeamRunner::STEPS[$k][3] !== ['min' => $draft[$k][0] ?? $lvl($x['no']), 'depts' => $draft[$k][1] ?? []], ARRAY_FILTER_USE_BOTH));
-$all = ['planning' => 'propose', 'building' => 'propose', 'implementation' => 'propose', 'confirmation' => 'propose'];
-$t('every new step only proposes at every ceiling, as listed; stall acts from Building on', !array_filter($new, fn ($k) => TeamRunner::STEP_AT[$k] !== ($k === 'stall' ? ['planning' => 'propose', 'building' => 'act', 'implementation' => 'act', 'confirmation' => 'act'] : $all)) && !array_filter($list, fn ($x, $k) => ($k === 'stall') !== str_contains($x['when'], 'acts from Building'), ARRAY_FILTER_USE_BOTH));
+$all = ['planning' => 'act', 'building' => 'act', 'implementation' => 'act', 'confirmation' => 'act'];   // 0182 release 0: steps act within their tier
+$t('every new step acts at every ceiling (0182 release 0), release-watch still only proposes', !array_filter($new, fn ($k) => TeamRunner::STEP_AT[$k] !== ($k === 'release-watch' ? array_fill_keys(array_keys($all), 'propose') : $all)));
 $t('every step has a mode at every ceiling and a cost, and every cost is $0', !array_filter(array_keys(TeamRunner::STEPS), fn ($k) => array_keys(TeamRunner::STEP_AT[$k] ?? []) !== array_keys(TeamRunner::CEILINGS) || (TeamRunner::STEP_COST_MICROS[$k] ?? -1) !== 0) && count(TeamRunner::STEP_COST_MICROS) === 31);
 $t('step keys are one a role\'s step: the managers\' triage steps each have their own', count(array_unique($new)) === 27 && !array_diff(['triage', 'triage-service', 'triage-accounting', 'triage-marketing', 'triage-sales'], $new));
-$t('the three rules that come once: reasoning order, the paid API off, 3 days', TeamRunner::STEP_AI === ['gate' => ['code'], 'sequence' => ['code'], 'stall' => ['code', 'api', 'session']] && TeamRunner::AGENTS_API_LIVE === false && TeamRunner::STALL_DAYS === 3);
+$t('the three rules that come once: reasoning order, the paid API off, 3 days', TeamRunner::STEP_AI === ['gate' => ['code'], 'sequence' => ['code'], 'stall' => ['code', 'api', 'session']] && TeamRunner::AGENTS_API_LIVE === false && TeamRunner::STALL_HOURS === [1 => 1, 2 => 4] && TeamRunner::STALL_HOURS_ELSE === 12);
 $rd = TeamRunner::ruleData();
-$t('they are part of what the approval is tied to', $rd['step_ai'] === TeamRunner::STEP_AI && $rd['agents_api'] === false && $rd['stall_days'] === 3 && count($rd['steps']) === 31);
+$t('they are part of what the approval is tied to', $rd['step_ai'] === TeamRunner::STEP_AI && $rd['agents_api'] === false && $rd['stall_hours'] === [1 => 1, 2 => 4, 0 => 12] && count($rd['steps']) === 31);
 $t('no advocate, the Founder, the CEO or a session has a step', !array_filter(TeamRunner::STEPS, fn ($s) => in_array($s[0], ['founder', 'ceo', 'builder'], true) || str_starts_with($s[0], 'advocate-')));
 
 // the fingerprint: once

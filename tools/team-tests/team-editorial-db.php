@@ -13,7 +13,7 @@ function check(string $name, bool $ok): void { global $fail; echo ($ok ? 'PASS' 
 
 $rd = TeamRunner::ruleData();
 check('rule: editorial entry as approved', ($rd['steps']['editorial'] ?? null) === ['editorial-director', 'team.editorial', ['min' => 'manager', 'depts' => []]]);
-check('rule: proposes at every ceiling, $0, code only', array_values(array_unique(array_values(TeamRunner::STEP_AT['editorial']))) === ['propose'] && (TeamRunner::STEP_COST_MICROS['editorial'] ?? -1) === 0 && !isset(TeamRunner::STEP_AI['editorial']));
+check('rule: acts within its tier at every ceiling (decisions/0182 release 0), $0, code only', array_values(array_unique(array_values(TeamRunner::STEP_AT['editorial']))) === ['act'] && (TeamRunner::STEP_COST_MICROS['editorial'] ?? -1) === 0 && !isset(TeamRunner::STEP_AI['editorial']));
 check('built: named in BUILT', TeamRunner::built('editorial'));
 check('the agents\' API stays closed', EditorialDirector::apiReady()[0] === false && TeamRunner::AGENTS_API_LIVE === false);
 if (!Staging::here()) { echo "SKIP: the database part is staging only\n"; echo $fail === 0 ? "ALL PASS\n" : "$fail FAILED\n"; exit($fail === 0 ? 0 : 1); }

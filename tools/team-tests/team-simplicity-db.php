@@ -16,7 +16,7 @@ function check(string $name, bool $ok): void { global $fail; echo ($ok ? 'PASS' 
 // the rule, unchanged from the approved list (team-agents-rules.md row 26)
 $rd = TeamRunner::ruleData();
 check('rule: role, action and default as approved', $rd['steps']['simplicity'] === ['cognitive-load', 'team.simplicity', ['min' => 'staff', 'depts' => []]]);
-check('rule: proposes at every ceiling', array_unique(array_values(TeamRunner::STEP_AT['simplicity'])) === ['propose']);
+check('rule: acts within its tier at every ceiling (decisions/0182 release 0)', array_unique(array_values(TeamRunner::STEP_AT['simplicity'])) === ['act']);
 check('rule: costs $0, code only', TeamRunner::STEP_COST_MICROS['simplicity'] === 0 && !isset(TeamRunner::STEP_AI['simplicity']) && TeamRunner::route('simplicity', true) === 'code');
 check('built: named in BUILT', TeamRunner::built('simplicity'));
 

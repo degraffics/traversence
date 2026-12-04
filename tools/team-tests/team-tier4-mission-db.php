@@ -21,7 +21,7 @@ $who = 'cmo-tests'; $made = [];
 // the rule stays as the Founder approved it
 $rd = TeamRunner::ruleData();
 check('rule: cmo asks team.tier4-mission at Executive, no department', ($rd['steps']['tier4-mission'] ?? null) === ['cmo', 'team.tier4-mission', ['min' => 'executive', 'depts' => []]]);
-check('rule: proposes at every ceiling', array_values(array_unique(TeamRunner::STEP_AT['tier4-mission'])) === ['propose'] && count(TeamRunner::STEP_AT['tier4-mission']) === 4);
+check('rule: acts within its tier at every ceiling (decisions/0182 release 0)', array_values(array_unique(TeamRunner::STEP_AT['tier4-mission'])) === ['act'] && count(TeamRunner::STEP_AT['tier4-mission']) === 4);
 check('rule: costs $0', TeamRunner::STEP_COST_MICROS['tier4-mission'] === 0);
 check('rule: not in STEP_AI (code only)', !isset(TeamRunner::STEP_AI['tier4-mission']) && TeamRunner::route('tier4-mission', true) === 'code');
 check('built: named in BUILT', TeamRunner::built('tier4-mission'));

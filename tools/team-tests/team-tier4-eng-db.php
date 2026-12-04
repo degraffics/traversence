@@ -16,7 +16,7 @@ function check(string $name, bool $ok): void { global $fail; echo ($ok ? 'PASS' 
 $s = TeamRunner::STEPS['tier4-eng'] ?? [];
 check('rule: role cto, action team.tier4-eng, Executive, no department', ($s[0] ?? '') === 'cto' && ($s[2] ?? '') === 'team.tier4-eng' && ($s[3] ?? []) === ['min' => 'executive', 'depts' => []]);
 $at = TeamRunner::STEP_AT['tier4-eng'] ?? [];
-check('rule: proposes at every ceiling', count($at) === count(TeamRunner::CEILINGS) && array_values(array_unique($at)) === ['propose']);
+check('rule: acts within its tier at every ceiling (decisions/0182 release 0)', count($at) === count(TeamRunner::CEILINGS) && array_values(array_unique($at)) === ['act']);
 check('rule: costs $0', (TeamRunner::STEP_COST_MICROS['tier4-eng'] ?? -1) === 0);
 check('rule: code only, no paid AI', !isset(TeamRunner::STEP_AI['tier4-eng']) && TeamRunner::route('tier4-eng', true) === 'code');
 check('built, and BUILT is not a rule', TeamRunner::built('tier4-eng') && !array_key_exists('built', TeamRunner::ruleData()));
