@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `email-revert-collision-227.zip` | 09dff3d Sync: 2026-12-03 22:23 UTC | pending |  | `website/api/auth/email/revert.php` | Ticket #227: email revert refuses a taken address, built on Sync: 2026-12-03 22:23 UTC Sent through git (releases/inbox). |
 | `map-confidential-221.zip` | 09dff3d Sync: 2026-12-03 22:23 UTC | pending |  | `app/lib/SearchIndex.php`, `website/api/search_listings.php` | Ticket #221: map pins skip confidential listings, built on Sync: 2026-12-03 22:23 UTC Sent through git (releases/inbox). |
 | `releases-pages.zip` | 09dff3d Sync: 2026-12-03 22:23 UTC | pending |  | `app/lib/Releases.php` | Releases::pages skips endpoints: the review email lands on a page (P1), built on Sync: 2026-12-03 22:23 UTC Sent through git (releases/inbox). |
 | `stg-bar-236.zip` | 09dff3d Sync: 2026-12-03 22:23 UTC | pending |  | `website/api/stg-bar.php` | Staging bar cookie value check (#236), built on Sync: 2026-12-03 22:23 UTC Sent through git (releases/inbox). |
