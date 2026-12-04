@@ -2,16 +2,6 @@
  "moves": [
   {
    "id": 247,
-   "adrs": [
-    "0180",
-    "0178"
-   ],
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 560,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
-   "id": 247,
    "lane": "accounting-manager",
    "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
    "n": 561,
@@ -4121,7 +4111,17 @@
    "session": "Batch (msgbatch_01At3CahHxmFHZw7DWwoFx4p)",
    "n": 959,
    "at": "2026-12-04T01:55:41Z"
+  },
+  {
+   "id": 286,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_01At3CahHxmFHZw7DWwoFx4p ended 2026-12-04T01:57:03.948084+00:00. Cost for this ticket's jobs: $0.0034. BLANK: 0.\nOutput: research/ai-results/0182-releases/key/t286key.md.\n[t286key] The Founder step only fires on the missing-key failure. The workflow gets one new step right after checkout, and `incident_move` adds the Founder text only when the reason is exactly `BATCH_API_KEY missing`. Other incidents keep their existing text.\n\nI haven't run the tests.\n\n.github/workflows/batch.yml\n```yaml\nname: Batch on the record\n# decisions/0182 release 1, ticket #286 (widens move 879). The PM asks (AuditClock::batch \u2192 repository_dispatch 'pm-batch'\n# {jobs, ticket, max_usd, by, batch?}), or a person does (workflow_dispatch). Submit, record it on the ticket, poll with backoff\n# (1, 2, "
+   },
+   "session": "Batch (msgbatch_01At3CahHxmFHZw7DWwoFx4p)",
+   "n": 960,
+   "at": "2026-12-04T01:57:09Z"
   }
  ],
- "last_n": 959
+ "last_n": 960
 }
