@@ -121,3 +121,18 @@ each, and archives each when its task ends.
   the Max token, per 0180 §6; the per-task caps bound it either way.
 - Whether `system_rules` lives on the site or as a generated file in this repo that the site reads. Default: generated
   in this repo (`rules.json`), read by the site and by `send.py`, so both apply the same list.
+
+## Discussion log
+
+**2026-12-04 ~01:25 UTC, Jason, on the CEO's seven adjustments to the PM:**
+- "speed is important, action triggers, 5 mins checks, nothing should sit unnecessarily." Every step runs on its event.
+  The backstop sweep runs every 5 minutes, not 10. A fetched batch answer goes to apply the moment it lands, not "within a day".
+- "We've set spend limits, so allowances, review and confirm." The PM spends inside the limits already set, with no new
+  allowance. What's set: sessions on Claude Max (0180 header line 11; R6: about $10 an hour per session, then stopped);
+  the Batch API at $50 a month (0180:306, Jason 2026-12-03, "A"); the platform's $40 AI cap (`Thresholds::ai_month_usd`,
+  0180:389); the CEO's $20. The agents' separate $40 isn't built (0180:10). The `never: spends` line in
+  `TeamRunner::CHARTERS` and "every step is $0" have to change to "spends only inside these limits, every call counted".
+- "the tier process allows PM to get approvals for t3-5 as well the direct t1 and 2 levels, so authorized decisions allow
+  PM to keep things moving." The PM approves Tiers 1–2 itself. For Tiers 3–5 it obtains the approval: it asks the area's
+  manager, the executive, or the Founder through a Decision Brief, chases it on the event and at the backstop, and acts
+  the moment it is recorded. An approved plan authorizes its whole chain (R3a), so nothing waits for a second approval.
