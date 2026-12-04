@@ -2,14 +2,6 @@
  "moves": [
   {
    "what": "Traversence's identity: TRVGO LLC entity facts and the sealed EIN",
-   "stage": "planning",
-   "note": "One-shot Builder; plan to the ADR manager first (R3a).",
-   "session": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw)",
-   "n": 620,
-   "at": "2026-12-03T20:24:23Z"
-  },
-  {
-   "what": "Traversence's identity: TRVGO LLC entity facts and the sealed EIN",
    "record": {
     "kind": "start",
     "body": "Builder (session_01CXLi5h6GHGHKnWpVKCaJGw) started on the 20:21 UTC sync (5fc2218): the sealed EIN, its logged full view and the CP 575 on the record; the entity facts as a suggested change to 0142 \u00a71.",
@@ -4274,7 +4266,22 @@
    "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
    "n": 1019,
    "at": "2026-12-04T03:04:58Z"
+  },
+  {
+   "id": 293,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_01MAdU1P3ozzhPDYqSGYEQAK ended 2026-12-04T03:06:46.610638+00:00. Cost for this ticket's jobs: $0.0298. BLANK: 0.\nOutput: research/ai-results/0182-releases/rqa-r0/rqa-t4-pm-command-293-recheck.md.\n[rqa-t4-pm-command-293-recheck] VERDICT: PASS\n\nPass:\n- Fix 1 (`PmCommand.php:steer`, 'ask'): the `pm_approvals` upsert now comes first. The Brief is created only when `$had['brief_id']` is empty, and `brief_id` is set `WHERE brief_id IS NULL`. A failure after the upsert still leaves a row, so the next event reads 'wait' or 'chase' and never asks a second time. A failure between `GaugeTasks::add` and the `brief_id` update can leave one orphan Brief and a row without `brief_id`. That is a narrow window, and it does not loop.\n- Fix 2 ('chase'): `chased_at` and `chases` are written before `QueueDispatch::record`, so a failed rec"
+   },
+   "spend": {
+    "channel": "batch",
+    "usd": 0.0298,
+    "note": "batch msgbatch_01MAdU1P3ozzhPDYqSGYEQAK"
+   },
+   "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
+   "n": 1020,
+   "at": "2026-12-04T03:06:58Z"
   }
  ],
- "last_n": 1019
+ "last_n": 1020
 }
