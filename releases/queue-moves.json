@@ -1,26 +1,6 @@
 {
  "moves": [
   {
-   "id": 228,
-   "adrs": [
-    "0180"
-   ],
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 554,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
-   "id": 228,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Password reset and register can be used to mail-bomb, a live harm (standard \u00a72, R5), so priority 1 is kept as already on the ticket. It touches privacy, so the Tier 4 review under 0180 \u00a74 must be recorded before live release, and due is set to 2026-12-09 per 0181 \u00a73.\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, checklist_item, done_when, lane\nProposed: goal: Throttle mail sent by password reset and register; owner: IT Manager; measure: repeated requests to one address or IP are throttled on live; done when: On live, repeated reset or register requests to one address or IP are throttled, with the Tier 4 review recorded.\nBlocking: privacy.\nCognitive Load & Simplicity Guardian (15): Two separate endpoints (password reset and register) need throttling, and a Tier 4 privacy review must come first; this is more than one release.; plainer title: Stop password reset and sign-up being used to spam email\nSuggestions (not applied): Suggest a change to 0181 (priority note): the P1 band for this live-harm ticket | Suggest a change to standard \u00a75: name the goal and decision\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 555,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
    "id": 245,
    "lane": "accounting-manager",
    "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
@@ -4112,7 +4092,29 @@
    "session": "Batch (msgbatch_01GBc5MbbgTVyRiQEgM3LtFn)",
    "n": 953,
    "at": "2026-12-04T01:52:24Z"
+  },
+  {
+   "id": 286,
+   "session": "Batch (task #286, not sent)",
+   "record": {
+    "kind": "incident",
+    "body": "0182: Batch (task #286, not sent) \u00b7 task #286 \u00b7 the submit stopped: nothing was sent \u00b7 evidence: https://github.com/degraffics/traversence/actions/runs/47247276194 \u00b7 action: recorded for the Project Manager; batch.yml retries nothing (0182 \u00a72.4)",
+    "role": "batch.yml"
+   },
+   "n": 954,
+   "at": "2026-12-04T01:53:44Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "id": 292,
+   "record": {
+    "kind": "result",
+    "body": "0182 release 2 applied as written from research/ai-results/0182-releases/r23b/r2-pm-task-923-b.md (batch, $1.59 total with release 3): every anchor matched once; php -l clean; pm-task.yml valid YAML; tools/pm-task/test_outcome.py (11) and task-call-test.php pass. Site PHP (TaskCall, TeamRunner, QueueDispatch, GaugeTasks) is zip pm-task-292; the workflow, outcome.py and tests go by PR. The PHP test is placed in tools/pm-task/ (R11) with its require path pointing at sync-app/lib. Needs before it runs live: repo secret SYNC_REPO_TOKEN (Jason adds it; claude.yml shows none). Proposed by the answer (Suggest a change to 0182): section 2.2 task-kind limits (apply 40 turns/45 min/$7.50, verify 15/15/$2.50, collect 20/20/$3.50); section 2.4 how a dollar cap is enforced on Claude Max (turns and time only today); the PM's stall step routed to batch (STEP_AI; clears the tree's approval, goes with release 3).",
+    "role": "Builder"
+   },
+   "n": 955,
+   "at": "2026-12-04T01:53:59Z"
   }
  ],
- "last_n": 953
+ "last_n": 955
 }
