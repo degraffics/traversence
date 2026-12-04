@@ -63,6 +63,9 @@ def guard(a, name, plan, z):
     if os.path.exists(os.path.join(DOCS, 'deliveries', stem + '.json')):
         sys.exit(name + ' was sent before (deliveries/' + stem + '.json): the site won\'t take the same name twice. '
                  'Give the rebuilt zip a new name (e.g. ' + stem + '-2.zip).')
+    bad = [n for n in z.namelist() if not n.endswith('/') and n != 'release.json' and n.split('/')[0] not in ('app', 'website', 'trvgo')]
+    if bad:   # the site refuses these ("not under app/, website/ or trvgo/"; #377's -4): caught here, at the cause
+        sys.exit('Refused: ' + ', '.join(bad[:5]) + ' is not under app/, website/ or trvgo/ (R11, R13): tests and notes stay in the traversence repo. Take them out of the zip.')
     sw = str(plan.get('switch', '') or '').strip()
     if sw:
         known = False
