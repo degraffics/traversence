@@ -227,6 +227,42 @@
    "expires": "2026-12-04T05:06:05Z",
    "release": "claim-locations-231.zip",
    "callers": {}
+  },
+  {
+   "path": "website/listing/api/evidence.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5mEL5Kcw2wkjvt3Hfn",
+   "why": "#232 \u00b7 ticket 232 evidence use freeze",
+   "since": "2026-12-04T01:06:50Z",
+   "expires": "2026-12-04T05:06:56Z",
+   "release": "evidence-use-232.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Identity.php",
+   "functions": [
+    "ownerUse",
+    "recompute"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5mEL5Kcw2wkjvt3Hfn",
+   "why": "#232 \u00b7 ticket 232 evidence use freeze",
+   "since": "2026-12-04T01:06:52Z",
+   "expires": "2026-12-04T05:06:56Z",
+   "release": "evidence-use-232.zip",
+   "callers": {
+    "ownerUse": [
+     "website/listing/api/evidence.php"
+    ],
+    "recompute": [
+     "app/lib/IdentityJobs.php",
+     "app/lib/ListingIdentity.php",
+     "app/lib/Sales.php",
+     "app/lib/crawler/SourceIndex.php",
+     "website/api/crawl/places.php"
+    ]
+   }
   }
  ],
  "lapsed": [
