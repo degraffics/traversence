@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 251,
-   "record": {
-    "kind": "decision",
-    "body": "Queue to standard (#151 job 1, round 2: msgbatch_01N9J5zXeTvVYfSAJSpBg2dY, msgbatch_01QUXozXL4gxpAqQEkEoWa6K): fix.\nPM (8): Refunded orders keep downloads, a money item in territory 1, so Tier 4 review must be recorded before live (\u00a74); it stays priority 1 with no band set (\u00a73a). Goal, decision, done-when and due are still missing (\u00a75).\nPriority proposed: 1 (the code levels; a person accepts).\nMissing: goal, done_when, due, checklist_item, adrs\nProposed: goal: Refunded orders stop their downloads (owner: Accounting Manager; measure: check passes on live; due to be set by a person); done when: A refunded order's downloads are refused on live, with the Tier 4 review recorded before live and the check recorded.\nBlocking: money.\nSuggestions (not applied): Suggest a change to 0181 (priority note): confirm the P1 band for money tickets (\u00a73a). | Suggest a change to the ADR manager's check: decide whether this shares 240's fix (both cite the same root).\nOperations & Policy Director (16): no rule broken.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
-   "n": 570,
-   "at": "2026-12-03T20:22:24Z"
-  },
-  {
    "id": 252,
    "lane": "accounting-manager",
    "session": "Project Manager (8) (system agent, batch msgbatch_01N9J5zXeTvVYfSAJSpBg2dY)",
@@ -4131,7 +4120,17 @@
    "ask": "For the Release & QA Engineering Lead, through the PM: release #410's before-and-after re-run passed (410.json, verdict pass, 10faf84d), but the site still shows #410 as 'staged, waits for a person' and didn't take the verdict. #282 is blocked behind it. Needed: a diagnosis of why the passing verdict wasn't applied, and its fix in the pipeline (Releases / ReleaseWatch), so a passing re-run publishes by itself (0179's 11-28 note). Not for the Founder; no session is to publish it by hand.",
    "n": 969,
    "at": "2026-12-04T02:06:17Z"
+  },
+  {
+   "id": 286,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_014LHwQZXbvBJu2tEoJ5D2xm ended 2026-12-04T02:06:26.096669+00:00. Cost for this ticket's jobs: $0.0010. BLANK: 0.\nOutput: research/ai-results/0182-releases/identity2/t286id2.md.\n[t286id2] The fix is the final `assertLess` line in `test_key_check_step_names_the_error`. It now asserts that 'Who commits' comes before the key check, and that the key check comes before 'What was asked', 'Submit', 'Poll', and 'Fetch'. The rest of the file is unchanged.\n\n```python\nimport json, os, pathlib, re, sys, tempfile, unittest\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\nimport pm_batch as pb\n\nROOT = pathlib.Path(__file__).resolve().parents[2]\n\n\nclass Inputs(unittest.TestCase):\n    def env(self, **k):\n        e = {'JOBS': 'research/batch/a.jsonl', 'TICKET': '286', 'MAX_USD': '"
+   },
+   "session": "Batch (msgbatch_014LHwQZXbvBJu2tEoJ5D2xm)",
+   "n": 970,
+   "at": "2026-12-04T02:06:33Z"
   }
  ],
- "last_n": 969
+ "last_n": 970
 }
