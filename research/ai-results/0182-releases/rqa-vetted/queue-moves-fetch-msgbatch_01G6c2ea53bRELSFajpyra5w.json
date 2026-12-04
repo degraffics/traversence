@@ -1,0 +1,14 @@
+[
+ {
+  "id": 218,
+  "record": {
+   "kind": "result",
+   "body": "Batch msgbatch_01G6c2ea53bRELSFajpyra5w ended 2026-12-04T05:46:39.757806+00:00. Cost for this ticket's jobs: $0.0144. BLANK: 0.\nOutput: research/ai-results/0182-releases/rqa-vetted/rqa-t4-vetted-refusal.md.\n[rqa-t4-vetted-refusal] VERDICT: CHANGES\n\nPass:\n- Releases.php:refusedAtPublish: the demotion to staged touches only a vetted, unpaused release, and it clears vetted_by and vetted_at. No unchecked release is published. publish() is still the only path to live, and nothing here calls it.\n- Releases.php:autoPublish: it now returns refusedAtPublish() on a RuntimeException. Nothing in the diff calls publish() or autoPublish() again, so the code itself has no re-entry or loop.\n- Releases.php:refusedAtPublish: the ticket uses a deduped key (pub-refused:<id>) and is wrapped in try/catch with error_log. A GaugeTasks failure "
+  },
+  "spend": {
+   "channel": "batch",
+   "usd": 0.0144,
+   "note": "batch msgbatch_01G6c2ea53bRELSFajpyra5w"
+  }
+ }
+]

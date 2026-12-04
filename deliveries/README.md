@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `vetted-refusal.zip` | 5c16eb0 Sync: 2026-12-04 05:45 UTC | pending |  | `app/lib/Releases.php` | #218 P1: a passed release whose publish is refused is said and ticketed, never left Vetted; built on Sync: 2026-12-04 05:45 UTC Sent through git (releases/inbox). |
 | `pm-command-293.zip` | dac0b81 Sync: 2026-12-04 05:36 UTC | pending |  | `app/lib/GaugeTasks.php`, `app/lib/PmCommand.php`, `app/lib/QueueDispatch.php`, `app/lib/Scheduler.php`, `app/lib/TeamRunner.php` … | #293: decisions/0182 release 3, the PM in full command, plus release 0's 5-minute backstop; built on Sync: 2026-12-04 05:36 UTC Sent through git (releases/inbox). |
 | `site-batch-286.zip` | 8c6d264 Sync: 2026-12-04 05:24 UTC | partial |  | `app/migrations/2026-12-04_ai_batches.sql` (can't be checked from the mirror; live per the release record) | #286 (Builder 2's build, CFO PASS and merge re-check PASS on #286), its DataMove.php and staging-tables.php merged onto live #429's; built on Sync: 2026-12-04 05:24 UTC Sent through git (releases/inbox). |
 | `company-identity-3.zip` | 400b904 Sync: 2026-12-04 04:54 UTC | live | 8c6d264 Sync: 2026-12-04 05:24 UTC |  | #218: company-identity re-sent unchanged (replaces #410, stuck Vetted by its review); built on Sync: 2026-12-04 04:54 UTC Sent through git (releases/inbox). |
