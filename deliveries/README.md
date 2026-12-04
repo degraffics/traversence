@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `confirm-live-read.zip` | 219372a Sync: 2026-12-04 21:01 UTC | pending |  | `app/lib/TaskCall.php` | Confirm checks read the live site; built on Sync: 2026-12-04 Sent through git (releases/inbox). |
 | `queue-sweep-live-sign-5.zip` | 08704e4 Sync: 2026-12-04 18:31 UTC | pending |  | `app/lib/QueueDispatch.php` | Queue sweep returns claims with no sign of work, built on Sync: 2026-12-04 Sent through git (releases/inbox). |
 | `queue-sweep-live-sign-4.zip` | 08704e4 Sync: 2026-12-04 18:31 UTC | pending |  | `app/lib/QueueDispatch.php`, `tools/queue-dispatch-tests/sweep.php` | Queue sweep returns claims with no sign of work, built on Sync: 2026-12-04 Sent through git (releases/inbox). |
 | `lanes.zip` | 9e43b79 Sync: 2026-12-04 17:52 UTC | live | 08704e4 Sync: 2026-12-04 18:31 UTC |  | lanes never retired, #368 built on Sync: 2026-12-04 Sent through git (releases/inbox). |
