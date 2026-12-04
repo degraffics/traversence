@@ -1,6 +1,6 @@
-# 0182: The system runs the work; sessions are task calls the PM makes
+# Discussion draft: the system runs the work; sessions are task calls the PM makes
 
-Status: **proposed** (Jason, 2026-12-04 ~01:10 UTC, to the CEO: "write this for the system to manage, and how the PM calls
+Status: **discussion with Jason, not a decision** (he said 2026-12-04: "It is not a decision yet we are conversational discuss this. Once we form our thoughts and agree we can write it as a decision and issue a ticket."). Started (Jason, 2026-12-04 ~01:10 UTC, to the CEO: "write this for the system to manage, and how the PM calls
 sessions for specific tasks. Move rules, recurring processes, and reporting to the system, so it doesn't tax usage and is
 localized and consistent in a way that sessions fail to be. Consider this the most important concept we need fleshed out
 and built asap."). Drafted by the CEO (session_01CXLi5ikaekh9wqHbiZfE3e). It is his stated direction, so it is the ruling

@@ -6,13 +6,13 @@
     "zip": "resend-limit-229.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "planned",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
-    "plan_at": null,
-    "staged_at": null,
+    "plan_at": "2026-12-04 01:18:03",
+    "staged_at": "2026-12-04 01:18:05",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -23,12 +23,59 @@
         }
     },
     "migrations": [],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2026-12-04T01:18:05+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "1 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "4 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2026-12-04T01:01:04+00:00",
             "by": 0,
             "msg": "Uploaded resend-limit-229.zip: 1 files."
+        },
+        {
+            "at": "2026-12-04T01:01:06+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/resend-limit-229.zip (git 371d5f65f9)."
+        },
+        {
+            "at": "2026-12-04T01:01:06+00:00",
+            "by": 0,
+            "msg": "Waiting for its before look: the advocates look at staging as it is, then it goes on staging (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-04T01:05:06+00:00",
+            "by": 0,
+            "msg": "Its before look: no run had started on GitHub 3 minutes after it was asked for. Asked for it again now."
+        },
+        {
+            "at": "2026-12-04T01:18:03+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-04T01:18:05+00:00",
+            "by": 0,
+            "msg": "Put on staging (1 files); its checks passed."
         }
     ]
 }
