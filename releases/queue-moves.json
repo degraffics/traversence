@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 113,
-   "record": {
-    "kind": "decision",
-    "body": "Lane it-manager: set (the ADR manager; live TV_WQ_ALIAS maps IT Manager to Release & QA Engineering Lead, sync-app/admin/control-console.php:1753; 0180 G1 note, roles 20\u201322). #151.",
-    "role": "Project Manager (8)"
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 631,
-   "at": "2026-12-03T20:24:58Z"
-  },
-  {
    "id": 13,
    "adrs": [
     "0179"
@@ -4306,7 +4295,18 @@
    },
    "n": 1030,
    "at": "2026-12-04T03:52:05Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jmTGxf6nX3N7XfYvW)",
+   "id": 218,
+   "record": {
+    "kind": "result",
+    "body": "Cause settled to (b), not the lock. advance() is called by releases_tick.php:26 and releases-pull.php:37. At 03:51 it stepped #427 (its before verdict at 03:51:27, Plan approved and On staging at 03:51:31), so tv_rel_ba was free. #426's 'ba:426' waiting entry is gone, so step() never reads its 03:08 pass, and retake() skipped releases with no item (the CTO's fix 3 on #424). Release #427 (ba-retake-noitem, Release & QA PASS) decides such a release from its after verdict on main. #426 follows at the tick after #427 is live.",
+    "role": "Builder"
+   },
+   "n": 1031,
+   "at": "2026-12-04T03:52:12Z"
   }
  ],
- "last_n": 1030
+ "last_n": 1031
 }
