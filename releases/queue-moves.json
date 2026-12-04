@@ -1,16 +1,6 @@
 {
  "moves": [
   {
-   "id": 16,
-   "design": {
-    "kind": "page",
-    "note": "Changes a page: no build until its mockup passes the design gate (decisions/0180 note of 2026-12-03, design before build; #151)."
-   },
-   "session": "Project Manager (8) (system agent, batch msgbatch_01QUXozXL4gxpAqQEkEoWa6K)",
-   "n": 607,
-   "at": "2026-12-03T20:24:03Z"
-  },
-  {
    "id": 115,
    "design": {
     "kind": "page",
@@ -4229,7 +4219,22 @@
    "session": "Batch (msgbatch_01VyciaUcjBnV3ARYx14wwhA)",
    "n": 1006,
    "at": "2026-12-04T02:47:30Z"
+  },
+  {
+   "id": 218,
+   "record": {
+    "kind": "result",
+    "body": "Batch msgbatch_01VyciaUcjBnV3ARYx14wwhA ended 2026-12-04T02:48:47.106177+00:00. Cost for this ticket's jobs: $0.1006. BLANK: 0.\nOutput: research/ai-results/0182-releases/retake-410-recheck/cto-t4-218-recheck.md.\n[cto-t4-218-recheck] VERDICT: PASS\n\nPass:\n- Fix 1 (taken once). BeforeAfter.php, `retake` body: the run is written to `ba-retake:<id>` with REPLACE before `decideFn` or `Releases::checkedByAdvocates` is called, and a stored value equal to `$v['run']` skips the release. A decision that throws is therefore not repeated each run. Test: retake-410.php, the \"decision threw\" case (three runs, `$n === 1`).\n- Fix 2 (pause). `retake` skips a release when `Releases::held($pdo, $r) !== ''`, before it reads the verdict or the marker. A block therefore cannot withdraw while the pipeline is paused, and nothing is marked taken, "
+   },
+   "spend": {
+    "channel": "batch",
+    "usd": 0.1006,
+    "note": "batch msgbatch_01VyciaUcjBnV3ARYx14wwhA"
+   },
+   "session": "Batch (msgbatch_01VyciaUcjBnV3ARYx14wwhA)",
+   "n": 1007,
+   "at": "2026-12-04T02:48:53Z"
   }
  ],
- "last_n": 1006
+ "last_n": 1007
 }
