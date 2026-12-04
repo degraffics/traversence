@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `retake-410.zip` | 7c9b08a Sync: 2026-12-04 02:14 UTC | pending |  | `app/lib/BeforeAfter.php` | Ticket #218: a later passing before-and-after verdict publishes a release the check couldn't judge, built on Sync: 2026-12-04 02:14 UTC Sent through git (releases/inbox). |
 | `pm-task-292.zip` | 3c59ee0 Sync: 2026-12-04 01:37 UTC | live | 7c9b08a Sync: 2026-12-04 02:14 UTC |  | Ticket #292: the PM calls a session for one task, built on Sync: 2026-12-04 01:37 UTC Sent through git (releases/inbox). |
 | `batch-request-286.zip` | 3c59ee0 Sync: 2026-12-04 01:37 UTC | live | 3dc76f6 Sync: 2026-12-04 01:58 UTC |  | Ticket #286: AuditClock::batch, built on Sync: 2026-12-04 01:37 UTC Sent through git (releases/inbox). |
 | `evidence-use-232.zip` | 7e70581 Sync: 2026-12-04 01:00 UTC | live | 3dc76f6 Sync: 2026-12-04 01:58 UTC |  | Ticket #232: evidence use follows freeze and queue, built on Sync: 2026-12-04 01:00 UTC Sent through git (releases/inbox). |
