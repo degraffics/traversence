@@ -179,7 +179,7 @@ $t('the session way never skips the Founder: a rule (Tier 5) waits under New tic
 
 // 8. the job is in the Scheduler: JOBS, AUTO, never on staging; its script exits on staging
 require_once "$S/app/lib/Scheduler.php";
-$t('queue_drain_tick is a job, set up by itself, not on staging', isset(Scheduler::JOBS['queue_drain_tick']) && in_array('queue_drain_tick', Scheduler::AUTO, true) && in_array('queue_drain_tick', Scheduler::NOT_ON_STAGING, true) && Scheduler::JOBS['queue_drain_tick'][2] === '10min');
+$t('queue_drain_tick is a job, set up by itself, not on staging, every 5 minutes', isset(Scheduler::JOBS['queue_drain_tick']) && in_array('queue_drain_tick', Scheduler::AUTO, true) && in_array('queue_drain_tick', Scheduler::NOT_ON_STAGING, true) && Scheduler::JOBS['queue_drain_tick'][2] === '5min');   // the 5-minute backstop (decisions/0182 release 0)
 $t('its script exists and exits on staging first', is_file("$S/app/scripts/queue_drain_tick.php") && strpos((string) file_get_contents("$S/app/scripts/queue_drain_tick.php"), 'Staging::here()') < strpos((string) file_get_contents("$S/app/scripts/queue_drain_tick.php"), 'drain('));
 
 echo "\n$ok passed, $bad failed\n"; exit($bad ? 1 : 0);

@@ -22,7 +22,7 @@ $same = fn (array $a, array $b) => array_intersect_key($a, array_flip(['what', '
 // its rule, as team-agents-rules.md row 28 has it (nothing in ruleData changes)
 $r = TeamRunner::STEPS['triage-service'];
 check('rule: the Customer Service Manager, team.triage-service, Manager with no department', $r[0] === 'customer-service-manager' && $r[2] === 'team.triage-service' && $r[3] === ['min' => 'manager', 'depts' => []]);
-check('rule: proposes at every ceiling', count(TeamRunner::STEP_AT['triage-service']) === 4 && array_values(array_unique(TeamRunner::STEP_AT['triage-service'])) === ['propose']);
+check('rule: acts within its tier at every ceiling (decisions/0182 release 0)', count(TeamRunner::STEP_AT['triage-service']) === 4 && array_values(array_unique(TeamRunner::STEP_AT['triage-service'])) === ['act']);
 check('rule: $0, code only, the agents\' API off', TeamRunner::STEP_COST_MICROS['triage-service'] === 0 && !isset(TeamRunner::STEP_AI['triage-service']) && TeamRunner::AGENTS_API_LIVE === false);
 check('built: named in BUILT', TeamRunner::built('triage-service'));
 check('the role lists it as built, not planned', in_array('triage-service', TeamRoster::steps('customer-service-manager'), true) && !in_array('triage-service', TeamRoster::planned('customer-service-manager'), true));

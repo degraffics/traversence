@@ -13,7 +13,7 @@ function check(string $name, bool $ok): void { global $fail; echo ($ok ? 'PASS' 
 
 $rd = TeamRunner::ruleData();
 check('rule: schema entry as approved', ($rd['steps']['schema'] ?? null) === ['schema-guards', 'team.schema', ['min' => 'staff', 'depts' => []]]);
-check('rule: proposes at every ceiling', array_values(array_unique(array_values(TeamRunner::STEP_AT['schema']))) === ['propose']);
+check('rule: acts within its tier at every ceiling (decisions/0182 release 0)', array_values(array_unique(array_values(TeamRunner::STEP_AT['schema']))) === ['act']);
 check('rule: costs $0, code only', (TeamRunner::STEP_COST_MICROS['schema'] ?? -1) === 0 && !isset(TeamRunner::STEP_AI['schema']));
 check('built: named in BUILT', TeamRunner::built('schema'));
 

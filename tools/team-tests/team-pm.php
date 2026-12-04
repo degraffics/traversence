@@ -18,8 +18,8 @@ foreach ($pm as $s) {
     check("$s has a mode at every ceiling", array_keys(TeamRunner::STEP_AT[$s]) === array_keys(TeamRunner::CEILINGS));
     check("$s costs \$0", (TeamRunner::STEP_COST_MICROS[$s] ?? -1) === 0);
 }
-check('sequence only proposes, at every ceiling', array_unique(array_values(TeamRunner::STEP_AT['sequence'])) === ['propose']);
-check('stall proposes at Planning', TeamRunner::STEP_AT['stall']['planning'] === 'propose');
+check('sequence acts within its tier at every ceiling (0182 release 0)', array_unique(array_values(TeamRunner::STEP_AT['sequence'])) === ['act']);
+check('stall acts at Planning too (0182 release 0)', TeamRunner::STEP_AT['stall']['planning'] === 'act');
 check('stall acts from Building on', TeamRunner::STEP_AT['stall']['building'] === 'act' && TeamRunner::STEP_AT['stall']['confirmation'] === 'act');
 check('every step in STEPS has a STEP_AT row', array_diff(array_keys(TeamRunner::STEPS), array_keys(TeamRunner::STEP_AT)) === []);
 
@@ -34,7 +34,7 @@ check('an unlisted step is code only', TeamRunner::route('handoff', false) === '
 // the rules the tree's approval covers
 $rd = TeamRunner::ruleData();
 check('ruleData carries step_ai', isset($rd['step_ai']['stall']));
-check('ruleData carries agents_api and stall_days', array_key_exists('agents_api', $rd) && $rd['stall_days'] === 3);
+check('ruleData carries agents_api and stall_hours (P1 1, P2 4, else 12)', array_key_exists('agents_api', $rd) && $rd['stall_hours'] === [1 => 1, 2 => 4, 0 => 12]);
 check('ruleData carries the new steps', isset($rd['steps']['sequence'], $rd['steps']['stall']));
 check('fingerprint is stable', TeamRunner::fingerprint() === TeamRunner::fingerprint());
 

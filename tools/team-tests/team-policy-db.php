@@ -15,7 +15,7 @@ function check(string $name, bool $ok): void { global $fail; echo ($ok ? 'PASS' 
 // its rule entries, as the Founder's list has them (nothing here may differ)
 check('rule: role ops-policy, action team.policy, default Staff, no department',
     TeamRunner::STEPS['policy'][0] === 'ops-policy' && TeamRunner::STEPS['policy'][2] === 'team.policy' && TeamRunner::STEPS['policy'][3] === ['min' => 'staff', 'depts' => []]);
-check('rule: proposes at every ceiling', array_unique(array_values(TeamRunner::STEP_AT['policy'])) === ['propose']);
+check('rule: acts within its tier at every ceiling (decisions/0182 release 0)', array_unique(array_values(TeamRunner::STEP_AT['policy'])) === ['act']);
 check('rule: costs $0', TeamRunner::STEP_COST_MICROS['policy'] === 0);
 check('rule: code only (no STEP_AI entry), routes to code', !isset(TeamRunner::STEP_AI['policy']) && TeamRunner::route('policy', true) === 'code');
 check('built: named in BUILT', TeamRunner::built('policy'));
@@ -24,10 +24,10 @@ check('built: named in BUILT', TeamRunner::built('policy'));
 $p = TeamRunner::policyFrom('accounting-manager', 'Accounting Manager', TeamRunner::tier('fix the order page', ['path:/order.php']), 1, 'planning', ['a goal']);
 check('policyFrom: a money page is Tier 5, waits for a Founder ruling', $p['tier'] === 5 && $p['territory'] === 'money' && str_contains($p['procedure'], 'Founder ruling'));
 check('policyFrom: names its gate at Planning', str_contains($p['procedure'], 'a goal'));
-check('policyFrom: Priority 1 gets the ' . TeamRunner::STALL_DAYS . '-day limit', str_starts_with($p['limit'], TeamRunner::STALL_DAYS . ' days idle'));
+check('policyFrom: Priority 1 gets the 1-hour limit (0182 Settled 1)', str_starts_with($p['limit'], '1 hour idle'));
 $q = TeamRunner::policyFrom('editorial-director', 'Editorial Director', TeamRunner::tier('fix a typo in the FAQ'), 0, 'building', []);
 check('policyFrom: wording is Tier 1', $q['tier'] === 1);
-check('policyFrom: no priority, no limit yet', str_starts_with($q['limit'], 'none yet'));
+check('policyFrom: no priority gets the 12-hour limit', str_starts_with($q['limit'], '12 hours idle'));
 
 if (!Staging::here()) { echo "SKIP: database checks are staging only (this is not staging)\n"; echo $fail === 0 ? "ALL PASS\n" : "$fail FAILED\n"; exit($fail === 0 ? 0 : 1); }
 $pdo = Database::connection();
@@ -38,7 +38,7 @@ $a = GaugeTasks::add($pdo, 'area:policy-test', 'Policy test ticket ' . uniqid(),
 GaugeTasks::edit($pdo, $a, ['priority' => '1'], $who);
 $t = GaugeTasks::task($pdo, $a);
 $pa = TeamRunner::policyFor($pdo, $t);
-check('policyFor: reads a lane and a limit', $pa !== null && $pa['lane'] !== '' && str_contains($pa['limit'], TeamRunner::STALL_DAYS . ' days'));
+check('policyFor: reads a lane and a limit', $pa !== null && $pa['lane'] !== '' && str_contains($pa['limit'], '1 hour idle'));
 check('applies: an unowned Work ticket at Planning has work', TeamRunner::applies($pdo, 'policy', $t));
 
 // a person's ticket is never worked

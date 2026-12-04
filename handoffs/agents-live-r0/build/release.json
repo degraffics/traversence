@@ -1,0 +1,36 @@
+{
+ "title": "The agents work the live Work queue, on events, within their tier (decisions/0182 release 0)",
+ "ticket": 297,
+ "switch": "",
+ "why": "Jason, 2026-12-04 ~02:45 UTC: 'by 9pm I want the agents and system in control'; he OKed sessions writing the agent changes directly (queue move 996). team_tick runs on the live site against the live queue (the staging-only exit and blocked('live') removed; the switch, the one-run lock, a ticket at most once an hour and Undo kept). QueueDispatch::dispatch and ::record run that one ticket's step at once (TeamRunner::onEvent); the 5-minute backstop (team_tick and queue_drain_tick at 5min in Scheduler::JOBS) follows in a second zip once #286's Scheduler.php is live (it holds that file's claim); until then team_tick runs every 10 minutes on live too. Steps act within their tier: a role's proposal is accepted by that role itself (acts()), a Tier 4 step's review is recorded on the ticket as that role's verdict; never the brief (a Founder ruling), never release-watch, never a ticket a person has, on a Tier 5 ticket only a Tier 4 review. The gate also needs QueueDispatch's Pre-Build Scope Gate clear. A stall's session ask becomes the PM's help request (a question record), carried in build-requests.json 'help'. Stall by priority: P1 1 h, P2 4 h, else 12 h (STALL_DAYS = 3 replaced). The daily audit stays on staging. No migration; nothing a visitor sees; no money moves (R29), no outside call or paid AI. Changing STEP_AT and the stall rule changes the decision tree's fingerprint: the tree's approval clears and the ceiling reads Planning until the Founder approves the tree again; the steps act at Planning, so the agents still work. The live switch team_runner stays Off until it is set to Everyone (System Configuration → Switches, https://traversence.com/admin/config/switches). STALL_DAYS is dropped by Jason's ruling, 0182 Settled 1 ('Stall times by priority: P1 1 hour, P2 4 hours, everything else 12 hours at most'). The Release & QA Engineering Lead's Tier 4 batch review (msgbatch_01AqHe4LDxiWNfHoai9wAZAN, research/ai-results/0182-releases/rqa-r0/) asked for changes; made: leftover asks 10 a run at most; a person's answer runs the ticket's step without the hour's wait; the drain runs no agent step itself (team_tick's and the events' job). Answered: the Tier 4 verdict record starts 'Tier 4 verdict', never 'Tier 4 review of release #', so Releases::tier4Review never reads it as a release's pass; the fingerprint's clear was named in the brief Jason OKed (move 996).",
+ "changes": [
+  {
+   "what": "Runs on live; onEvent; acts within its tier; help requests; stall by priority",
+   "where": "app/lib/TeamRunner.php"
+  },
+  {
+   "what": "dispatch and record run the ticket's agent step; openHelp",
+   "where": "app/lib/QueueDispatch.php"
+  },
+  {
+   "what": "report() carries each ticket's open help requests",
+   "where": "app/lib/GaugeTasks.php"
+  },
+  {
+   "what": "team_runner's words: live and staging",
+   "where": "app/lib/Switches.php"
+  },
+  {
+   "what": "comment: live and staging keep their own runner state",
+   "where": "app/lib/Staging.php"
+  },
+  {
+   "what": "no staging-only exit; every 5 minutes",
+   "where": "app/scripts/team_tick.php"
+  },
+  {
+   "what": "comment: every 5 minutes",
+   "where": "app/scripts/queue_drain_tick.php"
+  }
+ ]
+}

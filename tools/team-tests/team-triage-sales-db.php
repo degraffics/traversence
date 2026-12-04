@@ -15,7 +15,7 @@ function check(string $name, bool $ok): void { global $fail; echo ($ok ? 'PASS' 
 // its row, as approved (team-agents-rules.md row 38): nothing here may differ
 $k = 'triage-sales';
 check('rule: role sales-director, action team.triage-sales, Manager, no department', TeamRunner::STEPS[$k][0] === 'sales-director' && TeamRunner::STEPS[$k][2] === 'team.triage-sales' && TeamRunner::STEPS[$k][3] === ['min' => 'manager', 'depts' => []]);
-check('rule: proposes at every ceiling', array_unique(array_values(TeamRunner::STEP_AT[$k])) === ['propose'] && count(TeamRunner::STEP_AT[$k]) === 4);
+check('rule: acts within its tier at every ceiling (decisions/0182 release 0)', array_unique(array_values(TeamRunner::STEP_AT[$k])) === ['act'] && count(TeamRunner::STEP_AT[$k]) === 4);
 check('rule: costs $0', TeamRunner::STEP_COST_MICROS[$k] === 0);
 check('rule: code only (not in STEP_AI)', !isset(TeamRunner::STEP_AI[$k]) && TeamRunner::route($k, false) === 'none');
 check('built: named in BUILT', TeamRunner::built($k));

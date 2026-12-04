@@ -15,7 +15,7 @@ function check(string $name, bool $ok): void { global $fail; echo ($ok ? 'PASS' 
 // the rule, as approved (team-agents-rules.md row 41): no difference allowed
 check('rule: role growth, team.onboarding, Staff, no department', TeamRunner::STEPS['onboarding'][0] === 'growth' && TeamRunner::STEPS['onboarding'][2] === 'team.onboarding'
     && TeamRunner::STEPS['onboarding'][3] === ['min' => 'staff', 'depts' => []]);
-check('rule: proposes at every ceiling', array_unique(array_values(TeamRunner::STEP_AT['onboarding'])) === ['propose']);
+check('rule: acts within its tier at every ceiling (decisions/0182 release 0)', array_unique(array_values(TeamRunner::STEP_AT['onboarding'])) === ['act']);
 check('rule: costs $0', TeamRunner::STEP_COST_MICROS['onboarding'] === 0);
 check('rule: code only (no STEP_AI entry), the paid API off', !isset(TeamRunner::STEP_AI['onboarding']) && TeamRunner::route('onboarding', true) === 'code' && TeamRunner::AGENTS_API_LIVE === false);
 check('built: named in BUILT', TeamRunner::built('onboarding'));

@@ -21,7 +21,7 @@ function check(string $name, bool $ok): void { global $fails; echo ($ok ? 'PASS'
 check('STEPS has editorial for editorial-director', (TeamRunner::STEPS['editorial'][0] ?? '') === 'editorial-director');
 check('its Access action is team.editorial', (TeamRunner::STEPS['editorial'][2] ?? '') === EditorialDirector::ACTION);
 check('its default rule matches EditorialDirector', (TeamRunner::STEPS['editorial'][3] ?? null) === EditorialDirector::ACTION_DEFAULT);
-check('it only proposes, at every ceiling', array_values(array_unique(TeamRunner::STEP_AT['editorial'] ?? [])) === ['propose'] && count(TeamRunner::STEP_AT['editorial']) === count(TeamRunner::CEILINGS));
+check('it acts within its tier at every ceiling (decisions/0182 release 0)', array_values(array_unique(TeamRunner::STEP_AT['editorial'] ?? [])) === ['act'] && count(TeamRunner::STEP_AT['editorial']) === count(TeamRunner::CEILINGS));
 check('it costs $0', (TeamRunner::STEP_COST_MICROS['editorial'] ?? -1) === 0);
 $ok = true; foreach (array_keys(TeamRunner::STEPS) as $s) if (!isset(TeamRunner::STEP_AT[$s], TeamRunner::STEP_COST_MICROS[$s])) $ok = false;
 check('every step has its ceilings and its cost', $ok);

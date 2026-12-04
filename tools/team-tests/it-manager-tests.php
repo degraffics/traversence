@@ -14,7 +14,7 @@ function hasCheck(array $p, string $who): bool { foreach ($p['checks'] as $c) if
 // the step: the IT Manager's, $0, propose only, in the tree's rules
 t('triage step belongs to it-manager', (TeamRunner::STEPS['triage'][0] ?? '') === 'it-manager');
 t('triage needs team.triage, manager in eng by default', (TeamRunner::STEPS['triage'][2] ?? '') === 'team.triage' && (TeamRunner::STEPS['triage'][3] ?? []) === ['min' => 'manager', 'depts' => ['eng']]);
-t('triage never acts, at any ceiling', array_unique(array_values(TeamRunner::STEP_AT['triage'] ?? ['act'])) === ['propose'] && count(TeamRunner::STEP_AT['triage']) === count(TeamRunner::CEILINGS));
+t('triage acts within its tier at every ceiling (decisions/0182 release 0)', array_unique(array_values(TeamRunner::STEP_AT['triage'] ?? ['propose'])) === ['act'] && count(TeamRunner::STEP_AT['triage']) === count(TeamRunner::CEILINGS));
 t('triage costs $0', (TeamRunner::STEP_COST_MICROS['triage'] ?? -1) === 0);
 t('triage is in the decision tree\'s rule data (the fingerprint covers it)', isset(TeamRunner::ruleData()['steps']['triage']));
 t('the other four steps are unchanged', TeamRunner::STEPS['gate'][0] === 'project-manager' && TeamRunner::STEPS['handoff'][0] === 'system-architect' && TeamRunner::STEPS['brief'][0] === 'translator' && TeamRunner::STEPS['audit'][0] === 'ops-reconciliation');

@@ -16,7 +16,7 @@ function check(string $name, bool $ok): void { global $fail; echo ($ok ? 'PASS' 
 // its rules, as approved (handoffs/team-agents-rules.md row 42)
 $S = TeamRunner::STEPS['retention'];
 check('rule: partnerships, team.retention, Staff, no department', $S[0] === 'partnerships' && $S[2] === 'team.retention' && $S[3] === ['min' => 'staff', 'depts' => []]);
-check('rule: proposes at every ceiling', array_values(array_unique(TeamRunner::STEP_AT['retention'])) === ['propose'] && count(TeamRunner::STEP_AT['retention']) === count(TeamRunner::CEILINGS));
+check('rule: acts within its tier at every ceiling (decisions/0182 release 0)', array_values(array_unique(TeamRunner::STEP_AT['retention'])) === ['act'] && count(TeamRunner::STEP_AT['retention']) === count(TeamRunner::CEILINGS));
 check('rule: costs $0', TeamRunner::STEP_COST_MICROS['retention'] === 0);
 check('rule: code only', !isset(TeamRunner::STEP_AI['retention']) && TeamRunner::route('retention', true) === 'code');
 check('built: named in BUILT', TeamRunner::built('retention'));

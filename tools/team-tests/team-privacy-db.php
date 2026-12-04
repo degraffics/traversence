@@ -15,7 +15,7 @@ function check(string $name, bool $ok): void { global $fail; echo ($ok ? 'PASS' 
 // its row, as approved (nothing in ruleData changed)
 $s = TeamRunner::STEPS['privacy'];
 check('rule: role privacy-guards, team.privacy, Staff, no department', $s[0] === 'privacy-guards' && $s[2] === 'team.privacy' && $s[3] === ['min' => 'staff', 'depts' => []]);
-check('rule: proposes at every ceiling', array_values(array_unique(TeamRunner::STEP_AT['privacy'])) === ['propose'] && count(TeamRunner::STEP_AT['privacy']) === 4);
+check('rule: acts within its tier at every ceiling (decisions/0182 release 0)', array_values(array_unique(TeamRunner::STEP_AT['privacy'])) === ['act'] && count(TeamRunner::STEP_AT['privacy']) === 4);
 check('rule: costs $0, code only', TeamRunner::STEP_COST_MICROS['privacy'] === 0 && !isset(TeamRunner::STEP_AI['privacy']) && TeamRunner::route('privacy', true) === 'code');
 check('built: privacy is named in BUILT', TeamRunner::built('privacy'));
 
