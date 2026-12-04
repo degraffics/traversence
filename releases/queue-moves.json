@@ -5,17 +5,6 @@
    "id": 200,
    "record": {
     "kind": "result",
-    "body": "r2 live, synced and byte-checked: release #407 (queue-silence.zip), live 20:19:16 UTC. The sync started by itself (5fc2218a, 20:21 UTC), and all 8 files byte-match the mirror (control-console.php, faq.md, ReleaseWatch.php, GaugeTasks.php, DesignGate.php, FounderMail.php, QueueDispatch.php, Preflight.php). Hand-off with 'What the system learned': handoffs/session-jobs/handoff-r2.md (PR #1949). Builder archived.",
-    "role": ""
-   },
-   "n": 513,
-   "at": "2026-12-03T20:21:36Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5ho4xUDMJKaFZiJ46f)",
-   "id": 200,
-   "record": {
-    "kind": "result",
     "body": "Follow-up to move 510 (CEO 20:20 UTC): the branch claude/quarantine-wq-batch-line (tip 5a020dba) holds only stale generated files: an old wq-batch-line.zip in releases/inbox and an older deliveries log. Its work has been in main since PR #1816. It stays on GitHub because the delete was refused by permissions, and it must NEVER be merged, because that would drop an old zip back into releases/inbox. Harmless as long as nobody merges it. No further action.",
     "role": ""
    },
@@ -4076,7 +4065,21 @@
    },
    "n": 912,
    "at": "2026-12-04T01:12:19Z"
+  },
+  {
+   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "Recurring jobs out of sessions (0182 \u00a74): release-live and delivery verify on the Live event, Tier 4 reviews as batch jobs recorded on the ticket",
+    "why": "decisions/0182 build order 4 (CEO's order, 2026-12-04 01:11 UTC). Duplicate check: the event-driven delivery flip is #270 and is not repeated here; the PM on events is the ticket of move 902; the 12-hour stall is the ticket of move 900. This ticket covers what's left of \u00a74's table: checkout.py release-live on the Live event (with #270's flip), and the Tier 4 review as a batch job whose verdict is ",
+    "source": "decisions/0182 \u00a74; #270; moves 900, 902",
+    "goal": "",
+    "priority": "1",
+    "done_when": "After a release goes Live, its claims are returned and its delivery record flips with no session step (tested); a Tier 4 review runs as a batch job and its verdict appears on the ticket"
+   },
+   "n": 913,
+   "at": "2026-12-04T01:12:21Z"
   }
  ],
- "last_n": 912
+ "last_n": 913
 }
