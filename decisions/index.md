@@ -1,6 +1,6 @@
 # Decision register
 
-Decision 0145 §1a. Generated on 2026-12-04 19:17 UTC from `decisions/` and the live mirror (`08704e4`). Don't edit by hand:
+Decision 0145 §1a. Generated on 2026-12-05 07:17 UTC from `decisions/` and the live mirror (`1ba5807`). Don't edit by hand:
 edit the decision, and this follows. "Missing files" are files a decision names that the site no longer has: the
 decision may be stale, or the file moved.
 
@@ -187,4 +187,4 @@ decision may be stale, or the file moved.
 | 0179 | [0179: Publish authority and escalation: what the team finishes alone, and what comes to Jason](0179-publish-authority-and-escalation.md) | accepted |  | 3 | 0 |  |
 | 0180 | [0180: The organization and five-tier governance: who decides what, and the hard money line](0180-organization-and-five-tier-governance.md) | accepted | 2026 | 15 | 0 |  |
 | 0181 | [0181: The Jan 1 launch: its gates, its area and the search lock](0181-the-jan-1-launch-gates-area-and-search-lock.md) | accepted |  | 4 | 0 |  |
-| 0182 | [0182: The system runs the work; the PM is in full command and calls sessions for tasks](0182-the-system-runs-the-work-pm-in-full-command.md) | accepted |  | 2 | 0 |  |
+| 0182 | [0182: The system runs the work; the PM is in full command and calls sessions for tasks](0182-the-system-runs-the-work-pm-in-full-command.md) | accepted |  | 3 | 0 |  |
