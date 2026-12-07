@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T10:21:19.763Z",
+ "at": "2026-12-07T10:21:36.579Z",
  "open": [
   {
    "key": "job:staging_night_tick",
@@ -7,7 +7,7 @@
    "process": "job:staging_night_tick",
    "title": "Staging: the nightly full pass (job) failed",
    "reading": "Stopped: Uncaught PDOException: SQLSTATE[42000]: Syntax error or access violation: 1253 COLLATION 'utf8mb4_unicode_ci' is not valid for CHARACTER SET 'binary' in /home4/degraff1/public_html/traversence/app/lib/StagingSync.php:608\nStack trace:\n#0 /home4/de",
-   "means": "Its last run ended with a problem (5 in a row); what it does waits until it runs well again.",
+   "means": "Its last run ended with a problem (6 in a row); what it does waits until it runs well again.",
    "since": "2026-12-02T09:15:02+00:00",
    "tripped": "2026-12-04T09:15:02+00:00",
    "stopped": ""
@@ -17,21 +17,10 @@
    "level": "trip",
    "process": "t:vectors",
    "title": "The vector index: Supabase: Not ready. Google AI Studio (Gemini): Ready.",
-   "reading": "Supabase: Not ready. Google AI Studio (Gemini): Ready. Vector index: its cron line is there. Its workflow W3: On a backup (it comes on after its workflow).",
+   "reading": "Supabase: Not ready. Google AI Studio (Gemini): Ready. Vector index: its cron line is there. Its workflow W3: Waiting (it comes on after its workflow).",
    "means": "Its check didn't pass; what depends on it waits.",
    "since": "2026-12-03T17:30:33+00:00",
    "tripped": "2026-12-03T18:15:02+00:00",
-   "stopped": ""
-  },
-  {
-   "key": "pf:nd:writing",
-   "level": "trip",
-   "process": "wf:W4",
-   "title": "Writing and judging (W4–W6, W8, W10): No source works, so queued; W5 gives a first look from what we hold.",
-   "reading": "No source works, so queued; W5 gives a first look from what we hold. No backup yet. 1. Anthropic (Claude): not ready.",
-   "means": "Nothing gives \"Writing and judging\", so queued; W5 gives a first look from what we hold.",
-   "since": "2026-12-06T09:00:39+00:00",
-   "tripped": "2026-12-06T09:45:01+00:00",
    "stopped": ""
   },
   {
@@ -57,57 +46,35 @@
    "stopped": "W1 (its tasks wait with it)"
   },
   {
+   "key": "svc:issue:686",
+   "level": "warning",
+   "process": "svc:commoncrawl",
+   "title": "Common Crawl's index isn't answering",
+   "reading": "RemoteDisconnected('Remote end closed connection without response')",
+   "means": "Calls to index.commoncrawl.org wait a little and try again by themselves; the system checks it on its own clock, and closes this when it answers.",
+   "since": "2026-12-07T10:15:30+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
    "key": "joblate:services_tick",
    "level": "warning",
    "process": "job:services_tick",
    "title": "Services & usage is late",
-   "reading": "due Dec 5, 12:17 PM UTC · last started Dec 5, 11:17 AM UTC",
+   "reading": "due Dec 6, 10:17 PM UTC · last started Dec 6, 9:17 PM UTC",
    "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-12-05T12:30:02+00:00",
+   "since": "2026-12-06T22:30:02+00:00",
    "tripped": null,
    "stopped": ""
   },
   {
-   "key": "joblate:got_it_tick",
+   "key": "joblate:frontier_tick",
    "level": "warning",
-   "process": "job:got_it_tick",
-   "title": "Did it arrive? is late",
-   "reading": "due Dec 3, 5:17 PM UTC · last started Dec 3, 4:17 PM UTC",
+   "process": "job:frontier_tick",
+   "title": "The index's upkeep (W0) is late",
+   "reading": "due Dec 7, 9:17 AM UTC · last started Dec 7, 8:17 AM UTC",
    "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-12-03T17:30:04+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "joblate:work_orders_tick",
-   "level": "warning",
-   "process": "job:work_orders_tick",
-   "title": "Work order reminders is late",
-   "reading": "due Dec 6, 12:17 AM UTC · last started Dec 5, 11:17 PM UTC",
-   "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-12-06T00:30:02+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "joblate:pay_wait_tick",
-   "level": "warning",
-   "process": "job:pay_wait_tick",
-   "title": "Payment reminders is late",
-   "reading": "due Dec 4, 7:17 PM UTC · last started Dec 4, 6:17 PM UTC",
-   "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-12-04T19:30:03+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "joblate:like_watch_tick",
-   "level": "warning",
-   "process": "job:like_watch_tick",
-   "title": "Like checks is late",
-   "reading": "due Dec 6, 8:17 AM UTC · last started Dec 6, 7:17 AM UTC",
-   "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-12-06T08:30:02+00:00",
+   "since": "2026-12-07T09:30:03+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -116,20 +83,20 @@
    "level": "warning",
    "process": "job:landmark_photos_tick",
    "title": "Landmark and place photos is late",
-   "reading": "due Dec 6, 9:17 AM UTC · last started Dec 6, 8:17 AM UTC",
+   "reading": "due Dec 7, 9:17 AM UTC · last started Dec 7, 8:17 AM UTC",
    "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-12-06T09:30:02+00:00",
+   "since": "2026-12-07T09:30:03+00:00",
    "tripped": null,
    "stopped": ""
   },
   {
-   "key": "joblate:sales_tick",
+   "key": "jobslow:guide_ondemand_tick",
    "level": "warning",
-   "process": "job:sales_tick",
-   "title": "Lead scores is late",
-   "reading": "due Dec 6, 9:17 AM UTC · last started Dec 6, 8:17 AM UTC",
-   "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-12-06T09:30:02+00:00",
+   "process": "job:guide_ondemand_tick",
+   "title": "Guides on demand is slow",
+   "reading": "109 s (usual 9)",
+   "means": "Its last run took 109 s against its usual 9 s (1 slow in a row): what follows it waits.",
+   "since": "2026-12-07T10:15:02+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -156,55 +123,11 @@
    "stopped": ""
   },
   {
-   "key": "ep:crawl/identity:count",
-   "level": "warning",
-   "process": "wf:W2",
-   "title": "/api/crawl/identity: received 3, accounted for 1",
-   "reading": "received 3, counted 1",
-   "means": "Its numbers can't be trusted until this is fixed: 2 record(s) it received weren't stored, updated, sent to Review or refused.",
-   "since": "2026-12-06T09:25:31+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "pf:nd:bulkemail",
-   "level": "warning",
-   "process": "site:needs",
-   "title": "Bulk email and digests: No source works, so waits.",
-   "reading": "No source works, so waits. No backup yet. 1. Amazon Web Services: not ready.",
-   "means": "Nothing gives \"Bulk email and digests\", so waits.",
-   "since": "2026-12-06T09:00:41+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "pf:nd:storage",
-   "level": "warning",
-   "process": "site:needs",
-   "title": "File storage: No source works, so uploads wait.",
-   "reading": "No source works, so uploads wait. 1. Cloudflare: not ready; 2. Amazon Web Services: not ready.",
-   "means": "Nothing gives \"File storage\", so uploads wait.",
-   "since": "2026-12-06T09:00:41+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "pf:svc:loc",
-   "level": "warning",
-   "process": "svc:loc",
-   "title": "Library of Congress isn't answering",
-   "reading": "No answer: Operation timed out after 15003 milliseconds with 0 bytes received.",
-   "means": "What needs this company waits; everything else runs.",
-   "since": "2026-12-06T09:00:32+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
    "key": "pf:svc:supabase",
    "level": "warning",
    "process": "svc:supabase",
-   "title": "Supabase: Awake, 958 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 288.0 h (about 6 an hour, done in ",
-   "reading": "Awake, 958 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 288.0 h (about 6 an hour, done in about 94 days). Without our key it refuses (locked down).",
+   "title": "Supabase: Awake, 1010 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 312.0 h (about 5 an hour, done in",
+   "reading": "Awake, 1010 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 312.0 h (about 5 an hour, done in about 102 days). Without our key it refuses (locked down).",
    "means": "What needs this company waits; everything else runs.",
    "since": "2026-12-03T17:30:16+00:00",
    "tripped": null,
@@ -222,46 +145,13 @@
    "stopped": ""
   },
   {
-   "key": "pf:svc:cloudflare",
+   "key": "ep:crawl/identity:count",
    "level": "warning",
-   "process": "svc:cloudflare",
-   "title": "Cloudflare: R2: Couldn't reach ….r2.cloudflarestorage.com from the server Turnstile: No answer: getaddrinfo() thread failed to start.",
-   "reading": "R2: Couldn't reach ….r2.cloudflarestorage.com from the server Turnstile: No answer: getaddrinfo() thread failed to start.",
-   "means": "What needs this company waits; everything else runs.",
-   "since": "2026-12-06T09:00:03+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "pf:svc:aws",
-   "level": "warning",
-   "process": "svc:aws",
-   "title": "Amazon Web Services: SES answered 0:",
-   "reading": "SES answered 0:",
-   "means": "What needs this company waits; everything else runs.",
-   "since": "2026-12-06T09:00:03+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "pf:svc:anthropic",
-   "level": "warning",
-   "process": "svc:anthropic",
-   "title": "Anthropic (Claude) isn't answering",
-   "reading": "No answer: getaddrinfo() thread failed to start.",
-   "means": "What needs this company waits; everything else runs.",
-   "since": "2026-12-06T09:00:03+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "pf:svc:google",
-   "level": "warning",
-   "process": "svc:google",
-   "title": "Google Cloud: Places: GOOGLE_PLACES_KEY is on Railway (the crawler's report).",
-   "reading": "Places: GOOGLE_PLACES_KEY is on Railway (the crawler's report). Each check costs about 3 cents, so it isn't called here. The crawler's calls in 30 days: 598, 0 failed; the last 24 minutes ago. Continue with Google: No answer: getaddrinfo() thread failed t",
-   "means": "What needs this company waits; everything else runs.",
-   "since": "2026-12-06T09:00:03+00:00",
+   "process": "wf:W2",
+   "title": "/api/crawl/identity: received 3, accounted for 1",
+   "reading": "received 3, counted 1",
+   "means": "Its numbers can't be trusted until this is fixed: 2 record(s) it received weren't stored, updated, sent to Review or refused.",
+   "since": "2026-12-07T01:46:04+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -289,15 +179,15 @@
   }
  ],
  "summary": [
-  "The whole system, the last 24 hours: uptime 97%.",
-  "1 trip raised; 52 alarms open now.",
+  "The whole system, the last 24 hours: uptime 96.7%.",
+  "10 trips raised; 41 alarms open now.",
   "Records: 0 in, 0 stored, 0 refused.",
-  "Nearest a cap: Google Places check at 15%."
+  "Nearest a cap: Google Places check at 17%."
  ],
  "releases_looked": [
   {
    "who": "the 10-minute job",
-   "at": "2026-12-06T10:20:01+00:00",
+   "at": "2026-12-07T10:21:02+00:00",
    "found": 0
   },
   {
