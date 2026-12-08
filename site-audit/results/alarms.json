@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T10:21:36.579Z",
+ "at": "2026-12-08T10:21:38.037Z",
  "open": [
   {
    "key": "job:staging_night_tick",
@@ -7,7 +7,7 @@
    "process": "job:staging_night_tick",
    "title": "Staging: the nightly full pass (job) failed",
    "reading": "Stopped: Uncaught PDOException: SQLSTATE[42000]: Syntax error or access violation: 1253 COLLATION 'utf8mb4_unicode_ci' is not valid for CHARACTER SET 'binary' in /home4/degraff1/public_html/traversence/app/lib/StagingSync.php:608\nStack trace:\n#0 /home4/de",
-   "means": "Its last run ended with a problem (6 in a row); what it does waits until it runs well again.",
+   "means": "Its last run ended with a problem (7 in a row); what it does waits until it runs well again.",
    "since": "2026-12-02T09:15:02+00:00",
    "tripped": "2026-12-04T09:15:02+00:00",
    "stopped": ""
@@ -46,13 +46,13 @@
    "stopped": "W1 (its tasks wait with it)"
   },
   {
-   "key": "svc:issue:686",
+   "key": "joblate:journeys_tick",
    "level": "warning",
-   "process": "svc:commoncrawl",
-   "title": "Common Crawl's index isn't answering",
-   "reading": "RemoteDisconnected('Remote end closed connection without response')",
-   "means": "Calls to index.commoncrawl.org wait a little and try again by themselves; the system checks it on its own clock, and closes this when it answers.",
-   "since": "2026-12-07T10:15:30+00:00",
+   "process": "job:journeys_tick",
+   "title": "Suggested journeys is late",
+   "reading": "due Dec 8, 9:17 AM UTC · last started Dec 8, 8:17 AM UTC",
+   "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
+   "since": "2026-12-08T09:30:02+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -68,35 +68,35 @@
    "stopped": ""
   },
   {
-   "key": "joblate:frontier_tick",
+   "key": "joblate:got_it_tick",
    "level": "warning",
-   "process": "job:frontier_tick",
-   "title": "The index's upkeep (W0) is late",
-   "reading": "due Dec 7, 9:17 AM UTC · last started Dec 7, 8:17 AM UTC",
+   "process": "job:got_it_tick",
+   "title": "Did it arrive? is late",
+   "reading": "due Dec 7, 10:17 AM UTC · last started Dec 7, 9:17 AM UTC",
    "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-12-07T09:30:03+00:00",
+   "since": "2026-12-07T10:30:03+00:00",
    "tripped": null,
    "stopped": ""
   },
   {
-   "key": "joblate:landmark_photos_tick",
+   "key": "joblate:pay_wait_tick",
    "level": "warning",
-   "process": "job:landmark_photos_tick",
-   "title": "Landmark and place photos is late",
-   "reading": "due Dec 7, 9:17 AM UTC · last started Dec 7, 8:17 AM UTC",
+   "process": "job:pay_wait_tick",
+   "title": "Payment reminders is late",
+   "reading": "due Dec 7, 10:17 AM UTC · last started Dec 7, 9:17 AM UTC",
    "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
-   "since": "2026-12-07T09:30:03+00:00",
+   "since": "2026-12-07T10:30:03+00:00",
    "tripped": null,
    "stopped": ""
   },
   {
-   "key": "jobslow:guide_ondemand_tick",
+   "key": "joblate:work_orders_tick",
    "level": "warning",
-   "process": "job:guide_ondemand_tick",
-   "title": "Guides on demand is slow",
-   "reading": "109 s (usual 9)",
-   "means": "Its last run took 109 s against its usual 9 s (1 slow in a row): what follows it waits.",
-   "since": "2026-12-07T10:15:02+00:00",
+   "process": "job:work_orders_tick",
+   "title": "Work order reminders is late",
+   "reading": "due Dec 7, 10:17 AM UTC · last started Dec 7, 9:17 AM UTC",
+   "means": "Its cron line is there, but the server didn't start it on time (the server's cron, or too many jobs at once); what it does waits.",
+   "since": "2026-12-07T10:30:03+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -123,11 +123,22 @@
    "stopped": ""
   },
   {
+   "key": "pf:svc:loc",
+   "level": "warning",
+   "process": "svc:loc",
+   "title": "Library of Congress isn't answering",
+   "reading": "No answer: Operation timed out after 15005 milliseconds with 0 bytes received.",
+   "means": "What needs this company waits; everything else runs.",
+   "since": "2026-12-08T09:00:34+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
    "key": "pf:svc:supabase",
    "level": "warning",
    "process": "svc:supabase",
-   "title": "Supabase: Awake, 1010 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 312.0 h (about 5 an hour, done in",
-   "reading": "Awake, 1010 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 312.0 h (about 5 an hour, done in about 102 days). Without our key it refuses (locked down).",
+   "title": "Supabase: Awake, 1064 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 336.0 h (about 5 an hour, done in",
+   "reading": "Awake, 1064 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 336.0 h (about 5 an hour, done in about 110 days). Without our key it refuses (locked down).",
    "means": "What needs this company waits; everything else runs.",
    "since": "2026-12-03T17:30:16+00:00",
    "tripped": null,
@@ -148,10 +159,10 @@
    "key": "ep:crawl/identity:count",
    "level": "warning",
    "process": "wf:W2",
-   "title": "/api/crawl/identity: received 3, accounted for 1",
-   "reading": "received 3, counted 1",
-   "means": "Its numbers can't be trusted until this is fixed: 2 record(s) it received weren't stored, updated, sent to Review or refused.",
-   "since": "2026-12-07T01:46:04+00:00",
+   "title": "/api/crawl/identity: received 10, accounted for 1",
+   "reading": "received 10, counted 1",
+   "means": "Its numbers can't be trusted until this is fixed: 9 record(s) it received weren't stored, updated, sent to Review or refused.",
+   "since": "2026-12-08T03:16:11+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -179,15 +190,15 @@
   }
  ],
  "summary": [
-  "The whole system, the last 24 hours: uptime 96.7%.",
-  "10 trips raised; 41 alarms open now.",
+  "The whole system, the last 24 hours: uptime 97%.",
+  "5 trips raised; 42 alarms open now.",
   "Records: 0 in, 0 stored, 0 refused.",
-  "Nearest a cap: Google Places check at 17%."
+  "Nearest a cap: Google Places check at 20%."
  ],
  "releases_looked": [
   {
    "who": "the 10-minute job",
-   "at": "2026-12-07T10:21:02+00:00",
+   "at": "2026-12-08T10:21:02+00:00",
    "found": 0
   },
   {
