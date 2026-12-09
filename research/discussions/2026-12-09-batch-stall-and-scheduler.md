@@ -131,3 +131,12 @@ Evidence for items 4 and 6 (Jason's inbox, 2026-12-09): Bluehost and the schedul
 
 1 (in progress) → 2 and 3 (stop silent failure) → 8 part 1 → 6 (remove the likeliest cause) → 4 (evidence from the host) → 5 → 7.
 Release #440's result decides how urgent 6 is.
+
+## Approvals (Jason, 2026-12-09)
+
+- Items 1–6: "Yes build 1 - 6, wait for 7." Item 8: "Item 8 is approved to build" (both parts; part 2 only if still wanted
+  after part 1). Item 7 waits for Jason.
+- **Builder sessions, today only:** "I am authorizing you to be able to answer the requests for the builder session today
+  and only for the anticipated outline of work we've started today." The CEO session (session_01CXLi5ikaekh9wqHbiZfE3e)
+  may answer a builder's go-ahead (merge its PR, send its release, run its live read) on 2026-12-09 UTC, for items 1–6
+  and 8 of this list only. Anything outside that outline, or after today, goes back to Jason.
