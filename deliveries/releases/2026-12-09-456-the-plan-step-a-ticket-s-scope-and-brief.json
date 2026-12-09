@@ -6,13 +6,13 @@
     "zip": "plan-step.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-09 20:47:55",
-    "staged_at": null,
+    "staged_at": "2026-12-09 20:47:56",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -38,7 +38,29 @@
         }
     },
     "migrations": [],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2026-12-09T20:47:57+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "4 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2026-12-09T20:44:37+00:00",
@@ -64,6 +86,11 @@
             "at": "2026-12-09T20:47:55+00:00",
             "by": 0,
             "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-09T20:47:57+00:00",
+            "by": 0,
+            "msg": "Put on staging (4 files); its checks passed."
         }
     ]
 }
