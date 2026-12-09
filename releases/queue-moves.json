@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": "218",
-   "record": {
-    "kind": "incident",
-    "body": "R7: the before-and-after check (release #408) \u00b7 2026-12-03 21:16 UTC withdrew this ticket's release, comparing the new /admin/config/identity (not in the live manifest) against its fallback page; a system defect, not a session's \u00b7 evidence: https://github.com/degraffics/traversence/actions/runs/47204118528 \u00b7 action: the check fix 'a section missing from the live manifest is new' (move 700), next batch",
-    "role": ""
-   },
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "n": 763,
-   "at": "2026-12-03T21:40:31Z"
-  },
-  {
    "new": {
     "gauge": "area:control-board",
     "what": "Before-and-after check: a section missing from the live manifest is new, never a drop",
@@ -4303,7 +4292,19 @@
    },
    "n": 1162,
    "at": "2026-12-09T14:29:58Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "new": {
+    "gauge": "area:records",
+    "what": "One scheduler dispatcher instead of 46 cron lines: fast (every minute: triggered, then critical), routine (every 15 min), heavy (nightly window), each locked; priority classes, fastest first with ageing, a 50-second run budget, short outside-call timeouts, a circuit breaker with alarm and ticket, crash recording (item 6; suggest a change to R35 / Scheduler)",
+    "why": "Jason 2026-12-09 approved building items 1\u20136 of research/discussions/2026-12-09-batch-stall-and-scheduler.md",
+    "source": "",
+    "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)"
+   },
+   "n": 1163,
+   "at": "2026-12-09T14:30:01Z"
   }
  ],
- "last_n": 1162
+ "last_n": 1163
 }
