@@ -130,6 +130,22 @@ on the list as prevention, but is no longer the likeliest cause of this stall.
    Set: decisions/0179 (Piece 2's types and stages, approved 2026-11-25), 0182 Settled 1 (stall times by priority),
    `TeamRunner::order`. **Suggest a change to decisions/0179** (the status words and the order of work).
 
+9. **The system learns from corrections** (Jason, 2026-12-09). Today a correction's lesson stays in a record nothing reads,
+   so the same errors recur (wrong roles, empty Briefs, no priority, stale claims, useless drafts).
+   (1) Every correction made through the queue carries an error type from a fixed list (wrong role, empty Brief, no Done
+   when, no priority, stale claim, bad draft, wrong stage; new types added as they appear) and the role or step that
+   made it. (2) The Team's daily audit (`team_audit_tick`, which has never run: find why and fix it, moved here from item
+   7) tallies them by type and by role or step. (3) The second correction of a type opens one ticket, "make this a check
+   or rule", for the owning role by tier. (4) The fix goes into the PM's code or rules (a check, a gate, a mapping fix, a
+   charter line, a rule in `rules.json`), never only a note; a rule change follows the tier and the rules fingerprint.
+   (5) Corrections of that type are measured; one that returns reopens the ticket. (6) **The PM's status report is the
+   gauge** (Jason: "a way to gauge what logic needs to be changed for the PM/agent to work better"): it shows the tally
+   and trend by type and by role or step, which checks it blocked, which drafts failed and why, and names the PM or
+   agent logic each pattern points to, so each report proposes its own logic changes (tickets, by tier) and the CEO's
+   review shrinks until review-first can be turned off.
+   Set: R0 (Jason 2026-12-03), the incident record format, `team_audit_tick`, `rules.json` (0182 release 4), the rules
+   fingerprint (0182's note). New: typed corrections, the tally, repeat → ticket, the measure, the report as gauge.
+
 **How these are built (Jason, 2026-12-09: "have batch API do the heavy lifting").** Already set in 0182 §2.1: drafting is
 batch work, never a session's; a session only applies, tests and sends. So each item's code is drafted by a site batch
 job from the files it touches (about $0.02–0.10 each, from the $50 API month), and a short builder session applies the
