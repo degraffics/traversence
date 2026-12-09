@@ -17,8 +17,10 @@ jobs:
       - name: Read the two folders
         env:
           HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
+          CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
         run: |
-          [ -n "$HEALTH_TOKEN" ] || { echo "No HEALTH_TOKEN secret."; exit 1; }
+          if [ -z "$HEALTH_TOKEN" ] && [ -n "$CHECK_ACCOUNTS" ]; then HEALTH_TOKEN=$(printf '%s' "$CHECK_ACCOUNTS" | python3 -c "import json,sys;print(json.load(sys.stdin).get('health_token',''))"); fi
+          [ -n "$HEALTH_TOKEN" ] || { echo "Neither HEALTH_TOKEN nor CHECK_ACCOUNTS (health_token) is set."; exit 1; }
           curl -sS --max-time 120 -A 'traversence-stray-folders' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/health.php?part=stray_folders' -o out.json -w 'HTTP %{http_code}\n'
           python3 - <<'PY'
           import json
