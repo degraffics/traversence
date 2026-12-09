@@ -223,3 +223,6 @@ Under #628: (1) every step chains on its event (plan set → draft; answer → c
 Live → verify), (2) the Team's backstop every 5 minutes as 0182 Settled 1 says (it was */24), (3) up to 3 collects per run
 within the limits, (4) a fast lane for Critical tickets on the regular API (logged, inside the $40 AI cap). Safety unchanged:
 review-first on, check before apply, Tier 4 gates, the folder boundary, lease locks.
+Jason, 2026-12-09 22:40 UTC: "yes, regular API for fast quick work, otherwise batch it." Ticket drafts on the way to a
+release use the regular Messages API (logged, inside the $40 AI cap, batch as the fallback near the cap); bulk and
+non-urgent work (item 10's review, research) stays on the Batch API.
