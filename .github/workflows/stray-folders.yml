@@ -1,0 +1,27 @@
+# Read-only look at the two stray folders in the web root (CEO queue move 1187, Jason 2026-12-09): asks
+# /api/health.php?part=stray_folders (StrayFolders: cPanel's Fileman API, names, sizes, dates, and what points at them) and
+# prints the answer in this run's log. Run by hand by a build session. Changes nothing on the site.
+name: Stray folders (read)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the two folders
+        env:
+          HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
+        run: |
+          [ -n "$HEALTH_TOKEN" ] || { echo "No HEALTH_TOKEN secret."; exit 1; }
+          curl -sS --max-time 120 -A 'traversence-stray-folders' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/health.php?part=stray_folders' -o out.json -w 'HTTP %{http_code}\n'
+          python3 - <<'PY'
+          import json
+          d = json.load(open('out.json')).get('stray_folders', {})
+          print(json.dumps(d, indent=1)[:60000])
+          PY
