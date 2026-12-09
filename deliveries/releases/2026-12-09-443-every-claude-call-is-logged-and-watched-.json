@@ -1,0 +1,59 @@
+{
+    "id": 443,
+    "title": "Every Claude call is logged and watched, and the batch reports through ServiceHealth and never ends while Claude holds its results",
+    "why": "Queue moves 1159 and 1160 (tickets #604 and #605; research/discussions/2026-12-09-batch-stall-and-scheduler.md items 2 and 3). The batch path called Claude with its own curl and told no one, so 22 failed looks opened no issue and no alarm. Now every BatchRun call asks ServiceHealth first (a held host is not called, and no try is used) and tells it after (a failure opens or feeds the issue, an answer closes the back-off), like AiClient. A reach, fetch or save failure backs off while Claude still holds the results (29 days); past its window (release #441's rule, 30 looks and 3 hours) it raises one alarm and one incident on the ticket, looks hourly, and ends only after 28 days, at the real cost, with an incident. Every Claude call (AI Assist, guides, research, image reading and the batch) is one row in a new call log (ai_call_log: time, caller, via, result, code, kind, tokens, cost), is judged after each call (5 failed in a row, or 25% of 10+ calls in 24 hours: one warning on the Claude part, cleared by the next answer), and the Control Board's Claude (AI) card now reads spend against the cap and how the calls are going, instead of 'not checked yet'. The monthly services report gains a Claude calls line. The call log table is created by the code itself, follows live on staging, and is in the data pipeline group of DataMove. No visitor-visible change.",
+    "proposals": "",
+    "zip": "claude-calls-604-605.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/DataMove.php": {
+            "sha": "3705282b0fd87d3022d3f546d5dfc91b501e4575d9dfa6a3c77979fc9cb63ff2",
+            "size": 10845,
+            "live_was": "f12ef888a4f2804baeb2da7ad21c92a5e0aec1e3274d3ebd7b09a79e2845e833"
+        },
+        "app/lib/BatchRun.php": {
+            "sha": "999f0e09c9fa909c1ade8ed689e5048b32c151a2c56744424e0a54a98bf54aa0",
+            "size": 28900,
+            "live_was": "9f218dfa7f6b92a8b1b7c680bd03d9c1ed4a5bc1460cc5e800babb5758b3fa5c"
+        },
+        "app/lib/ClaudeCalls.php": {
+            "sha": "6f305ba641e9e3dbd1d300326175eac65ce380d51c3976f4320ba5f73d7f70b0",
+            "size": 12886,
+            "live_was": null
+        },
+        "app/lib/ControlGauges.php": {
+            "sha": "ed43e0b8d6fd7bcffdd3917f57b7eb9ef529b8a4a274e48ae190ca632a1949ec",
+            "size": 46393,
+            "live_was": "905852d417de4bc9049438fc1a077ac8a9fcea314e09907234735e0eef7847c5"
+        },
+        "app/lib/AiClient.php": {
+            "sha": "f6472b3a223b931d82f6f98e8939f086ce8d6e7c6621493e8a99b35cba894b7f",
+            "size": 39761,
+            "live_was": "7c2f03f30b28a76ad00617dc71ecb671ed07a900bb96e94c5b0a82dd95413298"
+        },
+        "app/lib/Services.php": {
+            "sha": "fa1a1bda6902eb1089cefa75d0fd9800bebcff5491267c540406edf06e8588d6",
+            "size": 13362,
+            "live_was": "8f7ea5b6be9d455bedbdeacfc57c4faf04af5b4b8dc37ec85da09fadc569c2f3"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-09T15:11:19+00:00",
+            "by": 0,
+            "msg": "Uploaded claude-calls-604-605.zip: 6 files."
+        }
+    ]
+}
