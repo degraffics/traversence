@@ -1,0 +1,59 @@
+{
+    "id": 460,
+    "title": "The draft chain runs on its events; up to 3 collects a run; a fast lane for Critical drafts",
+    "why": "Jason, 2026-12-09: \"go ahead with all four; cut out anything that waits; focus on speed and safety\" (#628 items 1, 3, 4; decisions/0182 Settled 1 and 2). (1) Event chaining: a plan set (queue.py plan) sends the ticket's draft at once (TeamRunner::onPlan, under the Team's switch, lease and budget); a passing draft records its review request for the CEO role at once ('Draft review requested'), answered when the review is recorded; 'Draft review: approved' starts the apply at once (already so, verified); a release Live (Implementation -> Confirmation) starts the verify call at once when the ticket has steps to confirm (TaskCall::onLive; a refusal said on the ticket once a day). (3) Up to 3 collect calls a run (was 1), 12 a day (was 6), one per ticket a day, and no more than 3 started within a call's 20 minutes (the Claude Max ceiling of Settled 2); a cap that holds an ask is said on the ticket. (4) Critical tickets (no marker existed: priority 1 and an open Trip alarm linked through the ticket's or its Audit parent's audit key, per the CEO's instruction) draft on the regular Messages API through AiClient (feature pm_draft on AI use, inside the $40 AI cap, logged in ai_call_log, cost in ai_jobs), with the batch job's own prompt and format, saved and recorded as a batch answer and checked at once; anything else, or a Critical ticket the AI cap or the switch refuses, stays on the Batch API. Safety unchanged: review-first on, the check before apply, Tier 4 routing, the folder boundary, the lease. No visitor-visible change.",
+    "proposals": "",
+    "zip": "speed-chain.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/GaugeTasks.php": {
+            "sha": "6941e50deafa210ffc2ed39a2dc61eea78f0e77c18b875db286002aae68ebdb7",
+            "size": 83360,
+            "live_was": "cfcca5253ff5dd79a7999c9130f4100c2975164ccdfe24287ff1273e5b44e774"
+        },
+        "app/lib/DraftCheck.php": {
+            "sha": "3f9ccf83573b2cc22dc940f719add042f5655a763d1f60239fa92cf1b907d5aa",
+            "size": 40489,
+            "live_was": "bb89c63630927e244d0439223a875dc7d366cd0c73342ef97c4a1dc8d5f1e91b"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "2da03daebfbe8836a8375c44367473ba14034e91d60445b23beb2b5eb4de2c42",
+            "size": 266236,
+            "live_was": "111ac384938db758025b2636c831f433de9c2a306d67448b410296d8dab7bd33"
+        },
+        "app/lib/BatchRun.php": {
+            "sha": "7bfa016948795e793ddf5a627063f6e738eaaf43fb281424f485f5e9017a46dc",
+            "size": 36360,
+            "live_was": "a27bb28704c777a4b3de3741dfd7c570da78e75ac5f0e7c2d5717d2079690ce2"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "b3c7be91d7184a2d8f0cfce69a7bf09aee16fcc2f80b50df28ec9be3da268fa2",
+            "size": 24069,
+            "live_was": "8dcce87c1c7468e8ed27c70074ee95be54249759e7db5694196a86d61817f691"
+        },
+        "app/lib/AiClient.php": {
+            "sha": "22887a5cc813ce90eed29253843251811cfffe5d7e7fea5ab8493b262bd05cc9",
+            "size": 42204,
+            "live_was": "f6472b3a223b931d82f6f98e8939f086ce8d6e7c6621493e8a99b35cba894b7f"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-09T22:29:46+00:00",
+            "by": 0,
+            "msg": "Uploaded speed-chain.zip: 6 files."
+        }
+    ]
+}
