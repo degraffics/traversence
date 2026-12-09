@@ -1,21 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hURHTdhUJJnGjGfgc)",
-   "new": {
-    "gauge": "area:admin",
-    "what": "Admin links that open staging or a file land on raw JSON when they fail (seen 2026-12-04 00:20 UTC on staging.trvgo.us)",
-    "why": "Live harm (R24, R26): Open staging (api.php?action=enter) and downloads return Response::error JSON to the browser with no way forward; blocks reviewing #410. Launch Checklist: the release review path.",
-    "source": "",
-    "goal": "",
-    "priority": "1",
-    "done_when": "enter/download/report/doc failures show a page or TvAsk notice with try again, back and our team; tools/release-tests/nav-fail.php passes"
-   },
-   "take": true,
-   "n": 847,
-   "at": "2026-12-04T00:27:05Z"
-  },
-  {
    "session": "Session (session_01CXLi5kbML81JpY5Q6CrGHK)",
    "id": 236,
    "take": true,
@@ -4274,7 +4259,15 @@
    },
    "n": 1246,
    "at": "2026-12-09T23:06:26Z"
+  },
+  {
+   "session": "PM task call (370-261209230503)",
+   "id": 370,
+   "scope": "app/admin/control-console.php, website/js/admin-control.js, app/admin/tools.php, app/ui/faq.md, tools/queue-table-tests/table.php",
+   "build_brief": "control-console.php: TV_WQ_SECTIONS gains phase groups (Planning, Building, Implementation, Confirmation, Waiting on approval, Stuck) beside Needs Founder; tv_cb_wq_trow places each open ticket in its phase group (one mapping from stage/state); closed (Confirmed/Live, withdrawn) land in Done only, no 7-day cutoff; tv_cb_wq_sections/tv_cb_wq_list return rows per group; 'counts' gives every group's count; tv_cb_wq_list takes sort/dir and orders rows server-side (id, title, role, area, stage, age, due).\ntools.php: config/wq 'list' passes sort and dir through to tv_cb_wq_list.\nadmin-control.js: wqtInit/wqtLoad/wqtRow draw each phase as a folding group with its count and a Done fold; every column heading sorts (tap toggles asc, desc, server order; marked in aria-sort) via wqtQ sort/dir, kept on reload; same behaviour as tv-table.js standard; cards on a phone.\ncontrol-console.php CSS block (line ~2113): group header, sort arrows, 390px rules.\nfaq.md: entry on Done view, phase groups, sorting.\nTests: extend tools/queue-table-tests/table.php (phase mapping, Done exclusion from working groups, sort orders, counts); then check at 1280 and 390 with no sideways scroll.",
+   "n": 1247,
+   "at": "2026-12-09T23:06:28Z"
   }
  ],
- "last_n": 1246
+ "last_n": 1247
 }
