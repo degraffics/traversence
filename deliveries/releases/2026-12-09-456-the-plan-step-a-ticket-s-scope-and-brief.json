@@ -1,0 +1,49 @@
+{
+    "id": 456,
+    "title": "The plan step: a ticket's scope and brief, and the PM answers 'Draft needs the Project Manager'",
+    "why": "Since release #455 DraftCheck sends #370, #372, #373, #374 back with 'Draft needs the Project Manager: its plan names no file of the site' and nothing answered it: no move set in_scope or build_brief. Now queue.py plan sets them (moves scope, build_brief; each recorded on the ticket, a scope answers the open ask), and the Team's draftBatch answers an open ask itself with one PM collect task call (pm_task_calls; one per ticket per UTC day, six a day in all; only for 'names no file' and 'lacks a Brief'), whose session reads the live mirror, names the files and writes the brief with queue.py plan. A task call may set a plan only as the ticket's running collect call. No visitor-visible change.",
+    "proposals": "",
+    "zip": "plan-step.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/GaugeTasks.php": {
+            "sha": "cfcca5253ff5dd79a7999c9130f4100c2975164ccdfe24287ff1273e5b44e774",
+            "size": 83084,
+            "live_was": "34c31c143982c7b75aa6f3707c9f2e6a6a98fd9a1b73cf7587d7a17e4c5ff746"
+        },
+        "app/lib/DraftCheck.php": {
+            "sha": "f447713635aa0291ab2a1e270bf32f21679379c88de68560d45972ef111337e4",
+            "size": 33687,
+            "live_was": "ef9b930c3dc30f413aee4dd28efdb86ec4296d41ebccaba671889edf98ffb9c0"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "111ac384938db758025b2636c831f433de9c2a306d67448b410296d8dab7bd33",
+            "size": 263872,
+            "live_was": "0e5a8bff2370a1813d2cdb3ea68a9bc23d1f7cd9eedcb97cc49b1fe3d995d793"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "8ccfcd84ec1813988f2a44eace98ee85d3c865a12411fdeb0f75175424ebf405",
+            "size": 21284,
+            "live_was": "01840e557e7da905b22c9fa91aaa6a58a14c50845ac538502a47bad235c0bada"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-09T20:44:37+00:00",
+            "by": 0,
+            "msg": "Uploaded plan-step.zip: 4 files."
+        }
+    ]
+}
