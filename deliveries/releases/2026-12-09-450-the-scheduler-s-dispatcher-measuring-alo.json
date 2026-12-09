@@ -1,0 +1,59 @@
+{
+    "id": 450,
+    "title": "The scheduler's dispatcher, measuring alongside the cron lines",
+    "why": "Ticket #608 (research/discussions/2026-12-09-batch-stall-and-scheduler.md item 6, approved by Jason 2026-12-09): one dispatcher instead of 46 cron lines, in three classes with their own expiring locks: Fast every minute (woken work, then the critical jobs), Routine every 15 minutes, Heavy nightly 1-5 am Arizona. Each job keeps its own schedule; within a class the fastest go first by measured average, with ageing and the put-off ones first; a 50-second budget on Fast; each job its own process under a kill timer, keeping its own job_runs records; two fails or overruns in a row set a job aside with back-off (10 minutes doubling to 6 hours), one alarm and one ticket; a dispatcher that died mid-job records the crash against that job. Release 1 of 2: the three dispatcher lines are added by the Scheduler through cPanel's API (Scheduler::sync, R35) and only plan each run and record it (dispatch_runs), running nothing; the 46 jobs' own lines still run them. Release 2 switches the lines over, with Undo. Tests: tools/dispatch-tests/r1.php, 48 checks on MariaDB. No visitor-visible change.",
+    "proposals": "",
+    "zip": "sched-dispatch-1.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/scripts/dispatch_routine.php": {
+            "sha": "84c6b1462b5362a01edd7f15816bc9cd542c016b5903cb9e3779caeb2782ea57",
+            "size": 804,
+            "live_was": null
+        },
+        "app/scripts/dispatch_fast.php": {
+            "sha": "06588efde2447a85f73a15f5c7241cc2e7459412489d832845576dc66a735371",
+            "size": 782,
+            "live_was": null
+        },
+        "app/scripts/dispatch_heavy.php": {
+            "sha": "c5e94b4c909f6371b969455c185866bda3d8eaa2e83a9c208f7173d4e64c75f1",
+            "size": 809,
+            "live_was": null
+        },
+        "app/lib/Scheduler.php": {
+            "sha": "8282a83a8912d2d0f27bbccc01e0d71c1c25b4453cb200f59a362e679f457ee8",
+            "size": 40750,
+            "live_was": "d5e8cb58a27896bc06bc837f6f84fcc263a9a5eb6bf53d99a4c35efc54c7f22b"
+        },
+        "app/lib/Dispatcher.php": {
+            "sha": "aa0f8cc6858d995600e7721ed9cce74d86e81623ddffd1910f4656b64f8b3205",
+            "size": 26264,
+            "live_was": null
+        },
+        "app/lib/staging-tables.php": {
+            "sha": "e5d00f4632225623a09b8c4a9d05dca65924d02e877ac7c15fa5ad9a5f5ecc2c",
+            "size": 33208,
+            "live_was": "19bc61b0c74e4883bc32398fb7e13d260ac0caaaff1ce9d67fd3a169cd3fc842"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-09T17:14:02+00:00",
+            "by": 0,
+            "msg": "Uploaded sched-dispatch-1.zip: 6 files."
+        }
+    ]
+}
