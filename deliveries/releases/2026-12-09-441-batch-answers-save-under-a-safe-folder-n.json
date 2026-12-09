@@ -6,13 +6,13 @@
     "zip": "r1158b-batch-answer-path.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-09 14:34:45",
-    "staged_at": null,
+    "staged_at": "2026-12-09 14:34:46",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -30,7 +30,44 @@
     "migrations": [
         "app/migrations/2026-12-09_ai_batches_collect_22_again.sql"
     ],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2026-12-09T14:34:47+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "1 checked"
+            ],
+            [
+                "Migrations only add",
+                true,
+                "1 checked"
+            ],
+            [
+                "Data changes have a reason",
+                true,
+                "2026-12-09_ai_batches_collect_22_again.sql change rows: ai_batches rows 1-22 failed again only because the answer folder name was refused; their answers are still at Claude (29 days), so they are set back to sent (tries 0, look now) to collect them; the site copies the table first, with Restore. (a copy of every table they touch is kept first)"
+            ],
+            [
+                "Migrations ran on staging",
+                true,
+                "Ran 2026-12-09_ai_batches_collect_22_again.sql"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2026-12-09T14:31:36+00:00",
@@ -56,6 +93,11 @@
             "at": "2026-12-09T14:34:45+00:00",
             "by": 0,
             "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-09T14:34:47+00:00",
+            "by": 0,
+            "msg": "Put on staging (2 files); its checks passed."
         }
     ]
 }
