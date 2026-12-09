@@ -193,3 +193,14 @@ Release #440's result decides how urgent 6 is.
   and only for the anticipated outline of work we've started today." The CEO session (session_01CXLi5ikaekh9wqHbiZfE3e)
   may answer a builder's go-ahead (merge its PR, send its release, run its live read) on 2026-12-09 UTC, for items 1–6
   and 8 of this list only. Anything outside that outline, or after today, goes back to Jason.
+
+## Item 7 folded (Jason, 2026-12-09)
+
+- The stale "Still missing…" line (move 1123) folds into **item 8 part 1**: "Waiting on…" is computed live from the ticket,
+  replacing the stored hold text.
+- Today's pre-flight holds (the vector index / Supabase since Dec 3; scheduled jobs) fold into **item 5**: a red pre-flight
+  line opens its own ticket.
+- Done: FounderMail (release #448). Moved: the Team's daily audit (item 9); stale claims (items 8 and 10); alarm emails (item 5).
+- **Item 7 now holds two small items, waiting for Jason's go:** identify and remove the unused `public_html/website_b4762934/`
+  and `public_html/website_b8a47050/`; and let the site read new messages for Jason (releases/batch.json) within minutes
+  instead of waiting for a session to regenerate gauges.json.
