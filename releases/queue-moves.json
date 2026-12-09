@@ -3,20 +3,6 @@
   {
    "new": {
     "gauge": "area:control-board",
-    "what": "Before-and-after check: a section missing from the live manifest is new, never a drop",
-    "why": "Release #408 (#218 company identity) withdrew itself on staging 2026-12-03 21:16 UTC: /admin/config/identity is a section #218 adds (absent from live manifests.php's 'config' block), so the before look read the fallback Control Board and the check saw cards 67->3, rows 56->0, a list 200->0 as missing data. also_changes can't name a drop to 0 (beforeafter.mjs fewerNamed). Fix in the check (R0): a page whose section isn't in the live manifest before, or that the release names as new, is compared as new (its standards checked; no drop or drift against the fallback). Evidence: https://github.com/degraffics/traversence/actions/runs/47204118528 ; site-audit/results/beforeafter/screens/408/. R5: blocks #218 (Launch Checklist F.6, payments go-live). Owner: Release & QA Engineering Lead (0180 G1). Replaces intake draft move 700 (filed there in error).",
-    "source": "CEO and session manager, 2026-12-03 ~21:40 UTC",
-    "goal": "",
-    "priority": "1",
-    "done_when": "Release #408's page set compared again passes with /admin/config/identity read as new; a test covers a new manifest section"
-   },
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "n": 764,
-   "at": "2026-12-03T21:41:00Z"
-  },
-  {
-   "new": {
-    "gauge": "area:control-board",
     "what": "Intake follows 0180 G11: only the Founder's drafts and Tier 5 wait for him",
     "why": "TicketIntake::fromSession holds a session's draft of Tier 3+, a territory or a conflict 'for the Founder under New tickets'. 0180's G11 note: 'nothing is queued until Jason approves' covers only his own drafts and true Tier 5; other tickets follow their tier. Fix: session drafts below Tier 5 are queued by their tier (Tier 3-4 to their lane's review), never parked on the Founder. Also: queue.py and the PM agent can discard a session's own intake draft with its reason, so drafts filed in error (moves 680, 700 and the six incident drafts of 2026-12-03 ~21:20 UTC, moves 701-714) are cleared in code when this ships, without asking Jason to press Discard. Owner: Project Manager (8), with the Release & QA Engineering Lead. Cite 0180 G11.",
     "source": "CEO, 2026-12-03 ~21:40 UTC",
@@ -4304,7 +4290,19 @@
    },
    "n": 1163,
    "at": "2026-12-09T14:30:01Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Queue truth, part 1 (item 8): 'Working' only while there's activity; 'Waiting on\u2026' with its reason; late and stalled as flags; priority Critical / Urgent / Due / Routine with the pick order Critical, Urgent, overdue and due date, Routine oldest first; the PM sets a priority on every new ticket; a Special request tag. Drafted by batch, applied by a builder",
+    "why": "Jason 2026-12-09: refresh the priorities and statuses, two parts, batch does the heavy lifting; research/discussions/2026-12-09-batch-stall-and-scheduler.md item 8; needs the ADR manager's check (suggest a change to decisions/0179)",
+    "source": "",
+    "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)"
+   },
+   "n": 1164,
+   "at": "2026-12-09T14:56:08Z"
   }
  ],
- "last_n": 1163
+ "last_n": 1164
 }
