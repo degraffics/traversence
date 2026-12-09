@@ -93,12 +93,12 @@ $t('the page says Not passed', str_starts_with(TeamVet::lastWords($pdo, $role('p
 $pdo->exec("DELETE FROM admin_permissions WHERE action = 'team.gate'"); $fresh->setValue(null, null);
 
 // ---- the runner mid-run: asked to try again, nothing made
-$other = new PDO('mysql:host=127.0.0.1;dbname=lv_main', 'tv', 'tv'); $other->query("SELECT GET_LOCK('team_tick', 0)");
+$other = new PDO('mysql:host=127.0.0.1;dbname=lv_main', 'tv', 'tv'); TeamRunner::ensure($pdo); $other->exec("REPLACE INTO team_settings (k, v, who, at) VALUES ('tick_lock', 'another0run00000', 'another run', UTC_TIMESTAMP())");   // another run's lease (#604)
 $before = $n('SELECT COUNT(*) FROM control_gauge_tasks');
 $m = $refused(fn () => TeamVet::run($pdo, $role('project-manager'), $J));
 $t('while the runner is mid-run: try again in a minute, nothing made', str_contains($m, 'try again in a minute') && $n('SELECT COUNT(*) FROM control_gauge_tasks') === $before);
-$other->query("SELECT RELEASE_LOCK('team_tick')"); $other = null;
-$t('and the lock is given back after every test', (int) $pdo->query("SELECT IS_FREE_LOCK('team_tick')")->fetchColumn() === 1);
+$other->exec("DELETE FROM team_settings WHERE k = 'tick_lock'"); $other = null;
+$t('and the lock is given back after every test', (int) $pdo->query("SELECT COUNT(*) FROM team_settings WHERE k = 'tick_lock'")->fetchColumn() === 0);
 
 // ---- cost and AI access, in words
 $t('AI access: code only, $0 a step, its limit, the paid path off', str_contains(TeamVet::aiWords($pdo, $role('project-manager')), 'Code only, at $0.00 a step') && str_contains(TeamVet::aiWords($pdo, $role('project-manager')), 'limit this month is $0.00') && str_contains(TeamVet::aiWords($pdo, $role('project-manager')), 'stays off until'));
