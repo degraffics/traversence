@@ -21,7 +21,15 @@ jobs:
           [ -n "$HEALTH_TOKEN" ] || { echo "No HEALTH_TOKEN secret."; exit 1; }
           curl -sS --max-time 120 -A 'traversence-stray-folders' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/health.php?part=stray_folders' -o out.json -w 'HTTP %{http_code}\n'
           python3 - <<'PY'
-          import json
+          import json, datetime, collections
           d = json.load(open('out.json')).get('stray_folders', {})
-          print(json.dumps(d, indent=1)[:60000])
+          day = lambda t: datetime.datetime.utcfromtimestamp(t).strftime('%Y-%m-%d') if t else ''
+          for n, f in (d.get('folders') or {}).items():
+              top = collections.Counter(x['path'].split('/')[2] for x in f['files'])
+              print(n, '| files', sum(1 for x in f['files'] if x['type'] == 'file'), '| dirs', f['dirs'], '| bytes', f['bytes'], '| oldest', day(f['oldest']), '| newest', day(f['newest']), '| truncated', f['truncated'], '| error', f['error'])
+              print('  top level:', dict(top))
+              print('  top-level files:', [(x['path'].split('/')[2], x['size'], day(x['mtime'])) for x in f['files'] if x['type'] == 'file' and x['path'].count('/') == 2])
+          for k in ('domains', 'htaccess'): print(k, json.dumps(d.get(k)))
+          print('web_root', [(e['name'], e['type'], day(e['mtime'])) for e in (d.get('web_root') or {}).get('entries', [])], (d.get('web_root') or {}).get('error'))
+          print('referenced', d.get('referenced'), '| complete', d.get('complete'))
           PY
