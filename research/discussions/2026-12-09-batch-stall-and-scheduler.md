@@ -146,6 +146,26 @@ on the list as prevention, but is no longer the likeliest cause of this stall.
    Set: R0 (Jason 2026-12-03), the incident record format, `team_audit_tick`, `rules.json` (0182 release 4), the rules
    fingerprint (0182's note). New: typed corrections, the tally, repeat → ticket, the measure, the report as gauge.
 
+10. **One organized queue: review, consolidate, retire** (Jason, 2026-12-09: "every one needs to be reviewed, slotted as
+   under review and then once a new ticket consolidating like actions gets a new ticket issued in proper priority and the
+   old tickets should be phased out and deleted once new ticket is complete"). The queue today: 558 tickets, 470 in
+   Planning, 52 on hold, 275 marked P1, 63 with no owner, no goal grouping; discussions sit beside it.
+   (1) **Under review:** every open ticket is marked Under review (a status from item 8), so agents stop working it while
+   it's reviewed; tickets with a release in flight (Building with a release, Implementation), Resolutions waiting for
+   Jason and anything Critical keep running.
+   (2) **Review by batch:** the Batch API reads every ticket's words and history (about $3–5 for all) and proposes groups
+   of like actions: each group a new consolidated ticket (goal, Done when, priority by item 8's levels, owner by tier,
+   the old tickets it replaces); plus "already done (evidence)" and "no longer needed (why)".
+   (3) **CEO review first**, then code applies it: the new tickets are issued in proper priority; each old ticket reads
+   "Consolidated into #N" and leaves the active queue.
+   (4) **Retire when done:** when the new ticket is confirmed done, its old tickets are retired. Kept as History rather
+   than erased (R3, and item 9 learns from them), hidden from every list; Jason's word is "deleted", so a hard delete
+   is open for his ruling.
+   (5) **From then on:** Goal → project/discussion → ticket on the queue page; a new ticket must name its goal and pass a
+   duplicate check (R3/R20: the ADR manager's check); a one-page map for Jason.
+   Set: R3/R20 (every new ticket checked first), the Work queue as the only lane, withdraw with reason (queue.py),
+   decisions/0179 (types and stages). Builds on items 8 and 9; runs after the agents' test passes.
+
 **How these are built (Jason, 2026-12-09: "have batch API do the heavy lifting").** Already set in 0182 §2.1: drafting is
 batch work, never a session's; a session only applies, tests and sends. So each item's code is drafted by a site batch
 job from the files it touches (about $0.02–0.10 each, from the $50 API month), and a short builder session applies the
