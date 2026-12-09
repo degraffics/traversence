@@ -1,16 +1,6 @@
 {
  "moves": [
   {
-   "what": "Immediate actions: live harms first (raw JSON on a staging admin URL; test accounts can't sign in on staging)",
-   "record": {
-    "kind": "incident",
-    "body": "R20 (only Tier 5 reaches Jason; Jason, 2026-12-03: 'No more incidents!'): the CEO session_01CXLi5ikaekh9wqHbiZfE3e \u00b7 answered Jason's 'New ticket for immediate actions' with a question card offering three options, then repeated it in chat twice, and sent him a status recap he didn't ask for (R4) \u00b7 his screenshot 2026-12-04 05:25 MST \u00b7 action: ticket filed from his words without asking, the live harm in it. Lesson: the CEO turns Jason's direction into its ticket itself and never asks him to clarify what a ticket holds. It lives in the CEO hand-off's lessons (handoffs/ceo-2026-12-04.md)."
-   },
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "n": 843,
-   "at": "2026-12-04T00:26:34Z"
-  },
-  {
    "session": "Session (session_01CXLi5kbML81JpY5Q6CrGHK)",
    "id": 234,
    "take": true,
@@ -4267,7 +4257,18 @@
    "build_brief": "PmCommand::approve(): keep the Tier 5 refusal, and make the R3a line in its record say the approval covers only the plan and chain it names, never a Tier 5 ruling or a later new setting (a Tier 5 ticket only through the Founder's Decision Brief).\nPmCommand: add unapprove(pdo,id,who): clears the pm_approvals row (approved_at NULL), records 'Approval undone' via QueueDispatch::record, re-runs onEvent; refused once the ticket is past Planning or Tier 5.\nQueueDispatch::record(): accept the 'approval-undone' kind and make the chase/reconcile read an undone approval as not approved.\nPmCommand::approved(): a plan-approval never satisfies a Tier 5 gate; only the Founder's answered Decision Brief does.\nApprovalMatrix: ticket.plan row flags the approve as undoable (no no_undo) and states R3a never extends a Tier 5 ruling.\nReleaseKind::changesRows(): state the exemption in its docblock and code: queue-state UPDATEs by the system's own routines (pm_approvals, pm_flags upserts) are not a migration and need no data_reason; only app/migrations UPDATE/DELETE do.\nTests: extend tools/pm-command/pm_command_test.php (approve then unapprove restores Planning gate; Tier 5 approve refused; R3a record text) and tools/approval-matrix-tests/matrix.php (undoable row); a ReleaseKind case for the exemption. Release & QA then rechecks #368's 3 conditions and records a pass.",
    "n": 1242,
    "at": "2026-12-09T23:06:18Z"
+  },
+  {
+   "session": "PM task call (373-261209230502)",
+   "id": 373,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/PmCommand.php, app/lib/QueueDispatch.php, app/lib/ReleaseKind.php, app/lib/ApprovalMatrix.php",
+    "role": "PM task call"
+   },
+   "n": 1243,
+   "at": "2026-12-09T23:06:20Z"
   }
  ],
- "last_n": 1242
+ "last_n": 1243
 }
