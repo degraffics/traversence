@@ -70,6 +70,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write
+      actions: write
     env:
       TICKET: ${{ github.event.client_payload.ticket }}
       CALL: ${{ github.event.client_payload.call }}
@@ -87,3 +88,10 @@ jobs:
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Post the outcome to the ticket (a queue record)
         run: python3 tools/pm-task/outcome.py post
+      - name: Ask the live site to apply the call's moves now (queue ping)
+        # A push made with the workflow's own token starts no other workflow, and GitHub's 10-minute schedule can lag an
+        # hour (2026-12-09: plans recorded 22:41-22:46 sat unapplied, last scheduled ping 21:53). Dispatch it directly.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches -f ref=main || echo "::warning::queue ping not dispatched; the schedule will apply the moves"
