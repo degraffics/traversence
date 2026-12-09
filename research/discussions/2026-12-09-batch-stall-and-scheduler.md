@@ -216,3 +216,10 @@ Traversence's own folders on the account (from decisions 0069, 0094, 0165 and th
 move 1198 allows only these): `public_html/traversence/` (traversence.com: website/, app/), `public_html/traversence/trvgo/`
 (trvgo.us, an addon domain inside it), `/home4/degraff1/staging.trvgo.us/` (the staging copy), and
 `/home4/degraff1/traversence-private/` (private files outside the web root). Everything else is another site's.
+
+## Speed (Jason, 2026-12-09: "go ahead with all four; cut out anything that waits; focus on speed and safety")
+
+Under #628: (1) every step chains on its event (plan set → draft; answer → check → review request; approval → apply;
+Live → verify), (2) the Team's backstop every 5 minutes as 0182 Settled 1 says (it was */24), (3) up to 3 collects per run
+within the limits, (4) a fast lane for Critical tickets on the regular API (logged, inside the $40 AI cap). Safety unchanged:
+review-first on, check before apply, Tier 4 gates, the folder boundary, lease locks.
