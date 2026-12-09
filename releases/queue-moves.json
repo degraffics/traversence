@@ -2,13 +2,6 @@
  "moves": [
   {
    "session": "session_01CXLi5mEL5Kcw2wkjvt3Hfn",
-   "id": 229,
-   "ask": "Built, the release after #228's (it carries Auth::recentConfirmations): resend-confirmation capped at 3 an hour per account, same answer; session limit stays. Still open, Suggest a change to decisions/0014: a per-IP limit and whether to add a captcha.",
-   "n": 859,
-   "at": "2026-12-04T00:37:56Z"
-  },
-  {
-   "session": "session_01CXLi5mEL5Kcw2wkjvt3Hfn",
    "id": 231,
    "ask": "Built: locations refuses claims that are not managed, verified or on_hold (404, as for a stranger). Suggest a change to decisions/0070: should add_locations refuse closed claims too? Claims::ownClaim already guards it; check on release.",
    "n": 860,
@@ -4289,7 +4282,15 @@
    "build_brief": "app/lib/DbUpdates.php: autoRun() stops clearing a file as 'already there' just because all()'s state is 'run' (checks() all exist); a data-changing file (DbCopies::changesData) is always run, and any file counts as run only by its own db_updates_log row (ok=1, same hash). all(): state 'run' stays a schema fact for display, add a 'logged' flag from log()/ranAlready() so a file is 'run' only when logged. The catch on 1050/1060/1061/1091 in autoRun clears as 'already there' only for schema-only (non-data) files. app/lib/DbCopies.php: reuse changesData() as the data-file test (extend only if a seed INSERT/REPLACE is missed, as #284's was). app/admin/sections.php (~l.985, 994): 'Clear' of state-run files only for logged or schema-only files; data files shown as waiting, not run. Tests: bench case for #284 (a file that creates a table that exists and seeds rows: runs, rows present, logged ok with empty error), plus a schema-only file still cleared as already there. Outside site scope, in the same release: tools/page-audit/zipcheck.py migration_review refuses a data migration whose checks() are all present; decisions/0162 gets its note.",
    "n": 1258,
    "at": "2026-12-09T23:31:14Z"
+  },
+  {
+   "session": "PM task call (367-261209233003)",
+   "id": 367,
+   "scope": "app/lib/StagingSync.php",
+   "build_brief": "Live mirror: StagingSync::passTable (line 605-613) already names COLLATE utf8mb4_unicode_ci on both sides of the stg_base.k = keySql join; tools/staging-tests/collation.php source-checks it. The error persists in alarm 2061, so the rest of the statement still mixes collations.\n1. app/lib/StagingSync.php passTable: put an explicit COLLATE utf8mb4_unicode_ci on every other string compare in both queries: b.tbl = $tn, and b.lh <> hashSql(...) (MD5/CONCAT_WS take the connection collation, stg_base columns the table's). Do the same in catchUpKey/ensure's stg_base reads if they compare columns to expressions.\n2. ensure(): add a guard that reads information_schema for stg_base's columns and runs ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci only when one differs (safe twice, no IF NOT EXISTS inside ALTER; R34), so the base matches the compared side.\n3. Same file: a small method mixedCollations(realm) listing stg_base columns whose collation differs, reported on the nightly pass so a mix is named, not an uncaught PDOException.\nTest: extend tools/staging-tests/collation.php (source check: no bare compare, all string compares carry COLLATE) and add a DB case with stg_base in general_ci, run passTable, expect no 1267. Done: next nightly pass clean, alarm 2061 clears.",
+   "n": 1259,
+   "at": "2026-12-09T23:31:17Z"
   }
  ],
- "last_n": 1258
+ "last_n": 1259
 }
