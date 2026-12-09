@@ -6,52 +6,60 @@
     "zip": "sched-dispatch-1.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-09 17:18:03",
     "staged_at": "2026-12-09 17:18:05",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-09 17:20:49",
+    "live_at": "2026-12-09 17:20:49",
     "files": {
         "app/scripts/dispatch_routine.php": {
             "sha": "84c6b1462b5362a01edd7f15816bc9cd542c016b5903cb9e3779caeb2782ea57",
             "size": 804,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/scripts/dispatch_fast.php": {
             "sha": "06588efde2447a85f73a15f5c7241cc2e7459412489d832845576dc66a735371",
             "size": 782,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/scripts/dispatch_heavy.php": {
             "sha": "c5e94b4c909f6371b969455c185866bda3d8eaa2e83a9c208f7173d4e64c75f1",
             "size": 809,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/Scheduler.php": {
             "sha": "8282a83a8912d2d0f27bbccc01e0d71c1c25b4453cb200f59a362e679f457ee8",
             "size": 40750,
-            "live_was": "d5e8cb58a27896bc06bc837f6f84fcc263a9a5eb6bf53d99a4c35efc54c7f22b"
+            "live_was": "d5e8cb58a27896bc06bc837f6f84fcc263a9a5eb6bf53d99a4c35efc54c7f22b",
+            "existed": true,
+            "old_sha": "d5e8cb58a27896bc06bc837f6f84fcc263a9a5eb6bf53d99a4c35efc54c7f22b"
         },
         "app/lib/Dispatcher.php": {
             "sha": "aa0f8cc6858d995600e7721ed9cce74d86e81623ddffd1910f4656b64f8b3205",
             "size": 26264,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/staging-tables.php": {
             "sha": "e5d00f4632225623a09b8c4a9d05dca65924d02e877ac7c15fa5ad9a5f5ecc2c",
             "size": 33208,
-            "live_was": "19bc61b0c74e4883bc32398fb7e13d260ac0caaaff1ce9d67fd3a169cd3fc842"
+            "live_was": "19bc61b0c74e4883bc32398fb7e13d260ac0caaaff1ce9d67fd3a169cd3fc842",
+            "existed": true,
+            "old_sha": "19bc61b0c74e4883bc32398fb7e13d260ac0caaaff1ce9d67fd3a169cd3fc842"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-09T17:18:06+00:00",
+        "where": "live",
+        "at": "2026-12-09T17:20:52+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -61,7 +69,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -101,6 +109,36 @@
             "at": "2026-12-09T17:18:06+00:00",
             "by": 0,
             "msg": "Put on staging (6 files); its checks passed."
+        },
+        {
+            "at": "2026-12-09T17:18:08+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-09T17:19:02+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 17:18 UTC: https://github.com/degraffics/traversence/actions/runs/48359948459."
+        },
+        {
+            "at": "2026-12-09T17:20:49+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-09T17:20:49+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-09T17:20:49+00:00",
+            "by": 0,
+            "msg": "Published: 6 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-09T17:20:52+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
