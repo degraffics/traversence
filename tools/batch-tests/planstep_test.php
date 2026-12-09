@@ -47,7 +47,7 @@ $t('… a missing Brief is a collect task too', DraftCheck::collectDue('Draft ne
 $t('… Done when is the PM\'s to fill, not a collect', DraftCheck::collectDue('Draft needs the Project Manager: Not drafted: the ticket still lacks Done when.', 0, 0, true) !== '');
 $t('… "Split the ticket" is not a collect', DraftCheck::collectDue('Draft needs the Project Manager: Not drafted: its plan names 14 files (at most 12 in one draft). Split the ticket.', 0, 0, true) !== '');
 $t('… no ask, no call; calls off, no call', DraftCheck::collectDue('', 0, 0, true) !== '' && str_contains(DraftCheck::collectDue($NOFILE, 0, 0, false), 'switched off'));
-$t('… ' . DraftCheck::COLLECT_PER_DAY . ' per ticket per day (one per draft), ' . DraftCheck::COLLECT_DAY_MAX . ' a day in all', DraftCheck::collectDue($NOFILE, DraftCheck::COLLECT_PER_DAY - 1, 1, true) === '' && str_contains(DraftCheck::collectDue($NOFILE, DraftCheck::COLLECT_PER_DAY, 1, true), 'today') && str_contains(DraftCheck::collectDue($NOFILE, 0, DraftCheck::COLLECT_DAY_MAX, true), 'used'));
+$t('… ' . DraftCheck::COLLECT_PER_DAY . ' per ticket per day (one per draft), no cap a day in all (Jason, 2026-12-09)', DraftCheck::collectDue($NOFILE, DraftCheck::COLLECT_PER_DAY - 1, 1, true) === '' && str_contains(DraftCheck::collectDue($NOFILE, DraftCheck::COLLECT_PER_DAY, 1, true), 'today') && DraftCheck::collectDue($NOFILE, 0, 500, true) === '' && !defined('DraftCheck::COLLECT_DAY_MAX'));
 $t('… a draft\'s questions are a collect task (CEO, 2026-12-09: #11 sat)', DraftCheck::collectDue('Draft needs the Project Manager: It asks 3 question(s): tools/control-board-tests/loads-receipt.php is not among the files. Fill the ticket…', 1, 1, true) === '');
 $t('… a file too large to carry whole is a collect task (#370, #374)', DraftCheck::collectDue('Draft needs the Project Manager: Not drafted: app/lib/Releases.php is 174599 bytes, too large to carry whole. Back to the Project Manager to name the functions or split the ticket.', 1, 1, true) === '');
 $t('sitePaths: only app/, website/ and trvgo/ files', DraftCheck::sitePaths("app/lib/A.php\nwebsite/b.php, tools/x.py; trvgo/c.php") === ['app/lib/A.php', 'website/b.php', 'trvgo/c.php']);
@@ -128,7 +128,7 @@ $ab = TaskCall::briefFrom(['id' => 9, 'what' => 'w'], 'apply', null, ['app/lib/A
 $t('an apply brief has no plan step and its paths', !str_contains($ab, 'plan step') && str_contains($ab, 'Paths you may touch: app/lib/A.php'));
 
 // 8. #628 item 3: up to 3 collects a run, 12 a day, and the running ceiling (decisions/0182 Settled 2)
-$t('the bounds: 3 a run, 12 a day, 3 running', DraftCheck::COLLECT_PER_RUN === 3 && DraftCheck::COLLECT_DAY_MAX === 12 && DraftCheck::COLLECT_RUNNING_MAX === 3);
+$t('the bounds: 3 a run, 3 running, no day cap', DraftCheck::COLLECT_PER_RUN === 3 && DraftCheck::COLLECT_RUNNING_MAX === 3 && !defined('DraftCheck::COLLECT_DAY_MAX'));
 $t('collectDue: 3 collect sessions possibly running → no fourth (the ceiling)', str_contains(DraftCheck::collectDue($NOFILE, 0, 3, true, 3), 'Settled 2') && DraftCheck::collectDue($NOFILE, 0, 3, true, 2) === '');
 $pdo->exec("UPDATE control_ticket_sessions SET at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 DAY) WHERE body LIKE 'Called a task session (collect%'");   // a new day: earlier calls neither count today nor run
 foreach ([391, 392, 393, 394] as $i) { $add($i); $ask($i, $NOFILE); }
