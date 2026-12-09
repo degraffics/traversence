@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": "240",
-   "record": {
-    "kind": "result",
-    "body": "Batch draft fetched: research/ai-results/w7-wave3-fixes/t240.md (msgbatch_01JmzcWnZBgMHByyNgxrKFz6, claude-opus-5-5), real cost $0.1023, stop end_turn. Unverified: a session verifies against the live mirror, tests and sends it in queue order, or discards it within 48 h.",
-    "role": ""
-   },
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "n": 813,
-   "at": "2026-12-03T22:10:27Z"
-  },
-  {
    "id": "244",
    "record": {
     "kind": "result",
@@ -4248,7 +4237,15 @@
    },
    "n": 1212,
    "at": "2026-12-09T22:24:56Z"
+  },
+  {
+   "session": "PM task call (6-261209222402)",
+   "id": 6,
+   "scope": "app/admin/manifests.php, app/admin/operations-console.php, app/lib/Operations.php, app/lib/Services.php, app/ui/faq.md",
+   "build_brief": "manifests.php: add a 'paidledger' section (Ledger) to the config module beside 'register' and 'costs' ('ledger' is already the Control Board's call table), html renderer tv_admin_mod_paid_ledger.\nOperations.php: new Operations::paidLedger(PDO): one row per paid account from register() and costs(): service, cap, spend this month, bills, source; wraps each service in try so one unreadable row never blanks the table.\nServices.php: reuse Services::all() and PLANS for cap and spend (Claude, SES, Tavily, Places, Railway); no duplicate figures.\noperations-console.php: tv_admin_mod_paid_ledger() draws the rows as a table (cards on phones at 390, tv-bleed) with Bills as a link to the service's billing page and Source naming where the figure comes from (our count, the bill, the .env cap); reads only, no money moves.\nfaq.md: add an entry on the Ledger tab from an admin's view.\nTest: a tools/control-board-tests PHP check that every paid service in register() and Services::PLANS has a row and a cap, plus a 390px no-sideways-scroll look.",
+   "n": 1213,
+   "at": "2026-12-09T22:25:23Z"
   }
  ],
- "last_n": 1212
+ "last_n": 1213
 }
