@@ -4,17 +4,6 @@
    "id": "271",
    "record": {
     "kind": "incident",
-    "body": "R3: CEO (session_01CXLi5jAb2rcgMzvKTYjeam) \u00b7 2026-12-03 ~20:45 UTC said the IT Manager (11) was on standby, from 0180's old \u00a75 table; G1 (V12) had retired it \u00b7 evidence: handoffs/ceo-2026-12-03b.md (#1961) \u00b7 action: 0180's table marked 'Superseded by G1' inline (#1963); lesson in CEO hand-off #1961",
-    "role": ""
-   },
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "n": 758,
-   "at": "2026-12-03T21:40:31Z"
-  },
-  {
-   "id": "271",
-   "record": {
-    "kind": "incident",
     "body": "R3: CEO (session_01CXLi5jAb2rcgMzvKTYjeam) \u00b7 2026-12-03 ~20:50 UTC said 'standby skips upward' though all roles are on since R1 (0180:320) \u00b7 evidence: move 688 \u00b7 action: recorded on this ticket (move 688); Suggest a change to 0180: mark line 120's standby rule superseded by line 320 (next batch)",
     "role": ""
    },
@@ -4298,7 +4287,19 @@
    },
    "n": 1157,
    "at": "2026-12-04T23:01:47Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration \u2192 Switches, set Off, so task calls can be stopped; (2) data fix: ai_batches rows 1\u201322 (failed 2026-12-04/05 on 'could not look at the batch: Couldn't reach Claude (getaddrinfo() thread failed to start)') back to 'sent', tries 0, next look now, backed up first, wi",
+    "why": "Jason 2026-12-09: 'Collect the 22 paid answers first' and approved both steps; the answers (about $0.45 paid) wait at Claude until about Jan 2; the switch was never registered, so task calls couldn't be paused while the Team's agents misbehave",
+    "source": "",
+    "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)"
+   },
+   "n": 1158,
+   "at": "2026-12-09T13:51:12Z"
   }
  ],
- "last_n": 1157
+ "last_n": 1158
 }
