@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `ron.zip` | 8bbf052 Sync: 2026-12-09 14:38 UTC | pending |  | `app/migrations/2026-12-09_team_runner_on.sql` (can't be checked from the mirror; live per the release record) | Team's runner on for a supervised test, built on Sync: 2026-12-09 14:38 UTC Sent through git (releases/inbox). |
 | `r1158b-batch-answer-path.zip` | c12fca2 Sync: 2026-12-09 14:03 UTC | pending |  | `app/lib/BatchRun.php`, `app/migrations/2026-12-09_ai_batches_collect_22_again.sql` (can't be checked from the mirror; live per the release record) | queue move 1158 part 2, built on Sync: 14:30 Sent through git (releases/inbox). |
 | `r1158-pm-switch.zip` | 924534d Sync: 2026-12-09 03:29 UTC | pending |  | `app/lib/Switches.php`, `app/migrations/2026-12-09_ai_batches_collect_22.sql` (can't be checked from the mirror; live per the release record) | queue move 1158, built on Sync: 13:54 Sent through git (releases/inbox). |
 | `confirm-live-read.zip` | 219372a Sync: 2026-12-04 21:01 UTC | live | 1ba5807 Sync: 2026-12-05 00:45 UTC |  | Confirm checks read the live site; built on Sync: 2026-12-04 Sent through git (releases/inbox). |
