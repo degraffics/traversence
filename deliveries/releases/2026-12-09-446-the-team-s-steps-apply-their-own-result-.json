@@ -6,13 +6,13 @@
     "zip": "team-applies.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-09 16:05:59",
-    "staged_at": null,
+    "staged_at": "2026-12-09 16:06:01",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -50,7 +50,44 @@
     "migrations": [
         "app/migrations/2026-12-09_team_runs_applied.sql"
     ],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2026-12-09T16:06:01+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "5 checked"
+            ],
+            [
+                "Migrations only add",
+                true,
+                "1 checked"
+            ],
+            [
+                "Data changes have a reason",
+                true,
+                "2026-12-09_team_runs_applied.sql change rows: team_runs rows a Team role already accepted itself (settled_by 'system · …', not dismissed, not a help request) are relabelled state 'applied' with 'Applied: …' words; their effect is unchanged and no person's accept or dismissal is touched; the site copies the table first, with Restore. (a copy of every table they touch is kept first)"
+            ],
+            [
+                "Migrations ran on staging",
+                true,
+                "Ran 2026-12-09_team_runs_applied.sql"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2026-12-09T16:02:23+00:00",
@@ -76,6 +113,11 @@
             "at": "2026-12-09T16:05:59+00:00",
             "by": 0,
             "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-09T16:06:01+00:00",
+            "by": 0,
+            "msg": "Put on staging (6 files); its checks passed."
         }
     ]
 }
