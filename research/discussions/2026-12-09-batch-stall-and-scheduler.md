@@ -66,6 +66,14 @@ on the list as prevention, but is no longer the likeliest cause of this stall.
    Set today: `Preflight.php` header ("red lines are one Pulse case"), decisions/0163 §10's note; the Work queue is the
    only development lane (CLAUDE.md, Jason 2026-11-28, 2026-12-02); R22 (Pulse). **Suggest a change to decisions/0163
    §10's note.** The same question applies to other Pulse cases that are really development work.
+   **Extended (Jason, 2026-12-09): alarm notices follow the same route.** Today every alarm emails Jason (e.g. "Releases
+   (job): Down / Recovered" several times a day since Dec 7; Bluehost and the scheduler Down/Recovered together on Dec 8;
+   QuickBooks today), against 0182 Settled 6 (Jason gets only Tier 5 briefs, live-harm alerts and the daily digest). An
+   alarm that recovers by itself is logged and counted in the digest only; one that stays down or keeps flapping opens
+   (or updates) one ticket for the owning role, by tier, in its inbox; Jason is emailed only for live harm or a Tier 5
+   ruling. The digest shows open and unhandled alarm tickets. While the Team is paused they wait in the roles' inboxes
+   and are worked when the agents are switched back on; one ticket per alarm (a count, never a stream), closed by itself
+   when the alarm clears, so a backlog never floods the queue.
 
 6. **One scheduler dispatcher instead of 46 cron lines** (Jason 2026-12-09). Three cron lines, each with its own lock:
    - **Fast**, every minute: triggered work first (something waiting: a batch due its check, a release, a queue move, a
@@ -93,6 +101,9 @@ on the list as prevention, but is no longer the likeliest cause of this stall.
    - `public_html/website_b4762934/` and `public_html/website_b8a47050/` are outside the site's layout (R13) and probed
      by bots: identify and remove if unused.
    - Pre-flight holds today: the vector index (Supabase), and scheduled jobs.
+
+Evidence for items 4 and 6 (Jason's inbox, 2026-12-09): Bluehost and the scheduler Down/Recovered together on Dec 8;
+"Releases (job)" flapping daily since Dec 7.
 
 ## Order proposed
 
