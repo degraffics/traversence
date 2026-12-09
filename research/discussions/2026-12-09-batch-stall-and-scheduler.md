@@ -204,3 +204,11 @@ Release #440's result decides how urgent 6 is.
 - **Item 7 now holds two small items, waiting for Jason's go:** identify and remove the unused `public_html/website_b4762934/`
   and `public_html/website_b8a47050/`; and let the site read new messages for Jason (releases/batch.json) within minutes
   instead of waiting for a session to regenerate gauges.json.
+
+## Boundary (Jason, 2026-12-09): other sites on the account are not ours
+
+m2servcore.com (public_html/website_b4762934) is a completely separate site on the same Bluehost account; so are the other
+website_* folders. Item 7's folder retirement is withdrawn (move 1197); nothing was changed (the builder only listed them,
+read-only, and stopped). Lesson: "outside the site's layout" never means "ours to tidy". Ticketed as a hard rule in code
+(move 1198): sessions, agents and site code act only inside Traversence's own folders; any file action through the cPanel
+connection refuses other paths. For a decision note: suggest a change to decisions/0069/0094 (folders) and R35 (cPanel).
