@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CIO (6) (session_01CXLi5kVHTohSH3VmMtz8Bz)",
-   "id": 227,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CIO): pass, on condition F1. The collision guard in api/auth/email/revert.php is right: SELECT ... id != self FOR UPDATE inside the transaction before any write, 409 email_in_use, SQLSTATE 23000 mapped to the same 409, nothing changed on conflict, other PDO errors rethrown, no exception text to users. F1 (scope): the f11 file also carries f02's forced password reset (password_hash replaced with a random hash, new message text), which this ticket does not name and the live file does not have. Ship it only with f02 on its own passed ticket, or strip the release to the collision block (f11's own gate says so); a new account-security setting is not applied inside another ticket (R3a). F2 (suggested, Tier 3 call): on a 409 the account stays on the changed address with sessions and password untouched and only error_log records it; raise an admin-review item or bump sessions so the conflict is not silent (R0).",
-    "role": ""
-   },
-   "n": 846,
-   "at": "2026-12-04T00:26:59Z"
-  },
-  {
    "session": "Session (session_01CXLi5hURHTdhUJJnGjGfgc)",
    "new": {
     "gauge": "area:admin",
@@ -4273,7 +4262,19 @@
    },
    "n": 1245,
    "at": "2026-12-09T23:06:24Z"
+  },
+  {
+   "session": "PM task call (372-261209230502)",
+   "id": 372,
+   "record": {
+    "kind": "end",
+    "body": "plan step done",
+    "role": "PM task call",
+    "cost_usd": 0.5
+   },
+   "n": 1246,
+   "at": "2026-12-09T23:06:26Z"
   }
  ],
- "last_n": 1245
+ "last_n": 1246
 }
