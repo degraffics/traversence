@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": "230",
-   "record": {
-    "kind": "result",
-    "body": "Batch draft fetched: research/ai-results/w7-wave3-fixes/t230.md (msgbatch_01JmzcWnZBgMHByyNgxrKFz6, claude-opus-5-5), real cost $0.0637, stop end_turn. Unverified: a session verifies against the live mirror, tests and sends it in queue order, or discards it within 48 h.",
-    "role": ""
-   },
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "n": 789,
-   "at": "2026-12-03T22:10:27Z"
-  },
-  {
    "id": "235",
    "record": {
     "kind": "result",
@@ -4272,7 +4261,20 @@
    },
    "n": 1188,
    "at": "2026-12-09T17:48:08Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "new": {
+    "gauge": "area:records",
+    "what": "No new batch drafts after release #445: DraftCheck::mayDraft (DraftCheck.php:236) returns false when a ticket has a batch but no DraftCheck record, so the 22 Building tickets whose drafts came from Dec 4\u20135 (all 'I can't see the repository', never checked) can never be redrafted. Check each unchecked earlier draft once (it fails the format \u2192 questions \u2192 redraft with files), or treat a pre-#445 draf",
+    "why": "End-to-end test, 2026-12-09 18:39 UTC: ai_batches has no row after 22 since #451 and #454 went live; Jason's direction to test the agents end to end",
+    "source": "",
+    "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)",
+    "due_on": "2026-12-09"
+   },
+   "n": 1189,
+   "at": "2026-12-09T18:41:41Z"
   }
  ],
- "last_n": 1188
+ "last_n": 1189
 }
