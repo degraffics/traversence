@@ -159,8 +159,13 @@ on the list as prevention, but is no longer the likeliest cause of this stall.
    (3) **CEO review first**, then code applies it: the new tickets are issued in proper priority; each old ticket reads
    "Consolidated into #N" and leaves the active queue.
    (4) **Retire when done:** when the new ticket is confirmed done, its old tickets are retired. Kept as History rather
-   than erased (R3, and item 9 learns from them), hidden from every list; Jason's word is "deleted", so a hard delete
-   is open for his ruling.
+   than erased (R3, and item 9 learns from them), hidden from every list; Jason's ruling (2026-12-09): "Retire them, don't delete."
+   (4b) **The agents' inboxes are cleared and restocked** (Jason, 2026-12-09): during the review each inbox keeps only
+   the exempt tickets; old claims, open proposals and repeated asks on reviewed tickets are closed with their reason
+   (e.g. #135's duplicate brief proposals). After review the consolidated tickets go into the right inbox (the
+   area-to-role mapping corrected first: #159 and the like), at the right stage (Planning until goal, Done when and
+   Brief are complete; Building only when ready), in item 8's order. Each agent's inbox count and top items appear in
+   the PM's status report, so the restocking is checked before the Team works it.
    (5) **From then on:** Goal → project/discussion → ticket on the queue page; a new ticket must name its goal and pass a
    duplicate check (R3/R20: the ADR manager's check); a one-page map for Jason.
    Set: R3/R20 (every new ticket checked first), the Work queue as the only lane, withdraw with reason (queue.py),
