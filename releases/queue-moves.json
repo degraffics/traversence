@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "CIO (6) (session_01CXLi5kVHTohSH3VmMtz8Bz)",
-   "id": 232,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CIO): pass. Identity::ownerUse now applies the editor's two rules (update-metadata.php:33,70): paused while Claims::frozen, and on a non-verified listing the PROTECTED facts go to claim_changes via Claims::queueChange with the old value read as the editor does; verified listings and other facts save as before. The signature change to ?string is matched in evidence.php (message only when set). Confirm at Implement: Claims::ready false falls through to the old behaviour, as in the editor.",
-    "role": ""
-   },
-   "n": 866,
-   "at": "2026-12-04T00:40:19Z"
-  },
-  {
-   "session": "CIO (6) (session_01CXLi5kVHTohSH3VmMtz8Bz)",
    "id": 221,
    "record": {
     "kind": "decision",
@@ -4300,7 +4289,18 @@
    },
    "n": 1265,
    "at": "2026-12-09T23:31:36Z"
+  },
+  {
+   "session": "PM task call (47-261209233004)",
+   "id": 47,
+   "record": {
+    "kind": "question",
+    "body": "No site file to name. The failure is in the test harness, not the live code: the harness MariaDB (tvh) lacks live columns (order_files.kind, order_vendor_bills.qb_account, read by sync-app/lib/VendorBills.php and ClientOrders.php, which are correct) and the seeds (tools/order-tests/m1-seed.php, m1b-seed.php, m2-seed.php, etc.) delete only some tables, so later seeds' orders are counted on the board. The mirror has no app/migrations folder to name. Fix = alter the harness DB to the live schema and make each seed clear all order tables it counts: all under tools/order-tests/, which is not app/, website/ or trvgo/, so queue.py plan would refuse. Needs the Project Manager to scope this ticket to tools/order-tests (a harness ticket) or confirm a live-code change is wanted.",
+    "role": "PM task call"
+   },
+   "n": 1266,
+   "at": "2026-12-09T23:31:54Z"
   }
  ],
- "last_n": 1265
+ "last_n": 1266
 }
