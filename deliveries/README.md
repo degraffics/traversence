@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `quick-lane.zip` | 4f952d9 Sync: 2026-12-09 22:37 UTC | pending |  | `app/lib/AiClient.php`, `app/lib/BatchRun.php`, `app/lib/TeamRunner.php` | #628 item 4 widened (Jason 22:40 UTC): ticket drafts on the regular API, built on Sync: 2026-12-09 22:37 UTC Sent through git (releases/inbox). |
 | `speed-chain.zip` | 316429a Sync: 2026-12-09 22:26 UTC | live | 4f952d9 Sync: 2026-12-09 22:37 UTC |  | #628 items 1, 3, 4: event chain, 3 collects a run, Critical fast lane, built on Sync: 2026-12-09 22:26 UTC Sent through git (releases/inbox). |
 | `backstop-pace.zip` | 3d2654c Sync: 2026-12-09 21:44 UTC | live | 316429a Sync: 2026-12-09 22:26 UTC |  | #628 item 2: the Team's backstop every 5 minutes, built on Sync: 2026-12-09 21:44 UTC Sent through git (releases/inbox). |
 | `collect-gate.zip` | 3ab814f Sync: 2026-12-09 21:03 UTC | live | 3d2654c Sync: 2026-12-09 21:44 UTC |  | #628 collect gate, built on the live mirror Sent through git (releases/inbox). |
