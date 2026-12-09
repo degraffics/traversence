@@ -20,6 +20,18 @@ here is decided or built except item 1, which Jason approved and is in release #
   Anthropic, so the site likely reaches Claude now. Release #440 re-checks the same 22 batches from the same job: success
   means a temporary episode, the same error means it reproduces inside `batch_tick`.
 
+## Correction, 14:30 UTC: the root cause is a code bug
+
+Release #440 went live at 14:02 UTC and `batch_tick` re-checked the 22 batches at 14:17. It **reached Claude** (no
+`getaddrinfo` error today) and fetched the answers, but every save failed: `the answers could not be saved to main: Not a
+batch answer path.` Site batches are named `site:draft-<n>`; `BatchRun` saves answers to
+`research/ai-results/<name>/…`, and `DocsRepo::saveAnswer` (DocsRepo.php:169) refuses the colon. Row 1 failed the same
+way on 2026-12-04, before the network errors began. So every site batch since 0182's release 1 could never be saved,
+whatever the network did; the Dec 4–5 `getaddrinfo` failures were real but secondary. `BatchRun::late()` counts from
+`created_at`, so a re-sent old row ends at its first problem. Fix in progress under move 1158 (Jason approved items 1–6):
+a safe folder name, `late()` not ending a re-sent row, and the 22 rows put back once more. Item 6 (the scheduler) stays
+on the list as prevention, but is no longer the likeliest cause of this stall.
+
 ## The list
 
 1. **Collect the 22 paid answers, with task calls held** (approved by Jason 2026-12-09; queue move 1158; release #440).
