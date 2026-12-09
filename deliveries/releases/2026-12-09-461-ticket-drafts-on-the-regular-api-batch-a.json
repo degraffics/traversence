@@ -1,0 +1,44 @@
+{
+    "id": 461,
+    "title": "Ticket drafts on the regular API, batch as the fallback",
+    "why": "Jason's approval of 2026-12-09 22:40 UTC, through the CEO: \"yes, regular API for fast quick work, otherwise batch it.\" Every single-ticket draft now goes on the regular Messages API through AiClient at once (the fast lane of release #460, until now only for Critical tickets): the same prompt and answer format, logged in ai_call_log, counted in ai_jobs inside the $40 AI cap, checked at once, review first unchanged. It falls back to the Batch API when the lane can't send: past 90% of the month's AI cap (a Critical ticket may use the whole cap), or the AI use feature 'Ticket drafts (the quick lane)' switched off (20 a day). Bulk and non-urgent work stays on batch. This removes the 5 to 60 minute batch wait from the draft step. No visitor-visible change.",
+    "proposals": "",
+    "zip": "quick-lane.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TeamRunner.php": {
+            "sha": "1077f24237f3bdf1503651738fd3223ccfd2491c7348e103fbde1890b3579094",
+            "size": 266600,
+            "live_was": "2da03daebfbe8836a8375c44367473ba14034e91d60445b23beb2b5eb4de2c42"
+        },
+        "app/lib/BatchRun.php": {
+            "sha": "07c400a7d06ed331889ae79b493e8235920f4f5a86acd4f4efc003bd63f76b72",
+            "size": 36786,
+            "live_was": "7bfa016948795e793ddf5a627063f6e738eaaf43fb281424f485f5e9017a46dc"
+        },
+        "app/lib/AiClient.php": {
+            "sha": "5d12b82fd56bf368f110b2a8303166eabddbeac58b0a69364c329de39543c82d",
+            "size": 42321,
+            "live_was": "22887a5cc813ce90eed29253843251811cfffe5d7e7fea5ab8493b262bd05cc9"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-09T22:41:48+00:00",
+            "by": 0,
+            "msg": "Uploaded quick-lane.zip: 3 files."
+        }
+    ]
+}
