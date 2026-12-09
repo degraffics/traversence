@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": "231",
-   "record": {
-    "kind": "result",
-    "body": "Batch draft fetched: research/ai-results/w7-wave3-fixes/t231.md (msgbatch_01JmzcWnZBgMHByyNgxrKFz6, claude-opus-5-5), real cost $0.0432, stop end_turn. Unverified: a session verifies against the live mirror, tests and sends it in queue order, or discards it within 48 h.",
-    "role": ""
-   },
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "n": 802,
-   "at": "2026-12-03T22:10:27Z"
-  },
-  {
    "id": "239",
    "record": {
     "kind": "result",
@@ -4249,7 +4238,18 @@
    "build_brief": "service-defs.php + OutsideServices.php: gemini card text says Paid tier (prepaid balance via Cloud Prepay), not free/not called yet; keep quota_reset only if still valid.\nThresholds.php: gemini_daily/per_minute labels drop 'free tier'; add a gemini_balance_usd setting (prepaid balance, dollars) as the cap, daily calls stay as pace limits.\nOperations.php: gemini caps list gets the balance; usage()/register show Paid tier and balance used vs cap (money true, unit dollars); ledger lines carry gemini micros.\nGemini.php: MODELS labels and header comment say paid tier; limits() and refusal text reflect paid; record micros from usageMetadata x price instead of 0; stop when balance used. 0164 \u00a70.8 untouched: safe() still refuses non-public input.\nAiClient.php: provider label 'Gemini (Google AI Studio, paid tier)'; monthUsd/record count gemini micros so the Ledger shows spend.\nTest: tools/*-tests style PHP test asserting register text, cap and ledger row say paid tier and balance; php -l on PHP 8.0 syntax.",
    "n": 1201,
    "at": "2026-12-09T21:49:04Z"
+  },
+  {
+   "session": "PM task call (43-261209214801)",
+   "id": 43,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/service-defs.php, OutsideServices.php, Operations.php, Thresholds.php, Gemini.php, AiClient.php",
+    "role": "PM task call"
+   },
+   "n": 1202,
+   "at": "2026-12-09T21:49:06Z"
   }
  ],
- "last_n": 1201
+ "last_n": 1202
 }
