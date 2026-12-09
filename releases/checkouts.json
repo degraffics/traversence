@@ -2,6 +2,44 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
+   "path": "app/lib/DraftCheck.php",
+   "functions": [
+    "(top)",
+    "askCollect",
+    "mirrorRead"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5j9oAHK9EEcZM1KkhM",
+   "why": "#628 \u00b7 #628: collect calls aren't held by other calls' help requests; a refusal is said on the ticket",
+   "since": "2026-12-09T20:55:51Z",
+   "expires": "2026-12-10T01:36:36Z",
+   "release": "collect-gate.zip",
+   "callers": {
+    "mirrorRead": [
+     "app/lib/TeamRunner.php"
+    ],
+    "askCollect": [
+     "app/lib/TeamRunner.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/TaskCall.php",
+   "functions": [
+    "decide",
+    "state"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5j9oAHK9EEcZM1KkhM",
+   "why": "#628 \u00b7 #628: collect calls aren't held by other calls' help requests; a refusal is said on the ticket",
+   "since": "2026-12-09T21:36:36Z",
+   "expires": "2026-12-10T01:36:36Z",
+   "release": "collect-gate.zip",
+   "callers": {}
+  }
+ ],
+ "lapsed": [
+  {
    "path": "app/lib/Scheduler.php",
    "functions": [
     "AUTO",
@@ -14,7 +52,8 @@
    "since": "2026-12-09T17:05:56Z",
    "expires": "2026-12-09T21:05:56Z",
    "release": "",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-09T21:36:36Z"
   },
   {
    "path": "app/lib/staging-tables.php",
@@ -28,28 +67,9 @@
    "since": "2026-12-09T17:12:07Z",
    "expires": "2026-12-09T21:12:07Z",
    "release": "",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-09T21:36:36Z"
   },
-  {
-   "path": "app/lib/DraftCheck.php",
-   "functions": [
-    "(top)",
-    "mirrorRead"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5j9oAHK9EEcZM1KkhM",
-   "why": "#628 \u00b7 #628: mirror reads use the mirror's token; a 404 is new only when the mirror answered",
-   "since": "2026-12-09T20:55:51Z",
-   "expires": "2026-12-10T00:56:20Z",
-   "release": "mirror-read.zip",
-   "callers": {
-    "mirrorRead": [
-     "app/lib/TeamRunner.php"
-    ]
-   }
-  }
- ],
- "lapsed": [
   {
    "path": "website/admin/api.php",
    "functions": [
@@ -695,30 +715,6 @@
    "why": "ADHS A1: W14 reads the licensed facilities' terms (handoffs/adhs-source.md)",
    "since": "2026-11-28T01:27:54Z",
    "expires": "2026-11-28T05:27:54Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-11-28T07:18:31Z"
-  },
-  {
-   "path": "app/lib/Operations.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iAy5magAU62jYiAxM",
-   "why": "ADHS A1: the generated ADDED_OFF and CAPS lists (azdhs)",
-   "since": "2026-11-28T01:28:51Z",
-   "expires": "2026-11-28T05:28:51Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-11-28T07:18:31Z"
-  },
-  {
-   "path": "website/api/ingest.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iAy5magAU62jYiAxM",
-   "why": "Pause: no new listings published by the system, on Jason's call 2026-11-28 ('Pause it. Yes')",
-   "since": "2026-11-28T01:35:55Z",
-   "expires": "2026-11-28T05:35:55Z",
    "release": "",
    "callers": {},
    "lapsed": "2026-11-28T07:18:31Z"
