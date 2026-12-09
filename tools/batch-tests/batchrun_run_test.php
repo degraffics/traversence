@@ -101,7 +101,24 @@ $late = $due; $late[0]['created_at'] = gmdate('Y-m-d H:i:s', time() - 4 * 3600);
 $GLOBALS['pdo'] = $pdo = new StubPDO(); $GLOBALS['notes'] = []; $pdo->due = $late; BatchRun::$fake = fn ($m, $u, $j) => str_contains($u, 'https://r/u') ? [200, $answers] : [200, $batchBody]; BatchRun::$save = fn ($p, $t, $m) => ['ok' => false, 'error' => 'GitHub away'];
 BatchRun::tick($pdo);
 $sql = $pdo->sqls();
-$t(str_contains($sql, "status = 'failed', cost_micros = ?") && !str_contains($sql, 'cost_micros = est_micros'), 'a late timeout after the end books the real cost');
+$t(!str_contains($sql, "status = 'failed'") && str_contains($sql, "SET error = ?") && count(array_filter($GLOBALS['notes'], fn ($n) => $n[1] === 'incident')) === 1, 'a late save trouble (move 1159) does not end the batch: one incident, and it looks again');
+// #604: past its window the looks go hourly; the incident is said once, not every look
+$again = $late; $again[0]['error'] = 'late: the answers could not be saved to main: x';
+$GLOBALS['pdo'] = $pdo = new StubPDO(); $GLOBALS['notes'] = []; $pdo->due = $again; BatchRun::tick($pdo);
+$t(count(array_filter($GLOBALS['notes'], fn ($n) => $n[1] === 'incident')) === 0, 'an already-late batch says nothing new each look');
+$t(in_array(BatchRun::LATE_BACKOFF_MIN, array_merge(...array_map(fn ($l) => $l[1], $pdo->log)), true), 'a late batch is looked at hourly');
+// #604: after KEEP_DAYS Claude no longer holds the results: it ends then, at the real cost, with an incident
+$old = $late; $old[0]['created_at'] = gmdate('Y-m-d H:i:s', time() - (BatchRun::KEEP_DAYS + 1) * 86400);
+$GLOBALS['pdo'] = $pdo = new StubPDO(); $GLOBALS['notes'] = []; $pdo->due = $old; BatchRun::tick($pdo);
+$sql = $pdo->sqls();
+$t(str_contains($sql, "status = 'failed', cost_micros = ?") && !str_contains($sql, 'cost_micros = est_micros') && $GLOBALS['notes'][0][1] === 'incident', 'after the days Claude keeps results it ends at the real cost, with an incident');
+// #604: a reach failure backs off and counts a try; held (code -2, not called) waits and counts none
+$GLOBALS['pdo'] = $pdo = new StubPDO(); $GLOBALS['notes'] = []; $pdo->due = $due; BatchRun::$fake = fn () => [0, 'Couldn\'t reach Claude (getaddrinfo() thread failed to start).']; $o = BatchRun::tick($pdo);
+$t(str_contains($pdo->sqls(), 'SET tries = ?') && !str_contains($pdo->sqls(), "status = 'failed'") && !$GLOBALS['notes'], 'a reach failure backs off, counts a try, ends nothing');
+$GLOBALS['pdo'] = $pdo = new StubPDO(); $GLOBALS['notes'] = []; $pdo->due = $late; BatchRun::$fake = fn () => [0, 'Couldn\'t reach Claude (x).']; BatchRun::tick($pdo);
+$t(!str_contains($pdo->sqls(), "status = 'failed'") && count(array_filter($GLOBALS['notes'], fn ($n) => $n[1] === 'incident')) === 1, 'a reach failure past its window opens one incident and still does not end the batch');
+$GLOBALS['pdo'] = $pdo = new StubPDO(); $GLOBALS['notes'] = []; $pdo->due = $late; BatchRun::$fake = fn () => [-2, 'Claude is held: x']; BatchRun::tick($pdo);
+$t(!str_contains($pdo->sqls(), 'SET tries = ?') && !str_contains($pdo->sqls(), "status = 'failed'") && !$GLOBALS['notes'], 'a held host is not called, uses no try and ends nothing');
 // queue move 1158: a site batch's name ('site:draft-374') makes a safe answer folder, and a row put back to 'sent' (tries 0) isn't ended on its first save trouble
 $GLOBALS['pdo'] = $pdo = new StubPDO(); $GLOBALS['notes'] = []; $site = $late; $site[0]['name'] = 'site:draft-374'; $site[0]['tries'] = 0; $pdo->due = $site;
 BatchRun::$fake = fn ($m, $u, $j) => str_contains($u, 'https://r/u') ? [200, $answers] : [200, $batchBody]; $paths1158 = []; BatchRun::$save = function ($p, $t, $m) use (&$paths1158) { $paths1158[] = $p; return ['ok' => false, 'error' => 'GitHub away']; };
