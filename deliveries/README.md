@@ -6,7 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `redraft-unchecked.zip` | 43a8e9f Sync: 2026-12-09 18:16 UTC | pending |  | `app/lib/DraftCheck.php` | DraftCheck::mayDraft: unchecked earlier drafts may be redrafted; built on Sync: 2026-12-09 18:16 UTC Sent through git (releases/inbox). |
+| `plan-step.zip` | 95ee138 Sync: 2026-12-09 20:17 UTC | pending |  | `app/lib/DraftCheck.php`, `app/lib/GaugeTasks.php`, `app/lib/TaskCall.php`, `app/lib/TeamRunner.php` | Plan step (CEO move 1190), built on Sync: 2026-12-09 20:17 UTC Sent through git (releases/inbox). |
+| `redraft-unchecked.zip` | 43a8e9f Sync: 2026-12-09 18:16 UTC | live | 95ee138 Sync: 2026-12-09 20:17 UTC |  | DraftCheck::mayDraft: unchecked earlier drafts may be redrafted; built on Sync: 2026-12-09 18:16 UTC Sent through git (releases/inbox). |
 | `tcon.zip` | a492404 Sync: 2026-12-09 18:03 UTC | live | Release #454 (per the release record) |  | PM task calls on for the end-to-end test, built on Sync: 2026-12-09 18:03 UTC Sent through git (releases/inbox). |
 | `stray-folders-read.zip` | 7ebc763 Sync: 2026-12-09 17:43 UTC | live | 43a8e9f Sync: 2026-12-09 18:16 UTC |  | Read-only report of the two stray folders; built on Sync: 2026-12-09T17:43:51+00:00 Sent through git (releases/inbox). |
 | `founder-messages.zip` | 7ebc763 Sync: 2026-12-09 17:43 UTC | live | 43a8e9f Sync: 2026-12-09 18:16 UTC |  | FounderMail reads batch.json messages from main; built on Sync: 2026-12-09T17:43:51+00:00 Sent through git (releases/inbox). |

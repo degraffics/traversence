@@ -36,6 +36,10 @@ No release per move. New work is a ticket first.
     python3 tools/page-audit/queue.py brief   <id> send                 # sent to the Founder: refused until every required field is filled
     python3 tools/page-audit/queue.py hold    <id> --note "why"         # parked (On hold), not withdrawn: never in Needs Founder, never dispatched
     python3 tools/page-audit/queue.py unhold  <id> [--note "why"]       # back to the stage it was parked from
+    python3 tools/page-audit/queue.py plan    <id> --scope "app/lib/X.php, website/y.php" [--brief "…"]
+                                                                        # its plan: the site files it touches (in_scope) and its build
+                                                                        # brief (build_brief), each recorded on the ticket; a scope answers
+                                                                        # a "Draft needs the Project Manager" ask (CEO move 1190; DraftCheck::setPlan)
     python3 tools/page-audit/queue.py list                              # the moves on main, newest last
 
 <id> is the ticket's number on the queue (https://traversence.com/admin/config/control#cb-wq), or --what "<exact title>".
@@ -53,7 +57,7 @@ STAGES = ('planning', 'building', 'implementation', 'confirmation')
 RECORDS = ('start', 'end', 'decision', 'question', 'answer', 'files', 'release', 'result', 'outcome', 'incident')   # QueueDispatch::RECORD_KINDS (incident: #200 r2)
 DESIGN = ('mockup', 'review', 'approve', 'name', 'unname', 'page', 'notpage')   # DesignGate::KINDS
 BRIEF = ('decision', 'why_you', 'boundary', 'a_text', 'a_pros', 'a_cons', 'b_text', 'b_pros', 'b_cons', 'recommend', 'delay_impact', 'cost')   # GaugeTasks::BRIEF
-ANY_STAGE = ('record', 'ask', 'brief', 'hold', 'unhold')   # documenting a ticket works at Brief, Waiting and On hold too (#201)
+ANY_STAGE = ('record', 'ask', 'brief', 'hold', 'unhold', 'plan')   # documenting a ticket works at Brief, Waiting and On hold too (#201)
 KEEP = 400   # moves kept in the file (the site has applied the older ones; it remembers each number it applied)
 
 
@@ -94,7 +98,7 @@ def move_of(a):
         m['what'] = a.what
     else:
         raise SystemExit('Which ticket? Its number, or --what "<its exact title>".')
-    if a.cmd in ('take', 'release', 'stage', 'lane', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
+    if a.cmd in ('take', 'release', 'stage', 'lane', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'plan'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
         import ticket as ticket_rule
         why = ticket_rule.check(m.get('id') or m.get('what'), ticket_rule.DOCS if not a.local else os.getcwd())
         if why and not ((a.cmd == 'stage' or a.cmd in ANY_STAGE) and 'is at' in why):
@@ -175,6 +179,17 @@ def move_of(a):
         else:
             raise SystemExit('A brief move is brief <id> <field> --note "…" (fields: %s), or brief <id> send.' % ', '.join(BRIEF))
         a.note = ''
+    elif a.cmd == 'plan':   # its scope and build brief (CEO move 1190): what DraftCheck needs to draft it
+        if a.scope is None and a.brief is None:
+            raise SystemExit('A plan move says --scope "<the site files it touches>" or --brief "<its build brief>", or both.')
+        if a.scope is not None:
+            if not re.search(r'(?<![\w/])(app|website|trvgo)/[\w./-]+', a.scope):
+                raise SystemExit('A scope names the site files it touches: app/…, website/… or trvgo/… paths.')
+            m['scope'] = a.scope.strip()[:4000]
+        if a.brief is not None:
+            if not a.brief.strip():
+                raise SystemExit('A build brief can\'t be empty.')
+            m['build_brief'] = a.brief.strip()[:4000]
     elif a.cmd == 'hold':
         if not (a.note or '').strip():
             raise SystemExit('Say why it goes on hold: --note "…" (it shows on its row and stays in its History).')
@@ -221,15 +236,16 @@ def commit(apply, msg, local):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
-    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'batch', 'list'])
+    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list'])
     p.add_argument('--type', choices=['issue', 'idea', 'rules', 'report'])
     p.add_argument('--words')
     p.add_argument('--ref', action='append')
     p.add_argument('id', nargs='?')
     p.add_argument('arg', nargs='?')
-    for f in ('--gauge', '--goal', '--what', '--why', '--source', '--due', '--done-when', '--note', '--role', '--verdict', '--link'):
+    for f in ('--gauge', '--goal', '--what', '--why', '--source', '--due', '--done-when', '--note', '--role', '--verdict', '--link', '--scope'):
         p.add_argument(f)
     p.add_argument('--priority', type=int, choices=[1, 2, 3])
+    p.add_argument('--brief', dest='brief', help='plan: the ticket\'s build brief')
     p.add_argument('--take', action='store_true')
     p.add_argument('--context', type=int, help='record end: the session\'s context at hand-off, in thousands of tokens')
     p.add_argument('--cost', type=float, help='record end: the session\'s cost in US dollars (get_session)')

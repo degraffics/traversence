@@ -1,0 +1,111 @@
+<?php
+// The plan step (CEO queue move 1190, 2026-12-09): DraftCheck sent #370, #372, #373, #374 back with "Draft needs the Project Manager:
+// … its plan names no file of the site" and nothing answered it. Checks, on the real classes (DraftCheck, TaskCall, GaugeTasks::fromGit,
+// TeamRunner::draftBatch) against MariaDB:
+//   - the PM answers the ask itself: draftBatch starts one collect task call (repository_dispatch pm-task, kind collect), one a run,
+//     one per ticket per UTC day, never for an ask a collect can't answer (Done when; split the ticket), never with calls switched off;
+//   - the collect call's brief tells it to read the live mirror, name the files and write the brief, and record them with queue.py plan;
+//   - the moves 'scope' and 'build_brief' set in_scope and build_brief, each recorded on the ticket ("Plan set: …"); a scope answers
+//     the open "Draft needs" ask; a scope naming no site file is refused; a task call may set them only as the ticket's running collect;
+//   - after the call, draftBatch collects the named files and asks the batch draft.
+// Run: php tools/batch-tests/planstep_test.php <root>/app   (it resets lv_main; MariaDB or MySQL, user tv/tv; a .env naming DB_DATABASE=lv_main
+// four folders above app/lib, as tools/team-tests/tick-lease.php)
+declare(strict_types=1);
+$app = rtrim($argv[1] ?? '', '/'); if (!is_dir($app . '/lib')) { fwrite(STDERR, "usage: php planstep_test.php <root>/app\n"); exit(2); }
+putenv('TV_TEST=1');
+require_once $app . '/lib/Database.php';
+$pdo = Database::connection(); $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$pdo->exec('DROP DATABASE IF EXISTS lv_main'); $pdo->exec('CREATE DATABASE lv_main CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'); $pdo->exec('USE lv_main');
+$pdo->exec("CREATE TABLE team_roster (id INT AUTO_INCREMENT PRIMARY KEY, slug VARCHAR(60))");
+$pdo->exec("CREATE TABLE feature_switches (switch_key VARCHAR(60) PRIMARY KEY, state VARCHAR(10), share_pct INT DEFAULT 0, killed TINYINT DEFAULT 0, note VARCHAR(255), updated_by INT NULL, updated_at DATETIME)");
+$pdo->exec("CREATE TABLE ai_batches (id INT AUTO_INCREMENT PRIMARY KEY, ticket INT, status VARCHAR(20))");
+foreach (['GaugeTasks', 'QueueDispatch', 'TaskCall', 'TeamRunner', 'DraftCheck'] as $c) require_once $app . '/lib/' . $c . '.php';
+GaugeTasks::ensure($pdo); QueueDispatch::ensure($pdo); QueueDispatch::ensureRecords($pdo); TeamRunner::ensure($pdo);
+// build_brief comes from a migration on the live database (Piece 2, P2-3): added here as it is there
+if (!$pdo->query("SHOW COLUMNS FROM control_gauge_tasks LIKE 'build_brief'")->fetch()) $pdo->exec('ALTER TABLE control_gauge_tasks ADD COLUMN build_brief TEXT NULL');
+$pass = 0; $fail = 0;
+$t = function (string $n, bool $ok, $got = null) use (&$pass, &$fail) { if ($ok) { $pass++; echo "  ok  $n\n"; } else { $fail++; echo "FAIL  $n" . ($got !== null ? ' — ' . json_encode($got, JSON_UNESCAPED_UNICODE) : '') . "\n"; } };
+
+$pdo->exec("INSERT INTO feature_switches (switch_key, state, killed, updated_at) VALUES ('pm_task_calls', 'on', 0, UTC_TIMESTAMP())");   // On live (decisions/0182)
+$sent = []; TaskCall::$sender = function (string $ev, array $p) use (&$sent) { $sent[] = [$ev, $p]; return ''; };
+$add = function (int $id, array $x = []) use ($pdo) {
+    $r = $x + ['ticket' => 'work', 'stage' => 'building', 'what' => 'Staging collation done right (w' . $id . ')', 'goal' => 'g', 'done_when' => 'd', 'build_brief' => 'Align the compared columns.', 'in_scope' => ''];
+    $pdo->prepare("INSERT INTO control_gauge_tasks (id, gauge, item, what, why, source, kind, ticket, stage, goal, done_when, build_brief, in_scope, session, at)
+        VALUES (?, 'area:records', ?, ?, 'why', '', 'fix', ?, ?, ?, ?, ?, ?, '', UTC_TIMESTAMP())")->execute([$id, $r['what'], $r['what'], $r['ticket'], $r['stage'], $r['goal'], $r['done_when'], $r['build_brief'], $r['in_scope']]);
+};
+$ask = function (int $id, string $why) use ($pdo) { $pdo->prepare("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES (?, UTC_TIMESTAMP(), 'system · Project Manager', 'project-manager', 'question', ?)")->execute([$id, 'Draft needs the Project Manager: ' . $why]); };
+$open = fn (int $id) => (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = $id AND kind = 'question' AND answered_at IS NULL AND body LIKE 'Draft needs%'")->fetchColumn();
+$recs = fn (int $id, string $like) => (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = $id AND body LIKE " . $pdo->quote($like))->fetchColumn();
+$task = fn (int $id) => GaugeTasks::task($pdo, $id);
+$qOf = fn (array $ids) => array_map(fn ($i) => GaugeTasks::task($pdo, $i) + ['state' => 'open'], $ids);
+$none = function (string $p) { return [404, null]; };
+$NOFILE = 'Not drafted: its plan names no file of the site (app/, website/ or trvgo/). Back to the Project Manager to name them.';
+
+// 1. pure: when the PM calls a collect session
+$t('collectDue: an open "names no file" ask, none today, on → call', DraftCheck::collectDue('Draft needs the Project Manager: ' . $NOFILE, 0, 0, true) === '');
+$t('… a missing Brief is a collect task too', DraftCheck::collectDue('Draft needs the Project Manager: Not drafted: the ticket still lacks a Brief. Back…', 0, 0, true) === '');
+$t('… Done when is the PM\'s to fill, not a collect', DraftCheck::collectDue('Draft needs the Project Manager: Not drafted: the ticket still lacks Done when.', 0, 0, true) !== '');
+$t('… "Split the ticket" is not a collect', DraftCheck::collectDue('Draft needs the Project Manager: Not drafted: its plan names 14 files (at most 12 in one draft). Split the ticket.', 0, 0, true) !== '');
+$t('… no ask, no call; calls off, no call', DraftCheck::collectDue('', 0, 0, true) !== '' && str_contains(DraftCheck::collectDue($NOFILE, 0, 0, false), 'switched off'));
+$t('… one per ticket per day, ' . DraftCheck::COLLECT_DAY_MAX . ' a day in all', str_contains(DraftCheck::collectDue($NOFILE, 1, 1, true), 'today') && str_contains(DraftCheck::collectDue($NOFILE, 0, DraftCheck::COLLECT_DAY_MAX, true), 'used'));
+$t('sitePaths: only app/, website/ and trvgo/ files', DraftCheck::sitePaths("app/lib/A.php\nwebsite/b.php, tools/x.py; trvgo/c.php") === ['app/lib/A.php', 'website/b.php', 'trvgo/c.php']);
+
+// 2. draftBatch answers the open ask with one collect call (#372 as live: brief written, no file named, an open ask)
+$add(372); $add(373); $ask(372, $NOFILE); $ask(373, $NOFILE);
+$out = TeamRunner::draftBatch($pdo, 0, $qOf([372, 373]), $none);
+$call = $sent[0][1] ?? [];
+$t('draftBatch starts one collect task call for an open "Draft needs" ask', count($sent) === 1 && $sent[0][0] === 'pm-task' && ($call['kind'] ?? '') === 'collect' && str_contains($out, 'collect task session'), [$out, count($sent)]);
+$cid = (int) ($call['ticket'] ?? 0); $other = $cid === 372 ? 373 : 372;
+$t('… one a run: the other ticket waits for the next run', $cid > 0 && $recs($other, 'Called a task session%') === 0);
+$t('… recorded on the ticket with its limits, and the ticket names the call while it runs', $recs($cid, 'Called a task session (collect, call ' . $call['call'] . ')%') === 1 && (string) $task($cid)['session'] === $call['as']);
+$b = (string) ($call['brief'] ?? '');
+$t('… its brief: read the live mirror, name the files, write the brief, record with queue.py plan, change no file', str_contains($b, 'traverse-3way-sync') && str_contains($b, 'queue.py plan ' . $cid) && str_contains($b, '--scope') && str_contains($b, '--brief') && str_contains($b, 'change no file') && str_contains($b, 'names no file of the site') && str_contains($b, 'Draft no code'), $b);
+$t('… within the collect limits (20 turns, 20 minutes, $3.50)', ($call['max_turns'] ?? 0) === 20 && ($call['minutes'] ?? 0) === 20 && (float) ($call['max_usd'] ?? 0) === 3.5);
+$sent = []; TeamRunner::draftBatch($pdo, 0, $qOf([372, 373]), $none);
+$t('the next run calls the other ticket, not the same one again', count($sent) === 1 && (int) $sent[0][1]['ticket'] === $other, array_map(fn ($s) => $s[1]['ticket'], $sent));
+$ocall = $sent[0][1] ?? [];
+
+// 3. the moves: scope and build_brief (GaugeTasks::fromGit → DraftCheck::setPlan)
+$mv = function (int $n, array $m) use ($pdo) { $m['n'] = $n; return implode(' | ', GaugeTasks::fromGit($pdo, json_encode(['moves' => [$m]]))); };
+$r = $mv(1, ['session' => 'PM task call (someone-else)', 'id' => $cid, 'scope' => 'app/lib/Foo.php']);
+$t('a task call that is not the ticket\'s running collect call is refused', str_contains($r, 'refused') && trim((string) $task($cid)['in_scope']) === '', $r);
+$r = $mv(2, ['session' => $ocall['as'], 'id' => $cid, 'scope' => 'app/lib/Foo.php']);
+$t('… nor may another ticket\'s collect call set it', str_contains($r, 'refused'), $r);
+$r = $mv(3, ['session' => $call['as'], 'id' => $cid, 'scope' => 'tools/x.py, releases/y.json']);
+$t('a scope naming no file of the site is refused, nothing written, the ask still open', str_contains($r, 'refused') && str_contains($r, 'none named') && $open($cid) === 1, $r);
+$r = $mv(4, ['session' => $call['as'], 'id' => $cid, 'scope' => "app/lib/Foo.php\nwebsite/admin/x.php", 'build_brief' => "Foo::a(): compare the collation.\nTest: tools/x."]);
+$tk = $task($cid);
+$t('the running collect call sets scope and brief', str_contains($r, 'Plan set: scope app/lib/Foo.php, website/admin/x.php; build brief') && $tk['in_scope'] === "app/lib/Foo.php\nwebsite/admin/x.php" && $tk['build_brief'] === "Foo::a(): compare the collation.\nTest: tools/x.", $r);
+$t('… recorded on the ticket, and the "Draft needs" ask is answered', $recs($cid, 'Plan set: %') === 1 && $open($cid) === 0 && $recs($cid, '%ask is answered%') === 1);
+$r = $mv(5, ['session' => $call['as'], 'id' => $cid, 'scope' => "app/lib/Foo.php\nwebsite/admin/x.php"]);
+$t('the same scope again: unchanged, no second record', str_contains($r, 'plan unchanged') && $recs($cid, 'Plan set: %') === 1, $r);
+$r = $mv(6, ['session' => 'Builder (session_x)', 'id' => $other, 'build_brief' => 'Only the brief.']);
+$t('a session sets a brief alone; the ask stays open until a scope names the files', str_contains($r, 'Plan set: build brief') && $task($other)['build_brief'] === 'Only the brief.' && $open($other) === 1, $r);
+$r = $mv(7, ['session' => 'Builder (session_x)', 'id' => $other, 'build_brief' => '  ']);
+$t('an empty brief is refused', str_contains($r, 'refused'), $r);
+
+// 4. the call ends; the next run drafts it with the files
+$r = $mv(8, ['session' => $call['as'], 'id' => $cid, 'record' => ['kind' => 'outcome', 'body' => 'Task call ' . $call['call'] . ': done · scope and brief set']]);
+$t('the call\'s outcome clears the ticket\'s session', (string) $task($cid)['session'] === '', $r);
+$files = ['app/lib/Foo.php' => "<?php\nfinal class Foo {}\n", 'website/admin/x.php' => null];
+$reads = []; $live = function (string $p) use (&$reads, $files) { $reads[] = $p; return array_key_exists($p, $files) && $files[$p] !== null ? [200, $files[$p]] : [404, null]; };
+$sent = []; $out = TeamRunner::draftBatch($pdo, $cid, $qOf([$cid]), $live);   // BatchRun's send needs its own tables and the API: past the collect is enough here
+$t('the next run collects the named files for the batch draft: no ask back to the PM, no new collect call', $reads === ['app/lib/Foo.php', 'website/admin/x.php'] && $open($cid) === 0 && $sent === [], [$out, $reads]);
+
+// 5. bounds: one per ticket a day; an ask a collect can't answer; switched off
+$pdo->exec("UPDATE control_gauge_tasks SET session = '' WHERE id = $other");
+$ask($cid, $NOFILE);
+$t('a second ask the same day: no second collect call on that ticket', str_contains(DraftCheck::askCollect($pdo, $cid), 'today'));
+$add(374); $ask(374, 'Not drafted: the ticket still lacks Done when. Back to the Project Manager to fill.');
+$sent = []; $w = DraftCheck::askCollect($pdo, 374);
+$t('an ask for Done when gets no collect call', $sent === [] && str_contains($w, 'Project Manager'), $w);
+$add(370); $ask(370, $NOFILE);
+$pdo->exec("UPDATE feature_switches SET state = 'off' WHERE switch_key = 'pm_task_calls'"); require_once $app . '/lib/Switches.php'; Switches::fresh($pdo, 'pm_task_calls');   // the request's cache read again
+$sent = []; $w = DraftCheck::askCollect($pdo, 370);
+$t('task calls switched off: no collect call', $sent === [] && $w !== '', $w);
+
+// 6. the other kinds' briefs are as before
+$ab = TaskCall::briefFrom(['id' => 9, 'what' => 'w'], 'apply', null, ['app/lib/A.php'], 'c', 'PM task call (c)');
+$t('an apply brief has no plan step and its paths', !str_contains($ab, 'plan step') && str_contains($ab, 'Paths you may touch: app/lib/A.php'));
+
+echo "\nplanstep: $pass passed, $fail failed\n"; exit($fail ? 1 : 0);
