@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": "271",
-   "record": {
-    "kind": "incident",
-    "body": "R3: CEO (session_01CXLi5jAb2rcgMzvKTYjeam) \u00b7 2026-12-03 ~20:50 UTC said 'standby skips upward' though all roles are on since R1 (0180:320) \u00b7 evidence: move 688 \u00b7 action: recorded on this ticket (move 688); Suggest a change to 0180: mark line 120's standby rule superseded by line 320 (next batch)",
-    "role": ""
-   },
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "n": 759,
-   "at": "2026-12-03T21:40:31Z"
-  },
-  {
    "id": "218",
    "record": {
     "kind": "incident",
@@ -4299,7 +4288,19 @@
    },
    "n": 1158,
    "at": "2026-12-09T13:51:12Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Batch calls report through ServiceHealth: failed()/answered() around every BatchRun call; a reach or save failure backs off (10 min doubling to 6 h) instead of ending the batch while Claude still holds its results (29 days); a batch past its window alarms and opens a ticket (item 2)",
+    "why": "Jason 2026-12-09 approved building items 1\u20136 of research/discussions/2026-12-09-batch-stall-and-scheduler.md",
+    "source": "",
+    "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)"
+   },
+   "n": 1159,
+   "at": "2026-12-09T14:29:51Z"
   }
  ],
- "last_n": 1158
+ "last_n": 1159
 }
