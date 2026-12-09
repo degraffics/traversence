@@ -6,15 +6,15 @@
     "zip": "r1158b-batch-answer-path.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-09 14:34:45",
     "staged_at": "2026-12-09 14:34:46",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-09 14:37:31",
+    "live_at": "2026-12-09 14:37:32",
     "files": {
         "app/migrations/2026-12-09_ai_batches_collect_22_again.sql": {
             "sha": "e23973cdf3c77216fc2e3ca769b8f916421f8cb0a7432edee9fcd3e90059cd8f",
@@ -24,7 +24,9 @@
         "app/lib/BatchRun.php": {
             "sha": "9f218dfa7f6b92a8b1b7c680bd03d9c1ed4a5bc1460cc5e800babb5758b3fa5c",
             "size": 23692,
-            "live_was": "c4931958f9b4603f78c908d5dd5c0e6f0bea28a497afc27211e7c41feeb8c4c8"
+            "live_was": "c4931958f9b4603f78c908d5dd5c0e6f0bea28a497afc27211e7c41feeb8c4c8",
+            "existed": true,
+            "old_sha": "c4931958f9b4603f78c908d5dd5c0e6f0bea28a497afc27211e7c41feeb8c4c8"
         }
     },
     "migrations": [
@@ -32,8 +34,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-09T14:34:47+00:00",
+        "where": "live",
+        "at": "2026-12-09T14:37:36+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,24 +43,9 @@
                 "1 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Data changes have a reason",
-                true,
-                "2026-12-09_ai_batches_collect_22_again.sql change rows: ai_batches rows 1-22 failed again only because the answer folder name was refused; their answers are still at Claude (29 days), so they are set back to sent (tries 0, look now) to collect them; the site copies the table first, with Restore. (a copy of every table they touch is kept first)"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-09_ai_batches_collect_22_again.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -98,6 +85,31 @@
             "at": "2026-12-09T14:34:47+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-09T14:34:49+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-09T14:37:31+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-09T14:37:31+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-09T14:37:32+00:00",
+            "by": 0,
+            "msg": "Published: 1 files, after its 1 migration ran first (2026-12-09_ai_batches_collect_22_again.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-09T14:37:35+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
