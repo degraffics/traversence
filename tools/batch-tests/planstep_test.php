@@ -47,7 +47,9 @@ $t('… a missing Brief is a collect task too', DraftCheck::collectDue('Draft ne
 $t('… Done when is the PM\'s to fill, not a collect', DraftCheck::collectDue('Draft needs the Project Manager: Not drafted: the ticket still lacks Done when.', 0, 0, true) !== '');
 $t('… "Split the ticket" is not a collect', DraftCheck::collectDue('Draft needs the Project Manager: Not drafted: its plan names 14 files (at most 12 in one draft). Split the ticket.', 0, 0, true) !== '');
 $t('… no ask, no call; calls off, no call', DraftCheck::collectDue('', 0, 0, true) !== '' && str_contains(DraftCheck::collectDue($NOFILE, 0, 0, false), 'switched off'));
-$t('… one per ticket per day, ' . DraftCheck::COLLECT_DAY_MAX . ' a day in all', str_contains(DraftCheck::collectDue($NOFILE, 1, 1, true), 'today') && str_contains(DraftCheck::collectDue($NOFILE, 0, DraftCheck::COLLECT_DAY_MAX, true), 'used'));
+$t('… ' . DraftCheck::COLLECT_PER_DAY . ' per ticket per day (one per draft), ' . DraftCheck::COLLECT_DAY_MAX . ' a day in all', DraftCheck::collectDue($NOFILE, DraftCheck::COLLECT_PER_DAY - 1, 1, true) === '' && str_contains(DraftCheck::collectDue($NOFILE, DraftCheck::COLLECT_PER_DAY, 1, true), 'today') && str_contains(DraftCheck::collectDue($NOFILE, 0, DraftCheck::COLLECT_DAY_MAX, true), 'used'));
+$t('… a draft\'s questions are a collect task (CEO, 2026-12-09: #11 sat)', DraftCheck::collectDue('Draft needs the Project Manager: It asks 3 question(s): tools/control-board-tests/loads-receipt.php is not among the files. Fill the ticket…', 1, 1, true) === '');
+$t('… a file too large to carry whole is a collect task (#370, #374)', DraftCheck::collectDue('Draft needs the Project Manager: Not drafted: app/lib/Releases.php is 174599 bytes, too large to carry whole. Back to the Project Manager to name the functions or split the ticket.', 1, 1, true) === '');
 $t('sitePaths: only app/, website/ and trvgo/ files', DraftCheck::sitePaths("app/lib/A.php\nwebsite/b.php, tools/x.py; trvgo/c.php") === ['app/lib/A.php', 'website/b.php', 'trvgo/c.php']);
 
 // 2. draftBatch answers the open ask with one collect call (#372 as live: brief written, no file named, an open ask)
