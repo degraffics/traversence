@@ -1,5 +1,5 @@
 {
- "at": "2026-12-09T23:00:42.736Z",
+ "at": "2026-12-09T23:01:48.500Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -82,6 +82,14 @@
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
+   "id": 6,
+   "what": "The Ledger tab in Modules: one row per paid account, its cap, spend, bills and source",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-09T20:48:03Z",
+   "at_utc": "2026-11-24T12:56:42Z"
+  },
+  {
    "id": 8,
    "what": "Request a fix's follow-through: its check runs when the fix goes live, one notice",
    "owner": "system · System Architect",
@@ -95,6 +103,14 @@
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-09T22:24:03Z",
+   "at_utc": "2026-11-24T12:56:42Z"
+  },
+  {
+   "id": 14,
+   "what": "M2b: how an order goes: two legs on 0101's fields, a shipping work order with no ship-to comes to us",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-09T20:48:03Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -246,15 +262,15 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #6: The Ledger tab in Modules: one row per paid account, its cap, spend, bills and source\nWhy: The session manager's spec, 2026-11-23 (source: handoffs/decided-not-live.md, Control board 5)\nGoal: One row per paid account: cap, spend, bills, source\nIn scope: Modules\nDone when: Every paid service on it\nDecisions: 0171 The System Control Board: start-to-finish management and control of the whole system; 0175 One lifecycle for every module: our services and account apps, from selection to removal, acted on from the board",
-   "session": "PM task call (6-261209222402)",
-   "returned": "",
+   "build_brief": "manifests.php: add a 'paidledger' section (Ledger) to the config module beside 'register' and 'costs' ('ledger' is already the Control Board's call table), html renderer tv_admin_mod_paid_ledger.\nOperations.php: new Operations::paidLedger(PDO): one row per paid account from register() and costs(): service, cap, spend this month, bills, source; wraps each service in try so one unreadable row never blanks the table.\nServices.php: reuse Services::all() and PLANS for cap and spend (Claude, SES, Tavily, Places, Railway); no duplicate figures.\noperations-console.php: tv_admin_mod_paid_ledger() draws the rows as a table (cards on phones at 390, tv-bleed) with Bills as a link to the service's billing page and Source naming where the figure comes from (our count, the bill, the .env cap); reads only, no money moves.\nfaq.md: add an entry on the Ledger tab from an admin's view.\nTest: a tools/control-board-tests PHP check that every paid service in register() and Services::PLANS has a row and a cap, plus a 390px no-sideways-scroll look.",
+   "session": "",
+   "returned": "Returned to the queue Dec 9, 23:01 UTC: PM task call (6-261209222402) was silent on it.",
    "draft_review": false,
    "help": [
     "Help request (the Project Manager, from run #658, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #6: The Ledger tab in Modules: one row per paid account, its cap, spend, bills and source\nStage: Building, idle 9 days. Priority 2. Lane: Accounting Manager.\nIts gate still needs: its release named.\nIts Unstick ticket, task #332, is idle too.\nDecisions attached: 0171, 0175.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else. (no task call: not built yet: it is in building, and a verify call is only for a Live ticket (Implementation or Confirmation), #369.)"
    ],
    "lane": "accounting-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "hold": "",
    "design_due": [],
@@ -398,7 +414,7 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #11: The ledger's receipt counts: \"/api/crawl/loads: received 100, accounted for 80\" and W2's places, refresh and identity warnings\nWhy: A third outcome in the reply isn't counted (ControlLedger::counts) (source: handoffs/control-board-2026-11-24.md, open notes · docs: handoffs/control-board-2026-11-24.md (open notes))\nGoal: \"received 100, accounted for 80\" fixed\nIn scope: Loads, W2 places, refresh\nDone when: Counts add up",
+   "build_brief": "app/lib/ControlLedger.php counts(): OpenLoads::batch answers {seen, staged, listed, closed, skipped}; COUNTS maps only staged (review) and skipped (refused), so listed and closed (the third outcome) and any seen not accounted for fall out, giving 'received 100, accounted for 80'. Add a loads receipt branch (like the W0 receipt branch): stored from listed, updated from closed, review from staged, refused from skipped, reasons named; read the nested shape for places, refresh and identity answers too.\napp/lib/crawler/OpenLoads.php batch(): confirm every row of seen lands in exactly one of staged, listed, closed, skipped (no row dropped silently); fix any path that increments none; geofabrikBatch the same.\nwebsite/api/crawl/loads.php: only if the reply shape needs a stable receipt key; keep the reply unchanged otherwise.\nAlso check what the /api/crawl/places, refresh and identity answers return (website/api/crawl/places.php, refresh.php, identity.php) and map their keys in COUNTS if they differ; add those files to the scope if a reply must change.\nTest: tools/control-board-tests/loads-receipt.php (new), modelled on w0-receipt.php: feed counts() each reply shape, assert stored+updated+review+refused == received and the count alarm clears; run existing control-board tests.",
    "session": "PM task call (11-261209224002)",
    "returned": "",
    "draft_review": false,
@@ -490,15 +506,15 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #14: M2b: how an order goes: two legs on 0101's fields, a shipping work order with no ship-to comes to us\nWhy: Approved by Jason 2026-11-24, then paused by him the same day (Pause for now, add to work queue): built and reviewed as PR #1346 (source: scope doc 2026-11-24 · note: Built, paused by you (PR #1346) · docs: PR #1346 paused: handoffs/order-management-m2.md, order-m2b/, 0101 notes · on resume: email error buttons in box, Ship mode Not set ✎)\nGoal: Delivery reads the vendor's leg until Receive, then the leg to the client\nIn scope: 0101's methods, the Change-how-it-goes step, vendor email\nOut of scope: Courier or freight booking through outside services\nDone when: Live · Order #12 reads right\nDecisions: 0101 0101 — Orders we build for a client, and the product catalog",
-   "session": "PM task call (14-261209220003)",
-   "returned": "",
+   "build_brief": "ClientOrders::boardState/delivery(): Delivery line reads the work order's delivery until WorkOrders::receive, then the item's ship style (Order #12 Will Call no longer 'pickup at our shop').\nClientOrders: add leg reader (vendor leg vs client leg) on existing fields work-order delivery + order_lines ship_style/carrier/tracking; add setters with old value to History.\nWorkOrders: add destination rule (Blind Drop Ship client; Will Call/Internal Transfer us; Ship/Freight/Local/Courier its ship_to, else us); changeHow() for delivery; Tell the vendor email 'Work order X: delivery changed to...' only when changed (near line 507 mail text).\nclient-order.php: Delivery line text and its menu: Courier booked: add tracking, Change how it goes... (not Undo); POST cases beside picked_up (~303).\ntools.php: only if the work-order admin renders ship-to/delivery (no-ship-to shows us).\nfaq.md: visitor entries for delivery reading. Tests: tools/order-tests php+cjs for legs, no-ship-to, email-only-on-change; live-read Order 12 at 1280/390. Prior build: handoffs/order-m2b/order-m2b.zip (PR #1346).",
+   "session": "",
+   "returned": "Returned to the queue Dec 9, 23:01 UTC: PM task call (14-261209220003) was silent on it.",
    "draft_review": false,
    "help": [
     "Help request (the Project Manager, from run #634, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #14: M2b: how an order goes: two legs on 0101's fields, a shipping work order with no ship-to comes to us\nStage: Building, idle 9 days. Priority 2. Lane: Project Manager.\nIts gate still needs: its release named.\nIts Unstick ticket, task #335, is idle too.\nDecisions attached: 0101.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else. (no task call: not built yet: it is in building, and a verify call is only for a Live ticket (Implementation or Confirmation), #369.)"
    ],
    "lane": "",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "hold": "",
    "design_due": [],
@@ -702,7 +718,7 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #21: A vendor's default category from QuickBooks, once confirmed in the sandbox\nWhy: Orders, later (source: handoffs/decided-not-live.md, Later)\nGoal: Bills use the vendor's own category first\nDone when: Confirmed in the sandbox",
+   "build_brief": "app/lib/QuickBooksPay.php: new vendorDefaultAccount(pdo, vendorId) reads the Vendor's ExpenseAccountRef (sandbox check first: confirm the field exists/returns on the sandbox Vendor; mock returns a fixed one); createBill() fetches the Vendor by Id, uses that account first, else the passed $acct, returns the account label used.\napp/lib/VendorBills.php: toQuickBooks() keeps account() as the fallback only; its event/qb_account text says whether the vendor's own or the setting's account was used; the Vendor line's 'Posts to' text notes the vendor default is used first when QuickBooks has one.\ntools/order-tests/m1b.php: cases for vendor with default (used), without (setting used), default inactive/missing (falls back), mock env; no real money (guardReal).\nfaq.md: R16 entry that bills use the vendor's QuickBooks category first, else the Vendor bills post to setting.\nConfirm in the sandbox: create a bill for a sandbox vendor with a default expense account; check its line account in QuickBooks.",
    "session": "PM task call (21-261209224001)",
    "returned": "",
    "draft_review": false,
