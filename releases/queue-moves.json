@@ -2,13 +2,6 @@
  "moves": [
   {
    "session": "session_01CXLi5mEL5Kcw2wkjvt3Hfn",
-   "id": 228,
-   "ask": "Built, next release: reset links capped at 3 an hour per account (the figure resend-confirmation uses, decisions/0014), same answer when capped. Still open, Suggest a change to decisions/0097: register's spray of verification mail needs a per-IP or per-session limit (count, window), and whether TestAccounts sign-ups are exempt as they are from the captcha.",
-   "n": 858,
-   "at": "2026-12-04T00:37:54Z"
-  },
-  {
-   "session": "session_01CXLi5mEL5Kcw2wkjvt3Hfn",
    "id": 229,
    "ask": "Built, the release after #228's (it carries Auth::recentConfirmations): resend-confirmation capped at 3 an hour per account, same answer; session limit stays. Still open, Suggest a change to decisions/0014: a per-IP limit and whether to add a captcha.",
    "n": 859,
@@ -4288,7 +4281,15 @@
    },
    "n": 1257,
    "at": "2026-12-09T23:31:12Z"
+  },
+  {
+   "session": "PM task call (42-261209233009)",
+   "id": 42,
+   "scope": "app/lib/DbUpdates.php, app/lib/DbCopies.php, app/admin/sections.php",
+   "build_brief": "app/lib/DbUpdates.php: autoRun() stops clearing a file as 'already there' just because all()'s state is 'run' (checks() all exist); a data-changing file (DbCopies::changesData) is always run, and any file counts as run only by its own db_updates_log row (ok=1, same hash). all(): state 'run' stays a schema fact for display, add a 'logged' flag from log()/ranAlready() so a file is 'run' only when logged. The catch on 1050/1060/1061/1091 in autoRun clears as 'already there' only for schema-only (non-data) files. app/lib/DbCopies.php: reuse changesData() as the data-file test (extend only if a seed INSERT/REPLACE is missed, as #284's was). app/admin/sections.php (~l.985, 994): 'Clear' of state-run files only for logged or schema-only files; data files shown as waiting, not run. Tests: bench case for #284 (a file that creates a table that exists and seeds rows: runs, rows present, logged ok with empty error), plus a schema-only file still cleared as already there. Outside site scope, in the same release: tools/page-audit/zipcheck.py migration_review refuses a data migration whose checks() are all present; decisions/0162 gets its note.",
+   "n": 1258,
+   "at": "2026-12-09T23:31:14Z"
   }
  ],
- "last_n": 1257
+ "last_n": 1258
 }
