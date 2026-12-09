@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": "42",
-   "record": {
-    "kind": "result",
-    "body": "Batch draft fetched: research/ai-results/w7-batch2/b2-42.md (msgbatch_0184hdaWW8V4SKvfTkMth1JW, claude-opus-5-5), real cost $0.1736, stop end_turn. Unverified: a session verifies against the live mirror, tests and sends it in queue order, or discards it within 48 h.",
-    "role": ""
-   },
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "n": 820,
-   "at": "2026-12-03T22:10:27Z"
-  },
-  {
    "id": "149",
    "record": {
     "kind": "result",
@@ -4246,7 +4235,15 @@
    },
    "n": 1219,
    "at": "2026-12-09T22:41:31Z"
+  },
+  {
+   "session": "PM task call (21-261209224001)",
+   "id": 21,
+   "scope": "app/lib/QuickBooksPay.php, app/lib/VendorBills.php, tools/order-tests/m1b.php, faq.md",
+   "build_brief": "app/lib/QuickBooksPay.php: new vendorDefaultAccount(pdo, vendorId) reads the Vendor's ExpenseAccountRef (sandbox check first: confirm the field exists/returns on the sandbox Vendor; mock returns a fixed one); createBill() fetches the Vendor by Id, uses that account first, else the passed $acct, returns the account label used.\napp/lib/VendorBills.php: toQuickBooks() keeps account() as the fallback only; its event/qb_account text says whether the vendor's own or the setting's account was used; the Vendor line's 'Posts to' text notes the vendor default is used first when QuickBooks has one.\ntools/order-tests/m1b.php: cases for vendor with default (used), without (setting used), default inactive/missing (falls back), mock env; no real money (guardReal).\nfaq.md: R16 entry that bills use the vendor's QuickBooks category first, else the Vendor bills post to setting.\nConfirm in the sandbox: create a bill for a sandbox vendor with a default expense account; check its line account in QuickBooks.",
+   "n": 1220,
+   "at": "2026-12-09T22:41:50Z"
   }
  ],
- "last_n": 1219
+ "last_n": 1220
 }
