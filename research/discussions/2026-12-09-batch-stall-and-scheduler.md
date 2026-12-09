@@ -212,3 +212,7 @@ website_* folders. Item 7's folder retirement is withdrawn (move 1197); nothing 
 read-only, and stopped). Lesson: "outside the site's layout" never means "ours to tidy". Ticketed as a hard rule in code
 (move 1198): sessions, agents and site code act only inside Traversence's own folders; any file action through the cPanel
 connection refuses other paths. For a decision note: suggest a change to decisions/0069/0094 (folders) and R35 (cPanel).
+Traversence's own folders on the account (from decisions 0069, 0094, 0165 and the server's own logs; the boundary in
+move 1198 allows only these): `public_html/traversence/` (traversence.com: website/, app/), `public_html/traversence/trvgo/`
+(trvgo.us, an addon domain inside it), `/home4/degraff1/staging.trvgo.us/` (the staging copy), and
+`/home4/degraff1/traversence-private/` (private files outside the web root). Everything else is another site's.
