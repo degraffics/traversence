@@ -1,0 +1,41 @@
+{
+    "id": 441,
+    "title": "Batch answers save under a safe folder name, and a row put back to sent gets its full run of looks",
+    "why": "Queue move 1158: release #440's migration worked but all 22 rows failed again on 'Not a batch answer path.': a site batch name like 'site:draft-374' made a folder DocsRepo::saveAnswer refuses. BatchRun now replaces any character outside A-Za-z0-9._- in the name with '-' (site-draft-374). late() also needs 30 looks (about 4 hours at the 10-minute cap) before it ends a row, so a row put back to sent no longer fails permanently on its first trouble (a fresh batch reaches 30 looks only after its three hours, so it ends a little later than before). A second migration puts rows 1-22 that failed on 'the answers could not be saved to main' back to sent. pm_task_calls stays Off. No visitor-visible change.",
+    "proposals": "",
+    "zip": "r1158b-batch-answer-path.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/migrations/2026-12-09_ai_batches_collect_22_again.sql": {
+            "sha": "e23973cdf3c77216fc2e3ca769b8f916421f8cb0a7432edee9fcd3e90059cd8f",
+            "size": 845,
+            "live_was": null
+        },
+        "app/lib/BatchRun.php": {
+            "sha": "9f218dfa7f6b92a8b1b7c680bd03d9c1ed4a5bc1460cc5e800babb5758b3fa5c",
+            "size": 23692,
+            "live_was": "c4931958f9b4603f78c908d5dd5c0e6f0bea28a497afc27211e7c41feeb8c4c8"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-09_ai_batches_collect_22_again.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-09T14:31:36+00:00",
+            "by": 0,
+            "msg": "Uploaded r1158b-batch-answer-path.zip: 2 files."
+        }
+    ]
+}
