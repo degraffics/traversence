@@ -1,0 +1,41 @@
+{
+    "id": 440,
+    "title": "The PM's task calls get a switch (Off), and the 22 paid batch answers are collected",
+    "why": "Queue move 1158, Jason 2026-12-09: collect the 22 paid batch answers first, with task calls held. Part 1: the pm_task_calls switch (TaskCall::SWITCH) is registered on System Configuration -> Switches, Off by default (and saved Off by the migration), so task calls can be stopped; team_runner is untouched. Part 2: ai_batches rows 1-22, failed 2026-12-04/05 on 'could not look at the batch', go back to 'sent' so batch_tick fetches the answers. No visitor-visible change.",
+    "proposals": "",
+    "zip": "r1158-pm-switch.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/migrations/2026-12-09_ai_batches_collect_22.sql": {
+            "sha": "c936a3cdeffc0bdf8efa2cdf283b649f593346d58d5b55acb5b6072f15508195",
+            "size": 1157,
+            "live_was": null
+        },
+        "app/lib/Switches.php": {
+            "sha": "24b9fde6010b2c1ee6076e61d910615eef60b852fe3f05e0d97be53aa4cd7f4e",
+            "size": 8814,
+            "live_was": "a55c84b8b4b1467ff703642f45856dbff889d2e49c9a5b4499ff987d7b79521b"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-09_ai_batches_collect_22.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-09T13:54:58+00:00",
+            "by": 0,
+            "msg": "Uploaded r1158-pm-switch.zip: 2 files."
+        }
+    ]
+}
