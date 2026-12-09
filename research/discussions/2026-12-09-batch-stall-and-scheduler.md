@@ -102,10 +102,32 @@ on the list as prevention, but is no longer the likeliest cause of this stall.
      by bots: identify and remove if unused.
    - Pre-flight holds today: the vector index (Supabase), and scheduled jobs.
 
+8. **Priorities and statuses that tell the truth** (Jason, 2026-12-09: "refresh the priorities and statuses"). Today
+   (`GaugeTasks.php`): types Work, Audit, Resolution; stages Planning → Building → Implementation → Confirmation (Audit:
+   Found → Diagnosing → Confirmed; Resolution: Brief → Waiting for you → Decided; any: On hold); a computed status
+   withdrawn, done, fixing, late (past due, or no due date and older than 24 h), taken (an owner is set, not activity),
+   open, waiting; priority 1–3 or unset (sorted 4th); the Team picks by priority, then newest first
+   (`TeamRunner::order`), ignoring due dates. Hence "355 taken" and "97 late" on the card that don't mean what they say.
+   **Part 1 (behaviour, first, after items 1–3):** "Working" only while there's activity (stale claims cleared);
+   "Waiting on…" naming what (approval, design, a batch answer, Jason); late and stalled as flags, not a status;
+   priority levels **Critical** (live harm, money, site down: starts at once by event, stalled after 1 h, Jason told),
+   **Urgent** (today, 4 h), **Due** (by date, overdue first), **Routine** (oldest first, rising as it waits); the PM sets
+   a priority on every new ticket; **Special request** is a tag (who asked; defaults to Urgent), not a level.
+   **Part 2 (later, if still wanted):** rename the stages and statuses on the pages (New, Ready, Working, Waiting on…,
+   On hold, In review, Live, Done, Withdrawn).
+   Set: decisions/0179 (Piece 2's types and stages, approved 2026-11-25), 0182 Settled 1 (stall times by priority),
+   `TeamRunner::order`. **Suggest a change to decisions/0179** (the status words and the order of work).
+
+**How these are built (Jason, 2026-12-09: "have batch API do the heavy lifting").** Already set in 0182 §2.1: drafting is
+batch work, never a session's; a session only applies, tests and sends. So each item's code is drafted by a site batch
+job from the files it touches (about $0.02–0.10 each, from the $50 API month), and a short builder session applies the
+draft, runs the tests and sends the release. This starts once item 1 proves batch answers save; until then a builder
+drafts and applies.
+
 Evidence for items 4 and 6 (Jason's inbox, 2026-12-09): Bluehost and the scheduler Down/Recovered together on Dec 8;
 "Releases (job)" flapping daily since Dec 7.
 
 ## Order proposed
 
-1 (in progress) → 2 and 3 (stop silent failure) → 6 (remove the likeliest cause) → 4 (evidence from the host) → 5 → 7.
+1 (in progress) → 2 and 3 (stop silent failure) → 8 part 1 → 6 (remove the likeliest cause) → 4 (evidence from the host) → 5 → 7.
 Release #440's result decides how urgent 6 is.
