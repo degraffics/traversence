@@ -1,0 +1,34 @@
+{
+    "id": 452,
+    "title": "Messages for Jason reach him within minutes of their merge",
+    "why": "A message in releases/batch.json 'messages' reached the site only when a session ran tools/page-audit/gauges.py, which copies it into gauges.json (found by release #448). FounderMail now reads releases/batch.json from main itself (DocsRepo::raw, kept 10 minutes, GitHub away: the last copy) and adds gauges.json's messages after it; each id is still mailed once (founder_mail_sent). Chosen over a push workflow that runs gauges.py and commits gauges.json: that needs the private mirror and a token in CI, commits to main on every batch change (more main churn, retried pushes) and the site still waits for its own cache; this is one function, no new secret, no new commit, and falls back to exactly the old behaviour when GitHub doesn't answer. No visitor-visible change (an email to the Founder only).",
+    "proposals": "",
+    "zip": "founder-messages.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/FounderMail.php": {
+            "sha": "7dd2da595b969cfce3dfd661a6959958116d5a048dccc6804c1959cc8d7d99b1",
+            "size": 9921,
+            "live_was": "a5d513096b702e2b459b670e53f1eb9b46d2979ab405fd069c8790fa8b3da752"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-09T17:51:39+00:00",
+            "by": 0,
+            "msg": "Uploaded founder-messages.zip: 1 files."
+        }
+    ]
+}
