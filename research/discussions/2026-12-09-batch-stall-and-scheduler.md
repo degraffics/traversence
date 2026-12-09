@@ -46,6 +46,18 @@ on the list as prevention, but is no longer the likeliest cause of this stall.
    alarms and opens a ticket instead of failing silently.
    Set: `ServiceHealth.php` (Jason 2026-11-14: identify, stop, ask for help), decisions/0164 §6.1, 0171 §7's note, 0182
    Settled 7 (accuracy). Open: whether `late()` should ever end a batch that Claude still holds (results kept 29 days).
+   **Added (Jason, 2026-12-09): collect before draft, check before apply, review first.** The 22 drafts of Dec 4–5 were
+   all "I can't draft this: I can't see the repository" (the draft step sent only the ticket's text). So:
+   (a) **Collect:** the batch draft carries the ticket's files from the live mirror (each fingerprinted) and the rules
+   that apply; a ticket with an empty Brief or no Done when isn't drafted, it goes back to the PM to fill first.
+   (b) **Check before apply** (site code, $0, no Claude): a real draft in the fixed format (plan, files, changes); the
+   ticket unchanged and still open at its stage; every touched file unchanged since its fingerprint; within scope, a
+   sensible size, a high-risk territory routed to its Tier 4 review; budget room. Each result is recorded on the ticket:
+   pass → apply; questions → the PM fills the ticket and redrafts; stale → redraft by batch; high-risk → Tier 4;
+   no budget → "Waiting on: budget".
+   (c) **Review first, on:** a passing draft waits for **the CEO's** review before its apply session starts, and is
+   listed in the PM's short status report. The reviewer is the CEO role (the CEO session while one is open), not Jason;
+   Jason hears only what the CEO escalates as Tier 5. Jason turns review-first off when the system runs cleanly.
 
 3. **Claude is monitored like every outside service** (Jason 2026-12-09: "every call and usage must be logged,
    monitored, and reported"). Every Claude call (batch, AI Assist, guides, research) counted and reported; the board's
