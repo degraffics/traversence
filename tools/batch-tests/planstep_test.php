@@ -104,6 +104,24 @@ $pdo->exec("UPDATE feature_switches SET state = 'off' WHERE switch_key = 'pm_tas
 $sent = []; $w = DraftCheck::askCollect($pdo, 370);
 $t('task calls switched off: no collect call', $sent === [] && $w !== '', $w);
 
+// 7. #628: live, every waiting ticket had an open PM help request, and #372 an apply escalation (2 failed apply calls): TaskCall's
+// gate refused the collect for those, and nothing said so. A collect isn't held by them; two failed collect calls still escalate.
+$pdo->exec("UPDATE feature_switches SET state = 'on' WHERE switch_key = 'pm_task_calls'"); Switches::fresh($pdo, 'pm_task_calls');
+$add(380); $ask(380, $NOFILE);
+QueueDispatch::record($pdo, 380, 'system · Project Manager', 'question', 'Help request (the Project Manager, from run #41, for a session): Code couldn\'t settle this.', 'project-manager');
+foreach (['380-a', '380-b'] as $c) QueueDispatch::incident($pdo, 380, '0182', 'PM task call (' . $c . ')', 'its check failed', '', 'not retried');
+$sent = []; $w = DraftCheck::askCollect($pdo, 380);
+$t('an open help request and an apply escalation do not hold a collect call', $w === '' && count($sent) === 1 && $sent[0][1]['kind'] === 'collect', $w);
+$t('… while an apply on that ticket is still held by them', str_contains(TaskCall::decide(TaskCall::state($pdo, 380), true, 'session', 'apply'), 'escalated'));
+$c1 = $sent[0][1];
+TaskCall::outcome($pdo, 380, $c1['as'], 'Task call ' . $c1['call'] . ': failed · no verdict');
+QueueDispatch::incident($pdo, 380, '0182', 'PM task call (380-c)', 'x', '', 'y');
+$pdo->exec("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES (380, UTC_TIMESTAMP(), 'pm', 'project-manager', 'decision', 'Called a task session (collect, call 380-c): repository_dispatch pm-task')");
+$t('two failed collect calls: escalated, no more collect calls', TaskCall::collectFailures($pdo, 380) === 2 && str_contains(TaskCall::decide(TaskCall::state($pdo, 380), true, 'session', 'collect'), 'collect calls failed'));
+$pdo->exec("UPDATE control_ticket_sessions SET at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 DAY) WHERE task_id = 380 AND body LIKE 'Called a task session (collect%'");   // a new day for the per-day bound
+$w = DraftCheck::askCollect($pdo, 380); DraftCheck::askCollect($pdo, 380);
+$t('a refused collect is said on the ticket once a day, with its reason', $w !== '' && $recs(380, 'Collect call not started: %escalated%') === 1, $w);
+
 // 6. the other kinds' briefs are as before
 $ab = TaskCall::briefFrom(['id' => 9, 'what' => 'w'], 'apply', null, ['app/lib/A.php'], 'c', 'PM task call (c)');
 $t('an apply brief has no plan step and its paths', !str_contains($ab, 'plan step') && str_contains($ab, 'Paths you may touch: app/lib/A.php'));
