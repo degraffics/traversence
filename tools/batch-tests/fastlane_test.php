@@ -7,7 +7,8 @@
 //   - a Critical draft: one Messages API call with the batch job's own params (model, system, prompt, max_tokens); its cost in
 //     ai_jobs as pm_draft (the AI cap); the answer saved where a batch's goes; the same "Batch … ended" result on the ticket;
 //     checked at once (a pass asks the CEO role's review; nothing applies before it); a $0 ledger row against the batch's $50;
-//   - not Critical → the batch, as before; Critical but the AI cap reached, or pm_draft switched off → the batch instead;
+//   - not Critical → the Messages API too (Jason, 22:40 UTC: "regular API for fast quick work, otherwise batch it"), but past 90% of the
+//     AI cap → the batch; Critical may use the whole cap; the AI cap reached, or pm_draft switched off → the batch instead;
 //   - a call that fails: recorded as an incident on the ticket, the ledger row failed, no retry and no batch in the same run.
 // Run: php tools/batch-tests/fastlane_test.php <root>/app   (it resets lv_main; MariaDB, user tv/tv; .env as planstep_test.php)
 declare(strict_types=1);
@@ -87,12 +88,22 @@ $st = TaskCall::state($pdo, 701);
 $t('… the apply call would read the saved answer', ($st['answer']['files'] ?? []) === ['research/ai-results/site-draft-701/draft-701.md', 'research/ai-results/site-draft-701/cost.json'], $st['answer']);
 $t('… and it is not drafted twice', !DraftCheck::mayDraft($pdo, 701));
 
-// 3. not Critical: the batch, as before
+// 3. not Critical: also the Messages API (Jason 2026-12-09 22:40 UTC: "regular API for fast quick work, otherwise batch it")
 $calls = [];
 $out = TeamRunner::draftBatch($pdo, 705, $q([705]));
-$t('not Critical: the batch, as before (no Messages API call)', $calls === [] && count($batch) === 1 && ($row(705)['status'] ?? '') === 'sent' && str_contains($out, 'batch draft requested'), $out);
+$t('not Critical: the Messages API too (quick work), no batch', count($calls) === 1 && $batch === [] && ($row(705)['status'] ?? '') === 'done' && $rec(705, 'Fast draft fast-705-% (one ticket\'s draft, quick work)%') === 1, $out);
+$add(706, 2);
+$pdo->exec("INSERT INTO ai_jobs (kind, provider, status, cost_micros, created_at) VALUES ('guide_draft', 'claude', 'done', " . (int) round(AiClient::capUsd() * 0.9 * 1e6) . ", NOW())");
+$calls = []; $batch = [];
+$out = TeamRunner::draftBatch($pdo, 706, $q([706]));
+$t('not Critical, past 90% of the AI cap: the batch instead', $calls === [] && count($batch) === 1 && ($row(706)['status'] ?? '') === 'sent' && str_contains($out, 'batch draft requested'), $out);
+$add(707, 1, ['audit_key' => 'alarm:' . $trip]);
+$calls = []; $batch = [];
+TeamRunner::draftBatch($pdo, 707, $q([707]));
+$t('… while a Critical ticket may still use the rest of the cap', count($calls) === 1 && $batch === []);
+$pdo->exec("DELETE FROM ai_jobs WHERE kind = 'guide_draft'");
 
-// 4. Critical, but the fast lane can't send: the batch instead
+// 4. the fast lane can't send: the batch instead
 $add(710, 1, ['audit_key' => 'alarm:' . $trip]);
 $pdo->exec("INSERT INTO ai_jobs (kind, provider, status, cost_micros, created_at) VALUES ('guide_draft', 'claude', 'done', " . (int) round((AiClient::capUsd() - 0.01) * 1e6) . ", NOW())");
 $calls = []; $batch = [];
