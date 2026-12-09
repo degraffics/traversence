@@ -24,7 +24,7 @@ ok(str_contains($tr, "' (no task call: '"), 'a refused call leaves the Help requ
 $t = ['id' => 7, 'ticket' => 'work', 'stage' => 'building', 'state' => 'open', 'goal' => 'g', 'what' => 'w', 'done_when' => 'd', 'cleared_at' => null, 'undone_at' => null];
 ok($R::wantsDraft($t) && !$R::wantsDraft(['stage' => 'planning'] + $t) && !$R::wantsDraft(['goal' => ''] + $t) && !$R::wantsDraft(['ticket' => 'resolution'] + $t), 'a draft is wanted only at Building with a goal');
 $j = $R::draftJob($t); ok($j['ticket'] === 7 && $j['id'] === 'draft-7' && str_contains($j['prompt'], 'Ticket #7') && $j['model'] === 'claude-sonnet-5-5', 'the draft job names its ticket');
-ok(str_contains($tr, 'BatchRun::submitDraft($pdo, $id, self::draftJob($t), 2.0') && str_contains($tr, "FROM ' . Database::t('ai_batches') . ' WHERE ticket = ?"), 'one draft per ticket, any earlier batch counts');
+ok(str_contains($tr, 'BatchRun::submitDraft($pdo, $id, self::draftJob($t, $c), 2.0') && str_contains($tr, 'DraftCheck::mayDraft($pdo, $id)'), 'one draft per ticket (a redraft only after its check sent it back, #604), any earlier batch counts');
 ok(str_contains($br, 'public static function submitDraft(') && str_contains($br, 'private static function send(') && str_contains($br, 'self::CAP_USD'), 'the draft goes through the same cap and duplicate check as submit()');
 // (e) stall flags
 if ($pm !== '') ok(str_contains($pm, 'public static function mayRaise(') && str_contains($pm, "if (!self::mayRaise(\$pdo, \$id, \$k,") && str_contains($pm, 'raised_at > UTC_TIMESTAMP() - INTERVAL'), 'a stall flag is raised once per ticket per stall period');
