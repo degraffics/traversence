@@ -1,0 +1,44 @@
+{
+    "id": 451,
+    "title": "The Team's runner can't be blocked by a run that never ended",
+    "why": "Since the Team's runner switch went on at 16:17 UTC on 2026-12-09, every team_tick said 'Another run is going: this one did nothing.' (job_runs 64015, 64052, 64069), and no team_runs row was written after #1879 (15:17 UTC). The lock was MySQL's GET_LOCK('team_tick'): server-wide (staging and live share it), held for as long as its connection lives, so one run that never ended blocked every run after it. And tick() ran setLanes, settleOpen and draftBatch before its 40 s budget; draftBatch (release #445) walked every Building ticket and read each one's files from the live mirror (20 s a read), retrying skipped tickets every run, while holding that lock. Now: the lock is a lease row (team_settings 'tick_lock', each database's own); one not renewed for 180 s is taken over and recorded 'Stale lock cleared' (the job's note and the board's logbook); a run that exits gives it back; a run whose lease was taken stops. Everything before the loop runs inside the budget; draftBatch collects at most 3 tickets a run, P1 and newest first, resumes after where it stopped, waits 30 min before re-collecting a ticket the mirror didn't answer for (while its words are unchanged), and its mirror reads get the budget left as their timeout; a tick that reaches its budget stops and says why. The old stuck process's GET_LOCK no longer matters. No visitor-visible change.",
+    "proposals": "",
+    "zip": "team-lease.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DraftCheck.php": {
+            "sha": "2989d17c062e4d6c1ea1b8e3c61db67be1fcaaf9559db0b57eafd4a22ee5f343",
+            "size": 25264,
+            "live_was": "3a5455458f950b0016e5c8069dd0e31adc0db8a366d913303edaa94eb698864f"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "0e5a8bff2370a1813d2cdb3ea68a9bc23d1f7cd9eedcb97cc49b1fe3d995d793",
+            "size": 263223,
+            "live_was": "f6d4127abf67de0dbd1da81a0e4165d334c28b38eef50755475a38794b8e3ecd"
+        },
+        "app/lib/TeamVet.php": {
+            "sha": "81a5e43a49d9f52324db81f77b63ba629bc688b200e7723f5f7160f629e73c3b",
+            "size": 10936,
+            "live_was": "6af9502d9b2f8d22c7a95051e052f7fc6dceb1c619d49485baaacb5a685cfd35"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-09T17:26:11+00:00",
+            "by": 0,
+            "msg": "Uploaded team-lease.zip: 3 files."
+        }
+    ]
+}
