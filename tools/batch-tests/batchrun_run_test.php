@@ -97,10 +97,16 @@ $GLOBALS['pdo'] = $pdo = new StubPDO(); $pdo->due = $due; BatchRun::$fake = fn (
 $o = BatchRun::tick($pdo);
 $t(str_contains($pdo->sqls(), 'DATE_ADD(UTC_TIMESTAMP(), INTERVAL ? MINUTE)') && str_contains($o[0], 'still in_progress'), 'a batch still running is looked at again later');
 // a late timeout after the batch ended settles at the real cost, not the estimate
-$late = $due; $late[0]['created_at'] = gmdate('Y-m-d H:i:s', time() - 4 * 3600);
+$late = $due; $late[0]['created_at'] = gmdate('Y-m-d H:i:s', time() - 4 * 3600); $late[0]['tries'] = BatchRun::MIN_TRIES;
 $GLOBALS['pdo'] = $pdo = new StubPDO(); $GLOBALS['notes'] = []; $pdo->due = $late; BatchRun::$fake = fn ($m, $u, $j) => str_contains($u, 'https://r/u') ? [200, $answers] : [200, $batchBody]; BatchRun::$save = fn ($p, $t, $m) => ['ok' => false, 'error' => 'GitHub away'];
 BatchRun::tick($pdo);
 $sql = $pdo->sqls();
 $t(str_contains($sql, "status = 'failed', cost_micros = ?") && !str_contains($sql, 'cost_micros = est_micros'), 'a late timeout after the end books the real cost');
+// queue move 1158: a site batch's name ('site:draft-374') makes a safe answer folder, and a row put back to 'sent' (tries 0) isn't ended on its first save trouble
+$GLOBALS['pdo'] = $pdo = new StubPDO(); $GLOBALS['notes'] = []; $site = $late; $site[0]['name'] = 'site:draft-374'; $site[0]['tries'] = 0; $pdo->due = $site;
+BatchRun::$fake = fn ($m, $u, $j) => str_contains($u, 'https://r/u') ? [200, $answers] : [200, $batchBody]; $paths1158 = []; BatchRun::$save = function ($p, $t, $m) use (&$paths1158) { $paths1158[] = $p; return ['ok' => false, 'error' => 'GitHub away']; };
+BatchRun::tick($pdo);
+$t($paths1158 && $paths1158[0] === 'research/ai-results/site-draft-374/a.md' && !preg_grep('/:/', $paths1158), "a 'site:' batch name saves under site-draft-374");
+$t(!str_contains($pdo->sqls(), "status = 'failed'") && str_contains($pdo->sqls(), 'DATE_ADD(UTC_TIMESTAMP(), INTERVAL ? MINUTE)'), 'a row put back to sent is looked at again, not ended, on its first save trouble');
 @unlink($lib . '/BatchRun.php');
 echo $fail ? "$fail failing\n" : "all passed\n"; exit($fail ? 1 : 0);
