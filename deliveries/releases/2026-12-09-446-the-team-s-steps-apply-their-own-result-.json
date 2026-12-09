@@ -6,15 +6,15 @@
     "zip": "team-applies.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-09 16:05:59",
     "staged_at": "2026-12-09 16:06:01",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-09 16:08:31",
+    "live_at": "2026-12-09 16:08:31",
     "files": {
         "app/migrations/2026-12-09_team_runs_applied.sql": {
             "sha": "4ba72b074d5a1e3b826b165cab488f2e26dd1246c1ea211a187717f4d833b835",
@@ -24,27 +24,37 @@
         "app/lib/ItManager.php": {
             "sha": "5309cbe1d35699f161798c632ba50557e3652653ddbd9dbc536d6fdce8fe1c0d",
             "size": 15016,
-            "live_was": "ea6a88fdbc77e00ae632847228318a2460af5f3e3c56ec2e9eda154a29882920"
+            "live_was": "ea6a88fdbc77e00ae632847228318a2460af5f3e3c56ec2e9eda154a29882920",
+            "existed": true,
+            "old_sha": "ea6a88fdbc77e00ae632847228318a2460af5f3e3c56ec2e9eda154a29882920"
         },
         "app/lib/TeamContent.php": {
             "sha": "e6aa76954f119e3998f7a46dd097c601512af425f3c0cb1e0055d3742ef972f3",
             "size": 16405,
-            "live_was": "bce6bda60e88e8a891b7f3e7154b1b4fe52b474a872ff7e23afd675e8568e27a"
+            "live_was": "bce6bda60e88e8a891b7f3e7154b1b4fe52b474a872ff7e23afd675e8568e27a",
+            "existed": true,
+            "old_sha": "bce6bda60e88e8a891b7f3e7154b1b4fe52b474a872ff7e23afd675e8568e27a"
         },
         "app/lib/TeamRunner.php": {
             "sha": "f6d4127abf67de0dbd1da81a0e4165d334c28b38eef50755475a38794b8e3ecd",
             "size": 252920,
-            "live_was": "b7a71f61642ae363f7a0c425089e7f10d5db5547ee15f00f9a6102c1896769c4"
+            "live_was": "b7a71f61642ae363f7a0c425089e7f10d5db5547ee15f00f9a6102c1896769c4",
+            "existed": true,
+            "old_sha": "b7a71f61642ae363f7a0c425089e7f10d5db5547ee15f00f9a6102c1896769c4"
         },
         "app/lib/TeamVet.php": {
             "sha": "6af9502d9b2f8d22c7a95051e052f7fc6dceb1c619d49485baaacb5a685cfd35",
             "size": 10954,
-            "live_was": "96486a5a4788f77775411fe648d179db6e73f4d747acd84975eaad8942a0c01d"
+            "live_was": "96486a5a4788f77775411fe648d179db6e73f4d747acd84975eaad8942a0c01d",
+            "existed": true,
+            "old_sha": "96486a5a4788f77775411fe648d179db6e73f4d747acd84975eaad8942a0c01d"
         },
         "app/lib/PmCommand.php": {
             "sha": "de65eaa0e0d6381a95dbc8673d260f661f8b699e1f58318f30623ceb0130af19",
             "size": 26019,
-            "live_was": "ff41d0970da324a1eb43e8847484d8b46da4dcfd3fa3906cac7e91a6132b7f75"
+            "live_was": "ff41d0970da324a1eb43e8847484d8b46da4dcfd3fa3906cac7e91a6132b7f75",
+            "existed": true,
+            "old_sha": "ff41d0970da324a1eb43e8847484d8b46da4dcfd3fa3906cac7e91a6132b7f75"
         }
     },
     "migrations": [
@@ -52,8 +62,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-09T16:06:01+00:00",
+        "where": "live",
+        "at": "2026-12-09T16:08:35+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -61,24 +71,9 @@
                 "5 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Data changes have a reason",
-                true,
-                "2026-12-09_team_runs_applied.sql change rows: team_runs rows a Team role already accepted itself (settled_by 'system · …', not dismissed, not a help request) are relabelled state 'applied' with 'Applied: …' words; their effect is unchanged and no person's accept or dismissal is touched; the site copies the table first, with Restore. (a copy of every table they touch is kept first)"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-09_team_runs_applied.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -118,6 +113,31 @@
             "at": "2026-12-09T16:06:01+00:00",
             "by": 0,
             "msg": "Put on staging (6 files); its checks passed."
+        },
+        {
+            "at": "2026-12-09T16:06:04+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-09T16:08:31+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-09T16:08:31+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-09T16:08:31+00:00",
+            "by": 0,
+            "msg": "Published: 5 files, after its 1 migration ran first (2026-12-09_team_runs_applied.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-09T16:08:34+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
