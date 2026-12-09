@@ -1,0 +1,34 @@
+{
+    "id": 459,
+    "title": "The Team's backstop runs every 5 minutes",
+    "why": "decisions/0182 Settled 1 sets a 5-minute backstop, and Scheduler::JOBS says '5min' for team_tick and queue_drain_tick, but live's cron lines read */24 (live read of Scheduled tasks, 2026-12-09 22:40 UTC). The cause: Scheduler::sync() only added missing cron lines and never re-timed an existing one, so an old spread stayed. Scheduler::keepPace() puts a PACED job's live line at its preset through cPanel's API (R35) on the job's own run (one read, then none once at its pace), and sync() looks again hourly; a person's Change on the Scheduled tasks page ('changed') and a Remove stand; staging's copies follow through offsetStaging as before. The dispatcher (#608) is untouched: it plans from JOBS presets, not cron lines. No visitor-visible change.",
+    "proposals": "",
+    "zip": "backstop-pace.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Scheduler.php": {
+            "sha": "785492a4a8487eb7351946cf0d869d3445ab8cff34e8d2fae894729649437166",
+            "size": 44302,
+            "live_was": "8282a83a8912d2d0f27bbccc01e0d71c1c25b4453cb200f59a362e679f457ee8"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-09T22:19:22+00:00",
+            "by": 0,
+            "msg": "Uploaded backstop-pace.zip: 1 files."
+        }
+    ]
+}
