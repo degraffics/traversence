@@ -1,0 +1,39 @@
+{
+    "id": 448,
+    "title": "Email to the Founder records every check",
+    "why": "founder_mail_tick logged a run only when it sent, so 'last ran 6 days ago' could not tell a quiet job from a dead cron line, and a crash before the record left no trace. Live test 2026-12-09: the cron line runs and a test message was sent within one tick, so the job was quiet, not dead (nothing had been written to releases/batch.json messages since 2026-12-03). It now records each check ('Nothing to send') and a crash shows as 'Stopped', and it is no longer exempt from the lateness check. No visitor-visible change.",
+    "proposals": "",
+    "zip": "fmtick.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/scripts/founder_mail_tick.php": {
+            "sha": "e9ebc6fa3ba6e13cb54796f46d6022a57ca03ed104acf8b57068da6db4ee6892",
+            "size": 1166,
+            "live_was": "8fd7d3226e2f2899e8b1cb0643724ceab6c7d45be71250cac54c73ff23fb29ab"
+        },
+        "app/lib/Scheduler.php": {
+            "sha": "d5e8cb58a27896bc06bc837f6f84fcc263a9a5eb6bf53d99a4c35efc54c7f22b",
+            "size": 39518,
+            "live_was": "82df476ccdbfe01673cb04166835b359d5cc50bbcfdafdc0355f1d96097603ce"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-09T16:18:08+00:00",
+            "by": 0,
+            "msg": "Uploaded fmtick.zip: 2 files."
+        }
+    ]
+}
