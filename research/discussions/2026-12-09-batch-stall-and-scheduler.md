@@ -1,0 +1,88 @@
+# The batch stall of Dec 4–9 and what follows from it: for the ADR manager's check
+
+Discussion between Jason and the CEO session, 2026-12-09. **Status: for the ADR manager's check (R3, R20).** Nothing
+here is decided or built except item 1, which Jason approved and is in release #440. For each item the ADR manager answers
+"already set: <source>" or "open: <what>", and the tier that decides it.
+
+## What happened (evidence)
+
+- The Team's runner submitted 22 batch drafts between 2026-12-04 16:48 and 2026-12-05 08:00 UTC (`ai_batches` rows 1–22,
+  tickets 3–374). Every one was accepted by Claude (each has a `batch_id`; about $0.45 charged).
+- Every check on them by `batch_tick` failed with `could not look at the batch: Couldn't reach Claude (getaddrinfo()
+  thread failed to start)`. The server could not start the resolver thread, so no request left it. After three hours each
+  batch was marked `failed` for good (`BatchRun::late()` → `timeout()`), with no retry, no alarm and no Pulse case.
+- With no answers to apply, no task call ran after 2026-12-04 23:00 UTC; no release after #439 (2026-12-04 23:58 UTC).
+  Found on 2026-12-09 by reading `ai_batches` through `live-read.yml` (read-only), not by any alarm.
+- Not the Claude Max usage: batches use the site's API key and API credit; the sends succeeded and were charged.
+- Cause of the thread failure: **not proven.** Leading explanation: the account's process/thread limit on shared hosting
+  (46 automatic cron jobs, each its own PHP process, several every minute). Bluehost's cPanel on this plan shows no
+  Resource Usage history; the error log and suEXEC log don't cover cron PHP. Today's pre-flight (09:16 UTC) didn't hold
+  Anthropic, so the site likely reaches Claude now. Release #440 re-checks the same 22 batches from the same job: success
+  means a temporary episode, the same error means it reproduces inside `batch_tick`.
+
+## The list
+
+1. **Collect the 22 paid answers, with task calls held** (approved by Jason 2026-12-09; queue move 1158; release #440).
+   Registers `pm_task_calls` (`TaskCall::SWITCH`, never registered, so task calls couldn't be switched off) Off on
+   System Configuration → Switches, and puts `ai_batches` rows 1–22 back to `sent` (backed up, Restore available). The
+   Team's runner is Off (Jason, 2026-12-09 06:47). Answers are stored; nothing applies them until Jason turns task calls on.
+   Set: decisions/0182 (release 1 batch, release 2 task calls), R11 data fixes, R5 data fixes with Undo.
+
+2. **The batch path reports through `ServiceHealth`.** `BatchRun::http()` calls Claude with its own curl and never tells
+   `ServiceHealth`, so 22 failures opened no issue. Proposed: `failed()`/`answered()` around every batch call; a
+   reach failure is a back-off (10 minutes, doubling to 6 hours), never a permanent `failed`; a batch past its window
+   alarms and opens a ticket instead of failing silently.
+   Set: `ServiceHealth.php` (Jason 2026-11-14: identify, stop, ask for help), decisions/0164 §6.1, 0171 §7's note, 0182
+   Settled 7 (accuracy). Open: whether `late()` should ever end a batch that Claude still holds (results kept 29 days).
+
+3. **Claude is monitored like every outside service** (Jason 2026-12-09: "every call and usage must be logged,
+   monitored, and reported"). Every Claude call (batch, AI Assist, guides, research) counted and reported; the board's
+   "Claude (AI)" card fed by every call, not only the nightly test (today it says "not checked yet, no history").
+   Set: `OutsideServices` (decisions/0152, 0173 §4), `AiClient` already uses `ServiceHealth`, R36 (every call counted).
+   Open: what the card shows and its alarm thresholds.
+
+4. **Bluehost is monitored like any outside service** (Jason 2026-12-09). A worker reads the account's resource usage
+   (processes, memory, limit hits) through `CPanel.php` inside an existing job, $0; keeps each reading; trips an alarm and
+   opens a ticket on a limit hit; shows on the Bluehost card, the board and the pre-flight. First step: one test call to
+   see whether the host serves cPanel's resource-usage API on this plan. If not, record the site's own symptoms (failed
+   outside calls, jobs late or overlapping).
+   Set: `OutsideServices` 'bluehost' card, `CPanel.php` and R35 (cPanel through its API). Open: no worker exists.
+
+5. **A red pre-flight line opens a Work-queue ticket, not a Pulse case.** One ticket per line (updated while open,
+   closed when the line passes). Pulse keeps only a step a person must do, routed by tier (R20; Jason only for a Tier 5
+   ruling, a `.env` secret or what cPanel's API can't do, R35), linked from the ticket.
+   Set today: `Preflight.php` header ("red lines are one Pulse case"), decisions/0163 §10's note; the Work queue is the
+   only development lane (CLAUDE.md, Jason 2026-11-28, 2026-12-02); R22 (Pulse). **Suggest a change to decisions/0163
+   §10's note.** The same question applies to other Pulse cases that are really development work.
+
+6. **One scheduler dispatcher instead of 46 cron lines** (Jason 2026-12-09). Three cron lines, each with its own lock:
+   - **Fast**, every minute: triggered work first (something waiting: a batch due its check, a release, a queue move, a
+     mail), then critical jobs (control watch, batch look, queue drain, release/sync watch, Founder mail).
+   - **Routine**, every 15 minutes: digests, reminders, photos, moments, guides.
+   - **Heavy**, nightly in a quiet window (about 1–5 AM Arizona), one job after another: staging's nightly pass, audits,
+     rebuilds.
+   Within a class, the fastest jobs first (each job's measured average), with ageing so nothing starves. Each run has a
+   budget (about 50 of 60 seconds); what doesn't fit moves to the next run. Outside calls get short timeouts (about 15
+   seconds, not 120). A job that fails or overruns twice is set aside with back-off, and an alarm plus a ticket are
+   raised at once. A job that crashes the process is recorded and set aside next run. Jobs that wait on outside services
+   can run in a child process with a hard kill timer. The 60-second cadence stays (Jason asked about 180: idle runs cost
+   milliseconds, load came from many processes at once, and the batch back-off and the 5-minute backstop need short
+   ticks; 120 is the fallback if limits stay tight).
+   Set: `Scheduler::JOBS` (56 jobs) and `AUTO` (46), cron lines set through cPanel (R35), `flock` already used, R38
+   (events first, polite to outside services), 0182 Settled 1 (5-minute backstop). **Suggest a change to R35 /
+   `Scheduler`.** A routine job that an event can trigger moves to the event (R38).
+
+7. **Smaller findings, each for its own ticket:**
+   - A ticket's stored "Still missing…" line isn't recomputed when the gap is filled (already ticketed, move 1123).
+   - A job every 16 minutes last ran 6 days ago (likely `founder_mail_tick`, the email to Jason: to confirm); the
+     Team's daily audit (`team_audit_tick`) has never run.
+   - Work-queue card: "355 taken" with no activity for four days suggests stale claims aren't being cleared (the sweep
+     of #438 covers sessions; check it covers the agents' own claims).
+   - `public_html/website_b4762934/` and `public_html/website_b8a47050/` are outside the site's layout (R13) and probed
+     by bots: identify and remove if unused.
+   - Pre-flight holds today: the vector index (Supabase), and scheduled jobs.
+
+## Order proposed
+
+1 (in progress) → 2 and 3 (stop silent failure) → 6 (remove the likeliest cause) → 4 (evidence from the host) → 5 → 7.
+Release #440's result decides how urgent 6 is.
