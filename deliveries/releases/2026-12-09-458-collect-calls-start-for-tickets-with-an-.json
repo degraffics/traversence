@@ -1,0 +1,39 @@
+{
+    "id": 458,
+    "title": "Collect calls start for tickets with an older help request",
+    "why": "After release #456 no collect call started (pm-task.yml last ran 2026-12-04): every ticket waiting on a Draft needs ask (#10, #22, #42, #48, #370-#374) has an open PM help request, and #372 an apply escalation (2 failed apply calls), and TaskCall::decide refused any task call on such a ticket, silently. A collect only reads the mirror and sets the plan, bounded one per ticket per day and six a day: it is now held only by two failed collect calls of its own. Apply and verify keep the help-request and escalation holds. A refused collect is recorded on the ticket once a day with its reason. No visitor-visible change.",
+    "proposals": "",
+    "zip": "collect-gate.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DraftCheck.php": {
+            "sha": "bb89c63630927e244d0439223a875dc7d366cd0c73342ef97c4a1dc8d5f1e91b",
+            "size": 36417,
+            "live_was": "459c35c6cef2f84ce5c16ed14ec9418b404b070546160d38a3ef1a02ef7c22aa"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "8dcce87c1c7468e8ed27c70074ee95be54249759e7db5694196a86d61817f691",
+            "size": 22434,
+            "live_was": "8ccfcd84ec1813988f2a44eace98ee85d3c865a12411fdeb0f75175424ebf405"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-09T21:37:24+00:00",
+            "by": 0,
+            "msg": "Uploaded collect-gate.zip: 2 files."
+        }
+    ]
+}
