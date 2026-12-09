@@ -100,12 +100,13 @@ ok((int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id
 ok(!DraftCheck::mayDraft($pdo, 8), 'not drafted while the PM\'s ask is open');
 $pdo->exec("UPDATE control_ticket_sessions SET answered_at = 'now' WHERE task_id = 8"); ok(DraftCheck::mayDraft($pdo, 8), 'after the PM fills it: may draft');
 $pdo->exec("INSERT INTO ai_batches (ticket, status) VALUES (8, 'done')");
-ok(!DraftCheck::mayDraft($pdo, 8), 'a batch exists and no check sent it back: no second draft');
+ok(DraftCheck::mayDraft($pdo, 8), 'a batch with no check record (before #445) was never checked: redraft allowed');
 $R8('decision', 'Draft check: stale — x'); ok(DraftCheck::mayDraft($pdo, 8), 'stale → redraft by batch');
 $pdo->exec("INSERT INTO ai_batches (ticket, status) VALUES (8, 'sent')"); ok(!DraftCheck::mayDraft($pdo, 8), 'not while a batch is out');
 $pdo->exec("UPDATE ai_batches SET status = 'done' WHERE ticket = 8"); $pdo->exec("INSERT INTO ai_batches (ticket, status) VALUES (8, 'done')");
-ok(!DraftCheck::mayDraft($pdo, 8), 'three drafts at most');
-$pdo->exec("DELETE FROM ai_batches WHERE ticket = 8"); $pdo->exec("INSERT INTO ai_batches (ticket, status) VALUES (8, 'done')");
+ok(DraftCheck::mayDraft($pdo, 8), 'unchecked earlier drafts do not count toward the three');
+$R8('decision', 'Draft check: questions — x'); $R8('decision', 'Draft check: stale — y'); ok(!DraftCheck::mayDraft($pdo, 8), 'three checked drafts at most');
+$pdo->exec("DELETE FROM control_ticket_sessions WHERE task_id = 8 AND kind = 'decision'"); $pdo->exec("DELETE FROM ai_batches WHERE ticket = 8"); $pdo->exec("INSERT INTO ai_batches (ticket, status) VALUES (8, 'done')");
 $R8('decision', 'Draft check: pass — ok'); ok(!DraftCheck::mayDraft($pdo, 8), 'a pass is not redrafted'); $R8('decision', 'Draft review: returned — wrong approach'); ok(DraftCheck::mayDraft($pdo, 8), 'a review that returns it → redraft');
 
 // ---- the wiring, from the files themselves
