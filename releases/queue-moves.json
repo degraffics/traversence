@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": "47",
-   "record": {
-    "kind": "result",
-    "body": "Batch draft fetched: research/ai-results/w7-batch2/b2-47.md (msgbatch_0184hdaWW8V4SKvfTkMth1JW, claude-opus-5-5), real cost $0.1104, stop end_turn. Unverified: a session verifies against the live mirror, tests and sends it in queue order, or discards it within 48 h.",
-    "role": ""
-   },
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "n": 823,
-   "at": "2026-12-03T22:10:27Z"
-  },
-  {
    "id": "43",
    "record": {
     "kind": "result",
@@ -4240,7 +4229,18 @@
    "build_brief": "app/lib/ControlLedger.php counts(): OpenLoads::batch answers {seen, staged, listed, closed, skipped}; COUNTS maps only staged (review) and skipped (refused), so listed and closed (the third outcome) and any seen not accounted for fall out, giving 'received 100, accounted for 80'. Add a loads receipt branch (like the W0 receipt branch): stored from listed, updated from closed, review from staged, refused from skipped, reasons named; read the nested shape for places, refresh and identity answers too.\napp/lib/crawler/OpenLoads.php batch(): confirm every row of seen lands in exactly one of staged, listed, closed, skipped (no row dropped silently); fix any path that increments none; geofabrikBatch the same.\nwebsite/api/crawl/loads.php: only if the reply shape needs a stable receipt key; keep the reply unchanged otherwise.\nAlso check what the /api/crawl/places, refresh and identity answers return (website/api/crawl/places.php, refresh.php, identity.php) and map their keys in COUNTS if they differ; add those files to the scope if a reply must change.\nTest: tools/control-board-tests/loads-receipt.php (new), modelled on w0-receipt.php: feed counts() each reply shape, assert stored+updated+review+refused == received and the count alarm clears; run existing control-board tests.",
    "n": 1222,
    "at": "2026-12-09T22:41:53Z"
+  },
+  {
+   "session": "PM task call (11-261209224002)",
+   "id": 11,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/ControlLedger.php, website/api/crawl/loads.php, app/lib/crawler/OpenLoads.php, tools/control-board-tests/loads-receipt.php",
+    "role": "PM task call"
+   },
+   "n": 1223,
+   "at": "2026-12-09T22:41:55Z"
   }
  ],
- "last_n": 1222
+ "last_n": 1223
 }
