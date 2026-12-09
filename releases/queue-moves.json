@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kbML81JpY5Q6CrGHK)",
-   "id": 227,
-   "ask": "CIO review requested (accounts): revert.php now refuses to restore an address another account holds (409 email_in_use, nothing written). Branch claude/wave3-apply; zip email-revert-227 built, not sent until verdict recorded. Policy left open: should a blocked revert still bump sessions / flag the account (compromise signal)? UNIQUE(email) migration suggested separately.",
-   "n": 840,
-   "at": "2026-12-04T00:26:20Z"
-  },
-  {
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "new": {
     "gauge": "area:control-board",
@@ -4272,7 +4265,15 @@
    },
    "n": 1239,
    "at": "2026-12-09T23:06:10Z"
+  },
+  {
+   "session": "PM task call (372-261209230502)",
+   "id": 372,
+   "scope": "app/lib/StagingSync.php, app/migrations/2026-12-09_staging_collation.sql, tools/staging-tests/test_staging_collation.py, faq.md",
+   "build_brief": "StagingSync::ensure() (line ~64): create stg_base with COLLATE utf8mb4_unicode_ci; for an existing table, read stg_base.k's collation from information_schema.COLUMNS and ALTER ... CONVERT TO only if it differs (safe twice, R34: no IF NOT EXISTS in ALTER, no DELIMITER).\nStagingSync::passTable() (lines ~605, ~613): drop both per-query COLLATE utf8mb4_unicode_ci so b.k = keySql(l) compares bare columns and uses the PK index; bound values stay uncollated.\nNew app/migrations/2026-12-09_staging_collation.sql: one-time, information_schema-guarded (PREPARE/EXECUTE, no procedures) aligning stg_base.k and the live key columns the pass compares to utf8mb4_unicode_ci; staging DB name is dynamic per realm (StagingSync::pairs), so ensure() carries the general case and the .sql covers the fixed live DB. Check live key columns' collation first (some tables are general_ci) and convert only the key columns, with a data_reason note.\nTests: new tools/staging-tests/test_staging_collation.py: run the migration twice (second is a no-op), assert both sides report unicode_ci, the pass SQL has no COLLATE, and EXPLAIN on the passTable join shows key=PRIMARY not a full scan; nightly pass run clean.\nfaq.md: no visitor-facing change; touch only if wording needs it (R16).",
+   "n": 1240,
+   "at": "2026-12-09T23:06:12Z"
   }
  ],
- "last_n": 1239
+ "last_n": 1240
 }
