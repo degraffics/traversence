@@ -6,13 +6,13 @@
     "zip": "r1158-pm-switch.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-09 13:59:33",
-    "staged_at": null,
+    "staged_at": "2026-12-09 13:59:35",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -30,7 +30,44 @@
     "migrations": [
         "app/migrations/2026-12-09_ai_batches_collect_22.sql"
     ],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2026-12-09T13:59:36+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "1 checked"
+            ],
+            [
+                "Migrations only add",
+                true,
+                "1 checked"
+            ],
+            [
+                "Data changes have a reason",
+                true,
+                "2026-12-09_ai_batches_collect_22.sql change rows: ai_batches rows 1-22 failed only because the server could not reach Claude; their batches finished at Claude, so they are set back to sent (tries 0, look now) to collect the answers already paid for; the site copies the table first, with Restore, and keeps the old errors. The migration also saves th (a copy of every table they touch is kept first)"
+            ],
+            [
+                "Migrations ran on staging",
+                true,
+                "Ran 2026-12-09_ai_batches_collect_22.sql"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2026-12-09T13:54:58+00:00",
@@ -56,6 +93,11 @@
             "at": "2026-12-09T13:59:33+00:00",
             "by": 0,
             "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-09T13:59:36+00:00",
+            "by": 0,
+            "msg": "Put on staging (2 files); its checks passed."
         }
     ]
 }
