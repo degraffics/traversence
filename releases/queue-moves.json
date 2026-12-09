@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "new": {
-    "gauge": "area:control-board",
-    "what": "Intake follows 0180 G11: only the Founder's drafts and Tier 5 wait for him",
-    "why": "TicketIntake::fromSession holds a session's draft of Tier 3+, a territory or a conflict 'for the Founder under New tickets'. 0180's G11 note: 'nothing is queued until Jason approves' covers only his own drafts and true Tier 5; other tickets follow their tier. Fix: session drafts below Tier 5 are queued by their tier (Tier 3-4 to their lane's review), never parked on the Founder. Also: queue.py and the PM agent can discard a session's own intake draft with its reason, so drafts filed in error (moves 680, 700 and the six incident drafts of 2026-12-03 ~21:20 UTC, moves 701-714) are cleared in code when this ships, without asking Jason to press Discard. Owner: Project Manager (8), with the Release & QA Engineering Lead. Cite 0180 G11.",
-    "source": "CEO, 2026-12-03 ~21:40 UTC",
-    "goal": "",
-    "priority": "1",
-    "done_when": "A session's Tier 3 draft queues to its lane, not Needs Founder; queue.py discard <draft> --note withdraws a session's own draft; the 2026-12-03 drafts are cleared"
-   },
-   "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
-   "n": 765,
-   "at": "2026-12-03T21:41:00Z"
-  },
-  {
    "session": "Session manager (session_01CXLi5irGDK6GuZsSqDZTYx)",
    "new": {
     "gauge": "area:control-board",
@@ -4302,7 +4288,19 @@
    },
    "n": 1164,
    "at": "2026-12-09T14:56:08Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Queue truth, part 2 (item 8): rename the stages and statuses on the pages (New, Ready, Working, Waiting on\u2026, On hold, In review, Live, Done, Withdrawn), after part 1 and only if still wanted",
+    "why": "Jason 2026-12-09: refresh the priorities and statuses, two parts, batch does the heavy lifting; research/discussions/2026-12-09-batch-stall-and-scheduler.md item 8; needs the ADR manager's check (suggest a change to decisions/0179)",
+    "source": "",
+    "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)"
+   },
+   "n": 1165,
+   "at": "2026-12-09T14:56:10Z"
   }
  ],
- "last_n": 1164
+ "last_n": 1165
 }
