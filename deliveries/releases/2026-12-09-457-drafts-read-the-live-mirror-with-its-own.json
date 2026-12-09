@@ -1,0 +1,34 @@
+{
+    "id": 457,
+    "title": "Drafts read the live mirror with its own token",
+    "why": "The first drafts with files (#42, #367, 20:51 UTC) called app/lib/DbUpdates.php and app/lib/StagingSync.php new: DraftCheck::mirrorRead used GITHUB_DOCS_TOKEN, which cannot see the private mirror, and GitHub answers 404, which collect took as a new file. Now the mirror's own GITHUB_SYNC_TOKEN goes first, then the docs token; a 404 is new only when the mirror's folder answered 200 with that token, else the mirror did not answer (asked again later). Drafts already built on the wrong files come back stale from the check and are redrafted. No visitor-visible change.",
+    "proposals": "",
+    "zip": "mirror-read.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DraftCheck.php": {
+            "sha": "459c35c6cef2f84ce5c16ed14ec9418b404b070546160d38a3ef1a02ef7c22aa",
+            "size": 35884,
+            "live_was": "f447713635aa0291ab2a1e270bf32f21679379c88de68560d45972ef111337e4"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-09T20:57:02+00:00",
+            "by": 0,
+            "msg": "Uploaded mirror-read.zip: 1 files."
+        }
+    ]
+}
