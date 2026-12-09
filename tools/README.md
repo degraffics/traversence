@@ -13,6 +13,7 @@ folders are added, moved or removed. `page-audit/` and `batch/` are in the root 
 | `tools/design-tests/` | The design releases' tests (`design/css-theme-brand.md`); index in its README |
 | `tools/trip-tests/` | Trips' tests (decisions/0174); index in its README |
 | `tools/dispatcher-tests/` | decisions/0176's tests (the alarm thread, Fix it, uploads); index in its README |
+| `tools/dispatch-tests/` | Ticket #608's tests: the scheduler's dispatcher (three classes, expiring locks, set-aside with back-off); index in its README |
 | `tools/order-tests/` | Orders' tests (order management, ordering releases, the rulings); index in its README |
 | `tools/place-tests/` | Places' tests (Wikidata, the Census backup); index in its README |
 | `tools/listing-tests/` | Business listings' tests (claims, review, hidden listings); index in its README |
