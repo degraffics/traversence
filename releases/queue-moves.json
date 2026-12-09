@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kGBAiRVN1Npcrx16u)",
-   "id": 218,
-   "record": {
-    "kind": "release",
-    "body": "company-identity-2.zip sent (PR 1978), no override flags, on ff3bfac",
-    "role": ""
-   },
-   "n": 786,
-   "at": "2026-12-03T22:00:52Z"
-  },
-  {
    "id": "222",
    "record": {
     "kind": "result",
@@ -4270,7 +4259,18 @@
    },
    "n": 1185,
    "at": "2026-12-09T17:24:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kUzrMBd5oFavhhRtw)",
+   "id": 604,
+   "record": {
+    "kind": "release",
+    "body": "Item 2 regression (of #445): team-lease.zip (PR #2095, in main). Confirmed cause: MySQL GET_LOCK('team_tick') was held since about 15:17 UTC by a connection whose run never ended (no team_tick job row started between 15:00 and 15:24 UTC; last team_runs row #1879 at 15:17:26). GET_LOCK is server-wide and lasts as long as its connection, and tick() ran setLanes, settleOpen and an unbounded draftBatch (every Building ticket's mirror files, 20 s a read, retried every run) before its 40 s budget. Fix: a lease row (team_settings tick_lock), stale after 180 s, cleared and recorded; every phase inside the budget, with a stop line; draftBatch at most 3 collects a run, resumes, waits 30 min, mirror timeout = budget left. Tests: tools/team-tests/tick-lease.php 30/30, draftcheck_test 71/71. Record: handoffs/2026-12-09-team-lease-604.md.",
+    "role": ""
+   },
+   "n": 1186,
+   "at": "2026-12-09T17:26:17Z"
   }
  ],
- "last_n": 1185
+ "last_n": 1186
 }
