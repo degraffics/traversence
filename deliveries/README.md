@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `team-applies.zip` | 3ede00d Sync: 2026-12-09 15:59 UTC | pending |  | `app/lib/ItManager.php`, `app/lib/PmCommand.php`, `app/lib/TeamContent.php`, `app/lib/TeamRunner.php`, `app/lib/TeamVet.php` … | The Team's steps apply their own result within their tier (queue move 1174), built on Sync: 2026-12-09 15:59 UTC Sent through git (releases/inbox). |
 | `draftcheck.zip` | f666f5d Sync: 2026-12-09 15:39 UTC | live | Release #445 (its files since changed by later releases) | `app/lib/BatchRun.php`, `app/lib/DraftCheck.php`, `app/lib/GaugeTasks.php`, `app/lib/QueueDispatch.php`, `app/lib/Switches.php` … | built on Sync: 2026-12-09 f666f5d Sent through git (releases/inbox). |
 | `roff.zip` | c1ec922 Sync: 2026-12-09 15:20 UTC | live | Release #444 (per the release record) |  | Team's runner off again after the supervised test, built on Sync: 2026-12-09 15:20 UTC Sent through git (releases/inbox). |
 | `claude-calls-604-605.zip` | 8bbf052 Sync: 2026-12-09 14:38 UTC | live | f666f5d Sync: 2026-12-09 15:39 UTC |  | built on Sync: live mirror main of 2026-12-09 14:38 UTC Sent through git (releases/inbox). |
