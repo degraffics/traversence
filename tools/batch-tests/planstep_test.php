@@ -2,7 +2,7 @@
 // The plan step (CEO queue move 1190, 2026-12-09): DraftCheck sent #370, #372, #373, #374 back with "Draft needs the Project Manager:
 // … its plan names no file of the site" and nothing answered it. Checks, on the real classes (DraftCheck, TaskCall, GaugeTasks::fromGit,
 // TeamRunner::draftBatch) against MariaDB:
-//   - the PM answers the ask itself: draftBatch starts one collect task call (repository_dispatch pm-task, kind collect), one a run,
+//   - the PM answers the ask itself: draftBatch starts collect task calls (repository_dispatch pm-task, kind collect), up to 3 a run (#628),
 //     one per ticket per UTC day, never for an ask a collect can't answer (Done when; split the ticket), never with calls switched off;
 //   - the collect call's brief tells it to read the live mirror, name the files and write the brief, and record them with queue.py plan;
 //   - the moves 'scope' and 'build_brief' set in_scope and build_brief, each recorded on the ticket ("Plan set: …"); a scope answers
@@ -54,16 +54,15 @@ $t('sitePaths: only app/, website/ and trvgo/ files', DraftCheck::sitePaths("app
 $add(372); $add(373); $ask(372, $NOFILE); $ask(373, $NOFILE);
 $out = TeamRunner::draftBatch($pdo, 0, $qOf([372, 373]), $none);
 $call = $sent[0][1] ?? [];
-$t('draftBatch starts one collect task call for an open "Draft needs" ask', count($sent) === 1 && $sent[0][0] === 'pm-task' && ($call['kind'] ?? '') === 'collect' && str_contains($out, 'collect task session'), [$out, count($sent)]);
-$cid = (int) ($call['ticket'] ?? 0); $other = $cid === 372 ? 373 : 372;
-$t('… one a run: the other ticket waits for the next run', $cid > 0 && $recs($other, 'Called a task session%') === 0);
+$t('draftBatch starts a collect task call for each open "Draft needs" ask (#628: up to 3 a run)', count($sent) === 2 && $sent[0][0] === 'pm-task' && ($call['kind'] ?? '') === 'collect' && ($sent[1][1]['kind'] ?? '') === 'collect' && str_contains($out, 'collect task session for each'), [$out, count($sent)]);
+$cid = (int) ($call['ticket'] ?? 0); $other = $cid === 372 ? 373 : 372; $ocall = $sent[1][1] ?? [];
+$t('… the other ticket\'s call in the same run', $cid > 0 && (int) ($ocall['ticket'] ?? 0) === $other && $recs($other, 'Called a task session (collect%') === 1);
 $t('… recorded on the ticket with its limits, and the ticket names the call while it runs', $recs($cid, 'Called a task session (collect, call ' . $call['call'] . ')%') === 1 && (string) $task($cid)['session'] === $call['as']);
 $b = (string) ($call['brief'] ?? '');
 $t('… its brief: read the live mirror, name the files, write the brief, record with queue.py plan, change no file', str_contains($b, 'traverse-3way-sync') && str_contains($b, 'queue.py plan ' . $cid) && str_contains($b, '--scope') && str_contains($b, '--brief') && str_contains($b, 'change no file') && str_contains($b, 'names no file of the site') && str_contains($b, 'Draft no code'), $b);
 $t('… within the collect limits (20 turns, 20 minutes, $3.50)', ($call['max_turns'] ?? 0) === 20 && ($call['minutes'] ?? 0) === 20 && (float) ($call['max_usd'] ?? 0) === 3.5);
 $sent = []; TeamRunner::draftBatch($pdo, 0, $qOf([372, 373]), $none);
-$t('the next run calls the other ticket, not the same one again', count($sent) === 1 && (int) $sent[0][1]['ticket'] === $other, array_map(fn ($s) => $s[1]['ticket'], $sent));
-$ocall = $sent[0][1] ?? [];
+$t('the next run calls neither again (one per ticket a day)', count($sent) === 0, array_map(fn ($s) => $s[1]['ticket'], $sent));
 
 // 3. the moves: scope and build_brief (GaugeTasks::fromGit → DraftCheck::setPlan)
 $mv = function (int $n, array $m) use ($pdo) { $m['n'] = $n; return implode(' | ', GaugeTasks::fromGit($pdo, json_encode(['moves' => [$m]]))); };
@@ -125,5 +124,23 @@ $t('a refused collect is said on the ticket once a day, with its reason', $w !==
 // 6. the other kinds' briefs are as before
 $ab = TaskCall::briefFrom(['id' => 9, 'what' => 'w'], 'apply', null, ['app/lib/A.php'], 'c', 'PM task call (c)');
 $t('an apply brief has no plan step and its paths', !str_contains($ab, 'plan step') && str_contains($ab, 'Paths you may touch: app/lib/A.php'));
+
+// 8. #628 item 3: up to 3 collects a run, 12 a day, and the running ceiling (decisions/0182 Settled 2)
+$t('the bounds: 3 a run, 12 a day, 3 running', DraftCheck::COLLECT_PER_RUN === 3 && DraftCheck::COLLECT_DAY_MAX === 12 && DraftCheck::COLLECT_RUNNING_MAX === 3);
+$t('collectDue: 3 collect sessions possibly running → no fourth (the ceiling)', str_contains(DraftCheck::collectDue($NOFILE, 0, 3, true, 3), 'Settled 2') && DraftCheck::collectDue($NOFILE, 0, 3, true, 2) === '');
+$pdo->exec("UPDATE control_ticket_sessions SET at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 DAY) WHERE body LIKE 'Called a task session (collect%'");   // a new day: earlier calls neither count today nor run
+foreach ([391, 392, 393, 394] as $i) { $add($i); $ask($i, $NOFILE); }
+$sent = []; $out = TeamRunner::draftBatch($pdo, 0, $qOf([391, 392, 393, 394]), $none);
+$t('four tickets asking: three collect calls this run, the fourth waits', count($sent) === 3 && str_contains($out, 'collect task session for each'), [$out, array_map(fn ($s) => $s[1]['ticket'], $sent)]);
+$fourth = array_values(array_diff([391, 392, 393, 394], array_map(fn ($s) => (int) $s[1]['ticket'], $sent)))[0] ?? 0;
+$sent = []; $w = DraftCheck::askCollect($pdo, $fourth);
+$t('… and the next run holds it while the three may still be running (the ceiling), said on the ticket', $sent === [] && str_contains($w, 'Settled 2') && $recs($fourth, 'Collect call not started: %Settled 2%') === 1, $w);
+$pdo->exec("UPDATE control_ticket_sessions SET at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 21 MINUTE) WHERE body LIKE 'Called a task session (collect%' AND at > DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 HOUR)");
+$sent = []; $w = DraftCheck::askCollect($pdo, $fourth);
+$t('… past their 20 minutes it starts', $w === '' && count($sent) === 1, $w);
+$pdo->exec("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) SELECT 900 + n, DATE_SUB(UTC_TIMESTAMP(), INTERVAL 30 MINUTE), 'pm', 'project-manager', 'decision', 'Called a task session (collect, call x): repository_dispatch pm-task' FROM (SELECT 1 n UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6 UNION SELECT 7 UNION SELECT 8) z");
+$add(395); $ask(395, $NOFILE);
+$sent = []; $w = DraftCheck::askCollect($pdo, 395);
+$t('twelve collect calls today: no thirteenth', $sent === [] && str_contains($w, 'used (12)'), $w);
 
 echo "\nplanstep: $pass passed, $fail failed\n"; exit($fail ? 1 : 0);
