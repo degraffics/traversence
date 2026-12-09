@@ -1,0 +1,49 @@
+{
+    "id": 449,
+    "title": "The host's resource use is read and alarmed",
+    "why": "Queue move 1161. The batch stall of Dec 4-9 began with 'getaddrinfo() thread failed to start' and no alarm or reading showed the host's limit. New HostUsage.php runs inside ControlAlarms::tick (the 5-minute watch, no new cron line), at most every 10 minutes, $0: it asks cPanel's ResourceUsage::get_usages through CPanel.php; where this plan doesn't serve it (retried once a day) it records the site's own signs instead: failed outside calls by kind from ai_call_log (the thread/resolver failures told apart) and overlapping or never-finished site job runs from job_runs. Each reading is kept 30 days in host_usage_log. A limit hit (usage at its maximum, any thread failure, or 3+ overlapping runs in an hour) trips 'limit:bluehost' on the board (its Pulse case is the ticket); a good reading clears it. The Bluehost card gets a Resource use row and the Bluehost pre-flight line reads the last reading (no call). Admin-only, no visitor-visible change, so no FAQ entry. Tests: tools/hostusage-tests/hostusage.php (13 checks). Watch: host_usage_log fills every 10 minutes; its path column says uapi or symptoms.",
+    "proposals": "",
+    "zip": "hostusage.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/ControlAlarms.php": {
+            "sha": "ac5c01a2ddf045b7f7bd4b44104314c17137478789d5159381fae488576d5869",
+            "size": 126202,
+            "live_was": "a898da6cbb393211f07aa55bef4d4dcb8e1361237a31335652dce81f23118068"
+        },
+        "app/lib/HostUsage.php": {
+            "sha": "1f0dc363751e1a88a70dcc890f82437933d95c43cc3454104e4fe97db4db3163",
+            "size": 11025,
+            "live_was": null
+        },
+        "app/lib/OutsideServices.php": {
+            "sha": "e7bcb267563a128ab91473aae372d8d32cb0257cda31f744a4eb855026a51f5b",
+            "size": 90376,
+            "live_was": "1235f3795221106759c7b94c364fb703d4f8f4cc868ecdabf71c61f82eb1c344"
+        },
+        "app/lib/Preflight.php": {
+            "sha": "b8914df6c75c6cada11b35989c412202316c474824e7a5845eeb9a77db9a02f9",
+            "size": 168114,
+            "live_was": "5e6012a3cdc070ee6e845be2117b7508631fb0d22588471de5f2bdffd911d66b"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-09T17:08:23+00:00",
+            "by": 0,
+            "msg": "Uploaded hostusage.zip: 4 files."
+        }
+    ]
+}
