@@ -6,9 +6,10 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `roff.zip` | c1ec922 Sync: 2026-12-09 15:20 UTC | pending |  | `app/migrations/2026-12-09_team_runner_off_again.sql` (can't be checked from the mirror; live per the release record) | Team's runner off again after the supervised test, built on Sync: 2026-12-09 15:20 UTC Sent through git (releases/inbox). |
-| `claude-calls-604-605.zip` | 8bbf052 Sync: 2026-12-09 14:38 UTC | pending |  | `app/admin/DataMove.php`, `app/lib/AiClient.php`, `app/lib/BatchRun.php`, `app/lib/ClaudeCalls.php`, `app/lib/ControlGauges.php` … | built on Sync: live mirror main of 2026-12-09 14:38 UTC Sent through git (releases/inbox). |
-| `ron.zip` | 8bbf052 Sync: 2026-12-09 14:38 UTC | pending |  | `app/migrations/2026-12-09_team_runner_on.sql` (can't be checked from the mirror; live per the release record) | Team's runner on for a supervised test, built on Sync: 2026-12-09 14:38 UTC Sent through git (releases/inbox). |
+| `draftcheck.zip` | f666f5d Sync: 2026-12-09 15:39 UTC | pending |  | `app/lib/BatchRun.php`, `app/lib/DraftCheck.php`, `app/lib/GaugeTasks.php`, `app/lib/QueueDispatch.php`, `app/lib/Switches.php` … | built on Sync: 2026-12-09 f666f5d Sent through git (releases/inbox). |
+| `roff.zip` | c1ec922 Sync: 2026-12-09 15:20 UTC | live | Release #444 (per the release record) |  | Team's runner off again after the supervised test, built on Sync: 2026-12-09 15:20 UTC Sent through git (releases/inbox). |
+| `claude-calls-604-605.zip` | 8bbf052 Sync: 2026-12-09 14:38 UTC | live | f666f5d Sync: 2026-12-09 15:39 UTC |  | built on Sync: live mirror main of 2026-12-09 14:38 UTC Sent through git (releases/inbox). |
+| `ron.zip` | 8bbf052 Sync: 2026-12-09 14:38 UTC | live | Release #442 (per the release record) |  | Team's runner on for a supervised test, built on Sync: 2026-12-09 14:38 UTC Sent through git (releases/inbox). |
 | `r1158b-batch-answer-path.zip` | c12fca2 Sync: 2026-12-09 14:03 UTC | live | 8bbf052 Sync: 2026-12-09 14:38 UTC |  | queue move 1158 part 2, built on Sync: 14:30 Sent through git (releases/inbox). |
 | `r1158-pm-switch.zip` | 924534d Sync: 2026-12-09 03:29 UTC | partial |  | `app/migrations/2026-12-09_ai_batches_collect_22.sql` (can't be checked from the mirror; live per the release record) | queue move 1158, built on Sync: 13:54 Sent through git (releases/inbox). |
 | `confirm-live-read.zip` | 219372a Sync: 2026-12-04 21:01 UTC | live | 1ba5807 Sync: 2026-12-05 00:45 UTC |  | Confirm checks read the live site; built on Sync: 2026-12-04 Sent through git (releases/inbox). |

@@ -14,3 +14,9 @@
 (b) check before apply in site code ($0): fixed answer format, ticket unchanged, files unchanged since fingerprint, in scope, Tier 4 routing, budget; each result recorded on the ticket.
 (c) review-first setting, ON: a passing draft waits for the CEO role's review (a record on the ticket) before `TaskCall` starts the apply.
 Start with `BatchRun::submitDraft`, `AuditClock::batch`/`batchPayload`, `TaskCall`; claim with `checkout.py --ticket 604`; report Live to the CEO session.
+
+## Release 2 sent (draftcheck.zip, ticket #604, 2026-12-09)
+`app/lib/DraftCheck.php` (collect, parse, check, record, gate, waiting) plus small edits in BatchRun (checks a settled `site:draft-<n>` answer; a redraft's tag `-r<n>`), TeamRunner (`draftBatch`/`draftJob`), TaskCall (`start` asks `DraftCheck::applyGate`; a pass or "Draft review: approved" record starts the apply), QueueDispatch (`record` passes 'decision' to TaskCall), GaugeTasks (`draft_review` flag in build-requests), Switches (`draft_review_first`, On). Tests: `tools/batch-tests/draftcheck_test.php <lib dir>` (71 checks). The CEO role's review is a ticket record: `queue.py record <id> decision --as "CEO (<session>)" --note "Draft review: approved — …"` (or "Draft review: returned — …" for a redraft); only a role containing "ceo" counts. No Tier 4 review was recorded by this session.
+## What the system learned
+- `tools/team-tests/pm-acts.php` has two failures on main already (empty-lane, stall flag); not from this release.
+- `tools/batch-tests/batchrun_test.php` needs the app's migrations folder next to lib; run it against the whole mirror root.
