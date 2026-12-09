@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "CIO (6) (session_01CXLi5kVHTohSH3VmMtz8Bz)",
-   "id": 221,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CIO): pass, on condition F1 (re-check of earlier F1). The fix (si.private_location = 0 under geo in SearchIndex::rows) is the right place: the column exists and is already the filter UniversalSearch.php:497 uses; the alias si matches rows(); it covers api/search.php pins and the other geo caller (UniversalSearch.php:3103); the test checks it plus php -l. Condition: SearchIndex.php's source is not on claude/wave3-apply, only its test, so I read the test and the live file, not the change. Before send.py, push the release folder (handoffs/<job>/release/) so the one-line change is read, and run map_private_location_test.php against the live copy after the sync. Still suggested: 0044 on list distance and total; live signed-out check of /api/search.php and view=map at Confirm.",
-    "role": ""
-   },
-   "n": 853,
-   "at": "2026-12-04T00:30:46Z"
-  },
-  {
-   "session": "CIO (6) (session_01CXLi5kVHTohSH3VmMtz8Bz)",
    "id": 227,
    "record": {
     "kind": "decision",
@@ -4276,7 +4265,18 @@
    },
    "n": 1252,
    "at": "2026-12-09T23:07:03Z"
+  },
+  {
+   "session": "PM task call (370-261209230503)",
+   "id": 370,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 370-261209230503: done \u00b7 scope (5 files) and build brief recorded on #370 with queue.py plan. (cost $0.21) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48426919540",
+    "role": "PM task call"
+   },
+   "n": 1253,
+   "at": "2026-12-09T23:07:11Z"
   }
  ],
- "last_n": 1252
+ "last_n": 1253
 }
