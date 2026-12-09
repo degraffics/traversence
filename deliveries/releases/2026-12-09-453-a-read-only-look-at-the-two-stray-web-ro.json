@@ -1,0 +1,39 @@
+{
+    "id": 453,
+    "title": "A read-only look at the two stray web-root folders",
+    "why": "public_html/website_b4762934/ and public_html/website_b8a47050/ sit outside the site's layout (R13) and bots probe them ('Cannot serve directory', 'client denied' in the Apache error log). Before anything is retired they have to be identified. New StrayFolders (names fixed to those two) reads, through cPanel's Fileman and DomainInfo APIs only, each folder's files, sizes and dates, the web root's first level, the domains' document roots and the web root's .htaccess files, and says whether anything points at them; health.php?part=stray_folders (health token) returns it, and a hand-run workflow prints it. Read-only: no write call exists in it (tested). The retirement (a full backup zip outside public_html, Undo, then removal) is the next release, only if nothing references them. No visitor-visible change.",
+    "proposals": "",
+    "zip": "stray-folders-read.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/StrayFolders.php": {
+            "sha": "16dae79380fec258ab1f8f284d85e532eeccd348334bb9fc6ab106874454cc00",
+            "size": 6958,
+            "live_was": null
+        },
+        "website/api/health.php": {
+            "sha": "62f0a3f983a4bbd3ab699612b0c3769a90e4cc8e18eaa9f212356fab10851110",
+            "size": 28808,
+            "live_was": "88ae2f879ffbdf2bc12d7698fe67fa53605b0c038f720b23b6f22f0ec0d27577"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-09T17:54:03+00:00",
+            "by": 0,
+            "msg": "Uploaded stray-folders-read.zip: 2 files."
+        }
+    ]
+}
