@@ -137,10 +137,10 @@ $gap(); TeamRunner::tick($pdo);
 $t('a leftover ask is the PM\'s help request now', (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = $w AND kind = 'question' AND body LIKE 'Help request%old ask'")->fetchColumn() === 1 && TeamRunner::sessionAsks($pdo) === []);
 
 // 7. the lock: another run going means an event does nothing (the backstop takes it)
-$other = new PDO('mysql:host=127.0.0.1;dbname=lv_main', 'tv', 'tv'); $other->query("SELECT GET_LOCK('team_tick', 0)");
+$other = new PDO('mysql:host=127.0.0.1;dbname=lv_main', 'tv', 'tv'); TeamRunner::ensure($pdo); $other->exec("REPLACE INTO team_settings (k, v, who, at) VALUES ('tick_lock', 'another0run00000', 'another run', UTC_TIMESTAMP())");   // another run's lease (#604)
 $gap(); $n = $nRuns(); QueueDispatch::record($pdo, $w, 'test', 'decision', 'locked');
 $t('with the lock held, an event runs nothing', $nRuns() === $n);
-$other->query("SELECT RELEASE_LOCK('team_tick')");
+$other->exec("DELETE FROM team_settings WHERE k = 'tick_lock'");
 
 // 7b. the drain runs no agent step itself (the backstop's job): many held tickets, no team_runs written by it
 $gap(); $n = $nRuns();

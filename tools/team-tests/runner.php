@@ -46,9 +46,9 @@ $t('on staging, switched off: says so, does nothing', str_contains(TeamRunner::t
 $sw('test'); $t('"Staff and tests" isn\'t on for a job with no one signed in', str_contains(TeamRunner::tick($pdo), 'switched off'));
 $sw('on');
 // 2. the lock: another run going means this one does nothing
-$other = new PDO('mysql:host=127.0.0.1;dbname=lv_main', 'tv', 'tv'); $other->query("SELECT GET_LOCK('team_tick', 0)");
+$other = new PDO('mysql:host=127.0.0.1;dbname=lv_main', 'tv', 'tv'); TeamRunner::ensure($pdo); $other->exec("REPLACE INTO team_settings (k, v, who, at) VALUES ('tick_lock', 'another0run00000', 'another run', UTC_TIMESTAMP())");   // another run's lease (#604)
 $t('one run at a time: with the lock held, it does nothing', str_contains(TeamRunner::tick($pdo), 'Another run') && $nRuns() === 0);
-$other->query("SELECT RELEASE_LOCK('team_tick')");
+$other->exec("DELETE FROM team_settings WHERE k = 'tick_lock'");
 // 3. at Planning (the ceiling, Jason 2026-11-25): the Project Manager only proposes; never the person's ticket
 $t('the ceiling starts at Planning, the tree not approved', TeamRunner::ceiling($pdo) === 'planning' && TeamRunner::treeApproval($pdo) === null);
 $out = TeamRunner::tick($pdo);

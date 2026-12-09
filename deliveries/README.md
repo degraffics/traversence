@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `team-lease.zip` | 3ec30dd Sync: 2026-12-09 17:22 UTC | pending |  | `app/lib/DraftCheck.php`, `app/lib/TeamRunner.php`, `app/lib/TeamVet.php` | The Team's runner lock is a lease that can't outlive its run; draftBatch bounded by the tick's budget (ticket #604, the regression of release #445); built on Sync: 2026-12-09 17:22 UTC Sent through git (releases/inbox). |
 | `sched-dispatch-1.zip` | f77d92e Sync: 2026-12-09 16:26 UTC | pending |  | `app/lib/Dispatcher.php`, `app/lib/Scheduler.php`, `app/lib/staging-tables.php`, `app/scripts/dispatch_fast.php`, `app/scripts/dispatch_heavy.php` … | built on Sync: 2026-12-09 16:26 UTC Sent through git (releases/inbox). |
 | `hostusage.zip` | f77d92e Sync: 2026-12-09 16:26 UTC | pending |  | `app/lib/ControlAlarms.php`, `app/lib/HostUsage.php`, `app/lib/OutsideServices.php`, `app/lib/Preflight.php` | Host resource use (ticket 606), built on Sync: 2026-12-09 16:26 UTC Sent through git (releases/inbox). |
 | `fmtick.zip` | 5b759b9 Sync: 2026-12-09 16:09 UTC | live | f77d92e Sync: 2026-12-09 16:26 UTC |  | founder_mail_tick records every check, so quiet differs from dead (ticket #614); built on Sync: 2026-12-09 16:09 UTC Sent through git (releases/inbox). |
