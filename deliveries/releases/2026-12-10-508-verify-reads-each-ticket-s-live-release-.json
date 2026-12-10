@@ -1,0 +1,39 @@
+{
+    "id": 508,
+    "title": "Verify reads: each ticket's live release, and sandbox checks a verify can run",
+    "why": "#628, help plan G16 (and #21): a PM verify call couldn't observe its Done when. #21's verify 21-261210172345 failed because the queue export had no release record or Live time for vendor-default-category-21.zip (#503, live 16:52:41 UTC) and no check showed 'Confirmed in the sandbox'. Two read-only admin lists, read by live-read.mjs READ 'verify' as the test Executive: config/verify_releases (each ticket's releases matched by its release move: release.json's ticket, the ticket's own release, a zip named for it; never the title; each with its state, Live time and byte check) and config/sandbox_check (a named check run as QuickBooksPay::testHere's sandbox case, GETs only, a test account only, R29; first check: vendor-default-category for #21). Staff-only backend: no page, no FAQ change. Built on Sync: 2026-12-10 18:04 UTC.",
+    "proposals": "",
+    "zip": "verify-reads-628.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/tools.php": {
+            "sha": "c91fa867d8e10025d36a5f196f832e86505cd21279a2a73d0a618ed9e748f925",
+            "size": 290459,
+            "live_was": "741ce9bc178c6c776537859a5a5436adb1160a0639b9f63da7e3f82ca5cda08b"
+        },
+        "app/lib/VerifyReads.php": {
+            "sha": "2366daf350a6ad55550317d5d81fe21ed9051300d8b2c698416458be8c58b7de",
+            "size": 10905,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T18:11:47+00:00",
+            "by": 0,
+            "msg": "Uploaded verify-reads-628.zip: 2 files."
+        }
+    ]
+}
