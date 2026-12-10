@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T18:07:56.716Z",
+ "at": "2026-12-10T18:09:12.541Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -4110,7 +4110,9 @@
    "build_brief": "StagingSync::ensure: create stg_base with k VARCHAR(191) COLLATE utf8mb4_unicode_ci; for an existing table read k's COLLATION_NAME from information_schema.COLUMNS (each realm's staging DB) and run ALTER ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci only when it differs (safe twice; no IF NOT EXISTS in ALTER, no DELIMITER, R34). Extend the existing table-loop ALTER at ~l.74 in place; do not drop it.\nStagingSync::passTable (~l.613, 621): the live code wraps b.k in CONVERT(b.k USING utf8mb4) COLLATE ..., which blocks the (tbl,k) PK; use the bare indexed b.k (and b.tbl) on one side and put the single CONVERT/COLLATE utf8mb4_unicode_ci on the keySql() expression side only (keeps error 1253 safe per the l.608 comment). Draft r3's OLD text no longer matches live: re-read the mirror first.\nMigration 2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE on DATABASE(); skips if stg_base absent or k already unicode_ci. ensure() is the authority per realm DB (answers draft Q2).\nTest: apply session extends tools/staging-tests/collation.php: run migration twice (second a no-op), EXPLAIN of both passTable queries shows key PRIMARY. The EXPLAIN needs a staging DB, so it runs there; the draft only asserts the SQL text has no COLLATE/CONVERT on b.k. Follow-up: none.",
    "session": "",
    "returned": "Returned to the queue Dec 10, 18:07 UTC: PM task call (372-261210180613) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 372-261210180613 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
    "ready": true,
    "priority": 2,
@@ -8060,8 +8062,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (805-261210180503)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 18:08 UTC: PM task call (805-261210180503) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -10904,8 +10906,26 @@
    }
   ],
   "untyped": {
-   "count": 458,
+   "count": 461,
    "last_day": [
+    {
+     "record": 4929,
+     "ticket": 372,
+     "kind": "incident",
+     "words": "0182: PM task call (372-261210180613) · task #372 · 2026-12-10 18:08 UTC · its check failed or it gave no verdict: draf…"
+    },
+    {
+     "record": 4928,
+     "ticket": 372,
+     "kind": "outcome",
+     "words": "Task call 372-261210180613: failed · draft applies but leaves collation.php failing 2 checks and lacks the twice-run an…"
+    },
+    {
+     "record": 4927,
+     "ticket": 805,
+     "kind": "incident",
+     "words": "R6: PM task call (805-261210180503) · task #805 · 2026-12-10 18:08 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 4922,
      "ticket": 803,
@@ -11007,24 +11027,6 @@
      "ticket": 456,
      "kind": "outcome",
      "words": "Task call 456-261210175502: failed · goal, Done when and ADRs filled; the Launch Checklist item and the release name ar…"
-    },
-    {
-     "record": 4846,
-     "ticket": 41,
-     "kind": "incident",
-     "words": "0182: PM task call (41-261210175501) · task #41 · 2026-12-10 17:57 UTC · its check failed or it gave no verdict: Done w…"
-    },
-    {
-     "record": 4845,
-     "ticket": 41,
-     "kind": "outcome",
-     "words": "Task call 41-261210175501: failed · Done when and decisions 0180, 0181 and 0182 are filled in. The goal is not set, bec…"
-    },
-    {
-     "record": 4844,
-     "ticket": 456,
-     "kind": "incident",
-     "words": "R6: PM task call (456-261210175502) · task #456 · 2026-12-10 17:57 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -11050,7 +11052,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1423,
+   "agent": 1426,
    "escalation": 89,
    "substitution": 403,
    "person": 211,
@@ -11164,7 +11166,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1156,
+    "agent": 1159,
     "escalation": 89,
     "substitution": 161,
     "person": 0,
@@ -11254,7 +11256,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1167,
+    "agent": 1170,
     "escalation": 41,
     "substitution": 275,
     "person": 68,
@@ -11646,7 +11648,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 973,
+    "agent": 976,
     "escalation": 41,
     "substitution": 109,
     "person": 0,
