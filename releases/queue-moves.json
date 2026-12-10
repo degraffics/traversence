@@ -1,20 +1,6 @@
 {
  "moves": [
   {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "new": {
-    "gauge": "area:control-board",
-    "what": "The PM acts on events, not a 10-minute drain",
-    "why": "Jason, 2026-12-04 ~01:00 UTC, on 'queue every 10 minutes' (R38: events, not polling). QueueDispatch's drain (queue_drain_tick, every 10 minutes) rechecks held tickets and offers ready ones. Fix: each event that can change a ticket's readiness (a record, an answer, a stage, a release's Live) re-runs dispatch for that ticket at once and writes build-requests.json at once; the timer stays only for si",
-    "source": "",
-    "goal": "",
-    "priority": "1",
-    "done_when": "A ticket becomes ready and is offered within seconds of the event that made it ready, with no timer; tests show it"
-   },
-   "n": 902,
-   "at": "2026-12-04T00:57:52Z"
-  },
-  {
    "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
    "id": 282,
    "record": {
@@ -4299,7 +4285,18 @@
    },
    "n": 1301,
    "at": "2026-12-10T00:11:40Z"
+  },
+  {
+   "session": "PM task call (48-261210001003)",
+   "id": 48,
+   "record": {
+    "kind": "result",
+    "body": "scope and brief set via queue.py plan",
+    "role": "PM task call"
+   },
+   "n": 1302,
+   "at": "2026-12-10T00:11:42Z"
   }
  ],
- "last_n": 1301
+ "last_n": 1302
 }
