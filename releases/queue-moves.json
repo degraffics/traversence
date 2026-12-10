@@ -3,16 +3,6 @@
   {
    "id": 293,
    "record": {
-    "kind": "start",
-    "body": "Batch msgbatch_01MAdU1P3ozzhPDYqSGYEQAK submitted. Model(s): claude-sonnet-5-5. Jobs: rqa-t4-pm-command-293-recheck. Estimated cost: $0.04 (--max-usd 3.00)."
-   },
-   "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
-   "n": 1019,
-   "at": "2026-12-04T03:04:58Z"
-  },
-  {
-   "id": 293,
-   "record": {
     "kind": "result",
     "body": "Batch msgbatch_01MAdU1P3ozzhPDYqSGYEQAK ended 2026-12-04T03:06:46.610638+00:00. Cost for this ticket's jobs: $0.0298. BLANK: 0.\nOutput: research/ai-results/0182-releases/rqa-r0/rqa-t4-pm-command-293-recheck.md.\n[rqa-t4-pm-command-293-recheck] VERDICT: PASS\n\nPass:\n- Fix 1 (`PmCommand.php:steer`, 'ask'): the `pm_approvals` upsert now comes first. The Brief is created only when `$had['brief_id']` is empty, and `brief_id` is set `WHERE brief_id IS NULL`. A failure after the upsert still leaves a row, so the next event reads 'wait' or 'chase' and never asks a second time. A failure between `GaugeTasks::add` and the `brief_id` update can leave one orphan Brief and a row without `brief_id`. That is a narrow window, and it does not loop.\n- Fix 2 ('chase'): `chased_at` and `chases` are written before `QueueDispatch::record`, so a failed rec"
    },
@@ -4280,7 +4270,18 @@
    },
    "n": 1418,
    "at": "2026-12-10T00:46:21Z"
+  },
+  {
+   "session": "PM task call (373-261210004504)",
+   "id": 373,
+   "record": {
+    "kind": "result",
+    "body": "Scope and brief set from draft r1 and live mirror",
+    "role": "PM task call"
+   },
+   "n": 1419,
+   "at": "2026-12-10T00:46:23Z"
   }
  ],
- "last_n": 1418
+ "last_n": 1419
 }
