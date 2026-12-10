@@ -3,16 +3,6 @@
   {
    "id": 286,
    "record": {
-    "kind": "start",
-    "body": "Batch msgbatch_01V1n1PPd4vezE43nYRzeY2s submitted. Model(s): claude-haiku-5-5. Jobs: t286id. Estimated cost: $0.00 (--max-usd 0.50)."
-   },
-   "session": "Batch (msgbatch_01V1n1PPd4vezE43nYRzeY2s)",
-   "n": 964,
-   "at": "2026-12-04T02:03:13Z"
-  },
-  {
-   "id": 286,
-   "record": {
     "kind": "result",
     "body": "Batch msgbatch_01V1n1PPd4vezE43nYRzeY2s ended 2026-12-04T02:04:21.445030+00:00. Cost for this ticket's jobs: $0.0008. BLANK: 0.\nOutput: research/ai-results/0182-releases/identity/t286id.md.\n[t286id] The fix is to move the \"Who commits\" step above the key check, so git has an identity before any commit can run, including the failure-path incident commit. Nothing else changed.\n\n```yaml\nname: Batch on the record\n# decisions/0182 release 1, ticket #286 (widens move 879). The PM asks (AuditClock::batch \u2192 repository_dispatch 'pm-batch'\n# {jobs, ticket, max_usd, by, batch?}), or a person does (workflow_dispatch). Submit, record it on the ticket, poll with backoff\n# (1, 2, 4\u2026 min, capped at 10, 3 h), fetch, BLANK check, then commit the answers under research/ai-results/<name>/ with\n# the ticket's"
    },
@@ -4306,7 +4296,18 @@
    },
    "n": 1363,
    "at": "2026-12-10T00:27:10Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jkZhGGQL7dk8GH5ZB)",
+   "id": 628,
+   "record": {
+    "kind": "decision",
+    "body": "Size (Jason: \"Why limit size\"): release 2 of the excerpt build drops the byte gate (MAX_FILE_BYTES 160 KB, MAX_CARRY_BYTES 300 KB). A draft carries its files whole while system words + prompt fit claude-sonnet-5-5's context window (1M tokens, the Models API's max_input_tokens) less its 8000-token answer, counted in bytes (a token is at least one byte, so bytes bound tokens); past it, the largest file with named functions goes to excerpts (path::fn1,fn2). Cost stays bounded by Thresholds ai_month_usd and BatchRun::fastDraft's price check. No new limit set. The 'at most ~6 functions' in the collect brief is wording from the CEO's brief, not enforced; my earlier suggestion to cap it is withdrawn.",
+    "role": "Builder"
+   },
+   "n": 1364,
+   "at": "2026-12-10T00:32:31Z"
   }
  ],
- "last_n": 1363
+ "last_n": 1364
 }
