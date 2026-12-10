@@ -63,7 +63,13 @@ id from the index that isn't in this chunk in those four; name it only in cross_
 
 
 def hist(t, n=14):
-    h = t.get('history') or []
+    h, last = [], None
+    for x in t.get('history') or []:   # a repeated line (the drain's "held at Planning" every hour) once, with its count
+        w = re.sub(r'^Task #\d+ ', '', x[2])
+        if h and w == last:
+            h[-1] = [h[-1][0], h[-1][1], h[-1][2] + ' (again)'] if not h[-1][2].endswith('(again)') else h[-1]
+            continue
+        h.append(x); last = w
     keep = h[:2] + (['…'] if len(h) > n else []) + h[-(n - 2):] if len(h) > n else h
     out = []
     for x in keep:
