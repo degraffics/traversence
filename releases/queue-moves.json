@@ -4,17 +4,6 @@
    "session": "PM task call (47-261210194503)",
    "id": 47,
    "record": {
-    "kind": "files",
-    "body": "none of the site: read app/lib/VendorBills.php, ClientOrders.php, RecordFiles.php, staging-tables.php on the mirror; they already use order_vendor_bills.qb_account/qb_env/qb_bill_id and order_files.kind (live code is right); the drift is in the harness database and tools/order-tests seeds only",
-    "role": "PM task call"
-   },
-   "n": 3063,
-   "at": "2026-12-10T19:46:17Z"
-  },
-  {
-   "session": "PM task call (47-261210194503)",
-   "id": 47,
-   "record": {
     "kind": "question",
     "body": "Ticket #47 touches no site file (app/, website/, trvgo/): the failures are the harness database lacking columns the live code already uses (order_files.kind, order_vendor_bills.qb_account) and seeds counting later seeds' orders; the fix is tools/order-tests only, which a draft may not touch. Decision for the Project Manager: run it as an apply-session-only ticket (harness schema + seeds under tools/order-tests, no draft), or name a site file if a migration for those columns is wanted (none found on the mirror creating order_vendor_bills).",
     "role": "PM task call"
@@ -4293,7 +4282,14 @@
    },
    "n": 3462,
    "at": "2026-12-10T20:56:20Z"
+  },
+  {
+   "session": "PM task call (106-261210205505)",
+   "id": 106,
+   "goal": "Launch Checklist B.5 (research/launch-plan-jan1-2026-11-26.md \u00a74 B.5; decisions/0181 SES note): real mail can be switched on safely: SES_MODE read in the Service register, DKIM verified on both domains, DMARC at quarantine, so invites and notices reach inboxes",
+   "n": 3463,
+   "at": "2026-12-10T20:56:21Z"
   }
  ],
- "last_n": 3462
+ "last_n": 3463
 }
