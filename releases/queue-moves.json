@@ -4,17 +4,6 @@
    "session": "PM task call (21-261210163003)",
    "id": 21,
    "record": {
-    "kind": "files",
-    "body": "app/lib/VendorBills.php, app/lib/VendorDefaultAccount.php",
-    "role": "PM task call"
-   },
-   "n": 2125,
-   "at": "2026-12-10T16:31:53Z"
-  },
-  {
-   "session": "PM task call (21-261210163003)",
-   "id": 21,
-   "record": {
     "kind": "release",
     "body": "vendor-default-category-21.zip",
     "role": "PM task call"
@@ -4197,7 +4186,15 @@
    },
    "n": 2524,
    "at": "2026-12-10T17:51:38Z"
+  },
+  {
+   "session": "PM task call (822-261210175002)",
+   "id": 822,
+   "scope": "app/lib/TaskCall.php::outcome,machinery,onLive,state,failures, app/lib/ReleaseWatch.php::onLive",
+   "build_brief": "TaskCall::machinery: also return a 'blocked' result carrying the zip (release name) from the detail's 'held by release <zip>' / send.py refusal text. TaskCall::outcome: when an apply/verify call's failed|refused detail is machinery 'apply-send-blocked', record a 'waiting on release <zip>' outcome instead of QueueDispatch::incident and the help request (no incident, no helpWords question); keep mirror-unreadable as now. failures()/state() must not count it (no incident row, so already uncounted; the outcome row is typed etype apply-send-blocked as the existing NOT EXISTS clause expects). TaskCall::onLive: add a sibling hook (onReleaseLive) that, for each ticket whose latest outcome is 'waiting on release <zip>' naming this release, calls TaskCall::start(apply) at once (R38 event); start() already re-checks held() so a still-held file just waits again. ReleaseWatch::onLive: call that hook after the Live event, in a try/catch like GaugeTasks' verify hook. Test (apply session adds tools/ test, e.g. test_task_call_blocked.php): send.py-refused outcome => waiting outcome, failures()==0, no help request, no incident; a second blocked outcome still not escalated; release Live => apply starts; a real failure still counts and escalates at 2. Follow-up: the drain's held() path stays as the backstop.",
+   "n": 2525,
+   "at": "2026-12-10T17:51:44Z"
   }
  ],
- "last_n": 2524
+ "last_n": 2525
 }
