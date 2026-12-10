@@ -4,17 +4,6 @@
    "session": "PM task call (21-261210172345)",
    "id": 21,
    "record": {
-    "kind": "start",
-    "body": "verify #21",
-    "role": "PM task call"
-   },
-   "n": 2420,
-   "at": "2026-12-10T17:28:55Z"
-  },
-  {
-   "session": "PM task call (21-261210172345)",
-   "id": 21,
-   "record": {
     "kind": "result",
     "body": "Code part: shown. mirror sync-app/lib/VendorDefaultAccount.php exists and sync-app/lib/VendorBills.php:182-191 uses the vendor's own category first, else the posting setting. Confirmed in the sandbox: not shown. live-read/queue.json has no release record for vendor-default-category-21.zip and no Live time; no page in live-read/ shows a sandbox bill; needs a sandbox bill made by a person/test (R29) and the release's Live event.",
     "role": "PM task call"
@@ -4162,7 +4151,18 @@
    "build_brief": "Q answered: QueueDispatch::record's last param ($x) takes ['etype'=>\u2026] (checked by Corrections::check; apply-send-blocked is a TYPE), so the draft's call is valid. TaskCall::blockedZip (new, beside machinery): reads the release zip name from 'held by release <zip>' in a refusal detail, '' if none. TaskCall::outcome: a failed|refused apply/verify call with machinery()==='apply-send-blocked' and a zip files no incident and no help request: it records a 'Task call <call>: waiting on release <zip>' outcome via QueueDispatch::record with ['etype'=>'apply-send-blocked'] and returns 'waiting'; mirror-unreadable and real failures keep their path (failures() skips the typed row, so it never counts toward 2). TaskCall::onReleaseLive (new, beside onLive): for each ticket whose latest outcome says 'waiting on release <zip>' naming the release now Live, calls start(apply) at once (R38); start()'s held() re-check makes a still-held file wait again. ReleaseWatch::onLive: after the Live event, call it in try/catch with error_log, as GaugeTasks:677 does for onLive. Test the apply session adds: tools/pm-task/task-call-test.php cases (blocked outcome: waiting row, failures()==0, no incident or help request; second blocked still not escalated; Live starts apply; a real failure still escalates at 2). Follow-up: the drain's held() path stays as backstop.",
    "n": 2819,
    "at": "2026-12-10T18:56:16Z"
+  },
+  {
+   "session": "PM task call (822-261210185502)",
+   "id": 822,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/TaskCall.php, app/lib/ReleaseWatch.php",
+    "role": "PM task call"
+   },
+   "n": 2820,
+   "at": "2026-12-10T18:56:19Z"
   }
  ],
- "last_n": 2819
+ "last_n": 2820
 }
