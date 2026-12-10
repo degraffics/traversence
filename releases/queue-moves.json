@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 286,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-04 ~02:15 UTC: 'Session must make this change.' His ruling: the site-sends-batch change is written directly by the applier session (Builder 2), with no batch draft, as the one named exception to the batch-first ruling, because the batch path itself is what's being fixed. Scope: only the site's batch path on this ticket. Tested, sent with send.py, byte-checked, with Tier 4 per its territory (money: the CFO's check on the $50 counter).",
-    "role": ""
-   },
-   "n": 976,
-   "at": "2026-12-04T02:13:11Z"
-  },
-  {
    "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
    "id": 286,
    "record": {
@@ -4315,7 +4304,15 @@
    },
    "n": 1375,
    "at": "2026-12-10T00:36:03Z"
+  },
+  {
+   "session": "PM task call (11-261210003502)",
+   "id": 11,
+   "scope": "app/lib/ControlLedger.php::counts, app/lib/crawler/OpenLoads.php::batch,geofabrikBatch",
+   "build_brief": "OpenLoads::batch: init $touched before the loop; add rows fold() merged to skipped; listed rows (same/covered) still stage (R11) but count only in listed, so staged = (staged+auto_imported) - listed, floored 0; rows sent minus those stage() took (incl. its already_known list) go to skipped. Reply keys and open_loads insert unchanged. geofabrikBatch: cap kept at seen. ControlLedger::counts: add a loads-receipt branch beside the W0 one when the answer has seen and staged: stored=listed, updated=closed, review=staged, refused=skipped, receipt=true; geofabrik {seen,kept}: stored=kept, refused=seen-kept. website/api/crawl/loads.php needs no change (it relays the answer). Answers to draft questions: (1) yes, the apply session adds tools/control-board-tests/loads-receipt.php modelled on w0-receipt.php (seen = listed+closed+staged+skipped for mixed rows; kept<=seen); (2) stage() returns staged, already_known, auto_imported: skipped by subtraction is correct and already_known lands in skipped; (3) listed rows that stage() merges into an existing record are in its staged list (refreshed in place), so staged-minus-listed holds, floored at 0. Follow-up: W2 places/refresh/identity warnings on other endpoints are outside this release.",
+   "n": 1376,
+   "at": "2026-12-10T00:36:11Z"
   }
  ],
- "last_n": 1375
+ "last_n": 1376
 }
