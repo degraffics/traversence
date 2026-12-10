@@ -3,14 +3,6 @@
   {
    "session": "PM task call (48-261210001003)",
    "id": 48,
-   "scope": "website/admin/client-order.php, app/ui/faq.md",
-   "build_brief": "Files & versions (client-order.php ~l.1093-1121, inline CSS ~l.467 block): at max-width 767px stack the add-file form (.co-f grid at l.1103 is an inline 3-col style; move it to a class, 1 column at 390) - it already posts through tv-upload.js to order_file (0127), so only layout changes, no new endpoint. Move the long explanations (the order's documents note, the 'Each item's panel keeps every version' note) behind a \u24d8 button using the page's existing TvAsk/peek note pattern. Turn the per-item table (l.1109, Item/Proofs/Other files) into phone cards below 768px (td as stacked rows with data-label, 3px card edge to edge per R17). Shipping (l.1123): make 'Print the master manifest \u2197' a 30px round heading icon (aria-label + title) instead of text; stack .co-dest-hd and the .co-lots table (l.1141) as cards at 390; no sideways scroll. Add the matching FAQ lines (app/ui/faq.md; R16). Test (apply session adds): tools/\u2026-tests check that the rules sit in client-order.php (class names, \u24d8, data-label, icon link to /admin/manifest.php?id=) plus a 390 live-read of Order #12 Order details, Files and Shipping (no overflow). Follow-up, left out: Order details items 7-10 beyond these sections, courier booking.",
-   "n": 1300,
-   "at": "2026-12-10T00:11:38Z"
-  },
-  {
-   "session": "PM task call (48-261210001003)",
-   "id": 48,
    "record": {
     "kind": "files",
     "body": "website/admin/client-order.php, app/ui/faq.md",
@@ -4276,7 +4268,18 @@
    "build_brief": "app/lib/Scheduler.php (whole file fits): JOBS: move 13 of 16 'hourly' (:17) jobs; sales_tick, work_orders_tick, got_it_tick stay hourly; daily_report stays hourly2 (:02). qb_orders, services, heritage -> hourly3 (:07); listing_messages, journeys, page_read -> hourly4 (:27); vectors, landmark_photos, like_watch -> hourly5 (:37); moments, vault_digest, audit_clock -> hourly6 (:47); frontier -> hourly7 (:52). No preset over 3 jobs.\nPRESETS: add hourly3..hourly7 beside hourly and hourly2.\nPACED: add moved jobs that have cPanel lines (not page_read_tick, vectors_tick) so keepPace() re-times existing :17 lines; a person's changed/removed line still stands; sync() PACED loop and offsetStaging unchanged.\nAnswers: (1) 13 moved is right (16-3). (2) The test is a tools/ file, not in scope: the apply session adds tools/ test (PHP 8.0-safe text read of JOBS/PRESETS/PACED): every job's preset exists, no preset holds over 3 jobs, PACED jobs are in JOBS, the three stayers are hourly.\nFollow-up: none.",
    "n": 1699,
    "at": "2026-12-10T06:41:10Z"
+  },
+  {
+   "session": "PM task call (13-261210064002)",
+   "id": 13,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/Scheduler.php",
+    "role": "PM task call"
+   },
+   "n": 1700,
+   "at": "2026-12-10T06:41:12Z"
   }
  ],
- "last_n": 1699
+ "last_n": 1700
 }
