@@ -2,13 +2,6 @@
  "moves": [
   {
    "id": 371,
-   "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)",
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "n": 1096,
-   "at": "2026-12-04T18:38:35Z"
-  },
-  {
-   "id": 371,
    "adr": "0182,0180",
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "n": 1097,
@@ -4225,7 +4218,15 @@
    },
    "n": 1495,
    "at": "2026-12-10T01:10:55Z"
+  },
+  {
+   "session": "PM task call (13-261210011001)",
+   "id": 13,
+   "scope": "app/lib/Scheduler.php",
+   "build_brief": "app/lib/Scheduler.php (44 KB, whole file fits): JOBS: move 13 of the 16 'hourly' (:17) jobs (sales, work_orders, got_it stay at :17; daily_report stays hourly2 :02): qb_orders, services, heritage to hourly3 (:07); listing_messages, journeys, page_read to hourly4 (:27); vectors, landmark_photos, like_watch to hourly5 (:37); moments, vault_digest, audit_clock to hourly6 (:47); frontier to hourly7 (:52). PRESETS: add hourly3..hourly7 beside hourly2, keep hourly and hourly2. PACED: add the moved jobs that have cPanel lines (not page_read_tick, vectors_tick) so keepPace() re-times existing :17 lines; a person's changed/removed still stands; sync() PACED loop and offsetStaging unchanged. Answers to the draft: (1) 13 moved, not 12, is right: three stay at :17, so 16-3=13; no preset holds over 3 and the goal (no minute crowded) is met; no Jason question. (2) Each OLD block anchors on the job key line plus its own tail, confirmed unique by git grep before editing; extend with more of the line where a tail repeats (services_tick). Test: the apply session adds a tools/ test that reads JOBS/PRESETS/PACED and asserts every job's preset exists, no preset holds more than 3 jobs, every PACED job is in JOBS, and the three stayers are still hourly. Follow-up: none.",
+   "n": 1496,
+   "at": "2026-12-10T01:11:06Z"
   }
  ],
- "last_n": 1495
+ "last_n": 1496
 }
