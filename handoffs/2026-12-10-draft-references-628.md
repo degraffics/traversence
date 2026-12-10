@@ -51,6 +51,16 @@ on local MariaDB 10.11 (tv/tv). Unchanged against the baseline: corrections_db (
 sparse root), chain_test (1 pre-existing), tick-lease (3 pre-existing), queue_review_db (1 pre-existing),
 queue_review_apply_db, fastlane, schedpace, mirrorread.
 
+## Release 2: draft-staging-tables.zip (#890)
+
+Release #495 (draft-references) went Live and byte-checked in Sync 2026-12-10 13:39 UTC. The CEO then gave this session
+item 9's tickets #887–#890. #888 (data shape) and #889 (guessed API) are what #495 fixes; #887 (other) is #842's number
+in code (fixed in #495) plus reasoning faults left to the review; #890: `check()` now sends back a draft whose NEW text
+makes a table not classed in `app/lib/staging-tables.php` (a quoted name, a FOLLOWS_LIKE pattern, or the draft's own
+addition), stale when the register is in scope, else questions for the collect call (decisions/0165 §3; evidence: #22's
+call and corrections-1.zip, both blocked at send by R14). draftcheck_test 133 passed; planstep_test 48 passed.
+The PM's own drafts for #887–#890 (site-draft-887 … 890) were built on the pre-#495 DraftCheck and are stale by fingerprint.
+
 ## What the system learned
 
 - **A drafter guesses what it isn't shown, and says so.** Every guessed-API return carried its own evidence: an
@@ -61,5 +71,7 @@ queue_review_apply_db, fastlane, schedpace, mirrorread.
   and the reviewer's head, not in RULES; it is in both now, and checked.
 - **An automatic redraft must keep the human's words.** Before, the newest check record replaced the review in the
   redraft's prompt; with automatic stale redrafts that would have dropped every reviewer fault.
+- **A check at send costs a whole draft.** The zip check's R14 caught unclassed tables only after a draft was
+  applied and zipped; the same rule now runs on the draft itself.
 - Left to the reviewer: reasoning faults with the full input (#864, #22) and systems outside the site (#842's worker);
   the RULES now tell the drafter to name an outside system's change as a release this one waits on.
