@@ -3,14 +3,6 @@
   {
    "session": "PM task call (21-261209224001)",
    "id": 21,
-   "scope": "app/lib/QuickBooksPay.php, app/lib/VendorBills.php, tools/order-tests/m1b.php, faq.md",
-   "build_brief": "app/lib/QuickBooksPay.php: new vendorDefaultAccount(pdo, vendorId) reads the Vendor's ExpenseAccountRef (sandbox check first: confirm the field exists/returns on the sandbox Vendor; mock returns a fixed one); createBill() fetches the Vendor by Id, uses that account first, else the passed $acct, returns the account label used.\napp/lib/VendorBills.php: toQuickBooks() keeps account() as the fallback only; its event/qb_account text says whether the vendor's own or the setting's account was used; the Vendor line's 'Posts to' text notes the vendor default is used first when QuickBooks has one.\ntools/order-tests/m1b.php: cases for vendor with default (used), without (setting used), default inactive/missing (falls back), mock env; no real money (guardReal).\nfaq.md: R16 entry that bills use the vendor's QuickBooks category first, else the Vendor bills post to setting.\nConfirm in the sandbox: create a bill for a sandbox vendor with a default expense account; check its line account in QuickBooks.",
-   "n": 1220,
-   "at": "2026-12-09T22:41:50Z"
-  },
-  {
-   "session": "PM task call (21-261209224001)",
-   "id": 21,
    "record": {
     "kind": "files",
     "body": "app/lib/QuickBooksPay.php, app/lib/VendorBills.php, tools/order-tests/m1b.php, faq.md",
@@ -4299,7 +4291,18 @@
    },
    "n": 1619,
    "at": "2026-12-10T05:02:36Z"
+  },
+  {
+   "session": "PM task call (367-261210045852)",
+   "id": 367,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 367-261210045852: failed \u00b7 fix is live and the collation check passes 7/7, but the live read doesn't show the nightly pass or alarm 2061 clearing (cost $0.14) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48476020676",
+    "role": "PM task call"
+   },
+   "n": 1620,
+   "at": "2026-12-10T05:03:10Z"
   }
  ],
- "last_n": 1619
+ "last_n": 1620
 }
