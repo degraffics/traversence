@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#704 mockup</title><style>
+:root{--ink:#2A1D14;--meta:#6b5d49;--card:#F6F1E4;--edge:#E3DBC6;--link:#92400E;--ok:#2f6b3a;--bad:#9b2c1d;--warn:#8a5a00}
+*{box-sizing:border-box}body{margin:0;background:#FFFBF2;color:var(--ink);font:15px/1.45 system-ui,sans-serif;padding:1rem}
+.wrap{max-width:1100px;margin:0 auto}h1{font-size:1.25rem;margin:.2rem 0 .6rem}h2{font-size:1rem;margin:1.2rem 0 .4rem}
+.chg{outline:2px dashed var(--link);outline-offset:3px;border-radius:.5rem;margin:.6rem 0;position:relative}
+.lbl{display:inline-block;background:var(--link);color:#fff;font-size:11.5px;padding:.1rem .5rem;border-radius:.3rem;margin:.9rem 0 .3rem}
+.card{background:var(--card);border:1px solid var(--edge);border-left:4px solid #7A6A52;border-radius:.5rem;padding:.55rem .7rem;margin:3px 0}
+.card.ok{border-left-color:var(--ok)}.card.bad{border-left-color:var(--bad)}.card.warn{border-left-color:var(--warn)}
+.row{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;align-items:center}
+.m{color:var(--meta);font-size:13px}.st{font-weight:700;font-size:13.5px}.ok .st{color:var(--ok)}.bad .st{color:var(--bad)}.warn .st{color:var(--warn)}
+.ic{width:30px;height:30px;border-radius:50%;border:1px solid var(--edge);background:#fff;display:inline-flex;align-items:center;justify-content:center}
+.ic svg{width:16px;height:16px;stroke:var(--link);fill:none;stroke-width:2}
+a{color:var(--link)}.btn{border:1px solid var(--link);color:var(--link);background:#fff;border-radius:.4rem;padding:.3rem .7rem;font:600 13.5px system-ui}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{text-align:left;padding:.35rem .4rem;border-bottom:1px solid var(--edge);vertical-align:top}
+.mail{background:#fff;border:1px solid var(--edge);border-radius:.5rem;padding:.7rem .9rem;margin:.3rem 0}.mail h3{margin:0 0 .3rem;font-size:.95rem}.mail p{margin:.25rem 0}
+.tag{font-size:11.5px;border:1px solid var(--edge);border-radius:1rem;padding:0 .5rem;background:#fff}
+@media(max-width:767px){body{padding:.4rem 3px}.card{border-radius:.5rem}table,thead,tbody,tr,td,th{display:block}thead{display:none}tr{border-bottom:1px solid var(--edge);padding:.3rem 0}td{border:0;padding:.1rem .2rem}}
+</style></head><body><div class="wrap">
+<h1>Scheduler and FounderMail log (admin) — #704</h1>
+<div class="m">Sample data only. Dashed = what the ticket changes.</div>
+
+<h2>1 · Scheduler: founder_mail_tick, every state</h2>
+<span class="lbl">Changed: the row shows its 10-minute run and the last result in words</span>
+<div class="chg">
+<div class="card ok"><div class="row"><div><b>Email to the Founder</b> <span class="tag">founder_mail_tick · every 10 minutes</span></div><span class="ic" title="Run now"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div>
+<div class="st">Ran 4 minutes ago (on schedule) · 1 message sent</div><div class="m">Next run in about 6 minutes. <a href="#log">See the log</a></div></div>
+<div class="card"><div class="st">Ran 4 minutes ago · Nothing to send</div><div class="m">Quiet is normal: every check is logged, nothing goes out unless Jason must act. (empty state)</div></div>
+<div class="card bad"><div class="row"><div class="st">Late: last ran 47 minutes ago (expected every 10)</div><span class="ic" title="Run now"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div><div class="m">Failure: the session manager is told; <a href="#">open the Scheduler page</a>. Nothing is held back: each message goes once it runs.</div></div>
+<div class="card bad"><div class="st">Send failed: the site's email refused (sample error)</div><div class="m">Not marked sent, so the next run tries again; after 3 misses a Critical alert opens for the session manager.</div></div>
+<div class="card ok"><div class="st">Recovered: sent 2 held messages at 14:20</div><div class="m">Recovery: each went once (founder_mail_sent), none twice.</div></div>
+<div class="card warn"><div class="st">Staging: not run here</div><div class="m">Live only; staging never mails the Founder.</div></div>
+</div>
+
+<h2 id="log">2 · FounderMail log</h2>
+<span class="lbl">Changed: each line names its kind (one Jason must act on) and its link</span>
+<div class="chg"><table><thead><tr><th>When</th><th>Kind</th><th>What he must do</th><th>Link</th></tr></thead><tbody>
+<tr><td>14:20</td><td><span class="tag">Tier 5 brief</span></td><td>Decide the sample pricing ruling</td><td><a href="#">Open the brief</a></td></tr>
+<tr><td>13:10</td><td><span class="tag">Live-harm Critical</span></td><td>Sample: checkout is failing, OK the fix</td><td><a href="#">Open the ticket</a></td></tr>
+<tr><td>07:00</td><td><span class="tag">Daily batch</span></td><td>OK today's batch (4 lines)</td><td><a href="#">Open the batch</a></td></tr>
+<tr><td>14:30</td><td class="m" colspan="3">Nothing to send</td></tr>
+</tbody></table>
+<p class="m" style="padding:.2rem .4rem">Empty: "No message has needed Jason yet: the job ran, nothing was due." Not listed ever: session-manager chatter, progress notes.</p></div>
+
+<h2>3 · The email itself (Tier 5 brief)</h2>
+<span class="lbl">Changed: only what he needs to act, one link (R21)</span>
+<div class="chg"><div class="mail"><h3>Decision needed: sample pricing ruling</h3>
+<p><b>Decision (nothing changes on the site yet):</b> raise the sample plan by $2?</p><p class="m">Why it reaches you: Tier 5, money.</p>
+<p><a class="btn" href="#">Open the brief</a> <span class="m">https://traversence.com/admin/config/control?tab=development#brief-sample</span></p></div></div>
+</div></body></html>
