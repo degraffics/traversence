@@ -4,17 +4,6 @@
    "session": "PM task call (372-261210063502)",
    "id": 372,
    "record": {
-    "kind": "files",
-    "body": "app/lib/StagingSync.php, app/migrations/2026-12-09_staging_collation.sql",
-    "role": "PM task call"
-   },
-   "n": 1683,
-   "at": "2026-12-10T06:36:13Z"
-  },
-  {
-   "session": "PM task call (372-261210063502)",
-   "id": 372,
-   "record": {
     "kind": "result",
     "body": "scope and brief set via queue.py plan; no code drafted",
     "role": "PM task call"
@@ -4279,7 +4268,18 @@
    "build_brief": "Target: Preflight::need('sources') (NEEDS line 79), red only when source_facts, rw:crawler and svc:commoncrawl all fail; ControlAlarms w3:offregion already clears itself (line 1367), so it is left out.\n1) ours(): empty-table words become 'source_facts is empty (nothing read yet)'; state logic unchanged (empty stays not-ok).\n2) need(): when $k==='sources' and $state==='bad', head names the cause and one action: 'Nothing has been read yet: run the crawler once so rw:crawler passes, or restore Common Crawl.' The alarm title (first sentence) then names cause and action.\n3) need(): add one fix link (fixTool to the crawler line #pf-rw-crawler) first in $fix for that case; no external Railway URL.\nAnswers to the draft's questions: live Pre-flight/alarm rows aren't in the mirror, so the brief targets pf:nd:sources, the one W3 alarm the ticket's words (Sources read regularly) name; w3:offregion is separate, recounted hourly, clears via clear().\nFollow-up (not this release): if the alarm persists after the crawler runs, check why rw:crawler/svc:commoncrawl aren't ok live.\nTest the apply session adds under tools/: a Preflight test seeding empty source_facts with crawler not ok, asserting state bad, words contain 'nothing read yet' and the action, one fix link, and state ok when rw:crawler is ok.",
    "n": 2082,
    "at": "2026-12-10T14:47:45Z"
+  },
+  {
+   "session": "PM task call (864-261210144503)",
+   "id": 864,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/Preflight.php::need,ours",
+    "role": "PM task call"
+   },
+   "n": 2083,
+   "at": "2026-12-10T14:47:48Z"
   }
  ],
- "last_n": 2082
+ "last_n": 2083
 }
