@@ -7,6 +7,8 @@
     "REVIEW_ROLE",
     "SWITCH",
     "applyGate",
+    "blockEnd",
+    "check",
     "mayDraft",
     "onAnswer",
     "reviewFirst",
@@ -16,7 +18,7 @@
    "session": "session_01CXLi5iobVASErvWQWYYwFJ",
    "why": "#628 \u00b7 #628 R2 returns-and-checks (help plan G3): failures counted since the last session resolution; the check decides, review-first replaced",
    "since": "2026-12-10T14:55:42Z",
-   "expires": "2026-12-10T18:55:42Z",
+   "expires": "2026-12-10T20:14:29Z",
    "release": "returns-and-checks-628.zip",
    "callers": {
     "waiting": [
@@ -31,6 +33,9 @@
     ],
     "applyGate": [
      "app/lib/TaskCall.php"
+    ],
+    "check": [
+     "app/lib/Thresholds.php"
     ]
    }
   },
@@ -54,16 +59,35 @@
   },
   {
    "path": "app/lib/Switches.php",
-   "functions": [
-    "'draft_review_first'"
-   ],
+   "functions": [],
    "kind": "change",
    "session": "session_01CXLi5iobVASErvWQWYYwFJ",
    "why": "#628 \u00b7 #628 R2 returns-and-checks (help plan G3): failures counted since the last session resolution; the check decides, review-first replaced",
    "since": "2026-12-10T14:55:42Z",
-   "expires": "2026-12-10T18:55:42Z",
+   "expires": "2026-12-10T20:14:29Z",
    "release": "returns-and-checks-628.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/TaskCall.php",
+   "functions": [
+    "decide",
+    "failures",
+    "helpWords",
+    "onRecord",
+    "outcome"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iobVASErvWQWYYwFJ",
+   "why": "#628 \u00b7 #628 R2 returns-and-checks (help plan G3): failures counted since the last session resolution; the check decides, review-first replaced",
+   "since": "2026-12-10T16:14:29Z",
+   "expires": "2026-12-10T20:14:29Z",
+   "release": "returns-and-checks-628.zip",
+   "callers": {
+    "onRecord": [
+     "app/lib/QueueDispatch.php"
+    ]
+   }
   }
  ],
  "lapsed": [
