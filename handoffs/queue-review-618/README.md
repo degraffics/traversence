@@ -57,7 +57,7 @@ routine; none Critical), 63 already done (evidence), 77 no longer needed (why), 
 4. Step 4: a new ticket names its goal and passes the duplicate check (R3/R20; `GaugeTasks::add` / `TicketIntake`).
 Any bound (how similar is a duplicate, how many moves at once) is a Thresholds setting suggested for Tier 4 on #618.
 
-## Release 2: sent (queue-review-2.zip, built on Sync 2026-12-10 08:00 UTC; builder session_01CXLi5jJZWjYzTVUmYXAnbC)
+## Release 2: Live (#482, queue-review-2-2.zip, 08:25 UTC; #481 withdrew itself: staging's database refused connections during its after look; applied by move 1786) (queue-review-2.zip, built on Sync 2026-12-10 08:00 UTC; builder session_01CXLi5jJZWjYzTVUmYXAnbC)
 
 - `QueueReview::apply` (the reviewed apply): reads its plan from main (`research/ai-results/618-queue-review/apply.json`, by
   its sha1) when a queue move asks (`queue.py apply-review 618 research/ai-results/618-queue-review/apply.json`). The tables
@@ -80,6 +80,19 @@ Any bound (how similar is a duplicate, how many moves at once) is a Thresholds s
 - **Suggest for Tier 4 on #618 (Thresholds):** how similar a different title may be before it's a duplicate (today: only the
   same title, folded), and how many moves at once (the apply runs as one move, resumable).
 - Next after Live: the apply move, then a live read (`queue-review`) comparing the counts with `expect` and the anchors' plans.
+
+## Release 2 verified on live (live read run 48505766348, 08:37 UTC)
+
+240 open tickets = 67 new (all 67 titles open) + 9 anchors (open, at Building, their scope/plan kept) + 139 kept (all open)
++ 25 made since the export (#683–#774). Of the plan's 354 consolidated, 44 done and 79 retired, none is open. Matches `expect`.
+
+## What the system learned (release 2)
+
+- A before-and-after look can fail on "Database connection failed." (staging's PDO connect) for every account at once: that is
+  staging unreachable, not the release; #481 withdrew itself on it and the same files passed as -2 twelve minutes later.
+- The apply's own History lines read "Task #618: …" (a colon), which the ticket History's filter ("Task #618 ") doesn't show;
+  the tally is in control_queue_apply and the move's result. Follow-up wording, not a fault.
+- The artifact host (blob.core.windows.net) isn't reachable from a session: read the live-read export through its log (to_log).
 
 ## What the system learned
 
