@@ -1,21 +1,6 @@
 {
  "moves": [
   {
-   "id": 297,
-   "record": {
-    "kind": "result",
-    "body": "Batch msgbatch_01AqHe4LDxiWNfHoai9wAZAN ended 2026-12-04T02:52:59.680059+00:00. Cost for this ticket's jobs: $0.0650. BLANK: 0.\nOutput: research/ai-results/0182-releases/rqa-r0/rqa-t4-agents-live-r0.md.\n[rqa-t4-agents-live-r0] VERDICT: CHANGES\n\nPass:\n- TeamRunner::tick and onEvent: the switch check (blocked), the GET_LOCK('team_tick') one-run lock and the once-an-hour GAP are kept. The lock is released in finally.\n- Re-entry via self::$busy: records raised by a run's own work (askHelp \u2192 record \u2192 teamStep \u2192 onEvent) hit the busy guard and return '' (TeamRunner::onEvent first line). QueueDispatch::teamStep is wrapped in try/catch, so the caller's own work always stands.\n- TeamRunner::acts(): refuses brief and release-watch, any help request (route set), Resolution tickets, and tickets a person owns (mayWork). On Tier "
-   },
-   "spend": {
-    "channel": "batch",
-    "usd": 0.065,
-    "note": "batch msgbatch_01AqHe4LDxiWNfHoai9wAZAN"
-   },
-   "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
-   "n": 1010,
-   "at": "2026-12-04T02:53:45Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jmTGxf6nX3N7XfYvW)",
    "id": 297,
    "record": {
@@ -4298,7 +4283,18 @@
    },
    "n": 1409,
    "at": "2026-12-10T00:41:57Z"
+  },
+  {
+   "session": "PM task call (11-261210004003)",
+   "id": 11,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 11-261210004003: done \u00b7 scope (app/lib/ControlLedger.php::counts, app/lib/crawler/OpenLoads.php::batch,geofabrikBatch) and build brief recorded on #11 (cost $0.10) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48441758530",
+    "role": "PM task call"
+   },
+   "n": 1410,
+   "at": "2026-12-10T00:42:05Z"
   }
  ],
- "last_n": 1409
+ "last_n": 1410
 }
