@@ -5,18 +5,6 @@
    "id": 807,
    "design": {
     "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "changes",
-    "note": "Checked 1280 and 390 PNGs and HTML: brand colours, 30px round icons, SVG icons, cards edge to edge at 390, no sideways scroll, no dialogs all fine. Changes: (1) the page title uses 'Admin \u203a Settings \u203a Service register' which reads as a breadcrumb (R17); use a plain title. (2) Draw the enabled 'Switch to live' state as Jason sees it; only the greyed state is drawn, and the greyed one shows a pencil with no stated purpose, so drop it or say what it edits. (3) Failure 'key missing' gives a way forward only as text; add a button that opens where the keys are set (R22/R26). (4) trvgo.us pending shows DMARC p=none but the only button is 'Add the DNS records' (DKIM); show the DMARC quarantine record as its own step so Done-when (p=quarantine) has an action. (5) Draw the 'checking' busy state for the Check again icon (TvAsk.busy)."
-   },
-   "n": 3337,
-   "at": "2026-12-10T20:31:54Z"
-  },
-  {
-   "session": "PM task call (807-261210203028)",
-   "id": 807,
-   "design": {
-    "kind": "review",
     "role": "cognitive-load",
     "verdict": "pass",
     "note": "One row plus one check card per domain, one clear next action per state, nothing extra. Keep the DMARC step in the same card when change (4) is made."
@@ -4230,7 +4218,23 @@
    "take": true,
    "n": 3736,
    "at": "2026-12-10T21:40:22Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Drafts: the drafter sees the ticket's why and source, so an alarm ticket's draft knows its alarm (help plan G13)",
+    "why": "#864 'Alarm: W3 Sources and the place store stays down' carries its alarm key (source 'The system: an alarm (w3:offregion)') and the alarm's state in its why, but DraftCheck::prompt gives the drafter only the title, goal, Done when, scope and brief, so its drafts guessed between pf:nd:sources and w3:offregion and were returned (site-draft-864-r3).",
+    "source": "releases/help-plan.json G13; #628; #864",
+    "goal": "A live harm: system-raised tickets (#864, #892) can't be drafted because the drafter never sees which alarm they are about",
+    "goal_words": "A live harm: system-raised tickets (#864, #892) can't be drafted because the drafter never sees which alarm they are about",
+    "level": "urgent",
+    "done_when": "tools/batch-tests/draftcheck_test.php: the prompt carries the ticket's why and source under its title. On live after Live: #864's next draft names w3:offregion without asking which alarm."
+   },
+   "take": true,
+   "n": 3737,
+   "at": "2026-12-10T21:42:56Z"
   }
  ],
- "last_n": 3736
+ "last_n": 3737
 }
