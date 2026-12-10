@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T20:55:31.552Z",
+ "at": "2026-12-10T20:57:54.394Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -247,6 +247,22 @@
    "owner": "system · Project Manager",
    "tier": null,
    "offered_utc": "2026-12-10T20:25:03Z",
+   "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
+   "id": 90,
+   "what": "Plans and the Shop buyable end to end: the QR plan and the Maps add-on (F.3)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-10T20:57:27Z",
+   "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
+   "id": 107,
+   "what": "Capacity: one test of many visitors at once on staging, W0 paced in busy hours (B.6)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-10T20:57:29Z",
    "at_utc": "2026-11-28T15:00:08Z"
   },
   {
@@ -1038,13 +1054,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (28-261210205515)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 20:57 UTC: PM task call (28-261210205515) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: Done when",
+   "hold": "Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [],
    "offered_utc": "",
    "late": true
@@ -1393,9 +1409,11 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (46-261210205518)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 46-261210205518 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
@@ -1876,22 +1894,22 @@
    "was": "task",
    "why": "Priced (commercial §1.3, §2) but can't be bought",
    "source": "research/launch-plan-jan1-2026-11-26.md §4 F.3 · commercial.md",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (90-261210205509)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 20:57 UTC: PM task call (90-261210205509) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
-   "hold": "Still missing: a goal",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
-   "late": true
+   "offered_utc": "2026-12-10T20:57:27Z",
+   "late": false
   },
   {
    "id": 92,
@@ -2181,14 +2199,20 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (106-261210205505)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 20:57 UTC: PM task call (106-261210205505) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal",
-   "design_due": [],
+   "hold": "",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 106 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": true
   },
@@ -2202,22 +2226,22 @@
    "was": "task",
    "why": "Gap: no capacity target exists. Suggestion, not a decision: 50 at once, median TTFB under 500 ms",
    "source": "research/launch-plan-jan1-2026-11-26.md §4 B.6",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (107-261210205507)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 20:57 UTC: PM task call (107-261210205507) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 3,
-   "hold": "Still missing: a goal",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
-   "late": true
+   "offered_utc": "2026-12-10T20:57:29Z",
+   "late": false
   },
   {
    "id": 113,
@@ -13350,8 +13374,38 @@
    }
   ],
   "untyped": {
-   "count": 624,
+   "count": 629,
    "last_day": [
+    {
+     "record": 6207,
+     "ticket": 46,
+     "kind": "incident",
+     "words": "0182: PM task call (46-261210205518) · task #46 · 2026-12-10 20:57 UTC · its check failed or it gave no verdict: it end…"
+    },
+    {
+     "record": 6203,
+     "ticket": 28,
+     "kind": "incident",
+     "words": "R6: PM task call (28-261210205515) · task #28 · 2026-12-10 20:57 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 6197,
+     "ticket": 106,
+     "kind": "incident",
+     "words": "R6: PM task call (106-261210205505) · task #106 · 2026-12-10 20:57 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6192,
+     "ticket": 107,
+     "kind": "incident",
+     "words": "R6: PM task call (107-261210205507) · task #107 · 2026-12-10 20:57 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6188,
+     "ticket": 90,
+     "kind": "incident",
+     "words": "R6: PM task call (90-261210205509) · task #90 · 2026-12-10 20:57 UTC · claim held after the session ended · evidence: h…"
+    },
     {
      "record": 6163,
      "ticket": 798,
@@ -13441,36 +13495,6 @@
      "ticket": 264,
      "kind": "incident",
      "words": "R6: PM task call (264-261210204012) · task #264 · 2026-12-10 20:42 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6100,
-     "ticket": 259,
-     "kind": "incident",
-     "words": "R6: PM task call (259-261210204007) · task #259 · 2026-12-10 20:42 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6096,
-     "ticket": 871,
-     "kind": "incident",
-     "words": "R6: PM task call (871-261210204001) · task #871 · 2026-12-10 20:42 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6082,
-     "ticket": 704,
-     "kind": "incident",
-     "words": "R6: PM task call (704-261210203718) · task #704 · 2026-12-10 20:40 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6057,
-     "ticket": 195,
-     "kind": "incident",
-     "words": "R6: PM task call (195-261210203510) · task #195 · 2026-12-10 20:37 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6053,
-     "ticket": 193,
-     "kind": "incident",
-     "words": "R6: PM task call (193-261210203508) · task #193 · 2026-12-10 20:37 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -13496,13 +13520,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2070,
+   "agent": 2084,
    "escalation": 95,
    "substitution": 478,
    "person": 223,
    "governance": 116
   },
-  "agent_share": 0.783,
+  "agent_share": 0.784,
   "days": [
    {
     "day": "2026-11-27",
@@ -13610,7 +13634,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1803,
+    "agent": 1817,
     "escalation": 95,
     "substitution": 210,
     "person": 12,
@@ -13700,7 +13724,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1812,
+    "agent": 1826,
     "escalation": 45,
     "substitution": 323,
     "person": 78,
@@ -14101,7 +14125,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1618,
+    "agent": 1632,
     "escalation": 45,
     "substitution": 140,
     "person": 10,
