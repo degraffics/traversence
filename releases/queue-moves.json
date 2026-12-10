@@ -3,14 +3,6 @@
   {
    "session": "PM task call (792-261210192502)",
    "id": 792,
-   "scope": "app/lib/DraftCheck.php::collect,setPlan,askCollect,collectDue, app/lib/TaskCall.php::scopeOf,scopeFns",
-   "build_brief": "Plan step is live (releases #456-458); #370/#372 already passed it (apply moves 2551-2638); #373/#374 show no new 'names no file' return. Change is a guard only. DraftCheck::collect: when in_scope is set, take paths only from it (as planText does) so a Brief's folder never empties the file list. DraftCheck::setPlan: refuse a scope whose every path is a folder, naming the folder. DraftCheck::askCollect/collectDue: no second collect for an ask a plan move already closed. TaskCall::scopeOf/scopeFns: keep a trailing path::fn list intact. Apply session adds tools/batch-tests/planstep_test.php cases: Brief naming a folder plus scope of files collects; folder-only scope refused. No other endpoint touched; the #370/#372 failures (collation.php, live read) are separate tickets, left out.",
-   "n": 2984,
-   "at": "2026-12-10T19:26:18Z"
-  },
-  {
-   "session": "PM task call (792-261210192502)",
-   "id": 792,
    "record": {
     "kind": "files",
     "body": "app/lib/DraftCheck.php::collect,setPlan,askCollect,collectDue; app/lib/TaskCall.php::scopeOf,scopeFns",
@@ -4342,7 +4334,14 @@
    },
    "n": 3383,
    "at": "2026-12-10T20:36:44Z"
+  },
+  {
+   "session": "PM task call (195-261210203510)",
+   "id": 195,
+   "goal": "Protects the money record (R5, indirect): the Bookkeeper is our ledger, the true record from which connectors post (decisions/0166 \u00a72-3); ticks the Money item of the Jan 1 launch gates (decisions/0181 \u00a71 item 5) by keeping the ledger correct and read-and-report only (0178 \u00a74).",
+   "n": 3384,
+   "at": "2026-12-10T20:36:52Z"
   }
  ],
- "last_n": 3383
+ "last_n": 3384
 }
