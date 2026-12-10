@@ -1,9 +1,160 @@
 {
  "release": "481",
- "phase": "before-done",
- "verdict": "waiting",
- "views": 57,
- "seconds": 87,
- "run": "https://github.com/degraffics/traversence/actions/runs/48501834986",
- "signins_failed": {}
+ "at": "2026-12-10T08:14:36.121Z",
+ "verdict": "block",
+ "first": "Access or privacy (0066 included): This test account could sign in before and can't after (member, (sign-in), -)",
+ "blocks": [
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "who": "member",
+   "page": "(sign-in)",
+   "size": "-",
+   "what": "This test account could sign in before and can't after",
+   "before": "ok",
+   "after": "Error: member sign-in check+member@traversence.com: 401 {\"ok\":false,\"error\":{\"code\":\"invalid_credentials\",\"message\":\"Database connection failed.\"}}"
+  },
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "who": "contributor",
+   "page": "(sign-in)",
+   "size": "-",
+   "what": "This test account could sign in before and can't after",
+   "before": "ok",
+   "after": "Error: member sign-in check+contributor@traversence.com: 401 {\"ok\":false,\"error\":{\"code\":\"invalid_credentials\",\"message\":\"Database connection failed.\"}}"
+  },
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "who": "steward",
+   "page": "(sign-in)",
+   "size": "-",
+   "what": "This test account could sign in before and can't after",
+   "before": "ok",
+   "after": "Error: member sign-in check+steward@traversence.com: 401 {\"ok\":false,\"error\":{\"code\":\"invalid_credentials\",\"message\":\"Database connection failed.\"}}"
+  },
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "who": "client",
+   "page": "(sign-in)",
+   "size": "-",
+   "what": "This test account could sign in before and can't after",
+   "before": "ok",
+   "after": "Error: member sign-in check+client@traversence.com: 401 {\"ok\":false,\"error\":{\"code\":\"invalid_credentials\",\"message\":\"Database connection failed.\"}}"
+  },
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "who": "owner",
+   "page": "(sign-in)",
+   "size": "-",
+   "what": "This test account could sign in before and can't after",
+   "before": "ok",
+   "after": "Error: member sign-in check+owner@traversence.com: 401 {\"ok\":false,\"error\":{\"code\":\"invalid_credentials\",\"message\":\"Database connection failed.\"}}"
+  },
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "who": "manager",
+   "page": "(sign-in)",
+   "size": "-",
+   "what": "This test account could sign in before and can't after",
+   "before": "ok",
+   "after": "Error: member sign-in check+manager@traversence.com: 401 {\"ok\":false,\"error\":{\"code\":\"invalid_credentials\",\"message\":\"Database connection failed.\"}}"
+  },
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "who": "accountant",
+   "page": "(sign-in)",
+   "size": "-",
+   "what": "This test account could sign in before and can't after",
+   "before": "ok",
+   "after": "Error: member sign-in check+accountant@traversence.com: 401 {\"ok\":false,\"error\":{\"code\":\"invalid_credentials\",\"message\":\"Database connection failed.\"}}"
+  },
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "who": "sales",
+   "page": "(sign-in)",
+   "size": "-",
+   "what": "This test account could sign in before and can't after",
+   "before": "ok",
+   "after": "Error: member sign-in check+sales@traversence.com: 401 {\"ok\":false,\"error\":{\"code\":\"invalid_credentials\",\"message\":\"Database connection failed.\"}}"
+  },
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "who": "viewer",
+   "page": "(sign-in)",
+   "size": "-",
+   "what": "This test account could sign in before and can't after",
+   "before": "ok",
+   "after": "Error: member sign-in check+viewer@traversence.com: 401 {\"ok\":false,\"error\":{\"code\":\"invalid_credentials\",\"message\":\"Database connection failed.\"}}"
+  },
+  {
+   "rule": "data",
+   "rule_name": "Missing data or a broken flow",
+   "advocate": "advocate-new-member",
+   "who": "new",
+   "page": "/faq.php",
+   "size": "phone",
+   "what": "Fewer cards: 1 before, 0 after",
+   "before": "1",
+   "after": "0"
+  },
+  {
+   "rule": "data",
+   "rule_name": "Missing data or a broken flow",
+   "advocate": "advocate-new-member",
+   "who": "new",
+   "page": "/faq.php",
+   "size": "phone",
+   "what": "A list holds fewer: 1234 before, 0 after",
+   "before": "1234",
+   "after": "0"
+  },
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "advocate": "advocate-new-member",
+   "who": "new",
+   "page": "/admin/",
+   "size": "phone",
+   "what": "An error on a view that worked: 500",
+   "before": "",
+   "after": "500"
+  }
+ ],
+ "blocks_total": 12,
+ "done_when": [],
+ "notes": [
+  "Not checked as member (couldn't sign in: member: after Error: member sign-in check+member@traversence.com: 401 {\"ok\":false,\"error\":{\"code\":\"invalid_credentials\",\"mes), though the change names its pages: a person looks before it goes on"
+ ],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "views": 12,
+ "seconds": 246,
+ "run": "https://github.com/degraffics/traversence/actions/runs/48502462952",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/faq.php",
+   "size": 1280,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/481/faq-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/481/faq-php-1280-after.jpg"
+  },
+  {
+   "page": "/faq.php",
+   "size": 390,
+   "who": "guest",
+   "before": "site-audit/results/beforeafter/screens/481/faq-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/481/faq-php-390-after.jpg"
+  }
+ ]
 }
