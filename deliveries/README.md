@@ -6,7 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `apply-unhold.zip` | 2a8da1c Sync: 2026-12-10 01:26 UTC | pending |  | `app/lib/DraftCheck.php`, `app/lib/TaskCall.php` | An approved draft answers stale idle help requests; a refused apply says why (#628). Built on Sync: Sync: 2026-12-10 01:26 UTC Sent through git (releases/inbox). |
+| `taskcall-fails.zip` | 77d119e Sync: 2026-12-10 02:21 UTC | pending |  | `app/lib/TaskCall.php` | Task-call failures count only task calls (#628). Built on Sync: Sync: 2026-12-10 02:21 UTC Sent through git (releases/inbox). |
+| `apply-unhold.zip` | 2a8da1c Sync: 2026-12-10 01:26 UTC | live | 77d119e Sync: 2026-12-10 02:21 UTC |  | An approved draft answers stale idle help requests; a refused apply says why (#628). Built on Sync: Sync: 2026-12-10 01:26 UTC Sent through git (releases/inbox). |
 | `draft-fit.zip` | 49d6582 Sync: 2026-12-10 00:36 UTC | live | 2a8da1c Sync: 2026-12-10 01:26 UTC |  | Drafts sized by the model's context window, limits in Thresholds, fewer questions (#628). Built on Sync: 2026-12-10 00:36 UTC Sent through git (releases/inbox). |
 | `draft-excerpts.zip` | 9f6ce01 Sync: 2026-12-10 00:07 UTC | live | 49d6582 Sync: 2026-12-10 00:36 UTC |  | Drafts carry a large file's named functions, path::fn1,fn2 (#628). Built on Sync: 2026-12-10 00:07 UTC Sent through git (releases/inbox). |
 | `collect-no-cap.zip` | 369d111 Sync: 2026-12-09 23:59 UTC | live | 9f6ce01 Sync: 2026-12-10 00:07 UTC |  | Collect calls: no daily cap; running = no outcome yet (#628; Jason 2026-12-09: 'Yes, remove the cap and fix it'). Built on Sync: 2026-12-09 23:59 UTC Sent through git (releases/inbox). |
