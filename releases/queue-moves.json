@@ -3,14 +3,6 @@
   {
    "session": "PM task call (4-261210014002)",
    "id": 4,
-   "scope": "app/lib/ControlDiagnose.php, app/lib/ControlRegister.php::dependsOn, app/admin/control-console.php::tv_cb_alarms,tv_cb_diagnose",
-   "build_brief": "Diagnose (#4, 0171): one item's dependencies tested outside in; first failing step offers its fix. (1) app/lib/ControlDiagnose.php (new): steps(PDO,id) orders ControlRegister::dependsOn (services/workers, then needs) outside in, each with its stored Preflight::results state (no live calls); first() returns the first non-ok step with its fix from ServiceHealth::fixOf/ControlAlarms::fixOf (R26), or Next when all ok. (2) ControlRegister::dependsOn: append the item's own line last only when it has none; existing order unchanged. (3) control-console.php::tv_cb_alarms adds a Diagnose button per issue (next to its fix) opening the steps in a Peek drawer (data-peek-frame, R24); new tv_cb_diagnose (beside tv_cb_alarms) renders the steps as one task at a time, first failing one with its fix button (R23). Left out: faq.md (524 KB, can't be named as functions) and website/js/admin-control.js (the drawer needs no new JS): follow-up tickets for the R16 FAQ entry. Test: apply session adds tools/control-board-tests/diagnose-steps.php (order outside in, first failing step, all-ok gives Next, dependsOn order unchanged).",
-   "n": 1586,
-   "at": "2026-12-10T01:41:19Z"
-  },
-  {
-   "session": "PM task call (4-261210014002)",
-   "id": 4,
    "record": {
     "kind": "files",
     "body": "app/lib/ControlDiagnose.php, app/lib/ControlRegister.php::dependsOn, app/admin/control-console.php::tv_cb_alarms,tv_cb_diagnose",
@@ -4244,7 +4236,20 @@
    },
    "n": 1985,
    "at": "2026-12-10T13:49:25Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 628,
+   "record": {
+    "kind": "incident",
+    "body": "R7: the CEO recorded (move 1915) and told Jason that #42's and #744's verify calls ran with success, reading GitHub's run conclusion; every pm-task run concludes success, and both calls' posted outcome (report job, outcome.py) was STATUS: failed. Evidence: runs 48531708721, 48531706459. Action: corrected to Jason 2026-12-10 ~14:00; overnight PM calls measured (105: collect 85/10, apply 2/4, verify 0/4); session_01CXLi5h6TgNtDG8uo3GExZS finds and fixes the apply/verify failures.",
+    "role": "CEO",
+    "etype": "review-unverified-cause",
+    "eby": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)"
+   },
+   "n": 1986,
+   "at": "2026-12-10T14:12:19Z"
   }
  ],
- "last_n": 1985
+ "last_n": 1986
 }
