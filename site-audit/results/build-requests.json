@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T20:15:12.303Z",
+ "at": "2026-12-10T20:17:45.881Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -130,6 +130,14 @@
    "at_utc": "2026-12-10T08:26:39Z"
   },
   {
+   "id": 708,
+   "what": "Delivery records read live within minutes of each sync, so faq.md releases aren't blocked",
+   "owner": "system · System Architect",
+   "tier": 3,
+   "offered_utc": "2026-12-10T19:20:02Z",
+   "at_utc": "2026-12-10T08:26:41Z"
+  },
+  {
    "id": 3,
    "what": "No Undo on any alarm's acknowledgement: \"Seen by …, <time>\" as its state line",
    "owner": "system · System Architect",
@@ -258,6 +266,14 @@
    "at_utc": "2026-12-10T08:53:12Z"
   },
   {
+   "id": 191,
+   "what": "Launch Checklist: each executive sets its launch items from its role, the board shows the checklist, and every ticket names the item it ticks",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-10T19:30:03Z",
+   "at_utc": "2026-12-03T12:08:13Z"
+  },
+  {
    "id": 214,
    "what": "Operating-expense register, release 1: log the expenses Jason paid personally",
    "owner": "system · Project Manager",
@@ -319,6 +335,14 @@
    "owner": "system · Project Manager",
    "tier": null,
    "offered_utc": "2026-12-10T20:10:03Z",
+   "at_utc": "2026-12-10T08:30:04Z"
+  },
+  {
+   "id": 769,
+   "what": "Unstick task #200: Sessions only for building and judgement calls: one-shot Builders per release; routine agent work runs in the site's runner or as batch",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
    "at_utc": "2026-12-10T08:30:04Z"
   },
   {
@@ -408,6 +432,14 @@
    "tier": null,
    "offered_utc": "2026-12-10T19:50:02Z",
    "at_utc": "2026-12-10T17:42:02Z"
+  },
+  {
+   "id": 920,
+   "what": "Alarm: Releases keeps flapping",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T20:15:03Z"
   }
  ],
  "requests": [
@@ -2860,18 +2892,18 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (162-261210201521)",
    "returned": "Returned to the queue Dec 10, 20:14 UTC: PM task call (162-261210201220) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 01",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/162/162-261210201220-1280.png design/mockups/162/162-261210201220-390.png design/mockups/162/162-261210201220.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 162 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390 PNGs plus HTML: cards, brand SVG icons, no sideways scroll at 390 are fine, and failure/recovery are drawn. Change: (1) the staff record page has no tv_command_strip (R15: Back + short name left, Close/menu right), so draw it. (2) Approve credit memo / Approve refund / Decline need a data-confirm gate (R24) drawn, with a required reason on Decline. (3) State lines should show the suggested action, edit and more icons (R23); only a lone edit icon is shown. (4) Draw the state where the customer reports past 14 days (the rule told before send, which the caption promises). (5) Recovery 'Try again' is a default blue link; use the brand link or button style. (6) Disabled Send report is faint; say why it is disabled."
     },
     {
      "role": "cognitive-load",
@@ -3206,16 +3238,18 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (191-261210201502)",
-   "returned": "Returned to the queue Dec 10, 19:27 UTC: PM task call (191-261210192501) was silent on it.",
+   "build_brief": "LaunchChecklist (new app/lib/LaunchChecklist.php): ensure() makes launch_items (id, owner role, title, check_how, check_key, adrs, tier, ticked_at, ticked_by_check) and items()/add()/edit() per executive role, tick() sets ticked only when its named live check returns pass (never by hand), ticketsOf(item), labelFor(ticket). GaugeTasks::ensure adds launch_item (INT NULL) to control_gauge_tasks; GaugeTasks::edit accepts launch_item or 'after' (a ticket is Launch with its item or After launch). control-console.php::tv_cb_wq_launch replaces the provisional regex with the ticket's stored item (title) else After launch; tv_cb_wq_trow shows it; tv_cb_wq_filters adds an Item group; new tv_cb_wq_checklist renders the Launch Checklist panel on the Work-queue page (items by executive, check, tickets, ticked/not) and is called from tv_cb_wq_page/tables. faq.md: entry on the Launch Checklist. Test: apply session adds tools/queue-tests/test_launch_checklist.py (item needs owner+check; tick refused without passing check; ticket labelled Launch with item or After launch; board lists all items). Follow-ups out of scope: queue.py 'launch' command and executives' seeding of items (tools/), backfilling open tickets' labels.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 20:17 UTC: PM task call (191-261210201502) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T19:30:03Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -5430,12 +5464,12 @@
    "ticket": "work",
    "stage": "building",
    "tier": 3,
-   "build_brief": "Harm: deliveries.py verify runs only in site-audit.yml, so a byte-live release's deliveries/<zip>.json stays pending and zipcheck's others_pending blocks faq.md releases (R16). Fix: the site marks the record live itself at the byte check (it already compares each file to the sync commit).\napp/lib/DocsRepo.php::saveDelivery (new, beside saveRecord): like saveRecord but allows only deliveries/<zip>.json (no subfolder, no '..'), reuses putFile.\napp/lib/ReleaseWatch.php::check: in the no-mismatch branch (state 'checked', all files ok, none skipped/unread), call new private markDelivery($r, $c): read deliveries/<zip_name>.json via DocsRepo::raw(fresh); if status is not live, set each file live=true, status 'live', live_in 'Release #<id> (byte-checked by the site, sync <sha7>)', save via saveDelivery. Best effort: a failure is error_log'd and noted on the release, never blocks the check; once per release (guard with the existing $w state). Skip when no record exists (zip never recorded), files list includes any file not compared (skipped>0), or staging.\nNot changed: deliveries.py verify and site-audit.yml stay as the backstop and still do claim release (checkout.py release-live) and withdrawn/replaced closing; follow-up: let the site return claims at the same moment.\nTest the apply session adds: tools/page-audit test (e.g. test_release_watch_delivery.py) with a fake DocsRepo/GitHub: pending record -> live after check; already-live untouched; mismatch/skipped leaves pending; missing record is a no-op; saveDelivery refuses other paths; zipcheck others_pending clear on the resulting record.",
-   "session": "PM task call (708-261210201502)",
-   "returned": "Returned to the queue Dec 10, 18:52 UTC: PM task call (708-261210185002) was silent on it.",
+   "build_brief": "Answer to the draft's question: the record is deliveries/<zip stem>.json (zip name WITHOUT '.zip', e.g. deliveries/0175-paused.json); top-level keys zip, built_on, recorded, note, status (pending|partial|live), live_in (string), files = map path -> {sha256, live:bool} (a map, never a list; see deliveries.py lines 39, 98-106). Strip a trailing '.zip' from zip_name before building the path; a missing record is a no-op.\nDocsRepo::saveDelivery (new, beside saveRecord): accepts only deliveries/<stem>.json (flat, no '..'), reuses putFile.\nReleaseWatch::check: in the no-mismatch branch (all files compared, none skipped/unread, not staging) call new private markDelivery after the 'checked' state is saved.\nReleaseWatch::markDelivery (new, beside check): read the record fresh via DocsRepo::now; if status is not 'live', set every files[path].live=true, status 'live', live_in 'Release #<id> (byte-checked by the site, sync <sha7>)'; save via saveDelivery. Best effort: errors are error_log'd and noted, never block the check; deliveries.py verify stays the backstop and must accept a record already live (it skips status live).\nOnly files whose sha256 matches the byte-checked file may be marked live; a record listing a file the check did not compare stays unchanged.\nTest (apply session adds, under tools/): a PHP/py test with a fake record in the shape above: all-ok marks live; skipped/unread/staging/missing record/already-live leave it unchanged; saveDelivery rejects subfolders and '..'. faq.md: no visitor-facing change. Follow-up: none.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 20:17 UTC: PM task call (708-261210201502) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "hold": "",
    "design_due": [],
@@ -7197,16 +7231,16 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (769-261210201501)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 20:17 UTC: PM task call (769-261210201501) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7227,13 +7261,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (770-261210201501)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 20:17 UTC: PM task call (770-261210201501) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11213,14 +11247,14 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -11592,8 +11626,38 @@
    }
   ],
   "untyped": {
-   "count": 578,
+   "count": 583,
    "last_day": [
+    {
+     "record": 5811,
+     "ticket": 770,
+     "kind": "incident",
+     "words": "R6: PM task call (770-261210201501) · task #770 · 2026-12-10 20:17 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 5806,
+     "ticket": 769,
+     "kind": "incident",
+     "words": "R6: PM task call (769-261210201501) · task #769 · 2026-12-10 20:17 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 5803,
+     "ticket": 191,
+     "kind": "incident",
+     "words": "R6: PM task call (191-261210201502) · task #191 · 2026-12-10 20:17 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 5797,
+     "ticket": 708,
+     "kind": "incident",
+     "words": "R6: PM task call (708-261210201502) · task #708 · 2026-12-10 20:17 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 5792,
+     "ticket": 708,
+     "kind": "incident",
+     "words": "0182: Batch (site) · task #708 · 2026-12-10 20:17 UTC · the submit stopped: nothing was sent · Claude is held: Didn't a…"
+    },
     {
      "record": 5780,
      "ticket": 708,
@@ -11683,36 +11747,6 @@
      "ticket": 370,
      "kind": "incident",
      "words": "0182: PM task call (370-261210195640) · task #370 · 2026-12-10 20:03 UTC · its check failed or it gave no verdict: rele…"
-    },
-    {
-     "record": 5693,
-     "ticket": 370,
-     "kind": "outcome",
-     "words": "Task call 370-261210195640: failed · release #506 is live and the code has the groups, the Done section and column sort…"
-    },
-    {
-     "record": 5682,
-     "ticket": 113,
-     "kind": "incident",
-     "words": "R6: PM task call (113-261210200001) · task #113 · 2026-12-10 20:02 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 5673,
-     "ticket": 85,
-     "kind": "incident",
-     "words": "R6: PM task call (85-261210200007) · task #85 · 2026-12-10 20:02 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 5659,
-     "ticket": 822,
-     "kind": "incident",
-     "words": "0182: ticket #822 · task #822 · 2026-12-10 19:56 UTC · A fetched batch answer (Dec 10, 19:34 UTC) not applied: no files…"
-    },
-    {
-     "record": 5657,
-     "ticket": 678,
-     "kind": "incident",
-     "words": "0182: ticket #678 · task #678 · 2026-12-10 19:56 UTC · A fetched batch answer (Dec 10, 19:34 UTC) not applied: no files…"
     }
    ]
   },
@@ -11738,13 +11772,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1869,
+   "agent": 1885,
    "escalation": 95,
    "substitution": 478,
    "person": 211,
    "governance": 116
   },
-  "agent_share": 0.765,
+  "agent_share": 0.767,
   "days": [
    {
     "day": "2026-11-27",
@@ -11852,7 +11886,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1602,
+    "agent": 1618,
     "escalation": 95,
     "substitution": 210,
     "person": 0,
@@ -11942,7 +11976,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1611,
+    "agent": 1627,
     "escalation": 45,
     "substitution": 323,
     "person": 68,
@@ -12343,7 +12377,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1417,
+    "agent": 1433,
     "escalation": 45,
     "substitution": 140,
     "person": 0,
