@@ -1,0 +1,34 @@
+{
+    "id": 504,
+    "title": "The PM's apply calls: a draft that went stale before its apply is redrafted, not counted as a failure",
+    "why": "#628, the CEO's brief of 2026-12-10 (gap 2 of the PM's task calls at 16:30 UTC, releases/queue-moves.json): calls 4-261210163002 and 891-261210163003 failed with \"apply_draft refused: the draft's fingerprint ... doesn't match the live file\": the live file changed after the draft passed its check, and each became an incident and a help request. DraftCheck::onStaleApply now records \"Draft check: stale (at apply) — task call <call>: <why>\" (the reason carried into the redraft's prompt by feedback()) and asks the redraft on the live copy at once through TeamRunner::onPlan (R38; the 5-minute run is the backstop). The record is neither a failed check (failedChecks, so no escalation) nor one of draft_max's drafts (mayDraft); a redraft that fails its own check goes the normal way. staleAtApply() reads apply_draft.py's fingerprint refusal (and only that) from a call's words. This release adds them; TaskCall::outcome calls them in the next release (TaskCall.php is claimed by the G4 session now). Tests: tools/batch-tests/draftcheck_test.php 146 (9 new), tools/pm-task/stale-apply.php 12 on MariaDB 10.11 with the next release's TaskCall, chain 18, planstep 48, fastlane 22, returns-checks 21, gate-calls 34, step-ledger, queue-advance. Staff-only pipeline: no page or FAQ change. Built on Sync: 2026-12-10 16:53 UTC (2c7465a).",
+    "proposals": "",
+    "zip": "draft-stale-628.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DraftCheck.php": {
+            "sha": "b5499b5012682379bc84dbc04cb32c913fc800bd65d536072f716d770c39d12d",
+            "size": 77234,
+            "live_was": "1378859bc19e9302436167b790fec5c63c53f02ccb64aecefd8f413bf9b2813d"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T17:16:54+00:00",
+            "by": 0,
+            "msg": "Uploaded draft-stale-628.zip: 1 files."
+        }
+    ]
+}
