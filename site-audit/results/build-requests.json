@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T23:56:12.265Z",
+ "at": "2026-12-10T23:58:21.648Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -616,6 +616,14 @@
    "tier": null,
    "offered_utc": "2026-12-10T23:30:02Z",
    "at_utc": "2026-12-10T22:20:07Z"
+  },
+  {
+   "id": 1024,
+   "what": "Tier 4 review of task #690: Every find and listing in its real area: duplicate areas merged with Undo (W15, 0170)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-10T23:42:24Z",
+   "at_utc": "2026-12-10T22:32:26Z"
   }
  ],
  "requests": [
@@ -8443,14 +8451,20 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (808-261210235501)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 23:57 UTC: PM task call (808-261210235501) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
-   "design_due": [],
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 808 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   },
@@ -8470,14 +8484,20 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (809-261210235501)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 23:57 UTC: PM task call (809-261210235501) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
-   "design_due": [],
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 809 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   },
@@ -8497,13 +8517,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (810-261210235502)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 23:57 UTC: PM task call (810-261210235502) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14131,16 +14151,18 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1024-261210235502)",
-   "returned": "Returned to the queue Dec 10, 23:42 UTC: PM task call (1024-261210234003) was silent on it.",
+   "build_brief": "Answers #690 draft's questions. ClusterAdmin::merge now DELETEs the from-cluster (against 'never deleted'): it first snapshots the from row (JSON) plus repointed ref ids per table (entities, cluster_overrides, users, user_places, cluster_subgroups) into new table cluster_merge_log (id, from_id, into_id, from_row JSON, refs JSON, merged_at, undone_at, by), then repoints; undoMerge(logId) re-inserts the row with its id and restores refs from the log, sets undone_at. Migration (new, safe twice, information_schema guard per R34) ships in this release with the class entry in staging-tables.php (same release, not a follow-up). repointCluster also records Subgroups moves in the log. ClusterRecluster::plan: besides cluster-auto-NNNNN stubs, groups clusters in one geo-hub with equal displayName(case-insensitive) (the 13+ Tucsons, Phoenix x3, New York, Albuquerque x10; the real area = the lowest-id cluster with a manual/anchored ZIP, never a cluster a person drew being merged away); ZIP-named clusters (name is a ZIP) merge into the cluster owning that ZIP's city. apply calls merge so each carries a log row. CrawlerIngest::resolveMicroClusterId: after the ZIP-coverage check, joins an existing cluster whose displayName equals the ZIP's city in the same geo-hub before seeding a new one. cluster-tools.php: Merge log list with Undo per row (data-confirm), notices box shows the result. Records from merged areas show under the real area. Test the apply session adds: a tools/ test of merge->undoMerge round-trip (rows, refs and id restored, nothing deleted without a log), plan grouping by name, and ingest joining not seeding. 1A's real-area id is read from data at apply time; Tier 4 verdict on #690's 5 checks stays the CIO/CTO's.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 23:57 UTC: PM task call (1024-261210235502) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T23:42:24Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -14802,8 +14824,32 @@
    }
   ],
   "untyped": {
-   "count": 807,
+   "count": 811,
    "last_day": [
+    {
+     "record": 7718,
+     "ticket": 808,
+     "kind": "incident",
+     "words": "R6: PM task call (808-261210235501) · task #808 · 2026-12-10 23:57 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7712,
+     "ticket": 1024,
+     "kind": "incident",
+     "words": "R6: PM task call (1024-261210235502) · task #1024 · 2026-12-10 23:57 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 7704,
+     "ticket": 810,
+     "kind": "incident",
+     "words": "R6: PM task call (810-261210235502) · task #810 · 2026-12-10 23:57 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7697,
+     "ticket": 809,
+     "kind": "incident",
+     "words": "R6: PM task call (809-261210235501) · task #809 · 2026-12-10 23:57 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 7689,
      "ticket": 637,
@@ -14899,30 +14945,6 @@
      "ticket": 721,
      "kind": "incident",
      "words": "R6: PM task call (721-261210234049) · task #721 · 2026-12-10 23:43 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7587,
-     "ticket": 857,
-     "kind": "incident",
-     "words": "R6: PM task call (857-261210234002) · task #857 · 2026-12-10 23:42 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7578,
-     "ticket": 1024,
-     "kind": "incident",
-     "words": "R6: PM task call (1024-261210234003) · task #1024 · 2026-12-10 23:42 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 7573,
-     "ticket": 366,
-     "kind": "incident",
-     "words": "R6: PM task call (366-261210234003) · task #366 · 2026-12-10 23:42 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7561,
-     "ticket": 721,
-     "kind": "incident",
-     "words": "R6: PM task call (721-261210233731) · task #721 · 2026-12-10 23:40 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -14948,13 +14970,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2962,
+   "agent": 2978,
    "escalation": 96,
    "substitution": 514,
    "person": 254,
    "governance": 117
   },
-  "agent_share": 0.829,
+  "agent_share": 0.83,
   "days": [
    {
     "day": "2026-11-27",
@@ -15062,7 +15084,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2695,
+    "agent": 2711,
     "escalation": 96,
     "substitution": 246,
     "person": 43,
@@ -15152,7 +15174,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2699,
+    "agent": 2715,
     "escalation": 46,
     "substitution": 355,
     "person": 100,
@@ -15553,7 +15575,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 2505,
+    "agent": 2521,
     "escalation": 46,
     "substitution": 172,
     "person": 32,
