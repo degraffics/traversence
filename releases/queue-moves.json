@@ -5,18 +5,6 @@
    "id": 139,
    "design": {
     "kind": "review",
-    "role": "content-editor",
-    "verdict": "changes",
-    "note": "(1) 'Held \u00b7 2 to finish' is jargon: use 'Not ready \u00b7 2 to finish'. (2) 'Allow search (they said yes)' is vague: use 'Let search engines list this page'. (3) Greyed 'Grant Core trial\u2026' label has weak contrast: keep the reason line beside it and raise the label contrast to meet 4.5:1."
-   },
-   "n": 3576,
-   "at": "2026-12-10T21:13:59Z"
-  },
-  {
-   "session": "PM task call (139-261210211237)",
-   "id": 139,
-   "design": {
-    "kind": "review",
     "role": "advocate-member",
     "verdict": "changes",
     "note": "The member's side is not drawn: show what a member sees when granted a trial (the notice with the end date, 'no card needed', how to end it) and the member's view when no trial is granted. Also draw the 'Grant Core trial\u2026' member picker state."
@@ -4347,7 +4335,18 @@
    "build_brief": "ClusterAdmin::merge: snapshot the from-cluster row and its repointed refs into a merge log before DELETE, so nothing is deleted without a way back; add undoMerge(pdo, logId) restoring the row and refs. ClusterRecluster::apply: merge same-name/duplicate areas through ClusterAdmin::merge (Undo-able) rather than raw inserts/deletes; the ten 'Albuquerque' clusters and 1A resolved to their real area via plan(). CrawlerIngest (insert at ~l.160): find an existing cluster covering the ZIP/name before inserting, so nothing auto-seeds duplicate areas. website/admin/cluster-tools.php: list merges with an Undo button (case c_merge/new c_unmerge, data-confirm, CSRF), notice states the merge and Undo. Test (apply session adds under tools/): merge then undo restores clusters, ZIPs and refs byte for byte; duplicate ingest reuses the area. Tier 4 review recorded before live (0170 hold-release note). Follow-up: a migration for the merge-log table, and the one-time run of the existing duplicates.",
    "n": 3975,
    "at": "2026-12-10T22:31:16Z"
+  },
+  {
+   "session": "PM task call (690-261210223003)",
+   "id": 690,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/crawler/ClusterAdmin.php, ClusterRecluster.php, app/lib/CrawlerIngest.php, website/admin/cluster-tools.php",
+    "role": "PM task call"
+   },
+   "n": 3976,
+   "at": "2026-12-10T22:31:18Z"
   }
  ],
- "last_n": 3975
+ "last_n": 3976
 }
