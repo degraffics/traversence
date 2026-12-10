@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#162 Billing issues as investigated tickets: mockup</title><style>
+:root{--page:#E4DCC5;--card:#F6F1E4;--line:#D9CDAF;--line2:#CBB98D;--ink:#2A1D14;--meta:#6B5B45;--umber:#3E2B1F;--btn:#92400E;--btn-text:#F6F1E4;--sage:#92BEA5;--sage-ink:#2F5A45;--amber:#8f5600;--red:#a62b2b}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif}
+.bar{background:var(--umber);color:#F6F1E4;height:48px;display:flex;align-items:center;padding:0 1rem;font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:1rem}
+h1{font:700 1.35rem/1.2 Merriweather,Georgia,serif;margin:.2rem 0 .8rem}
+h2{font:700 1.05rem Merriweather,Georgia,serif;margin:1.4rem 0 .5rem}h3{font-size:.95rem;margin:0 0 .4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:.9rem}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:.6rem;padding:.9rem}
+.chg{outline:2px dashed var(--btn);outline-offset:3px;position:relative}
+.lbl{display:block;font:700 .72rem system-ui;color:var(--btn);margin:0 0 .5rem;text-transform:uppercase;letter-spacing:.03em}
+label{display:block;font-weight:600;font-size:.85rem;margin:.6rem 0 .2rem}
+.f{width:100%;background:#fff8;border:1px solid var(--line2);border-radius:.5rem;padding:.5rem .6rem;font:inherit;color:var(--ink)}
+.f.bad{border-color:var(--red)}.err{color:var(--red);font-size:.82rem;margin:.2rem 0}
+.btn{display:inline-flex;align-items:center;gap:.4rem;background:var(--btn);color:var(--btn-text);border:0;border-radius:.6rem;padding:.55rem 1rem;font:700 .88rem system-ui;margin-top:.7rem}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line2)}.btn[disabled]{opacity:.5}
+.pill{display:inline-block;border-radius:999px;padding:.05rem .6rem;font:700 .75rem system-ui}
+.ok{background:var(--sage);color:var(--sage-ink)}.no{background:#f0d3d0;color:var(--red)}.esc{background:#f3e2b8;color:var(--amber)}
+.note{border-left:4px solid;border-radius:.3rem;background:#fff6;padding:.5rem .7rem;margin:.5rem 0;font-size:.88rem}
+.note.ok{border-color:var(--sage-ink)}.note.no{border-color:var(--red)}.note.esc{border-color:var(--amber)}
+ul.ck{list-style:none;margin:0;padding:0}ul.ck li{display:flex;gap:.5rem;align-items:flex-start;padding:.3rem 0;border-bottom:1px solid var(--line)}
+ul.ck svg{flex:none;margin-top:2px}.meta{color:var(--meta);font-size:.82rem}
+.up{border:1px dashed var(--line2);border-radius:.5rem;padding:.6rem;display:flex;align-items:center;gap:.5rem;color:var(--meta)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.ic{width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);background:var(--card);display:inline-flex;align-items:center;justify-content:center}
+.q{border-top:1px solid var(--line);padding:.6rem 0}.q:first-child{border:0}
+@media(max-width:767px){main{padding:.5rem 0}h1,h2,.meta.p{padding:0 .8rem}.grid{gap:.5rem}.card{border-radius:.5rem;border-left:0;border-right:0;margin:0 3px;border-left:1px solid var(--line2);border-right:1px solid var(--line2)}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="y" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#92BEA5"/><path d="M4.5 8.3l2.3 2.3 4.7-4.9" stroke="#2F5A45" stroke-width="1.6" fill="none"/></symbol>
+<symbol id="n" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#f0d3d0"/><path d="M5.3 5.3l5.4 5.4M10.7 5.3l-5.4 5.4" stroke="#a62b2b" stroke-width="1.6"/></symbol>
+<symbol id="w" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#f3e2b8"/><path d="M8 4v4.5l2.5 1.5" stroke="#8f5600" stroke-width="1.6" fill="none"/></symbol>
+<symbol id="e" viewBox="0 0 16 16"><path d="M3 11.5l7.8-7.8 1.5 1.5L4.5 13H3z" fill="#3E2B1F"/></symbol>
+</defs></svg>
+<div class="bar">Traversence · Mockup #162 (sample data only)</div>
+<main>
+<h1>Billing issues as investigated tickets</h1>
+
+<h2>1 · Customer: Report a problem on an order (order page, sample order TR-1042)</h2>
+<div class="grid">
+<div class="card chg"><span class="lbl">New: Report a problem form on the order, empty</span>
+<h3>Report a problem with this order</h3>
+<label>Which item</label><select class="f"><option>Choose an item…</option><option>Trail pack (1)</option><option>Camp mug (2)</option></select>
+<label>What went wrong</label><select class="f"><option>Choose a kind…</option><option>Never arrived</option><option>Arrived damaged</option><option>Charged twice</option><option>Wrong amount</option></select>
+<label>Details</label><textarea class="f" rows="3" data-spell placeholder="Tell us what happened"></textarea>
+<p class="meta">After you pick a kind, we ask for the proof that kind needs.</p>
+<button class="btn" disabled>Send report</button></div>
+
+<div class="card chg"><span class="lbl">New: kind “Arrived damaged”, proof via the one uploader, failure shown</span>
+<h3>Report a problem with this order</h3>
+<label>Which item</label><select class="f"><option>Camp mug (2)</option></select>
+<label>What went wrong</label><select class="f"><option>Arrived damaged</option></select>
+<label>Proof: photos of the item and the box</label>
+<div class="up"><svg width="16" height="16"><use href="#n"/></svg> photo-1.heic · not a supported file</div>
+<p class="err">We can’t read that file. Use a JPG or PNG under 10 MB, or choose another.</p>
+<div class="row"><button class="btn alt">Open Gallery</button><button class="btn" disabled>Send report</button></div>
+<p class="meta">Past 14 days from delivery? We’ll tell you the rule before you send.</p></div>
+
+<div class="card chg"><span class="lbl">New: sent, checking (target 15 min)</span>
+<h3>Report TR-1042-R1 · Camp mug</h3>
+<div class="note esc"><b>We’re checking this now.</b> You’ll have an answer within 15 minutes, here and by email.</div>
+<p class="meta">If you leave, nothing is lost: this stays on the order.</p></div>
+</div>
+
+<h2>2 · Customer: the answer, kept on the order (each with its checks)</h2>
+<div class="grid">
+<div class="card chg"><span class="lbl">New: accepted</span><span class="pill ok">Accepted</span>
+<div class="note ok">Your report is accepted. A person on our team approves the refund; you’ll be emailed when it’s sent.</div>
+<ul class="ck"><li><svg width="16" height="16"><use href="#y"/></svg><span>Order paid and delivered</span></li><li><svg width="16" height="16"><use href="#y"/></svg><span>Day 6 of 14 from tracked delivery</span></li><li><svg width="16" height="16"><use href="#y"/></svg><span>Proof approved</span></li><li><svg width="16" height="16"><use href="#y"/></svg><span>Terms: damaged items qualify</span></li></ul></div>
+
+<div class="card chg"><span class="lbl">New: rejected, with the reason and a way forward</span><span class="pill no">Rejected</span>
+<div class="note no">This was reported on day 19, after the 14 days from delivery the Terms allow.</div>
+<ul class="ck"><li><svg width="16" height="16"><use href="#y"/></svg><span>Order paid and delivered</span></li><li><svg width="16" height="16"><use href="#n"/></svg><span>Day 19 of 14 from tracked delivery</span></li></ul>
+<div class="row"><button class="btn alt">Ask our team to look again</button></div></div>
+
+<div class="card chg"><span class="lbl">New: escalated (code can’t judge)</span><span class="pill esc">With our team</span>
+<div class="note esc">Your invoice and order totals differ by $4.00. Finance is reviewing; you’ll hear within 24 hours.</div>
+<ul class="ck"><li><svg width="16" height="16"><use href="#y"/></svg><span>No duplicate charge found</span></li><li><svg width="16" height="16"><use href="#w"/></svg><span>Invoice $54.00 vs order $50.00: needs a person</span></li><li><svg width="16" height="16"><use href="#w"/></svg><span>Vendor bill not yet matched</span></li></ul></div>
+</div>
+
+<h2>3 · Staff: Finance (19) and CFO (4) queue; refund waits for a person</h2>
+<div class="grid">
+<div class="card chg"><span class="lbl">New: billing tickets queue, Tier 5 on top</span>
+<h3>Billing issues</h3>
+<div class="q"><div class="row"><span class="pill no">Overdue 26 h</span><b>R-0988 · Refund $38.00</b></div><div class="meta">Re-escalated to Jason · Tier 5</div><div class="row"><button class="btn">Approve refund</button><button class="btn alt">Decline</button></div></div>
+<div class="q"><div class="row"><span class="pill esc">Tier 5 · due in 9 h</span><b>R-1042-R1 · Credit memo $4.00</b></div><div class="meta">Waiting for Approve or Decline</div><div class="row"><button class="btn">Approve credit memo</button><button class="btn alt">Decline</button></div></div>
+<div class="q"><span class="pill esc">Finance</span> <b>R-1051 · Invoice vs order</b><div class="meta">Code couldn’t judge · findings attached</div></div>
+<p class="meta">Empty state: “No open billing issues. Code resolved 14 today.”</p></div>
+
+<div class="card chg"><span class="lbl">New: record page, findings and decision</span>
+<h3>R-1042-R1 · Camp mug · $4.00 credit</h3>
+<ul class="ck"><li><svg width="16" height="16"><use href="#y"/></svg><span>Order and payment state</span></li><li><svg width="16" height="16"><use href="#y"/></svg><span>14 days · proof · Terms</span></li><li><svg width="16" height="16"><use href="#w"/></svg><span>Invoice vs order: differs $4.00</span></li><li><svg width="16" height="16"><use href="#y"/></svg><span>Vendor bill matched</span></li></ul>
+<div class="note esc">Nothing is paid until you decide. Real money passes the payment guard.</div>
+<div class="row"><button class="btn">Approve credit memo</button><button class="btn alt">Decline</button><span class="ic" title="Edit"><svg width="14" height="14"><use href="#e"/></svg></span></div>
+<h3 style="margin-top:.8rem">Recovery</h3>
+<div class="note no">Approve failed: payment guard refused (test mode). Nothing was sent. <a href="#">Try again</a> or ask the CFO.</div></div>
+</div>
+</main></body></html>
