@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (678-261210175002)",
-   "id": 678,
-   "scope": "app/lib/TaskCall.php::parseOutcome,outcome,onEvent,briefFrom,decide,failures, app/scripts/staging_night_tick.php",
-   "build_brief": "TaskCall::parseOutcome accepts a 4th status 'waiting' ('Task call <call>: waiting \u00b7 <event>').\nTaskCall::outcome: for a verify call, 'waiting' frees the ticket, files no incident and no help request, and records 'Verify not yet observable: waits on <event>' (a decision, marker NOT_YET); failures() counts incidents only, so it never counts toward the 2-failure escalation (0182 \u00a72.4).\nTaskCall::onEvent(pdo, event) (new, beside onLive): starts a verify call (start 'verify') for each Live ticket whose latest marker waits on that event and has no later verify call; one start per ticket (R38).\nTaskCall::decide: a waiting marker alone never trips 'already had its call' or escalation.\nTaskCall::briefFrom (verify lines): a part needing a named event not yet run ends 'RESULT: waiting \u2014 <event>', not fail.\napp/scripts/staging_night_tick.php: after the night state is saved (and on its early exits that finish the pass), call TaskCall::onEvent($pdo,'staging_night_tick').\nTest the apply session adds: tools/ test for parseOutcome waiting, no incident/failures() unchanged, onEvent starts exactly one verify, escalation still at 2 real failures.\nFollow-up (out of scope): .github/workflows/pm-task.yml must post 'RESULT: waiting' as 'Task call <id>: waiting \u00b7 <event>'; named wait events beyond the nightly pass.",
-   "n": 2522,
-   "at": "2026-12-10T17:51:31Z"
-  },
-  {
    "session": "PM task call (222-261210175002)",
    "id": 222,
    "record": {
@@ -4141,7 +4133,14 @@
    "goal": "Money it protects: client-order payments recorded once and never lost, never double-posted or unrecorded (R5 'the money it protects'; decisions/0178 order money policy, a payment is never entered twice and guardReal()/testHere() hold; Launch: protects money)",
    "n": 2921,
    "at": "2026-12-10T19:16:09Z"
+  },
+  {
+   "session": "PM task call (759-261210191502)",
+   "id": 759,
+   "done_when": "ClientOrders::recordPayment (sync-app/lib/ClientOrders.php:2184) takes the tv-pay-<oid> lock like lines 937/1721/1774; one payment never posts twice and two identical real payments are both kept (dedupe key no longer the minute-bucket hash of cents|method|ref); a charged card always has its order_ledger row even if received() throws; re-checks of ClientOrders.php:2184-2194, :2193,2194,2202 and :1735,1738,1744 find the defects gone",
+   "n": 2922,
+   "at": "2026-12-10T19:16:11Z"
   }
  ],
- "last_n": 2921
+ "last_n": 2922
 }
