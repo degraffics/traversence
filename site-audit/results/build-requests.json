@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T21:15:57.296Z",
+ "at": "2026-12-10T21:17:35.666Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -7126,8 +7126,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (765-261210211501)",
-   "returned": "Returned to the queue Dec 10, 18:02 UTC: PM task call (765-261210180008) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 21:16 UTC: PM task call (765-261210211501) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -7159,8 +7159,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (766-261210211502)",
-   "returned": "Returned to the queue Dec 10, 19:07 UTC: PM task call (766-261210190501) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 21:16 UTC: PM task call (766-261210211502) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -9228,8 +9228,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (837-261210211502)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 21:17 UTC: PM task call (837-261210211502) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -9237,9 +9237,29 @@
    "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 837 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/837/837-261210211502-1280.png design/mockups/837/837-261210211502-390.png design/mockups/837/837-261210211502.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 837 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/837/837-261210211502-1280.png design/mockups/837/837-261210211502-390.png design/mockups/837/837-261210211502.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 837 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/837/837-261210211502-1280.png design/mockups/837/837-261210211502-390.png design/mockups/837/837-261210211502.html) for the simplicity veto and the brand's voice; record it: queue.py design 837 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/837/837-261210211502-1280.png design/mockups/837/837-261210211502-390.png design/mockups/837/837-261210211502.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 837 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/837/837-261210211502-1280.png design/mockups/837/837-261210211502-390.png design/mockups/837/837-261210211502.html) for the admin page as staff see it; record it: queue.py design 837 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -13306,6 +13326,16 @@
   ],
   "checks_refused_last_day": [
    {
+    "ticket": 769,
+    "type": "",
+    "why": "Draft check: questions — It asks 1 question(s): None blocking. Assumption to verify: `ai_batches.ticket` exists (TeamRunner::draftBatch queries it, so it does) and a release Builder is recognised by …"
+   },
+   {
+    "ticket": 43,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Services::all (app/lib/Services.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draft-…"
+   },
+   {
     "ticket": 85,
     "type": "",
     "why": "Draft check: questions — It asks 1 question(s): none"
@@ -13394,21 +13424,35 @@
     "ticket": 760,
     "type": "",
     "why": "Draft check: stale — Its PLAN assumes code it was not given: Response::error (app/lib/Response.php), Thresholds::GATES (app/lib/Thresholds.php). The redraft carries their definitions from the live mi…"
-   },
-   {
-    "ticket": 800,
-    "type": "",
-    "why": "Draft check: stale — Its PLAN assumes code it was not given: DocsRepo::raw (app/lib/DocsRepo.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draft-gu…"
-   },
-   {
-    "ticket": 373,
-    "type": "",
-    "why": "Draft check: stale — Its PLAN assumes code it was not given: GaugeTasks::task (app/lib/GaugeTasks.php). The redraft carries their definitions from the live mirror as references (#628; Corrections dra…"
    }
   ],
   "untyped": {
-   "count": 657,
+   "count": 661,
    "last_day": [
+    {
+     "record": 6371,
+     "ticket": 769,
+     "kind": "decision",
+     "words": "Draft check: questions — It asks 1 question(s): None blocking. Assumption to verify: `ai_batches.ticket` exists (TeamRu…"
+    },
+    {
+     "record": 6366,
+     "ticket": 837,
+     "kind": "incident",
+     "words": "R6: PM task call (837-261210211502) · task #837 · 2026-12-10 21:17 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6356,
+     "ticket": 765,
+     "kind": "incident",
+     "words": "R6: PM task call (765-261210211501) · task #765 · 2026-12-10 21:16 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6352,
+     "ticket": 766,
+     "kind": "incident",
+     "words": "R6: PM task call (766-261210211502) · task #766 · 2026-12-10 21:16 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 6345,
      "ticket": 821,
@@ -13504,30 +13548,6 @@
      "ticket": 811,
      "kind": "incident",
      "words": "0182: ticket #811 · task #811 · 2026-12-10 21:10 UTC · No activity for 12.3 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 6284,
-     "ticket": 810,
-     "kind": "incident",
-     "words": "0182: ticket #810 · task #810 · 2026-12-10 21:10 UTC · No activity for 12.3 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 6283,
-     "ticket": 809,
-     "kind": "incident",
-     "words": "0182: ticket #809 · task #809 · 2026-12-10 21:10 UTC · No activity for 12.3 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 6277,
-     "ticket": 727,
-     "kind": "incident",
-     "words": "R6: PM task call (727-261210210502) · task #727 · 2026-12-10 21:07 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6270,
-     "ticket": 767,
-     "kind": "incident",
-     "words": "0182: Batch (site) · task #767 · 2026-12-10 21:05 UTC · the submit stopped: nothing was sent · Claude is held: Didn't a…"
     }
    ]
   },
@@ -13553,13 +13573,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2145,
+   "agent": 2157,
    "escalation": 96,
    "substitution": 491,
    "person": 225,
    "governance": 116
   },
-  "agent_share": 0.785,
+  "agent_share": 0.786,
   "days": [
    {
     "day": "2026-11-27",
@@ -13667,7 +13687,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1878,
+    "agent": 1890,
     "escalation": 96,
     "substitution": 223,
     "person": 14,
@@ -13757,7 +13777,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1886,
+    "agent": 1898,
     "escalation": 46,
     "substitution": 333,
     "person": 78,
@@ -14158,7 +14178,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1692,
+    "agent": 1704,
     "escalation": 46,
     "substitution": 150,
     "person": 10,
