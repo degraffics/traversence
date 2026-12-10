@@ -106,5 +106,27 @@ class SiteUnreachable(unittest.TestCase):
         self.assertIn('status=failed', buf.getvalue()); self.assertIn('live site could not be read', buf.getvalue())
 
 
+class Asked(unittest.TestCase):   # help plan G17: a planning call's question is its result
+    def test_question_is_asked(self):
+        self.assertEqual(o.verdict([{'type': 'result', 'result': 'x\nRESULT: question — which Launch Checklist item? The PM decides'}]), ('asked', 'which Launch Checklist item? The PM decides'))
+        self.assertEqual(o.final('success', 'asked', 'q'), ('asked', 'q'))
+        self.assertEqual(o.final('failure', 'asked', 'q'), ('asked', 'q'))
+        self.assertIn(': asked · q', o.note('1-2', 'asked', 'q', 'u'))
+
+
+    def test_read_flips_stale(self):   # help plan G15: the site reads "stale" now (taskcall-g17-628.zip)
+        import io, contextlib, json, tempfile
+        f = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False)
+        json.dump([{'type': 'result', 'result': "RESULT: fail — apply_draft refused: the draft's fingerprint 0123456789abcdef doesn't match the live file"}], f); f.close()
+        os.environ.update(KIND='apply'); os.environ.pop('GITHUB_OUTPUT', None)
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                o.main(['read', f.name])
+        finally:
+            os.environ.pop('KIND'); os.unlink(f.name)
+        self.assertIn('status=stale', buf.getvalue())
+
+
 if __name__ == '__main__':
     unittest.main()
