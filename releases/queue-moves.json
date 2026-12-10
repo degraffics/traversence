@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (822-261210175002)",
-   "id": 822,
-   "scope": "app/lib/TaskCall.php::outcome,machinery,onLive,state,failures, app/lib/ReleaseWatch.php::onLive",
-   "build_brief": "TaskCall::machinery: also return a 'blocked' result carrying the zip (release name) from the detail's 'held by release <zip>' / send.py refusal text. TaskCall::outcome: when an apply/verify call's failed|refused detail is machinery 'apply-send-blocked', record a 'waiting on release <zip>' outcome instead of QueueDispatch::incident and the help request (no incident, no helpWords question); keep mirror-unreadable as now. failures()/state() must not count it (no incident row, so already uncounted; the outcome row is typed etype apply-send-blocked as the existing NOT EXISTS clause expects). TaskCall::onLive: add a sibling hook (onReleaseLive) that, for each ticket whose latest outcome is 'waiting on release <zip>' naming this release, calls TaskCall::start(apply) at once (R38 event); start() already re-checks held() so a still-held file just waits again. ReleaseWatch::onLive: call that hook after the Live event, in a try/catch like GaugeTasks' verify hook. Test (apply session adds tools/ test, e.g. test_task_call_blocked.php): send.py-refused outcome => waiting outcome, failures()==0, no help request, no incident; a second blocked outcome still not escalated; release Live => apply starts; a real failure still counts and escalates at 2. Follow-up: the drain's held() path stays as the backstop.",
-   "n": 2525,
-   "at": "2026-12-10T17:51:44Z"
-  },
-  {
    "session": "PM task call (222-261210175002)",
    "id": 222,
    "record": {
@@ -4140,7 +4132,14 @@
    },
    "n": 2924,
    "at": "2026-12-10T19:16:16Z"
+  },
+  {
+   "session": "PM task call (756-261210191501)",
+   "id": 756,
+   "goal": "Live harm: the privacy-check/Unstick loop has opened tickets roughly hourly since 2026-12-08 (#561 to #680), each held and stalled, filling the Work queue with tickets that ship nothing; stopping it protects the queue (R5 live harm; source: research/ai-results/618-queue-review/apply.json, #618 item 10; stall step: TeamRunner 'stall', decisions/0182 \u00a72)",
+   "n": 2925,
+   "at": "2026-12-10T19:16:18Z"
   }
  ],
- "last_n": 2924
+ "last_n": 2925
 }
