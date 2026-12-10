@@ -3,14 +3,6 @@
   {
    "session": "PM task call (370-261210014002)",
    "id": 370,
-   "scope": "app/admin/control-console.php::TV_WQ_SECTIONS,tv_cb_wq_trow,tv_cb_wq_sections,tv_cb_wq_list,tv_cb_wq_tables, website/js/admin-control.js::WQ_EMPTY,wqtQ,wqtLoad,wqtRow,wqtInit",
-   "build_brief": "Answers to the draft's question: GaugeTasks::STAGES work=planning,building,implementation,confirmation; audit=found,diagnosing,confirmed; resolution=brief,waiting,decided; HOLD='hold' (lib/GaugeTasks.php:482,505). Group keys: needs(resolution waiting, Tier 5), planning, building, implementation, confirmation (audit found/diagnosing/confirmed and resolution brief/decided map by position to planning/building/implementation... decided/confirmed to confirmation), stuck (HOLD or _stale), done. control-console.php: TV_WQ_SECTIONS replaced in place, same [name,say,open,ageCol] tuples, done last, no 7-day wording (tv_cb_wq_tables loops unchanged but gets a count in each summary). tv_cb_wq_trow: section from closed->done, hold/stale->stuck, tier5->needs, else stage group; rows gain raw sort values (idn, atn, duen). tv_cb_wq_sections: rows per group, done newest first, drop the 7-day cut. tv_cb_wq_list: new in keys sort (id,title,stage,role,area,age,due) and dir (asc,desc), whitelisted, stable usort of the filtered rows before paging; counts stay per group (tools.php passes q through, no change). admin-control.js: wqtQ sends sort/dir from sec._wqt; wqtLoad draws th as sortable buttons (aria-sort, click toggles asc/desc, reloads that group); wqtRow unchanged columns; WQ_EMPTY gets entries for the new keys; wqtInit keeps sort across reload; table cards at 390 keep a sort select. Test the apply session adds: tools/queue-table-tests/groups.php (groups, counts, done leaves working list, each sort key both ways, bad key ignored); check at 1280 and 390. Follow-up: a Done archive page for old tickets.",
-   "n": 1591,
-   "at": "2026-12-10T01:41:27Z"
-  },
-  {
-   "session": "PM task call (370-261210014002)",
-   "id": 370,
    "record": {
     "kind": "result",
     "body": "scope and brief set",
@@ -4248,7 +4240,18 @@
    },
    "n": 1990,
    "at": "2026-12-10T14:21:42Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 628,
+   "record": {
+    "kind": "decision",
+    "body": "Jason's ruling, 2026-12-10 ~14:25 UTC (R20): session help is part of the process. The measure is when a session does what an agent should do, against agents doing their jobs. Each ticket step is counted from the site's own records as one of three: (a) done by its role's agent call; (b) a session clearing an obstacle on an open help request, which is the escalation and counts as process; (c) a session doing a step its role's agent owns with no help request open, which is substitution. Reported daily from the live records. Tonight's releases are mostly (c): sessions sent 30 of 32 with no help request open.",
+    "role": "CEO"
+   },
+   "n": 1991,
+   "at": "2026-12-10T14:22:15Z"
   }
  ],
- "last_n": 1990
+ "last_n": 1991
 }
