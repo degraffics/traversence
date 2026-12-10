@@ -6,7 +6,7 @@
     "zip": "badges-903-2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -24,9 +24,9 @@
     },
     "migrations": [],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-10T18:45:10+00:00",
+        "at": "2026-12-10T18:49:49+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -42,9 +42,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
+            ],
+            [
+                "Before and after (advocates)",
+                false,
+                "1 problem: Done when: what the ticket asked for: The rail's count badges read at 4.5:1 or more: nothing drawn matches #ta-rail (executive, /admin/config/thresholds, phone) · https://github.com/degraffics/traversence/actions/runs/48619932878"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Before and after (advocates): 1 problem: Done when: what the ticket asked for: The rail's count badges read at 4.5:1 or more: nothing drawn matches #ta-rail (executive, /admin/config/thresholds, phone) · https://github.com/degraffics/traversence/actions/runs/48619932878"
     },
     "log": [
         {
@@ -71,6 +76,21 @@
             "at": "2026-12-10T18:45:10+00:00",
             "by": 0,
             "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2026-12-10T18:45:12+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-10T18:49:49+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: blocked it: Done when: what the ticket asked for: The rail's count badges read at 4.5:1 or more: nothing drawn matches #ta-rail (executive, /admin/config/thresholds, phone)"
+        },
+        {
+            "at": "2026-12-10T18:49:49+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Before and after (advocates): 1 problem: Done when: what the ticket asked for: The rail's count badges read at 4.5:1 or more: nothing drawn matches #ta-rail (executive, /admin/config/thresholds, phone) · https://github.com/degraffics/traversence/actions/runs/48619932878). Nothing on the live site changed; the session that built it sends a fixed build (1 file back to live's copy on staging)."
         }
     ]
 }
