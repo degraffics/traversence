@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#857 Email sending setup alarm</title><style>
+:root{--bg:#0f172a;--card:#1e293b;--bd:#334155;--tx:#f8fafc;--t2:#94a3b8;--g:#34d399;--gb:rgba(52,211,153,.15);--a:#fbbf24;--ab:rgba(251,191,36,.15);--r:#f87171;--rb:rgba(248,113,113,.15);--b:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;padding:1rem 1.5rem 3rem}
+h1{font-size:1.1rem;margin-bottom:.25rem}.sub{color:var(--t2);font-size:.85rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.state{margin-bottom:1rem}.state>h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--t2);margin-bottom:.4rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:.8rem 1rem}
+.row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.row .sp{flex:1;min-width:8rem}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}.dot.g{background:var(--g)}.dot.a{background:var(--a)}.dot.r{background:var(--r)}
+.name{font-weight:600}.meta{color:var(--t2);font-size:.82rem}
+.pill{font-size:.72rem;padding:.1rem .5rem;border-radius:99px}.pill.g{background:var(--gb);color:var(--g)}.pill.a{background:var(--ab);color:var(--a)}.pill.r{background:var(--rb);color:var(--r)}
+.chg{outline:2px dashed var(--b);outline-offset:3px;position:relative;margin-top:1.3rem}
+.chg::before{content:attr(data-l);position:absolute;top:-1.35rem;left:0;font-size:.72rem;color:var(--b)}
+.ico{width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);display:inline-flex;align-items:center;justify-content:center;background:none;color:var(--t2)}
+.ico svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.btn{background:var(--b);color:#0f172a;border:0;border-radius:6px;padding:.35rem .8rem;font-weight:600;font-size:.82rem}
+.note{margin-top:.5rem;font-size:.82rem;color:var(--t2);border-top:1px solid var(--bd);padding-top:.5rem}
+@media(max-width:767px){body{padding:.6rem 0 2rem}h1,.sub,.state>h2{padding:0 .75rem}.grid{grid-template-columns:1fr;gap:0}.card{border-radius:.5rem;border-left:0;border-right:0;margin:0 3px}.chg{margin-left:6px;margin-right:6px}}
+</style></head><body>
+<h1>Email sending setup: alarm and its ticket</h1><p class="sub">/admin/config/control · decisions/0171 §5, §7 · sample data</p>
+<div class="grid"><div>
+<div class="state"><h2>1 · Keeps flapping (failure)</h2>
+<div class="card"><div class="row"><span class="dot a"></span><span class="name">Email sending setup</span><span class="pill a">flapping</span><span class="sp"></span>
+<button class="ico" title="Open ticket #857" aria-label="Open ticket #857"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div>
+<div class="meta">Raised 3 times today, cleared in between · tries 3 of 3 · system: procedures</div>
+<div class="chg" data-l="Changed: one line names the open ticket and its count"><div class="meta" style="padding:.4rem .6rem">Work-queue ticket #857 is open (count 3). It closes by itself once the alarm clears and isn't raised again for a day.</div></div></div></div>
+<div class="state"><h2>2 · Stays down (failure)</h2>
+<div class="card"><div class="row"><span class="dot r"></span><span class="name">Email sending setup</span><span class="pill r">down</span><span class="sp"></span><button class="btn">Run setup now</button></div>
+<div class="meta">Tries ran out · open 42 min (limit 30)</div>
+<div class="chg" data-l="Changed: ticket line and reason"><div class="meta" style="padding:.4rem .6rem">Ticket #857 is open. The setup step that failed: DNS records for the sending domain.</div></div></div></div>
+</div><div>
+<div class="state"><h2>3 · Cleared, holding quiet (recovery)</h2>
+<div class="card"><div class="row"><span class="dot g"></span><span class="name">Email sending setup</span><span class="pill g">running</span></div>
+<div class="meta">Cleared 09:14 · not raised again since</div>
+<div class="chg" data-l="Changed: the ticket's one-day hold shown"><div class="meta" style="padding:.4rem .6rem">Ticket #857 closes by itself in 19 h if it isn't raised again.</div></div></div></div>
+<div class="state"><h2>4 · Closed (empty: no alarm)</h2>
+<div class="card"><div class="row"><span class="dot g"></span><span class="name">Email sending setup</span><span class="pill g">running</span></div>
+<div class="meta">No alarm in the last day</div>
+<div class="chg" data-l="Changed: no ticket line"><div class="meta" style="padding:.4rem .6rem">Ticket #857 closed by itself · see the daily report's Alarms.</div></div></div></div>
+</div></div></body></html>
