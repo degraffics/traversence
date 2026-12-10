@@ -3,20 +3,22 @@
 
   outcome.py check             # the payload is sane (env TICKET, KIND, CALL, AS, MAX_TURNS, MINUTES): exit 1 if not
   outcome.py read <exec.json>  # the call's verdict from its RESULT line -> $GITHUB_OUTPUT status, line (always exit 0)
-  outcome.py post              # one queue record on the ticket: "Task call <call>: done|timeout|refused|failed|stale · …"
+  outcome.py post              # one queue record on the ticket: "Task call <call>: done|timeout|refused|failed|stale|asked · …"
 
 It never retries: a failure is posted once, and the site turns it into an incident and the PM's help request.
 #628 (2026-12-10): an apply is "done" only when its zip reached main (releases/inbox/<zip> in main's history; land.py lands it):
 call 21-261210163003 said done with PR #2175 unmerged. An apply that apply_draft.py refused only because the draft's fingerprint
 no longer matches the live file is "stale": the site redrafts it on the live copy (DraftCheck::onStaleApply), no failure counted.
+Help plan G17: a scope or collect call that recorded its one question ends "RESULT: question", posted "asked": its result, neither a
+failure nor a help request (TaskCall::onAsked); the role the question names answers it.
 """
 import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import land
 
 KINDS = ('apply', 'verify', 'collect', 'scope', 'approve', 'mockup', 'design-review')   # #628 R3: the Planning gate's scope and approve calls; R4: its design calls
-RESULT = re.compile(r'^RESULT:\s*(pass|fail|refused|stale)\b\s*[—:\-]*\s*(.*)$', re.M | re.I)
-MAP = {'pass': 'done', 'fail': 'failed', 'refused': 'refused', 'stale': 'stale'}
+RESULT = re.compile(r'^RESULT:\s*(pass|fail|refused|stale|question)\b\s*[—:\-]*\s*(.*)$', re.M | re.I)
+MAP = {'pass': 'done', 'fail': 'failed', 'refused': 'refused', 'stale': 'stale', 'question': 'asked'}
 # apply_draft.py's fingerprint refusal, in its own words or a session's (calls 4-261210163002, 891-261210163003: "apply_draft refused: the
 # draft's fingerprint … doesn't match the live file"). Only that: an OLD block that no longer matches stays a failure.
 STALE = re.compile(r'fingerprint\b.{0,160}?(?:live file is [0-9a-f]{16}|(?:doesn\'t|does not|didn\'t|did not) match|mismatch)|Refused \(stale\)', re.I | re.S)
@@ -67,7 +69,7 @@ def verdict(data):
 
 
 def final(job_result, status, line):
-    if status in ('failed', 'refused', 'stale'):
+    if status in ('failed', 'refused', 'stale', 'asked'):
         return status, line
     if status == 'done':
         return ('done', line) if job_result == 'success' else ('failed', 'the job failed after the session said pass: ' + line)
@@ -118,8 +120,8 @@ def main(argv):
         try:
             data = json.load(open(argv[1])) if len(argv) > 1 and argv[1] else None
             status, line = verdict(data) if data is not None else ('failed', 'no execution file')
-            # the site reads "stale" once TaskCall::outcome does (#628 release 2); until then it stays "failed", and the site reads the line
-            status = 'failed' if status == 'stale' else status   # release 2: stale(os.environ.get('KIND', ''), status, line)
+            # TaskCall::outcome reads "stale" (taskcall-g17-628.zip, help plan G15): an apply refused only on a stale fingerprint redrafts
+            status = stale(os.environ.get('KIND', ''), status, line)
         except (OSError, ValueError) as e:
             status, line = 'failed', 'execution file unreadable: %s' % e
         out = os.environ.get('GITHUB_OUTPUT')
