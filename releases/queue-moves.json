@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Release & QA Engineering Lead (Tier 4, system agent, batch msgbatch_01YLpqpCK7wC",
-   "id": 218,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 review of release #432: pass. vetted-refusal.zip is the code passed in the re-check (msgbatch_01YLpqpCK7wCCicm9ETVCz6P, after CHANGES in msgbatch_01G6c2ea53bRELSFajpyra5w). No fix before live. Answers in research/ai-results/0182-releases/rqa-vetted/.",
-    "role": "Release & QA Engineering Lead"
-   },
-   "n": 1050,
-   "at": "2026-12-04T05:49:54Z"
-  },
-  {
    "new": {
     "gauge": "area:control-board",
     "priority": "1",
@@ -4247,7 +4236,18 @@
    "build_brief": "Release 1 of phase 2 (thread, no AI); Ask Claude, Start the build, Gemini read are follow-ups (releases 2, 3). 1) TaskThread.php (new): ensure() creates control_gauge_task_posts (task_id, at, tz, who, body), safe twice; post(), posts(), thread() merge staff posts with GaugeTasks::history() system lines, oldest first; render(,$id) returns the Thread section html (data-spell box, no browser dialogs, times via data-tv-time). 2) GaugeTasks.php::history,report: history rows carry a kind for the thread; report passes the thread count (short hook only; file is 83KB, fine whole). 3) control-console.php::tv_cb_wq_page: add the Thread section last, after the tv_cb_wq_runs call, via TaskThread::render; no other function touched (file is 370KB: only that function carried). 4) api.php: new action qpost beside qhistory/qstep (Access check as qstep, calls TaskThread::post, returns message); qthread returns posts. 5) admin-control.js: post-box handler using TvAsk.busy/say, appends the new line on success. 6) faq.md: entry that a task has a thread for notes. Left out: releases/task-notes.json merge (follow-up). Test the apply session adds: tools/ test for TaskThread (ensure twice, post/posts order, history merge, empty-body refused).",
    "n": 1449,
    "at": "2026-12-10T00:56:03Z"
+  },
+  {
+   "session": "PM task call (22-261210005502)",
+   "id": 22,
+   "record": {
+    "kind": "files",
+    "body": "TaskThread.php, GaugeTasks.php, control-console.php::tv_cb_wq_page, api.php, admin-control.js, faq.md",
+    "role": "PM task call"
+   },
+   "n": 1450,
+   "at": "2026-12-10T00:56:05Z"
   }
  ],
- "last_n": 1449
+ "last_n": 1450
 }
