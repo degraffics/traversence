@@ -5,17 +5,6 @@
    "id": 628,
    "record": {
     "kind": "incident",
-    "body": "0163: limits written into code instead of the Thresholds register (0163 \u00a7workflows, Jason 2026-11-14: budgets, paces and thresholds are admin settings, never only in code; 0171: limits are never written into code). Who: builders of DraftCheck/TaskCall/TeamRunner (#604, #628, plan step move 1190). Evidence: sync-app/lib/DraftCheck.php MAX_FILE_BYTES 40000, MAX_CARRY_BYTES 120000, COLLECT_PER_DAY 1, COLLECT_DAY_MAX 6 then 12; TeamRunner DRAFT_WAIT_MIN 30, one draft a run. Effect: 2026-12-09/10 end-to-end test stalled on each (#11, #42, #367, #370, #374, #48, #22). Action: move every pipeline limit to Thresholds settings; zip check to refuse new hard-coded limits (0163/0171).",
-    "role": ""
-   },
-   "n": 1342,
-   "at": "2026-12-10T00:24:55Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 628,
-   "record": {
-    "kind": "incident",
     "body": "R3: COLLECT_DAY_MAX 12 cited 'Jason 2026-12-09' with no ruling behind it (handoffs/2026-12-09-plan-step.md: 6 to 12 by the builder, session_01CXLi5hGKmCmq149Y921iW6). Evidence: sync-app/lib/DraftCheck.php line 318 (before release #464). Action: removed on Jason's ruling of 2026-12-09 ~23:55 UTC; a cited source must be real.",
     "role": ""
    },
@@ -4265,7 +4254,18 @@
    "note": "PR #2132 merged into main (9717f03): the check's side is live on GitHub; the site's side ba-signin-284.zip is in releases/inbox, going through staging.",
    "n": 1741,
    "at": "2026-12-10T07:13:02Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 6,
+   "record": {
+    "kind": "decision",
+    "body": "Draft review: returned \u2014 site-draft-6-r3 repeats r2's bug and makes it worse: (string) OutsideServices::COMPANIES[$k][3] casts a list of [label, url] pairs to the string 'Array' (a PHP warning, and href=\"Array\" on every row). Take the url of the pair labelled 'Billing'; none: 'None on record'. Source: 'Their bill' when there's a Billing link, else 'Our count only' (the register's 'provider' is those words, not a name). The redraft didn't see the r2 review: fixed in release redraft-feedback.zip (#628), so the next redraft carries this record.",
+    "role": "CEO"
+   },
+   "n": 1742,
+   "at": "2026-12-10T07:19:50Z"
   }
  ],
- "last_n": 1741
+ "last_n": 1742
 }
