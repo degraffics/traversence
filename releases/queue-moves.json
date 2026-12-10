@@ -3,14 +3,6 @@
   {
    "session": "PM task call (21-261210012002)",
    "id": 21,
-   "scope": "app/lib/VendorDefaultAccount.php, app/lib/VendorBills.php::toQuickBooks,settingsCard, app/ui/faq.md",
-   "build_brief": "app/lib/VendorDefaultAccount.php (new): vendorAccount(pdo,name):[id,label]|null. Looks up Vendor via QuickBooksPay::call(pdo,'GET','query',null,['query'=>...]) (query() is private), name cleaned as createBill does; reads the default expense ref only from the field the sandbox returns (QB Vendor API may expose none: then null); if id found, call(...,'GET','account/<id>'), require Active, label 'number \u00b7 name'; mock env returns a fixed pair; any Throwable = null (read-only, no money).\napp/lib/VendorBills.php::toQuickBooks,settingsCard: toQuickBooks asks the helper inside withEnv first, else self::account(); event/qb_account text says vendor's own or the setting; settingsCard adds one line that a vendor's own category is used first. createBill is not changed (it takes the account array).\napp/ui/faq.md: R16 entry, from a visitor's view: bills use the vendor's QuickBooks category first, else the Vendor bills post to setting.\nAnswers to the draft's questions: (1) QB may expose no default account: field names are unconfirmed guesses, so the helper reads only what the sandbox returns and none = fallback to the setting (safe either way); the sandbox confirmation is a person's step and stays the Done-when. (2) Skip APAccountRef: payables is not an expense category. (3) Follow-up, not in scope: the 'Posts to' note in website/admin/client-order.php.\nTest: the apply session adds tools/order-tests/m1b.php cases (mock: vendor pair used; null falls back to setting; throwing helper falls back); guardReal, no real money.",
-   "n": 1541,
-   "at": "2026-12-10T01:21:15Z"
-  },
-  {
-   "session": "PM task call (21-261210012002)",
-   "id": 21,
    "record": {
     "kind": "files",
     "body": "app/lib/VendorDefaultAccount.php, app/lib/VendorBills.php, app/ui/faq.md",
@@ -4253,7 +4245,18 @@
    },
    "n": 1940,
    "at": "2026-12-10T13:22:35Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jTexUzrKFZKEhqX1N)",
+   "id": 628,
+   "record": {
+    "kind": "decision",
+    "body": "Draft returns, measured (release draft-references, #628). Read every returned draft against its review (releases/queue-moves.json 'Draft review: returned' records; research/ai-results/site-draft-*), and what each draft's input carried (its FILES = the ticket's in_scope; brief from site-audit/results/build-requests.json).\nEvidence, 7 returns:\n(a) Code named but not carried, 5 of 7: #6 r2 and r3 (OutsideServices::COMPANIES[k][3] shape; the Brief names OutsideServices::COMP\u2026 and Operations::register, the scope carried neither file), #8 r2 (ControlGauges::detail returns ?array; the Brief names ControlGauges::detail and SiteHealth::open, neither carried), #21 r3 (QuickBooksPay::call/createBill; the Brief names QuickBooksPay::call, the draft says 'I can't see QuickBooksPay'), #843 r1 (Assumes: Scheduler::run marks ran unless exit non-zero; Scheduler.php not carried; the Brief itself asserted it). Each draft wrote the guess as an 'Assumes: Class::member\u2026' line. Correction types already set for this: Corrections::ETYPES draft-guessed-api ('the collect carries the called file'; 'a draft that says it couldn't see a file it calls goes back') and draft-data-shape ('carry each called function's signature\u2026 from the live mirror').\n(b) A number in code, 1: #842 BUDGET_SECS = 80 (the Brief said 'about 80 s'); DraftCheck::RULES never told the drafter that limits are Thresholds settings (DraftCheck.php header: decisions/0163, 0171 'never only in code'; Jason 2026-12-10).\n(c) Outside the site, 1: #842 'Assumes the worker ignores rest' (workers/crawler, not site code): a cross-system assumption.\n(d) Reasoning with full input, 2: #864 (Preflight.php carried whole; code contradicts its plan), #22 r2 (callers carried; an unread count added to a hot path). Not an input gap: the reviewer stays the gate.\nFix (DraftCheck.php only, Corrections remedies as set): 1) collect carries read-only REFERENCES: each Class::member the ticket's words name (and each one a last check found assumed-but-not-given) whose app/lib/<Class>.php is not carried whole: its definition only (function with docblock; const/static through its ';'), fingerprinted, never changeable. 2) check refuses ('stale': redrafted at once, no PM ask) a draft whose 'Assumes:' lines name a Class::member defined in the live app/lib that its input didn't carry, naming them; the redraft carries them (1). 3) check refuses a draft whose NEW text adds a numeric constant (const/define) not in the live file: a limit is a Thresholds setting (RULES gains it, decisions/0163, 0171); redraft when app/lib/Thresholds.php is in scope, else questions for the PM/collect to add it. 4) RULES/format: name code you rely on but weren't given as 'Assumes: Class::member' (the site carries it); a system outside the site (a worker) is named in PLAN as a follow-up the release depends on. 5) feedback carries the newest review's fault AND any newer non-pass check, so an automatic redraft never drops the reviewer's words. Expected: (a)+(b) = 6 of 7 returns fixed at input. Tests: draftcheck_test.php + planstep_test.php on local MariaDB.",
+    "role": "Session"
+   },
+   "n": 1941,
+   "at": "2026-12-10T13:22:45Z"
   }
  ],
- "last_n": 1940
+ "last_n": 1941
 }
