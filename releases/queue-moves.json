@@ -1,16 +1,6 @@
 {
  "moves": [
   {
-   "id": 286,
-   "record": {
-    "kind": "start",
-    "body": "Batch msgbatch_01WeZuEfSqkRLcPd3gJan3iq submitted. Model(s): claude-sonnet-5-5. Jobs: cfo-t4-286-recheck2. Estimated cost: $0.08 (--max-usd 1.00)."
-   },
-   "session": "Batch (msgbatch_01WeZuEfSqkRLcPd3gJan3iq)",
-   "n": 999,
-   "at": "2026-12-04T02:39:36Z"
-  },
-  {
    "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
    "what": "0182 release 0: prove the system runs (team_runner state read from the site; one test ticket end to end on staging)",
    "record": {
@@ -4306,7 +4296,18 @@
    "build_brief": "Today tier4Gate runs only when ReleaseKind::territory() names a territory, so a Tier 3-4 ticket with no territory file publishes unreviewed. All in app/lib/Releases.php (ReleaseKind.php unchanged; scope kept to one file, 175 KB so by function). (1) New ticketTier(pdo, r) beside tier4Review: reads wqticket:<id> from site_release_settings, then control_gauge_tasks.tier for it; 0 when none or unreadable. Also a helper ticketExec returning TeamRoster::laneName(pdo, TeamRoster::lane(pdo, row)) for the ticket lane. (2) rule2 and agentGate: when $t3 is empty and ticketTier is 3 or 4, set $t3 = tier so tier4Gate waits for the recorded verdict. (3) tier4Review: add fail to the verdict regex. (4) tier4Gate: area tier takes its executive from the ticket lane (answers the draft: TIER4_EXEC is a const so it stays untouched; okRole uses the lane executive name, falling back to its Tier 4 executive); on verdict fail call withdrawAs(pdo, r, 0, Withdrawn by itself: its Tier 4 review failed) once (skip when already withdrawn) and return a message saying it was withdrawn. Test the apply session adds: tools/money-review-tests/tier4.php extended: Tier 3 ticket release with no territory is held until a verdict; pass publishes; hold holds; fail withdraws once. Follow-up: Tier 5 rulings unchanged.",
    "n": 1398,
    "at": "2026-12-10T00:41:13Z"
+  },
+  {
+   "session": "PM task call (374-261210004003)",
+   "id": 374,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/Releases.php",
+    "role": "PM task call"
+   },
+   "n": 1399,
+   "at": "2026-12-10T00:41:14Z"
   }
  ],
- "last_n": 1398
+ "last_n": 1399
 }
