@@ -3,16 +3,6 @@
   {
    "id": 286,
    "record": {
-    "kind": "start",
-    "body": "Batch msgbatch_01FMgMsqggnG2tTmWCsskFKC submitted. Model(s): claude-haiku-5-5. Jobs: t286ping. Estimated cost: $0.00 (--max-usd 0.50)."
-   },
-   "session": "Batch (msgbatch_01FMgMsqggnG2tTmWCsskFKC)",
-   "n": 949,
-   "at": "2026-12-04T01:49:51Z"
-  },
-  {
-   "id": 286,
-   "record": {
     "kind": "result",
     "body": "Batch msgbatch_01FMgMsqggnG2tTmWCsskFKC ended 2026-12-04T01:50:51.299573+00:00. Cost for this ticket's jobs: $0.0011. BLANK: 0.\nOutput: research/ai-results/0182-releases/ping/t286ping.md.\n[t286ping] ```yaml\nname: Batch on the record\n# decisions/0182 release 1, ticket #286 (widens move 879). The PM asks (AuditClock::batch \u2192 repository_dispatch 'pm-batch'\n# {jobs, ticket, max_usd}), or a person does (workflow_dispatch). Submit, record it on the ticket, poll with backoff\n# (1, 2, 4\u2026 min, capped at 10, 3 h), fetch, BLANK check, then commit the answers under research/ai-results/<name>/ with\n# the ticket's records (cost, BLANK, paths) in releases/queue-moves.json, the way beforeafter.yml commits its verdict.\n# A failure or timeout becomes an incident on the ticket (0182 \u00a72.4), never a retry. Re"
    },
@@ -4304,7 +4294,15 @@
    },
    "n": 1348,
    "at": "2026-12-10T00:25:56Z"
+  },
+  {
+   "session": "PM task call (21-261210002502)",
+   "id": 21,
+   "scope": "app/lib/VendorDefaultAccount.php, app/lib/VendorBills.php, faq.md",
+   "build_brief": "app/lib/VendorDefaultAccount.php (new): vendorAccount(pdo, vendorName): [id,label]|null; reads the QuickBooks Vendor by DisplayName through the public QuickBooksPay::call (GET query), takes the default expense account field only if the sandbox shows it returns (QuickBooks's Vendor may carry no such field: sandbox check first, null then), checks the Account is active (call GET account/<id>); mock env returns a fixed pair; read-only, any error = null. app/lib/VendorBills.php: toQuickBooks() asks the helper first inside the withEnv call and passes its account, else self::account() (the setting), to createBill unchanged; event and qb_account text say 'vendor's own' or 'setting'; Vendor line 'Posts to' note says the vendor's own is used first. QuickBooksPay.php stays untouched (88 KB). faq.md: R16 entry that bills use the vendor's own category first, else Vendor bills post to. Answer to draft: QuickBooks's Vendor field is unconfirmed, so the helper degrades to the setting. Test the apply session adds: tools/order-tests/m1b.php cases (vendor default used, none/inactive falls back, mock env, no real money via guardReal).",
+   "n": 1349,
+   "at": "2026-12-10T00:26:08Z"
   }
  ],
- "last_n": 1348
+ "last_n": 1349
 }
