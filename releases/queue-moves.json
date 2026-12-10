@@ -3,14 +3,6 @@
   {
    "session": "PM task call (920-261210212003)",
    "id": 920,
-   "scope": "app/lib/ControlAlarms.php::tick, app/lib/Releases.php::fromGit,fromGitLocked,lastLooked",
-   "build_brief": "Alarm 'Releases keeps flapping' is rel:job:quiet (ControlAlarms::tick, ~l.1319): raised when git_seen_job (Releases::lastLooked) is >30 min old, cleared when it looks again; flaps >= control_fix_tries/day (SystemTickets, 0171 \u00a77 note).\nCause in code: fromGit returns at the tv_rel_git lock ('Another check is taking builds') before fromGitLocked writes any look, so a job run that loses the lock to the ping or Check for builds records nothing; and the watch reads only the 'job' look, ignoring the ping's and hand's looks that did reach git.\nReleases.php::fromGit,fromGitLocked: when the lock is busy, count it as a look (the holder is looking right now): write git_seen_job with at=now and why='another check held the lock'; keep the -1 GitHub-didn't-answer case as is.\nReleases.php::lastLooked: unchanged output shape; add a helper/field so the watch can take the newest successful look from any source (found >= 0).\nControlAlarms::tick: raise rel:job:quiet only when the newest successful look of ANY source is >30 min old; clear when any looks; words still name the job's last look.\nNot changed: thresholds, SystemTickets close rule (closes itself after a day without a raise).\nTest (apply session adds tools/release-watch-tests/test_job_quiet_flap.py): lock-busy run stamps a look; a recent ping look keeps rel:job:quiet cleared; a 31-min-stale look of all sources raises once; look again clears; no new raise in 24 h so the ticket closes.\nFollow-up: if the real cause is the releases_tick cron line being stopped (Scheduler), the live read of its log decides; not settled here.",
-   "n": 3616,
-   "at": "2026-12-10T21:21:28Z"
-  },
-  {
-   "session": "PM task call (920-261210212003)",
-   "id": 920,
    "record": {
     "kind": "files",
     "body": "app/lib/ControlAlarms.php, app/lib/Releases.php",
@@ -4324,7 +4316,18 @@
    },
    "n": 4015,
    "at": "2026-12-10T22:34:30Z"
+  },
+  {
+   "session": "PM task call (691-261210223309)",
+   "id": 691,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 691-261210223309: done \u00b7 #691's goal and Done when match decisions/0164 (\"Laws read from their sources\" and the R8/R17 note) and 0181 gate 3; no Tier 5 ruling is needed. (cost $0.11) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48663534936",
+    "role": "PM task call"
+   },
+   "n": 4016,
+   "at": "2026-12-10T22:34:59Z"
   }
  ],
- "last_n": 4015
+ "last_n": 4016
 }
