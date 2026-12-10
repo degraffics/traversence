@@ -5,17 +5,6 @@
    "id": 367,
    "record": {
     "kind": "decision",
-    "body": "Tier 4 verdict (CEO, 0180 \u00a74 territory 2, major data mutations): pass. The draft's ALTER TABLE \u2026 CONVERT TO utf8mb4_unicode_ci touches only StagingSync's own bookkeeping tables (stg_base, stg_changes, stg_conflicts, pub_journal) in the staging schema, preserves their rows, runs only where information_schema shows another collation (R34's guard; safe twice). Prior Ruling Check: R34 (Bluehost MySQL, guard with information_schema) met; no Founder ruling touched.",
-    "role": ""
-   },
-   "n": 1596,
-   "at": "2026-12-10T01:50:02Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 367,
-   "record": {
-    "kind": "decision",
     "body": "Draft review: approved \u2014 site-draft-367-r3 (batch, $0.03): COLLATE on both sides of the stg_base key join and the lh hash compare in passTable and the removed-rows query; ensure() converts the four staging tables found off utf8mb4_unicode_ci. Checked against the live mirror: $c/$s in scope, the three OLD blocks occur once, hashSql is MD5(\u2026) so COLLATE on it is valid. Apply session extends tools/staging-tests/collation.php (the draft's PLAN).",
     "role": ""
    },
@@ -4246,7 +4235,18 @@
    },
    "n": 1995,
    "at": "2026-12-10T14:24:59Z"
+  },
+  {
+   "session": "Session (session_01CXLi5h6TgNtDG8uo3GExZS)",
+   "id": 628,
+   "record": {
+    "kind": "decision",
+    "body": "Correction to move 1989's last line: '09:13 UTC's pass' came from Scheduler::JOBS' description (staging_night_tick, '2:13 am Arizona'), but the pass that raised alarm 2061 ran at 04:45 UTC, so the description's time isn't the run's; the wait's time would come from the Scheduled tasks page's next due, which the verify read now carries. Also found: #843's 'hunk 2 matches 0 times' is what reading OLD blocks as whole lines gives (blocks 2, 3, 5 end mid-line; 2 is the first), the likeliest cause; the session's steps weren't kept, so it's inferred, not cited. From this release on they are (pm-task.yml artifact).",
+    "role": "Session"
+   },
+   "n": 1996,
+   "at": "2026-12-10T14:25:10Z"
   }
  ],
- "last_n": 1995
+ "last_n": 1996
 }
