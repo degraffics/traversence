@@ -124,7 +124,7 @@ $commits = array_merge([['sha' => 'bbb2222', 'commit' => ['message' => 'Sync: 20
 $blobs['bbb2222'] = $blobs['aaa1111'];
 $l = ReleaseWatch::check($pdo, $r9, $root);
 $tk = array_values(array_filter($tickets(), fn ($x) => str_contains($x['what'], '#9409')));
-ok(count($tk) === 1 && ($tk[0]['owner'] ?? '') === ReleaseWatch::OWNER && ($tk[0]['lane'] ?? '') === ReleaseWatch::LANE, 'still mismatched on the next sync: one ticket, for the Release & QA Engineering Lead (it-manager)');
+ok(count($tk) === 1 && ($tk[0]['owner'] ?? '') === ReleaseWatch::OWNER && ($tk[0]['lane'] ?? '') === ReleaseWatch::LANE, 'still mismatched on the next sync: one ticket, for the Release & QA Engineering Lead (release-qa-lead; help plan G26: the owner GaugeTasks::add fills first counts as none)');
 $rec = $records((int) ($tk[0]['id'] ?? 0));
 ok(count($rec) === 1 && $rec[0]['kind'] === 'incident' && $rec[0]['rule'] === 'R10' && str_starts_with($rec[0]['body'], 'R10') && str_contains($rec[0]['body'], 'evidence: https://github.com/x/commit/bbb2222') && str_contains($rec[0]['body'], ' UTC · '), 'and an incident on it: rule, release, ticket, time, evidence, action: ' . mb_substr($rec[0]['body'] ?? '', 0, 160));
 ReleaseWatch::check($pdo, $r9, $root);
@@ -215,6 +215,14 @@ $commits = array_merge([['sha' => 'ddd4444', 'commit' => ['message' => 'Sync: 20
 ok(str_contains(ReleaseWatch::check($pdo, Releases::get($pdo, 9464), $root), 'Live, byte-checked'), 'the next sync matches: byte-checked');
 $pdo->prepare('DELETE FROM control_ticket_sessions WHERE task_id IN (?, ?)')->execute([$own, $named]);
 $pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'wqticket:94%'");
+
+// help plan G27: the sync's ping (releases-pull.php) and releases_tick can run the watch at once: one at a time, the second does nothing
+$other = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost'), (string) getenv('DB_USERNAME'), (string) getenv('DB_PASSWORD'));
+$other->query("SELECT GET_LOCK('tv_release_watch', 0)");
+ok(ReleaseWatch::tick($pdo) === [], 'G27: another caller holding the watch: this tick does nothing');
+$other->query("SELECT RELEASE_LOCK('tv_release_watch')");
+ReleaseWatch::tick($pdo);
+ok((int) $pdo->query("SELECT IS_FREE_LOCK('tv_release_watch')")->fetchColumn() === 1, 'G27: … and a tick gives its lock back');
 
 // clean up
 $pdo->exec("DELETE FROM site_releases WHERE id >= 9401 AND id < 9500");
