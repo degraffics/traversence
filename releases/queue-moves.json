@@ -4,17 +4,6 @@
    "session": "PM task call (22-261210000502)",
    "id": 22,
    "record": {
-    "kind": "result",
-    "body": "Scope and brief set via queue.py plan: 6 files, release 1 (thread)",
-    "role": "PM task call"
-   },
-   "n": 1281,
-   "at": "2026-12-10T00:06:25Z"
-  },
-  {
-   "session": "PM task call (22-261210000502)",
-   "id": 22,
-   "record": {
     "kind": "end",
     "body": "Plan recorded",
     "role": "PM task call",
@@ -4286,7 +4275,18 @@
    "build_brief": "PmCommand::approve: record line says approval covers only the named plan and chain, never a Tier 5 ruling or later new setting (R3a). New PmCommand::unapprove beside approve: refused at Tier 5, past Planning, or once acted_at is set; else approved_at NULL, approved_by '', record 'Approval undone by <who>' via QueueDispatch::record, then onEvent. PmCommand::approved: parent's approval never satisfies a ticket with tierOf>=5; only its own Founder-answered Brief row. ApprovalMatrix ticket.plan row: record column notes approve is undoable until Building and R3a never extends Tier 5; no no_undo flag. ReleaseKind: new const ROW_CHANGING_VERBS=['UPDATE','DELETE'] placed beside writes (leave the KINDS line 20 untouched; it occurs once, so no OLD block needs it), used by changesRows; docblock states INSERT/REPLACE are exempt from data_reason. Draft's question answered: TeamRunner territories data sql includes UPDATE/DELETE, so writes() returns them and changesRows behaviour is unchanged. Apply session adds tests: tools/pm-command/pm_command_test.php (unapprove cases, Tier 5 parent refusal) and tools/approval-matrix-tests/matrix.php (plan row note). Follow-up: Release & QA recheck is the PM's.",
    "n": 1680,
    "at": "2026-12-10T06:36:06Z"
+  },
+  {
+   "session": "PM task call (42-261210063502)",
+   "id": 42,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/DbUpdates.php, app/lib/DbCopies.php, app/admin/sections.php::tv_admin_mod_dbupdates",
+    "role": "PM task call"
+   },
+   "n": 1681,
+   "at": "2026-12-10T06:36:09Z"
   }
  ],
- "last_n": 1680
+ "last_n": 1681
 }
