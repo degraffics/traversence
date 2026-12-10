@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (372-261209230502)",
-   "id": 372,
-   "record": {
-    "kind": "end",
-    "body": "plan step done",
-    "role": "PM task call",
-    "cost_usd": 0.5
-   },
-   "n": 1246,
-   "at": "2026-12-09T23:06:26Z"
-  },
-  {
    "session": "PM task call (370-261209230503)",
    "id": 370,
    "scope": "app/admin/control-console.php, website/js/admin-control.js, app/admin/tools.php, app/ui/faq.md, tools/queue-table-tests/table.php",
@@ -4295,7 +4283,15 @@
    },
    "n": 1645,
    "at": "2026-12-10T06:26:20Z"
+  },
+  {
+   "session": "PM task call (3-261210062503)",
+   "id": 3,
+   "scope": "app/admin/control-console.php::tv_cb_alarms, app/admin/module-cards.php::tv_mc_zone4, app/lib/Pulse.php::mark, website/admin/api.php",
+   "build_brief": "Ack is final: no Undo on any alarm acknowledgement; ControlAlarms::unack() itself stays (r3a test), not edited.\n1) control-console.php::tv_cb_alarms (l.677): drop the $btn('unack','Undo') branch; an acknowledged alarm shows no button, only an info state line 'Seen by <ack_name>, <time>' (data-tv-time, R27; no name reads 'Seen'); keep Acknowledge/Seen for unacknowledged alarms and the Undo on Resolve.\n2) module-cards.php::tv_mc_zone4 (l.555): when ack_at is set add no unack button; show the same 'Seen by \u2026, <time>' line (trips only).\n3) Pulse.php::mark (l.1123), case 'undo': remove the alarm:<id> ControlAlarms::unack call so Pulse offers no revert; alarms: group path unchanged.\n4) website/admin/api.php (whole file, 64KB; script-level, no functions): remove the 'unack' action branch (l.214) so the server refuses a revert too (unknown action error).\n5) app/ui/faq.md (524KB, too large, not function-shaped) is left out of this draft: follow-up (R16) to update the FAQ entry on acknowledging alarms (no Undo; 'Seen by') in a later part.\nTest: the apply session adds tools/control-board-tests/no-undo.php: board and module-card HTML for an acknowledged trip has no unack button and has 'Seen by'; api.php unack is refused; Pulse mark undo on alarm:<id> doesn't unack; ControlAlarms::unack still works directly.",
+   "n": 1646,
+   "at": "2026-12-10T06:26:28Z"
   }
  ],
- "last_n": 1645
+ "last_n": 1646
 }
