@@ -3,14 +3,6 @@
   {
    "session": "PM task call (690-261210223003)",
    "id": 690,
-   "scope": "app/lib/crawler/ClusterAdmin.php, app/lib/crawler/ClusterRecluster.php, app/lib/CrawlerIngest.php, website/admin/cluster-tools.php",
-   "build_brief": "ClusterAdmin::merge: snapshot the from-cluster row and its repointed refs into a merge log before DELETE, so nothing is deleted without a way back; add undoMerge(pdo, logId) restoring the row and refs. ClusterRecluster::apply: merge same-name/duplicate areas through ClusterAdmin::merge (Undo-able) rather than raw inserts/deletes; the ten 'Albuquerque' clusters and 1A resolved to their real area via plan(). CrawlerIngest (insert at ~l.160): find an existing cluster covering the ZIP/name before inserting, so nothing auto-seeds duplicate areas. website/admin/cluster-tools.php: list merges with an Undo button (case c_merge/new c_unmerge, data-confirm, CSRF), notice states the merge and Undo. Test (apply session adds under tools/): merge then undo restores clusters, ZIPs and refs byte for byte; duplicate ingest reuses the area. Tier 4 review recorded before live (0170 hold-release note). Follow-up: a migration for the merge-log table, and the one-time run of the existing duplicates.",
-   "n": 3975,
-   "at": "2026-12-10T22:31:16Z"
-  },
-  {
-   "session": "PM task call (690-261210223003)",
-   "id": 690,
    "record": {
     "kind": "files",
     "body": "app/lib/crawler/ClusterAdmin.php, ClusterRecluster.php, app/lib/CrawlerIngest.php, website/admin/cluster-tools.php",
@@ -4447,7 +4439,18 @@
    },
    "n": 4374,
    "at": "2026-12-10T23:35:54Z"
+  },
+  {
+   "session": "PM task call (716-261210233502)",
+   "id": 716,
+   "record": {
+    "kind": "start",
+    "body": "scope call: fill planning gate",
+    "role": "PM task call"
+   },
+   "n": 4375,
+   "at": "2026-12-10T23:36:00Z"
   }
  ],
- "last_n": 4374
+ "last_n": 4375
 }
