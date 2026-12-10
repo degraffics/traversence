@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T20:03:54.110Z",
+ "at": "2026-12-10T20:06:19.441Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -20,7 +20,7 @@
   {
    "id": 82,
    "what": "Repair the path checker: the sign-in selector and the staff two-step (C.2)",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-10T20:00:09Z",
    "at_utc": "2026-11-28T15:00:08Z"
@@ -28,7 +28,7 @@
   {
    "id": 89,
    "what": "New paths in paths.mjs: each 1A town, the Shop, plan-buy and Marketplace-buy (C.3)",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-10T20:00:09Z",
    "at_utc": "2026-11-28T15:00:08Z"
@@ -56,14 +56,6 @@
    "tier": null,
    "offered_utc": "2026-12-10T20:00:09Z",
    "at_utc": "2026-12-03T20:00:03Z"
-  },
-  {
-   "id": 237,
-   "what": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-10T19:05:02Z",
-   "at_utc": "2026-12-03T20:00:05Z"
   },
   {
    "id": 372,
@@ -204,7 +196,7 @@
   {
    "id": 41,
    "what": "Your cleanup, visual fixes, purge lists",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-10T20:00:09Z",
    "at_utc": "2026-11-24T13:54:18Z"
@@ -1288,12 +1280,12 @@
    "was": "task",
    "why": "Lists in session-manager.md",
    "source": "Jason's scope doc (Work queue: task scopes), 2026-11-24",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Task #41: Your cleanup, visual fixes, purge lists\nWhy: Lists in session-manager.md (source: Jason's scope doc (Work queue: task scopes), 2026-11-24)\nGoal: From Nov 17\nDone when: Every item in the three lists of handoffs/session-manager.md item 6 (For Jason to address, Visual fixes, To purge or remove) is either done and confirmed in its records or live, or has its own Work-queue ticket.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0181 The Jan 1 launch: its gates, its area and the search lock; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "",
    "returned": "Returned to the queue Dec 10, 17:57 UTC: PM task call (41-261210175501) was silent on it.",
    "help": [],
@@ -1303,6 +1295,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T20:00:09Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -1680,12 +1674,12 @@
    "was": "task",
    "why": "Without it joining and claiming can't be called ready",
    "source": "research/launch-plan-jan1-2026-11-26.md §4 C.2 · tools/path-checker-tests/",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Task #82: Repair the path checker: the sign-in selector and the staff two-step (C.2)\nWhy: Without it joining and claiming can't be called ready (source: research/launch-plan-jan1-2026-11-26.md §4 C.2 · tools/path-checker-tests/)\nGoal: Make joining (sign up, sign in, claim) measurable again, so the Launch Checklist's core-paths check (decisions/0181 §1 gate 1, carried by §2's Launch Checklist note of 2026-12-03) can be passed: the path checker's sign-in selector (paths.mjs:310) and staff two-step are repaired. Source: research/launch-plan-jan1-2026-11-26.md §4 C.2 and its Joining row; decisions/0145 §3 (checks sign in as guest,\nDone when: The path checker signs in as guest, member and staff (two-step code) on every run, shown by its run record and tools/path-checker-tests/staff-in.mjs passing; Joining is no longer 'Not measured' in the launch plan's table.\nDecisions: 0145 The Site Audit and Phased Releases; 0181 The Jan 1 launch: its gates, its area and the search lock\nStep 1: Draw the flow screen by screen, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "session": "",
    "returned": "Returned to the queue Dec 10, 18:57 UTC: PM task call (82-261210185501) was silent on it.",
    "help": [],
@@ -1695,6 +1689,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T20:00:09Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -1746,18 +1742,38 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (85-261210200212)",
-   "returned": "Returned to the queue Dec 10, 20:02 UTC: PM task call (85-261210200007) was silent on it.",
+   "session": "PM task call (85-261210200555)",
+   "returned": "Returned to the queue Dec 10, 20:05 UTC: PM task call (85-261210200212) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 85 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/85/85-261210200212-1280.png design/mockups/85/85-261210200212-390.png design/mockups/85/85-261210200212.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 85 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/85/85-261210200212-1280.png design/mockups/85/85-261210200212-390.png design/mockups/85/85-261210200212.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 85 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/85/85-261210200212-1280.png design/mockups/85/85-261210200212-390.png design/mockups/85/85-261210200212.html) for the simplicity veto and the brand's voice; record it: queue.py design 85 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/85/85-261210200212-1280.png design/mockups/85/85-261210200212-390.png design/mockups/85/85-261210200212.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 85 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-guest",
+     "name": "Guest advocate (A1)",
+     "ask": "Review the mockup (design/mockups/85/85-261210200212-1280.png design/mockups/85/85-261210200212-390.png design/mockups/85/85-261210200212.html) for the page as a visitor signed out sees it; record it: queue.py design 85 review --role advocate-guest --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -1835,12 +1851,12 @@
    "was": "task",
    "why": "No test moves real money: sandbox only",
    "source": "research/launch-plan-jan1-2026-11-26.md §4 C.3 · tools/path-checker-tests/buy-runners.mjs",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Task #89: New paths in paths.mjs: each 1A town, the Shop, plan-buy and Marketplace-buy (C.3)\nWhy: No test moves real money: sandbox only (source: research/launch-plan-jan1-2026-11-26.md §4 C.3 · tools/path-checker-tests/buy-runners.mjs)\nGoal: Gate 2 of research/launch-plan-jan1-2026-11-26.md §3 (new paths pass: one per 1A town, plus Shop, plan-buy, Marketplace-buy in the sandbox) via §4 C.3; protects launch readiness (decisions/0145 §2, 0181 Launch Checklist) and R29 (no test moves real money)\nDone when: paths.mjs holds a path for each 1A town (eat, stay, see, read its guide), the Shop, plan-buy and Marketplace-buy (sandbox only, never real money); they run on the live site and fail honestly until they pass.\nDecisions: 0145 The Site Audit and Phased Releases; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "",
    "returned": "Returned to the queue Dec 10, 18:57 UTC: PM task call (89-261210185502) was silent on it.",
    "help": [],
@@ -1850,6 +1866,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T20:00:09Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -3668,7 +3686,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (226-261210200502)",
    "returned": "Returned to the queue Dec 10, 19:02 UTC: PM task call (226-261210190001) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -3695,21 +3713,23 @@
    "was": "task",
    "why": "Wave 3 live check 2026-12-03 (s25 f25, extract-security.md): No auth or token on writes to the Held ledger (relies on staging .htaccess; verify it covers /api/). Stored-XSS part obsolete: both renderers escape via tv_w_e. Evidence: traverse-3way-sync main sync-storage/api/stg-csp.php:8-16; sync-app/admin/sections.php:1585,1756.",
    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-stg-csp-php/f25",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "",
+   "build_brief": "Task #237: S25: Staging CSP report endpoint writes the Held ledger unauthenticated\nWhy: Wave 3 live check 2026-12-03 (s25 f25, extract-security.md): No auth or token on writes to the Held ledger (relies on staging .htaccess; verify it covers /api/). Stored-XSS part obsolete: both renderers escape via tv_w_e. Evidence: traverse-3way-sync main sync-storage/api/stg-csp.php:8-16; sync-app/admin/sections.php:1585,1756. (source: Draft, verify, never apply blind: research/ai-results/ready/fix-security-stg-csp-php/f25)\nGoal: Keep staging's Held ledger (decisions/0165 §1: held items, safe mode) trustworthy: only requests that passed staging's viewing password can write CSP reports, so a launch-gate review of Held isn't polluted (indirect link to the Launch Checklist's security gate, R5; wave3-live-check-2026-12-03.md s25)\nDone when: Fixed on live, synced and byte-checked; re-check of sync-storage/api/stg-csp.php:8-16 finds the defect gone (staging's viewing password, or a token, covers the write to /api/stg-csp.php)\nDecisions: 0165 Staging is the live site in safe mode; Publish merges it into live; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
+   "session": "PM task call (237-261210200502)",
    "returned": "Returned to the queue Dec 10, 19:02 UTC: PM task call (237-261210190002) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T19:05:02Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -4796,7 +4816,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7002,7 +7022,7 @@
    "lane": "customer-service-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10488,7 +10508,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10575,7 +10595,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10892,7 +10912,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11541,8 +11561,20 @@
    }
   ],
   "untyped": {
-   "count": 566,
+   "count": 568,
    "last_day": [
+    {
+     "record": 5708,
+     "ticket": 85,
+     "kind": "incident",
+     "words": "R6: PM task call (85-261210200212) · task #85 · 2026-12-10 20:05 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 5703,
+     "ticket": 373,
+     "kind": "incident",
+     "words": "0182: Batch (site) · task #373 · 2026-12-10 20:05 UTC · the submit stopped: nothing was sent · Claude is held: Didn't a…"
+    },
     {
      "record": 5698,
      "ticket": 628,
@@ -11650,18 +11682,6 @@
      "ticket": 754,
      "kind": "incident",
      "words": "R6: PM task call (754-261210193501) · task #754 · 2026-12-10 19:37 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 5500,
-     "ticket": 685,
-     "kind": "incident",
-     "words": "R6: PM task call (685-261210193246) · task #685 · 2026-12-10 19:34 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 5495,
-     "ticket": 792,
-     "kind": "decision",
-     "words": "Draft check: stale — app/lib/TaskCall.php changed on the live site since the draft carried it (cf7e5ba1b7c5071b → a10dd…"
     }
    ]
   },
@@ -11687,7 +11707,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1820,
+   "agent": 1827,
    "escalation": 95,
    "substitution": 478,
    "person": 211,
@@ -11801,7 +11821,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1553,
+    "agent": 1560,
     "escalation": 95,
     "substitution": 210,
     "person": 0,
@@ -11891,7 +11911,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1562,
+    "agent": 1569,
     "escalation": 45,
     "substitution": 323,
     "person": 68,
@@ -12292,7 +12312,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1368,
+    "agent": 1375,
     "escalation": 45,
     "substitution": 140,
     "person": 0,
