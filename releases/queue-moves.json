@@ -4,18 +4,6 @@
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "new": {
     "gauge": "area:records",
-    "what": "One scheduler dispatcher instead of 46 cron lines: fast (every minute: triggered, then critical), routine (every 15 min), heavy (nightly window), each locked; priority classes, fastest first with ageing, a 50-second run budget, short outside-call timeouts, a circuit breaker with alarm and ticket, crash recording (item 6; suggest a change to R35 / Scheduler)",
-    "why": "Jason 2026-12-09 approved building items 1\u20136 of research/discussions/2026-12-09-batch-stall-and-scheduler.md",
-    "source": "",
-    "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)"
-   },
-   "n": 1163,
-   "at": "2026-12-09T14:30:01Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "new": {
-    "gauge": "area:records",
     "what": "Queue truth, part 1 (item 8): 'Working' only while there's activity; 'Waiting on\u2026' with its reason; late and stalled as flags; priority Critical / Urgent / Due / Routine with the pick order Critical, Urgent, overdue and due date, Routine oldest first; the PM sets a priority on every new ticket; a Special request tag. Drafted by batch, applied by a builder",
     "why": "Jason 2026-12-09: refresh the priorities and statuses, two parts, batch does the heavy lifting; research/discussions/2026-12-09-batch-stall-and-scheduler.md item 8; needs the ADR manager's check (suggest a change to decisions/0179)",
     "source": "",
@@ -4257,7 +4245,18 @@
    "build_brief": "app/lib/DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO rows, beside changesData, via strip()) and writesData(sql)=changesData||seedsData; changesData's callers stay. app/lib/DbUpdates.php::all: add a 'logged' flag from log() (ok=1 and sha1 equals the file's); state 'run' only when logged, or when schema-only (writesData false) and all checks exist; an unlogged data file whose tables exist is 'notrun'. app/lib/DbUpdates.php::autoRun: the 'already there' clear follows that state, so an unlogged data file always runs; the catch on 1050/1060/1061/1091 clears 'already there' only when !writesData(sql), else records ok=0 with the error. app/lib/DbUpdates.php::ranAlready: same rule (logged, or schema-only with checks present). app/admin/sections.php::tv_admin_mod_dbupdates: only the intro note (line ~998) says a file is cleared only by its own log entry; Clear (state==='run' filter) needs no logic edit. Test: apply session adds tools/ test (e.g. test_dbupdates_logged.py/php) for #284's case on the bench: data file with existing tables is not 'run' until logged; schema-only still clears. Follow-up, not in this scope: the 0162 note (decisions/ file, not site) is written by the apply session. Draft questions: DbUpdates/autoRun/all live in app/lib/DbUpdates.php (exists in mirror, not new); log table is db_updates_log (file, sha1, ok, error via DbUpdates::log); the zip check is out of scope.",
    "n": 1562,
    "at": "2026-12-10T01:28:18Z"
+  },
+  {
+   "session": "PM task call (42-261210012503)",
+   "id": 42,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/DbUpdates.php, app/lib/DbCopies.php, app/admin/sections.php::tv_admin_mod_dbupdates",
+    "role": "PM task call"
+   },
+   "n": 1563,
+   "at": "2026-12-10T01:28:20Z"
   }
  ],
- "last_n": 1562
+ "last_n": 1563
 }
