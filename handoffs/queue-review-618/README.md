@@ -36,6 +36,13 @@ by the CEO session (session_01CXLi5ikaekh9wqHbiZfE3e).
   then `python3 research/ai-results/618-queue-review/summarize.py` (proposals.json, proposals.md, the coverage check), and
   message the CEO the path. The CEO reviews first (step 3); nothing is applied before the review is recorded on #618.
 
+## Step 2 result (2026-12-10)
+
+Batch ended 13/13, real cost $3.80. `summarize.py`: 81 new consolidated tickets replacing 364 (15 urgent, 26 due, 40
+routine; none Critical), 63 already done (evidence), 77 no longer needed (why), 121 kept; 625/625 answered, coverage clean;
+24 flags for the CEO (Jason's tickets or exempt ones proposed done or not needed). For the CEO's review:
+`research/ai-results/618-queue-review/proposals.md` (and `proposals.json`). Nothing applied.
+
 ## Next (release 2, a fresh session, after the CEO's recorded review)
 
 1. `TeamRunner::pick` (or `mayWork`) skips `QueueReview::paused($t)` (the Team's backstop; the file was claimed by #628's
