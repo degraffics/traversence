@@ -1,0 +1,39 @@
+{
+    "id": 471,
+    "title": "A ticket at Confirmation gets its verify call, also when it has a Done when and no steps",
+    "why": "End-to-end test, 2026-12-10 04:31 UTC: #367 (the agents' first release, #469, live 04:11) reached Confirmation but no verify call started: TaskCall::onLive returned 'no step to confirm' for a ticket with a Done when and no steps, and it only runs on the Implementation-to-Confirmation move, which #367 made after its Live (its release was named late). Now onLive confirms a ticket against its Done when when it has no steps, and GaugeTasks::advance starts the verify call for a Confirmation ticket that has none since it got there (once per Confirmation: a 'Called a task session (verify' or 'Verify call not started' record ends it). No visitor-visible change.",
+    "proposals": "",
+    "zip": "verify-donewhen.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/GaugeTasks.php": {
+            "sha": "f5834d9b296d71b953563649a9ccc26134ed8be1fbec3991631b45a54375ad6a",
+            "size": 84407,
+            "live_was": "6941e50deafa210ffc2ed39a2dc61eea78f0e77c18b875db286002aae68ebdb7"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "c961da9fe41bd1b0dec9ec3cc776fc740896138beede865f34feca2c54e62b01",
+            "size": 28206,
+            "live_was": "069d3ed77db75007266a5324bdf9701436f103f5e0b39d014ad255a9793aa391"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T04:45:45+00:00",
+            "by": 0,
+            "msg": "Uploaded verify-donewhen.zip: 2 files."
+        }
+    ]
+}
