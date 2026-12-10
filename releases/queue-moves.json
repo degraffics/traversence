@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 621,
-   "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)",
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "n": 1191,
-   "at": "2026-12-09T20:41:32Z"
-  },
-  {
    "id": 622,
    "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)",
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
@@ -4273,7 +4266,15 @@
    },
    "n": 1590,
    "at": "2026-12-10T01:41:25Z"
+  },
+  {
+   "session": "PM task call (370-261210014002)",
+   "id": 370,
+   "scope": "app/admin/control-console.php::TV_WQ_SECTIONS,tv_cb_wq_trow,tv_cb_wq_sections,tv_cb_wq_list,tv_cb_wq_tables, website/js/admin-control.js::WQ_EMPTY,wqtQ,wqtLoad,wqtRow,wqtInit",
+   "build_brief": "Answers to the draft's question: GaugeTasks::STAGES work=planning,building,implementation,confirmation; audit=found,diagnosing,confirmed; resolution=brief,waiting,decided; HOLD='hold' (lib/GaugeTasks.php:482,505). Group keys: needs(resolution waiting, Tier 5), planning, building, implementation, confirmation (audit found/diagnosing/confirmed and resolution brief/decided map by position to planning/building/implementation... decided/confirmed to confirmation), stuck (HOLD or _stale), done. control-console.php: TV_WQ_SECTIONS replaced in place, same [name,say,open,ageCol] tuples, done last, no 7-day wording (tv_cb_wq_tables loops unchanged but gets a count in each summary). tv_cb_wq_trow: section from closed->done, hold/stale->stuck, tier5->needs, else stage group; rows gain raw sort values (idn, atn, duen). tv_cb_wq_sections: rows per group, done newest first, drop the 7-day cut. tv_cb_wq_list: new in keys sort (id,title,stage,role,area,age,due) and dir (asc,desc), whitelisted, stable usort of the filtered rows before paging; counts stay per group (tools.php passes q through, no change). admin-control.js: wqtQ sends sort/dir from sec._wqt; wqtLoad draws th as sortable buttons (aria-sort, click toggles asc/desc, reloads that group); wqtRow unchanged columns; WQ_EMPTY gets entries for the new keys; wqtInit keeps sort across reload; table cards at 390 keep a sort select. Test the apply session adds: tools/queue-table-tests/groups.php (groups, counts, done leaves working list, each sort key both ways, bad key ignored); check at 1280 and 390. Follow-up: a Done archive page for old tickets.",
+   "n": 1591,
+   "at": "2026-12-10T01:41:27Z"
   }
  ],
- "last_n": 1590
+ "last_n": 1591
 }
