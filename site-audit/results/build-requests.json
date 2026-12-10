@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T22:12:33.686Z",
+ "at": "2026-12-10T22:15:20.516Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -360,6 +360,14 @@
    "tier": null,
    "offered_utc": "2026-12-10T21:40:04Z",
    "at_utc": "2026-12-03T19:38:28Z"
+  },
+  {
+   "id": 259,
+   "what": "Suggest a change to 0180 (batch, line 407): six batch specifics",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-10T21:45:02Z",
+   "at_utc": "2026-12-03T20:05:26Z"
   },
   {
    "id": 260,
@@ -2587,7 +2595,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Member advocate, design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the Editor (26) asked for: (1) 'Held · 2 to finish' is jargon: use 'Not ready · 2 to finish'. (2) 'Allow search (they said yes)' is vague: use 'Le…, a new mockup with the changes the Member advocate asked for: The member's side is not drawn: show what a member sees when granted a trial (the notice with the end date, 'no card ne…, design approval from th",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -3829,7 +3837,7 @@
    "returned": "Returned to the queue Dec 10, 22:11 UTC: PM task call (259-261210221003) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -6841,7 +6849,7 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (756-261210221501)",
    "returned": "Returned to the queue Dec 10, 19:19 UTC: PM task call (756-261210191748) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -6928,7 +6936,7 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (759-261210221502)",
    "returned": "Returned to the queue Dec 10, 19:19 UTC: PM task call (759-261210191749) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
@@ -13686,8 +13694,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
-   "returned": "Returned to the queue Dec 10, 22:12 UTC: PM task call (1012-261210221022) was silent on it.",
+   "session": "PM task call (1012-261210221459)",
+   "returned": "Returned to the queue Dec 10, 22:14 UTC: PM task call (1012-261210221233) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -13695,14 +13703,29 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Components, brand CSS, 1280/390 edge-to-edge cards, one Filters dropdown, empty/failure/recovery all drawn: good. Changes: (1) counts must equal rows, the ticket's Done when: toolbar says '3 stalled' but only 2 rows show Stalled (#1012, #904); Filters shows Priority L1 + Special request active yet all 5 rows list and the count line says '3 of 214' while the section says 5. Redraw so the active filters, the row list, the section count and the count line agree. (2) The active 'Stalled' toolbar filter has no removable tag in the tag row, though the empty state names it; draw it. (3) Stalled amber chip and Held status dot are the same amber: give Held or Stalled a distinct treatment, or show a Stalled/Late row where the status isn't Held."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/1012/1012-261210221233-1280.png design/mockups/1012/1012-261210221233-390.png design/mockups/1012/1012-261210221233.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1012 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Chips are .7rem (~11px): raise to at least 12px at 390 and 1280 and check contrast of amber/red on tint (aim 4.5:1). 'Stalled 3 d' and 'Late 2 d' say how long but not of what: add a title/tooltip (e.g. 'No movement for 3 days', 'Due date passed 2 days ago'). 'L2 · High' fine."
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/1012/1012-261210221233-1280.png design/mockups/1012/1012-261210221233-390.png design/mockups/1012/1012-261210221233.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1012 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/1012/1012-261210221233-1280.png design/mockups/1012/1012-261210221233-390.png design/mockups/1012/1012-261210221233.html) for the simplicity veto and the brand's voice; record it: queue.py design 1012 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/1012/1012-261210221233-1280.png design/mockups/1012/1012-261210221233-390.png design/mockups/1012/1012-261210221233.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1012 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/1012/1012-261210221233-1280.png design/mockups/1012/1012-261210221233-390.png design/mockups/1012/1012-261210221233.html) for the admin page as staff see it; record it: queue.py design 1012 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -14141,8 +14164,14 @@
    }
   ],
   "untyped": {
-   "count": 697,
+   "count": 698,
    "last_day": [
+    {
+     "record": 6794,
+     "ticket": 1012,
+     "kind": "incident",
+     "words": "R6: PM task call (1012-261210221233) · task #1012 · 2026-12-10 22:14 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 6781,
      "ticket": 1012,
@@ -14256,12 +14285,6 @@
      "ticket": 787,
      "kind": "incident",
      "words": "R6: PM task call (787-261210213002) · task #787 · 2026-12-10 21:32 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6552,
-     "ticket": 783,
-     "kind": "incident",
-     "words": "0182: ticket #783 · task #783 · 2026-12-10 21:30 UTC · No activity for 12.9 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -14287,7 +14310,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2399,
+   "agent": 2410,
    "escalation": 96,
    "substitution": 505,
    "person": 250,
@@ -14401,7 +14424,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2132,
+    "agent": 2143,
     "escalation": 96,
     "substitution": 237,
     "person": 39,
@@ -14491,7 +14514,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2140,
+    "agent": 2151,
     "escalation": 46,
     "substitution": 346,
     "person": 98,
@@ -14892,7 +14915,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1946,
+    "agent": 1957,
     "escalation": 46,
     "substitution": 163,
     "person": 30,
