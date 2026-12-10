@@ -5,19 +5,6 @@
     "gauge": "area:control-board",
     "priority": "1",
     "due": "2026-12-05",
-    "what": "Board: 'Configuration not read' (gauges.json) so all 23 gauges show 0% and 'not checked yet'",
-    "why": "Jason's screenshot, 2026-12-04 ~16:50 UTC: 'Configuration not read: https://raw.githubusercontent.com/degraffics/traversence/main/site-audit/results/gauges.json couldn't be read'. The file is on main and valid JSON (54 KB, last written 07:17 UTC); the same raw URL answers 200 from outside, so the site's server-side read is failing (timeout, a raw.githubusercontent block or rate limit from the host). Fix: read it through DocsRepo (the GitHub API with the token, cached), keep the last good copy and show its age, and raise a warning (not a blank board) when a read fails.",
-    "done_when": "The board shows the gauges from the last good copy, with its age; a failed read shows a warning naming the cause; tested"
-   },
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "n": 1074,
-   "at": "2026-12-04T16:54:18Z"
-  },
-  {
-   "new": {
-    "gauge": "area:control-board",
-    "priority": "1",
-    "due": "2026-12-05",
     "what": "Active now still lists 37 'Working' rows with ended sessions after #434 (queue truth) went live",
     "why": "Jason's screenshot, ~16:50 UTC, after #434 went live at 16:37: 'Active now 37 \u00b7 a session is working on it', #77 Working 6 d, #158 and #182 Working 2 d and 1 d under ended Builder sessions, #80, #88 and #91 6 d. #434's sweep was meant to return claims whose session ended. Either the sweep hasn't run, it doesn't match these rows (owner 'system \u00b7 role' with an old session recorded), or the panel reads 'Working' from another field. Diagnose from the live records and fix; recorded as a regression of #368.",
     "done_when": "Active now lists only tickets with a live worker and a recent event; the 37 stale rows are returned; tested"
@@ -4218,7 +4205,18 @@
    },
    "n": 1473,
    "at": "2026-12-10T01:01:27Z"
+  },
+  {
+   "session": "PM task call (10-261210010007)",
+   "id": 10,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 10-261210010007: failed \u00b7 the 503 retry belongs in the worker (`workers/crawler/crawler.py::load_batch`), not in a site file. I recorded a \"Split the ticket\" question and set no scope. (cost $0.12) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48444652348",
+    "role": "PM task call"
+   },
+   "n": 1474,
+   "at": "2026-12-10T01:01:46Z"
   }
  ],
- "last_n": 1473
+ "last_n": 1474
 }
