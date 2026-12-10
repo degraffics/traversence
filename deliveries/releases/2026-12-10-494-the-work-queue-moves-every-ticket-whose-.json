@@ -1,0 +1,34 @@
+{
+    "id": 494,
+    "title": "The Work queue moves every ticket whose release is live to Confirmation again (not only the first)",
+    "why": "#628 (Jason, 2026-12-09: 'Fix it as an urgent fix'). The 06:27 UTC release (#476, queue truth) reused GaugeTasks::queue()'s $live (the live releases) as each row's Working flag inside its loop, so from the second ticket on isset($live[$rel]) read a bool: no ticket after the first moved Implementation → Confirmation and no verify call started (#42, #22 since 10:07/09:30). The row's flag is now $active; tools/queue-tests/queue-advance.php reproduces it on MariaDB (3 FAIL before, all pass after).",
+    "proposals": "",
+    "zip": "r628-queue-advance.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/GaugeTasks.php": {
+            "sha": "5bf1bc8e05cd820755225d6818d90c19c71fbb391bee40aabb1b5d5550aa0c12",
+            "size": 95856,
+            "live_was": "dbc295b80a5011269c90aeb5cbce87fb2b7a5c9d3d4b6c3bc289015463be32a9"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T10:54:32+00:00",
+            "by": 0,
+            "msg": "Uploaded r628-queue-advance.zip: 1 files."
+        }
+    ]
+}
