@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CFO (4) (system agent, batch msgbatch_01PMMvhLMTTghVrBrknkw5c3)",
-   "id": 286,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO 4) re-check, second bootstrap batch review (Sonnet, $0.0808; research/ai-results/0182-releases/cfo-286-recheck/cfo-t4-286-recheck.md): CHANGES. All three earlier fixes hold (the -1 refusal booked $0, the late timeout at the real cost, a behaviour test). One blocking test gap: the tick-race test never reached the settle guard (claim and settle shared one row count). Applier fixes the test; third pass follows.",
-    "role": "CFO"
-   },
-   "n": 998,
-   "at": "2026-12-04T02:39:33Z"
-  },
-  {
    "id": 286,
    "record": {
     "kind": "start",
@@ -4309,7 +4298,15 @@
    },
    "n": 1397,
    "at": "2026-12-10T00:41:11Z"
+  },
+  {
+   "session": "PM task call (374-261210004003)",
+   "id": 374,
+   "scope": "app/lib/Releases.php::rule2,agentGate,tier4Review,tier4Gate,ticketTier",
+   "build_brief": "Today tier4Gate runs only when ReleaseKind::territory() names a territory, so a Tier 3-4 ticket with no territory file publishes unreviewed. All in app/lib/Releases.php (ReleaseKind.php unchanged; scope kept to one file, 175 KB so by function). (1) New ticketTier(pdo, r) beside tier4Review: reads wqticket:<id> from site_release_settings, then control_gauge_tasks.tier for it; 0 when none or unreadable. Also a helper ticketExec returning TeamRoster::laneName(pdo, TeamRoster::lane(pdo, row)) for the ticket lane. (2) rule2 and agentGate: when $t3 is empty and ticketTier is 3 or 4, set $t3 = tier so tier4Gate waits for the recorded verdict. (3) tier4Review: add fail to the verdict regex. (4) tier4Gate: area tier takes its executive from the ticket lane (answers the draft: TIER4_EXEC is a const so it stays untouched; okRole uses the lane executive name, falling back to its Tier 4 executive); on verdict fail call withdrawAs(pdo, r, 0, Withdrawn by itself: its Tier 4 review failed) once (skip when already withdrawn) and return a message saying it was withdrawn. Test the apply session adds: tools/money-review-tests/tier4.php extended: Tier 3 ticket release with no territory is held until a verdict; pass publishes; hold holds; fail withdraws once. Follow-up: Tier 5 rulings unchanged.",
+   "n": 1398,
+   "at": "2026-12-10T00:41:13Z"
   }
  ],
- "last_n": 1397
+ "last_n": 1398
 }
