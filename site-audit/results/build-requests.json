@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T22:41:42.656Z",
+ "at": "2026-12-10T22:44:07.128Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -9867,18 +9867,43 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (862-261210224002)",
-   "returned": "",
+   "session": "PM task call (862-261210224341)",
+   "returned": "Returned to the queue Dec 10, 22:43 UTC: PM task call (862-261210224002) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 862 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/862/862-261210224002-1280.png design/mockups/862/862-261210224002-390.png design/mockups/862/862-261210224002.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 862 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/862/862-261210224002-1280.png design/mockups/862/862-261210224002-390.png design/mockups/862/862-261210224002.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 862 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/862/862-261210224002-1280.png design/mockups/862/862-261210224002-390.png design/mockups/862/862-261210224002.html) for the simplicity veto and the brand's voice; record it: queue.py design 862 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/862/862-261210224002-1280.png design/mockups/862/862-261210224002-390.png design/mockups/862/862-261210224002.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 862 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-guest",
+     "name": "Guest advocate (A1)",
+     "ask": "Review the mockup (design/mockups/862/862-261210224002-1280.png design/mockups/862/862-261210224002-390.png design/mockups/862/862-261210224002.html) for the page as a visitor signed out sees it; record it: queue.py design 862 review --role advocate-guest --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/862/862-261210224002-1280.png design/mockups/862/862-261210224002-390.png design/mockups/862/862-261210224002.html) for the admin page as staff see it; record it: queue.py design 862 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -14515,8 +14540,14 @@
    }
   ],
   "untyped": {
-   "count": 742,
+   "count": 743,
    "last_day": [
+    {
+     "record": 7097,
+     "ticket": 862,
+     "kind": "incident",
+     "words": "R6: PM task call (862-261210224002) · task #862 · 2026-12-10 22:43 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 7088,
      "ticket": 863,
@@ -14630,12 +14661,6 @@
      "ticket": 90,
      "kind": "decision",
      "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 6988,
-     "ticket": 90,
-     "kind": "incident",
-     "words": "R6: PM task call (90-261210223004) · task #90 · 2026-12-10 22:33 UTC · claim held after the session ended · evidence: h…"
     }
    ]
   },
@@ -14661,7 +14686,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2556,
+   "agent": 2563,
    "escalation": 96,
    "substitution": 505,
    "person": 251,
@@ -14775,7 +14800,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2289,
+    "agent": 2296,
     "escalation": 96,
     "substitution": 237,
     "person": 40,
@@ -14865,7 +14890,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2295,
+    "agent": 2302,
     "escalation": 46,
     "substitution": 346,
     "person": 99,
@@ -15266,7 +15291,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 2101,
+    "agent": 2108,
     "escalation": 46,
     "substitution": 163,
     "person": 31,
