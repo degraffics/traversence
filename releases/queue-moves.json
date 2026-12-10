@@ -3,13 +3,6 @@
   {
    "session": "PM task call (757-261210191502)",
    "id": 757,
-   "done_when": "The payments checklist (F.2) passes on the test accounts in the sandbox with no call leaving for real; then, on Jason's ruling, MARKET_PAY_ENV=live for the Stripe platform and Square app (F.4, decisions/0135 Step 4a setup), and Jason's one real $4.95 purchase and refund is recorded (#109).",
-   "n": 2929,
-   "at": "2026-12-10T19:16:24Z"
-  },
-  {
-   "session": "PM task call (757-261210191502)",
-   "id": 757,
    "adrs": [
     "0135",
     "0178",
@@ -4329,7 +4322,15 @@
    },
    "n": 3328,
    "at": "2026-12-10T20:31:24Z"
+  },
+  {
+   "session": "PM task call (85-261210203004)",
+   "id": 85,
+   "scope": "website/js/location-scope.js, app/ui/theme-tokens.php, app/ui/header.php, app/ui/gallery-ui.php, app/ui/location-modal.php, website/hub/build.php",
+   "build_brief": "location-scope.js (style string l.248-255): .tv-pbox-in loses outline:none reliance; .tv-pbox:focus-within gets outline:2px solid var(--tv-focus,#C85A17) offset 1px; placeholder #8A7355 -> var(--tv-meta,#6B5A43); line 518 text-[#8A7355] -> text-[#6B5A43]. theme-tokens.php: add one global rule mapping the leftover [class*='text-[#8A7355]'] meta text to var(--tv-meta) (4.5:1 on #EFE3C8) and a shared :focus-visible ring in --tv-focus / --tv-focus-dark on umber. header.php (.tvs-* rules): the '\u203a' and small text using #B45309 as text colour -> var(--tv-link,#92400E) (5.6:1); icon colours stay. gallery-ui.php, location-modal.php, hub/build.php: replace the text uses of #8A7355 with var(--tv-meta). Follow-up (not this release): the ~177 text-[#8A7355] uses in admin pages and remaining js/ files; they are not public views. Test the apply session adds: tools/page-audit contrast test asserting no #8A7355 text colour or #B45309 text on public files in scope, and location-scope.js sets a focus-within outline in --tv-focus; then the page-audit contrast and focus check on live at 1280 and 390.",
+   "n": 3329,
+   "at": "2026-12-10T20:31:25Z"
   }
  ],
- "last_n": 3328
+ "last_n": 3329
 }
