@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T13:35:37.357Z",
+ "at": "2026-12-10T13:55:29.881Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -70,7 +70,7 @@
    "what": "The Ledger tab in Modules: one row per paid account, its cap, spend, bills and source",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-10T12:50:02Z",
+   "offered_utc": "2026-12-10T13:55:05Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -102,7 +102,7 @@
    "what": "M2b: how an order goes: two legs on 0101's fields, a shipping work order with no ship-to comes to us",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-10T12:50:02Z",
+   "offered_utc": "2026-12-10T13:55:05Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -176,38 +176,6 @@
    "tier": null,
    "offered_utc": "2026-12-10T13:35:02Z",
    "at_utc": "2026-12-10T09:30:25Z"
-  },
-  {
-   "id": 887,
-   "what": "Make this a check or rule: A draft sent back (other)",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-10T13:25:01Z",
-   "at_utc": "2026-12-10T13:13:01Z"
-  },
-  {
-   "id": 888,
-   "what": "Make this a check or rule: A draft misreads a value's shape (a list read as a string, null read as empty)",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-10T13:25:01Z",
-   "at_utc": "2026-12-10T13:13:02Z"
-  },
-  {
-   "id": 889,
-   "what": "Make this a check or rule: A draft guesses an API it couldn't see",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-10T13:20:03Z",
-   "at_utc": "2026-12-10T13:13:02Z"
-  },
-  {
-   "id": 890,
-   "what": "Make this a check or rule: A draft makes a table without classing it in staging-tables.php",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-10T13:20:03Z",
-   "at_utc": "2026-12-10T13:13:02Z"
   },
   {
    "id": 891,
@@ -340,7 +308,7 @@
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T12:50:02Z",
+   "offered_utc": "2026-12-10T13:55:05Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -590,7 +558,7 @@
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T12:50:02Z",
+   "offered_utc": "2026-12-10T13:55:05Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -4500,7 +4468,9 @@
    "session": "",
    "returned": "",
    "draft_review": false,
-   "help": [],
+   "help": [
+    "Help request (the Project Manager, from run #2532, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #603: Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix: ai_batches rows 1–22 (failed 2026-12-04/05 on 'could not look at the batch: Couldn't reach Claude \nStage: Planning, idle 24 hours. Priority 4. Lane: Project Manager.\nIts gate still needs: a goal, Done when, a decision attached (or \"No decision applies\").\nIts Unstick ticket, task #646, is idle too.\nDecisions attached: none.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else. (no task call: not built yet: it is in planning, and a verify call is only for a Live ticket (Implementation or Confirmation), #369.)"
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -9479,9 +9449,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Cause (run #1290): overture_bulk's read timed out ('The read operation timed out') while a batch waited on the site; worker 2.17.0 already sends 100 rows and retries once, yet the site's per-row ListingIdentity::resolve plus IntakeStager::stage still can outlast the 120 s read. No earlier draft exists.\nOpenLoads.php::batch: add a time budget (about 80 s from entry, under the worker's 120 s read); resolve and stage rows until it is spent, then stop and return the usual counts plus 'rest' (rows left, from the first unread row) and 'secs' (elapsed). batchKeep stores that result so a resent batch number answers the same without redoing it. Keep the 2000-row cap, and never drop rows silently: 'rest' says what was left.\nloads.php: pass 'rest' and 'secs' through in the reply; log a batch over 60 s with error_log (dataset, key, batch, rows, secs) so a slow town is named in the run's why; the recheck after the reply stays as it is.\nTest: the apply session adds tools/crawler-tests/test_open_loads_budget.php (a batch with a tiny budget returns rest>0 and a resend answers the same; a normal batch returns rest=0).\nFollow-up, out of this scope (not site files): workers/crawler/crawler.py load_batch must send the 'rest' rows again as the next batch, and decide whether the timeout is in the Overture read itself (its own ticket); until then 'rest' is only reported. The alarm clears once a run ends ok and stays clear a day (no manual close).",
+   "build_brief": "OpenLoads::batch: time budget from entry (Thresholds::get('load_batch_budget_secs'), default 80, under the worker's 120 s read); the fold/resolve/stage work runs over rows in chunks until spent, then stops and returns the usual counts plus 'rest' (rows left from the first unread, from the 2000-row slice) and 'secs'; the open_loads totals add only what was done. batchKeep stores that result, so a resent batch number answers the same without redoing it. Rows never dropped silently: 'rest' says what was left. loads.php: pass 'rest' and 'secs' through in the reply; error_log a batch over 60 s (dataset, key, batch, rows, secs). Thresholds.php: new GATES entry load_batch_budget_secs (number, 80, 10-110, seconds), beside draft_max_files; answers the earlier draft's question (file supplied). crawler.py open_load: replace the enumerate loop with a loop that, when a reply carries rest>0, sends the unread rows again as the next batch number (rows[i+done:]), so no row is lost; load_batch unchanged (already retries once). Tests: the apply session adds tools/crawler-tests/test_open_loads_budget.php (budget stops, rest is exact, a resent batch answers the stored result, no budget behaves as before) and a worker test for the resend of rest. Follow-up: geofabrikBatch and other endpoints are out of scope.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 10:40 UTC: PM task call (842-261210103802) was silent on it.",
+   "returned": "Returned to the queue Dec 10, 13:47 UTC: PM task call (842-261210134503) was silent on it.",
    "draft_review": false,
    "help": [],
    "lane": "release-qa-lead",
@@ -10363,7 +10333,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\") · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10744,12 +10714,12 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Cause: 2 'bad-draft' returns by the CEO's draft review: #864 (code did the opposite of its plan: set 'wait' where the plan said red) and #842 (BUDGET_SECS = 80 as a new numeric limit in code, and a hidden dependency on the worker's resend of 'rest'). Both are caught by a person today; DraftCheck has no rule for either.\nDraftCheck.php (RULES const, carried with the file's first lines): add 2 rules: ['0180 §4','A new numeric limit is a Thresholds setting (suggested default and reason, listed in LIMITS), never a constant in code'] and ['R7','The code does what the plan says; when the change alters a reply another component reads (the worker, a page), the draft names that side and ships it first or in the same release'].\ncheck(): after the scope loop, scan each change's NEW block for a newly added numeric constant (const NAME = <number>, or a literal assigned to a name matching /(BUDGET|LIMIT|MAX|SECS|TIMEOUT|CAP)/) absent from its OLD block; return ['questions','<file> adds the limit <NAME> in code: make it a Thresholds setting (decisions/0180 §4)']. Pure, no new setting, so no Tier 4 ruling.\nsystem(): its text carries the new rules via RULES (no extra change expected; check the prompt names RULES' two new lines).\nTested by the apply session adding a tools/ test (DraftCheck::check with a NEW block that adds const BUDGET_SECS = 80 → 'questions'; the same change reading the value from Thresholds → 'pass'; an unchanged existing constant → 'pass').\nFollow-up (not this release): the plan-vs-code contradiction (#864) can't be tested mechanically; the rule line is its only guard until the CEO's review reports a pattern.",
-   "session": "",
+   "session": "Session (session_01CXLi5jTexUzrKFZKEhqX1N)",
    "returned": "Returned to the queue Dec 10, 13:23 UTC: PM task call (887-261210132002) was silent on it.",
    "draft_review": true,
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -10774,12 +10744,12 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Type draft-data-shape (Corrections::TYPES names the logic: DraftCheck's collect carries called signatures; a check uses them as typed).\n1. DraftCheck.php: new const SHAPE_RULE and one more RULES entry ['R7 shape', 'A value is used as its signature types it: a function returning an array or ?type is never read as a string, and null is never read as empty (check null, and use count/foreach for lists)', 'decisions/0182 §2.1, Corrections draft-data-shape'].\n2. collect: new helper calledSignatures(text, read) next to collect finds each Class::method( call in the carried files, reads app/lib/Class.php through the mirror, and stores that method's declaration line and its @return docblock line in ctx['sigs'] (capped by draft_excerpt_lines; a class that can't be read is listed as unread, not guessed).\n3. prompt: adds a SIGNATURES CALLED section (class::method, params, return type) before the files; formatWords tells the drafter to use them as typed and to put any unseen signature under PLAN as Assumes.\n4. check: new helper shapeMisuse(changes, sigs) flags NEW text that casts (string), implodes-as-scalar, trim()s or concatenates a call whose signature returns array, or tests empty() on a call that returns ?type, and returns ['questions', 'file: Class::method returns array/null, read as a string/empty'] so the draft goes back with the reason.\nTest (added by the apply session, tools/draft-tests/): shapeMisuse flags (string)Class::list() on an array return and empty() on a nullable return, passes the typed use; collect's ctx carries the signature; prompt shows it. Done-when: named on #888 with that test.\nFollow-up (not here): other task-call steps (review, apply) reading signatures.",
-   "session": "",
+   "session": "Session (session_01CXLi5jTexUzrKFZKEhqX1N)",
    "returned": "Returned to the queue Dec 10, 13:23 UTC: PM task call (888-261210132002) was silent on it.",
    "draft_review": true,
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -10804,12 +10774,12 @@
    "stage": "building",
    "tier": null,
    "build_brief": "DraftCheck.php only (the draft's own gate; Corrections::TYPES already names 'draft-guessed-api').\n1. New pure DraftCheck::unseenCalls(array $d, array $ctx, callable $read), placed beside check(): lists each Class::method( and new Class( in the NEW blocks of CHANGES; a class is seen when app/lib/<Class>.php is carried (ctx seen/files) or readable on the mirror via $read and defines the method (regex function <name>(); classes the draft adds (new in FILES), PHP built-ins and self/static/parent are skipped.\n2. check(): after the scope test, return ['questions','It calls <Class::method> it was not shown: carry the file.'] when the PLAN or a QUESTION says it could not see/guessed/not visible/unseen (or assumed a file/api/class/method/function/signature), or unseenCalls() is non-empty. Plain 'Assumes:' lines do not trip it.\n3. collect(): for each carried file, find Class:: references, read app/lib/<Class>.php from the mirror and carry unseen ones read-only under $out['context'] (not in files/FILES), bounded by room(), largest dropped first; ctx['seen'] stores path => defined function names.\n4. prompt(): a 'Called, not changeable' heading lists the context files; one rule line: never call a function not shown, ask a question instead.\nTest: the apply session adds tools/batch-tests/draftcheck_test.php cases: Foo::missing() => questions; method present in carried/mirror file => pass; PLAN 'I couldn't see X' => questions; collect carries the called file. Follow-up: none.",
-   "session": "",
+   "session": "Session (session_01CXLi5jTexUzrKFZKEhqX1N)",
    "returned": "Returned to the queue Dec 10, 13:27 UTC: PM task call (889-261210132502) was silent on it.",
    "draft_review": true,
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -10834,12 +10804,12 @@
    "stage": "building",
    "tier": null,
    "build_brief": "DraftCheck.php: RULES gains ['R14 / 0165 §3', 'A new table (CREATE TABLE in a migration or ensure()) is classed in app/lib/staging-tables.php in the same draft', 'decisions/0165 §3']; prompt() already prints RULES, so the drafter sees it. New pure static tableClassed(string $register, array $newTexts, string $table): bool = the table is named quoted in the register text, matches a StagingTables::FOLLOWS_LIKE pattern, or is added by a change to staging-tables.php. check(): after the scope loop and before the risk step, scan each change's NEW text for CREATE TABLE [IF NOT EXISTS] <name>; if any name is unclassed, return ['questions', 'It makes table <name> without classing it in app/lib/staging-tables.php (decisions/0165 §3).']; reads the register via $read('app/lib/staging-tables.php') (200 only; other codes stale). A draft that needs staging-tables.php must name it in its scope; the plan step adds it whenever a ticket makes a table. Corrections.php draft-staging-tables entry already names DraftCheck::RULES, no change. Test (apply session adds it to tools/batch-tests/draftcheck_test.php): a change creating table foo_x without a register entry gives questions; with a staging-tables.php change naming it, or an existing name, or a *_cache name, passes. Follow-up: the collect brief's wording (TaskCall/queue plan step) to add staging-tables.php to scope automatically is left out of this release.",
-   "session": "",
+   "session": "Session (session_01CXLi5jTexUzrKFZKEhqX1N)",
    "returned": "Returned to the queue Dec 10, 13:27 UTC: PM task call (890-261210132502) was silent on it.",
    "draft_review": false,
    "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -11004,7 +10974,7 @@
     "by": {
      "batch draft": 3
     },
-    "logic": "DraftCheck's collect: carry each called function's signature and return type from the live mirror, and a check that the draft uses them as typed",
+    "logic": "DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given",
     "ticket": {
      "id": 888,
      "state": "building",
@@ -11024,7 +10994,7 @@
      "batch draft": 1,
      "draft": 2
     },
-    "logic": "DraftCheck::check: a draft that says it couldn't see a file it calls goes back as questions; the collect carries the called file",
+    "logic": "DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference",
     "ticket": {
      "id": 889,
      "state": "building",
@@ -11310,8 +11280,38 @@
    }
   ],
   "untyped": {
-   "count": 323,
+   "count": 328,
    "last_day": [
+    {
+     "record": 4002,
+     "ticket": 842,
+     "kind": "incident",
+     "words": "R6: PM task call (842-261210134503) · task #842 · 2026-12-10 13:47 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 3995,
+     "ticket": 842,
+     "kind": "incident",
+     "words": "0182: ticket #842 · task #842 · 2026-12-10 13:45 UTC · A fetched batch answer (Dec 10, 13:35 UTC) not applied: no files…"
+    },
+    {
+     "record": 3988,
+     "ticket": 864,
+     "kind": "incident",
+     "words": "0182: Batch (site) · task #864 · 2026-12-10 13:40 UTC · fast draft fast-864-261210134004: the answer could not be saved…"
+    },
+    {
+     "record": 3985,
+     "ticket": 48,
+     "kind": "incident",
+     "words": "0182: ticket #48 · task #48 · 2026-12-10 13:40 UTC · No activity for 12 hours at Building (Priority 3: its stall time i…"
+    },
+    {
+     "record": 3981,
+     "ticket": 887,
+     "kind": "incident",
+     "words": "0182: ticket #887 · task #887 · 2026-12-10 13:37 UTC · A fetched batch answer (Dec 10, 13:23 UTC) not applied: no files…"
+    },
     {
      "record": 3977,
      "ticket": 842,
@@ -11401,44 +11401,14 @@
      "ticket": 842,
      "kind": "incident",
      "words": "0182: ticket #842 · task #842 · 2026-12-10 13:20 UTC · A fetched batch answer (Dec 10, 12:25 UTC) not applied: no files…"
-    },
-    {
-     "record": 3861,
-     "ticket": 698,
-     "kind": "incident",
-     "words": "0182: ticket #698 · task #698 · 2026-12-10 13:10 UTC · No activity for 4.7 hours at Planning (Priority 2: its stall tim…"
-    },
-    {
-     "record": 3860,
-     "ticket": 43,
-     "kind": "incident",
-     "words": "0182: ticket #43 · task #43 · 2026-12-10 13:00 UTC · No activity for 12.7 hours at Building (Priority 3: its stall time…"
-    },
-    {
-     "record": 3859,
-     "ticket": 11,
-     "kind": "incident",
-     "words": "0182: ticket #11 · task #11 · 2026-12-10 12:55 UTC · No activity for 12.2 hours at Building (Priority 3: its stall time…"
-    },
-    {
-     "record": 3823,
-     "ticket": 755,
-     "kind": "incident",
-     "words": "0182: ticket #755 · task #755 · 2026-12-10 12:30 UTC · No activity for 4.1 hours at Planning (Priority 2: its stall tim…"
-    },
-    {
-     "record": 3821,
-     "ticket": 756,
-     "kind": "incident",
-     "words": "0182: ticket #756 · task #756 · 2026-12-10 12:30 UTC · No activity for 4.1 hours at Planning (Priority 2: its stall tim…"
     }
    ]
   },
   "proposals": [
    "mirror-unreadable (4): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
-   "draft-data-shape (3): DraftCheck's collect: carry each called function's signature and return type from the live mirror, and a check that the draft uses them as typed · #888 building",
-   "draft-guessed-api (3): DraftCheck::check: a draft that says it couldn't see a file it calls goes back as questions; the collect carries the called file · #889 building",
+   "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 building",
+   "draft-guessed-api (3): DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference · #889 building",
    "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 building",
    "session-rule (2): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · no ticket yet"
   ]
