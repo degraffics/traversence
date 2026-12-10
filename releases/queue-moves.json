@@ -3,14 +3,6 @@
   {
    "session": "PM task call (6-261209222402)",
    "id": 6,
-   "scope": "app/admin/manifests.php, app/admin/operations-console.php, app/lib/Operations.php, app/lib/Services.php, app/ui/faq.md",
-   "build_brief": "manifests.php: add a 'paidledger' section (Ledger) to the config module beside 'register' and 'costs' ('ledger' is already the Control Board's call table), html renderer tv_admin_mod_paid_ledger.\nOperations.php: new Operations::paidLedger(PDO): one row per paid account from register() and costs(): service, cap, spend this month, bills, source; wraps each service in try so one unreadable row never blanks the table.\nServices.php: reuse Services::all() and PLANS for cap and spend (Claude, SES, Tavily, Places, Railway); no duplicate figures.\noperations-console.php: tv_admin_mod_paid_ledger() draws the rows as a table (cards on phones at 390, tv-bleed) with Bills as a link to the service's billing page and Source naming where the figure comes from (our count, the bill, the .env cap); reads only, no money moves.\nfaq.md: add an entry on the Ledger tab from an admin's view.\nTest: a tools/control-board-tests PHP check that every paid service in register() and Services::PLANS has a row and a cap, plus a 390px no-sideways-scroll look.",
-   "n": 1213,
-   "at": "2026-12-09T22:25:23Z"
-  },
-  {
-   "session": "PM task call (6-261209222402)",
-   "id": 6,
    "record": {
     "kind": "files",
     "body": "app/admin/manifests.php, app/admin/operations-console.php, app/lib/Operations.php, app/lib/Services.php, app/ui/faq.md",
@@ -4296,7 +4288,18 @@
    },
    "n": 1612,
    "at": "2026-12-10T04:23:02Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5j1ycqRpZGYCBop87Q)",
+   "id": 609,
+   "record": {
+    "kind": "decision",
+    "body": "Split into releases (R6): release 1 = behaviour with the words that must change (levels Critical/Urgent/Due/Routine; late and stalled as flags; Working only with activity; Waiting on\u2026 named; the PM's priority on every new ticket; Special request a tag starting Urgent; TeamRunner and the drain pick in that order; Critical dispatched at once and Jason told; the stale Still missing\u2026 fixed). Release 2 = the page (flag chips, Stalled filter, the tag on the row, dead tv_cb_wq_row removed). Mapping (safe twice, old number kept in priority_was): old 1 \u2192 Urgent; 2, 3, unset \u2192 Due with a due date, else Routine; nothing becomes Critical by mapping (Critical emails Jason). Stall times reuse 0182 Settled 1 (1 h, 4 h). Overlaps: #256 replaced by the levels, #262 done (queue.py priority), #377 covered (Working needs activity). Hand-off: handoffs/queue-truth-609/README.md.",
+    "role": "Builder"
+   },
+   "n": 1613,
+   "at": "2026-12-10T04:58:44Z"
   }
  ],
- "last_n": 1612
+ "last_n": 1613
 }
