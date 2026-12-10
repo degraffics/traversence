@@ -2,83 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/GaugeTasks.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
-   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
-   "since": "2026-12-10T05:07:38Z",
-   "expires": "2026-12-10T09:07:38Z",
-   "release": "queue-truth-1.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/ControlGauges.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
-   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
-   "since": "2026-12-10T05:07:38Z",
-   "expires": "2026-12-10T09:07:38Z",
-   "release": "queue-truth-1.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/QueueDispatch.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
-   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
-   "since": "2026-12-10T05:07:38Z",
-   "expires": "2026-12-10T09:07:38Z",
-   "release": "queue-truth-1.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/TeamRunner.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
-   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
-   "since": "2026-12-10T05:07:38Z",
-   "expires": "2026-12-10T09:07:38Z",
-   "release": "queue-truth-1.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/admin/control-console.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
-   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
-   "since": "2026-12-10T05:07:38Z",
-   "expires": "2026-12-10T09:07:38Z",
-   "release": "queue-truth-1.zip",
-   "callers": {}
-  },
-  {
-   "path": "website/admin/api.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
-   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
-   "since": "2026-12-10T05:07:38Z",
-   "expires": "2026-12-10T09:07:38Z",
-   "release": "queue-truth-1.zip",
-   "callers": {}
-  },
-  {
-   "path": "website/js/admin-control.js",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
-   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
-   "since": "2026-12-10T05:07:38Z",
-   "expires": "2026-12-10T09:07:38Z",
-   "release": "queue-truth-1.zip",
-   "callers": {}
-  },
-  {
    "path": "app/lib/DraftCheck.php",
    "functions": [],
    "kind": "change",
@@ -155,9 +78,186 @@
    "expires": "2026-12-10T12:54:20Z",
    "release": "work-queue-phase2-thread-2.zip",
    "callers": {}
+  },
+  {
+   "path": "app/migrations/2026-12-10_system_tickets.sql",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5iaSU7x1KxfTfvcKLb",
+   "why": "release alarm-tickets.zip",
+   "since": "2026-12-10T09:08:14Z",
+   "expires": "2026-12-10T13:08:14Z",
+   "release": "alarm-tickets.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/DailyReport.php",
+   "functions": [
+    "build"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iaSU7x1KxfTfvcKLb",
+   "why": "release alarm-tickets.zip",
+   "since": "2026-12-10T09:08:14Z",
+   "expires": "2026-12-10T13:08:14Z",
+   "release": "alarm-tickets.zip",
+   "callers": {
+    "build": [
+     "website/admin/api/pulse.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/Notify.php",
+   "functions": [
+    "(top)"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iaSU7x1KxfTfvcKLb",
+   "why": "release alarm-tickets.zip",
+   "since": "2026-12-10T09:08:14Z",
+   "expires": "2026-12-10T13:08:14Z",
+   "release": "alarm-tickets.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/ControlAlarms.php",
+   "functions": [
+    "(top)",
+    "escalated",
+    "mail",
+    "notifyOne",
+    "recovered",
+    "redrawTitles"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iaSU7x1KxfTfvcKLb",
+   "why": "release alarm-tickets.zip",
+   "since": "2026-12-10T09:08:14Z",
+   "expires": "2026-12-10T13:08:14Z",
+   "release": "alarm-tickets.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/SystemTickets.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5iaSU7x1KxfTfvcKLb",
+   "why": "release alarm-tickets.zip",
+   "since": "2026-12-10T09:08:14Z",
+   "expires": "2026-12-10T13:08:14Z",
+   "release": "alarm-tickets.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Preflight.php",
+   "functions": [
+    "(top)",
+    "pulseItems",
+    "pulseSteps",
+    "runAll"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iaSU7x1KxfTfvcKLb",
+   "why": "release alarm-tickets.zip",
+   "since": "2026-12-10T09:08:14Z",
+   "expires": "2026-12-10T13:08:14Z",
+   "release": "alarm-tickets.zip",
+   "callers": {
+    "pulseItems": [
+     "app/lib/Operations.php"
+    ],
+    "pulseSteps": [
+     "app/lib/Operations.php"
+    ]
+   }
   }
  ],
  "lapsed": [
+  {
+   "path": "app/lib/GaugeTasks.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
+   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
+   "since": "2026-12-10T05:07:38Z",
+   "expires": "2026-12-10T09:07:38Z",
+   "release": "queue-truth-1.zip",
+   "callers": {},
+   "lapsed": "2026-12-10T09:08:14Z"
+  },
+  {
+   "path": "app/lib/ControlGauges.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
+   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
+   "since": "2026-12-10T05:07:38Z",
+   "expires": "2026-12-10T09:07:38Z",
+   "release": "queue-truth-1.zip",
+   "callers": {},
+   "lapsed": "2026-12-10T09:08:14Z"
+  },
+  {
+   "path": "app/lib/QueueDispatch.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
+   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
+   "since": "2026-12-10T05:07:38Z",
+   "expires": "2026-12-10T09:07:38Z",
+   "release": "queue-truth-1.zip",
+   "callers": {},
+   "lapsed": "2026-12-10T09:08:14Z"
+  },
+  {
+   "path": "app/lib/TeamRunner.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
+   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
+   "since": "2026-12-10T05:07:38Z",
+   "expires": "2026-12-10T09:07:38Z",
+   "release": "queue-truth-1.zip",
+   "callers": {},
+   "lapsed": "2026-12-10T09:08:14Z"
+  },
+  {
+   "path": "app/admin/control-console.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
+   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
+   "since": "2026-12-10T05:07:38Z",
+   "expires": "2026-12-10T09:07:38Z",
+   "release": "queue-truth-1.zip",
+   "callers": {},
+   "lapsed": "2026-12-10T09:08:14Z"
+  },
+  {
+   "path": "website/admin/api.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
+   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
+   "since": "2026-12-10T05:07:38Z",
+   "expires": "2026-12-10T09:07:38Z",
+   "release": "queue-truth-1.zip",
+   "callers": {},
+   "lapsed": "2026-12-10T09:08:14Z"
+  },
+  {
+   "path": "website/js/admin-control.js",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
+   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
+   "since": "2026-12-10T05:07:38Z",
+   "expires": "2026-12-10T09:07:38Z",
+   "release": "queue-truth-1.zip",
+   "callers": {},
+   "lapsed": "2026-12-10T09:08:14Z"
+  },
   {
    "path": "app/lib/DraftCheck.php",
    "functions": [],
@@ -742,101 +842,6 @@
    "release": "pause-1a-3.zip",
    "callers": {},
    "lapsed": "2026-11-28T13:11:02Z"
-  },
-  {
-   "path": "website/admin/crawler-review.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iAy5magAU62jYiAxM",
-   "why": "the Done: status line 24px off the right edge at 390 (#328 withdrawn)",
-   "since": "2026-11-28T03:42:50Z",
-   "expires": "2026-11-28T07:42:50Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-11-28T13:11:02Z"
-  },
-  {
-   "path": "website/admin/crawler-review.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iAy5magAU62jYiAxM",
-   "why": "release pause-1a-2.zip",
-   "since": "2026-11-28T03:43:53Z",
-   "expires": "2026-11-28T08:32:27Z",
-   "release": "pause-1a-3.zip",
-   "callers": {},
-   "lapsed": "2026-11-28T13:11:02Z"
-  },
-  {
-   "path": "app/lib/HubOpening.php",
-   "functions": [
-    "blockOf",
-    "termsDue",
-    "termsOff",
-    "termsRead",
-    "termsWords"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5iAy5magAU62jYiAxM",
-   "why": "ADHS A1: W14 reads the licensed facilities' terms (handoffs/adhs-source.md)",
-   "since": "2026-11-28T01:27:44Z",
-   "expires": "2026-11-28T05:27:44Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-11-28T07:18:31Z"
-  },
-  {
-   "path": "app/lib/HubOpening.php",
-   "functions": [
-    "ensureWorkflow",
-    "pulseSteps"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5iAy5magAU62jYiAxM",
-   "why": "ADHS A1: W14 reads the licensed facilities' terms (handoffs/adhs-source.md)",
-   "since": "2026-11-28T01:27:46Z",
-   "expires": "2026-11-28T05:27:46Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-11-28T07:18:31Z"
-  },
-  {
-   "path": "app/lib/service-defs.php",
-   "functions": [
-    "azdhs"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5iAy5magAU62jYiAxM",
-   "why": "ADHS A1: W14 reads the licensed facilities' terms (handoffs/adhs-source.md)",
-   "since": "2026-11-28T01:27:48Z",
-   "expires": "2026-11-28T05:27:48Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-11-28T07:18:31Z"
-  },
-  {
-   "path": "website/api/crawl/w14.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iAy5magAU62jYiAxM",
-   "why": "ADHS A1: W14 reads the licensed facilities' terms (handoffs/adhs-source.md)",
-   "since": "2026-11-28T01:27:50Z",
-   "expires": "2026-11-28T05:27:50Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-11-28T07:18:31Z"
-  },
-  {
-   "path": "app/migrations/2026-11-28_w14_adhs.sql",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iAy5magAU62jYiAxM",
-   "why": "ADHS A1: W14 reads the licensed facilities' terms (handoffs/adhs-source.md)",
-   "since": "2026-11-28T01:27:52Z",
-   "expires": "2026-11-28T05:27:52Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-11-28T07:18:31Z"
   }
  ]
 }
