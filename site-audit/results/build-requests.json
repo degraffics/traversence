@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T17:07:43.474Z",
+ "at": "2026-12-10T17:08:51.393Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -48,6 +48,14 @@
    "tier": null,
    "offered_utc": "2026-12-10T16:30:02Z",
    "at_utc": "2026-12-04T16:41:39Z"
+  },
+  {
+   "id": 698,
+   "what": "The Control Board shows the gauges from the last good gauges.json, with its age, and names a failed read",
+   "owner": "system · Project Manager",
+   "tier": 2,
+   "offered_utc": "2026-12-10T17:08:00Z",
+   "at_utc": "2026-12-10T08:26:39Z"
   },
   {
    "id": 3,
@@ -303,12 +311,14 @@
    "owner": "system · System Architect",
    "release": "paid-ledger-6.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Ask answered: sections.php is already out of scope (no function of it changes); operations-console.php (114 KB) is carried only as ::tv_ops_ctx plus its first lines. The last draft failed only because it saw manifests.php alone; the shapes are named here. 1) manifests.php: add 'paidledger' => $W('Ledger','chart',[['html','tv_admin_mod_paid_ledger']]) after 'costs' (line 176, config module). 2) operations-console.php::tv_ops_ctx: after the declare line (line 10) add require_once __DIR__.'/paid-ledger-console.php' (sections.php:13 already loads this file); nothing else. 3) lib/PaidLedger.php (new): PaidLedger::rows(PDO) walks Operations::register() (name, price, caps [[label,value,unit,how]], cost, use) and Operations::costs()['services'] (key=>usd, flat plans incl.), each service in its own try; row = name, cap (caps words else use cap), spend (register cost), bills (OutsideServices::COMPANIES[k][3] link labelled Billing), source (provider word, 'Our count only' unless a bill); paid = cost>0, caps, or flat plan; read-only (R29), PHP 8.0 (R37). 4) paid-ledger-console.php (new): tv_admin_mod_paid_ledger(PDO): string draws rows as a table, cards at 390 with tv-bleed, data-out on bill links, empty line with a way forward (R26); copy conventions of tv_admin_mod_costs in operations-console.php. Test the apply session adds: tools/control-board-tests/paid-ledger-test.php (cap, plan-only, throwing service keeps others, free omitted, no writes). Follow-up: faq.md entry (R16) as a short patch in a later part.",
-   "session": "PM task call (6-261210170503)",
+   "session": "",
    "returned": "Returned to the queue Dec 10, 06:26 UTC: PM task call (6-261210062503) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 6-261210170503 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
@@ -4855,7 +4865,7 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (697-261210170800)",
    "returned": "Returned to the queue Dec 10, 17:07 UTC: PM task call (697-261210170501) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -4879,18 +4889,18 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 2,
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 10, 17:07 UTC: PM task call (698-261210170501) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-10T17:08:00Z",
    "late": false
   },
   {
@@ -10684,8 +10694,20 @@
    }
   ],
   "untyped": {
-   "count": 356,
+   "count": 358,
    "last_day": [
+    {
+     "record": 4390,
+     "ticket": 6,
+     "kind": "incident",
+     "words": "0182: PM task call (6-261210170503) · task #6 · 2026-12-10 17:08 UTC · its check failed or it gave no verdict: PR creat…"
+    },
+    {
+     "record": 4389,
+     "ticket": 6,
+     "kind": "outcome",
+     "words": "Task call 6-261210170503: failed · PR create failed twice (GitHub GraphQL error), so paid-ledger-6.zip is on branch cla…"
+    },
     {
      "record": 4379,
      "ticket": 698,
@@ -10793,18 +10815,6 @@
      "ticket": 760,
      "kind": "incident",
      "words": "R6: PM task call (760-261210165001) · task #760 · 2026-12-10 16:52 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4234,
-     "ticket": 683,
-     "kind": "incident",
-     "words": "R6: PM task call (683-261210165001) · task #683 · 2026-12-10 16:52 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4230,
-     "ticket": 761,
-     "kind": "incident",
-     "words": "R6: PM task call (761-261210165002) · task #761 · 2026-12-10 16:52 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -10830,13 +10840,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1165,
+   "agent": 1173,
    "escalation": 86,
    "substitution": 395,
    "person": 211,
    "governance": 113
   },
-  "agent_share": 0.708,
+  "agent_share": 0.709,
   "days": [
    {
     "day": "2026-11-27",
@@ -10944,7 +10954,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 898,
+    "agent": 906,
     "escalation": 86,
     "substitution": 153,
     "person": 0,
@@ -11034,7 +11044,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 910,
+    "agent": 918,
     "escalation": 41,
     "substitution": 270,
     "person": 68,
@@ -11426,7 +11436,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 716,
+    "agent": 724,
     "escalation": 41,
     "substitution": 104,
     "person": 0,
