@@ -4,17 +4,6 @@
    "session": "PM task call (14-261210010502)",
    "id": 14,
    "record": {
-    "kind": "files",
-    "body": "app/lib/ClientOrders.php, app/lib/WorkOrders.php, website/admin/client-order.php, app/admin/tools.php, app/ui/faq.md",
-    "role": "PM task call"
-   },
-   "n": 1490,
-   "at": "2026-12-10T01:08:16Z"
-  },
-  {
-   "session": "PM task call (14-261210010502)",
-   "id": 14,
-   "record": {
     "kind": "result",
     "body": "Plan set with function names from handoffs/order-management-m2.md; live mirror not readable here, so the draft must re-check against it",
     "role": "PM task call"
@@ -4237,7 +4226,18 @@
    "build_brief": "The ticket's words name only the W3 part (ControlAlarms::partName), not which alarm; the live alarm row isn't in the mirror, so the brief targets W3's own lines. 1) Preflight.php 'sources' need (line ~79) reads ours(source_facts): empty or stale raises 'Sources read regularly (W3)' red, which stays down on a fresh or idle store; change ours() and that need so an empty source_facts table is 'na/waits' (its fallback is 'waits') when the crawler line rw:crawler is ok, and only a table that is missing or stale past its days is red. 2) ControlAlarms.php (w3:offregion raise, ~line 1363, and the clear path): the warning must clear once off-region sources are paused or read; check it closes itself instead of repeating. 3) Alarm text names the cause and one action so the ticket words are specific. Tested by the apply session adding tools/ test (preflight W3 sources: empty table is not red; alarm clears and is not re-raised within a day). Follow-up: if the live alarm is another key (check control_alarms for proc W3), the apply session records a question 'Split the ticket' rather than guessing.",
    "n": 1889,
    "at": "2026-12-10T10:56:39Z"
+  },
+  {
+   "session": "PM task call (864-261210105502)",
+   "id": 864,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/Preflight.php, app/lib/ControlAlarms.php",
+    "role": "PM task call"
+   },
+   "n": 1890,
+   "at": "2026-12-10T10:56:41Z"
   }
  ],
- "last_n": 1889
+ "last_n": 1890
 }
