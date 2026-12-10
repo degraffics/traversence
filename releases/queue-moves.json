@@ -4,18 +4,6 @@
    "session": "PM task call (374-261209224501)",
    "id": 374,
    "record": {
-    "kind": "end",
-    "body": "plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.6
-   },
-   "n": 1234,
-   "at": "2026-12-09T22:46:20Z"
-  },
-  {
-   "session": "PM task call (374-261209224501)",
-   "id": 374,
-   "record": {
     "kind": "outcome",
     "body": "Task call 374-261209224501: done \u00b7 scope (app/lib/Releases.php, app/lib/ReleaseKind.php, tools/money-review-tests/tier4.php) and build brief recorded on #374 (cost $0.18) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48423512414",
     "role": "PM task call"
@@ -4295,7 +4283,18 @@
    },
    "n": 1633,
    "at": "2026-12-10T05:43:42Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 628,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 verdict (CEO, 0180 \u00a71 operational boundary adjustment) on Thresholds collect_per_day: set to its ceiling 50, from the suggested 3. Evidence: every ticket still drafting used its 3 collect calls by 01:40 UTC today (#3, #4, #6, #8, #11, #13, #14, #21, #22, #42, #48, #370-#374), so no draft ran from 01:45 to 06:30 UTC and would not until 00:00 UTC. The per-day cap adds no loop protection of its own: loops stay bounded by draft_max (3 drafts a ticket) and the collect-failure escalation (TaskCall::MAX_FAILS, 0182 \u00a72.4), and collect_running_max (3 at once) still paces Max usage. Prior Ruling Check: implements Jason's 'only waiting for work to be done, no sitting' (2026-12-09) and his removal of the day cap ('Yes, remove the cap and fix it', 2026-12-09); Thresholds per 0163. Undo: Thresholds \u2192 collect_per_day \u2192 Reset (default 3). COO/CTO may overturn.",
+    "role": "CEO"
+   },
+   "n": 1634,
+   "at": "2026-12-10T06:14:26Z"
   }
  ],
- "last_n": 1633
+ "last_n": 1634
 }
