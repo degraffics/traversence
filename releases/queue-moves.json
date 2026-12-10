@@ -4,17 +4,6 @@
    "session": "PM task call (10-261210194503)",
    "id": 10,
    "record": {
-    "kind": "question",
-    "body": "Ticket #10 touches no site file (app/, website/, trvgo/). The fix is the worker's load_batch in workers/crawler/crawler.py (line 465): retry once on timeout only, never on an HTTP answer; add 502/503/504 waits like GEOFABRIK_WAITS (line 3726), safe because OpenLoads::batch keeps batch results (loads-reply). Test: workers/crawler/tests/test_load_batches.py. Who decides: Project Manager - re-scope #10 as a worker (workers/crawler) ticket, or confirm no site change is wanted.",
-    "role": "PM task call"
-   },
-   "n": 3059,
-   "at": "2026-12-10T19:46:08Z"
-  },
-  {
-   "session": "PM task call (10-261210194503)",
-   "id": 10,
-   "record": {
     "kind": "files",
     "body": "none of the site; workers/crawler/crawler.py::load_batch",
     "role": "PM task call"
@@ -4297,7 +4286,14 @@
    },
    "n": 3458,
    "at": "2026-12-10T20:56:12Z"
+  },
+  {
+   "session": "PM task call (107-261210205507)",
+   "id": 107,
+   "goal": "Protects the Launch Checklist's Safety item (0181 \u00a71 gate 4, as mapped in handoffs/adr-manager/ticket-decisions-after-triage.md row 107) and the launch itself: measures the server under real traffic, unmeasured today, so Brief D's hosting call (#135) rests on numbers (research/launch-plan-jan1-2026-11-26.md \u00a71 Load, \u00a74 B.6, \u00a78)",
+   "n": 3459,
+   "at": "2026-12-10T20:56:14Z"
   }
  ],
- "last_n": 3458
+ "last_n": 3459
 }
