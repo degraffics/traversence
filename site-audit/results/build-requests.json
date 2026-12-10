@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T20:17:45.881Z",
+ "at": "2026-12-10T20:18:57.626Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -2892,13 +2892,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (162-261210201521)",
-   "returned": "Returned to the queue Dec 10, 20:14 UTC: PM task call (162-261210201220) was silent on it.",
+   "session": "PM task call (162-261210201827)",
+   "returned": "Returned to the queue Dec 10, 20:17 UTC: PM task call (162-261210201521) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 01",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 PNGs plus HTML: cards, brand SVG icons, no sideways scroll at 390 are fine, and failure/recovery a…, a new mockup with the changes the Editor (26) asked for: (1) 'Day 19 of 14 from tracked delivery' is confusing; write 'Reported 5 days after the 14-day limit'. (2) The upload e…, ",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -2906,24 +2906,14 @@
      "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390 PNGs plus HTML: cards, brand SVG icons, no sideways scroll at 390 are fine, and failure/recovery are drawn. Change: (1) the staff record page has no tv_command_strip (R15: Back + short name left, Close/menu right), so draw it. (2) Approve credit memo / Approve refund / Decline need a data-confirm gate (R24) drawn, with a required reason on Decline. (3) State lines should show the suggested action, edit and more icons (R23); only a lone edit icon is shown. (4) Draw the state where the customer reports past 14 days (the rule told before send, which the caption promises). (5) Recovery 'Try again' is a default blue link; use the brand link or button style. (6) Disabled Send report is faint; say why it is disabled."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/162/162-261210201220-1280.png design/mockups/162/162-261210201220-390.png design/mockups/162/162-261210201220.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 162 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: (1) 'Day 19 of 14 from tracked delivery' is confusing; write 'Reported 5 days after the 14-day limit'. (2) The upload error tells iPhone users with .heic photos to use JPG/PNG with no way forward (R26); accept HEIC and convert it, or say how to switch the camera to JPG. (3) Disabled button and 13px grey meta text need checked contrast (disabled at 50% opacity looks below 4.5:1); make the disabled reason readable. (4) 'Finance is reviewing' should say who to contact if there is no answer in 24 hours. Headings, labels and reading level are otherwise fine."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/162/162-261210201220-1280.png design/mockups/162/162-261210201220-390.png design/mockups/162/162-261210201220.html) for the simplicity veto and the brand's voice; record it: queue.py design 162 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/162/162-261210201220-1280.png design/mockups/162/162-261210201220-390.png design/mockups/162/162-261210201220.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 162 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-guest",
-     "name": "Guest advocate (A1)",
-     "ask": "Review the mockup (design/mockups/162/162-261210201220-1280.png design/mockups/162/162-261210201220-390.png design/mockups/162/162-261210201220.html) for the page as a visitor signed out sees it; record it: queue.py design 162 review --role advocate-guest --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Guest advocate (A1)'s changes: The mockup never shows a signed-out visitor. Draw: (1) a customer who is not signed in and opens an order link from an email, who should get a sign-in step that returns to the Report form (no dead end, R26). (2) A guest-checkout order with no account reporting a problem, and how they get the answer ('here and by email' assumes an account). (3) A visible link to the Terms rule for each kind, since a visitor has no other way to read it."
     }
    ],
    "offered_utc": "",
@@ -7263,7 +7253,9 @@
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 10, 20:17 UTC: PM task call (770-261210201501) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 770-261210201501 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -11626,8 +11618,20 @@
    }
   ],
   "untyped": {
-   "count": 583,
+   "count": 585,
    "last_day": [
+    {
+     "record": 5821,
+     "ticket": 770,
+     "kind": "incident",
+     "words": "0182: PM task call (770-261210201501) · task #770 · 2026-12-10 20:17 UTC · its check failed or it gave no verdict: its …"
+    },
+    {
+     "record": 5818,
+     "ticket": 162,
+     "kind": "incident",
+     "words": "R6: PM task call (162-261210201521) · task #162 · 2026-12-10 20:17 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 5811,
      "ticket": 770,
@@ -11735,18 +11739,6 @@
      "ticket": 628,
      "kind": "incident",
      "words": "0182: PM task call (628-261210195640) · task #628 · 2026-12-10 20:03 UTC · its check failed or it gave no verdict: plan…"
-    },
-    {
-     "record": 5697,
-     "ticket": 628,
-     "kind": "outcome",
-     "words": "Task call 628-261210195640: failed · plan move and collect call are live and #370 is drafted, but #372, #373 and #374 a…"
-    },
-    {
-     "record": 5694,
-     "ticket": 370,
-     "kind": "incident",
-     "words": "0182: PM task call (370-261210195640) · task #370 · 2026-12-10 20:03 UTC · its check failed or it gave no verdict: rele…"
     }
    ]
   },
@@ -11772,13 +11764,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1885,
+   "agent": 1895,
    "escalation": 95,
    "substitution": 478,
    "person": 211,
    "governance": 116
   },
-  "agent_share": 0.767,
+  "agent_share": 0.768,
   "days": [
    {
     "day": "2026-11-27",
@@ -11886,7 +11878,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1618,
+    "agent": 1628,
     "escalation": 95,
     "substitution": 210,
     "person": 0,
@@ -11976,7 +11968,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1627,
+    "agent": 1637,
     "escalation": 45,
     "substitution": 323,
     "person": 68,
@@ -12377,7 +12369,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1433,
+    "agent": 1443,
     "escalation": 45,
     "substitution": 140,
     "person": 0,
