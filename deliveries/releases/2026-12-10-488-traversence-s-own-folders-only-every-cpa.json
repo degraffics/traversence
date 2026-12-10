@@ -1,0 +1,64 @@
+{
+    "id": 488,
+    "title": "Traversence's own folders only: every cPanel call and file action past the site refuses other sites' folders",
+    "why": "Jason, 2026-12-09 (research/discussions/2026-12-09-batch-stall-and-scheduler.md, Boundary; #633, replaced by #746): other sites on the Bluehost account (m2servcore.com in public_html/website_b4762934, the other website_* folders) are not ours and are never touched; ours are only public_html/traversence/, public_html/traversence/trvgo/, /home4/degraff1/staging.trvgo.us/ and /home4/degraff1/traversence-private/. New app/lib/AccountBoundary.php holds that list once and resolves every path (../ walked, links followed) before judging it. CPanel::uapi/api2 check every call before sending: a write, move, delete, new folder, document root or cron line outside the four is refused with the reason and nothing changes; Fileman reads may look inside the home and only report; a cron edit or removal checks the line already there is ours. StagingSite's folders and file writes, the claim and company documents' folders (CLAIM_STORAGE, COMPANY_DOC_STORAGE) pass the same check; staging's fallback place inside public_html/staging.trvgo.us is no longer offered. StrayFolders' report says the folders are another site's and offers nothing to do. Proved by tools/hostfolders-tests/account-boundary.php (60 checks). Recorded as decisions/0069's note of 2026-12-09. No visitor-visible change.",
+    "proposals": "",
+    "zip": "account-boundary.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/StrayFolders.php": {
+            "sha": "cc932b38174777e8d22a11dba0a0e2bcf7e606f1972ae143f95a9628e0c04136",
+            "size": 7617,
+            "live_was": "16dae79380fec258ab1f8f284d85e532eeccd348334bb9fc6ab106874454cc00"
+        },
+        "app/lib/CompanyIdentity.php": {
+            "sha": "47c8b2118cab2a6defd205d8f6086910036ce44d1717c798fed7f8adde56f0d4",
+            "size": 20511,
+            "live_was": "6a075bc07dc31a9e8ad6dbb1ee2d4a02b205a8db84dc7c83a6d21b2b2077da93"
+        },
+        "app/lib/StagingSite.php": {
+            "sha": "aaa86672522dc64e41244cefc5a4d336622109acb63b0598b6469a0b41a40800",
+            "size": 109222,
+            "live_was": "055bc62152c6f33af47327a2332468e06187fd83d6b4c1494f180de0396c97cf"
+        },
+        "app/lib/AccountBoundary.php": {
+            "sha": "7af51036ddb0869e227c8d96f805c3a19a27dffff480127671ddccec3e183340",
+            "size": 11348,
+            "live_was": null
+        },
+        "app/lib/Claims.php": {
+            "sha": "b87f13945a118c4de93d96b4486c0ef2ed97e4d697aa727a80036b4fb29889bc",
+            "size": 71053,
+            "live_was": "3230ce2465cf580388aa53881cc2d82bb920864a17222af45957ab8d0e535528"
+        },
+        "app/lib/CPanel.php": {
+            "sha": "0f5129d77a700141f442fde74fca7c468c6b9e35e24136e42df26ba41b304b45",
+            "size": 10984,
+            "live_was": "9bbdf399fc2eba7a6acc1422022fb6307df4971a05709a01aefe8c60be43a37d"
+        },
+        "app/lib/Store.php": {
+            "sha": "55b507c605c4dc3f8316530b7f1c50f88c824aa852aec2e0a3c9a7e59792eb03",
+            "size": 29248,
+            "live_was": "9503b7dfcff70819b862a2f6d105439b7c59f4067f0d6f185db4e190e4e2a541"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T09:49:47+00:00",
+            "by": 0,
+            "msg": "Uploaded account-boundary.zip: 7 files."
+        }
+    ]
+}
