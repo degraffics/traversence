@@ -45,8 +45,7 @@ jobs:
           node-version: '20'
       - name: Playwright and Chromium
         run: |
-          npm install --no-save --no-audit --no-fund playwright@1.48.2
-          npx playwright install --with-deps chromium
+          bash tools/page-audit/pw-install.sh   # help plan G28: the deps step can fail on a runner whose apt sees no Ubuntu archive
       - name: Read the pages (read-only)
         env:
           SITE: https://traversence.com

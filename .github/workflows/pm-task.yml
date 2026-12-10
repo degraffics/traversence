@@ -80,8 +80,7 @@ jobs:
           TICKET: ${{ github.event.client_payload.ticket }}   # G16: its releases and sandbox checks in live-read/ticket.json
           OUT: live-read
         run: |
-          npm install --no-save --no-audit --no-fund playwright@1.48.2
-          npx playwright install --with-deps chromium
+          bash tools/page-audit/pw-install.sh   # help plan G28: the deps step can fail on a runner whose apt sees no Ubuntu archive
           for wait in 0 60 180; do
             sleep $wait
             code=0; node tools/page-audit/live-read.mjs || code=$?
