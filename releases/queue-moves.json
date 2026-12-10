@@ -4,17 +4,6 @@
    "session": "PM task call (603-261210192002)",
    "id": 603,
    "record": {
-    "kind": "question",
-    "body": "No site file is left to change: (1) pm_task_calls is already in Switches::DEFS (default off) and TaskCall::on() reads it, so it lists on System Configuration \u2192 Switches; (2) the data fix is a one-off migration (app/migrations, needing a release data_reason), and handoffs/help-intake-2026-12-10.md says the 22 answers were applied (moves 1607, 1834) and ai_batches rows 1-22 were not read. Project Manager: read ai_batches 1-22 and the switch on the live site; if both hold, close #603 as done, else reopen with the one data-fix migration (UPDATE ai_batches SET status='sent', tries=0, next_at=UTC_TIMESTAMP() WHERE id<=22 AND status='failed', backup first) as a release, not a draft.",
-    "role": "PM task call"
-   },
-   "n": 2972,
-   "at": "2026-12-10T19:21:50Z"
-  },
-  {
-   "session": "PM task call (603-261210192002)",
-   "id": 603,
-   "record": {
     "kind": "result",
     "body": "Read the mirror: switch already registered; ticket likely done; question recorded",
     "role": "PM task call"
@@ -4346,7 +4335,14 @@
    "goal": "Protects the Founder's attention and the Tier 5 route (R5: money/revenue decisions reach Jason): Jason is told only what he must act on (Tier 5 Decision Briefs, live-harm alerts, the daily digest; decisions/0182 Settled 6, 0171 \u00a77 note #743) through the site's own email, FounderMail (R19), run by the founder_mail_tick job (Scheduler.php).",
    "n": 3371,
    "at": "2026-12-10T20:36:11Z"
+  },
+  {
+   "session": "PM task call (704-261210203501)",
+   "id": 704,
+   "done_when": "Scheduler page shows founder_mail_tick ran on its 10-minute schedule and the FounderMail log shows one message sent, proven via #614's release; each kind FounderMail sends is one Jason must act on (Tier 5 brief, live-harm Critical, daily digest/batch) and carries only what he needs to act, with its link (R21).",
+   "n": 3372,
+   "at": "2026-12-10T20:36:13Z"
   }
  ],
- "last_n": 3371
+ "last_n": 3372
 }
