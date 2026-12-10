@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "what": "The PM calls a session for one task: Task Brief, pm-task dispatch, pm-task.yml, results on the ticket (0182 release 2)",
-   "record": {
-    "kind": "decision",
-    "body": "Scope added (Jason, 2026-12-04 ~02:25 UTC: 'System agents are supposed to be able to ask for session help if needed, so why is that not being followed?'). Live code: TeamRunner::sessionAsks lists agents' session requests (team_runs proposals with route 'session'), but only for a report. Nothing delivers them, STEP_AI gives a session rung only to 'stall', and the runner works only on staging behind the team_runner switch. Release 2 takes an agent's help request (0180's escalation flow: agent \u2192 PM \u2192 approval by tier) as a trigger: the PM obtains the approval, starts a task session with a brief, and the answer comes back on the ticket to the asking agent. Each agent step whose code may fall short gets a session rung, starting with tier4-money. Interim: the session manager reads sessionAsks and help requests on each event and answers only those.",
-    "role": ""
-   },
-   "n": 986,
-   "at": "2026-12-04T02:24:28Z"
-  },
-  {
    "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
    "id": 286,
    "ask": "For the Release & QA Lead: is the team_runner switch on, on staging? The system's CFO step (TeamRunner 'tier4-money') only runs there when it is (TeamRunner.php:9, SWITCH='team_runner'). It can't be read from here read-only: live-read.yml reads only the live site, and the switch lives in staging's own settings (System Configuration -> Switches, on staging). Evidence so far: no CFO (4) verdict has appeared on #286 since the PM's ask. If the switch is off, the CFO never ran on #286, and #286 (with #293 behind it) stays blocked.",
@@ -4317,7 +4306,18 @@
    "build_brief": "app/lib/VendorDefaultAccount.php (new): vendorAccount(pdo, name): [id,label]|null. Real API: QuickBooksPay::call(PDO,method,path,?body,array query,requestId) returns decoded JSON array, throws RuntimeException; QuickBooksPay::query() is private, so use call(pdo,'GET','query',null,['query'=>\"select * from Vendor where DisplayName = '...'\"]) with the name cleaned as createBill does (strip : and \", max 100, quotes escaped). Read the vendor's default expense account only from the field the sandbox returns (QuickBooks's Vendor API may expose none; candidates unconfirmed): none = null. If found, call(pdo,'GET','account/<id>') and require Active; label 'number \u00b7 name'. Mock env returns a fixed pair; any Throwable = null (read-only). app/lib/VendorBills.php::toQuickBooks: inside the withEnv closure ask the helper first, else self::account($pdo); createBill reads only [0] and [1] of the array (id, label), so passing [id,label] is safe and QuickBooksPay.php stays untouched; event text says vendor's own or the setting. ::settingsCard: one line saying a vendor's own category is used first. faq.md: R16 entry. Test the apply session adds: tools/order-tests/m1b.php (mock: vendor pair first, null falls back to setting, error falls back). Follow-up, not in this scope: the 'Posts to' note on the Vendor line is in admin/client-order.php (large, line ~778), and 'Done when' (sandbox shows the field) needs a person's sandbox check.",
    "n": 1385,
    "at": "2026-12-10T00:36:39Z"
+  },
+  {
+   "session": "PM task call (21-261210003502)",
+   "id": 21,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/VendorDefaultAccount.php, app/lib/VendorBills.php, faq.md",
+    "role": "PM task call"
+   },
+   "n": 1386,
+   "at": "2026-12-10T00:36:41Z"
   }
  ],
- "last_n": 1385
+ "last_n": 1386
 }
