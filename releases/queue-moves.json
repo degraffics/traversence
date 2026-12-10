@@ -5,18 +5,6 @@
    "id": 1012,
    "design": {
     "kind": "review",
-    "role": "content-editor",
-    "verdict": "changes",
-    "note": "Chips are .7rem (~11px): raise to at least 12px at 390 and 1280 and check contrast of amber/red on tint (aim 4.5:1). 'Stalled 3 d' and 'Late 2 d' say how long but not of what: add a title/tooltip (e.g. 'No movement for 3 days', 'Due date passed 2 days ago'). 'L2 \u00b7 High' fine."
-   },
-   "n": 3875,
-   "at": "2026-12-10T22:11:30Z"
-  },
-  {
-   "session": "PM task call (1012-261210221022)",
-   "id": 1012,
-   "design": {
-    "kind": "review",
     "role": "advocate-staff-views",
     "verdict": "pass",
     "note": "Staff see level and flags at a glance, filter then clear, and recovery from failed counts is one button. Only condition: the count mismatch named by the UI/UX reviewer must be fixed since staff trust the counts."
@@ -4397,7 +4385,18 @@
    },
    "n": 4274,
    "at": "2026-12-10T23:21:55Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i8AuNyeKBaWHJLqXB)",
+   "id": 770,
+   "record": {
+    "kind": "answer",
+    "body": "Help intake r4 (releases/help-plan.json, G32): scope call 770-261210201501 filled Done when and decisions 0179, 0180, 0182 (moves 3227-3228, applied) but wrote its goal (move 3232) after its own 'end' record (3231). QueueDispatch::sweep returns a claim whose last record is its 'end' at once, so the goal was refused as a move from a call that no longer held the ticket (live control_gauge_task_git 3232: 'a task call never moves stages\u2026'), and the gate check failed the call for 'a goal'. The machinery's, not the ticket's. The Project Manager starts one fresh scope call to record the goal; G32 fixes the order.",
+    "role": "Session"
+   },
+   "n": 4275,
+   "at": "2026-12-10T23:21:57Z"
   }
  ],
- "last_n": 4274
+ "last_n": 4275
 }
