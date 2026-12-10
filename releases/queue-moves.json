@@ -5,19 +5,6 @@
     "gauge": "area:control-board",
     "priority": "1",
     "due": "2026-12-06",
-    "what": "Staging collation done right: align the compared columns' collation (migration, safe twice) so StagingSync's index is used",
-    "why": "#367's Tier 4 (Release & QA bootstrap batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J): FAIL, because #433's partial COLLATE fixes the error but defeats the index. #433 stays live since the old code failed nightly. Fix: one collation on both sides (utf8mb4_unicode_ci) by a migration safe to run twice, guarded through information_schema (R34), then drop the per-query COLLATE.",
-    "done_when": "The nightly full pass runs clean and uses its index (EXPLAIN shows it); migration tested twice"
-   },
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "n": 1065,
-   "at": "2026-12-04T16:41:31Z"
-  },
-  {
-   "new": {
-    "gauge": "area:control-board",
-    "priority": "1",
-    "due": "2026-12-06",
     "what": "Queue truth (#434): its 3 Tier 4 conditions: Undo for approve, R3a never extends a Tier 5 ruling, data_reason exemption stated",
     "why": "#368's Tier 4 (Release & QA bootstrap batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J): pass with 3 conditions, recorded on #368. #434 went live before they were met.",
     "done_when": "Each condition is in code with a test, and Release & QA rechecks and records a pass"
@@ -4228,7 +4215,18 @@
    },
    "n": 1464,
    "at": "2026-12-10T00:56:59Z"
+  },
+  {
+   "session": "PM task call (10-261210010007)",
+   "id": 10,
+   "record": {
+    "kind": "start",
+    "body": "collect call: naming files for 503 retry",
+    "role": "PM task call"
+   },
+   "n": 1465,
+   "at": "2026-12-10T01:01:01Z"
   }
  ],
- "last_n": 1464
+ "last_n": 1465
 }
