@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (367-261209233003)",
-   "id": 367,
-   "record": {
-    "kind": "end",
-    "body": "plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 1265,
-   "at": "2026-12-09T23:31:36Z"
-  },
-  {
    "session": "PM task call (47-261209233004)",
    "id": 47,
    "record": {
@@ -4295,7 +4283,15 @@
    },
    "n": 1664,
    "at": "2026-12-10T06:31:24Z"
+  },
+  {
+   "session": "PM task call (14-261210063002)",
+   "id": 14,
+   "scope": "app/lib/ClientOrders.php::legs,boardState,deliverables, app/lib/WorkOrders.php::goesTo,legWords,moveItems, app/ui/faq.md",
+   "build_brief": "Live mirror checked: legs, goesTo, legWords don't exist; boardState (ClientOrders.php:989) Delivery block l.1005-1020 reads only stage/item status, so Order #12 (Will Call) says 'Ready for pickup at our shop' before Receive. No migration; fields already there (order_work_orders.delivery/status/carrier/tracking, order_lines.ship_style/ship_carrier/tracking).\nClientOrders::legs (new, beside boardState): leg 1 = first work order out and not received (vendor's leg: At the vendor, Ready at <vendor> for us to collect, On its way to us with carrier/tracking); leg 2 after Receive = item ship style (Pick Up, Courier, Drop Ship) with carrier and tracking. No work order: as before.\nClientOrders::boardState: Delivery block takes its word and sentence from legs() instead of the stage-only reading; ready/pickup wording only after Receive.\nClientOrders::deliverables: a shipping work order with no ship-to comes to us (leg 1 ends at our shop), not to the client.\nWorkOrders::goesTo (new, beside moveItems): where a work order's goods go (us or client) from delivery + ship_to; WorkOrders::legWords (new): the plain words for a work order's status/carrier/tracking.\nWorkOrders::moveItems: use goesTo so a no-ship-to shipping WO's 'shipped' doesn't mark client items shipped; the will_call/internal/local rule stays.\napp/ui/faq.md: update the order-delivery entries from a visitor's view (vendor leg, then ours).\nTest: apply session adds tools/order-tests/m2b.php (Order #12 reads 'at the vendor' until Receive then 'Pick Up'; shipping WO without ship-to; no-WO order unchanged).\nFollow-up, left out: website/admin/client-order.php and app/admin/tools.php (large; they only render boardState's word/sentence, so need no change).",
+   "n": 1665,
+   "at": "2026-12-10T06:31:32Z"
   }
  ],
- "last_n": 1664
+ "last_n": 1665
 }
