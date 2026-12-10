@@ -3,16 +3,6 @@
   {
    "id": 218,
    "record": {
-    "kind": "start",
-    "body": "Batch msgbatch_01G6c2ea53bRELSFajpyra5w submitted. Model(s): claude-sonnet-5-5. Jobs: rqa-t4-vetted-refusal. Estimated cost: $0.02 (--max-usd 2.00)."
-   },
-   "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
-   "n": 1046,
-   "at": "2026-12-04T05:45:48Z"
-  },
-  {
-   "id": 218,
-   "record": {
     "kind": "result",
     "body": "Batch msgbatch_01G6c2ea53bRELSFajpyra5w ended 2026-12-04T05:46:39.757806+00:00. Cost for this ticket's jobs: $0.0144. BLANK: 0.\nOutput: research/ai-results/0182-releases/rqa-vetted/rqa-t4-vetted-refusal.md.\n[rqa-t4-vetted-refusal] VERDICT: CHANGES\n\nPass:\n- Releases.php:refusedAtPublish: the demotion to staged touches only a vetted, unpaused release, and it clears vetted_by and vetted_at. No unchecked release is published. publish() is still the only path to live, and nothing here calls it.\n- Releases.php:autoPublish: it now returns refusedAtPublish() on a RuntimeException. Nothing in the diff calls publish() or autoPublish() again, so the code itself has no re-entry or loop.\n- Releases.php:refusedAtPublish: the ticket uses a deduped key (pub-refused:<id>) and is wrapped in try/catch with error_log. A GaugeTasks failure "
    },
@@ -4256,7 +4246,18 @@
    },
    "n": 1445,
    "at": "2026-12-10T00:53:28Z"
+  },
+  {
+   "session": "PM task call (370-261210005003)",
+   "id": 370,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 370-261210005003: done \u00b7 scope (control-console.php with 5 named functions, admin-control.js) and build brief recorded on #370; tools.php dropped as unneeded, faq.md left as a follow-up (cost $0.21) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48443212530",
+    "role": "PM task call"
+   },
+   "n": 1446,
+   "at": "2026-12-10T00:54:05Z"
   }
  ],
- "last_n": 1445
+ "last_n": 1446
 }
