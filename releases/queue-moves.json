@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (90-261210223004)",
-   "id": 90,
-   "scope": "app/lib/Billing.php, app/lib/ShortCodes.php, app/lib/CartPlans.php, website/shop/index.php, website/qr/manage.php, website/api/go-codes.php, website/api/plans.php",
-   "build_brief": "Billing.php: add the QR plan (user, 1495/mo, 11940/yr = 8 months, so planPrice/quote get a yearly override instead of x10) and a per-location Maps add-on (setup 12500 once + 5000/mo, listing plans Basic and up) to PLANS/ADDONS, charged via start/addAddon/charge/quote on QuickBooksPay sandbox (R29 guardReal). ShortCodes.php::startTrial,memberPlan: QR plan active when a paid QR subscription exists (trial path stays until billing opens). CartPlans.php::add,groups,pay: accept the QR plan and Maps add-on lines (qty = locations; setup shown as a due-now line). shop/index.php: QR plan (month/year) and Maps cards with Add to cart for the right account. qr/manage.php: Start the QR plan opens the cart/card entry. api/go-codes.php plan_add: pass cycle year and the new items. Test: apply session adds tools/order-tests/test_plans_qr_maps.php (sandbox purchase as test account, order in records, no real money). Follow-up: which items sell Jan 1 is Brief D; Orders listing of subscription orders if the records page needs it.",
-   "n": 3991,
-   "at": "2026-12-10T22:31:53Z"
-  },
-  {
    "session": "PM task call (1023-261210223006)",
    "id": 1023,
    "adrs": [
@@ -4459,7 +4451,18 @@
    },
    "n": 4390,
    "at": "2026-12-10T23:36:55Z"
+  },
+  {
+   "session": "PM task call (721-261210233501)",
+   "id": 721,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 721-261210233501: done \u00b7 gate decisions attached (0070, 0108, 0163, 0172, 0180, 0182); goal and Done when already present, left untouched (cost $0.16) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48673769231",
+    "role": "PM task call"
+   },
+   "n": 4391,
+   "at": "2026-12-10T23:37:01Z"
   }
  ],
- "last_n": 4390
+ "last_n": 4391
 }
