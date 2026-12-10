@@ -4,22 +4,6 @@
    "session": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
    "new": {
     "gauge": "area:releases",
-    "what": "Release watch: a live release is byte-checked as soon as its sync lands, not at releases_tick's next run (help plan G27)",
-    "why": "releases_tick's cron line drifted to */21 and BeforeAfter::tickPace never re-reads it once its remembered pace matches; the 3-way sync's commit isn't an event the site hears, so a byte check waits up to 21 minutes (R38: events, not timers).",
-    "source": "releases/help-plan.json G27; #628",
-    "goal": "A live harm: tickets wait up to 21 minutes after their sync for Done (R38)",
-    "goal_words": "A live harm: tickets wait up to 21 minutes after their sync for Done (R38)",
-    "level": "urgent",
-    "done_when": "A release reads Live, byte-checked within a couple of minutes of its Sync commit; tickPace's test puts a drifted line back; releases-pull.php runs the release watch."
-   },
-   "take": true,
-   "n": 3718,
-   "at": "2026-12-10T21:33:04Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
-   "new": {
-    "gauge": "area:releases",
     "what": "Runners: Playwright installs without failing on an image whose apt can't see the Ubuntu archive (help plan G28)",
     "why": "On some ubuntu-26.04 runners apt-get update reaches only packages.microsoft.com, so 'playwright install --with-deps' can't find its fonts and the after look or live read fails (runs 48575613534, 48567484418, 48642148895); beforeafter.yml's retries run apt under timeout and can leave dpkg's lock.",
     "source": "releases/help-plan.json G28; #628",
@@ -4343,7 +4327,18 @@
    },
    "n": 4117,
    "at": "2026-12-10T22:52:24Z"
+  },
+  {
+   "session": "PM task call (618-261210225001)",
+   "id": 618,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 618-261210225001: done \u00b7 six design-review verdicts recorded on #618: ui-ux, content-editor and staff-views asked for changes; cognitive-load, editorial and business-owner passed. (cost $0.13) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48666383672",
+    "role": "PM task call"
+   },
+   "n": 4118,
+   "at": "2026-12-10T22:52:59Z"
   }
  ],
- "last_n": 4117
+ "last_n": 4118
 }
