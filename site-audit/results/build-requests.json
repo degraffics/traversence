@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T18:10:33.106Z",
+ "at": "2026-12-10T18:15:30.763Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -78,7 +78,7 @@
    "what": "The migration runner never marks a data migration as applied when it hasn't run",
    "owner": "system · System Architect",
    "tier": 4,
-   "offered_utc": "2026-12-10T17:10:03Z",
+   "offered_utc": "2026-12-10T18:15:03Z",
    "at_utc": "2026-12-10T08:26:38Z"
   },
   {
@@ -88,6 +88,14 @@
    "tier": 2,
    "offered_utc": "2026-12-10T18:10:02Z",
    "at_utc": "2026-12-10T08:26:39Z"
+  },
+  {
+   "id": 708,
+   "what": "Delivery records read live within minutes of each sync, so faq.md releases aren't blocked",
+   "owner": "system · System Architect",
+   "tier": 3,
+   "offered_utc": "2026-12-10T18:15:03Z",
+   "at_utc": "2026-12-10T08:26:41Z"
   },
   {
    "id": 3,
@@ -3059,7 +3067,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -3086,7 +3094,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -3146,7 +3154,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -3357,7 +3365,7 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (218-261210181503)",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
@@ -4079,9 +4087,11 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "Two files; live list already is per-group folds (config/wq 'list' in tools.php passes the query through to tv_cb_wq_list, so no third file). control-console.php: replace const TV_WQ_SECTIONS (just above tv_cb_wq_v12, a constant: replace it in place with tv_cb_wq_sections' edit) with groups needs, planning, building, implementation, confirmation, stuck, done (done last, no '7 days' wording; same [name,say,open,ageCol] tuples). tv_cb_wq_trow: section = closed->done, hold/stale->stuck, Tier 5 waiting->needs, else the stage group by position in GaugeTasks::STAGES (work/audit/resolution map by index; GaugeTasks::HOLD='hold'); rows gain raw sort values (id,title,stage index,role,area,age,due). tv_cb_wq_sections: array_fill_keys follows the new keys; done sorts by close time; others by existing rank. tv_cb_wq_list: whitelisted sort and dir (asc/desc) applied by stable usort after the filter, before paging; sec=counts keeps counting per group, done included, all groups return a count. tv_cb_wq_tables: each fold summary shows its count. admin-control.js: wqtQ sends sort/dir from sec._wqt; wqtRow/wqtInit header cells become buttons with aria-sort that toggle and reload that group; a sort select on cards at 390; wqtLoad/WQ_EMPTY gain the new keys; wqtCounts fills each group's count. Test the apply session adds: tools/queue-table-tests/groups.php (groups, done leaves working list, count per group, every column sorts asc/desc, bad sort key ignored); check at 1280 and 390. Draft questions: HOLD='hold' confirmed (lib/GaugeTasks.php:482,505); GaugeTasks::stageName exists and trow calls it; tools.php passes q unchanged (confirmed). Answer to the whole-function question: yes, whole-function replacement of the four PHP functions as named. Follow-up, not this release: sorting across groups at once.",
-   "session": "PM task call (370-261210180237)",
+   "session": "",
    "returned": "Returned to the queue Dec 10, 17:37 UTC: PM task call (370-261210173502) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 370-261210180237 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "",
    "ready": false,
    "priority": 2,
@@ -4377,7 +4387,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (628-261210181502)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -4948,7 +4958,7 @@
    "priority": 2,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T17:10:03Z",
+   "offered_utc": "2026-12-10T18:15:03Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -5261,21 +5271,23 @@
    "was": "task",
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #270.",
    "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 3,
-   "build_brief": "",
-   "session": "PM task call (708-261210181001)",
-   "returned": "",
+   "build_brief": "Task #708: Delivery records read live within minutes of each sync, so faq.md releases aren't blocked\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #270. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Live harm (R5): deliveries.py verify runs only in site-audit.yml (twice a day, 07:17/19:17 UTC clock + 08:47/20:47 cron), so a byte-live release stays pending and zipcheck's others_pending blocks every faq.md release (R16); example #407, byte-live but pending on 2026-12-03. Source: ticket words (research/ai-results/618-queue-review/apply.json, #618 queue review); decisions/0161 §6 (claims released\nDone when: A release's delivery record (deliveries/*.json) reads live within minutes of its sync finishing, with no site-audit run in between; a following faq.md release is no longer blocked by others_pending.\nDecisions: 0161 Check-out for site files: the page manager; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 18:13 UTC: PM task call (708-261210181206) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 2,
-   "hold": "Still missing: a decision attached (or \"No decision applies\") · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-10T18:15:03Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -5810,13 +5822,13 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (727-261210181001)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 18:14 UTC: PM task call (727-261210181258) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6620,13 +6632,15 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (755-261210181002)",
-   "returned": "",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 18:12 UTC: PM task call (755-261210181002) was silent on it.",
+   "help": [
+    "Help request: task call 755-261210181002 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a decision attached (or \"No decision applies\") · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -9733,7 +9747,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -9799,7 +9813,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -9954,7 +9968,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -9981,7 +9995,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10008,7 +10022,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10035,7 +10049,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10062,7 +10076,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10089,7 +10103,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10122,7 +10136,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\") · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10149,7 +10163,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\") · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10416,7 +10430,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10906,8 +10920,80 @@
    }
   ],
   "untyped": {
-   "count": 464,
+   "count": 476,
    "last_day": [
+    {
+     "record": 4987,
+     "ticket": 22,
+     "kind": "incident",
+     "words": "0182: ticket #22 · task #22 · 2026-12-10 18:15 UTC · No activity for 4.7 hours at Confirmation (Priority 2: its stall t…"
+    },
+    {
+     "record": 4984,
+     "ticket": 727,
+     "kind": "incident",
+     "words": "R6: PM task call (727-261210181258) · task #727 · 2026-12-10 18:14 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 4975,
+     "ticket": 370,
+     "kind": "incident",
+     "words": "0182: release t370-queue-groups.zip · task #370 · 2026-12-10 18:13 UTC · Live (t370-queue-groups.zip) without a byte-ch…"
+    },
+    {
+     "record": 4974,
+     "ticket": 370,
+     "kind": "incident",
+     "words": "0182: PM task call (370-261210180237) · task #370 · 2026-12-10 18:13 UTC · its check failed or it gave no verdict: the …"
+    },
+    {
+     "record": 4973,
+     "ticket": 370,
+     "kind": "outcome",
+     "words": "Task call 370-261210180237: failed · the machinery: the live site could not be read by the job's live read (3 tries ove…"
+    },
+    {
+     "record": 4972,
+     "ticket": 708,
+     "kind": "incident",
+     "words": "R6: PM task call (708-261210181206) · task #708 · 2026-12-10 18:13 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 4964,
+     "ticket": 727,
+     "kind": "outcome",
+     "words": "Task call 727-261210181001: done · the ticket's goal, Done when and decisions (0178, 0180, 0181, 0182) are recorded. Th…"
+    },
+    {
+     "record": 4962,
+     "ticket": 755,
+     "kind": "incident",
+     "words": "0182: PM task call (755-261210181002) · task #755 · 2026-12-10 18:12 UTC · its check failed or it gave no verdict: goal…"
+    },
+    {
+     "record": 4961,
+     "ticket": 755,
+     "kind": "outcome",
+     "words": "Task call 755-261210181002: failed · goal, Done when and decision 0181 are recorded on #755. One question is open: no d…"
+    },
+    {
+     "record": 4960,
+     "ticket": 727,
+     "kind": "incident",
+     "words": "R6: PM task call (727-261210181001) · task #727 · 2026-12-10 18:12 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 4953,
+     "ticket": 755,
+     "kind": "incident",
+     "words": "R6: PM task call (755-261210181002) · task #755 · 2026-12-10 18:12 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 4947,
+     "ticket": 708,
+     "kind": "incident",
+     "words": "R6: PM task call (708-261210181001) · task #708 · 2026-12-10 18:12 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 4939,
      "ticket": 760,
@@ -10955,78 +11041,6 @@
      "ticket": 803,
      "kind": "outcome",
      "words": "Task call 803-261210180501: failed · Goal, Done when and decisions 0145, 0181 and 0180 are recorded on #803. One questi…"
-    },
-    {
-     "record": 4918,
-     "ticket": 804,
-     "kind": "incident",
-     "words": "0182: PM task call (804-261210180503) · task #804 · 2026-12-10 18:07 UTC · its check failed or it gave no verdict: goal…"
-    },
-    {
-     "record": 4917,
-     "ticket": 804,
-     "kind": "outcome",
-     "words": "Task call 804-261210180503: failed · goal, Done when and decisions 0058, 0181 recorded on #804. One question is open: w…"
-    },
-    {
-     "record": 4916,
-     "ticket": 372,
-     "kind": "incident",
-     "words": "R6: PM task call (372-261210180613) · task #372 · 2026-12-10 18:07 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4910,
-     "ticket": 804,
-     "kind": "incident",
-     "words": "R6: PM task call (804-261210180503) · task #804 · 2026-12-10 18:07 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4905,
-     "ticket": 803,
-     "kind": "incident",
-     "words": "R6: PM task call (803-261210180501) · task #803 · 2026-12-10 18:06 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4895,
-     "ticket": 372,
-     "kind": "incident",
-     "words": "0182: ticket #372 · task #372 · 2026-12-10 18:06 UTC · A fetched batch answer (Dec 10, 17:34 UTC) not applied: no files…"
-    },
-    {
-     "record": 4885,
-     "ticket": 762,
-     "kind": "incident",
-     "words": "0182: PM task call (762-261210180001) · task #762 · 2026-12-10 18:03 UTC · its check failed or it gave no verdict: gate…"
-    },
-    {
-     "record": 4884,
-     "ticket": 762,
-     "kind": "outcome",
-     "words": "Task call 762-261210180001: failed · gate fields filled; one question open on naming release #490 for #42 and on ticket…"
-    },
-    {
-     "record": 4881,
-     "ticket": 764,
-     "kind": "incident",
-     "words": "0182: PM task call (764-261210180007) · task #764 · 2026-12-10 18:02 UTC · its check failed or it gave no verdict: goal…"
-    },
-    {
-     "record": 4880,
-     "ticket": 764,
-     "kind": "outcome",
-     "words": "Task call 764-261210180007: failed · goal, Done when and decisions 0172, 0176, 0181 and 0182 are recorded. One question…"
-    },
-    {
-     "record": 4879,
-     "ticket": 762,
-     "kind": "incident",
-     "words": "R6: PM task call (762-261210180001) · task #762 · 2026-12-10 18:02 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4872,
-     "ticket": 765,
-     "kind": "incident",
-     "words": "R6: PM task call (765-261210180008) · task #765 · 2026-12-10 18:02 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -11052,13 +11066,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1431,
+   "agent": 1453,
    "escalation": 89,
    "substitution": 403,
    "person": 211,
    "governance": 114
   },
-  "agent_share": 0.744,
+  "agent_share": 0.747,
   "days": [
    {
     "day": "2026-11-27",
@@ -11166,7 +11180,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1164,
+    "agent": 1186,
     "escalation": 89,
     "substitution": 161,
     "person": 0,
@@ -11256,7 +11270,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1175,
+    "agent": 1197,
     "escalation": 41,
     "substitution": 275,
     "person": 68,
@@ -11648,7 +11662,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 981,
+    "agent": 1003,
     "escalation": 41,
     "substitution": 109,
     "person": 0,
