@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T22:10:58.108Z",
+ "at": "2026-12-10T22:12:33.686Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -3825,8 +3825,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #259: Suggest a change to 0180 (batch, line 407): six batch specifics\nWhy: Just in time, analysis not code, Haiku first, one pass, output budgets sized, applied or discarded within 48 h (CEO's review 19:54, session-manager.md:741-746; no Jason words). Set: batch drafts, sessions verify (Jason 2026-11-28, builder-playbook.md:10). The CTO's lane. (source: Proposed in decisions/0181 note lines 315-323 (marked NOT in force by #1941, Jason ~20:20 UTC: suggest, not invent); ADR manager's check 2026-12-03 ~20:05)\nGoal: Protects the money: keeps batch spend inside Jason's $50/month Batch API ceiling (decisions/0180 note ~line 306, Jason 2026-12-03 ruling A) and the AI cap (R36) by deciding whether six batch rules (just in time, analysis not code, Haiku first, one pass, sized output budgets, applied or discarded within 48 h) become a decision. Source: decisions/0181 note (proposed, not in force); builds on builder\nDone when: The CTO's tier has accepted or rejected each of the six batch rules in 0180 (recorded on the ticket, citing the ADR line changed or none); if accepted, 0180's batch section states them and tools/batch/batch.py enforces them (or notes it does not).\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (259-261210221003)",
-   "returned": "Returned to the queue Dec 10, 20:42 UTC: PM task call (259-261210204007) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:11 UTC: PM task call (259-261210221003) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -9049,8 +9049,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (832-261210221002)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:11 UTC: PM task call (832-261210221002) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -13686,8 +13686,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1012-261210221022)",
-   "returned": "Returned to the queue Dec 10, 22:09 UTC: PM task call (1012-261210220721) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:12 UTC: PM task call (1012-261210221022) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -13695,29 +13695,14 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1012/1012-261210220721-1280.png design/mockups/1012/1012-261210220721-390.png design/mockups/1012/1012-261210220721.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1012 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Components, brand CSS, 1280/390 edge-to-edge cards, one Filters dropdown, empty/failure/recovery all drawn: good. Changes: (1) counts must equal rows, the ticket's Done when: toolbar says '3 stalled' but only 2 rows show Stalled (#1012, #904); Filters shows Priority L1 + Special request active yet all 5 rows list and the count line says '3 of 214' while the section says 5. Redraw so the active filters, the row list, the section count and the count line agree. (2) The active 'Stalled' toolbar filter has no removable tag in the tag row, though the empty state names it; draw it. (3) Stalled amber chip and Held status dot are the same amber: give Held or Stalled a distinct treatment, or show a Stalled/Late row where the status isn't Held."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/1012/1012-261210220721-1280.png design/mockups/1012/1012-261210220721-390.png design/mockups/1012/1012-261210220721.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1012 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/1012/1012-261210220721-1280.png design/mockups/1012/1012-261210220721-390.png design/mockups/1012/1012-261210220721.html) for the simplicity veto and the brand's voice; record it: queue.py design 1012 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/1012/1012-261210220721-1280.png design/mockups/1012/1012-261210220721-390.png design/mockups/1012/1012-261210220721.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1012 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/1012/1012-261210220721-1280.png design/mockups/1012/1012-261210220721-390.png design/mockups/1012/1012-261210220721.html) for the admin page as staff see it; record it: queue.py design 1012 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Chips are .7rem (~11px): raise to at least 12px at 390 and 1280 and check contrast of amber/red on tint (aim 4.5:1). 'Stalled 3 d' and 'Late 2 d' say how long but not of what: add a title/tooltip (e.g. 'No movement for 3 days', 'Due date passed 2 days ago'). 'L2 · High' fine."
     }
    ],
    "offered_utc": "",
@@ -13767,7 +13752,7 @@
    "why": "#48's collect call failed and #14's plan left client-order.php out: the 318 KB page's Files and versions and Shipping sections are inline template and CSS with no function or file to name (help plan G10).",
    "source": "releases/help-plan.json G10; ADR check: open (no decision sets the page's file layout; follows app/ui/pack-form.php's partial pattern and app/ui/cost-tab.php's tv_cost_css(); decisions/0101, 0107, 0129 govern the page and are unchanged)",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "order-partials.zip",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
@@ -14156,8 +14141,26 @@
    }
   ],
   "untyped": {
-   "count": 694,
+   "count": 697,
    "last_day": [
+    {
+     "record": 6781,
+     "ticket": 1012,
+     "kind": "incident",
+     "words": "R6: PM task call (1012-261210221022) · task #1012 · 2026-12-10 22:12 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 6777,
+     "ticket": 832,
+     "kind": "incident",
+     "words": "R6: PM task call (832-261210221002) · task #832 · 2026-12-10 22:11 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6774,
+     "ticket": 259,
+     "kind": "incident",
+     "words": "R6: PM task call (259-261210221003) · task #259 · 2026-12-10 22:11 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 6754,
      "ticket": 1013,
@@ -14259,24 +14262,6 @@
      "ticket": 783,
      "kind": "incident",
      "words": "0182: ticket #783 · task #783 · 2026-12-10 21:30 UTC · No activity for 12.9 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 6551,
-     "ticket": 782,
-     "kind": "incident",
-     "words": "0182: ticket #782 · task #782 · 2026-12-10 21:30 UTC · No activity for 12.9 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 6550,
-     "ticket": 781,
-     "kind": "incident",
-     "words": "0182: ticket #781 · task #781 · 2026-12-10 21:30 UTC · No activity for 12.9 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 6549,
-     "ticket": 780,
-     "kind": "incident",
-     "words": "0182: ticket #780 · task #780 · 2026-12-10 21:30 UTC · No activity for 12.9 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -14302,13 +14287,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2390,
+   "agent": 2399,
    "escalation": 96,
    "substitution": 505,
-   "person": 249,
+   "person": 250,
    "governance": 116
   },
-  "agent_share": 0.799,
+  "agent_share": 0.8,
   "days": [
    {
     "day": "2026-11-27",
@@ -14416,10 +14401,10 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2123,
+    "agent": 2132,
     "escalation": 96,
     "substitution": 237,
-    "person": 38,
+    "person": 39,
     "governance": 107
    }
   ],
@@ -14506,10 +14491,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2131,
+    "agent": 2140,
     "escalation": 46,
     "substitution": 346,
-    "person": 97,
+    "person": 98,
     "governance": 56
    },
    {
@@ -14907,10 +14892,10 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1937,
+    "agent": 1946,
     "escalation": 46,
     "substitution": 163,
-    "person": 29,
+    "person": 30,
     "governance": 49
    },
    {
