@@ -1,0 +1,34 @@
+{
+    "id": 468,
+    "title": "A ticket's task-call failures count only its task calls, not the batch's outage incidents",
+    "why": "End-to-end test, 2026-12-10 02:21 UTC: #367's approved draft got 'Apply call not started: escalated: 2 task calls failed on it (decisions/0182 §2.4)' (record 2953). Its two rule-0182 incidents are both the batch's, not task calls: record 1151 (2026-12-05, Couldn't reach Claude, getaddrinfo) and record 1958 (2026-12-09, the answer-path bug fixed in #441). TaskCall::failures() and its fails_since counted every rule-0182 incident; they now count only the task calls' own (who_ref 'PM task call (…'), as collectFailures() already does. No visitor-visible change.",
+    "proposals": "",
+    "zip": "taskcall-fails.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TaskCall.php": {
+            "sha": "c094527edddeaec1d1bd03c8a5ea29cc666319e119337e0ebb99b53459aa740a",
+            "size": 27313,
+            "live_was": "44e06d8f860f8d1afb577a48c3a61f06fd6db014e405c786e4160921c78422cc"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T02:43:16+00:00",
+            "by": 0,
+            "msg": "Uploaded taskcall-fails.zip: 1 files."
+        }
+    ]
+}
