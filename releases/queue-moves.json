@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (891-261210163003)",
-   "id": 891,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 891-261210163003: failed \u00b7 apply_draft refused: the draft's fingerprint for app/lib/TaskCall.php (107ba334\u2026) doesn't match the live file (e2db9acf\u2026), so it needs a redraft on the live copy. (cost $0.08) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48593514650",
-    "role": "PM task call"
-   },
-   "n": 2123,
-   "at": "2026-12-10T16:31:49Z"
-  },
-  {
    "session": "PM task call (4-261210163002)",
    "id": 4,
    "record": {
@@ -4197,7 +4186,18 @@
    "build_brief": "TaskCall::parseOutcome accepts a 4th status 'waiting' ('Task call <call>: waiting \u00b7 <event>').\nTaskCall::outcome: for a verify call, 'waiting' frees the ticket, files no incident and no help request, and records 'Verify not yet observable: waits on <event>' (a decision, marker NOT_YET); failures() counts incidents only, so it never counts toward the 2-failure escalation (0182 \u00a72.4).\nTaskCall::onEvent(pdo, event) (new, beside onLive): starts a verify call (start 'verify') for each Live ticket whose latest marker waits on that event and has no later verify call; one start per ticket (R38).\nTaskCall::decide: a waiting marker alone never trips 'already had its call' or escalation.\nTaskCall::briefFrom (verify lines): a part needing a named event not yet run ends 'RESULT: waiting \u2014 <event>', not fail.\napp/scripts/staging_night_tick.php: after the night state is saved (and on its early exits that finish the pass), call TaskCall::onEvent($pdo,'staging_night_tick').\nTest the apply session adds: tools/ test for parseOutcome waiting, no incident/failures() unchanged, onEvent starts exactly one verify, escalation still at 2 real failures.\nFollow-up (out of scope): .github/workflows/pm-task.yml must post 'RESULT: waiting' as 'Task call <id>: waiting \u00b7 <event>'; named wait events beyond the nightly pass.",
    "n": 2522,
    "at": "2026-12-10T17:51:31Z"
+  },
+  {
+   "session": "PM task call (222-261210175002)",
+   "id": 222,
+   "record": {
+    "kind": "question",
+    "body": "Which mechanism forces the reset? revert.php's own comment contradicts itself (password_hash lock 'too destructive', then 'rely on session invalidation + forgot-password flow'); no decision sets it (searched decisions/, faq.md, handoffs/: 0012 only names email_revert and session_version; the 'Section 20.1' it cites is not in decisions/). Options: (a) set a must_reset flag checked at login, (b) invalidate password_hash and send the forgot-password link, (c) accept session invalidation only and correct the comment. Suggest a change to decisions/0012: record the choice. Decider: Tier 4 security executive (high-risk auth area, R20). #227 touches the same file; sequence after it.",
+    "role": "PM task call"
+   },
+   "n": 2523,
+   "at": "2026-12-10T17:51:36Z"
   }
  ],
- "last_n": 2522
+ "last_n": 2523
 }
