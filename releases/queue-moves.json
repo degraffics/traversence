@@ -3,17 +3,6 @@
   {
    "session": "PM task call (843-261210111502)",
    "id": 843,
-   "record": {
-    "kind": "start",
-    "body": "plan step started",
-    "role": "PM task call"
-   },
-   "n": 1905,
-   "at": "2026-12-10T11:16:03Z"
-  },
-  {
-   "session": "PM task call (843-261210111502)",
-   "id": 843,
    "scope": "app/lib/StagingSync.php::passTable, app/scripts/staging_night_tick.php",
    "build_brief": "Changes: (1) app/lib/StagingSync.php::passTable: wrap each of the two key queries (live-vs-base, base-vs-live) in try/catch; on a throw error_log table and message, add 'error_sql' (int count) to the returned counts, and carry on with the keys found, so one table's SQL failure never stops the pass. (2) app/scripts/staging_night_tick.php: wrap each passTable call and each followTables call in try/catch (log table and message, continue); keep failed tables and messages in the 'night' state (errors list) and echo them; exit non-zero only when every table failed, so a partly good night is marked ran and the alarm clears. Answers: no open questions. Test: the apply session adds tools/staging-tests/night_isolation.php (one table's query throws, the rest still pass, state holds the errors, exit 0; all tables fail, exit 1). Follow-up: none.",
    "n": 1906,
@@ -4313,7 +4302,14 @@
    },
    "n": 2304,
    "at": "2026-12-10T17:10:56Z"
+  },
+  {
+   "session": "PM task call (872-261210171001)",
+   "id": 872,
+   "goal": "Protects the money line and live checkout/payments: stop the 'Checkout and payments' alarm (task #839) from flapping, so the payments duty (decisions/0171 \u00a77 note of 2026-12-10: payments is live harm) stays up; serves the Money item of the Launch Checklist (decisions/0181 \u00a71 item 5, R5).",
+   "n": 2305,
+   "at": "2026-12-10T17:11:06Z"
   }
  ],
- "last_n": 2304
+ "last_n": 2305
 }
