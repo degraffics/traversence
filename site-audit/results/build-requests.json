@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T16:55:46.114Z",
+ "at": "2026-12-10T16:58:00.019Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -160,6 +160,22 @@
    "tier": null,
    "offered_utc": "2026-12-10T16:55:04Z",
    "at_utc": "2026-12-10T08:30:03Z"
+  },
+  {
+   "id": 800,
+   "what": "Unstick task #276: Incident: Accuracy: the CEO said the IT Manager (11) was on standby (~20:45 UTC)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T08:40:04Z"
+  },
+  {
+   "id": 801,
+   "what": "Unstick task #278: Incident: Tier escalation: the CEO asked Jason to OK a delivery-record data fix (~20:52 UTC)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T08:40:04Z"
   },
   {
    "id": 842,
@@ -7759,16 +7775,16 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (800-261210165502)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 16:57 UTC: PM task call (800-261210165502) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7786,16 +7802,18 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (801-261210165502)",
-   "returned": "",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 16:57 UTC: PM task call (801-261210165502) was silent on it.",
+   "help": [
+    "Help request: task call 801-261210165502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7816,14 +7834,20 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (802-261210165503)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 16:57 UTC: PM task call (802-261210165503) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
-   "design_due": [],
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 802 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   },
@@ -10140,7 +10164,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (6,715 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3746. Opened by the syste",
+   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (4,185 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3776. Opened by the syste",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10173,7 +10197,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 10, 16:55 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/index is slow (1,070 ms for 250 records (usual 0.4 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-a",
+   "why": "It keeps flapping: raised 14 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,070 ms for 250 records (usual 0.4 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10656,8 +10680,38 @@
    }
   ],
   "untyped": {
-   "count": 341,
+   "count": 346,
    "last_day": [
+    {
+     "record": 4345,
+     "ticket": 801,
+     "kind": "incident",
+     "words": "0182: PM task call (801-261210165502) · task #801 · 2026-12-10 16:57 UTC · its check failed or it gave no verdict: goal…"
+    },
+    {
+     "record": 4344,
+     "ticket": 801,
+     "kind": "outcome",
+     "words": "Task call 801-261210165502: failed · goal, Done when and decisions 0179, 0180 and 0182 are recorded on #801. One questi…"
+    },
+    {
+     "record": 4343,
+     "ticket": 800,
+     "kind": "incident",
+     "words": "R6: PM task call (800-261210165502) · task #800 · 2026-12-10 16:57 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 4339,
+     "ticket": 802,
+     "kind": "incident",
+     "words": "R6: PM task call (802-261210165503) · task #802 · 2026-12-10 16:57 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 4333,
+     "ticket": 801,
+     "kind": "incident",
+     "words": "R6: PM task call (801-261210165502) · task #801 · 2026-12-10 16:57 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 4245,
      "ticket": 42,
@@ -10747,36 +10801,6 @@
      "ticket": 891,
      "kind": "incident",
      "words": "R6: PM task call (891-261210163003) · task #891 · 2026-12-10 16:31 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4159,
-     "ticket": 42,
-     "kind": "incident",
-     "words": "0182: PM task call (42-261210162428) · task #42 · 2026-12-10 16:30 UTC · its check failed or it gave no verdict: fix is…"
-    },
-    {
-     "record": 4158,
-     "ticket": 42,
-     "kind": "outcome",
-     "words": "Task call 42-261210162428: failed · fix is live (#490, DbUpdates.php:75-77) but no bench run of #284's case and no 0162…"
-    },
-    {
-     "record": 4157,
-     "ticket": 839,
-     "kind": "incident",
-     "words": "0182: ticket #839 · task #839 · 2026-12-10 16:30 UTC · No activity for 1.7 hours at Planning (Priority 1: its stall tim…"
-    },
-    {
-     "record": 4114,
-     "ticket": 864,
-     "kind": "incident",
-     "words": "R6: PM task call (864-261210144503) · task #864 · 2026-12-10 14:48 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4030,
-     "ticket": 864,
-     "kind": "incident",
-     "words": "0182: ticket #864 · task #864 · 2026-12-10 14:45 UTC · A fetched batch answer (Dec 10, 14:34 UTC) not applied: no files…"
     }
    ]
   },
@@ -10802,13 +10826,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1142,
+   "agent": 1150,
    "escalation": 86,
    "substitution": 395,
    "person": 211,
    "governance": 112
   },
-  "agent_share": 0.704,
+  "agent_share": 0.705,
   "days": [
    {
     "day": "2026-11-27",
@@ -10916,7 +10940,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 875,
+    "agent": 883,
     "escalation": 86,
     "substitution": 153,
     "person": 0,
@@ -11006,7 +11030,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 887,
+    "agent": 895,
     "escalation": 41,
     "substitution": 270,
     "person": 68,
@@ -11398,7 +11422,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 693,
+    "agent": 701,
     "escalation": 41,
     "substitution": 104,
     "person": 0,
