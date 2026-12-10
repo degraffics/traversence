@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T11:25:30.111Z",
+ "at": "2026-12-10T11:43:12.293Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -785,9 +785,7 @@
    "session": "",
    "returned": "Returned to the queue Dec 10, 08:55 UTC: PM task call (22-261210085151) was silent on it.",
    "draft_review": false,
-   "help": [
-    "Help request (escalation): 2 task calls on this ticket failed, the latest 22-261210085151 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session takes it and its release comes back on this ticket. The Project Manager calls no more sessions on it (decisions/0182 §2.4)."
-   ],
+   "help": [],
    "lane": "",
    "ready": false,
    "priority": 2,
@@ -3255,7 +3253,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -3391,7 +3389,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -3567,7 +3565,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -3873,7 +3871,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4444,7 +4442,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -4534,7 +4532,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4774,7 +4772,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10581,6 +10579,21 @@
     "logic": "R7 in the review and incident steps: a fix names the record that proves its cause",
     "ticket": null,
     "reopened": 0
+   },
+   {
+    "type": "session-rule",
+    "label": "A session broke a working rule (its rule code on the incident)",
+    "step": "session",
+    "role": "project-manager",
+    "total": 1,
+    "new_since_last_audit": 1,
+    "trend": "new",
+    "by": {
+     "builder session (release #476, #609)": 1
+    },
+    "logic": "the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder",
+    "ticket": null,
+    "reopened": 0
    }
   ],
   "by_role_or_step": {
@@ -10589,7 +10602,8 @@
    "apply call": 2,
    "CEO review": 2,
    "collect (DraftCheck::scopeFor)": 1,
-   "builder session": 1
+   "builder session": 1,
+   "builder session (release #476, #609)": 1
   },
   "drafts_returned_last_day": [
    {
@@ -10721,8 +10735,14 @@
    }
   ],
   "untyped": {
-   "count": 303,
+   "count": 304,
    "last_day": [
+    {
+     "record": 3799,
+     "ticket": 839,
+     "kind": "incident",
+     "words": "0182: ticket #839 · task #839 · 2026-12-10 11:40 UTC · No activity for 2.2 hours at Planning (Priority 1: its stall tim…"
+    },
     {
      "record": 3797,
      "ticket": 22,
@@ -10836,12 +10856,6 @@
      "ticket": 42,
      "kind": "incident",
      "words": "0182: PM task call (42-261210091511) · task #42 · 2026-12-10 09:17 UTC · its check failed or it gave no verdict: the li…"
-    },
-    {
-     "record": 3660,
-     "ticket": 42,
-     "kind": "incident",
-     "words": "R6: PM task call (42-261210091511) · task #42 · 2026-12-10 09:17 UTC · claim held after the session ended · evidence: h…"
     }
    ]
   },
