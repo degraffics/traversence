@@ -14,7 +14,7 @@ import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import land
 
-KINDS = ('apply', 'verify', 'collect', 'scope', 'approve')   # #628 R3: the Planning gate's scope and approve calls
+KINDS = ('apply', 'verify', 'collect', 'scope', 'approve', 'mockup', 'design-review')   # #628 R3: the Planning gate's scope and approve calls; R4: its design calls
 RESULT = re.compile(r'^RESULT:\s*(pass|fail|refused|stale)\b\s*[—:\-]*\s*(.*)$', re.M | re.I)
 MAP = {'pass': 'done', 'fail': 'failed', 'refused': 'refused', 'stale': 'stale'}
 # apply_draft.py's fingerprint refusal, in its own words or a session's (calls 4-261210163002, 891-261210163003: "apply_draft refused: the
