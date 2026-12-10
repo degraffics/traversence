@@ -32,7 +32,13 @@ help request as a session). The count starts again from that record, and the tic
 
 ## Live
 
-LIVE_LINE
+Release #501 (returns-and-checks-628.zip, PR #2171) Live; its four files byte-identical in Sync 2026-12-10 16:23 UTC (d2af662);
+claims returned (`deliveries.py verify`). The 10 G3 tickets got this session's answer (moves 2099-2108); a live read of
+control_ticket_sessions (run 48592426306) shows all 10 on the site (rows 4130-4140). #42 (Confirmation) got its verify call at once
+(row 4133, call 42-261210162428, run 48592433094 and the narrower read): it ran and ended "fail: Done when half shown" (decisions/0162's
+note still unwritten, help plan G11), a first failure since the resolution, so a plain help request, not an escalation. The Building
+tickets (#10, #14, #43, #47, #48, #370, #372, #373) are no longer held by an escalation; their apply starts on their next fetched answer
+or a passing draft check (DraftCheck now decides). #194 is at Planning and waits on its goal (help plan G2).
 
 ## What the system learned
 
