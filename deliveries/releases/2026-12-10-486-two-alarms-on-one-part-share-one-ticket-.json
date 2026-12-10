@@ -1,0 +1,34 @@
+{
+    "id": 486,
+    "title": "Two alarms on one part share one ticket until the last clears",
+    "why": "Found in release #484's live read (2026-12-10 09:30 UTC): W1 Listings has two open alarms, and the queue gives a title one ticket (#842), so both alarms point to it; the first to clear would have closed it while the other still stood. SystemTickets::close now closes a shared ticket only when the last of its alarms clears. Tests: system_tickets_db 32/0 on MariaDB (three new checks). No visitor-visible change. Admin's test: a ticket like #842 stays open while any of its part's alarms stands.",
+    "proposals": "",
+    "zip": "alarm-tickets-2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/SystemTickets.php": {
+            "sha": "262a56a377268cb8190645feaa1ca71ddc0caa2876fadc596d0f7e4d31526796",
+            "size": 21794,
+            "live_was": "e6a70ea3bb9d6a5a4d466315cfc3f0ba944bcd13ff4aa934f67ae3ac07d0badc"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T09:38:26+00:00",
+            "by": 0,
+            "msg": "Uploaded alarm-tickets-2.zip: 1 files."
+        }
+    ]
+}
