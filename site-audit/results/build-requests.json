@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T21:20:43.481Z",
+ "at": "2026-12-10T21:22:14.915Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -496,6 +496,14 @@
    "tier": null,
    "offered_utc": "2026-12-10T20:55:01Z",
    "at_utc": "2026-12-10T17:42:02Z"
+  },
+  {
+   "id": 920,
+   "what": "Alarm: Releases keeps flapping",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-10T20:20:03Z",
+   "at_utc": "2026-12-10T20:15:03Z"
   }
  ],
  "requests": [
@@ -1008,37 +1016,6 @@
    "late": true
   },
   {
-   "id": 21,
-   "at_utc": "2026-11-24T12:56:42Z",
-   "gauge": "area:orders",
-   "build": "",
-   "item": "A vendor's default category from QuickBooks, once confirmed in the sandbox",
-   "what": "A vendor's default category from QuickBooks, once confirmed in the sandbox",
-   "was": "task",
-   "why": "Orders, later",
-   "source": "handoffs/decided-not-live.md, Later",
-   "owner": "system · System Architect",
-   "release": "vendor-default-category-21.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "app/lib/VendorDefaultAccount.php (new): vendorAccount(pdo,name):[id,label]|null; read-only lookup of the Vendor via QuickBooksPay::call GET query (name cleaned as createBill does), default expense ref only from fields the sandbox returns, then GET account/<id>, Active required, label 'number · name'; mock env returns a fixed pair; any Throwable = null. app/lib/VendorBills.php::toQuickBooks: inside withEnv ask the helper first, else self::account(); event/qb_account text says vendor's own or the setting. settingsCard: one line saying a vendor's own category is used first. createBill unchanged. Test the apply session adds: tools/order-tests/m1b.php (mock: vendor pair first; null falls back to setting; error falls back). Left out: app/ui/faq.md (524 KB markdown with no functions to name; the entry for the R16 rule is a follow-up ticket or the apply session's, staff-only change so no visitor text is needed now); the 'Posts to' note in website/admin/client-order.php is a follow-up; the sandbox confirmation needs a person.",
-   "session": "",
-   "returned": "Returned to the queue Dec 10, 06:26 UTC: PM task call (21-261210062504) was silent on it.",
-   "help": [
-    "Help request: task call 21-261210184132 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "accounting-manager",
-   "ready": false,
-   "priority": 3,
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-10T15:25:02Z",
-   "brief_to": "founder",
-   "fence": "backend",
-   "late": false
-  },
-  {
    "id": 28,
    "at_utc": "2026-11-24T13:54:18Z",
    "gauge": "area:backlog",
@@ -1529,7 +1506,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": true
@@ -1718,8 +1695,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #82: Repair the path checker: the sign-in selector and the staff two-step (C.2)\nWhy: Without it joining and claiming can't be called ready (source: research/launch-plan-jan1-2026-11-26.md §4 C.2 · tools/path-checker-tests/)\nGoal: Make joining (sign up, sign in, claim) measurable again, so the Launch Checklist's core-paths check (decisions/0181 §1 gate 1, carried by §2's Launch Checklist note of 2026-12-03) can be passed: the path checker's sign-in selector (paths.mjs:310) and staff two-step are repaired. Source: research/launch-plan-jan1-2026-11-26.md §4 C.2 and its Joining row; decisions/0145 §3 (checks sign in as guest,\nDone when: The path checker signs in as guest, member and staff (two-step code) on every run, shown by its run record and tools/path-checker-tests/staff-in.mjs passing; Joining is no longer 'Not measured' in the launch plan's table.\nDecisions: 0145 The Site Audit and Phased Releases; 0181 The Jan 1 launch: its gates, its area and the search lock\nStep 1: Draw the flow screen by screen, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
-   "session": "PM task call (82-261210212003)",
-   "returned": "Returned to the queue Dec 10, 18:57 UTC: PM task call (82-261210185501) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 21:21 UTC: PM task call (82-261210212003) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -4254,37 +4231,6 @@
    "hold": "Still missing: a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "2026-12-10T03:40:02Z",
-   "brief_to": "founder",
-   "fence": "backend",
-   "late": false
-  },
-  {
-   "id": 370,
-   "at_utc": "2026-12-04T16:26:07Z",
-   "gauge": "area:control-board",
-   "build": "",
-   "item": "Work queue: completed work moves out, each phase shown as its own group, every table sortable",
-   "what": "Work queue: completed work moves out, each phase shown as its own group, every table sortable",
-   "was": "task",
-   "why": "Jason, 2026-12-04 ~16:35 UTC: 'queue needs a way to move completed work out and show each phase by group, plus the tables should be sortable like how I've asked all tables to function.' Done tickets (Confirmed/Live) move to a Done view, out of the working list. The list is grouped by phase (Planning, Building, Implementation, Confirmation, plus Waiting on approval and Stuck), each group folding wi",
-   "source": "",
-   "owner": "system · System Architect",
-   "release": "t370-queue-groups.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Two files; live list already is per-group folds (config/wq 'list' in tools.php passes the query through to tv_cb_wq_list, so no third file). control-console.php: replace const TV_WQ_SECTIONS (just above tv_cb_wq_v12, a constant: replace it in place with tv_cb_wq_sections' edit) with groups needs, planning, building, implementation, confirmation, stuck, done (done last, no '7 days' wording; same [name,say,open,ageCol] tuples). tv_cb_wq_trow: section = closed->done, hold/stale->stuck, Tier 5 waiting->needs, else the stage group by position in GaugeTasks::STAGES (work/audit/resolution map by index; GaugeTasks::HOLD='hold'); rows gain raw sort values (id,title,stage index,role,area,age,due). tv_cb_wq_sections: array_fill_keys follows the new keys; done sorts by close time; others by existing rank. tv_cb_wq_list: whitelisted sort and dir (asc/desc) applied by stable usort after the filter, before paging; sec=counts keeps counting per group, done included, all groups return a count. tv_cb_wq_tables: each fold summary shows its count. admin-control.js: wqtQ sends sort/dir from sec._wqt; wqtRow/wqtInit header cells become buttons with aria-sort that toggle and reload that group; a sort select on cards at 390; wqtLoad/WQ_EMPTY gain the new keys; wqtCounts fills each group's count. Test the apply session adds: tools/queue-table-tests/groups.php (groups, done leaves working list, count per group, every column sorts asc/desc, bad sort key ignored); check at 1280 and 390. Draft questions: HOLD='hold' confirmed (lib/GaugeTasks.php:482,505); GaugeTasks::stageName exists and trow calls it; tools.php passes q unchanged (confirmed). Answer to the whole-function question: yes, whole-function replacement of the four PHP functions as named. Follow-up, not this release: sorting across groups at once.",
-   "session": "",
-   "returned": "Returned to the queue Dec 10, 17:37 UTC: PM task call (370-261210173502) was silent on it.",
-   "help": [
-    "Help request: task call 370-261210195640 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "",
-   "ready": false,
-   "priority": 2,
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-10T17:40:03Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -8254,8 +8200,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (805-261210212002)",
-   "returned": "Returned to the queue Dec 10, 18:08 UTC: PM task call (805-261210180503) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 21:21 UTC: PM task call (805-261210212002) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -11293,9 +11239,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #920: Alarm: Releases keeps flapping\nWhy: It stays down: open since Dec 10, 21:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The 10-minute release job hasn't looked in git since Dec 10, 8:42 PM UTC (Last looked 2026-12-10 20:42 UTC). What to do: Check for builds on Releases takes them now. Then see its cron line in Scheduled tasks (Set them up now adds a missing one) Its alarm: https:// (source: The system: an alarm (rel:job:quiet))\nGoal: Releases runs without its alarm (decisions/0171 §5, §7).\nDone when: Its alarm clears and is not raised again for a day; the ticket closes by itself.\nDecisions: 0163 Operations: one view of outside services, workflows and spend; 0171 The System Control Board: start-to-finish management and control of the whole system",
-   "session": "PM task call (920-261210212003)",
-   "returned": "",
+   "build_brief": "Alarm 'Releases keeps flapping' is rel:job:quiet (ControlAlarms::tick, ~l.1319): raised when git_seen_job (Releases::lastLooked) is >30 min old, cleared when it looks again; flaps >= control_fix_tries/day (SystemTickets, 0171 §7 note).\nCause in code: fromGit returns at the tv_rel_git lock ('Another check is taking builds') before fromGitLocked writes any look, so a job run that loses the lock to the ping or Check for builds records nothing; and the watch reads only the 'job' look, ignoring the ping's and hand's looks that did reach git.\nReleases.php::fromGit,fromGitLocked: when the lock is busy, count it as a look (the holder is looking right now): write git_seen_job with at=now and why='another check held the lock'; keep the -1 GitHub-didn't-answer case as is.\nReleases.php::lastLooked: unchanged output shape; add a helper/field so the watch can take the newest successful look from any source (found >= 0).\nControlAlarms::tick: raise rel:job:quiet only when the newest successful look of ANY source is >30 min old; clear when any looks; words still name the job's last look.\nNot changed: thresholds, SystemTickets close rule (closes itself after a day without a raise).\nTest (apply session adds tools/release-watch-tests/test_job_quiet_flap.py): lock-busy run stamps a look; a recent ping look keeps rel:job:quiet cleared; a 31-min-stale look of all sources raises once; look again clears; no new raise in 24 h so the ticket closes.\nFollow-up: if the real cause is the releases_tick cron line being stopped (Scheduler), the live read of its log decides; not settled here.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 21:21 UTC: PM task call (920-261210212003) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -13397,8 +13343,26 @@
    }
   ],
   "untyped": {
-   "count": 664,
+   "count": 667,
    "last_day": [
+    {
+     "record": 6428,
+     "ticket": 920,
+     "kind": "incident",
+     "words": "R6: PM task call (920-261210212003) · task #920 · 2026-12-10 21:21 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6420,
+     "ticket": 805,
+     "kind": "incident",
+     "words": "R6: PM task call (805-261210212002) · task #805 · 2026-12-10 21:21 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6413,
+     "ticket": 82,
+     "kind": "incident",
+     "words": "R6: PM task call (82-261210212003) · task #82 · 2026-12-10 21:21 UTC · claim held after the session ended · evidence: h…"
+    },
     {
      "record": 6391,
      "ticket": 837,
@@ -13500,24 +13464,6 @@
      "ticket": 139,
      "kind": "incident",
      "words": "R6: PM task call (139-261210210011) · task #139 · 2026-12-10 21:12 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6309,
-     "ticket": 769,
-     "kind": "incident",
-     "words": "R6: PM task call (769-261210211002) · task #769 · 2026-12-10 21:11 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6301,
-     "ticket": 687,
-     "kind": "incident",
-     "words": "R6: PM task call (687-261210211002) · task #687 · 2026-12-10 21:11 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6295,
-     "ticket": 683,
-     "kind": "incident",
-     "words": "R6: PM task call (683-261210211001) · task #683 · 2026-12-10 21:11 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -13543,13 +13489,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2175,
+   "agent": 2183,
    "escalation": 96,
    "substitution": 491,
-   "person": 225,
+   "person": 237,
    "governance": 116
   },
-  "agent_share": 0.787,
+  "agent_share": 0.788,
   "days": [
    {
     "day": "2026-11-27",
@@ -13657,10 +13603,10 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1908,
+    "agent": 1916,
     "escalation": 96,
     "substitution": 223,
-    "person": 14,
+    "person": 26,
     "governance": 107
    }
   ],
@@ -13678,7 +13624,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 60,
-    "person": 39,
+    "person": 40,
     "governance": 21
    },
    {
@@ -13747,10 +13693,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1916,
+    "agent": 1924,
     "escalation": 46,
     "substitution": 333,
-    "person": 78,
+    "person": 87,
     "governance": 56
    },
    {
@@ -13758,7 +13704,7 @@
     "agent": 0,
     "escalation": 17,
     "substitution": 48,
-    "person": 14,
+    "person": 15,
     "governance": 21
    },
    {
@@ -13774,7 +13720,7 @@
     "agent": 0,
     "escalation": 19,
     "substitution": 29,
-    "person": 6,
+    "person": 7,
     "governance": 8
    },
    {
@@ -14070,7 +14016,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 19,
-    "person": 2,
+    "person": 3,
     "governance": 21
    },
    {
@@ -14148,10 +14094,10 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1722,
+    "agent": 1730,
     "escalation": 46,
     "substitution": 150,
-    "person": 10,
+    "person": 19,
     "governance": 49
    },
    {
@@ -14160,7 +14106,7 @@
     "agent": 0,
     "escalation": 17,
     "substitution": 20,
-    "person": 0,
+    "person": 1,
     "governance": 20
    },
    {
@@ -14178,7 +14124,7 @@
     "agent": 0,
     "escalation": 19,
     "substitution": 27,
-    "person": 2,
+    "person": 3,
     "governance": 8
    },
    {
