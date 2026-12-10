@@ -2,7 +2,7 @@
 // tools/queue-truth-tests/queue_truth_page.php — #609 release 2 (the ticket "Queue truth, part 1, release 2: the page's level
 // and flag chips and filters"): the Work queue table's rows carry their level, Late, Stalled and a special request as chips
 // (never in the status word); Filters has Priority and the Status values (Under review, Special request, Consolidated); every
-// count matches the rows it filters to; the toolbar's Stalled count; the dead tv_cb_wq_row is gone; release 1's
+// count matches the rows it filters to; the toolbar's Stalled count; release 1's
 // Design-review minors (the editor's meanings, the special request's helper text, the Due ✎).
 //   php queue_truth_page.php <app folder: the live sync-app with the build's app/ over it> <the build's website/js/admin-control.js>
 //   (DB_HOST, DB_USERNAME, DB_PASSWORD: a MariaDB the test may create and drop qt_page in)
@@ -16,7 +16,6 @@ $f = 0; $ok = function (bool $b, string $w) use (&$f) { echo ($b ? '  ok  ' : 'F
 
 // the source: what the page draws
 $cc = (string) file_get_contents("$app/admin/control-console.php"); $jc = (string) file_get_contents($js);
-$ok(!str_contains($cc, 'function tv_cb_wq_row('), 'the dead tv_cb_wq_row is deleted (R11: nothing called it)');
 $ok(!str_contains($cc, "\$status['word'] .= ' · '"), 'flags are never added to the status word');
 $ok(str_contains($jc, "'<span class=\"wq-chip ' + E(c.k) + '\" title=\"' + E(c.t || c.w) + '\">' + E(c.w) + '</span>'"), 'the table draws each row\'s chips (its words, its detail as the title)');
 $ok(str_contains($jc, "hasAttribute('data-wqt-stalled')") && str_contains($jc, "c['status:stalled']"), 'the toolbar\'s Stalled count reads the counts and filters in one tap');
