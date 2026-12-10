@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T20:12:41.537Z",
+ "at": "2026-12-10T20:15:12.303Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -130,14 +130,6 @@
    "at_utc": "2026-12-10T08:26:39Z"
   },
   {
-   "id": 708,
-   "what": "Delivery records read live within minutes of each sync, so faq.md releases aren't blocked",
-   "owner": "system · System Architect",
-   "tier": 3,
-   "offered_utc": "2026-12-10T19:20:02Z",
-   "at_utc": "2026-12-10T08:26:41Z"
-  },
-  {
    "id": 3,
    "what": "No Undo on any alarm's acknowledgement: \"Seen by …, <time>\" as its state line",
    "owner": "system · System Architect",
@@ -266,14 +258,6 @@
    "at_utc": "2026-12-10T08:53:12Z"
   },
   {
-   "id": 191,
-   "what": "Launch Checklist: each executive sets its launch items from its role, the board shows the checklist, and every ticket names the item it ticks",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-10T19:30:03Z",
-   "at_utc": "2026-12-03T12:08:13Z"
-  },
-  {
    "id": 214,
    "what": "Operating-expense register, release 1: log the expenses Jason paid personally",
    "owner": "system · Project Manager",
@@ -348,7 +332,7 @@
   {
    "id": 791,
    "what": "Unstick task #618: One organized queue (item 10): every open ticket marked Under review; a batch review groups like actions into new consolidated tickets with proper priority and owner (plus done-with-evidence and no-lo",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-10T19:15:03Z",
    "at_utc": "2026-12-10T08:39:15Z"
@@ -1019,7 +1003,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: Done when · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "hold": "Still missing: Done when",
    "design_due": [],
    "offered_utc": "",
    "late": true
@@ -1515,7 +1499,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": true
@@ -1665,14 +1649,14 @@
    "was": "task",
    "why": "Jason, 2026-11-27: \"if we dont make our communication align with delivery… we fail to be the choice\". Notify's email, push, Pulse rows and notices, followed by the advocates as guest, member and business owner",
    "source": "decisions/0181 gate 1 note (#1579) · 0172 and 0176 notes · CLAUDE.md \"Never a dead end\"",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 20:12 UTC: PM task call (81-261210201002) was silent on it.",
+   "returned": "Returned to the queue Dec 10, 20:14 UTC: PM task call (81-261210201300) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -1686,7 +1670,7 @@
     }
    ],
    "offered_utc": "",
-   "late": true
+   "late": false
   },
   {
    "id": 82,
@@ -2876,8 +2860,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (162-261210201220)",
-   "returned": "Returned to the queue Dec 10, 20:12 UTC: PM task call (162-261210201001) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 20:14 UTC: PM task call (162-261210201220) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -2885,9 +2869,29 @@
    "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 162 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/162/162-261210201220-1280.png design/mockups/162/162-261210201220-390.png design/mockups/162/162-261210201220.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 162 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/162/162-261210201220-1280.png design/mockups/162/162-261210201220-390.png design/mockups/162/162-261210201220.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 162 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/162/162-261210201220-1280.png design/mockups/162/162-261210201220-390.png design/mockups/162/162-261210201220.html) for the simplicity veto and the brand's voice; record it: queue.py design 162 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/162/162-261210201220-1280.png design/mockups/162/162-261210201220-390.png design/mockups/162/162-261210201220.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 162 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-guest",
+     "name": "Guest advocate (A1)",
+     "ask": "Review the mockup (design/mockups/162/162-261210201220-1280.png design/mockups/162/162-261210201220-390.png design/mockups/162/162-261210201220.html) for the page as a visitor signed out sees it; record it: queue.py design 162 review --role advocate-guest --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -3203,11 +3207,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (191-261210201502)",
    "returned": "Returned to the queue Dec 10, 19:27 UTC: PM task call (191-261210192501) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -5427,11 +5431,11 @@
    "stage": "building",
    "tier": 3,
    "build_brief": "Harm: deliveries.py verify runs only in site-audit.yml, so a byte-live release's deliveries/<zip>.json stays pending and zipcheck's others_pending blocks faq.md releases (R16). Fix: the site marks the record live itself at the byte check (it already compares each file to the sync commit).\napp/lib/DocsRepo.php::saveDelivery (new, beside saveRecord): like saveRecord but allows only deliveries/<zip>.json (no subfolder, no '..'), reuses putFile.\napp/lib/ReleaseWatch.php::check: in the no-mismatch branch (state 'checked', all files ok, none skipped/unread), call new private markDelivery($r, $c): read deliveries/<zip_name>.json via DocsRepo::raw(fresh); if status is not live, set each file live=true, status 'live', live_in 'Release #<id> (byte-checked by the site, sync <sha7>)', save via saveDelivery. Best effort: a failure is error_log'd and noted on the release, never blocks the check; once per release (guard with the existing $w state). Skip when no record exists (zip never recorded), files list includes any file not compared (skipped>0), or staging.\nNot changed: deliveries.py verify and site-audit.yml stay as the backstop and still do claim release (checkout.py release-live) and withdrawn/replaced closing; follow-up: let the site return claims at the same moment.\nTest the apply session adds: tools/page-audit test (e.g. test_release_watch_delivery.py) with a fake DocsRepo/GitHub: pending record -> live after check; already-live untouched; mismatch/skipped leaves pending; missing record is a no-op; saveDelivery refuses other paths; zipcheck others_pending clear on the resulting record.",
-   "session": "",
+   "session": "PM task call (708-261210201502)",
    "returned": "Returned to the queue Dec 10, 18:52 UTC: PM task call (708-261210185002) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "hold": "",
    "design_due": [],
@@ -7196,7 +7200,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (769-261210201501)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -7223,13 +7227,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (770-261210201501)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7262,7 +7266,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7289,7 +7293,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7316,7 +7320,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7349,7 +7353,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7376,7 +7380,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7403,7 +7407,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7430,7 +7434,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7457,7 +7461,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7484,7 +7488,7 @@
    "lane": "editorial-director",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7511,7 +7515,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7538,7 +7542,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7565,7 +7569,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7592,7 +7596,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7619,7 +7623,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7652,7 +7656,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7679,7 +7683,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7706,7 +7710,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7733,7 +7737,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7760,7 +7764,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7804,12 +7808,12 @@
    "was": "task",
    "why": "Stalled 15 hours at Planning; it needs a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
    "source": "the Project Manager (stall of task #618)",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Task #791: Unstick task #618: One organized queue (item 10): every open ticket marked Under review; a batch review groups like actions into new consolidated tickets with proper priority and owner (plus done-with-evidence and no-lo\nWhy: Stalled 15 hours at Planning; it needs a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager. (source: the Project Manager (stall of task #618))\nGoal: Unsticks #618 (One organized queue, item 10), so the Work queue becomes one organized, prioritized list that serves the Launch Checklist (decisions/0181 §2 note of 2026-12-03); source: Jason 2026-12-09 ruling, research/discussions/2026-12-09-batch-stall-and-scheduler.md item 10; #618's goal in releases/queue-moves.json\nDone when: #618 has moved past Planning (its goal, Done when and decisions are recorded, and the design approval, if it still needs one, is on its ticket), confirmed on its History in the Work queue.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0181 The Jan 1 launch: its gates, its area and the search lock; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "",
    "returned": "Returned to the queue Dec 10, 19:12 UTC: PM task call (791-261210191001) was silent on it.",
    "help": [],
@@ -7819,6 +7823,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T19:15:03Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -9130,7 +9136,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 13 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 10, 6:15 PM UTC · last started Dec 10, 6:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3782. Opened by the sys",
+   "why": "It stays down: open since Dec 10, 20:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 10, 8:00 PM UTC · last started Dec 10, 7:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3803. Opened by th",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9413,7 +9419,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 10, 6:15 PM UTC · last started Dec 10, 6:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3778. Opened by ",
+   "why": "It stays down: open since Dec 10, 20:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 10, 8:00 PM UTC · last started Dec 10, 7:45 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3801. Opene",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9644,7 +9650,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 10, 5:15 PM UTC · last started Dec 10, 5:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3783. Opened by the s",
+   "why": "It stays down: open since Dec 10, 20:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 10, 7:45 PM UTC · last started Dec 10, 7:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3804. Opened by ",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10943,7 +10949,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11190,6 +11196,33 @@
    "ready": false,
    "priority": 4,
    "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 920,
+   "at_utc": "2026-12-10T20:15:03Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Releases keeps flapping",
+   "what": "Alarm: Releases keeps flapping",
+   "was": "task",
+   "why": "It stays down: open since Dec 10, 20:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The 10-minute release job hasn't looked in git since Dec 10, 7:42 PM UTC (Last looked 2026-12-10 19:42 UTC). What to do: Check for builds on Releases takes them now. Then see its cron line in Scheduled tasks (Set them up now adds a missing one) Its alarm: https://",
+   "source": "The system: an alarm (rel:job:quiet)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -11559,8 +11592,26 @@
    }
   ],
   "untyped": {
-   "count": 575,
+   "count": 578,
    "last_day": [
+    {
+     "record": 5780,
+     "ticket": 708,
+     "kind": "incident",
+     "words": "0182: ticket #708 · task #708 · 2026-12-10 20:15 UTC · A fetched batch answer (Dec 10, 19:34 UTC) not applied: no files…"
+    },
+    {
+     "record": 5776,
+     "ticket": 162,
+     "kind": "incident",
+     "words": "R6: PM task call (162-261210201220) · task #162 · 2026-12-10 20:14 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 5769,
+     "ticket": 81,
+     "kind": "incident",
+     "words": "R6: PM task call (81-261210201300) · task #81 · 2026-12-10 20:14 UTC · claim held after the session ended · evidence: h…"
+    },
     {
      "record": 5757,
      "ticket": 81,
@@ -11662,24 +11713,6 @@
      "ticket": 678,
      "kind": "incident",
      "words": "0182: ticket #678 · task #678 · 2026-12-10 19:56 UTC · A fetched batch answer (Dec 10, 19:34 UTC) not applied: no files…"
-    },
-    {
-     "record": 5633,
-     "ticket": 87,
-     "kind": "incident",
-     "words": "R6: PM task call (87-261210195501) · task #87 · 2026-12-10 19:56 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 5629,
-     "ticket": 686,
-     "kind": "incident",
-     "words": "R6: PM task call (686-261210195502) · task #686 · 2026-12-10 19:56 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 5618,
-     "ticket": 99,
-     "kind": "incident",
-     "words": "R6: PM task call (99-261210195002) · task #99 · 2026-12-10 19:52 UTC · claim held after the session ended · evidence: h…"
     }
    ]
   },
@@ -11705,13 +11738,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1858,
+   "agent": 1869,
    "escalation": 95,
    "substitution": 478,
    "person": 211,
    "governance": 116
   },
-  "agent_share": 0.764,
+  "agent_share": 0.765,
   "days": [
    {
     "day": "2026-11-27",
@@ -11819,7 +11852,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1591,
+    "agent": 1602,
     "escalation": 95,
     "substitution": 210,
     "person": 0,
@@ -11909,7 +11942,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1600,
+    "agent": 1611,
     "escalation": 45,
     "substitution": 323,
     "person": 68,
@@ -12310,7 +12343,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1406,
+    "agent": 1417,
     "escalation": 45,
     "substitution": 140,
     "person": 0,
