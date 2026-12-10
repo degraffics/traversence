@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (10-261210001002)",
-   "id": 10,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 10-261210001002: failed \u00b7 the 503 retry belongs in the worker's `load_batch()` in `workers/crawler/crawler.py`, which isn't a site file, so I recorded a question instead of a plan. (cost $0.14) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48437244368",
-    "role": "PM task call"
-   },
-   "n": 1306,
-   "at": "2026-12-10T00:12:18Z"
-  },
-  {
    "session": "PM task call (14-261210001504)",
    "id": 14,
    "record": {
@@ -4277,7 +4266,18 @@
    "build_brief": "app/lib/Releases.php only, by function. (1) New public static ticketTier(pdo,r) placed directly above tier4Review (which has no docblock, so no anchor clash with agentGate's docblock): reads wqticket:<rid> from site_release_settings, then the task's tier from control_gauge_tasks; 0 when none/unreadable. (2) rule2 and agentGate: when $t3 is '' and ticketTier>=3, set $t3 to a 'ticket-tier' area so tier4Gate holds until the verdict is recorded. (3) tier4Review: verdict regex also accepts fail. (4) tier4Gate: Q1 numeric/ticket-tier area: resolve the executive inside tier4Gate via TeamRoster::laneName(pdo, TeamRoster::lane(pdo, task row)) (lane(pdo,array t), laneName(pdo,string)), falling back to 'its Tier 4 executive'; TIER4_EXEC stays keyed by area names. Q2: a fail verdict withdraws once (flag tier4withdrawn:<rid> in site_release_settings, then withdrawAs(pdo,r,0,reason)) and returns the words. Q3: pass, hold, ruling paths unchanged. Test the apply session adds: tools/money-review-tests/tier4.php cases: Tier 3-4 ticket, no territory, no verdict = held; pass = published; fail = withdrawn once; wrong role does not count. Follow-up: none.",
    "n": 1705,
    "at": "2026-12-10T06:41:27Z"
+  },
+  {
+   "session": "PM task call (374-261210064002)",
+   "id": 374,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/Releases.php::rule2,agentGate,tier4Review,tier4Gate,ticketTier",
+    "role": "PM task call"
+   },
+   "n": 1706,
+   "at": "2026-12-10T06:41:29Z"
   }
  ],
- "last_n": 1705
+ "last_n": 1706
 }
