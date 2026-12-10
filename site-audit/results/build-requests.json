@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T23:25:46.180Z",
+ "at": "2026-12-10T23:27:49.814Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -584,6 +584,14 @@
    "tier": null,
    "offered_utc": "2026-12-10T23:25:02Z",
    "at_utc": "2026-12-10T22:05:06Z"
+  },
+  {
+   "id": 1015,
+   "what": "Unstick task #842: Alarm: W1 Listings stays down",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-10T22:25:04Z",
+   "at_utc": "2026-12-10T22:20:07Z"
   }
  ],
  "requests": [
@@ -2625,38 +2633,28 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (139-261210232500)",
-   "returned": "Returned to the queue Dec 10, 23:24 UTC: PM task call (139-261210232219) was silent on it.",
+   "session": "PM task call (139-261210232718)",
+   "returned": "Returned to the queue Dec 10, 23:27 UTC: PM task call (139-261210232500) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Member advocate, design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390, every state (ready, empty, failed, waiting, picker error, member three states): components and ph…, a new mockup with the changes the Simplicity Guardian (15) asked for: Two solid orange primary buttons at once (Create draft store, Check again) plus Grant 2 Core trials in the pi",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/139/139-261210232219-1280.png design/mockups/139/139-261210232219-390.png design/mockups/139/139-261210232219.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 139 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390, every state (ready, empty, failed, waiting, picker error, member three states): components and phone layout hold, no sideways scroll, SVG icons. Changes: (1) summary says '3 of 5 ready · 2 to finish' but only parts 1 and 3 show Ready (2 Empty, 4 Failed, 5 Waiting): make it '2 of 5 ready · 3 to finish'. (2) 'Thu 12 Dec 2026' is a Saturday: fix the weekday."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/139/139-261210232219-1280.png design/mockups/139/139-261210232219-390.png design/mockups/139/139-261210232219.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 139 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: Two solid orange primary buttons at once (Create draft store, Check again) plus Grant 2 Core trials in the picker: the screen has no single next action. Make only the first unfinished part's button primary (the rest secondary), and say 'Next: part 2' in the summary strip. Also the summary count is wrong (2 ready, not 3)."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/139/139-261210232219-1280.png design/mockups/139/139-261210232219-390.png design/mockups/139/139-261210232219.html) for the simplicity veto and the brand's voice; record it: queue.py design 139 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/139/139-261210232219-1280.png design/mockups/139/139-261210232219-390.png design/mockups/139/139-261210232219.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 139 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-member",
-     "name": "Member advocate",
-     "ask": "Review the mockup (design/mockups/139/139-261210232219-1280.png design/mockups/139/139-261210232219-390.png design/mockups/139/139-261210232219.html) for the page as a member sees it; record it: queue.py design 139 review --role advocate-member --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Plain words mostly good. Change: 'noindex' appears in the staff line and the change tag as jargon: write 'hidden from search engines until the multiplier says yes' (keep the code word only in a tag). Summary count '3 of 5 ready' contradicts the badges (2 ready). Small grey helper text at 390 should keep contrast on the beige: check it meets 4.5:1."
     }
    ],
    "offered_utc": "",
@@ -4216,34 +4214,9 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Member advocate, a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/284/284-261210232220-1280.png design/mockups/284/284-261210232220-390.png design/mockups/284/284-261210232220.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 284 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/284/284-261210232220-1280.png design/mockups/284/284-261210232220-390.png design/mockups/284/284-261210232220.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 284 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/284/284-261210232220-1280.png design/mockups/284/284-261210232220-390.png design/mockups/284/284-261210232220.html) for the simplicity veto and the brand's voice; record it: queue.py design 284 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/284/284-261210232220-1280.png design/mockups/284/284-261210232220-390.png design/mockups/284/284-261210232220.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 284 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-member",
-     "name": "Member advocate",
-     "ask": "Review the mockup (design/mockups/284/284-261210232220-1280.png design/mockups/284/284-261210232220-390.png design/mockups/284/284-261210232220.html) for the page as a member sees it; record it: queue.py design 284 review --role advocate-member --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/284/284-261210232220-1280.png design/mockups/284/284-261210232220-390.png design/mockups/284/284-261210232220.html) for the admin page as staff see it; record it: queue.py design 284 review --role advocate-staff-views --verdict pass|changes"
+     "role": "project-manager",
+     "name": "Project Manager (8)",
+     "ask": "Every specialist passed: approve it (queue.py design 284 approve)"
     }
    ],
    "offered_utc": "",
@@ -9306,38 +9279,28 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (838-261210232500)",
-   "returned": "Returned to the queue Dec 10, 23:24 UTC: PM task call (838-261210232220) was silent on it.",
+   "session": "PM task call (838-261210232719)",
+   "returned": "Returned to the queue Dec 10, 23:27 UTC: PM task call (838-261210232500) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390, all 4 states, brand colours, 30px icons, no sideways scroll at 390: layout is sound. Changes: (1)…, a new mockup with the changes the Simplicity Guardian (15) asked for: State 1 has two buttons ('Check and start again' primary plus 'Open its ticket #838'): one screen, one next a",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 PNGs and HTML: no sideways scroll, edge-to-edge cards, SVG icons, 30px icon action, all states dra…, a new mockup with the changes the Editor (26) asked for: Words are plain. Changes: (1) State 2 '9 h of 24 h' conflicts with its 9 two-hour cells (18 h): fix the number or the c…, ",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/838/838-261210232220-1280.png design/mockups/838/838-261210232220-390.png design/mockups/838/838-261210232220.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 838 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390 PNGs and HTML: no sideways scroll, edge-to-edge cards, SVG icons, 30px icon action, all states drawn incl. empty. Change: (1) State 2 bar shows 9 green cells at 2 h each = 18 h but the pill says 9 h of 24 h; make cells match the count (e.g. 1 h cells x24, or say 18 h). (2) Bar is colour-only: add a text or shape cue per failed cell (title/aria-label per cell). (3) Ticket link #838 uses the browser default blue; use the brand link colour; state 3 names #838 without a link. (4) At 390 the dashed 'Changed:' labels overlap the section headings: move labels clear of them (annotation only)."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/838/838-261210232220-1280.png design/mockups/838/838-261210232220-390.png design/mockups/838/838-261210232220.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 838 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Words are plain. Changes: (1) State 2 '9 h of 24 h' conflicts with its 9 two-hour cells (18 h): fix the number or the cells. (2) 'Red 4 min ago · green 31 min ago · red 2 h ago' mixes with a bar of 2 h cells: say what the bar adds or align granularity. (3) 'Cleared at 6:10 am' and 'tomorrow' lack a time zone label (R27: data-tv-time). (4) Legend relies on colour names only; add 'failed'/'passed' text to the bar's accessible label."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/838/838-261210232220-1280.png design/mockups/838/838-261210232220-390.png design/mockups/838/838-261210232220.html) for the simplicity veto and the brand's voice; record it: queue.py design 838 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/838/838-261210232220-1280.png design/mockups/838/838-261210232220-390.png design/mockups/838/838-261210232220.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 838 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/838/838-261210232220-1280.png design/mockups/838/838-261210232220-390.png design/mockups/838/838-261210232220.html) for the admin page as staff see it; record it: queue.py design 838 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Seen as staff: the Check now action and the ticket follow-up are clear. Changes: (1) times (6:10 am, 4 min ago) need the zone label per R27. (2) State 3 should link the ticket #838 and the Logbook entry with a visible label, not an icon only. (3) Bar needs a non-colour cue for red cells (colour-blind staff). (4) Show which check run each red cell is (title with time) so staff can find the failure."
     }
    ],
    "offered_utc": "",
@@ -13876,9 +13839,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #1015: Unstick task #842: Alarm: W1 Listings stays down\nWhy: Stalled 12 hours at Building; it needs its release named. Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Release & QA Engineering Lead. (source: the Project Manager (stall of task #842))\nGoal: Keeps W1 Listings (Knowledge Engine workflow, decisions/0164 §7 table) feeding the launch towns' listings: decisions/0181 §2 item 3 (Data: 1A's towns built, no 'no listings' note where we have listings); unsticks alarm task #842 (decisions/0171 §7 note of 2026-12-10)\nDone when: Task #842 has its release named and moves past Building on evidence (tests, Live, byte-check); the W1 Listings alarm has cleared and its ticket closed by itself (decisions/0171 §7 note, 2026-12-10).\nDecisions: 0164 The Knowledge Engine: rule book, phases, workflows and sources; 0171 The System Control Board: start-to-finish management and control of the whole system; 0181 The Jan 1 launch: its gates, its area and the search lock; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (1015-261210232502)",
-   "returned": "Returned to the queue Dec 10, 22:22 UTC: PM task call (1015-261210222007) was silent on it.",
+   "build_brief": "Builds #842's named release (alarm: overture_bulk read timeout, run #1290). OpenLoads::batch (+batchKeep): time budget from entry (Thresholds::get('load_batch_budget_secs'), default 80, under the worker's 120 s read); fold/resolve/stage rows in chunks until spent, then stop and return the usual counts plus 'rest' (rows left) and 'secs'; open_loads totals add only what was done; batchKeep stores the result so a resent batch number answers the same. website/api/crawl/loads.php: pass 'rest' and 'secs' through in the reply; error_log a batch over 60 s. Thresholds.php: new GATES entry load_batch_budget_secs (number, 80, 10-110) beside draft_max_files. Test the apply session adds: tools/crawler-tests/test_open_loads_budget.php (budget stops, rest exact, resent batch returns stored result, no budget = old behaviour). Follow-up, out of scope: workers/crawler/crawler.py open_load must resend rows[done:] when rest>0 (a worker file, not a site path; own ticket); geofabrikBatch and other endpoints.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 23:27 UTC: PM task call (1015-261210232502) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -14777,8 +14740,26 @@
    }
   ],
   "untyped": {
-   "count": 772,
+   "count": 775,
    "last_day": [
+    {
+     "record": 7439,
+     "ticket": 1015,
+     "kind": "incident",
+     "words": "R6: PM task call (1015-261210232502) · task #1015 · 2026-12-10 23:27 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 7434,
+     "ticket": 838,
+     "kind": "incident",
+     "words": "R6: PM task call (838-261210232500) · task #838 · 2026-12-10 23:27 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7430,
+     "ticket": 139,
+     "kind": "incident",
+     "words": "R6: PM task call (139-261210232500) · task #139 · 2026-12-10 23:27 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 7409,
      "ticket": 838,
@@ -14880,24 +14861,6 @@
      "ticket": 708,
      "kind": "incident",
      "words": "0182: ticket #708 · task #708 · 2026-12-10 23:05 UTC · A fetched batch answer (Dec 10, 21:51 UTC) not applied: no files…"
-    },
-    {
-     "record": 7281,
-     "ticket": 373,
-     "kind": "incident",
-     "words": "0182: ticket #373 · task #373 · 2026-12-10 23:05 UTC · A fetched batch answer (Dec 10, 21:51 UTC) not applied: no files…"
-    },
-    {
-     "record": 7280,
-     "ticket": 366,
-     "kind": "incident",
-     "words": "0182: ticket #366 · task #366 · 2026-12-10 23:05 UTC · A fetched batch answer (Dec 10, 21:51 UTC) not applied: no files…"
-    },
-    {
-     "record": 7277,
-     "ticket": 705,
-     "kind": "incident",
-     "words": "0182: PM task call (705-261210230047) · task #705 · 2026-12-10 23:03 UTC · its check failed or it gave no verdict: the …"
     }
    ]
   },
@@ -14923,13 +14886,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2766,
+   "agent": 2793,
    "escalation": 96,
    "substitution": 514,
    "person": 254,
    "governance": 117
   },
-  "agent_share": 0.819,
+  "agent_share": 0.821,
   "days": [
    {
     "day": "2026-11-27",
@@ -15037,7 +15000,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2499,
+    "agent": 2526,
     "escalation": 96,
     "substitution": 246,
     "person": 43,
@@ -15127,7 +15090,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2503,
+    "agent": 2530,
     "escalation": 46,
     "substitution": 355,
     "person": 100,
@@ -15528,7 +15491,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 2309,
+    "agent": 2336,
     "escalation": 46,
     "substitution": 172,
     "person": 32,
