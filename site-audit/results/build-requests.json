@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T18:20:28.751Z",
+ "at": "2026-12-10T18:23:56.921Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -216,6 +216,14 @@
    "tier": null,
    "offered_utc": "2026-12-10T17:20:03Z",
    "at_utc": "2026-12-03T19:38:28Z"
+  },
+  {
+   "id": 603,
+   "what": "Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix: ai_batches rows 1–22 (failed 2026-12-04/05 on 'could not look at the batch: Couldn't reach Claude (getaddrinfo() thread failed to start)') back to 'sent', tries 0, next look now, backed up first, wi",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-09T13:51:33Z"
   },
   {
    "id": 760,
@@ -819,11 +827,9 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "app/lib/VendorDefaultAccount.php (new): vendorAccount(pdo,name):[id,label]|null; read-only lookup of the Vendor via QuickBooksPay::call GET query (name cleaned as createBill does), default expense ref only from fields the sandbox returns, then GET account/<id>, Active required, label 'number · name'; mock env returns a fixed pair; any Throwable = null. app/lib/VendorBills.php::toQuickBooks: inside withEnv ask the helper first, else self::account(); event/qb_account text says vendor's own or the setting. settingsCard: one line saying a vendor's own category is used first. createBill unchanged. Test the apply session adds: tools/order-tests/m1b.php (mock: vendor pair first; null falls back to setting; error falls back). Left out: app/ui/faq.md (524 KB markdown with no functions to name; the entry for the R16 rule is a follow-up ticket or the apply session's, staff-only change so no visitor text is needed now); the 'Posts to' note in website/admin/client-order.php is a follow-up; the sandbox confirmation needs a person.",
-   "session": "",
+   "session": "PM task call (21-261210182219)",
    "returned": "Returned to the queue Dec 10, 06:26 UTC: PM task call (21-261210062504) was silent on it.",
-   "help": [
-    "Help request: task call 21-261210172345 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
@@ -3733,13 +3739,15 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (265-261210182002)",
-   "returned": "",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 18:22 UTC: PM task call (265-261210182002) was silent on it.",
+   "help": [
+    "Help request: task call 265-261210182002 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4268,16 +4276,16 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (603-261210182002)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 18:22 UTC: PM task call (603-261210182002) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -4358,13 +4366,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (618-261210182002)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 18:22 UTC: PM task call (618-261210182002) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10560,6 +10568,66 @@
    ],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 902,
+   "at_utc": "2026-12-10T18:21:05Z",
+   "gauge": "area:audit",
+   "build": "",
+   "item": "Release #507 was stopped by the before-and-after check: Design rules (brand, table standard, folds, contrast, type, reading level): Text contrast 4.5:1, large text 3:1 (css-theme-brand.md): 1 more: 4.26:1 #ffffff on #c85a17: 99+; 4.26:1 #ffffff on #c85a17",
+   "what": "Release #507 was stopped by the before-and-after check: Design rules (brand, table standard, folds, contrast, type, reading level): Text contrast 4.5:1, large text 3:1 (css-theme-brand.md): 1 more: 4.26:1 #ffffff on #c85a17: 99+; 4.26:1 #ffffff on #c85a17:",
+   "was": "task",
+   "why": "An advocate's view was worse after it (decisions/0179 rule 2's four rules): Design rules (brand, table standard, folds, contrast, type, reading level): Text contrast 4.5:1, large text 3:1 (css-theme-brand.md): 1 more: 4.26:1 #ffffff on #c85a17: 99+; 4.26:1 #ffffff on #c85a17: 1 (executive, /admin/config/thresholds, desktop). It withdrew itself; nothing on the live site changed. Fix it and send it ",
+   "source": "the daily audit (ba:507)",
+   "owner": "system · before-and-after check",
+   "release": "",
+   "ticket": "audit",
+   "stage": "found",
+   "tier": 2,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "",
+   "ready": false,
+   "priority": 4,
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 903,
+   "at_utc": "2026-12-10T18:23:29Z",
+   "gauge": "area:control-board",
+   "build": "",
+   "item": "Admin count badges meet 4.5:1 contrast (help plan G14 part 1)",
+   "what": "Admin count badges meet 4.5:1 contrast (help plan G14 part 1)",
+   "was": "task",
+   "why": "The admin rail's count badges are white on --tv-copper #C85A17 (4.26:1), below css-theme-brand.md's 4.5:1; the before-and-after check withdrew #505 and #507 over it. Fix: the dark bar's button pair --tv-btn-inv #E4DCC5 / --tv-btn-inv-text #92400E (5.18:1; theme-tokens.php, Jason 2026-11-19) in app/ui/app-shell.php .ta-b/.ta-mb.",
+   "source": "releases/help-plan.json G14; #628",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "PM task call (903-261210182329)",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 2,
+   "hold": "Still missing: a goal",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 903 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -10926,8 +10994,38 @@
    }
   ],
   "untyped": {
-   "count": 485,
+   "count": 490,
    "last_day": [
+    {
+     "record": 5036,
+     "ticket": 265,
+     "kind": "incident",
+     "words": "0182: PM task call (265-261210182002) · task #265 · 2026-12-10 18:22 UTC · its check failed or it gave no verdict: I re…"
+    },
+    {
+     "record": 5035,
+     "ticket": 265,
+     "kind": "outcome",
+     "words": "Task call 265-261210182002: failed · I recorded #265's goal, Done when and decisions 0145 and 0182. I found no Launch C…"
+    },
+    {
+     "record": 5034,
+     "ticket": 618,
+     "kind": "incident",
+     "words": "R6: PM task call (618-261210182002) · task #618 · 2026-12-10 18:22 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 5029,
+     "ticket": 603,
+     "kind": "incident",
+     "words": "R6: PM task call (603-261210182002) · task #603 · 2026-12-10 18:22 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 5024,
+     "ticket": 265,
+     "kind": "incident",
+     "words": "R6: PM task call (265-261210182002) · task #265 · 2026-12-10 18:22 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 5015,
      "ticket": 877,
@@ -11017,36 +11115,6 @@
      "ticket": 708,
      "kind": "incident",
      "words": "R6: PM task call (708-261210181206) · task #708 · 2026-12-10 18:13 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4964,
-     "ticket": 727,
-     "kind": "outcome",
-     "words": "Task call 727-261210181001: done · the ticket's goal, Done when and decisions (0178, 0180, 0181, 0182) are recorded. Th…"
-    },
-    {
-     "record": 4962,
-     "ticket": 755,
-     "kind": "incident",
-     "words": "0182: PM task call (755-261210181002) · task #755 · 2026-12-10 18:12 UTC · its check failed or it gave no verdict: goal…"
-    },
-    {
-     "record": 4961,
-     "ticket": 755,
-     "kind": "outcome",
-     "words": "Task call 755-261210181002: failed · goal, Done when and decision 0181 are recorded on #755. One question is open: no d…"
-    },
-    {
-     "record": 4960,
-     "ticket": 727,
-     "kind": "incident",
-     "words": "R6: PM task call (727-261210181001) · task #727 · 2026-12-10 18:12 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4953,
-     "ticket": 755,
-     "kind": "incident",
-     "words": "R6: PM task call (755-261210181002) · task #755 · 2026-12-10 18:12 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -11072,13 +11140,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1469,
+   "agent": 1479,
    "escalation": 89,
-   "substitution": 403,
+   "substitution": 404,
    "person": 211,
    "governance": 114
   },
-  "agent_share": 0.749,
+  "agent_share": 0.75,
   "days": [
    {
     "day": "2026-11-27",
@@ -11186,9 +11254,9 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1202,
+    "agent": 1212,
     "escalation": 89,
-    "substitution": 161,
+    "substitution": 162,
     "person": 0,
     "governance": 105
    }
@@ -11206,7 +11274,7 @@
     "role": "Accounting Manager",
     "agent": 0,
     "escalation": 10,
-    "substitution": 52,
+    "substitution": 53,
     "person": 37,
     "governance": 20
    },
@@ -11276,7 +11344,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1212,
+    "agent": 1222,
     "escalation": 41,
     "substitution": 275,
     "person": 68,
@@ -11598,7 +11666,7 @@
     "role": "Accounting Manager",
     "agent": 0,
     "escalation": 10,
-    "substitution": 13,
+    "substitution": 14,
     "person": 0,
     "governance": 20
    },
@@ -11668,7 +11736,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1018,
+    "agent": 1028,
     "escalation": 41,
     "substitution": 109,
     "person": 0,
@@ -11712,6 +11780,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 21,
+    "at_utc": "2026-12-10T18:22:19Z",
+    "who": "Builder (session_01CXLi5k5bBQkqHgntT39Huz)",
+    "step": "answer",
+    "role": "Accounting Manager"
+   },
    {
     "ticket": 628,
     "at_utc": "2026-12-10T18:06:47Z",
@@ -11875,13 +11950,6 @@
    },
    {
     "ticket": 276,
-    "at_utc": "2026-12-10T16:53:47Z",
-    "who": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 273,
     "at_utc": "2026-12-10T16:53:47Z",
     "who": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
     "step": "result",
