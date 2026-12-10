@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T18:42:33.047Z",
+ "at": "2026-12-10T18:45:30.698Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -38,7 +38,7 @@
    "what": "Staging collation done right: align the compared columns' collation (migration, safe twice) so StagingSync's index is used",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-10T17:40:03Z",
+   "offered_utc": "2026-12-10T18:45:03Z",
    "at_utc": "2026-12-04T16:41:39Z"
   },
   {
@@ -70,7 +70,7 @@
    "what": "Tier 4 review of task #373: Queue truth (#434): its 3 Tier 4 conditions: Undo for approve, R3a never extends a Tier 5 ruling, data_reason exemption stated",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-10T17:45:01Z",
+   "offered_utc": "2026-12-10T18:45:03Z",
    "at_utc": "2026-12-09T23:07:14Z"
   },
   {
@@ -198,7 +198,7 @@
    "what": "A verify call that can't yet observe its Done when (it waits on a named event: #367 and #667 wait on staging's nightly full pass, 09:13 UTC) is recorded as a failed task call, counts toward the 2-failure escalation (0182 §2.4) and isn't run again after that event.",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-10T17:45:01Z",
+   "offered_utc": "2026-12-10T18:45:04Z",
    "at_utc": "2026-12-10T06:35:46Z"
   },
   {
@@ -206,7 +206,7 @@
    "what": "An apply call whose send.py is refused only because another session's zip, not live yet, holds the same file is recorded as a failed task call: it counts toward the 2-failure escalation, opens a help request, and nothing retries it when the blocking release goes live.",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-10T17:45:01Z",
+   "offered_utc": "2026-12-10T18:45:04Z",
    "at_utc": "2026-12-10T08:53:12Z"
   },
   {
@@ -4144,7 +4144,7 @@
    "priority": 2,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T17:40:03Z",
+   "offered_utc": "2026-12-10T18:45:03Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -4337,7 +4337,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (614-261210184501)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -4442,7 +4442,7 @@
    "priority": 2,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T17:45:01Z",
+   "offered_utc": "2026-12-10T18:45:03Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -4527,7 +4527,7 @@
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T17:45:01Z",
+   "offered_utc": "2026-12-10T18:45:04Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -8578,7 +8578,7 @@
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T17:45:01Z",
+   "offered_utc": "2026-12-10T18:45:04Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -10346,7 +10346,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (2,218 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3787. Opened by the syst",
+   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (1,823 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3788. Opened by the syst",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10534,7 +10534,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (900-261210184502)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -11144,8 +11144,20 @@
    }
   ],
   "untyped": {
-   "count": 509,
+   "count": 511,
    "last_day": [
+    {
+     "record": 5135,
+     "ticket": 822,
+     "kind": "incident",
+     "words": "0182: ticket #822 · task #822 · 2026-12-10 18:45 UTC · A fetched batch answer (Dec 10, 18:34 UTC) not applied: no files…"
+    },
+    {
+     "record": 5133,
+     "ticket": 678,
+     "kind": "incident",
+     "words": "0182: ticket #678 · task #678 · 2026-12-10 18:45 UTC · A fetched batch answer (Dec 10, 18:34 UTC) not applied: no files…"
+    },
     {
      "record": 5124,
      "ticket": 698,
@@ -11253,18 +11265,6 @@
      "ticket": 222,
      "kind": "incident",
      "words": "R6: PM task call (222-261210182503) · task #222 · 2026-12-10 18:26 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 5057,
-     "ticket": 801,
-     "kind": "incident",
-     "words": "R6: PM task call (801-261210182502) · task #801 · 2026-12-10 18:26 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 5050,
-     "ticket": 379,
-     "kind": "incident",
-     "words": "0182: ticket #379 · task #379 · 2026-12-10 18:25 UTC · A fetched batch answer (Dec 10, 17:51 UTC) not applied: no files…"
     }
    ]
   },
@@ -11290,13 +11290,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1523,
+   "agent": 1529,
    "escalation": 90,
    "substitution": 411,
    "person": 211,
    "governance": 114
   },
-  "agent_share": 0.752,
+  "agent_share": 0.753,
   "days": [
    {
     "day": "2026-11-27",
@@ -11404,7 +11404,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1256,
+    "agent": 1262,
     "escalation": 90,
     "substitution": 169,
     "person": 0,
@@ -11494,7 +11494,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1266,
+    "agent": 1272,
     "escalation": 42,
     "substitution": 279,
     "person": 68,
@@ -11886,7 +11886,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1072,
+    "agent": 1078,
     "escalation": 42,
     "substitution": 113,
     "person": 0,
