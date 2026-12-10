@@ -3,16 +3,6 @@
   {
    "id": 293,
    "record": {
-    "kind": "start",
-    "body": "Batch msgbatch_016FAEuoKzBqonbRS3hadstV submitted. Model(s): claude-sonnet-5-5. Jobs: rqa-t4-431. Estimated cost: $0.02 (--max-usd 2.00)."
-   },
-   "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
-   "n": 1043,
-   "at": "2026-12-04T05:38:42Z"
-  },
-  {
-   "id": 293,
-   "record": {
     "kind": "result",
     "body": "Batch msgbatch_016FAEuoKzBqonbRS3hadstV ended 2026-12-04T05:39:23.856252+00:00. Cost for this ticket's jobs: $0.0158. BLANK: 0.\nOutput: research/ai-results/0182-releases/rqa-431/rqa-t4-431.md.\n[rqa-t4-431] VERDICT: PASS\n\nPass:\n- `staging-tables.php`, `OWN`: `pm_approvals`, `pm_flags`, `pm_watch` and `pm_spend` are added as staging's own, so staging refreshes never overwrite live's approvals, flags, watch list or spend ledger. This matters now that the runner runs on both sites. The change is a constant only and has no runtime effect or crash path.\n- `staging-tables.php`, `OWN`: the `team_runs` comment now says the runner runs on each site (live since decisions/0182 release 0). That matches the Scheduler change and the earlier ruling.\n- `Scheduler.php`, `team_tick` and `queue_drain_tick`: both mo"
    },
@@ -4258,7 +4248,18 @@
    "build_brief": "control-console.php: new tv_cb_wq_groups beside tv_cb_wq_sections returns the phase groups (Planning, Building, Implementation, Confirmation, Waiting on approval, Stuck, Done) from one stage/state mapping; TV_WQ_SECTIONS stays as it is. tv_cb_wq_trow puts each open ticket in its phase group, closed (Confirmed/Live, withdrawn) in Done only, no 7-day wording. tv_cb_wq_sections returns rows per group. tv_cb_wq_list takes sort/dir (id, title, stage, role, area, age, due), orders server-side before paging, counts gives every group's count. tv_cb_wq_tables draws a fold per group with its count and a Done fold. admin-control.js: wqtQ sends sort/dir; wqtLoad makes every th a button (tap toggles asc, desc, server order; aria-sort); wqtInit/wqtRow keep per-group state and the phone cards. tools.php needs no change: config/wq passes the whole query to tv_cb_wq_list. Follow-up: faq.md entry (file too large to carry whole). Test: apply session adds tools/queue-table-tests/groups.php (grouping, Done, sort asc/desc per column) and runs the 1280 and 390 check with press.js.",
    "n": 1442,
    "at": "2026-12-10T00:53:22Z"
+  },
+  {
+   "session": "PM task call (370-261210005003)",
+   "id": 370,
+   "record": {
+    "kind": "files",
+    "body": "app/admin/control-console.php, website/js/admin-control.js",
+    "role": "PM task call"
+   },
+   "n": 1443,
+   "at": "2026-12-10T00:53:24Z"
   }
  ],
- "last_n": 1442
+ "last_n": 1443
 }
