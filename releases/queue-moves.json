@@ -3,14 +3,6 @@
   {
    "session": "PM task call (14-261209220003)",
    "id": 14,
-   "scope": "app/lib/ClientOrders.php, app/lib/WorkOrders.php, website/admin/client-order.php, app/admin/tools.php, app/ui/faq.md",
-   "build_brief": "ClientOrders::boardState/delivery(): Delivery line reads the work order's delivery until WorkOrders::receive, then the item's ship style (Order #12 Will Call no longer 'pickup at our shop').\nClientOrders: add leg reader (vendor leg vs client leg) on existing fields work-order delivery + order_lines ship_style/carrier/tracking; add setters with old value to History.\nWorkOrders: add destination rule (Blind Drop Ship client; Will Call/Internal Transfer us; Ship/Freight/Local/Courier its ship_to, else us); changeHow() for delivery; Tell the vendor email 'Work order X: delivery changed to...' only when changed (near line 507 mail text).\nclient-order.php: Delivery line text and its menu: Courier booked: add tracking, Change how it goes... (not Undo); POST cases beside picked_up (~303).\ntools.php: only if the work-order admin renders ship-to/delivery (no-ship-to shows us).\nfaq.md: visitor entries for delivery reading. Tests: tools/order-tests php+cjs for legs, no-ship-to, email-only-on-change; live-read Order 12 at 1280/390. Prior build: handoffs/order-m2b/order-m2b.zip (PR #1346).",
-   "n": 1207,
-   "at": "2026-12-09T22:01:30Z"
-  },
-  {
-   "session": "PM task call (14-261209220003)",
-   "id": 14,
    "record": {
     "kind": "files",
     "body": "app/lib/ClientOrders.php, app/lib/WorkOrders.php, website/admin/client-order.php, app/admin/tools.php, app/ui/faq.md",
@@ -4298,7 +4290,18 @@
    },
    "n": 1606,
    "at": "2026-12-10T02:52:52Z"
+  },
+  {
+   "session": "PM task call (367-261210024947)",
+   "id": 367,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 367-261210024947: done \u00b7 Applied the batch answer to StagingSync.php and extended collation.php. The release zip fix-367-collation.zip is merged to main in PR #2120 and waits for the site to take it onto staging. The new source check passes, but nothing has run against a database yet. (cost $0.28) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48459618403",
+    "role": "PM task call"
+   },
+   "n": 1607,
+   "at": "2026-12-10T02:53:23Z"
   }
  ],
- "last_n": 1606
+ "last_n": 1607
 }
