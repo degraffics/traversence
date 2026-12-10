@@ -1,21 +1,6 @@
 {
  "moves": [
   {
-   "id": 286,
-   "record": {
-    "kind": "result",
-    "body": "Batch msgbatch_01PMMvhLMTTghVrBrknkw5c3 ended 2026-12-04T02:38:59.992051+00:00. Cost for this ticket's jobs: $0.0808. BLANK: 0.\nOutput: research/ai-results/0182-releases/cfo-286-recheck/cfo-t4-286-recheck.md.\n[cfo-t4-286-recheck] VERDICT: CHANGES\n\nPass:\n- BatchRun.php:99 (`monthMicros`): finding 1 and 7 hold. No status filter, it sums `COALESCE(cost_micros, est_micros)`, UTC month via `gmdate`.\n- BatchRun.php:104 and :129-135: fix 1 holds. `http()` returns -1 for no key and for a StagingGate hold, before any request. `submit()` sets `$refused` for 4xx or -1 and books `cost_micros = 0`. Code 0 (a real network failure) and 5xx keep `est_micros`, with an incident.\n- BatchRun.php:162-244: fix 2 holds. `timeout()` takes `$usd`. The save-failure path in `finish()` (:223-226) calls it with the real `$usd` when `late()`. The o"
-   },
-   "spend": {
-    "channel": "batch",
-    "usd": 0.0808,
-    "note": "batch msgbatch_01PMMvhLMTTghVrBrknkw5c3"
-   },
-   "session": "Batch (msgbatch_01PMMvhLMTTghVrBrknkw5c3)",
-   "n": 997,
-   "at": "2026-12-04T02:39:06Z"
-  },
-  {
    "session": "CFO (4) (system agent, batch msgbatch_01PMMvhLMTTghVrBrknkw5c3)",
    "id": 286,
    "record": {
@@ -4313,7 +4298,18 @@
    },
    "n": 1396,
    "at": "2026-12-10T00:41:09Z"
+  },
+  {
+   "session": "PM task call (373-261210004004)",
+   "id": 373,
+   "record": {
+    "kind": "result",
+    "body": "Plan and scope set: 3 files; QueueDispatch.php dropped (too large, no change needed)",
+    "role": "PM task call"
+   },
+   "n": 1397,
+   "at": "2026-12-10T00:41:11Z"
   }
  ],
- "last_n": 1396
+ "last_n": 1397
 }
