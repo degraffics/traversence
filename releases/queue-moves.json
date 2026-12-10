@@ -4,17 +4,6 @@
    "session": "PM task call (264-261210204012)",
    "id": 264,
    "record": {
-    "kind": "question",
-    "body": "R5 bars new tooling unless it blocks a gate or protects money: does the CTO (Tier 4) accept the $50/month credit protection as the goal, so #264 is built, or is it logged only? Also not set anywhere: how 'expected output' is estimated before sending (no decision or batch.py code defines it); CTO decides.",
-    "role": "PM task call"
-   },
-   "n": 3419,
-   "at": "2026-12-10T20:41:45Z"
-  },
-  {
-   "session": "PM task call (264-261210204012)",
-   "id": 264,
-   "record": {
     "kind": "result",
     "body": "ADR check: no decision sets a max_tokens check; batch.py has --max-usd only (estimate uses max_tokens as output cost); handoffs/adr-manager/handoff-2026-12-04.md notes move 472 filed it. Goal, done-when, adr filled; question recorded.",
     "role": "PM task call"
@@ -4229,7 +4218,23 @@
    },
    "n": 3818,
    "at": "2026-12-10T22:04:59Z"
+  },
+  {
+   "session": "G10 build session (cse_01CXLi5i52tVYwM2SErj5Xyh)",
+   "new": {
+    "gauge": "area:orders",
+    "what": "Split client-order.php's Files and versions and Shipping sections into partials (no change in what renders)",
+    "why": "#48's collect call failed and #14's plan left client-order.php out: the 318 KB page's Files and versions and Shipping sections are inline template and CSS with no function or file to name (help plan G10).",
+    "source": "releases/help-plan.json G10; ADR check: open (no decision sets the page's file layout; follows app/ui/pack-form.php's partial pattern and app/ui/cost-tab.php's tv_cost_css(); decisions/0101, 0107, 0129 govern the page and are unchanged)",
+    "goal": "Unblocks #48 (the order page at 390) and #14 (M2b), both area:orders",
+    "goal_words": "Unblocks #48 (the order page at 390) and #14 (M2b), both area:orders",
+    "level": "routine",
+    "done_when": "app/ui/order-files.php and app/ui/order-shipping.php are live, the page's rendered HTML byte-identical before and after at 1280 and 390, and #48's and #14's help requests answered citing the release"
+   },
+   "take": true,
+   "n": 3819,
+   "at": "2026-12-10T22:05:06Z"
   }
  ],
- "last_n": 3818
+ "last_n": 3819
 }
