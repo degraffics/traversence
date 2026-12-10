@@ -1,16 +1,6 @@
 {
  "moves": [
   {
-   "id": 286,
-   "record": {
-    "kind": "result",
-    "body": "Batch msgbatch_013bujHhaprbfvuHCBPJWC4f ended 2026-12-04T01:59:06.932414+00:00. Cost for this ticket's jobs: $0.0009. BLANK: 0.\nOutput: research/ai-results/0182-releases/key2/t286key2.md.\n[t286key2] ```python\nimport json, os, pathlib, re, sys, tempfile, unittest\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\nimport pm_batch as pb\n\nROOT = pathlib.Path(__file__).resolve().parents[2]\n\n\nclass Inputs(unittest.TestCase):\n    def env(self, **k):\n        e = {'JOBS': 'research/batch/a.jsonl', 'TICKET': '286', 'MAX_USD': '10', 'BATCH_IN': ''}\n        e.update(k)\n        return e\n\n    def test_ok(self):\n        i = pb.inputs(self.env())\n        self.assertEqual((i['ticket'], i['name'], i['out']), (286, 'a', 'research/ai-results/a'))\n\n    def test_refused(self):\n        for k in ({'J"
-   },
-   "session": "Batch (msgbatch_013bujHhaprbfvuHCBPJWC4f)",
-   "n": 962,
-   "at": "2026-12-04T01:59:13Z"
-  },
-  {
    "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
    "id": 286,
    "record": {
@@ -4305,7 +4295,18 @@
    },
    "n": 1361,
    "at": "2026-12-10T00:26:46Z"
+  },
+  {
+   "session": "PM task call (21-261210002502)",
+   "id": 21,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 21-261210002502: done \u00b7 scope (VendorDefaultAccount.php new, VendorBills.php, faq.md) and brief recorded on #21; the 88 KB QuickBooksPay.php is left untouched. (cost $0.16) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48439540932",
+    "role": "PM task call"
+   },
+   "n": 1362,
+   "at": "2026-12-10T00:27:01Z"
   }
  ],
- "last_n": 1361
+ "last_n": 1362
 }
