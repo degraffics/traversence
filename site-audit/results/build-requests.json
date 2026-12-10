@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T05:11:27.036Z",
+ "at": "2026-12-10T05:25:27.374Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -86,7 +86,7 @@
    "what": "The Ledger tab in Modules: one row per paid account, its cap, spend, bills and source",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-10T04:20:03Z",
+   "offered_utc": "2026-12-10T05:25:02Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -110,7 +110,7 @@
    "what": "M2b: how an order goes: two legs on 0101's fields, a shipping work order with no ship-to comes to us",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-10T04:20:03Z",
+   "offered_utc": "2026-12-10T05:25:02Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -292,7 +292,7 @@
    "priority": 2,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T04:20:03Z",
+   "offered_utc": "2026-12-10T05:25:02Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -540,7 +540,7 @@
    "priority": 2,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T04:20:03Z",
+   "offered_utc": "2026-12-10T05:25:02Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -18714,7 +18714,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 1,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -18748,7 +18748,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 1,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -18756,6 +18756,62 @@
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 666 mockup --link \"…-1280.png …-390.png\""
     }
    ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 667,
+   "at_utc": "2026-12-10T05:16:19Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Fix #367's release #469: StagingSync passTable's COLLATE on the MD5 hash and literals fails on live MySQL (error 1253, COLLATION utf8mb4_unicode_ci not valid for CHARACTER SET binary; alarm 2061, 2026-12-10 04:45 UTC). CONVERT(... USING utf8mb4) before ea",
+   "what": "Fix #367's release #469: StagingSync passTable's COLLATE on the MD5 hash and literals fails on live MySQL (error 1253, COLLATION utf8mb4_unicode_ci not valid for CHARACTER SET binary; alarm 2061, 2026-12-10 04:45 UTC). CONVERT(... USING utf8mb4) before each COLLATE in the key join, the hash compare and the removed-rows query (app/lib/StagingSync.php).",
+   "was": "task",
+   "why": "The agents' first release (#469) went live with a COLLATE the live server refuses; staging's nightly full pass still fails (8 in a row) and #367's verify call failed. Tested on MariaDB with the connection at utf8mb4, binary and latin1.",
+   "source": "",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": null,
+   "hold": "Still missing: a goal",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 668,
+   "at_utc": "2026-12-10T05:25:05Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Unstick task #618: One organized queue (item 10): every open ticket marked Under review; a batch review groups like actions into new consolidated tickets with proper priority and owner (plus done-with-evidence and no-lo",
+   "what": "Unstick task #618: One organized queue (item 10): every open ticket marked Under review; a batch review groups like actions into new consolidated tickets with proper priority and owner (plus done-with-evidence and no-lo",
+   "was": "task",
+   "why": "Stalled 12 hours at Planning; it needs a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
+   "source": "the Project Manager (stall of task #618)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": null,
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "design_due": [],
    "offered_utc": "",
    "late": false
   }
