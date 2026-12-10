@@ -2,14 +2,6 @@
  "moves": [
   {
    "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-   "what": "Recurring jobs out of sessions (0182 \u00a74): release-live and delivery verify on the Live event, Tier 4 reviews as batch jobs recorded on the ticket",
-   "withdraw": "premature: 0182 is under discussion with Jason, not decided",
-   "note": "premature: 0182 is under discussion with Jason, not decided",
-   "n": 914,
-   "at": "2026-12-04T01:13:03Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
    "what": "Rules in the system (0182 \u00a73): one system_rules table generated from CLAUDE.md's R-lines and the decisions' dated notes, scoped into each Task Brief, with 'rule without a check' tickets",
    "withdraw": "premature: 0182 is under discussion with Jason, not decided",
    "note": "premature: 0182 is under discussion with Jason, not decided",
@@ -4288,7 +4280,18 @@
    },
    "n": 1313,
    "at": "2026-12-10T00:16:21Z"
+  },
+  {
+   "session": "PM task call (43-261210001504)",
+   "id": 43,
+   "record": {
+    "kind": "question",
+    "body": "Split the ticket: (1) Thresholds.php + Gemini.php (gemini_balance_usd cap, paid labels, micros from usageMetadata, stop at balance) as one small release; (2) the card text 'Paid tier (prepaid balance)' lives only in app/lib/service-defs.php (lines 264-272, 43 KB file) and its generated copies in OutsideServices.php (line 100) and Operations.php (caps line 34), so it needs a one-line-entry edit by the apply session (sed on the gemini entry, then tools/page-audit/service-defs.php --write), not a whole-file draft. No smaller file can hold it: no override hook exists.",
+    "role": "PM task call"
+   },
+   "n": 1314,
+   "at": "2026-12-10T00:16:24Z"
   }
  ],
- "last_n": 1313
+ "last_n": 1314
 }
