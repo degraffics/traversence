@@ -3,14 +3,6 @@
   {
    "session": "PM task call (372-261210004505)",
    "id": 372,
-   "scope": "app/lib/StagingSync.php::ensure,passTable, app/migrations/2026-12-09_staging_collation.sql, faq.md",
-   "build_brief": "StagingSync::ensure (~l.59-75): create stg_base with k COLLATE utf8mb4_unicode_ci; for an existing table read stg_base.k collation from information_schema.COLUMNS and ALTER ... CONVERT TO only if it differs (safe twice; R34: no IF NOT EXISTS in ALTER, no DELIMITER).\nStagingSync::passTable (~l.605, 613): drop both per-query COLLATE utf8mb4_unicode_ci so b.k = keySql(l) compares bare columns and uses the PK index.\nNew app/migrations/2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE aligning stg_base.k to utf8mb4_unicode_ci on the fixed live DB; ensure() carries the dynamic per-realm case (StagingSync::pairs).\nfaq.md: update the staging/sync entry if visitor-facing (R16); check faq.php anchors first.\nOnly the named functions are changed; the rest of StagingSync.php stays.\nTests: apply session adds tools/staging-tests/test_staging_collation.py (migration run twice is clean; passTable SQL has no COLLATE; EXPLAIN uses the index). Follow-up: aligning live key columns whose collation differs, if EXPLAIN still scans, is a later release.",
-   "n": 1413,
-   "at": "2026-12-10T00:46:10Z"
-  },
-  {
-   "session": "PM task call (372-261210004505)",
-   "id": 372,
    "record": {
     "kind": "files",
     "body": "app/lib/StagingSync.php::ensure,passTable, app/migrations/2026-12-09_staging_collation.sql, faq.md",
@@ -4260,7 +4252,14 @@
    },
    "n": 1812,
    "at": "2026-12-10T09:21:05Z"
+  },
+  {
+   "session": "Session (session_01CXLi5je9Ea5zmykToj2ty9)",
+   "id": 22,
+   "release": "work-queue-phase2-thread-3.zip",
+   "n": 1813,
+   "at": "2026-12-10T09:23:08Z"
   }
  ],
- "last_n": 1812
+ "last_n": 1813
 }
