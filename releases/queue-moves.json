@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1013-261210220836)",
-   "id": 1013,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1013-261210220836: asked \u00b7 Design: #1013 is a recorded privacy check (held names per 0066, no email, phone or test account) on the surfaces task #919 changes. Its Done when changes no page a person sees and names no page, so nothing can be drawn. The Project Manager decides (queue.py design 1013 notpage). (cost $0.08) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48659164932",
-    "role": "PM task call"
-   },
-   "n": 3863,
-   "at": "2026-12-10T22:10:06Z"
-  },
-  {
    "session": "PM task call (832-261210221002)",
    "id": 832,
    "record": {
@@ -4403,7 +4392,18 @@
    "build_brief": "QueueDispatch.php: record() keeps context_k on any record kind (now only 'end'), so a working session's progress records carry its context. New contextWatch(): for each claimed working session (as silent() selects them), read its newest context_k from control_ticket_sessions; over Thresholds 'session_context_k' (new, default 200, = R6's guide) and no 'handoff-told' note since that figure, record a 'note' (kind handoff-told: 'over 200k: hand off at your next handoff point (R6)', context_k) and tell the session manager via AuditClock::dispatch('gauge-requests','context'). One note per session per crossing; never moves the ticket's stage or takes the claim away. sweep() (runs on each event and in the 5-minute backstop) calls contextWatch() and adds its lines, so the event log shows every checked session. Thresholds.php: add session_context_k (number, 200, 50-1000, 'k tokens'). Test the apply session adds: tools/queue-tests/test_context_watch.php (session at 250k gets one note, 150k none, repeat run adds no second note, ended/unclaimed sessions skipped). Follow-up (out of scope): session manager's own hand-off records in handoffs/ reporting it, and a control-console line.",
    "n": 4262,
    "at": "2026-12-10T23:21:23Z"
+  },
+  {
+   "session": "PM task call (956-261210232003)",
+   "id": 956,
+   "record": {
+    "kind": "result",
+    "body": "scope and brief set via queue.py plan; no site code names this today (only context_k on end records)",
+    "role": "PM task call"
+   },
+   "n": 4263,
+   "at": "2026-12-10T23:21:25Z"
   }
  ],
- "last_n": 4262
+ "last_n": 4263
 }
