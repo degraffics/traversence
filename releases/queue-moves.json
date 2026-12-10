@@ -4,17 +4,6 @@
    "session": "PM task call (224-261210175002)",
    "id": 224,
    "record": {
-    "kind": "result",
-    "body": "Goal and adr 0063,0181 recorded; Done when already present, kept. Live mirror search.php:68-71 still GET with no CSRF (defect open). Question recorded: CSRF token source and the client script for the suggestion x, needed to ship draft f05.",
-    "role": "PM task call"
-   },
-   "n": 2538,
-   "at": "2026-12-10T17:52:17Z"
-  },
-  {
-   "session": "PM task call (224-261210175002)",
-   "id": 224,
-   "record": {
     "kind": "end",
     "body": "gate filled except one question",
     "role": "PM task call",
@@ -4130,7 +4119,18 @@
    "build_brief": "service-defs.php + OutsideServices.php: gemini card says Paid tier (prepaid balance), drops 'Not called yet'; caps add gemini_balance_usd; keep quota_reset (daily request limits still renew midnight Pacific).\nThresholds.php: new gemini_balance_usd (dollars, default 10, Tier 4 confirms); gemini_daily/per_minute labels drop 'free tier', described as pace limits.\nOperations.php: CAPS['gemini'] gains the balance; usage() adds 'Paid tier: balance used' (money true, unit dollars) from Gemini::monthUsd vs cap, shown on the Ledger.\nGemini.php: MODELS labels/header say paid tier; limits() adds the balance; room() refuses once balance spent (R36); read() records micros from usageMetadata x price constants (verify at ai.google.dev/pricing); new monthUsd(). safe()/refused() logic unchanged (0164 \u00a70.8).\nAiClient.php: provider label 'Gemini (Google AI Studio, paid tier)'; its monthUsd already sums ai_jobs micros.\nTest: apply session adds tools/ test checking register/cap text, balance refusal and micros recording. No prior questions open; real top-ups stay a person's check (R29).",
    "n": 2937,
    "at": "2026-12-10T19:16:50Z"
+  },
+  {
+   "session": "PM task call (43-261210191503)",
+   "id": 43,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/service-defs.php, OutsideServices.php, Operations.php, Thresholds.php, Gemini.php, AiClient.php",
+    "role": "PM task call"
+   },
+   "n": 2938,
+   "at": "2026-12-10T19:16:52Z"
   }
  ],
- "last_n": 2937
+ "last_n": 2938
 }
