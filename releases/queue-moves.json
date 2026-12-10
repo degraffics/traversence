@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (139-261210175502)",
-   "id": 139,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 139-261210175502: done \u00b7 #139's goal, Done when and ADRs (0034, 0081, 0094, 0139, 0181) are filled from the 0181 multiplier-kit note. 0181 leaves one thing open for Jason: chambers are Free nonprofits, but trials are Core only. (cost $0.12) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48609943219",
-    "role": "PM task call"
-   },
-   "n": 2584,
-   "at": "2026-12-10T17:57:18Z"
-  },
-  {
    "session": "PM task call (456-261210175502)",
    "id": 456,
    "record": {
@@ -4143,7 +4132,15 @@
    ],
    "n": 2983,
    "at": "2026-12-10T19:26:16Z"
+  },
+  {
+   "session": "PM task call (792-261210192502)",
+   "id": 792,
+   "scope": "app/lib/DraftCheck.php::collect,setPlan,askCollect,collectDue, app/lib/TaskCall.php::scopeOf,scopeFns",
+   "build_brief": "Plan step is live (releases #456-458); #370/#372 already passed it (apply moves 2551-2638); #373/#374 show no new 'names no file' return. Change is a guard only. DraftCheck::collect: when in_scope is set, take paths only from it (as planText does) so a Brief's folder never empties the file list. DraftCheck::setPlan: refuse a scope whose every path is a folder, naming the folder. DraftCheck::askCollect/collectDue: no second collect for an ask a plan move already closed. TaskCall::scopeOf/scopeFns: keep a trailing path::fn list intact. Apply session adds tools/batch-tests/planstep_test.php cases: Brief naming a folder plus scope of files collects; folder-only scope refused. No other endpoint touched; the #370/#372 failures (collation.php, live read) are separate tickets, left out.",
+   "n": 2984,
+   "at": "2026-12-10T19:26:18Z"
   }
  ],
- "last_n": 2983
+ "last_n": 2984
 }
