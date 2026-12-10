@@ -35,6 +35,8 @@ $add = function (int $id, string $stage, array $x = []) use ($pdo) {
     $pdo->prepare("INSERT INTO control_gauge_tasks (id, gauge, item, what, why, source, kind, ticket, stage, goal, done_when, build_brief, in_scope, owner, session, at, stage_at)
         VALUES (?, 'area:records', ?, ?, 'why', '', 'fix', 'work', ?, ?, ?, ?, ?, ?, '', UTC_TIMESTAMP() - INTERVAL 3 DAY, UTC_TIMESTAMP() - INTERVAL 2 DAY)")
         ->execute([$id, $r['what'], $r['what'], $stage, $r['goal'], $r['done_when'], $r['build_brief'], $r['in_scope'], $r['owner']]);
+    // its gate's decision answered (#628 R3, gate-calls-628): a Planning ticket missing it gets the PM's scope call before any other (Jason's ruling 3)
+    if (empty($x['no_adr'])) $pdo->prepare("INSERT INTO control_gauge_task_adrs (task_id, adr, at, who) VALUES (?, 'none', UTC_TIMESTAMP(), 't')")->execute([$id]);
 };
 $rec = function (int $id, string $kind, string $body, string $at = 'UTC_TIMESTAMP()') use ($pdo) {
     $pdo->prepare("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES (?, $at, 'system · Project Manager', 'project-manager', ?, ?)")->execute([$id, $kind, $body]);
@@ -65,6 +67,12 @@ $t('… one "Stall: no task call" decision with why', $n(85, 'Stall: no task cal
 $r2 = $run(85, 802); TeamRunner::askHelp($pdo, $r2);
 $t('… a second ask (a new Unstick ticket) says nothing again at the same stage', $n(85, 'Stall: no task call%') === 1 && $openHelp(85) === 0);
 $t('… askHelp of a settled run does nothing', TeamRunner::askHelp($pdo, $r1) === false);
+
+// 2a. askHelp at Planning with its gate's decision missing: the PM's scope call (#628 R3; help plan G2)
+$add(86, 'planning', ['no_adr' => true]); $sent = [];
+TeamRunner::askHelp($pdo, $run(86, 806));
+$t('askHelp (Planning, a gate field missing): the scope call, no help request', count($sent) === 1 && ($sent[0][1]['kind'] ?? '') === 'scope' && $openHelp(86) === 0, array_map(fn ($s) => $s[1]['kind'], $sent));
+$sent = [];
 
 // 3. askHelp with the plan ask: a collect call
 $add(372, 'planning'); $rec(372, 'question', 'Draft needs the Project Manager: Not drafted: its plan names no file of the site (app/, website/ or trvgo/). Back to the Project Manager to name them.');
