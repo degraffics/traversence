@@ -3,17 +3,6 @@
   {
    "session": "PM task call (372-261210005003)",
    "id": 372,
-   "record": {
-    "kind": "start",
-    "body": "plan step",
-    "role": "PM task call"
-   },
-   "n": 1435,
-   "at": "2026-12-10T00:51:10Z"
-  },
-  {
-   "session": "PM task call (372-261210005003)",
-   "id": 372,
    "scope": "app/lib/StagingSync.php::ensure,passTable, app/migrations/2026-12-09_staging_collation.sql",
    "build_brief": "StagingSync::ensure: create stg_base with k COLLATE utf8mb4_unicode_ci; for an existing table read k's collation from information_schema.COLUMNS and ALTER ... CONVERT TO utf8mb4 COLLATE utf8mb4_unicode_ci only when it differs (safe twice; R34: no IF NOT EXISTS in ALTER, no DELIMITER). It covers each realm's DB (StagingSync::pairs).\nStagingSync::passTable (l.605, 613): the key side is keySql() = CAST(.. AS CHAR)/CONCAT_WS, an expression, not an indexed column. Q1 answer: live's own key columns are never compared; only the expression is, so its collation is whatever we set. Drop COLLATE from the b.k side only (bare indexed column, PK (tbl,k) is used) and keep ONE explicit COLLATE utf8mb4_unicode_ci on the keySql expression side; that avoids an illegal-mix error and any scan. Do not drop both.\nNew app/migrations/2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE using DATABASE(); skip when stg_base is absent or k already utf8mb4_unicode_ci; safe twice, no DELIMITER.\nfaq.md is not touched (internal sync, nothing visitor-facing; R16 n/a).\nTest: the apply session extends tools/staging-tests/collation.php (existing) to run ensure() twice, assert k's collation, and assert EXPLAIN on the pass query shows key PRIMARY (no filesort/full scan). Follow-up: none.",
    "n": 1436,
@@ -4244,7 +4233,18 @@
    },
    "n": 1834,
    "at": "2026-12-10T09:59:27Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jb8AYHkYXGJzw6mjj)",
+   "id": 746,
+   "record": {
+    "kind": "result",
+    "body": "Release #488 (account-boundary.zip) Live 2026-12-10 ~10:55 UTC; the sync a4b7497 (Sync: 2026-12-10 09:59 UTC) carries all 7 files byte for byte (checked against the zip). Claims return when deliveries.py verify finds it live.",
+    "role": "Builder"
+   },
+   "n": 1835,
+   "at": "2026-12-10T09:59:42Z"
   }
  ],
- "last_n": 1834
+ "last_n": 1835
 }
