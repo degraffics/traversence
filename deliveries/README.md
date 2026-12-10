@@ -6,7 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `carry-bigger.zip` | 721da63 Sync: 2026-12-09 23:36 UTC | pending |  | `app/lib/DraftCheck.php` | Drafts carry files up to 160 KB (#628). Built on Sync: 2026-12-09 23:36 UTC Sent through git (releases/inbox). |
+| `collect-no-cap.zip` | 369d111 Sync: 2026-12-09 23:59 UTC | pending |  | `app/lib/DraftCheck.php` | Collect calls: no daily cap; running = no outcome yet (#628; Jason 2026-12-09: 'Yes, remove the cap and fix it'). Built on Sync: 2026-12-09 23:59 UTC Sent through git (releases/inbox). |
+| `carry-bigger.zip` | 721da63 Sync: 2026-12-09 23:36 UTC | live | 369d111 Sync: 2026-12-09 23:59 UTC |  | Drafts carry files up to 160 KB (#628). Built on Sync: 2026-12-09 23:36 UTC Sent through git (releases/inbox). |
 | `collect-questions.zip` | 95274df Sync: 2026-12-09 22:49 UTC | live | 721da63 Sync: 2026-12-09 23:36 UTC |  | Draft questions and too-large files go to a collect call; 3 collects per ticket a day (#628). Built on Sync: 2026-12-09 22:49 UTC Sent through git (releases/inbox). |
 | `quick-lane.zip` | 4f952d9 Sync: 2026-12-09 22:37 UTC | live | 95274df Sync: 2026-12-09 22:49 UTC |  | #628 item 4 widened (Jason 22:40 UTC): ticket drafts on the regular API, built on Sync: 2026-12-09 22:37 UTC Sent through git (releases/inbox). |
 | `speed-chain.zip` | 316429a Sync: 2026-12-09 22:26 UTC | live | 4f952d9 Sync: 2026-12-09 22:37 UTC |  | #628 items 1, 3, 4: event chain, 3 collects a run, Critical fast lane, built on Sync: 2026-12-09 22:26 UTC Sent through git (releases/inbox). |
