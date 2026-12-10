@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (4-261210163002)",
-   "id": 4,
-   "record": {
-    "kind": "end",
-    "body": "ended: draft stale, needs redraft",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 2122,
-   "at": "2026-12-10T16:31:18Z"
-  },
-  {
    "session": "PM task call (891-261210163003)",
    "id": 891,
    "record": {
@@ -4201,7 +4189,15 @@
    ],
    "n": 2521,
    "at": "2026-12-10T17:51:28Z"
+  },
+  {
+   "session": "PM task call (678-261210175002)",
+   "id": 678,
+   "scope": "app/lib/TaskCall.php::parseOutcome,outcome,onEvent,briefFrom,decide,failures, app/scripts/staging_night_tick.php",
+   "build_brief": "TaskCall::parseOutcome accepts a 4th status 'waiting' ('Task call <call>: waiting \u00b7 <event>').\nTaskCall::outcome: for a verify call, 'waiting' frees the ticket, files no incident and no help request, and records 'Verify not yet observable: waits on <event>' (a decision, marker NOT_YET); failures() counts incidents only, so it never counts toward the 2-failure escalation (0182 \u00a72.4).\nTaskCall::onEvent(pdo, event) (new, beside onLive): starts a verify call (start 'verify') for each Live ticket whose latest marker waits on that event and has no later verify call; one start per ticket (R38).\nTaskCall::decide: a waiting marker alone never trips 'already had its call' or escalation.\nTaskCall::briefFrom (verify lines): a part needing a named event not yet run ends 'RESULT: waiting \u2014 <event>', not fail.\napp/scripts/staging_night_tick.php: after the night state is saved (and on its early exits that finish the pass), call TaskCall::onEvent($pdo,'staging_night_tick').\nTest the apply session adds: tools/ test for parseOutcome waiting, no incident/failures() unchanged, onEvent starts exactly one verify, escalation still at 2 real failures.\nFollow-up (out of scope): .github/workflows/pm-task.yml must post 'RESULT: waiting' as 'Task call <id>: waiting \u00b7 <event>'; named wait events beyond the nightly pass.",
+   "n": 2522,
+   "at": "2026-12-10T17:51:31Z"
   }
  ],
- "last_n": 2521
+ "last_n": 2522
 }
