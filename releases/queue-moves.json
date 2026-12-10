@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (13-261210010502)",
-   "id": 13,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 13-261210010502: done \u00b7 scope app/lib/Scheduler.php and a build brief are recorded on #13. The brief answers the draft's 3 questions and names the test the apply session adds. (cost $0.12) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48445384141",
-    "role": "PM task call"
-   },
-   "n": 1487,
-   "at": "2026-12-10T01:06:44Z"
-  },
-  {
    "session": "Session (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "id": 628,
    "record": {
@@ -4237,7 +4226,18 @@
    },
    "n": 1886,
    "at": "2026-12-10T10:40:19Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kuTWWtPsowHsGiy4G)",
+   "id": 628,
+   "record": {
+    "kind": "result",
+    "body": "Cause found (#42, #22 stuck at Implementation with their releases live): GaugeTasks::queue() reads the live releases into $live, then the 06:27 UTC release (#476, queue truth, #609) set $live again inside its loop as each row's Working flag. From the second ticket on, isset($live[$rel]) read a bool, so advance() never saw a live release: no Implementation \u2192 Confirmation, no TaskCall::onLive verify call. #367 moved at 04:25, before that release. Reproduced on MariaDB (tools/queue-tests/queue-advance.php: 3 FAIL on the live code, all pass with the fix). Fix: the row's flag renamed $active. Release r628-queue-advance.zip.",
+    "role": "Builder"
+   },
+   "n": 1887,
+   "at": "2026-12-10T10:54:01Z"
   }
  ],
- "last_n": 1886
+ "last_n": 1887
 }
