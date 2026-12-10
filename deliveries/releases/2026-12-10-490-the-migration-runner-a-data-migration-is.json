@@ -6,37 +6,43 @@
     "zip": "r42-migration-log-only.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-10 10:04:02",
     "staged_at": "2026-12-10 10:04:03",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-10 10:07:03",
+    "live_at": "2026-12-10 10:07:03",
     "files": {
         "app/admin/sections.php": {
             "sha": "8c3ecfdfc79f85fb98823c56f50d98652cc28070731cdf9cc726ba24bd505072",
             "size": 264880,
-            "live_was": "9b90f8f6020f3220d48e070dd22f2245d21d8732cf429e17e89eef2f3d91344d"
+            "live_was": "9b90f8f6020f3220d48e070dd22f2245d21d8732cf429e17e89eef2f3d91344d",
+            "existed": true,
+            "old_sha": "9b90f8f6020f3220d48e070dd22f2245d21d8732cf429e17e89eef2f3d91344d"
         },
         "app/lib/DbUpdates.php": {
             "sha": "5f05614e44587ef0824ea86b66b9e48b7892b064f516f780ada02934efd6efb1",
             "size": 14654,
-            "live_was": "6eeeea11e1821d1948640aecaff490712abd1672b6688f763174e7a5e9726b2a"
+            "live_was": "6eeeea11e1821d1948640aecaff490712abd1672b6688f763174e7a5e9726b2a",
+            "existed": true,
+            "old_sha": "6eeeea11e1821d1948640aecaff490712abd1672b6688f763174e7a5e9726b2a"
         },
         "app/lib/DbCopies.php": {
             "sha": "3ea6f5295ed37af05cbbe2b7d1da74208e5f1b6a024dd65e56f42dafc28524b7",
             "size": 17576,
-            "live_was": "956479fe55f1ed91a36a590bbf8b63d859ac22f48af1a26bc42f6e452f5e6265"
+            "live_was": "956479fe55f1ed91a36a590bbf8b63d859ac22f48af1a26bc42f6e452f5e6265",
+            "existed": true,
+            "old_sha": "956479fe55f1ed91a36a590bbf8b63d859ac22f48af1a26bc42f6e452f5e6265"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-10T10:04:03+00:00",
+        "where": "live",
+        "at": "2026-12-10T10:07:06+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,7 +52,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -86,6 +92,36 @@
             "at": "2026-12-10T10:04:03+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-10T10:04:06+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-10T10:05:03+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 10:04 UTC: https://github.com/degraffics/traversence/actions/runs/48521096833."
+        },
+        {
+            "at": "2026-12-10T10:07:03+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-10T10:07:03+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-10T10:07:03+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-10T10:07:06+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
