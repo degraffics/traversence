@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (767-261210190501)",
-   "id": 767,
-   "record": {
-    "kind": "result",
-    "body": "Goal, Done when, ADRs 0131,0181,0164 filled from decisions/0181 (rings, E1 note), 0131; searched decisions, faq, handoffs. Open: who has it (Take it) is the PM's, not set here.",
-    "role": "PM task call"
-   },
-   "n": 2882,
-   "at": "2026-12-10T19:06:24Z"
-  },
-  {
    "session": "PM task call (768-261210190502)",
    "id": 768,
    "record": {
@@ -4290,7 +4279,22 @@
    },
    "n": 3281,
    "at": "2026-12-10T20:25:13Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Draft check: the pipeline's own redrafts don't count toward the escalation, and 'none' is no question (help plan G22)",
+    "why": "DraftCheck::failedChecks counts every 'questions' and 'stale' since the last resolution; of the 10 checks behind 5 escalations (#373, #678, #698, #760, #822), 9 were the pipeline's: a reference collect() didn't carry, a file another release moved, '- none' parsed as a question, and a redraft that asked only whether to trust the new fingerprint. The CEO's Tier 4 ruling is recorded on #628: those do",
+    "source": "releases/help-plan.json G22; #628",
+    "goal": "A live harm: tickets escalate for the pipeline's own work, stopping their drafts (#373, #678, #698, #760, #822)",
+    "level": "urgent",
+    "done_when": "tools/queue-dispatch-tests draftcheck tests: '- none' parses to no question; a guessed-API, moved-file or unanswered-mirror check records 'redraft', is redrafted at once and failedChecks stays 0; two real questions still escalate; the redraft after a moved file tells the model the file is carried fresh. On live after Live: no new 'Help request (escalation): \u2026 draft checks' whose counted checks are of those kinds."
+   },
+   "take": true,
+   "n": 3282,
+   "at": "2026-12-10T20:25:27Z"
   }
  ],
- "last_n": 3281
+ "last_n": 3282
 }
