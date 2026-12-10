@@ -165,4 +165,13 @@ $t('a scope naming its functions is set, said as path::fn, and answers the ask',
 $c = DraftCheck::collect($task(396), DraftCheck::scopeFor($pdo, $task(396)), $bigRead, DraftCheck::fnsFor($pdo, $task(396)));
 $t('… and the draft carries that function as an excerpt, fingerprinted as the whole file', $c['why'] === '' && ($c['files']['app/admin/big.php']['excerpt'] ?? []) === ['tv_big_one'] && $c['files']['app/admin/big.php']['fp'] === DraftCheck::fp($big) && strlen($c['files']['app/admin/big.php']['text']) < 6000 && DraftCheck::fits($task(396), $c), $c['why']);
 
+// #628: a check that found code assumed and not given ("Draft check: stale — Its PLAN assumes code it was not given: …"): fnsFor reads the
+// names back from every such record, and the redraft's collect carries their definitions as read-only references
+$pdo->prepare("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES (396, UTC_TIMESTAMP(), 'pm', 'project-manager', 'decision', ?)")->execute(['Draft check: stale — Its PLAN ' . DraftCheck::ASSUMED . 'Sched::run (app/lib/Sched.php), Svc::COMPANIES (app/lib/Svc.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draft-guessed-api).']);
+$fr = DraftCheck::fnsFor($pdo, $task(396));
+$t('fnsFor reads the assumed names back from the check record (@refs), beside the plan\'s functions', ($fr['@refs'] ?? []) === ['Sched::run', 'Svc::COMPANIES'] && ($fr['app/admin/big.php'] ?? []) === ['tv_big_one'], json_encode($fr));
+$refRead = function (string $p) use ($bigRead) { if ($p === 'app/lib/Sched.php') return [200, "<?php\nfinal class Sched {\n    public static function run(string \$j): void { /* ok=0 only on a fatal error */ }\n}\n"]; if ($p === 'app/lib/Svc.php') return [200, "<?php\nfinal class Svc { public const COMPANIES = ['cf' => ['Cloudflare', [['Billing', 'u']]]]; }\n"]; return $bigRead($p); };
+$c = DraftCheck::collect($task(396), DraftCheck::scopeFor($pdo, $task(396)), $refRead, $fr);
+$t('… and the redraft carries them as references, never as files', $c['why'] === '' && array_keys($c['refs']) === ['app/lib/Sched.php', 'app/lib/Svc.php'] && $c['ctx']['refs'] === ['Sched::run', 'Svc::COMPANIES'] && array_keys($c['files']) === ['app/admin/big.php'] && str_contains(DraftCheck::prompt($task(396), $c), 'ok=0 only on a fatal error'), $c['why'] . json_encode([array_keys($c['refs']), $c['ctx']['refs'] ?? null, array_keys($c['files'])]));
+
 echo "\nplanstep: $pass passed, $fail failed\n"; exit($fail ? 1 : 0);

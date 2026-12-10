@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `draft-references.zip` | 18bf247 Sync: 2026-12-10 11:01 UTC | pending |  | `app/lib/Corrections.php`, `app/lib/DraftCheck.php` | #628 draft references: a draft carries the Class::member its ticket names as read-only references; the check sends back unseen assumptions and numbers in code; a redraft keeps the review. Built on Sync: 2026-12-10 11:01 UTC Sent through git (releases/inbox). |
 | `r628-queue-advance.zip` | 83ff440 Sync: 2026-12-10 10:43 UTC | live | 18bf247 Sync: 2026-12-10 11:01 UTC |  | #628: GaugeTasks::queue advances every live ticket, built on Sync: 2026-12-10 10:43 UTC Sent through git (releases/inbox). |
 | `wq-row-drop.zip` | 76608d0 Sync: 2026-12-10 10:28 UTC | live | 18bf247 Sync: 2026-12-10 11:01 UTC |  | Remove dead tv_cb_wq_row (#866; R11; Tier 4 Prior Ruling Check move 1866). Built on Sync: 2026-12-10 10:28 UTC Sent through git (releases/inbox). |
 | `queue-truth-2.zip` | 690d680 Sync: 2026-12-10 10:08 UTC | live | 76608d0 Sync: 2026-12-10 10:28 UTC |  | Queue truth, part 1, release 2 (#866, from #609). Built on Sync: 2026-12-10 10:08 UTC Sent through git (releases/inbox). |

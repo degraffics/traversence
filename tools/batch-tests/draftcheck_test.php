@@ -156,6 +156,63 @@ ok(!DraftCheck::mayDraft($pdo, 8), 'three checked drafts at most');
 $pdo->exec("DELETE FROM ai_batches WHERE ticket = 8"); $pdo->exec("DELETE FROM control_ticket_sessions WHERE task_id = 8"); $pdo->exec("INSERT INTO ai_batches (ticket, status) VALUES (8, 'done')");
 $R8('decision', 'Draft check: pass — ok'); ok(!DraftCheck::mayDraft($pdo, 8), 'a pass is not redrafted'); $R8('decision', 'Draft review: returned — wrong approach'); ok(DraftCheck::mayDraft($pdo, 8), 'a review that returns it → redraft');
 
+// ---- references, unseen assumptions, numbers in code (#628, 2026-12-10: 5 of 7 returned drafts guessed code their input didn't carry,
+// 1 put a limit in code; evidence on #628's record of 13:20 UTC)
+ok(DraftCheck::refsIn("Operations::register() and OutsideServices::COMPANIES[\$k][3], PDO::FETCH_ASSOC, self::x, static::y, Foo::class, \\Ns\\Bar::z, Cache::\$hits, Operations::register again")
+    === ['Operations' => ['register'], 'OutsideServices' => ['COMPANIES'], 'Cache' => ['$hits']], 'refsIn: Class::member once each; self/static, ::class, namespaced and PHP\'s own classes left out; a property keeps its $');
+$svc = "<?php\nfinal class Svc\n{\n    /** The companies: [name, kind, plan, [[label, url], …]]. */\n    public const COMPANIES = [\n        'cf' => ['Cloudflare', 'cdn', 0, [['Dashboard', 'https://dash.example/;x'], ['Billing', 'https://dash.example/billing']]],\n    ];\n    private static \$hits = 0;\n    public static function other(): int { return 1; }\n}\n";
+$sched = "<?php\nfinal class Sched\n{\n    /** Runs a job; its shutdown records ok=0 only on a fatal error. */\n    public static function run(string \$job): void\n    {\n        register_shutdown_function(function () { \$e = error_get_last(); \$ok = \$e && in_array(\$e['type'], [E_ERROR, E_USER_ERROR], true) ? 0 : 1; });\n    }\n}\n";
+$files['app/lib/Svc.php'] = $svc; $files['app/lib/crawler/Sched.php'] = $sched;
+$ex = DraftCheck::excerpt($svc, ['COMPANIES', '$hits', 'nothing'], true, 0);
+ok($ex['found'] === ['COMPANIES', '$hits'] && $ex['missing'] === ['nothing'] && str_contains($ex['text'], "['Billing', 'https://dash.example/billing']]],\n    ];") && str_contains($ex['text'], 'The companies: [name, kind') && str_contains($ex['text'], 'private static $hits = 0;') && !str_contains($ex['text'], 'function other') && !str_contains($ex['text'], 'final class Svc'), 'excerpt carries a constant (with its docblock, past a ";" in a string, to its own ";") and a property; with no head lines');
+$tr = ['build_brief' => 'Read the bill link from Svc::COMPANIES; end like Sched::run expects; Foo::a stays; Nope::x; PDO::FETCH_ASSOC.'] + $t;
+$cr = DraftCheck::collect($tr, ['app/lib/Foo.php']);
+ok($cr['why'] === '' && array_keys($cr['refs']) === ['app/lib/Svc.php', 'app/lib/crawler/Sched.php'] && $cr['refs']['app/lib/Svc.php']['names'] === ['Svc::COMPANIES'] && $cr['refs']['app/lib/crawler/Sched.php']['fp'] === DraftCheck::fp($sched), 'collect carries each Class::member the ticket names as a reference from the live mirror (app/lib and its folders), fingerprinted; a carried file\'s class and an unknown class are not references: ' . $cr['why']);
+ok($cr['ctx']['v'] === 2 && $cr['ctx']['refs'] === ['Svc::COMPANIES', 'Sched::run'] && $cr['ctx']['excerpts'] === [] && !isset($cr['ctx']['files']['app/lib/Svc.php']), 'the context names the references given (never as files)');
+$pr = DraftCheck::prompt($tr, $cr);
+ok(str_contains($pr, 'REFERENCES (read-only') && str_contains($pr, '<reference path="app/lib/crawler/Sched.php" fingerprint="' . DraftCheck::fp($sched) . '" names="Sched::run">') && str_contains($pr, 'records ok=0 only on a fatal error') && str_contains($pr, 'never change them or list them in FILES'), 'the prompt carries them, labelled read-only');
+ok(str_contains(implode(' ', array_column(DraftCheck::RULES, 1)), 'never a number in code') && str_contains(implode(' ', array_column(DraftCheck::RULES, 1)), 'Never guess code you were not given') && str_contains(DraftCheck::formatWords(), 'name the code it is about as Class::member'), 'the rules and the format say both (limits are Thresholds settings; name what you assume)');
+$crm = DraftCheck::collect($tr, ['app/lib/Foo.php'], null, ['@refs' => ['Other::thing', 'Svc::$hits']]);
+ok(($crm['refs']['app/lib/Svc.php']['names'] ?? []) === ['Svc::COMPANIES', 'Svc::$hits'] && !isset($crm['refs']['app/lib/Other.php']), 'a past check\'s assumed names (fnsFor\'s @refs) are carried too');
+$files['app/lib/Big2.php'] = "<?php\nfinal class Big2 { public const ALL = [\n" . str_repeat("  'x',\n", (int) ($room / 6) + 10) . "]; }\n";
+$cb = DraftCheck::collect(['build_brief' => 'Big2::ALL is long.'] + $t, ['app/lib/Foo.php']);
+ok($cb['why'] === '' && $cb['refs'] === [] && DraftCheck::fits($t, $cb), 'references that don\'t fit the model are dropped first; the draft is still asked');
+$rd = function ($p) use ($svc) { return $p === 'app/lib/Svc.php' ? [502, null] : DraftCheck::mirrorRead($p); };
+$cf = DraftCheck::collect($tr, ['app/lib/Foo.php'], $rd); ok($cf['retry'] && str_contains($cf['why'], 'a reference the ticket names') && !$cf['files'], 'the mirror not answering for a reference: asked again later');
+$files['app/lib/Huge.php'] = "<?php\nfinal class Huge {\n    public static function one(): int { return 1; }\n" . $pad . "    public static function two(): int { return 2; }\n" . $pad . "}\n";
+$ch = DraftCheck::collect(['build_brief' => 'Change Huge::one; it reads Huge::two.'] + $t, ['app/lib/Huge.php'], null, ['app/lib/Huge.php' => ['one']]);
+ok($ch['why'] === '' && ($ch['files']['app/lib/Huge.php']['excerpt'] ?? null) === ['one', 'two'] && $ch['ctx']['excerpts'] === ['app/lib/Huge.php' => ['one', 'two']] && !isset($ch['refs']['app/lib/Huge.php']) && isset($ch['refs']['app/lib/Foo.php']), 'a carried file too large to carry whole: the members the ticket names ride in its excerpts (a carried file is never a reference; Done when\'s Foo::a is one): ' . $ch['why']);
+unset($files['app/lib/Huge.php'], $files['app/lib/Big2.php']);
+// check: an Assumes line about code not given (#843's own words); given; unknown; not defined there
+$files['app/lib/Foo.php'] = "<?php\nfinal class Foo {\n    public static function a(): int { return 1; }\n    const KEEP = 3;\n}\n"; $fpf = DraftCheck::fp($files['app/lib/Foo.php']);
+$da = fn (string $plan, string $new = '    public static function a(): int { return 2; }') => DraftCheck::parse("PLAN:\n$plan\nFILES:\napp/lib/Foo.php @ $fpf\nCHANGES:\n=== app/lib/Foo.php ===\n<<<<<<< OLD\n    public static function a(): int { return 1; }\n=======\n$new\n>>>>>>> NEW\n");
+$ctxr = DraftCheck::collect($tr, ['app/lib/Foo.php'])['ctx']; $ctx0 = ['refs' => [], 'excerpts' => []] + $ctxr;
+$ck = fn ($dd, $cx, $sc = ['app/lib/Foo.php']) => DraftCheck::check($tr, $cx, $dd, $sc, 1.0, $read, $no);
+ok(DraftCheck::assumeLines("- x\n- Assumes: Sched::run('staging_night_tick') marks the run as ran unless the script exits non-zero.\n- Because I can't see `QuickBooksPay`, try shapes\n- y") === ["- Assumes: Sched::run('staging_night_tick') marks the run as ran unless the script exits non-zero.", "- Because I can't see `QuickBooksPay`, try shapes"], 'assumeLines: an Assumes line and an "I can\'t see" line (#843 r1, #21 r3)');
+$r1 = $ck($da("- Assumes: Sched::run('staging_night_tick') marks the run as ran unless the script exits non-zero."), $ctx0);
+ok($r1[0] === 'stale' && str_contains($r1[1], DraftCheck::ASSUMED . 'Sched::run (app/lib/crawler/Sched.php)'), 'a draft assuming code it wasn\'t given (defined in the live app/lib) → stale, naming it, for a redraft that carries it: ' . $r1[1]);
+ok($ck($da("- Assumes: Sched::run marks it ran."), $ctxr)[0] === 'pass', 'given as a reference → pass');
+ok($ck($da("- Assumes: Foo::a is called once; Nope::x exists; Svc::nothing is a list; PDO::FETCH_ASSOC rows."), $ctx0)[0] === 'pass', 'a carried file\'s class, a class not in the mirror, a member not defined there, PHP\'s own: not refused on a guess');
+$ra = $ck($da("- Svc::COMPANIES is read (nothing taken on faith)."), $ctx0); ok($ra[0] === "pass", "only assumption lines count: " . $ra[1]);
+ok($ck($da("- Assumes: Svc::COMPANIES[\$k][3] is the bill url."), ['refs' => [], 'v' => 1] + $ctxr)[0] === 'stale', 'an older context (v1, no references): the class\'s file not carried → stale');
+ok($ck($da("- Assumes: Foo::a."), ['excerpts' => ['app/lib/Foo.php' => ['a']]] + $ctxr)[0] === 'pass' && $ck($da("- Assumes: Foo::a."), ['excerpts' => ['app/lib/Foo.php' => ['b']]] + $ctxr)[0] === 'stale', 'a file carried as excerpts gives only the functions it carried');
+// numbers in code (#842: BUDGET_SECS = 80)
+$n1 = $ck($da('- x', "    private const BUDGET_SECS = 80;   // under the worker's 120 s read\n    public static function a(): int { return 2; }"), $ctxr);
+ok($n1[0] === 'questions' && str_contains($n1[1], DraftCheck::NUMBER . 'BUDGET_SECS = 80 (app/lib/Foo.php)') && str_contains($n1[1], 'Add app/lib/Thresholds.php to the scope') && DraftCheck::collectDue('Draft needs the Project Manager: ' . $n1[1], 0, 0, true) === '', 'a new numeric constant → questions the collect call answers (add Thresholds.php to the scope): ' . $n1[1]);
+$files['app/lib/Thresholds.php'] = "<?php\n";
+$n2 = $ck($da('- x', "    const MAX_ROWS = 2000;\n    public static function a(): int { return 2; }"), $ctxr, ['app/lib/Foo.php', 'app/lib/Thresholds.php']);
+ok($n2[0] === 'stale' && str_contains($n2[1], 'The redraft adds that key'), 'Thresholds.php in scope → stale (redrafted with the key)');
+ok($ck($da('- x', "    define('TV_WAIT', 30);\n    public static function a(): int { return 2; }"), $ctxr)[0] === 'questions', 'define() too');
+ok($ck($da('- x', "    const HTTP_GONE = 410;   // RFC 9110: https://www.rfc-editor.org/rfc/rfc9110#410\n    public static function a(): int { return 2; }"), $ctxr)[0] === 'pass', 'a fixed fact citing its source on its line → pass');
+ok($ck($da('- x', "    const KEEP = 4;\n    public static function a(): int { return 2; }"), $ctxr)[0] === 'pass' && $ck($da('- x', "    const NAME = 'x';\n    public static function a(): int { return 2; }"), $ctxr)[0] === 'pass', 'a constant the live file has already, or not a number → pass');
+$files['app/lib/Foo.php'] = "<?php\nfinal class Foo { public static function a(): int { return 1; } }\n";
+// feedback keeps the reviewer's fault through a check's automatic redraft
+$pdo->exec("DELETE FROM control_ticket_sessions WHERE task_id = 9"); $R9 = fn (string $b) => QueueDispatch::record($pdo, 9, 'x', 'decision', $b, 'CEO');
+$R9('Draft review: returned — the bill link is a list of [label, url] pairs'); $R9('Draft check: stale — Its PLAN ' . DraftCheck::ASSUMED . 'Svc::COMPANIES (app/lib/Svc.php). The redraft carries …');
+$fb = DraftCheck::feedback($pdo, 9); ok(str_contains($fb, 'a list of [label, url] pairs') && str_contains($fb, DraftCheck::ASSUMED), 'feedback: the review and the newer check both ride');
+$R9('Draft check: pass — ok'); $R9('Draft review: returned — second fault'); $fb = DraftCheck::feedback($pdo, 9);
+ok(str_contains($fb, 'second fault') && !str_contains($fb, 'pairs') && !str_contains($fb, DraftCheck::ASSUMED), 'feedback: a newer review alone when no check is newer');
+
 // ---- the wiring, from the files themselves
 $src = fn (string $f) => file_get_contents($dir . '/' . $f);
 $br = $src('BatchRun.php'); $tr = $src('TeamRunner.php'); $tc = $src('TaskCall.php'); $qd = $src('QueueDispatch.php'); $gt = $src('GaugeTasks.php'); $sw = $src('Switches.php');
