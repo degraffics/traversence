@@ -1,21 +1,6 @@
 {
  "moves": [
   {
-   "id": 367,
-   "record": {
-    "kind": "result",
-    "body": "Batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J ended 2026-12-04T16:36:29.937738+00:00. Cost for this ticket's jobs: $0.0253. BLANK: 0.\nOutput: research/ai-results/tier4-0368/collation-fix.md.\n[collation-fix] VERDICT: fail\n\n1. **Ticket fit: `StagingSync::passTable` (the stated fix) is only half done.** The two joins that cause the mismatch got `COLLATE utf8mb4_unicode_ci` on both sides, but `catchUpKey` and `baseTable` are left unfixed. The `stg_*` tables use `DEFAULT CHARSET=utf8mb4`, with no collation named in `StagingSync::ensure`, so they take the server default, which may differ from live's tables. `baseTable` joins `l.pk <=> s.pk` across the two databases without a COLLATE. `passTable` also compares `b.tbl = $tn` against a literal, so it depends on the same default. Either pin the collation i"
-   },
-   "spend": {
-    "channel": "batch",
-    "usd": 0.0253,
-    "note": "batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J"
-   },
-   "session": "Batch (msgbatch_016xpnQWTx6KvpNVSMJ9ys6J)",
-   "n": 1059,
-   "at": "2026-12-04T16:36:44Z"
-  },
-  {
    "id": 368,
    "record": {
     "kind": "result",
@@ -4235,7 +4220,18 @@
    "build_brief": "app/lib/DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO rows, beside changesData, using strip()) and writesData(sql)=changesData||seedsData: the test for 'a data file'; changesData's callers stay as they are. app/lib/DbUpdates.php::all: add a 'logged' flag from log() (ok=1 and sha1 equals the file's); state 'run' only when logged, or when the file is schema-only (writesData false) and all its checks exist; an unlogged data file whose tables exist is 'notrun' (waiting). app/lib/DbUpdates.php::autoRun: the 'already there' clear on state==='run' now follows that state, so an unlogged data file always runs; the catch on 1050/1060/1061/1091 clears 'already there' only when !writesData(sql), else records the failure (ok=0, error). app/admin/sections.php (264 KB) needs no edit: its Clear (l.985) and lists (l.994) only read state 'run', which now means logged or schema-only; it is left out of scope. Answers to the draft's questions: DbUpdates lives at app/lib/DbUpdates.php (exists on the mirror; log table db_updates_log: file, hash, ok, error, ran_at); the zip check is not touched here (follow-up if wanted); decision 0162's note and the #284 case (seed INSERT file with its tables present, unlogged) are done by the apply session. Test the apply session adds: tools/ migration-runner test with a #284-style seed file whose table exists and no log row: all() says notrun, autoRun runs it and logs ok=1; a schema-only file with existing tables stays 'run'; an unlogged data file hitting 1050 records a failure.",
    "n": 1458,
    "at": "2026-12-10T00:56:25Z"
+  },
+  {
+   "session": "PM task call (42-261210005502)",
+   "id": 42,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/DbUpdates.php, app/lib/DbCopies.php",
+    "role": "PM task call"
+   },
+   "n": 1459,
+   "at": "2026-12-10T00:56:26Z"
   }
  ],
- "last_n": 1458
+ "last_n": 1459
 }
