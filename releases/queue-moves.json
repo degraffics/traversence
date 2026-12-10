@@ -4,17 +4,6 @@
    "session": "PM task call (226-261210200502)",
    "id": 226,
    "record": {
-    "kind": "question",
-    "body": "Design: no page changes: the fix is in /api/tag-card.php (cache lines 15,17: drop the 3600s PageCache and the public max-age=600 so hidden/held things return the existing 404 'Unknown.' at once); the card's look and its unknown state are unchanged, nothing new to draw; the Project Manager decides (queue.py design 226 notpage --note \u2026)",
-    "role": "PM task call"
-   },
-   "n": 3157,
-   "at": "2026-12-10T20:06:06Z"
-  },
-  {
-   "session": "PM task call (226-261210200502)",
-   "id": 226,
-   "record": {
     "kind": "end",
     "body": "No mockup: backend cache fix, question recorded",
     "role": "PM task call",
@@ -4197,7 +4186,15 @@
    },
    "n": 3556,
    "at": "2026-12-10T21:11:21Z"
+  },
+  {
+   "session": "PM task call (769-261210211002)",
+   "id": 769,
+   "scope": "app/lib/QueueDispatch.php, app/lib/TeamRunner.php, app/lib/TaskCall.php",
+   "build_brief": "Most of 0182 \u00a72 is already live (TeamRunner::route sends code, then batch, then a session only for apply, verify and collect; TaskCall::send makes one-shot calls with turn, minute and dollar caps). What is missing is the proof for Done when: 'no standing session doing routine work'. 1) QueueDispatch.php::sweep: when it returns a claim, name whether the holder was a task call or a hand-started session. Record a Builder claim as one-shot only when it is tied to a release. A claim by a session that isn't a task call or a release Builder gets an R6 incident ('standing session on routine work'). 2) TaskCall.php::isSession: reuse it as the one test of who counts as a task call (PM task call (...)), so sweep and the report agree. 3) TeamRunner.php::route: add a routine-work list (checks, routing, drafting, review) that returns 'code' or 'batch' and never 'session'. Keep SESSION_TASKS as apply, verify and collect. 4) QueueDispatch.php::sweep also writes one 'result' record per ticket saying how each routine step ran (code, batch or task call), so the ticket shows the 0182 \u00a73 routing. Tests (added by the apply session, in tools/team-tests): route() never gives 'session' for routine steps; sweep() records the incident for a hand-started claim and none for a task call or release Builder. Follow-up, not in scope: the Work queue page's spend and incident-per-rule view (0182 \u00a75), and session-manager.md's usage guard text, which retires with the session manager.",
+   "n": 3557,
+   "at": "2026-12-10T21:11:25Z"
   }
  ],
- "last_n": 3556
+ "last_n": 3557
 }
