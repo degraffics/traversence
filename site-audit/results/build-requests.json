@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T18:15:30.763Z",
+ "at": "2026-12-10T18:20:28.751Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -278,7 +278,7 @@
    "what": "Unstick task #697: The migration runner never marks a data migration as applied when it hasn't run",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-10T17:15:03Z",
+   "offered_utc": "2026-12-10T18:20:03Z",
    "at_utc": "2026-12-10T12:30:30Z"
   },
   {
@@ -394,9 +394,11 @@
    "stage": "implementation",
    "tier": null,
    "build_brief": "Ask answered: sections.php is already out of scope (no function of it changes); operations-console.php (114 KB) is carried only as ::tv_ops_ctx plus its first lines. The last draft failed only because it saw manifests.php alone; the shapes are named here. 1) manifests.php: add 'paidledger' => $W('Ledger','chart',[['html','tv_admin_mod_paid_ledger']]) after 'costs' (line 176, config module). 2) operations-console.php::tv_ops_ctx: after the declare line (line 10) add require_once __DIR__.'/paid-ledger-console.php' (sections.php:13 already loads this file); nothing else. 3) lib/PaidLedger.php (new): PaidLedger::rows(PDO) walks Operations::register() (name, price, caps [[label,value,unit,how]], cost, use) and Operations::costs()['services'] (key=>usd, flat plans incl.), each service in its own try; row = name, cap (caps words else use cap), spend (register cost), bills (OutsideServices::COMPANIES[k][3] link labelled Billing), source (provider word, 'Our count only' unless a bill); paid = cost>0, caps, or flat plan; read-only (R29), PHP 8.0 (R37). 4) paid-ledger-console.php (new): tv_admin_mod_paid_ledger(PDO): string draws rows as a table, cards at 390 with tv-bleed, data-out on bill links, empty line with a way forward (R26); copy conventions of tv_admin_mod_costs in operations-console.php. Test the apply session adds: tools/control-board-tests/paid-ledger-test.php (cap, plan-only, throwing service keeps others, free omitted, no writes). Follow-up: faq.md entry (R16) as a short patch in a later part.",
-   "session": "PM task call (6-261210180612)",
+   "session": "",
    "returned": "Returned to the queue Dec 10, 06:26 UTC: PM task call (6-261210062503) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 6-261210180612 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
@@ -3067,7 +3069,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -3094,7 +3096,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -3154,7 +3156,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -3365,13 +3367,15 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "session": "PM task call (218-261210181503)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 218-261210181503 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ui-ux-reviewer",
@@ -3729,13 +3733,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (265-261210182002)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4267,13 +4271,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (603-261210182002)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -4354,13 +4358,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (618-261210182002)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4384,16 +4388,16 @@
    "owner": "system · Project Manager",
    "release": "step-ledger-628.zip",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (628-261210181502)",
+   "session": "PM task call (628-261210181734)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: Done when",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -4596,7 +4600,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6319,9 +6323,11 @@
    "stage": "confirmation",
    "tier": 3,
    "build_brief": "",
-   "session": "PM task call (744-261210180614)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 744-261210180614 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -9747,7 +9753,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -9813,7 +9819,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -9941,7 +9947,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T17:15:03Z",
+   "offered_utc": "2026-12-10T18:20:03Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -9968,7 +9974,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -9995,7 +10001,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10022,7 +10028,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10049,7 +10055,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10076,7 +10082,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10103,7 +10109,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10136,7 +10142,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\") · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10163,7 +10169,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\") · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10323,7 +10329,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (2,059 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3785. Opened by the syste",
+   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (2,218 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3787. Opened by the syst",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10430,7 +10436,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10920,8 +10926,62 @@
    }
   ],
   "untyped": {
-   "count": 476,
+   "count": 485,
    "last_day": [
+    {
+     "record": 5015,
+     "ticket": 877,
+     "kind": "incident",
+     "words": "0182: ticket #877 · task #877 · 2026-12-10 18:20 UTC · A fetched batch answer (Dec 10, 17:34 UTC) not applied: no files…"
+    },
+    {
+     "record": 5013,
+     "ticket": 800,
+     "kind": "incident",
+     "words": "0182: ticket #800 · task #800 · 2026-12-10 18:20 UTC · A fetched batch answer (Dec 10, 17:34 UTC) not applied: no files…"
+    },
+    {
+     "record": 5012,
+     "ticket": 800,
+     "kind": "incident",
+     "words": "0182: Batch (site) · task #800 · 2026-12-10 18:20 UTC · the submit stopped: nothing was sent · Claude is held: Didn't a…"
+    },
+    {
+     "record": 5004,
+     "ticket": 218,
+     "kind": "incident",
+     "words": "0182: PM task call (218-261210181503) · task #218 · 2026-12-10 18:17 UTC · its check failed or it gave no verdict: I fi…"
+    },
+    {
+     "record": 5003,
+     "ticket": 218,
+     "kind": "outcome",
+     "words": "Task call 218-261210181503: failed · I filled #218's goal, Done when and decisions (0142, 0180, 0182). I couldn't name …"
+    },
+    {
+     "record": 5001,
+     "ticket": 744,
+     "kind": "incident",
+     "words": "0182: PM task call (744-261210180614) · task #744 · 2026-12-10 18:17 UTC · its check failed or it gave no verdict: the …"
+    },
+    {
+     "record": 5000,
+     "ticket": 744,
+     "kind": "outcome",
+     "words": "Task call 744-261210180614: failed · the machinery: the live site could not be read by the job's live read (3 tries ove…"
+    },
+    {
+     "record": 4990,
+     "ticket": 6,
+     "kind": "incident",
+     "words": "0182: PM task call (6-261210180612) · task #6 · 2026-12-10 18:16 UTC · its check failed or it gave no verdict: the mach…"
+    },
+    {
+     "record": 4989,
+     "ticket": 6,
+     "kind": "outcome",
+     "words": "Task call 6-261210180612: failed · the machinery: the live site could not be read by the job's live read (3 tries over …"
+    },
     {
      "record": 4987,
      "ticket": 22,
@@ -10987,60 +11047,6 @@
      "ticket": 755,
      "kind": "incident",
      "words": "R6: PM task call (755-261210181002) · task #755 · 2026-12-10 18:12 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4947,
-     "ticket": 708,
-     "kind": "incident",
-     "words": "R6: PM task call (708-261210181001) · task #708 · 2026-12-10 18:12 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4939,
-     "ticket": 760,
-     "kind": "incident",
-     "words": "0182: ticket #760 · task #760 · 2026-12-10 18:10 UTC · A fetched batch answer (Dec 10, 17:34 UTC) not applied: no files…"
-    },
-    {
-     "record": 4933,
-     "ticket": 200,
-     "kind": "incident",
-     "words": "0182: PM task call (200-261210175326) · task #200 · 2026-12-10 18:09 UTC · its check failed or it gave no verdict: no e…"
-    },
-    {
-     "record": 4932,
-     "ticket": 200,
-     "kind": "outcome",
-     "words": "Task call 200-261210175326: failed · no execution file · run: https://github.com/degraffics/traversence/actions/runs/48…"
-    },
-    {
-     "record": 4929,
-     "ticket": 372,
-     "kind": "incident",
-     "words": "0182: PM task call (372-261210180613) · task #372 · 2026-12-10 18:08 UTC · its check failed or it gave no verdict: draf…"
-    },
-    {
-     "record": 4928,
-     "ticket": 372,
-     "kind": "outcome",
-     "words": "Task call 372-261210180613: failed · draft applies but leaves collation.php failing 2 checks and lacks the twice-run an…"
-    },
-    {
-     "record": 4927,
-     "ticket": 805,
-     "kind": "incident",
-     "words": "R6: PM task call (805-261210180503) · task #805 · 2026-12-10 18:08 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4922,
-     "ticket": 803,
-     "kind": "incident",
-     "words": "0182: PM task call (803-261210180501) · task #803 · 2026-12-10 18:07 UTC · its check failed or it gave no verdict: Goal…"
-    },
-    {
-     "record": 4921,
-     "ticket": 803,
-     "kind": "outcome",
-     "words": "Task call 803-261210180501: failed · Goal, Done when and decisions 0145, 0181 and 0180 are recorded on #803. One questi…"
     }
    ]
   },
@@ -11066,13 +11072,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1453,
+   "agent": 1469,
    "escalation": 89,
    "substitution": 403,
    "person": 211,
    "governance": 114
   },
-  "agent_share": 0.747,
+  "agent_share": 0.749,
   "days": [
    {
     "day": "2026-11-27",
@@ -11180,7 +11186,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1186,
+    "agent": 1202,
     "escalation": 89,
     "substitution": 161,
     "person": 0,
@@ -11230,7 +11236,7 @@
    },
    {
     "role": "Chief Operating Officer",
-    "agent": 64,
+    "agent": 65,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11270,7 +11276,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1197,
+    "agent": 1212,
     "escalation": 41,
     "substitution": 275,
     "person": 68,
@@ -11617,7 +11623,7 @@
    {
     "day": "2026-12-10",
     "role": "Chief Operating Officer",
-    "agent": 10,
+    "agent": 11,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -11662,7 +11668,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1003,
+    "agent": 1018,
     "escalation": 41,
     "substitution": 109,
     "person": 0,
