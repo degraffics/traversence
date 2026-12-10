@@ -6,7 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `returns-and-checks-628.zip` | f23bbe6 Sync: 2026-12-10 16:13 UTC | pending |  | `app/lib/DraftCheck.php`, `app/lib/GaugeTasks.php`, `app/lib/Switches.php`, `app/lib/TaskCall.php` | #628 R2 returns-and-checks (help plan G3). Built on Sync: 2026-12-10 16:13 UTC (f23bbe6). Drops: Tier 4 Prior Ruling Check pass, #628 move 2093. Sent through git (releases/inbox). |
+| `returns-and-checks-628.zip` | f23bbe6 Sync: 2026-12-10 16:13 UTC | live | d2af662 Sync: 2026-12-10 16:23 UTC |  | #628 R2 returns-and-checks (help plan G3). Built on Sync: 2026-12-10 16:13 UTC (f23bbe6). Drops: Tier 4 Prior Ruling Check pass, #628 move 2093. Sent through git (releases/inbox). |
 | `help-g1-stall-route.zip` | a42c976 Sync: 2026-12-10 14:49 UTC | live | f23bbe6 Sync: 2026-12-10 16:13 UTC |  | Help plan G1 release A: stall ask routed by stage; built on Sync: 2026-12-10 14:49 UTC Sent through git (releases/inbox). |
 | `help-g1-stall-asks-data.zip` | a42c976 Sync: 2026-12-10 14:49 UTC | live | aa701d9 Sync: 2026-12-10 15:06 UTC |  | Help plan G1 release B: data fix (backup help_g1_answered, Undo in file); built on Sync: 2026-12-10 14:49 UTC Sent through git (releases/inbox). |
 | `step-ledger-628.zip` | 352cdc0 Sync: 2026-12-10 13:49 UTC | live | a42c976 Sync: 2026-12-10 14:49 UTC |  | #628 R1 step-ledger: StepLedger (a)/(b)/(c) per day and role from live records; GaugeTasks::report carries it. Tests: tools/queue-tests/step-ledger.php, queue-advance.php on MariaDB; built on Sync: 2026-12-10 13:49 UTC Sent through git (releases/inbox). |
