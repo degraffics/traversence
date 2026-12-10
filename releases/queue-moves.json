@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (877-261210172503)",
-   "id": 877,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 877-261210172503: done \u00b7 #877 scope set to app/lib/DbUpdates.php with its brief; the 0162 note is confirmed in DbUpdates and the zip-check refusal is ruled out. (cost $0.15) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48603861325",
-    "role": "PM task call"
-   },
-   "n": 2419,
-   "at": "2026-12-10T17:27:46Z"
-  },
-  {
    "session": "PM task call (21-261210172345)",
    "id": 21,
    "record": {
@@ -4165,7 +4154,15 @@
    "goal": "Gate 2 of research/launch-plan-jan1-2026-11-26.md \u00a73 (new paths pass: one per 1A town, plus Shop, plan-buy, Marketplace-buy in the sandbox) via \u00a74 C.3; protects launch readiness (decisions/0145 \u00a72, 0181 Launch Checklist) and R29 (no test moves real money)",
    "n": 2818,
    "at": "2026-12-10T18:56:15Z"
+  },
+  {
+   "session": "PM task call (822-261210185502)",
+   "id": 822,
+   "scope": "app/lib/TaskCall.php::outcome,machinery,blockedZip,onReleaseLive, app/lib/ReleaseWatch.php::onLive",
+   "build_brief": "Q answered: QueueDispatch::record's last param ($x) takes ['etype'=>\u2026] (checked by Corrections::check; apply-send-blocked is a TYPE), so the draft's call is valid. TaskCall::blockedZip (new, beside machinery): reads the release zip name from 'held by release <zip>' in a refusal detail, '' if none. TaskCall::outcome: a failed|refused apply/verify call with machinery()==='apply-send-blocked' and a zip files no incident and no help request: it records a 'Task call <call>: waiting on release <zip>' outcome via QueueDispatch::record with ['etype'=>'apply-send-blocked'] and returns 'waiting'; mirror-unreadable and real failures keep their path (failures() skips the typed row, so it never counts toward 2). TaskCall::onReleaseLive (new, beside onLive): for each ticket whose latest outcome says 'waiting on release <zip>' naming the release now Live, calls start(apply) at once (R38); start()'s held() re-check makes a still-held file wait again. ReleaseWatch::onLive: after the Live event, call it in try/catch with error_log, as GaugeTasks:677 does for onLive. Test the apply session adds: tools/pm-task/task-call-test.php cases (blocked outcome: waiting row, failures()==0, no incident or help request; second blocked still not escalated; Live starts apply; a real failure still escalates at 2). Follow-up: the drain's held() path stays as backstop.",
+   "n": 2819,
+   "at": "2026-12-10T18:56:16Z"
   }
  ],
- "last_n": 2818
+ "last_n": 2819
 }
