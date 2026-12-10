@@ -3,16 +3,6 @@
   {
    "id": 286,
    "record": {
-    "kind": "start",
-    "body": "Batch msgbatch_01DexjcqN1voetMDLpExVmBS submitted. Model(s): claude-sonnet-5-5. Jobs: cfo-t4-286-merge. Estimated cost: $0.01 (--max-usd 2.00)."
-   },
-   "session": "CFO (4) (system agent, batch)",
-   "n": 1040,
-   "at": "2026-12-04T05:24:47Z"
-  },
-  {
-   "id": 286,
-   "record": {
     "kind": "result",
     "body": "Batch msgbatch_01DexjcqN1voetMDLpExVmBS ended 2026-12-04T05:25:56.417924+00:00. Cost for this ticket's jobs: $0.0098. BLANK: 0.\nOutput: research/ai-results/0182-releases/cfo-286-merge/cfo-t4-286-merge.md.\n[cfo-t4-286-merge] VERDICT: PASS\n\nPass:\n- merge.patch, app/admin/DataMove.php (group 2, 'QuickBooks keys'): the only change is #429's two identity tables, `company_identity` and `company_identity_log`, added to a table list, alongside `qb_connection` and `qb_settings`. This is data-move bookkeeping and adds no code that touches money. It does not alter how payment keys are held. `QuickBooksPay::guardReal()` and the connector refusal in 0180 \u00a74.1 are untouched, and R29 holds.\n- merge.patch, app/lib/staging-tables.php (`NEVER`): the same two tables are added to the never-copied list, so the sealed EIN, its CP 575 "
    },
@@ -4264,7 +4254,18 @@
    },
    "n": 1439,
    "at": "2026-12-10T00:51:30Z"
+  },
+  {
+   "session": "PM task call (373-261210005002)",
+   "id": 373,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 373-261210005002: done \u00b7 scope (PmCommand.php, ReleaseKind.php, ApprovalMatrix.php) and build brief set on #373, with the draft's TERRITORIES question answered. (cost $0.12) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48443210151",
+    "role": "PM task call"
+   },
+   "n": 1440,
+   "at": "2026-12-10T00:51:33Z"
   }
  ],
- "last_n": 1439
+ "last_n": 1440
 }
