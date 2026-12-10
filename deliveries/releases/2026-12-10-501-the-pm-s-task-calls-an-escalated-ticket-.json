@@ -1,0 +1,49 @@
+{
+    "id": 501,
+    "title": "The PM's task calls: an escalated ticket returns to the agents once a session clears it, and a draft's check decides",
+    "why": "#628 release 2, returns-and-checks (plan move 1993; help plan G3). The CEO's Tier 4 ruling (G3, move 2088): TaskCall counts a ticket's failures only since its last session resolution (a session's 'Escalation done: ...' result, or its answer to a failure's help request), only its own apply and verify calls (collect failures stay apart, collectFailures), and never one typed as the machinery's (Corrections apply-send-blocked, mirror-unreadable: typed at the outcome when its words say so, or later with queue.py correct). A resolution answers the help requests and the ticket's next call starts at once: verify at Implementation or Confirmation, apply when Ready (R38). Before, the count never reset, so the 10 escalated tickets of G3 (#10, #14, #42, #43, #47, #48, #194, #370, #372, #373) could never be called again. Jason's ruling 1 of 2026-12-10 (move 1990): the draft's check decides; the review-first switch (draft_review_first) and the CEO role's review record are replaced: a passing draft applies at once, high-risk still waits for its Tier 4 pass, and two failed checks (stale or questions) since the last resolution raise 'Help request (escalation)' by 0180's flow, holding drafts until a session resolves it; draft_max counts drafts since the resolution; the unread draft_review_first switch and the PM status's draft_review flag go (Tier 4 Prior Ruling Check: pass, #628 move 2093). Tests on MariaDB: tools/queue-tests/returns-checks.php (21), tools/batch-tests chain (18), planstep (48), fastlane (22), draftcheck (137), tools/pm-task/task-call-test.php (48), step-ledger (22), queue-advance (6). Staff-only pipeline: no page or FAQ change. Built on Sync: 2026-12-10 16:13 UTC (f23bbe6; help-g1-stall-route #500 live in it).",
+    "proposals": "",
+    "zip": "returns-and-checks-628.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/GaugeTasks.php": {
+            "sha": "7bdc52d61ef54bf842231840d3ae8e3d19095beb01932f899b803b22e06be96d",
+            "size": 96100,
+            "live_was": "a12dd7a720a46e73635eb3f861764df654b0b779cdaa65387e80cb024f4b9ac9"
+        },
+        "app/lib/DraftCheck.php": {
+            "sha": "1378859bc19e9302436167b790fec5c63c53f02ccb64aecefd8f413bf9b2813d",
+            "size": 74771,
+            "live_was": "2b05d3714dd40e48104591c8984e9f9b1c275dfccc6fd8849772d309aecafe71"
+        },
+        "app/lib/Switches.php": {
+            "sha": "24b9fde6010b2c1ee6076e61d910615eef60b852fe3f05e0d97be53aa4cd7f4e",
+            "size": 8814,
+            "live_was": "818a3bac98bb5eb032c159f0c03102aa93f1fc296c6758e229e9bf1853508d5f"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "34508571fe37189b300ce8557af289b2b5d755e0c480f8107d2af124a40ee6fb",
+            "size": 41510,
+            "live_was": "5b00a1c9026d7da7b86453ec5a8f05ae080a1246e14dd43a0be413d7a2bb81b2"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T16:15:52+00:00",
+            "by": 0,
+            "msg": "Uploaded returns-and-checks-628.zip: 4 files."
+        }
+    ]
+}
