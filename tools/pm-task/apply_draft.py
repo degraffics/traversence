@@ -97,7 +97,8 @@ def main(argv=None):
     if not why:
         out, why = apply(files, changes, read)
     if why:
-        print('Refused: ' + why + '. Nothing written.')
+        # a fingerprint mismatch alone is a stale draft: the site redrafts it on the live copy (#628; outcome.py STALE, DraftCheck::onStaleApply)
+        print(('Refused (stale): ' if 'the live file is ' in why else 'Refused: ') + why + '. Nothing written.')
         return 1
     for p, text in out.items():
         dest = os.path.join(a.out, p)
