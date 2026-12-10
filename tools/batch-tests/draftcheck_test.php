@@ -205,6 +205,18 @@ ok($n2[0] === 'stale' && str_contains($n2[1], 'The redraft adds that key'), 'Thr
 ok($ck($da('- x', "    define('TV_WAIT', 30);\n    public static function a(): int { return 2; }"), $ctxr)[0] === 'questions', 'define() too');
 ok($ck($da('- x', "    const HTTP_GONE = 410;   // RFC 9110: https://www.rfc-editor.org/rfc/rfc9110#410\n    public static function a(): int { return 2; }"), $ctxr)[0] === 'pass', 'a fixed fact citing its source on its line → pass');
 ok($ck($da('- x', "    const KEEP = 4;\n    public static function a(): int { return 2; }"), $ctxr)[0] === 'pass' && $ck($da('- x', "    const NAME = 'x';\n    public static function a(): int { return 2; }"), $ctxr)[0] === 'pass', 'a constant the live file has already, or not a number → pass');
+// a table not classed for staging (#890; decisions/0165 §3, the zip check's R14: #22's call and corrections-1 were blocked at send)
+ok(DraftCheck::tablesIn("CREATE TABLE IF NOT EXISTS widget_posts (id INT)\n\$p->exec('CREATE TABLE IF NOT EXISTS ' . Database::t('gizmo_rows') . ' (id INT)'); CREATE TABLE `odd_one` (x INT); CREATE TEMPORARY TABLE tmp_x (y INT)") === ['widget_posts', 'gizmo_rows', 'odd_one'], 'tablesIn: plain, through Database::t(), backticked; a temporary table is not one');
+$regT = "<?php\nfinal class StagingTables {\n    public const RECORDS = ['entities', 'widget_old'];\n    public const FOLLOWS_LIKE = ['/_cache\$/', '/^search_/'];\n}\n";
+ok(DraftCheck::classed($regT, '', 'widget_old') && DraftCheck::classed($regT, '', 'thing_cache') && !DraftCheck::classed($regT, '', 'widget_posts') && DraftCheck::classed($regT, "'widget_posts',", 'widget_posts'), 'classed: a quoted name, a FOLLOWS_LIKE pattern, or the draft\'s own addition to the register');
+$files['app/lib/staging-tables.php'] = $regT;
+$mk = fn (string $tb) => "    public static function ensure(PDO \$p): void { \$p->exec('CREATE TABLE IF NOT EXISTS $tb (id INT)'); }\n    public static function a(): int { return 2; }";
+$u1 = $ck($da('- x', $mk('widget_posts')), $ctxr);
+ok($u1[0] === 'questions' && str_contains($u1[1], DraftCheck::UNCLASSED . 'widget_posts (app/lib/Foo.php)') && str_contains($u1[1], 'Add app/lib/staging-tables.php to the scope') && DraftCheck::collectDue('Draft needs the Project Manager: ' . $u1[1], 0, 0, true) === '', 'a new table not classed → questions the collect call answers: ' . $u1[1]);
+ok($ck($da('- x', $mk('widget_posts')), $ctxr, ['app/lib/Foo.php', 'app/lib/staging-tables.php'])[0] === 'stale', 'the register in scope → stale (the redraft classes it)');
+ok($ck($da('- x', $mk('widget_old')), $ctxr)[0] === 'pass' && $ck($da('- x', $mk('thing_cache')), $ctxr)[0] === 'pass', 'a classed table, or one a pattern classes → pass');
+unset($files['app/lib/staging-tables.php']); ok($ck($da('- x', $mk('widget_posts')), $ctxr)[0] === 'pass', 'the register not read: not refused on a guess (the zip check still blocks)');
+ok(str_contains(implode(' ', array_column(DraftCheck::RULES, 1)), 'classed in app/lib/staging-tables.php'), 'the rules say it');
 $files['app/lib/Foo.php'] = "<?php\nfinal class Foo { public static function a(): int { return 1; } }\n";
 // feedback keeps the reviewer's fault through a check's automatic redraft
 $pdo->exec("DELETE FROM control_ticket_sessions WHERE task_id = 9"); $R9 = fn (string $b) => QueueDispatch::record($pdo, 9, 'x', 'decision', $b, 'CEO');
