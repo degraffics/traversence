@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T18:55:36.673Z",
+ "at": "2026-12-10T18:57:52.130Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -16,6 +16,22 @@
    "tier": null,
    "offered_utc": "2026-12-10T18:40:02Z",
    "at_utc": "2026-11-25T01:18:19Z"
+  },
+  {
+   "id": 89,
+   "what": "New paths in paths.mjs: each 1A town, the Shop, plan-buy and Marketplace-buy (C.3)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-10T18:57:27Z",
+   "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
+   "id": 99,
+   "what": "Guides in rings: the zone, the ~13 cluster guides, then 1A's towns, inside the $40 cap (E.1)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-10T18:57:26Z",
+   "at_utc": "2026-11-28T15:00:08Z"
   },
   {
    "id": 222,
@@ -184,6 +200,30 @@
    "tier": null,
    "offered_utc": "2026-12-10T18:40:02Z",
    "at_utc": "2026-11-25T01:18:19Z"
+  },
+  {
+   "id": 86,
+   "what": "Get Local's filter at around 10,000 rows (C.7)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-10T18:25:01Z",
+   "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
+   "id": 678,
+   "what": "A verify call that can't yet observe its Done when (it waits on a named event: #367 and #667 wait on staging's nightly full pass, 09:13 UTC) is recorded as a failed task call, counts toward the 2-failure escalation (0182 §2.4) and isn't run again after that event.",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-10T18:45:04Z",
+   "at_utc": "2026-12-10T06:35:46Z"
+  },
+  {
+   "id": 822,
+   "what": "An apply call whose send.py is refused only because another session's zip, not live yet, holds the same file is recorded as a failed task call: it counts toward the 2-failure escalation, opens a help request, and nothing retries it when the blocking release goes live.",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-10T18:45:04Z",
+   "at_utc": "2026-12-10T08:53:12Z"
   },
   {
    "id": 214,
@@ -1582,13 +1622,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (82-261210185501)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 18:57 UTC: PM task call (82-261210185501) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": true
@@ -1670,16 +1710,18 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (86-261210185503)",
-   "returned": "Returned to the queue Dec 10, 17:23 UTC: PM task call (86-261210172002) was silent on it.",
+   "build_brief": "Get Local at ~10,000 rows. api/search_listings.php: the page's COUNT(*) and the facet queries (kinds, towns, up to 3 more scans of the same subquery) run once per request; cache the facet block per (q, place, has/open) for a short time and skip the loose-fallback recount when strict total is enough; keep per_page cap 100 and LIMIT/OFFSET; fetch only the page's ids then rows (already so). directory/index.php: Table view column filters (TF/TS, paintTable rows filter+sort) re-run over S.items on every keystroke: debounce the column-menu search (~150ms), build each column's value list/counts once per paint and not per open, and cap rows painted (Show more adds the next) so 10,000 loaded rows never render at once; Refine toggles/Sort refetch with the existing seq guard. New migration app/migrations/2026121001_directory_filter_indexes.php: guarded (information_schema, safe twice, no IF NOT EXISTS in ALTER) indexes for the columns the finder filters and sorts on (category_id, city, is_suppressed) on the listing source table; find its database first (DataMove::GROUPS). Test the apply session adds: a tools/search-tests/ script seeding 10,000 listings and asserting the API answers a filtered page in under 1s and the Table view paints the capped rows. Follow-up (not here): a map-pin query at 10,000 (MAX_PINS).",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 18:57 UTC: PM task call (86-261210185503) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T18:25:01Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -1725,22 +1767,22 @@
    "was": "task",
    "why": "No test moves real money: sandbox only",
    "source": "research/launch-plan-jan1-2026-11-26.md §4 C.3 · tools/path-checker-tests/buy-runners.mjs",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (89-261210185502)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 18:57 UTC: PM task call (89-261210185502) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
-   "hold": "Still missing: a goal",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
-   "late": true
+   "offered_utc": "2026-12-10T18:57:27Z",
+   "late": false
   },
   {
    "id": 90,
@@ -1914,22 +1956,22 @@
    "was": "task",
    "why": "Jason, E1 and C7: guides publish themselves at 70, the Editorial lane works drafts under 70 and reads St. Johns first",
    "source": "research/launch-plan-jan1-2026-11-26.md §4 E.1 · decisions/0181 notes (E1, C7) · decisions/0131 note",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (99-261210185502)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 18:57 UTC: PM task call (99-261210185502) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
-   "hold": "Still missing: a goal",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
-   "late": true
+   "offered_utc": "2026-12-10T18:57:26Z",
+   "late": false
   },
   {
    "id": 100,
@@ -4512,12 +4554,12 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "TaskCall::parseOutcome accepts a 4th status 'waiting' ('Task call <call>: waiting · <event>').\nTaskCall::outcome: for a verify call, 'waiting' frees the ticket, files no incident and no help request, and records 'Verify not yet observable: waits on <event>' (a decision, marker NOT_YET); failures() counts incidents only, so it never counts toward the 2-failure escalation (0182 §2.4).\nTaskCall::onEvent(pdo, event) (new, beside onLive): starts a verify call (start 'verify') for each Live ticket whose latest marker waits on that event and has no later verify call; one start per ticket (R38).\nTaskCall::decide: a waiting marker alone never trips 'already had its call' or escalation.\nTaskCall::briefFrom (verify lines): a part needing a named event not yet run ends 'RESULT: waiting — <event>', not fail.\napp/scripts/staging_night_tick.php: after the night state is saved (and on its early exits that finish the pass), call TaskCall::onEvent($pdo,'staging_night_tick').\nTest the apply session adds: tools/ test for parseOutcome waiting, no incident/failures() unchanged, onEvent starts exactly one verify, escalation still at 2 real failures.\nFollow-up (out of scope): .github/workflows/pm-task.yml must post 'RESULT: waiting' as 'Task call <id>: waiting · <event>'; named wait events beyond the nightly pass.",
-   "session": "PM task call (678-261210185502)",
-   "returned": "Returned to the queue Dec 10, 17:52 UTC: PM task call (678-261210175002) was silent on it.",
+   "build_brief": "TaskCall::parseOutcome: accept a 4th status 'waiting' ('Task call <call>: waiting · <event>').\nTaskCall::outcome: for a verify call, 'waiting' frees the ticket, files no incident and no help request, and records a decision 'Verify not yet observable: waits on <event>' (marker NOT_YET); a non-verify call that says waiting is a failure as before.\nTaskCall::failures: counts incidents only, so a waiting record never counts toward the 2-failure escalation (0182 §2.4); a comment says so.\nTaskCall::decide: a waiting marker alone never trips 'already had its call' or escalation.\nTaskCall::onEvent(pdo,event) (new, beside onLive): starts one verify call per Live ticket whose latest marker waits on that event with no later verify call (R38).\nTaskCall::briefFrom (verify lines): a part needing a named event not yet run ends 'RESULT: waiting — <event>', not fail.\nstaging_night_tick.php: call TaskCall::onEvent('staging_night_tick') after the night state is saved; the early exits stay (the full pass didn't run).\nTest (apply session adds, under tools/): parseOutcome waiting; no incident and failures() unchanged; onEvent starts exactly one verify; escalation still at 2 real failures.\nAnswers: no draft questions. Follow-up: .github/workflows/pm-task.yml is not a site file, so it is out of scope; the apply session notes whether it needs a 'waiting' result line.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 18:57 UTC: PM task call (678-261210185502) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "hold": "",
    "design_due": [],
@@ -8565,12 +8607,12 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "TaskCall::machinery: also return a 'blocked' result carrying the zip (release name) from the detail's 'held by release <zip>' / send.py refusal text. TaskCall::outcome: when an apply/verify call's failed|refused detail is machinery 'apply-send-blocked', record a 'waiting on release <zip>' outcome instead of QueueDispatch::incident and the help request (no incident, no helpWords question); keep mirror-unreadable as now. failures()/state() must not count it (no incident row, so already uncounted; the outcome row is typed etype apply-send-blocked as the existing NOT EXISTS clause expects). TaskCall::onLive: add a sibling hook (onReleaseLive) that, for each ticket whose latest outcome is 'waiting on release <zip>' naming this release, calls TaskCall::start(apply) at once (R38 event); start() already re-checks held() so a still-held file just waits again. ReleaseWatch::onLive: call that hook after the Live event, in a try/catch like GaugeTasks' verify hook. Test (apply session adds tools/ test, e.g. test_task_call_blocked.php): send.py-refused outcome => waiting outcome, failures()==0, no help request, no incident; a second blocked outcome still not escalated; release Live => apply starts; a real failure still counts and escalates at 2. Follow-up: the drain's held() path stays as the backstop.",
-   "session": "PM task call (822-261210185502)",
-   "returned": "Returned to the queue Dec 10, 17:52 UTC: PM task call (822-261210175002) was silent on it.",
+   "build_brief": "Q answered: QueueDispatch::record's last param ($x) takes ['etype'=>…] (checked by Corrections::check; apply-send-blocked is a TYPE), so the draft's call is valid. TaskCall::blockedZip (new, beside machinery): reads the release zip name from 'held by release <zip>' in a refusal detail, '' if none. TaskCall::outcome: a failed|refused apply/verify call with machinery()==='apply-send-blocked' and a zip files no incident and no help request: it records a 'Task call <call>: waiting on release <zip>' outcome via QueueDispatch::record with ['etype'=>'apply-send-blocked'] and returns 'waiting'; mirror-unreadable and real failures keep their path (failures() skips the typed row, so it never counts toward 2). TaskCall::onReleaseLive (new, beside onLive): for each ticket whose latest outcome says 'waiting on release <zip>' naming the release now Live, calls start(apply) at once (R38); start()'s held() re-check makes a still-held file wait again. ReleaseWatch::onLive: after the Live event, call it in try/catch with error_log, as GaugeTasks:677 does for onLive. Test the apply session adds: tools/pm-task/task-call-test.php cases (blocked outcome: waiting row, failures()==0, no incident or help request; second blocked still not escalated; Live starts apply; a real failure still escalates at 2). Follow-up: the drain's held() path stays as backstop.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 18:57 UTC: PM task call (822-261210185502) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "hold": "",
    "design_due": [],
@@ -11167,8 +11209,44 @@
    }
   ],
   "untyped": {
-   "count": 519,
+   "count": 525,
    "last_day": [
+    {
+     "record": 5252,
+     "ticket": 82,
+     "kind": "incident",
+     "words": "R6: PM task call (82-261210185501) · task #82 · 2026-12-10 18:57 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 5248,
+     "ticket": 86,
+     "kind": "incident",
+     "words": "R6: PM task call (86-261210185503) · task #86 · 2026-12-10 18:57 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 5241,
+     "ticket": 89,
+     "kind": "incident",
+     "words": "R6: PM task call (89-261210185502) · task #89 · 2026-12-10 18:57 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 5238,
+     "ticket": 822,
+     "kind": "incident",
+     "words": "R6: PM task call (822-261210185502) · task #822 · 2026-12-10 18:57 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 5233,
+     "ticket": 99,
+     "kind": "incident",
+     "words": "R6: PM task call (99-261210185502) · task #99 · 2026-12-10 18:57 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 5223,
+     "ticket": 678,
+     "kind": "incident",
+     "words": "R6: PM task call (678-261210185502) · task #678 · 2026-12-10 18:57 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 5195,
      "ticket": 686,
@@ -11252,42 +11330,6 @@
      "ticket": 21,
      "kind": "incident",
      "words": "0182: PM task call (21-261210182219) · task #21 · 2026-12-10 18:35 UTC · its check failed or it gave no verdict: the ma…"
-    },
-    {
-     "record": 5103,
-     "ticket": 21,
-     "kind": "outcome",
-     "words": "Task call 21-261210182219: failed · the machinery: the live site could not be read by the job's live read (3 tries over…"
-    },
-    {
-     "record": 5101,
-     "ticket": 637,
-     "kind": "incident",
-     "words": "0182: ticket #637 · task #637 · 2026-12-10 18:35 UTC · A fetched batch answer (Dec 10, 17:51 UTC) not applied: no files…"
-    },
-    {
-     "record": 5098,
-     "ticket": 760,
-     "kind": "decision",
-     "words": "Draft check: stale — Its PLAN assumes code it was not given: Response::json (app/lib/Response.php). The redraft carries…"
-    },
-    {
-     "record": 5095,
-     "ticket": 822,
-     "kind": "decision",
-     "words": "Draft check: questions — It asks 1 question(s): Does QueueDispatch::record's last parameter accept ['etype' => …] (it t…"
-    },
-    {
-     "record": 5092,
-     "ticket": 678,
-     "kind": "decision",
-     "words": "Draft check: questions — It asks 1 question(s): none"
-    },
-    {
-     "record": 5090,
-     "ticket": 698,
-     "kind": "decision",
-     "words": "Draft check: stale — app/admin/control-console.php changed on the live site since the draft carried it (21d20668e4ebb0f…"
     }
    ]
   },
@@ -11313,13 +11355,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1572,
+   "agent": 1593,
    "escalation": 92,
    "substitution": 411,
    "person": 211,
    "governance": 115
   },
-  "agent_share": 0.758,
+  "agent_share": 0.76,
   "days": [
    {
     "day": "2026-11-27",
@@ -11427,7 +11469,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1305,
+    "agent": 1326,
     "escalation": 92,
     "substitution": 169,
     "person": 0,
@@ -11517,7 +11559,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1315,
+    "agent": 1336,
     "escalation": 43,
     "substitution": 279,
     "person": 68,
@@ -11909,7 +11951,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1121,
+    "agent": 1142,
     "escalation": 43,
     "substitution": 113,
     "person": 0,
