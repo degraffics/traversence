@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (720-261210223236)",
-   "id": 720,
-   "record": {
-    "kind": "end",
-    "body": "pass",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 4010,
-   "at": "2026-12-10T22:33:47Z"
-  },
-  {
    "session": "PM task call (691-261210223309)",
    "id": 691,
    "record": {
@@ -4463,7 +4451,18 @@
    "build_brief": "Live mirror already has the fix: DbUpdates::all() marks a file run only if its db_updates_log row is ok with the same sha1, else a fully-present data file is 'notrun' (DbCopies::writesData); ranAlready() returns false for data files with no log entry; the run loop's 'already exists' tolerance (~line 171) is skipped for data files. Draft: verify those three sites against the 5 checks of run #121; change only if a gap shows (e.g. a data file with checks cleared by tables alone, or log() capped at LIMIT 200 losing an older entry so a data file reruns/clears wrongly: query by file instead). DbCopies::writesData (changesData||seedsData) stays; confirm it covers UPDATE/DELETE/INSERT/REPLACE. Test the apply session adds: tools/migration-tests case with a seed file whose tables exist, no log entry -> state notrun, ranAlready false, then runs and logs; a schema-only file stays cleared. Follow-up: none.",
    "n": 4409,
    "at": "2026-12-10T23:41:14Z"
+  },
+  {
+   "session": "PM task call (366-261210234003)",
+   "id": 366,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/DbUpdates.php, app/lib/DbCopies.php",
+    "role": "PM task call"
+   },
+   "n": 4410,
+   "at": "2026-12-10T23:41:15Z"
   }
  ],
- "last_n": 4409
+ "last_n": 4410
 }
