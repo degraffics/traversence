@@ -4,17 +4,6 @@
    "session": "PM task call (42-261210012503)",
    "id": 42,
    "record": {
-    "kind": "files",
-    "body": "app/lib/DbUpdates.php, app/lib/DbCopies.php, app/admin/sections.php::tv_admin_mod_dbupdates",
-    "role": "PM task call"
-   },
-   "n": 1563,
-   "at": "2026-12-10T01:28:20Z"
-  },
-  {
-   "session": "PM task call (42-261210012503)",
-   "id": 42,
-   "record": {
     "kind": "result",
     "body": "Scope and brief set via queue.py plan",
     "role": "PM task call"
@@ -4257,7 +4246,20 @@
    },
    "n": 1962,
    "at": "2026-12-10T13:28:31Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 842,
+   "record": {
+    "kind": "decision",
+    "body": "Draft review: returned \u2014 closer, still two faults. (1) Thresholds::get returns null for a key not in Thresholds::GATES (Thresholds.php 143-153), and the draft doesn't touch Thresholds.php, so load_batch_budget_secs never exists and the hard-coded 80 always applies: the limit is still in code. Add the GATES entry (label, 'number', suggested default with its reason, range, unit) in Thresholds.php in this release and read only Thresholds::get. (2) The worker's resend of 'rest' (workers/crawler load_batch) is named but not in the release: the site part alone leaves cut rows unstaged (now logged, still lost). Ship the worker change first or with it; the apply session can build it in workers/crawler with its tests.",
+    "role": "CEO",
+    "etype": "bad-draft",
+    "eby": "draft"
+   },
+   "n": 1963,
+   "at": "2026-12-10T13:28:34Z"
   }
  ],
- "last_n": 1962
+ "last_n": 1963
 }
