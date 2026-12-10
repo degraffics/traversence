@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T17:50:34.937Z",
+ "at": "2026-12-10T17:55:29.418Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -18,12 +18,20 @@
    "at_utc": "2026-11-25T01:18:19Z"
   },
   {
-   "id": 370,
-   "what": "Work queue: completed work moves out, each phase shown as its own group, every table sortable",
-   "owner": "system · System Architect",
+   "id": 222,
+   "what": "S02: Email revert does not force a password reset",
+   "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-10T17:40:03Z",
-   "at_utc": "2026-12-04T16:26:07Z"
+   "offered_utc": "2026-12-10T17:55:02Z",
+   "at_utc": "2026-12-03T20:00:03Z"
+  },
+  {
+   "id": 224,
+   "what": "S05: Search ?removed= staff block is a GET with no CSRF",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-10T17:55:02Z",
+   "at_utc": "2026-12-03T20:00:03Z"
   },
   {
    "id": 372,
@@ -170,6 +178,22 @@
    "at_utc": "2026-11-25T01:18:19Z"
   },
   {
+   "id": 678,
+   "what": "A verify call that can't yet observe its Done when (it waits on a named event: #367 and #667 wait on staging's nightly full pass, 09:13 UTC) is recorded as a failed task call, counts toward the 2-failure escalation (0182 §2.4) and isn't run again after that event.",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-10T17:45:01Z",
+   "at_utc": "2026-12-10T06:35:46Z"
+  },
+  {
+   "id": 822,
+   "what": "An apply call whose send.py is refused only because another session's zip, not live yet, holds the same file is recorded as a failed task call: it counts toward the 2-failure escalation, opens a help request, and nothing retries it when the blocking release goes live.",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-10T17:45:01Z",
+   "at_utc": "2026-12-10T08:53:12Z"
+  },
+  {
    "id": 214,
    "what": "Operating-expense register, release 1: log the expenses Jason paid personally",
    "owner": "system · Project Manager",
@@ -189,14 +213,14 @@
    "id": 760,
    "what": "Unstick task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task",
    "owner": "system · Project Manager",
-   "tier": null,
+   "tier": 5,
    "offered_utc": "2026-12-10T16:55:04Z",
    "at_utc": "2026-12-10T08:30:03Z"
   },
   {
    "id": 761,
    "what": "Unstick task #22: Work queue phase 2",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-10T16:55:04Z",
    "at_utc": "2026-12-10T08:30:03Z"
@@ -855,7 +879,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: Done when · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "hold": "Still missing: Done when",
    "design_due": [],
    "offered_utc": "",
    "late": true
@@ -1146,7 +1170,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (41-261210175501)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -1351,7 +1375,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": true
@@ -1513,7 +1537,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -2366,13 +2390,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (139-261210175502)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -2708,7 +2732,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal, Done when, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -3163,33 +3187,6 @@
    "late": false
   },
   {
-   "id": 200,
-   "at_utc": "2026-12-03T15:21:44Z",
-   "gauge": "area:records",
-   "build": "",
-   "item": "Sessions only for building and judgement calls: one-shot Builders per release; routine agent work runs in the site's runner or as batch",
-   "what": "Sessions only for building and judgement calls: one-shot Builders per release; routine agent work runs in the site's runner or as batch",
-   "was": "task",
-   "why": "Jason, 2026-12-03 (CEO session, 'Yes'): sessions are for building and judgement calls only, each one short; everything routine runs as background work in the site or as batch. Rests on R0 (agents never do what the code should), R6 (one session per release, handoff points), R38, 0179 Piece 2 / 0180 (TeamRunner), README tools/batch. Money protected: Builders reached 478k-636k context and $44-$79 eac",
-   "source": "",
-   "owner": "system · Project Manager",
-   "release": "queue-silence.zip",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "PM task call (200-261210175001)",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 2,
-   "hold": "Still missing: a goal",
-   "design_due": [],
-   "offered_utc": "",
-   "late": false
-  },
-  {
    "id": 201,
    "at_utc": "2026-12-03T15:56:31Z",
    "gauge": "area:records",
@@ -3441,8 +3438,10 @@
    "tier": null,
    "build_brief": "Preflight.php::supabase: when Supabase answers and the table is locked but the index is incomplete, return a new 'behind' line (not 'bad'): 'Behind: N to go, about X days' from the measured rate, using the existing $behind/$rate/eta; stay 'bad' only when Supabase is down, unlocked, task off after Start, or stalled 24 h (nothing shrinks). ControlAlarms.php::actionOf: show 'Behind: N to go' for a pf: trip whose line is behind, never 'Down: the system is still trying'; and no SYSTEM ALARM push for it. Vectors.php::tick: record the cause of ~8 an hour: embed() breaks on the first Gemini::room refusal, and room() lets background calls reach only max(20, bg*dayfraction+20) by now, shared with all other Gemini background work (W5 etc.), so the hourly 50-batch is cut short; tick stores the stop reason in SearchIndex state 'vectors:stop' and the line quotes it. Gemini.php::room stays unchanged; any pace change (gemini_daily/reserve) stays within the 1,000/day free tier and AI cap, and is a 'Suggest a change to decisions/0163 §11' for its tier, not applied here. Test the apply session adds: tools test for Preflight::supabase behind vs down vs stall states and actionOf wording. Follow-up: raising the pace is a separate decision.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 17:47 UTC: PM task call (220-261210174503) was silent on it.",
-   "help": [],
+   "returned": "Returned to the queue Dec 10, 17:55 UTC: PM task call (220-261210175210) was silent on it.",
+   "help": [
+    "Help request: task call 220-261210175210 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": true,
    "priority": 4,
@@ -3466,18 +3465,20 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (222-261210175002)",
-   "returned": "",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 17:52 UTC: PM task call (222-261210175002) was silent on it.",
+   "help": [
+    "Help request: task call 222-261210175002 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-10T17:55:02Z",
    "late": false
   },
   {
@@ -3493,18 +3494,20 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (224-261210175002)",
-   "returned": "",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 17:52 UTC: PM task call (224-261210175002) was silent on it.",
+   "help": [
+    "Help request: task call 224-261210175002 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-10T17:55:02Z",
    "late": false
   },
   {
@@ -3529,7 +3532,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -3562,7 +3565,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -3589,7 +3592,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -4024,7 +4027,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": true
@@ -4071,16 +4074,16 @@
    "why": "Jason, 2026-12-04 ~16:35 UTC: 'queue needs a way to move completed work out and show each phase by group, plus the tables should be sortable like how I've asked all tables to function.' Done tickets (Confirmed/Live) move to a Done view, out of the working list. The list is grouped by phase (Planning, Building, Implementation, Confirmation, plus Waiting on approval and Stuck), each group folding wi",
    "source": "",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "t370-queue-groups.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Two files; live list already is per-group folds (config/wq 'list' in tools.php passes the query through to tv_cb_wq_list, so no third file). control-console.php: replace const TV_WQ_SECTIONS (just above tv_cb_wq_v12, a constant: replace it in place with tv_cb_wq_sections' edit) with groups needs, planning, building, implementation, confirmation, stuck, done (done last, no '7 days' wording; same [name,say,open,ageCol] tuples). tv_cb_wq_trow: section = closed->done, hold/stale->stuck, Tier 5 waiting->needs, else the stage group by position in GaugeTasks::STAGES (work/audit/resolution map by index; GaugeTasks::HOLD='hold'); rows gain raw sort values (id,title,stage index,role,area,age,due). tv_cb_wq_sections: array_fill_keys follows the new keys; done sorts by close time; others by existing rank. tv_cb_wq_list: whitelisted sort and dir (asc/desc) applied by stable usort after the filter, before paging; sec=counts keeps counting per group, done included, all groups return a count. tv_cb_wq_tables: each fold summary shows its count. admin-control.js: wqtQ sends sort/dir from sec._wqt; wqtRow/wqtInit header cells become buttons with aria-sort that toggle and reload that group; a sort select on cards at 390; wqtLoad/WQ_EMPTY gain the new keys; wqtCounts fills each group's count. Test the apply session adds: tools/queue-table-tests/groups.php (groups, done leaves working list, count per group, every column sorts asc/desc, bad sort key ignored); check at 1280 and 390. Draft questions: HOLD='hold' confirmed (lib/GaugeTasks.php:482,505); GaugeTasks::stageName exists and trow calls it; tools.php passes q unchanged (confirmed). Answer to the whole-function question: yes, whole-function replacement of the four PHP functions as named. Follow-up, not this release: sorting across groups at once.",
    "session": "",
    "returned": "Returned to the queue Dec 10, 17:37 UTC: PM task call (370-261210173502) was silent on it.",
    "help": [],
    "lane": "",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "hold": "",
    "design_due": [],
@@ -4138,7 +4141,9 @@
    "build_brief": "PmCommand::approve: record line says approval covers only the named plan and chain, never a Tier 5 ruling or later new setting (R3a). New PmCommand::unapprove beside approve: refused at Tier 5, past Planning, or once acted_at is set; else approved_at NULL, approved_by '', record 'Approval undone by <who>' via QueueDispatch::record, then onEvent. PmCommand::approved: parent's approval never satisfies a ticket with tierOf>=5; only its own Founder-answered Brief row. ApprovalMatrix ticket.plan row: record column notes approve is undoable until Building and R3a never extends Tier 5; no no_undo flag. ReleaseKind: new const ROW_CHANGING_VERBS=['UPDATE','DELETE'] placed beside writes (leave the KINDS line 20 untouched; it occurs once, so no OLD block needs it), used by changesRows; docblock states INSERT/REPLACE are exempt from data_reason. Draft's question answered: TeamRunner territories data sql includes UPDATE/DELETE, so writes() returns them and changesRows behaviour is unchanged. Apply session adds tests: tools/pm-command/pm_command_test.php (unapprove cases, Tier 5 parent refusal) and tools/approval-matrix-tests/matrix.php (plan row note). Follow-up: Release & QA recheck is the PM's.",
    "session": "",
    "returned": "Returned to the queue Dec 10, 06:37 UTC: PM task call (373-261210063503) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
+   ],
    "lane": "project-manager",
    "ready": true,
    "priority": 2,
@@ -4223,13 +4228,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (456-261210175502)",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -4483,16 +4488,18 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (678-261210175002)",
-   "returned": "Returned to the queue Dec 10, 17:42 UTC: PM task call (678-261210174002) was silent on it.",
+   "build_brief": "TaskCall::parseOutcome accepts a 4th status 'waiting' ('Task call <call>: waiting · <event>').\nTaskCall::outcome: for a verify call, 'waiting' frees the ticket, files no incident and no help request, and records 'Verify not yet observable: waits on <event>' (a decision, marker NOT_YET); failures() counts incidents only, so it never counts toward the 2-failure escalation (0182 §2.4).\nTaskCall::onEvent(pdo, event) (new, beside onLive): starts a verify call (start 'verify') for each Live ticket whose latest marker waits on that event and has no later verify call; one start per ticket (R38).\nTaskCall::decide: a waiting marker alone never trips 'already had its call' or escalation.\nTaskCall::briefFrom (verify lines): a part needing a named event not yet run ends 'RESULT: waiting — <event>', not fail.\napp/scripts/staging_night_tick.php: after the night state is saved (and on its early exits that finish the pass), call TaskCall::onEvent($pdo,'staging_night_tick').\nTest the apply session adds: tools/ test for parseOutcome waiting, no incident/failures() unchanged, onEvent starts exactly one verify, escalation still at 2 real failures.\nFollow-up (out of scope): .github/workflows/pm-task.yml must post 'RESULT: waiting' as 'Task call <id>: waiting · <event>'; named wait events beyond the nightly pass.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 17:52 UTC: PM task call (678-261210175002) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T17:45:01Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -6758,7 +6765,7 @@
    "release": "",
    "ticket": "work",
    "stage": "building",
-   "tier": null,
+   "tier": 5,
    "build_brief": "Cause: the open load's load_batch() (workers/crawler/crawler.py, Railway, not a site file) retries only a timeout/URLError; a 502/503/504 from loads.php raises RuntimeError 'said 503' and fails the whole task. Geofabrik's geofabrik_send() already waits out 502-504 (GEOFABRIK_WAITS) and is the pattern to copy.\nWorker change (apply session, workers/crawler/crawler.py::load_batch, bump WORKER_V 2.17.1): on RuntimeError matching ' said 50[234]: ', wait (30, 90, 180 s, 3 tries) and resend the same payload (same batch number: the site answers a taken batch with what it did, so a resend changes nothing, 0164); other refusals and the 4th failure still raise. 409 handled likewise if the site sends it. Not in scope here: the worker file is outside the site-path scope; apply session edits it with this ticket.\nSite file website/api/crawl/loads.php: its 503 (line 17, OpenLoads::ready false, 'not_configured') is a real not-ready state; add a Retry-After header to that answer so the worker can wait by it, keeping the body unchanged. No other change.\nTest (apply session adds workers/crawler/tests/test_load_batches.py cases): 503 then ok = one resend, same payload and batch number; 503 x4 = raises; 400/406 = no resend; timeout path unchanged; sleeps patched. Confirm in the crawler's task log on the live mirror. Follow-up: Indexer's batch halving on 503 already exists; open_load's per-town RuntimeError handling left as is.",
    "session": "",
    "returned": "Returned to the queue Dec 10, 17:23 UTC: PM task call (760-261210172002) was silent on it.",
@@ -6783,12 +6790,12 @@
    "was": "task",
    "why": "Stalled 6 days at Building; it needs its release named. Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
    "source": "the Project Manager (stall of task #22)",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Task #761: Unstick task #22: Work queue phase 2\nWhy: Stalled 6 days at Building; it needs its release named. Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager. (source: the Project Manager (stall of task #22))\nGoal: Clear #22's stall so nothing sits unnecessarily (decisions/0182 line 14, stall 12 h; 0180 role 8). #22 shipped as release #485 (live 09:32 UTC 2026-12-10, moves 1813-1817); the CEO's ruling (move 1968) narrows its Done when and closes it on recorded evidence. Indirect link under R5: queue truth for the Launch Checklist's tickets; no checklist item named by its words.\nDone when: #22 names release #485 and is at Confirmation or closed in the Work queue (queue.py list), with its Done when narrowed per move 1968; no stall flag on #22.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "",
    "returned": "Returned to the queue Dec 10, 17:27 UTC: PM task call (761-261210172502) was silent on it.",
    "help": [
@@ -6801,6 +6808,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T16:55:04Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -8489,16 +8498,18 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (822-261210175002)",
-   "returned": "Returned to the queue Dec 10, 17:42 UTC: PM task call (822-261210174002) was silent on it.",
+   "build_brief": "TaskCall::machinery: also return a 'blocked' result carrying the zip (release name) from the detail's 'held by release <zip>' / send.py refusal text. TaskCall::outcome: when an apply/verify call's failed|refused detail is machinery 'apply-send-blocked', record a 'waiting on release <zip>' outcome instead of QueueDispatch::incident and the help request (no incident, no helpWords question); keep mirror-unreadable as now. failures()/state() must not count it (no incident row, so already uncounted; the outcome row is typed etype apply-send-blocked as the existing NOT EXISTS clause expects). TaskCall::onLive: add a sibling hook (onReleaseLive) that, for each ticket whose latest outcome is 'waiting on release <zip>' naming this release, calls TaskCall::start(apply) at once (R38 event); start() already re-checks held() so a still-held file just waits again. ReleaseWatch::onLive: call that hook after the Live event, in a try/catch like GaugeTasks' verify hook. Test (apply session adds tools/ test, e.g. test_task_call_blocked.php): send.py-refused outcome => waiting outcome, failures()==0, no help request, no incident; a second blocked outcome still not escalated; release Live => apply starts; a real failure still counts and escalates at 2. Follow-up: the drain's held() path stays as the backstop.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 17:52 UTC: PM task call (822-261210175002) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T17:45:01Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -10727,6 +10738,26 @@
   ],
   "checks_refused_last_day": [
    {
+    "ticket": 697,
+    "type": "",
+    "why": "Draft check: high-risk — It touches Deleting or reshaping major data: an executive's Tier 4 review comes first (decisions/0180 §4)."
+   },
+   {
+    "ticket": 637,
+    "type": "",
+    "why": "Draft check: stale — Its PLAN assumes code it was not given: GaugeTasks::task (app/lib/GaugeTasks.php), QueueDispatch::record (app/lib/QueueDispatch.php). The redraft carries their definitions from t…"
+   },
+   {
+    "ticket": 379,
+    "type": "",
+    "why": "Draft check: stale — Its PLAN assumes code it was not given: ControlBoard::can (app/lib/ControlBoard.php). The redraft carries their definitions from the live mirror as references (#628; Corrections …"
+   },
+   {
+    "ticket": 373,
+    "type": "",
+    "why": "Draft check: stale — Its PLAN assumes code it was not given: TeamRunner::TERRITORIES (app/lib/TeamRunner.php). The redraft carries their definitions from the live mirror as references (#628; Correcti…"
+   },
+   {
     "ticket": 877,
     "type": "",
     "why": "Draft check: high-risk — It touches Deleting or reshaping major data: an executive's Tier 4 review comes first (decisions/0180 §4)."
@@ -10805,31 +10836,101 @@
     "ticket": 42,
     "type": "",
     "why": "Draft check: questions — It asks 1 question(s): The sections.php OLD text is not in the carried file as a literal string (\"Nothing to do by hand: a release's migrations run as the first step…\" is the…"
-   },
-   {
-    "ticket": 370,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
-   },
-   {
-    "ticket": 372,
-    "type": "",
-    "why": "Draft check: questions — It asks 1 question(s): The EXPLAIN check (key PRIMARY) can only be confirmed by running the extended test against a live staging DB; I cannot verify it here."
-   },
-   {
-    "ticket": 8,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
-   },
-   {
-    "ticket": 13,
-    "type": "",
-    "why": "Draft check: questions — It asks 2 question(s): The tools/ test file and its path are not among the files given; the apply session must add it (it needs the PHP 8.0-safe reading of Scheduler::JOBS/PR…"
    }
   ],
   "untyped": {
-   "count": 421,
+   "count": 436,
    "last_day": [
+    {
+     "record": 4823,
+     "ticket": 220,
+     "kind": "incident",
+     "words": "0182: PM task call (220-261210175210) · task #220 · 2026-12-10 17:55 UTC · its check failed or it gave no verdict: draf…"
+    },
+    {
+     "record": 4822,
+     "ticket": 220,
+     "kind": "outcome",
+     "words": "Task call 220-261210175210: failed · draft applied and lint-clean, but send.py refused: #220's brief waits for the Foun…"
+    },
+    {
+     "record": 4821,
+     "ticket": 220,
+     "kind": "incident",
+     "words": "R6: PM task call (220-261210175210) · task #220 · 2026-12-10 17:55 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 4804,
+     "ticket": 224,
+     "kind": "incident",
+     "words": "0182: PM task call (224-261210175002) · task #224 · 2026-12-10 17:53 UTC · its check failed or it gave no verdict: Goal…"
+    },
+    {
+     "record": 4803,
+     "ticket": 224,
+     "kind": "outcome",
+     "words": "Task call 224-261210175002: failed · Goal and decisions 0063 and 0181 are recorded on #224, but the draft fix can't shi…"
+    },
+    {
+     "record": 4796,
+     "ticket": 222,
+     "kind": "incident",
+     "words": "0182: PM task call (222-261210175002) · task #222 · 2026-12-10 17:52 UTC · its check failed or it gave no verdict: I re…"
+    },
+    {
+     "record": 4795,
+     "ticket": 222,
+     "kind": "outcome",
+     "words": "Task call 222-261210175002: failed · I recorded goal and decisions 0012 and 0181 on #222. The question of how the reset…"
+    },
+    {
+     "record": 4794,
+     "ticket": 224,
+     "kind": "incident",
+     "words": "R6: PM task call (224-261210175002) · task #224 · 2026-12-10 17:52 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 4788,
+     "ticket": 678,
+     "kind": "incident",
+     "words": "R6: PM task call (678-261210175002) · task #678 · 2026-12-10 17:52 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 4785,
+     "ticket": 822,
+     "kind": "incident",
+     "words": "R6: PM task call (822-261210175002) · task #822 · 2026-12-10 17:52 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 4777,
+     "ticket": 222,
+     "kind": "incident",
+     "words": "R6: PM task call (222-261210175002) · task #222 · 2026-12-10 17:52 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 4757,
+     "ticket": 697,
+     "kind": "decision",
+     "words": "Draft check: high-risk — It touches Deleting or reshaping major data: an executive's Tier 4 review comes first (decisio…"
+    },
+    {
+     "record": 4755,
+     "ticket": 637,
+     "kind": "decision",
+     "words": "Draft check: stale — Its PLAN assumes code it was not given: GaugeTasks::task (app/lib/GaugeTasks.php), QueueDispatch::…"
+    },
+    {
+     "record": 4753,
+     "ticket": 379,
+     "kind": "decision",
+     "words": "Draft check: stale — Its PLAN assumes code it was not given: ControlBoard::can (app/lib/ControlBoard.php). The redraft …"
+    },
+    {
+     "record": 4747,
+     "ticket": 373,
+     "kind": "decision",
+     "words": "Draft check: stale — Its PLAN assumes code it was not given: TeamRunner::TERRITORIES (app/lib/TeamRunner.php). The redr…"
+    },
     {
      "record": 4735,
      "ticket": 214,
@@ -10859,96 +10960,6 @@
      "ticket": 84,
      "kind": "outcome",
      "words": "Task call 84-261210174002: failed · Goal and Done when are recorded; one question is open on which Launch Checklist ite…"
-    },
-    {
-     "record": 4697,
-     "ticket": 637,
-     "kind": "incident",
-     "words": "R6: PM task call (637-261210174003) · task #637 · 2026-12-10 17:43 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4694,
-     "ticket": 697,
-     "kind": "incident",
-     "words": "R6: PM task call (697-261210174003) · task #697 · 2026-12-10 17:42 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4689,
-     "ticket": 84,
-     "kind": "incident",
-     "words": "R6: PM task call (84-261210174002) · task #84 · 2026-12-10 17:42 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 4684,
-     "ticket": 822,
-     "kind": "incident",
-     "words": "R6: PM task call (822-261210174002) · task #822 · 2026-12-10 17:42 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4676,
-     "ticket": 678,
-     "kind": "incident",
-     "words": "R6: PM task call (678-261210174002) · task #678 · 2026-12-10 17:42 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4672,
-     "ticket": 379,
-     "kind": "incident",
-     "words": "R6: PM task call (379-261210174002) · task #379 · 2026-12-10 17:42 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4641,
-     "ticket": 637,
-     "kind": "incident",
-     "words": "0182: PM task call (637-261210173502) · task #637 · 2026-12-10 17:37 UTC · its check failed or it gave no verdict: goal…"
-    },
-    {
-     "record": 4640,
-     "ticket": 637,
-     "kind": "outcome",
-     "words": "Task call 637-261210173502: failed · goal, Done when and ADRs 0180 and 0182 recorded on #637; one question recorded: wh…"
-    },
-    {
-     "record": 4636,
-     "ticket": 637,
-     "kind": "incident",
-     "words": "R6: PM task call (637-261210173502) · task #637 · 2026-12-10 17:37 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4631,
-     "ticket": 280,
-     "kind": "incident",
-     "words": "R6: PM task call (280-261210173501) · task #280 · 2026-12-10 17:37 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4625,
-     "ticket": 370,
-     "kind": "incident",
-     "words": "R6: PM task call (370-261210173502) · task #370 · 2026-12-10 17:37 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4615,
-     "ticket": 372,
-     "kind": "incident",
-     "words": "0182: PM task call (372-261210173419) · task #372 · 2026-12-10 17:36 UTC · its check failed or it gave no verdict: the …"
-    },
-    {
-     "record": 4614,
-     "ticket": 372,
-     "kind": "outcome",
-     "words": "Task call 372-261210173419: failed · the draft applied cleanly (5 blocks in StagingSync.php and the migration), but the…"
-    },
-    {
-     "record": 4609,
-     "ticket": 372,
-     "kind": "incident",
-     "words": "R6: PM task call (372-261210173419) · task #372 · 2026-12-10 17:36 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4603,
-     "ticket": 373,
-     "kind": "incident",
-     "words": "0182: ticket #373 · task #373 · 2026-12-10 17:35 UTC · A fetched batch answer (Dec 10, 17:17 UTC) not applied: no files…"
     }
    ]
   },
@@ -10974,13 +10985,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1339,
+   "agent": 1388,
    "escalation": 86,
    "substitution": 398,
    "person": 211,
    "governance": 113
   },
-  "agent_share": 0.735,
+  "agent_share": 0.741,
   "days": [
    {
     "day": "2026-11-27",
@@ -11088,7 +11099,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1072,
+    "agent": 1121,
     "escalation": 86,
     "substitution": 156,
     "person": 0,
@@ -11178,7 +11189,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1084,
+    "agent": 1133,
     "escalation": 41,
     "substitution": 272,
     "person": 68,
@@ -11570,7 +11581,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 890,
+    "agent": 939,
     "escalation": 41,
     "substitution": 106,
     "person": 0,
