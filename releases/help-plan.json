@@ -512,7 +512,8 @@
    "returns_to_pm": "The lane manager's decision answers the help request.",
    "state": "open",
    "order": 12,
-   "route": "tier first: Tier 3 (its lane manager, per its hold; a live switch with a way back)"
+   "route": "tier first: Tier 3 (its lane manager, per its hold; a live switch with a way back)",
+   "note_r3": "#744's help request of 18:16 (call 744-261210180614) was the live read's 0-ticket exit (PR #2193), left open here: a verify only after the switch-over is recorded."
   },
   {
    "group": "G13",
@@ -673,7 +674,13 @@
     637,
     702,
     752,
-    753
+    753,
+    218,
+    265,
+    41,
+    456,
+    803,
+    804
    ],
    "also": [
     800
@@ -696,14 +703,16 @@
    "done_check": "Each of the seven carries the ADR manager's \"already set\" answer and its second question answered or routed; none waits on an R5 link.",
    "returns_to_pm": "The PM starts each ticket's next gate step (design or approve).",
    "state": "open: found by Help intake r2 (session_01CXLi5ij1f15yiKegULrDkc)",
-   "order": 18
+   "order": 18,
+   "note_r3": "Round 3 adds #218, #265, #41, #456, #803, #804: scope calls before #510 asked the same R5 link question (moves 2693, 2713, 2571, 2577, 2625, 2632)."
   },
   {
    "group": "G19",
    "name": "Two security drafts wait on a Tier 4 security answer",
    "tickets": [
     222,
-    224
+    224,
+    755
    ],
    "also": [
     227
@@ -726,7 +735,8 @@
    "done_check": "Both tickets carry the Tier 4 answer and their next apply call starts.",
    "returns_to_pm": "The answer record on each ticket.",
    "state": "open: found by Help intake r2 (session_01CXLi5ij1f15yiKegULrDkc)",
-   "order": 19
+   "order": 19,
+   "note_r3": "Round 3 adds #755: no decision sets the attempt limit, window or resend cooldown for sign-in, the password check and guest message codes (call 755-261210181002, move 2661); the Tier 4 security executive sets them as Thresholds settings."
   },
   {
    "group": "G20",
@@ -768,6 +778,144 @@
    "tier": 3,
    "state": "open: found by session_01CXLi5k5bBQkqHgntT39Huz (G16), 2026-12-10 18:50 UTC",
    "order": 21
+  },
+  {
+   "group": "G22",
+   "name": "The draft check counts the pipeline's own redrafts as the draft's failures, so 5 tickets escalated",
+   "tickets": [
+    373,
+    678,
+    698,
+    760,
+    822
+   ],
+   "also": [
+    792,
+    637,
+    800,
+    372,
+    379,
+    43
+   ],
+   "cause": "DraftCheck::failedChecks counts every 'Draft check: questions' and 'stale' since the last resolution (FAILED; only AT_APPLY excluded), and 2 raise 'Help request (escalation)'. Of the 10 checks behind the 5 escalations, 9 were the pipeline's: (a) 'stale: Its PLAN assumes code it was not given' (check() line 76, draft-guessed-api), references collect() didn't carry and the redraft carries by itself (#373 x2, #760 x2); (b) 'stale: <file> changed on the live site since the draft carried it' (line 55), another release moved the file (#678, #822 and #792 on TaskCall.php 19:34, #698 on control-console.php 18:34); (c) parse() line 428 takes a QUESTIONS line '- none' as a question (#678 18:34; #43 'None.' 16:51); (d) the redraft after (b) asked only whether to trust the new fingerprint, 'not in the fixed format' (#698 18:51). One was real (#822's etype question, answered by its collect call, move 2819).",
+   "verified": "control_ticket_sessions rows 4450, 4589, 4747, 5090, 5092, 5095, 5098, 5164, 5489, 5492 and the escalation rows 4748, 5099, 5165, 5490, 5493, read live (live-read runs 48632651716, 48632674168, 48633274376); DraftCheck.php in the live mirror (Sync 2026-12-10 19:34 UTC, 3fd27b6) lines 418-520, 786-851; the drafts in research/ai-results/site-draft-<id>*.",
+   "fix": "(1) parse(): a QUESTIONS line that only says none / None. / n/a / - is no question. (2) check(): the guessed-API return and the 'changed on the live site since the draft carried it' and 'live mirror did not answer' returns get their own result word ('redraft'), recorded and redrafted at once like AT_APPLY, and not in FAILED, so failedChecks counts only a draft's own fault (real questions, out of scope, size, an OLD block that never matched, a number or unclassed table). (3) The redraft after a moved file tells the model the file is carried fresh at its live fingerprint, so it drafts instead of asking. draft_max still bounds the loop.",
+   "tier": 4,
+   "tier_note": "Tier 4 (COO/CTO): changes what decisions/0182 §2.4's escalation counts. Prior Ruling Check: it carries out the CEO's Tier 4 ruling G3 (#628 move 2088: a ticket's own failures only, never the machinery's) and #628's AT_APPLY rule (a stale draft at apply is not a failure); Tier 5 only if that check fails.",
+   "size": "one short session: DraftCheck.php (parse, check's result words, FAILED, onAnswer) and tools/queue-dispatch-tests/draftcheck tests; DraftCheck.php is not claimed now (check releases/checkouts.json)",
+   "files": [
+    "app/lib/DraftCheck.php::parse,check,onAnswer,failedChecks"
+   ],
+   "decisions": [
+    "decisions/0182 §2.4",
+    "decisions/0180 note of 2026-12-02",
+    "CEO Tier 4 ruling G3 (#628 move 2088)",
+    "R38"
+   ],
+   "existing_tickets": [
+    628
+   ],
+   "done_check": "draftcheck tests: '- none' parses to no question; a guessed-API or moved-file check records 'redraft' and failedChecks stays 0; two real questions still escalate. On the live site after Live: no new 'Help request (escalation): … draft checks' row whose two counted checks are of kinds (a)-(c) (a rows live read of 'Draft check:').",
+   "returns_to_pm": "The 5 escalations were cleared here (moves to 3118); the session records the release on #628 and messages the PM.",
+   "state": "open: found by Help intake r3 (session_01CXLi5iC3aHT6oeNnvJojrW)",
+   "order": 22,
+   "route": "build session(s) by plan"
+  },
+  {
+   "group": "G23",
+   "name": "An apply ends 'fail' when an existing test asserts the code the draft replaces",
+   "tickets": [
+    372
+   ],
+   "also": [
+    373
+   ],
+   "cause": "Apply call 372-261210180613 applied the draft cleanly (5 blocks, 2 files) and ended fail because tools/staging-tests/collation.php still asserts the CONVERT form the draft removes, asking for a redraft (moves 2635-2647), its second such failure. The collect brief (TaskCall.php 691) and the draft prompt (DraftCheck.php 352) say tests under tools/ are the apply session's to write, so no draft can change them; the apply brief (TaskCall.php 751, 'run its tests') never says to update a test that asserts the replaced behaviour, so the apply session redrafts in a loop. #373's drafts r1 and r3 asked for the same test files.",
+   "verified": "moves 2635-2647 and round 2's #372 answer (move 2618); TaskCall.php 691, 751 and DraftCheck.php 352 in the live mirror (Sync 19:34 UTC).",
+   "fix": "One apply-brief line (TaskCall::briefFrom, kind apply): an existing test under tools/ that asserts what the draft replaces is updated by the apply session to the draft's behaviour (tests are the apply session's), and it ends fail only when the draft's own behaviour is wrong against the ticket's Done when. A test in tools/queue-dispatch-tests checks the line is in the apply brief.",
+   "tier": null,
+   "size": "one short session, one brief line and a test in TaskCall.php; after G22 or with it if the same session",
+   "files": [
+    "app/lib/TaskCall.php::briefFrom"
+   ],
+   "decisions": [
+    "decisions/0182 §2.4",
+    "TaskCall.php 691 (tests are the apply session's)"
+   ],
+   "existing_tickets": [
+    372,
+    628
+   ],
+   "done_check": "#372's next apply updates collation.php's two checks and sends (or ends on a real fault of the draft), and the brief test passes.",
+   "returns_to_pm": "#372's help request is answered by that session citing the release.",
+   "state": "open: found by Help intake r3 (session_01CXLi5iC3aHT6oeNnvJojrW)",
+   "order": 23,
+   "route": "build session(s) by plan"
+  },
+  {
+   "group": "G24",
+   "name": "An apply records its release before the zip is in main, so the ticket shows Implementation with nothing live",
+   "tickets": [
+    6
+   ],
+   "also": [],
+   "cause": "Apply call 6-261210170503 recorded 'release paid-ledger-6.zip' (move 2285) while GitHub's PR create had failed twice, so the zip stayed on branch claude/paid-ledger-6 (0fd7505) and never reached releases/inbox; the release move put #6 at Implementation, its verify call then had nothing live to read.",
+   "verified": "moves 2265-2291, 2685; build-requests.json 19:42 UTC (#6 implementation, release paid-ledger-6.zip); no deliveries record for paid-ledger-6.",
+   "fix": "The apply brief records 'release' only after its PR is merged to main (git merge-base --is-ancestor, R2), and the site takes a task call's release move only when releases/inbox/<zip> is on main (else a decision 'release not in main' and the ticket stays at Building). #6 itself: moved back to Building here (move in 3118's batch); its apply runs again on the live copy; branch claude/paid-ledger-6 is left unmerged (three hours older than the live files) for the PM to delete.",
+   "tier": null,
+   "size": "one short session: TaskCall::briefFrom apply line and GaugeTasks' release move check, with a test",
+   "files": [
+    "app/lib/TaskCall.php::briefFrom",
+    "app/lib/GaugeTasks.php (the release move)"
+   ],
+   "decisions": [
+    "R2",
+    "decisions/0182 §2.4"
+   ],
+   "existing_tickets": [
+    6,
+    628
+   ],
+   "done_check": "A task call's release move for a zip not in main's releases/inbox leaves the ticket at Building with the reason (a test); #6 reaches Implementation only with its zip on main.",
+   "returns_to_pm": "None open after this round (#6 answered here).",
+   "state": "open: found by Help intake r3 (session_01CXLi5iC3aHT6oeNnvJojrW)",
+   "order": 24,
+   "route": "build session(s) by plan"
+  },
+  {
+   "group": "G25",
+   "name": "A live-read reader fault is posted as 'the live site could not be read'",
+   "tickets": [],
+   "also": [
+    370,
+    628,
+    744,
+    6
+   ],
+   "cause": "live-read.mjs exits 1 for 'The queue export read no tickets' as for an unreachable site, and pm-task.yml posts every exit 1 as MACHINERY_SITE; from 18:02 to 18:37 UTC four calls (#370, #628, #744, #6) were reported as the site's when the reader had broken on #506's renamed sections. Since G15 that type is retried without a help request up to MAX_FAILS, so a reader fault now loops twice before anyone sees it. Named as a follow-up in handoffs/2026-12-10-verify-reads-628.md.",
+   "verified": "run 48614468338's log ('The queue export read no tickets: no rows' x3); outcomes moves 2678, 2685, 2700, 2751.",
+   "fix": "live-read.mjs exits 2 for a read that reached the site but found nothing; pm-task.yml posts it as its own machinery type ('live-read-empty', in TaskCall::MACHINERY and Corrections::TYPES) that raises an incident for the Release and QA lead at once, not a retry.",
+   "tier": null,
+   "size": "one short session: live-read.mjs, pm-task.yml, outcome.py, TaskCall::machinery and Corrections::TYPES (site part waits for TaskCall.php's claim)",
+   "files": [
+    "tools/page-audit/live-read.mjs",
+    "tools/pm-task/outcome.py",
+    ".github/workflows/pm-task.yml",
+    "app/lib/TaskCall.php::machinery",
+    "app/lib/Corrections.php::TYPES"
+   ],
+   "decisions": [
+    "decisions/0182 §2.4",
+    "R0"
+   ],
+   "existing_tickets": [
+    628
+   ],
+   "done_check": "A read with 0 tickets posts 'live-read-empty' and opens an incident, never 'site-unreachable' (test_outcome and a TaskCall test).",
+   "returns_to_pm": "No ticket waits on it.",
+   "state": "open: found by Help intake r3 (session_01CXLi5iC3aHT6oeNnvJojrW)",
+   "order": 25,
+   "route": "build session(s) by plan"
   }
  ],
  "tickets": [
@@ -2604,6 +2752,170 @@
     "cause": "stale draft",
     "where": "covered (G15)",
     "evidence": "apply 891-261210163003: TaskCall.php fingerprint 107ba334 in draft vs live e2db9acf (moves 2117-2123); the R5 builder (session_01CXLi5hn9dYXJwpnmMNrRTn) (#504)"
+   }
+  ]
+ },
+ "round3": {
+  "at": "2026-12-10",
+  "by": "Help intake r3 (session_01CXLi5iC3aHT6oeNnvJojrW)",
+  "ticket": 628,
+  "source": "site-audit/results/build-requests.json at 2026-12-10T19:42:58.776Z (27 tickets with open help); releases/queue-moves.json and its history on main (moves 1148-3048); control_ticket_sessions draft-check rows read live (live-read runs 48632086505, 48632090671, 48632651716, 48632674168, 48633274376); live mirror degraffics/traverse-3way-sync Sync 2026-12-10 19:34 UTC (3fd27b6)",
+  "direction": "The CEO (session_01CXLi5ikaekh9wqHbiZfE3e), 2026-12-10 ~19:45 UTC, on Jason's direction (#628 move 2002): round 3 of the intake.",
+  "counts": {
+   "scope question before #510 (G17)": 9,
+   "live read's 0-ticket exit called site-unreachable (PR #2193, G15)": 4,
+   "stale draft at apply before G15": 3,
+   "no bench database before 17:23": 1,
+   "draft checks counted the pipeline's redrafts (G22)": 5,
+   "waits on the nightly pass (G7)": 2,
+   "own work: a test asserting replaced code (G23)": 1,
+   "sandbox keys (G21, Jason)": 1,
+   "records (G8)": 1
+  },
+  "answered": "21, each by an 'Escalation done' result (moves to 3118), which answers only the help requests and resumes the next call (TaskCall::onRecord), so the calls' own questions stay open for their deciders: #218, 265, 41, 456, 755, 762, 764, 803, 804, 370, 628, 6 (also moved back to Building), 4, 891, 843, 42, 373, 678, 698, 760, 822.",
+  "left": {
+   "21": "G21 (Jason's QuickBooks sandbox keys)",
+   "22": "round-1 G8 (CEO ruling move 1968: the PM narrows its Done when and closes it)",
+   "367": "G7 (the nightly pass; #678's wait verdict)",
+   "667": "G7",
+   "372": "G23",
+   "744": "G12 (a verify only after the switch-over)"
+  },
+  "tickets": [
+   {
+    "ticket": 218,
+    "cause": "scope question before #510",
+    "where": "answered; question to its decider (G18)"
+   },
+   {
+    "ticket": 265,
+    "cause": "scope question before #510",
+    "where": "answered; question to its decider (G18)"
+   },
+   {
+    "ticket": 41,
+    "cause": "scope question before #510",
+    "where": "answered; question to its decider (G18)"
+   },
+   {
+    "ticket": 456,
+    "cause": "scope question before #510",
+    "where": "answered; question to its decider (G18)"
+   },
+   {
+    "ticket": 755,
+    "cause": "scope question before #510",
+    "where": "answered; question to its decider (G19)"
+   },
+   {
+    "ticket": 762,
+    "cause": "scope question before #510",
+    "where": "answered; question to its decider (PM)"
+   },
+   {
+    "ticket": 764,
+    "cause": "scope question before #510",
+    "where": "answered; question to its decider (G4/PM)"
+   },
+   {
+    "ticket": 803,
+    "cause": "scope question before #510",
+    "where": "answered; question to its decider (G18)"
+   },
+   {
+    "ticket": 804,
+    "cause": "scope question before #510",
+    "where": "answered; question to its decider (G18)"
+   },
+   {
+    "ticket": 370,
+    "cause": "live read 0-ticket exit, posted as site-unreachable",
+    "where": "answered (PR #2193, G15)"
+   },
+   {
+    "ticket": 628,
+    "cause": "live read 0-ticket exit, posted as site-unreachable",
+    "where": "answered (PR #2193, G15)"
+   },
+   {
+    "ticket": 6,
+    "cause": "live read 0-ticket exit, posted as site-unreachable",
+    "where": "answered (PR #2193, G15)"
+   },
+   {
+    "ticket": 744,
+    "cause": "live read 0-ticket exit, posted as site-unreachable",
+    "where": "left in G12"
+   },
+   {
+    "ticket": 4,
+    "cause": "stale draft at apply before G15",
+    "where": "answered (G15; #497 for #843)"
+   },
+   {
+    "ticket": 891,
+    "cause": "stale draft at apply before G15",
+    "where": "answered (G15; #497 for #843)"
+   },
+   {
+    "ticket": 843,
+    "cause": "stale draft at apply before G15",
+    "where": "answered (G15; #497 for #843)"
+   },
+   {
+    "ticket": 42,
+    "cause": "no bench database in the verify job before 17:23 UTC",
+    "where": "answered (pm-task.yml ec52e2f8; G11)"
+   },
+   {
+    "ticket": 373,
+    "cause": "draft checks counted the pipeline's redrafts",
+    "where": "escalation cleared (G22)"
+   },
+   {
+    "ticket": 678,
+    "cause": "draft checks counted the pipeline's redrafts",
+    "where": "escalation cleared (G22)"
+   },
+   {
+    "ticket": 698,
+    "cause": "draft checks counted the pipeline's redrafts",
+    "where": "escalation cleared (G22)"
+   },
+   {
+    "ticket": 760,
+    "cause": "draft checks counted the pipeline's redrafts",
+    "where": "escalation cleared (G22)"
+   },
+   {
+    "ticket": 822,
+    "cause": "draft checks counted the pipeline's redrafts",
+    "where": "escalation cleared (G22)"
+   },
+   {
+    "ticket": 367,
+    "cause": "verify before the nightly pass",
+    "where": "left: G7"
+   },
+   {
+    "ticket": 667,
+    "cause": "verify before the nightly pass",
+    "where": "left: G7"
+   },
+   {
+    "ticket": 372,
+    "cause": "own work: collation.php asserts replaced code",
+    "where": "left: G23"
+   },
+   {
+    "ticket": 21,
+    "cause": "sandbox keys",
+    "where": "left: G21"
+   },
+   {
+    "ticket": 22,
+    "cause": "records",
+    "where": "left: G8"
    }
   ]
  }
