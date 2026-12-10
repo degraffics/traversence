@@ -4,17 +4,6 @@
    "session": "PM task call (3-261210011503)",
    "id": 3,
    "record": {
-    "kind": "files",
-    "body": "app/admin/control-console.php::tv_cb_alarms, app/admin/module-cards.php::tv_mc_zone4, app/lib/Pulse.php::mark, website/admin/api.php",
-    "role": "PM task call"
-   },
-   "n": 1517,
-   "at": "2026-12-10T01:16:09Z"
-  },
-  {
-   "session": "PM task call (3-261210011503)",
-   "id": 3,
-   "record": {
     "kind": "result",
     "body": "scope and brief set by queue.py plan; faq.md left as follow-up (too large)",
     "role": "PM task call"
@@ -4247,7 +4236,20 @@
    },
    "n": 1916,
    "at": "2026-12-10T11:40:20Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 843,
+   "record": {
+    "kind": "decision",
+    "body": "Draft review: returned \u2014 applied to the live files and php -l clean, but its key assumption is wrong: Scheduler::run's shutdown records ok=0 only on a fatal error (E_ERROR etc.); exit(1) still records ok=1 with the last line as note (sync-app/lib/Scheduler.php 128-136). So 'every table failed' would show as a run that worked, and the per-table try/catch turns the uncaught 1253-style throws that used to record ok=0 into ok=1 runs. Redraft: on total failure end with trigger_error(..., E_USER_ERROR) (in Scheduler's fatal list) or another path that records ok=0; on partial failure make the last line name the failed count so the alarm reads it. Tonight's run 66800 has no record at all, which fits a killed process (the shutdown never ran); this draft needn't cover that.",
+    "role": "CEO",
+    "etype": "draft-guessed-api",
+    "eby": "draft"
+   },
+   "n": 1917,
+   "at": "2026-12-10T12:13:19Z"
   }
  ],
- "last_n": 1916
+ "last_n": 1917
 }
