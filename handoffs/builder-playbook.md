@@ -703,6 +703,10 @@ PREPARE q FROM @s; EXECUTE q; DEALLOCATE PREPARE q;
 
 New cron jobs go in `Scheduler::JOBS` and `Scheduler::AUTO`; `Scheduler::sync()` adds them within the hour. Mailboxes via
 `CPanelMail`. Never send Jason into cPanel, except for `.env` secrets (File Manager) or what the API can't do (say why).
+Every cPanel call and every file action past the site's own tree goes through `AccountBoundary` (`app/lib/AccountBoundary.php`,
+#746; Jason, 2026-12-09): only Traversence's four folders (`public_html/traversence/`, its `trvgo/`, `staging.trvgo.us/`,
+`traversence-private/`) are ever changed; other sites on the account (m2servcore.com, the `website_*` folders) are never
+touched, only listed read-only (decisions/0069's note of 2026-12-09).
 
 ### R36. No income, no expense (Jason, 2026-11-03): every build
 

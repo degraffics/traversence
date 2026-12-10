@@ -64,3 +64,25 @@ Removed as dead, broken before the move:
 - A new build delivers into two folders. CLAUDE.md says where things live.
 - The FAQ's text is `app/ui/faq.md`.
 - Later, optional: the browser half of GLOBAL could move to `website/assets/` (it would change asset addresses).
+
+**Note (Jason, 2026-12-09, recorded 2026-12-10, ticket #746, which replaced #633): Traversence's own folders on the shared
+hosting account, and nothing else.** Jason: other sites on the Bluehost account (m2servcore.com in
+`public_html/website_b4762934`, and the other `website_*` folders) are not ours and are never touched; Traversence's
+folders are only `public_html/traversence/` (traversence.com: `website/`, `app/`), `public_html/traversence/trvgo/`
+(trvgo.us, decisions/0094), `/home4/degraff1/staging.trvgo.us/` (the staging copy, decisions/0145 §5) and
+`/home4/degraff1/traversence-private/` (private files outside the web root) (`research/discussions/2026-12-09-batch-stall-and-scheduler.md`,
+"Boundary"; move 1198). Built as one list in one place, `app/lib/AccountBoundary.php::ROOTS`, and one check: every cPanel
+call (`CPanel::uapi` / `api2`, R35) passes it before anything is sent, and so do staging's own files (`StagingSite`), the
+claim documents' folder (`Claims`, `Store`, `CLAIM_STORAGE`) and the company documents' folder (`CompanyIdentity`,
+`COMPANY_DOC_STORAGE`). A path is resolved before it's judged (`../` walked step by step, links followed, a dangling one
+through its target), so neither can step outside. A write, move, copy, delete, new folder, document root or cron line
+outside the four is refused with the reason, and nothing changes; a Fileman change that names no folder (`empty_trash`) is
+refused; a cron line is ours only when every path of the home it names is inside the four and it names one, and an edit or
+removal checks the line already there. cPanel's read-only file calls may look inside the home and only report
+(`StrayFolders`, whose report now says the folders are another site's and offers nothing to do). Consequence: staging's
+fallback place inside `public_html/staging.trvgo.us/` is no longer offered (it isn't one of the four). Proved by
+`tools/hostfolders-tests/account-boundary.php`. Lesson (the batch-stall discussion): "outside the site's layout" never
+means "ours to tidy". A gap, not built: mailboxes (`CPanelMail`) and DNS (`CPanel::dnsEnsure`) name domains, not folders,
+so the boundary doesn't cover them. Suggest a change to 0069: limit them to traversence.com, trvgo.us and their
+subdomains, for the CTO (Tier 4) to decide.
+
