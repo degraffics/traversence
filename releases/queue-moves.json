@@ -3,16 +3,6 @@
   {
    "id": 218,
    "record": {
-    "kind": "start",
-    "body": "Batch msgbatch_01FN5s7bvb7SHK8WXrBZRiEz submitted. Model(s): claude-sonnet-5-5. Jobs: rqa-t4-ba-retake-426-recheck. Estimated cost: $0.03 (--max-usd 3.00)."
-   },
-   "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
-   "n": 1027,
-   "at": "2026-12-04T03:42:30Z"
-  },
-  {
-   "id": 218,
-   "record": {
     "kind": "result",
     "body": "Batch msgbatch_01FN5s7bvb7SHK8WXrBZRiEz ended 2026-12-04T03:44:32.314836+00:00. Cost for this ticket's jobs: $0.0139. BLANK: 0.\nOutput: research/ai-results/0182-releases/rqa-r0/rqa-t4-ba-retake-426-recheck.md.\n[rqa-t4-ba-retake-426-recheck] VERDICT: PASS\n\nPass:\n- BeforeAfter.php:retake, once-only order. `REPLACE INTO site_release_settings ('ba-retake:<id>', run)` is written before `decideFn` or `Releases::checkedByAdvocates`, and the no-item branch reaches that same line, so a throwing decision on a no-item release cannot repeat. retake-410.php now has the case (a throwing decision on a no-item release run 3 times, one decide, 18/18). This closes my fix 1.\n- BeforeAfter.php:waiting, the whole read sits in `try { ... } catch (Throwable $x) {}` and returns `[]` on failure. A failed read therefore cannot abort retake(). The `[]` fal"
    },
@@ -4277,7 +4267,18 @@
    },
    "n": 1426,
    "at": "2026-12-10T00:46:51Z"
+  },
+  {
+   "session": "PM task call (373-261210004504)",
+   "id": 373,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 373-261210004504: done \u00b7 scope (PmCommand, ReleaseKind, ApprovalMatrix) and build brief set on #373 via queue.py plan; the apply session adds the tests. (cost $0.12) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48442506048",
+    "role": "PM task call"
+   },
+   "n": 1427,
+   "at": "2026-12-10T00:46:56Z"
   }
  ],
- "last_n": 1426
+ "last_n": 1427
 }
