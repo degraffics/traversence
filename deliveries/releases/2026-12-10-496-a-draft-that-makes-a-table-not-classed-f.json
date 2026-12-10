@@ -1,0 +1,34 @@
+{
+    "id": 496,
+    "title": "A draft that makes a table not classed for staging goes back",
+    "why": "Item 9's audit opened #890 after the same fault twice (#22's call 22-261210085151 and corrections-1.zip, both blocked at send by the zip check's R14: new tables with no class in app/lib/staging-tables.php). DraftCheck's check now finds the tables a draft's NEW text makes (CREATE TABLE [IF NOT EXISTS] name, `name`, or a quoted name through Database::t()/self::t()/self::q()) and asks the live register: a quoted name, a FOLLOWS_LIKE pattern, or the draft's own addition to it. An unclassed one goes back: stale (redrafted at once) when app/lib/staging-tables.php is in the plan's scope, else questions the collect call answers by adding it. The register not read: never refused on a guess (the zip check still blocks). RULES gain 'R14 staging' (decisions/0165 §3). Staff-only pipeline: no page or FAQ change.",
+    "proposals": "",
+    "zip": "draft-staging-tables.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DraftCheck.php": {
+            "sha": "2b05d3714dd40e48104591c8984e9f9b1c275dfccc6fd8849772d309aecafe71",
+            "size": 73987,
+            "live_was": "996402720b39f77293f0daaa189afef2fa9d32b289d5af5bd83857e953d88f7a"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T13:41:47+00:00",
+            "by": 0,
+            "msg": "Uploaded draft-staging-tables.zip: 1 files."
+        }
+    ]
+}
