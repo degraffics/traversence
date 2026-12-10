@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (373-261210005002)",
-   "id": 373,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 373-261210005002: done \u00b7 scope (PmCommand.php, ReleaseKind.php, ApprovalMatrix.php) and build brief set on #373, with the draft's TERRITORIES question answered. (cost $0.12) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48443210151",
-    "role": "PM task call"
-   },
-   "n": 1440,
-   "at": "2026-12-10T00:51:33Z"
-  },
-  {
    "session": "PM task call (372-261210005003)",
    "id": 372,
    "record": {
@@ -4247,7 +4236,18 @@
    ],
    "n": 1839,
    "at": "2026-12-10T10:11:54Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5itj48zyBVMLyuGDqK)",
+   "id": 744,
+   "record": {
+    "kind": "decision",
+    "body": "Prior check (R3/R20): set by item 6 of research/discussions/2026-12-09-batch-stall-and-scheduler.md (Jason, 2026-12-09), decisions/0182 Settled 1 (the 5-minute backstop), R35, R38; release #450 (the dispatcher measuring) and handoffs/2026-12-09-sched-dispatch-608.md. Decision: part 2 (the switch-over) is NOT safe yet. Evidence (live reads 2026-12-10 10:01-10:09 UTC: dispatch_runs #500, 948, 959, 1011, 1027, 1029, 1030, 1031 of 1031; the Scheduled tasks page): (1) the plans can't be compared with what ran: measure mode never counts its own plan as a start, so it plans the same jobs again every run (the 6 Heavy jobs in every 10-minute Heavy run from 1:00 am; staging_carry, system_start and staging_publish every minute as 8 days late). (2) Kill timers were never checked against measured run times: staging_carry_tick averages 147.5 s against Fast's 45 s kill, so a staging refresh would be killed twice and set aside; team_tick's time against 45 s isn't measured in the plans (TeamRunner's lease lapses after 180 s if a run is killed). (3) The Heavy rule runs every heavy job at 1:00 am, moving staging's nightly pass from 2:13 am, against keeping the nightly jobs as they are. No run deferred anything (all within budget). For the switch: 15 lines still on the old spread (batch_tick */17, founder_mail */16, mail_sync */18, control_tick every 15 min) and pay_wait_tick, moments_tick and listing_messages_tick missed their :17 starts (last ran 2 h ago). Building only what's missing (dispatch-ready.zip): measure mode counts its plan as the job's start (a faithful forecast); a heavy job whose own schedule falls in the window keeps its time (staging's nightly pass at 2:13); a readiness check per job (planned vs cron starts, average and longest run against its class's kill timer: ready, runs longer than its kill timer, or not measured), kept in one dispatch_runs row (cls 'check'), updated each Routine run. The switch waits until the check reads ready; a job longer than its kill timer stays on its own cron line, or its timer becomes a Thresholds setting suggested for Tier 4 (no number invented here).",
+    "role": ""
+   },
+   "n": 1840,
+   "at": "2026-12-10T10:11:57Z"
   }
  ],
- "last_n": 1839
+ "last_n": 1840
 }
