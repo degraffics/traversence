@@ -3,14 +3,6 @@
   {
    "session": "PM task call (214-261210174502)",
    "id": 214,
-   "scope": "app/lib/OperatingExpenses.php, app/migrations/2026-12-10_operating_expenses.sql, app/lib/Bookkeeper.php::spendByMonth,flags, app/admin/bookkeeper-console.php::tv_admin_mod_money, app/ui/faq.md",
-   "build_brief": "New app/lib/OperatingExpenses.php: own table operating_expenses (ensure() like Bookkeeper::ensure; vendor, paid_on, amount_micros, category, receipt ref, paid_by 'Jason (personal)', source note, uid/who/at/tz, status logged|void) plus its log; add(), void() (Undo), list(), totalsByCategory($months), toLog() = known-expense checklist seeded from commercial.md \u00a75 (Claude Max, Railway, Name.com, Fly.io, Bluehost) minus those logged; validation reuses Bookkeeper's dollars/month rules; ledger entries only, no QuickBooks call, no money moves (R29). app/migrations/2026-12-10_operating_expenses.sql: same CREATE IF NOT EXISTS, safe twice (R11,R34). app/lib/Bookkeeper.php::spendByMonth,flags: add the register's category totals per month as an expenses block (read only) so the expense schedule is fed. app/admin/bookkeeper-console.php::tv_admin_mod_money: new fold 'Operating expenses paid personally' with the add form (data-confirm, Access REVIEW gate), the 'left to log' list, category totals, Void with reason; reuses form()/table() helpers. website/api/upload-targets: skip; receipt is a text ref now (follow-up: attach file via Uploads R31, QuickBooks Purchase posting through guards, recurring cadence). faq.md entry shipped as app/ui/faq.md. Tests (apply session adds tools/bookkeeper-tests/test_operating_expenses.py): validation, add/void, totals, to-log list, no QuickBooksPay call.",
-   "n": 2508,
-   "at": "2026-12-10T17:46:41Z"
-  },
-  {
-   "session": "PM task call (214-261210174502)",
-   "id": 214,
    "record": {
     "kind": "files",
     "body": "app/lib/OperatingExpenses.php, app/migrations/2026-12-10_operating_expenses.sql, app/lib/Bookkeeper.php, app/admin/bookkeeper-console.php, app/ui/faq.md",
@@ -4141,7 +4133,18 @@
    ],
    "n": 2907,
    "at": "2026-12-10T19:11:26Z"
+  },
+  {
+   "session": "PM task call (792-261210191002)",
+   "id": 792,
+   "record": {
+    "kind": "files",
+    "body": "none changed; read decisions/0182, handoffs/2026-12-09-plan-step.md, releases/help-plan.json G17, releases/queue-moves.json",
+    "role": "PM task call"
+   },
+   "n": 2908,
+   "at": "2026-12-10T19:11:28Z"
   }
  ],
- "last_n": 2907
+ "last_n": 2908
 }
