@@ -1,14 +1,6 @@
 {
- "at": "2026-12-09T23:25:26.159Z",
+ "at": "2026-12-10T00:10:33.914Z",
  "ready_to_run": [
-  {
-   "id": 10,
-   "what": "A load batch the server answers 503 is retried after a pause, never failing the whole task",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-09T23:25:01Z",
-   "at_utc": "2026-11-24T12:56:42Z"
-  },
   {
    "id": 22,
    "what": "Work queue phase 2",
@@ -94,7 +86,7 @@
    "what": "The Ledger tab in Modules: one row per paid account, its cap, spend, bills and source",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-09T23:05:02Z",
+   "offered_utc": "2026-12-10T00:10:02Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -118,7 +110,7 @@
    "what": "M2b: how an order goes: two legs on 0101's fields, a shipping work order with no ship-to comes to us",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-09T23:05:02Z",
+   "offered_utc": "2026-12-10T00:10:02Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -136,22 +128,6 @@
    "tier": null,
    "offered_utc": "2026-12-09T23:25:01Z",
    "at_utc": "2026-11-24T12:56:42Z"
-  },
-  {
-   "id": 43,
-   "what": "Gemini on the paid tier",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-09T23:25:01Z",
-   "at_utc": "2026-11-25T01:18:19Z"
-  },
-  {
-   "id": 48,
-   "what": "The order page at 390: Files and versions, Shipping",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-09T23:25:01Z",
-   "at_utc": "2026-11-25T01:18:19Z"
   },
   {
    "id": 11,
@@ -298,7 +274,7 @@
    "priority": 2,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-09T23:05:02Z",
+   "offered_utc": "2026-12-10T00:10:02Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -407,14 +383,14 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task\nWhy: W1 run #2148 (2026-11-24): foursquare_bulk failed on one 503 after an hour of loading, loads-reply makes a resent batch harmless (source: scope doc 2026-11-24 · note: Foursquare run #2148 · docs: W1 run #2148: handoffs/control-board-2026-11-24.md, handoffs/loads-reply.md)\nGoal: A batch answered 503 retries after a pause\nIn scope: W1 loads\nDone when: No whole-task failure from one 503",
-   "session": "",
+   "session": "PM task call (10-261210001002)",
    "returned": "",
    "draft_review": false,
    "help": [
     "Help request (the Project Manager, from run #41, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #10: A load batch the server answers 503 is retried after a pause, never failing the whole task\nStage: Building, idle 8 days. Priority 1. Lane: Project Manager.\nIts gate still needs: its release named.\nIts Unstick ticket, task #303, is idle too.\nDecisions attached: none.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else."
    ],
    "lane": "",
-   "ready": true,
+   "ready": false,
    "priority": 1,
    "hold": "",
    "design_due": [],
@@ -543,7 +519,7 @@
    "priority": 2,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-09T23:05:02Z",
+   "offered_utc": "2026-12-10T00:10:02Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -775,9 +751,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #22: Work queue phase 2\nWhy: Jason, 2026-11-27: \"Yes, the transition plan\" (handoffs/decided-not-live.md). Tier 3 in the PM's (8) lane with the four stages (#1539), and the role queues (#1542) (source: scope doc 2026-11-24 · docs: designed, not built: claude/wq-phase2, handoffs/work-queue-phase2.md (+ mockups), after the four-stage redesign)\nGoal: Open a task to scope it, set priority, list its steps, and work it in a thread with Gemini and Claude\nIn scope: Scope editor, priority, steps, thread · Claude inside the $40 cap · Start the build goes via the session manager\nOut of scope: Starting builds directly\nDone when: The transition plan's phase 2 live: tasks worked in their thread through the four stages, each role's queue on the Work queue, cutover by Tue Dec 15, 2026\nDecisions: 0179 Publish authority and escalation: what the team finishes alone, and what comes to Jason; 0180 The organization and five-tier governance: who decides what, and the hard money line",
+   "build_brief": "Release 1 of phase 2 only (the thread, no AI), per handoffs/work-queue-phase2.md; Ask Claude (task_assist in AiClient), Start the build and the Gemini public-page read are follow-ups (releases 2 and 3). 1) app/lib/TaskThread.php (new, keeps the big files small): ensure() makes control_gauge_task_posts (task_id, at, tz, who, body); post(), posts() and thread(): staff posts merged with GaugeTasks::history() as system lines and with releases/task-notes.json and task-rulings.json entries, oldest first. 2) app/lib/GaugeTasks.php: a short hook only, history rows carry the kind the thread needs, and report() passes the thread count. 3) app/admin/control-console.php tv_cb_wq_page(): last section Thread, rendered by TaskThread, newest at the foot, post box with data-spell, no browser dialogs. 4) website/admin/api.php: a qpost act beside qstep (line ~260), gated by Access::can, refusing posts on closed tasks, with Pulse thread task:<id> through Notify::send. 5) website/js/admin-control.js: data-wqp=post submit, appends in place via TvAsk. 6) app/ui/faq.md: a short entry on a task's thread. No migration file: the table is created by ensure(), safe twice. Questions: Gemini stays public-only until Jason rules on 0164 §0.8; the PM flags territory 5 (staff messages) at Planning. Tests: the apply session adds tools/ tests for TaskThread (post, order, system lines from History, closed task refused, access) and a 390px check of the thread.",
    "session": "",
-   "returned": "",
+   "returned": "Returned to the queue Dec 10, 00:07 UTC: PM task call (22-261210000502) was silent on it.",
    "draft_review": false,
    "help": [
     "Help request (the Project Manager, from run #52, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #22: Work queue phase 2\nStage: Building, idle 19 hours. Priority 1. Lane: Project Manager.\nIts gate still needs: its release named.\nIts Unstick ticket, task #329, is idle too.\nDecisions attached: 0179, 0180.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else."
@@ -1323,9 +1299,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #42: The migration runner: a data migration is never cleared as already there unrun\nWhy: #284's seed was logged \"already there\" and deleted unrun because the table it created existed: a silent false success (CLAUDE.md: no action claims success without a real check) (source: handoffs/task-seed.md (#284 and task-seed-2) · app/lib/DbUpdates.php autoRun and all())\nGoal: A file counts as run only by its own db_updates_log entry, never because its tables exist\nIn scope: DbUpdates::autoRun and all()'s state, and the zip check refusing such a file\nDone when: #284's case runs on the bench, and 0162 has its note\nDecisions: 0162 Migrations at publish, copied first; leftovers after a rollback tracked and removed by release",
+   "build_brief": "app/lib/DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO rows, beside changesData) and writesData(sql) = changesData||seedsData: the test for 'a data file' (changesData alone missed #284's seed INSERT); changesData's own callers (Releases, copies) stay unchanged. app/lib/DbUpdates.php all(): add a 'logged' flag from log() (ok=1 and same sha1 as ranAlready); state 'run' stays only for a logged file or a schema-only one (writesData false); an unlogged data file whose tables exist shows 'notrun' (waiting), so app/admin/sections.php (Clear, lists at l.985-994, 264 KB) needs no edit: it only clears state 'run'. autoRun(): the 'already there' clear on state==='run' now follows that state, so a data file is always run; the catch on 1050/1060/1061/1091 clears 'already there' only when writesData is false, else it is logged as failed with its error. Answers the earlier draft's questions: log table is db_updates_log(file, hash, ok, error, ran_at), made by ensureLog; the file is app/lib/DbUpdates.php (exists live). Test the apply session adds under tools/: a bench case for #284 (tables present, seed INSERT unlogged -> all() not run, autoRun runs it and logs ok=1 without 'already there'; schema-only file with tables present still clears), and a zipcheck/DbCopies test for seedsData. Follow-ups outside this release: the 0162 note (decisions/, not a site file) and the zipcheck.py refusal.",
    "session": "",
-   "returned": "",
+   "returned": "Returned to the queue Dec 10, 00:06 UTC: PM task call (42-261210000501) was silent on it.",
    "draft_review": false,
    "help": [
     "Help request (the Project Manager, from run #106, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #42: The migration runner: a data migration is never cleared as already there unrun\nStage: Building, idle 23 hours. Priority 1. Lane: Project Manager.\nIts gate still needs: its release named.\nIts Unstick ticket, task #362, is idle too.\nDecisions attached: 0162.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else."
@@ -1356,14 +1332,14 @@
    "stage": "building",
    "tier": null,
    "build_brief": "service-defs.php + OutsideServices.php: gemini card text says Paid tier (prepaid balance via Cloud Prepay), not free/not called yet; keep quota_reset only if still valid.\nThresholds.php: gemini_daily/per_minute labels drop 'free tier'; add a gemini_balance_usd setting (prepaid balance, dollars) as the cap, daily calls stay as pace limits.\nOperations.php: gemini caps list gets the balance; usage()/register show Paid tier and balance used vs cap (money true, unit dollars); ledger lines carry gemini micros.\nGemini.php: MODELS labels and header comment say paid tier; limits() and refusal text reflect paid; record micros from usageMetadata x price instead of 0; stop when balance used. 0164 §0.8 untouched: safe() still refuses non-public input.\nAiClient.php: provider label 'Gemini (Google AI Studio, paid tier)'; monthUsd/record count gemini micros so the Ledger shows spend.\nTest: tools/*-tests style PHP test asserting register text, cap and ledger row say paid tier and balance; php -l on PHP 8.0 syntax.",
-   "session": "",
+   "session": "PM task call (43-261210001003)",
    "returned": "Returned to the queue Dec 9, 21:53 UTC: PM task call (43-261209214801) was silent on it.",
    "draft_review": false,
    "help": [
     "Help request (the Project Manager, from run #628, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #43: Gemini on the paid tier\nStage: Building, idle 2 days. Priority 2. Lane: Accounting Manager.\nIts gate still needs: its release named.\nIts Unstick ticket, task #438, is idle too.\nDecisions attached: 0163, 0164.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else. (no task call: not built yet: it is in building, and a verify call is only for a Live ticket (Implementation or Confirmation), #369.)"
    ],
    "lane": "accounting-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "hold": "",
    "design_due": [],
@@ -1449,10 +1425,12 @@
    "tier": null,
    "build_brief": "Task #47: M3's first fix: the order tests green again\nWhy: m1, collect-balance, complete-owed and m1b's vendor-bill steps fail the same way on the live files (source: handoffs/order-management-m2.md (\"M3's first fix\", Final hand-off))\nGoal: Every suite in tools/order-tests passes on the live files\nIn scope: The harness schema brought to the live tables, each seed clear on what it counts\nDone when: Every order suite green\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line",
    "session": "",
-   "returned": "",
+   "returned": "Returned to the queue Dec 10, 00:07 UTC: PM task call (47-261210000501) was silent on it.",
    "draft_review": false,
    "help": [
-    "Help request: task call 47-261204164802 ended (refused) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure goes to the escalation flow."
+    "Help request: task call 47-261204164802 ended (refused) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure goes to the escalation flow.",
+    "Help request (escalation): 7 task calls on this ticket failed, the latest 47-261209233004 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session takes it and its release comes back on this ticket. The Project Manager calls no more sessions on it (decisions/0182 §2.4).",
+    "Help request (escalation): 8 task calls on this ticket failed, the latest 47-261210000501 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session takes it and its release comes back on this ticket. The Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
    "lane": "customer-service-manager",
    "ready": true,
@@ -1480,7 +1458,7 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #48: The order page at 390: Files and versions, Shipping\nWhy: Jason's Order #12 screenshots, the Design reviewer's items 7 to 10 (source: handoffs/order-management-m2.md (Open items) · handoffs/design-reviewer-2026-11-24.md)\nGoal: The order page reads on a phone\nIn scope: Files and versions' add form stacked through the one uploader, explanations behind ⓘ, the per-item table as phone cards, Print the master manifest as a heading icon\nDone when: Order details, Files and Shipping pass at 390\nDecisions: 0127 One uploader for every file",
-   "session": "",
+   "session": "PM task call (48-261210001003)",
    "returned": "",
    "draft_review": false,
    "help": [
@@ -1489,7 +1467,7 @@
     "Help request (the Project Manager, from run #768, for a session):  (no task call: not built yet: it is in building, and a verify call is only for a Live ticket (Implementation or Confirmation), #369.)"
    ],
    "lane": "",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "hold": "",
    "design_due": [],
@@ -9553,9 +9531,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #367: Staging's nightly full pass fails 3 nights running: illegal mix of collations at StagingSync.php:608\nWhy: Live harm (R5). Control Board alarm 2061, 2026-12-04 09:15 UTC (Jason's screenshot): 'Uncaught PDOException: SQLSTATE[HY000]: General error: 1267 Illegal mix of collations (utf8mb4_general_ci,IMPLICIT) and (utf8mb4_unicode_ci,IMPLICIT) for operation = in app/lib/StagingSync.php:608', 3 failures in a row. Fix at the cause: one collation across the compared columns (migration, safe twice, R34), or a\nGoal: decisions/0182: the system runs the work (the PM in full command; progress Jason can see)\nDone when: The nightly full pass runs clean; alarm 2061 clears on its next good run; a check covers mixed collations\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
+   "build_brief": "Live mirror: StagingSync::passTable (line 605-613) already names COLLATE utf8mb4_unicode_ci on both sides of the stg_base.k = keySql join; tools/staging-tests/collation.php source-checks it. The error persists in alarm 2061, so the rest of the statement still mixes collations.\n1. app/lib/StagingSync.php passTable: put an explicit COLLATE utf8mb4_unicode_ci on every other string compare in both queries: b.tbl = $tn, and b.lh <> hashSql(...) (MD5/CONCAT_WS take the connection collation, stg_base columns the table's). Do the same in catchUpKey/ensure's stg_base reads if they compare columns to expressions.\n2. ensure(): add a guard that reads information_schema for stg_base's columns and runs ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci only when one differs (safe twice, no IF NOT EXISTS inside ALTER; R34), so the base matches the compared side.\n3. Same file: a small method mixedCollations(realm) listing stg_base columns whose collation differs, reported on the nightly pass so a mix is named, not an uncaught PDOException.\nTest: extend tools/staging-tests/collation.php (source check: no bare compare, all string compares carry COLLATE) and add a DB case with stg_base in general_ci, run passTable, expect no 1267. Done: next nightly pass clean, alarm 2061 clears.",
    "session": "",
-   "returned": "",
+   "returned": "Returned to the queue Dec 9, 23:32 UTC: PM task call (367-261209233003) was silent on it.",
    "draft_review": false,
    "help": [
     "Help request (the Project Manager, from run #228, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #367: Staging's nightly full pass fails 3 nights running: illegal mix of collations at StagingSync.php:608\nStage: Building, idle 4 hours. Priority 1. Lane: Release & QA Engineering Lead.\nIts gate still needs: its release named.\nIts Unstick ticket, task #395, is idle too.\nDecisions attached: 0180, 0182.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else. (no task call: not built yet: it is in building, and a verify call is only for a Live ticket (Implementation or Confirmation), #369.)"
@@ -13969,7 +13947,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14033,7 +14011,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14061,7 +14039,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14089,7 +14067,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14117,7 +14095,7 @@
    "lane": "editorial-director",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14303,7 +14281,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14339,7 +14317,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14373,7 +14351,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14401,7 +14379,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14659,7 +14637,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14849,7 +14827,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14877,7 +14855,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -15063,7 +15041,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15099,7 +15077,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15241,7 +15219,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -15327,7 +15305,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15561,7 +15539,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -15589,7 +15567,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -15703,7 +15681,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15739,7 +15717,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15937,7 +15915,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16039,7 +16017,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16257,7 +16235,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16285,7 +16263,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16413,7 +16391,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16447,7 +16425,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16643,7 +16621,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -17846,6 +17824,90 @@
    "ready": false,
    "priority": 1,
    "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 638,
+   "at_utc": "2026-12-10T00:05:02Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Unstick task #636: Privacy and 0066 check for task #629: Unstick task #626: Privacy and 0066 check for task #615: Unstick task #602: Privacy and 0066 check for task #598: Unstick task #596: Privacy and 0066 check for",
+   "what": "Unstick task #636: Privacy and 0066 check for task #629: Unstick task #626: Privacy and 0066 check for task #615: Unstick task #602: Privacy and 0066 check for task #598: Unstick task #596: Privacy and 0066 check for",
+   "was": "task",
+   "why": "Stalled 1 hour at Planning; it needs a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
+   "source": "the Project Manager (stall of task #636)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 1,
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 639,
+   "at_utc": "2026-12-10T00:05:02Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Unstick task #635: Privacy and 0066 check for task #630: Unstick task #625: Privacy and 0066 check for task #616: Unstick task #601: Privacy and 0066 check for task #599: Unstick task #595: Privacy and 0066 check for",
+   "what": "Unstick task #635: Privacy and 0066 check for task #630: Unstick task #625: Privacy and 0066 check for task #616: Unstick task #601: Privacy and 0066 check for task #599: Unstick task #595: Privacy and 0066 check for",
+   "was": "task",
+   "why": "Stalled 1 hour at Planning; it needs a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
+   "source": "the Project Manager (stall of task #635)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 1,
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 640,
+   "at_utc": "2026-12-10T00:10:04Z",
+   "gauge": "area:control-board",
+   "build": "",
+   "item": "Unstick task #637: Tier 4 review of task #373: Queue truth (#434): its 3 Tier 4 conditions: Undo for approve, R3a never extends a Tier 5 ruling, data_reason exemption stated",
+   "what": "Unstick task #637: Tier 4 review of task #373: Queue truth (#434): its 3 Tier 4 conditions: Undo for approve, R3a never extends a Tier 5 ruling, data_reason exemption stated",
+   "was": "task",
+   "why": "Stalled 1 hour at Planning; it needs a goal, Done when, a decision attached (or \"No decision applies\"). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
+   "source": "the Project Manager (stall of task #637)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 1,
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
