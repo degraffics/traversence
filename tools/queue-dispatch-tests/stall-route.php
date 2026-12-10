@@ -96,7 +96,7 @@ $rec(367, 'question', TaskCall::helpWords(2, '367-261210050000', 'failed'));
 $t('… and an escalation does', TaskCall::state($pdo, 367)['help'] === 1);
 
 // 6. the data fix: only askHelp's refused-call requests on G1's tickets, backed up, safe twice, with Undo
-if (!is_file($mig)) { $t('the migration is there: ' . $mig, false); }
+if (!is_file($mig)) { echo "  --  the data fix's migration isn't in app/migrations: run and cleared on the live site (DbUpdates::autoRun clears a run file; #499 live 15:05 UTC), so its checks are skipped; its run is in db_updates_log\n"; }
 else {
     $pdo->exec('TRUNCATE control_ticket_sessions');
     $stall = fn (int $run, string $why) => 'Help request (the Project Manager, from run #' . $run . ', for a session): Task stalled. (no task call: ' . $why . ')';
