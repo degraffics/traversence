@@ -1,21 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5iC3aHT6oeNnvJojrW-G21b)",
-   "new": {
-    "gauge": "area:records",
-    "what": "Release watch: every live release gets its byte check, and its tickets are told (help plan G21b)",
-    "why": "ReleaseWatch::tick reads live releases ORDER BY id LIMIT 40 over two days; checked releases keep their slots, so from #483 (08:47 UTC, the 41st) no release was byte-checked: sw:483 to sw:515 stay 'asked' (live reads 48636962988, 48638292712; #482 checked 08:27). And a byte check is recorded only on the release log, never on the release's ticket, so PmCommand::byteChecked can't see it: #42 (release",
-    "source": "releases/help-plan.json G21(b); #628; #42",
-    "goal": "A live harm: no ticket with a release can reach Done (#42 verified at 20:02 UTC)",
-    "level": "urgent",
-    "done_when": "tools/release-watch-tests: with 41+ checked live releases a new one is still byte-checked; a byte check records an outcome on each ticket its release names; a first mismatch an hour late asks one more sync, not a ticket. On live after Live: sw:483..sw:515 reach 'checked' (or a named mismatch), and #42 reaches Done (control_log 'Task #42 done')."
-   },
-   "take": true,
-   "n": 3251,
-   "at": "2026-12-10T20:20:57Z"
-  },
-  {
    "session": "PM task call (711-261210202002)",
    "id": 711,
    "record": {
@@ -4238,7 +4223,18 @@
    },
    "n": 3650,
    "at": "2026-12-10T21:25:52Z"
+  },
+  {
+   "session": "PM task call (89-261210212503)",
+   "id": 89,
+   "record": {
+    "kind": "start",
+    "body": "collect: naming files for #89",
+    "role": "PM task call"
+   },
+   "n": 3651,
+   "at": "2026-12-10T21:25:54Z"
   }
  ],
- "last_n": 3650
+ "last_n": 3651
 }
