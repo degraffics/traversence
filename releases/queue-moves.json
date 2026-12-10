@@ -3,14 +3,6 @@
   {
    "session": "PM task call (374-261210003502)",
    "id": 374,
-   "scope": "app/lib/Releases.php::rule2,agentGate,tier4Review,tier4Gate,ticketTier",
-   "build_brief": "Today tier4Gate runs only when ReleaseKind::territory() names a territory, so a Tier 3-4 ticket with no territory file publishes unreviewed, and a recorded hold only holds. ReleaseKind.php needs no change. Releases.php: (1) new ticketTier(pdo, r) beside tier4Review: reads the wqticket:<id> ticket's tier from the queue task row, 0 when none or unreadable. (2) rule2 and agentGate: when territory is empty and ticketTier is 3 or 4, call tier4Gate with area 'tier' so it waits for the recorded verdict; TIER4_EXEC gets 'tier' => the ticket lane's executive (okRole accepts it). (3) tier4Review: add 'fail' to the verdict regex beside pass/hold/ruling. (4) tier4Gate: on verdict fail call withdrawAs(pdo, r, 0, 'Withdrawn by itself: its Tier 4 review failed') once (a withdrawn state is not re-withdrawn) and return the reason; pass and hold stay as they are. No money moves (R29). Test: the apply session adds tools/money-review-tests/tier4.php cases: Tier 4 ticket with no territory is held with no verdict, held on hold, goes on after pass by the right executive, and a fail withdraws it. Follow-up: none.",
-   "n": 1381,
-   "at": "2026-12-10T00:36:21Z"
-  },
-  {
-   "session": "PM task call (374-261210003502)",
-   "id": 374,
    "record": {
     "kind": "files",
     "body": "app/lib/Releases.php::rule2,agentGate,tier4Review,tier4Gate,ticketTier",
@@ -4262,7 +4254,18 @@
    },
    "n": 1780,
    "at": "2026-12-10T08:16:22Z"
+  },
+  {
+   "session": "PM task call (8-261210081502)",
+   "id": 8,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 8-261210081502: done \u00b7 scope (5 site files) and build brief recorded on #8 via queue.py plan (cost $0.11) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48502856796",
+    "role": "PM task call"
+   },
+   "n": 1781,
+   "at": "2026-12-10T08:16:53Z"
   }
  ],
- "last_n": 1780
+ "last_n": 1781
 }
