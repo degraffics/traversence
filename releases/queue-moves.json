@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 667,
-   "record": {
-    "kind": "result",
-    "body": "Live read 11:05 UTC: job_runs 66800 (staging_night_tick, started 02:13:02 Arizona = 09:13 UTC) still has finished_at NULL, ok NULL, no note, ~1h52m after start against Scheduler's 1560 s estimate. The previous three nights failed in 3 s with error 1253; tonight got past that point, so #473's fix is not refuted, but the pass has not finished: #667/#367 not confirmed. Verified: the run is open with no record. Not verified: why (host kill, slow CONVERT or still running). It ran on the cron path, not the Dispatcher, so nothing closes a killed run (Dispatcher::start closes overrun/crash runs as Stopped; HostUsage only counts runs late over 30 min). Owner to check: CTO, with #372 and #744.",
-    "role": "CEO"
-   },
-   "n": 1894,
-   "at": "2026-12-10T11:04:49Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "id": 744,
    "record": {
     "kind": "result",
@@ -4313,7 +4302,18 @@
    },
    "n": 2293,
    "at": "2026-12-10T17:08:43Z"
+  },
+  {
+   "session": "PM task call (700-261210170720)",
+   "id": 700,
+   "record": {
+    "kind": "result",
+    "body": "Verdict pass; no files changed.",
+    "role": "PM task call"
+   },
+   "n": 2294,
+   "at": "2026-12-10T17:08:45Z"
   }
  ],
- "last_n": 2293
+ "last_n": 2294
 }
