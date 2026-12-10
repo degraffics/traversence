@@ -1,0 +1,2013 @@
+{
+ "key": "618-r2",
+ "ticket": 618,
+ "review_move": 1764,
+ "source": "research/ai-results/618-queue-review/proposals.json (batch msgbatch_012jVSqAjT7pMymPPnf75W2E) with the CEO's changes (queue move 1764)",
+ "groups": [
+  {
+   "replaces": [
+    11,
+    350
+   ],
+   "anchor": 11
+  },
+  {
+   "replaces": [
+    56
+   ],
+   "title": "The sources and crawler review admin pages load on staging without timing out",
+   "goal": "A Launch Checklist item (provisional, per #56's note), under Launch gate 4 (#104): admin pages that time out are a defect, not check noise",
+   "done_when": "/admin/sources.php (staff, phone and desktop) and /admin/crawler-review.php (phone) load on staging within a Thresholds setting, suggested for Tier 4 on #618, in every pass of the before-and-after check, the retry included",
+   "brief": "In #305's before-and-after look (runs 45835669559 and 45842645867, 2026-11-26), both pages timed out at 45 s on staging in every pass. Find why each page is slow and fix it in place (R3: build on what's there). Routed by decisions/0180's appendix (#1460).",
+   "level": "due",
+   "level_why": "#56 already has a due date. No live harm on the public site is named.",
+   "tier": 3,
+   "lane": "project-manager",
+   "lead": 56,
+   "due": "2026-12-21"
+  },
+  {
+   "replaces": [
+    10,
+    303
+   ],
+   "anchor": 10
+  },
+  {
+   "replaces": [
+    25,
+    26,
+    27
+   ],
+   "title": "One module definition with the eight-stage strip (0175 R3, R4), and the Shop's App store built on it (0169)",
+   "goal": "After launch (provisional): logged, not built (R5). It serves one definition shared by every module and the Shop's App store",
+   "done_when": "Every module shows the eight-stage strip and its actions from one shared definition, and the Shop's App store lists apps built on that definition",
+   "brief": "Build 0175 R4's shared module definition and R3's eight-stage strip on it, then the App store (0169) on the app builder. Source: Jason's scope doc, 2026-11-24. The App store's paid apps stay with #28.",
+   "level": "due",
+   "level_why": "After launch; keeps the tickets' recorded due date",
+   "tier": 4,
+   "lane": "project-manager",
+   "lead": 25,
+   "due": "2027-01-15"
+  },
+  {
+   "replaces": [
+    29,
+    40,
+    96
+   ],
+   "title": "Every find and listing in its real area: duplicate areas merged with Undo (W15, 0170)",
+   "goal": "Launch gate 3 (#91): 1A's towns built. 1A must sit under its real area",
+   "done_when": "No duplicate areas remain, 1A sits under its real area, the ten \"Albuquerque\" clusters are resolved, and every merge has an Undo",
+   "brief": "Work W15 (decisions/0170 and its note; decisions/0181 note W15). Jason, 2026-11-27, C8: \"Yes\". Merge duplicate areas, including the \"Albuquerque\" clusters named in #40, with Undo. This changes existing records, so it needs a Tier 4 review before going live. #29 and #40 are Jason's scope-doc rows.",
+   "level": "due",
+   "level_why": "A launch-gate item with a recorded due date; no live harm stated",
+   "tier": 4,
+   "lane": "project-manager",
+   "lead": 96,
+   "due": "2026-12-12"
+  },
+  {
+   "replaces": [
+    97,
+    103
+   ],
+   "title": "Laws read from their official sources, so Colorado and Utah open on team-reviewed records",
+   "goal": "Launch gate 3 (#91): CO's and UT's towns open once their records are reviewed against the official text",
+   "done_when": "Federal laws are read through GovInfo, the eCFR and the Federal Register, states through their official sites; US, AZ, NM, CO and UT records are reviewed; J1b removes OPENED",
+   "brief": "Read federal laws through GovInfo's API (api.data.gov key), the eCFR and the Federal Register, and state laws from their official sites (decisions/0164 note, 2026-11-27). Use those reads for the J1 record reviews in handoffs/j1-jurisdictions/ (0164 R8 note, 0181 note). Both are Jason's asks of 2026-11-27. The nations' boundaries stay with #98.",
+   "level": "due",
+   "level_why": "A launch-gate item with a recorded due date",
+   "tier": 3,
+   "lane": "release-qa-lead",
+   "lead": 97,
+   "due": "2026-12-12"
+  },
+  {
+   "replaces": [
+    192,
+    267,
+    268,
+    269,
+    299
+   ],
+   "title": "R38: our own timed jobs, releases included, fire on their events; outside-service jobs paced within each limit",
+   "goal": "It serves R38 (Jason, 2026-12-03: \"instant over waiting\") and 0182 Settled 1",
+   "done_when": "Scheduler::JOBS is listed, each job marked internal or outside; every internal job fires on its event within seconds, with the timer only as a fallback; a release with a verdict on main publishes or withdraws within 1 minute (tested); outside jobs are documented with their limit and pacing, and none hammers a service",
+   "brief": "First list the 53 timed jobs in Scheduler::JOBS (part 1, #267). Then move internal ones, such as queue_drain_tick, founder_mail_tick, control_tick and releases_tick, onto their events (#268, #299). Pace outside-service jobs within their rate limits with caching, batching and backoff (#269). Build on releases #389 and #427 and the dispatcher measured in #450.",
+   "level": "routine",
+   "level_why": "Speed, not live harm; #299's urgent level was a bulk mapping",
+   "tier": 3,
+   "lane": "project-manager",
+   "lead": 192,
+   "due": ""
+  },
+  {
+   "replaces": [
+    140,
+    141
+   ],
+   "title": "Pilot trials are Core only, with up to 3 chambers given the Co-Op Master Hub by a comped grant",
+   "goal": "Revenue goal: the pilot's success ladder (#137)",
+   "done_when": "Trials offered are Core only, and each chamber grant (at most 3) is recorded with its review date and capped AI credits",
+   "brief": "Apply Jason's ruling \"Free trials for core subscribers only\" (decisions/0181 note; 0108 and 0034 notes). Apply his option A of 2026-11-27: a named exception of up to 3 comped Co-Op Master Hub grants. The AI credit cap is a Thresholds setting, suggested for Tier 4 on #618.",
+   "level": "due",
+   "level_why": "After launch; keeps the tickets' recorded due date",
+   "tier": 4,
+   "lane": "accounting-manager",
+   "lead": 141,
+   "due": "2027-01-15"
+  },
+  {
+   "replaces": [
+    328,
+    334,
+    355,
+    357,
+    358,
+    359
+   ],
+   "title": "Timed jobs move on their events, and outside-service jobs run at each service's pace (R38)",
+   "goal": "Launch gate 4 (#104): scheduled jobs on time for 7 days.",
+   "done_when": "The audit list of every timed job is recorded. Each internal job runs on its event, including delivery records going live on each sync (the fix to 0161 §6). Each outside-service job runs as fast as its service allows. The hourly jobs no longer crowd one minute. The scheduler page shows no job late.",
+   "brief": "Part 1 is the audit list with no build (#267). Part 2 moves internal jobs to their events (#268). Part 3 paces outside-service jobs (#269). The delivery-record flip (#270) and the :17 crowd (#13) are folded in. Build on release #450 (the dispatcher, measuring alongside the cron lines), #459 (5-minute backstop), #460 (draft chain on events) and #389.",
+   "level": "routine",
+   "level_why": "No live harm is named; it serves a Launch Checklist item and has no date.",
+   "tier": 3,
+   "lane": "project-manager",
+   "lead": 355,
+   "due": ""
+  },
+  {
+   "replaces": [
+    345,
+    346,
+    373,
+    389,
+    640
+   ],
+   "anchor": 373
+  },
+  {
+   "replaces": [
+    356,
+    468
+   ],
+   "title": "Every existing page in its place: one stray-page audit, then each page folded in or retired",
+   "goal": "Not a Launch Checklist item: logged, not built until the checklist is complete. It serves #198 (every page in the navigation).",
+   "done_when": "One audit report lists every orphan, duplicate and stray page, each with a proposed fold or retire. Each fold or retire ships one per release.",
+   "brief": "#198 is split into the audit (#265) and the folds (#266). The UI/UX wireframe step is already added on #356 and #468. Retiring or moving a page changes its public address.",
+   "level": "routine",
+   "level_why": "No live harm and no date. Logged under Launch first (R5).",
+   "tier": 4,
+   "lane": "project-manager",
+   "lead": 356,
+   "due": ""
+  },
+  {
+   "replaces": [
+    360,
+    361,
+    403,
+    464,
+    465,
+    466,
+    500,
+    515,
+    526
+   ],
+   "title": "One roster and one escalation line: 0180 G1 and 0179 read right in docs, code lanes and the CEO's answers",
+   "goal": "decisions/0180 G1 and 0179: work reaches the right role, and Jason is asked only when he must act.",
+   "done_when": "0180's 32-role appendix is marked as superseded by G1 (V12). Queue lanes match G1, with it-manager read-only, so new tickets no longer land in its lane (as #656 did). Incidents #272, #276, #277 and #278 are each closed with their correction recorded. The CEO's brief cites 0179 for in-tier data fixes.",
+   "brief": "These are four CEO accuracy and escalation incidents plus their split and stall copies. All come from reading 0180 §5 without its G1 note, or from sending an in-tier data fix to Jason (0179). Build on release #437 (lanes) and #313. This records rules already set; it adds no new rule.",
+   "level": "routine",
+   "level_why": "No live harm. It corrects records and wording.",
+   "tier": 3,
+   "lane": "project-manager",
+   "lead": 403,
+   "due": ""
+  },
+  {
+   "replaces": [
+    362,
+    418
+   ],
+   "title": "The migration runner never marks a data migration as applied when it hasn't run",
+   "goal": "Live harm it prevents: a data migration skipped without notice leaves live data wrong. #372's fix ships a migration.",
+   "done_when": "A data migration is recorded as applied only after it runs. A test shows an unrun data migration is run, not cleared. #366's Tier 4 review is recorded.",
+   "brief": "Fix the runner named in #42 and finish its Tier 4 review (#366). Check this against the migration in app/migrations/2026-12-09_staging_collation.sql (#372).",
+   "level": "urgent",
+   "level_why": "A data migration skipped without notice is silent data harm, and a pending fix depends on it.",
+   "tier": 4,
+   "lane": "project-manager",
+   "lead": 418,
+   "due": ""
+  },
+  {
+   "replaces": [
+    372,
+    390,
+    395
+   ],
+   "anchor": 372
+  },
+  {
+   "replaces": [
+    376,
+    384
+   ],
+   "title": "The Control Board shows the gauges from the last good gauges.json, with its age, and names a failed read",
+   "goal": "decisions/0182: progress Jason can see. The board showed all 23 gauges at 0%.",
+   "done_when": "The board shows the gauges from the last good copy, with its age. A failed read shows a warning naming the cause. This is tested.",
+   "brief": "Per #376, gauges.json is on main and valid, and the raw URL answers from outside, so the site's server-side read fails. Keep the last good copy and show the cause. Decide if a mockup is truly needed or whether 'No decision applies'.",
+   "level": "urgent",
+   "level_why": "Jason's screenshot shows all 23 gauges at 0%, so the board hides live state.",
+   "tier": 2,
+   "lane": "project-manager",
+   "lead": 376,
+   "due": ""
+  },
+  {
+   "replaces": [
+    397,
+    398,
+    399,
+    423
+   ],
+   "title": "decisions/0182 releases 4, 5 and 7: rules.json in each Task Brief, recurring jobs out of sessions, session manager retired",
+   "goal": "decisions/0182: the system runs the work.",
+   "done_when": "rules.json is generated from CLAUDE.md and the decisions and read by send.py. Delivery verify, release-live and Tier 4 reviews run on events or as batch jobs, not in sessions. Sessions are used only for building and judgement calls. The session manager is retired once 0182 releases 1-6 are live.",
+   "brief": "Build on the live releases #423 (PM calls a session for one task), #425, #431, #403 (release watch on Live), #470 and #471 (verify call on Live). Release 7 (#296) waits on releases 1-6.",
+   "level": "routine",
+   "level_why": "No live harm is named and there is no date.",
+   "tier": 3,
+   "lane": "project-manager",
+   "lead": 398,
+   "due": ""
+  },
+  {
+   "replaces": [
+    431,
+    432,
+    433
+   ],
+   "title": "The path checker signs in, covers the new launch paths and checks every outbound message",
+   "goal": "Launch gate 1 (#80) and launch gate 2 (#88).",
+   "done_when": "The path checker gets past the sign-in selector and the staff two-step. paths.mjs covers each 1A town, the Shop, plan-buy and Marketplace-buy. Each outbound message kind is tested: its link lands on what it names, its words match the real state, and a failing message blocks its release.",
+   "brief": "These are C.2, C.3 and the promise check, all on the same tool. Build on release #378 (create account passes the human check) and #439 (confirm checks read the live site). #393 fixes live-read's staff sign-in.",
+   "level": "urgent",
+   "level_why": "Launch gates 1 and 2 can't pass while the checker can't sign in.",
+   "tier": 3,
+   "lane": "release-qa-lead",
+   "lead": 432,
+   "due": ""
+  },
+  {
+   "replaces": [
+    449,
+    450,
+    451
+   ],
+   "title": "Pages steady and readable: stylesheet built with the tailwindcss CLI, contrast and focus, layout shift fixed",
+   "goal": "Launch Checklist items C.5 and C.6.",
+   "done_when": "The Play CDN is gone and one built stylesheet serves the site. Contrast and focus pass on the core pages at 1280 and 390. Layout shift on the shared layout, directory, hub, login and /trip/ is under a Thresholds setting, suggested for Tier 4 on #618.",
+   "brief": "All three change the same CSS and pages, so one build fixes them together. Build on the live contrast releases #257 and #232. Mockups at 1280 and 390 are needed before build.",
+   "level": "routine",
+   "level_why": "A launch item with no date and no live harm named.",
+   "tier": 2,
+   "lane": "project-manager",
+   "lead": 451,
+   "due": ""
+  },
+  {
+   "replaces": [
+    470,
+    660
+   ],
+   "title": "The system learns from corrections: typed corrections, a daily tally that runs, repeats become checks",
+   "goal": "Item 9 of the 2026-12-09 list: fewer repeated mistakes.",
+   "done_when": "Corrections are recorded by type. team_audit_tick runs and records a daily tally. The second correction of a type opens one 'make this a check' ticket. The change to 0145/0179 is decided by its tier.",
+   "brief": "#612 holds the build. #263 holds the suggested change to decisions 0145/0179 (the learning loop). team_audit_tick has never run: find why first.",
+   "level": "routine",
+   "level_why": "No live harm and no date.",
+   "tier": 5,
+   "lane": "project-manager",
+   "lead": 660,
+   "due": ""
+  },
+  {
+   "replaces": [
+    484,
+    661
+   ],
+   "title": "Jason gets the notices he must act on, and only those, through a FounderMail that runs",
+   "goal": "R19: sessions reach Jason through the site's own email. decisions/0182.",
+   "done_when": "founder_mail_tick runs on its schedule and one message is proven, via #614's release. Each notice to Jason is one he must act on and carries only what he needs to act.",
+   "brief": "#614 stays separate with release fmtick.zip. This group carries #199's rule on what is sent. Build on the live releases #296, #448 and #452.",
+   "level": "routine",
+   "level_why": "The live fix is carried on #614. This is the rule on content.",
+   "tier": 3,
+   "lane": "project-manager",
+   "lead": 661,
+   "due": ""
+  },
+  {
+   "replaces": [
+    610,
+    654
+   ],
+   "title": "Queue truth, part 2: stages and statuses renamed on the pages, only if Jason still wants it after part 1",
+   "goal": "Item 8 (Jason, 2026-12-09): queue statuses that tell the truth.",
+   "done_when": "Jason's yes or no is recorded. If yes, the pages show New, Ready, Working, Waiting on…, On hold, In review, Live, Done and Withdrawn, and the change to decisions/0179 is decided.",
+   "brief": "Part 1 is live as release #476. Per #610, part 2 needs the ADR manager's check: suggest a change to decisions/0179. Ask before any build.",
+   "level": "routine",
+   "level_why": "Optional by its own words ('only if still wanted').",
+   "tier": 5,
+   "lane": "project-manager",
+   "lead": 610,
+   "due": ""
+  },
+  {
+   "replaces": [
+    266,
+    467
+   ],
+   "title": "Stray pages folded into their places, one fold per release (part 2 of #198)",
+   "goal": "Every existing page in its place (#198). No Launch Checklist item is named, so it is logged after launch (R5) unless the CEO ties it to one.",
+   "done_when": "Each stray page in part 1's audit report (#265) is folded into its place, one release per fold, and each fold's mockup at 1280 and 390 passed the design gate before Building.",
+   "brief": "Take part 1's report (#265) and fold each orphan, duplicate or stray page into its place, one fold per release. Each fold's mockup passes the design gate (DesignGate, queue move 25; 0180 note of 2026-12-03) before code. #467 is only the stall ticket for #266 and adds no work.",
+   "level": "routine",
+   "level_why": "No live harm, money or site down, and no due date: oldest first.",
+   "tier": 4,
+   "lane": "editorial-director",
+   "lead": 266,
+   "due": ""
+  },
+  {
+   "replaces": [
+    270
+   ],
+   "title": "Delivery records read live within minutes of each sync, so faq.md releases aren't blocked",
+   "goal": "Live harm: verify runs only twice a day in site-audit.yml, so zipcheck's others_pending blocks every faq.md release (R16). Example: #407, which was byte-live but still pending on 2026-12-03.",
+   "done_when": "A release's delivery record reads live within minutes of its sync, with no audit run.",
+   "brief": "Run deliveries.py verify (deliveries.py:64-88), or the site's equivalent, on each sync's event instead of only in site-audit.yml:82. This follows 0161 §6 (verify runs after the sync) and R38 (act on the event). Build on the live release watch (#403, which starts the 3-way sync on Live) rather than adding a new job. Join #295's delivery-verify part, since it asks for the same outcome.",
+   "level": "urgent",
+   "level_why": "It blocks every faq.md release now (live harm to the release pipeline).",
+   "tier": 3,
+   "lane": "release-qa-lead",
+   "lead": 270,
+   "due": ""
+  },
+  {
+   "replaces": [
+    279,
+    459,
+    496,
+    518
+   ],
+   "title": "The session manager checks its own usage on each event and hands off past R6's 200k guide",
+   "goal": "Money it protects: one session ran to 735k context and about $64 over ~4 h, against R6's 200k and ~$10/h guides (handoffs/session-manager-2026-12-03-r5.md, #1957).",
+   "done_when": "A long test session shows the session manager checks its own usage at each event and hands off at the first handoff point past 200k context, with cost recorded. The check is repeated after the fix and shows no breach.",
+   "brief": "Find why session_01CXLi5ho4xUDMJKaFZiJ46f passed R6's guides without handing off, and add a self-check on each event like the one it runs on other sessions. #496 is a split of an ADR-check note saying 0014 does not apply; it adds no work. #459 and #518 are only stall tickets. If #296 retires the session manager first, close this with that release named.",
+   "level": "routine",
+   "level_why": "It is a past incident with no ongoing harm stated and no due date.",
+   "tier": 3,
+   "lane": "project-manager",
+   "lead": 279,
+   "due": ""
+  },
+  {
+   "replaces": [
+    378,
+    382
+   ],
+   "title": "See new work the moment it's entered: New badge, entered time, sort by newest, a notice",
+   "goal": "Jason, 2026-12-04: 'There is no way to see when a new work item has been entered.' It serves a Work queue that tells the truth. No Launch Checklist item is named.",
+   "done_when": "A new ticket shows as New with its entered time within a minute, sorting by newest works, and both are checked at 1280 and 390.",
+   "brief": "Every row shows when it was entered (R27, in the viewer's time zone) and who entered it. Rows new since the viewer's last visit carry a New badge. The table sorts by entered time (design/table-standard.md). A new ticket from an agent or session raises a notice in the Founder's feed, with no email. #382 is only its stall ticket.",
+   "level": "routine",
+   "level_why": "Re-judged from the words: no live harm, money or site down. The old urgent level likely came from the bulk P1 mapping.",
+   "tier": 2,
+   "lane": "project-manager",
+   "lead": 378,
+   "due": ""
+  },
+  {
+   "replaces": [
+    380,
+    388
+   ],
+   "title": "Decision tree panel's wording matches 0180's V12 roster and 0182",
+   "goal": "Jason's paste of 2026-12-04 17:16 UTC: the panel he approved still states retired rules (spend $0.00, the daily batch, the IT Manager, Tier 3 answering).",
+   "done_when": "Every line on the panel matches 0180 V12 and 0182, and the fingerprint is unchanged by the wording.",
+   "brief": "Reword the panel's out-of-date lines to match 0182 Settled 2 (spend inside the set limits), 0182 Settled 3 (the PM obtains Tier 3-5 approvals), publish on pass (the daily batch is retired) and the V12 roster (the IT Manager is retired). The change is wording only, with no rule changes. #388 is only its stall ticket.",
+   "level": "due",
+   "level_why": "#380 already carries a due date and is late.",
+   "tier": 1,
+   "lane": "editorial-director",
+   "lead": 380,
+   "due": "2026-12-07"
+  },
+  {
+   "replaces": [
+    80
+   ],
+   "title": "Every core path passes on live as guest and member at 390px, 5 runs in a row",
+   "goal": "Launch Checklist item (provisional): launch gate 1 (0181 §1). 0181 §2 item 2 replaces the six gates with the Launch Checklist, so the CEO names the checklist item this ticks.",
+   "done_when": "paths.mjs is green 5 runs in a row on live for search, explore, read, act, sign up, sign in, claim, edit, post and message, each as guest and as member at 390px.",
+   "brief": "Repair and run the path checker against the core paths named in 0181 §1 and site-audit/paths.md (launch plan §4 C). Fix each failing path under its own ticket, then run the full set 5 times in a row. Children already on the queue (C.2, C.5, C.6, C.7, the promise check, sign-up J01) are listed for the CEO to join.",
+   "level": "due",
+   "level_why": "Has a due date before the Dec 22 code freeze; nothing here is live harm today.",
+   "tier": 3,
+   "lane": "release-qa-lead",
+   "lead": 80,
+   "due": "2026-12-21"
+  },
+  {
+   "replaces": [
+    88
+   ],
+   "title": "The new paths pass in the sandbox: each 1A town, the Shop, plan-buy and Marketplace-buy, 5 runs in a row",
+   "goal": "Launch Checklist item (provisional): launch gate 2 (0181 §1). It protects money: the three buying paths. The CEO names the checklist item it ticks (0181 §2 item 2).",
+   "done_when": "paths.mjs holds one path per 1A town (eat, stay, see, read its guide) and the Shop, plan-buy and Marketplace-buy paths, sandbox only, and all are green 5 runs in a row. The Tier 4 review is recorded before any live release.",
+   "brief": "Add the new paths to paths.mjs (launch plan §4 C.3) and make plans and the Shop buyable end to end (F.3), sandbox only. Per the PM's note, the buying paths touch money, so the Tier 4 review is recorded before live release (0180 §4). #89 and #90 are the build halves of this measure.",
+   "level": "due",
+   "level_why": "Due before the Dec 22 code freeze; no live harm stated.",
+   "tier": 4,
+   "lane": "release-qa-lead",
+   "lead": 88,
+   "due": "2026-12-21"
+  },
+  {
+   "replaces": [
+    91
+   ],
+   "title": "1A's towns built, each with listings and a guide that passed 0164's checks and a person's read",
+   "goal": "Launch Checklist item (provisional): launch gate 3 (0181 §1, data). The CEO names the checklist item it ticks (0181 §2 item 2).",
+   "done_when": "The 1A scorecard is green: every 1A town has listings, a guide that passed 0164's checks and a person's read, and no \"no listings\" note where it has listings.",
+   "brief": "Build 1A's towns from free sources and clear 1A's staged backlog and duplicates (launch plan §4 D.1-D.3). Write each town's guide to 0164's checks, with a person's read (§4 E, notes E1, C7, W15). Fix the wrong \"no listings\" note, Winslow first (#92, #93).",
+   "level": "due",
+   "level_why": "Due before the Dec 22 code freeze; no live harm stated.",
+   "tier": 4,
+   "lane": "editorial-director",
+   "lead": 91,
+   "due": "2026-12-21"
+  },
+  {
+   "replaces": [
+    104
+   ],
+   "title": "Nightly backups with one restore drilled, and every scheduled job on time 7 days running",
+   "goal": "Launch Checklist item (provisional): launch gate 4 (0181 §1, safety). The CEO names the checklist item it ticks (0181 §2 item 2).",
+   "done_when": "Backups run nightly, one restore is done and recorded, and every scheduled job ran on time for 7 days in a row. The access hole stays closed (release #314, live).",
+   "brief": "Build on what's live (R3). The access hole is closed by release #314 (live), and release #321 (live) reads Bluehost's backups from cPanel. Add nightly backups for the parts with none (#32), drill one restore, and get the scheduled jobs on time (the :17 crowd, releases_tick, the scheduler dispatcher), then count 7 days (launch plan §4 B).",
+   "level": "due",
+   "level_why": "Due before the Dec 22 code freeze; the 7-day count needs to start soon to finish by then.",
+   "tier": 3,
+   "lane": "release-qa-lead",
+   "lead": 104,
+   "due": "2026-12-21"
+  },
+  {
+   "replaces": [
+    119,
+    427
+   ],
+   "title": "The Marketplace's four sections live for Jan 1: Shops and the Aftermarket live, Regional showing what qualifies, Trade \"coming\"",
+   "goal": "The Jan 1 launch (#118, Jason's) and the money it protects: Shops and the Aftermarket selling on Jan 1.",
+   "done_when": "On live: Shops and the Aftermarket are open, Regional shows what qualifies, and Trade says \"coming\", as decisions/0135 note 2026-11-27 sets out. The Tier 4 review is recorded before release.",
+   "brief": "Jason's (2026-11-27: \"Yes.\"). Build the four sections as the CEO's Tier 4 ruling in decisions/0135 note 2026-11-27 (\"How it's built for Jan 1\") says. #427 is only this ticket's Unstick copy and closes with it. Marketplace payments going live (#111) and which priced items sell on Jan 1 (#124) are for the CEO to join.",
+   "level": "due",
+   "level_why": "Has a due date set by the Work queue plan of 2026-12-02; no live harm stated.",
+   "tier": 4,
+   "lane": "sales-director",
+   "lead": 119,
+   "due": "2026-12-18"
+  },
+  {
+   "replaces": [
+    121,
+    426
+   ],
+   "title": "Three authenticity guides and their FAQ entries live before Jan 1: Native-made vs made in the region",
+   "goal": "The Jan 1 launch (#118, Jason's): buyers can tell Native-made from made in the region when the Marketplace opens.",
+   "done_when": "Three guides and their FAQ entries are live, drawn from the Indian Arts and Crafts Board's text, and each has been read by the Editorial lane.",
+   "brief": "Jason's (2026-11-27: \"NATIVE MADE VS REGIONAL AUTHENTICITY\"). Write the three guides and the FAQ entries from research/launch-plan-jan1-2026-11-26.md §10.2 (1-3, 5) and §10.4, with team review. #426 is only this ticket's Unstick copy and closes with it.",
+   "level": "due",
+   "level_why": "Has a due date set by the Work queue plan of 2026-12-02; no live harm stated.",
+   "tier": 4,
+   "lane": "editorial-director",
+   "lead": 121,
+   "due": "2026-12-18"
+  },
+  {
+   "replaces": [
+    285
+   ],
+   "title": "Admin links that open staging, downloads, reports or docs show a page with a way forward when they fail, never raw JSON",
+   "goal": "Launch Checklist item (provisional): the release review path. Live harm to staff: a failed link leaves them on raw JSON with no way on.",
+   "done_when": "enter, download, report and doc failures show a page or TvAsk notice with try again, back and our team, and tools/release-tests/nav-fail.php passes.",
+   "brief": "Build on release #414 (live), which already sends the review email's \"Open it on staging\" to a page. Do the same for the rest: api.php?action=enter and the download, report and doc paths that now return Response::error JSON. It waits on the UI/UX designer's mockup at 1280 and 390 (design before build).",
+   "level": "routine",
+   "level_why": "Staff-facing only. #410, which it blocked, was replaced by #429 (live), and #414 fixed the email's link.",
+   "tier": 3,
+   "lane": "release-qa-lead",
+   "lead": 285,
+   "due": ""
+  },
+  {
+   "replaces": [
+    6
+   ],
+   "anchor": 6
+  },
+  {
+   "replaces": [
+    24,
+    202
+   ],
+   "title": "Order #12's books corrected through the system: found, correcting entry, Jason authorizes, posted, confirmed",
+   "goal": "Money it protects: Order #12 invoiced $1,111.14 in QuickBooks against $809.10 of lines",
+   "done_when": "Code finds the mismatch; Finance (19) and the CFO name the cause; the correcting entry is prepared as a request and authorized by Jason in one Decide; a person posts it to the order and QuickBooks (guardReal); the Bookkeeper shows it read-only; a check finds invoice and lines match; History kept; a test per step",
+   "brief": "Jason's ruling 2026-12-03 16:14 UTC: Order #12 is handled 'via the system' (#202). Money is never Undo, only Cancel the record, and Jason authorizes every refund and credit (decisions/0178 notes 2026-11-23 and 2026-12-03, 0180 §4.1). Source: handoffs/order-management-m2.md (QB invoice 112906), handoffs/decided-not-live.md:17. Use the approval matrix rows (#194, release #400).",
+   "level": "due",
+   "level_why": "#24 has a due date; a real client's books are wrong, but no harm grows by the day",
+   "tier": 4,
+   "lane": "accounting-manager",
+   "lead": 202,
+   "due": "2026-12-18"
+  },
+  {
+   "replaces": [
+    112,
+    163
+   ],
+   "title": "Arizona tax right: sales tax and TPT in QuickBooks, credits reverse TPT like refunds, unused credits tracked",
+   "goal": "Launch Checklist: payments and tax (F.6); money it protects: Arizona TPT and unclaimed-property duty",
+   "done_when": "Automated Sales Tax is set in QuickBooks with plan taxability and Arizona TPT and checked on a sandbox order; a credit issued instead of a refund reverses TPT exactly as a refund does in the ledger and QuickBooks; unused or expired credits show as a liability for Arizona unclaimed-property reporting; the CFO's confirmation of dormancy and reporting cites Arizona's own sources",
+   "brief": "Founder rulings of 2026-12-02 (decisions/0178) for credits; #112 was held until the CFO records the Tier 4 review (0180 §4, 0179). Check first, fix only what doesn't match. Source: research/launch-plan-jan1-2026-11-26.md §4 F.6.",
+   "level": "due",
+   "level_why": "Both tickets carry the same due date; launch item",
+   "tier": 4,
+   "lane": "accounting-manager",
+   "lead": 163,
+   "due": "2026-12-13"
+  },
+  {
+   "replaces": [
+    128,
+    203
+   ],
+   "title": "Claims verify by the Twilio Verify number; a rep's visit verifies; the personal number leaves the claim page",
+   "goal": "Launch Checklist: claim and verification (R5)",
+   "done_when": "An inbound text (Twilio signature checked) with a claim code from the listed number marks the claim Verified; any other sender goes to the claims queue with sender and code; STOP/HELP handled; a rep's visit with photo and Sales record verifies through the admin; the claim page shows the Twilio number and no personal number once a test text passes on live; FAQ updated; tests per path",
+   "brief": "Jason ruled 'B works' on 2026-12-03 (#201 move 141), which answers #128's brief. Build on release #409 (the Twilio Verify number, live and switched off until its keys exist), R3. Set: 0070 §3 and its 2026-12-03 note, 0108 Messaging, R35 keys in .env; Jason's steps in handoffs/twilio-verify/jason-steps.md.",
+   "level": "due",
+   "level_why": "#128 carries a due date; launch item",
+   "tier": 4,
+   "lane": "project-manager",
+   "lead": 203,
+   "due": "2026-12-14"
+  },
+  {
+   "replaces": [
+    150
+   ],
+   "title": "A release that touches no page goes live on its code tests; a page release is looked at on its own pages only",
+   "goal": "Jason's order of 2026-12-02: fast, effective deployment (decisions/0179 rule 2, order 2)",
+   "done_when": "A backend-only release (rules, migrations adding rows) publishes with no browser look; a release that touches pages gets the look on those pages only; money, security, private data, access and 0066 checks still run on every release; a test proves each case",
+   "brief": "Change the release checks so the browser look is scoped to the pages a release touches (decisions/0179's note of 2026-12-02, order 2). Never skip the money, security, privacy, access or 0066 checks. #196 asks for the same scoping and should join.",
+   "level": "due",
+   "level_why": "Its due date has passed; it slows every release but is no live harm",
+   "tier": 3,
+   "lane": "release-qa-lead",
+   "lead": 150,
+   "due": "2026-12-04"
+  },
+  {
+   "replaces": [
+    239,
+    241,
+    254
+   ],
+   "title": "Rental holds and deposits: a hold never lapses before capture, runs once, and isn't booked as paid before capture",
+   "goal": "Money it protects: rental card holds and deposits (Launch: protects money)",
+   "done_when": "A rental starting after its hold would lapse is not left on a lapsing hold; a deposit refund or capture runs exactly once under two submissions; an order on hold is not marked paid or booked until capture; re-checks of KindCheckout.php:100,171, MarketCheckout.php:726,732-734 and :574,648, MarketPay.php:312 find the defects gone",
+   "brief": "Three Wave 3 live-check findings (m03, m05, m22, extract-money.md) on the same rental hold-to-capture path. Drafts: research/ai-results/ready/fix-money-KindCheckout-php/f03, fix-money-MarketCheckout-php/f05, and the file-level note for m22; verify, never apply blind. A refund stays a record until Jason's OK (0178).",
+   "level": "routine",
+   "level_why": "No live harm named; must land before Marketplace payments go live",
+   "tier": 4,
+   "lane": "accounting-manager",
+   "lead": 241,
+   "due": ""
+  },
+  {
+   "replaces": [
+    240,
+    251
+   ],
+   "title": "A refunded order is marked refunded: its tickets stop admitting and its downloads stop",
+   "goal": "Money it protects: refunded orders still delivering (Launch: protects money)",
+   "done_when": "A gateway refund sets the order to refunded; its tickets are refused at check-in; its downloads stop; re-checks of KindCheckout.php:273 and :289 and MarketCheckout.php:518,574,810 find the defects gone",
+   "brief": "m04 and m18 share one root: no code sets status=refunded (Wave 3 live check, extract-money.md). Fix the status once, then check both the ticket and download paths. Draft: research/ai-results/ready/fix-money-KindCheckout-php/f04. The refund itself still needs Jason's OK (0178).",
+   "level": "routine",
+   "level_why": "No live harm named; must land before paid tickets and downloads sell",
+   "tier": 4,
+   "lane": "accounting-manager",
+   "lead": 240,
+   "due": ""
+  },
+  {
+   "replaces": [
+    242,
+    243,
+    253,
+    319
+   ],
+   "title": "Marketplace card payments: each charge matches exactly one order record, never twice, never unrecorded",
+   "goal": "Money it protects: double charges and unrecorded charges (Launch: protects money)",
+   "done_when": "Cancelling a pending card order expires its Stripe session, so no later charge lands without a record; a Square retry after a timeout charges once; a late-paid expired order is reconciled by a later tick; re-checks of MarketCheckout.php:518,788 and :804-805,810, market-pay.php:63-70,79, MarketPay.php:290 find the defects gone",
+   "brief": "m06, m07 and m21 (Wave 3 live check, extract-money.md) are the same outcome on one checkout path. Drafts: research/ai-results/ready/fix-money-MarketCheckout-php/f06, fix-money-MarketPay-php/f07; verify, never apply blind. #243 waits on the CFO's Tier 4 approval; its Unstick ticket #319 retires with it.",
+   "level": "routine",
+   "level_why": "Marketplace live payments wait on Jason's keys (#111); these fixes must land before that switch",
+   "tier": 4,
+   "lane": "accounting-manager",
+   "lead": 243,
+   "due": ""
+  },
+  {
+   "replaces": [
+    244,
+    245,
+    246,
+    255
+   ],
+   "title": "AI credits fail closed and can't be overrun: DB errors, parallel asks and co-owner cover",
+   "goal": "Money it protects: AI spend past what plans pay for (Launch: protects money)",
+   "done_when": "A DB error never shows full credits or lets the spend backstop pass; parallel asks can't spend past the credits left; co-owner cover is counted as the CFO confirms it is meant; re-checks of AiCredits.php:88, :56-57,63, :87 and :7,42,55,57,59 find the defects gone",
+   "brief": "m09, m10, m11 and m25 (Wave 3 live check, extract-money.md) all sit in AiCredits.php, with AiAssist.php and ItemWriter.php for m11. Drafts: research/ai-results/ready/fix-money-AiCredits-php/f09, f10, f11. m25 asks whether summing the business plan per co-owner is intended: confirm in the review; if it changes what a plan gives, it goes to Jason.",
+   "level": "routine",
+   "level_why": "No live harm named; a failure needs a DB error or parallel asks",
+   "tier": 4,
+   "lane": "accounting-manager",
+   "lead": 245,
+   "due": ""
+  },
+  {
+   "replaces": [
+    322,
+    324,
+    326,
+    409
+   ],
+   "title": "Card and rental money paths safe: ledger written with each charge, holds and deposits settle once, no overselling",
+   "goal": "Money it protects: card charges, rental holds and deposits on orders. Launch gate 5's payments checklist (#109) rests on these paths.",
+   "done_when": "Tests on staging show four things. A card charge and its order_ledger row are written together or not at all (M15). A rental hold is booked paid only after capture (M22). A repeated deposit refund or capture runs once (M05). The last seat or rental date can't be sold twice (M19). The Finance, Tax & Billing Ops checks pass, with no call to Stripe, Square or QuickBooks leaving for real.",
+   "brief": "Fix audit findings M05, M15, M19 and M22 (parents #241, #249, #252, #254), each test first. Build on the live order money path (releases #270, #272, #267), not a new one. A refund stays a record until Jason's OK (decisions/0178), and a charge, refund or payout keeps its person's check (decisions/0180 §4.1). The CEO may join the sibling findings on the same payment code: M01, M03, M07, M13, M14.",
+   "level": "urgent",
+   "level_why": "Re-judged from the words, not the bulk P1 mapping. Real money already moves on live orders (releases #270, #259 live), so a double capture or a charge with no ledger row loses money.",
+   "tier": 4,
+   "lane": "accounting-manager",
+   "lead": 322,
+   "due": ""
+  },
+  {
+   "replaces": [
+    327,
+    405,
+    406
+   ],
+   "title": "AI credits and spend caps hold on a database error and under parallel asks",
+   "goal": "Money it protects: AI spend stays inside its caps and credits.",
+   "done_when": "Tests show three things. On a database error, the AI credit count and the spend backstop refuse the ask (M09, M10). Parallel asks can't take more credits than remain (M11). M25's co-owner cover is either confirmed as intended on the ticket, or changed so it isn't multiplied.",
+   "brief": "Fix M09, M10 and M11 (parents #244, #245, #246) so the credit and spend checks fail closed and take a lock or an atomic decrement. M25 (#255) asks to confirm intent first. If the answer changes what a customer pays, it goes to Jason as a ruling before any change.",
+   "level": "routine",
+   "level_why": "These fail only on a database error or a race, and no live harm is recorded on the tickets. The urgent level came from the stall step.",
+   "tier": 4,
+   "lane": "accounting-manager",
+   "lead": 406,
+   "due": ""
+  },
+  {
+   "replaces": [
+    404
+   ],
+   "title": "A refunded order stops giving access: its downloads and its tickets close on refund",
+   "goal": "Money it protects: a refunded sale no longer delivers what was paid back.",
+   "done_when": "A test refunds an order, and its downloads (M18) and its tickets (M04) no longer work. An order that isn't refunded keeps both.",
+   "brief": "Fix M18 (#251) together with its like finding M04 (#240), both on what a refund closes. Build on the live refund path (release #259). A refund stays a record until Jason's OK (decisions/0178).",
+   "level": "routine",
+   "level_why": "No live harm is recorded on the ticket. The urgent level came from the stall step.",
+   "tier": 4,
+   "lane": "accounting-manager",
+   "lead": 404,
+   "due": ""
+  },
+  {
+   "replaces": [
+    332,
+    347
+   ],
+   "title": "The Bookkeeper shows each paid account's cap, spend, bills and source, built on release #394",
+   "goal": "The goal it serves: the Bookkeeper module (#195). No launch item is named, so it is logged, not built, until the Launch Checklist is complete or a launch item is named.",
+   "done_when": "The Bookkeeper shows one row per paid account with its cap, spend, bills and source (#6). #195's standalone-first scope is written as releases, each with its own Done when.",
+   "brief": "R3: release #394 is live ('Money reports becomes the standalone Bookkeeper: spend against caps, money in and out…'). Check what it already shows before building. #6 stalled at Building for want of a release name: if #394 already shows the Ledger rows, mark #6 done with that evidence. The Bookkeeper counts as money for review (#188, release #397).",
+   "level": "routine",
+   "level_why": "After launch (provisional). No live harm.",
+   "tier": 4,
+   "lane": "accounting-manager",
+   "lead": 347,
+   "due": ""
+  },
+  {
+   "replaces": [
+    425,
+    440,
+    460
+   ],
+   "title": "A billing issue opens as an investigated ticket on its order, with the proof its kind needs",
+   "goal": "Money it protects: refunds and credits on billing issues are decided on proof (the tickets mark 'Launch: protects money (provisional)').",
+   "done_when": "A billing issue on an order becomes one ticket on that order. It asks for its kind's proof (package and label photos, a defect close-up, the item beside the approved proof for print) through the one uploader (R31). The proof is kept on the order, and the delivery date comes from tracking. The mockup at 1280 and 390 is approved before the build.",
+   "brief": "Build #162 with the proof rules trimmed into #440 by the Cognitive Load & Simplicity Guardian. Answer #440's open question first. The time window for validating proof on receipt is a Thresholds setting, suggested for Tier 4 on #618. A refund stays a record until Jason's OK (decisions/0178).",
+   "level": "routine",
+   "level_why": "No live harm is named. The urgent level came from the stall step.",
+   "tier": 4,
+   "lane": "accounting-manager",
+   "lead": 440,
+   "due": ""
+  },
+  {
+   "replaces": [
+    439
+   ],
+   "title": "Claim verification (#203): one privacy and 0066 check of its pages, API answers and logs before its switch goes on",
+   "goal": "Privacy: no phone number, email or held name from claim verification reaches a page, an API answer or a log. Release #409 (Claims: the Twilio Verify number) is live and switched off until its keys exist.",
+   "done_when": "Each #203 surface (its page, API answer, page source and logs) has been checked for personal details and held names. The result, a pass or the fixes named, is recorded on #203 before release #409's switch is turned on.",
+   "brief": "#439 is the one real privacy check in this chain: #203 handles listed phone numbers through Twilio Verify, the claims queue and a rep's visit. Run the Guards' stated checks (no held name per decisions/0066 / HeldNames; no personal detail on any page, API answer or log; each surface checked in page, API answer and source). A check needs no 1280/390 mockup, so drop its hold for design.",
+   "level": "routine",
+   "level_why": "Release #409 is switched off, so there is no live harm yet; 'urgent' came from the bulk mapping.",
+   "tier": 4,
+   "lane": "release-qa-lead",
+   "lead": 439,
+   "due": ""
+  },
+  {
+   "replaces": [
+    175,
+    205
+   ],
+   "title": "Releases #369 and #380, stopped on a test account's sign-in: cause recorded, then resent fixed or retired",
+   "goal": "Launch gate 1 (#80): release #369 carried the tickets for gate 1's failures at 390. Also, no real loss of staff or viewer sign-in reaches live (access and privacy).",
+   "done_when": "For each release, the cause of the sign-in stop is written down: a real access loss, or a staging sign-in that couldn't reach staging. Each of #369 and #380 is then either resent as a fixed build with 'replaces' that passes the before-and-after check, or recorded as superseded by a named live release.",
+   "brief": "Both releases withdrew themselves on 'Access or privacy (0066 included)': a test account (viewer on #369, ops-staff on #380) could sign in before and not after, and nothing on live changed. Release #477 (live) now retries a test account's sign-in that can't reach staging, so first re-run the check to learn whether the stop was real. If it was real, fix the sign-in loss. Then send the fixed build as a new name (-2) with 'replaces' (builder-playbook §3), or record the live release that already did the work (R3).",
+   "level": "routine",
+   "level_why": "Nothing on the live site changed; both stops were on staging.",
+   "tier": 4,
+   "lane": "release-qa-lead",
+   "lead": 205,
+   "due": ""
+  },
+  {
+   "replaces": [
+    623,
+    642,
+    644
+   ],
+   "title": "One privacy and 0066 answer for #8, #374 and #613: a person records whether each touches the area",
+   "goal": "Protects privacy and the 0066 held names on three real tickets before they ship. These tickets name no Launch Checklist item.",
+   "done_when": "Each of #8, #374 and #613 carries a person's recorded answer: either 'does not touch privacy or 0066', or the surfaces to check. Where a ticket touches the area, the check is passed before it ships: no held name, and no personal detail in its page, API answer, page source or log.",
+   "brief": "The Privacy Guards opened checks on #8, #374 and #613 by their words only ('no file, page or table named: a person confirms whether it touches the area at all'). No screen is involved, so the mockup hold does not apply. A person reads each parent's plan and records the answer once, on the parent. #613's ask may overlap release #446 ('The Team's steps apply their own result within their tier', live); confirm before checking it.",
+   "level": "routine",
+   "level_why": "No live harm. The parents have not shipped, and the 'urgent' on #642 is a level inherited from its parent, not a judgement from its words.",
+   "tier": 4,
+   "lane": "project-manager",
+   "lead": 642,
+   "due": ""
+  },
+  {
+   "replaces": [
+    22,
+    145,
+    329
+   ],
+   "anchor": 22
+  },
+  {
+   "replaces": [
+    44,
+    70,
+    71,
+    282,
+    364,
+    370,
+    391,
+    401
+   ],
+   "anchor": 370
+  },
+  {
+   "replaces": [
+    368,
+    375,
+    377,
+    381,
+    386,
+    387,
+    458
+   ],
+   "title": "The Work queue says what is true: Working only with a live worker, holds recomputed, one stall flag per period",
+   "goal": "decisions/0182 Settled 7 (accuracy): the queue shows what is really happening and what is really missing.",
+   "done_when": "A live read of Active now shows only tickets with a live worker and an event inside their stall time. A hold's 'Still missing' text is recomputed when the item is filled. pm_flags holds one stall flag per ticket per stall period, with old repeats collapsed. Each is tested.",
+   "brief": "Build on releases #434, #438 and #476 (all live). Confirm on live through live-read (release #439); the verify calls on #377 and #369 were refused for lack of a live read. Then fix what is left: QueueDispatch::sweep's match, the stored hold text (#387's cases #377 and #367), and pm_flags repeats (PmCommand.php).",
+   "level": "routine",
+   "level_why": "No live harm to visitors or money. The main fixes are already live; this confirms them and fixes the rest.",
+   "tier": 3,
+   "lane": "project-manager",
+   "lead": 368,
+   "due": ""
+  },
+  {
+   "replaces": [
+    182,
+    281,
+    402
+   ],
+   "title": "Create new ticket finished, and session drafts queued by their tier (0180 G11)",
+   "goal": "Jason's intake direction of 2026-12-02 and 0180 G11. After launch (provisional).",
+   "done_when": "Create new ticket offers four intents, keeps references uploaded and linked, shows conflicts, and turns an edited, approved draft into a Planning ticket, with Undo on every step, checked at 1280 and 390. A session's draft below Tier 5 queues to its lane, not Needs Founder. queue.py discard <draft> --note withdraws a session's own draft.",
+   "brief": "Build on releases #385 and #391 (live: intake drafts and the conversation). Change TicketIntake::fromSession so only the Founder's drafts and Tier 5 wait for him. Follow handoffs/create-new-ticket-brief.md and decisions/0127, 0161, 0179, 0180 and 0181.",
+   "level": "routine",
+   "level_why": "No live harm, money or checklist item. Dec 3 due lapsed.",
+   "tier": 3,
+   "lane": "project-manager",
+   "lead": 182,
+   "due": ""
+  },
+  {
+   "replaces": [
+    177,
+    271,
+    272,
+    277,
+    424
+   ],
+   "title": "V12 is the roster everywhere: 0180 marked superseded, code's roles and lanes match, no IT Manager",
+   "goal": "Carry out Jason's Tier 5 ruling of 2026-12-02 (V12 is the roster of record) and 0180 G1.",
+   "done_when": "0180's §5 role table and 32-role appendix are marked superseded by G1 inline. TeamRoster::LANES offers release-qa-lead and data-trust-lead and refuses it-manager, and a test proves it. No open ticket is laned to the IT Manager (11). The CEO's two standby claims are recorded as corrected, citing 0180:320.",
+   "brief": "Update decisions/0180 through the ADR manager. Update TeamRoster.php:136 and the lane check at GaugeTasks.php:138, and keep it-manager read-only for history. Reroute what is still on the IT Manager, as #177 asks. The lessons are in handoffs/ceo-2026-12-03b.md.",
+   "level": "routine",
+   "level_why": "No live harm or money. The ruling is set; this is carrying it out.",
+   "tier": 3,
+   "lane": "project-manager",
+   "lead": 177,
+   "due": ""
+  },
+  {
+   "replaces": [
+    257,
+    258,
+    262,
+    471,
+    475,
+    477
+   ],
+   "title": "Suggest a change to 0181: intake sets each ticket's level, real due date, checklist item and scope",
+   "goal": "Launch first (R5): every ticket names its checklist item at intake, on item 8's levels (release #476).",
+   "done_when": "The suggestion is ruled at its tier. If accepted: intake sets the level, a due date only when a real one exists, the checklist item and scope in/out; queue.py can change an existing ticket's level; both are tested.",
+   "brief": "The P1-P4 bands in 0181's note (lines 315-323) are marked NOT in force by #1941. Use item 8's four levels, live as release #476. Today queue.py sets priority only on 'new', and GaugeTasks.php:112,214 takes 1/2/3. Scope in/out is not a field in builder-playbook.md:240-245.",
+   "level": "routine",
+   "level_why": "A proposal. No live harm.",
+   "tier": 5,
+   "lane": "project-manager",
+   "lead": 257,
+   "due": ""
+  },
+  {
+   "replaces": [
+    196,
+    348
+   ],
+   "title": "Release checks before live cover only the release's scope; the audit after live opens tickets",
+   "goal": "Jason's 2026-12-03 direction: strict checks before live, limited to what the code touches.",
+   "done_when": "A release goes live on scope-only checks, and nothing outside its scope can block it. The full audit runs at once after live, and every finding becomes a ticket naming its release. Tests prove both.",
+   "brief": "Build on release #396 (before-and-after on each release's own pages) and #217's 'fewer' key (PR #1930, merged). Keep tests, parse checks and migrations-safe-twice blocking only within the release's changed files and the pages, endpoints, jobs and data they reach.",
+   "level": "routine",
+   "level_why": "No live harm named.",
+   "tier": 3,
+   "lane": "release-qa-lead",
+   "lead": 196,
+   "due": ""
+  },
+  {
+   "replaces": [
+    369,
+    385
+   ],
+   "title": "Ask the PM: a conversation on the Work queue page and on each ticket, answered from the records",
+   "goal": "decisions/0182 Settled 6 (the PM answers questions from the records).",
+   "done_when": "Jason can ask 'what happened overnight?' or 'why is #X stuck?' on the page and get an answer from the records within seconds. His directions there land as records.",
+   "brief": "Mockup at 1280 and 390 first. Answer from QueueDispatch and TeamRunner records, starting from TicketIntake's conversation (release #391). Task call 369-261204220004 was refused for lack of scope paths.",
+   "level": "routine",
+   "level_why": "No live harm or money.",
+   "tier": 3,
+   "lane": "project-manager",
+   "lead": 369,
+   "due": ""
+  },
+  {
+   "replaces": [
+    297,
+    300
+   ],
+   "title": "One test ticket runs the whole chain on staging, each step recorded, the Team's switch state shown",
+   "goal": "decisions/0182 note of 2026-12-04, point 2: nothing ships on 'the system will approve' until the chain has passed once.",
+   "done_when": "The team_runner switch state, read from the site, is visible on the Work queue or health. A test ticket completes PM gate, Tier 4 verdict, publish and sync, with each step recorded on it.",
+   "brief": "Build on #667's run (Planning to Confirmation recorded 2026-12-10; its verify call is waiting on the nightly pass) and on releases #446 and #447. Name the switch state from the site, never assume it.",
+   "level": "routine",
+   "level_why": "No live harm. Dec 4 due lapsed.",
+   "tier": 3,
+   "lane": "project-manager",
+   "lead": 297,
+   "due": ""
+  },
+  {
+   "replaces": [
+    607,
+    653
+   ],
+   "title": "A red pre-flight line opens one Work-queue ticket, updated while open and closed when it passes",
+   "goal": "Item 5 of research/discussions/2026-12-09-batch-stall-and-scheduler.md, which Jason approved for building on 2026-12-09.",
+   "done_when": "Each red pre-flight line has one open ticket, updated while red and closed when it passes. Pulse keeps only a step a person must do, routed by tier and linked from the ticket. Tested.",
+   "brief": "Build on release #381 (a stalled pre-flight run becomes a ticket). The change to decisions/0163 §10's note goes as a suggestion. Follow R20 and R35.",
+   "level": "routine",
+   "level_why": "No live harm or money named.",
+   "tier": 3,
+   "lane": "project-manager",
+   "lead": 607,
+   "due": ""
+  },
+  {
+   "replaces": [
+    608,
+    652
+   ],
+   "title": "One scheduler dispatcher replaces the cron lines, with priority classes, locks and a circuit breaker",
+   "goal": "Item 6 of research/discussions/2026-12-09-batch-stall-and-scheduler.md, which Jason approved for building on 2026-12-09.",
+   "done_when": "Every scheduled job runs through the dispatcher in fast, routine and heavy classes, each locked, fastest first with ageing. A run budget, outside-call timeouts, a circuit breaker that alarms and opens a ticket, and crash recording are in place. The old cron lines are removed. The budget and timeouts are Thresholds settings, suggested for Tier 4 on #618.",
+   "brief": "Build on release #450 (the dispatcher measuring alongside the cron lines). The ticket's own figures stand as asked (every minute, every 15 min, nightly, a 50-second run budget). The change to R35 and Scheduler goes as a suggestion.",
+   "level": "routine",
+   "level_why": "No live harm named. #450 already measures alongside.",
+   "tier": 3,
+   "lane": "project-manager",
+   "lead": 608,
+   "due": ""
+  },
+  {
+   "replaces": [
+    198
+   ],
+   "title": "Every live page has its place: one audit report, then each orphan, duplicate or stray page folded in or retired",
+   "goal": "Jason's ask (2026-12-03): 'I am tired of searching and dealing with random pages.' The ticket names no Launch Checklist item, live harm or money, so under R5 it is logged, not built, until one is named.",
+   "done_when": "Every live page is in site-audit/pages.md or the admin manifests and reachable from the navigation; no orphan, duplicate or stray page remains; each retired page redirects.",
+   "brief": "Part 1 is a report: audit every live page (website/, the admin manifests, trvgo/) against site-audit/pages.md and the navigation, and list orphans, duplicates, pages outside the manifests (R14) and stray test or one-off files (R11). Part 2 folds each page into its place or retires it, one fold per release, as children #265 and #266 already split it. Per #198's History, a page change waits for a mockup at 1280 and 390 from the UI/UX designer (27) and the Project Manager's (8) design approval. The audit stays inside Traversence's own folders, as #633 sets.",
+   "level": "routine",
+   "level_why": "No live harm or date in the words; the ticket's own level is routine.",
+   "tier": 4,
+   "lane": "project-manager",
+   "lead": 198,
+   "due": ""
+  },
+  {
+   "replaces": [
+    633
+   ],
+   "title": "Sessions, agents and site code touch only Traversence's own folders on the shared Bluehost account",
+   "goal": "Live harm it protects against: another site on the shared account (m2servcore.com, the website_* folders) changed or deleted by our code. Per Jason, 2026-12-09, a session nearly proposed retiring m2servcore.com's folder.",
+   "done_when": "Every file action through CPanel.php, Fileman and StrayFolders refuses any path outside public_html/traversence, the staging folder and the trvgo.us folder, and a test proves it. Listings of other folders are read-only and only report.",
+   "brief": "Add one allowed-folders check that CPanel.php, Fileman and StrayFolders each call before any write, move or delete. Refuse any other path. Add a test for each refusal. Read-only listings of other folders may report but never act. Release #453 (a read-only look at the two stray web-root folders, live) is where StrayFolders already reads those folders.",
+   "level": "due",
+   "level_why": "Jason's boundary, given a due date by the CEO in the History.",
+   "tier": 3,
+   "lane": "project-manager",
+   "lead": 633,
+   "due": "2026-12-10"
+  },
+  {
+   "replaces": [
+    114,
+    115,
+    116,
+    428,
+    442
+   ],
+   "title": "Launch gate 6, part 1: only pages that should be indexed carry no noindex, with true sitemap and tags on live",
+   "goal": "Launch Checklist item: launch gate 6 (decisions/0181 §1). From the day the lock lifts, only what should be indexed is.",
+   "done_when": "On live: trial and unverified listings, first-look guides, drafts, story-only places, posts and results each print noindex. Guides, journeys and public landmarks are in the sitemap. Each page has one title, one description, one canonical address and Open Graph tags. No page says \"Traversence placeholder page.\" No held name (decisions/0066) is in a title, description, sitemap or structured data. Gate 6's measure passes on live: a guide is indexable and a trial listing is not.",
+   "brief": "page-shell.php prints noindex only for the held kinds and staging (launch plan §4 G.2). The sitemap and tags cover guides, journeys and public landmarks, with real descriptions in place of the placeholder (G.3). This builds on release #315, the search lock, which stays on until part 2. These are head and sitemap changes with no visible layout, so the CEO may record that no mockup is needed and clear the design hold that stalled #115 and #116.",
+   "level": "due",
+   "level_why": "Launch gate with a set date before the Dec 22 freeze. No live harm today, because the lock (#315, live) keeps everything out of the index. The urgent level came from the bulk P1 mapping.",
+   "tier": 4,
+   "lane": "marketing-director",
+   "lead": 114,
+   "due": "2026-12-14"
+  },
+  {
+   "replaces": [
+    117,
+    441
+   ],
+   "title": "Launch gate 6, part 2: one release lifts the search lock on Jason's date, with its FAQ entry and Search Console",
+   "goal": "Launch Checklist item: launch gate 6 (decisions/0181 §1, §4). The site becomes findable in search at launch.",
+   "done_when": "One release removes the fixed noindex from release #315. The FAQ entry on the lock matches live. Search Console is set up on the Founder's account. On live, on Jason's date, the lock is off and part 1's holds still hold.",
+   "brief": "Prepare the release that removes the fixed noindex, with its FAQ entry, then Search Console (launch plan §4 G.4). It ships only after part 1 is done. The lift date and the Search Console account are Jason's alone (0181 §4, Brief D), so the release waits on that ruling, ready to go.",
+   "level": "due",
+   "level_why": "Has a due date set before the freeze. The lift itself goes on Jason's date.",
+   "tier": 5,
+   "lane": "marketing-director",
+   "lead": 117,
+   "due": "2026-12-18"
+  },
+  {
+   "replaces": [
+    47,
+    365
+   ],
+   "anchor": 47
+  },
+  {
+   "replaces": [
+    48,
+    49
+   ],
+   "anchor": 48
+  },
+  {
+   "replaces": [
+    77,
+    79,
+    165,
+    434
+   ],
+   "title": "Every open ticket sits under a goal that has an owner, a measure, a due date and a decision",
+   "goal": "Jason's order of 2026-11-27 (CLAUDE.md #1552, \"Goals and records live with the roles\"). It is not a Launch Checklist item.",
+   "done_when": "Every goal is a parent task on live with an owner, a measure, a due date and its decision. Every open ticket has a goal and a decision attached (or \"No decision applies\").",
+   "brief": "Finish what releases #339 and #341 (live) started: ten parent goals and open items placed under them. Give each goal its measure and decision. The PM's note on #77 says these are still missing. Place every ticket made since then under its goal. Attach decisions to tickets made on the site, from the ADR manager's map (handoffs/adr-manager/ticket-decisions-2026-12-02.md).",
+   "level": "routine",
+   "level_why": "No live harm or launch item. The old dates (2026-11-30 to 2026-12-06) have passed and are not carried over.",
+   "tier": 3,
+   "lane": "project-manager",
+   "lead": 77,
+   "due": ""
+  },
+  {
+   "replaces": [
+    78,
+    435
+   ],
+   "title": "The daily goal check opens a ticket for a goal's owner when its tickets sit or its date is at risk",
+   "goal": "Jason's order (CLAUDE.md #1552): a $0 daily goal check on live, escalating by the tiers. It is not a Launch Checklist item.",
+   "done_when": "The check runs daily on live at $0. It opens the owner's ticket when a goal's tickets sit 3 days or the goal's date is at risk.",
+   "brief": "Build the live-side daily goal check named in CLAUDE.md #1552, escalating by decisions/0180's tiers. It reads the goal parents set by the goals ticket. #435 only repeats #78's missing goal.",
+   "level": "routine",
+   "level_why": "No live harm or launch item. The due date of 2026-12-06 has passed.",
+   "tier": 3,
+   "lane": "project-manager",
+   "lead": 78,
+   "due": ""
+  },
+  {
+   "replaces": [
+    159,
+    206
+   ],
+   "title": "Releases publish in parallel: #372's fixed build live, and FAQ entries merged into faq.md at publish",
+   "goal": "Jason's order 1 of 2026-12-02 (decisions/0179 note): release speed. It is not a Launch Checklist item, so R5 logs it until one is named.",
+   "done_when": "A fixed build of release #372 is live. Two releases that both add FAQ entries publish without waiting on each other.",
+   "brief": "Release #372 withdrew itself: its before-and-after check found a list at 152 before and 151 after on /admin/w.php. Send the fixed build as a new name with \"replaces\" (builder-playbook §3). Add W6 (handoffs/adr-manager/delay-2026-12-02.md): the site adds a release's FAQ entries to the live faq.md when it publishes.",
+   "level": "routine",
+   "level_why": "Nothing on live changed when #372 withdrew. There is no launch item.",
+   "tier": 3,
+   "lane": "release-qa-lead",
+   "lead": 206,
+   "due": ""
+  },
+  {
+   "replaces": [
+    294,
+    295,
+    296
+   ],
+   "title": "decisions/0182 finished: rules in the system, recurring jobs out of sessions, the session manager retired",
+   "goal": "Jason's acceptance of decisions/0182 (2026-12-04), build orders 4, 5 and 7. It is not a Launch Checklist item, so R5 logs it until one is named.",
+   "done_when": "rules.json is regenerated on every CLAUDE.md or decision change, and a brief carries only its in-scope rules. send.py refuses what a rule's check refuses. After a Live, the delivery record and claims are current within 5 minutes with no session. A Tier 4 review runs as a batch job with its verdict on the ticket. No session manager runs.",
+   "brief": "Releases 2 and 3 are live as #423 and #431. Build 0182 release 4 (rules.json from CLAUDE.md and the decisions, read by send.py) and release 5 (deliveries.py verify and checkout.py release-live on the Live event, Tier 4 reviews as batch jobs). Then build release 7: retire the session manager, with its open items as tickets. Ship each as its own release, in this order.",
+   "level": "routine",
+   "level_why": "Jason asked to see it pushed through, but the words name no live harm or launch item.",
+   "tier": 3,
+   "lane": "project-manager",
+   "lead": 294,
+   "due": ""
+  },
+  {
+   "replaces": [
+    152
+   ],
+   "title": "One daily digest of what went live and what needs Jason replaces the per-release Live emails",
+   "goal": "Jason's orders 6 and 8 of 2026-12-02 (decisions/0179 note): release speed, and only what needs him. It is not a Launch Checklist item.",
+   "done_when": "One daily email lists what went live and what needs Jason, with releases per day and the median time from inbox to Live. No per-release Live email is sent. Alarms still go out at once.",
+   "brief": "Replace the per-release Live emails with one daily digest that carries the measure (releases per day, median inbox to Live), per decisions/0179's note. Alarms stay immediate. Build on the site's own Founder email (release #296, live) rather than a new sender.",
+   "level": "routine",
+   "level_why": "No live harm. The due date of 2026-12-05 has passed.",
+   "tier": 3,
+   "lane": "release-qa-lead",
+   "lead": 152,
+   "due": ""
+  },
+  {
+   "replaces": [
+    223,
+    230,
+    233,
+    312,
+    315,
+    317,
+    414
+   ],
+   "title": "Sign-in, current-password and guest-code guessing limited per account and address, resends with a cooldown",
+   "goal": "Live harm: sign-in (#223), the current-password check (#230) and guest message codes (#233) can be guessed with no limit on the live site, and resends have no cooldown (Wave 3 live check, 2026-12-03)",
+   "done_when": "Re-checks of api/auth/login.php:14,27-31, api/auth/change-password.php:24-28 with api/auth/email/request-change.php:29-34, and listing/api/leave.php:46,48,57 find each defect gone; tests prove repeated failures are refused; fixed on live, synced and byte-checked",
+   "brief": "Add one failure counter and limit for sign-in, the current-password check on change-password and request-change, and guest bearer codes, kept per account or address rather than in $_SESSION. Add a resend cooldown in ListingMessages.php:174-184. The limits and the cooldown are a Thresholds setting, suggested for Tier 4 on #618. Build on the per-account caps already live in releases #417 and #419.",
+   "level": "urgent",
+   "level_why": "Live exposure with no recorded exploitation; the CEO may raise it to critical if harm is shown",
+   "tier": 4,
+   "lane": "release-qa-lead",
+   "lead": 230,
+   "due": "",
+   "merged": "the sign-in limiter"
+  },
+  {
+   "replaces": [
+    352,
+    363,
+    437,
+    461,
+    462,
+    476,
+    480,
+    481,
+    482,
+    483,
+    485,
+    486,
+    487,
+    491,
+    492,
+    493,
+    494,
+    497,
+    498,
+    499,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    514,
+    517,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    527,
+    528,
+    529,
+    530,
+    531,
+    532,
+    533,
+    534,
+    535,
+    536,
+    537,
+    538,
+    539,
+    540,
+    541,
+    542,
+    543,
+    544,
+    545,
+    546,
+    547,
+    548,
+    549,
+    550,
+    551,
+    552,
+    553,
+    554,
+    555,
+    556,
+    557,
+    558,
+    559,
+    560,
+    561,
+    562,
+    563,
+    564,
+    565,
+    566,
+    567,
+    568,
+    569,
+    570,
+    571,
+    572,
+    573,
+    574,
+    575,
+    576,
+    577,
+    578,
+    579,
+    580,
+    581,
+    582,
+    583,
+    584,
+    585,
+    586,
+    587,
+    588,
+    589,
+    590,
+    591,
+    592,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598,
+    599,
+    600,
+    601,
+    602,
+    615,
+    616,
+    617,
+    619,
+    620,
+    625,
+    626,
+    627,
+    629,
+    630,
+    631,
+    632,
+    634,
+    635,
+    636,
+    638,
+    639,
+    643,
+    645,
+    647,
+    648,
+    658,
+    659,
+    663,
+    664,
+    665,
+    666,
+    671,
+    674,
+    675,
+    677,
+    680,
+    681
+   ],
+   "title": "Stop the privacy-check and Unstick loop: no check on a ticket that names no surface, no Unstick of an Unstick",
+   "goal": "Live harm: the loop has opened new tickets roughly hourly since 2026-12-08 (ids #561 to #680). Each one is held, stalls, raises an incident and asks for help, so the Work queue fills with tickets that ship nothing (item 10, #618).",
+   "done_when": "Once the fix is live, no new 'Privacy and 0066 check for task #N: Unstick task…' or 'Unstick task #N: Privacy and 0066 check…' ticket opens for a period set in a Thresholds setting, suggested for Tier 4 on #618. Every open chain ticket is closed as consolidated into this one. A privacy check still opens for a ticket that names a page, file or table.",
+   "brief": "The Privacy & Decision 0066 Guards (release #358) open a check on each Unstick ticket 'by its words', because its title quotes earlier check titles. The Project Manager's stall step (decisions/0180 §5) then opens an Unstick for each stalled check. Each new ticket is held at Planning for a goal, a Done when and a 1280/390 mockup (design before build, releases #395/#401) that it can never get. Change the guard so it skips tickets made by itself or by the stall step that name no surface. Change the stall step so it opens no Unstick for an Unstick or a generated check. Make the design hold skip tickets that change no screen, then close the open chain.",
+   "level": "urgent",
+   "level_why": "The loop keeps opening tickets, incidents and help requests every hour it runs.",
+   "tier": 4,
+   "lane": "project-manager",
+   "lead": 590,
+   "due": "",
+   "merged": "the privacy-check and Unstick loop"
+  },
+  {
+   "replaces": [
+    109,
+    110,
+    111,
+    429,
+    444
+   ],
+   "title": "Launch gate 5: payments checklist passed in the sandbox, then marketplace payments switched live on Jason's ruling",
+   "goal": "Launch Checklist: Launch gate 5 (#109), for the Jan 1, 2027 launch (#118).",
+   "done_when": "The payments checklist (F.2) passes on the test accounts in the sandbox, with no call leaving for real. Then, on Jason's ruling, the Stripe platform and the Square app are live with MARKET_PAY_ENV=live (F.4), and Jason's one real $4.95 purchase and refund is recorded (#109).",
+   "brief": "Run F.2 (#110) on the sandbox keys behind StagingGate first. Switch to live (#111) only after it passes and Jason rules. A charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178). The plan-buy and Marketplace-buy paths (#89) prove the flow.",
+   "level": "urgent",
+   "level_why": "A launch gate for Jan 1, 2027. No due date is set on the tickets.",
+   "tier": 5,
+   "lane": "accounting-manager",
+   "lead": 429,
+   "due": "2026-12-21",
+   "merged": "the payments checklist (Tier 5 for the live switch)"
+  },
+  {
+   "replaces": [
+    238,
+    247,
+    248,
+    249,
+    250,
+    318,
+    320,
+    321,
+    323
+   ],
+   "title": "Client-order payments recorded once and never lost: a payment lock, a true dedupe key, the ledger write kept",
+   "goal": "Money it protects: client order payments, double-posted or unrecorded (Launch: protects money)",
+   "done_when": "recordPayment takes the tv-pay- lock; one payment never posts twice and two identical real payments are both kept; a charged card always has its ledger record even if received() throws; re-checks of ClientOrders.php:2184-2194, :2193,2194,2202 and :1735,1738,1744 find the defects gone",
+   "brief": "m13, m14 and m15 (Wave 3 live check, extract-money.md) all sit in ClientOrders.php's payment recording. Drafts: research/ai-results/ready/fix-money-ClientOrders-php/f13, f14, f15. All three wait on the CFO's Tier 4 approval; Unstick tickets #320 and #321 retire with them. #238 (paidInQuickBooks, no lock) is the same kind of fix and should join.",
+   "level": "urgent",
+   "level_why": "Client orders take real payments now (Order #12), so a race can double-post or lose a real payment",
+   "tier": 4,
+   "lane": "accounting-manager",
+   "lead": 247,
+   "due": "",
+   "merged": "the ClientOrders money fixes"
+  }
+ ],
+ "done": [
+  {
+   "id": 158,
+   "evidence": "Release #379 'Every piece of work in progress or ordered on the Work queue, with the session working it' (live), after #380 under this title withdrew. Release #434 'The Work queue tells the truth: Wor"
+  },
+  {
+   "id": 204,
+   "evidence": "History, 2026-12-04 12:15: \"Release #404 synced and byte-checked by the site … this task can close\""
+  },
+  {
+   "id": 208,
+   "evidence": "Release #379 'Every piece of work in progress or ordered on the Work queue, with the session working it' (live): the fixed build of withdrawn #377."
+  },
+  {
+   "id": 212,
+   "evidence": "Release #394 'Money reports becomes the standalone Bookkeeper' (live) is the fixed build of withdrawn #392"
+  },
+  {
+   "id": 213,
+   "evidence": "Release #400 'The approval matrix, part 1' (live) is the fixed build of withdrawn #399"
+  },
+  {
+   "id": 217,
+   "evidence": "History 2026-12-03 19:36: PR #1930 (the fewer key) merged by the CEO. #201's resend went live as release #406 (live)."
+  },
+  {
+   "id": 221,
+   "evidence": "Release #415 \"Map pins and geo search skip confidential listings\" (live)"
+  },
+  {
+   "id": 225,
+   "evidence": "Release #411 \"Trips: a database fault is never shown to the visitor\" (live)"
+  },
+  {
+   "id": 227,
+   "evidence": "Release #416 \"Email revert: refuse when the old address now belongs to another account\" (live)"
+  },
+  {
+   "id": 228,
+   "evidence": "Release #417 \"Password reset links are capped at three an hour per account\" (live)"
+  },
+  {
+   "id": 229,
+   "evidence": "Release #419 \"Resend-confirmation is capped at three an hour per account, not only per session\" (live)"
+  },
+  {
+   "id": 231,
+   "evidence": "Release #420 \"Claim page: a closed claim no longer lists the other locations\" (live)"
+  },
+  {
+   "id": 232,
+   "evidence": "Release #421 \"Using an offered fact follows the dispute freeze and the approval queue\" (live)"
+  },
+  {
+   "id": 234,
+   "evidence": "Release #412 \"Uploads: a database fault is never shown to the visitor\" (live)"
+  },
+  {
+   "id": 235,
+   "evidence": "Release #418 \"Upload: a server stop no longer shows the file name and line\" (live)"
+  },
+  {
+   "id": 236,
+   "evidence": "Release #413 \"Staging bar: refuse an unsafe cookie value from the host's challenge\" (live)"
+  },
+  {
+   "id": 286,
+   "evidence": "Release #430 'The site sends its own batches: BatchRun' (live). #370 History 2026-12-10 01:42 and 01:51 shows batch submit and end, with cost, written on the ticket by the site."
+  },
+  {
+   "id": 292,
+   "evidence": "Release #423 'The Project Manager calls a session for one task (decisions/0182 release 2)' (live)."
+  },
+  {
+   "id": 293,
+   "evidence": "Release #431 'The PM in full command, and the Team's runner on by default (decisions/0182 release 3)' (live)."
+  },
+  {
+   "id": 316,
+   "evidence": "Release #419 'Resend-confirmation is capped at three an hour per account, not only per session' (live)"
+  },
+  {
+   "id": 383,
+   "evidence": "Release #438 'Queue sweep: Working only with a live sign' (live) and #476 Queue truth, part 1 (live)"
+  },
+  {
+   "id": 393,
+   "evidence": "Release #439 'Confirm checks read the live site' (live)."
+  },
+  {
+   "id": 396,
+   "evidence": "Release #389 'Approved releases advance within a minute: the release job runs every minute while a release…' (live) and #324 'Release pipeline: tick and verdict' (live)"
+  },
+  {
+   "id": 413,
+   "evidence": "Release #418 'Upload: a server stop no longer shows the file name and line' (live)"
+  },
+  {
+   "id": 416,
+   "evidence": "Release #421 'Using an offered fact follows the dispute freeze and the approval queue' (live)"
+  },
+  {
+   "id": 417,
+   "evidence": "Release #420 'Claim page: a closed claim no longer lists the other locations' (live)"
+  },
+  {
+   "id": 422,
+   "evidence": "Release #406 'Needs Founder only with a complete brief, one at a time; Site health to the Release & QA l…' (live)"
+  },
+  {
+   "id": 604,
+   "evidence": "Release #443 'Every Claude call is logged and watched, and the batch reports through ServiceHealth' (live). History 2026-12-09 15:59: 'Release 2 live as #445'."
+  },
+  {
+   "id": 605,
+   "evidence": "Release #443 'Every Claude call is logged and watched, and the batch reports through ServiceHealth' (live). History: claude-calls-604-605.zip sent, PR 2085 merged (Jason's approved item 3)."
+  },
+  {
+   "id": 606,
+   "evidence": "Release #449 'The host's resource use is read and alarmed' is live. History 2026-12-09 17:09: hostusage.zip merged (PR 2092), with 'No Tier 4 review recorded' noted there."
+  },
+  {
+   "id": 609,
+   "evidence": "History 2026-12-10 06:28: 'Release 1 Live as #476 (queue-truth-1d.zip), synced ... 11 files byte-matched'. Release #476 'Queue truth, part 1' (live). Part 2 is #610."
+  },
+  {
+   "id": 611,
+   "evidence": "Jason's. Release #447 'The Team's runner on again to prove release #446' (live) and #454 'The PM's task calls on for the end-to-end test' (live)"
+  },
+  {
+   "id": 613,
+   "evidence": "Release #446 'The Team's steps apply their own result within their tier' is live; release #447 'The Team's runner on again to prove release #446' is live."
+  },
+  {
+   "id": 622,
+   "evidence": "Jason's. Release #452 'Messages for Jason reach him within minutes of their merge' (live)"
+  },
+  {
+   "id": 624,
+   "evidence": "Release #455 'Earlier drafts without a check can be redrafted' (live)."
+  },
+  {
+   "id": 649,
+   "evidence": "It is the Unstick ticket for #606, whose work release #449 'The host's resource use is read and alarmed' did (live)."
+  },
+  {
+   "id": 651,
+   "evidence": "Release #443 'Every Claude call is logged and watched, and the batch reports through ServiceHealth…' (live)"
+  },
+  {
+   "id": 656,
+   "evidence": "Release #469 is live. History, CEO 2026-12-10 04:23: 'Same cause as #284'. Release #477 'a test account's sign-in that can't reach staging is tried again' (live)"
+  },
+  {
+   "id": 657,
+   "evidence": "Release #447 (Team's runner on to prove #446) and #454 (PM's task calls on for the end-to-end test), both live"
+  },
+  {
+   "id": 662,
+   "evidence": "Release #446 'The Team's steps apply their own result within their tier' (live)"
+  },
+  {
+   "id": 669,
+   "evidence": "The same release was sent again as #476 and is live. Release #477 'Before and after: a test account's sign-in that can't reach staging is tried again' is also live."
+  },
+  {
+   "id": 670,
+   "evidence": "Release #476 'Queue truth, part 1: four priority levels, late and stalled as flags, Working only with ac…' is live. It is the fixed build of withdrawn #472 (and #474)."
+  },
+  {
+   "id": 673,
+   "evidence": "Release #476 'Queue truth, part 1' (live), the fixed build of withdrawn #474"
+  },
+  {
+   "id": 676,
+   "evidence": "Release #476 'Queue truth, part 1: four priority levels, late and stalled as flags…' (live) replaces withdrawn #474"
+  }
+ ],
+ "retire": [
+  {
+   "id": 108,
+   "why": "Superseded: release #389 (live) already runs the release job every minute while a release is in flight, and the R38 group takes the rest"
+  },
+  {
+   "id": 211,
+   "why": "Release #387's rollback went live under the same name as release #388, and #391 then brought Create new ticket back; nothing is left at Vetted."
+  },
+  {
+   "id": 256,
+   "why": "Superseded: item 8's four priority levels are live as release #476 (QueueTruth); the P1-P4 bands were never in force"
+  },
+  {
+   "id": 261,
+   "why": "The guard was for the period until Dec 9, now passed; session limits are carried by R6 and #200"
+  },
+  {
+   "id": 283,
+   "why": "Release #410's work went live as #429; the CEO (2026-12-10) worked the sign-in cause on #284"
+  },
+  {
+   "id": 301,
+   "why": "Unstick ticket of #286, which is already done."
+  },
+  {
+   "id": 302,
+   "why": "Its parent #293's work is live as release #431 (\"The PM in full command … decisions/0182 release 3\")"
+  },
+  {
+   "id": 304,
+   "why": "Its parent #221 is done by release #415 (live)"
+  },
+  {
+   "id": 305,
+   "why": "Its parent #225 is done by release #411 (live)"
+  },
+  {
+   "id": 306,
+   "why": "Its parent #227 is done by release #416 (live)"
+  },
+  {
+   "id": 307,
+   "why": "Its parent #234 is done by release #412 (live)"
+  },
+  {
+   "id": 308,
+   "why": "Its parent #236 is done by release #413 (live)"
+  },
+  {
+   "id": 309,
+   "why": "Stall copy of #280. It adds no work; the work stays on #280."
+  },
+  {
+   "id": 310,
+   "why": "A stall copy of #285; the work itself stays on #285 (and #284/#400 name the same harm), so this adds nothing. Note for #285's review: release #414 (live) may already cover the review-email link."
+  },
+  {
+   "id": 313,
+   "why": "Stall copy of #224 (S05). The work stays on #224."
+  },
+  {
+   "id": 314,
+   "why": "Stall copy of #226 (S09). The work stays on #226."
+  },
+  {
+   "id": 325,
+   "why": "Unstick ticket for #253, which is in another area. It only repeats #253's missing goal and decision, which belong on #253."
+  },
+  {
+   "id": 330,
+   "why": "Stall copy of #3. The work stays on #3."
+  },
+  {
+   "id": 331,
+   "why": "Stall copy of #4. The work stays on #4."
+  },
+  {
+   "id": 333,
+   "why": "Stall copy of #8. The work stays on #8."
+  },
+  {
+   "id": 335,
+   "why": "Unstick ticket for #14, which Jason paused (PR #1346). There is nothing to unstick until he resumes it."
+  },
+  {
+   "id": 336,
+   "why": "Only a stall ticket for #15 (M3), which carries the work and is reviewed in its own chunk."
+  },
+  {
+   "id": 337,
+   "why": "Only a stall ticket for #16 (M4), which carries the work and is reviewed in its own chunk."
+  },
+  {
+   "id": 338,
+   "why": "Stall copy of #25 (App builder R3). Logged on #25."
+  },
+  {
+   "id": 339,
+   "why": "Stall copy of #138. The work stays on #138."
+  },
+  {
+   "id": 340,
+   "why": "Stall copy of #139. The work stays on #139."
+  },
+  {
+   "id": 341,
+   "why": "Stall copy of #140. The work stays on #140."
+  },
+  {
+   "id": 342,
+   "why": "Stall copy of #141. The work stays on #141."
+  },
+  {
+   "id": 343,
+   "why": "Unstick ticket for #24 (Order #12's books), which is in another area. It only repeats #24's missing fields."
+  },
+  {
+   "id": 344,
+   "why": "An Unstick copy of #191 (Launch Checklist, in another chunk); the work and its stall belong on #191 itself."
+  },
+  {
+   "id": 349,
+   "why": "An Unstick or privacy-check child: retired as the CEO accepted (queue move 1764)"
+  },
+  {
+   "id": 351,
+   "why": "The stall step's copy of #21; #21 carries the work."
+  },
+  {
+   "id": 353,
+   "why": "Stall copy of #41. The work stays on #41."
+  },
+  {
+   "id": 354,
+   "why": "Stall copy of #86 (C.7). The work stays on #86."
+  },
+  {
+   "id": 371,
+   "why": "Unstick ticket of #292, whose work is live as release #423 (the PM calls a session for one task)."
+  },
+  {
+   "id": 392,
+   "why": "Stall copy of #311 'Status report', which names no outcome. It stays with #311."
+  },
+  {
+   "id": 394,
+   "why": "Stall copy of #374. The work stays on #374."
+  },
+  {
+   "id": 400,
+   "why": "Stall copy of #284. The work stays on #284; part is live in releases #414 and #477."
+  },
+  {
+   "id": 407,
+   "why": "Stall copy of #244 (M09, Money). The work stays on #244."
+  },
+  {
+   "id": 408,
+   "why": "Unstick ticket for #242, which is in another area. It only repeats #242's missing goal, decision and mockup."
+  },
+  {
+   "id": 410,
+   "why": "Unstick ticket for #240, which is in another area. It only repeats #240's missing goal and decision."
+  },
+  {
+   "id": 411,
+   "why": "Stall copy of #239 (M03, Money). The work stays on #239."
+  },
+  {
+   "id": 412,
+   "why": "The stall step's copy of #237 (S25); #237 carries the work, and the stall clears when #237 gets its goal."
+  },
+  {
+   "id": 419,
+   "why": "Stall copy of #222 (S02). The work stays on #222."
+  },
+  {
+   "id": 420,
+   "why": "Stall copy of #203. Twilio Verify is live as release #409; the rest stays on #203."
+  },
+  {
+   "id": 421,
+   "why": "The stall step's copy of #202; #202 carries the work (the CEO may join it with Order #12's books, #24 and #343)."
+  },
+  {
+   "id": 430,
+   "why": "The stall step's copy of #99; #99 carries the work."
+  },
+  {
+   "id": 436,
+   "why": "The stall step's copy of #163; #163 carries the work (like action: sales tax, #112)."
+  },
+  {
+   "id": 438,
+   "why": "The stall step's copy of #43; #43 carries the work."
+  },
+  {
+   "id": 443,
+   "why": "Stall copy of #113 (F.7). The work stays on #113."
+  },
+  {
+   "id": 445,
+   "why": "Stall copy of #107 (B.6). The work stays on #107."
+  },
+  {
+   "id": 446,
+   "why": "Stall copy of #106 (B.5). The work stays on #106."
+  },
+  {
+   "id": 447,
+   "why": "Stall copy of #103. The work stays on #103."
+  },
+  {
+   "id": 448,
+   "why": "Stall copy of #90 (F.3). The work stays on #90."
+  },
+  {
+   "id": 452,
+   "why": "Only a stall ticket for #48 (order page at 390), which carries the work and is reviewed in its own chunk."
+  },
+  {
+   "id": 453,
+   "why": "Stall copy of #46. The work stays on #46."
+  },
+  {
+   "id": 454,
+   "why": "Stall copy of #27 (App store). Logged on #27."
+  },
+  {
+   "id": 455,
+   "why": "Stall copy of #26 (App builder R4). Logged on #26."
+  },
+  {
+   "id": 457,
+   "why": "Unstick ticket of #393, done as release #439."
+  },
+  {
+   "id": 463,
+   "why": "Split of #311 'Status report' with no outcome of its own. It stays with #311."
+  },
+  {
+   "id": 469,
+   "why": "Stall copy of #264. The work stays on #264."
+  },
+  {
+   "id": 472,
+   "why": "Stall copy of #261, whose guard was set to run only until Dec 9. Whatever is left stays on #261."
+  },
+  {
+   "id": 473,
+   "why": "Unstick ticket that adds no work; #260 holds the ask."
+  },
+  {
+   "id": 474,
+   "why": "Stall copy of #259. The work stays on #259."
+  },
+  {
+   "id": 478,
+   "why": "Unstick ticket for #256 (P1-P4 bands). The four priority levels of release #476 (live) settled that ask."
+  },
+  {
+   "id": 479,
+   "why": "Stall copy of #220. The work stays on #220."
+  },
+  {
+   "id": 488,
+   "why": "A split from incident #277 holding only the ADR check's note that 0180 is already set (release #398 runs that check); #277 carries the work."
+  },
+  {
+   "id": 489,
+   "why": "A split from incident #276 whose words are only 'Needs:' and the ADR note; #276 carries the work."
+  },
+  {
+   "id": 490,
+   "why": "A split from incident #272 holding only the ADR check's note (release #398); #272 carries the work."
+  },
+  {
+   "id": 495,
+   "why": "Stall copy of #463, itself a split of #311 'Status report'. Superseded by #311."
+  },
+  {
+   "id": 513,
+   "why": "The Unstick ticket of split #490, retired with it."
+  },
+  {
+   "id": 516,
+   "why": "The Unstick ticket of split #488, retired with it."
+  },
+  {
+   "id": 641,
+   "why": "A privacy check of #21: its Done when lines belong on #21 itself, and as its own ticket it ships nothing."
+  },
+  {
+   "id": 650,
+   "why": "Only a stall ticket for #605, whose work release #443 did (live)."
+  },
+  {
+   "id": 655,
+   "why": "Unstick ticket for #609, which is done: release #476 is live."
+  },
+  {
+   "id": 668,
+   "why": "Unstick ticket of #618, which a Builder took on 2026-12-10 07:38, with release #479 live."
+  },
+  {
+   "id": 672,
+   "why": "An Unstick or privacy-check child: retired as the CEO accepted (queue move 1764)"
+  },
+  {
+   "id": 679,
+   "why": "Unstick ticket of #624, whose fix is live as release #455."
+  },
+  {
+   "id": 682,
+   "why": "It checks #670, whose fixed build shipped as release #476 (live), so nothing is left to check before ship."
+  }
+ ],
+ "keep": [
+  3,
+  4,
+  5,
+  7,
+  8,
+  9,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  28,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  41,
+  42,
+  43,
+  46,
+  50,
+  51,
+  57,
+  58,
+  67,
+  68,
+  69,
+  81,
+  82,
+  84,
+  85,
+  86,
+  87,
+  89,
+  90,
+  92,
+  93,
+  94,
+  95,
+  98,
+  99,
+  100,
+  101,
+  102,
+  105,
+  106,
+  107,
+  113,
+  118,
+  120,
+  122,
+  124,
+  127,
+  131,
+  134,
+  135,
+  137,
+  138,
+  139,
+  142,
+  143,
+  144,
+  146,
+  147,
+  148,
+  149,
+  151,
+  153,
+  160,
+  161,
+  162,
+  164,
+  166,
+  169,
+  170,
+  171,
+  185,
+  186,
+  187,
+  188,
+  189,
+  191,
+  193,
+  194,
+  195,
+  199,
+  200,
+  201,
+  207,
+  214,
+  215,
+  216,
+  218,
+  219,
+  220,
+  222,
+  224,
+  226,
+  237,
+  252,
+  259,
+  260,
+  263,
+  264,
+  265,
+  273,
+  274,
+  275,
+  276,
+  278,
+  280,
+  284,
+  298,
+  311,
+  366,
+  367,
+  374,
+  379,
+  456,
+  603,
+  612,
+  614,
+  618,
+  628,
+  637,
+  646,
+  667,
+  678
+ ],
+ "problems": [
+  "#215 proposed done but its cited release is #405, not live: kept",
+  "#274 proposed done but its cited release is #408, not live: kept",
+  "#275 proposed done but its cited release is #408, not live: kept",
+  "#298 proposed done but its cited release is #426, not live: kept",
+  "#646 proposed done but its cited release is #440, not live: kept",
+  "#273 proposed done but its cited release is not named: kept",
+  "#603 proposed done but its cited release is #440, not live: kept"
+ ],
+ "expect": {
+  "new": 67,
+  "anchored": 9,
+  "consolidated": 354,
+  "done": 44,
+  "retired": 79,
+  "kept": 139,
+  "tickets": 625
+ }
+}

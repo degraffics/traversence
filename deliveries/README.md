@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `queue-review-2.zip` | 4792fbc Sync: 2026-12-10 08:00 UTC | pending |  | `app/lib/GaugeTasks.php`, `app/lib/QueueDispatch.php`, `app/lib/QueueReview.php`, `app/lib/TeamRunner.php`, `app/lib/TicketIntake.php` … | #618 release 2, built on Sync: 2026-12-10 08:00 UTC Sent through git (releases/inbox). |
 | `scope-only.zip` | 4074991 Sync: 2026-12-10 07:45 UTC | pending |  | `app/lib/DraftCheck.php` | A plan's scope is the draft's file list (#628). Built on Sync: 2026-12-10 07:45 UTC Sent through git (releases/inbox). |
 | `queue-review-1.zip` | 67f9796 Sync: 2026-12-10 07:26 UTC | live | 4074991 Sync: 2026-12-10 07:45 UTC |  | #618 One organized queue, release 1 (the machinery). Built on Sync: 2026-12-10 07:26 UTC Sent through git (releases/inbox). |
 | `redraft-feedback.zip` | 9589025 Sync: 2026-12-10 06:27 UTC | live | 4074991 Sync: 2026-12-10 07:45 UTC |  | A redraft carries why its last draft was sent back (#628). Built on Sync: Sync: 2026-12-10 06:27 UTC Sent through git (releases/inbox). |
