@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `draftcheck-g13-628.zip` | ea5531f Sync: tell the live site when a Sync commit lands (Traversence help plan G27, #996) (#12) | pending |  | `app/lib/DraftCheck.php` | G13: DraftCheck prompt; built on Sync: 2026-12-10 21:11 UTC (dc0bb81) Sent through git (releases/inbox). |
 | `release-watch-g26-g27-628.zip` | dc0bb81 Sync: 2026-12-10 21:11 UTC | pending |  | `app/lib/BeforeAfter.php`, `app/lib/ReleaseWatch.php`, `website/api/releases-pull.php` | G26, G27: ReleaseWatch, BeforeAfter, releases-pull.php; built on Sync: 2026-12-10 21:11 UTC (dc0bb81) Sent through git (releases/inbox). |
 | `taskcall-g23-628.zip` | dc0bb81 Sync: 2026-12-10 21:11 UTC | pending |  | `app/lib/TaskCall.php` | G23: TaskCall apply brief; built on Sync: 2026-12-10 21:11 UTC (dc0bb81) Sent through git (releases/inbox). |
 | `g24-data-6.zip` | a2d3a33 Sync: 2026-12-10 21:00 UTC | pending |  | `app/migrations/2026-12-10-help-g24-unrelease-6.sql` (can't be checked from the mirror; live per the release record) | G24 data fix for #6; built on Sync: 2026-12-10 21:00 UTC (a2d3a33) Sent through git (releases/inbox). |
