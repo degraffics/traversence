@@ -5,18 +5,6 @@
    "id": 1012,
    "design": {
     "kind": "review",
-    "role": "content-editor",
-    "verdict": "pass",
-    "note": "Labels plain and consistent (L2 \u00b7 High); chips 12px with tooltips giving the full meaning; amber/red/ink on cream text contrast reads fine; headings clear."
-   },
-   "n": 3898,
-   "at": "2026-12-10T22:16:12Z"
-  },
-  {
-   "session": "PM task call (1012-261210221459)",
-   "id": 1012,
-   "design": {
-    "kind": "review",
     "role": "advocate-staff-views",
     "verdict": "pass",
     "note": "Staff see level and flags at a glance, counts equal listed rows (3 stalled = 3 rows = 3 tag/section/count line), recovery path shown."
@@ -4404,7 +4392,22 @@
    },
    "n": 4297,
    "at": "2026-12-10T23:24:20Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "land.py commits and lands a zip that send.py wrote but nobody pushed (help plan G33)",
+    "why": "An apply's zip was written by send.py but never reached main, so the release never started (#711 in intake r4). Fix in tools/pm-task/land.py: commit and push the zip and its delivery record, then land as today.",
+    "source": "releases/help-plan.json G33; handoffs/help-intake-2026-12-10-r4.md",
+    "goal": "Agents complete their own tickets without false failures (Jason's ruling 3 and direction of 2026-12-10, moves 1990, 4235)",
+    "goal_words": "Agents complete their own tickets without false failures (Jason's ruling 3 and direction of 2026-12-10, moves 1990, 4235)",
+    "level": "urgent",
+    "done_when": "An apply whose zip is only in the working tree ends with the zip in main's releases/inbox, or posts failed with the reason"
+   },
+   "n": 4298,
+   "at": "2026-12-10T23:24:27Z"
   }
  ],
- "last_n": 4297
+ "last_n": 4298
 }
