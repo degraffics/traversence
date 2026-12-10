@@ -3,14 +3,6 @@
   {
    "session": "PM task call (887-261210132002)",
    "id": 887,
-   "scope": "app/lib/DraftCheck.php::check,system",
-   "build_brief": "Cause: 2 'bad-draft' returns by the CEO's draft review: #864 (code did the opposite of its plan: set 'wait' where the plan said red) and #842 (BUDGET_SECS = 80 as a new numeric limit in code, and a hidden dependency on the worker's resend of 'rest'). Both are caught by a person today; DraftCheck has no rule for either.\nDraftCheck.php (RULES const, carried with the file's first lines): add 2 rules: ['0180 \u00a74','A new numeric limit is a Thresholds setting (suggested default and reason, listed in LIMITS), never a constant in code'] and ['R7','The code does what the plan says; when the change alters a reply another component reads (the worker, a page), the draft names that side and ships it first or in the same release'].\ncheck(): after the scope loop, scan each change's NEW block for a newly added numeric constant (const NAME = <number>, or a literal assigned to a name matching /(BUDGET|LIMIT|MAX|SECS|TIMEOUT|CAP)/) absent from its OLD block; return ['questions','<file> adds the limit <NAME> in code: make it a Thresholds setting (decisions/0180 \u00a74)']. Pure, no new setting, so no Tier 4 ruling.\nsystem(): its text carries the new rules via RULES (no extra change expected; check the prompt names RULES' two new lines).\nTested by the apply session adding a tools/ test (DraftCheck::check with a NEW block that adds const BUDGET_SECS = 80 \u2192 'questions'; the same change reading the value from Thresholds \u2192 'pass'; an unchanged existing constant \u2192 'pass').\nFollow-up (not this release): the plan-vs-code contradiction (#864) can't be tested mechanically; the rule line is its only guard until the CEO's review reports a pattern.",
-   "n": 1935,
-   "at": "2026-12-10T13:22:17Z"
-  },
-  {
-   "session": "PM task call (887-261210132002)",
-   "id": 887,
    "record": {
     "kind": "files",
     "body": "app/lib/DraftCheck.php::check,system",
@@ -4279,7 +4271,19 @@
    },
    "n": 2334,
    "at": "2026-12-10T17:16:27Z"
+  },
+  {
+   "session": "PM task call (199-261210171501)",
+   "id": 199,
+   "record": {
+    "kind": "end",
+    "body": "gate filled; one question open",
+    "role": "PM task call",
+    "cost_usd": 0.3
+   },
+   "n": 2335,
+   "at": "2026-12-10T17:16:32Z"
   }
  ],
- "last_n": 2334
+ "last_n": 2335
 }
