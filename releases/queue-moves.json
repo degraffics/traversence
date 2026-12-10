@@ -3,14 +3,6 @@
   {
    "session": "PM task call (843-261210103802)",
    "id": 843,
-   "scope": "app/lib/StagingSync.php, app/scripts/staging_night_tick.php",
-   "build_brief": "Releases #469 and #473 fixed the collation error (1253) in StagingSync::passTable; the alarm stays because one failing table still ends the whole nightly run, and the next night's error isn't read. Changes: (1) app/lib/StagingSync.php::passTable: wrap each of its two key queries (live-vs-base, base-vs-live) in try/catch; on a throw, error_log table and message, put the message in the returned counts as 'error_sql' (count 1) and carry on with the keys found, so one table's SQL failure never stops the pass. (2) app/scripts/staging_night_tick.php: wrap each table's passTable call and followTables in try/catch (log table and message, continue); keep the failed tables and messages in the 'night' state (errors list) and echo them; exit non-zero only when every table failed, so Scheduler::run marks a partly good night as ran, which clears the alarm. Tested: the apply session adds tools/staging-tests/night_isolation.php (MariaDB, like collation.php): a table whose query fails leaves the other tables passed and the run counted done; a clean run still returns the same counts. Follow-up, not in this scope: if the first nightly run after release still shows a table error, a ticket for that table's own SQL (hashSql/keySql on that table's column types).",
-   "n": 1880,
-   "at": "2026-12-10T10:39:38Z"
-  },
-  {
-   "session": "PM task call (843-261210103802)",
-   "id": 843,
    "record": {
     "kind": "files",
     "body": "app/lib/StagingSync.php, app/scripts/staging_night_tick.php",
@@ -4310,7 +4302,18 @@
    },
    "n": 2279,
    "at": "2026-12-10T17:06:37Z"
+  },
+  {
+   "session": "PM task call (698-261210170501)",
+   "id": 698,
+   "record": {
+    "kind": "files",
+    "body": "none (read-only)",
+    "role": "PM task call"
+   },
+   "n": 2280,
+   "at": "2026-12-10T17:06:39Z"
   }
  ],
- "last_n": 2279
+ "last_n": 2280
 }
