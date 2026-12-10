@@ -3,13 +3,6 @@
   {
    "session": "PM task call (755-261210181002)",
    "id": 755,
-   "done_when": "Re-checks of api/auth/login.php:14,27-31, api/auth/change-password.php:24-28 with api/auth/email/request-change.php:29-34, and listing/api/leave.php:46,48,57 find each defect gone; tests prove repeated failures are refused; fixed on live, synced and byte-checked",
-   "n": 2659,
-   "at": "2026-12-10T18:11:27Z"
-  },
-  {
-   "session": "PM task call (755-261210181002)",
-   "id": 755,
    "adrs": [
     "0181"
    ],
@@ -4186,7 +4179,18 @@
    },
    "n": 3058,
    "at": "2026-12-10T19:46:05Z"
+  },
+  {
+   "session": "PM task call (10-261210194503)",
+   "id": 10,
+   "record": {
+    "kind": "question",
+    "body": "Ticket #10 touches no site file (app/, website/, trvgo/). The fix is the worker's load_batch in workers/crawler/crawler.py (line 465): retry once on timeout only, never on an HTTP answer; add 502/503/504 waits like GEOFABRIK_WAITS (line 3726), safe because OpenLoads::batch keeps batch results (loads-reply). Test: workers/crawler/tests/test_load_batches.py. Who decides: Project Manager - re-scope #10 as a worker (workers/crawler) ticket, or confirm no site change is wanted.",
+    "role": "PM task call"
+   },
+   "n": 3059,
+   "at": "2026-12-10T19:46:08Z"
   }
  ],
- "last_n": 3058
+ "last_n": 3059
 }
