@@ -1,21 +1,6 @@
 {
  "moves": [
   {
-   "id": 368,
-   "record": {
-    "kind": "result",
-    "body": "Batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J ended 2026-12-04T16:36:29.937738+00:00. Cost for this ticket's jobs: $0.0365. BLANK: 0.\nOutput: research/ai-results/tier4-0368/queue-truth.md.\n[queue-truth] VERDICT: pass-with-conditions\n\nI could not see control-console.php, TaskCall.php, TeamRunner.php or the SQL migration, so those are unreviewed. Findings:\n\n1. **No Undo for PmCommand::approve() (app/lib/PmCommand.php, approve())**: It writes pm_approvals and, through onEvent\u2192steer 'act', moves a Tier 3-4 ticket to Building. There is no revoke path. The ticket move is covered by \"\u270e Back to Planning\", but approved_at stays set, so approved() keeps returning true and the ticket re-clears the tier gate on the next dispatch. QueueDispatch::scope() also treats approved() as a bypass of the Tier 3/4/5"
-   },
-   "spend": {
-    "channel": "batch",
-    "usd": 0.0365,
-    "note": "batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J"
-   },
-   "session": "Batch (msgbatch_016xpnQWTx6KvpNVSMJ9ys6J)",
-   "n": 1060,
-   "at": "2026-12-04T16:36:44Z"
-  },
-  {
    "session": "Session (session_01CXLi5jC8obUH2bGgULWpCV)",
    "id": 367,
    "record": {
@@ -4231,7 +4216,18 @@
    },
    "n": 1459,
    "at": "2026-12-10T00:56:26Z"
+  },
+  {
+   "session": "PM task call (42-261210005502)",
+   "id": 42,
+   "record": {
+    "kind": "result",
+    "body": "Scope and brief set via queue.py plan; sections.php left out (needs no edit)",
+    "role": "PM task call"
+   },
+   "n": 1460,
+   "at": "2026-12-10T00:56:28Z"
   }
  ],
- "last_n": 1459
+ "last_n": 1460
 }
