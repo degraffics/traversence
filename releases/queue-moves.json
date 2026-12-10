@@ -1,16 +1,6 @@
 {
  "moves": [
   {
-   "id": 286,
-   "record": {
-    "kind": "start",
-    "body": "Batch msgbatch_01SLvSJ7PdaBiWnozNfdu29r submitted. Model(s): claude-haiku-5-5. Jobs: t286tmp. Estimated cost: $0.00 (--max-usd 0.50)."
-   },
-   "session": "Batch (msgbatch_01SLvSJ7PdaBiWnozNfdu29r)",
-   "n": 932,
-   "at": "2026-12-04T01:39:13Z"
-  },
-  {
    "id": 292,
    "record": {
     "kind": "start",
@@ -4292,7 +4282,18 @@
    "build_brief": "1 app/lib/FixFollow.php (new): onLive(PDO, array $release): open fix rows (kind='fix', cleared_at/undone_at NULL, rel = that release's name) are re-checked at once with the same gauge-state read control-console.php feeds forGauge as $now; passing: GaugeTasks::clearFix(); failing: GaugeTasks::triedFix(). Once per release (guard like ReleaseWatch::get/put), never throws, staging does nothing.\n2 app/lib/Releases.php goLive (near line 1552): a short try/catch hook calling FixFollow::onLive after ReleaseWatch::onLive, its line added with self::note.\n3 app/lib/GaugeTasks.php: clearFix(id, release) sets cleared_at, done_how 'Cleared: its check passed in #N', ControlLog line; triedFix(id, release) keeps the row open and sets done_how 'Fix tried in #N, still failing'; no new column or migration; forGauge keeps its by-itself clear.\n4 app/lib/Notify.php KINDS: one kind 'fix.followup' (level notice, to staff, Pulse) sent by FixFollow through Notify::send with thing = fix row id, so one notice per request (decisions/0176, 0172).\n5 app/admin/control-console.php tv_cbg_req: show done_how on an open row ('Fix tried in #N, still failing') and keep 'Cleared: its check passed' for cleared ones.\n6 app/ui/faq.md: R16 entry, request clears when its fix goes live, one notice.\nTest the apply session adds: tools/ gauge-tests/test_fix_followup (live passing clears + one notice; failing keeps open with the line; second call and staging send nothing; row without rel untouched). Follow-up, out of scope: the Request a fix press naming its release automatically (rel is set by the queue today). Earlier draft-8 only asked for files; no questions to answer.",
    "n": 1331,
    "at": "2026-12-10T00:21:22Z"
+  },
+  {
+   "session": "PM task call (8-261210002003)",
+   "id": 8,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/FixFollow.php, app/lib/Releases.php, app/lib/GaugeTasks.php, app/lib/Notify.php, app/admin/control-console.php, app/ui/faq.md",
+    "role": "PM task call"
+   },
+   "n": 1332,
+   "at": "2026-12-10T00:21:24Z"
   }
  ],
- "last_n": 1331
+ "last_n": 1332
 }
