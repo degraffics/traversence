@@ -1,0 +1,39 @@
+{
+    "id": 478,
+    "title": "A redraft carries why its last draft was sent back",
+    "why": "End-to-end test, 2026-12-10 07:05 UTC: the CEO returned #6's draft (r2) because it read OutsideServices::COMPANIES[k][3] as a URL when it is a list of [label, url] pairs; the redraft (r3) repeated the same mistake and spent #6's last draft, because DraftCheck::prompt carried only the ticket and its files, never the review's or the check's words. Now a redraft's prompt carries the newest 'Draft review: returned …' or non-pass 'Draft check: …' record on the ticket, under 'THE LAST DRAFT WAS SENT BACK, FOR THIS'. No visitor-visible change.",
+    "proposals": "",
+    "zip": "redraft-feedback.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DraftCheck.php": {
+            "sha": "f129e7914961a6e62c36c9bfac7b73e0d3f294ff9bc5eb2a49ec8867c2f7c534",
+            "size": 56756,
+            "live_was": "3c751ec8b99258e4584d7e254be76e4c32ec254434e4506ad67e0606337ba723"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "b59f2f0fafff295cbb2ee8f6cc0ce69dbe2fcd8f14daf70578ffd411c97910ac",
+            "size": 266980,
+            "live_was": "98e97e01caeb96f7b7d6bae6ba3882b5979f79b4aded17da4071162deae1e6fa"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T07:20:03+00:00",
+            "by": 0,
+            "msg": "Uploaded redraft-feedback.zip: 2 files."
+        }
+    ]
+}
