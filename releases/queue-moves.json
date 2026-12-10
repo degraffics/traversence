@@ -4,17 +4,6 @@
    "session": "PM task call (194-261204212402)",
    "id": 194,
    "record": {
-    "kind": "start",
-    "body": "verify task: scope names no paths; checking ticket state only",
-    "role": "PM task call"
-   },
-   "n": 1124,
-   "at": "2026-12-04T21:24:50Z"
-  },
-  {
-   "session": "PM task call (194-261204212402)",
-   "id": 194,
-   "record": {
     "kind": "result",
     "body": "Refused: plan names no paths and no Live release or check target; nothing to verify. Question for the Project Manager: which release or page shows the approval matrix live?",
     "role": "PM task call"
@@ -4286,7 +4275,15 @@
    },
    "n": 1523,
    "at": "2026-12-10T01:16:23Z"
+  },
+  {
+   "session": "PM task call (4-261210011502)",
+   "id": 4,
+   "scope": "app/lib/ControlDiagnose.php, app/lib/ControlRegister.php::dependsOn, app/admin/control-console.php::tv_cb_alarms,tv_cb_diagnose, website/js/admin-control.js, app/ui/faq.md",
+   "build_brief": "Diagnose (#4, 0171): one item's dependencies tested outside in; first failing step offers its fix. (1) app/lib/ControlDiagnose.php (new): steps(PDO,id) orders ControlRegister::dependsOn (services/workers, then nd: needs) outside in with each line's stored Preflight::results state (no live calls); first() returns the first non-ok step with its fix from ServiceHealth::fixOf / ControlAlarms::fixOf (R26, never a dead end), or Next when all ok. (2) app/lib/ControlRegister.php::dependsOn: append the item's own line as the last step only when it has none; order for existing callers unchanged. (3) app/admin/control-console.php::tv_cb_alarms,tv_cb_diagnose: tv_cb_alarms adds a Diagnose button to each issue (opens from any issue) next to its fix; new tv_cb_diagnose renders the steps one task at a time (R23), the failing step with its fix button, using the existing data-cb='check' action to re-test a step, so admin/api.php needs no change. (4) website/js/admin-control.js: open the Diagnose panel from the button, re-render the step after a check, show the next step on ok (no browser dialogs, R24). (5) app/ui/faq.md: a visitor-view line for Diagnose. Test: apply session adds tools/control-board-tests/diagnose-steps.php (order outside in, first failing step has a fix, all-ok gives Next, item with no deps gets its own line). Follow-up: Diagnose from the Modules page and a deep check beyond stored results are left to a later ticket. Earlier draft questions: none on file; control-console.php (370 KB) is carried by the two named functions only.",
+   "n": 1524,
+   "at": "2026-12-10T01:16:30Z"
   }
  ],
- "last_n": 1523
+ "last_n": 1524
 }
