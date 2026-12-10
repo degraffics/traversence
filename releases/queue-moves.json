@@ -3,17 +3,6 @@
   {
    "session": "PM task call (864-261210105502)",
    "id": 864,
-   "record": {
-    "kind": "start",
-    "body": "Plan step started",
-    "role": "PM task call"
-   },
-   "n": 1888,
-   "at": "2026-12-10T10:56:17Z"
-  },
-  {
-   "session": "PM task call (864-261210105502)",
-   "id": 864,
    "scope": "app/lib/Preflight.php, app/lib/ControlAlarms.php",
    "build_brief": "The ticket's words name only the W3 part (ControlAlarms::partName), not which alarm; the live alarm row isn't in the mirror, so the brief targets W3's own lines. 1) Preflight.php 'sources' need (line ~79) reads ours(source_facts): empty or stale raises 'Sources read regularly (W3)' red, which stays down on a fresh or idle store; change ours() and that need so an empty source_facts table is 'na/waits' (its fallback is 'waits') when the crawler line rw:crawler is ok, and only a table that is missing or stale past its days is red. 2) ControlAlarms.php (w3:offregion raise, ~line 1363, and the clear path): the warning must clear once off-region sources are paused or read; check it closes itself instead of repeating. 3) Alarm text names the cause and one action so the ticket words are specific. Tested by the apply session adding tools/ test (preflight W3 sources: empty table is not red; alarm clears and is not re-raised within a day). Follow-up: if the live alarm is another key (check control_alarms for proc W3), the apply session records a question 'Split the ticket' rather than guessing.",
    "n": 1889,
@@ -4310,7 +4299,19 @@
    },
    "n": 2287,
    "at": "2026-12-10T17:07:18Z"
+  },
+  {
+   "session": "PM task call (6-261210170503)",
+   "id": 6,
+   "record": {
+    "kind": "end",
+    "body": "ended: PR not opened (GitHub error), per 0182 \u00a72.4 no retry",
+    "role": "PM task call",
+    "cost_usd": 0.5
+   },
+   "n": 2288,
+   "at": "2026-12-10T17:07:20Z"
   }
  ],
- "last_n": 2287
+ "last_n": 2288
 }
