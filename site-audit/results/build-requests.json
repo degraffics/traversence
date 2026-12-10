@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T18:40:29.200Z",
+ "at": "2026-12-10T18:42:33.047Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -835,11 +835,9 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "app/lib/VendorDefaultAccount.php (new): vendorAccount(pdo,name):[id,label]|null; read-only lookup of the Vendor via QuickBooksPay::call GET query (name cleaned as createBill does), default expense ref only from fields the sandbox returns, then GET account/<id>, Active required, label 'number · name'; mock env returns a fixed pair; any Throwable = null. app/lib/VendorBills.php::toQuickBooks: inside withEnv ask the helper first, else self::account(); event/qb_account text says vendor's own or the setting. settingsCard: one line saying a vendor's own category is used first. createBill unchanged. Test the apply session adds: tools/order-tests/m1b.php (mock: vendor pair first; null falls back to setting; error falls back). Left out: app/ui/faq.md (524 KB markdown with no functions to name; the entry for the R16 rule is a follow-up ticket or the apply session's, staff-only change so no visitor text is needed now); the 'Posts to' note in website/admin/client-order.php is a follow-up; the sandbox confirmation needs a person.",
-   "session": "",
+   "session": "PM task call (21-261210184132)",
    "returned": "Returned to the queue Dec 10, 06:26 UTC: PM task call (21-261210062504) was silent on it.",
-   "help": [
-    "Help request: task call 21-261210182219 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
@@ -10720,6 +10718,66 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 907,
+   "at_utc": "2026-12-10T18:42:04Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "Release #507 (Design calls (sent again): the UI/UX designer's mockup and the specialists' revi) withdrew itself: send its fixed build",
+   "what": "Release #507 (Design calls (sent again): the UI/UX designer's mockup and the specialists' revi) withdrew itself: send its fixed build",
+   "was": "task",
+   "why": "Withdrawn by itself: its checks on staging failed (Before and after (advocates): 2 problems: Design rules (brand, table standard, folds, contrast, type, reading level): Text contrast 4.5:1, large text 3:1 (css-theme-brand.md): 1 more: 4.26:1 #ffffff on #c85a17: 99+; 4.26:1 #ffffff on #c85a17: 1 (exe Its builder sends a fixed build as a new name (-2) with \"replaces\" (builder-playbook §3). Record: h",
+   "source": "the release watch (#200)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "it-manager",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 908,
+   "at_utc": "2026-12-10T18:42:04Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "Release #509 (The admin rail's count badges meet 4.5:1 (#903, help plan G14 part 1)) withdrew itself: send its fixed build",
+   "what": "Release #509 (The admin rail's count badges meet 4.5:1 (#903, help plan G14 part 1)) withdrew itself: send its fixed build",
+   "was": "task",
+   "why": "Withdrawn by itself: its checks on staging failed (Before and after (advocates): 2 problems: Done when: what the ticket asked for: The rail's count badges read at 4.5:1 or more: \".ta-rail\" isn't on the page (executive, /admin/config/thresholds, desktop) · https://github.com/degraffics/traversence/ac Its builder sends a fixed build as a new name (-2) with \"replaces\" (builder-playbook §3). Record: h",
+   "source": "the release watch (#200)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "it-manager",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 908 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -11232,13 +11290,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1522,
+   "agent": 1523,
    "escalation": 90,
-   "substitution": 410,
+   "substitution": 411,
    "person": 211,
    "governance": 114
   },
-  "agent_share": 0.753,
+  "agent_share": 0.752,
   "days": [
    {
     "day": "2026-11-27",
@@ -11346,9 +11404,9 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1255,
+    "agent": 1256,
     "escalation": 90,
-    "substitution": 168,
+    "substitution": 169,
     "person": 0,
     "governance": 105
    }
@@ -11366,7 +11424,7 @@
     "role": "Accounting Manager",
     "agent": 0,
     "escalation": 10,
-    "substitution": 53,
+    "substitution": 54,
     "person": 37,
     "governance": 20
    },
@@ -11436,7 +11494,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1265,
+    "agent": 1266,
     "escalation": 42,
     "substitution": 279,
     "person": 68,
@@ -11758,7 +11816,7 @@
     "role": "Accounting Manager",
     "agent": 0,
     "escalation": 10,
-    "substitution": 14,
+    "substitution": 15,
     "person": 0,
     "governance": 20
    },
@@ -11828,7 +11886,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1071,
+    "agent": 1072,
     "escalation": 42,
     "substitution": 113,
     "person": 0,
@@ -11881,6 +11939,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 21,
+    "at_utc": "2026-12-10T18:41:32Z",
+    "who": "Builder (session_01CXLi5k5bBQkqHgntT39Huz)",
+    "step": "answer",
+    "role": "Accounting Manager"
+   },
    {
     "ticket": 224,
     "at_utc": "2026-12-10T18:31:54Z",
@@ -12048,13 +12113,6 @@
     "who": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
     "step": "result",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 370,
-    "at_utc": "2026-12-10T16:53:47Z",
-    "who": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
-    "step": "result",
-    "role": "System Architect"
    }
   ]
  }
