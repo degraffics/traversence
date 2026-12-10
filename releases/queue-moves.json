@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kuTWWtPsowHsGiy4G)",
-   "id": 628,
-   "record": {
-    "kind": "result",
-    "body": "Verified live: release #494 (r628-queue-advance) live 11:00:10, synced by 11:04. 11:04:57 #22 and #42 moved Implementation \u2192 Confirmation, #744 at 11:04:58. #42's verify call ran (pm-task 48531708721). #22 has none by design: claimed by Session (session_01CXLi5je9Ea5zmykToj2ty9) since 09:21, TaskCall::onLive leaves a claimed ticket to its session. Drafting running: fast drafts #842/#843 10:40, collect call #843 11:10. Hand-off: handoffs/ticket-628-queue-advance.md.",
-    "role": "Builder"
-   },
-   "n": 1911,
-   "at": "2026-12-10T11:21:12Z"
-  },
-  {
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "id": 22,
    "free": true,
@@ -4304,7 +4293,14 @@
    "goal": "Protects against a live harm: a data migration reported as run that never ran (release #284's seed, decisions/0162 note 2026-11-25) leaves live data missing; the runner counts a file run only by its own db_updates_log entry (R5; decisions/0162 \u00a74 and note 2026-12-10).",
    "n": 2310,
    "at": "2026-12-10T17:11:21Z"
+  },
+  {
+   "session": "PM task call (877-261210171002)",
+   "id": 877,
+   "done_when": "decisions/0162's 2026-12-10 note (release #490, live) is confirmed in DbUpdates: a data file is never marked applied because its tables exist, and the zip check's refusal of such a file is either built or ruled out; #697 can then move on.",
+   "n": 2311,
+   "at": "2026-12-10T17:11:23Z"
   }
  ],
- "last_n": 2310
+ "last_n": 2311
 }
