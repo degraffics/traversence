@@ -1,0 +1,41 @@
+{
+    "id": 512,
+    "title": "Help plan G17 data fix: the help requests of planning calls that ended on their question, answered",
+    "why": "Help plan G17 (releases/help-plan.json; #628), the data fix after taskcall-g17-628.zip. Answers only the \"Help request: task call <call> ended (failed)\" rows on G17's 14 tickets (84, 86, 199, 222, 224, 637, 702, 752, 753, 761, 800, 801, 802, 864) whose call was a scope or collect call that recorded its own question. A real failure's request, a verify's or apply's, escalations, the calls' own questions and every other ticket are left open. Backed up first: help_g17_answered (classed own in staging-tables.php) keeps each row's id, ticket, call and answered_at before; safe to run twice. Undo, written in the migration: UPDATE control_ticket_sessions s JOIN help_g17_answered b ON b.id = s.id SET s.answered_at = b.was_answered_at WHERE s.answered_at = b.at. Tests: tools/queue-dispatch-tests/question-verdict.php's data-fix part (scope, backup, twice, Undo; MariaDB). Staff-only records: no page or FAQ change.",
+    "proposals": "",
+    "zip": "taskcall-g17-data.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/migrations/2026-12-10-help-g17-question-asks.sql": {
+            "sha": "aa1d3fec96ab7e9744bf46125e69cfe1231455eb784ce3d93e0a62c7d9cf1475",
+            "size": 2581,
+            "live_was": null
+        },
+        "app/lib/staging-tables.php": {
+            "sha": "4e8b12283d9910d3b85b067cfd5e8d94fe742d2bba6141bd477d946f31f8eb55",
+            "size": 34476,
+            "live_was": "f53163ebe02e5e11e35eae579c94f54876022a619766fd93da004390a42346ba"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-10-help-g17-question-asks.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T18:41:15+00:00",
+            "by": 0,
+            "msg": "Uploaded taskcall-g17-data.zip: 2 files."
+        }
+    ]
+}
