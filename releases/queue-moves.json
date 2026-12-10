@@ -1,39 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 628,
-   "record": {
-    "kind": "incident",
-    "body": "R3: COLLECT_DAY_MAX 12 cited 'Jason 2026-12-09' with no ruling behind it (handoffs/2026-12-09-plan-step.md: 6 to 12 by the builder, session_01CXLi5hGKmCmq149Y921iW6). Evidence: sync-app/lib/DraftCheck.php line 318 (before release #464). Action: removed on Jason's ruling of 2026-12-09 ~23:55 UTC; a cited source must be real.",
-    "role": ""
-   },
-   "n": 1343,
-   "at": "2026-12-10T00:25:01Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 628,
-   "record": {
-    "kind": "incident",
-    "body": "R3/0163: the CEO session (session_01CXLi5ikaekh9wqHbiZfE3e) set limits as decided in code: MAX_FILE_BYTES 160000, MAX_CARRY_BYTES 300000 (release #463), COLLECT_PER_DAY 3 (release #462), instead of Thresholds settings or a suggestion. Also proposed a new 'cite a source' rule where 0163/0171 already set the answer. Action: those values go to Thresholds settings with Jason's ruling; size limit reconsidered (only the model's context window and the AI cap are real bounds).",
-    "role": ""
-   },
-   "n": 1344,
-   "at": "2026-12-10T00:25:04Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jkZhGGQL7dk8GH5ZB)",
-   "id": 628,
-   "record": {
-    "kind": "decision",
-    "body": "Excerpt build: no new limit set. An excerpt carries the named functions (each from its docblock to its closing brace) and the file's first 40 lines (the CEO's #628 brief); the brief's 'at most ~6' functions is wording only, not enforced: what is carried is bounded only by MAX_FILE_BYTES (160 KB a file) and MAX_CARRY_BYTES (300 KB a draft), CEO 2026-12-09. Suggest a change to decisions/0182 \u00a72.1: cap a draft at 6 named functions a file, because the brief already asks for ~6 and a cap would make it a check, not a hope.",
-    "role": "Builder"
-   },
-   "n": 1345,
-   "at": "2026-12-10T00:25:28Z"
-  },
-  {
    "session": "PM task call (21-261210002502)",
    "id": 21,
    "record": {
@@ -4265,7 +4232,34 @@
    },
    "n": 1742,
    "at": "2026-12-10T07:19:50Z"
+  },
+  {
+   "cmd": "stage",
+   "id": 284,
+   "stage": "confirmation",
+   "note": "Release #477 (ba-signin-284.zip) Live; its before-and-after look passed; synced in 53c71b8 (Sync: 2026-12-10 07:20 UTC), BeforeAfter.php and Thresholds.php byte-identical to the build. Check side in main via PR #2132 (9717f03).",
+   "session": "Builder (session_01CXLi5h6ZtjcbYNUFK1Lsb4)",
+   "n": 1743,
+   "at": "2026-12-10T07:20:53Z"
+  },
+  {
+   "cmd": "record",
+   "id": 284,
+   "kind": "outcome",
+   "note": "Done: (1) sign-in requests that can't reach staging are tried again (Thresholds ba_signin_tries 3, ba_signin_wait_s 20), still unreachable = 'couldn't judge', never 'can't sign in after'; a site refusal or 5xx still blocks. (2) A before look missing a sign-in in both passes is taken again as a before look (ba_before_looks 2); the second before look stands in for the first. (3) staffIn no longer throws when the page navigates. Tier 4 (CTO) asked to authorize the three defaults (move 1725). Tests: signin-reach 25, before-retake 11, fixture 50, pipeline 22, ruling1 42. Handoff: handoffs/ticket-284-staging-signin.md. #283 and #656 are the same failure: closed by this fix.",
+   "session": "Builder (session_01CXLi5h6ZtjcbYNUFK1Lsb4)",
+   "n": 1744,
+   "at": "2026-12-10T07:20:53Z"
+  },
+  {
+   "cmd": "record",
+   "id": 284,
+   "kind": "end",
+   "note": "Builder session_01CXLi5h6ZtjcbYNUFK1Lsb4 hands off at a handoff point: release live, synced, claims to be released by the delivery check.",
+   "session": "Builder (session_01CXLi5h6ZtjcbYNUFK1Lsb4)",
+   "n": 1745,
+   "at": "2026-12-10T07:20:53Z"
   }
  ],
- "last_n": 1742
+ "last_n": 1745
 }
