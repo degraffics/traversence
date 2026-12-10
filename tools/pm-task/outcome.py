@@ -27,6 +27,9 @@ STALE = re.compile(r'fingerprint\b.{0,160}?(?:live file is [0-9a-f]{16}|(?:doesn
 # #628 (CEO, 2026-12-10: #21's verify, run 48598266078, posted "no execution file" and opened a help request when the job's sign-in
 # couldn't reach the site): the words TaskCall::machinery reads as 'site-unreachable' (not counted; the verify is called again).
 MACHINERY_SITE = 'the machinery: the live site could not be read by the job\'s live read (3 tries over about 4 minutes); no session was called'
+# help plan G25: live-read.mjs exit 2, the site answered but the reader found no tickets (#506 renamed the queue's sections and
+# four calls read as the site's outage): TaskCall::machinery reads 'live-read-empty' (no retry, a ticket for the Release & QA lead).
+MACHINERY_READER = 'the machinery: the job\'s live read reached the site but its reader found no tickets (live-read-empty; live-read.mjs exit 2); no session was called'
 
 
 def stale(kind, status, line):
@@ -93,11 +96,20 @@ def truth(kind, status, line, zipname, sha, why=''):
     return 'done', '%s · %s reached releases/inbox on main (%s)' % (line, zipname, sha)
 
 
+def unlanded(kind, status, line, zipname, sha, why=''):
+    """Pure (help plan G24): a failed apply that named a zip which never reached main says so, so the site doesn't count its
+    release move (TaskCall::NOT_ON_MAIN: the ticket goes back to Building); anything else is as it was."""
+    if kind != 'apply' or status == 'done' or not zipname or sha or 'is not in releases/inbox on main' in (line or ''):
+        return status, line
+    return status, '%s · %s is not in releases/inbox on main (%s)' % (line, zipname, why or 'its PR not merged')
+
+
 def post_argv(env, landed=None):
     """landed: (zip, sha on main) for an apply, read from main by post; None reads nothing (a test, or not an apply)."""
     status, line = final(env.get('JOB_RESULT', ''), env.get('STATUS', ''), env.get('LINE', ''))
     if landed is not None:
         status, line = truth(env.get('KIND', ''), status, line, landed[0], landed[1], env.get('LAND_WHY', ''))
+        status, line = unlanded(env.get('KIND', ''), status, line, landed[0], landed[1], env.get('LAND_WHY', ''))
     return ['python3', 'tools/page-audit/queue.py', 'record', env['TICKET'], 'outcome', '--as', env['AS'],
             '--note', note(env['CALL'], status, line, env.get('RUN_URL', ''))]
 
@@ -110,9 +122,10 @@ def main(argv):
             sys.exit('Refused: ' + why)
         return 0
     if cmd == 'read':
-        if os.environ.get('KIND') == 'verify' and os.environ.get('READ_OK') == '0':
-            # #628: the site not answering the job's live read is the machinery's (TaskCall::machinery 'site-unreachable'), not the ticket's
-            status, line = 'failed', MACHINERY_SITE
+        if os.environ.get('KIND') == 'verify' and os.environ.get('READ_OK') in ('0', '2'):
+            # #628: the site not answering the job's live read is the machinery's (TaskCall::machinery 'site-unreachable'), not the ticket's;
+            # help plan G25: a reader that reached the site and found nothing is its own type ('live-read-empty')
+            status, line = 'failed', MACHINERY_READER if os.environ.get('READ_OK') == '2' else MACHINERY_SITE
             out = os.environ.get('GITHUB_OUTPUT')
             text = 'status=%s\nline=%s\n' % (status, line)
             open(out, 'a').write(text) if out else print(text, end='')

@@ -109,6 +109,29 @@ $c2 = (string) $pdo->query("SELECT session FROM control_gauge_tasks WHERE id = 2
 $out(21, $c2, $mm[1] ?? 'x', 'failed', $site);
 $t('the second since the last resolution: a help request (still not counted as the ticket\'s failure)', $openQ(21, 'Help request%') === 1 && TaskCall::failures($pdo, 21) === 0 && count($sent) === 1);
 
+// ---- G25 (#925): a live-read reader fault is its own machinery type, never "the live site could not be read"
+$add(370, ['stage' => 'confirmation']);
+$reader = "the machinery: the job's live read reached the site but its reader found no tickets (live-read-empty; live-read.mjs exit 2); no session was called";
+$t('G25: machinery() types MACHINERY_READER as live-read-empty, never site-unreachable', TaskCall::machinery($reader) === 'live-read-empty' && TaskCall::machinery($site) === 'site-unreachable' && in_array('live-read-empty', TaskCall::MACHINERY, true) && isset(Corrections::TYPES['live-read-empty']));
+$sent = []; $as = $call(370, 'verify', '370-261210180200'); $out(370, $as, '370-261210180200', 'failed', $reader);
+$t('… no retry, no help request, not counted, said on the ticket', !array_filter($sent, fn ($x) => (int) ($x['ticket'] ?? 0) === 370) && $openQ(370, 'Help request%') === 0 && TaskCall::failures($pdo, 370) === 0 && $rec(370, '%reader found no tickets: the machinery%live-read-empty%') === 1, [count($sent), $sent[0]['ticket'] ?? null, $sent[0]['kind'] ?? null, $openQ(370, 'Help request%'), TaskCall::failures($pdo, 370)]);
+$t('… its incident typed live-read-empty', (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = 370 AND kind = 'incident' AND etype = 'live-read-empty'")->fetchColumn() === 1);
+$add(744, ['stage' => 'confirmation']); $as = $call(744, 'verify', '744-261210181500'); $out(744, $as, '744-261210181500', 'failed', $reader);
+$rt = $pdo->query("SELECT id, owner FROM control_gauge_tasks WHERE what LIKE 'The task calls% live read reaches the site but its reader finds no tickets%' AND cleared_at IS NULL")->fetchAll(PDO::FETCH_ASSOC);
+$t('… one ticket for the Release & QA Engineering Lead, the same one for the next call\'s fault', count($rt) === 1 && $rt[0]['owner'] === TaskCall::READER_OWNER && $rec(744, '%task #' . (int) ($rt[0]['id'] ?? 0) . '%') === 1, $rt);
+
+// ---- G24 (#925): an apply whose zip never reached main: its release move doesn't count
+$add(6, ['stage' => 'implementation']); $pdo->exec("UPDATE control_gauge_tasks SET rel = 'paid-ledger-6.zip' WHERE id = 6");
+$as = $call(6, 'apply', '6-261210170503'); $out(6, $as, '6-261210170503', 'failed', 'RESULT: fail — PR create failed twice · paid-ledger-6.zip is not in releases/inbox on main (no PR merged)');
+$r6 = $pdo->query("SELECT stage, rel FROM control_gauge_tasks WHERE id = 6")->fetch(PDO::FETCH_ASSOC);
+$t('G24: back to Building, its release cleared, the reason on the ticket', $r6['stage'] === 'building' && $r6['rel'] === '' && $rec(6, '%release not in main: paid-ledger-6.zip never reached releases/inbox on main%') >= 1, $r6);
+$t('… the apply\'s failure still goes the normal way (counted, its help request)', TaskCall::failures($pdo, 6) === 1 && $openQ(6, 'Help request%') === 1);
+$add(66, ['stage' => 'implementation']); $pdo->exec("UPDATE control_gauge_tasks SET rel = 'other-66.zip' WHERE id = 66");
+$as = $call(66, 'apply', '66-1'); $out(66, $as, '66-1', 'failed', 'RESULT: fail — tests failed');
+$r66 = $pdo->query("SELECT stage, rel FROM control_gauge_tasks WHERE id = 66")->fetch(PDO::FETCH_ASSOC);
+$t('… a failed apply whose zip is on main (nothing said) keeps its stage and release', $r66['stage'] === 'implementation' && $r66['rel'] === 'other-66.zip', $r66);
+$t('… the apply brief says the zip counts only once on main', str_contains(TaskCall::briefFrom(['id' => 6, 'what' => 'x', 'goal' => '', 'done_when' => ''], 'apply', null, [], '6-1', TaskCall::AS_PREFIX . '6-1)', "a goal\n"), 'It counts only once the zip is on main'));
+
 // ---- G20: the fence
 $t('fenceWhy: the Founder\'s ticket gets no apply, scope, collect or approve call; a verify of what is live still runs', TaskCall::fenceWhy('apply', 'A build reached a public page', 'build') !== '' && TaskCall::fenceWhy('scope', 'x', '') !== '' && TaskCall::fenceWhy('collect', 'x', '') !== '' && TaskCall::fenceWhy('verify', 'x', '') === '');
 $t('… an apply waits while briefFor says "founder"; other kinds and a "build" brief don\'t', TaskCall::fenceWhy('apply', null, 'founder') !== '' && TaskCall::fenceWhy('scope', null, 'founder') === '' && TaskCall::fenceWhy('apply', null, 'build') === '');

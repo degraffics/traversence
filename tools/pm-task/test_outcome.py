@@ -105,6 +105,36 @@ class SiteUnreachable(unittest.TestCase):
             os.environ.pop('READ_OK'); os.environ.pop('KIND')
         self.assertIn('status=failed', buf.getvalue()); self.assertIn('live site could not be read', buf.getvalue())
 
+    def test_reader_fault_is_its_own_type(self):   # help plan G25: live-read.mjs exit 2 is never 'the live site could not be read'
+        import io, contextlib
+        os.environ.update(KIND='verify', READ_OK='2'); os.environ.pop('GITHUB_OUTPUT', None)
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                o.main(['read', ''])
+        finally:
+            os.environ.pop('READ_OK'); os.environ.pop('KIND')
+        self.assertIn('status=failed', buf.getvalue()); self.assertIn('reader found no tickets', buf.getvalue())
+        self.assertIn('live-read-empty', buf.getvalue()); self.assertNotIn('live site could not be read', buf.getvalue())
+
+
+class Unlanded(unittest.TestCase):   # help plan G24: a failed apply's zip that never reached main is said, so its release move doesn't count
+    def test_failed_apply_names_the_unlanded_zip(self):
+        s, l = o.unlanded('apply', 'failed', 'tests failed', 'paid-ledger-6.zip', '', 'PR create failed')
+        self.assertEqual(s, 'failed'); self.assertIn('paid-ledger-6.zip is not in releases/inbox on main (PR create failed)', l)
+
+    def test_others_untouched(self):
+        self.assertEqual(o.unlanded('apply', 'failed', 'x', 'v.zip', 'abc1234'), ('failed', 'x'))   # it landed
+        self.assertEqual(o.unlanded('apply', 'failed', 'x', '', ''), ('failed', 'x'))               # no zip named
+        self.assertEqual(o.unlanded('verify', 'failed', 'x', 'v.zip', ''), ('failed', 'x'))
+        self.assertEqual(o.unlanded('apply', 'done', 'x', 'v.zip', ''), ('done', 'x'))              # truth() already said it
+
+    def test_post_argv_says_it_once(self):
+        env = dict(GOOD, JOB_RESULT='success', STATUS='failed', LINE='tests failed', RUN_URL='u', LAND_WHY='PR #9 not merged', KIND='apply')
+        self.assertEqual(o.post_argv(env, ('v.zip', ''))[-1].count('is not in releases/inbox on main'), 1)
+        env['STATUS'] = 'done'
+        self.assertEqual(o.post_argv(env, ('v.zip', ''))[-1].count('is not in releases/inbox on main'), 1)
+
 
 class Asked(unittest.TestCase):   # help plan G17: a planning call's question is its result
     def test_question_is_asked(self):
