@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (11-261210003502)",
-   "id": 11,
-   "record": {
-    "kind": "start",
-    "body": "plan call start",
-    "role": "PM task call"
-   },
-   "n": 1374,
-   "at": "2026-12-10T00:35:57Z"
-  },
-  {
    "session": "PM task call (374-261210003502)",
    "id": 374,
    "record": {
@@ -4262,7 +4251,18 @@
    },
    "n": 1773,
    "at": "2026-12-10T08:14:47Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 8,
+   "record": {
+    "kind": "decision",
+    "body": "Draft review: returned \u2014 site-draft-8-r2: 'gone from the list = passed' clears fix rows on a failed read. ControlGauges::detail($pdo, $kind, $id) returns ?array (null when it can't read, ControlGauges.php ~265), so a null or empty list makes every row 'gone' and clears every open fix row of the release as passed. Keep forGauge's rule (GaugeTasks.php ~449): clear only when the item is in the list now and its bucket differs; an item missing from the list, or a list that didn't load, leaves the row open (not 'tried' either), and the notice says how many couldn't be checked. Checked as right: SiteHealth::open, Staging::here, site_release_settings (k, v) as Releases uses it; the moved functions are verbatim. QUESTIONS: leave the section out when there are none (not 'none').",
+    "role": "CEO"
+   },
+   "n": 1774,
+   "at": "2026-12-10T08:15:10Z"
   }
  ],
- "last_n": 1773
+ "last_n": 1774
 }
