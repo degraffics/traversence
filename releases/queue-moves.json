@@ -4,17 +4,6 @@
    "session": "PM task call (222-261210175002)",
    "id": 222,
    "record": {
-    "kind": "question",
-    "body": "Which mechanism forces the reset? revert.php's own comment contradicts itself (password_hash lock 'too destructive', then 'rely on session invalidation + forgot-password flow'); no decision sets it (searched decisions/, faq.md, handoffs/: 0012 only names email_revert and session_version; the 'Section 20.1' it cites is not in decisions/). Options: (a) set a must_reset flag checked at login, (b) invalidate password_hash and send the forgot-password link, (c) accept session invalidation only and correct the comment. Suggest a change to decisions/0012: record the choice. Decider: Tier 4 security executive (high-risk auth area, R20). #227 touches the same file; sequence after it.",
-    "role": "PM task call"
-   },
-   "n": 2523,
-   "at": "2026-12-10T17:51:36Z"
-  },
-  {
-   "session": "PM task call (222-261210175002)",
-   "id": 222,
-   "record": {
     "kind": "result",
     "body": "Goal and decisions 0012,0181 filled; Done when was already written, left. Open: reset mechanism undecided (question recorded).",
     "role": "PM task call"
@@ -4140,7 +4129,18 @@
    "done_when": "ClientOrders::recordPayment (sync-app/lib/ClientOrders.php:2184) takes the tv-pay-<oid> lock like lines 937/1721/1774; one payment never posts twice and two identical real payments are both kept (dedupe key no longer the minute-bucket hash of cents|method|ref); a charged card always has its order_ledger row even if received() throws; re-checks of ClientOrders.php:2184-2194, :2193,2194,2202 and :1735,1738,1744 find the defects gone",
    "n": 2922,
    "at": "2026-12-10T19:16:11Z"
+  },
+  {
+   "session": "PM task call (759-261210191502)",
+   "id": 759,
+   "adrs": [
+    "0178",
+    "0180",
+    "0182"
+   ],
+   "n": 2923,
+   "at": "2026-12-10T19:16:13Z"
   }
  ],
- "last_n": 2922
+ "last_n": 2923
 }
