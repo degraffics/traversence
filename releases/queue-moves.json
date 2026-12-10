@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-   "id": 292,
-   "record": {
-    "kind": "result",
-    "body": "Per the session manager: pm-task.yml's mirror checkout now uses the existing secret MIRROR_READ_TOKEN (read-only, as in beforeafter.yml) instead of SYNC_REPO_TOKEN; a task that must change the mirror sends through releases/inbox via send.py. No new secret is needed.",
-    "role": "Builder"
-   },
-   "n": 956,
-   "at": "2026-12-04T01:54:46Z"
-  },
-  {
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "id": 286,
    "record": {
@@ -4300,7 +4289,18 @@
    "build_brief": "Live mirror still has Undo on acknowledgements (the no-undo build, handoffs/no-undo.md, never reached live), so the change is real. Earlier draft only asked questions; answers: Undo exists today (board row, module card, Pulse Reopen, API); delete the buttons, keep ControlAlarms::unack() for the r3a test (no edit to it); the state line shows after an acknowledgement only; surfaces = board row, module card, Pulse; ack is final (Undo the Resolve stays: it is an action).\n1. app/admin/control-console.php tv_cb_alarms (~l.677): drop the $btn('unack','Undo') branch; when acknowledged show no button and put 'Seen by <ack_name>, <time>' (tv-time, R27) as the info state line; keep Acknowledge/Seen buttons and the whole-workflow rule.\n2. app/admin/module-cards.php (~l.555): when ack_at is set, add no tv_mc_btn('unack', ...); the 'seen by X' count stays.\n3. app/lib/Pulse.php mark() case 'undo' (~l.1136): Reopen reopens the case only; remove the ControlAlarms::unack call.\n4. website/admin/api.php (~l.214): remove the 'unack' action (refuse with a plain message if called), so no path un-acknowledges.\n5. app/ui/faq.md: say an acknowledgement shows who saw it and when, and is not undone (R16).\nTest the apply session adds: tools/control-board-tests/no-undo.php (no 'unack' button on board row or card, 'Seen by X' line present, Pulse Reopen keeps ack_at, API unack refused); update board-views.php D5 and module-cards.php tests. Follow-up: delete ControlAlarms::unack() and its r3a test once nothing calls it.",
    "n": 1355,
    "at": "2026-12-10T00:26:19Z"
+  },
+  {
+   "session": "PM task call (21-261210002502)",
+   "id": 21,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/VendorDefaultAccount.php, app/lib/VendorBills.php, faq.md",
+    "role": "PM task call"
+   },
+   "n": 1356,
+   "at": "2026-12-10T00:26:23Z"
   }
  ],
- "last_n": 1355
+ "last_n": 1356
 }
