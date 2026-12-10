@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (8-261210011002)",
-   "id": 8,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/FixFollow.php, Releases.php::goLive, GaugeTasks.php, control-console.php::tv_cbg_bucket,tv_cbg_finding,tv_cbg_dev",
-    "role": "PM task call"
-   },
-   "n": 1507,
-   "at": "2026-12-10T01:11:51Z"
-  },
-  {
    "session": "PM task call (13-261210011001)",
    "id": 13,
    "record": {
@@ -4246,7 +4235,18 @@
    "build_brief": "Changes: (1) app/lib/StagingSync.php::passTable: wrap each of the two key queries (live-vs-base, base-vs-live) in try/catch; on a throw error_log table and message, add 'error_sql' (int count) to the returned counts, and carry on with the keys found, so one table's SQL failure never stops the pass. (2) app/scripts/staging_night_tick.php: wrap each passTable call and each followTables call in try/catch (log table and message, continue); keep failed tables and messages in the 'night' state (errors list) and echo them; exit non-zero only when every table failed, so a partly good night is marked ran and the alarm clears. Answers: no open questions. Test: the apply session adds tools/staging-tests/night_isolation.php (one table's query throws, the rest still pass, state holds the errors, exit 0; all tables fail, exit 1). Follow-up: none.",
    "n": 1906,
    "at": "2026-12-10T11:17:55Z"
+  },
+  {
+   "session": "PM task call (843-261210111502)",
+   "id": 843,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/StagingSync.php::passTable, app/scripts/staging_night_tick.php",
+    "role": "PM task call"
+   },
+   "n": 1907,
+   "at": "2026-12-10T11:18:00Z"
   }
  ],
- "last_n": 1906
+ "last_n": 1907
 }
