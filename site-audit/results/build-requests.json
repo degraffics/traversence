@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T23:01:14.675Z",
+ "at": "2026-12-10T23:02:42.722Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -5372,7 +5372,7 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (704-261210230119)",
    "returned": "Returned to the queue Dec 10, 23:00 UTC: PM task call (704-261210225923) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -5399,8 +5399,8 @@
    "stage": "planning",
    "tier": 5,
    "build_brief": "",
-   "session": "PM task call (705-261210230047)",
-   "returned": "Returned to the queue Dec 10, 22:59 UTC: PM task call (705-261210225807) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 23:02 UTC: PM task call (705-261210230047) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -5408,29 +5408,9 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8) · Tier 5: a Founder ruling first (decisions/0180 §3)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/705/705-261210225807-1280.png design/mockups/705/705-261210225807-390.png design/mockups/705/705-261210225807.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 705 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/705/705-261210225807-1280.png design/mockups/705/705-261210225807-390.png design/mockups/705/705-261210225807.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 705 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/705/705-261210225807-1280.png design/mockups/705/705-261210225807-390.png design/mockups/705/705-261210225807.html) for the simplicity veto and the brand's voice; record it: queue.py design 705 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/705/705-261210225807-1280.png design/mockups/705/705-261210225807-390.png design/mockups/705/705-261210225807.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 705 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-guest",
-     "name": "Guest advocate (A1)",
-     "ask": "Review the mockup (design/mockups/705/705-261210225807-1280.png design/mockups/705/705-261210225807-390.png design/mockups/705/705-261210225807.html) for the page as a visitor signed out sees it; record it: queue.py design 705 review --role advocate-guest --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: 1280 and states are good (brand tokens, dashed change outlines, SVG icons, no dialogs, failure/empty/recovery drawn). Change: the 390 card list shows only 7 of the 9 sample tickets: #805 On hold and #807 Live have no card, and the order differs from the table (#802 Ready sits after #806). Draw all nine cards in the table's order so every status is shown at 390. Also note the status dots rely on colour plus shape; keep the word beside every dot (it is)."
     }
    ],
    "offered_utc": "",
@@ -10270,13 +10250,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (880-261210230001)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 23:02 UTC: PM task call (880-261210230001) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10608,7 +10588,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 17 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,245 ms for 250 records (usual 0.5 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
+   "why": "It keeps flapping: raised 18 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,087 ms for 250 records (usual 0.2 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -14610,8 +14590,20 @@
    }
   ],
   "untyped": {
-   "count": 761,
+   "count": 757,
    "last_day": [
+    {
+     "record": 7268,
+     "ticket": 705,
+     "kind": "incident",
+     "words": "R6: PM task call (705-261210230047) · task #705 · 2026-12-10 23:02 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7260,
+     "ticket": 880,
+     "kind": "incident",
+     "words": "R6: PM task call (880-261210230001) · task #880 · 2026-12-10 23:02 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 7250,
      "ticket": 704,
@@ -14719,18 +14711,6 @@
      "ticket": 690,
      "kind": "decision",
      "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 7134,
-     "ticket": 705,
-     "kind": "incident",
-     "words": "R6: PM task call (705-261210224653) · task #705 · 2026-12-10 22:50 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7122,
-     "ticket": 934,
-     "kind": "incident",
-     "words": "R6: PM task call (934-261210224502) · task #934 · 2026-12-10 22:46 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -14756,7 +14736,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2677,
+   "agent": 2689,
    "escalation": 96,
    "substitution": 505,
    "person": 254,
@@ -14870,7 +14850,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2410,
+    "agent": 2422,
     "escalation": 96,
     "substitution": 237,
     "person": 43,
@@ -14960,7 +14940,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2416,
+    "agent": 2428,
     "escalation": 46,
     "substitution": 346,
     "person": 100,
@@ -15361,7 +15341,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 2222,
+    "agent": 2234,
     "escalation": 46,
     "substitution": 163,
     "person": 32,
