@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 843,
-   "record": {
-    "kind": "result",
-    "body": "Help intake: group G7 \u2014 Staging's nightly full pass: one cause, four tickets waiting on one event (also G3). This ticket: r2 approved (move 1961); apply failed on the call's reading of an OLD block (#497 fixes). Tier: none; order 8 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
-    "role": "Session"
-   },
-   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
-   "n": 2079,
-   "at": "2026-12-10T14:46:28Z"
-  },
-  {
    "id": 864,
    "record": {
     "kind": "result",
@@ -4222,7 +4211,15 @@
    ],
    "n": 2478,
    "at": "2026-12-10T17:41:49Z"
+  },
+  {
+   "session": "PM task call (697-261210174003)",
+   "id": 697,
+   "scope": "app/lib/DbUpdates.php::autoRun,all,ranAlready,clear, app/lib/DbCopies.php::writesData,seedsData, app/admin/sections.php",
+   "build_brief": "Release #490 (#284) already made all() report a data migration (DbCopies::writesData) whose tables exist as notrun, not run. This ticket closes what's left, so a data migration is logged ok=1 and its file removed only after its statements ran.\nDbUpdates::autoRun: the state==='run' shortcut (REPLACE ... 'already there', unlink) must never fire for a file where DbCopies::writesData($sql) is true; the 'already there' catch is already guarded the same way. Keep the log write after the last statement.\nDbUpdates::all and ranAlready: same guard for a data file with no checks (unknown) or partial; only its own db_updates_log ok=1 row with the same hash counts as run.\nDbUpdates::clear and app/admin/sections.php (Database updates, ~l.985 bulk clear and the sayRun clear): refuse to delete an unrun data file unless its own log row is ok; say why in the notice.\nDbCopies::writesData/seedsData: check INSERT ... SELECT, INSERT IGNORE, REPLACE and ON DUPLICATE KEY are caught, so none slips past as schema-only.\nTest (the apply session adds tools/migration-tests/test_697.php, beside bench_284.php): a data migration whose CREATE TABLE IF NOT EXISTS table exists but whose inserts have not run is run by autoRun, not cleared; clear() leaves it; it is safe run twice.\n#366's Tier 4 review is recorded on the ticket by its executive, not in the draft. Follow-up, out of scope: Releases.php publish path (l.550 ranAlready) is only checked, not changed.",
+   "n": 2479,
+   "at": "2026-12-10T17:41:50Z"
   }
  ],
- "last_n": 2478
+ "last_n": 2479
 }
