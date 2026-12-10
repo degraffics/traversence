@@ -3,14 +3,6 @@
   {
    "session": "PM task call (220-261210174503)",
    "id": 220,
-   "scope": "app/lib/Preflight.php::supabase, app/lib/ControlAlarms.php::actionOf, app/lib/Vectors.php::tick",
-   "build_brief": "Preflight.php::supabase: when Supabase answers and the table is locked but the index is incomplete, return a new 'behind' line (not 'bad'): 'Behind: N to go, about X days' from the measured rate, using the existing $behind/$rate/eta; stay 'bad' only when Supabase is down, unlocked, task off after Start, or stalled 24 h (nothing shrinks). ControlAlarms.php::actionOf: show 'Behind: N to go' for a pf: trip whose line is behind, never 'Down: the system is still trying'; and no SYSTEM ALARM push for it. Vectors.php::tick: record the cause of ~8 an hour: embed() breaks on the first Gemini::room refusal, and room() lets background calls reach only max(20, bg*dayfraction+20) by now, shared with all other Gemini background work (W5 etc.), so the hourly 50-batch is cut short; tick stores the stop reason in SearchIndex state 'vectors:stop' and the line quotes it. Gemini.php::room stays unchanged; any pace change (gemini_daily/reserve) stays within the 1,000/day free tier and AI cap, and is a 'Suggest a change to decisions/0163 \u00a711' for its tier, not applied here. Test the apply session adds: tools test for Preflight::supabase behind vs down vs stall states and actionOf wording. Follow-up: raising the pace is a separate decision.",
-   "n": 2503,
-   "at": "2026-12-10T17:46:32Z"
-  },
-  {
-   "session": "PM task call (220-261210174503)",
-   "id": 220,
    "record": {
     "kind": "result",
     "body": "Scope and brief set; cause of 8/hour: Gemini::room pacing (max(20,bg*dayfraction+20)) shared with other Gemini background work, ends tick early",
@@ -4152,7 +4144,19 @@
    },
    "n": 2902,
    "at": "2026-12-10T19:11:15Z"
+  },
+  {
+   "session": "PM task call (791-261210191001)",
+   "id": 791,
+   "record": {
+    "kind": "end",
+    "body": "done",
+    "role": "PM task call",
+    "cost_usd": 0.3
+   },
+   "n": 2903,
+   "at": "2026-12-10T19:11:17Z"
   }
  ],
- "last_n": 2902
+ "last_n": 2903
 }
