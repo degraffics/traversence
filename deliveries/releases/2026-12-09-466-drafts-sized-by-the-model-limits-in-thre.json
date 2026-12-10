@@ -1,0 +1,49 @@
+{
+    "id": 466,
+    "title": "Drafts sized by the model, limits in Thresholds, fewer questions",
+    "why": "Jason, 2026-12-10, on #628: \"Why limit size\"; decisions/0163 and 0171: limits are settings in the Thresholds register, never only in code. The ten constants removed (DraftCheck MAX_FILE_BYTES, MAX_CARRY_BYTES, EXCERPT_HEAD, MAX_FILES, MAX_CHANGE_CHARS, MAX_DRAFTS, COLLECT_PER_DAY, COLLECT_PER_RUN, COLLECT_RUNNING_MAX; TeamRunner DRAFT_COLLECTS and DRAFT_WAIT_MIN) are replaced in place by those settings: Jason, 2026-12-10 ~01:08 UTC, in the CEO session, asked \"Do you approve removing the 10 constants so they live only as Thresholds settings?\": \"Ok\". (1) The 160 KB per file and 300 KB per draft byte gate is gone: a draft carries its files whole while its words fit the draft model's context window (claude-sonnet-5-5, 1M tokens, less its 8000-token answer; counted in bytes, which bound tokens), and only past that carries a large file as the functions its plan names (path::fn1,fn2, release #465). Cost stays bounded by the AI cap (Thresholds ai_month_usd) and the fast lane's price check. (2) The draft's and the collect calls' limits (files a draft may touch, its change size, drafts a ticket may get, an excerpt's first lines, collect calls a ticket a day, a run and at once, tickets read a run, the wait after a mirror miss) are now Thresholds settings under System Configuration → Thresholds & gates, defaulting to the values they had; each default is on #628 for its Tier 4 verdict (the COO with the CTO), which adjusts it there without a release. No visitor-visible change. (3) Drafts now flow but each ended with questions that didn't block (tests not given, an assumed signature, whether OLD matched), and any question sends a draft back, so tickets looped until their drafts were spent (CEO, 2026-12-10). The draft's answer format now says tests under tools/ and faq.md are the apply session's (release #462's collect brief), assumptions go in PLAN as \"Assumes: …\", the site checks OLD itself, and QUESTIONS are only for what blocks a correct change. A draft's cost is priced from its real size before it is sent (BatchRun::fastDraft, $2.00 a draft at most, inside the AI cap less its reserve): a draft filling the whole window is about $0.65.",
+    "proposals": "",
+    "zip": "draft-fit.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DraftCheck.php": {
+            "sha": "41b07b2d0dcd1d31ab92494f3e0188ce72cd75ff393eb6665c5c27e62d00580b",
+            "size": 54721,
+            "live_was": "64b50cc4a385e9a16f865cc76213efcabd0310311225eec94bcfcb9f72d56924"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "7269940dae3a01499f4106701c9b19d2d686b1aa02b1529cfb11e7c176ef5cf4",
+            "size": 266805,
+            "live_was": "47c67a3bc54096a309850d2d68d0da65add798a00c2074fcf92f6549ea19344c"
+        },
+        "app/lib/Thresholds.php": {
+            "sha": "a0aa9bd28d7435e1ae3cbbf760fda7a1d20f6a8696d565c40827da8351d8d3f8",
+            "size": 35502,
+            "live_was": "6e12a08bdc38d9be9761568d7d7393d08b91f486fd357268f15c731b6515af4e"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "a797f6705fb40e4fe9c1c476ee40eb9ce639df341f9b99f72a9d7901c5ee11aa",
+            "size": 26470,
+            "live_was": "633b5fd11b4bf9017d69ea355e68c52829fa12992118c5e5aa01b11a4acc7c1e"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T01:19:48+00:00",
+            "by": 0,
+            "msg": "Uploaded draft-fit.zip: 4 files."
+        }
+    ]
+}
