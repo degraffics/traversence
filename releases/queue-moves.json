@@ -3,16 +3,6 @@
   {
    "id": 218,
    "record": {
-    "kind": "start",
-    "body": "Batch msgbatch_016WR2ny6GcDEovKVEwJQ58p submitted. Model(s): claude-sonnet-5-5. Jobs: cio-t4-429. Estimated cost: $0.01 (--max-usd 2.00)."
-   },
-   "session": "CIO (6) (system agent, batch)",
-   "n": 1036,
-   "at": "2026-12-04T05:12:18Z"
-  },
-  {
-   "id": 218,
-   "record": {
     "kind": "result",
     "body": "Batch msgbatch_016WR2ny6GcDEovKVEwJQ58p ended 2026-12-04T05:14:19.263748+00:00. Cost for this ticket's jobs: $0.0065. BLANK: 0.\nOutput: research/ai-results/0182-releases/cio-429/cio-t4-429.md.\n[cio-t4-429] Tier 4 review of release #429: pass. The source I passed at ff63186 is byte-identical in every file, release.json's only change is the 'replaces' line and a sentence in 'why' that records the resend, and the live base is unchanged, so my earlier final pass (move 671) still covers what ships.\n\nPrior Ruling Check:\n- Queue move 665 (pass on condition F1\u2013F5) and move 671 (final pass after the source read at ff63186). These cover this exact source. F1\u2013F5 were confirmed fixed, nothing new was found, and nothing since changes that.\n- 0142's INFORM note of 2026-11-04 (a tax ID sealed with MarketPay::s"
    },
@@ -4269,7 +4259,15 @@
    },
    "n": 1435,
    "at": "2026-12-10T00:51:10Z"
+  },
+  {
+   "session": "PM task call (372-261210005003)",
+   "id": 372,
+   "scope": "app/lib/StagingSync.php::ensure,passTable, app/migrations/2026-12-09_staging_collation.sql",
+   "build_brief": "StagingSync::ensure: create stg_base with k COLLATE utf8mb4_unicode_ci; for an existing table read k's collation from information_schema.COLUMNS and ALTER ... CONVERT TO utf8mb4 COLLATE utf8mb4_unicode_ci only when it differs (safe twice; R34: no IF NOT EXISTS in ALTER, no DELIMITER). It covers each realm's DB (StagingSync::pairs).\nStagingSync::passTable (l.605, 613): the key side is keySql() = CAST(.. AS CHAR)/CONCAT_WS, an expression, not an indexed column. Q1 answer: live's own key columns are never compared; only the expression is, so its collation is whatever we set. Drop COLLATE from the b.k side only (bare indexed column, PK (tbl,k) is used) and keep ONE explicit COLLATE utf8mb4_unicode_ci on the keySql expression side; that avoids an illegal-mix error and any scan. Do not drop both.\nNew app/migrations/2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE using DATABASE(); skip when stg_base is absent or k already utf8mb4_unicode_ci; safe twice, no DELIMITER.\nfaq.md is not touched (internal sync, nothing visitor-facing; R16 n/a).\nTest: the apply session extends tools/staging-tests/collation.php (existing) to run ensure() twice, assert k's collation, and assert EXPLAIN on the pass query shows key PRIMARY (no filesort/full scan). Follow-up: none.",
+   "n": 1436,
+   "at": "2026-12-10T00:51:25Z"
   }
  ],
- "last_n": 1435
+ "last_n": 1436
 }
