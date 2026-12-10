@@ -34,7 +34,8 @@ export async function readQueue(secs, get, deep) {
       for (let pg = 1; pg <= 4; pg++) {   // 25 a page (data.php's DB_PER_PAGE), newest first; history_total says if there were more
         const h = await get(`/admin/api/data.php?action=rows&table=control_log&q=${encodeURIComponent('Task #' + t.id + ' ')}&sort=id&dir=desc&page=${pg}`);
         const rows = (h && (h.rows || (h.data && h.data.rows))) || [];
-        for (const x of rows) if (String(x.what || '').startsWith('Task #' + t.id + ' ')) t.history.push([String(x.at || ''), String(x.who || ''), String(x.what || '').slice(0, 400)]);
+        // data.php's rows carry the table's label (control_log's what, first 120 characters) and its time, not every column
+        for (const x of rows) { const w = String(x.what || x._label || ''); if (w.startsWith('Task #' + t.id + ' ')) t.history.push([String(x.at || x._updated || ''), String(x.who || ''), w.slice(0, 400)]); }
         t.history_total = (h && (h.total ?? (h.data && h.data.total))) ?? t.history.length;
         if (rows.length < 25) break;
       }

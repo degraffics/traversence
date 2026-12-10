@@ -13,8 +13,8 @@ const get = async (u) => {
   if (u.startsWith('/admin/api/data.php?action=row&')) { const id = +q.get('id'); return id === 159 ? { error: 'no' } : { row: { id, ticket: 'work', stage: 'planning', lane: 'it-manager', due_on: '2026-12-09', priority: 2, goal: 'Gate 1', session: '', owner: 'system · Project Manager', rel: '' } }; }
   if (u.startsWith('/admin/api/data.php?action=rows&table=control_log')) {   // #618: the newest first, 25 a page; another ticket's line never kept
     const id = +(q.get('q').match(/#(\d+)/) || [])[1]; const n = id === 2 ? 30 : 2; const p = +q.get('page');
-    const all = Array.from({ length: n }, (_, i) => ({ at: `2026-12-0${1 + (i % 9)} 10:00:00`, who: 'PM', what: `Task #${id} line ${n - i}` }));
-    if (id === 1) all.push({ at: '', who: '', what: 'Task #12 not mine' });
+    const all = Array.from({ length: n }, (_, i) => ({ _pk: i, _updated: `2026-12-0${1 + (i % 9)} 10:00:00`, _label: `Task #${id} line ${n - i}` }));
+    if (id === 1) all.push({ _pk: 99, _updated: '', _label: 'Task #12 not mine' });   // data.php's rows: _pk, _label (120 characters), _status, _updated
     return { rows: all.slice((p - 1) * 25, p * 25), total: all.length };
   }
   return { error: 'unknown' };
