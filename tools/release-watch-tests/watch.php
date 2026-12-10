@@ -182,6 +182,40 @@ $w = strpos($src, 'ReleaseWatch::tick('); $x = strpos($src, 'Nothing scheduled o
 ok($w !== false && $x !== false && $w < $x, 'releases_tick.php runs ReleaseWatch::tick before its early exit');
 ok(!str_contains((string) file_get_contents($app . '/lib/Releases.php'), 'ReleaseWatch::tick('), 'and Releases::tick doesn\'t run it a second time');
 
+// 11. G21b (#628, #42): the 41st live release of two days is still byte-checked (tick read the 40 oldest, checked or not, so from
+// #483 none was); its byte check is recorded on the tickets it carries out (PmCommand::byteChecked reads the ticket, not the
+// release log); a first mismatch found hours after the publish asks one more sync before any ticket
+$pdo->exec("DELETE FROM site_releases WHERE id >= 9401 AND id < 9500");
+$pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'sw:%' OR k LIKE 'wqticket:94%'");
+for ($i = 9420; $i <= 9462; $i++) { mk($pdo, $i, 'live', 0, $files, [], 600 - ($i - 9420)); ReleaseWatch::get($pdo, (string) $i) ?? $pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['sw:' . $i, json_encode(['state' => 'checked'])]); }
+$r63 = mk($pdo, 9463, 'live', 0, $files, [], 30);
+$pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['sw:9463', json_encode(['state' => 'asked', 'since' => $now - 1800, 'asked_at' => $now - 1800, 'tries' => 1])]);
+$own = GaugeTasks::add($pdo, 'area:releases', 'G21b test: the ticket naming test-9463.zip', 'test', 'test', 'test', 0);
+$pdo->prepare('UPDATE control_gauge_tasks SET rel = ? WHERE id = ?')->execute(['test-9463.zip', $own]);
+$named = GaugeTasks::add($pdo, 'area:releases', 'G21b test: release.json names this ticket', 'test', 'test', 'test', 0);
+$pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['wqticket:9463', (string) $named]);
+$commits = [['sha' => 'ccc3333', 'commit' => ['message' => 'Sync: 2026-12-10 20:30 UTC'], 'html_url' => 'https://github.com/x/commit/ccc3333']];
+$blobs['ccc3333'] = ['sync-app/lib/X.php' => ReleaseWatch::blob("<?php // x\n"), 'sync-storage/y.php' => ReleaseWatch::blob("<?php // y\n")];
+$out = ReleaseWatch::tick($pdo, $root);
+ok(ReleaseWatch::get($pdo, '9463')['state'] === 'checked' && (bool) array_filter($out, fn ($l) => str_starts_with($l, 'Release #9463: Live, byte-checked')), '43 checked live releases of two days don\'t crowd out the 44th: it is byte-checked: ' . implode(' | ', $out));
+require_once $app . '/lib/PmCommand.php';
+$said = fn (int $t) => array_values(array_filter($records($t), fn ($x) => $x['kind'] === 'outcome' && str_contains($x['body'], 'Release #9463 (test-9463.zip) synced and byte-checked')));
+ok(count($said($own)) === 1 && PmCommand::byteChecked($pdo, $own), 'the ticket whose release is its zip gets the byte check as an outcome, and PmCommand::byteChecked sees it');
+ok(count($said($named)) === 1 && PmCommand::byteChecked($pdo, $named), 'and so does the ticket its release.json names');
+$calls = []; ReleaseWatch::tick($pdo, $root);
+ok(count($said($own)) === 1 && !array_filter($calls, fn ($c) => str_contains($c[1], '/contents/')), 'the next run reads nothing for a checked release and records nothing twice');
+$r64 = mk($pdo, 9464, 'live', 0, $files, [], 300);
+$pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['sw:9464', json_encode(['state' => 'asked', 'since' => $now - 18000, 'asked_at' => $now - 18000, 'tries' => 1])]);
+$blobs['ccc3333']['sync-storage/y.php'] = ReleaseWatch::blob("<?php // a later y\n"); $pdo->exec("DELETE FROM site_release_settings WHERE k IN ('sw:asked')");
+$tb = count($tickets()); $calls = []; $l = ReleaseWatch::check($pdo, Releases::get($pdo, 9464), $root);
+ok(str_contains($l, 'differs from live (website/y.php)') && $dispatches() === 1 && count($tickets()) === $tb, 'first compared 5 hours after it went live and mismatched: one more sync is asked, no ticket yet: ' . $l);
+ok(ReleaseWatch::check($pdo, Releases::get($pdo, 9464), $root) === '' && count($tickets()) === $tb, 'and it waits an hour from the mismatch for that sync');
+$blobs['ddd4444'] = ['sync-app/lib/X.php' => ReleaseWatch::blob("<?php // x\n"), 'sync-storage/y.php' => ReleaseWatch::blob("<?php // y\n")];
+$commits = array_merge([['sha' => 'ddd4444', 'commit' => ['message' => 'Sync: 2026-12-10 20:40 UTC'], 'html_url' => 'https://github.com/x/commit/ddd4444']], $commits);
+ok(str_contains(ReleaseWatch::check($pdo, Releases::get($pdo, 9464), $root), 'Live, byte-checked'), 'the next sync matches: byte-checked');
+$pdo->prepare('DELETE FROM control_ticket_sessions WHERE task_id IN (?, ?)')->execute([$own, $named]);
+$pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'wqticket:94%'");
+
 // clean up
 $pdo->exec("DELETE FROM site_releases WHERE id >= 9401 AND id < 9500");
 $pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'sw:%' OR k LIKE 'ba:94%'");
