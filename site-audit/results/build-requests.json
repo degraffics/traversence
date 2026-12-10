@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T22:15:20.516Z",
+ "at": "2026-12-10T22:17:15.915Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -306,14 +306,6 @@
    "at_utc": "2026-12-10T08:26:36Z"
   },
   {
-   "id": 711,
-   "what": "Decision tree panel's wording matches 0180's V12 roster and 0182",
-   "owner": "system · System Architect",
-   "tier": 1,
-   "offered_utc": "2026-12-10T21:30:03Z",
-   "at_utc": "2026-12-10T08:26:42Z"
-  },
-  {
    "id": 746,
    "what": "Sessions, agents and site code touch only Traversence's own folders on the shared Bluehost account",
    "owner": "system · System Architect",
@@ -544,6 +536,14 @@
    "tier": null,
    "offered_utc": "2026-12-10T21:25:03Z",
    "at_utc": "2026-12-10T20:15:03Z"
+  },
+  {
+   "id": 1012,
+   "what": "Unstick task #866: Queue truth, part 1, release 2: the page's level and flag chips and filters",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T22:05:06Z"
   }
  ],
  "requests": [
@@ -5575,11 +5575,11 @@
    "stage": "building",
    "tier": 1,
    "build_brief": "app/admin/team-console.php (the panel's words only; all in the one team-console function): (1) Tier 1 and 2 lines: drop 'waits for the Founder's daily batch' — a data_reason change goes to its Tier 4 executive's Prior Ruling Check per 0182 Settled, no daily batch; (2) Tier 3 line: 'The eight middle managers' (0180 V12, 36 roles, no IT Manager lane), PM obtains Tier 3-5 approvals; drop the 'next release (R2)' tense if live; (3) the spending note: replace 'each role may spend $0.00 a month' with the limits-bound wording (spend stays within each role's set limit, $0 until one is set; read TeamRunner::spendLimit per role, not a typed number); (4) 'Always the Founder's': remove 'approving the daily batch' and 'never answer a Tier 3' (PM obtains Tier 3-5 approvals); (5) the 'next step' note under the steps: 'Undo in the daily summary' stays only if the digest exists, else say 'in the digest'. Do NOT edit TeamRunner::STEPS/TERRITORIES/TIER1/TIER5_WORDS or ruleData: STEPS text (e.g. triage 'IT Manager's lane') is fingerprinted, so changing it clears the Founder's approval; list it as a follow-up under a Tier 5 ruling. Test the apply session adds: tools/team-tests/console-words.php renders the panel, asserts none of 'IT Manager', 'daily batch', '$0.00 a month', 'never answer a Tier 3' appear, and asserts TeamRunner::fingerprint() equals the pre-change value.",
-   "session": "",
+   "session": "PM task call (711-261210221708)",
    "returned": "Returned to the queue Dec 10, 21:52 UTC: PM task call (711-261210215002) was silent on it.",
    "help": [],
    "lane": "editorial-director",
-   "ready": true,
+   "ready": false,
    "priority": 3,
    "hold": "",
    "design_due": [],
@@ -6849,8 +6849,8 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (756-261210221501)",
-   "returned": "Returned to the queue Dec 10, 19:19 UTC: PM task call (756-261210191748) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:16 UTC: PM task call (756-261210221501) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -6936,8 +6936,8 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (759-261210221502)",
-   "returned": "Returned to the queue Dec 10, 19:19 UTC: PM task call (759-261210191749) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:16 UTC: PM task call (759-261210221502) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -13691,43 +13691,17 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1012-261210221459)",
-   "returned": "Returned to the queue Dec 10, 22:14 UTC: PM task call (1012-261210221233) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:16 UTC: PM task call (1012-261210221459) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1012/1012-261210221233-1280.png design/mockups/1012/1012-261210221233-390.png design/mockups/1012/1012-261210221233.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1012 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/1012/1012-261210221233-1280.png design/mockups/1012/1012-261210221233-390.png design/mockups/1012/1012-261210221233.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1012 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/1012/1012-261210221233-1280.png design/mockups/1012/1012-261210221233-390.png design/mockups/1012/1012-261210221233.html) for the simplicity veto and the brand's voice; record it: queue.py design 1012 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/1012/1012-261210221233-1280.png design/mockups/1012/1012-261210221233-390.png design/mockups/1012/1012-261210221233.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1012 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/1012/1012-261210221233-1280.png design/mockups/1012/1012-261210221233-390.png design/mockups/1012/1012-261210221233.html) for the admin page as staff see it; record it: queue.py design 1012 review --role advocate-staff-views --verdict pass|changes"
-    }
-   ],
+   "hold": "",
+   "design_due": [],
    "offered_utc": "",
    "late": false
   },
@@ -14164,8 +14138,26 @@
    }
   ],
   "untyped": {
-   "count": 698,
+   "count": 701,
    "last_day": [
+    {
+     "record": 6813,
+     "ticket": 759,
+     "kind": "incident",
+     "words": "R6: PM task call (759-261210221502) · task #759 · 2026-12-10 22:16 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6809,
+     "ticket": 1012,
+     "kind": "incident",
+     "words": "R6: PM task call (1012-261210221459) · task #1012 · 2026-12-10 22:16 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 6805,
+     "ticket": 756,
+     "kind": "incident",
+     "words": "R6: PM task call (756-261210221501) · task #756 · 2026-12-10 22:16 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 6794,
      "ticket": 1012,
@@ -14267,24 +14259,6 @@
      "ticket": 711,
      "kind": "incident",
      "words": "R6: PM task call (711-261210215002) · task #711 · 2026-12-10 21:52 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6617,
-     "ticket": 366,
-     "kind": "decision",
-     "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 6567,
-     "ticket": 786,
-     "kind": "incident",
-     "words": "R6: PM task call (786-261210213001) · task #786 · 2026-12-10 21:32 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6562,
-     "ticket": 787,
-     "kind": "incident",
-     "words": "R6: PM task call (787-261210213002) · task #787 · 2026-12-10 21:32 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -14310,13 +14284,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2410,
+   "agent": 2423,
    "escalation": 96,
    "substitution": 505,
    "person": 250,
    "governance": 116
   },
-  "agent_share": 0.8,
+  "agent_share": 0.801,
   "days": [
    {
     "day": "2026-11-27",
@@ -14424,7 +14398,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2143,
+    "agent": 2156,
     "escalation": 96,
     "substitution": 237,
     "person": 39,
@@ -14514,7 +14488,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2151,
+    "agent": 2164,
     "escalation": 46,
     "substitution": 346,
     "person": 98,
@@ -14915,7 +14889,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1957,
+    "agent": 1970,
     "escalation": 46,
     "substitution": 163,
     "person": 30,
