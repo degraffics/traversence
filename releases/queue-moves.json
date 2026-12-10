@@ -3,21 +3,6 @@
   {
    "id": 293,
    "record": {
-    "kind": "result",
-    "body": "Batch msgbatch_01SxbQnz8bQjnbf53Nh1sUeK ended 2026-12-04T03:03:38.590166+00:00. Cost for this ticket's jobs: $0.0342. BLANK: 0.\nOutput: research/ai-results/0182-releases/rqa-r0/rqa-t4-pm-command-293.md.\n[rqa-t4-pm-command-293] VERDICT: CHANGES\n\nPass:\n- Re-entry guard: `PmCommand::onEvent` sets a static `$busy[$id]` and clears it in `finally`, so a QueueDispatch::record \u2192 onEvent \u2192 record chain on the same ticket cannot nest. The resolution-ticket redirect unsets `$busy` before the parent call, which is correct.\n- No Tier 5 self-answer: `approve()` throws at tier \u2265 5. The Founder path in `steer()` accepts only a Brief whose `answer` is non-empty; the approver is recorded as the Founder. Tier 3/4 approvals are recorded only through `approve()`, called from the move's `approve` key with the real `$who`.\n- No money move"
-   },
-   "spend": {
-    "channel": "batch",
-    "usd": 0.0342,
-    "note": "batch msgbatch_01SxbQnz8bQjnbf53Nh1sUeK"
-   },
-   "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
-   "n": 1018,
-   "at": "2026-12-04T03:03:42Z"
-  },
-  {
-   "id": 293,
-   "record": {
     "kind": "start",
     "body": "Batch msgbatch_01MAdU1P3ozzhPDYqSGYEQAK submitted. Model(s): claude-sonnet-5-5. Jobs: rqa-t4-pm-command-293-recheck. Estimated cost: $0.04 (--max-usd 3.00)."
    },
@@ -4284,7 +4269,18 @@
    "build_brief": "PmCommand::approve: keep Tier 5 refusal; record line says approval covers only the plan and chain named, never a Tier 5 ruling or later new setting (R3a). PmCommand::unapprove (new, beside approve): refused at Tier 5, past Planning, or acted_at set; else approved_at NULL and approved_by '' on pm_approvals, records 'Approval undone by <who>' via QueueDispatch::record, then onEvent. PmCommand::approved: a parent's approval never satisfies a ticket at tierOf>=5; only its own Founder-answered Brief row. ApprovalMatrix ticket.plan row: record-column note says approve is undoable until Building and R3a never extends Tier 5 (no no_undo flag). ReleaseKind: const ROW_CHANGING_VERBS=['UPDATE','DELETE'] used by changesRows; docblock states INSERT/REPLACE exempt from data_reason (see insertsRows); behaviour unchanged. Answers to draft's 3 questions: the test files are not in the draft's scope; the apply session adds tools/pm-command/pm_command_test.php cases (unapprove refusals and success, Tier 5 parent chain), tools/approval-matrix-tests/matrix.php (ticket.plan undoable and note), and a ReleaseKind case (changesRows true for UPDATE/DELETE, false for INSERT). Follow-up: none.",
    "n": 1417,
    "at": "2026-12-10T00:46:19Z"
+  },
+  {
+   "session": "PM task call (373-261210004504)",
+   "id": 373,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/PmCommand.php, app/lib/ReleaseKind.php, app/lib/ApprovalMatrix.php",
+    "role": "PM task call"
+   },
+   "n": 1418,
+   "at": "2026-12-10T00:46:21Z"
   }
  ],
- "last_n": 1417
+ "last_n": 1418
 }
