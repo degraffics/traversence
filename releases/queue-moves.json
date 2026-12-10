@@ -1,59 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (373-261210004504)",
-   "id": 373,
-   "record": {
-    "kind": "end",
-    "body": "plan set",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 1420,
-   "at": "2026-12-10T00:46:26Z"
-  },
-  {
-   "session": "PM task call (374-261210004504)",
-   "id": 374,
-   "record": {
-    "kind": "start",
-    "body": "plan step started",
-    "role": "PM task call"
-   },
-   "n": 1421,
-   "at": "2026-12-10T00:46:33Z"
-  },
-  {
-   "session": "PM task call (374-261210004504)",
-   "id": 374,
-   "scope": "app/lib/Releases.php::rule2,agentGate,tier4Review,tier4Gate,ticketTier",
-   "build_brief": "app/lib/Releases.php only (175 KB, by function). Today tier4Gate runs only when ReleaseKind::territory() names an area, so a Tier 3-4 ticket with no territory publishes unreviewed. (1) New private ticketTier(pdo,r) beside tier4Review: reads wqticket:<id> from site_release_settings, then control_gauge_tasks.tier; 0 when none/unreadable. (2) rule2 and agentGate: when $t3 is empty and ticketTier>=3, set $t3 to the tier so tier4Gate waits for the recorded verdict. (3) tier4Review: add fail to the verdict regex. (4) tier4Gate: a fail verdict withdraws the release once (flag tier4withdrawn:<rid> in site_release_settings, then withdrawAs(pdo,r,0,reason), which exists at Releases.php:1706) and returns the words. Answers: the executive for a numeric area comes from TeamRoster::laneName(pdo, TeamRoster::lane(pdo,<task row>)) (both exist; lane takes the task row array, so ticketTier path must load the control_gauge_tasks row); TIER4_EXEC stays a const and is not edited. Test: the apply session adds tools/money-review-tests/tier4.php cases: held until a verdict; pass publishes; hold holds; fail withdraws once. Follow-up: none.",
-   "n": 1422,
-   "at": "2026-12-10T00:46:43Z"
-  },
-  {
-   "session": "PM task call (372-261210004505)",
-   "id": 372,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 372-261210004505: done \u00b7 scope and build brief set for #372 (StagingSync::ensure,passTable, the migration, faq.md) (cost $0.10) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48442504034",
-    "role": "PM task call"
-   },
-   "n": 1423,
-   "at": "2026-12-10T00:46:45Z"
-  },
-  {
-   "session": "PM task call (374-261210004504)",
-   "id": 374,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/Releases.php",
-    "role": "PM task call"
-   },
-   "n": 1424,
-   "at": "2026-12-10T00:46:47Z"
-  },
-  {
    "session": "PM task call (374-261210004504)",
    "id": 374,
    "record": {
@@ -4258,7 +4205,52 @@
    },
    "n": 1819,
    "at": "2026-12-10T09:45:48Z"
+  },
+  {
+   "id": 612,
+   "take": true,
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1820,
+   "at": "2026-12-10T09:49:36Z"
+  },
+  {
+   "id": 612,
+   "goal": "Item 9 of the 2026-12-09 list (Jason, approved 2026-12-09): the system learns from corrections, so the same mistakes stop recurring.",
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1821,
+   "at": "2026-12-10T09:49:36Z"
+  },
+  {
+   "id": 612,
+   "adrs": [
+    "0182"
+   ],
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1822,
+   "at": "2026-12-10T09:49:36Z"
+  },
+  {
+   "id": 612,
+   "record": {
+    "kind": "start",
+    "body": "Builder session started release corrections-1.zip: typed corrections (Corrections::TYPES, record --etype/--eby, the correct move), team_audit_tick runs on live and tallies daily, the second of a type opens one 'Make this a check or rule' ticket for its owning role, a done one reopens when its type returns, GaugeTasks::report carries the tally, trend and logic (the PM's status report).",
+    "role": "Builder"
+   },
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1823,
+   "at": "2026-12-10T09:49:36Z"
+  },
+  {
+   "id": 612,
+   "record": {
+    "kind": "decision",
+    "body": "Prior check (R3/R20): set by item 9 (research/discussions/2026-12-09-batch-stall-and-scheduler.md, approved by Jason 2026-12-09), R0 (2026-12-03), decisions/0182 (the PM), the incident record format (QueueDispatch::record, #200 r2). #618's review keeps #612 unique and as the build (proposals.md 947, 534). Why team_audit_tick never ran: app/scripts/team_audit_tick.php exited on live before Scheduler::run (Staging::here() first) and the job sat in Scheduler::QUIET, while the queue it would audit lives on live (staging has no cron). Fix: record the run first; on live run the corrections tally ($0, no AI); the findings audit (0179 Piece 2) stays on staging as before. No drops. The only number is item 9's own 'second correction' (Corrections::REPEAT = 2); no Thresholds setting is needed.",
+    "role": "Builder"
+   },
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1824,
+   "at": "2026-12-10T09:49:36Z"
   }
  ],
- "last_n": 1819
+ "last_n": 1824
 }
