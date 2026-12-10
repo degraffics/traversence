@@ -1,0 +1,34 @@
+{
+    "id": 480,
+    "title": "A plan's scope is the draft's file list: the Brief's mentions no longer add files",
+    "why": "End-to-end test, 2026-12-10 06:31-07:32 UTC: #42's collect calls looped every 5-15 minutes (8 calls, about $0.10 each). Each set a scope without the app/migrations folder, but DraftCheck::scopeFor also read paths out of the Brief and the steps, the Brief still mentioned the folder, and every draft was refused again with 'app/migrations is not a file' (records 3249, 3259). Now a scope set by the plan step is the draft's file list; the Brief's and steps' words add files only when no scope is set. Tests: draftcheck 102/0 and planstep 46/0 on MariaDB. No visitor-visible change.",
+    "proposals": "",
+    "zip": "scope-only.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DraftCheck.php": {
+            "sha": "60339c6b9c119a827a44609baccfc036a2db88c8325418a6a390b86a012e8033",
+            "size": 57213,
+            "live_was": "f129e7914961a6e62c36c9bfac7b73e0d3f294ff9bc5eb2a49ec8867c2f7c534"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T07:52:58+00:00",
+            "by": 0,
+            "msg": "Uploaded scope-only.zip: 1 files."
+        }
+    ]
+}
