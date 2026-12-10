@@ -3,14 +3,6 @@
   {
    "session": "PM task call (754-261210210004)",
    "id": 754,
-   "scope": "app/lib/DailyReport.php, app/lib/Releases.php, app/lib/FounderMail.php",
-   "build_brief": "Live mirror: no site code emails a release's Live; the Live emails are FounderMail::messages (session manager's releases/batch.json messages, one 'founder.message' each). DailyReport (one email a day, 5am AZ) exists. Changes: (1) Releases.php: new static digestStats(PDO,$from,$to) from site_releases: releases that went live in the window (id, title, live_at), releases per day, median minutes created_at (taken from the git inbox) to live_at; reads only, nothing stored. (2) DailyReport.php::build adds 'live' (digestStats for yesterday AZ plus the 'what needs Jason' items already in 'now'/Founder rulings) and a 'Went live' line; html()+text() show a 'Went live' box (each release, releases per day, median inbox to Live) via box(); subject gets 'N live'; an all-clear day with releases is not 'all clear'. (3) FounderMail.php::messages: skip a message whose id/subject is a release-Live notice (id starting 'live:' or subject matching /\\bis live\\b|: Live$/), so none goes by email; decision(), critical(), batch() and alarms (ControlAlarms/Notify) untouched, so they still go at once. Test (apply session adds tools/<area>-tests/test_daily_digest_live.php or .py): digest text lists live releases, per-day count and median; a Live message makes no founder_mail_sent row, a critical one still does. Follow-up (outside scope): the session manager stops writing Live messages into releases/batch.json (handoffs/session-manager.md); the sent-mail log check after one day live.",
-   "n": 3500,
-   "at": "2026-12-10T21:01:52Z"
-  },
-  {
-   "session": "PM task call (754-261210210004)",
-   "id": 754,
    "record": {
     "kind": "files",
     "body": "app/lib/DailyReport.php, app/lib/Releases.php, app/lib/FounderMail.php",
@@ -4280,7 +4272,18 @@
    },
    "n": 3899,
    "at": "2026-12-10T22:16:14Z"
+  },
+  {
+   "session": "PM task call (1012-261210221459)",
+   "id": 1012,
+   "record": {
+    "kind": "result",
+    "body": "5 roles pass",
+    "role": "PM task call"
+   },
+   "n": 3900,
+   "at": "2026-12-10T22:16:16Z"
   }
  ],
- "last_n": 3899
+ "last_n": 3900
 }
