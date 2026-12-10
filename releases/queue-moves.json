@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (377-261204220003)",
-   "id": 377,
-   "record": {
-    "kind": "start",
-    "body": "verify: check Active now rows after #434 live",
-    "role": "PM task call"
-   },
-   "n": 1138,
-   "at": "2026-12-04T22:01:00Z"
-  },
-  {
    "session": "PM task call (369-261204220004)",
    "id": 369,
    "record": {
@@ -4279,7 +4268,15 @@
    },
    "n": 1537,
    "at": "2026-12-10T01:21:09Z"
+  },
+  {
+   "session": "PM task call (372-261210012003)",
+   "id": 372,
+   "scope": "app/lib/StagingSync.php, app/migrations/2026-12-09_staging_collation.sql",
+   "build_brief": "StagingSync::ensure creates stg_base with k COLLATE utf8mb4_unicode_ci; for an existing table it reads k's collation from information_schema.COLUMNS (staging DB of each realm via pairs) and runs ALTER ... CONVERT TO utf8mb4 COLLATE utf8mb4_unicode_ci only when it differs (safe twice; R34: no IF NOT EXISTS in ALTER, no DELIMITER). StagingSync::passTable (l.605, 613): drop COLLATE from the bare indexed b.k side so PK (tbl,k) is used; keep ONE explicit COLLATE utf8mb4_unicode_ci on the keySql() expression side (no illegal-mix, no scan). Migration app/migrations/2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE on DATABASE(), skips when stg_base is absent or k already unicode_ci; ensure() is the authority per realm DB (answer to draft Q2: the migration only covers the DB it runs in). Test (answer to Q1): the apply session extends tools/staging-tests/collation.php: ensure() twice, assert k collation, assert EXPLAIN on the pass query shows key PRIMARY; migration run twice. Follow-up: none.",
+   "n": 1538,
+   "at": "2026-12-10T01:21:10Z"
   }
  ],
- "last_n": 1537
+ "last_n": 1538
 }
