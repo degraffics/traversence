@@ -6,32 +6,35 @@
     "zip": "verify-reads-628.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-10 18:16:16",
     "staged_at": "2026-12-10 18:16:18",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-10 18:18:57",
+    "live_at": "2026-12-10 18:18:57",
     "files": {
         "app/admin/tools.php": {
             "sha": "c91fa867d8e10025d36a5f196f832e86505cd21279a2a73d0a618ed9e748f925",
             "size": 290459,
-            "live_was": "741ce9bc178c6c776537859a5a5436adb1160a0639b9f63da7e3f82ca5cda08b"
+            "live_was": "741ce9bc178c6c776537859a5a5436adb1160a0639b9f63da7e3f82ca5cda08b",
+            "existed": true,
+            "old_sha": "741ce9bc178c6c776537859a5a5436adb1160a0639b9f63da7e3f82ca5cda08b"
         },
         "app/lib/VerifyReads.php": {
             "sha": "2366daf350a6ad55550317d5d81fe21ed9051300d8b2c698416458be8c58b7de",
             "size": 10905,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-10T18:16:19+00:00",
+        "where": "live",
+        "at": "2026-12-10T18:19:00+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,7 +44,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -81,6 +84,31 @@
             "at": "2026-12-10T18:16:19+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-10T18:16:21+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-10T18:18:57+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-10T18:18:57+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-10T18:18:57+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-10T18:18:59+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
