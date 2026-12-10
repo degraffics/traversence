@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#85 Contrast and focus (C.6)</title>
+<style>
+:root{--canvas:#EFE3C8;--ink:#3E2B1F;--meta-old:#8A7355;--meta:#5E4F3C;--chev-old:#B45309;--chev:#92400E;--ring:#C85A17;--card:#E6D8B5}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:1rem}
+h1{font-size:1.3rem;margin:.2rem 0 1rem}h2{font-size:1rem;margin:0 0 .5rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.panel{background:var(--card);border-radius:.5rem;padding:1rem;position:relative}
+.panel.change{outline:2px dashed #7D6B8D;outline-offset:3px}
+.lbl{display:block;font-size:.78rem;font-weight:700;color:#4A3F5A;margin-bottom:.5rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.1rem .5rem;border-radius:999px;background:#3E2B1F;color:#F7EFDC;margin-bottom:.5rem}
+.meta{font-size:.84rem}.old .meta{color:var(--meta-old)}.new .meta{color:var(--meta)}
+.old .chev{color:var(--chev-old)}.new .chev{color:var(--chev)}
+.chev{font-weight:700;margin-left:.3rem}
+.card a{color:#92400E;text-decoration:underline;font-weight:600}
+.pbox{display:inline-flex;align-items:center;gap:.3rem;border:1px solid #CBB98D;background:#FFFBF2;border-radius:999px;padding:.12rem .2rem .12rem .7rem;margin:.3rem 0}
+.pbox svg{color:#B45309;flex:none}
+.pbox input{border:0;background:transparent;outline:none;font:600 .86rem inherit;font-family:inherit;color:#3E2B1F;width:11rem;min-width:6.5rem;padding:.3rem 0}
+.pbox input::placeholder{color:var(--meta-old);font-weight:500}
+.new .pbox input::placeholder{color:var(--meta)}
+.pbox .tgt{width:30px;height:30px;border-radius:999px;border:1px solid #CBB98D;background:#F7EFDC;color:#92400E;display:flex;align-items:center;justify-content:center}
+.old .pbox.focus{border-color:#B45309}
+.new .pbox.focus{border-color:var(--ring);box-shadow:0 0 0 2px var(--canvas),0 0 0 4px var(--ring)}
+.row{margin:.4rem 0}.err{color:#8B1E1E;font-size:.84rem}.ok{color:#2F5E48;font-size:.84rem}
+.sw{display:flex;gap:.5rem;flex-wrap:wrap;font-size:.8rem}.sw span{padding:.2rem .5rem;border-radius:.3rem;background:var(--canvas)}
+@media(max-width:768px){.grid{grid-template-columns:1fr}main{padding:.5rem}.panel{border-radius:.5rem;padding:.8rem}}
+</style></head><body><main>
+<h1>#85 · Contrast and focus (C.6) — before and after</h1>
+<div class="grid">
+<section class="panel old"><span class="tag">Before (live)</span>
+<h2>Meta text and ›</h2>
+<div class="card"><a href="#">Old Mill Trail</a><span class="chev">›</span>
+<div class="meta">Trail · Sample Town · 2.4 mi — #8A7355 on vellum 3.54:1 (fails)</div>
+<div class="meta">Chevron #B45309 3.94:1 (fails)</div></div>
+<h2 style="margin-top:1rem">Town or ZIP</h2>
+<div class="pbox focus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><input placeholder="Town or ZIP" aria-label="Town or ZIP"><span class="tgt"></span></div>
+<div class="meta">Focused: only a faint #B45309 border change; no ring (outline:none).</div></section>
+
+<section class="panel new change"><span class="lbl">- - Changed: meta text, › and Town or ZIP focus ring</span><span class="tag">After</span>
+<h2>Meta text and ›</h2>
+<div class="card"><a href="#">Old Mill Trail</a><span class="chev">›</span>
+<div class="meta">Trail · Sample Town · 2.4 mi — #5E4F3C (--tv-meta) 6.2:1 on vellum</div>
+<div class="meta">Chevron #92400E (link brown) 5.57:1</div></div>
+<h2 style="margin-top:1rem">Town or ZIP</h2>
+<div class="pbox focus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><input placeholder="Town or ZIP" aria-label="Town or ZIP"><span class="tgt"></span></div>
+<div class="meta">Focused: 2px #C85A17 ring (3.34:1 on vellum, non-text ≥3:1) with a vellum gap.</div>
+<div class="row"><span class="tag" style="background:#6B5440">States</span></div>
+<div class="row"><div class="pbox"><input placeholder="Town or ZIP" aria-label="Town or ZIP empty"><span class="tgt"></span></div> <span class="meta">Empty, unfocused: placeholder now #5E4F3C</span></div>
+<div class="row"><div class="pbox focus"><input value="99999" aria-label="Town or ZIP failure"><span class="tgt"></span></div><div class="err">No place found for 99999. Try a nearby town or ask our team.</div><div class="meta">Failure keeps the ring; the message sits below.</div></div>
+<div class="row"><div class="pbox focus"><input value="Sample Town" aria-label="Town or ZIP recovery"><span class="tgt"></span></div><div class="ok">Showing Sample Town.</div><div class="meta">Recovery: ring stays while typing.</div></div>
+</section></div></main></body></html>
