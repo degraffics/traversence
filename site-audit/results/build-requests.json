@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T16:32:05.508Z",
+ "at": "2026-12-10T16:35:27.958Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -62,7 +62,7 @@
    "what": "Diagnose: a step-by-step process in Diagnostics, from one item's dependencies, from the outside in",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-10T15:25:02Z",
+   "offered_utc": "2026-12-10T16:35:01Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -168,6 +168,14 @@
    "tier": null,
    "offered_utc": "2026-12-10T15:45:01Z",
    "at_utc": "2026-12-10T09:30:25Z"
+  },
+  {
+   "id": 891,
+   "what": "Make this a check or rule: A task call couldn't read the live mirror",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-10T16:35:01Z",
+   "at_utc": "2026-12-10T13:13:02Z"
   }
  ],
  "requests": [
@@ -222,11 +230,11 @@
     "Help request: task call 4-261210163002 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T15:25:02Z",
+   "offered_utc": "2026-12-10T16:35:01Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -692,12 +700,12 @@
    "why": "Orders, later",
    "source": "handoffs/decided-not-live.md, Later",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "vendor-default-category-21.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "app/lib/VendorDefaultAccount.php (new): vendorAccount(pdo,name):[id,label]|null; read-only lookup of the Vendor via QuickBooksPay::call GET query (name cleaned as createBill does), default expense ref only from fields the sandbox returns, then GET account/<id>, Active required, label 'number · name'; mock env returns a fixed pair; any Throwable = null. app/lib/VendorBills.php::toQuickBooks: inside withEnv ask the helper first, else self::account(); event/qb_account text says vendor's own or the setting. settingsCard: one line saying a vendor's own category is used first. createBill unchanged. Test the apply session adds: tools/order-tests/m1b.php (mock: vendor pair first; null falls back to setting; error falls back). Left out: app/ui/faq.md (524 KB markdown with no functions to name; the entry for the R16 rule is a follow-up ticket or the apply session's, staff-only change so no visitor text is needed now); the 'Posts to' note in website/admin/client-order.php is a follow-up; the sandbox confirmation needs a person.",
-   "session": "PM task call (21-261210163003)",
+   "session": "",
    "returned": "Returned to the queue Dec 10, 06:26 UTC: PM task call (21-261210062504) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
@@ -1479,7 +1487,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -1566,7 +1574,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4322,7 +4330,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -4378,7 +4386,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -4498,7 +4506,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4531,7 +4539,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6719,7 +6727,7 @@
    "lane": "customer-service-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -8348,7 +8356,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10097,11 +10105,11 @@
     "Help request: task call 891-261210163003 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T15:25:02Z",
+   "offered_utc": "2026-12-10T16:35:01Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -10194,7 +10202,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10776,13 +10784,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1098,
+   "agent": 1104,
    "escalation": 84,
    "substitution": 324,
    "person": 211,
    "governance": 112
   },
-  "agent_share": 0.729,
+  "agent_share": 0.73,
   "days": [
    {
     "day": "2026-11-27",
@@ -10890,7 +10898,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 831,
+    "agent": 837,
     "escalation": 84,
     "substitution": 82,
     "person": 0,
@@ -10980,7 +10988,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 843,
+    "agent": 849,
     "escalation": 41,
     "substitution": 233,
     "person": 68,
@@ -11372,7 +11380,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 649,
+    "agent": 655,
     "escalation": 41,
     "substitution": 67,
     "person": 0,
@@ -11422,90 +11430,6 @@
     "who": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
     "step": "answer",
     "role": "System Architect"
-   },
-   {
-    "ticket": 628,
-    "at_utc": "2026-12-10T16:29:32Z",
-    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
-    "step": "outcome",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 373,
-    "at_utc": "2026-12-10T16:25:02Z",
-    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
-    "step": "answer",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 372,
-    "at_utc": "2026-12-10T16:25:01Z",
-    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
-    "step": "answer",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 370,
-    "at_utc": "2026-12-10T16:25:01Z",
-    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
-    "step": "answer",
-    "role": "System Architect"
-   },
-   {
-    "ticket": 194,
-    "at_utc": "2026-12-10T16:25:01Z",
-    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
-    "step": "answer",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 48,
-    "at_utc": "2026-12-10T16:25:01Z",
-    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
-    "step": "answer",
-    "role": "System Architect"
-   },
-   {
-    "ticket": 47,
-    "at_utc": "2026-12-10T16:25:01Z",
-    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
-    "step": "answer",
-    "role": "Customer Service Manager"
-   },
-   {
-    "ticket": 43,
-    "at_utc": "2026-12-10T16:25:01Z",
-    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
-    "step": "answer",
-    "role": "Accounting Manager"
-   },
-   {
-    "ticket": 42,
-    "at_utc": "2026-12-10T16:24:28Z",
-    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
-    "step": "answer",
-    "role": "System Architect"
-   },
-   {
-    "ticket": 14,
-    "at_utc": "2026-12-10T16:24:28Z",
-    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
-    "step": "answer",
-    "role": "System Architect"
-   },
-   {
-    "ticket": 10,
-    "at_utc": "2026-12-10T16:24:28Z",
-    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
-    "step": "answer",
-    "role": "System Architect"
-   },
-   {
-    "ticket": 628,
-    "at_utc": "2026-12-10T16:01:24Z",
-    "who": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-    "step": "result",
-    "role": "Project Manager"
    },
    {
     "ticket": 628,
