@@ -3,17 +3,6 @@
   {
    "session": "PM task call (42-261210072503)",
    "id": 42,
-   "record": {
-    "kind": "start",
-    "body": "Plan step: naming files",
-    "role": "PM task call"
-   },
-   "n": 1746,
-   "at": "2026-12-10T07:25:51Z"
-  },
-  {
-   "session": "PM task call (42-261210072503)",
-   "id": 42,
    "scope": "app/lib/DbCopies.php, app/lib/DbUpdates.php::all,ranAlready,autoRun, app/admin/sections.php::tv_admin_mod_dbupdates",
    "build_brief": "DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO on strip()ed text) and writesData(sql)=changesData||seedsData, beside changesData.\nDbUpdates::all: add 'logged' (log() ok=1 and hash equals sha1 of the file); state 'run' only when logged, or schema-only (!writesData) with all checks present; unlogged data file with all tables present is 'notrun'; some present stays 'partial'.\n::ranAlready: same rule.\n::autoRun: the 'already there' clear follows that state; the catch on 1050/1060/1061/1091 clears only when !writesData(sql), else records ok=0 with the error and stops.\nsections.php::tv_admin_mod_dbupdates: edit only the intro paragraph: a file is cleared only by its own log entry (schema-only files also when all they make exist).\nNo migrations file is touched (the old 'app/migrations' folder is not a scope).\nTests: the apply session adds a tools/ test running #284's case (data file, tables present, no log entry => notrun and runs) plus a schema-only file still clearing, and writes the 0162 note. Follow-up: none.",
    "n": 1747,
@@ -4304,7 +4293,14 @@
    },
    "n": 2145,
    "at": "2026-12-10T16:51:22Z"
+  },
+  {
+   "session": "PM task call (760-261210165001)",
+   "id": 760,
+   "goal": "Keeps the crawler's loads reaching the site: one 503 from the server must not fail a whole load task. Serves the launch-gates group C, due 2026-12-11 before the Dec 22 freeze (task #10's due date, handoffs/task-seed-9/build/app/migrations/2026-12-02_work_queue_triage.sql; decisions/0181 \u00a72 Launch Checklist); rule: decisions/0164 (back-off on 409 or 503, a resent batch changes nothing).",
+   "n": 2146,
+   "at": "2026-12-10T16:51:24Z"
   }
  ],
- "last_n": 2145
+ "last_n": 2146
 }
