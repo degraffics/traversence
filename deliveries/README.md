@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `queue-review-1.zip` | 67f9796 Sync: 2026-12-10 07:26 UTC | pending |  | `app/admin/control-console.php`, `app/lib/GaugeTasks.php`, `app/lib/QueueDispatch.php`, `app/lib/QueueReview.php`, `app/migrations/2026-12-10_queue_review.sql` (can't be checked from the mirror; live per the release record) | #618 One organized queue, release 1 (the machinery). Built on Sync: 2026-12-10 07:26 UTC Sent through git (releases/inbox). |
 | `redraft-feedback.zip` | 9589025 Sync: 2026-12-10 06:27 UTC | pending |  | `app/lib/DraftCheck.php`, `app/lib/TeamRunner.php` | A redraft carries why its last draft was sent back (#628). Built on Sync: Sync: 2026-12-10 06:27 UTC Sent through git (releases/inbox). |
 | `ba-signin-284.zip` | 9589025 Sync: 2026-12-10 06:27 UTC | pending |  | `app/lib/BeforeAfter.php`, `app/lib/Thresholds.php` | #284: sign-ins that can't reach staging tried again; before look retaken; built on Sync: 9589025 2026-12-10 06:27 UTC Sent through git (releases/inbox). |
 | `queue-truth-1d.zip` | 95c063d Sync: 2026-12-10 05:36 UTC | live | 9589025 Sync: 2026-12-10 06:27 UTC |  | Queue truth, part 1 (#609), resent: #474 withdrawn for 4 fewer rows on the Development tab (intended; named in also_changes). Built on Sync: 2026-12-10 05:36 UTC Sent through git (releases/inbox). |
