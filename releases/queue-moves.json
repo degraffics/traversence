@@ -4,17 +4,6 @@
    "session": "PM task call (10-261210010007)",
    "id": 10,
    "record": {
-    "kind": "question",
-    "body": "Split the ticket: the 503 retry is worker code (workers/crawler/crawler.py::load_batch, which retries only timeouts/URLError and re-raises a 503 as RuntimeError from site_call; foursquare_bulk loads at ~line 3613). It is not a site file (app/website/trvgo), and a draft changes only site files. The site side (website/api/crawl/loads.php already answers a resent batch harmlessly via open_load_batches) needs no change. Either re-scope the ticket to the worker lane (apply session edits crawler.py::load_batch: retry 502/503/504 after a pause, bounded attempts, same batch key; test tools/ worker test_load_batches.py cases) or close it as worker-only.",
-    "role": "PM task call"
-   },
-   "n": 1467,
-   "at": "2026-12-10T01:01:15Z"
-  },
-  {
-   "session": "PM task call (10-261210010007)",
-   "id": 10,
-   "record": {
     "kind": "result",
     "body": "No site file to name; plan not set",
     "role": "PM task call"
@@ -4241,7 +4230,18 @@
    },
    "n": 1866,
    "at": "2026-12-10T10:34:45Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5itj48zyBVMLyuGDqK)",
+   "id": 744,
+   "record": {
+    "kind": "result",
+    "body": "Release #491 (dispatch-ready.zip) Live 2026-12-10, synced (Sync 10:26 UTC) and Dispatcher.php byte-checked against the mirror. Live read 10:33 UTC: the check row is dispatch_runs #1053 (cls 'check'), updated each Routine run. First reading: Ready 42 of 46; longer than the kill timer: staging_carry_tick (longest 1151 s, average 147.5 s, Fast's kill 45 s); not measured: staging_publish_tick, listings_tick, team_audit_tick. team_tick longest 23 s and releases_tick 8 s, inside Fast's 45 s (the Team's lease and the 5-minute backstop unaffected); landmark_photos_tick 85 s and guide_live_tick 153 s inside Routine's 300 s. Plans now forecast run mode (minute jobs each minute, control_tick every 5). Seen, for the next session: the dispatch_fast line itself started no run from 10:18 to 10:29 UTC (12 minutes, around the publish), so the switch-over should also watch the Fast line's own gaps.",
+    "role": ""
+   },
+   "n": 1867,
+   "at": "2026-12-10T10:36:39Z"
   }
  ],
- "last_n": 1866
+ "last_n": 1867
 }
