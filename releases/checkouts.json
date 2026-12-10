@@ -37,9 +37,23 @@
    "session": "session_01CXLi5m4CNb2PnUBGkn1v4u",
    "why": "#628 \u00b7 #628 R3: scope and approve task calls (help plan G2)",
    "since": "2026-12-10T16:33:03Z",
-   "expires": "2026-12-10T20:33:03Z",
+   "expires": "2026-12-10T20:39:29Z",
    "release": "gate-calls-628.zip",
-   "callers": {}
+   "callers": {
+    "onLive": [
+     "app/lib/GaugeTasks.php"
+    ],
+    "start": [
+     "app/lib/Corrections.php",
+     "app/lib/DraftCheck.php"
+    ],
+    "forStall": [
+     "app/lib/TeamRunner.php"
+    ],
+    "onRecord": [
+     "app/lib/QueueDispatch.php"
+    ]
+   }
   },
   {
    "path": "app/lib/GaugeTasks.php",
@@ -50,7 +64,7 @@
    "session": "session_01CXLi5m4CNb2PnUBGkn1v4u",
    "why": "#628 \u00b7 #628 R3: scope and approve task calls (help plan G2)",
    "since": "2026-12-10T16:33:03Z",
-   "expires": "2026-12-10T20:33:03Z",
+   "expires": "2026-12-10T20:39:29Z",
    "release": "gate-calls-628.zip",
    "callers": {
     "fromGit": [
@@ -61,13 +75,14 @@
   {
    "path": "app/lib/TeamRunner.php",
    "functions": [
+    "(top)",
     "SESSION_TASKS"
    ],
    "kind": "change",
    "session": "session_01CXLi5m4CNb2PnUBGkn1v4u",
    "why": "#628 \u00b7 #628 R3: scope and approve task calls (help plan G2)",
    "since": "2026-12-10T16:33:03Z",
-   "expires": "2026-12-10T20:33:03Z",
+   "expires": "2026-12-10T20:39:29Z",
    "release": "gate-calls-628.zip",
    "callers": {}
   },
@@ -103,6 +118,28 @@
      "app/lib/WorkflowSettings.php"
     ]
    }
+  },
+  {
+   "path": "app/lib/Thresholds.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5m4CNb2PnUBGkn1v4u",
+   "why": "release gate-calls-628.zip",
+   "since": "2026-12-10T16:39:29Z",
+   "expires": "2026-12-10T20:39:29Z",
+   "release": "gate-calls-628.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/QueueDispatch.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5m4CNb2PnUBGkn1v4u",
+   "why": "release gate-calls-628.zip",
+   "since": "2026-12-10T16:39:29Z",
+   "expires": "2026-12-10T20:39:29Z",
+   "release": "gate-calls-628.zip",
+   "callers": {}
   }
  ],
  "lapsed": [
