@@ -1,0 +1,44 @@
+{
+    "id": 492,
+    "title": "Queue truth, part 1, release 2: each Work queue ticket's level, Late, Stalled and special request as chips; Priority and Status filters; a Stalled count",
+    "why": "Release 2 of item 8 part 1 (#609; Jason, 2026-12-09: 'Item 8 is approved to build'), ticketed as #866 after #618's review closed #609 on release #476 alone. On the Work queue table each open ticket's level (Critical, Urgent, Due, Routine), its flags Late and Stalled, and a special request ('Asked by …') show as chips under its title, never in its status word; the line under them gives each flag's detail and wraps in full. Under review says what the review waits on, not its scope; a Consolidated ticket says it once. Filters gains Priority and the Status values Under review, Special request and Consolidated, each count the rows it shows; an 'N stalled' button beside the ticket count filters to them in one tap. The dead tv_cb_wq_row stays for now: its removal is a drop and waits for its Prior Ruling Check (R3; logged on #866). Release 1's Design-review minors: the priority editor's meanings indented alike under their names at 12.5px, the special request's explanation as helper text, the Due ✎ right-aligned, a wrapped line never starting with '·'; and the queue's sort no longer warns on an Under review ticket. Tests: tools/queue-truth-tests/queue_truth_page.php (31), release 1's 44 and 17 unchanged. Design reviewer approved at 1280 and 390. FAQ: 'What do the priority and the chips on a Work queue ticket mean?'.",
+    "proposals": "",
+    "zip": "queue-truth-2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/control-console.php": {
+            "sha": "5da0aded607d69e42c0fa17b91c8fa493d86e4cafd55fd1f60c6d57007d2a163",
+            "size": 377374,
+            "live_was": "b0537b8834e45164b04f312e5f2519dd7e5314188e379997f7432bddb08b1da1"
+        },
+        "app/ui/faq.md": {
+            "sha": "290b30eeda6df010310fe839ec19a7eec0464c3a5695542d44365abb4ad73f0d",
+            "size": 530935,
+            "live_was": "6edea5afb06086cfcced7d53b97fb333b516b8fd644ee2ee76300040faf9d8ef"
+        },
+        "website/js/admin-control.js": {
+            "sha": "ffce3e197cfe1791ebeedcbbde330aacb520f51f2abe1611f3d2af85c0b7666f",
+            "size": 116686,
+            "live_was": "05476a0632d96dfe587d8c02f770ce323371121c6d9e54b81055f3280769c702"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T10:18:54+00:00",
+            "by": 0,
+            "msg": "Uploaded queue-truth-2.zip: 3 files."
+        }
+    ]
+}
