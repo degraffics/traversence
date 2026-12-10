@@ -128,7 +128,7 @@ its last task is to hand its open items to tickets. Builder and reviewer session
 1. **Batch on the record:** `batch.yml`, so batch jobs are submitted, polled with backoff and fetched with no session,
    and each submit and fetch (with its cost and answer) is recorded on its ticket. This widens move 879.
 2. **The PM calls a session:** the Task Brief, the `pm-task` dispatch, `pm-task.yml` and results back to the ticket.
-   Task kinds: apply, verify, collect.
+   Task kinds: apply, verify, collect; scope and approve added by the note of 2026-12-10 (Jason's ruling 3).
 3. **The PM in full command:** charter changes per Settled 2, 3 and 7. Event triggers and the 5-minute backstop; stall
    times by priority; obtaining and chasing approvals at Tiers 3–5; reconciliation; spending inside the set limits.
    This covers moves 900 and 902.
@@ -167,3 +167,15 @@ Confirm may run `live-read.yml` (the test account, read-only, the named admin pa
 Releases already go live by themselves once their checks pass (R5, Settled 4); R7's "live-site actions only on Jason's
 call" covers only a session acting on the live site by hand (pressing the live admin's buttons, changing live records
 outside a release). A read is not an action. (Wording approved by Jason, 2026-12-04.)
+
+**Note (Jason's ruling 3, 2026-12-10, #628 moves 1990 and 1993; carried out by release gate-calls-628): agents process any ticket under
+their role.** The session task kinds are apply, verify, collect, scope and approve (`TaskCall::KINDS`, `TeamRunner::SESSION_TASKS`).
+A **scope** call is the Project Manager's: on a Planning ticket whose gate misses its goal, Done when or decision, it does the ADR
+manager's check (R3, R20), fills those from the ticket's words and the decisions they cite (`queue.py goal`, `done-when`, `adr`; only the
+running scope call may, `TaskCall::mayGate`), or records one precise question; the owner stays the PM's single-owner lock. An
+**approve** call is the tier's role (Tier 3 the lane manager, Tier 4 the executive over it, the CFO for money; `PmCommand::approverFor`),
+with the Prior Ruling Check, and records "<role> Tier N review: pass|changes|tier 5 — …": a pass is the approval (`PmCommand::approve`),
+changes a help request, tier 5 the Founder's Decision Brief, which the CEO takes to Jason (R20). Both start on the ticket's hold
+(`QueueDispatch::gateRun`, the drain and every dispatch, R38) and on the stall step; at most `gate_calls_running_max` run at once
+(Thresholds, Tier 4 to confirm). A done call that left its gate unfilled with no question, or gave no verdict, failed; failures are
+counted per kind since the last resolution and go help request → escalation as §2.4. Neither ever moves money (R29) or a stage.

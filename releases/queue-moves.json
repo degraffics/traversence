@@ -1,219 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (42-261210064502)",
-   "id": 42,
-   "record": {
-    "kind": "result",
-    "body": "scope and brief set via queue.py plan (move 1713); folder dropped",
-    "role": "PM task call"
-   },
-   "n": 1715,
-   "at": "2026-12-10T06:46:08Z"
-  },
-  {
-   "session": "PM task call (42-261210064502)",
-   "id": 42,
-   "record": {
-    "kind": "end",
-    "body": "plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 1716,
-   "at": "2026-12-10T06:46:10Z"
-  },
-  {
-   "session": "PM task call (42-261210064502)",
-   "id": 42,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 42-261210064502: done \u00b7 scope (3 site files, folder dropped) and build brief set on #42 via queue.py plan (move 1713) (cost $0.10) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48489897351",
-    "role": "PM task call"
-   },
-   "n": 1717,
-   "at": "2026-12-10T06:46:41Z"
-  },
-  {
-   "session": "PM task call (42-261210065002)",
-   "id": 42,
-   "record": {
-    "kind": "start",
-    "body": "Plan call: naming files and brief",
-    "role": "PM task call"
-   },
-   "n": 1718,
-   "at": "2026-12-10T06:50:53Z"
-  },
-  {
-   "session": "PM task call (42-261210065002)",
-   "id": 42,
-   "scope": "app/lib/DbCopies.php, app/lib/DbUpdates.php, app/admin/sections.php",
-   "build_brief": "app/lib/DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO on strip()ed text) and writesData(sql)=changesData||seedsData, beside changesData.\napp/lib/DbUpdates.php::all: add 'logged' (log() ok=1 and sha1 equals the file's); state 'run' only when logged, or schema-only (!writesData) with all checks present; an unlogged data file with all tables present is 'notrun'. ::ranAlready: same rule.\n::autoRun: the 'already there' clear follows that state; the catch on 1050/1060/1061/1091 clears only when !writesData(sql), else records ok=0 with the error.\napp/admin/sections.php::tv_admin_mod_dbupdates: edit only the intro paragraph: a file is cleared only by its own log entry (schema-only files also when all they make exists).\nScope names files only (no app/migrations folder).\nTest: the apply session adds tools/ test for #284's case (data file, tables exist, no log entry -> runs) and the 0162 note; follow-up: none.",
-   "n": 1719,
-   "at": "2026-12-10T06:51:00Z"
-  },
-  {
-   "session": "PM task call (42-261210065002)",
-   "id": 42,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/DbCopies.php, app/lib/DbUpdates.php, app/admin/sections.php",
-    "role": "PM task call"
-   },
-   "n": 1720,
-   "at": "2026-12-10T06:51:02Z"
-  },
-  {
-   "session": "PM task call (42-261210065002)",
-   "id": 42,
-   "record": {
-    "kind": "result",
-    "body": "Scope set to three files (no folder); brief set",
-    "role": "PM task call"
-   },
-   "n": 1721,
-   "at": "2026-12-10T06:51:04Z"
-  },
-  {
-   "session": "PM task call (42-261210065002)",
-   "id": 42,
-   "record": {
-    "kind": "end",
-    "body": "Plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 1722,
-   "at": "2026-12-10T06:51:06Z"
-  },
-  {
-   "session": "PM task call (42-261210065002)",
-   "id": 42,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 42-261210065002: done \u00b7 scope set to app/lib/DbCopies.php, app/lib/DbUpdates.php and app/admin/sections.php (files only, no folder), with the build brief recorded on #42. (cost $0.10) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48490561557",
-    "role": "PM task call"
-   },
-   "n": 1723,
-   "at": "2026-12-10T06:51:36Z"
-  },
-  {
-   "cmd": "stage",
-   "id": 284,
-   "stage": "building",
-   "note": "Built: check side (check-kit.mjs, beforeafter.mjs, beforeafter.yml) and site side (ba-signin-284.zip: BeforeAfter.php, Thresholds.php). Both gaps in scope and done. Handoff: handoffs/ticket-284-staging-signin.md.",
-   "session": "Builder (session_01CXLi5h6ZtjcbYNUFK1Lsb4)",
-   "n": 1724,
-   "at": "2026-12-10T06:51:59Z"
-  },
-  {
-   "cmd": "record",
-   "id": 284,
-   "kind": "decision",
-   "note": "Suggest a change to decisions/0163 (Tier 4, the CTO): three Thresholds settings, defaults standing until authorized: ba_signin_tries 3 (a sign-in request that can't reach staging is tried this many times in all; the 4 failures were each a single request), ba_signin_wait_s 20 (between tries), ba_before_looks 2 (a before look missing a test account's sign-in in both passes is asked again once before the release goes on staging). Setting them to 1, 0 and 1 gives back the old behaviour. Not weakened: a site that answers and refuses (4xx, 5xx, a code or password turned down) still blocks as 'could sign in before and can't after'; an account still unreachable after its tries makes the look incomplete where it alone checks a kind of page the change names (asked again, never a pass).",
-   "session": "Builder (session_01CXLi5h6ZtjcbYNUFK1Lsb4)",
-   "n": 1725,
-   "at": "2026-12-10T06:51:59Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 22,
-   "record": {
-    "kind": "decision",
-    "body": "Draft review: returned \u2014 site-draft-22-r2: drop the GaugeTasks::report() 'thread' count. Nothing reads it (no caller of report()'s rows uses 'thread': website/admin/api.php, website/js/admin-control.js), and report() runs for every ticket each time build-requests.json is written (every few minutes), so TaskThread::count adds two queries per ticket to each run on Bluehost. Keep the rest as drafted (checked against the live mirror: tv_w_e, wqpSend(btn, body, id, at), $who/$uid/$tz/$in in scope at api.php's config/control branch). The Thread section is visible: the apply session gets the Design reviewer's look at 1280 and 390 before it sends (R7).",
-    "role": "CEO"
-   },
-   "n": 1726,
-   "at": "2026-12-10T06:57:05Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 6,
-   "record": {
-    "kind": "decision",
-    "body": "Draft review: returned \u2014 site-draft-6-r2: the bill link is wrong. OutsideServices::COMPANIES[$k][3] is a list of [label, url] pairs (e.g. cloudflare: [['Dashboard', \u2026], ['R2 buckets', \u2026], ['Turnstile', \u2026], ['Billing', 'https://dash.cloudflare.com/?to=/:account/billing']]), not a string, so is_string($co[3]) is always false and every row would read 'No bill link' / 'Our count only'. Take the url of the pair labelled 'Billing' (none: 'No bill link'). Also: the register's 'provider' is the words 'Our count only\u2026' (Operations.php ~348), not a provider's name, so Source should say 'Their bill' when a Billing link exists and 'Our count only' otherwise. Checked as right: Operations::register/costs()['services']/num exist; manifests' 'costs' line matches; operations-console.php is loaded by sections.php. The tab is visible: the apply session gets the Design reviewer's look at 1280 and 390 (R7).",
-    "role": "CEO"
-   },
-   "n": 1727,
-   "at": "2026-12-10T06:57:21Z"
-  },
-  {
-   "session": "PM task call (42-261210070003)",
-   "id": 42,
-   "record": {
-    "kind": "start",
-    "body": "plan step",
-    "role": "PM task call"
-   },
-   "n": 1728,
-   "at": "2026-12-10T07:01:01Z"
-  },
-  {
-   "session": "PM task call (42-261210070003)",
-   "id": 42,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/DbCopies.php, app/lib/DbUpdates.php, app/admin/sections.php",
-    "role": "PM task call"
-   },
-   "n": 1729,
-   "at": "2026-12-10T07:03:12Z"
-  },
-  {
-   "session": "PM task call (42-261210070003)",
-   "id": 42,
-   "scope": "app/lib/DbCopies.php::changesData, app/lib/DbUpdates.php::all,ranAlready,autoRun, app/admin/sections.php::tv_admin_mod_dbupdates",
-   "build_brief": "app/lib/DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO on strip()ed text) and writesData(sql)=changesData||seedsData, beside changesData.\napp/lib/DbUpdates.php::all: add 'logged' (log() ok=1 and sha1 equals the file's); state 'run' only when logged, or schema-only (!writesData) with all checks present; an unlogged data file with all tables present is 'notrun'.\n::ranAlready: same rule.\n::autoRun: the 'already there' clear follows that state; the catch on 1050/1060/1061/1091 clears only when !writesData(sql), else records ok=0 with the error.\napp/admin/sections.php::tv_admin_mod_dbupdates: edit only the intro paragraph: a file is cleared only by its own log entry (schema-only files also when all they make exist).\nNo app/migrations file is touched (a folder is not a file); 0162's note is a repo doc, left to the apply session as a follow-up.\nTest: the apply session adds a tools/ test running #284's case (data file, tables present, no log entry => notrun, then run and logged) on the bench.",
-   "n": 1730,
-   "at": "2026-12-10T07:03:15Z"
-  },
-  {
-   "session": "PM task call (42-261210070003)",
-   "id": 42,
-   "record": {
-    "kind": "result",
-    "body": "scope and brief set via plan",
-    "role": "PM task call"
-   },
-   "n": 1731,
-   "at": "2026-12-10T07:03:17Z"
-  },
-  {
-   "session": "PM task call (42-261210070003)",
-   "id": 42,
-   "record": {
-    "kind": "end",
-    "body": "done",
-    "role": "PM task call",
-    "cost_usd": 0.5
-   },
-   "n": 1732,
-   "at": "2026-12-10T07:03:20Z"
-  },
-  {
-   "session": "PM task call (42-261210070003)",
-   "id": 42,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 42-261210070003: done \u00b7 scope (DbCopies.php, DbUpdates.php::all,ranAlready,autoRun, sections.php::tv_admin_mod_dbupdates) and build brief set on #42 (cost $0.11) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48491926187",
-    "role": "PM task call"
-   },
-   "n": 1733,
-   "at": "2026-12-10T07:03:52Z"
-  },
-  {
-   "session": "PM task call (42-261210071001)",
-   "id": 42,
-   "record": {
-    "kind": "start",
-    "body": "plan step",
-    "role": "PM task call"
-   },
-   "n": 1734,
-   "at": "2026-12-10T07:10:58Z"
-  },
-  {
    "session": "PM task call (42-261210071001)",
    "id": 42,
    "scope": "app/lib/DbCopies.php, app/lib/DbUpdates.php::all,ranAlready,autoRun, app/admin/sections.php::tv_admin_mod_dbupdates",
@@ -4290,7 +4077,227 @@
    },
    "n": 2114,
    "at": "2026-12-10T16:29:36Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 42,
+   "record": {
+    "kind": "answer",
+    "body": "Escalation done (help plan G11): the verify call 42-261210162428 failed only because decisions/0162 had no note for release #490. The note is now in main (PR #2174): 'Note (2026-12-10, release #490, ticket #42): the suggested change above is built.' Next step for the agent: run the verify call again against #42's Done when.",
+    "role": "CEO"
+   },
+   "n": 2115,
+   "at": "2026-12-10T16:30:35Z"
+  },
+  {
+   "session": "PM task call (21-261210163003)",
+   "id": 21,
+   "record": {
+    "kind": "start",
+    "body": "apply batch fast-21-261210085003",
+    "role": "PM task call"
+   },
+   "n": 2116,
+   "at": "2026-12-10T16:30:54Z"
+  },
+  {
+   "session": "PM task call (891-261210163003)",
+   "id": 891,
+   "record": {
+    "kind": "start",
+    "body": "apply batch fast-891-261210132753",
+    "role": "PM task call"
+   },
+   "n": 2117,
+   "at": "2026-12-10T16:31:04Z"
+  },
+  {
+   "session": "PM task call (4-261210163002)",
+   "id": 4,
+   "record": {
+    "kind": "start",
+    "body": "apply draft-4 r1",
+    "role": "PM task call"
+   },
+   "n": 2118,
+   "at": "2026-12-10T16:31:08Z"
+  },
+  {
+   "session": "PM task call (891-261210163003)",
+   "id": 891,
+   "record": {
+    "kind": "result",
+    "body": "apply_draft refused: app/lib/TaskCall.php fingerprint 107ba33465103e01 in draft vs live e2db9acfa49f9df3; redraft on live copy. Nothing written.",
+    "role": "PM task call"
+   },
+   "n": 2119,
+   "at": "2026-12-10T16:31:12Z"
+  },
+  {
+   "session": "PM task call (891-261210163003)",
+   "id": 891,
+   "record": {
+    "kind": "end",
+    "body": "refused by apply_draft; no zip sent, no claims taken",
+    "role": "PM task call",
+    "cost_usd": 0.3
+   },
+   "n": 2120,
+   "at": "2026-12-10T16:31:14Z"
+  },
+  {
+   "session": "PM task call (4-261210163002)",
+   "id": 4,
+   "record": {
+    "kind": "result",
+    "body": "apply_draft refused: app/admin/control-console.php fingerprint 4260eb4519f9fb33 in draft vs live 21d20668e4ebb0f6 (redraft on live copy). Nothing written, nothing sent.",
+    "role": "PM task call"
+   },
+   "n": 2121,
+   "at": "2026-12-10T16:31:16Z"
+  },
+  {
+   "session": "PM task call (4-261210163002)",
+   "id": 4,
+   "record": {
+    "kind": "end",
+    "body": "ended: draft stale, needs redraft",
+    "role": "PM task call",
+    "cost_usd": 0.3
+   },
+   "n": 2122,
+   "at": "2026-12-10T16:31:18Z"
+  },
+  {
+   "session": "PM task call (891-261210163003)",
+   "id": 891,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 891-261210163003: failed \u00b7 apply_draft refused: the draft's fingerprint for app/lib/TaskCall.php (107ba334\u2026) doesn't match the live file (e2db9acf\u2026), so it needs a redraft on the live copy. (cost $0.08) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48593514650",
+    "role": "PM task call"
+   },
+   "n": 2123,
+   "at": "2026-12-10T16:31:49Z"
+  },
+  {
+   "session": "PM task call (4-261210163002)",
+   "id": 4,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 4-261210163002: failed \u00b7 apply_draft refused: control-console.php's live fingerprint (21d20668e4ebb0f6) differs from the draft's (4260eb4519f9fb33), so the draft needs redrafting on the live copy. Nothing was written or sent. (cost $0.08) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48593511866",
+    "role": "PM task call"
+   },
+   "n": 2124,
+   "at": "2026-12-10T16:31:51Z"
+  },
+  {
+   "session": "PM task call (21-261210163003)",
+   "id": 21,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/VendorBills.php, app/lib/VendorDefaultAccount.php",
+    "role": "PM task call"
+   },
+   "n": 2125,
+   "at": "2026-12-10T16:31:53Z"
+  },
+  {
+   "session": "PM task call (21-261210163003)",
+   "id": 21,
+   "record": {
+    "kind": "release",
+    "body": "vendor-default-category-21.zip",
+    "role": "PM task call"
+   },
+   "n": 2126,
+   "at": "2026-12-10T16:31:55Z"
+  },
+  {
+   "session": "PM task call (21-261210163003)",
+   "id": 21,
+   "release": "vendor-default-category-21.zip",
+   "n": 2127,
+   "at": "2026-12-10T16:31:58Z"
+  },
+  {
+   "session": "PM task call (21-261210163003)",
+   "id": 21,
+   "record": {
+    "kind": "result",
+    "body": "apply_draft applied 4 blocks in 2 files; php -l clean; zip check clean; sent via send.py; PR branch pushed, not yet merged; sandbox confirmation after Live",
+    "role": "PM task call"
+   },
+   "n": 2128,
+   "at": "2026-12-10T16:32:00Z"
+  },
+  {
+   "session": "PM task call (21-261210163003)",
+   "id": 21,
+   "record": {
+    "kind": "end",
+    "body": "zip sent",
+    "role": "PM task call",
+    "cost_usd": 0.06
+   },
+   "n": 2129,
+   "at": "2026-12-10T16:32:03Z"
+  },
+  {
+   "session": "PM task call (21-261210163003)",
+   "id": 21,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 21-261210163003: done \u00b7 draft applied (2 files), checks clean, zip sent, PR #2175 open to merge (cost $0.18) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48593507366",
+    "role": "PM task call"
+   },
+   "n": 2130,
+   "at": "2026-12-10T16:32:39Z"
+  },
+  {
+   "session": "PM task call (42-261210163044)",
+   "id": 42,
+   "record": {
+    "kind": "start",
+    "body": "verify call: reading live-read/ and mirror",
+    "role": "PM task call"
+   },
+   "n": 2131,
+   "at": "2026-12-10T16:34:28Z"
+  },
+  {
+   "session": "PM task call (42-261210163044)",
+   "id": 42,
+   "record": {
+    "kind": "result",
+    "body": "Mirror sync-app/lib/DbUpdates.php: all() marks a file run only if logged ok+hash, or schema-only with all objects present (DbCopies::writesData => notrun); autoRun's catch no longer clears data files on 1050/1060/1061/1091 (records failure). 0162 note of 2026-12-10 present (decisions/0162 l.77). Release #490 live (live-read/queue.json). #284's case on the bench: not shown - no bench test in tools/ or live-read/; needs a run of a data file with CREATE TABLE IF NOT EXISTS on an existing table, next trigger is the hourly autoRun (Scheduled tasks page).",
+    "role": "PM task call"
+   },
+   "n": 2132,
+   "at": "2026-12-10T16:34:44Z"
+  },
+  {
+   "session": "PM task call (42-261210163044)",
+   "id": 42,
+   "record": {
+    "kind": "end",
+    "body": "verify: code and 0162 note confirmed; bench run not shown",
+    "role": "PM task call",
+    "cost_usd": 0.3
+   },
+   "n": 2133,
+   "at": "2026-12-10T16:34:46Z"
+  },
+  {
+   "session": "PM task call (42-261210163044)",
+   "id": 42,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 42-261210163044: failed \u00b7 code and 0162 note confirmed, but #284's bench run is not shown (cost $0.13) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48593661172",
+    "role": "PM task call"
+   },
+   "n": 2134,
+   "at": "2026-12-10T16:35:32Z"
   }
  ],
- "last_n": 2114
+ "last_n": 2134
 }

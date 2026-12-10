@@ -1,6 +1,147 @@
 {
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
- "claims": [],
+ "claims": [
+  {
+   "path": "app/lib/VendorDefaultAccount.php",
+   "functions": [],
+   "kind": "add",
+   "session": "PM-task-call-21-261210163003",
+   "why": "release vendor-default-category-21.zip",
+   "since": "2026-12-10T16:31:22Z",
+   "expires": "2026-12-10T20:31:22Z",
+   "release": "vendor-default-category-21.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/VendorBills.php",
+   "functions": [
+    "accounts",
+    "toQuickBooks"
+   ],
+   "kind": "change",
+   "session": "PM-task-call-21-261210163003",
+   "why": "release vendor-default-category-21.zip",
+   "since": "2026-12-10T16:31:22Z",
+   "expires": "2026-12-10T20:31:22Z",
+   "release": "vendor-default-category-21.zip",
+   "callers": {
+    "toQuickBooks": [
+     "website/admin/client-order.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/TaskCall.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5m4CNb2PnUBGkn1v4u",
+   "why": "#628 \u00b7 #628 R3: scope and approve task calls (help plan G2)",
+   "since": "2026-12-10T16:33:03Z",
+   "expires": "2026-12-10T20:39:29Z",
+   "release": "gate-calls-628.zip",
+   "callers": {
+    "onLive": [
+     "app/lib/GaugeTasks.php"
+    ],
+    "start": [
+     "app/lib/Corrections.php",
+     "app/lib/DraftCheck.php"
+    ],
+    "forStall": [
+     "app/lib/TeamRunner.php"
+    ],
+    "onRecord": [
+     "app/lib/QueueDispatch.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/GaugeTasks.php",
+   "functions": [
+    "fromGit"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m4CNb2PnUBGkn1v4u",
+   "why": "#628 \u00b7 #628 R3: scope and approve task calls (help plan G2)",
+   "since": "2026-12-10T16:33:03Z",
+   "expires": "2026-12-10T20:39:29Z",
+   "release": "gate-calls-628.zip",
+   "callers": {
+    "fromGit": [
+     "website/api/queue-pull.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/TeamRunner.php",
+   "functions": [
+    "(top)",
+    "SESSION_TASKS"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m4CNb2PnUBGkn1v4u",
+   "why": "#628 \u00b7 #628 R3: scope and approve task calls (help plan G2)",
+   "since": "2026-12-10T16:33:03Z",
+   "expires": "2026-12-10T20:39:29Z",
+   "release": "gate-calls-628.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/QueueDispatch.php",
+   "functions": [
+    "gateRun"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m4CNb2PnUBGkn1v4u",
+   "why": "#628 \u00b7 #628 R3: scope and approve task calls (help plan G2)",
+   "since": "2026-12-10T16:33:03Z",
+   "expires": "2026-12-10T20:33:03Z",
+   "release": "gate-calls-628.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Thresholds.php",
+   "functions": [
+    "GATES"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5m4CNb2PnUBGkn1v4u",
+   "why": "#628 \u00b7 #628 R3: scope and approve task calls (help plan G2)",
+   "since": "2026-12-10T16:33:03Z",
+   "expires": "2026-12-10T20:33:03Z",
+   "release": "gate-calls-628.zip",
+   "callers": {
+    "GATES": [
+     "app/lib/DraftCheck.php",
+     "app/lib/Operations.php",
+     "app/lib/QueueTruth.php",
+     "app/lib/WorkflowSettings.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/Thresholds.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5m4CNb2PnUBGkn1v4u",
+   "why": "release gate-calls-628.zip",
+   "since": "2026-12-10T16:39:29Z",
+   "expires": "2026-12-10T20:39:29Z",
+   "release": "gate-calls-628.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/QueueDispatch.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5m4CNb2PnUBGkn1v4u",
+   "why": "release gate-calls-628.zip",
+   "since": "2026-12-10T16:39:29Z",
+   "expires": "2026-12-10T20:39:29Z",
+   "release": "gate-calls-628.zip",
+   "callers": {}
+  }
+ ],
  "lapsed": [
   {
    "path": "app/lib/GaugeTasks.php",
