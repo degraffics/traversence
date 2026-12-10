@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T04:17:29.268Z",
+ "at": "2026-12-10T04:20:01.827Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -32,14 +32,6 @@
    "tier": null,
    "offered_utc": "2026-12-10T03:40:02Z",
    "at_utc": "2026-11-25T01:18:19Z"
-  },
-  {
-   "id": 367,
-   "what": "Staging's nightly full pass fails 3 nights running: illegal mix of collations at StagingSync.php:608",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-10T03:40:02Z",
-   "at_utc": "2026-12-04T16:21:04Z"
   },
   {
    "id": 370,
@@ -9560,7 +9552,7 @@
    "why": "Live harm (R5). Control Board alarm 2061, 2026-12-04 09:15 UTC (Jason's screenshot): 'Uncaught PDOException: SQLSTATE[HY000]: General error: 1267 Illegal mix of collations (utf8mb4_general_ci,IMPLICIT) and (utf8mb4_unicode_ci,IMPLICIT) for operation = in app/lib/StagingSync.php:608', 3 failures in a row. Fix at the cause: one collation across the compared columns (migration, safe twice, R34), or a",
    "source": "",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "fix-367-collation.zip",
    "ticket": "work",
    "stage": "building",
    "tier": null,
@@ -9570,7 +9562,7 @@
    "draft_review": false,
    "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 1,
    "hold": "Still missing: a decision attached (or \"No decision applies\")",
    "design_due": [],
