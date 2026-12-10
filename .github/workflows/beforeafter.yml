@@ -42,6 +42,10 @@ jobs:
       ZIP: ${{ github.event.client_payload.zip || inputs.zip }}
       BLOB: ${{ github.event.client_payload.blob || inputs.blob }}
       RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}   # the report's link
+      # a sign-in that can't reach staging is tried again (#284; check-kit.mjs reaching()): the site sends its Thresholds
+      # (ba_signin_tries, ba_signin_wait_s) with the dispatch; empty, check-kit's defaults (the same numbers)
+      BA_SIGNIN_TRIES: ${{ github.event.client_payload.signin_tries }}
+      BA_SIGNIN_WAIT_S: ${{ github.event.client_payload.signin_wait_s }}
     steps:
       - name: What was asked
         run: |
@@ -94,7 +98,9 @@ jobs:
           node tools/page-audit/beforeafter.mjs capture --pages ba-pages.json --out ba-before-1.json
           node tools/page-audit/beforeafter.mjs capture --pages ba-pages.json --out ba-before-2.json --shots ba-shots/before --slow ba-before-1.json
           mkdir -p site-audit/results/beforeafter
-          python3 -c "import json,os;b=json.load(open('ba-before-1.json'));json.dump({'release':os.environ['RELEASE'],'phase':'before-done','verdict':'waiting','views':len(b['results']),'seconds':b['seconds'],'run':os.environ['RUN']},open('site-audit/results/beforeafter/'+os.environ['RELEASE']+'.json','w'),indent=1)"
+          # signins_failed: the test accounts that couldn't sign in in either before look, with what each said (#284): the site
+          # asks for the before look again (Thresholds ba_before_looks) before the release goes on staging
+          python3 -c "import json,os;b=json.load(open('ba-before-1.json'));b2=json.load(open('ba-before-2.json'));s1=b.get('signins') or {};s2=b2.get('signins') or {};f={w:str(s1[w])[:160] for w in s1 if s1[w]!='ok' and s2.get(w,'')!='ok'};json.dump({'release':os.environ['RELEASE'],'phase':'before-done','verdict':'waiting','views':len(b['results']),'seconds':b['seconds'],'run':os.environ['RUN'],'signins_failed':f},open('site-audit/results/beforeafter/'+os.environ['RELEASE']+'.json','w'),indent=1)"
       - name: Keep the before looks with this run (one day, never committed)
         if: env.PHASE == 'before'
         uses: actions/upload-artifact@v4

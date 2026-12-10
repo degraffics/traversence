@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `ba-signin-284.zip` | 9589025 Sync: 2026-12-10 06:27 UTC | pending |  | `app/lib/BeforeAfter.php`, `app/lib/Thresholds.php` | #284: sign-ins that can't reach staging tried again; before look retaken; built on Sync: 9589025 2026-12-10 06:27 UTC Sent through git (releases/inbox). |
 | `queue-truth-1d.zip` | 95c063d Sync: 2026-12-10 05:36 UTC | live | 9589025 Sync: 2026-12-10 06:27 UTC |  | Queue truth, part 1 (#609), resent: #474 withdrawn for 4 fewer rows on the Development tab (intended; named in also_changes). Built on Sync: 2026-12-10 05:36 UTC Sent through git (releases/inbox). |
 | `collect-ceiling.zip` | 95c063d Sync: 2026-12-10 05:36 UTC | live | Release #475 (per the release record) |  | collect_per_day to its ceiling by Tier 4 verdict (#628). Built on Sync: Sync: 2026-12-10 05:36 UTC Sent through git (releases/inbox). |
 | `queue-truth-1c.zip` | 95c063d Sync: 2026-12-10 05:36 UTC | withdrawn | withdrawn as Release #474 (per the release record, derived by verify) | `app/migrations/2026-12-10_queue_truth.sql` (can't be checked from the mirror; live per the release record) | Queue truth, part 1 (#609), resent: #472 withdrawn by staging's contributor sign-in check. Built on Sync: 2026-12-10 05:36 UTC Sent through git (releases/inbox). |

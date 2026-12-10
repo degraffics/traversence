@@ -19,8 +19,10 @@ ok(v.notes[0].startsWith('Not checked as executive and ops-staff'), 'and it says
 ok(v.notes[0].includes('executive: before fail: code; after fail: code'), 'and says what each sign-in said, in which look (2026-12-04): ' + v.notes[0]);
 v = compare(shot(R, staffFail), shot(R, staffFail), shot(R, staffFail), { pages: ['/place/x'], ...held }, 'a');
 ok(v.verdict === 'pass', 'staff failed but the change names only a public page: pass (the staff look at admin pages only)');
-v = compare(shot(R, { ...all, executive: 'fail' }), shot(R, all), shot(R, all), { pages: ['/admin/config/releases'], ...held }, 'b');
-ok(v.verdict === 'incomplete', 'the Executive failed only before: still incomplete (its before look is missing)');
+v = compare(shot(R, { ...all, executive: 'fail' }), shot(R, { ...all, executive: 'fail' }), shot(R, all), { pages: ['/admin/config/releases'], ...held }, 'b');
+ok(v.verdict === 'incomplete', 'the Executive failed in both before looks: still incomplete (its before look is missing)');
+v = compare(shot(R, { ...all, executive: 'fail' }), shot(R, all), shot(R, all), { pages: ['/admin/config/releases'], ...held }, 'b2');
+ok(v.verdict === 'pass', 'failed in the first before look, signed in in the second: the second stands in (#284, #469), pass (' + v.verdict + ')');
 const mFail = { ...all, member: 'fail' }; v = compare(shot(R, mFail), shot(R, mFail), shot(R, mFail), { pages: ['/user/trips.php'], ...held }, 'c');
 ok(v.verdict === 'incomplete', 'the Member advocate failed before and after, and the change names a member page: incomplete (' + v.verdict + ')');
 const cFail = { ...all, contributor: 'fail' }; v = compare(shot(R, cFail), shot(R, cFail), shot(R, cFail), { pages: ['/user/trips.php'], ...held }, 'd');
