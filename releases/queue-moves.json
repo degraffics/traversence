@@ -3,14 +3,6 @@
   {
    "session": "PM task call (11-261209224002)",
    "id": 11,
-   "scope": "app/lib/ControlLedger.php, website/api/crawl/loads.php, app/lib/crawler/OpenLoads.php, tools/control-board-tests/loads-receipt.php",
-   "build_brief": "app/lib/ControlLedger.php counts(): OpenLoads::batch answers {seen, staged, listed, closed, skipped}; COUNTS maps only staged (review) and skipped (refused), so listed and closed (the third outcome) and any seen not accounted for fall out, giving 'received 100, accounted for 80'. Add a loads receipt branch (like the W0 receipt branch): stored from listed, updated from closed, review from staged, refused from skipped, reasons named; read the nested shape for places, refresh and identity answers too.\napp/lib/crawler/OpenLoads.php batch(): confirm every row of seen lands in exactly one of staged, listed, closed, skipped (no row dropped silently); fix any path that increments none; geofabrikBatch the same.\nwebsite/api/crawl/loads.php: only if the reply shape needs a stable receipt key; keep the reply unchanged otherwise.\nAlso check what the /api/crawl/places, refresh and identity answers return (website/api/crawl/places.php, refresh.php, identity.php) and map their keys in COUNTS if they differ; add those files to the scope if a reply must change.\nTest: tools/control-board-tests/loads-receipt.php (new), modelled on w0-receipt.php: feed counts() each reply shape, assert stored+updated+review+refused == received and the count alarm clears; run existing control-board tests.",
-   "n": 1222,
-   "at": "2026-12-09T22:41:53Z"
-  },
-  {
-   "session": "PM task call (11-261209224002)",
-   "id": 11,
    "record": {
     "kind": "files",
     "body": "app/lib/ControlLedger.php, website/api/crawl/loads.php, app/lib/crawler/OpenLoads.php, tools/control-board-tests/loads-receipt.php",
@@ -4299,7 +4291,21 @@
    "note": "Back to Building: release #469's COLLATE on the MD5 hash fails on live MySQL (alarm 2061, 04:45 UTC: error 1253 COLLATION utf8mb4_unicode_ci not valid for CHARACTER SET binary, StagingSync.php:608); its verify call (367-261210045852) failed. Fix: CONVERT(... USING utf8mb4) before each COLLATE, tested on MariaDB.",
    "n": 1621,
    "at": "2026-12-10T05:05:18Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Fix #367's release #469: StagingSync passTable's COLLATE on the MD5 hash and literals fails on live MySQL (error 1253, COLLATION utf8mb4_unicode_ci not valid for CHARACTER SET binary; alarm 2061, 2026-12-10 04:45 UTC). CONVERT(... USING utf8mb4) before each COLLATE in the key join, the hash compare and the removed-rows query (app/lib/StagingSync.php).",
+    "why": "The agents' first release (#469) went live with a COLLATE the live server refuses; staging's nightly full pass still fails (8 in a row) and #367's verify call failed. Tested on MariaDB with the connection at utf8mb4, binary and latin1.",
+    "source": "",
+    "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)",
+    "level": "urgent",
+    "done_when": "Staging's nightly full pass runs clean and alarm 2061 clears on its next good run; tools/staging-tests/collation.php covers the CONVERT on each compare."
+   },
+   "n": 1622,
+   "at": "2026-12-10T05:16:11Z"
   }
  ],
- "last_n": 1621
+ "last_n": 1622
 }
