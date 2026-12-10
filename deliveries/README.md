@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `help-g1-stall-route.zip` | a42c976 Sync: 2026-12-10 14:49 UTC | pending |  | `app/lib/TaskCall.php`, `app/lib/TeamRunner.php` | Help plan G1 release A: stall ask routed by stage; built on Sync: 2026-12-10 14:49 UTC Sent through git (releases/inbox). |
 | `help-g1-stall-asks-data.zip` | a42c976 Sync: 2026-12-10 14:49 UTC | pending |  | `app/lib/staging-tables.php`, `app/migrations/2026-12-10-help-g1-stall-asks.sql` (can't be checked from the mirror; live per the release record) | Help plan G1 release B: data fix (backup help_g1_answered, Undo in file); built on Sync: 2026-12-10 14:49 UTC Sent through git (releases/inbox). |
 | `step-ledger-628.zip` | 352cdc0 Sync: 2026-12-10 13:49 UTC | live | a42c976 Sync: 2026-12-10 14:49 UTC |  | #628 R1 step-ledger: StepLedger (a)/(b)/(c) per day and role from live records; GaugeTasks::report carries it. Tests: tools/queue-tests/step-ledger.php, queue-advance.php on MariaDB; built on Sync: 2026-12-10 13:49 UTC Sent through git (releases/inbox). |
 | `pm-pipeline-628.zip` | 352cdc0 Sync: 2026-12-10 13:49 UTC | live | a42c976 Sync: 2026-12-10 14:49 UTC |  | Release pm-pipeline-628.zip (app/lib/TaskCall.php), built on Sync 2026-12-10 13:49 UTC Sent through git (releases/inbox). |
