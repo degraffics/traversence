@@ -4,17 +4,6 @@
    "session": "PM task call (374-261210004504)",
    "id": 374,
    "record": {
-    "kind": "result",
-    "body": "scope and brief set via queue.py plan",
-    "role": "PM task call"
-   },
-   "n": 1425,
-   "at": "2026-12-10T00:46:49Z"
-  },
-  {
-   "session": "PM task call (374-261210004504)",
-   "id": 374,
-   "record": {
     "kind": "end",
     "body": "plan recorded",
     "role": "PM task call",
@@ -4250,7 +4239,18 @@
    "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
    "n": 1824,
    "at": "2026-12-10T09:49:36Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jb8AYHkYXGJzw6mjj)",
+   "id": 746,
+   "record": {
+    "kind": "decision",
+    "body": "Built #746 (replaced #633) as release account-boundary.zip, PR #2146 merged into main (13a9602). One allow-list of Jason's four folders (2026-12-09) in app/lib/AccountBoundary.php::ROOTS; every CPanel::uapi/api2 call checks it before sending (writes, moves, deletes, folders, document roots, cron lines outside the four refused with the reason; Fileman reads look inside the home and report only; a cron edit or removal checks the line already there is ours; a Fileman change naming no folder is refused). StagingSite's folder and file writes, CLAIM_STORAGE and COMPANY_DOC_STORAGE pass the same check; staging's fallback in public_html/staging.trvgo.us is no longer offered (not one of the four). Paths resolved (../ walked, links and dangling links followed). StrayFolders' report says the folders are another site's (ours:false) and offers nothing. Test tools/hostfolders-tests/account-boundary.php: 60 passed (m2servcore.com, public_html/website_b4762934, ../ and link escapes, allowed paths, CPanel end to end); stray-folders.php 10 passed; staging job-offset 22 passed; DB-backed tests not runnable here. Recorded as decisions/0069's note of 2026-12-09, playbook R35, CLAUDE.md R35. Gap flagged, not built: mailboxes and DNS name domains, not folders (Suggest a change to 0069, CTO Tier 4).",
+    "role": "Builder"
+   },
+   "n": 1825,
+   "at": "2026-12-10T09:49:53Z"
   }
  ],
- "last_n": 1824
+ "last_n": 1825
 }
