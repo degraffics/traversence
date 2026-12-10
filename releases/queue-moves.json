@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
-   "id": 42,
-   "record": {
-    "kind": "answer",
-    "body": "Help plan G3 (#628 R2): the escalation latch is cleared by release #501 returns-and-checks-628.zip, live and byte-checked in Sync 2026-12-10 16:23 UTC (d2af662). TaskCall now counts only this ticket's own apply and verify failures since its last session resolution (this answer is one), never the machinery's; the CEO's Tier 4 ruling G3, #628 move 2088. Back to the agents: its next call starts on its own event (verify at Implementation or Confirmation, apply when Ready with a fetched answer). A ticket's own obstacle, if any is left, gets its fresh call's help request and goes through the escalation flow again.",
-    "role": "Session"
-   },
-   "n": 2101,
-   "at": "2026-12-10T16:24:24Z"
-  },
-  {
-   "session": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
    "id": 43,
    "record": {
     "kind": "answer",
@@ -4211,7 +4200,18 @@
    "build_brief": "Live mirror already keeps gauges:last (a month) and shows 'made <time>' plus '(the last good copy: <error>)' in tv_cb_deliver; the gap is the no-copy case: runtime()/development() give _none rows whose score is setupPct of all-false = 0, so every dial draws 0%.\nControlGauges::runtime,development: for _none rows (no config read, no last good copy) set score=null, k='none', stage kept neutral, so nothing computes a 0%.\nControlGauges::source: also return age_s (now - read_at, and at-based age of the file) for the kept copy.\nControlGauges::config: keep the failure's cause in 'error' on both paths (curl missing, GitHub didn't answer, file unreadable, too big); no behaviour change otherwise.\ncontrol-console.php::tv_cb_deliver: failed read with a kept copy -> data-tv-status=warn 'Showing the last good gauges, made <age> ago: <cause>'; failed read, no copy -> data-tv-status=bad 'Gauges not read: <cause>', and cards say 'no reading' (not 0%); healthy keeps today's line plus its age.\ncontrol-console.php::tv_cb_gauge_card: score null renders the empty grey dial with 'not read', never '0 percent'.\nSame for the development view's source line if it uses tv_cb_deliver's pattern (check in the draft; leave out if separate: follow-up).\nTests (apply session adds tools/control-board-tests/gauges-last-good.php): (1) good read then failed read -> board html has the last good values, its age and the cause; (2) failed read with no copy -> warning naming the cause, no '0 percent' in any card. Then byte-check the live board after release.\nFollow-up: Work-queue/Pulse gauges that read gauges.json (GaugeTasks) are out of scope.",
    "n": 2500,
    "at": "2026-12-10T17:46:26Z"
+  },
+  {
+   "session": "PM task call (698-261210174502)",
+   "id": 698,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/ControlGauges.php, app/admin/control-console.php",
+    "role": "PM task call"
+   },
+   "n": 2501,
+   "at": "2026-12-10T17:46:28Z"
   }
  ],
- "last_n": 2500
+ "last_n": 2501
 }
