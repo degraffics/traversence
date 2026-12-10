@@ -3,12 +3,12 @@
 // event (R38, decisions/0182 Settled 1), under the same switches, lease and limits. Checks, on the real classes against MariaDB:
 //   - plan set (queue.py plan → GaugeTasks::fromGit → DraftCheck::setPlan) → the batch draft is sent at once (TeamRunner::onPlan);
 //     not with the Team's runner switched off; not while another run holds the lease (that run or the backstop takes it);
-//   - the batch answer saved → DraftCheck at once (BatchRun, as before) → a passing draft's review request on the ticket at once
-//     ("Draft review requested"), only while review-first is on;
-//   - "Draft review: approved" by the CEO role → the request is answered and the apply call starts at once; review-first holds
-//     until then (no apply on the pass alone);
+//   - the batch answer saved → DraftCheck at once (BatchRun, as before) → a passing draft's apply call at once: the check decides,
+//     with no review request (#628 R2, Jason's ruling 1 of 2026-12-10, move 1990: review-first replaced);
 //   - the release Live (Implementation → Confirmation) → the verify call at once, when the ticket has a step to confirm; none
-//     when a session holds it or nothing is left to confirm; a refused start is said on the ticket once a day.
+//     when a session holds it or nothing is left to confirm; a refused start is said on the ticket once a day;
+//   - an escalated ticket (two failed verify calls) returns to the agents on a session's "Escalation done" result: the help requests
+//     are answered and its verify call starts again at once (#628 R2; CEO Tier 4 ruling G3, move 2088).
 // Run: php tools/batch-tests/chain_test.php <root>/app   (it resets lv_main; MariaDB, user tv/tv; .env as planstep_test.php)
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); if (!is_dir($app . '/lib')) { fwrite(STDERR, "usage: php chain_test.php <root>/app\n"); exit(2); }
@@ -67,7 +67,7 @@ $t('another run holds the lease: no draft here (that run or the backstop takes i
 $pdo->exec("DELETE FROM team_settings WHERE k = 'tick_lock'");
 $t('… the next run drafts it', str_contains(TeamRunner::draftBatch($pdo, 603), 'batch draft requested') && count($batches(603)) === 1);
 
-// 2. the answer saved → the check at once → a pass's review request at once
+// 2. the answer saved → the check at once → a pass's apply call at once (the check decides, #628 R2)
 $pdo->exec("UPDATE control_gauge_tasks SET session = '' WHERE id = 601");   // the collect call ended
 $pdo->exec("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES (601, UTC_TIMESTAMP(), 'Batch (site)', 'batch', 'result', 'Batch msgbatch_1 ended. Cost for this ticket\\'s jobs: \$0.0100. BLANK: 0.\nOutput: research/ai-results/site-draft-601/draft-601.md, research/ai-results/site-draft-601/cost.json.\n[draft-601] PLAN')");
 $fp = DraftCheck::fp($files['app/lib/Foo.php']);
@@ -75,18 +75,7 @@ $answer = "PLAN:\nSet A to 2.\nFILES:\n- app/lib/Foo.php @ $fp\nCHANGES:\n=== ap
 $sent = [];
 $res = DraftCheck::onAnswer($pdo, 601, $answer);
 $t('a passing draft: its check recorded', $res === 'pass' && $rec(601, 'Draft check: pass%') === 1, $res);
-$t('… its review request on the ticket at once (review first on)', $openQ(601, DraftCheck::REVIEW_ASK . '%') === 1);
-$t('… and no apply call on the pass alone', $sent === [] && str_contains(DraftCheck::applyGate($pdo, 601), 'review first'));
-
-// 3. the approval → the apply at once, the request answered
-$r = $mv(4, ['session' => 'CEO (session_c)', 'id' => 601, 'record' => ['kind' => 'decision', 'body' => 'Draft review: approved — the change is what the ticket asks', 'role' => 'ceo']]);
-$t('"Draft review: approved" → the apply call starts at once', count($sent) === 1 && ($sent[0]['kind'] ?? '') === 'apply' && (int) ($sent[0]['ticket'] ?? 0) === 601, [$r, $sent]);
-$t('… and the review request is answered', $openQ(601, DraftCheck::REVIEW_ASK . '%') === 0 && $rec(601, DraftCheck::REVIEW_ASK . '%') === 1);
-$sw('draft_review_first', 'off');
-$add(604); $pdo->exec("UPDATE control_gauge_tasks SET in_scope = 'app/lib/Foo.php' WHERE id = 604");
-DraftCheck::keepContext($pdo, 604, ['hash' => DraftCheck::ticketHash(GaugeTasks::task($pdo, 604)), 'files' => ['app/lib/Foo.php' => $fp]]);
-$t('review first off: a pass asks for no review', DraftCheck::onAnswer($pdo, 604, str_replace('601', '604', $answer)) === 'pass' && $rec(604, DraftCheck::REVIEW_ASK . '%') === 0);
-$sw('draft_review_first', 'on');
+$t('… and its apply call starts at once, with no review asked', count($sent) === 1 && ($sent[0]['kind'] ?? '') === 'apply' && (int) ($sent[0]['ticket'] ?? 0) === 601 && $rec(601, DraftCheck::REVIEW_ASK . '%') === 0, $sent);
 
 // 4. Live → the verify call at once
 $adv = new ReflectionMethod(GaugeTasks::class, 'advance'); $adv->setAccessible(true);
@@ -110,11 +99,17 @@ $adv->invoke(null, $pdo, GaugeTasks::task($pdo, 613), 'release #903', true);
 $t('task calls switched off: no verify call', $sent === []);
 $sw('pm_task_calls', 'on');
 $add(614, ['stage' => 'implementation']); $step(614);
-foreach (['614-a', '614-b'] as $c) QueueDispatch::incident($pdo, 614, '0182', 'PM task call (' . $c . ')', 'its check failed', '', 'not retried');
+foreach (['614-a', '614-b'] as $c) { QueueDispatch::record($pdo, 614, 'system · Project Manager', 'decision', 'Called a task session (verify, call ' . $c . '): repository_dispatch pm-task', 'project-manager'); QueueDispatch::incident($pdo, 614, '0182', 'PM task call (' . $c . ')', 'its check failed', '', 'not retried'); }
+QueueDispatch::record($pdo, 614, 'system · Project Manager', 'question', TaskCall::helpWords(2, '614-b', 'failed'), 'project-manager');
 $sent = [];
 $adv->invoke(null, $pdo, GaugeTasks::task($pdo, 614), 'release #904', true);
 $t('a refused verify start is said on the ticket, once a day', $sent === [] && $rec(614, 'Verify call not started: %escalated%') === 1);
 $t('… once', TaskCall::onLive($pdo, 614) !== '' && $rec(614, 'Verify call not started%') === 1);
+// 5. a session clears the obstacle: "Escalation done" → help answered, the count starts again, the verify call at once (#628 R2)
+$sent = [];
+QueueDispatch::record($pdo, 614, 'System (session_s)', 'result', 'Escalation done: the nightly pass ran clean; the evidence is in live-read', 'session');
+$t('"Escalation done" by a session: the escalation is answered', $openQ(614, 'Help request%') === 0);
+$t('… and its verify call starts again at once', count($sent) === 1 && ($sent[0]['kind'] ?? '') === 'verify' && (int) ($sent[0]['ticket'] ?? 0) === 614 && TaskCall::failures($pdo, 614) === 0, $sent);
 
 echo "\nchain: $pass passed, $fail failed\n";
 exit($fail ? 1 : 0);
