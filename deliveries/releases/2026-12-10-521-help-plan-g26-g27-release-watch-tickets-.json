@@ -1,0 +1,44 @@
+{
+    "id": 521,
+    "title": "Help plan G26, G27: release-watch tickets go to the Release & QA lead; a live release is byte-checked as soon as its sync lands",
+    "why": "G26 (#995): ReleaseWatch::ticket set the Release & QA lead only when the owner was empty, but GaugeTasks::add fills 'system · Project Manager' first, so every release-watch ticket stayed with the PM; now a system owner counts as none (as TaskCall::onReaderFault), and its lane is release-qa-lead (TeamRoster::RETIRED_LANES had moved it-manager's release work there). G27 (#996, R38): releases_tick's cron line read */21 while BeforeAfter::tickPace's remembered pace said it was right, and it never looked again, so a byte check waited up to 21 minutes after the sync. Now tickPace reads the live line again every LOOK_MINUTES (10) while a release is in flight (hourly otherwise) and puts a drifted line back; /api/releases-pull.php also runs the release watch, so the 3-way sync's ping on its commit (sync.yml, after this is live) byte-checks at once; ReleaseWatch::tick takes a lock so the ping and the job never run it twice at once. Tests (MariaDB 10.11): watch.php 47/47 (the 2 owner checks that failed on the live code pass; 2 new for the lock), tickverdict 57/58 (3 new; its one failure, the before-and-after lock, is the same on the live code).",
+    "proposals": "",
+    "zip": "release-watch-g26-g27-628.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/ReleaseWatch.php": {
+            "sha": "1249b2a3c2e277a8fdd09d3939003b375aaeb1debe910139740454b4198e2a78",
+            "size": 35252,
+            "live_was": "011df7621460196b603becc1419caa0c022aebae45c9dddae1f23ffbce12b0b9"
+        },
+        "app/lib/BeforeAfter.php": {
+            "sha": "0297832764bcb0dc02f14794d545d0c0ebcdf5852aeb4a90087184cb067c46ed",
+            "size": 45867,
+            "live_was": "573da4ddc1a8b985c20f24276978a47a534cf5cec1711b5bd7e87e003445ee35"
+        },
+        "website/api/releases-pull.php": {
+            "sha": "011b612b71a60d6dbc6844bef72ad0bc448bb2720acacf81f8f099cab708e269",
+            "size": 4002,
+            "live_was": "c132658fbe684f10ccab30366baf91881c09f8b813752182fd3fc6217730b4f1"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T21:46:05+00:00",
+            "by": 0,
+            "msg": "Uploaded release-watch-g26-g27-628.zip: 3 files."
+        }
+    ]
+}
