@@ -570,6 +570,50 @@
    "returns_to_pm": "Record on #628 which releases it held (#505), and that design-calls-628-2.zip was sent again unchanged.",
    "state": "open: found by session_01CXLi5gfktdhUXX7aNE2uvV (#628 R4), 2026-12-10 17:55 UTC",
    "order": 14
+  },
+  {
+   "group": "G15",
+   "name": "The apply and verify calls' site hook: a stale draft at apply redrafts, an unreachable site is the machinery's (TaskCall.php)",
+   "tickets": [
+    628
+   ],
+   "also": [
+    4,
+    891,
+    21
+   ],
+   "cause": "Release #504 (draft-stale-628.zip, live 17:25 UTC, byte-identical in Sync 17:26) added DraftCheck::onStaleApply/staleAtApply; pm-task.yml and outcome.py (PR #2180, merged) post a verify whose live read can't reach the site as MACHINERY_SITE. TaskCall::outcome does not call either yet: TaskCall.php is claimed whole by the G4 session (design-calls-628-2.zip, until 21:55 UTC), so calls like 4-261210163002 and 891-261210163003 still become a failure and a help request.",
+   "verified": "Mirror 19d1b3e (Sync 17:26 UTC): DraftCheck.php byte-identical to the zip; TaskCall.php unchanged (no stale branch); checkout.py list shows G4's claim.",
+   "fix": "On the live TaskCall.php once G4's release is live: parseOutcome accepts 'stale'; outcome(), after the $pm/$kind line: require DraftCheck; if $kind === 'apply' && ($status === 'stale' || ($status === 'failed' && DraftCheck::staleAtApply($detail))) { DraftCheck::onStaleApply($pdo, $id, $call, $detail); return 'stale'; } if ($status === 'stale') $status = 'failed'. machinery(): /live site could not be read/ -> 'site-unreachable' (MACHINERY gains it; Corrections::TYPES gains 'site-unreachable', claimed by session_01CXLi5hn9dYXJwpnmMNrRTn, its line in handoffs/2026-12-10-apply-truth-628.md); in outcome(), a site-unreachable failure under MAX_FAILS since resolvedAt raises no help request and calls resume(). Then outcome.py's read line flips to stale(). Tests ready: tools/pm-task/stale-apply.php (12, MariaDB) passes on the hook.",
+   "tier": 3,
+   "size": "one session, after G4's TaskCall release is live",
+   "files": [
+    "app/lib/TaskCall.php",
+    "app/lib/Corrections.php",
+    "tools/pm-task/outcome.py"
+   ]
+  },
+  {
+   "group": "G16",
+   "name": "A verify can observe its Done when: sandbox checks it can run, and the queue export carries each ticket's live release",
+   "tickets": [
+    628
+   ],
+   "also": [
+    21,
+    42
+   ],
+   "cause": "#21's verify (call 21-261210172345) failed because (a) 'Confirmed in the sandbox' has no check the verify job can run or read (R29: QuickBooksPay::testHere / guardReal) and (b) live-read/queue.json has no release record or Live time for vendor-default-category-21.zip although release #503 is live (16:52:41 UTC). #42's verify (42-261210164725) couldn't run #284's bench case: fixed by PR #2180 (a MariaDB 10.11 test database for verify calls, named in its prompt).",
+   "verified": "The CEO's records on #21 and #42 (2026-12-10 17:59 UTC message); pm-task.yml on main has the test database since PR #2180.",
+   "fix": "(1) The queue export (tools/page-audit/live-read.mjs READ 'verify' and the site's queue export it reads) names each ticket's release with its state and Live time from site_releases, matched by the ticket's release move (zip name), not only by title. (2) A sandbox check a verify can run: a site endpoint or a staff page that runs QuickBooksPay::testHere's sandbox case for a ticket's named check and shows its result, read by live-read; or the Done when rewritten to something observable (Tier 3: the PM). (3) The verify brief (TaskCall::briefFrom) names the test database and tools/*-tests (the prompt line in pm-task.yml carries it until then).",
+   "tier": 3,
+   "size": "one session (export) + a design decision on the sandbox check (CFO, R29)",
+   "files": [
+    "tools/page-audit/live-read.mjs",
+    "app/lib/TaskCall.php",
+    "website/api (the queue export)",
+    "app/lib/QuickBooksPay.php"
+   ]
   }
  ],
  "tickets": [
