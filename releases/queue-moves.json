@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (21-261210002502)",
-   "id": 21,
-   "scope": "app/lib/VendorDefaultAccount.php, app/lib/VendorBills.php, faq.md",
-   "build_brief": "app/lib/VendorDefaultAccount.php (new): vendorAccount(pdo, vendorName): [id,label]|null; reads the QuickBooks Vendor by DisplayName through the public QuickBooksPay::call (GET query), takes the default expense account field only if the sandbox shows it returns (QuickBooks's Vendor may carry no such field: sandbox check first, null then), checks the Account is active (call GET account/<id>); mock env returns a fixed pair; read-only, any error = null. app/lib/VendorBills.php: toQuickBooks() asks the helper first inside the withEnv call and passes its account, else self::account() (the setting), to createBill unchanged; event and qb_account text say 'vendor's own' or 'setting'; Vendor line 'Posts to' note says the vendor's own is used first. QuickBooksPay.php stays untouched (88 KB). faq.md: R16 entry that bills use the vendor's own category first, else Vendor bills post to. Answer to draft: QuickBooks's Vendor field is unconfirmed, so the helper degrades to the setting. Test the apply session adds: tools/order-tests/m1b.php cases (vendor default used, none/inactive falls back, mock env, no real money via guardReal).",
-   "n": 1349,
-   "at": "2026-12-10T00:26:08Z"
-  },
-  {
    "session": "PM task call (11-261210002503)",
    "id": 11,
    "scope": "app/lib/ControlLedger.php, app/lib/crawler/OpenLoads.php",
@@ -4256,7 +4248,18 @@
    },
    "n": 1748,
    "at": "2026-12-10T07:26:05Z"
+  },
+  {
+   "session": "PM task call (42-261210072503)",
+   "id": 42,
+   "record": {
+    "kind": "result",
+    "body": "Scope and brief set by queue.py plan",
+    "role": "PM task call"
+   },
+   "n": 1749,
+   "at": "2026-12-10T07:26:07Z"
   }
  ],
- "last_n": 1748
+ "last_n": 1749
 }
