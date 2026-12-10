@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T17:45:27.085Z",
+ "at": "2026-12-10T17:50:34.937Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -72,6 +72,14 @@
    "tier": 4,
    "offered_utc": "2026-12-10T17:10:03Z",
    "at_utc": "2026-12-10T08:26:38Z"
+  },
+  {
+   "id": 698,
+   "what": "The Control Board shows the gauges from the last good gauges.json, with its age, and names a failed read",
+   "owner": "system · System Architect",
+   "tier": 2,
+   "offered_utc": "2026-12-10T17:08:00Z",
+   "at_utc": "2026-12-10T08:26:39Z"
   },
   {
    "id": 3,
@@ -162,20 +170,20 @@
    "at_utc": "2026-11-25T01:18:19Z"
   },
   {
-   "id": 678,
-   "what": "A verify call that can't yet observe its Done when (it waits on a named event: #367 and #667 wait on staging's nightly full pass, 09:13 UTC) is recorded as a failed task call, counts toward the 2-failure escalation (0182 §2.4) and isn't run again after that event.",
+   "id": 214,
+   "what": "Operating-expense register, release 1: log the expenses Jason paid personally",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-10T17:45:01Z",
-   "at_utc": "2026-12-10T06:35:46Z"
+   "offered_utc": "2026-12-10T17:20:03Z",
+   "at_utc": "2026-12-03T17:16:44Z"
   },
   {
-   "id": 822,
-   "what": "An apply call whose send.py is refused only because another session's zip, not live yet, holds the same file is recorded as a failed task call: it counts toward the 2-failure escalation, opens a help request, and nothing retries it when the blocking release goes live.",
+   "id": 220,
+   "what": "Vector index: alarm says 'Behind', not 'Down'; find why it fills at 8 an hour",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-10T17:45:01Z",
-   "at_utc": "2026-12-10T08:53:12Z"
+   "offered_utc": "2026-12-10T17:20:03Z",
+   "at_utc": "2026-12-03T19:38:28Z"
   },
   {
    "id": 760,
@@ -214,7 +222,7 @@
    "what": "Alarm: W1 Listings stays down",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-10T16:45:02Z",
+   "offered_utc": "2026-12-10T17:50:03Z",
    "at_utc": "2026-12-10T09:30:13Z"
   },
   {
@@ -222,7 +230,7 @@
    "what": "Alarm: Staging: the nightly full pass stays down",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-10T16:45:02Z",
+   "offered_utc": "2026-12-10T17:50:03Z",
    "at_utc": "2026-12-10T09:30:14Z"
   },
   {
@@ -230,7 +238,7 @@
    "what": "Alarm: W3 Sources and the place store stays down",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-10T16:45:02Z",
+   "offered_utc": "2026-12-10T17:50:03Z",
    "at_utc": "2026-12-10T09:30:25Z"
   },
   {
@@ -847,7 +855,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: Done when",
+   "hold": "Still missing: Done when · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [],
    "offered_utc": "",
    "late": true
@@ -1343,7 +1351,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": true
@@ -1505,7 +1513,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -2700,7 +2708,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -3170,7 +3178,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (200-261210175001)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -3262,16 +3270,18 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (214-261210174502)",
-   "returned": "Returned to the queue Dec 10, 17:17 UTC: PM task call (214-261210171502) was silent on it.",
+   "build_brief": "New app/lib/OperatingExpenses.php: own table operating_expenses (ensure() like Bookkeeper::ensure; vendor, paid_on, amount_micros, category, receipt ref, paid_by 'Jason (personal)', source note, uid/who/at/tz, status logged|void) plus its log; add(), void() (Undo), list(), totalsByCategory($months), toLog() = known-expense checklist seeded from commercial.md §5 (Claude Max, Railway, Name.com, Fly.io, Bluehost) minus those logged; validation reuses Bookkeeper's dollars/month rules; ledger entries only, no QuickBooks call, no money moves (R29). app/migrations/2026-12-10_operating_expenses.sql: same CREATE IF NOT EXISTS, safe twice (R11,R34). app/lib/Bookkeeper.php::spendByMonth,flags: add the register's category totals per month as an expenses block (read only) so the expense schedule is fed. app/admin/bookkeeper-console.php::tv_admin_mod_money: new fold 'Operating expenses paid personally' with the add form (data-confirm, Access REVIEW gate), the 'left to log' list, category totals, Void with reason; reuses form()/table() helpers. website/api/upload-targets: skip; receipt is a text ref now (follow-up: attach file via Uploads R31, QuickBooks Purchase posting through guards, recurring cadence). faq.md entry shipped as app/ui/faq.md. Tests (apply session adds tools/bookkeeper-tests/test_operating_expenses.py): validation, add/void, totals, to-log list, no QuickBooksPay call.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 17:47 UTC: PM task call (214-261210174502) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T17:20:03Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -3429,16 +3439,18 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (220-261210174503)",
-   "returned": "Returned to the queue Dec 10, 17:17 UTC: PM task call (220-261210171502) was silent on it.",
+   "build_brief": "Preflight.php::supabase: when Supabase answers and the table is locked but the index is incomplete, return a new 'behind' line (not 'bad'): 'Behind: N to go, about X days' from the measured rate, using the existing $behind/$rate/eta; stay 'bad' only when Supabase is down, unlocked, task off after Start, or stalled 24 h (nothing shrinks). ControlAlarms.php::actionOf: show 'Behind: N to go' for a pf: trip whose line is behind, never 'Down: the system is still trying'; and no SYSTEM ALARM push for it. Vectors.php::tick: record the cause of ~8 an hour: embed() breaks on the first Gemini::room refusal, and room() lets background calls reach only max(20, bg*dayfraction+20) by now, shared with all other Gemini background work (W5 etc.), so the hourly 50-batch is cut short; tick stores the stop reason in SearchIndex state 'vectors:stop' and the line quotes it. Gemini.php::room stays unchanged; any pace change (gemini_daily/reserve) stays within the 1,000/day free tier and AI cap, and is a 'Suggest a change to decisions/0163 §11' for its tier, not applied here. Test the apply session adds: tools test for Preflight::supabase behind vs down vs stall states and actionOf wording. Follow-up: raising the pace is a separate decision.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 17:47 UTC: PM task call (220-261210174503) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T17:20:03Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -3457,13 +3469,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (222-261210175002)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -3484,13 +3496,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (224-261210175002)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -3517,7 +3529,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -3550,7 +3562,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -3577,7 +3589,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -4012,7 +4024,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": true
@@ -4472,11 +4484,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (678-261210175002)",
    "returned": "Returned to the queue Dec 10, 17:42 UTC: PM task call (678-261210174002) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 3,
    "hold": "",
    "design_due": [],
@@ -4947,12 +4959,12 @@
    "ticket": "work",
    "stage": "building",
    "tier": 2,
-   "build_brief": "Task #698: The Control Board shows the gauges from the last good gauges.json, with its age, and names a failed read\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #376, #384. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Live harm (R5): the Control Board showed all 23 gauges at 0%, hiding real progress from Jason; serves decisions/0182 §2.6 (progress Jason can see) and 0180's rule that the system tells the truth. Source: the ticket's goal, queue review #618 (research/ai-results/618-queue-review/apply.json), replaces #376, #384.\nDone when: The Control Board shows the gauges from the last good gauges.json with its age; a failed read shows a warning naming the cause instead of 0%. A test covers both, and the live board is byte-checked.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (698-261210174502)",
-   "returned": "Returned to the queue Dec 10, 17:07 UTC: PM task call (698-261210170501) was silent on it.",
+   "build_brief": "Live mirror already keeps gauges:last (a month) and shows 'made <time>' plus '(the last good copy: <error>)' in tv_cb_deliver; the gap is the no-copy case: runtime()/development() give _none rows whose score is setupPct of all-false = 0, so every dial draws 0%.\nControlGauges::runtime,development: for _none rows (no config read, no last good copy) set score=null, k='none', stage kept neutral, so nothing computes a 0%.\nControlGauges::source: also return age_s (now - read_at, and at-based age of the file) for the kept copy.\nControlGauges::config: keep the failure's cause in 'error' on both paths (curl missing, GitHub didn't answer, file unreadable, too big); no behaviour change otherwise.\ncontrol-console.php::tv_cb_deliver: failed read with a kept copy -> data-tv-status=warn 'Showing the last good gauges, made <age> ago: <cause>'; failed read, no copy -> data-tv-status=bad 'Gauges not read: <cause>', and cards say 'no reading' (not 0%); healthy keeps today's line plus its age.\ncontrol-console.php::tv_cb_gauge_card: score null renders the empty grey dial with 'not read', never '0 percent'.\nSame for the development view's source line if it uses tv_cb_deliver's pattern (check in the draft; leave out if separate: follow-up).\nTests (apply session adds tools/control-board-tests/gauges-last-good.php): (1) good read then failed read -> board html has the last good values, its age and the cause; (2) failed read with no copy -> warning naming the cause, no '0 percent' in any card. Then byte-check the live board after release.\nFollow-up: Work-queue/Pulse gauges that read gauges.json (GaugeTasks) are out of scope.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 17:47 UTC: PM task call (698-261210174502) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "hold": "",
    "design_due": [],
@@ -8478,11 +8490,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (822-261210175002)",
    "returned": "Returned to the queue Dec 10, 17:42 UTC: PM task call (822-261210174002) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 3,
    "hold": "",
    "design_due": [],
@@ -9092,7 +9104,7 @@
    "priority": 4,
    "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [],
-   "offered_utc": "2026-12-10T16:45:02Z",
+   "offered_utc": "2026-12-10T17:50:03Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -9123,7 +9135,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T16:45:02Z",
+   "offered_utc": "2026-12-10T17:50:03Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -9616,7 +9628,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T16:45:02Z",
+   "offered_utc": "2026-12-10T17:50:03Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -10816,8 +10828,26 @@
    }
   ],
   "untyped": {
-   "count": 418,
+   "count": 421,
    "last_day": [
+    {
+     "record": 4735,
+     "ticket": 214,
+     "kind": "incident",
+     "words": "R6: PM task call (214-261210174502) · task #214 · 2026-12-10 17:47 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 4729,
+     "ticket": 698,
+     "kind": "incident",
+     "words": "R6: PM task call (698-261210174502) · task #698 · 2026-12-10 17:47 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 4725,
+     "ticket": 220,
+     "kind": "incident",
+     "words": "R6: PM task call (220-261210174503) · task #220 · 2026-12-10 17:47 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 4701,
      "ticket": 84,
@@ -10919,24 +10949,6 @@
      "ticket": 373,
      "kind": "incident",
      "words": "0182: ticket #373 · task #373 · 2026-12-10 17:35 UTC · A fetched batch answer (Dec 10, 17:17 UTC) not applied: no files…"
-    },
-    {
-     "record": 4601,
-     "ticket": 43,
-     "kind": "incident",
-     "words": "0182: ticket #43 · task #43 · 2026-12-10 17:35 UTC · A fetched batch answer (Dec 10, 16:51 UTC) not applied: no files o…"
-    },
-    {
-     "record": 4599,
-     "ticket": 370,
-     "kind": "incident",
-     "words": "0182: ticket #370 · task #370 · 2026-12-10 17:35 UTC · A fetched batch answer (Dec 10, 16:51 UTC) not applied: no files…"
-    },
-    {
-     "record": 4594,
-     "ticket": 877,
-     "kind": "decision",
-     "words": "Draft check: high-risk — It touches Deleting or reshaping major data: an executive's Tier 4 review comes first (decisio…"
     }
    ]
   },
@@ -10962,13 +10974,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1320,
+   "agent": 1339,
    "escalation": 86,
    "substitution": 398,
    "person": 211,
    "governance": 113
   },
-  "agent_share": 0.732,
+  "agent_share": 0.735,
   "days": [
    {
     "day": "2026-11-27",
@@ -11076,7 +11088,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1053,
+    "agent": 1072,
     "escalation": 86,
     "substitution": 156,
     "person": 0,
@@ -11166,7 +11178,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1065,
+    "agent": 1084,
     "escalation": 41,
     "substitution": 272,
     "person": 68,
@@ -11558,7 +11570,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 871,
+    "agent": 890,
     "escalation": 41,
     "substitution": 106,
     "person": 0,
