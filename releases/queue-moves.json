@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5jkZhGGQL7dk8GH5ZB)",
-   "id": 628,
-   "record": {
-    "kind": "decision",
-    "body": "Cost of a large draft (CEO's check, 2026-12-10): both lanes already price each draft from its real size before sending: BatchRun::fastDraft estimates chars/3.5 tokens (high side) at AiClient's price for claude-sonnet-5-5 ($2/$10 per 1M, no long-context premium on this model per Anthropic's model table) and refuses past the $2.00 a draft TeamRunner passes, and past the month's AI cap less FAST_RESERVE; the batch lane checks the same $2.00. A draft filling the whole 1M window is about 283k tokens by that estimate, about $0.65 with its answer. Suggest a change to 0163: draft_max_usd default 2.00 (now in code as TeamRunner's 2.0 and DraftCheck::REDRAFT_USD), because it is money a draft may spend and belongs in the register; Tier 4 (COO/CTO) to authorize, inside the $40 AI cap Jason set.",
-    "role": "Builder"
-   },
-   "n": 1403,
-   "at": "2026-12-10T00:41:25Z"
-  },
-  {
    "session": "PM task call (11-261210004003)",
    "id": 11,
    "scope": "app/lib/ControlLedger.php::counts, app/lib/crawler/OpenLoads.php::batch,geofabrikBatch",
@@ -4261,7 +4250,18 @@
    },
    "n": 1802,
    "at": "2026-12-10T09:10:30Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 42,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 review of the draft: pass \u2014 site-draft-42-r3 (0180 \u00a74 territory 2, data mutations). Prior Ruling Check: it enforces R11 (a data migration is safe twice and is 'run' only by its own log entry) and decisions/0110's migration runner; it mutates no data itself. The release still needs the CIO's Tier 4 review of the release before it publishes (Releases::tier4Gate).",
+    "role": "CEO"
+   },
+   "n": 1803,
+   "at": "2026-12-10T09:15:02Z"
   }
  ],
- "last_n": 1802
+ "last_n": 1803
 }
