@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 367,
-   "record": {
-    "kind": "decision",
-    "body": "Draft review: approved \u2014 site-draft-367-r3 (batch, $0.03), re-recorded with the CEO role (move 1597 carried no role, so the apply gate didn't see it): COLLATE on both sides of the stg_base key join and the lh hash compare; ensure() converts the four staging tables off utf8mb4_unicode_ci. Checked against the live mirror: $c/$s in scope, the three OLD blocks occur once, hashSql is MD5(\u2026). Apply session extends tools/staging-tests/collation.php.",
-    "role": "CEO"
-   },
-   "n": 1599,
-   "at": "2026-12-10T02:21:28Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "id": 628,
    "record": {
     "kind": "incident",
@@ -4242,7 +4231,18 @@
    "release": "step-ledger-628.zip",
    "n": 1998,
    "at": "2026-12-10T14:29:20Z"
+  },
+  {
+   "session": "Session (session_01CXLi5h6TgNtDG8uo3GExZS)",
+   "id": 628,
+   "record": {
+    "kind": "result",
+    "body": "Checked on the live records (Jason's ruling, move 1990): both verify outcomes reached the site. live-read rows of control_ticket_sessions, searched by the call id: #42's call 42-261210110457 has rows 3769, 3773-3775 (3775: kind outcome, 'Task call 42-261210110457: failed \u00b7 release #490 is live \u2026 decisions/0162 has no note \u2026', 11:08:58), 3776 the incident, 3777 the PM's help request; #744's call 744-261210110458 has 3765-3770 (3770 its outcome), 3771 the incident, 3772 the PM's. A search with the words 'Task call \u2026' finds none, but the call id alone finds them (the data API's search, not missing rows). Also on the site: #843's call 843-261210132838, rows 3966-3973. The live-read runs' logs were deleted once read.",
+    "role": "Session"
+   },
+   "n": 1999,
+   "at": "2026-12-10T14:31:13Z"
   }
  ],
- "last_n": 1998
+ "last_n": 1999
 }
