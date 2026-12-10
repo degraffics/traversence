@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 22,
-   "record": {
-    "kind": "decision",
-    "body": "Draft review: returned \u2014 site-draft-22-r2: drop the GaugeTasks::report() 'thread' count. Nothing reads it (no caller of report()'s rows uses 'thread': website/admin/api.php, website/js/admin-control.js), and report() runs for every ticket each time build-requests.json is written (every few minutes), so TaskThread::count adds two queries per ticket to each run on Bluehost. Keep the rest as drafted (checked against the live mirror: tv_w_e, wqpSend(btn, body, id, at), $who/$uid/$tz/$in in scope at api.php's config/control branch). The Thread section is visible: the apply session gets the Design reviewer's look at 1280 and 390 before it sends (R7).",
-    "role": "CEO"
-   },
-   "n": 1726,
-   "at": "2026-12-10T06:57:05Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "id": 6,
    "record": {
     "kind": "decision",
@@ -4297,7 +4286,18 @@
    },
    "n": 2125,
    "at": "2026-12-10T16:31:53Z"
+  },
+  {
+   "session": "PM task call (21-261210163003)",
+   "id": 21,
+   "record": {
+    "kind": "release",
+    "body": "vendor-default-category-21.zip",
+    "role": "PM task call"
+   },
+   "n": 2126,
+   "at": "2026-12-10T16:31:55Z"
   }
  ],
- "last_n": 2125
+ "last_n": 2126
 }
