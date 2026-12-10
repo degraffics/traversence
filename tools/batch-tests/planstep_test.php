@@ -154,7 +154,7 @@ $t('no day cap in all (Jason, 2026-12-09): a thirteenth collect call of the day 
 
 // 9. #628 (2026-12-10): a file too large to carry whole is drafted as the functions its plan names (path::fn1,fn2)
 $cb = TaskCall::briefFrom(['id' => 9, 'what' => 'w'], 'collect', null, [], 'c', 'PM task call (c)', 'Draft needs the Project Manager: Not drafted: app/admin/sections.php is 264743 bytes, too large to carry whole.');
-$t('the collect brief says to name a large file\'s functions as path::fn1,fn2 (at most ~6), not a smaller file', str_contains($cb, 'name the functions it changes as path::fn1,fn2 (functions or methods, at most ~6') && !str_contains($cb, 'name a smaller file instead'));
+$t('the collect brief says to name a large file\'s functions as path::fn1,fn2 (at most ~6), not a smaller file', str_contains($cb, 'name the functions it changes as path::fn1,fn2 (functions or methods, at most ~6 (the CEO\'s #628 brief') && !str_contains($cb, 'name a smaller file instead'));
 $big = "<?php\n// a large admin page\n\n" . str_repeat("// pad ......................................................................................\n", (int) (DraftCheck::MAX_FILE_BYTES / 90) + 10) . "\nfunction tv_big_one(): string\n{\n    return 'one';\n}\n";
 $bigRead = function (string $p) use ($big) { return $p === 'app/admin/big.php' ? [200, $big] : [404, null]; };
 $add(396, ['in_scope' => 'app/admin/big.php']); $sent = [];
