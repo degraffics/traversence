@@ -4,17 +4,6 @@
    "session": "PM task call (48-261210010008)",
    "id": 48,
    "record": {
-    "kind": "start",
-    "body": "collect: naming functions of client-order.php",
-    "role": "PM task call"
-   },
-   "n": 1476,
-   "at": "2026-12-10T01:02:30Z"
-  },
-  {
-   "session": "PM task call (48-261210010008)",
-   "id": 48,
-   "record": {
     "kind": "question",
     "body": "Split the ticket: the live mirror (degraffics/traverse-3way-sync) is not readable from this call (no credential, not cloned, no earlier draft in research/ai-results), so website/admin/client-order.php (318 KB) can't be searched for its function names. Needs the mirror added to the session, or the PM to name the functions that render Files and versions (~l.1093-1121) and Shipping (~l.1123), plus the CSS block (~l.467); then plan 48 can be set as client-order.php::<fns>.",
     "role": "PM task call"
@@ -4236,7 +4225,18 @@
    "build_brief": "Cause (run #1290): overture_bulk's read timed out ('The read operation timed out') while a batch waited on the site; worker 2.17.0 already sends 100 rows and retries once, yet the site's per-row ListingIdentity::resolve plus IntakeStager::stage still can outlast the 120 s read. No earlier draft exists.\nOpenLoads.php::batch: add a time budget (about 80 s from entry, under the worker's 120 s read); resolve and stage rows until it is spent, then stop and return the usual counts plus 'rest' (rows left, from the first unread row) and 'secs' (elapsed). batchKeep stores that result so a resent batch number answers the same without redoing it. Keep the 2000-row cap, and never drop rows silently: 'rest' says what was left.\nloads.php: pass 'rest' and 'secs' through in the reply; log a batch over 60 s with error_log (dataset, key, batch, rows, secs) so a slow town is named in the run's why; the recheck after the reply stays as it is.\nTest: the apply session adds tools/crawler-tests/test_open_loads_budget.php (a batch with a tiny budget returns rest>0 and a resend answers the same; a normal batch returns rest=0).\nFollow-up, out of this scope (not site files): workers/crawler/crawler.py load_batch must send the 'rest' rows again as the next batch, and decide whether the timeout is in the Overture read itself (its own ticket); until then 'rest' is only reported. The alarm clears once a run ends ok and stays clear a day (no manual close).",
    "n": 1875,
    "at": "2026-12-10T10:39:28Z"
+  },
+  {
+   "session": "PM task call (842-261210103802)",
+   "id": 842,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/crawler/OpenLoads.php::batch,batchKeep, website/api/crawl/loads.php",
+    "role": "PM task call"
+   },
+   "n": 1876,
+   "at": "2026-12-10T10:39:30Z"
   }
  ],
- "last_n": 1875
+ "last_n": 1876
 }
