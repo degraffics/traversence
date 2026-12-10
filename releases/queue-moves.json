@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 842,
-   "record": {
-    "kind": "decision",
-    "body": "Draft review: returned \u2014 closer, still two faults. (1) Thresholds::get returns null for a key not in Thresholds::GATES (Thresholds.php 143-153), and the draft doesn't touch Thresholds.php, so load_batch_budget_secs never exists and the hard-coded 80 always applies: the limit is still in code. Add the GATES entry (label, 'number', suggested default with its reason, range, unit) in Thresholds.php in this release and read only Thresholds::get. (2) The worker's resend of 'rest' (workers/crawler load_batch) is named but not in the release: the site part alone leaves cut rows unstaged (now logged, still lost). Ship the worker change first or with it; the apply session can build it in workers/crawler with its tests.",
-    "role": "CEO",
-    "etype": "bad-draft",
-    "eby": "draft"
-   },
-   "n": 1963,
-   "at": "2026-12-10T13:28:34Z"
-  },
-  {
    "session": "Session (session_01CXLi5jcjeSEEHN3hRihsUE)",
    "id": 22,
    "record": {
@@ -4271,7 +4258,18 @@
    },
    "n": 2362,
    "at": "2026-12-10T17:23:00Z"
+  },
+  {
+   "session": "PM task call (760-261210172002)",
+   "id": 760,
+   "record": {
+    "kind": "result",
+    "body": "plan set; scope website/api/crawl/loads.php, worker fix named in brief",
+    "role": "PM task call"
+   },
+   "n": 2363,
+   "at": "2026-12-10T17:23:03Z"
   }
  ],
- "last_n": 2362
+ "last_n": 2363
 }
