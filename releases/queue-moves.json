@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (3-261210011503)",
-   "id": 3,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 3-261210011503: done \u00b7 scope names 3 functions and 1 whole file; the build brief is set on #3. The faq.md entry is a follow-up because the file is too large. (cost $0.13) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48446795495",
-    "role": "PM task call"
-   },
-   "n": 1528,
-   "at": "2026-12-10T01:16:44Z"
-  },
-  {
    "session": "PM task call (6-261210011502)",
    "id": 6,
    "record": {
@@ -4251,7 +4240,15 @@
    },
    "n": 1927,
    "at": "2026-12-10T13:21:36Z"
+  },
+  {
+   "session": "PM task call (889-261210132003)",
+   "id": 889,
+   "scope": "app/lib/DraftCheck.php::check,collect,prompt",
+   "build_brief": "DraftCheck.php only (the draft's own gate; Corrections::TYPES already names this check for 'draft-guessed-api').\n1. New pure DraftCheck::unseenCalls(array $d, array $ctx, callable $read): list each Class::method( and new Class( in the NEW blocks of the draft's CHANGES; a class is seen when its file (app/lib/<Class>.php) is among the draft's carried files or exists on the live mirror ($read) and defines that method (regex 'function <name>('); the rest are unseen. Classes the draft itself adds (new file in FILES) and PHP built-ins are skipped.\n2. check(): after the scope test, if the PLAN or any QUESTION says it could not see, assumed or guessed a file/API (words: couldn't see, could not see, assume, guess, not visible, unseen), or unseenCalls() is non-empty, return ['questions', 'It calls <Class::method> it was not shown: carry the file.'] (no apply).\n3. collect(): for each carried file, find Class:: references in its text, read app/lib/<Class>.php from the mirror, and carry those files read-only after the scope files (a 'context' flag, never in FILES/ctx files, bounded by room(); drop the largest first when it does not fit).\n4. prompt(): list the read-only files under a heading 'Called, not changeable', and add one line to the rules: never call a function not shown; ask a question instead.\nTest (apply session adds tools/batch-tests/draftcheck_test.php cases): a draft calling Foo::missing() returns questions; one calling a method present in a carried or mirror file passes; a PLAN saying 'I couldn't see X' returns questions; collect carries the called file. Reopen: Corrections::reopenIfReturned already reopens #889 on a later 'draft-guessed-api' correction.\nFollow-up (not here): 'draft-data-shape' signature checks (#887-type tickets).",
+   "n": 1928,
+   "at": "2026-12-10T13:21:39Z"
   }
  ],
- "last_n": 1927
+ "last_n": 1928
 }
