@@ -6,57 +6,70 @@
     "zip": "corrections-1.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-10 09:56:27",
     "staged_at": "2026-12-10 09:56:29",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-10 10:00:03",
+    "live_at": "2026-12-10 10:00:03",
     "files": {
         "app/ui/faq.md": {
             "sha": "6edea5afb06086cfcced7d53b97fb333b516b8fd644ee2ee76300040faf9d8ef",
             "size": 529228,
-            "live_was": "1335f0dde9139cc660eb05498bd066b15570749cbeb9f15b65d0d5ef13aa569d"
+            "live_was": "1335f0dde9139cc660eb05498bd066b15570749cbeb9f15b65d0d5ef13aa569d",
+            "existed": true,
+            "old_sha": "1335f0dde9139cc660eb05498bd066b15570749cbeb9f15b65d0d5ef13aa569d"
         },
         "app/scripts/team_audit_tick.php": {
             "sha": "f0169b7384bb4d6364d29400ad9ecb7b8eabd46f4aea960c5274acb8c1bd4c79",
             "size": 1419,
-            "live_was": "fe094128c34728dd25ae524f6adbdc9a616b4b91d2cf0896dca3f9ab93e04707"
+            "live_was": "fe094128c34728dd25ae524f6adbdc9a616b4b91d2cf0896dca3f9ab93e04707",
+            "existed": true,
+            "old_sha": "fe094128c34728dd25ae524f6adbdc9a616b4b91d2cf0896dca3f9ab93e04707"
         },
         "app/lib/GaugeTasks.php": {
             "sha": "dbc295b80a5011269c90aeb5cbce87fb2b7a5c9d3d4b6c3bc289015463be32a9",
             "size": 95706,
-            "live_was": "d62291b39de16374923cbd79e20cee6b2f4d9638107ec4afe663fe7cc222ddcb"
+            "live_was": "d62291b39de16374923cbd79e20cee6b2f4d9638107ec4afe663fe7cc222ddcb",
+            "existed": true,
+            "old_sha": "d62291b39de16374923cbd79e20cee6b2f4d9638107ec4afe663fe7cc222ddcb"
         },
         "app/lib/Corrections.php": {
             "sha": "e836266a9b03cbba184720c0f3e98932dd951390865f74e13bcc96014b67fc76",
             "size": 23462,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/Scheduler.php": {
             "sha": "709365d9ff7715cb5d42c6f9557645c5bea8004ea67a8902197eddc112126e1f",
             "size": 44460,
-            "live_was": "785492a4a8487eb7351946cf0d869d3445ab8cff34e8d2fae894729649437166"
+            "live_was": "785492a4a8487eb7351946cf0d869d3445ab8cff34e8d2fae894729649437166",
+            "existed": true,
+            "old_sha": "785492a4a8487eb7351946cf0d869d3445ab8cff34e8d2fae894729649437166"
         },
         "app/lib/staging-tables.php": {
             "sha": "c3df8e61974182834b629958ba271b6766bb3b08b5353c17c9b628a769f60225",
             "size": 34077,
-            "live_was": "f5843ecc9251d3900660ae5dd90abaf67a44845e4c716670310e5a0be53fa3ac"
+            "live_was": "f5843ecc9251d3900660ae5dd90abaf67a44845e4c716670310e5a0be53fa3ac",
+            "existed": true,
+            "old_sha": "f5843ecc9251d3900660ae5dd90abaf67a44845e4c716670310e5a0be53fa3ac"
         },
         "app/lib/QueueDispatch.php": {
             "sha": "25d5b650ad60c816b060a72f578d1a359aeb9faee0731f5f66709ba2ad600a7b",
             "size": 45680,
-            "live_was": "a28313e36ff478d343e98d7bfbdb4e8b5acf974c9481d58b88ecced5c290d733"
+            "live_was": "a28313e36ff478d343e98d7bfbdb4e8b5acf974c9481d58b88ecced5c290d733",
+            "existed": true,
+            "old_sha": "a28313e36ff478d343e98d7bfbdb4e8b5acf974c9481d58b88ecced5c290d733"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-10T09:56:29+00:00",
+        "where": "live",
+        "at": "2026-12-10T10:00:06+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -66,7 +79,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -111,6 +124,31 @@
             "at": "2026-12-10T09:56:29+00:00",
             "by": 0,
             "msg": "Put on staging (7 files); its checks passed."
+        },
+        {
+            "at": "2026-12-10T09:56:31+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-10T10:00:03+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-10T10:00:03+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-10T10:00:03+00:00",
+            "by": 0,
+            "msg": "Published: 7 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-10T10:00:06+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
