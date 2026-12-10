@@ -3,14 +3,6 @@
   {
    "session": "PM task call (367-261209233003)",
    "id": 367,
-   "scope": "app/lib/StagingSync.php",
-   "build_brief": "Live mirror: StagingSync::passTable (line 605-613) already names COLLATE utf8mb4_unicode_ci on both sides of the stg_base.k = keySql join; tools/staging-tests/collation.php source-checks it. The error persists in alarm 2061, so the rest of the statement still mixes collations.\n1. app/lib/StagingSync.php passTable: put an explicit COLLATE utf8mb4_unicode_ci on every other string compare in both queries: b.tbl = $tn, and b.lh <> hashSql(...) (MD5/CONCAT_WS take the connection collation, stg_base columns the table's). Do the same in catchUpKey/ensure's stg_base reads if they compare columns to expressions.\n2. ensure(): add a guard that reads information_schema for stg_base's columns and runs ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci only when one differs (safe twice, no IF NOT EXISTS inside ALTER; R34), so the base matches the compared side.\n3. Same file: a small method mixedCollations(realm) listing stg_base columns whose collation differs, reported on the nightly pass so a mix is named, not an uncaught PDOException.\nTest: extend tools/staging-tests/collation.php (source check: no bare compare, all string compares carry COLLATE) and add a DB case with stg_base in general_ci, run passTable, expect no 1267. Done: next nightly pass clean, alarm 2061 clears.",
-   "n": 1259,
-   "at": "2026-12-09T23:31:17Z"
-  },
-  {
-   "session": "PM task call (367-261209233003)",
-   "id": 367,
    "record": {
     "kind": "files",
     "body": "app/lib/StagingSync.php",
@@ -4294,7 +4286,19 @@
    },
    "n": 1658,
    "at": "2026-12-10T06:31:08Z"
+  },
+  {
+   "session": "PM task call (42-261210063008)",
+   "id": 42,
+   "record": {
+    "kind": "end",
+    "body": "plan recorded",
+    "role": "PM task call",
+    "cost_usd": 0.4
+   },
+   "n": 1659,
+   "at": "2026-12-10T06:31:10Z"
   }
  ],
- "last_n": 1658
+ "last_n": 1659
 }
