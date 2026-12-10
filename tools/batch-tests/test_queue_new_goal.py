@@ -42,5 +42,22 @@ class NewGoal(unittest.TestCase):
         self.assertNotIn('goal_words', n)
 
 
+class CallOnItsNewTicket(unittest.TestCase):
+    """help plan G30: a task call on a ticket the site's list in git doesn't show yet (#996, a minute old) records on it."""
+    def rec(self, who, tid):
+        SENT.clear()
+        q.main(['record', str(tid), 'start', '--note', 'n', '--as', who, '--local'])
+        return SENT[-1]
+
+    def test_own_ticket_passes(self):
+        self.assertEqual(self.rec('PM task call (99996-261210213326)', 99996)['id'], 99996)
+
+    def test_other_ticket_or_session_refused(self):
+        with self.assertRaises(SystemExit):
+            self.rec('PM task call (99995-261210213326)', 99996)
+        with self.assertRaises(SystemExit):
+            self.rec('Builder (session_x)', 99996)
+
+
 if __name__ == '__main__':
     unittest.main()

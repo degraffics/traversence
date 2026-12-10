@@ -940,7 +940,7 @@
     "R0"
    ],
    "done_check": "watch.php 45/45 on MariaDB; the next release-watch ticket's owner is the Release & QA lead.",
-   "state": "open: found by session_01CXLi5kWLxGcQ1Qj2yXz5SQ",
+   "state": "taken: session_01CXLi5kDAqU1vobMimM3cX6",
    "order": 26
   },
   {
@@ -969,7 +969,7 @@
     "#200 (ReleaseWatch)"
    ],
    "done_check": "A release goes Live, byte-checked within a minute or two of its Sync commit (its sw: row's checked time); tickPace's test puts a drifted line back.",
-   "state": "open: found by session_01CXLi5kWLxGcQ1Qj2yXz5SQ",
+   "state": "taken: session_01CXLi5kDAqU1vobMimM3cX6",
    "order": 27
   },
   {
@@ -1000,7 +1000,7 @@
     "R38"
    ],
    "done_check": "A live read and a before-and-after look pass on a runner whose apt sees only packages.microsoft.com (the fallback line in the log).",
-   "state": "open: found by session_01CXLi5kWLxGcQ1Qj2yXz5SQ",
+   "state": "done: PR #2214 (tools/page-audit/pw-install.sh in beforeafter, live-read, pm-task, search-probe, site-checks), merged 21:41 UTC. Ticket #997.",
    "order": 28
   },
   {
@@ -1030,8 +1030,36 @@
     "R3a"
    ],
    "done_check": "#921, #924, #925 leave Planning; a new ticket from queue.py new shows its goal on the site.",
-   "state": "open: found by session_01CXLi5kWLxGcQ1Qj2yXz5SQ",
+   "state": "done: PR #2213 (queue.py new writes goal_words; test_queue_new_goal.py), merged 21:35 UTC: #994-#998 were made with their goals; goal and stage moves 3730-3735 for #921, #924, #925. Ticket #998.",
    "order": 29
+  },
+  {
+   "group": "G30",
+   "name": "A task call on a ticket made a minute ago can't record on it",
+   "tickets": [],
+   "also": [
+    996
+   ],
+   "cause": "The site started scope call 996-261210213326 seconds after #996 was made (21:33 UTC); queue.py refuses a record on an id the site's list in git (build-requests.json) doesn't show, and that list was written before #996 existed, so the call's start, result and end were refused ('ticket #996 isn't open on the Work queue') and its report job failed three times.",
+   "verified": "pm-task run 48652693129's report job log (21:34-21:36 UTC); build-requests.json at 21:34:09 UTC lists #996.",
+   "fix": "queue.py: a 'PM task call (<id>-<stamp>)' recording on its own ticket <id> passes the local list's 'isn't open' refusal (the site starts calls only on open tickets and checks the move again when it applies it); any other ticket or session is still refused.",
+   "tier": null,
+   "size": "one short session: queue.py and a test (main, no site release)",
+   "files": [
+    "tools/page-audit/queue.py"
+   ],
+   "decisions": [
+    "decisions/0182 §2.5",
+    "R0"
+   ],
+   "existing_tickets": [
+    628
+   ],
+   "done_check": "tools/batch-tests/test_queue_new_goal.py passes; no 'isn't open' refusal of a call on its own ticket.",
+   "returns_to_pm": "No ticket waits on it; recorded on #628.",
+   "state": "open: found by session_01CXLi5kDAqU1vobMimM3cX6",
+   "order": 30,
+   "route": "build session(s) by plan"
   }
  ],
  "tickets": [
