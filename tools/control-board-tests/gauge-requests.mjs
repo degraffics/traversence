@@ -18,4 +18,6 @@ const [rr] = shape({ requests: [{ id: 8, at_utc: '2026-12-03T10:00:00Z', what: '
 t('Ready to Run: only the ready ones, priority first, for the session manager', rr.ready_to_run.map(x => x.id).join() === '9,8' && rr.ready_to_run[0].offered_utc === '2026-12-03T10:01:00Z' && rr.requests.length === 3);
 t('a held one stays in requests with its hold', rr.requests[2].hold === 'Still missing: Done when');
 const [r0] = shape({}, now); t('no section: empty lists, never a throw', Array.isArray(r0.requests) && r0.requests.length === 0);
+const [rc] = shape({ requests: [], corrections: { types: [{ type: 'draft-data-shape', total: 3 }] } }, now);
+t('the corrections tally travels into build-requests.json (item 9, #612); none: no key', rc.corrections.types[0].total === 3 && !('corrections' in r0));
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

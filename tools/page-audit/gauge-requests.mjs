@@ -24,7 +24,9 @@ export function shape(gt, now = Date.now()) {   // the report's section as the t
   // here, in this order (priority, then oldest), and assigns a build session (queue.py take / release on the ticket)
   const ready_to_run = requests.filter(r => r.ready).sort((a, b) => ((a.priority || 4) - (b.priority || 4)) || (a.id - b.id))
     .map(r => ({ id: r.id, what: r.what, owner: r.owner, tier: r.tier, offered_utc: r.offered_utc || '', at_utc: r.at_utc }));
-  return [{ at: new Date(now).toISOString(), ready_to_run, requests }, { at: new Date(now).toISOString(), approvals: gt.approvals || [] }];
+  // the corrections' tally, trend and the logic each pattern points to: the PM's status report as the gauge (item 9, #612)
+  const out = { at: new Date(now).toISOString(), ready_to_run, requests }; if (gt.corrections) out.corrections = gt.corrections;
+  return [out, { at: new Date(now).toISOString(), approvals: gt.approvals || [] }];
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {   // run, not imported by its test
   if (!TOKEN) { console.log('No health token: neither HEALTH_TOKEN nor CHECK_ACCOUNTS (with its health_token) is set.'); process.exit(0); }
