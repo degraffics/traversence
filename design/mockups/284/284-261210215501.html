@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#284 staging</title><style>
+*{box-sizing:border-box}body{margin:0;background:#E4DCC5;color:#2A1D14;font:15px Inter,system-ui,sans-serif}
+.bar{background:#3E2B1F;color:#EFE3C8;padding:.7rem 1rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.env{background:#8f5600;color:#fff;border-radius:99px;padding:.1rem .6rem;font-size:.75rem;font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:1rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.col{display:flex;flex-direction:column;gap:.5rem}
+h2{font:700 1rem Merriweather,Georgia,serif;margin:.2rem 0}
+.card{background:#F6F1E4;border:1px solid #D8C79D;border-radius:.6rem;padding:.8rem}
+.tag{font-size:.75rem;color:#7A6A52;text-transform:uppercase;letter-spacing:.04em}
+.chg{outline:2px dashed #C85A17;outline-offset:3px;position:relative}
+.lbl{font-size:.75rem;color:#C85A17;font-weight:700;margin:.2rem 0}
+pre{background:#231D17;color:#EFE3C8;padding:.6rem;border-radius:.4rem;font-size:.75rem;white-space:pre-wrap;word-break:break-all;margin:0}
+.note{border-left:4px solid #8f5600;background:#FBF3E0;padding:.55rem .7rem;border-radius:.3rem}
+.note.ok{border-color:#6B7F62;background:#EEF3EA}
+input{width:100%;padding:.5rem;border:1px solid #BFAE86;border-radius:.4rem;background:#F6F1E4;margin:.2rem 0 .6rem;font:inherit}
+.btn{display:inline-flex;align-items:center;gap:.4rem;background:#C85A17;color:#fff;border:0;border-radius:.4rem;padding:.55rem .9rem;font-weight:700}
+.btn.g{background:none;color:#3E2B1F;border:1px solid #BFAE86}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+@media(max-width:768px){main{grid-template-columns:1fr;padding:3px;gap:3px}.card{border-radius:.5rem}}
+</style></head><body>
+<div class="bar"><b>Traversence admin</b><span class="env">Staging · safe mode</span></div>
+<main>
+<div class="col"><div class="tag">Before (live harm)</div>
+<div class="card"><h2>/admin/work/queue on staging</h2><pre>{"ok":false,"error":"staging_route_unhandled","path":"/admin/work/queue"}</pre></div>
+<div class="card"><h2>Sign in as test account</h2><p class="note">Sign-in fails: “No account matches”.</p></div></div>
+
+<div class="col"><div class="tag">After (Done when)</div>
+<div class="chg card"><h2>Admin page renders on staging</h2><div class="note ok">Staging is the live site in safe mode: nothing here emails or charges.</div><p>Work queue · 12 tickets · sample data</p></div>
+<div class="lbl">Change: admin routes return the page, never JSON, on staging.</div>
+<div class="chg card"><h2>Sign in (test account)</h2><label>Email</label><input value="test.executive@example.test"><label>Password</label><input type="password" value="••••••••••"><button class="btn"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Sign in</button></div>
+<div class="lbl">Change: test accounts exist on staging and sign in.</div>
+<div class="chg card"><h2>Failure: staging error</h2><div class="note">This page couldn’t load on staging. Nothing was changed.</div><p><button class="btn">Try again</button> <button class="btn g">Tell our team</button></p></div>
+<div class="lbl">Change: a failure shows a notice with a way forward (R26), not JSON.</div>
+<div class="chg card"><h2>Recovery: sign-in failed</h2><div class="note">Wrong password. <a href="#">Send me a reset link</a></div></div>
+<div class="lbl">Change: failed sign-in offers a way forward.</div></div>
+</main></body></html>
