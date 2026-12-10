@@ -3,14 +3,6 @@
   {
    "session": "PM task call (42-261210000501)",
    "id": 42,
-   "scope": "app/lib/DbUpdates.php, app/lib/DbCopies.php",
-   "build_brief": "app/lib/DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO rows, beside changesData) and writesData(sql) = changesData||seedsData: the test for 'a data file' (changesData alone missed #284's seed INSERT); changesData's own callers (Releases, copies) stay unchanged. app/lib/DbUpdates.php all(): add a 'logged' flag from log() (ok=1 and same sha1 as ranAlready); state 'run' stays only for a logged file or a schema-only one (writesData false); an unlogged data file whose tables exist shows 'notrun' (waiting), so app/admin/sections.php (Clear, lists at l.985-994, 264 KB) needs no edit: it only clears state 'run'. autoRun(): the 'already there' clear on state==='run' now follows that state, so a data file is always run; the catch on 1050/1060/1061/1091 clears 'already there' only when writesData is false, else it is logged as failed with its error. Answers the earlier draft's questions: log table is db_updates_log(file, hash, ok, error, ran_at), made by ensureLog; the file is app/lib/DbUpdates.php (exists live). Test the apply session adds under tools/: a bench case for #284 (tables present, seed INSERT unlogged -> all() not run, autoRun runs it and logs ok=1 without 'already there'; schema-only file with tables present still clears), and a zipcheck/DbCopies test for seedsData. Follow-ups outside this release: the 0162 note (decisions/, not a site file) and the zipcheck.py refusal.",
-   "n": 1275,
-   "at": "2026-12-10T00:06:08Z"
-  },
-  {
-   "session": "PM task call (42-261210000501)",
-   "id": 42,
    "record": {
     "kind": "files",
     "body": "app/lib/DbUpdates.php, app/lib/DbCopies.php",
@@ -4283,7 +4275,22 @@
    },
    "n": 1674,
    "at": "2026-12-10T06:32:11Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "new": {
+    "gauge": "area:records",
+    "what": "A verify call that can't yet observe its Done when (it waits on a named event: #367 and #667 wait on staging's nightly full pass, 09:13 UTC) is recorded as a failed task call, counts toward the 2-failure escalation (0182 \u00a72.4) and isn't run again after that event.",
+    "why": "2026-12-10: #367's verify (367-261210045852) and #667's (667-261210054002) both said the fix is present but the nightly pass hadn't run; both were recorded as failures. Suggest a change to 0182 \u00a72.4: a verify outcome 'not yet observable: waits on <event>' is neither pass nor failure; the verify call runs again after that event (R38: on the event, not a timer).",
+    "source": "",
+    "goal": "decisions/0182: the system runs the work (the Work queue tells the truth)",
+    "level": "due",
+    "due_on": "2026-12-11",
+    "done_when": "A verify call can end 'not yet observable: waits on <event>', recorded without counting as a failure, and the next verify call starts after that event; tests cover it."
+   },
+   "n": 1675,
+   "at": "2026-12-10T06:35:39Z"
   }
  ],
- "last_n": 1674
+ "last_n": 1675
 }
