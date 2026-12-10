@@ -1,0 +1,34 @@
+{
+    "id": 517,
+    "title": "Help plan G22: the draft check counts only a draft's own faults toward the escalation; 'none' is no question",
+    "why": "The CEO's Tier 4 ruling on #628 (G3, move 2088; AT_APPLY): redrafts the pipeline causes don't count toward the draft-check escalation. Of the 10 checks behind 5 escalations (#373, #678, #698, #760, #822), 9 were the pipeline's. Now: (1) parse() takes a QUESTIONS line of 'none', 'None.', 'n/a', '-', 'No questions.' as no question (#678, #43); (2) check() gives a file another release moved, a reference collect() didn't carry and a mirror that didn't answer their own result, 'redraft': recorded, not in FAILED, so DraftCheck::failedChecks counts only a draft's own faults; onAnswer redrafts it at once on the live copy (TeamRunner::onPlan, R38), a mirror that didn't answer waiting for the next run; mayDraft and resultOf read it; draft_max still bounds the loop; (3) the redraft after a moved file (or a stale apply) is told every file is carried fresh at its live fingerprint, so it drafts instead of asking whether to trust it (#698). Tests: tools/batch-tests/draftcheck_test.php 160/160; stale-apply, gate-calls, returns-checks, fastlane, planstep, chain, mirrorread, stall-route, question-verdict all pass.",
+    "proposals": "",
+    "zip": "draftcheck-g22-628.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DraftCheck.php": {
+            "sha": "a3fc9eb10d3e8e5951d43f823827b402e5134998bb6c3d5ddb58d0bda6144f4d",
+            "size": 79362,
+            "live_was": "b5499b5012682379bc84dbc04cb32c913fc800bd65d536072f716d770c39d12d"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T20:28:07+00:00",
+            "by": 0,
+            "msg": "Uploaded draftcheck-g22-628.zip: 1 files."
+        }
+    ]
+}
