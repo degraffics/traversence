@@ -195,7 +195,7 @@ has approved this for every session. Clone the mirror shallow and sparse. If it'
 
 Before changing an area, read its decisions and the live code. Earlier work is kept: a change extends or replaces it in
 place, never drops it. Going against an earlier decision needs Jason's OK first, and the decision gets a note. The zip
-check blocks a zip that removes a live function, constant or FAQ question; `--drops` names one only after he agrees.
+check blocks a zip that removes a live function, constant or FAQ question; `--drops` names one only after the Tier 4 executive's Prior Ruling Check (decisions/0180 §3) is recorded on the ticket, citing the ADR the removal carries out; only a removal that fails that check (it would weaken an ADR or a Founder decision) needs Jason's OK (Jason, 2026-12-10: "Yes, Tier 4 Prior Ruling Check for drops").
 **Never invent what's already set** (Jason, 2026-11-24, repeated): before proposing any list, name, state, method or
 value, `git grep` `decisions/` and the live code and use what's there, citing the decision. Where none
 exists, flag the gap and offer possible solutions as suggestions (Jason). The session manager and the Design reviewer reject a proposal that doesn't cite its source. Suggesting an
