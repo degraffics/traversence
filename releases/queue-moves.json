@@ -4,18 +4,6 @@
    "session": "PM task call (377-261204220003)",
    "id": 377,
    "record": {
-    "kind": "end",
-    "body": "refused: no way to see the live Active now list from here",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 1141,
-   "at": "2026-12-04T22:01:08Z"
-  },
-  {
-   "session": "PM task call (377-261204220003)",
-   "id": 377,
-   "record": {
     "kind": "outcome",
     "body": "Task call 377-261204220003: refused \u00b7 this call can't read the live Active now list (a live read needs `live-read.yml` run on Jason's call, R7), so I couldn't confirm the 37 stale rows are gone. (cost $0.08) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/47433968324",
     "role": "PM task call"
@@ -4275,7 +4263,15 @@
    },
    "n": 1540,
    "at": "2026-12-10T01:21:14Z"
+  },
+  {
+   "session": "PM task call (21-261210012002)",
+   "id": 21,
+   "scope": "app/lib/VendorDefaultAccount.php, app/lib/VendorBills.php::toQuickBooks,settingsCard, app/ui/faq.md",
+   "build_brief": "app/lib/VendorDefaultAccount.php (new): vendorAccount(pdo,name):[id,label]|null. Looks up Vendor via QuickBooksPay::call(pdo,'GET','query',null,['query'=>...]) (query() is private), name cleaned as createBill does; reads the default expense ref only from the field the sandbox returns (QB Vendor API may expose none: then null); if id found, call(...,'GET','account/<id>'), require Active, label 'number \u00b7 name'; mock env returns a fixed pair; any Throwable = null (read-only, no money).\napp/lib/VendorBills.php::toQuickBooks,settingsCard: toQuickBooks asks the helper inside withEnv first, else self::account(); event/qb_account text says vendor's own or the setting; settingsCard adds one line that a vendor's own category is used first. createBill is not changed (it takes the account array).\napp/ui/faq.md: R16 entry, from a visitor's view: bills use the vendor's QuickBooks category first, else the Vendor bills post to setting.\nAnswers to the draft's questions: (1) QB may expose no default account: field names are unconfirmed guesses, so the helper reads only what the sandbox returns and none = fallback to the setting (safe either way); the sandbox confirmation is a person's step and stays the Done-when. (2) Skip APAccountRef: payables is not an expense category. (3) Follow-up, not in scope: the 'Posts to' note in website/admin/client-order.php.\nTest: the apply session adds tools/order-tests/m1b.php cases (mock: vendor pair used; null falls back to setting; throwing helper falls back); guardReal, no real money.",
+   "n": 1541,
+   "at": "2026-12-10T01:21:15Z"
   }
  ],
- "last_n": 1540
+ "last_n": 1541
 }
