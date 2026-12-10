@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T20:02:42.101Z",
+ "at": "2026-12-10T20:03:54.110Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -4221,9 +4221,11 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "Two files; live list already is per-group folds (config/wq 'list' in tools.php passes the query through to tv_cb_wq_list, so no third file). control-console.php: replace const TV_WQ_SECTIONS (just above tv_cb_wq_v12, a constant: replace it in place with tv_cb_wq_sections' edit) with groups needs, planning, building, implementation, confirmation, stuck, done (done last, no '7 days' wording; same [name,say,open,ageCol] tuples). tv_cb_wq_trow: section = closed->done, hold/stale->stuck, Tier 5 waiting->needs, else the stage group by position in GaugeTasks::STAGES (work/audit/resolution map by index; GaugeTasks::HOLD='hold'); rows gain raw sort values (id,title,stage index,role,area,age,due). tv_cb_wq_sections: array_fill_keys follows the new keys; done sorts by close time; others by existing rank. tv_cb_wq_list: whitelisted sort and dir (asc/desc) applied by stable usort after the filter, before paging; sec=counts keeps counting per group, done included, all groups return a count. tv_cb_wq_tables: each fold summary shows its count. admin-control.js: wqtQ sends sort/dir from sec._wqt; wqtRow/wqtInit header cells become buttons with aria-sort that toggle and reload that group; a sort select on cards at 390; wqtLoad/WQ_EMPTY gain the new keys; wqtCounts fills each group's count. Test the apply session adds: tools/queue-table-tests/groups.php (groups, done leaves working list, count per group, every column sorts asc/desc, bad sort key ignored); check at 1280 and 390. Draft questions: HOLD='hold' confirmed (lib/GaugeTasks.php:482,505); GaugeTasks::stageName exists and trow calls it; tools.php passes q unchanged (confirmed). Answer to the whole-function question: yes, whole-function replacement of the four PHP functions as named. Follow-up, not this release: sorting across groups at once.",
-   "session": "PM task call (370-261210195640)",
+   "session": "",
    "returned": "Returned to the queue Dec 10, 17:37 UTC: PM task call (370-261210173502) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 370-261210195640 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "",
    "ready": false,
    "priority": 2,
@@ -4517,9 +4519,11 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (628-261210195640)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 628-261210195640 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
@@ -11537,8 +11541,32 @@
    }
   ],
   "untyped": {
-   "count": 560,
+   "count": 566,
    "last_day": [
+    {
+     "record": 5698,
+     "ticket": 628,
+     "kind": "incident",
+     "words": "0182: PM task call (628-261210195640) · task #628 · 2026-12-10 20:03 UTC · its check failed or it gave no verdict: plan…"
+    },
+    {
+     "record": 5697,
+     "ticket": 628,
+     "kind": "outcome",
+     "words": "Task call 628-261210195640: failed · plan move and collect call are live and #370 is drafted, but #372, #373 and #374 a…"
+    },
+    {
+     "record": 5694,
+     "ticket": 370,
+     "kind": "incident",
+     "words": "0182: PM task call (370-261210195640) · task #370 · 2026-12-10 20:03 UTC · its check failed or it gave no verdict: rele…"
+    },
+    {
+     "record": 5693,
+     "ticket": 370,
+     "kind": "outcome",
+     "words": "Task call 370-261210195640: failed · release #506 is live and the code has the groups, the Done section and column sort…"
+    },
     {
      "record": 5682,
      "ticket": 113,
@@ -11634,30 +11662,6 @@
      "ticket": 792,
      "kind": "decision",
      "words": "Draft check: stale — app/lib/TaskCall.php changed on the live site since the draft carried it (cf7e5ba1b7c5071b → a10dd…"
-    },
-    {
-     "record": 5492,
-     "ticket": 822,
-     "kind": "decision",
-     "words": "Draft check: stale — app/lib/TaskCall.php changed on the live site since the draft carried it (cf7e5ba1b7c5071b → a10dd…"
-    },
-    {
-     "record": 5489,
-     "ticket": 678,
-     "kind": "decision",
-     "words": "Draft check: stale — app/lib/TaskCall.php changed on the live site since the draft carried it (cf7e5ba1b7c5071b → a10dd…"
-    },
-    {
-     "record": 5486,
-     "ticket": 708,
-     "kind": "decision",
-     "words": "Draft check: questions — It asks 1 question(s): What is the exact JSON shape of deliveries/<zip>.json: the file name fo…"
-    },
-    {
-     "record": 5480,
-     "ticket": 685,
-     "kind": "incident",
-     "words": "R6: PM task call (685-261210193002) · task #685 · 2026-12-10 19:32 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -11683,13 +11687,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1818,
+   "agent": 1820,
    "escalation": 95,
    "substitution": 478,
    "person": 211,
    "governance": 115
   },
-  "agent_share": 0.76,
+  "agent_share": 0.761,
   "days": [
    {
     "day": "2026-11-27",
@@ -11797,7 +11801,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1551,
+    "agent": 1553,
     "escalation": 95,
     "substitution": 210,
     "person": 0,
@@ -11887,7 +11891,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1560,
+    "agent": 1562,
     "escalation": 45,
     "substitution": 323,
     "person": 68,
@@ -12288,7 +12292,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1366,
+    "agent": 1368,
     "escalation": 45,
     "substitution": 140,
     "person": 0,
