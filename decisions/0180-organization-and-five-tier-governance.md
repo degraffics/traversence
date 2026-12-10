@@ -562,3 +562,14 @@ at once, never queued for a cadence.
 9. **Who approves a plan (G14):** Tiers 1–2 the Project Manager (8); Tier 3 the area's middle manager; Tier 4 its
    executive; Tier 5 the Founder.
 Money stays under §4.1 and 0178 (0178's note of 2026-12-03); 0066 and access checks always apply. The whole table: `handoffs/approval-matrix/matrix-2026-12-03.md` (approved, locked, changed only by a plan).
+
+## Note (Jason, 2026-12-10): removing code goes through the Prior Ruling Check
+
+Jason, 2026-12-10 ~05:05 UTC, on the CEO's suggested change to R3: "Yes, Tier 4 Prior Ruling Check for drops." A release that
+removes a live function, constant or FAQ question (the zip check's drops, named with `--drops`) needs the Tier 4 executive's
+Prior Ruling Check (§3) recorded on its ticket, citing the ADR the removal implements, enforces or repairs; it reaches the
+Founder only when that check fails (the removal would amend, weaken or override an ADR or a Founder decision). It is listed
+in the daily summary as any Prior Ruling Check is, so the Founder can overturn it. Replaces R3's "`--drops` only with Jason's
+OK" (2026-11-10). Prompted by the night of 2026-12-09: ten pipeline constants moved to Thresholds settings under 0163/0171
+waited for the Founder although the removal only carried out those decisions.
+
