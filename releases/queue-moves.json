@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (22-261210010002)",
-   "id": 22,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 22-261210010002: done \u00b7 scope and brief for #22 recorded; app/ui/faq.md dropped from scope because it is markdown with no functions and 524 KB, so its FAQ entry goes to a follow-up ticket (cost $0.11) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48444650719",
-    "role": "PM task call"
-   },
-   "n": 1475,
-   "at": "2026-12-10T01:02:05Z"
-  },
-  {
    "session": "PM task call (48-261210010008)",
    "id": 48,
    "record": {
@@ -4239,7 +4228,15 @@
    },
    "n": 1874,
    "at": "2026-12-10T10:39:26Z"
+  },
+  {
+   "session": "PM task call (842-261210103802)",
+   "id": 842,
+   "scope": "app/lib/crawler/OpenLoads.php::batch,batchKeep, website/api/crawl/loads.php",
+   "build_brief": "Cause (run #1290): overture_bulk's read timed out ('The read operation timed out') while a batch waited on the site; worker 2.17.0 already sends 100 rows and retries once, yet the site's per-row ListingIdentity::resolve plus IntakeStager::stage still can outlast the 120 s read. No earlier draft exists.\nOpenLoads.php::batch: add a time budget (about 80 s from entry, under the worker's 120 s read); resolve and stage rows until it is spent, then stop and return the usual counts plus 'rest' (rows left, from the first unread row) and 'secs' (elapsed). batchKeep stores that result so a resent batch number answers the same without redoing it. Keep the 2000-row cap, and never drop rows silently: 'rest' says what was left.\nloads.php: pass 'rest' and 'secs' through in the reply; log a batch over 60 s with error_log (dataset, key, batch, rows, secs) so a slow town is named in the run's why; the recheck after the reply stays as it is.\nTest: the apply session adds tools/crawler-tests/test_open_loads_budget.php (a batch with a tiny budget returns rest>0 and a resend answers the same; a normal batch returns rest=0).\nFollow-up, out of this scope (not site files): workers/crawler/crawler.py load_batch must send the 'rest' rows again as the next batch, and decide whether the timeout is in the Overture read itself (its own ticket); until then 'rest' is only reported. The alarm clears once a run ends ok and stays clear a day (no manual close).",
+   "n": 1875,
+   "at": "2026-12-10T10:39:28Z"
   }
  ],
- "last_n": 1874
+ "last_n": 1875
 }
