@@ -3,14 +3,6 @@
   {
    "session": "PM task call (370-261210012502)",
    "id": 370,
-   "scope": "app/admin/control-console.php::tv_cb_wq_trow,tv_cb_wq_sections,tv_cb_wq_list,tv_cb_wq_tables,TV_WQ_SECTIONS, website/js/admin-control.js",
-   "build_brief": "control-console.php (370 KB, named fns only): TV_WQ_SECTIONS (const, defined at ~1736 in control-console.php, entries [name, say, open, ageCol]) is replaced beside itself by phase groups: needs(Waiting on approval: resolution+waiting), planning, building, implementation, confirmation (GaugeTasks::STAGES keys of work; audit/resolution stages map by position), stuck (stage==GaugeTasks::HOLD or _stale), done; same tuple shape so tv_cb_wq_tables loops unchanged. tv_cb_wq_trow: $sec comes from $closed\u2192done, hold/stale\u2192stuck, tier5\u2192needs, else its stage key; no 7-day wording; row gains raw sort values (idn, atn=$at, duen=due_on) beside display strings. tv_cb_wq_sections: rows per group, done newest first. tv_cb_wq_list: new in keys sort (id,title,stage,role,area,age,due) and dir (asc,desc); orders server-side before paging, default order kept; sec=counts returns every group's count. tv_cb_wq_tables: a fold per group with count, Done last and closed. admin-control.js: wqtQ sends sort/dir from sec._wqt; wqtLoad makes each th a button (tap cycles asc, desc, default; aria-sort) and reloads the group; wqtRow/wqtInit keep per-group state and phone cards (390). WQ_EMPTY gets the new keys. Answers to draft: stage keys are GaugeTasks::STAGES/HOLD; TV_WQ_SECTIONS is in control-console.php; due is due_on, added raw; tools.php config/wq passes q through, needs no change. Test the apply session adds: tools/queue-table-tests/groups.php (mapping, sort, counts, Done holds only closed) plus a 1280/390 live read. Follow-up: Done paging beyond 25 and sort on other endpoints.",
-   "n": 1556,
-   "at": "2026-12-10T01:26:24Z"
-  },
-  {
-   "session": "PM task call (370-261210012502)",
-   "id": 370,
    "record": {
     "kind": "files",
     "body": "app/admin/control-console.php, website/js/admin-control.js",
@@ -4249,7 +4241,18 @@
    },
    "n": 1955,
    "at": "2026-12-10T13:26:50Z"
+  },
+  {
+   "session": "PM task call (891-261210132503)",
+   "id": 891,
+   "record": {
+    "kind": "result",
+    "body": "plan set: scope TaskCall::briefFrom, brief recorded",
+    "role": "PM task call"
+   },
+   "n": 1956,
+   "at": "2026-12-10T13:26:54Z"
   }
  ],
- "last_n": 1955
+ "last_n": 1956
 }
