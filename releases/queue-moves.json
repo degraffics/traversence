@@ -3,14 +3,6 @@
   {
    "session": "PM task call (8-261210002003)",
    "id": 8,
-   "scope": "app/lib/FixFollow.php, app/lib/Releases.php, app/lib/GaugeTasks.php, app/lib/Notify.php, app/admin/control-console.php, app/ui/faq.md",
-   "build_brief": "1 app/lib/FixFollow.php (new): onLive(PDO, array $release): open fix rows (kind='fix', cleared_at/undone_at NULL, rel = that release's name) are re-checked at once with the same gauge-state read control-console.php feeds forGauge as $now; passing: GaugeTasks::clearFix(); failing: GaugeTasks::triedFix(). Once per release (guard like ReleaseWatch::get/put), never throws, staging does nothing.\n2 app/lib/Releases.php goLive (near line 1552): a short try/catch hook calling FixFollow::onLive after ReleaseWatch::onLive, its line added with self::note.\n3 app/lib/GaugeTasks.php: clearFix(id, release) sets cleared_at, done_how 'Cleared: its check passed in #N', ControlLog line; triedFix(id, release) keeps the row open and sets done_how 'Fix tried in #N, still failing'; no new column or migration; forGauge keeps its by-itself clear.\n4 app/lib/Notify.php KINDS: one kind 'fix.followup' (level notice, to staff, Pulse) sent by FixFollow through Notify::send with thing = fix row id, so one notice per request (decisions/0176, 0172).\n5 app/admin/control-console.php tv_cbg_req: show done_how on an open row ('Fix tried in #N, still failing') and keep 'Cleared: its check passed' for cleared ones.\n6 app/ui/faq.md: R16 entry, request clears when its fix goes live, one notice.\nTest the apply session adds: tools/ gauge-tests/test_fix_followup (live passing clears + one notice; failing keeps open with the line; second call and staging send nothing; row without rel untouched). Follow-up, out of scope: the Request a fix press naming its release automatically (rel is set by the queue today). Earlier draft-8 only asked for files; no questions to answer.",
-   "n": 1331,
-   "at": "2026-12-10T00:21:22Z"
-  },
-  {
-   "session": "PM task call (8-261210002003)",
-   "id": 8,
    "record": {
     "kind": "files",
     "body": "app/lib/FixFollow.php, app/lib/Releases.php, app/lib/GaugeTasks.php, app/lib/Notify.php, app/admin/control-console.php, app/ui/faq.md",
@@ -4269,7 +4261,18 @@
    "build_brief": "app/lib/DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO on strip()ed text) and writesData(sql)=changesData||seedsData, beside changesData.\napp/lib/DbUpdates.php::all: add 'logged' (log() ok=1 and sha1 equals the file's); state 'run' only when logged, or schema-only (!writesData) with all checks present; an unlogged data file with all tables present is 'notrun'.\n::ranAlready: same rule.\n::autoRun: the 'already there' clear follows that state; the catch on 1050/1060/1061/1091 clears only when !writesData(sql), else records ok=0 with the error.\napp/admin/sections.php::tv_admin_mod_dbupdates: edit only the intro paragraph: a file is cleared only by its own log entry (schema-only files also when all they make exist).\nNo app/migrations file is touched (a folder is not a file); 0162's note is a repo doc, left to the apply session as a follow-up.\nTest: the apply session adds a tools/ test running #284's case (data file, tables present, no log entry => notrun, then run and logged) on the bench.",
    "n": 1730,
    "at": "2026-12-10T07:03:15Z"
+  },
+  {
+   "session": "PM task call (42-261210070003)",
+   "id": 42,
+   "record": {
+    "kind": "result",
+    "body": "scope and brief set via plan",
+    "role": "PM task call"
+   },
+   "n": 1731,
+   "at": "2026-12-10T07:03:17Z"
   }
  ],
- "last_n": 1730
+ "last_n": 1731
 }
