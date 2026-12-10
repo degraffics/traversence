@@ -4,17 +4,6 @@
    "session": "PM task call (47-261210194503)",
    "id": 47,
    "record": {
-    "kind": "question",
-    "body": "Ticket #47 touches no site file (app/, website/, trvgo/): the failures are the harness database lacking columns the live code already uses (order_files.kind, order_vendor_bills.qb_account) and seeds counting later seeds' orders; the fix is tools/order-tests only, which a draft may not touch. Decision for the Project Manager: run it as an apply-session-only ticket (harness schema + seeds under tools/order-tests, no draft), or name a site file if a migration for those columns is wanted (none found on the mirror creating order_vendor_bills).",
-    "role": "PM task call"
-   },
-   "n": 3064,
-   "at": "2026-12-10T19:46:19Z"
-  },
-  {
-   "session": "PM task call (47-261210194503)",
-   "id": 47,
-   "record": {
     "kind": "result",
     "body": "No site file named; question recorded",
     "role": "PM task call"
@@ -4289,7 +4278,14 @@
    "goal": "Launch Checklist B.5 (research/launch-plan-jan1-2026-11-26.md \u00a74 B.5; decisions/0181 SES note): real mail can be switched on safely: SES_MODE read in the Service register, DKIM verified on both domains, DMARC at quarantine, so invites and notices reach inboxes",
    "n": 3463,
    "at": "2026-12-10T20:56:21Z"
+  },
+  {
+   "session": "PM task call (106-261210205505)",
+   "id": 106,
+   "done_when": "The Service register shows an Amazon SES card with SES_MODE; the public DNS check (tools/page-audit/mail-dns.sh) shows DKIM verified on via.traversence.com and send.traversence.com and one DMARC record at p=quarantine. Switching SES_MODE to live stays Jason's call (0181 note).",
+   "n": 3464,
+   "at": "2026-12-10T20:56:23Z"
   }
  ],
- "last_n": 3463
+ "last_n": 3464
 }
