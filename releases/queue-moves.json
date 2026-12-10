@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 372,
-   "record": {
-    "kind": "result",
-    "body": "Help intake: group G3 \u2014 Escalation latch: a ticket's failure count never resets and counts plan-step and machinery failures (also G1, G7). This ticket: plan set (move 1692) but escalated; may be superseded by #473. Tier: Tier 4 (COO/CTO): changes how decisions/0182 \u00a72.4 counts. Prior Ruling Check: it repairs \u00a72.4's intent (a ticket's own failed calls); precedent: the CEO's ruling on #678 within the COO/CTO lane (move 2000). Tier 5 only if the check fails.; order 5 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
-    "role": "Session"
-   },
-   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
-   "n": 2069,
-   "at": "2026-12-10T14:46:28Z"
-  },
-  {
    "id": 373,
    "record": {
     "kind": "result",
@@ -4233,7 +4222,15 @@
    },
    "n": 2468,
    "at": "2026-12-10T17:41:29Z"
+  },
+  {
+   "session": "PM task call (637-261210174003)",
+   "id": 637,
+   "scope": "app/lib/PmCommand.php, app/lib/ApprovalMatrix.php, app/lib/ReleaseKind.php",
+   "build_brief": "Review ticket: the CIO with the CTO records the Tier 4 verdict on #373 (Queue truth #434) on this ticket; no site change is required unless a condition fails. Files are the ones the review reads. PmCommand::approved,approve: confirm R3a wording says approval never covers a Tier 5 ruling and a Tier 5 ticket needs its own approved row (never inherited from the parent). PmCommand: an Undo for approve (unapprove, beside approve) is the gap if absent: refused when done, withdrawn, Tier 5 or acted on; clears approved_at/approved_by; records 'Approval undone'. ApprovalMatrix ticket.plan row: record column states approve is undoable until Building and that R3a never extends Tier 5. ReleaseKind: state that INSERT/REPLACE are exempt from data_reason (ROW_CHANGING_VERBS UPDATE,DELETE) in the docblock of the row-changing check. Prior Ruling Check cites decisions/0180 \u00a73 and \u00a74 (major-data-mutation territory) and R3a. Verdict on each of the 3 conditions and the 5 checks of run #1968 goes in the record. Test the apply session adds: a unit test for PmCommand::unapprove and approved at Tier 5, and one for the ReleaseKind exemption. Follow-up: none.",
+   "n": 2469,
+   "at": "2026-12-10T17:41:30Z"
   }
  ],
- "last_n": 2468
+ "last_n": 2469
 }
