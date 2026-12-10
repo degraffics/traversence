@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (890-261210132502)",
-   "id": 890,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 890-261210132502: done \u00b7 scope and build brief recorded for #890: `app/lib/DraftCheck.php::check,tableClassed,prompt`. The rule goes in `DraftCheck::RULES`, and `check()` refuses a draft that creates a table not classed in `staging-tables.php`. (cost $0.18) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48556033233",
-    "role": "PM task call"
-   },
-   "n": 1959,
-   "at": "2026-12-10T13:27:05Z"
-  },
-  {
    "session": "PM task call (891-261210132503)",
    "id": 891,
    "record": {
@@ -4272,7 +4261,18 @@
    "build_brief": "Cause: the open load's load_batch() (workers/crawler/crawler.py, Railway, not a site file) retries only a timeout/URLError; a 502/503/504 from loads.php raises RuntimeError 'said 503' and fails the whole task. Geofabrik's geofabrik_send() already waits out 502-504 (GEOFABRIK_WAITS) and is the pattern to copy.\nWorker change (apply session, workers/crawler/crawler.py::load_batch, bump WORKER_V 2.17.1): on RuntimeError matching ' said 50[234]: ', wait (30, 90, 180 s, 3 tries) and resend the same payload (same batch number: the site answers a taken batch with what it did, so a resend changes nothing, 0164); other refusals and the 4th failure still raise. 409 handled likewise if the site sends it. Not in scope here: the worker file is outside the site-path scope; apply session edits it with this ticket.\nSite file website/api/crawl/loads.php: its 503 (line 17, OpenLoads::ready false, 'not_configured') is a real not-ready state; add a Retry-After header to that answer so the worker can wait by it, keeping the body unchanged. No other change.\nTest (apply session adds workers/crawler/tests/test_load_batches.py cases): 503 then ok = one resend, same payload and batch number; 503 x4 = raises; 400/406 = no resend; timeout path unchanged; sleeps patched. Confirm in the crawler's task log on the live mirror. Follow-up: Indexer's batch halving on 503 already exists; open_load's per-town RuntimeError handling left as is.",
    "n": 2358,
    "at": "2026-12-10T17:22:44Z"
+  },
+  {
+   "session": "PM task call (761-261210172002)",
+   "id": 761,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 761-261210172002: failed \u00b7 #761 touches no site file, so no scope or brief can be set. The question record says the PM should edit #22's Done when per move 1968, close #22, then close #761. (cost $0.11) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48602755944",
+    "role": "PM task call"
+   },
+   "n": 2359,
+   "at": "2026-12-10T17:22:53Z"
   }
  ],
- "last_n": 2358
+ "last_n": 2359
 }
