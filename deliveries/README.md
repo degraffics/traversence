@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `taskcall-g17-data.zip` | 3e96668 Sync: 2026-12-10 18:20 UTC | pending |  | `app/lib/staging-tables.php`, `app/migrations/2026-12-10-help-g17-question-asks.sql` (can't be checked from the mirror; live per the release record) | Help plan G17 data fix: help_g17_answered backup, Undo in file; built on Sync: 2026-12-10 18:20 UTC Sent through git (releases/inbox). |
 | `badges-903-2.zip` | 3e96668 Sync: 2026-12-10 18:20 UTC | pending |  | `app/ui/app-shell.php` | #903 (G14 part 1): the badges at 5.18:1, sent again with its Done-when as a selector (#509 withdrawn for that alone). Built on Sync: 2026-12-10 18:20 UTC Sent through git (releases/inbox). |
 | `taskcall-g17-628.zip` | 3e96668 Sync: 2026-12-10 18:20 UTC | pending |  | `app/lib/Corrections.php`, `app/lib/TaskCall.php` | Help plan G17, G15, G20 (TaskCall.php, Corrections.php::TYPES): a planning call's question is its result; stale apply redrafts; unreachable site retries; the fence holds calls; built on Sync: 2026-12-10 18:20 UTC Sent through git (releases/inbox). |
 | `badges-903.zip` | 3e96668 Sync: 2026-12-10 18:20 UTC | withdrawn | withdrawn as Release #509 (its Done-when line named the rail as text, not a selector) | `app/ui/app-shell.php` | #903 (help plan G14 part 1): the admin rail's count badges at 5.18:1; Design review PASS (move 2746). Built on Sync: 2026-12-10 18:20 UTC Sent through git (releases/inbox). |
