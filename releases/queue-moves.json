@@ -2,13 +2,6 @@
  "moves": [
   {
    "id": 373,
-   "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)",
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "n": 1100,
-   "at": "2026-12-04T18:38:35Z"
-  },
-  {
-   "id": 373,
    "adr": "0182,0180",
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "n": 1101,
@@ -4235,7 +4228,18 @@
    "build_brief": "1) app/admin/manifests.php: add 'paidledger' (Ledger, icon chart, html tv_admin_mod_paid_ledger) after 'costs' in the config module (line 176); no require_once there. 2) app/admin/sections.php: add one require_once of paid-ledger-console.php beside operations-console.php (line 13), as the other consoles load. 3) app/lib/PaidLedger.php (new): PaidLedger::rows(PDO) walks Operations::register() (per service key: name, price, caps [[label,value,unit,how]], cost this month, provider 'Our count only', use) and Operations::costs()['services'] (key=>usd, incl. flat plans from Services::plans()[0], keys service/name/plan/usd), each service in its own try. Row = service name; cap = caps[] words else use[].cap; spend = register cost; bills = OutsideServices::COMPANIES[k][3] link labelled Billing, else first link; source = provider word ('Our count only' or the bill). Paid = cost>0 or caps non-empty or a flat plan; free services left out. Reuses existing figures, no new numbers. 4) app/admin/paid-ledger-console.php (new): tv_admin_mod_paid_ledger(PDO): string renders PaidLedger::rows as the kit table (kit-table.php) with tv-bleed cards below 768px, outbound bill links with data-out, a plain empty line. Answers: register/costs shapes as above; COMPANIES[k]=[name,what,price,links[[label,url]],..]; PLANS key=>[name,plan,usd,env,note,service]; console copies operations-console.php conventions; the section ships live as the renderer lands in the same release. Test (apply session adds): tools/control-board-tests/paid-ledger-test.php: rows for a service with a cap, a plan-only service, one throwing service not blanking the table, free service omitted. FAQ entry in faq.md (R16).",
    "n": 1499,
    "at": "2026-12-10T01:11:11Z"
+  },
+  {
+   "session": "PM task call (8-261210011002)",
+   "id": 8,
+   "record": {
+    "kind": "start",
+    "body": "Plan call: naming Releases.php functions",
+    "role": "PM task call"
+   },
+   "n": 1500,
+   "at": "2026-12-10T01:11:13Z"
   }
  ],
- "last_n": 1499
+ "last_n": 1500
 }
