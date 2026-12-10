@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-   "id": 282,
-   "record": {
-    "kind": "decision",
-    "body": "CEO correction (2026-12-04 ~00:55 UTC), recorded here because move 879's ticket has no number yet: items 2 and 3 of the earlier order are cancelled. The PM agent is live (QueueDispatch.php owns tickets, gates Planning->Building, drains every 10 minutes, offers ready tickets via build-requests.json; TicketIntake.php has the PM's conversation at Create new ticket). Order stays: batch-visibility (move 879), then #282. Sessions stop moving tickets by hand where the PM does it (take, stage, lane) and only record; work is picked up from build-requests.json's ready_to_run. msgbatch_019yWwkah6SDbQirpACsVmaS (submitted before the correction) is read against the live mirror under R3; only what isn't live is applied.",
-    "role": "Session manager"
-   },
-   "n": 901,
-   "at": "2026-12-04T00:56:48Z"
-  },
-  {
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "new": {
     "gauge": "area:control-board",
@@ -4299,7 +4288,18 @@
    "build_brief": "Files & versions (client-order.php ~l.1093-1121, inline CSS ~l.467 block): at max-width 767px stack the add-file form (.co-f grid at l.1103 is an inline 3-col style; move it to a class, 1 column at 390) - it already posts through tv-upload.js to order_file (0127), so only layout changes, no new endpoint. Move the long explanations (the order's documents note, the 'Each item's panel keeps every version' note) behind a \u24d8 button using the page's existing TvAsk/peek note pattern. Turn the per-item table (l.1109, Item/Proofs/Other files) into phone cards below 768px (td as stacked rows with data-label, 3px card edge to edge per R17). Shipping (l.1123): make 'Print the master manifest \u2197' a 30px round heading icon (aria-label + title) instead of text; stack .co-dest-hd and the .co-lots table (l.1141) as cards at 390; no sideways scroll. Add the matching FAQ lines (app/ui/faq.md; R16). Test (apply session adds): tools/\u2026-tests check that the rules sit in client-order.php (class names, \u24d8, data-label, icon link to /admin/manifest.php?id=) plus a 390 live-read of Order #12 Order details, Files and Shipping (no overflow). Follow-up, left out: Order details items 7-10 beyond these sections, courier booking.",
    "n": 1300,
    "at": "2026-12-10T00:11:38Z"
+  },
+  {
+   "session": "PM task call (48-261210001003)",
+   "id": 48,
+   "record": {
+    "kind": "files",
+    "body": "website/admin/client-order.php, app/ui/faq.md",
+    "role": "PM task call"
+   },
+   "n": 1301,
+   "at": "2026-12-10T00:11:40Z"
   }
  ],
- "last_n": 1300
+ "last_n": 1301
 }
