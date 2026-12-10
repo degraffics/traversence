@@ -1,0 +1,2205 @@
+{
+ "at": "2026-12-10",
+ "by": "Help intake (session_01CXLi5kYAMWii7zhB46V5T4)",
+ "ticket": 628,
+ "source": "site-audit/results/build-requests.json at 2026-12-10T14:25:26.144Z (76 requests with help)",
+ "live_mirror": "degraffics/traverse-3way-sync Sync 2026-12-10 13:49 UTC",
+ "direction": "Jason, 2026-12-10 ~14:32 UTC (#628 move 2002): intake first, then sessions by plan, returning to the PM",
+ "how_to_take": "A session takes the lowest \"order\" whose state is \"open\" and whose tier is null (a tiered group goes to its tier first); it claims the group by setting state to \"taken: <session>\" on main, works to its done_check, records \"answer\" on each covered ticket, sets state \"done: <release>\" and messages the PM on #628.",
+ "groups": [
+  {
+   "group": "G1",
+   "name": "Stall help requests that ask for a verify call on a ticket that is not Live",
+   "tickets": [
+    3,
+    4,
+    6,
+    8,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    19,
+    21,
+    28,
+    41,
+    43,
+    46,
+    47,
+    48,
+    51,
+    81,
+    82,
+    84,
+    85,
+    86,
+    87,
+    89,
+    90,
+    99,
+    106,
+    107,
+    113,
+    138,
+    139,
+    162,
+    191,
+    193,
+    195,
+    199,
+    200,
+    201,
+    214,
+    218,
+    220,
+    222,
+    224,
+    226,
+    237,
+    252,
+    259,
+    260,
+    263,
+    264,
+    265,
+    273,
+    276,
+    278,
+    280,
+    284,
+    311,
+    366,
+    367,
+    370,
+    372,
+    373,
+    374,
+    603,
+    637,
+    711,
+    717,
+    839
+   ],
+   "also": [],
+   "cause": "TeamRunner::stall's session rung calls askHelp(), which answers every \"session\" ask by TaskCall::start($id, 'verify') (TeamRunner.php 2674-2676). TaskCall::start refuses a verify call outside Implementation/Confirmation (\"not built yet ... #369\", TaskCall.php 122-123) and TaskCall::decide refuses any call while a help request is open (TaskCall.php 144-149), so the refusal is recorded as an open \"Help request (the Project Manager ...)\" question that no role answers (TeamRunner.php 2678). It repeats once per new Unstick ticket (TeamRunner.php 1867-1868: \"one question per Unstick ticket\"), which is why 24 tickets carry two: the second came with the Unstick tickets #760-#831. The open request then holds the ticket's own calls: #367's verify was refused \"waiting on the Project Manager's help request\".",
+   "verified": "verified in the live mirror (Sync 2026-12-10 13:49 UTC); the empty ask on 12 second requests (\"for a session):  (no task call\") is unverified: the team_runs rows (e.g. run #1985) were not read; their proposal's \"ask\" is empty.",
+   "fix": "In askHelp, pick the call by the ticket's stage and state, never verify by default: Planning with no plan -> collect (the plan step); Building with a fetched answer -> apply; Implementation/Confirmation -> verify; when no call fits, record nothing and leave the gate's missing parts to their agent steps (G2, G4). In TaskCall::state/decide, only a failure's help request (\"Help request: task call ...\" / \"(escalation)\") holds calls; a stall request never does. One open stall request per ticket (no second for a new Unstick ticket; with #756 no Unstick of an Unstick). Data fix (backed up, Undo, data_reason): the open stall requests of 2026-12-04..10 answered as \"Help intake G1: refused verify call, superseded by the stage-routed call\".",
+   "tier": null,
+   "size": "one session (under 200k): two library files and one data fix",
+   "files": [
+    "app/lib/TeamRunner.php::askHelp,stallFor",
+    "app/lib/TaskCall.php::decide,state",
+    "app/migrations/<date>-answer-stall-help.sql (data_reason, safe twice)"
+   ],
+   "decisions": [
+    "decisions/0182 §2 and §2.4",
+    "decisions/0180 §5-6 (the PM's stall step)",
+    "R5 (data fix backed up, Undo)",
+    "R38 (events)"
+   ],
+   "existing_tickets": [
+    "#756 (no Unstick of an Unstick)",
+    "#735 (one stall flag per period)",
+    "#160 (agents: code-first jobs and the escalation flow)"
+   ],
+   "done_check": "build-requests.json shows no help entry ending \"(no task call: not built yet ...)\", \"not Ready to run\" or \"waiting on the Project Manager's help request\"; a live read of control_ticket_sessions searched \"not built yet\" finds no row newer than the release; the next stall on a Planning ticket records a collect call, not a question; tests in tools/queue-dispatch-tests cover the routing.",
+   "returns_to_pm": "Each covered ticket gets an \"answer\" record citing this group and the release that cleared it, which sets its open help requests answered (TaskCall::state counts only unanswered ones); its task-call failures count from that release's Live time (group G3), so the next call starts clean; the session messages the PM lane on #628 with the count cleared.",
+   "state": "open",
+   "order": 1,
+   "route": "build session(s) by plan"
+  },
+  {
+   "group": "G2",
+   "name": "Planning tickets whose gate needs a goal, a decision, an owner or Done when: no agent call performs those steps",
+   "tickets": [
+    46,
+    51,
+    82,
+    85,
+    86,
+    89,
+    106,
+    107,
+    138,
+    191,
+    200,
+    220,
+    222,
+    224,
+    237,
+    264,
+    711
+   ],
+   "also": [
+    41,
+    81,
+    84,
+    87,
+    90,
+    99,
+    139,
+    162,
+    193,
+    199,
+    214,
+    226,
+    252,
+    259,
+    260,
+    263,
+    265,
+    273,
+    280,
+    284,
+    603,
+    637,
+    717
+   ],
+   "cause": "Their gate is missing fields (GaugeTasks::gate: a goal, a decision attached, someone to have it, Done when). TaskCall::KINDS has only collect, apply and verify (TaskCall.php 42; the CEO's verified gap, #628 move 1990 point 3), so nothing fills them and the stall step escalates instead (G1). Jason ruled 2026-12-10 (move 1990, 3) that agents process any ticket in their role, with no queue filter.",
+   "verified": "verified: TaskCall::KINDS in the live mirror; each ticket's missing fields are from its own help text (\"Its gate still needs\").",
+   "fix": "Build #160's gate step as an agent call (code first, then the batch API): the goal from the goals list (#750), the decision attached through the ADR manager's check (R20; \"No decision applies\" stated with its search), the owner from the lane (TeamRoster::LANES), Done when drafted from the ticket's words and its decision; then TeamRunner's gate step moves it to Building. Proposals within the PM's lane apply by rule (0180 §2); a ticket the check can't settle opens one help request with what is missing.",
+   "tier": null,
+   "size": "two sessions: release 1 goal, decision and owner; release 2 Done when and the gate move",
+   "files": [
+    "app/lib/TaskCall.php::KINDS,briefFrom (a \"gate\" kind) or app/lib/TeamRunner.php (gate step)",
+    "app/lib/GaugeTasks.php::gate",
+    ".github/workflows/pm-task.yml (brief kind)"
+   ],
+   "decisions": [
+    "decisions/0182 §2",
+    "decisions/0180 §2, §5",
+    "R3/R20 (ADR manager check)",
+    "R5 (goal = Launch Checklist item)"
+   ],
+   "existing_tickets": [
+    "#160",
+    "#750 (every open ticket under a goal)",
+    "#191 (Launch Checklist)"
+   ],
+   "done_check": "Each ticket here shows a goal, a decision (or \"No decision applies\") and an owner on the Work queue, and moves to Building by the gate step with no session; build-requests.json \"hold\" no longer says \"Still missing: a goal\".",
+   "returns_to_pm": "Each covered ticket gets an \"answer\" record citing this group and the release that cleared it, which sets its open help requests answered (TaskCall::state counts only unanswered ones); its task-call failures count from that release's Live time (group G3), so the next call starts clean; the session messages the PM lane on #628 with the count cleared.",
+   "state": "open",
+   "order": 2,
+   "route": "build session(s) by plan"
+  },
+  {
+   "group": "G5",
+   "name": "Money: tickets that price, charge, credit, record or spend real money: the CFO's Tier 4 review first",
+   "tickets": [
+    15,
+    19,
+    28,
+    43,
+    90,
+    99,
+    162,
+    195,
+    214,
+    218,
+    252,
+    839
+   ],
+   "also": [],
+   "cause": "Each touches the Money and billing territory or spends: payments and credits (#15 Money section, #19 credit terms granted by Jason, #90 Plans and the Shop buyable, #252 overselling, #839 checkout flapping), books (#195 Bookkeeper, #214 expenses Jason paid, #162 billing tickets, #218 entity facts and the sealed EIN), or new spend (#43 Gemini on the paid tier, #28 app-store apps, #99 guides inside the $40 cap). Their help requests are G1's refused verify call; the step they actually wait on is a money ruling no session may make.",
+   "verified": "classified from each ticket's words and lane; #839's hold already says \"Real money: ... keeps its person's check (0180 §4.1, 0178)\".",
+   "fix": "The CFO records a Tier 4 review with its Prior Ruling Check on each (0178; 0180 §4.1); anything that changes a billing rule, moves real money or adds spend without revenue (R36: #43, #28) goes to Jason as a Decision Brief through the CEO. Only then does the ticket rejoin G2 or the draft pipeline. No build session before the ruling.",
+   "tier": "Tier 4 (CFO, decisions/0178, 0180 §4.1); Tier 5 for #43 and #28 (new spend, R36) and for any money moved (§4.1 hard money line)",
+   "size": "no build session; the CFO's reviews, then the tickets' own releases",
+   "files": [],
+   "decisions": [
+    "decisions/0178",
+    "decisions/0180 §4.1",
+    "R29 (no test moves real money)",
+    "R36"
+   ],
+   "existing_tickets": [
+    "#727, #757, #759 (money paths, their Unstick tickets #883-#885)"
+   ],
+   "done_check": "Each ticket carries a recorded CFO Tier 4 verdict (or a sent Founder brief), and its next step is named on it.",
+   "returns_to_pm": "The CFO's verdict is recorded on the ticket as a \"decision\"; the open help request is answered citing it; its task-call failures count from that release's Live time (group G3), so the next call starts clean; the session messages the PM lane on #628 with the count cleared.",
+   "state": "open",
+   "order": 3,
+   "route": "tier first: Tier 4 (CFO, decisions/0178, 0180 §4.1); Tier 5 for #43 and #28 (new spend, R36) and for any money moved (§4.1 hard money line)"
+  },
+  {
+   "group": "G4",
+   "name": "Design gate: a mockup at 1280 and 390, and its approval, wait on a step no agent performs",
+   "tickets": [
+    81,
+    84,
+    87,
+    139,
+    193,
+    199,
+    201,
+    226,
+    265,
+    280,
+    284
+   ],
+   "also": [
+    162
+   ],
+   "cause": "The gate asks \"a mockup at 1280 and 390 from the UI/UX designer (27)\" and \"design approval from the Project Manager (8)\" (DesignGate), and no agent call makes a mockup or approves one (same gap as G2; QueueTruth.php 129-134: 63 tickets waiting on design). Several here name no page a visitor or staff member sees (#81 the path checker, #226 a cache, #265 an audit report, #280 the before-and-after check), so the design gate may be asked where it does not apply (unverified: how DesignGate decides that a ticket reaches a page was not read).",
+   "verified": "verified from each ticket's gate text; the no-page reading of each ticket is from its words, not from DesignGate's code.",
+   "fix": "An agent call for the UI/UX designer (27): screenshots of the live page at 1280 and 390 (live-read) with the change marked, recorded with queue.py design mockup; the PM's approval by rule when the Design reviewer passes (R7). DesignGate asks for a mockup only when the ticket names a page (as #756 does for the privacy check).",
+   "tier": null,
+   "size": "two sessions: the designer call; the no-page rule in DesignGate",
+   "files": [
+    "app/lib/DesignGate.php",
+    "app/lib/TaskCall.php (a \"design\" kind)",
+    "tools/page-audit/live-read.mjs (read only)"
+   ],
+   "decisions": [
+    "decisions/0058 §11 (1280 and 390)",
+    "R7 (Design reviewer)",
+    "decisions/0182 §2"
+   ],
+   "existing_tickets": [
+    "#756 (no check on a ticket that names no surface)",
+    "#160"
+   ],
+   "done_check": "The tickets here either carry a mockup and approval recorded by agents, or show \"page: none\" with no design need; none stalls on design.",
+   "returns_to_pm": "Each covered ticket gets an \"answer\" record citing this group and the release that cleared it, which sets its open help requests answered (TaskCall::state counts only unanswered ones); its task-call failures count from that release's Live time (group G3), so the next call starts clean; the session messages the PM lane on #628 with the count cleared.",
+   "state": "open",
+   "order": 4,
+   "route": "build session(s) by plan"
+  },
+  {
+   "group": "G3",
+   "name": "Escalation latch: a ticket's failure count never resets and counts plan-step and machinery failures",
+   "tickets": [
+    10,
+    14,
+    42,
+    43,
+    47,
+    48,
+    194,
+    370,
+    372,
+    373
+   ],
+   "also": [
+    367,
+    667,
+    744,
+    843,
+    864
+   ],
+   "cause": "TaskCall::failures() counts every PM task-call incident on the ticket, ever (TaskCall.php 160-165), and outcome() raises one for every non-done call, collect calls included (TaskCall.php 302-310); at 2 the ticket is escalated for good and no apply or verify call starts (decide, TaskCall.php 149; the CEO verified it on #22, move 1920). Failures that were the machinery's, not the ticket's, count the same: the live mirror unreadable (42-261210091511, fixed by release #487), send blocked by another release's claim (22-261210081422, #822), a verify that could not yet see its event (367-261210045852, 667-261210054002, #678), the plan-step loop (#628). The help text promises \"the COO approves by rule, then a session takes it\"; no code performs the COO step (#160).",
+   "verified": "verified in the live mirror for the counting and the escalation text; the 00:05-00:15 UTC failures of #10, #43, #47 (calls 10-261210001002, 43-261210001504, 47-261210000501) predate the queue-moves window and were not read (live read of control_ticket_sessions shows 100 rows from 00:45 UTC on); their causes are unverified.",
+   "fix": "Count failures since the ticket's last fix or answered escalation, apply/verify only (collect failures stay in collect_fails), and not the machinery-typed ones (Corrections types mirror-unreadable, apply-send-blocked; #678's \"wait\" verdict; #822). An \"answer\" to an escalation restarts the count. Until #160 builds the COO's rule, the escalated tickets go to sessions under the escalation flow, one per ticket, after the per-ticket obstacle below is named on the ticket.",
+   "tier": "Tier 4 (COO/CTO): changes how decisions/0182 §2.4 counts. Prior Ruling Check: it repairs §2.4's intent (a ticket's own failed calls); precedent: the CEO's ruling on #678 within the COO/CTO lane (move 2000). Tier 5 only if the check fails.",
+   "size": "one session for the counting change (with #678 and #822), then one short session per escalated ticket that still has an obstacle",
+   "files": [
+    "app/lib/TaskCall.php::failures,collectFailures,state,outcome,helpWords"
+   ],
+   "decisions": [
+    "decisions/0182 §2.4",
+    "decisions/0180 note of 2026-12-02 (escalation flow)"
+   ],
+   "existing_tickets": [
+    "#678 (verify \"wait\")",
+    "#822 (send blocked by a held file)",
+    "#160",
+    "release #497 pm-pipeline-628 (planned, not live at 14:24 UTC)"
+   ],
+   "done_check": "Each escalated ticket's next apply or verify call starts by itself after the release (a \"Called a task session\" record), and build-requests.json carries no \"(escalation)\" help on it; a machinery-typed failure on a test ticket raises no escalation (unit test in tools/).",
+   "returns_to_pm": "Each covered ticket gets an \"answer\" record citing this group and the release that cleared it, which sets its open help requests answered (TaskCall::state counts only unanswered ones); its task-call failures count from that release's Live time (group G3), so the next call starts clean; the session messages the PM lane on #628 with the count cleared.",
+   "state": "open",
+   "order": 5,
+   "route": "tier first: Tier 4 (COO/CTO): changes how decisions/0182 §2.4 counts. Prior Ruling Check: it repairs §2.4's intent (a ticket's own failed calls); precedent: the CEO's ruling on #678 within the COO/CTO lane (move 2000). Tier 5 only if the check fails."
+  },
+  {
+   "group": "G8",
+   "name": "Answered from the records: incidents, a vague ask, and work already done",
+   "tickets": [
+    41,
+    276,
+    278,
+    311,
+    366,
+    603
+   ],
+   "also": [],
+   "cause": "#366 asks for the Tier 4 review of #42, which is recorded on #42 (move 1803, pass, with its Prior Ruling Check) and #42 is live as release #490: done. #603 (collect 22 paid batch answers with task calls held) was written for 2026-12-04/05's outage; task calls run since and answers are applied (moves 1607, 1834): likely done (unverified: ai_batches rows 1-22 not read). #276 and #278 are incident records whose lesson is the knowledge (R0) and which miss \"what should happen instead\". #311 \"Status report\" misses who it is for and what it answers. #41 \"Your cleanup, visual fixes, purge lists\" has no Done when or decision.",
+   "verified": "#366 verified from move 1803 and release #490; the rest from their words.",
+   "fix": "The PM (Tier 1-2) closes #366 with its evidence; checks and closes #603 with a live read; turns #276 and #278 into their checks or decision notes and closes them (R0); asks #311's and #41's owner the missing words on the ticket, or withdraws them as unclear.",
+   "tier": null,
+   "size": "no build session; the PM's records (one short session if a live read is needed)",
+   "files": [],
+   "decisions": [
+    "decisions/0180 §5",
+    "R0",
+    "R20"
+   ],
+   "existing_tickets": [
+    "#618 (Consolidated into / withdrawn with reason)"
+   ],
+   "done_check": "Each is closed, withdrawn with its reason, or carries the missing words; none has an open help request.",
+   "returns_to_pm": "The PM's \"answer\" record closes each help request.",
+   "state": "open",
+   "order": 6,
+   "route": "build session(s) by plan"
+  },
+  {
+   "group": "G6",
+   "name": "Rule changes: suggested amendments to settled decisions, and the legal texts",
+   "tickets": [
+    113,
+    259,
+    260,
+    263,
+    273
+   ],
+   "also": [],
+   "cause": "\"Suggest a change to 0180 / 0181 §2 / 0145 and 0179\" (#259, #260, #263, #273) amend settled ADRs, and #113 publishes the Terms and Seller Agreement (policy). 0180 §2 puts an amendment to a settled ADR or new policy at Tier 5. The stall step asked a session for them (G1).",
+   "verified": "classified from the tickets' words; 0180 §2 read in this repo.",
+   "fix": "The ADR manager checks each against the decisions, faq.md and Terms/Privacy (R20) and answers \"already set: <source>\" or \"open\"; the open ones go to Jason as one Decision Brief each, through the CEO, in priority order; the closed ones are withdrawn citing the source.",
+   "tier": "Tier 5 (Founder ruling; decisions/0180 §2-3)",
+   "size": "no build session; the ADR manager's check and briefs",
+   "files": [],
+   "decisions": [
+    "decisions/0180 §2-3",
+    "R20"
+   ],
+   "existing_tickets": [
+    "#696 (one roster and one escalation line)"
+   ],
+   "done_check": "Each ticket shows the ADR manager's result and either a sent brief or a withdrawal with its source.",
+   "returns_to_pm": "The ADR manager's answer is recorded on the ticket (\"answer\"), which answers its help request.",
+   "state": "open",
+   "order": 7,
+   "route": "tier first: Tier 5 (Founder ruling; decisions/0180 §2-3)"
+  },
+  {
+   "group": "G7",
+   "name": "Staging's nightly full pass: one cause, four tickets waiting on one event",
+   "tickets": [
+    367,
+    372,
+    667,
+    843
+   ],
+   "also": [],
+   "cause": "Release #469 (#367) put COLLATE on a binary MD5 hash and failed on live MySQL (alarm 2061, error 1253; CEO incident move 1626); release #473 (#667) converts each side first and is Live. Since then: #367's and #667's verify calls failed only because the nightly pass had not run (outcomes moves 1620, 1633); tonight's run 66800 (09:13 UTC) was still open at 11:05 (move 1894); #843's approved r2 draft failed at apply because the call read an OLD block as whole lines (843-261210132838; release #497's why: all six OLD blocks match once); #372 aligns the same columns by migration and may be superseded by #473 (unverified).",
+   "verified": "verified from the queue moves 1594-1969 and release records #469, #473, #497; the 09:13 run's end after 11:05 was not read.",
+   "fix": "Release #497 (pm-pipeline-628: verify reads the Alarms and Scheduled tasks pages; apply by code with apply_draft.py) goes live; #843's apply runs again; #678's \"wait\" verdict lets #367 and #667 wait for the next nightly run without a failure; after it, one verify each. #372 is checked against #473/#843: if nothing is left, it is consolidated into #843 (#618's Consolidated into, History kept).",
+   "tier": null,
+   "size": "one session after #497 is live and the nightly run of 2026-12-11 09:13 UTC has finished",
+   "files": [
+    "app/lib/StagingSync.php (read only)",
+    "tools/pm-task/apply_draft.py"
+   ],
+   "decisions": [
+    "decisions/0165 (staging)",
+    "decisions/0182 §2.4-2.5"
+   ],
+   "existing_tickets": [
+    "#678",
+    "#830 (Unstick of #367)",
+    "release #497"
+   ],
+   "done_check": "job_runs for staging_night_tick after the release shows ok=1 with alarm 2061 cleared; #367, #667, #843 confirmed by verify calls; #372 confirmed or consolidated.",
+   "returns_to_pm": "Each covered ticket gets an \"answer\" record citing this group and the release that cleared it, which sets its open help requests answered (TaskCall::state counts only unanswered ones); its task-call failures count from that release's Live time (group G3), so the next call starts clean; the session messages the PM lane on #628 with the count cleared.",
+   "state": "open",
+   "order": 8,
+   "route": "build session(s) by plan"
+  },
+  {
+   "group": "G9",
+   "name": "Tier 4 reviews waiting on an executive",
+   "tickets": [
+    637,
+    717
+   ],
+   "also": [],
+   "cause": "#637 is the Tier 4 review of #373 (queue truth's three conditions); #717 (three authenticity guides) is held \"Tier 4 review: it touches a high-risk territory\". The stall step asked a session for both (G1); the step is an executive's Prior Ruling Check.",
+   "verified": "from the tickets' words and holds.",
+   "fix": "The CTO/COO records #637's review on #373; the Editorial Director's executive (CMO/CEO) records #717's, with 0066 checked for nations' names (R33).",
+   "tier": "Tier 4 (0180 §3-4)",
+   "size": "no build session; two executive reviews",
+   "files": [],
+   "decisions": [
+    "decisions/0180 §3-4",
+    "decisions/0066 (R33)"
+   ],
+   "existing_tickets": [],
+   "done_check": "Each carries a recorded Tier 4 verdict with its Prior Ruling Check.",
+   "returns_to_pm": "The verdict (\"decision\") answers the help request.",
+   "state": "open",
+   "order": 9,
+   "route": "tier first: Tier 4 (0180 §3-4)"
+  },
+  {
+   "group": "G10",
+   "name": "Order page sections that are inline in a 318 KB page: split first",
+   "tickets": [
+    14,
+    48
+   ],
+   "also": [],
+   "cause": "#48's collect call failed: the Files and versions and Shipping sections are inline template and CSS in client-order.php with no function to name, and it asked to split them into partials first (48-261210013502, move 1583); #14's plan left client-order.php out for the same reason (move 1674).",
+   "verified": "from the outcomes in releases/queue-moves.json moves 1583 and 1674.",
+   "fix": "A follow-up ticket moves the two sections of client-order.php into partial files (no change in what renders, byte-compared before and after); then #48's and #14's drafts can name them.",
+   "tier": null,
+   "size": "one session",
+   "files": [
+    "website/admin/client-order.php (or its real path)",
+    "new partials"
+   ],
+   "decisions": [
+    "decisions/0129",
+    "R3"
+   ],
+   "existing_tickets": [],
+   "done_check": "The partials are live with the page unchanged at 1280 and 390; #48's next collect call sets a plan.",
+   "returns_to_pm": "Each covered ticket gets an \"answer\" record citing this group and the release that cleared it, which sets its open help requests answered (TaskCall::state counts only unanswered ones); its task-call failures count from that release's Live time (group G3), so the next call starts clean; the session messages the PM lane on #628 with the count cleared.",
+   "state": "open",
+   "order": 10,
+   "route": "build session(s) by plan"
+  },
+  {
+   "group": "G11",
+   "name": "#42's verify needs one decision note",
+   "tickets": [
+    42
+   ],
+   "also": [],
+   "cause": "#42's verify call (42-261210110457) found release #490 live and #284's case working, and failed only because decisions/0162 has no note recording the change (outcome, move 1904; the call was right to fail on its Done when).",
+   "verified": "verified from the call's outcome record.",
+   "fix": "Add the note to decisions/0162 in this repo (what changed, release #490, its date), merged to main; then one verify call (after G3, or as the escalation session).",
+   "tier": null,
+   "size": "one short session (docs only)",
+   "files": [
+    "decisions/0162-*.md"
+   ],
+   "decisions": [
+    "decisions/0162",
+    "R2"
+   ],
+   "existing_tickets": [],
+   "done_check": "#42 confirmed by its verify call or by the escalation session against the note on main.",
+   "returns_to_pm": "Each covered ticket gets an \"answer\" record citing this group and the release that cleared it, which sets its open help requests answered (TaskCall::state counts only unanswered ones); its task-call failures count from that release's Live time (group G3), so the next call starts clean; the session messages the PM lane on #628 with the count cleared.",
+   "state": "open",
+   "order": 11,
+   "route": "build session(s) by plan"
+  },
+  {
+   "group": "G12",
+   "name": "#744's switch-over from measuring to running",
+   "tickets": [
+    744
+   ],
+   "also": [],
+   "cause": "#744's verify (744-261210110458) failed correctly: the dispatcher is live but in its \"measure\" mode, the cron lines still run the jobs, and no Thresholds settings exist for its budget and timeouts (outcome, move 1901; release #491 \"still measuring\").",
+   "verified": "verified from the call's outcome and the CEO's evidence (move 1895).",
+   "fix": "Its lane manager decides the switch to \"run\" (with the cron lines removed and the Thresholds set), then the switch is made through Switches with its Undo and a verify follows.",
+   "tier": "Tier 3 (its lane manager, per its hold; a live switch with a way back)",
+   "size": "no build session until the switch is decided; then one verify",
+   "files": [
+    "app/lib/Dispatcher.php, app/lib/Scheduler.php (read only)"
+   ],
+   "decisions": [
+    "decisions/0180 §1",
+    "R35 (Scheduler::JOBS)"
+   ],
+   "existing_tickets": [],
+   "done_check": "Switches shows the dispatcher on \"run\", the cron lines gone, and staging_night_tick runs closed by Dispatcher::start; #744 confirmed.",
+   "returns_to_pm": "The lane manager's decision answers the help request.",
+   "state": "open",
+   "order": 12,
+   "route": "tier first: Tier 3 (its lane manager, per its hold; a live switch with a way back)"
+  },
+  {
+   "group": "G13",
+   "name": "An alarm ticket that doesn't say which alarm",
+   "tickets": [
+    864
+   ],
+   "also": [],
+   "cause": "#864 \"Alarm: W3 Sources and the place store stays down\" names the part, not the open alarm key; the collect call failed asking for it (864-261210103803, move 1873); the next plan guessed and its draft was returned twice (moves 1918, 1962: live crawl_runs is ok).",
+   "verified": "verified from the call outcomes; the open akey is live state and was not read.",
+   "fix": "Alarm-raised tickets (releases #484, #486) carry the alarm's key and its said line in their words; for #864 the PM adds the open akey from a live read of the Alarms page.",
+   "tier": null,
+   "size": "one session",
+   "files": [
+    "app/lib/ControlAlarms.php (ticket words)",
+    "app/lib/GaugeTasks.php"
+   ],
+   "decisions": [
+    "decisions/0171 §7",
+    "decisions/0182 §2"
+   ],
+   "existing_tickets": [
+    "#892 (Bluehost alarm, same shape)"
+   ],
+   "done_check": "#864's ticket names its akey and line; its next draft passes review.",
+   "returns_to_pm": "Each covered ticket gets an \"answer\" record citing this group and the release that cleared it, which sets its open help requests answered (TaskCall::state counts only unanswered ones); its task-call failures count from that release's Live time (group G3), so the next call starts clean; the session messages the PM lane on #628 with the count cleared.",
+   "state": "open",
+   "order": 13,
+   "route": "build session(s) by plan"
+  }
+ ],
+ "tickets": [
+  {
+   "ticket": 3,
+   "stage": "building",
+   "priority": 3,
+   "lane": "",
+   "opened": "2026-11-24",
+   "what": "No Undo on any alarm's acknowledgement: \"Seen by …, <time>\" as its state line",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused (empty ask)"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G1"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "plan set (3-261210062503, move 1652); in the draft loop",
+   "still_open": true
+  },
+  {
+   "ticket": 4,
+   "stage": "building",
+   "priority": 3,
+   "lane": "",
+   "opened": "2026-11-24",
+   "what": "Diagnose: a step-by-step process in Diagnostics, from one item's dependencies, from the outside in",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused (empty ask)"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G1"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "plan set (move 1594); in the draft loop",
+   "still_open": true
+  },
+  {
+   "ticket": 6,
+   "stage": "building",
+   "priority": 3,
+   "lane": "accounting-manager",
+   "opened": "2026-11-24",
+   "what": "The Ledger tab in Modules: one row per paid account, its cap, spend, bills and source",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "plan set (move 1650); drafts r2/r3 returned on OutsideServices::COMPANIES shape (moves 1727, 1742); release #495 (live) now carries the definition",
+   "still_open": true
+  },
+  {
+   "ticket": 8,
+   "stage": "building",
+   "priority": 3,
+   "lane": "",
+   "opened": "2026-11-24",
+   "what": "Request a fix's follow-through: its check runs when the fix goes live, one notice",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused (empty ask)"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G1"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "plan set (move 1781); draft r2 returned (ControlGauges::detail null, move 1774)",
+   "still_open": true
+  },
+  {
+   "ticket": 10,
+   "stage": "building",
+   "priority": 2,
+   "lane": "",
+   "opened": "2026-11-24",
+   "what": "A load batch the server answers 503 is retried after a pause, never failing the whole task",
+   "help_requests": 4,
+   "kinds": [
+    "stall-no-reason (its text is cut short in the file)",
+    "escalation",
+    "escalation",
+    "stall-verify-refused"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G3",
+    "G1"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call; 2 escalation request(s) after repeated failed calls",
+   "note": "escalated: 6 failed calls by 01:00 UTC (causes unread)",
+   "still_open": true
+  },
+  {
+   "ticket": 11,
+   "stage": "building",
+   "priority": 3,
+   "lane": "",
+   "opened": "2026-11-24",
+   "what": "The ledger's receipt counts: \"/api/crawl/loads: received 100, accounted for 80\" and W2's places, refresh and identity warnings",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "in the draft loop",
+   "still_open": true
+  },
+  {
+   "ticket": 13,
+   "stage": "building",
+   "priority": 3,
+   "lane": "",
+   "opened": "2026-11-24",
+   "what": "The :17 crowd: spread the hourly jobs over more minutes, and Scheduler::sync moves existing lines",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "plan set (move 1711)",
+   "still_open": true
+  },
+  {
+   "ticket": 14,
+   "stage": "building",
+   "priority": 3,
+   "lane": "",
+   "opened": "2026-11-24",
+   "what": "M2b: how an order goes: two legs on 0101's fields, a shipping work order with no ship-to comes to us",
+   "help_requests": 3,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused (empty ask)",
+    "escalation"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G3",
+    "G1",
+    "G10"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call; 1 escalation request(s) after repeated failed calls",
+   "note": "plan set (moves 1581, 1674) but escalated",
+   "still_open": true
+  },
+  {
+   "ticket": 15,
+   "stage": "building",
+   "priority": 3,
+   "lane": "",
+   "opened": "2026-11-24",
+   "what": "M3: the Money section: Outstanding with aging, Take a payment across orders, Credits on account",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G5",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 16,
+   "stage": "building",
+   "priority": 3,
+   "lane": "",
+   "opened": "2026-11-24",
+   "what": "M4: Place an order, guided, the archived E-Commerce orders page retired",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "in the draft loop",
+   "still_open": true
+  },
+  {
+   "ticket": 19,
+   "stage": "building",
+   "priority": 3,
+   "lane": "",
+   "opened": "2026-11-24",
+   "what": "M7: credit terms, Net 15 / Net 30, granted by Jason",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G5",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 21,
+   "stage": "building",
+   "priority": 3,
+   "lane": "accounting-manager",
+   "opened": "2026-11-24",
+   "what": "A vendor's default category from QuickBooks, once confirmed in the sandbox",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "plan set (move 1651); draft r3 returned for guessing QuickBooksPay's API (move 1806); release #495 now carries it",
+   "still_open": true
+  },
+  {
+   "ticket": 28,
+   "stage": "planning",
+   "priority": 3,
+   "lane": "accounting-manager",
+   "opened": "2026-11-24",
+   "what": "App store apps",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "Done when, someone to have it (Take it)",
+   "groups": [
+    "G5",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 41,
+   "stage": "planning",
+   "priority": 3,
+   "lane": "project-manager",
+   "opened": "2026-11-24",
+   "what": "Your cleanup, visual fixes, purge lists",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "Done when, a decision attached (or \"No decision applies\"), someone to have it (Take it)",
+   "groups": [
+    "G8",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 42,
+   "stage": "confirmation",
+   "priority": 2,
+   "lane": "",
+   "opened": "2026-11-25",
+   "what": "The migration runner: a data migration is never cleared as already there unrun",
+   "help_requests": 1,
+   "kinds": [
+    "escalation"
+   ],
+   "gate": "",
+   "groups": [
+    "G3",
+    "G11"
+   ],
+   "duplicate_requests": false,
+   "tried": "1 escalation request(s) after repeated failed calls",
+   "note": "release #490 live; verify failed only on the missing 0162 note",
+   "still_open": true
+  },
+  {
+   "ticket": 43,
+   "stage": "building",
+   "priority": 3,
+   "lane": "accounting-manager",
+   "opened": "2026-11-25",
+   "what": "Gemini on the paid tier",
+   "help_requests": 3,
+   "kinds": [
+    "stall-verify-refused",
+    "escalation",
+    "escalation"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G5",
+    "G1",
+    "G3"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call; 2 escalation request(s) after repeated failed calls",
+   "note": "escalated: 6 failed calls by 00:15 UTC (causes unread); new spend",
+   "still_open": true
+  },
+  {
+   "ticket": 46,
+   "stage": "planning",
+   "priority": 3,
+   "lane": "project-manager",
+   "opened": "2026-11-25",
+   "what": "Attach a document to a task",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a decision attached (or \"No decision applies\"), someone to have it (Take it)",
+   "groups": [
+    "G2",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 47,
+   "stage": "building",
+   "priority": 2,
+   "lane": "customer-service-manager",
+   "opened": "2026-11-25",
+   "what": "M3's first fix: the order tests green again",
+   "help_requests": 4,
+   "kinds": [
+    "call-failed",
+    "escalation",
+    "escalation",
+    "stall-verify-refused"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G3",
+    "G1"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call; a task call ran and failed; 2 escalation request(s) after repeated failed calls",
+   "note": "escalated: 8 failed calls (causes unread)",
+   "still_open": true
+  },
+  {
+   "ticket": 48,
+   "stage": "building",
+   "priority": 3,
+   "lane": "",
+   "opened": "2026-11-25",
+   "what": "The order page at 390: Files and versions, Shipping",
+   "help_requests": 5,
+   "kinds": [
+    "stall-verify-refused (empty ask)",
+    "stall-verify-refused",
+    "stall-verify-refused (empty ask)",
+    "escalation",
+    "escalation"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G3",
+    "G1",
+    "G10"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call; 2 escalation request(s) after repeated failed calls",
+   "note": "collect asked to split client-order.php",
+   "still_open": true
+  },
+  {
+   "ticket": 51,
+   "stage": "planning",
+   "priority": 2,
+   "lane": "project-manager",
+   "opened": "2026-11-25",
+   "what": "Audit cron callers of Access::can() (it returns true with no staff session)",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, Done when, a decision attached (or \"No decision applies\"), someone to have it (Take it)",
+   "groups": [
+    "G2",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 81,
+   "stage": "planning",
+   "priority": 2,
+   "lane": "project-manager",
+   "opened": "2026-11-28",
+   "what": "The promise check: every outbound message kind tested in the path checker, its link landing on exactly what it names and its words matching the real state, a failing message blocks its release",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, someone to have it (Take it), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "groups": [
+    "G4",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 82,
+   "stage": "planning",
+   "priority": 2,
+   "lane": "project-manager",
+   "opened": "2026-11-28",
+   "what": "Repair the path checker: the sign-in selector and the staff two-step (C.2)",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, someone to have it (Take it)",
+   "groups": [
+    "G2",
+    "G1"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 84,
+   "stage": "planning",
+   "priority": 3,
+   "lane": "project-manager",
+   "opened": "2026-11-28",
+   "what": "Layout shift: the shared 0.212, then the directory, hub, login and /trip/ (C.5)",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, someone to have it (Take it), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "groups": [
+    "G4",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 85,
+   "stage": "planning",
+   "priority": 3,
+   "lane": "project-manager",
+   "opened": "2026-11-28",
+   "what": "Contrast and focus (C.6)",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, someone to have it (Take it)",
+   "groups": [
+    "G2",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 86,
+   "stage": "planning",
+   "priority": 3,
+   "lane": "project-manager",
+   "opened": "2026-11-28",
+   "what": "Get Local's filter at around 10,000 rows (C.7)",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, someone to have it (Take it)",
+   "groups": [
+    "G2",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 87,
+   "stage": "planning",
+   "priority": 3,
+   "lane": "project-manager",
+   "opened": "2026-11-28",
+   "what": "The site's stylesheet built once with the tailwindcss CLI, in place of the Play CDN",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, someone to have it (Take it), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "groups": [
+    "G4",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 89,
+   "stage": "planning",
+   "priority": 2,
+   "lane": "project-manager",
+   "opened": "2026-11-28",
+   "what": "New paths in paths.mjs: each 1A town, the Shop, plan-buy and Marketplace-buy (C.3)",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, someone to have it (Take it)",
+   "groups": [
+    "G2",
+    "G1"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 90,
+   "stage": "planning",
+   "priority": 3,
+   "lane": "project-manager",
+   "opened": "2026-11-28",
+   "what": "Plans and the Shop buyable end to end: the QR plan and the Maps add-on (F.3)",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, someone to have it (Take it)",
+   "groups": [
+    "G5",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 99,
+   "stage": "planning",
+   "priority": 2,
+   "lane": "accounting-manager",
+   "opened": "2026-11-28",
+   "what": "Guides in rings: the zone, the ~13 cluster guides, then 1A's towns, inside the $40 cap (E.1)",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, someone to have it (Take it)",
+   "groups": [
+    "G5",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 106,
+   "stage": "planning",
+   "priority": 3,
+   "lane": "release-qa-lead",
+   "opened": "2026-11-28",
+   "what": "Mail: SES_MODE into the Service register, DKIM verified on both domains, DMARC to quarantine (B.5)",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, someone to have it (Take it)",
+   "groups": [
+    "G2",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 107,
+   "stage": "planning",
+   "priority": 3,
+   "lane": "release-qa-lead",
+   "opened": "2026-11-28",
+   "what": "Capacity: one test of many visitors at once on staging, W0 paced in busy hours (B.6)",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, someone to have it (Take it)",
+   "groups": [
+    "G2",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 113,
+   "stage": "planning",
+   "priority": 3,
+   "lane": "release-qa-lead",
+   "opened": "2026-11-28",
+   "what": "Legal texts: the Terms and Seller Agreement reviewed, then published (F.7)",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, someone to have it (Take it)",
+   "groups": [
+    "G6",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 138,
+   "stage": "planning",
+   "priority": 3,
+   "lane": "project-manager",
+   "opened": "2026-11-28",
+   "what": "The weekly ladder report, counts only: visitors, taps per listing, invites, claims, multipliers partnered",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, someone to have it (Take it)",
+   "groups": [
+    "G2",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 139,
+   "stage": "planning",
+   "priority": 3,
+   "lane": "project-manager",
+   "opened": "2026-11-28",
+   "what": "The multiplier kit: a live enhanced page, a prototype store, GO Codes, a leave-behind, members' Core trials",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, someone to have it (Take it), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "groups": [
+    "G4",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 162,
+   "stage": "planning",
+   "priority": 2,
+   "lane": "accounting-manager",
+   "opened": "2026-12-02",
+   "what": "Billing issues as investigated tickets",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, Done when, someone to have it (Take it), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "groups": [
+    "G5",
+    "G1",
+    "G2",
+    "G4"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 191,
+   "stage": "planning",
+   "priority": 4,
+   "lane": "project-manager",
+   "opened": "2026-12-03",
+   "what": "Launch Checklist: each executive sets its launch items from its role, the board shows the checklist, and every ticket names the item it ticks",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, a decision attached (or \"No decision applies\")",
+   "groups": [
+    "G2",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 193,
+   "stage": "planning",
+   "priority": 4,
+   "lane": "release-qa-lead",
+   "opened": "2026-12-03",
+   "what": "No re-approval presses for work Jason already approved: a rules change carrying his recorded ruling counts as his approval of the decision tree",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "groups": [
+    "G4",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 194,
+   "stage": "planning",
+   "priority": 4,
+   "lane": "project-manager",
+   "opened": "2026-12-03",
+   "what": "The approval matrix: one ironclad table of who can propose and approve each kind of change, read by every gate, so agents and the system work on their own",
+   "help_requests": 1,
+   "kinds": [
+    "escalation"
+   ],
+   "gate": "",
+   "groups": [
+    "G3"
+   ],
+   "duplicate_requests": false,
+   "tried": "1 escalation request(s) after repeated failed calls",
+   "note": "planning; 2 failed calls on 2026-12-04; rule change",
+   "still_open": true
+  },
+  {
+   "ticket": 195,
+   "stage": "planning",
+   "priority": 4,
+   "lane": "project-manager",
+   "opened": "2026-12-03",
+   "what": "Project: the Bookkeeper module, standalone to industry standard first, then plugged into our platform and outside services",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, a decision attached (or \"No decision applies\")",
+   "groups": [
+    "G5",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 199,
+   "stage": "planning",
+   "priority": 4,
+   "lane": "project-manager",
+   "opened": "2026-12-03",
+   "what": "Notices to Jason only when he must act, carrying only what he needs to act",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "groups": [
+    "G4",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 200,
+   "stage": "planning",
+   "priority": 2,
+   "lane": "project-manager",
+   "opened": "2026-12-03",
+   "what": "Sessions only for building and judgement calls: one-shot Builders per release; routine agent work runs in the site's runner or as batch",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, a decision attached (or \"No decision applies\")",
+   "groups": [
+    "G2",
+    "G1"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 201,
+   "stage": "planning",
+   "priority": 2,
+   "lane": "project-manager",
+   "opened": "2026-12-03",
+   "what": "Needs Founder only with a complete brief, one at a time, one Decide button; Site health findings to the Release & QA lead",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused"
+   ],
+   "gate": "a design review from the UI/UX reviewer (the UI/UX manager, R7), design approval from the Project Manager (8)",
+   "groups": [
+    "G4",
+    "G1"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 214,
+   "stage": "planning",
+   "priority": 4,
+   "lane": "accounting-manager",
+   "opened": "2026-12-03",
+   "what": "Operating-expense register, release 1: log the expenses Jason paid personally",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, a decision attached (or \"No decision applies\")",
+   "groups": [
+    "G5",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 218,
+   "stage": "planning",
+   "priority": 3,
+   "lane": "accounting-manager",
+   "opened": "2026-12-03",
+   "what": "Traversence's identity: TRVGO LLC entity facts and the sealed EIN",
+   "help_requests": 1,
+   "kinds": [
+    "stall-not-ready"
+   ],
+   "gate": "a goal, a decision attached (or \"No decision applies\"), a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views adv",
+   "groups": [
+    "G5",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "its help came from \"not Ready to run\"",
+   "still_open": true
+  },
+  {
+   "ticket": 220,
+   "stage": "planning",
+   "priority": 4,
+   "lane": "project-manager",
+   "opened": "2026-12-03",
+   "what": "Vector index: alarm says 'Behind', not 'Down'; find why it fills at 8 an hour",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, a decision attached (or \"No decision applies\")",
+   "groups": [
+    "G2",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 222,
+   "stage": "planning",
+   "priority": 2,
+   "lane": "project-manager",
+   "opened": "2026-12-03",
+   "what": "S02: Email revert does not force a password reset",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, a decision attached (or \"No decision applies\")",
+   "groups": [
+    "G2",
+    "G1"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 224,
+   "stage": "planning",
+   "priority": 2,
+   "lane": "project-manager",
+   "opened": "2026-12-03",
+   "what": "S05: Search ?removed= staff block is a GET with no CSRF",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, a decision attached (or \"No decision applies\")",
+   "groups": [
+    "G2",
+    "G1"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 226,
+   "stage": "planning",
+   "priority": 2,
+   "lane": "project-manager",
+   "opened": "2026-12-03",
+   "what": "S09: Tag cards keep serving hidden or held things from cache",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "groups": [
+    "G4",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 237,
+   "stage": "planning",
+   "priority": 2,
+   "lane": "project-manager",
+   "opened": "2026-12-03",
+   "what": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, a decision attached (or \"No decision applies\")",
+   "groups": [
+    "G2",
+    "G1"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 252,
+   "stage": "planning",
+   "priority": 2,
+   "lane": "accounting-manager",
+   "opened": "2026-12-03",
+   "what": "M19: Seats and rental dates can be oversold",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, a decision attached (or \"No decision applies\")",
+   "groups": [
+    "G5",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 259,
+   "stage": "planning",
+   "priority": 4,
+   "lane": "release-qa-lead",
+   "opened": "2026-12-03",
+   "what": "Suggest a change to 0180 (batch, line 407): six batch specifics",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, Done when",
+   "groups": [
+    "G6",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 260,
+   "stage": "planning",
+   "priority": 4,
+   "lane": "project-manager",
+   "opened": "2026-12-03",
+   "what": "Suggest a change to 0181 §2: park blocked tickets and plan the next 2-3 in parallel",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, Done when",
+   "groups": [
+    "G6",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 263,
+   "stage": "planning",
+   "priority": 4,
+   "lane": "release-qa-lead",
+   "opened": "2026-12-03",
+   "what": "Suggest a change to 0145/0179: the learning loop",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, Done when",
+   "groups": [
+    "G6",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 264,
+   "stage": "planning",
+   "priority": 4,
+   "lane": "release-qa-lead",
+   "opened": "2026-12-03",
+   "what": "Suggest a change to tools/batch/batch.py: warn or refuse when a job's expected output exceeds its max_tokens",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, Done when",
+   "groups": [
+    "G2",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 265,
+   "stage": "planning",
+   "priority": 4,
+   "lane": "project-manager",
+   "opened": "2026-12-03",
+   "what": "Stray pages: the audit report of orphan, duplicate and stray pages (part 1 of #198)",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "groups": [
+    "G4",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 273,
+   "stage": "planning",
+   "priority": 4,
+   "lane": "project-manager",
+   "opened": "2026-12-03",
+   "what": "Suggest a change to 0180: mark the 32-role appendix superseded by G1 (V12)",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, Done when",
+   "groups": [
+    "G6",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 276,
+   "stage": "planning",
+   "priority": 4,
+   "lane": "project-manager",
+   "opened": "2026-12-03",
+   "what": "Incident: Accuracy: the CEO said the IT Manager (11) was on standby (~20:45 UTC)",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "none",
+   "groups": [
+    "G8",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 278,
+   "stage": "planning",
+   "priority": 4,
+   "lane": "project-manager",
+   "opened": "2026-12-03",
+   "what": "Incident: Tier escalation: the CEO asked Jason to OK a delivery-record data fix (~20:52 UTC)",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "none",
+   "groups": [
+    "G8",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 280,
+   "stage": "planning",
+   "priority": 2,
+   "lane": "release-qa-lead",
+   "opened": "2026-12-03",
+   "what": "Before-and-after check: a section missing from the live manifest is new, never a drop",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "groups": [
+    "G4",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 284,
+   "stage": "planning",
+   "priority": 2,
+   "lane": "project-manager",
+   "opened": "2026-12-04",
+   "what": "Immediate actions: live harms first (raw JSON on a staging admin URL; test accounts can't sign in on staging)",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "groups": [
+    "G4",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "part 2 (test accounts on staging) cleared by release #477 (move 1743); part 1 (raw JSON on a staging admin URL) not checked",
+   "still_open": true
+  },
+  {
+   "ticket": 311,
+   "stage": "planning",
+   "priority": 4,
+   "lane": "project-manager",
+   "opened": "2026-12-04",
+   "what": "Status report",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a decision attached (or \"No decision applies\")",
+   "groups": [
+    "G8",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 366,
+   "stage": "planning",
+   "priority": 2,
+   "lane": "project-manager",
+   "opened": "2026-12-04",
+   "what": "Tier 4 review of task #42: The migration runner: a data migration is never cleared as already there unrun",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, Done when, a decision attached (or \"No decision applies\"), someone to have it (Take it)",
+   "groups": [
+    "G8",
+    "G1"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "done: the review is on #42 (move 1803)",
+   "still_open": false
+  },
+  {
+   "ticket": 367,
+   "stage": "confirmation",
+   "priority": 2,
+   "lane": "release-qa-lead",
+   "opened": "2026-12-04",
+   "what": "Staging's nightly full pass fails 3 nights running: illegal mix of collations at StagingSync.php:608",
+   "help_requests": 2,
+   "kinds": [
+    "call-failed",
+    "stall-held-by-help"
+   ],
+   "gate": "every step is confirmed (it moves by itself)",
+   "groups": [
+    "G7",
+    "G1",
+    "G3"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call; a task call ran and failed",
+   "note": "fix live (#473); verify waits on the nightly run",
+   "still_open": true
+  },
+  {
+   "ticket": 370,
+   "stage": "building",
+   "priority": 2,
+   "lane": "",
+   "opened": "2026-12-04",
+   "what": "Work queue: completed work moves out, each phase shown as its own group, every table sortable",
+   "help_requests": 5,
+   "kinds": [
+    "escalation",
+    "stall-verify-refused (empty ask)",
+    "stall-verify-refused (empty ask)",
+    "stall-verify-refused (empty ask)",
+    "stall-verify-refused"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G3",
+    "G1"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call; 1 escalation request(s) after repeated failed calls",
+   "note": "plan set (move 1595) but escalated",
+   "still_open": true
+  },
+  {
+   "ticket": 372,
+   "stage": "building",
+   "priority": 2,
+   "lane": "release-qa-lead",
+   "opened": "2026-12-04",
+   "what": "Staging collation done right: align the compared columns' collation (migration, safe twice) so StagingSync's index is used",
+   "help_requests": 2,
+   "kinds": [
+    "escalation",
+    "stall-verify-refused"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G3",
+    "G1",
+    "G7"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call; 1 escalation request(s) after repeated failed calls",
+   "note": "plan set (move 1692) but escalated; may be superseded by #473",
+   "still_open": true
+  },
+  {
+   "ticket": 373,
+   "stage": "building",
+   "priority": 2,
+   "lane": "project-manager",
+   "opened": "2026-12-04",
+   "what": "Queue truth (#434): its 3 Tier 4 conditions: Undo for approve, R3a never extends a Tier 5 ruling, data_reason exemption stated",
+   "help_requests": 2,
+   "kinds": [
+    "escalation",
+    "stall-verify-refused"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G3",
+    "G1"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call; 1 escalation request(s) after repeated failed calls",
+   "note": "plan set (move 1693) but escalated",
+   "still_open": true
+  },
+  {
+   "ticket": 374,
+   "stage": "building",
+   "priority": 2,
+   "lane": "project-manager",
+   "opened": "2026-12-04",
+   "what": "A release never publishes before its Tier 4 review is recorded",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused"
+   ],
+   "gate": "its release named",
+   "groups": [
+    "G1"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "plan set (move 1710)",
+   "still_open": true
+  },
+  {
+   "ticket": 603,
+   "stage": "planning",
+   "priority": 4,
+   "lane": "project-manager",
+   "opened": "2026-12-09",
+   "what": "Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix: ai_batches rows 1–22 (failed 2026-12-04/05 on 'could ",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, Done when, a decision attached (or \"No decision applies\")",
+   "groups": [
+    "G8",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 637,
+   "stage": "planning",
+   "priority": 2,
+   "lane": "project-manager",
+   "opened": "2026-12-09",
+   "what": "Tier 4 review of task #373: Queue truth (#434): its 3 Tier 4 conditions: Undo for approve, R3a never extends a Tier 5 ruling, data_reason exemption stated",
+   "help_requests": 2,
+   "kinds": [
+    "stall-verify-refused",
+    "stall-verify-refused"
+   ],
+   "gate": "a goal, Done when, a decision attached (or \"No decision applies\")",
+   "groups": [
+    "G9",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": true,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 667,
+   "stage": "confirmation",
+   "priority": 4,
+   "lane": "release-qa-lead",
+   "opened": "2026-12-10",
+   "what": "Fix #367's release #469: StagingSync passTable's COLLATE on the MD5 hash and literals fails on live MySQL (error 1253, COLLATION utf8mb4_unicode_ci not valid for CHARACTER SET binary; alarm 2061, 2026-12-10 04:45 UTC). CONVERT(... USING utf8mb4) before ea",
+   "help_requests": 1,
+   "kinds": [
+    "call-failed"
+   ],
+   "gate": "",
+   "groups": [
+    "G7",
+    "G3"
+   ],
+   "duplicate_requests": false,
+   "tried": "a task call ran and failed",
+   "note": "same as #367",
+   "still_open": true
+  },
+  {
+   "ticket": 711,
+   "stage": "planning",
+   "priority": 3,
+   "lane": "editorial-director",
+   "opened": "2026-12-10",
+   "what": "Decision tree panel's wording matches 0180's V12 roster and 0182",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused (empty ask)"
+   ],
+   "gate": "",
+   "groups": [
+    "G2",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 717,
+   "stage": "planning",
+   "priority": 3,
+   "lane": "editorial-director",
+   "opened": "2026-12-10",
+   "what": "Three authenticity guides and their FAQ entries live before Jan 1: Native-made vs made in the region",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused (empty ask)"
+   ],
+   "gate": "",
+   "groups": [
+    "G9",
+    "G1",
+    "G2"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "",
+   "still_open": true
+  },
+  {
+   "ticket": 744,
+   "stage": "confirmation",
+   "priority": 4,
+   "lane": "project-manager",
+   "opened": "2026-12-10",
+   "what": "One scheduler dispatcher replaces the cron lines, with priority classes, locks and a circuit breaker",
+   "help_requests": 1,
+   "kinds": [
+    "call-failed"
+   ],
+   "gate": "",
+   "groups": [
+    "G12",
+    "G3"
+   ],
+   "duplicate_requests": false,
+   "tried": "a task call ran and failed",
+   "note": "verify failed correctly: still measuring",
+   "still_open": true
+  },
+  {
+   "ticket": 839,
+   "stage": "planning",
+   "priority": 1,
+   "lane": "project-manager",
+   "opened": "2026-12-10",
+   "what": "Alarm: Checkout and payments keeps flapping",
+   "help_requests": 1,
+   "kinds": [
+    "stall-verify-refused"
+   ],
+   "gate": "none",
+   "groups": [
+    "G5",
+    "G1"
+   ],
+   "duplicate_requests": false,
+   "tried": "stall step asked a session; askHelp tried a verify call",
+   "note": "hold: real money (0180 §4.1, 0178)",
+   "still_open": true
+  },
+  {
+   "ticket": 843,
+   "stage": "building",
+   "priority": 4,
+   "lane": "project-manager",
+   "opened": "2026-12-10",
+   "what": "Alarm: Staging: the nightly full pass stays down",
+   "help_requests": 1,
+   "kinds": [
+    "call-failed"
+   ],
+   "gate": "",
+   "groups": [
+    "G7",
+    "G3"
+   ],
+   "duplicate_requests": false,
+   "tried": "a task call ran and failed",
+   "note": "r2 approved (move 1961); apply failed on the call's reading of an OLD block (#497 fixes)",
+   "still_open": true
+  },
+  {
+   "ticket": 864,
+   "stage": "building",
+   "priority": 4,
+   "lane": "project-manager",
+   "opened": "2026-12-10",
+   "what": "Alarm: W3 Sources and the place store stays down",
+   "help_requests": 1,
+   "kinds": [
+    "call-failed"
+   ],
+   "gate": "",
+   "groups": [
+    "G13",
+    "G3"
+   ],
+   "duplicate_requests": false,
+   "tried": "a task call ran and failed",
+   "note": "needs the open alarm key",
+   "still_open": true
+  }
+ ]
+}
