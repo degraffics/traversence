@@ -26,11 +26,17 @@ header) and `app/ui/cost-tab.php`'s `tv_cost_css()` (a section's CSS from a func
   rendered from the live lines and from the partials, byte-identical in 4 states (files and shipping shown or not,
   editable or not; 14,771 / 11,880 / 1,440 bytes).
 - Live (R7's way, `live-read.yml`, order #12 as the test Executive): before, 1280 px 7,562 characters, 390 px 7,458, no
-  sideways scroll; after: see the ticket's result record.
+  sideways scroll; after (22:48, live since 22:19:57, synced 22:21, all 4 files byte-match): the same counts, the page text
+  identical at both widths.
 - No local render of the whole page: no MariaDB harness in this container (the order harness's database `tvh` isn't
   set up in cloud sessions).
 
 `split.py` made the build from the live copy with its anchors asserted (one-off, kept here per R11).
+
+## State
+
+Release #523 `order-partials.zip` live 2026-12-10 22:19:57 UTC; ticket #1014 at Confirmation; answers on #48 and #14;
+help plan G10 done. #628 is closed, so the queue refused the PM's record there (the note is on #1014).
 
 ## What the system learned
 
@@ -39,3 +45,4 @@ header) and `app/ui/cost-tab.php`'s `tv_cost_css()` (a section's CSS from a func
 - `live-read.yml`'s artifact can't be fetched from a cloud session (its blob host is refused); its `to_log` input is the
   way, and the job's log through `gh api …/jobs/<id>/logs` works.
 - `send.py` refuses a `done_when` that isn't `{page, shows|absent|selector, size, who}`: a sentence isn't accepted.
+- A workflow dispatch through `gh api` can return "unexpected end of JSON input" and not start: check the run list and send again.
