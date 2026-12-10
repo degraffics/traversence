@@ -3,11 +3,17 @@
 // by section, 25 a page from page 0; tv_cb_wq_list), then each ticket's own row from the admin's data API for its fields.
 // Read-only: GETs only. readQueue runs inside the signed-in page (Playwright's evaluate), so it uses nothing from this module's
 // scope; `get` is given for tests.
-export const OPEN_SECTIONS = ['needs', 'active', 'ready', 'backlog'];   // TV_WQ_SECTIONS without 'done' (control-console.php)
+// TV_WQ_SECTIONS without 'done' (control-console.php); used only when the table's own counts don't say (#628 G16: #370's release
+// #506, live 18:02 UTC 2026-12-10, renamed them by phase, and every verify's read found 0 tickets in the old names)
+export const OPEN_SECTIONS = ['needs', 'planning', 'building', 'implementation', 'confirmation', 'stuck'];
 
 export async function readQueue(secs, get, deep) {
   get = get || (async (u) => { try { const r = await fetch(u, { credentials: 'same-origin', headers: { Accept: 'application/json' } }); return await r.json(); } catch (e) { return { error: String(e) }; } });
   const tickets = []; const seen = new Set(); const errors = [];
+  // the sections as the live table has them now: its counts' keys (sec=counts), every one but done; else the names given
+  const c = await get('/admin/api/config/wq?action=list&per=25&sec=counts');
+  const live = c && c.counts && typeof c.counts === 'object' ? Object.keys(c.counts).filter((k) => !k.startsWith('_') && !k.includes(':') && k !== 'done') : [];
+  if (live.length) secs = live;
   for (const sec of secs) {
     for (let page = 0; page < 80; page++) {
       const j = await get(`/admin/api/config/wq?action=list&per=25&sec=${sec}&page=${page}`);

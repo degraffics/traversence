@@ -141,6 +141,7 @@ try {
     if (q.ticket) {   // the call's ticket: its releases and sandbox checks, in their own file too (what its Done when is judged on)
       writeFileSync(`${OUT}/ticket.json`, JSON.stringify({ ticket: q.ticket, releases: q.ticket_releases, sandbox: q.sandbox }, null, 1));
       console.log(`#${q.ticket}: ${q.ticket_releases.map((r) => `#${r.id} ${r.zip} ${r.state}${r.live_at ? ' Live ' + r.live_at : ''}`).join('; ') || 'no release'}; sandbox: ${q.sandbox?.error || (q.sandbox?.checks || []).map((c) => `${c.check} ${c.ok === true ? 'shown' : c.ok === false ? 'not shown' : 'couldn\'t run'}`).join('; ') || 'no check written'}`);
+      for (const l of q.sandbox?.lines || []) console.log(`  sandbox ${l.check || ''}: ${l.ok === true ? 'shown' : l.ok === false ? 'not shown' : 'couldn\'t run'} · ${l.line}`);   // the sandbox's own test data (R29), never a person's
     }
     if (!q.n) fail('The queue export read no tickets: ' + (q.errors[0] || 'no rows'));
     if (process.env.TO_LOG === '1') {   // base64 in 60,000-character lines: GitHub's log masking turns '{' runs into *** (#151's lesson), and the artifact's blob host is refused here
