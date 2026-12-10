@@ -73,3 +73,11 @@ EXISTS` named a table release #283 had just made. Its inserts never ran, yet the
 `2026-11-24_task_seed_2.sql` with no CREATE (#285, checked on live data). **Suggest a change to this decision** (queued in the
 Work queue as priority 1, "The migration runner…"): a file counts as run only by its own `db_updates_log` entry, never by its
 tables existing; and the zip check refuses a row-writing migration whose every table and column already exists on live.
+
+**Note (2026-12-10, release #490, ticket #42): the suggested change above is built.** A migration file counts as run only
+by its own `db_updates_log` entry (ok, same hash). A file that only makes tables, columns or indexes is also cleared when
+everything it makes exists. A file that inserts, replaces, updates or deletes rows is never cleared because its tables
+exist (`DbCopies::writesData`). The "already there" catch on errors 1050, 1060, 1061 and 1091 no longer clears a data
+file: it records the failure. #284's case (a data file whose `CREATE TABLE IF NOT EXISTS` named an existing table) now
+runs its inserts. Built by the PM's apply call from batch draft fast-42-261210075919, live 2026-12-10 10:07 UTC. The zip
+check's refusal of such a file (the second half of the suggestion) is not part of #490 and stays a suggestion.
