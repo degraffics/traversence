@@ -6,15 +6,15 @@
     "zip": "collect-ceiling.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-10 06:19:02",
     "staged_at": "2026-12-10 06:19:04",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-10 06:23:02",
+    "live_at": "2026-12-10 06:23:02",
     "files": {
         "app/migrations/2026-12-10_collect_per_day_ceiling.sql": {
             "sha": "a5ae489e936ff5b8b8fb3a46f8efcf82d94e9e26865352671b235c298c9cb56c",
@@ -27,8 +27,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-10T06:19:05+00:00",
+        "where": "live",
+        "at": "2026-12-10T06:23:06+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -36,24 +36,9 @@
                 "0 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Data changes have a reason",
-                true,
-                "2026-12-10_collect_per_day_ceiling.sql change rows: search_index_state row gate:collect_per_day replaced (Thresholds' own store for the setting): value 50 by the Tier 4 verdict on #628; the site copies the table first, with Restore; Reset on the Thresholds page puts the default back. (a copy of every table they touch is kept first)"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-10_collect_per_day_ceiling.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -93,6 +78,36 @@
             "at": "2026-12-10T06:19:05+00:00",
             "by": 0,
             "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2026-12-10T06:19:07+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-10T06:21:02+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 06:19 UTC: https://github.com/degraffics/traversence/actions/runs/48486378110."
+        },
+        {
+            "at": "2026-12-10T06:23:02+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-10T06:23:02+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-10T06:23:02+00:00",
+            "by": 0,
+            "msg": "Published: 0 files, after its 1 migration ran first (2026-12-10_collect_per_day_ceiling.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-10T06:23:06+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
