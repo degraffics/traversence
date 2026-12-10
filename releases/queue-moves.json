@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (805-261210212002)",
-   "id": 805,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 805-261210212002: asked \u00b7 #805 changes no page a person sees (it swaps the CDN script for a CLI-built stylesheet). Should the Project Manager record notpage and have the Design reviewer check before/after pages at 1280 and 390 instead of a mockup? (cost $0.09) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48650152936",
-    "role": "PM task call"
-   },
-   "n": 3630,
-   "at": "2026-12-10T21:22:06Z"
-  },
-  {
    "session": "PM task call (920-261210212003)",
    "id": 920,
    "record": {
@@ -4323,7 +4312,15 @@
    },
    "n": 4029,
    "at": "2026-12-10T22:36:37Z"
+  },
+  {
+   "session": "PM task call (691-261210223503)",
+   "id": 691,
+   "scope": "app/lib/LawSources.php, app/lib/Jurisdictions.php, app/admin/sections.php, app/lib/Scheduler.php, app/scripts/law_sources_tick.php",
+   "build_brief": "New app/lib/LawSources.php: read federal law via GovInfo (USCODE/CFR), eCFR and Federal Register APIs, and state law (AZ, NM, CO, UT) from official state sites; polite and cached (R38); stores citation, official URL, text hash and fetch date. Jurisdictions.php: remove OPENED; regionOpen() then needs US and US-<st> status reviewed (J1b); addLaw() takes the source URL and hash; review() stays a person's step (attorney sign-off). admin/sections.php line ~445: drop the OPENED branch in the status text and show 'read from official source <date>'. Scheduler.php + new scripts/law_sources_tick.php: job that refreshes the sources and reopens a record to draft when the official text changed. Test the apply session adds: tools/ test for LawSources parsing (fixture responses), regionOpen without OPENED, and reopen on text change. Follow-ups outside scope: the migration for source columns (not on the mirror) and the attorney sign-off for US, AZ, NM, CO, UT (a person; gates open only once reviewed).",
+   "n": 4030,
+   "at": "2026-12-10T22:36:39Z"
   }
  ],
- "last_n": 4029
+ "last_n": 4030
 }
