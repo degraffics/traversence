@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (6-261210180612)",
-   "id": 6,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 6-261210180612: failed \u00b7 the machinery: the live site could not be read by the job's live read (3 tries over about 4 minutes); no session was called \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48612199836",
-    "role": "PM task call"
-   },
-   "n": 2685,
-   "at": "2026-12-10T18:15:55Z"
-  },
-  {
    "session": "PM task call (218-261210181503)",
    "id": 218,
    "record": {
@@ -4203,7 +4192,15 @@
    },
    "n": 3084,
    "at": "2026-12-10T19:51:16Z"
+  },
+  {
+   "session": "PM task call (99-261210195002)",
+   "id": 99,
+   "scope": "app/lib/Guides.php::draftTick,ringOrder,publishesItself, app/lib/ContentTemplates.php",
+   "build_brief": "Today draftTick (Guides.php) drafts the next unwritten tier 4/5 place with the most listings, not in rings. Change: (1) new Guides::ringOrder($pdo): ring 0 = the zone guide (hub/geo_hub tiers 2-3), ring 1 = the ~13 micro-clusters (tier 4) inside the circle, ring 2 = 1A's towns (tier 5 under those clusters), then the rest; each ring's places busiest first. (2) draftTick's auto branch walks ringOrder and takes the first unwritten place, never a later ring while an earlier one has unwritten places; the min_listings floor still applies except the zone and clusters. (3) draftTick stops queuing when the month's AI spend is at the $40 cap (AiClient feature budget for guide_draft_auto), so spend stays inside it. (4) ContentTemplates.php: the Place guide template's applies gets 'rings' => [[2,3],[4],[5]] and auto_tiers widened to [2,3,4,5] so the zone is written; default saved to the template. Publishing is unchanged: autoPublish already self-publishes at score >= guide_publish threshold; set that to 70 only if the template differs (check, not assumed). Test: apply session adds tools/guide-tests/test_guide_rings.py (ring order, no later ring first, cap stop, score 70 publishes). Open: the live mirror has no marker for which towns are 1A (grep finds none); the apply session reads it from regions.md/decisions/0131 and uses the cluster list there. Follow-up: working sub-70 town guides is the Editorial Director's lane, not this release.",
+   "n": 3085,
+   "at": "2026-12-10T19:51:21Z"
   }
  ],
- "last_n": 3084
+ "last_n": 3085
 }
