@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kzxeiriCPMFUFUstW)",
-   "id": 604,
-   "record": {
-    "kind": "end",
-    "body": "Release 2 live as #445 (2026-12-09 15:58 UTC); CEO told; handoff written.",
-    "role": "Session"
-   },
-   "n": 1178,
-   "at": "2026-12-09T15:59:00Z"
-  },
-  {
    "session": "Session (session_01CXLi5gsgVjV5mwoS26ZnB2)",
    "id": 614,
    "record": {
@@ -4265,7 +4254,18 @@
    "build_brief": "1 app/lib/FixFollow.php (new): bucket(it,find) and finding(it,find) hold the rule moved from control-console.php; onLive(PDO,array $release): string, staging or non-live does nothing, once per release (guard: ReleaseWatch::get/put-style key 'ff:<id>' in site_release_settings, its own get/put since put is private), never throws. Re-checks open fix rows (kind fix, cleared_at/undone_at NULL, rel = release zip_name) only for dev:<id> gauges: now = bucket per item from ControlGauges::detail('development',id) list plus SiteHealth::open findings. Pass (item moved off its row's bucket, or gone from the list = pass, as forGauge already treats an item that left) -> GaugeTasks::clearFix; still same bucket -> triedFix; rt:/area: gauges skipped, rows stay open (follow-up). Returns ONE notice line ('Fix follow-through: n cleared, m still failing') or ''. 2 app/lib/Releases.php::goLive (~line 1552): after the ReleaseWatch try/catch, own try/catch calling FixFollow::onLive, line via self::note($r,line,$uid). 3 app/lib/GaugeTasks.php::clearFix,triedFix beside forGauge: clearFix(pdo,id,rel) sets cleared_at, done_how 'Cleared: its check passed in <rel>', ControlLog line; triedFix keeps the row open, done_how 'Fix tried in <rel>, still failing', ControlLog line; no new column or migration; forGauge's clear stays as the board-open fallback. 4 app/admin/control-console.php::tv_cbg_bucket,tv_cbg_finding,tv_cbg_dev: bucket/finding become thin wrappers calling FixFollow; tv_cbg_dev unchanged in output. Caveat: gauges-items.json is read from the synced repo (hour cache in PageCache), so at the Live event it may be pre-sync; a still-failing result is therefore 'tried', never a final verdict, and the next board open clears by forGauge. Questions answered: ReleaseWatch/ControlGauges are in the live mirror, not needed whole (only detail() is called); vanished item = pass; done_how on an open row is fine, the notice is the release note plus ControlLog. Test: apply session adds tools/ test FixFollow (staging no-op, once per release, pass clears, fail stays open, rt: skipped, never throws, bucket wrapper parity). FAQ entry (app/ui/faq.md) is a follow-up for the apply session, kept out of scope for size.",
    "n": 1577,
    "at": "2026-12-10T01:36:31Z"
+  },
+  {
+   "session": "PM task call (8-261210013503)",
+   "id": 8,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/FixFollow.php, app/lib/Releases.php, app/lib/GaugeTasks.php, app/admin/control-console.php",
+    "role": "PM task call"
+   },
+   "n": 1578,
+   "at": "2026-12-10T01:36:33Z"
   }
  ],
- "last_n": 1577
+ "last_n": 1578
 }
