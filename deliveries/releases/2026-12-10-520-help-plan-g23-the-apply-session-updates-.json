@@ -1,0 +1,34 @@
+{
+    "id": 520,
+    "title": "Help plan G23: the apply session updates a test that asserts what the draft replaces, instead of redrafting",
+    "why": "Apply call 372-261210180613 applied #372's draft cleanly (5 blocks, 2 files) and ended fail because tools/staging-tests/collation.php still asserts the CONVERT form the draft removes, asking for a redraft (moves 2635-2647), its second such failure. Tests under tools/ are the apply session's (the collect brief, DraftCheck's draft prompt), so no draft can change them, and the apply brief never said to update one. Now the apply brief (TaskCall::briefFrom, kind apply) says: an existing test under tools/ that asserts what the draft replaces is updated by the apply session to the draft's behaviour, in the same PR, named in its result; it ends fail only when the draft's own behaviour is wrong against the Done when, or it breaks a test of something it doesn't touch. Tests (MariaDB 10.11): question-verdict 35/35 (3 new), task-call-test 48, planstep 48, stale-apply 12, stall-route 17, chain 18, fastlane 22, design-calls 34, gate-calls 34, returns-checks 21.",
+    "proposals": "",
+    "zip": "taskcall-g23-628.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TaskCall.php": {
+            "sha": "3b6a98688399b4eb7deb6a1a0491603bc3e1165443ce558c8f5f62eb68bcdf7c",
+            "size": 94082,
+            "live_was": "72042f0a26bde7175561525fb9476cf29c3a211563a288eb27f04185e4dde649"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T21:34:56+00:00",
+            "by": 0,
+            "msg": "Uploaded taskcall-g23-628.zip: 1 files."
+        }
+    ]
+}
