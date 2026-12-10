@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (378-261204212403)",
-   "id": 378,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 378-261204212403: refused \u00b7 the brief's scope names no paths, so it tells me to touch no file; I recorded the question for the Project Manager and made no live check. (cost $0.07) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/47428263808",
-    "role": "PM task call"
-   },
-   "n": 1134,
-   "at": "2026-12-04T21:25:46Z"
-  },
-  {
    "session": "PM task call (376-261204212403)",
    "id": 376,
    "record": {
@@ -4281,7 +4270,15 @@
    },
    "n": 1533,
    "at": "2026-12-10T01:20:53Z"
+  },
+  {
+   "session": "PM task call (3-261210012002)",
+   "id": 3,
+   "scope": "app/admin/control-console.php::tv_cb_alarms, app/admin/module-cards.php::tv_mc_zone4, app/lib/Pulse.php::mark, website/admin/api.php",
+   "build_brief": "Ack is final (answers the draft: Undo is removed from every alarm acknowledgement; Goal and Done-when agree; shown only once acknowledged; every surface = Control board alarms list and the module card's zone 4; server revert is removed too, ControlAlarms::unack() itself stays for the r3a test, not edited). 1) control-console.php::tv_cb_alarms (l.677): drop the $btn('unack','Undo') branch; an acknowledged alarm shows no button and an info state line 'Seen by <ack_name>, <time>' (data-tv-time, R27; a missing name reads 'Seen'); keep Acknowledge/Seen and the Undo the Resolve (an action). 2) module-cards.php::tv_mc_zone4 (l.555): when ack_at is set add no button, show the same 'Seen by \u2026, <time>' line (trips only). 3) Pulse.php::mark, case 'undo': remove the alarm:<id> ControlAlarms::unack call; the alarms: group fan-out is unchanged. 4) website/admin/api.php: delete the $act==='unack' branch (l.214-216). Tested by the apply session adding tools/control-board-tests/no-undo.php (no 'unack' button or endpoint in the four files; ack line has Seen by) and re-running the r3a test. Follow-up: app/ui/faq.md (R16) is 524 KB markdown with no functions, so left out; a later small ticket adds its entry.",
+   "n": 1534,
+   "at": "2026-12-10T01:21:03Z"
   }
  ],
- "last_n": 1533
+ "last_n": 1534
 }
