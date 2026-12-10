@@ -6,15 +6,15 @@
     "zip": "help-g1-stall-asks-data.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-10 15:02:41",
     "staged_at": "2026-12-10 15:02:42",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-10 15:05:32",
+    "live_at": "2026-12-10 15:05:32",
     "files": {
         "app/migrations/2026-12-10-help-g1-stall-asks.sql": {
             "sha": "5d20ab5881cb92ea93ed7737bb9a93fa1a0d40130c94d11229c9b4afeb7eb7fd",
@@ -24,7 +24,9 @@
         "app/lib/staging-tables.php": {
             "sha": "f53163ebe02e5e11e35eae579c94f54876022a619766fd93da004390a42346ba",
             "size": 34267,
-            "live_was": "c3df8e61974182834b629958ba271b6766bb3b08b5353c17c9b628a769f60225"
+            "live_was": "c3df8e61974182834b629958ba271b6766bb3b08b5353c17c9b628a769f60225",
+            "existed": true,
+            "old_sha": "c3df8e61974182834b629958ba271b6766bb3b08b5353c17c9b628a769f60225"
         }
     },
     "migrations": [
@@ -32,8 +34,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-10T15:02:43+00:00",
+        "where": "live",
+        "at": "2026-12-10T15:05:36+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,24 +43,9 @@
                 "1 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Data changes have a reason",
-                true,
-                "2026-12-10-help-g1-stall-asks.sql change rows: Answers the stall step's help requests that a refused verify call left open on Help plan G1's 70 tickets (askHelp's bug, fixed by help-g1-stall-route.zip), so build-requests.json no longer lists them; each row is backed up first in help_g1_answered and the Undo is written in the file. (a copy of every table they touch is kept first)"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-10-help-g1-stall-asks.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -98,6 +85,31 @@
             "at": "2026-12-10T15:02:43+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-10T15:02:45+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-10T15:05:32+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-10T15:05:32+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-10T15:05:32+00:00",
+            "by": 0,
+            "msg": "Published: 1 files, after its 1 migration ran first (2026-12-10-help-g1-stall-asks.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-10T15:05:35+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
