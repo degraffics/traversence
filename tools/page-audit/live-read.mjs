@@ -53,6 +53,8 @@ const PAGES = { orders: () => ['/admin/backoffice/orders'], order: () => (/^\d{1
   // queue (the Builder, 2026-12-02, ticket "The Work queue back under control"): the board's Work queue, each open ticket's
   // whole row through the admin's data API (GET only), and the release records' names and states, as queue.json
   queue: () => ['/admin/config/control'],
+  // queue-review (#618, item 10): the queue export plus each ticket's words, creator and History, for the consolidation batch
+  'queue-review': () => ['/admin/config/control'],
   meta: () => (/^[a-z0-9_]{1,64}$/.test(TABLE) ? [`/admin/api/data.php?action=meta&table=${TABLE}`] : null) };
 
 const fail = (m) => { console.log(`::error::${m}`); process.exit(1); };
@@ -104,18 +106,21 @@ try {
       if (/\/admin\/login\.php/.test(read.url)) fail(`${path} sent the test Executive back to sign in.`);
     }
   }
-  if (READ === 'queue') {
-    const q = await p.evaluate(async ([secs, src]) => {
+  if (READ === 'queue' || READ === 'queue-review') {
+    const q = await p.evaluate(async ([secs, src, deep]) => {
       const readQueue = (0, eval)('(' + src + ')');   // live-read-queue.mjs's readQueue, run in the signed-in page
       const get = async (u) => { try { const r = await fetch(u, { credentials: 'same-origin' }); return await r.json(); } catch (e) { return { error: String(e) }; } };
-      const out = await readQueue(secs);
+      const out = await readQueue(secs, null, deep);
       const rel = []; for (let pg = 1; pg <= 30; pg++) { const r = await get(`/admin/api/data.php?action=rows&table=site_releases&sort=id&dir=desc&page=${pg}`); const rows = r.rows || r.data?.rows || []; rel.push(...rows); if (rows.length < 25) break; }
       return { at: new Date().toISOString(), ...out, releases: rel };
-    }, [OPEN_SECTIONS, readQueue.toString()]);
+    }, [OPEN_SECTIONS, readQueue.toString(), READ === 'queue-review']);
     writeFileSync(`${OUT}/queue.json`, JSON.stringify(q));
     console.log(`queue: ${q.n} open tickets, ${q.releases.length} release records${q.errors.length ? '; not read: ' + q.errors.slice(0, 5).join('; ') : ''}`);
     if (!q.n) fail('The queue export read no tickets: ' + (q.errors[0] || 'no rows'));
-    if (process.env.TO_LOG === '1') { console.log('::group::queue.json'); console.log('QUEUEJSON ' + JSON.stringify(q)); console.log('::endgroup::'); }
+    if (process.env.TO_LOG === '1') {   // base64 in 60,000-character lines: GitHub's log masking turns '{' runs into *** (#151's lesson), and the artifact's blob host is refused here
+      const b = Buffer.from(JSON.stringify(q)).toString('base64'); const n = Math.ceil(b.length / 60000);
+      console.log('::group::queue.json'); for (let i = 0; i < n; i++) console.log(`QUEUEB64 ${i + 1}/${n} ` + b.slice(i * 60000, (i + 1) * 60000)); console.log('::endgroup::');
+    }
   }
   await ctx.close();
 } finally { await browser.close(); }
