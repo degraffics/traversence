@@ -1,0 +1,39 @@
+{
+    "id": 477,
+    "title": "Before and after: a test account's sign-in that can't reach staging is tried again, and its before look taken again",
+    "why": "#284 (P1, live harm): one dropped or refused connection to staging.trvgo.us failed a test account's whole look and withdrew #369, #380 and #472 ('could sign in before and can't after') and held #469 (its before look got net::ERR_CONNECTION_REFUSED; its three after looks could never judge ops-staff). Verified cause on #284 (move 1671): every failed sign-in since 2026-11-28 is a single request that didn't reach the site while every other account signed in; the check tried each request once, read a dropped connection after as 'worse after', and never took a missing before look again. This release is the site's side: a before look in which a test account couldn't sign in in either pass is asked again as a before look (Thresholds ba_before_looks, 2 looks in all) before the release goes on staging, each look known by its run; and each look's dispatch carries the sign-in tries and wait (Thresholds ba_signin_tries 3, ba_signin_wait_s 20). The check's side (tools/page-audit/check-kit.mjs, beforeafter.mjs, .github/workflows/beforeafter.yml) is in degraffics/traversence's main with it: a request that can't reach staging is tried again; still unreachable, the look says it couldn't judge that account (incomplete when it alone checks a kind of page the change names: asked again, never a pass); a site that answers and refuses still blocks.",
+    "proposals": "Suggest a change to decisions/0163 (Tier 4, the CTO; recorded on #284): Thresholds ba_signin_tries 3, ba_signin_wait_s 20 and ba_before_looks 2. Their defaults stand until authorized; 1, 0 and 1 give back today's behaviour.",
+    "zip": "ba-signin-284.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/BeforeAfter.php": {
+            "sha": "573da4ddc1a8b985c20f24276978a47a534cf5cec1711b5bd7e87e003445ee35",
+            "size": 45163,
+            "live_was": "75bb901dbfb922651d830f55424a107c1fcbe983b842d14bbba4573e6e37a201"
+        },
+        "app/lib/Thresholds.php": {
+            "sha": "e0b9ea1b5049b604b792b1f63f35ab93d7979cd14f8adf064f7cbe12ca529362",
+            "size": 37328,
+            "live_was": "f08e93e86e83b1f037bc60a212cd22a6b1e4b10c672395e42a8fa4178d607c46"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T07:12:55+00:00",
+            "by": 0,
+            "msg": "Uploaded ba-signin-284.zip: 2 files."
+        }
+    ]
+}
