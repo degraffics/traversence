@@ -1,0 +1,39 @@
+{
+    "id": 510,
+    "title": "Help plan G17, G15, G20: a planning call's question is its result; a stale apply redrafts; an unreachable site retries; the fence holds calls",
+    "why": "Help plan G17 (releases/help-plan.json; #628): the scope and collect briefs told a call that recorded its one question to end RESULT: fail, so 14 tickets' correct calls became failed calls and help requests. Now they end \"RESULT: question\"; TaskCall::outcome reads \"asked\" (and an older brief's \"failed\" after the call's own question) as the call's result: no incident, no help request, not counted (collectFailures, kindFailures); the question stays open for the role it names and the next scope or collect call waits for its answer. G15: outcome() wires release #504's DraftCheck::staleAtApply/onStaleApply (a stale draft at apply redrafts, no failure), and outcome.py's MACHINERY_SITE (PR #2180) is typed site-unreachable (Corrections::TYPES; TaskCall::MACHINERY): the verify is called again, not counted and no help request, until MAX_FAILS since the last resolution. G20: TaskCall::start refuses any call but a verify on a ticket the fence sent back to the Founder (team_settings front:<id>) and an apply while TeamRunner::briefFor says founder (said on the ticket once a day); the apply brief passes send.py --team-ticket and team_ticket in release.json, so every agent release is fence-checked. Tests: tools/queue-dispatch-tests/question-verdict.php (32, MariaDB 10.11; fails on the live code), tools/pm-task/stale-apply.php 12 (7 failed on the live code), returns-checks 21, stall-route 17, step-ledger, queue-advance, chain 18, planstep 48, fastlane 22, draftcheck 146, task-call-test. Staff-only machinery: no page or FAQ change.",
+    "proposals": "",
+    "zip": "taskcall-g17-628.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Corrections.php": {
+            "sha": "04b36d62a9be9e6badd697f88ee04c260760945d8859e030d189f52e63e121f6",
+            "size": 23759,
+            "live_was": "a6fcc7f9e234db68845701b0fa4bc91c8307c6ddad5ef971727aa1b0a7446f83"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "faa80be6bd3f969011e084bfa06ebb1a4a48d0b18d605230e6b8298202bcce0a",
+            "size": 73418,
+            "live_was": "4a262921ad6e52de9c20fe0c1db1ee0f54159203956b4789e3e3311d167ed9a0"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T18:33:29+00:00",
+            "by": 0,
+            "msg": "Uploaded taskcall-g17-628.zip: 2 files."
+        }
+    ]
+}
