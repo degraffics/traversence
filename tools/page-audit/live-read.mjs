@@ -55,6 +55,9 @@ const PAGES = { orders: () => ['/admin/backoffice/orders'], order: () => (/^\d{1
   queue: () => ['/admin/config/control'],
   // queue-review (#618, item 10): the queue export plus each ticket's words, creator and History, for the consolidation batch
   'queue-review': () => ['/admin/config/control'],
+  // verify (#628): a PM verify call's read (pm-task.yml): the queue export, and the pages a Done when is judged on: the alarms, each
+  // job's last run and next due, Thresholds and Switches. 'queue' alone showed #367's verify no alarm or nightly run, and #744's no scheduler
+  verify: () => ['/admin/config/control', '/admin/config/alarms', '/admin/config/scheduler?panel=1', '/admin/config/thresholds', '/admin/config/switches'],
   meta: () => (/^[a-z0-9_]{1,64}$/.test(TABLE) ? [`/admin/api/data.php?action=meta&table=${TABLE}`] : null) };
 
 const fail = (m) => { console.log(`::error::${m}`); process.exit(1); };
@@ -80,7 +83,9 @@ try {
       const res = await p.goto(SITE + path, { waitUntil: 'load', timeout: 60000 }).catch((e) => ({ status: () => 0, err: String(e) }));
       await p.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});   // the admin's tables fill in after load
       await p.waitForTimeout(800);
-      const name = `${READ}${READ === 'meta' || READ === 'rows' ? '-' + TABLE : (ID ? '-' + ID : '')}-${w}`.replace(/[^A-Za-z0-9._-]+/g, '_');   // an artifact's file names: no colons, spaces or quotes (#1544's search)
+      // a read of several pages names each file by its page too (#628: 'board' and 'verify' kept only their last page, each written over the one before)
+      const pg = paths.length > 1 && READ !== 'rows' ? '-' + path.replace(/^\/admin\/(config\/)?/, '').replace(/[?].*$/, '').replace(/\//g, '-') : '';
+      const name = `${READ}${READ === 'meta' || READ === 'rows' ? '-' + TABLE : (ID ? '-' + ID : '')}${pg}-${w}`.replace(/[^A-Za-z0-9._-]+/g, '_');   // an artifact's file names: no colons, spaces or quotes (#1544's search)
       const card = READ === 'card' ? await p.evaluate((name) => {   // the register's row for that service (outside-services.php: div.os-r, data-name), its body shown; nothing pressed
         const n = name.toLowerCase();
         const r = [...document.querySelectorAll('.os-r[data-name]')].find((x) => x.dataset.name === n) || [...document.querySelectorAll('.os-r[data-name]')].find((x) => x.dataset.name.startsWith(n));
@@ -106,7 +111,7 @@ try {
       if (/\/admin\/login\.php/.test(read.url)) fail(`${path} sent the test Executive back to sign in.`);
     }
   }
-  if (READ === 'queue' || READ === 'queue-review') {
+  if (READ === 'queue' || READ === 'queue-review' || READ === 'verify') {
     const q = await p.evaluate(async ([secs, src, deep]) => {
       const readQueue = (0, eval)('(' + src + ')');   // live-read-queue.mjs's readQueue, run in the signed-in page
       const get = async (u) => { try { const r = await fetch(u, { credentials: 'same-origin' }); return await r.json(); } catch (e) { return { error: String(e) }; } };

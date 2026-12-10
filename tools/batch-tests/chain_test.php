@@ -34,9 +34,9 @@ $api = []; BatchRun::$fake = function (string $m, string $url, $json) use (&$api
 $files = ['app/lib/Foo.php' => "<?php\nfinal class Foo { public const A = 1; }\n"];
 DraftCheck::$read = fn (string $p) => $files[$p] ?? null;
 $add = function (int $id, array $x = []) use ($pdo) {
-    $r = $x + ['stage' => 'building', 'session' => '', 'in_scope' => '', 'owner' => 'system · Project Manager'];
+    $r = $x + ['stage' => 'building', 'session' => '', 'in_scope' => '', 'owner' => 'system · Project Manager', 'done_when' => 'd'];
     $pdo->prepare("INSERT INTO control_gauge_tasks (id, gauge, item, what, why, source, kind, ticket, stage, goal, done_when, build_brief, in_scope, owner, session, session_at, at)
-        VALUES (?, 'area:records', ?, ?, 'why', '', 'fix', 'work', ?, 'g', 'd', 'Set A to 2.', ?, ?, ?, UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$id, 'w' . $id, 'Chain ticket ' . $id, $r['stage'], $r['in_scope'], $r['owner'], $r['session']]);
+        VALUES (?, 'area:records', ?, ?, 'why', '', 'fix', 'work', ?, 'g', ?, 'Set A to 2.', ?, ?, ?, UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$id, 'w' . $id, 'Chain ticket ' . $id, $r['stage'], $r['done_when'], $r['in_scope'], $r['owner'], $r['session']]);
 };
 $rec = fn (int $id, string $like) => (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = $id AND body LIKE " . $pdo->quote($like))->fetchColumn();
 $openQ = fn (int $id, string $like) => (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = $id AND kind = 'question' AND answered_at IS NULL AND body LIKE " . $pdo->quote($like))->fetchColumn();
@@ -95,9 +95,13 @@ $add(610, ['stage' => 'implementation']); $step(610); $sent = [];
 $adv->invoke(null, $pdo, GaugeTasks::task($pdo, 610), 'release #900', true);
 $t('Live: Implementation → Confirmation, and the verify call starts at once', (string) GaugeTasks::task($pdo, 610)['stage'] === 'confirmation' && count($sent) === 1 && ($sent[0]['kind'] ?? '') === 'verify' && (int) $sent[0]['ticket'] === 610, $sent);
 $t('… recorded on the ticket with its limits', $rec(610, 'Called a task session (verify, call %') === 1);
+// no steps: confirmed against its Done when (TaskCall::onLive, CEO 2026-12-10: #367 reached Confirmation with Done when and no steps)
 $add(611, ['stage' => 'implementation']); $sent = [];
 $adv->invoke(null, $pdo, GaugeTasks::task($pdo, 611), 'release #901', true);
-$t('no step to confirm: no verify call', $sent === [] && (string) GaugeTasks::task($pdo, 611)['stage'] === 'confirmation');
+$t('no step, a Done when: the verify call checks its Done when', count($sent) === 1 && ($sent[0]['kind'] ?? '') === 'verify' && (string) GaugeTasks::task($pdo, 611)['stage'] === 'confirmation', $sent);
+$add(619, ['stage' => 'implementation', 'done_when' => '']); $sent = [];
+$adv->invoke(null, $pdo, GaugeTasks::task($pdo, 619), 'release #909', true);
+$t('no step and no Done when: no verify call', $sent === [] && (string) GaugeTasks::task($pdo, 619)['stage'] === 'confirmation');
 $add(612, ['stage' => 'implementation', 'session' => 'Builder (session_b)']); $step(612); $sent = [];
 $adv->invoke(null, $pdo, GaugeTasks::task($pdo, 612), 'release #902', true);
 $t('a session holds it: the session checks its own (no call, nothing said)', $sent === [] && $rec(612, 'Verify call not started%') === 0);

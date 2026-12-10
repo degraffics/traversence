@@ -46,7 +46,7 @@ jobs:
         env:
           SITE: https://traversence.com
           CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
-          READ: ${{ github.event.client_payload.read || 'queue' }}
+          READ: ${{ github.event.client_payload.read || 'verify' }}
           OUT: live-read
         run: |
           npm install --no-save --no-audit --no-fund playwright@1.48.2
@@ -63,6 +63,18 @@ jobs:
         env:
           EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
         run: python3 tools/pm-task/outcome.py read "$EXEC_FILE"
+      # #628: the session's own steps, kept with the run for one day as live-read.yml keeps its pages (never committed). The job's log
+      # hides them ("full output hidden"), so a failed call's cause (#843's call 843-261210132838) could only be inferred, not cited.
+      - name: Keep the call's steps with the run for one day
+        if: always() && steps.claude.outputs.execution_file != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: pm-task-${{ github.event.client_payload.call }}
+          path: |
+            ${{ steps.claude.outputs.execution_file }}
+            live-read/
+          retention-days: 1
+          if-no-files-found: ignore
   report:
     needs: task
     if: always()
