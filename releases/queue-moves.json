@@ -3,21 +3,6 @@
   {
    "id": 368,
    "record": {
-    "kind": "result",
-    "body": "Batch msgbatch_013noPDmgzKmTDn1qfDz4K27 ended 2026-12-04T18:21:10.412963+00:00. Cost for this ticket's jobs: $0.0006. BLANK: 0.\nOutput: research/ai-results/qa-368/qa-368.md.\n[qa-368] FAIL\n\n1. **Hold coverage is partial.** `holdMissing` runs only after a ticket is laned in this pass. A planning ticket that already has a live lane hits the `continue` first and never gets a hold, even if its goal or Done when is blank. Ticket #368 requires that any such ticket gets a hold naming what's missing.\n2. **Tickets past the limit are skipped for holds.** The `$n >= $limit` break also stops hold checks for those tickets in that pass. They are picked up on a later pass only if they stay unlaned, so the hold is not guaranteed.\n3. **Stale comment and count.** `TeamRoster::LANES` now has "
-   },
-   "spend": {
-    "channel": "batch",
-    "usd": 0.0006,
-    "note": "batch msgbatch_013noPDmgzKmTDn1qfDz4K27"
-   },
-   "session": "Batch (msgbatch_013noPDmgzKmTDn1qfDz4K27)",
-   "n": 1084,
-   "at": "2026-12-04T18:21:24Z"
-  },
-  {
-   "id": 368,
-   "record": {
     "kind": "start",
     "body": "Batch msgbatch_019jcHvMZquj3rkTnXxB9Ffx submitted. Model(s): claude-haiku-5-5. Jobs: qa-368-r2. Estimated cost: $0.00 (--max-usd 1.00)."
    },
@@ -4204,7 +4189,15 @@
    },
    "n": 1483,
    "at": "2026-12-10T01:06:07Z"
+  },
+  {
+   "session": "PM task call (13-261210010502)",
+   "id": 13,
+   "scope": "app/lib/Scheduler.php",
+   "build_brief": "app/lib/Scheduler.php (44 KB, whole file fits): JOBS: move 12 of the 16 'hourly' (:17) lines to new presets so none holds over 3 (sales, work_orders, got_it stay :17; daily_report stays hourly2 :02). PRESETS: add hourly3 :07, hourly4 :27, hourly5 :37, hourly6 :47, hourly7 :52 beside hourly2; keep hourly and hourly2. PACED: add the moved jobs that have cPanel lines (not page_read_tick, vectors_tick) so keepPace() re-times existing :17 lines; a person's changed/removed still stands; sync()'s PACED loop needs no change; offsetStaging unchanged. Answers: (1) the 17 'hourly' hits include the PRESETS line, so 16 jobs; none missing. (2) Draft's OLD tails: apply must anchor each on the job key line plus its tail, confirmed unique (git grep), longer where needed (services_tick). (3) one re-time per job is expected; keepPace logs it to ControlLog. Test the apply session adds: tools/ scheduler test asserting every JOBS preset exists in PRESETS, no minute holds more than 3 hourly jobs, every moved job is in PACED, and keepPace edits a :17 line to its new preset but leaves changed/removed alone.",
+   "n": 1484,
+   "at": "2026-12-10T01:06:09Z"
   }
  ],
- "last_n": 1483
+ "last_n": 1484
 }
