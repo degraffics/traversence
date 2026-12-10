@@ -3,16 +3,6 @@
   {
    "id": 286,
    "record": {
-    "kind": "start",
-    "body": "Batch msgbatch_01Cgkzut7CT9EL7brxkBfGFH submitted. Model(s): claude-haiku-5-5. Jobs: t286fix. Estimated cost: $0.00 (--max-usd 0.50)."
-   },
-   "session": "Batch (msgbatch_01Cgkzut7CT9EL7brxkBfGFH)",
-   "n": 919,
-   "at": "2026-12-04T01:19:42Z"
-  },
-  {
-   "id": 286,
-   "record": {
     "kind": "result",
     "body": "Batch msgbatch_01Cgkzut7CT9EL7brxkBfGFH ended 2026-12-04T01:21:48.365272+00:00. Cost for this ticket's jobs: $0.0006. BLANK: 0.\nOutput: research/ai-results/batch-visible-286-fix/t286fix.md.\n[t286fix] tools/batch/test_batch_blank.py\n\n```python\n\"\"\"batch.py fetch: an answer with no text is said as BLANK, never saved as a 0-byte answer (jobs 18/18b/18c, 2026-11-28).\nRun: python3 tools/batch/test_batch_blank.py\"\"\"\nimport json, os, sys, tempfile, pathlib\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\nimport batch as B\nres = [{\"custom_id\": \"full\", \"result\": {\"type\": \"succeeded\", \"message\": {\"model\": \"claude-opus-5-5\", \"stop_reason\": \"end_turn\", \"usage\": {\"input_tokens\": 10, \"output_tokens\": 5}, \"content\": [{\"type\": \"text\", \"text\": \"an answer\"}]}}},\n       {\"custom_id\": \"starved\", "
    },
@@ -4295,7 +4285,18 @@
    },
    "n": 1318,
    "at": "2026-12-10T00:16:31Z"
+  },
+  {
+   "session": "PM task call (13-261210001505)",
+   "id": 13,
+   "record": {
+    "kind": "result",
+    "body": "Scope and brief recorded via plan: one file, app/lib/Scheduler.php",
+    "role": "PM task call"
+   },
+   "n": 1319,
+   "at": "2026-12-10T00:16:33Z"
   }
  ],
- "last_n": 1318
+ "last_n": 1319
 }
