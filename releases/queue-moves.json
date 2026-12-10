@@ -3,14 +3,6 @@
   {
    "session": "PM task call (373-261210005002)",
    "id": 373,
-   "scope": "app/lib/PmCommand.php, app/lib/ReleaseKind.php, app/lib/ApprovalMatrix.php",
-   "build_brief": "Draft's question answered: TeamRunner::TERRITORIES['data']['sql'] = UPDATE, DELETE, DROP, MODIFY, RENAME, TRUNCATE, CHANGE, so ReleaseKind::writes() does return UPDATE and DELETE; changesRows's intersect with ['UPDATE','DELETE'] is unchanged in behaviour.\nPmCommand::approve: record line says approval covers only the plan and chain named, never a Tier 5 ruling or a later new setting (R3a); Tier 5 refusal kept.\nPmCommand::unapprove (new, beside approve): refused at Tier 5, past Planning, or acted_at set; else approved_at NULL and approved_by '' on pm_approvals, records 'Approval undone by <who>' via QueueDispatch::record, then onEvent.\nPmCommand::approved: a parent's approval never satisfies a ticket at tierOf>=5; only its own Founder-answered Brief row.\nApprovalMatrix ticket.plan row: record-column note says approve is undoable until Building and R3a never extends Tier 5 (no no_undo flag).\nReleaseKind: const ROW_CHANGING_VERBS=['UPDATE','DELETE'] used by changesRows; docblock states INSERT/REPLACE are exempt from data_reason (see insertsRows).\nTests: the apply session adds cases to tools/pm-command/pm_command_test.php (unapprove refusals and success, parent approval vs Tier 5, record wording) and tools/approval-matrix-tests/matrix.php (row note, const). Follow-up: an endpoint/button for unapprove in the admin is left out of this release.",
-   "n": 1431,
-   "at": "2026-12-10T00:50:58Z"
-  },
-  {
-   "session": "PM task call (373-261210005002)",
-   "id": 373,
    "record": {
     "kind": "files",
     "body": "app/lib/PmCommand.php, app/lib/ReleaseKind.php, app/lib/ApprovalMatrix.php",
@@ -4245,7 +4237,14 @@
    },
    "n": 1830,
    "at": "2026-12-10T09:58:24Z"
+  },
+  {
+   "session": "PM task call (42-261210095556)",
+   "id": 42,
+   "release": "r42-migration-log-only.zip",
+   "n": 1831,
+   "at": "2026-12-10T09:58:26Z"
   }
  ],
- "last_n": 1830
+ "last_n": 1831
 }
