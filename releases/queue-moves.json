@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 193,
-   "record": {
-    "kind": "result",
-    "body": "Help intake: group G4 \u2014 Design gate: a mockup at 1280 and 390, and its approval, wait on a step no agent performs (also G1, G2). Tier: none; order 4 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
-    "role": "Session"
-   },
-   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
-   "n": 2041,
-   "at": "2026-12-10T14:46:28Z"
-  },
-  {
    "id": 194,
    "record": {
     "kind": "result",
@@ -4245,7 +4234,14 @@
    "build_brief": "Two files; live list already is per-group folds (config/wq 'list' in tools.php passes the query through to tv_cb_wq_list, so no third file). control-console.php: replace const TV_WQ_SECTIONS (just above tv_cb_wq_v12, a constant: replace it in place with tv_cb_wq_sections' edit) with groups needs, planning, building, implementation, confirmation, stuck, done (done last, no '7 days' wording; same [name,say,open,ageCol] tuples). tv_cb_wq_trow: section = closed->done, hold/stale->stuck, Tier 5 waiting->needs, else the stage group by position in GaugeTasks::STAGES (work/audit/resolution map by index; GaugeTasks::HOLD='hold'); rows gain raw sort values (id,title,stage index,role,area,age,due). tv_cb_wq_sections: array_fill_keys follows the new keys; done sorts by close time; others by existing rank. tv_cb_wq_list: whitelisted sort and dir (asc/desc) applied by stable usort after the filter, before paging; sec=counts keeps counting per group, done included, all groups return a count. tv_cb_wq_tables: each fold summary shows its count. admin-control.js: wqtQ sends sort/dir from sec._wqt; wqtRow/wqtInit header cells become buttons with aria-sort that toggle and reload that group; a sort select on cards at 390; wqtLoad/WQ_EMPTY gain the new keys; wqtCounts fills each group's count. Test the apply session adds: tools/queue-table-tests/groups.php (groups, done leaves working list, count per group, every column sorts asc/desc, bad sort key ignored); check at 1280 and 390. Draft questions: HOLD='hold' confirmed (lib/GaugeTasks.php:482,505); GaugeTasks::stageName exists and trow calls it; tools.php passes q unchanged (confirmed). Answer to the whole-function question: yes, whole-function replacement of the four PHP functions as named. Follow-up, not this release: sorting across groups at once.",
    "n": 2440,
    "at": "2026-12-10T17:36:25Z"
+  },
+  {
+   "session": "PM task call (280-261210173501)",
+   "id": 280,
+   "done_when": "Release #408's page set compared again passes with /admin/config/identity read as new; a test in tools/piece3-tests/ covers a section missing from the live manifest read as new, and a real drop still fails.",
+   "n": 2441,
+   "at": "2026-12-10T17:36:27Z"
   }
  ],
- "last_n": 2440
+ "last_n": 2441
 }
