@@ -3,16 +3,6 @@
   {
    "id": 286,
    "record": {
-    "kind": "result",
-    "body": "Batch msgbatch_01V1n1PPd4vezE43nYRzeY2s ended 2026-12-04T02:04:21.445030+00:00. Cost for this ticket's jobs: $0.0008. BLANK: 0.\nOutput: research/ai-results/0182-releases/identity/t286id.md.\n[t286id] The fix is to move the \"Who commits\" step above the key check, so git has an identity before any commit can run, including the failure-path incident commit. Nothing else changed.\n\n```yaml\nname: Batch on the record\n# decisions/0182 release 1, ticket #286 (widens move 879). The PM asks (AuditClock::batch \u2192 repository_dispatch 'pm-batch'\n# {jobs, ticket, max_usd, by, batch?}), or a person does (workflow_dispatch). Submit, record it on the ticket, poll with backoff\n# (1, 2, 4\u2026 min, capped at 10, 3 h), fetch, BLANK check, then commit the answers under research/ai-results/<name>/ with\n# the ticket's"
-   },
-   "session": "Batch (msgbatch_01V1n1PPd4vezE43nYRzeY2s)",
-   "n": 965,
-   "at": "2026-12-04T02:04:23Z"
-  },
-  {
-   "id": 286,
-   "record": {
     "kind": "start",
     "body": "Batch msgbatch_014LHwQZXbvBJu2tEoJ5D2xm submitted. Model(s): claude-haiku-5-5. Jobs: t286id2. Estimated cost: $0.00 (--max-usd 0.50)."
    },
@@ -4307,7 +4297,18 @@
    },
    "n": 1364,
    "at": "2026-12-10T00:32:31Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jkZhGGQL7dk8GH5ZB)",
+   "id": 628,
+   "record": {
+    "kind": "decision",
+    "body": "Suggest a change to 0163: draft_max_files default 12, because it is the value the code has used since #604 (one draft touches and carries at most this many files); Tier 4 (COO/CTO) to authorize. Shipped as the default in Thresholds (System Configuration \u2192 Thresholds & gates); a Tier 4 verdict adjusts it there, no release needed.",
+    "role": "Builder"
+   },
+   "n": 1365,
+   "at": "2026-12-10T00:32:34Z"
   }
  ],
- "last_n": 1364
+ "last_n": 1365
 }
