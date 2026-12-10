@@ -4,17 +4,6 @@
    "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
    "id": 228,
    "record": {
-    "kind": "start",
-    "body": "Batch msgbatch_01YBEuwX8aC3xGdzPmB2E2zu submitted 00:42 UTC (job t228, Sonnet 5.5, redraft of the stopped draft; jobs in research/ai-results/w7-wave3-redraft/jobs.jsonl).",
-    "role": "Builder"
-   },
-   "n": 880,
-   "at": "2026-12-04T00:53:26Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-   "id": 228,
-   "record": {
     "kind": "result",
     "body": "Batch msgbatch_01YBEuwX8aC3xGdzPmB2E2zu fetched 00:45 UTC, total cost $0.2076 for four jobs, no BLANK; answer research/ai-results/w7-wave3-redraft/t228.md applied as written.",
     "role": "Builder"
@@ -4303,7 +4292,15 @@
    },
    "n": 1279,
    "at": "2026-12-10T00:06:18Z"
+  },
+  {
+   "session": "PM task call (22-261210000502)",
+   "id": 22,
+   "scope": "app/lib/TaskThread.php, app/admin/control-console.php, website/admin/api.php, website/js/admin-control.js, app/lib/GaugeTasks.php, app/ui/faq.md",
+   "build_brief": "Release 1 of phase 2 only (the thread, no AI), per handoffs/work-queue-phase2.md; Ask Claude (task_assist in AiClient), Start the build and the Gemini public-page read are follow-ups (releases 2 and 3). 1) app/lib/TaskThread.php (new, keeps the big files small): ensure() makes control_gauge_task_posts (task_id, at, tz, who, body); post(), posts() and thread(): staff posts merged with GaugeTasks::history() as system lines and with releases/task-notes.json and task-rulings.json entries, oldest first. 2) app/lib/GaugeTasks.php: a short hook only, history rows carry the kind the thread needs, and report() passes the thread count. 3) app/admin/control-console.php tv_cb_wq_page(): last section Thread, rendered by TaskThread, newest at the foot, post box with data-spell, no browser dialogs. 4) website/admin/api.php: a qpost act beside qstep (line ~260), gated by Access::can, refusing posts on closed tasks, with Pulse thread task:<id> through Notify::send. 5) website/js/admin-control.js: data-wqp=post submit, appends in place via TvAsk. 6) app/ui/faq.md: a short entry on a task's thread. No migration file: the table is created by ensure(), safe twice. Questions: Gemini stays public-only until Jason rules on 0164 \u00a70.8; the PM flags territory 5 (staff messages) at Planning. Tests: the apply session adds tools/ tests for TaskThread (post, order, system lines from History, closed task refused, access) and a 390px check of the thread.",
+   "n": 1280,
+   "at": "2026-12-10T00:06:20Z"
   }
  ],
- "last_n": 1279
+ "last_n": 1280
 }
