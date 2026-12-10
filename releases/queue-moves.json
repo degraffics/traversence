@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (89-261210185502)",
-   "id": 89,
-   "goal": "Gate 2 of research/launch-plan-jan1-2026-11-26.md \u00a73 (new paths pass: one per 1A town, plus Shop, plan-buy, Marketplace-buy in the sandbox) via \u00a74 C.3; protects launch readiness (decisions/0145 \u00a72, 0181 Launch Checklist) and R29 (no test moves real money)",
-   "n": 2818,
-   "at": "2026-12-10T18:56:15Z"
-  },
-  {
    "session": "PM task call (822-261210185502)",
    "id": 822,
    "scope": "app/lib/TaskCall.php::outcome,machinery,blockedZip,onReleaseLive, app/lib/ReleaseWatch.php::onLive",
@@ -4237,7 +4230,15 @@
    },
    "n": 3217,
    "at": "2026-12-10T20:16:20Z"
+  },
+  {
+   "session": "PM task call (708-261210201502)",
+   "id": 708,
+   "scope": "app/lib/ReleaseWatch.php::check,markDelivery, app/lib/DocsRepo.php::saveDelivery",
+   "build_brief": "Answer to the draft's question: the record is deliveries/<zip stem>.json (zip name WITHOUT '.zip', e.g. deliveries/0175-paused.json); top-level keys zip, built_on, recorded, note, status (pending|partial|live), live_in (string), files = map path -> {sha256, live:bool} (a map, never a list; see deliveries.py lines 39, 98-106). Strip a trailing '.zip' from zip_name before building the path; a missing record is a no-op.\nDocsRepo::saveDelivery (new, beside saveRecord): accepts only deliveries/<stem>.json (flat, no '..'), reuses putFile.\nReleaseWatch::check: in the no-mismatch branch (all files compared, none skipped/unread, not staging) call new private markDelivery after the 'checked' state is saved.\nReleaseWatch::markDelivery (new, beside check): read the record fresh via DocsRepo::now; if status is not 'live', set every files[path].live=true, status 'live', live_in 'Release #<id> (byte-checked by the site, sync <sha7>)'; save via saveDelivery. Best effort: errors are error_log'd and noted, never block the check; deliveries.py verify stays the backstop and must accept a record already live (it skips status live).\nOnly files whose sha256 matches the byte-checked file may be marked live; a record listing a file the check did not compare stays unchanged.\nTest (apply session adds, under tools/): a PHP/py test with a fake record in the shape above: all-ok marks live; skipped/unread/staging/missing record/already-live leave it unchanged; saveDelivery rejects subfolders and '..'. faq.md: no visitor-facing change. Follow-up: none.",
+   "n": 3218,
+   "at": "2026-12-10T20:16:22Z"
   }
  ],
- "last_n": 3217
+ "last_n": 3218
 }
