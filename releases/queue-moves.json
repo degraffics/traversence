@@ -4,17 +4,6 @@
    "session": "PM task call (11-261210003502)",
    "id": 11,
    "record": {
-    "kind": "result",
-    "body": "scope and build brief set via queue.py plan",
-    "role": "PM task call"
-   },
-   "n": 1378,
-   "at": "2026-12-10T00:36:15Z"
-  },
-  {
-   "session": "PM task call (11-261210003502)",
-   "id": 11,
-   "record": {
     "kind": "end",
     "body": "plan recorded",
     "role": "PM task call",
@@ -4262,7 +4251,18 @@
    "build_brief": "1 app/lib/FixFollow.php (new): finding()/bucket() moved from control-console.php; onLive(PDO,array $release): staging or non-live does nothing, once per release (key 'ff:<id>' in site_release_settings, own get/put), never throws; re-checks open fix rows (kind fix, cleared_at/undone_at NULL, rel = release zip_name) for dev:<id> gauges only, using ControlGauges::detail('development',id) plus SiteHealth::open; item moved off its bucket or gone = pass -> clearFix; same bucket -> triedFix; rt:/area: rows stay open (follow-up). Returns ONE notice line or ''.\n2 Releases.php::goLive (~l.1551): own try/catch after the ReleaseWatch one, self::note($r,$line,$uid) when non-empty.\n3 GaugeTasks.php: add clearFix and triedFix beside forGauge (ControlLog lines); forGauge unchanged as fallback.\n4 control-console.php: tv_cbg_finding/tv_cbg_bucket become thin wrappers over FixFollow; tv_cbg_dev untouched.\n5 app/ui/faq.md: entry that a requested fix clears itself when its release goes live (check anchors first).\nCaveat: gauges-items.json may be pre-sync at the Live event, so still-failing = 'tried' only. Draft's 1 question (none) answered: nothing to decide. Apply session adds tools test (e.g. tools/fixfollow-tests/test_fixfollow.py): staging skipped, once per release, pass clears, same bucket tried, rt:/area: skipped, throw swallowed.",
    "n": 1777,
    "at": "2026-12-10T08:16:17Z"
+  },
+  {
+   "session": "PM task call (8-261210081502)",
+   "id": 8,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/FixFollow.php, app/lib/Releases.php, app/lib/GaugeTasks.php, app/admin/control-console.php, app/ui/faq.md",
+    "role": "PM task call"
+   },
+   "n": 1778,
+   "at": "2026-12-10T08:16:19Z"
   }
  ],
- "last_n": 1777
+ "last_n": 1778
 }
