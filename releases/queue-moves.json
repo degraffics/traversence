@@ -3,14 +3,6 @@
   {
    "session": "PM task call (3-261210011503)",
    "id": 3,
-   "scope": "app/admin/control-console.php::tv_cb_alarms, app/admin/module-cards.php::tv_mc_zone4, app/lib/Pulse.php::mark, website/admin/api.php",
-   "build_brief": "Ack is final: Undo is removed from every alarm acknowledgement; ControlAlarms::unack() stays (r3a test uses it, no edit to it).\n1. control-console.php::tv_cb_alarms (~l.677): drop the $btn('unack','Undo') branch; acknowledged alarm shows no button and 'Seen by <ack_name>, <time>' (data-tv-time, R27) as its info state line; keep Acknowledge/Seen and the whole-workflow rule; Undo the Resolve stays (an action).\n2. module-cards.php::tv_mc_zone4 (~l.555): when ack_at is set, add no button; show the same 'Seen by \u2026, <time>' line (trip only, never warning).\n3. Pulse.php::mark, case 'undo': remove the alarm:<id> ControlAlarms::unack call (Reopen of the item no longer un-acknowledges; the 'alarms:' group fan-out is unchanged).\n4. website/admin/api.php: delete the $act==='unack' branch (~l.214-216); ack/ackgroup stay.\nTest: apply session adds tools/control-board-tests/no-undo.php (no 'unack' button/act in the board row, module card, Pulse or API; state line present after ack; ControlAlarms::unack still callable).\nFollow-up (too large, 524KB, not in this scope): app/ui/faq.md entry 'acknowledgements have no Undo' (R16), via a separate ticket/part.",
-   "n": 1516,
-   "at": "2026-12-10T01:16:06Z"
-  },
-  {
-   "session": "PM task call (3-261210011503)",
-   "id": 3,
    "record": {
     "kind": "files",
     "body": "app/admin/control-console.php::tv_cb_alarms, app/admin/module-cards.php::tv_mc_zone4, app/lib/Pulse.php::mark, website/admin/api.php",
@@ -4242,7 +4234,20 @@
    },
    "n": 1915,
    "at": "2026-12-10T11:40:05Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 628,
+   "record": {
+    "kind": "incident",
+    "body": "R7: release #476 reassigned $live inside GaugeTasks::queue()'s loop, so advance() saw no live release from ~10:00 to 11:00 UTC; #42/#22 held at Implementation, no verify calls. Evidence: PR #2155, handoffs/ticket-628-queue-advance.md. Action: fixed by #494 ($active); the CTO adds a test that queue() advances a ticket whose release is live.",
+    "role": "CEO",
+    "etype": "session-rule",
+    "eby": "builder session (release #476, #609)"
+   },
+   "n": 1916,
+   "at": "2026-12-10T11:40:20Z"
   }
  ],
- "last_n": 1915
+ "last_n": 1916
 }
