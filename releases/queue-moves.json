@@ -4,18 +4,6 @@
    "session": "PM task call (704-261210225213)",
    "id": 704,
    "record": {
-    "kind": "end",
-    "body": "mockup pushed",
-    "role": "PM task call",
-    "cost_usd": 0.8
-   },
-   "n": 4124,
-   "at": "2026-12-10T22:54:01Z"
-  },
-  {
-   "session": "PM task call (704-261210225213)",
-   "id": 704,
-   "record": {
     "kind": "outcome",
     "body": "Task call 704-261210225213: done \u00b7 mockup #704 revised with all three emails, the run icon top right at 390, darker 14px notes, internal name removed; pushed and recorded. (cost $0.14) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48666764034",
     "role": "PM task call"
@@ -4454,7 +4442,15 @@
    },
    "n": 4523,
    "at": "2026-12-10T23:56:35Z"
+  },
+  {
+   "session": "PM task call (1024-261210235502)",
+   "id": 1024,
+   "scope": "app/lib/crawler/ClusterAdmin.php::merge,undoMerge,repointCluster, app/lib/crawler/ClusterRecluster.php::plan,apply, app/lib/CrawlerIngest.php::resolveMicroClusterId, app/lib/staging-tables.php, app/migrations/2026_12_10_cluster_merge_log.php, website/admin/cluster-tools.php",
+   "build_brief": "Answers #690 draft's questions. ClusterAdmin::merge now DELETEs the from-cluster (against 'never deleted'): it first snapshots the from row (JSON) plus repointed ref ids per table (entities, cluster_overrides, users, user_places, cluster_subgroups) into new table cluster_merge_log (id, from_id, into_id, from_row JSON, refs JSON, merged_at, undone_at, by), then repoints; undoMerge(logId) re-inserts the row with its id and restores refs from the log, sets undone_at. Migration (new, safe twice, information_schema guard per R34) ships in this release with the class entry in staging-tables.php (same release, not a follow-up). repointCluster also records Subgroups moves in the log. ClusterRecluster::plan: besides cluster-auto-NNNNN stubs, groups clusters in one geo-hub with equal displayName(case-insensitive) (the 13+ Tucsons, Phoenix x3, New York, Albuquerque x10; the real area = the lowest-id cluster with a manual/anchored ZIP, never a cluster a person drew being merged away); ZIP-named clusters (name is a ZIP) merge into the cluster owning that ZIP's city. apply calls merge so each carries a log row. CrawlerIngest::resolveMicroClusterId: after the ZIP-coverage check, joins an existing cluster whose displayName equals the ZIP's city in the same geo-hub before seeding a new one. cluster-tools.php: Merge log list with Undo per row (data-confirm), notices box shows the result. Records from merged areas show under the real area. Test the apply session adds: a tools/ test of merge->undoMerge round-trip (rows, refs and id restored, nothing deleted without a log), plan grouping by name, and ingest joining not seeding. 1A's real-area id is read from data at apply time; Tier 4 verdict on #690's 5 checks stays the CIO/CTO's.",
+   "n": 4524,
+   "at": "2026-12-10T23:56:37Z"
   }
  ],
- "last_n": 4523
+ "last_n": 4524
 }
