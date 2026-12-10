@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T08:05:28.421Z",
+ "at": "2026-12-10T08:19:27.663Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -340,9 +340,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "1 app/lib/FixFollow.php (new): bucket(it,find) and finding(it,find) hold the rule moved from control-console.php; onLive(PDO,array $release): string, staging or non-live does nothing, once per release (guard: ReleaseWatch::get/put-style key 'ff:<id>' in site_release_settings, its own get/put since put is private), never throws. Re-checks open fix rows (kind fix, cleared_at/undone_at NULL, rel = release zip_name) only for dev:<id> gauges: now = bucket per item from ControlGauges::detail('development',id) list plus SiteHealth::open findings. Pass (item moved off its row's bucket, or gone from the list = pass, as forGauge already treats an item that left) -> GaugeTasks::clearFix; still same bucket -> triedFix; rt:/area: gauges skipped, rows stay open (follow-up). Returns ONE notice line ('Fix follow-through: n cleared, m still failing') or ''. 2 app/lib/Releases.php::goLive (~line 1552): after the ReleaseWatch try/catch, own try/catch calling FixFollow::onLive, line via self::note($r,line,$uid). 3 app/lib/GaugeTasks.php::clearFix,triedFix beside forGauge: clearFix(pdo,id,rel) sets cleared_at, done_how 'Cleared: its check passed in <rel>', ControlLog line; triedFix keeps the row open, done_how 'Fix tried in <rel>, still failing', ControlLog line; no new column or migration; forGauge's clear stays as the board-open fallback. 4 app/admin/control-console.php::tv_cbg_bucket,tv_cbg_finding,tv_cbg_dev: bucket/finding become thin wrappers calling FixFollow; tv_cbg_dev unchanged in output. Caveat: gauges-items.json is read from the synced repo (hour cache in PageCache), so at the Live event it may be pre-sync; a still-failing result is therefore 'tried', never a final verdict, and the next board open clears by forGauge. Questions answered: ReleaseWatch/ControlGauges are in the live mirror, not needed whole (only detail() is called); vanished item = pass; done_how on an open row is fine, the notice is the release note plus ControlLog. Test: apply session adds tools/ test FixFollow (staging no-op, once per release, pass clears, fail stays open, rt: skipped, never throws, bucket wrapper parity). FAQ entry (app/ui/faq.md) is a follow-up for the apply session, kept out of scope for size.",
+   "build_brief": "1 app/lib/FixFollow.php (new): finding()/bucket() moved from control-console.php; onLive(PDO,array $release): staging or non-live does nothing, once per release (key 'ff:<id>' in site_release_settings, own get/put), never throws; re-checks open fix rows (kind fix, cleared_at/undone_at NULL, rel = release zip_name) for dev:<id> gauges only, using ControlGauges::detail('development',id) plus SiteHealth::open; item moved off its bucket or gone = pass -> clearFix; same bucket -> triedFix; rt:/area: rows stay open (follow-up). Returns ONE notice line or ''.\n2 Releases.php::goLive (~l.1551): own try/catch after the ReleaseWatch one, self::note($r,$line,$uid) when non-empty.\n3 GaugeTasks.php: add clearFix and triedFix beside forGauge (ControlLog lines); forGauge unchanged as fallback.\n4 control-console.php: tv_cbg_finding/tv_cbg_bucket become thin wrappers over FixFollow; tv_cbg_dev untouched.\n5 app/ui/faq.md: entry that a requested fix clears itself when its release goes live (check anchors first).\nCaveat: gauges-items.json may be pre-sync at the Live event, so still-failing = 'tried' only. Draft's 1 question (none) answered: nothing to decide. Apply session adds tools test (e.g. tools/fixfollow-tests/test_fixfollow.py): staging skipped, once per release, pass clears, same bucket tried, rt:/area: skipped, throw swallowed.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 01:37 UTC: PM task call (8-261210013503) was silent on it.",
+   "returned": "Returned to the queue Dec 10, 08:17 UTC: PM task call (8-261210081502) was silent on it.",
    "draft_review": false,
    "help": [
     "Help request (the Project Manager, from run #319, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #8: Request a fix's follow-through: its check runs when the fix goes live, one notice\nStage: Building, idle 9 days. Priority 2. Lane: Project Manager.\nIts gate still needs: its release named.\nIts Unstick ticket, task #333, is idle too.\nDecisions attached: 0176.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else. (no task call: not built yet: it is in building, and a verify call is only for a Live ticket (Implementation or Confirmation), #369.)"
@@ -774,10 +774,10 @@
    "tier": null,
    "build_brief": "Release 1 of phase 2: the Thread section, no AI (Ask Claude, Start the build, Gemini read are follow-ups; faq.md entry in a small follow-up ticket, R16). TaskThread.php (new): ensure() creates control_gauge_task_posts, safe twice; post() refuses an empty body; posts()/thread() merge staff posts with GaugeTasks::history(), oldest first; render() returns the section (data-spell box, TvAsk, data-tv-time). GaugeTasks::history gives each row a kind; report adds a thread count. control-console.php::tv_cb_wq_page: Thread section last, after tv_cb_wq_runs, via TaskThread::render. api.php: new action qpost in the existing qhistory in_array list, and qhistory returns the merged thread. admin-control.js: post button via the wqpSend/wqpLoad pattern, redraw the section. Answers: permission key: no new key, reuse the control tool's ControlBoard::can() check already above those actions (no config.workq.thread). The api.php anchors (qhistory list line 239, qhistory block line 256) occur once each in the live mirror. The apply session adds tools/control-board-tests/thread.php (the folder's plain-php style, README line): ensure twice, post/posts order, history merge, empty body refused. No migration file: ensure() creates the table.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 06:31 UTC: PM task call (22-261210063008) was silent on it.",
-   "draft_review": true,
+   "returned": "Returned to the queue Dec 10, 08:17 UTC: PM task call (22-261210081422) was silent on it.",
+   "draft_review": false,
    "help": [
-    "Help request (the Project Manager, from run #52, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #22: Work queue phase 2\nStage: Building, idle 19 hours. Priority 1. Lane: Project Manager.\nIts gate still needs: its release named.\nIts Unstick ticket, task #329, is idle too.\nDecisions attached: 0179, 0180.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else."
+    "Help request: task call 22-261210081422 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure goes to the escalation flow."
    ],
    "lane": "",
    "ready": true,
@@ -1324,9 +1324,7 @@
    "session": "",
    "returned": "Returned to the queue Dec 10, 07:59 UTC: PM task call (42-261210075503) was silent on it.",
    "draft_review": false,
-   "help": [
-    "Help request (the Project Manager, from run #106, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #42: The migration runner: a data migration is never cleared as already there unrun\nStage: Building, idle 23 hours. Priority 1. Lane: Project Manager.\nIts gate still needs: its release named.\nIts Unstick ticket, task #362, is idle too.\nDecisions attached: 0162.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else."
-   ],
+   "help": [],
    "lane": "",
    "ready": true,
    "priority": 2,
@@ -4442,7 +4440,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -4472,7 +4470,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -4502,7 +4500,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4568,7 +4566,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -4598,7 +4596,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4634,7 +4632,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4670,7 +4668,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5092,7 +5090,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -5212,7 +5210,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ui-ux-reviewer",
@@ -5296,7 +5294,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -6604,7 +6602,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6700,7 +6698,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11410,7 +11408,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -11438,7 +11436,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -11466,7 +11464,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -11494,7 +11492,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -11522,7 +11520,7 @@
    "lane": "customer-service-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -19268,6 +19266,68 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 683 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 684,
+   "at_utc": "2026-12-10T08:14:45Z",
+   "gauge": "area:audit",
+   "build": "",
+   "item": "Release #481 was stopped by the before-and-after check: Access or privacy (0066 included): This test account could sign in before and can't after (member, (sign-in), -)",
+   "what": "Release #481 was stopped by the before-and-after check: Access or privacy (0066 included): This test account could sign in before and can't after (member, (sign-in), -)",
+   "was": "task",
+   "why": "An advocate's view was worse after it (decisions/0179 rule 2's four rules): Access or privacy (0066 included): This test account could sign in before and can't after (member, (sign-in), -). It withdrew itself; nothing on the live site changed. Fix it and send it again. The report: https://github.com/degraffics/traversence/actions/runs/48502462952",
+   "source": "the daily audit (ba:481)",
+   "owner": "system · before-and-after check",
+   "release": "",
+   "ticket": "audit",
+   "stage": "found",
+   "tier": 2,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "",
+   "ready": false,
+   "priority": 4,
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 685,
+   "at_utc": "2026-12-10T08:19:03Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "Release #481 (One organized queue, release 2: the reviewed apply, the Team honours Under revie) withdrew itself: send its fixed build",
+   "what": "Release #481 (One organized queue, release 2: the reviewed apply, the Team honours Under revie) withdrew itself: send its fixed build",
+   "was": "task",
+   "why": "Withdrawn by itself: its checks on staging failed (Before and after (advocates): 12 problems: Access or privacy (0066 included): This test account could sign in before and can't after (member, (sign-in), -) · https://github.com/degraffics/traversence/actions/runs/48502462952). Nothing on the live si Its builder sends a fixed build as a new name (-2) with \"replaces\" (builder-playbook §3). Record: h",
+   "source": "the release watch (#200)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "it-manager",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 685 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
