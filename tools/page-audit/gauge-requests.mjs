@@ -26,6 +26,8 @@ export function shape(gt, now = Date.now()) {   // the report's section as the t
     .map(r => ({ id: r.id, what: r.what, owner: r.owner, tier: r.tier, offered_utc: r.offered_utc || '', at_utc: r.at_utc }));
   // the corrections' tally, trend and the logic each pattern points to: the PM's status report as the gauge (item 9, #612)
   const out = { at: new Date(now).toISOString(), ready_to_run, requests }; if (gt.corrections) out.corrections = gt.corrections;
+  // who did each step (#628 release 1, Jason 2026-12-10): (a) agent, (b) session on a help request, (c) session in an agent's place, per day and role
+  if (gt.steps) out.steps = gt.steps;
   return [out, { at: new Date(now).toISOString(), approvals: gt.approvals || [] }];
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {   // run, not imported by its test
