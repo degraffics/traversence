@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (800-261210172003)",
-   "id": 800,
-   "record": {
-    "kind": "start",
-    "body": "collect: plan step",
-    "role": "PM task call"
-   },
-   "n": 2347,
-   "at": "2026-12-10T17:22:10Z"
-  },
-  {
    "session": "PM task call (86-261210172002)",
    "id": 86,
    "goal": "Keeps Get Local usable for visitors as its listings grow to about 10,000 rows: a candidate Launch Checklist item from 0181 \u00a71 gate 1 (core paths pass as guest and member at 390px; \u00a72 note of 2026-12-03 makes the six gates candidate items); source research/launch-plan-jan1-2026-11-26.md \u00a74 C.7 and decisions/0058 note 2026-11-19 (Get Local's Refine line and Table view column filters).",
@@ -4173,7 +4162,15 @@
    },
    "n": 2746,
    "at": "2026-12-10T18:28:12Z"
+  },
+  {
+   "session": "PM task call (224-261210182503)",
+   "id": 224,
+   "scope": "website/api/search.php, website/js/search-panel.js",
+   "build_brief": "website/api/search.php (the ?removed= branch, ~l.68-71; suggest branch): the staff id reaches SuggestionFlags::remove only when the request is a POST and its token field 'csrf' matches $_SESSION['csrf_token'] by hash_equals; a GET or a bad token still counts the visitor's \u00d7 (null staff, as now), never blocks. The suggest reply gives can_teach staff the session token as 'csrf' (create it if empty, as ai-assist.php does), and session_write_close stays after it. Response::requireCsrf reads only the header, which sendBeacon can't set, so compare the field inline. website/js/search-panel.js (~l.1175, the sendBeacon of removed=): send a POST with the token (FormData field csrf, kept from the last suggest reply's csrf) instead of a bare URL; a visitor has no token and still counts. Test: the apply session adds tools/search-tests/ a PHP-lint/source check that removed-with-staff needs POST+token and a GET with a staff session passes null staff. Follow-up, not here: other staff GET actions on search.php, if any.",
+   "n": 2747,
+   "at": "2026-12-10T18:28:57Z"
   }
  ],
- "last_n": 2746
+ "last_n": 2747
 }
