@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-   "id": 286,
-   "record": {
-    "kind": "result",
-    "body": "CFO Tier 4 changes (move 979) fixed in BatchRun.php and the migration, all seven: (1) the month counts every row (a refused request is booked 0, anything possibly charged keeps its reserve); (2) only a 4xx books 0, a timeout/no answer/5xx keeps the reserve and is an incident; (3) GET_LOCK('tv-batch-cap') makes the cap check, the duplicate check and the reserve one step; (4) a file already out (sending/sent, or sent in the last 10 min) is refused, index ticket_file in the migration; (5) tick closes a row left sending over 5 minutes, keeps its reserve, incident; (6) tick claims each batch (next_at) and the settle is guarded by status='sent', recorded once; (7) gmdate month. Tests added to tools/batch-tests/batchrun_test.php (25 checks pass). Build folder updated; zip held for the re-check.",
-    "role": "Builder"
-   },
-   "n": 980,
-   "at": "2026-12-04T02:20:51Z"
-  },
-  {
    "session": "CFO reviewer (session_01CXLi5gZmy2b9eN4FmMnKCx)",
    "id": 286,
    "record": {
@@ -4313,7 +4302,18 @@
    },
    "n": 1379,
    "at": "2026-12-10T00:36:18Z"
+  },
+  {
+   "session": "PM task call (21-261210003502)",
+   "id": 21,
+   "record": {
+    "kind": "start",
+    "body": "plan step",
+    "role": "PM task call"
+   },
+   "n": 1380,
+   "at": "2026-12-10T00:36:19Z"
   }
  ],
- "last_n": 1379
+ "last_n": 1380
 }
