@@ -3,17 +3,6 @@
   {
    "session": "PM task call (4-261210014002)",
    "id": 4,
-   "record": {
-    "kind": "start",
-    "body": "plan call start",
-    "role": "PM task call"
-   },
-   "n": 1585,
-   "at": "2026-12-10T01:41:04Z"
-  },
-  {
-   "session": "PM task call (4-261210014002)",
-   "id": 4,
    "scope": "app/lib/ControlDiagnose.php, app/lib/ControlRegister.php::dependsOn, app/admin/control-console.php::tv_cb_alarms,tv_cb_diagnose",
    "build_brief": "Diagnose (#4, 0171): one item's dependencies tested outside in; first failing step offers its fix. (1) app/lib/ControlDiagnose.php (new): steps(PDO,id) orders ControlRegister::dependsOn (services/workers, then needs) outside in, each with its stored Preflight::results state (no live calls); first() returns the first non-ok step with its fix from ServiceHealth::fixOf/ControlAlarms::fixOf (R26), or Next when all ok. (2) ControlRegister::dependsOn: append the item's own line last only when it has none; existing order unchanged. (3) control-console.php::tv_cb_alarms adds a Diagnose button per issue (next to its fix) opening the steps in a Peek drawer (data-peek-frame, R24); new tv_cb_diagnose (beside tv_cb_alarms) renders the steps as one task at a time, first failing one with its fix button (R23). Left out: faq.md (524 KB, can't be named as functions) and website/js/admin-control.js (the drawer needs no new JS): follow-up tickets for the R16 FAQ entry. Test: apply session adds tools/control-board-tests/diagnose-steps.php (order outside in, first failing step, all-ok gives Next, dependsOn order unchanged).",
    "n": 1586,
@@ -4244,7 +4233,18 @@
    },
    "n": 1984,
    "at": "2026-12-10T13:47:06Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jTexUzrKFZKEhqX1N)",
+   "id": 890,
+   "record": {
+    "kind": "outcome",
+    "body": "Fixed by release #496 (draft-staging-tables.zip, live and byte-checked in Sync 2026-12-10 13:49 UTC; PRs https://github.com/degraffics/traversence/pull/2160 and /pull/2161): DraftCheck's check sends back a draft whose NEW text makes a table not classed in app/lib/staging-tables.php (a quoted name, a FOLLOWS_LIKE pattern, or the draft's own addition): stale when the register is in scope, else questions the collect call answers; RULES 'R14 staging' (decisions/0165 \u00a73). Evidence: #22's call and corrections-1.zip, both blocked at send by R14. Tests: draftcheck_test 133 passed, planstep_test 48 passed. site-draft-890 is superseded (built on the pre-#495 file).",
+    "role": "Session"
+   },
+   "n": 1985,
+   "at": "2026-12-10T13:49:25Z"
   }
  ],
- "last_n": 1984
+ "last_n": 1985
 }
