@@ -57,6 +57,27 @@ ok($got[1]['ticket'] === 923 && $got[1]['max_turns'] === 40 && $got[1]['minutes'
 TaskCall::$sender = fn ($e, $p) => 'GitHub said 404.';
 ok(TaskCall::send(923, 'apply', 'c', 'a', $b) === 'GitHub said 404.', 'dispatch: GitHub\'s refusal is returned, not hidden');
 
+// #628: a verify call reads the pages its Done when is judged on, and its brief names them
+TaskCall::$sender = function ($e, $p) use (&$got) { $got = [$e, $p]; return ''; };
+$vb = TaskCall::briefFrom($t, 'verify', null, [], '923-1', 'PM task call (923-1)');
+ok(TaskCall::send(923, 'verify', '923-1', 'PM task call (923-1)', $vb) === '' && $got[1]['read'] === 'verify', 'verify: the job reads live-read \'verify\', not \'queue\' alone');
+ok($got[1]['read'] === 'verify' && TaskCall::send(923, 'apply', 'c', 'a', $b) === '' && $got[1]['read'] === '', 'verify: an apply reads nothing live');
+ok(str_contains($vb, 'verify-alarms-') && str_contains($vb, 'verify-scheduler-') && str_contains($vb, 'verify-thresholds-') && str_contains($vb, '"not shown"'), 'verify brief: names the pages live-read/ holds, and says what a part it can\'t see is called');
+// #628: the apply is applied by code, and a send that didn't happen returns its claims
+ok(str_contains($b, 'tools/pm-task/apply_draft.py') && str_contains($b, 'never by hand') && str_contains($b, 'checkout.py release'), 'apply brief: apply_draft.py, and claims returned when nothing was sent');
+ok(!str_contains($vb, 'apply_draft.py'), 'verify brief: no apply line');
+// #628: an apply waits while another release holds a file of its scope (#22's call 22-261210081422)
+$cl = [['path' => 'app/lib/GaugeTasks.php', 'why' => '#609 · queue truth', 'release' => 'queue-review-2.zip', 'session' => 'session_x', 'until' => 1765380000]];
+$h = TaskCall::held(22, ['app/lib/TaskThread.php', 'app/lib/GaugeTasks.php'], $cl);
+ok(str_starts_with($h, 'held: app/lib/GaugeTasks.php is claimed by release queue-review-2.zip until ') && str_contains($h, 'apply-send-blocked'), 'held: another release\'s claim on a scope file holds the apply, named');
+ok(TaskCall::held(22, ['app/lib/TaskThread.php'], $cl) === '', 'held: a claim on another file doesn\'t');
+ok(TaskCall::held(609, ['app/lib/GaugeTasks.php'], $cl) === '', 'held: the ticket\'s own claim ("#609 · …") doesn\'t');
+ok(TaskCall::held(22, ['app/lib/GaugeTasks.php'], null) === '' && TaskCall::held(22, [], $cl) === '', 'held: unreadable claims or no scope hold nothing (send.py still checks)');
+ok(str_contains(TaskCall::held(22, ['app/lib/GaugeTasks.php'], [['path' => 'app/lib/GaugeTasks.php', 'why' => 'x', 'release' => '', 'session' => 'session_y']]), 'session session_y'), 'held: a claim with no release names its session');
+TaskCall::$claims = fn () => $cl;
+ok(TaskCall::claims() === $cl, 'held: the claims seam');
+TaskCall::$claims = null;
+
 // failure
 ok(TaskCall::parseOutcome('Task call 923-1: timeout · the job stopped · run: https://github.com/x') === ['923-1', 'timeout', 'the job stopped · run: https://github.com/x'], 'failure: outcome parsed');
 ok(TaskCall::parseOutcome('started work') === null, 'failure: a non-outcome record is ignored');
