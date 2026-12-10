@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T22:58:30.296Z",
+ "at": "2026-12-10T22:59:49.115Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -5372,18 +5372,38 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "",
-   "session": "PM task call (704-261210225705)",
-   "returned": "Returned to the queue Dec 10, 22:57 UTC: PM task call (704-261210225445) was silent on it.",
+   "session": "PM task call (704-261210225923)",
+   "returned": "Returned to the queue Dec 10, 22:59 UTC: PM task call (704-261210225705) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390, all states, brand CSS, icons. Changes: (1) at 390 the founder_mail_tick tag is clipped ('founder_…, design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390, all states, brand CSS, icons. Changes: (1) at 390 the founder_mail_tick tag is clipped ('founder_mail_tick ·' cut off) next to the Run now icon: let the tag wrap onto its own line; (2) the log table lists a '14:30 Nothing to send' row among sent messages, but the ticket's proof is 'one message sent' and Done when says every kind is one he must act on: drop that row from the log (the Scheduler row already says Nothing to send); (3) the 'Send failed' card has no Run now icon while 'Late' does: show it there too so the recovery is one button."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/704/704-261210225705-1280.png design/mockups/704/704-261210225705-390.png design/mockups/704/704-261210225705.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 704 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/704/704-261210225705-1280.png design/mockups/704/704-261210225705-390.png design/mockups/704/704-261210225705.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 704 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/704/704-261210225705-1280.png design/mockups/704/704-261210225705-390.png design/mockups/704/704-261210225705.html) for the simplicity veto and the brand's voice; record it: queue.py design 704 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/704/704-261210225705-1280.png design/mockups/704/704-261210225705-390.png design/mockups/704/704-261210225705.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 704 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-guest",
+     "name": "Guest advocate (A1)",
+     "ask": "Review the mockup (design/mockups/704/704-261210225705-1280.png design/mockups/704/704-261210225705-390.png design/mockups/704/704-261210225705.html) for the page as a visitor signed out sees it; record it: queue.py design 704 review --role advocate-guest --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -10228,8 +10248,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (879-261210225736)",
-   "returned": "Returned to the queue Dec 10, 22:57 UTC: PM task call (879-261210225501) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:59 UTC: PM task call (879-261210225736) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -14601,8 +14621,26 @@
    }
   ],
   "untyped": {
-   "count": 755,
+   "count": 758,
    "last_day": [
+    {
+     "record": 7234,
+     "ticket": 704,
+     "kind": "outcome",
+     "words": "Task call 704-261210225705: done · mockup revised (tag wraps at 390, \"Nothing to send\" row dropped from log, Run now on…"
+    },
+    {
+     "record": 7232,
+     "ticket": 879,
+     "kind": "incident",
+     "words": "R6: PM task call (879-261210225736) · task #879 · 2026-12-10 22:59 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7227,
+     "ticket": 704,
+     "kind": "incident",
+     "words": "R6: PM task call (704-261210225705) · task #704 · 2026-12-10 22:59 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 7219,
      "ticket": 705,
@@ -14704,24 +14742,6 @@
      "ticket": 862,
      "kind": "outcome",
      "words": "Task call 862-261210224341: failed · five roles passed; the Editor asked for changes (one fallback phrase, a plain glos…"
-    },
-    {
-     "record": 7108,
-     "ticket": 862,
-     "kind": "incident",
-     "words": "R6: PM task call (862-261210224341) · task #862 · 2026-12-10 22:45 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7097,
-     "ticket": 862,
-     "kind": "incident",
-     "words": "R6: PM task call (862-261210224002) · task #862 · 2026-12-10 22:43 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7088,
-     "ticket": 863,
-     "kind": "incident",
-     "words": "R6: PM task call (863-261210224003) · task #863 · 2026-12-10 22:41 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -14747,13 +14767,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2656,
+   "agent": 2661,
    "escalation": 96,
    "substitution": 505,
    "person": 254,
    "governance": 116
   },
-  "agent_share": 0.815,
+  "agent_share": 0.816,
   "days": [
    {
     "day": "2026-11-27",
@@ -14861,7 +14881,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2389,
+    "agent": 2394,
     "escalation": 96,
     "substitution": 237,
     "person": 43,
@@ -14951,7 +14971,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2395,
+    "agent": 2400,
     "escalation": 46,
     "substitution": 346,
     "person": 100,
@@ -15352,7 +15372,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 2201,
+    "agent": 2206,
     "escalation": 46,
     "substitution": 163,
     "person": 32,
