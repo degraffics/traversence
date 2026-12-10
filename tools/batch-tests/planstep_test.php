@@ -50,6 +50,9 @@ $t('… no ask, no call; calls off, no call', DraftCheck::collectDue('', 0, 0, t
 $t('… ' . DraftCheck::COLLECT_PER_DAY . ' per ticket per day (one per draft), no cap a day in all (Jason, 2026-12-09)', DraftCheck::collectDue($NOFILE, DraftCheck::COLLECT_PER_DAY - 1, 1, true) === '' && str_contains(DraftCheck::collectDue($NOFILE, DraftCheck::COLLECT_PER_DAY, 1, true), 'today') && DraftCheck::collectDue($NOFILE, 0, 500, true) === '' && !defined('DraftCheck::COLLECT_DAY_MAX'));
 $t('… a draft\'s questions are a collect task (CEO, 2026-12-09: #11 sat)', DraftCheck::collectDue('Draft needs the Project Manager: It asks 3 question(s): tools/control-board-tests/loads-receipt.php is not among the files. Fill the ticket…', 1, 1, true) === '');
 $t('… a file too large to carry whole is a collect task (#370, #374)', DraftCheck::collectDue('Draft needs the Project Manager: Not drafted: app/lib/Releases.php is 174599 bytes, too large to carry whole. Back to the Project Manager to name the functions or split the ticket.', 1, 1, true) === '');
+$t('scopeFns: path::fn1,fn2 (checkout.py\'s notation) keeps each path\'s functions; a plain path names none (#628)', TaskCall::scopeFns("app/admin/control-console.php::tv_cb_development,tv_cb_site_health\nwebsite/admin/client-order.php::paint, app/lib/Foo.php; app/lib/Releases.php::Releases::reviewed,reviewLead.") === ['app/admin/control-console.php' => ['tv_cb_development', 'tv_cb_site_health'], 'website/admin/client-order.php' => ['paint'], 'app/lib/Releases.php' => ['reviewed', 'reviewLead']], TaskCall::scopeFns("app/admin/control-console.php::tv_cb_development,tv_cb_site_health\nwebsite/admin/client-order.php::paint, app/lib/Foo.php; app/lib/Releases.php::Releases::reviewed,reviewLead."));
+$t('… scopeOf and sitePaths still give the plain paths', TaskCall::scopeOf('app/admin/sections.php::tv_admin_mod_today, app/lib/Foo.php') === ['app/admin/sections.php', 'app/lib/Foo.php'] && DraftCheck::sitePaths('app/admin/sections.php::a,b website/x.php') === ['app/admin/sections.php', 'website/x.php']);
+$t('… the same file twice: its functions joined, each once', TaskCall::scopeFns('app/lib/A.php::x,y and app/lib/A.php::y,z') === ['app/lib/A.php' => ['x', 'y', 'z']]);
 $t('sitePaths: only app/, website/ and trvgo/ files', DraftCheck::sitePaths("app/lib/A.php\nwebsite/b.php, tools/x.py; trvgo/c.php") === ['app/lib/A.php', 'website/b.php', 'trvgo/c.php']);
 
 // 2. draftBatch answers the open ask with one collect call (#372 as live: brief written, no file named, an open ask)
@@ -96,7 +99,11 @@ $t('the next run collects the named files for the batch draft: no ask back to th
 // 5. bounds: one per ticket a day; an ask a collect can't answer; switched off
 $pdo->exec("UPDATE control_gauge_tasks SET session = '' WHERE id = $other");
 $ask($cid, $NOFILE);
-$t('a second ask the same day: no second collect call on that ticket', str_contains(DraftCheck::askCollect($pdo, $cid), 'today'));
+for ($i = 1; $i < DraftCheck::COLLECT_PER_DAY; $i++) {   // its other collect calls of the day, each ended (so none counts as still running)
+    $pdo->exec("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES ($cid, UTC_TIMESTAMP(), 'pm', 'project-manager', 'decision', 'Called a task session (collect, call d$i): repository_dispatch pm-task')");
+    $pdo->exec("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES ($cid, UTC_TIMESTAMP(), 'pm', 'project-manager', 'outcome', 'Task call d$i: done · x')");
+}
+$t('its ' . DraftCheck::COLLECT_PER_DAY . ' collect calls made today: no more on that ticket today', str_contains(DraftCheck::askCollect($pdo, $cid), 'today'));
 $add(374); $ask(374, 'Not drafted: the ticket still lacks Done when. Back to the Project Manager to fill.');
 $sent = []; $w = DraftCheck::askCollect($pdo, 374);
 $t('an ask for Done when gets no collect call', $sent === [] && str_contains($w, 'Project Manager'), $w);
@@ -143,6 +150,19 @@ $t('… past their 20 minutes it starts', $w === '' && count($sent) === 1, $w);
 $pdo->exec("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) SELECT 900 + n, DATE_SUB(UTC_TIMESTAMP(), INTERVAL 30 MINUTE), 'pm', 'project-manager', 'decision', 'Called a task session (collect, call x): repository_dispatch pm-task' FROM (SELECT 1 n UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6 UNION SELECT 7 UNION SELECT 8) z");
 $add(395); $ask(395, $NOFILE);
 $sent = []; $w = DraftCheck::askCollect($pdo, 395);
-$t('twelve collect calls today: no thirteenth', $sent === [] && str_contains($w, 'used (12)'), $w);
+$t('no day cap in all (Jason, 2026-12-09): a thirteenth collect call of the day starts', $w === '' && count($sent) === 1, $w);
+
+// 9. #628 (2026-12-10): a file too large to carry whole is drafted as the functions its plan names (path::fn1,fn2)
+$cb = TaskCall::briefFrom(['id' => 9, 'what' => 'w'], 'collect', null, [], 'c', 'PM task call (c)', 'Draft needs the Project Manager: Not drafted: app/admin/sections.php is 264743 bytes, too large to carry whole.');
+$t('the collect brief says to name a large file\'s functions as path::fn1,fn2 (at most ~6), not a smaller file', str_contains($cb, 'name the functions it changes as path::fn1,fn2 (functions or methods, at most ~6 (the CEO\'s #628 brief') && !str_contains($cb, 'name a smaller file instead'));
+$big = "<?php\n// a large admin page\n\n" . str_repeat("// pad ......................................................................................\n", (int) (DraftCheck::MAX_FILE_BYTES / 90) + 10) . "\nfunction tv_big_one(): string\n{\n    return 'one';\n}\n";
+$bigRead = function (string $p) use ($big) { return $p === 'app/admin/big.php' ? [200, $big] : [404, null]; };
+$add(396, ['in_scope' => 'app/admin/big.php']); $sent = [];
+TeamRunner::draftBatch($pdo, 396, $qOf([396]), $bigRead);
+$t('a large file named without functions: back to the PM, the ask naming path::fn1,fn2', $open(396) === 1 && str_contains(DraftCheck::openAsk($pdo, 396), 'app/admin/big.php::fn1,fn2'), DraftCheck::openAsk($pdo, 396));
+$r = $mv(30, ['session' => 'Builder (session_x)', 'id' => 396, 'scope' => 'app/admin/big.php::tv_big_one']);
+$t('a scope naming its functions is set, said as path::fn, and answers the ask', str_contains($r, 'Plan set: scope app/admin/big.php::tv_big_one') && $open(396) === 0, $r);
+$c = DraftCheck::collect($task(396), DraftCheck::scopeFor($pdo, $task(396)), $bigRead, DraftCheck::fnsFor($pdo, $task(396)));
+$t('… and the draft carries that function as an excerpt, fingerprinted as the whole file', $c['why'] === '' && ($c['files']['app/admin/big.php']['excerpt'] ?? []) === ['tv_big_one'] && $c['files']['app/admin/big.php']['fp'] === DraftCheck::fp($big) && strlen($c['files']['app/admin/big.php']['text']) < 6000, $c['why']);
 
 echo "\nplanstep: $pass passed, $fail failed\n"; exit($fail ? 1 : 0);
