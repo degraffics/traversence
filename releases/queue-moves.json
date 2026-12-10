@@ -5,17 +5,6 @@
    "id": 628,
    "record": {
     "kind": "decision",
-    "body": "Size (Jason: \"Why limit size\"): release 2 of the excerpt build drops the byte gate (MAX_FILE_BYTES 160 KB, MAX_CARRY_BYTES 300 KB). A draft carries its files whole while system words + prompt fit claude-sonnet-5-5's context window (1M tokens, the Models API's max_input_tokens) less its 8000-token answer, counted in bytes (a token is at least one byte, so bytes bound tokens); past it, the largest file with named functions goes to excerpts (path::fn1,fn2). Cost stays bounded by Thresholds ai_month_usd and BatchRun::fastDraft's price check. No new limit set. The 'at most ~6 functions' in the collect brief is wording from the CEO's brief, not enforced; my earlier suggestion to cap it is withdrawn.",
-    "role": "Builder"
-   },
-   "n": 1364,
-   "at": "2026-12-10T00:32:31Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jkZhGGQL7dk8GH5ZB)",
-   "id": 628,
-   "record": {
-    "kind": "decision",
     "body": "Suggest a change to 0163: draft_max_files default 12, because it is the value the code has used since #604 (one draft touches and carries at most this many files); Tier 4 (COO/CTO) to authorize. Shipped as the default in Thresholds (System Configuration \u2192 Thresholds & gates); a Tier 4 verdict adjusts it there, no release needed.",
     "role": "Builder"
    },
@@ -4264,7 +4253,18 @@
    },
    "n": 1763,
    "at": "2026-12-10T07:52:45Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 618,
+   "record": {
+    "kind": "decision",
+    "body": "Queue review (step 3): approved with these changes \u2014 research/ai-results/618-queue-review/proposals.json (batch msgbatch_012jVSqAjT7pMymPPnf75W2E, $3.80). (1) In-flight tickets anchor their group, never replaced: a group that replaces a ticket in the live draft loop (#6, #10, #11, #22, #43, #47, #48, #370, #372, #373) keeps that ticket as the group's ticket (its plan, drafts and review stay) and consolidates the others into it; no new ticket for those groups. (2) Merge overlaps: the two sign-in limiter groups (223,230,233 with 312,315,317,414) into one; the three privacy-check/Unstick loop groups (G1, G2, G3) into one; the two payments-checklist groups (109,110,111 with 429,444; it stays Tier 5 for the live switch) into one; the two ClientOrders money groups (247,248,249,320,321 with 238,250,318,323) into one. (3) Flags: keep open (not done, no evidence of done or exempt): #201, #216, #187, #188, #189, #186, #218, #151, #153, #628 (Tier 4 rulings on the Thresholds defaults and the verify gap still open). Accept as done with evidence: #613 (release #446), #622 (release #452), #624 (release #455), #609 (release #476), #656 (release #469 published 04:11 UTC). Accept retiring the Unstick/privacy children #336, #337, #351, #641, #371, #349, #672. (4) Everything else as proposed: 'already done' needs its cited release; retire as History, never delete (Jason, 2026-12-09). Apply in release 2 (handoffs/queue-review-618/README.md).",
+    "role": "CEO"
+   },
+   "n": 1764,
+   "at": "2026-12-10T07:53:44Z"
   }
  ],
- "last_n": 1763
+ "last_n": 1764
 }
