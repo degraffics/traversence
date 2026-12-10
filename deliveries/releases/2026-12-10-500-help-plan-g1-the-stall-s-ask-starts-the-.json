@@ -1,0 +1,39 @@
+{
+    "id": 500,
+    "title": "Help plan G1: the stall's ask starts the call its stage fits, never a verify before Live",
+    "why": "Help plan G1 (releases/help-plan.json, order 1; handoffs/help-intake-2026-12-10.md). TeamRunner::askHelp answered every stall step's session ask with TaskCall::start(id, 'verify'); TaskCall refuses a verify before Live (#369), so each ask became an open 'Help request (the Project Manager, from run #…) … (no task call: not built yet …)' that no role answers, and TaskCall::decide held the ticket's own calls behind it: 70 tickets. Now (decisions/0182 §2: a session task is only apply, verify or collect) the ask starts the call the ticket's stage fits (TaskCall::stallKind/forStall): collect while its plan ask is open (DraftCheck::askCollect, with its caps), apply at Building with a fetched answer, verify only at Implementation or Confirmation. When none fits, it is said once on the ticket at that stage as the PM's decision ('Stall: no task call'), never a help request. TaskCall::state counts only a failed call's help request and an escalation as holding calls (0182 §2.4); a stall's ask never does, so the 70 tickets' calls resume at once. The open requests themselves are answered by the separate data-fix release help-g1-stall-asks-data.zip. Staff-only pipeline: no page or FAQ change. Tests: tools/queue-dispatch-tests/stall-route.php (24 on MariaDB), tools/pm-task/task-call-test.php, tools/batch-tests planstep/chain/fastlane, tools/queue-tests/queue-advance.php, tools/team-tests/pm-acts.php (its session-ask check updated; its 3 other failures are the same on the live code).",
+    "proposals": "",
+    "zip": "help-g1-stall-route.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TeamRunner.php": {
+            "sha": "dac78ff029410dce3c80b775cd800307dd0b970bfad71773302e8350eab97bfd",
+            "size": 268359,
+            "live_was": "c43db0e55a8d6b22bc5771c4d80fb82beb96e1a591ea33eb22807372e5cba183"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "5b00a1c9026d7da7b86453ec5a8f05ae080a1246e14dd43a0be413d7a2bb81b2",
+            "size": 35492,
+            "live_was": "78e29ca7cdded724292c99ccf0d7c2d35600478d899c609d594967e83258bfc0"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T15:04:15+00:00",
+            "by": 0,
+            "msg": "Uploaded help-g1-stall-route.zip: 2 files."
+        }
+    ]
+}
