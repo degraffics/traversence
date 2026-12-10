@@ -6,12 +6,13 @@ declare(strict_types=1);
 $dir = rtrim($argv[1] ?? '/home/user/traverse-3way-sync/sync-app/lib', '/');
 putenv('TV_TEST=1');
 $w = sys_get_temp_dir() . '/draftcheck-test-' . getmypid() . '/lib'; @mkdir($w, 0777, true);
-copy($dir . '/DraftCheck.php', $w . '/DraftCheck.php');
+copy($dir . '/DraftCheck.php', $w . '/DraftCheck.php'); copy($dir . '/Thresholds.php', $w . '/Thresholds.php');
+file_put_contents($w . '/SearchIndex.php', '<?php final class SearchIndex { public static $s = []; public static function state(PDO $p, string $k): string { return self::$s[$k] ?? ""; } }');
 file_put_contents($w . '/Database.php', '<?php final class Database { public static function t(string $n): string { return $n; } }');
 file_put_contents($w . '/QueueDispatch.php', '<?php final class QueueDispatch { public static function pm(PDO $p): string { return "system · Project Manager"; }
   public static function record(PDO $p, int $id, string $s, string $k, string $b, string $r = "", array $x = []): int { $p->prepare("INSERT INTO control_ticket_sessions (task_id, session, role, kind, body) VALUES (?,?,?,?,?)")->execute([$id, $s, $r, $k, $b]); return (int) $p->lastInsertId(); } }');
 file_put_contents($w . '/Switches.php', '<?php final class Switches { public static $state = "on"; public static function ready(PDO $p): bool { return true; } public static function all(PDO $p): array { return ["draft_review_first" => ["killed" => false, "state" => self::$state]]; } }');
-require $w . '/DraftCheck.php';
+require $w . '/DraftCheck.php'; require $w . '/SearchIndex.php';
 $pass = 0; $fail = 0;
 function ok($c, string $m): void { global $pass, $fail; if ($c) $pass++; else { $fail++; echo "FAIL: $m\n"; } }
 
@@ -34,26 +35,33 @@ ok(str_contains($p, 'fingerprint="' . $c['files']['app/lib/Foo.php']['fp'] . '"'
 ok(str_contains(DraftCheck::formatWords(), 'PLAN:') && str_contains(DraftCheck::formatWords(), '<<<<<<< OLD'), 'the format is told');
 foreach ([['build_brief', '', 'a Brief'], ['done_when', '  ', 'Done when']] as [$k, $v, $m]) { $e = DraftCheck::collect([$k => $v] + $t, ['app/lib/Foo.php']); ok($e['why'] !== '' && str_contains($e['why'], $m) && !$e['retry'] && !$e['files'], "no draft without $m"); }
 ok(str_contains(DraftCheck::collect($t, [])['why'], 'names no file') && str_contains(DraftCheck::collect($t, ['tools/x.py', 'releases/a.json'])['why'], 'names no file'), 'no draft with no site file in the plan');
-$files['app/lib/Big.php'] = str_repeat('x', DraftCheck::MAX_FILE_BYTES + 1); $bw = DraftCheck::collect($t, ['app/lib/Big.php'])['why'];
-ok(str_contains($bw, 'too large to carry whole') && str_contains($bw, 'app/lib/Big.php::fn1,fn2'), 'a file too large to carry whole, no functions named: not drafted, and the refusal names the path::fn1,fn2 syntax');
+$room = DraftCheck::room();
+ok($room === 1000000 - 8000 && DraftCheck::DRAFT_MODEL === 'claude-sonnet-5-5', 'a draft\'s room is its model\'s context window (1M tokens, the Models API) less its answer\'s 8000 tokens, counted in bytes (a token is at least a byte)');
+$files['app/admin/mid.php'] = "<?php\n" . str_repeat("// a 400 KB file, larger than the old 160 KB gate ...........................\n", 5000);
+$mid = DraftCheck::collect($t, ['app/admin/mid.php']); ok($mid['why'] === '' && $mid['files']['app/admin/mid.php']['text'] === $files['app/admin/mid.php'] && !isset($mid['files']['app/admin/mid.php']['excerpt']), 'a file over the old byte gate is carried whole while the draft fits its model (Jason: "Why limit size")');
+$files['app/lib/Big.php'] = str_repeat('x', $room + 1); $bw = DraftCheck::collect($t, ['app/lib/Big.php'])['why'];
+ok(str_contains($bw, 'too large to carry whole') && str_contains($bw, 'app/lib/Big.php::fn1,fn2') && str_contains($bw, 'claude-sonnet-5-5'), 'a draft past its model\'s context window, no functions named: not drafted, and the refusal names the path::fn1,fn2 syntax');
 
 // ---- (a2) a large file carried as its named functions (#628)
-$pad = "\n" . str_repeat("    // filler line to make the file large, never carried ........................................\n", (int) (DraftCheck::MAX_FILE_BYTES / 90)) . "\n";
+$pad = "\n" . str_repeat("    // filler line to make the file large, never carried ........................................\n", (int) ($room / 180)) . "\n";
 $head = "<?php\n// app/admin/huge.php: the head of the file\n";
 $huge = $head . "function tv_one(PDO \$p): string\n{\n    return 'one';\n}\n" . $pad
     . "/**\n * The second: its docblock rides with it.\n */\nfunction tv_two(array \$x): string\n{\n    \$s = '}'; // a brace in a string } and a comment\n    \$h = <<<HTML\n<div>{\$s} }</div>\nHTML;\n    if (\$x) { ?>\n<p>{ unbalanced html</p>\n<?php }\n    return \$s . 'two-unique';\n}\n"
     . $pad . "function tv_three(): string { return 'three'; }\n" . $pad . "final class K {\n    public function tv_two(): int { return 2; }\n}\n";
 $files['app/admin/huge.php'] = $huge;
-ok(strlen($huge) > 2 * DraftCheck::MAX_FILE_BYTES, 'the test file is larger than one file may be carried whole');
+ok(strlen($huge) > $room, 'the test file is larger than the draft model reads');
 $x = DraftCheck::collect($t, ['app/admin/huge.php', 'app/lib/Foo.php'], null, ['app/admin/huge.php' => ['tv_two', 'tv_new'], 'app/lib/Foo.php' => ['a']]);
 $xf = $x['files']['app/admin/huge.php'] ?? [];
 ok($x['why'] === '' && ($xf['excerpt'] ?? null) === ['tv_two'] && ($xf['missing'] ?? null) === ['tv_new'] && ($xf['bytes'] ?? 0) === strlen($huge), 'a large file with named functions is carried as excerpts: ' . $x['why']);
 ok(($xf['fp'] ?? '') === DraftCheck::fp($huge) && $x['ctx']['files']['app/admin/huge.php'] === DraftCheck::fp($huge), 'its fingerprint is the WHOLE file\'s');
 ok(str_contains($xf['text'], '// app/admin/huge.php: the head of the file') && str_contains($xf['text'], ' * The second: its docblock rides with it.') && str_contains($xf['text'], "return \$s . 'two-unique';\n}\n") && str_contains($xf['text'], 'public function tv_two(): int { return 2; }'), 'the head, each definition of the function with its docblock, brace-matched past strings, comments, a heredoc and inline HTML');
-ok(substr_count($xf['text'], 'filler line') < DraftCheck::EXCERPT_HEAD && !str_contains($xf['text'], 'tv_three') && strlen($xf['text']) < 6000 && preg_match('/⋯⋯ lines \d+–\d+ of \d+ not carried ⋯⋯/u', $xf['text']), 'nothing else is carried past the head\'s ' . DraftCheck::EXCERPT_HEAD . ' lines; gaps are marked');
-ok(!isset($x['files']['app/lib/Foo.php']['excerpt']) && $x['files']['app/lib/Foo.php']['text'] === $files['app/lib/Foo.php'], 'a file within the limit is carried whole, functions named or not');
+ok(DraftCheck::lim('draft_excerpt_lines') === 40 && substr_count($xf['text'], 'filler line') < DraftCheck::lim('draft_excerpt_lines') && !str_contains($xf['text'], 'tv_three') && strlen($xf['text']) < 6000 && preg_match('/⋯⋯ lines \d+–\d+ of \d+ not carried ⋯⋯/u', $xf['text']), 'nothing else is carried past the head\'s ' . DraftCheck::lim('draft_excerpt_lines') . ' lines; gaps are marked');
+ok(!isset($x['files']['app/lib/Foo.php']['excerpt']) && $x['files']['app/lib/Foo.php']['text'] === $files['app/lib/Foo.php'], 'only the large file goes to excerpts; a small one stays whole, functions named or not');
+$xb = DraftCheck::collect($t, ['app/admin/huge.php', 'app/lib/Big.php'], null, ['app/admin/huge.php' => ['tv_two']]);
+ok($xb['why'] !== '' && str_contains($xb['why'], 'app/lib/Big.php::fn1,fn2') && !$xb['files'], 'excerpts of one file still too large with another whole: refused, naming the largest file left whole');
 $xp = DraftCheck::prompt($t, $x);
 ok(str_contains($xp, 'excerpt="tv_two"') && str_contains($xp, 'bytes="' . strlen($huge) . '"') && str_contains($xp, 'EXCERPTS: app/admin/huge.php') && str_contains($xp, 'exactly once in the whole file') && str_contains($xp, 'Not in the file yet: tv_new'), 'the prompt labels the excerpts and says OLD blocks occur once in the whole file');
+ok(str_contains(DraftCheck::formatWords(), 'Assumes: …') && str_contains(DraftCheck::formatWords(), 'faq.md are written by the session that applies the draft') && str_contains(DraftCheck::formatWords(), 'only what blocks a correct change') && str_contains(DraftCheck::system(), 'Assumes: …'), 'the format keeps questions to what blocks: tests and faq.md are the apply session\'s, assumptions go in PLAN, OLD matching is the site\'s check (#628, CEO 2026-12-10)');
 ok(str_contains(DraftCheck::formatWords(), 'excerpt=') && str_contains(DraftCheck::formatWords(), 'WHOLE file'), 'the answer format (both lanes\' system words) says the same');
 $mw = DraftCheck::collect($t, ['app/admin/huge.php'], null, ['app/admin/huge.php' => ['tv_nowhere']])['why'];
 ok(str_contains($mw, 'has none of the functions') && str_contains($mw, 'app/admin/huge.php::fn1,fn2') && DraftCheck::collectDue('Draft needs the Project Manager: ' . $mw, 0, 0, true) === '', 'none of the named functions in the file: refused, naming the syntax, and a collect call answers it');
@@ -64,12 +72,19 @@ ok($hchk("    return \$s . 'two-unique';")[0] === 'pass', 'an OLD block from an 
 ok($hchk('    // filler line to make the file large, never carried ........................................')[0] === 'stale', 'an OLD block that occurs many times in the whole file → stale');
 ok($hchk('⋯⋯ lines 7–8 of 9 not carried ⋯⋯')[0] === 'stale', 'a gap line is not the file\'s text → stale');
 $two = DraftCheck::collect($t, ['app/admin/huge.php', 'app/lib/Foo.php'], null, ['app/admin/huge.php' => ['tv_one', 'tv_two', 'tv_three']]);
-ok($two['why'] === '' && strlen($two['files']['app/admin/huge.php']['text']) < 7000, 'the carry limit counts what is carried, not the whole file');
+ok($two['why'] === '' && strlen($two['files']['app/admin/huge.php']['text']) < 7000 && DraftCheck::fits($t, $two), 'what fits is what is carried, not the whole file');
 ok(DraftCheck::blockEnd("function f() { \$r = /[&<>\"']/g; return '}'; } X", 0) === strlen("function f() { \$r = /[&<>\"']/g; return '}'; }") && DraftCheck::blockEnd("abstract function g(): int; X", 0) === strlen('abstract function g(): int;'), 'brace matching skips a JavaScript regex literal; a body-less method ends at its ";"');
 
 $n = DraftCheck::collect($t, ['app/lib/New.php']); ok($n['why'] === '' && $n['files']['app/lib/New.php']['fp'] === 'new' && str_contains(DraftCheck::prompt($t, $n), 'a new file'), 'a new file is carried as new');
 ok(DraftCheck::collect($t, ['app/lib'])['why'] !== '', 'a folder is not a file');
 $fp = DraftCheck::fp($files['app/lib/Foo.php']);
+
+// ---- the limits are Thresholds settings (decisions/0163, 0171; #628)
+foreach (DraftCheck::LIMITS as $k) ok(isset(Thresholds::GATES[$k]) && Thresholds::GATES[$k][1] === 'number', "$k is a setting in the Thresholds register");
+ok(!defined('DraftCheck::MAX_FILE_BYTES') && !defined('DraftCheck::MAX_CARRY_BYTES') && !defined('DraftCheck::MAX_FILES') && !defined('DraftCheck::MAX_DRAFTS') && !defined('DraftCheck::COLLECT_PER_DAY'), 'no limit left only in code');
+SearchIndex::$s['gate:draft_max_files'] = json_encode(['v' => 1, 'by' => 1, 'at' => 'now']); DraftCheck::limits($pdo);
+ok(DraftCheck::lim('draft_max_files') === 1 && str_contains(DraftCheck::collect($t, ['app/lib/Foo.php', 'app/lib/New.php'])['why'], 'at most 1'), 'a setting made in Thresholds is what the draft obeys');
+SearchIndex::$s = []; $mp = new ReflectionProperty(Thresholds::class, 'memo'); $mp->setAccessible(true); $mp->setValue(null, []); DraftCheck::limits($pdo); ok(DraftCheck::lim('draft_max_files') === 12, '… and without one, its default');
 
 // ---- parse
 $good = "PLAN:\n- a() returns 2\nFILES:\napp/lib/Foo.php @ $fp\nCHANGES:\n=== app/lib/Foo.php ===\n<<<<<<< OLD\nreturn 1;\n=======\nreturn 2;\n>>>>>>> NEW\n";
@@ -145,7 +160,7 @@ $R8('decision', 'Draft check: pass — ok'); ok(!DraftCheck::mayDraft($pdo, 8), 
 $src = fn (string $f) => file_get_contents($dir . '/' . $f);
 $br = $src('BatchRun.php'); $tr = $src('TeamRunner.php'); $tc = $src('TaskCall.php'); $qd = $src('QueueDispatch.php'); $gt = $src('GaugeTasks.php'); $sw = $src('Switches.php');
 ok(str_contains($br, 'DraftCheck::onAnswer($pdo, $ticket, $tx)') && str_contains($br, "string \$tag = ''") && str_contains($br, "'site:draft-' . \$ticket . (\$tag"), 'BatchRun checks a settled site draft and names a redraft apart');
-ok(str_contains($tr, 'DraftCheck::collect($t, DraftCheck::scopeFor($pdo, $t), $read, DraftCheck::fnsFor($pdo, $t))') && str_contains($tr, 'DraftCheck::mayDraft($pdo, $id)') && str_contains($tr, 'DraftCheck::backToPm') && str_contains($tr, 'DraftCheck::keepContext') && str_contains($tr, 'public static function draftJob(array $t, ?array $collected = null)') && str_contains($tr, 'DraftCheck::formatWords()'), 'the draft collects first and goes back to the PM when it can\'t');
+ok(str_contains($tr, 'DraftCheck::collect($t, DraftCheck::scopeFor($pdo, $t), $read, DraftCheck::fnsFor($pdo, $t))') && str_contains($tr, 'DraftCheck::mayDraft($pdo, $id)') && str_contains($tr, 'DraftCheck::backToPm') && str_contains($tr, 'DraftCheck::keepContext') && str_contains($tr, 'public static function draftJob(array $t, ?array $collected = null)') && str_contains($tr, "'system' => DraftCheck::system()") && str_contains($tr, "'model' => DraftCheck::DRAFT_MODEL, 'max_tokens' => DraftCheck::DRAFT_OUT_TOKENS"), 'the draft collects first and goes back to the PM when it can\'t');
 ok(str_contains($tc, 'DraftCheck::applyGate($pdo, $id)') && str_contains($tc, 'DraftCheck::startsApply($kind, $body)'), 'TaskCall asks the gate and starts on a pass or approval');
 ok(str_contains($qd, "['outcome', 'result', 'answer', 'decision']"), 'QueueDispatch passes decision records to TaskCall');
 ok(str_contains($gt, "'draft_review' => isset(\$rev[(int) \$r['id']])") && str_contains($sw, "'draft_review_first'") && str_contains($sw, "'on'],\n        'staging_ai'"), 'the PM\'s status carries drafts waiting; the switch is on');
