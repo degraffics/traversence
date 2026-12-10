@@ -3,14 +3,6 @@
   {
    "session": "PM task call (374-261210004003)",
    "id": 374,
-   "scope": "app/lib/Releases.php::rule2,agentGate,tier4Review,tier4Gate,ticketTier",
-   "build_brief": "Today tier4Gate runs only when ReleaseKind::territory() names a territory, so a Tier 3-4 ticket with no territory file publishes unreviewed. All in app/lib/Releases.php (ReleaseKind.php unchanged; scope kept to one file, 175 KB so by function). (1) New ticketTier(pdo, r) beside tier4Review: reads wqticket:<id> from site_release_settings, then control_gauge_tasks.tier for it; 0 when none or unreadable. Also a helper ticketExec returning TeamRoster::laneName(pdo, TeamRoster::lane(pdo, row)) for the ticket lane. (2) rule2 and agentGate: when $t3 is empty and ticketTier is 3 or 4, set $t3 = tier so tier4Gate waits for the recorded verdict. (3) tier4Review: add fail to the verdict regex. (4) tier4Gate: area tier takes its executive from the ticket lane (answers the draft: TIER4_EXEC is a const so it stays untouched; okRole uses the lane executive name, falling back to its Tier 4 executive); on verdict fail call withdrawAs(pdo, r, 0, Withdrawn by itself: its Tier 4 review failed) once (skip when already withdrawn) and return a message saying it was withdrawn. Test the apply session adds: tools/money-review-tests/tier4.php extended: Tier 3 ticket release with no territory is held until a verdict; pass publishes; hold holds; fail withdraws once. Follow-up: Tier 5 rulings unchanged.",
-   "n": 1398,
-   "at": "2026-12-10T00:41:13Z"
-  },
-  {
-   "session": "PM task call (374-261210004003)",
-   "id": 374,
    "record": {
     "kind": "files",
     "body": "app/lib/Releases.php",
@@ -4270,7 +4262,15 @@
    ],
    "n": 1797,
    "at": "2026-12-10T09:07:38Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5iaSU7x1KxfTfvcKLb)",
+   "id": 743,
+   "scope": "app/lib/SystemTickets.php (new), app/migrations/2026-12-10_system_tickets.sql (new), app/lib/ControlAlarms.php, app/lib/Preflight.php, app/lib/DailyReport.php, app/lib/Notify.php (the alarm kinds' words), app/ui/faq.md",
+   "build_brief": "Item 5 (Jason 2026-12-09, extended to alarms): a red pre-flight line opens/updates one ticket, closed when it passes; Pulse keeps only a person's step linked from the ticket; an alarm that recovers by itself is logged and counted in the daily report; one that stays down (tries out, or open control_fix_minutes) or keeps flapping (control_fix_tries times in a day) opens/updates one ticket for its owning role, closed when it clears; live harm (page, search, payments, database) staying down makes it Critical (FounderMail::critical tells Jason once); no alarm emails or pushes Jason; the daily report lists open and unhandled alarm tickets. Notes on 0163 \u00a710 and 0171 \u00a77.",
+   "n": 1798,
+   "at": "2026-12-10T09:07:41Z"
   }
  ],
- "last_n": 1797
+ "last_n": 1798
 }
