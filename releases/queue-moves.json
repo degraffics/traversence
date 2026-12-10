@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (48-261210001003)",
-   "id": 48,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 48-261210001003: done \u00b7 scope (website/admin/client-order.php, app/ui/faq.md) and build brief set on #48 via queue.py plan (cost $0.18) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48437245332",
-    "role": "PM task call"
-   },
-   "n": 1305,
-   "at": "2026-12-10T00:12:15Z"
-  },
-  {
    "session": "PM task call (10-261210001002)",
    "id": 10,
    "record": {
@@ -4280,7 +4269,15 @@
    },
    "n": 1704,
    "at": "2026-12-10T06:41:22Z"
+  },
+  {
+   "session": "PM task call (374-261210064002)",
+   "id": 374,
+   "scope": "app/lib/Releases.php::rule2,agentGate,tier4Review,tier4Gate,ticketTier",
+   "build_brief": "app/lib/Releases.php only, by function. (1) New public static ticketTier(pdo,r) placed directly above tier4Review (which has no docblock, so no anchor clash with agentGate's docblock): reads wqticket:<rid> from site_release_settings, then the task's tier from control_gauge_tasks; 0 when none/unreadable. (2) rule2 and agentGate: when $t3 is '' and ticketTier>=3, set $t3 to a 'ticket-tier' area so tier4Gate holds until the verdict is recorded. (3) tier4Review: verdict regex also accepts fail. (4) tier4Gate: Q1 numeric/ticket-tier area: resolve the executive inside tier4Gate via TeamRoster::laneName(pdo, TeamRoster::lane(pdo, task row)) (lane(pdo,array t), laneName(pdo,string)), falling back to 'its Tier 4 executive'; TIER4_EXEC stays keyed by area names. Q2: a fail verdict withdraws once (flag tier4withdrawn:<rid> in site_release_settings, then withdrawAs(pdo,r,0,reason)) and returns the words. Q3: pass, hold, ruling paths unchanged. Test the apply session adds: tools/money-review-tests/tier4.php cases: Tier 3-4 ticket, no territory, no verdict = held; pass = published; fail = withdrawn once; wrong role does not count. Follow-up: none.",
+   "n": 1705,
+   "at": "2026-12-10T06:41:27Z"
   }
  ],
- "last_n": 1704
+ "last_n": 1705
 }
