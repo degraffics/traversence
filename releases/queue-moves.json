@@ -3,16 +3,6 @@
   {
    "session": "PM task call (900-261210184502)",
    "id": 900,
-   "adrs": [
-    "0180",
-    "0182"
-   ],
-   "n": 2772,
-   "at": "2026-12-10T18:46:43Z"
-  },
-  {
-   "session": "PM task call (900-261210184502)",
-   "id": 900,
    "record": {
     "kind": "result",
     "body": "Gate filled: goal, done-when, adr 0180,0182. Searched decisions/, design/css-theme-brand.md, handoffs/builder-playbook.md \u00a73, queue-moves (#903,#904).",
@@ -4245,7 +4235,18 @@
    "build_brief": "stg-csp.php never calls Staging::guard() or viewer(), so any POST on staging writes the Held ledger (csp). Fix: (1) app/lib/Staging.php: make viewer() public as viewing() (same checks: Apache REMOTE_USER, tv_stg_pass cookie, Basic header vs .htpasswd); keep guard() calling it, unchanged behaviour. (2) website/api/stg-csp.php: after the Staging::here()/POST check, if !Staging::viewing() send 401 with the X-Tv-Stg-Gate: endpoint header and exit before reading the body or StagingGate::record. Browsers send the cached Basic credentials/cookie on same-origin report-uri posts, so real reports still land. No change to StagingGate::csp() or record(). Test the apply session adds: tools/staging-tests/ case (pretend staging; no credentials -> 401 and no csp row in held; valid cookie/htpasswd -> 204 and row written; live -> 404). Follow-up, out of scope: other unauthenticated staging endpoints that skip guard() (audit by scan, separate ticket). Questions: none.",
    "n": 3171,
    "at": "2026-12-10T20:08:39Z"
+  },
+  {
+   "session": "PM task call (237-261210200502)",
+   "id": 237,
+   "record": {
+    "kind": "files",
+    "body": "website/api/stg-csp.php, app/lib/Staging.php",
+    "role": "PM task call"
+   },
+   "n": 3172,
+   "at": "2026-12-10T20:08:40Z"
   }
  ],
- "last_n": 3171
+ "last_n": 3172
 }
