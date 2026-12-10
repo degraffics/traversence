@@ -6,13 +6,13 @@
     "zip": "queue-truth-1d.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-10 06:21:54",
-    "staged_at": null,
+    "staged_at": "2026-12-10 06:21:56",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -80,7 +80,44 @@
     "migrations": [
         "app/migrations/2026-12-10_queue_truth.sql"
     ],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2026-12-10T06:21:57+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "10 checked"
+            ],
+            [
+                "Migrations only add",
+                true,
+                "1 checked"
+            ],
+            [
+                "Data changes have a reason",
+                true,
+                "2026-12-10_queue_truth.sql change rows: Maps each ticket's old priority 1-3 onto item 8's levels (#609, approved 2026-12-09): old 1 to Urgent; 2, 3 and not set to Due where it has a due date, else Routine; nothing becomes Critical by mapping. The old number is kept in priority_was (way back: UPDATE control_gauge_tasks SET priority = prior (a copy of every table they touch is kept first)"
+            ],
+            [
+                "Migrations ran on staging",
+                true,
+                "Ran 2026-12-10_queue_truth.sql"
+            ],
+            [
+                "Pages answer",
+                true,
+                "3 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "4 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2026-12-10T06:17:05+00:00",
@@ -111,6 +148,11 @@
             "at": "2026-12-10T06:21:54+00:00",
             "by": 0,
             "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-10T06:21:57+00:00",
+            "by": 0,
+            "msg": "Put on staging (12 files); its checks passed."
         }
     ]
 }
