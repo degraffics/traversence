@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "new": {
-    "gauge": "area:control-board",
-    "what": "Retire the session manager once 0182 releases 1-6 are live (0182 release 7)",
-    "why": "decisions/0182 (accepted, Jason 2026-12-04 ~01:35 UTC: 'I want to see this pushed through and I will try it live and respond'), build order 7. Its open items become tickets; its chores are in code by then.",
-    "priority": "1",
-    "due": "2026-12-08",
-    "done_when": "No session manager is running; every chore it did is a job or the PM's step; its open items are tickets."
-   },
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "n": 928,
-   "at": "2026-12-04T01:37:24Z"
-  },
-  {
    "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
    "id": 287,
    "withdraw": "Folded into 0182 release 3 (move 924: 'The PM in full command: event triggers, 5-minute backstop, stall by priority, approvals obtained at Tiers 3-5, reconciliation, spending inside set lim\u2026'), accepted 2026-12-04 ~01:35 UTC: stall by priority (P1 1 h, P2 4 h, else 12 h) and event triggers with a 5-",
@@ -4289,7 +4276,18 @@
    "build_brief": "1) app/admin/manifests.php (24KB): add a 'paidledger' section (Ledger) to the config module beside 'register' and 'costs', html renderer tv_admin_mod_paid_ledger, plus one require_once of the new console file at the top (so the 265KB sections.php and 114KB operations-console.php stay untouched).\n2) app/lib/PaidLedger.php (new): PaidLedger::rows(PDO) builds one row per paid account from Operations::register() (caps, cost this month, provider/source words) and Operations::costs() (services spend, plans); fields service, cap, spend, bills (link to the service's billing page from OutsideServices), source ('our count', 'the bill', '.env cap'); each service in its own try so one unreadable row never blanks the table; no duplicate figures, Services::PLANS reused for flat plans; 'paid' = a service with a cap, plan or spend.\n3) app/admin/paid-ledger-console.php (new): tv_admin_mod_paid_ledger(PDO) draws the rows as a table (cards at 390 with tv-bleed, no sideways scroll, brand SVG icons, Bills as an outbound link with data-out), an empty state, and a Copy-by-section hook; read-only, no money moves (R29). PHP 8.0 safe (R37).\nTest: the apply session adds tools/control-board-tests/paid-ledger-test.php: every service in OutsideServices::COMPANIES with a cap, plan or spend appears once; a throwing service leaves the other rows; manifests names the renderer.\nFollow-up (not this release): faq.md entry (524KB file, add by short patch in a later ticket part), and a live-read of the tab.",
    "n": 1327,
    "at": "2026-12-10T00:21:13Z"
+  },
+  {
+   "session": "PM task call (6-261210002003)",
+   "id": 6,
+   "record": {
+    "kind": "files",
+    "body": "app/admin/manifests.php, app/lib/PaidLedger.php, app/admin/paid-ledger-console.php",
+    "role": "PM task call"
+   },
+   "n": 1328,
+   "at": "2026-12-10T00:21:15Z"
   }
  ],
- "last_n": 1327
+ "last_n": 1328
 }
