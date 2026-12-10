@@ -4,16 +4,6 @@
    "id": 286,
    "record": {
     "kind": "result",
-    "body": "Batch msgbatch_01SLvSJ7PdaBiWnozNfdu29r ended 2026-12-04T01:41:25.767779+00:00. Cost for this ticket's jobs: $0.0029. BLANK: 0.\nOutput: research/ai-results/batch-visible-286-tmp/t286tmp.md.\n[t286tmp] **tools/batch/batch.py**\n```python\n#!/usr/bin/env python3\n\"\"\"Claude Batch API runner for sessions (Jason, 2026-11-28: \"Use the batch api now\").\n\nNon-urgent analysis goes here instead of the weekly session allowance: half the API price, paid from the\nAPI credit (agents' budget, Jason #1573/#1574), never from the site's own $40 (AiClient's ai_month_usd).\n\n  python3 tools/batch/batch.py submit jobs.jsonl --max-usd 10     # estimate, refuse over the limit, send\n  python3 tools/batch/batch.py status <batch_id>\n  python3 tools/batch/batch.py fetch <batch_id> --jobs jobs.jsonl --out research/ai-resul"
-   },
-   "session": "Batch (msgbatch_01SLvSJ7PdaBiWnozNfdu29r)",
-   "n": 936,
-   "at": "2026-12-04T01:41:34Z"
-  },
-  {
-   "id": 286,
-   "record": {
-    "kind": "result",
     "body": "Batch msgbatch_013QrFbvoSgME41gbayJcfHE ended 2026-12-04T01:41:30.291053+00:00. Cost for this ticket's jobs: $0.6723. BLANK: 0.\nOutput: research/ai-results/0182-releases/r1/r1-batch-yml-286.md.\n[r1-batch-yml-286] # 0182 release 1, #286 \"Batch on the record\" (widened, move 922): `batch.yml`, the PM's `pm-batch` request, tests\n\n## Read this first\n\n1. **The push won't fire the event, and one part is stopped.** You asked for the commit to be the event. The site listens at `/api/queue-pull.php`, and `queue-ping.yml` calls it when `releases/queue-moves.json` changes on main (from `queue.py`'s header). But `batch.yml` pushes with `GITHUB_TOKEN`, and GitHub never starts another workflow from a push made with that token. So `queue-ping.yml` won't run for this commit.\n   - The fix needs files that aren't attache"
    },
    "session": "Batch (msgbatch_013QrFbvoSgME41gbayJcfHE)",
@@ -4293,7 +4283,18 @@
    "build_brief": "Diagnose (#4, 0171): one item's dependencies tested outside in, first failing step offers its fix. app/lib/ControlDiagnose.php (new): steps(PDO,id) takes ControlRegister::dependsOn (services/workers first, then nd: needs), orders it outside in, reads each line's stored Preflight::result (no live calls); run(PDO,id,step) re-tests one line via Preflight::run; first() returns the first non-ok step with its fix from ServiceHealth::fixOf / ControlAlarms::fixOf (never a dead end, R26), plus Next when ok. app/lib/ControlRegister.php: dependsOn gains the item's own line as the last step only if it has none (small hook, order unchanged for refreshFor). app/admin/control-console.php: Diagnostics view gets a Diagnose panel (renders ControlDiagnose steps, one task at a time per R23; action 'diagnose-step' behind Access::can, read-only retest), and a Diagnose button on each alarm and Paused-now item opening it with that item's id (render hook in the alarm/paused item builders; the file is large so only these hooks, no restructuring). website/js/admin-control.js: opens the panel from the button, marks each step pass/fail/untested, runs the step on tap via TvAsk.busy, stops at the first failure and shows its fix button. app/ui/faq.md: entry for Diagnose from a visitor-staff view. Test the apply session adds: tools/control-board-tests/diagnose-steps.php (order outside in, first failing step carries its fix, all-ok gives none, unknown id gives a message, no write or money call). Follow-up: reverse (inside-out) view and auto-run on alarm open.",
    "n": 1335,
    "at": "2026-12-10T00:21:33Z"
+  },
+  {
+   "session": "PM task call (4-261210002004)",
+   "id": 4,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/ControlDiagnose.php, app/lib/ControlRegister.php, app/admin/control-console.php, website/js/admin-control.js, app/ui/faq.md",
+    "role": "PM task call"
+   },
+   "n": 1336,
+   "at": "2026-12-10T00:21:35Z"
   }
  ],
- "last_n": 1335
+ "last_n": 1336
 }
