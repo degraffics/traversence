@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5ij1f15yiKegULrDkc)",
-   "id": 372,
-   "record": {
-    "kind": "answer",
-    "body": "Help intake r2: call 372-261210173419 failed on its own work. What failed: draft msgbatch_01UQX43GFZau4QKCJ3RikDH9 applied cleanly (5 blocks, app/lib/StagingSync.php and the migration), but the in-scope test tools/tests/staging-tests/collation.php fails 2 of its 7 checks on the applied build: it still asserts the old CONVERT(b.tbl/b.k USING utf8mb4) COLLATE comparisons, and the draft changes no test; nothing was sent (moves 2424-2434). Next step for the agent: the apply call updates collation.php's two checks to the draft's new comparison (aligned column collation, no CONVERT) - tests under tools/ are the apply session's (TaskCall.php 560) - runs it on MariaDB, then sends with send.py. If the draft's comparison is itself wrong, record that as a question for a redraft instead.",
-    "role": "Session"
-   },
-   "n": 2618,
-   "at": "2026-12-10T18:06:05Z"
-  },
-  {
-   "session": "Session (session_01CXLi5ij1f15yiKegULrDkc)",
    "id": 744,
    "record": {
     "kind": "answer",
@@ -4148,7 +4137,18 @@
    },
    "n": 3017,
    "at": "2026-12-10T19:36:17Z"
+  },
+  {
+   "session": "PM task call (754-261210193501)",
+   "id": 754,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 754-261210193501: done \u00b7 #754's gate is filled: a goal citing decisions/0179 orders 6 and 8, a Done when, and decisions 0179, 0171 and 0182 attached. (cost $0.10) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48629858867",
+    "role": "PM task call"
+   },
+   "n": 3018,
+   "at": "2026-12-10T19:37:21Z"
   }
  ],
- "last_n": 3017
+ "last_n": 3018
 }
