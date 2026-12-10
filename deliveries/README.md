@@ -6,7 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `draft-excerpts.zip` | 9f6ce01 Sync: 2026-12-10 00:07 UTC | pending |  | `app/lib/DraftCheck.php`, `app/lib/TaskCall.php`, `app/lib/TeamRunner.php` | Drafts carry a large file's named functions, path::fn1,fn2 (#628). Built on Sync: 2026-12-10 00:07 UTC Sent through git (releases/inbox). |
+| `draft-fit.zip` | 49d6582 Sync: 2026-12-10 00:36 UTC | pending |  | `app/lib/DraftCheck.php`, `app/lib/TaskCall.php`, `app/lib/TeamRunner.php`, `app/lib/Thresholds.php` | Drafts sized by the model's context window, limits in Thresholds, fewer questions (#628). Built on Sync: 2026-12-10 00:36 UTC Sent through git (releases/inbox). |
+| `draft-excerpts.zip` | 9f6ce01 Sync: 2026-12-10 00:07 UTC | live | 49d6582 Sync: 2026-12-10 00:36 UTC |  | Drafts carry a large file's named functions, path::fn1,fn2 (#628). Built on Sync: 2026-12-10 00:07 UTC Sent through git (releases/inbox). |
 | `collect-no-cap.zip` | 369d111 Sync: 2026-12-09 23:59 UTC | live | 9f6ce01 Sync: 2026-12-10 00:07 UTC |  | Collect calls: no daily cap; running = no outcome yet (#628; Jason 2026-12-09: 'Yes, remove the cap and fix it'). Built on Sync: 2026-12-09 23:59 UTC Sent through git (releases/inbox). |
 | `carry-bigger.zip` | 721da63 Sync: 2026-12-09 23:36 UTC | live | 369d111 Sync: 2026-12-09 23:59 UTC |  | Drafts carry files up to 160 KB (#628). Built on Sync: 2026-12-09 23:36 UTC Sent through git (releases/inbox). |
 | `collect-questions.zip` | 95274df Sync: 2026-12-09 22:49 UTC | live | 721da63 Sync: 2026-12-09 23:36 UTC |  | Draft questions and too-large files go to a collect call; 3 collects per ticket a day (#628). Built on Sync: 2026-12-09 22:49 UTC Sent through git (releases/inbox). |
