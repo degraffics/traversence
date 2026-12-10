@@ -4,17 +4,6 @@
    "session": "PM task call (832-261210221002)",
    "id": 832,
    "record": {
-    "kind": "question",
-    "body": "Design: no page changes. #832's Done when (the alarm clears, is not raised again for a day, the ticket closes by itself) is a fix to the guide_live_tick job (Scheduler.php, every 15 min, 60 s limit) and its alarm. It changes nothing a person sees on /admin/config/control, and the words name no new state or control to draw; the Project Manager decides (queue.py design 832 notpage --note \u2026)",
-    "role": "PM task call"
-   },
-   "n": 3866,
-   "at": "2026-12-10T22:11:06Z"
-  },
-  {
-   "session": "PM task call (832-261210221002)",
-   "id": 832,
-   "record": {
     "kind": "result",
     "body": "Nothing drawn: ticket changes no page",
     "role": "PM task call"
@@ -4404,7 +4393,15 @@
    },
    "n": 4265,
    "at": "2026-12-10T23:21:29Z"
+  },
+  {
+   "session": "PM task call (957-261210232003)",
+   "id": 957,
+   "scope": "app/admin/control-console.php, website/js/admin-control.js, app/ui/faq.md",
+   "build_brief": "control-console.php::tv_cb_wq_trow adds row fields entered (ticket's own created time t.at, ISO) and sort.entered, plus isNew (entered under 24h and not yet opened by this viewer is client-side); ::tv_cb_wq_list accepts sort key entered (add to the allowed list; newest = dir desc). admin-control.js: WQ_COLS gains Entered (sortable, data-tv-time painted via TvTime.fmt in viewer zone, R27) and a New badge beside the title for entered under 24h; wqReload compares ids to the last seen (localStorage tv-wq-seen) and TvAsk.say a notice 'N new tickets entered' with a link to sort by newest; refresh within a minute by the existing reload. Phone 390: card shows 'Entered <time>' in .wq-cm and badge, no sideways scroll. faq.md: add entry on New badge and Entered sort. Test: apply session adds tools test (php row fields + sort entered ordering) and a 1280/390 browser check. Follow-up: a Done-section entered column left out.",
+   "n": 4266,
+   "at": "2026-12-10T23:21:35Z"
   }
  ],
- "last_n": 4265
+ "last_n": 4266
 }
