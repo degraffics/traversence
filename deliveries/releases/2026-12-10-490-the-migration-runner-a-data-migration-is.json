@@ -1,0 +1,44 @@
+{
+    "id": 490,
+    "title": "The migration runner: a data migration is never cleared as already there unrun (#42)",
+    "why": "A migration file counts as run only by its own db_updates_log entry (ok, same hash). A file that only makes tables, columns or indexes is also cleared when all it makes exist; a file that inserts, replaces, updates or deletes rows is never cleared because its tables exist. The 'already there' catch on 1050/1060/1061/1091 no longer clears a data file: it records the failure. Source: batch fast-42-261210075919. Tests: php -l on the three files and DbCopies::writesData on insert/replace/create/comment cases.",
+    "proposals": "",
+    "zip": "r42-migration-log-only.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/sections.php": {
+            "sha": "8c3ecfdfc79f85fb98823c56f50d98652cc28070731cdf9cc726ba24bd505072",
+            "size": 264880,
+            "live_was": "9b90f8f6020f3220d48e070dd22f2245d21d8732cf429e17e89eef2f3d91344d"
+        },
+        "app/lib/DbUpdates.php": {
+            "sha": "5f05614e44587ef0824ea86b66b9e48b7892b064f516f780ada02934efd6efb1",
+            "size": 14654,
+            "live_was": "6eeeea11e1821d1948640aecaff490712abd1672b6688f763174e7a5e9726b2a"
+        },
+        "app/lib/DbCopies.php": {
+            "sha": "3ea6f5295ed37af05cbbe2b7d1da74208e5f1b6a024dd65e56f42dafc28524b7",
+            "size": 17576,
+            "live_was": "956479fe55f1ed91a36a590bbf8b63d859ac22f48af1a26bc42f6e452f5e6265"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T09:59:02+00:00",
+            "by": 0,
+            "msg": "Uploaded r42-migration-log-only.zip: 3 files."
+        }
+    ]
+}
