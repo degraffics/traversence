@@ -3,14 +3,6 @@
   {
    "session": "PM task call (11-261210004003)",
    "id": 11,
-   "scope": "app/lib/ControlLedger.php::counts, app/lib/crawler/OpenLoads.php::batch,geofabrikBatch",
-   "build_brief": "OpenLoads::batch: init $touched before the loop; add rows fold() merged go to skipped; listed rows (same/covered) still stage (R11) but count only in listed, so staged=(staged+auto_imported)-listed floored 0; rows sent minus those stage() took (incl. its already_known list) go to skipped, so received = listed+closed+staged+skipped. Reply keys and open_loads insert unchanged. geofabrikBatch: cap kept at seen. ControlLedger::counts: add a loads-receipt branch beside the W0 one when the answer has seen and staged: stored=listed, updated=closed, review=staged, refused=skipped, receipt=true; geofabrik {seen,kept}: stored=kept, refused=seen-kept. website/api/crawl/loads.php relays the answer, no change, so left out of scope. Draft answers: (1) yes, the apply session adds tools/control-board-tests/loads-receipt.php modelled on the W0 receipt test, asserting counts add up for 100 received/80 accounted. Follow-up: the over-2000-rows mismatch stays as is, a later ticket.",
-   "n": 1404,
-   "at": "2026-12-10T00:41:30Z"
-  },
-  {
-   "session": "PM task call (11-261210004003)",
-   "id": 11,
    "record": {
     "kind": "files",
     "body": "app/lib/ControlLedger.php, app/lib/crawler/OpenLoads.php",
@@ -4261,7 +4253,18 @@
    },
    "n": 1803,
    "at": "2026-12-10T09:15:02Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 42,
+   "record": {
+    "kind": "decision",
+    "body": "Draft review: approved \u2014 site-draft-42-r3, re-recorded after release #483 (a high-risk draft goes on once an executive's Tier 4 pass is recorded). Review as in move 1773.",
+    "role": "CEO"
+   },
+   "n": 1804,
+   "at": "2026-12-10T09:15:05Z"
   }
  ],
- "last_n": 1803
+ "last_n": 1804
 }
