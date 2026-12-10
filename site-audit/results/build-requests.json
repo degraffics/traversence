@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T22:35:28.633Z",
+ "at": "2026-12-10T22:40:31.720Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -266,6 +266,14 @@
    "at_utc": "2026-11-28T15:00:08Z"
   },
   {
+   "id": 90,
+   "what": "Plans and the Shop buyable end to end: the QR plan and the Maps add-on (F.3)",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-10T22:00:09Z",
+   "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
    "id": 107,
    "what": "Capacity: one test of many visitors at once on staging, W0 paced in busy hours (B.6)",
    "owner": "system · System Architect",
@@ -295,6 +303,14 @@
    "owner": "system · System Architect",
    "tier": 4,
    "offered_utc": "2026-12-10T22:35:03Z",
+   "at_utc": "2026-12-10T08:26:36Z"
+  },
+  {
+   "id": 691,
+   "what": "Laws read from their official sources, so Colorado and Utah open on team-reviewed records",
+   "owner": "system · System Architect",
+   "tier": 3,
+   "offered_utc": "2026-12-10T22:40:03Z",
    "at_utc": "2026-12-10T08:26:36Z"
   },
   {
@@ -1934,12 +1950,12 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Billing.php: add the QR plan (user, 1495/mo, 11940/yr = 8 months, so planPrice/quote get a yearly override instead of x10) and a per-location Maps add-on (setup 12500 once + 5000/mo, listing plans Basic and up) to PLANS/ADDONS, charged via start/addAddon/charge/quote on QuickBooksPay sandbox (R29 guardReal). ShortCodes.php::startTrial,memberPlan: QR plan active when a paid QR subscription exists (trial path stays until billing opens). CartPlans.php::add,groups,pay: accept the QR plan and Maps add-on lines (qty = locations; setup shown as a due-now line). shop/index.php: QR plan (month/year) and Maps cards with Add to cart for the right account. qr/manage.php: Start the QR plan opens the cart/card entry. api/go-codes.php plan_add: pass cycle year and the new items. Test: apply session adds tools/order-tests/test_plans_qr_maps.php (sandbox purchase as test account, order in records, no real money). Follow-up: which items sell Jan 1 is Brief D; Orders listing of subscription orders if the records page needs it.",
-   "session": "PM task call (90-261210223503)",
-   "returned": "Returned to the queue Dec 10, 22:33 UTC: PM task call (90-261210223004) was silent on it.",
+   "build_brief": "Billing.php::PLANS,planPrice,addonPrice,quote,start,addAddon,current: add QR plan (user, 1495/mo, yearly override 11940) and per-location Maps add-on (setup 12500 charged once as its own line at first charge, never at renewal; 5000/mo x locations, prorated like other add-ons; listing plans Basic and up); sandbox only via QuickBooksPay guardReal (R29); current() keeps one live plan per owner but the QR plan is read apart from personal_plus/pro so a user may hold both. ShortCodes.php::memberPlan,startTrial: Billing mirrors a paid QR subscription into member_plans (active on start/renew, canceled on end); memberPlan keeps reading member_plans; trial path stays. CartPlans.php::add,groups,pay: accept QR plan (month/year) and Maps lines (qty=locations, setup as due-now line). shop/index.php: QR plan and Maps cards with Add to cart. qr/manage.php: Start the QR plan opens cart/card entry. api/go-codes.php plan_add: pass cycle and new items. api/plans.php: list the new plan/add-on. Answers to draft questions: setup separate one-time line, add-on prorated; mirror into member_plans, user may hold QR plus personal plan. Test: apply session adds tools/order-tests/test_plans_qr_maps.php (sandbox buy of QR month/year and Maps, order in records). Follow-up: which items sell Jan 1 is Brief D.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:37 UTC: PM task call (90-261210223503) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "hold": "",
    "design_due": [],
@@ -4982,16 +4998,16 @@
    "ticket": "work",
    "stage": "building",
    "tier": 3,
-   "build_brief": "Task #691: Laws read from their official sources, so Colorado and Utah open on team-reviewed records\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #97, #103. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Launch gate 3 (#91; 0181 §1 gate 3): 1A's towns open with guides that passed 0164's checks and a person's read, so Colorado and Utah open once their law records are reviewed against the official text (0164 'Laws read from their sources'; region opens on its team-reviewed record, §J1b)\nDone when: Federal law is read through GovInfo, the eCFR and the Federal Register APIs and state law through the states' official sites; the US, AZ, NM, CO and UT records show as team-reviewed; Jurisdictions::OPENED is removed on the live mirror (J1b).\nDecisions: 0164 The Knowledge Engine: rule book, phases, workflows and sources; 0181 The Jan 1 launch: its gates, its area and the search lock",
-   "session": "PM task call (691-261210223503)",
-   "returned": "Returned to the queue Dec 10, 22:34 UTC: PM task call (691-261210223309) was silent on it.",
+   "build_brief": "New app/lib/LawSources.php: read federal law via GovInfo (USCODE/CFR), eCFR and Federal Register APIs, and state law (AZ, NM, CO, UT) from official state sites; polite and cached (R38); stores citation, official URL, text hash and fetch date. Jurisdictions.php: remove OPENED; regionOpen() then needs US and US-<st> status reviewed (J1b); addLaw() takes the source URL and hash; review() stays a person's step (attorney sign-off). admin/sections.php line ~445: drop the OPENED branch in the status text and show 'read from official source <date>'. Scheduler.php + new scripts/law_sources_tick.php: job that refreshes the sources and reopens a record to draft when the official text changed. Test the apply session adds: tools/ test for LawSources parsing (fixture responses), regionOpen without OPENED, and reopen on text change. Follow-ups outside scope: the migration for source columns (not on the mirror) and the attorney sign-off for US, AZ, NM, CO, UT (a person; gates open only once reviewed).",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:37 UTC: PM task call (691-261210223503) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-10T22:40:03Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -5277,13 +5293,13 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "session": "PM task call (701-261210223502)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:37 UTC: PM task call (701-261210223502) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7320,13 +7336,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (771-261210223502)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:37 UTC: PM task call (771-261210223502) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7353,7 +7369,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7380,7 +7396,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7413,7 +7429,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7440,7 +7456,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7467,7 +7483,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7494,7 +7510,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7521,7 +7537,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7548,7 +7564,7 @@
    "lane": "editorial-director",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7575,7 +7591,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7602,7 +7618,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7629,7 +7645,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7656,7 +7672,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7683,7 +7699,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7716,7 +7732,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7803,7 +7819,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7830,7 +7846,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7944,7 +7960,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7971,7 +7987,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7998,7 +8014,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -8025,7 +8041,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -8052,7 +8068,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -8079,7 +8095,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -8112,7 +8128,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -9818,7 +9834,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (861-261210224002)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -9851,7 +9867,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (862-261210224002)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -9884,7 +9900,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (863-261210224003)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -10788,7 +10804,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -13034,7 +13050,7 @@
    "lane": "editorial-director",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13061,7 +13077,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13088,7 +13104,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13115,7 +13131,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13142,7 +13158,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13169,7 +13185,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -13202,7 +13218,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13229,7 +13245,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13256,7 +13272,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13283,7 +13299,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13310,7 +13326,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13337,7 +13353,7 @@
    "lane": "editorial-director",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13381,12 +13397,12 @@
    "was": "task",
    "why": "queue.py new wrote the goal only as 'goal', which the site uses to find a parent goal ticket; the goal field comes from 'goal_words', so #921, #924 and #925 were made with no goal, held at Planning ('Still missing: a goal'), and their stage moves were refused.",
    "source": "releases/help-plan.json G29; #628",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Task #998: Queue moves: a session's new ticket keeps its goal, so the Planning gate lets it move (help plan G29)\nWhy: queue.py new wrote the goal only as 'goal', which the site uses to find a parent goal ticket; the goal field comes from 'goal_words', so #921, #924 and #925 were made with no goal, held at Planning ('Still missing: a goal'), and their stage moves were refused. (source: releases/help-plan.json G29; #628)\nGoal: A live harm: session tickets are held at Planning although their releases are live (#921, #924, #925)\nDone when: tools/batch-tests/test_queue_new_goal.py passes; #921, #924 and #925 leave Planning; this ticket shows its goal on the site.\nDecisions: 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
    "returned": "",
    "help": [],
@@ -13396,6 +13412,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -14098,6 +14116,39 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 1025,
+   "at_utc": "2026-12-10T22:40:23Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Privacy and 0066 check for task #931: Unstick task #721: Claims verify by the Twilio Verify number; a rep's visit verifies; the personal number leaves the claim page",
+   "what": "Privacy and 0066 check for task #931: Unstick task #721: Claims verify by the Twilio Verify number; a rep's visit verifies; the personal number leaves the claim page",
+   "was": "task",
+   "why": "Check before it ships: No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen; Only its words suggest it (no file, page or table named): a person confirms whether it touches the area at all. Surfa",
+   "source": "the Privacy Guards (privacy check of task #931)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1025 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -14464,8 +14515,62 @@
    }
   ],
   "untyped": {
-   "count": 734,
+   "count": 740,
    "last_day": [
+    {
+     "record": 7077,
+     "ticket": 237,
+     "kind": "incident",
+     "words": "0182: ticket #237 · task #237 · 2026-12-10 22:40 UTC · A fetched batch answer (Dec 10, 21:34 UTC) not applied: no files…"
+    },
+    {
+     "record": 7076,
+     "ticket": 99,
+     "kind": "incident",
+     "words": "0182: ticket #99 · task #99 · 2026-12-10 22:40 UTC · A fetched batch answer (Dec 10, 21:34 UTC) not applied: no files o…"
+    },
+    {
+     "record": 7075,
+     "ticket": 769,
+     "kind": "incident",
+     "words": "0182: ticket #769 · task #769 · 2026-12-10 22:40 UTC · A fetched batch answer (Dec 10, 21:34 UTC) not applied: no files…"
+    },
+    {
+     "record": 7074,
+     "ticket": 43,
+     "kind": "incident",
+     "words": "0182: ticket #43 · task #43 · 2026-12-10 22:40 UTC · A fetched batch answer (Dec 10, 21:34 UTC) not applied: no files o…"
+    },
+    {
+     "record": 7073,
+     "ticket": 865,
+     "kind": "incident",
+     "words": "0182: ticket #865 · task #865 · 2026-12-10 22:40 UTC · No activity for 13.2 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 7065,
+     "ticket": 771,
+     "kind": "incident",
+     "words": "R6: PM task call (771-261210223502) · task #771 · 2026-12-10 22:37 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7056,
+     "ticket": 691,
+     "kind": "incident",
+     "words": "R6: PM task call (691-261210223503) · task #691 · 2026-12-10 22:37 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7048,
+     "ticket": 701,
+     "kind": "incident",
+     "words": "R6: PM task call (701-261210223502) · task #701 · 2026-12-10 22:37 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7043,
+     "ticket": 90,
+     "kind": "incident",
+     "words": "R6: PM task call (90-261210223503) · task #90 · 2026-12-10 22:37 UTC · claim held after the session ended · evidence: h…"
+    },
     {
      "record": 7030,
      "ticket": 851,
@@ -14531,60 +14636,6 @@
      "ticket": 691,
      "kind": "incident",
      "words": "R6: PM task call (691-261210223001) · task #691 · 2026-12-10 22:32 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6968,
-     "ticket": 720,
-     "kind": "incident",
-     "words": "R6: PM task call (720-261210223007) · task #720 · 2026-12-10 22:32 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6963,
-     "ticket": 85,
-     "kind": "incident",
-     "words": "R6: PM task call (85-261210223003) · task #85 · 2026-12-10 22:32 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 6955,
-     "ticket": 690,
-     "kind": "incident",
-     "words": "R6: PM task call (690-261210223003) · task #690 · 2026-12-10 22:32 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6940,
-     "ticket": 844,
-     "kind": "incident",
-     "words": "0182: ticket #844 · task #844 · 2026-12-10 22:30 UTC · No activity for 13 hours at Planning (Priority 4: its stall time…"
-    },
-    {
-     "record": 6939,
-     "ticket": 836,
-     "kind": "incident",
-     "words": "0182: ticket #836 · task #836 · 2026-12-10 22:30 UTC · No activity for 13 hours at Planning (Priority 4: its stall time…"
-    },
-    {
-     "record": 6938,
-     "ticket": 835,
-     "kind": "incident",
-     "words": "0182: ticket #835 · task #835 · 2026-12-10 22:30 UTC · No activity for 13 hours at Planning (Priority 4: its stall time…"
-    },
-    {
-     "record": 6937,
-     "ticket": 834,
-     "kind": "incident",
-     "words": "0182: ticket #834 · task #834 · 2026-12-10 22:30 UTC · No activity for 13 hours at Planning (Priority 4: its stall time…"
-    },
-    {
-     "record": 6936,
-     "ticket": 833,
-     "kind": "incident",
-     "words": "0182: ticket #833 · task #833 · 2026-12-10 22:30 UTC · No activity for 13 hours at Planning (Priority 4: its stall time…"
-    },
-    {
-     "record": 6918,
-     "ticket": 841,
-     "kind": "incident",
-     "words": "R6: PM task call (841-261210222503) · task #841 · 2026-12-10 22:26 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -14610,13 +14661,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2534,
+   "agent": 2554,
    "escalation": 96,
    "substitution": 505,
    "person": 251,
    "governance": 116
   },
-  "agent_share": 0.808,
+  "agent_share": 0.81,
   "days": [
    {
     "day": "2026-11-27",
@@ -14724,7 +14775,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2267,
+    "agent": 2287,
     "escalation": 96,
     "substitution": 237,
     "person": 40,
@@ -14814,7 +14865,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2273,
+    "agent": 2293,
     "escalation": 46,
     "substitution": 346,
     "person": 99,
@@ -15215,7 +15266,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 2079,
+    "agent": 2099,
     "escalation": 46,
     "substitution": 163,
     "person": 31,
