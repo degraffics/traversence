@@ -106,9 +106,10 @@
    ],
    "done_check": "build-requests.json shows no help entry ending \"(no task call: not built yet ...)\", \"not Ready to run\" or \"waiting on the Project Manager's help request\"; a live read of control_ticket_sessions searched \"not built yet\" finds no row newer than the release; the next stall on a Planning ticket records a collect call, not a question; tests in tools/queue-dispatch-tests cover the routing.",
    "returns_to_pm": "Each covered ticket gets an \"answer\" record citing this group and the release that cleared it, which sets its open help requests answered (TaskCall::state counts only unanswered ones); its task-call failures count from that release's Live time (group G3), so the next call starts clean; the session messages the PM lane on #628 with the count cleared.",
-   "state": "taken: session_01CXLi5in1iv1cidPnj5M3Kz",
+   "state": "done: #499 (help-g1-stall-asks-data.zip, live 15:05 UTC) and #500 (help-g1-stall-route.zip, live 16:12 UTC, Sync 16:13 byte-checked)",
    "order": 1,
-   "route": "build session(s) by plan"
+   "route": "build session(s) by plan",
+   "result": "2026-12-10, session_01CXLi5in1iv1cidPnj5M3Kz (handoffs/2026-12-10-help-g1.md): askHelp's refused-verify help requests on G1's tickets 96 on 70 tickets -> 0 (build-requests.json 14:55 vs 16:35 UTC); G1 tickets with any open help request 70 -> 2 (#4 and #367, each a failed call's own request, not this cause); no 'not built yet' row on control_ticket_sessions newer than the release (newest #4005, before it); after #500 the PM's calls started on G1's #4 and #21 (apply, 16:30 UTC); stalled Planning tickets now get one 'Stall: no task call' decision (9 by 16:45 UTC: #697, #698, #700, #708, #727, #755, #756, #759, …), no help request. Left open: #22's run #2546 request (not G1; recorded 14:56-15:17 by the old code, escalated) and #10's run #41 request (cut short, no '(no task call'), neither holds calls now."
   },
   {
    "group": "G2",
