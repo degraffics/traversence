@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5h6TgNtDG8uo3GExZS)",
-   "id": 628,
-   "record": {
-    "kind": "decision",
-    "body": "Correction to move 1989's last line: '09:13 UTC's pass' came from Scheduler::JOBS' description (staging_night_tick, '2:13 am Arizona'), but the pass that raised alarm 2061 ran at 04:45 UTC, so the description's time isn't the run's; the wait's time would come from the Scheduled tasks page's next due, which the verify read now carries. Also found: #843's 'hunk 2 matches 0 times' is what reading OLD blocks as whole lines gives (blocks 2, 3, 5 end mid-line; 2 is the first), the likeliest cause; the session's steps weren't kept, so it's inferred, not cited. From this release on they are (pm-task.yml artifact).",
-    "role": "Session"
-   },
-   "n": 1996,
-   "at": "2026-12-10T14:25:10Z"
-  },
-  {
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "id": 628,
    "record": {
@@ -4269,7 +4258,15 @@
    "done_when": "A fixed build of release #372 (releases-parallel) is live, synced and byte-checked. Two releases that both add faq.md entries publish without waiting on each other (their entries merged into faq.md at publish).",
    "n": 2395,
    "at": "2026-12-10T17:26:18Z"
+  },
+  {
+   "session": "PM task call (877-261210172503)",
+   "id": 877,
+   "scope": "app/lib/DbUpdates.php",
+   "build_brief": "Confirmed live (release #490): DbUpdates::all() marks a file 'run' only by its db_updates_log ok+same hash, or (no row-writing, all tables/columns/indexes present) via DbCopies::writesData; ranAlready() returns false for data files; autoRun()'s 1050/1060/1061/1091 catch skips data files and records the failure. No behaviour change needed. Draft: app/lib/DbUpdates.php only, a comment on all() and autoRun() naming decisions/0162 note 2026-12-10, so #697 can move on. Zip-check refusal (tools/page-audit/zipcheck.py): ruled out, since the runtime now always runs a data file, so a file whose tables exist is harmless, and zipcheck has no live schema. Test: the apply session adds a tools/migration-tests case (a data file with CREATE TABLE IF NOT EXISTS on an existing table plus INSERT stays notrun and runs its inserts). No follow-up.",
+   "n": 2396,
+   "at": "2026-12-10T17:26:19Z"
   }
  ],
- "last_n": 2395
+ "last_n": 2396
 }
