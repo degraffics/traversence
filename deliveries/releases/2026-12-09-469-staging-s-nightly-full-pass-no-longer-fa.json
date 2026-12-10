@@ -1,0 +1,34 @@
+{
+    "id": 469,
+    "title": "Staging's nightly full pass no longer fails on mixed collations",
+    "why": "Staging's nightly full pass failed 3 nights ('illegal mix of collations', StagingSync.php passTable). Every comparison of stg_base's tbl, k and lh with live's values now names utf8mb4_unicode_ci on each side, and ensure() converts any staging table (stg_base, stg_changes, stg_conflicts, pub_journal) that carries another collation, safe to run twice. No visitor-visible change.",
+    "proposals": "",
+    "zip": "fix-367-collation.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/StagingSync.php": {
+            "sha": "ddb52107dc804495b07f6604753f4e318c528a13c028b564f4c44350a069820d",
+            "size": 44579,
+            "live_was": "d797f156bc6d0c06f1ce2e6a8db55dbdda6bb40fa40953222bf5e00e709fe64c"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T02:52:48+00:00",
+            "by": 0,
+            "msg": "Uploaded fix-367-collation.zip: 1 files."
+        }
+    ]
+}
