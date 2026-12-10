@@ -13,7 +13,7 @@ on:
         options: [orders, order, ir0001, w0, board, dashboard, sent, jobs, rows, meta, register, workflows, card, queue, queue-review, preflight, verify]
         default: orders
       order_id:
-        description: "The order's number (for: order), the crawler run's (for: ir0001, default 1290), the search (for: rows), or a service's name (for: card)"
+        description: "The order's number (for: order), the crawler run's (for: ir0001, default 1290), the search (for: rows), a service's name (for: card), or a ticket (for: verify: its releases and sandbox checks, ticket.json)"
         type: string
         default: ''
       table:
@@ -54,6 +54,7 @@ jobs:
           READ: ${{ inputs.read }}
           ORDER_ID: ${{ inputs.order_id }}
           TABLE: ${{ inputs.table }}
+          TICKET: ${{ inputs.read == 'verify' && inputs.order_id || '' }}
           OUT: live-read
           TO_LOG: ${{ inputs.to_log && '1' || '0' }}
         run: node tools/page-audit/live-read.mjs
