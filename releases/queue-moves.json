@@ -3,16 +3,6 @@
   {
    "id": 218,
    "record": {
-    "kind": "start",
-    "body": "Batch msgbatch_01YLpqpCK7wCCicm9ETVCz6P submitted. Model(s): claude-sonnet-5-5. Jobs: rqa-t4-vetted-refusal-recheck. Estimated cost: $0.02 (--max-usd 2.00)."
-   },
-   "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
-   "n": 1048,
-   "at": "2026-12-04T05:47:23Z"
-  },
-  {
-   "id": 218,
-   "record": {
     "kind": "result",
     "body": "Batch msgbatch_01YLpqpCK7wCCicm9ETVCz6P ended 2026-12-04T05:48:42.886829+00:00. Cost for this ticket's jobs: $0.0167. BLANK: 0.\nOutput: research/ai-results/0182-releases/rqa-vetted/rqa-t4-vetted-refusal-recheck.md.\n[rqa-t4-vetted-refusal-recheck] VERDICT: PASS\n\nPass:\n- Releases.php:refusedAtPublish: the demotion to staged applies only to a vetted, unpaused release and clears vetted_by and vetted_at. No unchecked release can go live, and nothing in the diff calls publish().\n- Releases.php:autoPublish: the RuntimeException path now returns refusedAtPublish(). It calls nothing again, so there is no loop. recheck-excerpts.md lists every autoPublish call site: intake (928), checkedByAdvocates on a verdict (1951) and the autopub: key (2020). The key is deleted before the call and is set only while paused. None is a tick re-vetting a staged r"
    },
@@ -4253,7 +4243,18 @@
    },
    "n": 1447,
    "at": "2026-12-10T00:55:49Z"
+  },
+  {
+   "session": "PM task call (367-261210005501)",
+   "id": 367,
+   "record": {
+    "kind": "start",
+    "body": "collect: plan step",
+    "role": "PM task call"
+   },
+   "n": 1448,
+   "at": "2026-12-10T00:55:57Z"
   }
  ],
- "last_n": 1447
+ "last_n": 1448
 }
