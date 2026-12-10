@@ -1,16 +1,6 @@
 {
  "moves": [
   {
-   "id": 292,
-   "record": {
-    "kind": "result",
-    "body": "Batch msgbatch_01P5j9wzbuGcVJe94sg16GeB ended 2026-12-04T01:43:31.360299+00:00. Cost for this ticket's jobs: $0.6605. BLANK: 1 (r2-pm-task-923).\nOutput: research/ai-results/0182-releases/r23/r2-pm-task-923.BLANK.json."
-   },
-   "session": "Batch (msgbatch_01P5j9wzbuGcVJe94sg16GeB)",
-   "n": 942,
-   "at": "2026-12-04T01:45:57Z"
-  },
-  {
    "id": 293,
    "record": {
     "kind": "result",
@@ -4298,7 +4288,18 @@
    },
    "n": 1341,
    "at": "2026-12-10T00:22:19Z"
+  },
+  {
+   "session": "Session (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 628,
+   "record": {
+    "kind": "incident",
+    "body": "0163: limits written into code instead of the Thresholds register (0163 \u00a7workflows, Jason 2026-11-14: budgets, paces and thresholds are admin settings, never only in code; 0171: limits are never written into code). Who: builders of DraftCheck/TaskCall/TeamRunner (#604, #628, plan step move 1190). Evidence: sync-app/lib/DraftCheck.php MAX_FILE_BYTES 40000, MAX_CARRY_BYTES 120000, COLLECT_PER_DAY 1, COLLECT_DAY_MAX 6 then 12; TeamRunner DRAFT_WAIT_MIN 30, one draft a run. Effect: 2026-12-09/10 end-to-end test stalled on each (#11, #42, #367, #370, #374, #48, #22). Action: move every pipeline limit to Thresholds settings; zip check to refuse new hard-coded limits (0163/0171).",
+    "role": ""
+   },
+   "n": 1342,
+   "at": "2026-12-10T00:24:55Z"
   }
  ],
- "last_n": 1341
+ "last_n": 1342
 }
