@@ -1,0 +1,59 @@
+{
+    "id": 514,
+    "title": "Design calls: the UI/UX designer's mockup and the specialists' review as agent calls (#904, #628 R4)",
+    "why": "Rebuilt on the live TaskCall.php of help plan G17 (#510): a mockup call that ends on its one question ends \"asked\" (ASK_KINDS), as scope and collect do. Releases #505 and #507 were withdrawn for the admin rail's count badge, fixed live by #903 (#513). 1. The design gate asks for a mockup at 1280 and 390 from the UI/UX designer (27) and each named specialist's review, and no agent call made or reviewed one: 63 tickets wait on design (help plan G4; Jason's ruling 3, #628 move 1990). 2. TaskCall gains the kinds 'mockup' and 'design-review': the ticket's hold starts the designer's mockup call once its scope is filled; only that running call may record the mockup from git; its outcome starts the review call at once, which reviews as each named specialist; 'changes' start the next mockup, up to Thresholds design_rounds_max (3) rounds, then one help request; every pass brings the PM's approval by rule (DesignGate::autoApprove). 3. Failures count per kind and go help request, then escalation. StepLedger counts each design step (mockup, review, approval) from control_design_reviews as (a) the agent's.",
+    "proposals": "#628 move 1993 R4, releases/help-plan.json G4",
+    "zip": "design-calls-904.zip",
+    "switch": "pm_task_calls",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TaskCall.php": {
+            "sha": "45f4654b7e9d459bd4d163288ca810dd53bf3645318433fb6db58b5118225433",
+            "size": 88097,
+            "live_was": "faa80be6bd3f969011e084bfa06ebb1a4a48d0b18d605230e6b8298202bcce0a"
+        },
+        "app/lib/GaugeTasks.php": {
+            "sha": "f7ce3d3e6850473fa5e8ddb3209e528e8e7da3ac42c9e2fad907d22a18aa2a18",
+            "size": 97585,
+            "live_was": "a6bde8d47bbe3660e1324b94a85d638b869c570af237be205ae4feafa70e6fb7"
+        },
+        "app/lib/StepLedger.php": {
+            "sha": "288341ed28383886439ec5a95a4de7b5c60856a8fb49afaa4c71c9cebf855deb",
+            "size": 9312,
+            "live_was": "55b48e757910645632ea016ae73c48b08ddeeb7ca15f5b317e6504e4c5135d11"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "b83a5dce94623de1336c8927e0e5c8e0d9bbd4a422a4b4c40e0abff1a0cb3e7d",
+            "size": 268511,
+            "live_was": "31ec01b9c93bdf6351805488cefaa97849b17a75b775db92b811e45b39fa7cc9"
+        },
+        "app/lib/Thresholds.php": {
+            "sha": "b3ab7fa83ae8658642a33156d4d43efa575407ac98bf7b34bbd8961874e97d7c",
+            "size": 38147,
+            "live_was": "65eabee73fa21cbb6c1b226633e590f08c9591004fb406c10f16bad9100ff917"
+        },
+        "app/ui/faq.md": {
+            "sha": "360cb23e231d8f4b5167d3fe6eaca9c9d182dc6630a6b63c55e2a5871471afe8",
+            "size": 531821,
+            "live_was": "290b30eeda6df010310fe839ec19a7eec0464c3a5695542d44365abb4ad73f0d"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T19:04:58+00:00",
+            "by": 0,
+            "msg": "Uploaded design-calls-904.zip: 6 files."
+        }
+    ]
+}
