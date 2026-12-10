@@ -1,0 +1,34 @@
+{
+    "id": 470,
+    "title": "An apply call names its release on the ticket, so Live starts its verify call",
+    "why": "End-to-end test, 2026-12-10 04:11 UTC: the agents' first release (#469, ticket #367) went live, but #367 stayed at Building with no release named, so GaugeTasks::advance never moved it to Implementation and Confirmation and no verify call started. The apply call's brief asked only for a 'release' record; the ticket moves on the 'release' move (queue.py release <id> <zip>). The apply brief now asks for that move too. No visitor-visible change.",
+    "proposals": "",
+    "zip": "apply-names-release.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TaskCall.php": {
+            "sha": "069d3ed77db75007266a5324bdf9701436f103f5e0b39d014ad255a9793aa391",
+            "size": 27879,
+            "live_was": "c094527edddeaec1d1bd03c8a5ea29cc666319e119337e0ebb99b53459aa740a"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T04:18:45+00:00",
+            "by": 0,
+            "msg": "Uploaded apply-names-release.zip: 1 files."
+        }
+    ]
+}
