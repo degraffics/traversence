@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "G10 build session (cse_01CXLi5i52tVYwM2SErj5Xyh)",
-   "id": 1014,
-   "stage": "building",
-   "note": "Built on Sync 2026-12-10 22:01 UTC",
-   "n": 3858,
-   "at": "2026-12-10T22:09:19Z"
-  },
-  {
    "session": "PM task call (1013-261210220836)",
    "id": 1013,
    "record": {
@@ -4403,7 +4395,18 @@
    "build_brief": "Live mirror already has the chips (tv_cb_wq_trow ~1835: level, Late, Stalled, Asked-by under the title) and the Priority/Status filters (tv_cb_wq_filters); this release makes the counts equal the rows. control-console.php::tv_cb_wq_filters: Priority levels exclude done/withdrawn but not 'review' rows consistently; give every filter value one shared 'open' test so its count and its list agree; Consolidated (3rd element true) counts from $all['done'], so its rows must be listed from the same set. tv_cb_wq_list: the sec=counts branch counts filters over $open (all non-done sections) while sec rows come per section, so make the toolbar 'N stalled' count use the same $hit/filter test as the rows it lists. tv_cb_wq_trow: chips come only from flags()/level/asked_by, never the status word; check _late/_stalled/_ask/_merged keys feed filters and chips alike. tv_cb_wq_sections: build each _flag once so chip and filter read one value. QueueTruth.php::flags: single source for late/stalled (no second calc in the page). ui/faq.md: update the Work queue entry (chips, filters, counts). Test: apply session adds tools/queue-truth-tests/queue_truth_filter_counts.php (each filter's count == rows listed, Under review/Special request/Consolidated/stalled; chips never in the status word) and re-runs queue_truth_page.php (31/31). Live check at 1280 and 390 after release. Follow-up: none.",
    "n": 4257,
    "at": "2026-12-10T23:21:08Z"
+  },
+  {
+   "session": "PM task call (1012-261210232004)",
+   "id": 1012,
+   "record": {
+    "kind": "files",
+    "body": "app/admin/control-console.php, app/lib/QueueTruth.php, app/ui/faq.md",
+    "role": "PM task call"
+   },
+   "n": 4258,
+   "at": "2026-12-10T23:21:10Z"
   }
  ],
- "last_n": 4257
+ "last_n": 4258
 }
