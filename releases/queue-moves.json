@@ -4,17 +4,6 @@
    "session": "Builder (session_01CXLi5itj48zyBVMLyuGDqK)",
    "id": 744,
    "record": {
-    "kind": "result",
-    "body": "Release #491 (dispatch-ready.zip) Live 2026-12-10, synced (Sync 10:26 UTC) and Dispatcher.php byte-checked against the mirror. Live read 10:33 UTC: the check row is dispatch_runs #1053 (cls 'check'), updated each Routine run. First reading: Ready 42 of 46; longer than the kill timer: staging_carry_tick (longest 1151 s, average 147.5 s, Fast's kill 45 s); not measured: staging_publish_tick, listings_tick, team_audit_tick. team_tick longest 23 s and releases_tick 8 s, inside Fast's 45 s (the Team's lease and the 5-minute backstop unaffected); landmark_photos_tick 85 s and guide_live_tick 153 s inside Routine's 300 s. Plans now forecast run mode (minute jobs each minute, control_tick every 5). Seen, for the next session: the dispatch_fast line itself started no run from 10:18 to 10:29 UTC (12 minutes, around the publish), so the switch-over should also watch the Fast line's own gaps.",
-    "role": ""
-   },
-   "n": 1867,
-   "at": "2026-12-10T10:36:39Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5itj48zyBVMLyuGDqK)",
-   "id": 744,
-   "record": {
     "kind": "end",
     "body": "Stopped here as briefed: part 2 (the switch-over) waits until the check row reads ready after a night and a day. For the switch: the four not-ready jobs stay on their own cron lines (or staging_carry_tick's kill timer becomes a Thresholds setting, suggested for Tier 4); the rest of the list is in handoffs/2026-12-10-sched-dispatch-744.md. Session session_01CXLi5itj48zyBVMLyuGDqK.",
     "role": ""
@@ -4323,7 +4312,18 @@
    },
    "n": 2266,
    "at": "2026-12-10T17:05:59Z"
+  },
+  {
+   "session": "PM task call (700-261210170502)",
+   "id": 700,
+   "record": {
+    "kind": "start",
+    "body": "scope call: filling goal/done-when/adr",
+    "role": "PM task call"
+   },
+   "n": 2267,
+   "at": "2026-12-10T17:06:03Z"
   }
  ],
- "last_n": 2266
+ "last_n": 2267
 }
