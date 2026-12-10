@@ -1,16 +1,6 @@
 {
  "moves": [
   {
-   "id": 368,
-   "adrs": [
-    "0182",
-    "0180"
-   ],
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "n": 1107,
-   "at": "2026-12-04T19:29:21Z"
-  },
-  {
    "id": 369,
    "adrs": [
     "0182",
@@ -4256,7 +4246,18 @@
    "build_brief": "1 app/lib/FixFollow.php (new): onLive(PDO,array $release): string. Open fix rows (kind fix, cleared_at/undone_at NULL, rel = release zip name) are re-checked at once with the state read tv_cbg_dev feeds forGauge as $now (bucket rule as a lib function). Pass: GaugeTasks::clearFix; fail: GaugeTasks::triedFix. Once per release (guard like ReleaseWatch::get/put), never throws, staging does nothing; returns ONE notice line. 2 Releases.php::goLive (~line 1552): try/catch after ReleaseWatch::onLive calling FixFollow::onLive, line added via self::note. 3 GaugeTasks.php: clearFix(id,rel) sets cleared_at, done_how 'Cleared: its check passed in <rel>', ControlLog line; triedFix(id,rel) keeps row open, done_how 'Fix tried in <rel>, still failing'; no new column or migration. 4 control-console.php: tv_cbg_bucket/tv_cbg_finding rule made callable from lib (thin wrappers stay), tv_cbg_dev output unchanged. Notify.php left out: the one notice is the release note plus ControlLog line. Apply session adds a tools/ test for FixFollow (pass clears, fail stays open, live twice notifies once, staging no-op, never throws). Follow-ups: faq.md entry (file too large to name functions), requester push/email via Notify, fix rows with no rel.",
    "n": 1506,
    "at": "2026-12-10T01:11:50Z"
+  },
+  {
+   "session": "PM task call (8-261210011002)",
+   "id": 8,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/FixFollow.php, Releases.php::goLive, GaugeTasks.php, control-console.php::tv_cbg_bucket,tv_cbg_finding,tv_cbg_dev",
+    "role": "PM task call"
+   },
+   "n": 1507,
+   "at": "2026-12-10T01:11:51Z"
   }
  ],
- "last_n": 1506
+ "last_n": 1507
 }
