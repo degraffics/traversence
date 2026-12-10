@@ -3,18 +3,6 @@
   {
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "new": {
-    "gauge": "area:gate-security",
-    "what": "Identify the unused folders public_html/website_b4762934/ and public_html/website_b8a47050/ (outside the site's layout, R13; bots probe them in the error log) and retire them: a backup kept with Undo, then removed from the web root, through the site's cPanel API (R35), never by hand",
-    "why": "Jason 2026-12-09: go ahead with item 7; research/discussions/2026-12-09-batch-stall-and-scheduler.md",
-    "source": "",
-    "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)"
-   },
-   "n": 1187,
-   "at": "2026-12-09T17:48:05Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "new": {
     "gauge": "area:records",
     "what": "A session's message for Jason (releases/batch.json 'messages') reaches the site within minutes: regenerate gauges.json when batch.json changes (a workflow on push), or have FounderMail read the messages directly, instead of waiting for a session to run gauges.py",
     "why": "Jason 2026-12-09: go ahead with item 7; found by release #448's builder",
@@ -4278,7 +4266,18 @@
    "build_brief": "Diagnose (#4, 0171): one item's dependencies tested outside in; first failing step offers its fix. (1) app/lib/ControlDiagnose.php (new): steps(PDO,id) orders ControlRegister::dependsOn (services/workers, then needs) outside in, each with its stored Preflight::results state (no live calls); first() returns the first non-ok step with its fix from ServiceHealth::fixOf/ControlAlarms::fixOf (R26), or Next when all ok. (2) ControlRegister::dependsOn: append the item's own line last only when it has none; existing order unchanged. (3) control-console.php::tv_cb_alarms adds a Diagnose button per issue (next to its fix) opening the steps in a Peek drawer (data-peek-frame, R24); new tv_cb_diagnose (beside tv_cb_alarms) renders the steps as one task at a time, first failing one with its fix button (R23). Left out: faq.md (524 KB, can't be named as functions) and website/js/admin-control.js (the drawer needs no new JS): follow-up tickets for the R16 FAQ entry. Test: apply session adds tools/control-board-tests/diagnose-steps.php (order outside in, first failing step, all-ok gives Next, dependsOn order unchanged).",
    "n": 1586,
    "at": "2026-12-10T01:41:19Z"
+  },
+  {
+   "session": "PM task call (4-261210014002)",
+   "id": 4,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/ControlDiagnose.php, app/lib/ControlRegister.php::dependsOn, app/admin/control-console.php::tv_cb_alarms,tv_cb_diagnose",
+    "role": "PM task call"
+   },
+   "n": 1587,
+   "at": "2026-12-10T01:41:20Z"
   }
  ],
- "last_n": 1586
+ "last_n": 1587
 }
