@@ -1,0 +1,44 @@
+{
+    "id": 465,
+    "title": "Drafts carry a large file's named functions",
+    "why": "End-to-end test, 2026-12-10 00:06-00:12 UTC: the admin pages most tickets touch are 260-370 KB (app/admin/sections.php, website/admin/client-order.php, app/admin/control-console.php, app/lib/Releases.php), over the 160 KB a draft carries whole, so #42, #48, #370 and #374 could never be drafted. A plan's scope may now name a file's functions as path::fn1,fn2 (checkout.py's notation): a file over 160 KB is carried as those functions (each with its docblock, brace-matched) and its first 40 lines, labelled as excerpts; its fingerprint stays the whole file's, and the check still reads the whole file, so an OLD block must occur once in all of it. A large file named without functions is sent back with words naming the syntax, and the collect call's brief says to name them. No visitor-visible change.",
+    "proposals": "",
+    "zip": "draft-excerpts.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DraftCheck.php": {
+            "sha": "64b50cc4a385e9a16f865cc76213efcabd0310311225eec94bcfcb9f72d56924",
+            "size": 51968,
+            "live_was": "0703c1b9c9bd7d3041071c13172eaeb84ef42b79ae81449266283d1e8bf77085"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "47c67a3bc54096a309850d2d68d0da65add798a00c2074fcf92f6549ea19344c",
+            "size": 266674,
+            "live_was": "1077f24237f3bdf1503651738fd3223ccfd2491c7348e103fbde1890b3579094"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "633b5fd11b4bf9017d69ea355e68c52829fa12992118c5e5aa01b11a4acc7c1e",
+            "size": 26442,
+            "live_was": "6b7a0f7a0234505810eee8840b5eed690fd74643f2b7118e2f947c872b2b53f2"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T00:28:29+00:00",
+            "by": 0,
+            "msg": "Uploaded draft-excerpts.zip: 3 files."
+        }
+    ]
+}
