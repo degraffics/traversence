@@ -4,17 +4,6 @@
    "session": "PM task call (4-261210011502)",
    "id": 4,
    "record": {
-    "kind": "result",
-    "body": "Scope and build brief set with queue.py plan; control-console.php named by 2 functions",
-    "role": "PM task call"
-   },
-   "n": 1526,
-   "at": "2026-12-10T01:16:37Z"
-  },
-  {
-   "session": "PM task call (4-261210011502)",
-   "id": 4,
-   "record": {
     "kind": "end",
     "body": "plan recorded",
     "role": "PM task call",
@@ -4255,7 +4244,15 @@
    },
    "n": 1925,
    "at": "2026-12-10T13:20:59Z"
+  },
+  {
+   "session": "PM task call (888-261210132002)",
+   "id": 888,
+   "scope": "app/lib/DraftCheck.php::collect,prompt,check,formatWords",
+   "build_brief": "Type draft-data-shape (Corrections::TYPES names the logic: DraftCheck's collect carries called signatures; a check uses them as typed).\n1. DraftCheck.php: new const SHAPE_RULE and one more RULES entry ['R7 shape', 'A value is used as its signature types it: a function returning an array or ?type is never read as a string, and null is never read as empty (check null, and use count/foreach for lists)', 'decisions/0182 \u00a72.1, Corrections draft-data-shape'].\n2. collect: new helper calledSignatures(text, read) next to collect finds each Class::method( call in the carried files, reads app/lib/Class.php through the mirror, and stores that method's declaration line and its @return docblock line in ctx['sigs'] (capped by draft_excerpt_lines; a class that can't be read is listed as unread, not guessed).\n3. prompt: adds a SIGNATURES CALLED section (class::method, params, return type) before the files; formatWords tells the drafter to use them as typed and to put any unseen signature under PLAN as Assumes.\n4. check: new helper shapeMisuse(changes, sigs) flags NEW text that casts (string), implodes-as-scalar, trim()s or concatenates a call whose signature returns array, or tests empty() on a call that returns ?type, and returns ['questions', 'file: Class::method returns array/null, read as a string/empty'] so the draft goes back with the reason.\nTest (added by the apply session, tools/draft-tests/): shapeMisuse flags (string)Class::list() on an array return and empty() on a nullable return, passes the typed use; collect's ctx carries the signature; prompt shows it. Done-when: named on #888 with that test.\nFollow-up (not here): other task-call steps (review, apply) reading signatures.",
+   "n": 1926,
+   "at": "2026-12-10T13:21:31Z"
   }
  ],
- "last_n": 1925
+ "last_n": 1926
 }
