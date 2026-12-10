@@ -4,17 +4,6 @@
    "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
    "id": 921,
    "record": {
-    "kind": "result",
-    "body": "G21(b) built and live. Verified cause: ReleaseWatch::tick read the 40 oldest live releases of two days, checked or not (ORDER BY id LIMIT 40), so from #483 (live 08:47 UTC, the 41st) no release was byte-checked; sw:483-sw:515 sat at 'asked' (live reads 48636962988, 48638292712; #482 checked 08:27). And the byte check was written only to the release log, never to the release's tickets, where PmCommand::byteChecked looks. Release #516 release-watch-g21b-628.zip: live 20:34 UTC, byte-identical in Sync 20:35 (159366c) and 21:00 (a2d3a33). Each run reads only releases still waiting (oldest first, 12 a run); a byte check records 'Release #n (zip) synced and byte-checked by the site' on each ticket the release carries out; a first mismatch found late asks one more sync before a ticket. Its first run (20:42) byte-checked #483-#494 against c05a7e3; the backlog drains 12 a run (releases_tick runs */21). #42 reached Done 20:42:30 UTC ('Done: r42-migration-log-only.zip is live and byte-checked'). Tests: tools/release-watch-tests/watch.php \u00a711.",
-    "role": "builder"
-   },
-   "n": 3507,
-   "at": "2026-12-10T21:03:43Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
-   "id": 921,
-   "record": {
     "kind": "release",
     "body": "release-watch-g21b-628.zip",
     "role": "builder"
@@ -4284,7 +4273,18 @@
    },
    "n": 3906,
    "at": "2026-12-10T22:16:54Z"
+  },
+  {
+   "session": "PM task call (711-261210221708)",
+   "id": 711,
+   "record": {
+    "kind": "start",
+    "body": "apply batch draft-711",
+    "role": "PM task call"
+   },
+   "n": 3907,
+   "at": "2026-12-10T22:18:01Z"
   }
  ],
- "last_n": 3906
+ "last_n": 3907
 }
