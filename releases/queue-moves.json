@@ -1,21 +1,6 @@
 {
  "moves": [
   {
-   "id": 286,
-   "record": {
-    "kind": "result",
-    "body": "Batch msgbatch_01DexjcqN1voetMDLpExVmBS ended 2026-12-04T05:25:56.417924+00:00. Cost for this ticket's jobs: $0.0098. BLANK: 0.\nOutput: research/ai-results/0182-releases/cfo-286-merge/cfo-t4-286-merge.md.\n[cfo-t4-286-merge] VERDICT: PASS\n\nPass:\n- merge.patch, app/admin/DataMove.php (group 2, 'QuickBooks keys'): the only change is #429's two identity tables, `company_identity` and `company_identity_log`, added to a table list, alongside `qb_connection` and `qb_settings`. This is data-move bookkeeping and adds no code that touches money. It does not alter how payment keys are held. `QuickBooksPay::guardReal()` and the connector refusal in 0180 \u00a74.1 are untouched, and R29 holds.\n- merge.patch, app/lib/staging-tables.php (`NEVER`): the same two tables are added to the never-copied list, so the sealed EIN, its CP 575 "
-   },
-   "spend": {
-    "channel": "batch",
-    "usd": 0.0098,
-    "note": "batch msgbatch_01DexjcqN1voetMDLpExVmBS"
-   },
-   "session": "CFO (4) (system agent, batch)",
-   "n": 1041,
-   "at": "2026-12-04T05:26:07Z"
-  },
-  {
    "session": "CFO (4) (system agent, batch msgbatch_01DexjcqN1voetMDLpExVmBS)",
    "id": 286,
    "record": {
@@ -4265,7 +4250,18 @@
    },
    "n": 1440,
    "at": "2026-12-10T00:51:33Z"
+  },
+  {
+   "session": "PM task call (372-261210005003)",
+   "id": 372,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 372-261210005003: done \u00b7 scope (StagingSync::ensure,passTable plus the new migration) and build brief recorded on #372 via queue.py plan (cost $0.12) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48443210483",
+    "role": "PM task call"
+   },
+   "n": 1441,
+   "at": "2026-12-10T00:52:03Z"
   }
  ],
- "last_n": 1440
+ "last_n": 1441
 }
