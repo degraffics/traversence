@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T19:40:30.825Z",
+ "at": "2026-12-10T19:42:58.776Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -3328,18 +3328,18 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (201-261210194002)",
+   "session": "PM task call (201-261210194240)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 PNGs and mockup.html: components and brand CSS match #186's table, one Decide button, no sideways …, design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/needs-founder/needs-founder-1280.png design/needs-founder/needs-founder-390.png (revision 2, branch claude/201-needs-founder, ad62ab6)) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 201 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390 PNGs and mockup.html: components and brand CSS match #186's table, one Decide button, no sideways scroll, no emoji/breadcrumbs, Site health folded under a count, briefs/holds/Site health findings in Backlog. Changes: (1) The Done-when brief is not drawn: Jason's brief view (one brief at a time, recommended option first, one Decide button, required BRIEF fields shown) must be mocked at 1280 and 390, since Decide opens it. (2) Only the default state is in the PNGs; the empty Needs Founder (#empty), failure (#fail) and recovery states exist only behind hash states in the HTML, so shoot and add them as PNGs at both widths (empty: what Jason sees with 0 complete briefs; failure: Decide that fails, with a way forward per R26). (3) Show the incomplete-brief row (#131) as visibly absent from Needs Founder, which the Backlog row implies but the count '3' vs '1 of 3 waiting' leaves unclear: state whether the 3 counts complete briefs only."
     }
    ],
    "offered_utc": "",
@@ -11522,8 +11522,14 @@
    }
   ],
   "untyped": {
-   "count": 557,
+   "count": 558,
    "last_day": [
+    {
+     "record": 5536,
+     "ticket": 637,
+     "kind": "incident",
+     "words": "0182: ticket #637 · task #637 · 2026-12-10 19:42 UTC · A fetched batch answer (Dec 10, 18:51 UTC) not applied: no files…"
+    },
     {
      "record": 5520,
      "ticket": 754,
@@ -11637,12 +11643,6 @@
      "ticket": 43,
      "kind": "incident",
      "words": "0182: Batch (site) · task #43 · 2026-12-10 19:17 UTC · the submit stopped: nothing was sent · Claude is held: Didn't an…"
-    },
-    {
-     "record": 5365,
-     "ticket": 756,
-     "kind": "incident",
-     "words": "R6: PM task call (756-261210191501) · task #756 · 2026-12-10 19:17 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -11668,13 +11668,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1747,
+   "agent": 1752,
    "escalation": 94,
-   "substitution": 439,
+   "substitution": 453,
    "person": 211,
    "governance": 115
   },
-  "agent_share": 0.766,
+  "agent_share": 0.762,
   "days": [
    {
     "day": "2026-11-27",
@@ -11782,9 +11782,9 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1480,
+    "agent": 1485,
     "escalation": 94,
-    "substitution": 171,
+    "substitution": 185,
     "person": 0,
     "governance": 106
    }
@@ -11872,9 +11872,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1489,
+    "agent": 1494,
     "escalation": 44,
-    "substitution": 296,
+    "substitution": 308,
     "person": 68,
     "governance": 55
    },
@@ -11882,7 +11882,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 17,
-    "substitution": 42,
+    "substitution": 44,
     "person": 14,
     "governance": 21
    },
@@ -12273,9 +12273,9 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1295,
+    "agent": 1300,
     "escalation": 44,
-    "substitution": 113,
+    "substitution": 125,
     "person": 0,
     "governance": 48
    },
@@ -12284,7 +12284,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 17,
-    "substitution": 14,
+    "substitution": 16,
     "person": 0,
     "governance": 20
    },
@@ -12326,6 +12326,104 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 864,
+    "at_utc": "2026-12-10T19:42:41Z",
+    "who": "TaskCall (session_01CXLi5i6UTRpDVad5k7ftBj)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 802,
+    "at_utc": "2026-12-10T19:42:41Z",
+    "who": "TaskCall (session_01CXLi5i6UTRpDVad5k7ftBj)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 801,
+    "at_utc": "2026-12-10T19:42:41Z",
+    "who": "TaskCall (session_01CXLi5i6UTRpDVad5k7ftBj)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 800,
+    "at_utc": "2026-12-10T19:42:41Z",
+    "who": "TaskCall (session_01CXLi5i6UTRpDVad5k7ftBj)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 761,
+    "at_utc": "2026-12-10T19:42:41Z",
+    "who": "TaskCall (session_01CXLi5i6UTRpDVad5k7ftBj)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 753,
+    "at_utc": "2026-12-10T19:42:41Z",
+    "who": "TaskCall (session_01CXLi5i6UTRpDVad5k7ftBj)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 752,
+    "at_utc": "2026-12-10T19:42:41Z",
+    "who": "TaskCall (session_01CXLi5i6UTRpDVad5k7ftBj)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 702,
+    "at_utc": "2026-12-10T19:42:40Z",
+    "who": "TaskCall (session_01CXLi5i6UTRpDVad5k7ftBj)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 637,
+    "at_utc": "2026-12-10T19:42:39Z",
+    "who": "TaskCall (session_01CXLi5i6UTRpDVad5k7ftBj)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 224,
+    "at_utc": "2026-12-10T19:42:39Z",
+    "who": "TaskCall (session_01CXLi5i6UTRpDVad5k7ftBj)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 222,
+    "at_utc": "2026-12-10T19:42:39Z",
+    "who": "TaskCall (session_01CXLi5i6UTRpDVad5k7ftBj)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 199,
+    "at_utc": "2026-12-10T19:42:08Z",
+    "who": "TaskCall (session_01CXLi5i6UTRpDVad5k7ftBj)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 86,
+    "at_utc": "2026-12-10T19:42:08Z",
+    "who": "TaskCall (session_01CXLi5i6UTRpDVad5k7ftBj)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 84,
+    "at_utc": "2026-12-10T19:42:07Z",
+    "who": "TaskCall (session_01CXLi5i6UTRpDVad5k7ftBj)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 904,
     "at_utc": "2026-12-10T19:32:14Z",
@@ -12400,104 +12498,6 @@
     "ticket": 628,
     "at_utc": "2026-12-10T18:06:47Z",
     "who": "Help intake r2 (session_01CXLi5ij1f15yiKegULrDkc)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 744,
-    "at_utc": "2026-12-10T18:06:14Z",
-    "who": "Session (session_01CXLi5ij1f15yiKegULrDkc)",
-    "step": "answer",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 372,
-    "at_utc": "2026-12-10T18:06:13Z",
-    "who": "Session (session_01CXLi5ij1f15yiKegULrDkc)",
-    "step": "answer",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 6,
-    "at_utc": "2026-12-10T18:06:12Z",
-    "who": "Session (session_01CXLi5ij1f15yiKegULrDkc)",
-    "step": "answer",
-    "role": "Accounting Manager"
-   },
-   {
-    "ticket": 628,
-    "at_utc": "2026-12-10T18:01:34Z",
-    "who": "Builder (session_01CXLi5hn9dYXJwpnmMNrRTn)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 628,
-    "at_utc": "2026-12-10T17:24:21Z",
-    "who": "Builder (session_01CXLi5m4CNb2PnUBGkn1v4u)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 21,
-    "at_utc": "2026-12-10T17:23:45Z",
-    "who": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-    "step": "answer",
-    "role": "Accounting Manager"
-   },
-   {
-    "ticket": 628,
-    "at_utc": "2026-12-10T17:15:49Z",
-    "who": "Builder (session_01CXLi5hn9dYXJwpnmMNrRTn)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 628,
-    "at_utc": "2026-12-10T16:53:48Z",
-    "who": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 839,
-    "at_utc": "2026-12-10T16:53:48Z",
-    "who": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 717,
-    "at_utc": "2026-12-10T16:53:48Z",
-    "who": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 711,
-    "at_utc": "2026-12-10T16:53:48Z",
-    "who": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
-    "step": "result",
-    "role": "Editorial Director"
-   },
-   {
-    "ticket": 637,
-    "at_utc": "2026-12-10T16:53:48Z",
-    "who": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 603,
-    "at_utc": "2026-12-10T16:53:48Z",
-    "who": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 374,
-    "at_utc": "2026-12-10T16:53:48Z",
-    "who": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
     "step": "result",
     "role": "Project Manager"
    }
