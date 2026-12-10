@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5h6TgNtDG8uo3GExZS)",
    "id": 628,
    "record": {
-    "kind": "release",
-    "body": "pm-pipeline-628.zip (app/lib/TaskCall.php) sent, PR #2162 merged into main (a76caf0) with live-read.mjs READ 'verify', pm-task.yml (read 'verify'; the call's steps kept one day), tools/pm-task/apply_draft.py. Tests: task-call-test 36/36, test_apply_draft 7/7 (and draft-843 applies by code: 6 blocks, 2 files, php -l clean), batch-tests on MariaDB planstep 48/48, chain 20/20 (its stale 'no step' case updated to the live onLive), draftcheck 133/133, fastlane 22/22. tools/team-tests/pm-acts.php: 3 failures, the same on the unchanged live TaskCall. Handoff: handoffs/2026-12-10-pm-pipeline-628.md.",
-    "role": "Session"
-   },
-   "n": 1995,
-   "at": "2026-12-10T14:24:59Z"
-  },
-  {
-   "session": "Session (session_01CXLi5h6TgNtDG8uo3GExZS)",
-   "id": 628,
-   "record": {
     "kind": "decision",
     "body": "Correction to move 1989's last line: '09:13 UTC's pass' came from Scheduler::JOBS' description (staging_night_tick, '2:13 am Arizona'), but the pass that raised alarm 2061 ran at 04:45 UTC, so the description's time isn't the run's; the wait's time would come from the Scheduled tasks page's next due, which the verify read now carries. Also found: #843's 'hunk 2 matches 0 times' is what reading OLD blocks as whole lines gives (blocks 2, 3, 5 end mid-line; 2 is the first), the likeliest cause; the session's steps weren't kept, so it's inferred, not cited. From this release on they are (pm-task.yml artifact).",
     "role": "Session"
@@ -4273,7 +4262,14 @@
    "goal": "Release speed, Jason's order 1 of 2026-12-02 (decisions/0179 note 'fix the release bottleneck', order 1: releases in parallel; decisions/0181 \u00a72 note: one at a time until it is live). Not a Launch Checklist item, so R5 logs it until one is named.",
    "n": 2394,
    "at": "2026-12-10T17:26:16Z"
+  },
+  {
+   "session": "PM task call (752-261210172502)",
+   "id": 752,
+   "done_when": "A fixed build of release #372 (releases-parallel) is live, synced and byte-checked. Two releases that both add faq.md entries publish without waiting on each other (their entries merged into faq.md at publish).",
+   "n": 2395,
+   "at": "2026-12-10T17:26:18Z"
   }
  ],
- "last_n": 2394
+ "last_n": 2395
 }
