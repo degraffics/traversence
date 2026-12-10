@@ -4,17 +4,6 @@
    "session": "PM task call (43-261210001003)",
    "id": 43,
    "record": {
-    "kind": "result",
-    "body": "No plan set: the change must sit in service-defs.php (too large to carry whole; the other files are generated from it). Question recorded.",
-    "role": "PM task call"
-   },
-   "n": 1297,
-   "at": "2026-12-10T00:11:10Z"
-  },
-  {
-   "session": "PM task call (43-261210001003)",
-   "id": 43,
-   "record": {
     "kind": "end",
     "body": "Ended: split the ticket",
     "role": "PM task call",
@@ -4283,7 +4272,15 @@
    },
    "n": 1696,
    "at": "2026-12-10T06:41:01Z"
+  },
+  {
+   "session": "PM task call (14-261210064003)",
+   "id": 14,
+   "scope": "app/lib/ClientOrders.php::legs,boardState,deliverables, app/lib/WorkOrders.php::goesTo,legWords,moveItems, app/ui/faq.md::Delivery",
+   "build_brief": "ClientOrders.php::legs (new, beside boardState): leg 1 = first work order out and not received (At the vendor / Ready at <vendor> for us to collect / On its way to us, with carrier and tracking from order_work_orders.delivery/status/carrier/tracking); leg 2 after Receive = item ship style (Pick Up, Courier, Drop Ship) with order_lines.ship_carrier/tracking. No work order: as before. No migration.\nClientOrders.php::boardState (l.989, Delivery block l.1005-1020): word and sentence come from legs(), not the stage-only reading, so Order #12 (Will Call) no longer says 'Ready for pickup at our shop' before Receive.\nClientOrders.php::deliverables: use legs() for the delivery line where it shows the leg.\nWorkOrders.php::goesTo (new): a shipping work order with no ship-to goes to us (our address), never blank.\nWorkOrders.php::legWords (new): one wording for a work order's leg, shared by legs() and the vendor email.\nWorkOrders.php::moveItems: on Receive, the order's delivery switches from leg 1 to leg 2.\nfaq.md: delivery entry updated from the visitor's view (check faq.php# anchors first).\nMirror not checked out in this call (no traverse-3way-sync present); names taken from the ticket's earlier live check. Apply session adds tools/order-tests/m2b.php: Order #12 reads vendor leg before Receive and client leg after; no-ship-to work order goes to us. Follow-up: client-order.php and tools.php untouched.",
+   "n": 1697,
+   "at": "2026-12-10T06:41:06Z"
   }
  ],
- "last_n": 1696
+ "last_n": 1697
 }
