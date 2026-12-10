@@ -1,0 +1,34 @@
+{
+    "id": 516,
+    "title": "Help plan G21b: every live release gets its byte check, and the tickets it carries out are told",
+    "why": "ReleaseWatch::tick read the 40 oldest live releases of the last two days, checked or not, so from #483 (live 08:47 UTC, the 41st) no release was byte-checked: sw:483 to sw:515 sat at 'asked' (live reads 48636962988, 48638292712; #482 checked 08:27). And a byte check was written only to the release log, never to the release's ticket, where PmCommand::byteChecked looks, so #42 (release #490) could not reach Done after its verify passed. Now: (1) each run reads only the releases whose watch isn't done, oldest first, at most 12 (a late one after the rest); (2) on 'Live, byte-checked' an outcome 'Release #n (zip) synced and byte-checked by the site' is recorded on every ticket the release carries out (release.json's ticket and team_ticket, and the ticket whose release is its zip); (3) a first mismatch found over an hour after the publish asks one more sync before any ticket, and waits an hour from the mismatch. The backlog (#483-#515) is byte-checked by the watch itself on its next runs: only bytes that match get the line.",
+    "proposals": "",
+    "zip": "release-watch-g21b-628.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/ReleaseWatch.php": {
+            "sha": "011df7621460196b603becc1419caa0c022aebae45c9dddae1f23ffbce12b0b9",
+            "size": 34399,
+            "live_was": "1f19a042d41ff957f54242768748b15267ebeaaaefd1d0c5ea3d1f984ec93c99"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T20:24:59+00:00",
+            "by": 0,
+            "msg": "Uploaded release-watch-g21b-628.zip: 1 files."
+        }
+    ]
+}
