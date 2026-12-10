@@ -3,13 +3,6 @@
   {
    "session": "PM task call (41-261210175501)",
    "id": 41,
-   "done_when": "Every item in the three lists of handoffs/session-manager.md item 6 (For Jason to address, Visual fixes, To purge or remove) is either done and confirmed in its records or live, or has its own Work-queue ticket.",
-   "n": 2565,
-   "at": "2026-12-10T17:56:09Z"
-  },
-  {
-   "session": "PM task call (41-261210175501)",
-   "id": 41,
    "adrs": [
     "0180",
     "0181",
@@ -4136,7 +4129,15 @@
    },
    "n": 2964,
    "at": "2026-12-10T19:21:31Z"
+  },
+  {
+   "session": "PM task call (767-261210192003)",
+   "id": 767,
+   "scope": "app/lib/Guides.php, app/lib/ContentTemplates.php",
+   "build_brief": "Guides.php::draftTick: the auto pick (today busiest first among auto_tiers [4,5], so the zone, tier 3 geo_hub, is never auto-written) becomes ring order: ring 1 = the Ancient Borderlands geo_hub (tier 3), ring 2 = micro-clusters (tier 4), ring 3 = 1A towns (tier 5); a ring opens only when every place in the one before has a guide (draft_status set or sections written) or is skipped (no coordinates, sole-town, under min_listings); inside a ring still busiest first; the zone skips the min_listings test. Gathering and writing keep the guide_draft_auto gate (AiClient::allow), so spend stays under the $40 cap with no new tool. ContentTemplates.php::placeGuide: auto_tiers default [3,4,5] (tier 3 added), note says the ring order. The saved template overrides the code default, so draftTick also forces tier 3 in while it is unwritten. Tested by the apply session adding tools/guide-tests/test_guide_rings.py (zone first, cluster only once the zone has a guide, towns only after clusters, cap-off writes nothing). Out of scope, follow-up: a ring-progress line in the admin and the launch-area limit (200 mi of Four Corners, 0181 section 3) for ring 3; other tiers stay as the cap allows.",
+   "n": 2965,
+   "at": "2026-12-10T19:21:32Z"
   }
  ],
- "last_n": 2964
+ "last_n": 2965
 }
