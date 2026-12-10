@@ -3,13 +3,6 @@
   {
    "session": "PM task call (759-261210191502)",
    "id": 759,
-   "goal": "Money it protects: client-order payments recorded once and never lost, never double-posted or unrecorded (R5 'the money it protects'; decisions/0178 order money policy, a payment is never entered twice and guardReal()/testHere() hold; Launch: protects money)",
-   "n": 2921,
-   "at": "2026-12-10T19:16:09Z"
-  },
-  {
-   "session": "PM task call (759-261210191502)",
-   "id": 759,
    "done_when": "ClientOrders::recordPayment (sync-app/lib/ClientOrders.php:2184) takes the tv-pay-<oid> lock like lines 937/1721/1774; one payment never posts twice and two identical real payments are both kept (dedupe key no longer the minute-bucket hash of cents|method|ref); a charged card always has its order_ledger row even if received() throws; re-checks of ClientOrders.php:2184-2194, :2193,2194,2202 and :1735,1738,1744 find the defects gone",
    "n": 2922,
    "at": "2026-12-10T19:16:11Z"
@@ -4318,7 +4311,18 @@
    },
    "n": 3320,
    "at": "2026-12-10T20:29:41Z"
+  },
+  {
+   "session": "PM task call (807-261210202744)",
+   "id": 807,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 807-261210202744: done \u00b7 mockup of the SES_MODE register row and per-domain DKIM/DMARC states pushed to main and recorded on #807 (cost $0.15) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48640213564",
+    "role": "PM task call"
+   },
+   "n": 3321,
+   "at": "2026-12-10T20:30:19Z"
   }
  ],
- "last_n": 3320
+ "last_n": 3321
 }
