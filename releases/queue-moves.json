@@ -3,14 +3,6 @@
   {
    "session": "PM task call (42-261210012503)",
    "id": 42,
-   "scope": "app/lib/DbUpdates.php, app/lib/DbCopies.php, app/admin/sections.php::tv_admin_mod_dbupdates",
-   "build_brief": "app/lib/DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO rows, beside changesData, via strip()) and writesData(sql)=changesData||seedsData; changesData's callers stay. app/lib/DbUpdates.php::all: add a 'logged' flag from log() (ok=1 and sha1 equals the file's); state 'run' only when logged, or when schema-only (writesData false) and all checks exist; an unlogged data file whose tables exist is 'notrun'. app/lib/DbUpdates.php::autoRun: the 'already there' clear follows that state, so an unlogged data file always runs; the catch on 1050/1060/1061/1091 clears 'already there' only when !writesData(sql), else records ok=0 with the error. app/lib/DbUpdates.php::ranAlready: same rule (logged, or schema-only with checks present). app/admin/sections.php::tv_admin_mod_dbupdates: only the intro note (line ~998) says a file is cleared only by its own log entry; Clear (state==='run' filter) needs no logic edit. Test: apply session adds tools/ test (e.g. test_dbupdates_logged.py/php) for #284's case on the bench: data file with existing tables is not 'run' until logged; schema-only still clears. Follow-up, not in this scope: the 0162 note (decisions/ file, not site) is written by the apply session. Draft questions: DbUpdates/autoRun/all live in app/lib/DbUpdates.php (exists in mirror, not new); log table is db_updates_log (file, sha1, ok, error via DbUpdates::log); the zip check is out of scope.",
-   "n": 1562,
-   "at": "2026-12-10T01:28:18Z"
-  },
-  {
-   "session": "PM task call (42-261210012503)",
-   "id": 42,
    "record": {
     "kind": "files",
     "body": "app/lib/DbUpdates.php, app/lib/DbCopies.php, app/admin/sections.php::tv_admin_mod_dbupdates",
@@ -4252,7 +4244,20 @@
    },
    "n": 1961,
    "at": "2026-12-10T13:28:29Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 864,
+   "record": {
+    "kind": "decision",
+    "body": "Draft review: returned \u2014 the new words say 'Nothing has been read yet: run the crawler once so its line passes'. Live crawl_runs has 6806 rows, the latest status ok (live read 13:24 UTC), and the rw:crawler test returns ok whenever a row exists (Preflight.php ~828), so that advice would be false. The cause of the red line isn't found yet: the apply/redraft must read the live pre-flight results for pf:nd:sources, rw:crawler and svc:commoncrawl (the Pre-flight page or its results store) and word or fix what they actually say. Don't change ours()'s shared words unless the cause needs it.",
+    "role": "CEO",
+    "etype": "draft-guessed-api",
+    "eby": "draft"
+   },
+   "n": 1962,
+   "at": "2026-12-10T13:28:31Z"
   }
  ],
- "last_n": 1961
+ "last_n": 1962
 }
