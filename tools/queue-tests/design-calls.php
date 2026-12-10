@@ -115,8 +115,9 @@ $outcome(802, 'failed', 'RESULT: fail — the renderer failed');
 $t('a failure after the resolution is the first again', TaskCall::kindFailures($pdo, 802, 'mockup') === 1 && $openQ(802, 'Help request (escalation)%') === 0);
 $add(803, ['what' => 'Cache the tag cards on /tag/ pages', 'done_when' => 'Hidden things leave the cache within a minute']); $sent = []; QueueDispatch::dispatch($pdo, 803, 'test', '', false); $as = (string) $row(803)['session'];
 QueueDispatch::record($pdo, 803, $as, 'question', 'Design: no page changes what a person sees: the cache serves the same card (its words, Done when); the Project Manager decides (queue.py design 803 notpage --note …)', 'task call');
-$outcome(803, 'done');
-$t('done with one precise question: not a failure', TaskCall::kindFailures($pdo, 803, 'mockup') === 0 && $openQ(803, 'Help request: task call%') === 0);
+$outcome(803, 'asked', 'RESULT: question — no page changes');
+$t('ended on one precise question ("asked", help plan G17): not a failure, no help request, its result said', TaskCall::kindFailures($pdo, 803, 'mockup') === 0 && $openQ(803, 'Help request%') === 0 && $rec(803, 'Task call % (mockup) ended on its question%') === 1);
+$t('… and the next mockup call waits for its answer', str_starts_with(TaskCall::start($pdo, 803, 'mockup'), 'waiting on its open question'), TaskCall::start($pdo, 803, 'mockup'));
 // two failures since the last resolution: the escalation
 $add(804); QueueDispatch::dispatch($pdo, 804, 'test', '', false); $outcome(804, 'failed', 'RESULT: fail — a');
 QueueDispatch::record($pdo, 804, 'Project Manager (session_01Y)', 'answer', 'try again', 'Session'); $pdo->exec("UPDATE control_ticket_sessions SET answered_at = UTC_TIMESTAMP() WHERE task_id = 804");
