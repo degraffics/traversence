@@ -1,818 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (367-261210024947)",
-   "id": 367,
-   "record": {
-    "kind": "result",
-    "body": "Applied draft as written; zip check clean; collation.php source check passes (7 ok); php -l clean. Not run against the live DB.",
-    "role": "PM task call"
-   },
-   "n": 1605,
-   "at": "2026-12-10T02:52:51Z"
-  },
-  {
-   "session": "PM task call (367-261210024947)",
-   "id": 367,
-   "record": {
-    "kind": "end",
-    "body": "applied and sent",
-    "role": "PM task call",
-    "cost_usd": 0.5
-   },
-   "n": 1606,
-   "at": "2026-12-10T02:52:52Z"
-  },
-  {
-   "session": "PM task call (367-261210024947)",
-   "id": 367,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 367-261210024947: done \u00b7 Applied the batch answer to StagingSync.php and extended collation.php. The release zip fix-367-collation.zip is merged to main in PR #2120 and waits for the site to take it onto staging. The new source check passes, but nothing has run against a database yet. (cost $0.28) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48459618403",
-    "role": "PM task call"
-   },
-   "n": 1607,
-   "at": "2026-12-10T02:53:23Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 628,
-   "record": {
-    "kind": "result",
-    "body": "First agent-built release: #367's apply call (367-261210024947, $0.28) applied the CEO-approved draft, sent fix-367-collation.zip (PR #2120); release #469 on staging 02:56 UTC, its checks passed (PHP parses, pages answer, no new fatal errors). Held: the before-and-after check's BEFORE look couldn't sign in as ops-staff (net::ERR_CONNECTION_REFUSED at https://staging.trvgo.us/admin/login.php, site-audit/results/beforeafter/469.json), and its 3 retries re-ran only the AFTER look, which can't supply a missing before ('no before look to compare'): verdict incomplete, task #656 for the IT Manager. Gap for a ticket: a missing before look is retried as a before look (or judged against the last good before).",
-    "role": "CEO"
-   },
-   "n": 1608,
-   "at": "2026-12-10T03:53:25Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 367,
-   "release": "fix-367-collation.zip",
-   "n": 1609,
-   "at": "2026-12-10T04:17:39Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 284,
-   "record": {
-    "kind": "result",
-    "body": "Evidence 2026-12-10: release #469's before look couldn't sign in as ops-staff (net::ERR_CONNECTION_REFUSED at https://staging.trvgo.us/admin/login.php; site-audit/results/beforeafter/469.json), so the check judged nothing and held the release for the Founder (published by Jason 04:11 UTC). Same failure as #283 (release #410) and #656 (release #469). Two gaps no ticket covers: (1) the 3 retries re-run only the AFTER look, so a missing BEFORE look can never be recovered; (2) a release that names no page still needs a person's 'Open on staging' before Publish (Jason's rule of 2026-11-13). This ticket has been held since 2026-12-04 for a missing goal and an open question: the Project Manager to unblock it.",
-    "role": "CEO"
-   },
-   "n": 1610,
-   "at": "2026-12-10T04:22:58Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 283,
-   "record": {
-    "kind": "decision",
-    "body": "Same cause as #284 (test accounts can't sign in on staging): worked there; this audit ticket is its evidence.",
-    "role": "CEO"
-   },
-   "n": 1611,
-   "at": "2026-12-10T04:23:00Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 656,
-   "record": {
-    "kind": "decision",
-    "body": "Same cause as #284 (test accounts can't sign in on staging): worked there; this audit ticket is its evidence.",
-    "role": "CEO"
-   },
-   "n": 1612,
-   "at": "2026-12-10T04:23:02Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5j1ycqRpZGYCBop87Q)",
-   "id": 609,
-   "record": {
-    "kind": "decision",
-    "body": "Split into releases (R6): release 1 = behaviour with the words that must change (levels Critical/Urgent/Due/Routine; late and stalled as flags; Working only with activity; Waiting on\u2026 named; the PM's priority on every new ticket; Special request a tag starting Urgent; TeamRunner and the drain pick in that order; Critical dispatched at once and Jason told; the stale Still missing\u2026 fixed). Release 2 = the page (flag chips, Stalled filter, the tag on the row, dead tv_cb_wq_row removed). Mapping (safe twice, old number kept in priority_was): old 1 \u2192 Urgent; 2, 3, unset \u2192 Due with a due date, else Routine; nothing becomes Critical by mapping (Critical emails Jason). Stall times reuse 0182 Settled 1 (1 h, 4 h). Overlaps: #256 replaced by the levels, #262 done (queue.py priority), #377 covered (Working needs activity). Hand-off: handoffs/queue-truth-609/README.md.",
-    "role": "Builder"
-   },
-   "n": 1613,
-   "at": "2026-12-10T04:58:44Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5j1ycqRpZGYCBop87Q)",
-   "id": 609,
-   "record": {
-    "kind": "question",
-    "body": "Suggest a change to 0163: the Thresholds setting queue_routine_rise_days, default 7 days (a Routine ticket older than this joins the Due order as if due that day: 'rising as it waits'); Tier 4 (COO/CTO) to authorize. The build runs on the default until then.",
-    "role": "Builder"
-   },
-   "n": 1614,
-   "at": "2026-12-10T04:58:46Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5j1ycqRpZGYCBop87Q)",
-   "id": 609,
-   "record": {
-    "kind": "end",
-    "body": "Release 1 built and tested (queue_truth_test 44/44, queue_truth_db 17/17 on MariaDB; dispatch/silence unchanged against the bench baseline), not sent: #471 (verify-donewhen) is on staging and claims app/lib/GaugeTasks.php (R10). Next session: after #471 is Live and synced, apply handoffs/queue-truth-609/release-1.patch on a fresh mirror, rerun the tests, Design reviewer at 1280 and 390, send.py with data_reason. Not live.",
-    "role": "Builder"
-   },
-   "n": 1615,
-   "at": "2026-12-10T04:58:48Z"
-  },
-  {
-   "session": "PM task call (367-261210045852)",
-   "id": 367,
-   "record": {
-    "kind": "start",
-    "body": "verify call: reading live-read/ for #367",
-    "role": "PM task call"
-   },
-   "n": 1616,
-   "at": "2026-12-10T05:02:11Z"
-  },
-  {
-   "session": "PM task call (367-261210045852)",
-   "id": 367,
-   "record": {
-    "kind": "files",
-    "body": "none changed (check only)",
-    "role": "PM task call"
-   },
-   "n": 1617,
-   "at": "2026-12-10T05:02:32Z"
-  },
-  {
-   "session": "PM task call (367-261210045852)",
-   "id": 367,
-   "record": {
-    "kind": "result",
-    "body": "Collation check passes 7/7 against live mirror sync-app (StagingSync names utf8mb4_unicode_ci on both sides); release 469 live 2026-12-09 21:19. NOT confirmed: live-read (queue pages only, 05:01 UTC 12-10) does not show alarm 2061 or the nightly pass result, so a clean run after Live is unverified.",
-    "role": "PM task call"
-   },
-   "n": 1618,
-   "at": "2026-12-10T05:02:34Z"
-  },
-  {
-   "session": "PM task call (367-261210045852)",
-   "id": 367,
-   "record": {
-    "kind": "end",
-    "body": "fail: fix present, nightly run/alarm 2061 not observable",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 1619,
-   "at": "2026-12-10T05:02:36Z"
-  },
-  {
-   "session": "PM task call (367-261210045852)",
-   "id": 367,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 367-261210045852: failed \u00b7 fix is live and the collation check passes 7/7, but the live read doesn't show the nightly pass or alarm 2061 clearing (cost $0.14) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48476020676",
-    "role": "PM task call"
-   },
-   "n": 1620,
-   "at": "2026-12-10T05:03:10Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 367,
-   "stage": "building",
-   "note": "Back to Building: release #469's COLLATE on the MD5 hash fails on live MySQL (alarm 2061, 04:45 UTC: error 1253 COLLATION utf8mb4_unicode_ci not valid for CHARACTER SET binary, StagingSync.php:608); its verify call (367-261210045852) failed. Fix: CONVERT(... USING utf8mb4) before each COLLATE, tested on MariaDB.",
-   "n": 1621,
-   "at": "2026-12-10T05:05:18Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "new": {
-    "gauge": "area:records",
-    "what": "Fix #367's release #469: StagingSync passTable's COLLATE on the MD5 hash and literals fails on live MySQL (error 1253, COLLATION utf8mb4_unicode_ci not valid for CHARACTER SET binary; alarm 2061, 2026-12-10 04:45 UTC). CONVERT(... USING utf8mb4) before each COLLATE in the key join, the hash compare and the removed-rows query (app/lib/StagingSync.php).",
-    "why": "The agents' first release (#469) went live with a COLLATE the live server refuses; staging's nightly full pass still fails (8 in a row) and #367's verify call failed. Tested on MariaDB with the connection at utf8mb4, binary and latin1.",
-    "source": "",
-    "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)",
-    "level": "urgent",
-    "done_when": "Staging's nightly full pass runs clean and alarm 2061 clears on its next good run; tools/staging-tests/collation.php covers the CONVERT on each compare."
-   },
-   "n": 1622,
-   "at": "2026-12-10T05:16:11Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 667,
-   "adrs": [
-    "0182"
-   ],
-   "n": 1623,
-   "at": "2026-12-10T05:16:29Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 667,
-   "adrs": [
-    "0165"
-   ],
-   "n": 1624,
-   "at": "2026-12-10T05:16:32Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 367,
-   "record": {
-    "kind": "decision",
-    "body": "Follow-up: #667 fixes release #469's COLLATE error (alarm 2061 still failing at 04:45 UTC, error 1253 on the binary MD5 hash). The CEO's draft review of site-draft-367-r3 said 'hashSql is MD5(\u2026) so COLLATE on it is valid' without testing it on MySQL; it wasn't.",
-    "role": "CEO"
-   },
-   "n": 1625,
-   "at": "2026-12-10T05:16:34Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 628,
-   "record": {
-    "kind": "incident",
-    "body": "R7: the CEO's draft review of #367 (move 1599) approved a COLLATE on the MD5 hash, stating 'hashSql is MD5(\u2026) so COLLATE on it is valid' from reading, not from a run. Live MySQL refused it (alarm 2061, 2026-12-10 04:45 UTC, error 1253); release #469 shipped it and the verify call caught it. Lesson for the review step: a draft that changes SQL is run against a real MySQL/MariaDB before approval (the CEO's review does so from now on: #667's fix was tested under three connection charsets). Suggest for the pipeline: the apply call runs a draft's SQL changes against a test database before it sends.",
-    "role": "CEO"
-   },
-   "n": 1626,
-   "at": "2026-12-10T05:16:46Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5k2xvnaQ5S51ohwK9B)",
-   "id": 609,
-   "record": {
-    "kind": "release",
-    "body": "queue-truth-1.zip sent (PR #2125, merged): rebuilt on Sync 04:59 UTC after #471 Live; tests 44/44 and 17/17; Design reviewer approved at 1280 and 390 after two fixes (pill carries the whole 'Waiting on <what>'; a Working row says 'Needs \u2026', never a second state) plus minors. Release 2 picks up the reviewer's remaining minors (handoffs/queue-truth-609/README.md).",
-    "role": "Builder"
-   },
-   "n": 1627,
-   "at": "2026-12-10T05:18:39Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 667,
-   "goal": "decisions/0182: the system runs the work (the Work queue tells the truth)",
-   "n": 1628,
-   "at": "2026-12-10T05:26:21Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 667,
-   "release": "fix-667-convert.zip",
-   "n": 1629,
-   "at": "2026-12-10T05:27:19Z"
-  },
-  {
-   "session": "PM task call (667-261210054002)",
-   "id": 667,
-   "record": {
-    "kind": "start",
-    "body": "verify task begun",
-    "role": "PM task call"
-   },
-   "n": 1630,
-   "at": "2026-12-10T05:42:59Z"
-  },
-  {
-   "session": "PM task call (667-261210054002)",
-   "id": 667,
-   "record": {
-    "kind": "result",
-    "body": "Release #473 shows Live (2026-12-09 22:37 UTC) in live-read/queue.json. The nightly pass has not run since, so alarm 2061's clearing can't be seen yet. collation.php run here: some CONVERT checks FAIL, but app/lib/StagingSync.php isn't in this repo, so it was run without the live file. Not confirmed.",
-    "role": "PM task call"
-   },
-   "n": 1631,
-   "at": "2026-12-10T05:43:10Z"
-  },
-  {
-   "session": "PM task call (667-261210054002)",
-   "id": 667,
-   "record": {
-    "kind": "end",
-    "body": "verify: not confirmed, next nightly run needed",
-    "role": "PM task call",
-    "cost_usd": 0.15
-   },
-   "n": 1632,
-   "at": "2026-12-10T05:43:12Z"
-  },
-  {
-   "session": "PM task call (667-261210054002)",
-   "id": 667,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 667-261210054002: failed \u00b7 Release #473 is Live, but the nightly pass hasn't run since, so I can't see alarm 2061 clear. `collation.php` showed CONVERT-check FAILs, but `app/lib/StagingSync.php` isn't in this repo, so I ran it without the live file. (cost $0.12) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48481271683",
-    "role": "PM task call"
-   },
-   "n": 1633,
-   "at": "2026-12-10T05:43:42Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 628,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 verdict (CEO, 0180 \u00a71 operational boundary adjustment) on Thresholds collect_per_day: set to its ceiling 50, from the suggested 3. Evidence: every ticket still drafting used its 3 collect calls by 01:40 UTC today (#3, #4, #6, #8, #11, #13, #14, #21, #22, #42, #48, #370-#374), so no draft ran from 01:45 to 06:30 UTC and would not until 00:00 UTC. The per-day cap adds no loop protection of its own: loops stay bounded by draft_max (3 drafts a ticket) and the collect-failure escalation (TaskCall::MAX_FAILS, 0182 \u00a72.4), and collect_running_max (3 at once) still paces Max usage. Prior Ruling Check: implements Jason's 'only waiting for work to be done, no sitting' (2026-12-09) and his removal of the day cap ('Yes, remove the cap and fix it', 2026-12-09); Thresholds per 0163. Undo: Thresholds \u2192 collect_per_day \u2192 Reset (default 3). COO/CTO may overturn.",
-    "role": "CEO"
-   },
-   "n": 1634,
-   "at": "2026-12-10T06:14:26Z"
-  },
-  {
-   "session": "PM task call (6-261210062503)",
-   "id": 6,
-   "record": {
-    "kind": "start",
-    "body": "plan call started",
-    "role": "PM task call"
-   },
-   "n": 1635,
-   "at": "2026-12-10T06:25:50Z"
-  },
-  {
-   "session": "PM task call (3-261210062503)",
-   "id": 3,
-   "record": {
-    "kind": "start",
-    "body": "Plan step: naming files and functions",
-    "role": "PM task call"
-   },
-   "n": 1636,
-   "at": "2026-12-10T06:25:53Z"
-  },
-  {
-   "session": "PM task call (21-261210062504)",
-   "id": 21,
-   "record": {
-    "kind": "start",
-    "body": "Naming functions for faq.md",
-    "role": "PM task call"
-   },
-   "n": 1637,
-   "at": "2026-12-10T06:25:58Z"
-  },
-  {
-   "session": "PM task call (6-261210062503)",
-   "id": 6,
-   "scope": "app/admin/manifests.php, app/admin/operations-console.php::tv_ops_ctx, app/lib/PaidLedger.php, app/admin/paid-ledger-console.php",
-   "build_brief": "Ask answered: sections.php is already out of scope (no function of it changes); operations-console.php (114 KB) is carried only as ::tv_ops_ctx plus its first lines. The last draft failed only because it saw manifests.php alone; the shapes are named here. 1) manifests.php: add 'paidledger' => $W('Ledger','chart',[['html','tv_admin_mod_paid_ledger']]) after 'costs' (line 176, config module). 2) operations-console.php::tv_ops_ctx: after the declare line (line 10) add require_once __DIR__.'/paid-ledger-console.php' (sections.php:13 already loads this file); nothing else. 3) lib/PaidLedger.php (new): PaidLedger::rows(PDO) walks Operations::register() (name, price, caps [[label,value,unit,how]], cost, use) and Operations::costs()['services'] (key=>usd, flat plans incl.), each service in its own try; row = name, cap (caps words else use cap), spend (register cost), bills (OutsideServices::COMPANIES[k][3] link labelled Billing), source (provider word, 'Our count only' unless a bill); paid = cost>0, caps, or flat plan; read-only (R29), PHP 8.0 (R37). 4) paid-ledger-console.php (new): tv_admin_mod_paid_ledger(PDO): string draws rows as a table, cards at 390 with tv-bleed, data-out on bill links, empty line with a way forward (R26); copy conventions of tv_admin_mod_costs in operations-console.php. Test the apply session adds: tools/control-board-tests/paid-ledger-test.php (cap, plan-only, throwing service keeps others, free omitted, no writes). Follow-up: faq.md entry (R16) as a short patch in a later part.",
-   "n": 1638,
-   "at": "2026-12-10T06:26:07Z"
-  },
-  {
-   "session": "PM task call (6-261210062503)",
-   "id": 6,
-   "record": {
-    "kind": "files",
-    "body": "app/admin/manifests.php, app/admin/operations-console.php::tv_ops_ctx, app/lib/PaidLedger.php, app/admin/paid-ledger-console.php",
-    "role": "PM task call"
-   },
-   "n": 1639,
-   "at": "2026-12-10T06:26:08Z"
-  },
-  {
-   "session": "PM task call (6-261210062503)",
-   "id": 6,
-   "record": {
-    "kind": "result",
-    "body": "scope and brief set; operations-console.php named by function",
-    "role": "PM task call"
-   },
-   "n": 1640,
-   "at": "2026-12-10T06:26:10Z"
-  },
-  {
-   "session": "PM task call (6-261210062503)",
-   "id": 6,
-   "record": {
-    "kind": "end",
-    "body": "done",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 1641,
-   "at": "2026-12-10T06:26:12Z"
-  },
-  {
-   "session": "PM task call (21-261210062504)",
-   "id": 21,
-   "scope": "app/lib/VendorDefaultAccount.php, app/lib/VendorBills.php::toQuickBooks,settingsCard",
-   "build_brief": "app/lib/VendorDefaultAccount.php (new): vendorAccount(pdo,name):[id,label]|null; read-only lookup of the Vendor via QuickBooksPay::call GET query (name cleaned as createBill does), default expense ref only from fields the sandbox returns, then GET account/<id>, Active required, label 'number \u00b7 name'; mock env returns a fixed pair; any Throwable = null. app/lib/VendorBills.php::toQuickBooks: inside withEnv ask the helper first, else self::account(); event/qb_account text says vendor's own or the setting. settingsCard: one line saying a vendor's own category is used first. createBill unchanged. Test the apply session adds: tools/order-tests/m1b.php (mock: vendor pair first; null falls back to setting; error falls back). Left out: app/ui/faq.md (524 KB markdown with no functions to name; the entry for the R16 rule is a follow-up ticket or the apply session's, staff-only change so no visitor text is needed now); the 'Posts to' note in website/admin/client-order.php is a follow-up; the sandbox confirmation needs a person.",
-   "n": 1642,
-   "at": "2026-12-10T06:26:15Z"
-  },
-  {
-   "session": "PM task call (21-261210062504)",
-   "id": 21,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/VendorDefaultAccount.php, app/lib/VendorBills.php::toQuickBooks,settingsCard",
-    "role": "PM task call"
-   },
-   "n": 1643,
-   "at": "2026-12-10T06:26:17Z"
-  },
-  {
-   "session": "PM task call (21-261210062504)",
-   "id": 21,
-   "record": {
-    "kind": "result",
-    "body": "Scope set without faq.md (markdown, staff-only change) and client-order.php (follow-up)",
-    "role": "PM task call"
-   },
-   "n": 1644,
-   "at": "2026-12-10T06:26:19Z"
-  },
-  {
-   "session": "PM task call (21-261210062504)",
-   "id": 21,
-   "record": {
-    "kind": "end",
-    "body": "plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 1645,
-   "at": "2026-12-10T06:26:20Z"
-  },
-  {
-   "session": "PM task call (3-261210062503)",
-   "id": 3,
-   "scope": "app/admin/control-console.php::tv_cb_alarms, app/admin/module-cards.php::tv_mc_zone4, app/lib/Pulse.php::mark, website/admin/api.php",
-   "build_brief": "Ack is final: no Undo on any alarm acknowledgement; ControlAlarms::unack() itself stays (r3a test), not edited.\n1) control-console.php::tv_cb_alarms (l.677): drop the $btn('unack','Undo') branch; an acknowledged alarm shows no button, only an info state line 'Seen by <ack_name>, <time>' (data-tv-time, R27; no name reads 'Seen'); keep Acknowledge/Seen for unacknowledged alarms and the Undo on Resolve.\n2) module-cards.php::tv_mc_zone4 (l.555): when ack_at is set add no unack button; show the same 'Seen by \u2026, <time>' line (trips only).\n3) Pulse.php::mark (l.1123), case 'undo': remove the alarm:<id> ControlAlarms::unack call so Pulse offers no revert; alarms: group path unchanged.\n4) website/admin/api.php (whole file, 64KB; script-level, no functions): remove the 'unack' action branch (l.214) so the server refuses a revert too (unknown action error).\n5) app/ui/faq.md (524KB, too large, not function-shaped) is left out of this draft: follow-up (R16) to update the FAQ entry on acknowledging alarms (no Undo; 'Seen by') in a later part.\nTest: the apply session adds tools/control-board-tests/no-undo.php: board and module-card HTML for an acknowledged trip has no unack button and has 'Seen by'; api.php unack is refused; Pulse mark undo on alarm:<id> doesn't unack; ControlAlarms::unack still works directly.",
-   "n": 1646,
-   "at": "2026-12-10T06:26:28Z"
-  },
-  {
-   "session": "PM task call (3-261210062503)",
-   "id": 3,
-   "record": {
-    "kind": "files",
-    "body": "app/admin/control-console.php::tv_cb_alarms, app/admin/module-cards.php::tv_mc_zone4, app/lib/Pulse.php::mark, website/admin/api.php",
-    "role": "PM task call"
-   },
-   "n": 1647,
-   "at": "2026-12-10T06:26:30Z"
-  },
-  {
-   "session": "PM task call (3-261210062503)",
-   "id": 3,
-   "record": {
-    "kind": "result",
-    "body": "Scope and brief set via queue.py plan; faq.md left as a follow-up",
-    "role": "PM task call"
-   },
-   "n": 1648,
-   "at": "2026-12-10T06:26:32Z"
-  },
-  {
-   "session": "PM task call (3-261210062503)",
-   "id": 3,
-   "record": {
-    "kind": "end",
-    "body": "done",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 1649,
-   "at": "2026-12-10T06:26:34Z"
-  },
-  {
-   "session": "PM task call (6-261210062503)",
-   "id": 6,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 6-261210062503: done \u00b7 scope and brief set on #6: manifests.php, operations-console.php::tv_ops_ctx, new PaidLedger.php, new paid-ledger-console.php; sections.php stays out. (cost $0.13) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48487175629",
-    "role": "PM task call"
-   },
-   "n": 1650,
-   "at": "2026-12-10T06:26:42Z"
-  },
-  {
-   "session": "PM task call (21-261210062504)",
-   "id": 21,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 21-261210062504: done \u00b7 scope set to app/lib/VendorDefaultAccount.php and app/lib/VendorBills.php::toQuickBooks,settingsCard, with the brief recorded; faq.md and client-order.php left out as follow-ups. (cost $0.12) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48487178365",
-    "role": "PM task call"
-   },
-   "n": 1651,
-   "at": "2026-12-10T06:26:48Z"
-  },
-  {
-   "session": "PM task call (3-261210062503)",
-   "id": 3,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 3-261210062503: done \u00b7 scope (4 site files, 3 by function) and build brief set on #3; faq.md left as a follow-up (cost $0.12) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48487174737",
-    "role": "PM task call"
-   },
-   "n": 1652,
-   "at": "2026-12-10T06:27:09Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5k2xvnaQ5S51ohwK9B)",
-   "id": 609,
-   "record": {
-    "kind": "end",
-    "body": "Release 1 Live as #476 (queue-truth-1d.zip), synced Sync 06:27 UTC (9589025), 11 files byte-matched, claims released. Resends: #472 withdrawn (staging contributor sign-in check, as #369/#380), 1b deduped as #472, #474 withdrawn for the intended 225\u2192221 rows (named in also_changes). Release 2 handed off: handoffs/queue-truth-609/README.md (PR #2131), a fresh session per R6.",
-    "role": "Builder"
-   },
-   "n": 1653,
-   "at": "2026-12-10T06:28:21Z"
-  },
-  {
-   "session": "PM task call (42-261210063008)",
-   "id": 42,
-   "record": {
-    "kind": "start",
-    "body": "collect call: plan step",
-    "role": "PM task call"
-   },
-   "n": 1654,
-   "at": "2026-12-10T06:30:54Z"
-  },
-  {
-   "session": "PM task call (22-261210063008)",
-   "id": 22,
-   "record": {
-    "kind": "start",
-    "body": "start",
-    "role": "PM task call"
-   },
-   "n": 1655,
-   "at": "2026-12-10T06:30:58Z"
-  },
-  {
-   "session": "PM task call (42-261210063008)",
-   "id": 42,
-   "scope": "app/lib/DbUpdates.php, app/lib/DbCopies.php, app/admin/sections.php::tv_admin_mod_dbupdates",
-   "build_brief": "app/lib/DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO via strip()) and writesData(sql)=changesData||seedsData, beside changesData. app/lib/DbUpdates.php::all: add 'logged' (log() ok=1 and sha1 equals file's); state 'run' only when logged, or schema-only (!writesData) with all checks present; unlogged data file with all tables present is 'notrun'. ::ranAlready: same rule. ::autoRun: 'already there' clear follows that state; catch on 1050/1060/1061/1091 clears only when !writesData(sql), else records ok=0 with the error. app/admin/sections.php::tv_admin_mod_dbupdates: edit only the intro paragraph in the string starting 'The files in <code>app/migrations</code> change the database. Nothing to do by hand: a release\\'s migrations run as the first step of its Publish\u2026' (the OLD text is that literal, with the escaped apostrophe; line ~998): add that a file is cleared only by its own log entry (schema-only files also when everything they make is there). Answer to the draft's question: the OLD anchor is that literal sentence, not the earlier paraphrase. Tests: apply session adds a tools/ test running #284's case (data file, tables exist, no log entry: must run, not clear) and writes the 0162 note. No follow-ups.",
-   "n": 1656,
-   "at": "2026-12-10T06:31:04Z"
-  },
-  {
-   "session": "PM task call (42-261210063008)",
-   "id": 42,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/DbUpdates.php, app/lib/DbCopies.php, app/admin/sections.php::tv_admin_mod_dbupdates",
-    "role": "PM task call"
-   },
-   "n": 1657,
-   "at": "2026-12-10T06:31:06Z"
-  },
-  {
-   "session": "PM task call (42-261210063008)",
-   "id": 42,
-   "record": {
-    "kind": "result",
-    "body": "Scope and brief set via queue.py plan; sections.php OLD anchor given literally",
-    "role": "PM task call"
-   },
-   "n": 1658,
-   "at": "2026-12-10T06:31:08Z"
-  },
-  {
-   "session": "PM task call (42-261210063008)",
-   "id": 42,
-   "record": {
-    "kind": "end",
-    "body": "plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 1659,
-   "at": "2026-12-10T06:31:10Z"
-  },
-  {
-   "session": "PM task call (14-261210063002)",
-   "id": 14,
-   "record": {
-    "kind": "start",
-    "body": "plan call",
-    "role": "PM task call"
-   },
-   "n": 1660,
-   "at": "2026-12-10T06:31:14Z"
-  },
-  {
-   "session": "PM task call (22-261210063008)",
-   "id": 22,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/TaskThread.php, app/lib/GaugeTasks.php::history,report, app/admin/control-console.php::tv_cb_wq_page, website/admin/api.php, website/js/admin-control.js",
-    "role": "PM task call"
-   },
-   "n": 1661,
-   "at": "2026-12-10T06:31:17Z"
-  },
-  {
-   "session": "PM task call (22-261210063008)",
-   "id": 22,
-   "scope": "app/lib/TaskThread.php, app/lib/GaugeTasks.php::history,report, app/admin/control-console.php::tv_cb_wq_page, website/admin/api.php, website/js/admin-control.js",
-   "build_brief": "Release 1 of phase 2: the Thread section, no AI (Ask Claude, Start the build, Gemini read are follow-ups; faq.md entry in a small follow-up ticket, R16). TaskThread.php (new): ensure() creates control_gauge_task_posts, safe twice; post() refuses an empty body; posts()/thread() merge staff posts with GaugeTasks::history(), oldest first; render() returns the section (data-spell box, TvAsk, data-tv-time). GaugeTasks::history gives each row a kind; report adds a thread count. control-console.php::tv_cb_wq_page: Thread section last, after tv_cb_wq_runs, via TaskThread::render. api.php: new action qpost in the existing qhistory in_array list, and qhistory returns the merged thread. admin-control.js: post button via the wqpSend/wqpLoad pattern, redraw the section. Answers: permission key: no new key, reuse the control tool's ControlBoard::can() check already above those actions (no config.workq.thread). The api.php anchors (qhistory list line 239, qhistory block line 256) occur once each in the live mirror. The apply session adds tools/control-board-tests/thread.php (the folder's plain-php style, README line): ensure twice, post/posts order, history merge, empty body refused. No migration file: ensure() creates the table.",
-   "n": 1662,
-   "at": "2026-12-10T06:31:19Z"
-  },
-  {
-   "session": "PM task call (22-261210063008)",
-   "id": 22,
-   "record": {
-    "kind": "result",
-    "body": "scope and brief set; draft's 4 questions answered",
-    "role": "PM task call"
-   },
-   "n": 1663,
-   "at": "2026-12-10T06:31:21Z"
-  },
-  {
-   "session": "PM task call (22-261210063008)",
-   "id": 22,
-   "record": {
-    "kind": "end",
-    "body": "done",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 1664,
-   "at": "2026-12-10T06:31:24Z"
-  },
-  {
-   "session": "PM task call (14-261210063002)",
-   "id": 14,
-   "scope": "app/lib/ClientOrders.php::legs,boardState,deliverables, app/lib/WorkOrders.php::goesTo,legWords,moveItems, app/ui/faq.md",
-   "build_brief": "Live mirror checked: legs, goesTo, legWords don't exist; boardState (ClientOrders.php:989) Delivery block l.1005-1020 reads only stage/item status, so Order #12 (Will Call) says 'Ready for pickup at our shop' before Receive. No migration; fields already there (order_work_orders.delivery/status/carrier/tracking, order_lines.ship_style/ship_carrier/tracking).\nClientOrders::legs (new, beside boardState): leg 1 = first work order out and not received (vendor's leg: At the vendor, Ready at <vendor> for us to collect, On its way to us with carrier/tracking); leg 2 after Receive = item ship style (Pick Up, Courier, Drop Ship) with carrier and tracking. No work order: as before.\nClientOrders::boardState: Delivery block takes its word and sentence from legs() instead of the stage-only reading; ready/pickup wording only after Receive.\nClientOrders::deliverables: a shipping work order with no ship-to comes to us (leg 1 ends at our shop), not to the client.\nWorkOrders::goesTo (new, beside moveItems): where a work order's goods go (us or client) from delivery + ship_to; WorkOrders::legWords (new): the plain words for a work order's status/carrier/tracking.\nWorkOrders::moveItems: use goesTo so a no-ship-to shipping WO's 'shipped' doesn't mark client items shipped; the will_call/internal/local rule stays.\napp/ui/faq.md: update the order-delivery entries from a visitor's view (vendor leg, then ours).\nTest: apply session adds tools/order-tests/m2b.php (Order #12 reads 'at the vendor' until Receive then 'Pick Up'; shipping WO without ship-to; no-WO order unchanged).\nFollow-up, left out: website/admin/client-order.php and app/admin/tools.php (large; they only render boardState's word/sentence, so need no change).",
-   "n": 1665,
-   "at": "2026-12-10T06:31:32Z"
-  },
-  {
-   "session": "PM task call (14-261210063002)",
-   "id": 14,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/ClientOrders.php, app/lib/WorkOrders.php, app/ui/faq.md",
-    "role": "PM task call"
-   },
-   "n": 1666,
-   "at": "2026-12-10T06:31:34Z"
-  },
-  {
-   "session": "PM task call (14-261210063002)",
-   "id": 14,
-   "record": {
-    "kind": "result",
-    "body": "Scope set with functions; client-order.php and tools.php dropped (render only)",
-    "role": "PM task call"
-   },
-   "n": 1667,
-   "at": "2026-12-10T06:31:35Z"
-  },
-  {
-   "session": "PM task call (14-261210063002)",
-   "id": 14,
-   "record": {
-    "kind": "end",
-    "body": "plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 1668,
-   "at": "2026-12-10T06:31:37Z"
-  },
-  {
-   "cmd": "take",
-   "id": 284,
-   "session": "Builder (session_01CXLi5h6ZtjcbYNUFK1Lsb4)",
-   "n": 1669,
-   "at": "2026-12-10T06:31:45Z"
-  },
-  {
-   "cmd": "stage",
-   "id": 284,
-   "stage": "planning",
-   "note": "Cause found from the verdicts and run logs; fix planned at the cause in the check (tools/page-audit) and the site's before-look retry (BeforeAfter.php).",
-   "session": "Builder (session_01CXLi5h6ZtjcbYNUFK1Lsb4)",
-   "n": 1670,
-   "at": "2026-12-10T06:31:45Z"
-  },
-  {
-   "cmd": "record",
-   "id": 284,
-   "kind": "result",
-   "note": "Verified cause (Builder, 2026-12-10), from all 165 verdicts in site-audit/results/beforeafter/ and runs 48460021784, 48460541121, 48460792489, 48461062352, 48478552056, 48479232755: since the one-time-code fix (2026-11-28) every failed sign-in on staging is a single dropped connection, never a refusal by the site: #369 and #472 'socket hang up' on the first request (GET /api/auth/session.php), #469 net::ERR_CONNECTION_REFUSED on /admin/login.php, #380 'Execution context was destroyed' (staffIn reads the page with p.$ while the code box's auto-send navigates; unguarded). In each run every other account signed in and 44-62 views opened, so staging was up: one request out of a look failed. Four faults in the check turn that blip into a withdrawal: (1) check-kit.mjs memberIn/staffIn try each request once, so one dropped connection fails the account's whole look; (2) staffIn's first p.$('#code') isn't guarded against a navigation; (3) compare() blocks 'could sign in before and can't after' for any after failure, a dropped connection included, whatever the release touches; (4) a before look's failed sign-in is never taken again: the site re-asks only the AFTER look (BeforeAfter::step, INCOMPLETE_LOOKS), and compare reads only the first before look's views and sign-ins, so #469's three after looks could never judge ops-staff. Not the cause: the sign-in rate limits (StaffLogin locks after MAX_FAILS with 'Too many tries': never seen), the bot check (409 humans_: never seen in these), the staging guard (PHP; a refused connection is below it). Why the host drops one connection now and then isn't visible from our side (IT Manager's lane: Bluehost's connection limits).",
-   "session": "Builder (session_01CXLi5h6ZtjcbYNUFK1Lsb4)",
-   "n": 1671,
-   "at": "2026-12-10T06:31:45Z"
-  },
-  {
-   "session": "PM task call (42-261210063008)",
-   "id": 42,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 42-261210063008: done \u00b7 scope and build brief recorded on #42 (DbUpdates.php, DbCopies.php, sections.php::tv_admin_mod_dbupdates); the draft's question is answered with the literal OLD anchor text. (cost $0.11) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48487861298",
-    "role": "PM task call"
-   },
-   "n": 1672,
-   "at": "2026-12-10T06:31:50Z"
-  },
-  {
-   "session": "PM task call (22-261210063008)",
-   "id": 22,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 22-261210063008: done \u00b7 scope (5 files, two named by function) and build brief recorded on #22 via queue.py plan; the draft's 4 questions answered. (cost $0.14) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48487859830",
-    "role": "PM task call"
-   },
-   "n": 1673,
-   "at": "2026-12-10T06:31:59Z"
-  },
-  {
-   "session": "PM task call (14-261210063002)",
-   "id": 14,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 14-261210063002: done \u00b7 scope and build brief recorded on #14, with the large files named by function (ClientOrders.php::legs,boardState,deliverables; WorkOrders.php::goesTo,legWords,moveItems; faq.md whole). I dropped client-order.php and tools.php from the scope because they only display boardState's output. (cost $0.13) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48487858076",
-    "role": "PM task call"
-   },
-   "n": 1674,
-   "at": "2026-12-10T06:32:11Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "new": {
-    "gauge": "area:records",
-    "what": "A verify call that can't yet observe its Done when (it waits on a named event: #367 and #667 wait on staging's nightly full pass, 09:13 UTC) is recorded as a failed task call, counts toward the 2-failure escalation (0182 \u00a72.4) and isn't run again after that event.",
-    "why": "2026-12-10: #367's verify (367-261210045852) and #667's (667-261210054002) both said the fix is present but the nightly pass hadn't run; both were recorded as failures. Suggest a change to 0182 \u00a72.4: a verify outcome 'not yet observable: waits on <event>' is neither pass nor failure; the verify call runs again after that event (R38: on the event, not a timer).",
-    "source": "",
-    "goal": "decisions/0182: the system runs the work (the Work queue tells the truth)",
-    "level": "due",
-    "due_on": "2026-12-11",
-    "done_when": "A verify call can end 'not yet observable: waits on <event>', recorded without counting as a failure, and the next verify call starts after that event; tests cover it."
-   },
-   "n": 1675,
-   "at": "2026-12-10T06:35:39Z"
-  },
-  {
-   "session": "PM task call (42-261210063502)",
-   "id": 42,
-   "record": {
-    "kind": "start",
-    "body": "plan step",
-    "role": "PM task call"
-   },
-   "n": 1676,
-   "at": "2026-12-10T06:35:52Z"
-  },
-  {
-   "session": "PM task call (373-261210063503)",
-   "id": 373,
-   "record": {
-    "kind": "start",
-    "body": "collect: plan step",
-    "role": "PM task call"
-   },
-   "n": 1677,
-   "at": "2026-12-10T06:35:55Z"
-  },
-  {
-   "session": "PM task call (372-261210063502)",
-   "id": 372,
-   "record": {
-    "kind": "start",
-    "body": "plan call start",
-    "role": "PM task call"
-   },
-   "n": 1678,
-   "at": "2026-12-10T06:36:01Z"
-  },
-  {
-   "session": "PM task call (42-261210063502)",
-   "id": 42,
-   "scope": "app/lib/DbUpdates.php, app/lib/DbCopies.php, app/admin/sections.php::tv_admin_mod_dbupdates",
-   "build_brief": "app/lib/DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO on strip()ed text) and writesData(sql)=changesData||seedsData, beside changesData. app/lib/DbUpdates.php::all: add 'logged' (log() ok=1 and sha1 equals the file's); state 'run' only when logged, or schema-only (!writesData) with all checks present; an unlogged data file with all tables present is 'notrun'. ::ranAlready: same rule. ::autoRun: the 'already there' clear follows that state; the catch on 1050/1060/1061/1091 clears only when !writesData(sql), else records ok=0 with the error. app/admin/sections.php::tv_admin_mod_dbupdates: edit only the intro paragraph so it says a file is cleared only by its own log entry (schema-only files also when all they make exists). Scope names files only (app/migrations folder dropped). Tests: apply session adds a tools/ test running #284's case (data file, tables exist, no log entry -> runs) plus schema-only still clears; it also writes the 0162 note. Follow-up: none.",
-   "n": 1679,
-   "at": "2026-12-10T06:36:04Z"
-  },
-  {
-   "session": "PM task call (373-261210063503)",
-   "id": 373,
-   "scope": "app/lib/PmCommand.php::approved,approve,unapprove,steer, app/lib/ReleaseKind.php::changesRows, app/lib/ApprovalMatrix.php",
-   "build_brief": "PmCommand::approve: record line says approval covers only the named plan and chain, never a Tier 5 ruling or later new setting (R3a). New PmCommand::unapprove beside approve: refused at Tier 5, past Planning, or once acted_at is set; else approved_at NULL, approved_by '', record 'Approval undone by <who>' via QueueDispatch::record, then onEvent. PmCommand::approved: parent's approval never satisfies a ticket with tierOf>=5; only its own Founder-answered Brief row. ApprovalMatrix ticket.plan row: record column notes approve is undoable until Building and R3a never extends Tier 5; no no_undo flag. ReleaseKind: new const ROW_CHANGING_VERBS=['UPDATE','DELETE'] placed beside writes (leave the KINDS line 20 untouched; it occurs once, so no OLD block needs it), used by changesRows; docblock states INSERT/REPLACE are exempt from data_reason. Draft's question answered: TeamRunner territories data sql includes UPDATE/DELETE, so writes() returns them and changesRows behaviour is unchanged. Apply session adds tests: tools/pm-command/pm_command_test.php (unapprove cases, Tier 5 parent refusal) and tools/approval-matrix-tests/matrix.php (plan row note). Follow-up: Release & QA recheck is the PM's.",
-   "n": 1680,
-   "at": "2026-12-10T06:36:06Z"
-  },
-  {
-   "session": "PM task call (42-261210063502)",
-   "id": 42,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/DbUpdates.php, app/lib/DbCopies.php, app/admin/sections.php::tv_admin_mod_dbupdates",
-    "role": "PM task call"
-   },
-   "n": 1681,
-   "at": "2026-12-10T06:36:09Z"
-  },
-  {
    "session": "PM task call (372-261210063502)",
    "id": 372,
    "scope": "app/lib/StagingSync.php::ensure,passTable, app/migrations/2026-12-09_staging_collation.sql",
@@ -4244,7 +3432,854 @@
    },
    "n": 2004,
    "at": "2026-12-10T14:46:09Z"
+  },
+  {
+   "id": 3,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G1 \u2014 Stall help requests that ask for a verify call on a ticket that is not Live. This ticket: plan set (3-261210062503, move 1652); in the draft loop. Tier: none; order 1 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2005,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 4,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G1 \u2014 Stall help requests that ask for a verify call on a ticket that is not Live. This ticket: plan set (move 1594); in the draft loop. Tier: none; order 1 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2006,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 6,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G1 \u2014 Stall help requests that ask for a verify call on a ticket that is not Live. This ticket: plan set (move 1650); drafts r2/r3 returned on OutsideServices::COMPANIES shape (moves 1727, 1742); release #495 (live) now carries the definition. Tier: none; order 1 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2007,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 8,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G1 \u2014 Stall help requests that ask for a verify call on a ticket that is not Live. This ticket: plan set (move 1781); draft r2 returned (ControlGauges::detail null, move 1774). Tier: none; order 1 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2008,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 10,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G3 \u2014 Escalation latch: a ticket's failure count never resets and counts plan-step and machinery failures (also G1). This ticket: escalated: 6 failed calls by 01:00 UTC (causes unread). Tier: Tier 4 (COO/CTO): changes how decisions/0182 \u00a72.4 counts. Prior Ruling Check: it repairs \u00a72.4's intent (a ticket's own failed calls); precedent: the CEO's ruling on #678 within the COO/CTO lane (move 2000). Tier 5 only if the check fails.; order 5 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2009,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 11,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G1 \u2014 Stall help requests that ask for a verify call on a ticket that is not Live. This ticket: in the draft loop. Tier: none; order 1 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2010,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 13,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G1 \u2014 Stall help requests that ask for a verify call on a ticket that is not Live. This ticket: plan set (move 1711). Tier: none; order 1 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2011,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 14,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G3 \u2014 Escalation latch: a ticket's failure count never resets and counts plan-step and machinery failures (also G1, G10). This ticket: plan set (moves 1581, 1674) but escalated. Tier: Tier 4 (COO/CTO): changes how decisions/0182 \u00a72.4 counts. Prior Ruling Check: it repairs \u00a72.4's intent (a ticket's own failed calls); precedent: the CEO's ruling on #678 within the COO/CTO lane (move 2000). Tier 5 only if the check fails.; order 5 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2012,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 15,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G5 \u2014 Money: tickets that price, charge, credit, record or spend real money: the CFO's Tier 4 review first (also G1). Tier: Tier 4 (CFO, decisions/0178, 0180 \u00a74.1); Tier 5 for #43 and #28 (new spend, R36) and for any money moved (\u00a74.1 hard money line); order 3 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2013,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 16,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G1 \u2014 Stall help requests that ask for a verify call on a ticket that is not Live. This ticket: in the draft loop. Tier: none; order 1 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2014,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 19,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G5 \u2014 Money: tickets that price, charge, credit, record or spend real money: the CFO's Tier 4 review first (also G1). Tier: Tier 4 (CFO, decisions/0178, 0180 \u00a74.1); Tier 5 for #43 and #28 (new spend, R36) and for any money moved (\u00a74.1 hard money line); order 3 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2015,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 21,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G1 \u2014 Stall help requests that ask for a verify call on a ticket that is not Live. This ticket: plan set (move 1651); draft r3 returned for guessing QuickBooksPay's API (move 1806); release #495 now carries it. Tier: none; order 1 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2016,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 28,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G5 \u2014 Money: tickets that price, charge, credit, record or spend real money: the CFO's Tier 4 review first (also G1). Tier: Tier 4 (CFO, decisions/0178, 0180 \u00a74.1); Tier 5 for #43 and #28 (new spend, R36) and for any money moved (\u00a74.1 hard money line); order 3 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2017,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 41,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G8 \u2014 Answered from the records: incidents, a vague ask, and work already done (also G1, G2). Tier: none; order 6 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2018,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 42,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G3 \u2014 Escalation latch: a ticket's failure count never resets and counts plan-step and machinery failures (also G11). This ticket: release #490 live; verify failed only on the missing 0162 note. Tier: Tier 4 (COO/CTO): changes how decisions/0182 \u00a72.4 counts. Prior Ruling Check: it repairs \u00a72.4's intent (a ticket's own failed calls); precedent: the CEO's ruling on #678 within the COO/CTO lane (move 2000). Tier 5 only if the check fails.; order 5 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2019,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 43,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G5 \u2014 Money: tickets that price, charge, credit, record or spend real money: the CFO's Tier 4 review first (also G1, G3). This ticket: escalated: 6 failed calls by 00:15 UTC (causes unread); new spend. Tier: Tier 4 (CFO, decisions/0178, 0180 \u00a74.1); Tier 5 for #43 and #28 (new spend, R36) and for any money moved (\u00a74.1 hard money line); order 3 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2020,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 46,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G2 \u2014 Planning tickets whose gate needs a goal, a decision, an owner or Done when: no agent call performs those steps (also G1). Tier: none; order 2 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2021,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 47,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G3 \u2014 Escalation latch: a ticket's failure count never resets and counts plan-step and machinery failures (also G1). This ticket: escalated: 8 failed calls (causes unread). Tier: Tier 4 (COO/CTO): changes how decisions/0182 \u00a72.4 counts. Prior Ruling Check: it repairs \u00a72.4's intent (a ticket's own failed calls); precedent: the CEO's ruling on #678 within the COO/CTO lane (move 2000). Tier 5 only if the check fails.; order 5 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2022,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 48,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G3 \u2014 Escalation latch: a ticket's failure count never resets and counts plan-step and machinery failures (also G1, G10). This ticket: collect asked to split client-order.php. Tier: Tier 4 (COO/CTO): changes how decisions/0182 \u00a72.4 counts. Prior Ruling Check: it repairs \u00a72.4's intent (a ticket's own failed calls); precedent: the CEO's ruling on #678 within the COO/CTO lane (move 2000). Tier 5 only if the check fails.; order 5 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2023,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 51,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G2 \u2014 Planning tickets whose gate needs a goal, a decision, an owner or Done when: no agent call performs those steps (also G1). Tier: none; order 2 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2024,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 81,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G4 \u2014 Design gate: a mockup at 1280 and 390, and its approval, wait on a step no agent performs (also G1, G2). Tier: none; order 4 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2025,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 82,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G2 \u2014 Planning tickets whose gate needs a goal, a decision, an owner or Done when: no agent call performs those steps (also G1). Tier: none; order 2 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2026,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 84,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G4 \u2014 Design gate: a mockup at 1280 and 390, and its approval, wait on a step no agent performs (also G1, G2). Tier: none; order 4 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2027,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 85,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G2 \u2014 Planning tickets whose gate needs a goal, a decision, an owner or Done when: no agent call performs those steps (also G1). Tier: none; order 2 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2028,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 86,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G2 \u2014 Planning tickets whose gate needs a goal, a decision, an owner or Done when: no agent call performs those steps (also G1). Tier: none; order 2 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2029,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 87,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G4 \u2014 Design gate: a mockup at 1280 and 390, and its approval, wait on a step no agent performs (also G1, G2). Tier: none; order 4 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2030,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 89,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G2 \u2014 Planning tickets whose gate needs a goal, a decision, an owner or Done when: no agent call performs those steps (also G1). Tier: none; order 2 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2031,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 90,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G5 \u2014 Money: tickets that price, charge, credit, record or spend real money: the CFO's Tier 4 review first (also G1, G2). Tier: Tier 4 (CFO, decisions/0178, 0180 \u00a74.1); Tier 5 for #43 and #28 (new spend, R36) and for any money moved (\u00a74.1 hard money line); order 3 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2032,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 99,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G5 \u2014 Money: tickets that price, charge, credit, record or spend real money: the CFO's Tier 4 review first (also G1, G2). Tier: Tier 4 (CFO, decisions/0178, 0180 \u00a74.1); Tier 5 for #43 and #28 (new spend, R36) and for any money moved (\u00a74.1 hard money line); order 3 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2033,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 106,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G2 \u2014 Planning tickets whose gate needs a goal, a decision, an owner or Done when: no agent call performs those steps (also G1). Tier: none; order 2 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2034,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 107,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G2 \u2014 Planning tickets whose gate needs a goal, a decision, an owner or Done when: no agent call performs those steps (also G1). Tier: none; order 2 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2035,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 113,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G6 \u2014 Rule changes: suggested amendments to settled decisions, and the legal texts (also G1). Tier: Tier 5 (Founder ruling; decisions/0180 \u00a72-3); order 7 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2036,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 138,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G2 \u2014 Planning tickets whose gate needs a goal, a decision, an owner or Done when: no agent call performs those steps (also G1). Tier: none; order 2 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2037,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 139,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G4 \u2014 Design gate: a mockup at 1280 and 390, and its approval, wait on a step no agent performs (also G1, G2). Tier: none; order 4 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2038,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 162,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G5 \u2014 Money: tickets that price, charge, credit, record or spend real money: the CFO's Tier 4 review first (also G1, G2, G4). Tier: Tier 4 (CFO, decisions/0178, 0180 \u00a74.1); Tier 5 for #43 and #28 (new spend, R36) and for any money moved (\u00a74.1 hard money line); order 3 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2039,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 191,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G2 \u2014 Planning tickets whose gate needs a goal, a decision, an owner or Done when: no agent call performs those steps (also G1). Tier: none; order 2 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2040,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 193,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G4 \u2014 Design gate: a mockup at 1280 and 390, and its approval, wait on a step no agent performs (also G1, G2). Tier: none; order 4 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2041,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 194,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G3 \u2014 Escalation latch: a ticket's failure count never resets and counts plan-step and machinery failures. This ticket: planning; 2 failed calls on 2026-12-04; rule change. Tier: Tier 4 (COO/CTO): changes how decisions/0182 \u00a72.4 counts. Prior Ruling Check: it repairs \u00a72.4's intent (a ticket's own failed calls); precedent: the CEO's ruling on #678 within the COO/CTO lane (move 2000). Tier 5 only if the check fails.; order 5 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2042,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 195,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G5 \u2014 Money: tickets that price, charge, credit, record or spend real money: the CFO's Tier 4 review first (also G1). Tier: Tier 4 (CFO, decisions/0178, 0180 \u00a74.1); Tier 5 for #43 and #28 (new spend, R36) and for any money moved (\u00a74.1 hard money line); order 3 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2043,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 199,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G4 \u2014 Design gate: a mockup at 1280 and 390, and its approval, wait on a step no agent performs (also G1, G2). Tier: none; order 4 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2044,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 200,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G2 \u2014 Planning tickets whose gate needs a goal, a decision, an owner or Done when: no agent call performs those steps (also G1). Tier: none; order 2 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2045,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 201,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G4 \u2014 Design gate: a mockup at 1280 and 390, and its approval, wait on a step no agent performs (also G1). Tier: none; order 4 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2046,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 214,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G5 \u2014 Money: tickets that price, charge, credit, record or spend real money: the CFO's Tier 4 review first (also G1, G2). Tier: Tier 4 (CFO, decisions/0178, 0180 \u00a74.1); Tier 5 for #43 and #28 (new spend, R36) and for any money moved (\u00a74.1 hard money line); order 3 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2047,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 218,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G5 \u2014 Money: tickets that price, charge, credit, record or spend real money: the CFO's Tier 4 review first (also G1). This ticket: its help came from \"not Ready to run\". Tier: Tier 4 (CFO, decisions/0178, 0180 \u00a74.1); Tier 5 for #43 and #28 (new spend, R36) and for any money moved (\u00a74.1 hard money line); order 3 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2048,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 220,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G2 \u2014 Planning tickets whose gate needs a goal, a decision, an owner or Done when: no agent call performs those steps (also G1). Tier: none; order 2 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2049,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 222,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G2 \u2014 Planning tickets whose gate needs a goal, a decision, an owner or Done when: no agent call performs those steps (also G1). Tier: none; order 2 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2050,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 224,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G2 \u2014 Planning tickets whose gate needs a goal, a decision, an owner or Done when: no agent call performs those steps (also G1). Tier: none; order 2 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2051,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 226,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G4 \u2014 Design gate: a mockup at 1280 and 390, and its approval, wait on a step no agent performs (also G1, G2). Tier: none; order 4 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2052,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 237,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G2 \u2014 Planning tickets whose gate needs a goal, a decision, an owner or Done when: no agent call performs those steps (also G1). Tier: none; order 2 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2053,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 252,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G5 \u2014 Money: tickets that price, charge, credit, record or spend real money: the CFO's Tier 4 review first (also G1, G2). Tier: Tier 4 (CFO, decisions/0178, 0180 \u00a74.1); Tier 5 for #43 and #28 (new spend, R36) and for any money moved (\u00a74.1 hard money line); order 3 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2054,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 259,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G6 \u2014 Rule changes: suggested amendments to settled decisions, and the legal texts (also G1, G2). Tier: Tier 5 (Founder ruling; decisions/0180 \u00a72-3); order 7 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2055,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 260,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G6 \u2014 Rule changes: suggested amendments to settled decisions, and the legal texts (also G1, G2). Tier: Tier 5 (Founder ruling; decisions/0180 \u00a72-3); order 7 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2056,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 263,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G6 \u2014 Rule changes: suggested amendments to settled decisions, and the legal texts (also G1, G2). Tier: Tier 5 (Founder ruling; decisions/0180 \u00a72-3); order 7 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2057,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 264,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G2 \u2014 Planning tickets whose gate needs a goal, a decision, an owner or Done when: no agent call performs those steps (also G1). Tier: none; order 2 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2058,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 265,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G4 \u2014 Design gate: a mockup at 1280 and 390, and its approval, wait on a step no agent performs (also G1, G2). Tier: none; order 4 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2059,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 273,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G6 \u2014 Rule changes: suggested amendments to settled decisions, and the legal texts (also G1, G2). Tier: Tier 5 (Founder ruling; decisions/0180 \u00a72-3); order 7 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2060,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 276,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G8 \u2014 Answered from the records: incidents, a vague ask, and work already done (also G1). Tier: none; order 6 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2061,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 278,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G8 \u2014 Answered from the records: incidents, a vague ask, and work already done (also G1). Tier: none; order 6 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2062,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 280,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G4 \u2014 Design gate: a mockup at 1280 and 390, and its approval, wait on a step no agent performs (also G1, G2). Tier: none; order 4 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2063,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 284,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G4 \u2014 Design gate: a mockup at 1280 and 390, and its approval, wait on a step no agent performs (also G1, G2). This ticket: part 2 (test accounts on staging) cleared by release #477 (move 1743); part 1 (raw JSON on a staging admin URL) not checked. Tier: none; order 4 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2064,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 311,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G8 \u2014 Answered from the records: incidents, a vague ask, and work already done (also G1). Tier: none; order 6 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2065,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 366,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G8 \u2014 Answered from the records: incidents, a vague ask, and work already done (also G1). This ticket: done: the review is on #42 (move 1803). Tier: none; order 6 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2066,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 367,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G7 \u2014 Staging's nightly full pass: one cause, four tickets waiting on one event (also G1, G3). This ticket: fix live (#473); verify waits on the nightly run. Tier: none; order 8 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2067,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 370,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G3 \u2014 Escalation latch: a ticket's failure count never resets and counts plan-step and machinery failures (also G1). This ticket: plan set (move 1595) but escalated. Tier: Tier 4 (COO/CTO): changes how decisions/0182 \u00a72.4 counts. Prior Ruling Check: it repairs \u00a72.4's intent (a ticket's own failed calls); precedent: the CEO's ruling on #678 within the COO/CTO lane (move 2000). Tier 5 only if the check fails.; order 5 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2068,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 372,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G3 \u2014 Escalation latch: a ticket's failure count never resets and counts plan-step and machinery failures (also G1, G7). This ticket: plan set (move 1692) but escalated; may be superseded by #473. Tier: Tier 4 (COO/CTO): changes how decisions/0182 \u00a72.4 counts. Prior Ruling Check: it repairs \u00a72.4's intent (a ticket's own failed calls); precedent: the CEO's ruling on #678 within the COO/CTO lane (move 2000). Tier 5 only if the check fails.; order 5 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2069,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 373,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G3 \u2014 Escalation latch: a ticket's failure count never resets and counts plan-step and machinery failures (also G1). This ticket: plan set (move 1693) but escalated. Tier: Tier 4 (COO/CTO): changes how decisions/0182 \u00a72.4 counts. Prior Ruling Check: it repairs \u00a72.4's intent (a ticket's own failed calls); precedent: the CEO's ruling on #678 within the COO/CTO lane (move 2000). Tier 5 only if the check fails.; order 5 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2070,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 374,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G1 \u2014 Stall help requests that ask for a verify call on a ticket that is not Live. This ticket: plan set (move 1710). Tier: none; order 1 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2071,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 603,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G8 \u2014 Answered from the records: incidents, a vague ask, and work already done (also G1, G2). Tier: none; order 6 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2072,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 637,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G9 \u2014 Tier 4 reviews waiting on an executive (also G1, G2). Tier: Tier 4 (0180 \u00a73-4); order 9 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2073,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 667,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G7 \u2014 Staging's nightly full pass: one cause, four tickets waiting on one event (also G3). This ticket: same as #367. Tier: none; order 8 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2074,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 711,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G2 \u2014 Planning tickets whose gate needs a goal, a decision, an owner or Done when: no agent call performs those steps (also G1). Tier: none; order 2 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2075,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 717,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G9 \u2014 Tier 4 reviews waiting on an executive (also G1, G2). Tier: Tier 4 (0180 \u00a73-4); order 9 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2076,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 744,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G12 \u2014 #744's switch-over from measuring to running (also G3). This ticket: verify failed correctly: still measuring. Tier: Tier 3 (its lane manager, per its hold; a live switch with a way back); order 12 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2077,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 839,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G5 \u2014 Money: tickets that price, charge, credit, record or spend real money: the CFO's Tier 4 review first (also G1). This ticket: hold: real money (0180 \u00a74.1, 0178). Tier: Tier 4 (CFO, decisions/0178, 0180 \u00a74.1); Tier 5 for #43 and #28 (new spend, R36) and for any money moved (\u00a74.1 hard money line); order 3 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2078,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 843,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G7 \u2014 Staging's nightly full pass: one cause, four tickets waiting on one event (also G3). This ticket: r2 approved (move 1961); apply failed on the call's reading of an OLD block (#497 fixes). Tier: none; order 8 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2079,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 864,
+   "record": {
+    "kind": "result",
+    "body": "Help intake: group G13 \u2014 An alarm ticket that doesn't say which alarm (also G3). This ticket: needs the open alarm key. Tier: none; order 13 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2080,
+   "at": "2026-12-10T14:46:28Z"
+  },
+  {
+   "id": 628,
+   "record": {
+    "kind": "result",
+    "body": "Help intake 2026-12-10 (Jason's direction, move 2002): all 76 open help requests (build-requests.json 14:25 UTC) reviewed against the live mirror (Sync 13:49 UTC) and the records; 13 groups, ordered by tickets cleared, then priority, then age. Top: G1 (70 tickets) the stall step's ask tries a verify call on tickets not Live (TeamRunner::askHelp 2674-2678; TaskCall::start 122-123), recorded as a question nobody answers that then holds the ticket's calls: one routing fix, one session; G2 (17) gate fields (goal, decision, owner, Done when) no agent call fills (TaskCall::KINDS; #160): two sessions; G5 (12) money: CFO Tier 4 first (Tier 5 for #43, #28); G4 (11) design gate with no designer call: two sessions; G3 (10) escalation latch: TaskCall::failures counts every failure ever, collect and machinery included: Tier 4 COO/CTO first. Tier items: G3 (Tier 4 COO/CTO), G5 (Tier 4 CFO / Tier 5), G6 (Tier 5: #113, #259, #260, #263, #273), G9 (Tier 4: #637, #717), G12 (Tier 3: #744's switch to run). Done already: #366 (its review is on #42, move 1803). Not live yet: #497 pm-pipeline-628 (G7, G12 wait on it). Duplicates: 29 tickets carry 2+ requests (new Unstick tickets #760-#831, repeated escalations). Plan: handoffs/help-intake-2026-12-10.md and releases/help-plan.json (PR #2165, in main 470313c); each covered ticket has its group recorded.",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
+   "n": 2081,
+   "at": "2026-12-10T14:46:28Z"
   }
  ],
- "last_n": 2004
+ "last_n": 2081
 }
