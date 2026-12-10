@@ -82,3 +82,32 @@ and its ~11px meaning text checked against brand.md's 4.5:1; the special-request
 wrapped flag starting its line with "·"; the Due ✎ right-aligned (as before). Bench render scripts: the queue and the
 ticket page drawn from `queue_truth_db.php`'s database kept (its last DROP removed), the list served from
 `tv_cb_wq_list`, the ticket page inside `#cb-sp-wq .wqp-body` with the queue's styles.
+
+## Release 1 Live (2026-12-10 06:27 UTC)
+
+Live as release #476 (`queue-truth-1d.zip`), synced in `Sync: 2026-12-10 06:27 UTC` (9589025); all 11 files byte-match the
+build, the migration ran on staging and live; claims released. The way there: #472 (`queue-truth-1`) withdrawn by the
+before-and-after check's contributor sign-in failure (the same block withdrew #369 and #380); `queue-truth-1b` (identical
+bytes) taken by the site as #472 again and never run; #474 (`1c`) withdrawn for 225 → 221 table rows on the Development tab,
+the intended move of idle "Working" tickets out of Active now (#377), named in 1d's `also_changes` (`fewer: rows`,
+`at_least: 200`).
+
+## Next: release 2 (a fresh session, R6)
+
+Unchanged from "Split into releases" above (level and flag chips on rows, a Stalled count on the toolbar, the special request
+shown on the row, deleting the dead `tv_cb_wq_row`), plus the Design reviewer's minors from release 1: the editor's four
+meanings indented alike at 390; its ~11px meaning text checked against brand.md's 4.5:1; the special-request label's
+bracket moved to helper text; a wrapped flag never starting its line with "·"; the Due ✎ right-aligned. Start from the
+mirror at or after 9589025; render the bench as in "Release 1 sent" for the 1280/390 look. Name any intended drop in rows
+on the Development tab in `also_changes` before sending.
+
+## What the system learned (release 1's send)
+
+- A resend with identical bytes is taken as the withdrawn release again ("taken from the inbox (it was already in)") and
+  never runs: change something real in the zip (its release.json's note) when resending.
+- The before-and-after check counts `tbody tr` on the open page: moving rows into a folded section reads as "Fewer rows".
+  A release that re-sorts the queue names it in `also_changes` up front.
+- `deliveries.py verify` puts a withdrawn-by-hand delivery (one never given a release number) back to pending; the zip check
+  then blocks the next send on it. Mark it withdrawn after verify, or let the site's release record carry it.
+- The before-and-after check's "could sign in before and can't after" has now withdrawn three unrelated releases (#369,
+  #380, #472) on different test accounts: a candidate check for the session manager (a sign-in retry before it blocks).
