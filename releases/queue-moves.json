@@ -3,13 +3,6 @@
   {
    "session": "PM task call (252-261210190003)",
    "id": 252,
-   "goal": "Live harm, money it protects: concurrent buyers can be sold the same seat or rental date, so paid orders would need refunds (R5 live harm; wave3-live-check-2026-12-03.md row m19/f19; 0181 \u00a72 P1 'live harm on the site'; queue move 268, area:gate-money)",
-   "n": 2851,
-   "at": "2026-12-10T19:01:14Z"
-  },
-  {
-   "session": "PM task call (252-261210190003)",
-   "id": 252,
    "done_when": "Fixed on live, synced and byte-checked: KindCheckout.php and MarketCheckout.php check availability and insert inside one transaction/lock, so two concurrent buyers cannot both take the last seat or date; re-check of sync-app/lib/KindCheckout.php:156 finds the defect gone. Fix reviewed by the Money Tier 4 executive (0180 \u00a73).",
    "n": 2852,
    "at": "2026-12-10T19:01:16Z"
@@ -4258,7 +4251,22 @@
    },
    "n": 3250,
    "at": "2026-12-10T20:20:35Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5iC3aHT6oeNnvJojrW-G21b)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Release watch: every live release gets its byte check, and its tickets are told (help plan G21b)",
+    "why": "ReleaseWatch::tick reads live releases ORDER BY id LIMIT 40 over two days; checked releases keep their slots, so from #483 (08:47 UTC, the 41st) no release was byte-checked: sw:483 to sw:515 stay 'asked' (live reads 48636962988, 48638292712; #482 checked 08:27). And a byte check is recorded only on the release log, never on the release's ticket, so PmCommand::byteChecked can't see it: #42 (release",
+    "source": "releases/help-plan.json G21(b); #628; #42",
+    "goal": "A live harm: no ticket with a release can reach Done (#42 verified at 20:02 UTC)",
+    "level": "urgent",
+    "done_when": "tools/release-watch-tests: with 41+ checked live releases a new one is still byte-checked; a byte check records an outcome on each ticket its release names; a first mismatch an hour late asks one more sync, not a ticket. On live after Live: sw:483..sw:515 reach 'checked' (or a named mismatch), and #42 reaches Done (control_log 'Task #42 done')."
+   },
+   "take": true,
+   "n": 3251,
+   "at": "2026-12-10T20:20:57Z"
   }
  ],
- "last_n": 3250
+ "last_n": 3251
 }
