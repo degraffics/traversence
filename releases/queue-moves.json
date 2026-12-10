@@ -3,14 +3,6 @@
   {
    "session": "PM task call (373-261210004504)",
    "id": 373,
-   "scope": "app/lib/PmCommand.php, app/lib/ReleaseKind.php, app/lib/ApprovalMatrix.php",
-   "build_brief": "PmCommand::approve: keep Tier 5 refusal; record line says approval covers only the plan and chain named, never a Tier 5 ruling or later new setting (R3a). PmCommand::unapprove (new, beside approve): refused at Tier 5, past Planning, or acted_at set; else approved_at NULL and approved_by '' on pm_approvals, records 'Approval undone by <who>' via QueueDispatch::record, then onEvent. PmCommand::approved: a parent's approval never satisfies a ticket at tierOf>=5; only its own Founder-answered Brief row. ApprovalMatrix ticket.plan row: record-column note says approve is undoable until Building and R3a never extends Tier 5 (no no_undo flag). ReleaseKind: const ROW_CHANGING_VERBS=['UPDATE','DELETE'] used by changesRows; docblock states INSERT/REPLACE exempt from data_reason (see insertsRows); behaviour unchanged. Answers to draft's 3 questions: the test files are not in the draft's scope; the apply session adds tools/pm-command/pm_command_test.php cases (unapprove refusals and success, Tier 5 parent chain), tools/approval-matrix-tests/matrix.php (ticket.plan undoable and note), and a ReleaseKind case (changesRows true for UPDATE/DELETE, false for INSERT). Follow-up: none.",
-   "n": 1417,
-   "at": "2026-12-10T00:46:19Z"
-  },
-  {
-   "session": "PM task call (373-261210004504)",
-   "id": 373,
    "record": {
     "kind": "files",
     "body": "app/lib/PmCommand.php, app/lib/ReleaseKind.php, app/lib/ApprovalMatrix.php",
@@ -4258,7 +4250,15 @@
    },
    "n": 1816,
    "at": "2026-12-10T09:33:51Z"
+  },
+  {
+   "session": "Session (session_01CXLi5je9Ea5zmykToj2ty9)",
+   "id": 22,
+   "stage": "confirmation",
+   "note": "Live and byte-checked",
+   "n": 1817,
+   "at": "2026-12-10T09:33:54Z"
   }
  ],
- "last_n": 1816
+ "last_n": 1817
 }
