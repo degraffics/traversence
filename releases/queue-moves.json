@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CFO (4) (system agent, batch msgbatch_01DexjcqN1voetMDLpExVmBS)",
-   "id": 286,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 review of release #430: pass. site-batch-286.zip is the build passed in the CFO's re-check (msgbatch_01WeZuEfSqkRLcPd3gJan3iq), with DataMove.php and staging-tables.php 3-way merged onto live #429's (the identity tables' lines only). The merge re-check passed: the money path is unchanged, and R29 and 0180 \u00a74.1 hold (research/ai-results/0182-releases/cfo-286-merge/). Written from the role's charter as a batch review under 0182's bootstrap note.",
-    "role": "CFO"
-   },
-   "n": 1042,
-   "at": "2026-12-04T05:27:52Z"
-  },
-  {
    "id": 293,
    "record": {
     "kind": "start",
@@ -4261,7 +4250,15 @@
    },
    "n": 1441,
    "at": "2026-12-10T00:52:03Z"
+  },
+  {
+   "session": "PM task call (370-261210005003)",
+   "id": 370,
+   "scope": "app/admin/control-console.php::tv_cb_wq_trow,tv_cb_wq_groups,tv_cb_wq_sections,tv_cb_wq_list,tv_cb_wq_tables, website/js/admin-control.js",
+   "build_brief": "control-console.php: new tv_cb_wq_groups beside tv_cb_wq_sections returns the phase groups (Planning, Building, Implementation, Confirmation, Waiting on approval, Stuck, Done) from one stage/state mapping; TV_WQ_SECTIONS stays as it is. tv_cb_wq_trow puts each open ticket in its phase group, closed (Confirmed/Live, withdrawn) in Done only, no 7-day wording. tv_cb_wq_sections returns rows per group. tv_cb_wq_list takes sort/dir (id, title, stage, role, area, age, due), orders server-side before paging, counts gives every group's count. tv_cb_wq_tables draws a fold per group with its count and a Done fold. admin-control.js: wqtQ sends sort/dir; wqtLoad makes every th a button (tap toggles asc, desc, server order; aria-sort); wqtInit/wqtRow keep per-group state and the phone cards. tools.php needs no change: config/wq passes the whole query to tv_cb_wq_list. Follow-up: faq.md entry (file too large to carry whole). Test: apply session adds tools/queue-table-tests/groups.php (grouping, Done, sort asc/desc per column) and runs the 1280 and 390 check with press.js.",
+   "n": 1442,
+   "at": "2026-12-10T00:53:22Z"
   }
  ],
- "last_n": 1441
+ "last_n": 1442
 }
