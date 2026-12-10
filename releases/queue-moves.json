@@ -3,14 +3,6 @@
   {
    "session": "PM task call (13-261210064002)",
    "id": 13,
-   "scope": "app/lib/Scheduler.php",
-   "build_brief": "app/lib/Scheduler.php (whole file fits): JOBS: move 13 of 16 'hourly' (:17) jobs; sales_tick, work_orders_tick, got_it_tick stay hourly; daily_report stays hourly2 (:02). qb_orders, services, heritage -> hourly3 (:07); listing_messages, journeys, page_read -> hourly4 (:27); vectors, landmark_photos, like_watch -> hourly5 (:37); moments, vault_digest, audit_clock -> hourly6 (:47); frontier -> hourly7 (:52). No preset over 3 jobs.\nPRESETS: add hourly3..hourly7 beside hourly and hourly2.\nPACED: add moved jobs that have cPanel lines (not page_read_tick, vectors_tick) so keepPace() re-times existing :17 lines; a person's changed/removed line still stands; sync() PACED loop and offsetStaging unchanged.\nAnswers: (1) 13 moved is right (16-3). (2) The test is a tools/ file, not in scope: the apply session adds tools/ test (PHP 8.0-safe text read of JOBS/PRESETS/PACED): every job's preset exists, no preset holds over 3 jobs, PACED jobs are in JOBS, the three stayers are hourly.\nFollow-up: none.",
-   "n": 1699,
-   "at": "2026-12-10T06:41:10Z"
-  },
-  {
-   "session": "PM task call (13-261210064002)",
-   "id": 13,
    "record": {
     "kind": "files",
     "body": "app/lib/Scheduler.php",
@@ -4283,7 +4275,18 @@
    },
    "n": 2098,
    "at": "2026-12-10T16:07:35Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
+   "id": 10,
+   "record": {
+    "kind": "answer",
+    "body": "Help plan G3 (#628 R2): the escalation latch is cleared by release #501 returns-and-checks-628.zip, live and byte-checked in Sync 2026-12-10 16:23 UTC (d2af662). TaskCall now counts only this ticket's own apply and verify failures since its last session resolution (this answer is one), never the machinery's; the CEO's Tier 4 ruling G3, #628 move 2088. Back to the agents: its next call starts on its own event (verify at Implementation or Confirmation, apply when Ready with a fetched answer). A ticket's own obstacle, if any is left, gets its fresh call's help request and goes through the escalation flow again.",
+    "role": "Session"
+   },
+   "n": 2099,
+   "at": "2026-12-10T16:24:18Z"
   }
  ],
- "last_n": 2098
+ "last_n": 2099
 }
