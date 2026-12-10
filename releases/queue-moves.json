@@ -4,17 +4,6 @@
    "session": "PM task call (11-261210004003)",
    "id": 11,
    "record": {
-    "kind": "result",
-    "body": "scope and brief set via queue.py plan",
-    "role": "PM task call"
-   },
-   "n": 1406,
-   "at": "2026-12-10T00:41:34Z"
-  },
-  {
-   "session": "PM task call (11-261210004003)",
-   "id": 11,
-   "record": {
     "kind": "end",
     "body": "plan recorded",
     "role": "PM task call",
@@ -4264,7 +4253,18 @@
    },
    "n": 1805,
    "at": "2026-12-10T09:15:15Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 21,
+   "record": {
+    "kind": "decision",
+    "body": "Draft review: returned \u2014 site-draft-21-r3 guesses QuickBooksPay's API (it says it couldn't see the file) and the guesses are wrong: (1) QuickBooksPay::call($pdo, $method, $path, ?array $body = null, array $query = [], string $requestId = '') builds '\u2026/' . $path . '?' . http_build_query($query + minorversion), so a path of 'query?query=\u2026' makes a URL with two '?' and a broken query; use QuickBooksPay::query($pdo, $sql) as createBill does (QuickBooksPay.php ~507, ~725) with self::q() for quoting (make the helper a QuickBooksPay method, or call a public query()), and call($pdo, 'GET', 'account/' . $id) for the account. (2) createBill cleans the vendor name with str_replace([':', '\"'], ['-', ''], \u2026) then mb_substr(\u2026, 0, 100) (~723), not quotes and backslashes: reuse it. (3) 'Tries a few call shapes defensively' isn't acceptable on a money path: name app/lib/QuickBooksPay.php in the scope (read it; carry createBill and query as excerpts if large) so the draft uses the real signatures. Money territory: the CFO's Tier 4 review comes before the apply (decisions/0180 \u00a74). R29: tests go through guardReal()/testHere().",
+    "role": "CEO"
+   },
+   "n": 1806,
+   "at": "2026-12-10T09:15:37Z"
   }
  ],
- "last_n": 1805
+ "last_n": 1806
 }
