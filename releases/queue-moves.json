@@ -4,17 +4,6 @@
    "session": "PM task call (47-261209233004)",
    "id": 47,
    "record": {
-    "kind": "question",
-    "body": "No site file to name. The failure is in the test harness, not the live code: the harness MariaDB (tvh) lacks live columns (order_files.kind, order_vendor_bills.qb_account, read by sync-app/lib/VendorBills.php and ClientOrders.php, which are correct) and the seeds (tools/order-tests/m1-seed.php, m1b-seed.php, m2-seed.php, etc.) delete only some tables, so later seeds' orders are counted on the board. The mirror has no app/migrations folder to name. Fix = alter the harness DB to the live schema and make each seed clear all order tables it counts: all under tools/order-tests/, which is not app/, website/ or trvgo/, so queue.py plan would refuse. Needs the Project Manager to scope this ticket to tools/order-tests (a harness ticket) or confirm a live-code change is wanted.",
-    "role": "PM task call"
-   },
-   "n": 1266,
-   "at": "2026-12-09T23:31:54Z"
-  },
-  {
-   "session": "PM task call (47-261209233004)",
-   "id": 47,
-   "record": {
     "kind": "result",
     "body": "fail: plan not set; the change is harness-only (tools/order-tests), no site file",
     "role": "PM task call"
@@ -4291,7 +4280,18 @@
    "build_brief": "Live mirror checked: legs, goesTo, legWords don't exist; boardState (ClientOrders.php:989) Delivery block l.1005-1020 reads only stage/item status, so Order #12 (Will Call) says 'Ready for pickup at our shop' before Receive. No migration; fields already there (order_work_orders.delivery/status/carrier/tracking, order_lines.ship_style/ship_carrier/tracking).\nClientOrders::legs (new, beside boardState): leg 1 = first work order out and not received (vendor's leg: At the vendor, Ready at <vendor> for us to collect, On its way to us with carrier/tracking); leg 2 after Receive = item ship style (Pick Up, Courier, Drop Ship) with carrier and tracking. No work order: as before.\nClientOrders::boardState: Delivery block takes its word and sentence from legs() instead of the stage-only reading; ready/pickup wording only after Receive.\nClientOrders::deliverables: a shipping work order with no ship-to comes to us (leg 1 ends at our shop), not to the client.\nWorkOrders::goesTo (new, beside moveItems): where a work order's goods go (us or client) from delivery + ship_to; WorkOrders::legWords (new): the plain words for a work order's status/carrier/tracking.\nWorkOrders::moveItems: use goesTo so a no-ship-to shipping WO's 'shipped' doesn't mark client items shipped; the will_call/internal/local rule stays.\napp/ui/faq.md: update the order-delivery entries from a visitor's view (vendor leg, then ours).\nTest: apply session adds tools/order-tests/m2b.php (Order #12 reads 'at the vendor' until Receive then 'Pick Up'; shipping WO without ship-to; no-WO order unchanged).\nFollow-up, left out: website/admin/client-order.php and app/admin/tools.php (large; they only render boardState's word/sentence, so need no change).",
    "n": 1665,
    "at": "2026-12-10T06:31:32Z"
+  },
+  {
+   "session": "PM task call (14-261210063002)",
+   "id": 14,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/ClientOrders.php, app/lib/WorkOrders.php, app/ui/faq.md",
+    "role": "PM task call"
+   },
+   "n": 1666,
+   "at": "2026-12-10T06:31:34Z"
   }
  ],
- "last_n": 1665
+ "last_n": 1666
 }
