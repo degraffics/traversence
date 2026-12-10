@@ -3,19 +3,6 @@
   {
    "new": {
     "gauge": "area:control-board",
-    "what": "The PM in full command: event triggers, 5-minute backstop, stall by priority, approvals obtained at Tiers 3-5, reconciliation, spending inside set limits (0182 release 3)",
-    "why": "decisions/0182 (accepted, Jason 2026-12-04 ~01:35 UTC: 'I want to see this pushed through and I will try it live and respond'), build order 3. Settled 1, 2, 3 and 7. Every step on its event; the backstop every 5 minutes; stall P1 1 h, P2 4 h, 12 h at most (replaces TeamRunner::STALL_DAYS = 3); for Tiers 3-5 the PM asks the approver, chases and acts the moment the approval is recorded (R3a); it moves a stage only on evidence and reconciles each ticket against reality on every event; the CHARTERS line 'spends: every step is $0' becomes 'spends only inside the set limits, every call counted'. Covers moves 900 and 902.",
-    "priority": "1",
-    "due": "2026-12-06",
-    "done_when": "Tests show: a P1 ticket idle 1 h is flagged; a Tier 3 plan is requested from its manager, chased, and moves on approval with no person nudging; a 'Live' with no byte-check is flagged; spend is recorded per call and refused past a limit."
-   },
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "n": 924,
-   "at": "2026-12-04T01:37:24Z"
-  },
-  {
-   "new": {
-    "gauge": "area:control-board",
     "what": "Rules in the system: rules.json generated from CLAUDE.md and the decisions, scoped into each Task Brief, read by send.py (0182 release 4)",
     "why": "decisions/0182 (accepted, Jason 2026-12-04 ~01:35 UTC: 'I want to see this pushed through and I will try it live and respond'), build order 4. Settled 5. Each rule: id, one line, source and date, scope (all, role, task kind, area or path), its check or 'none yet', replaced-by. A rule without a check opens a ticket; a rule broken twice gets a check.",
     "priority": "1",
@@ -4297,7 +4284,18 @@
    },
    "n": 1323,
    "at": "2026-12-10T00:17:10Z"
+  },
+  {
+   "session": "PM task call (8-261210002003)",
+   "id": 8,
+   "record": {
+    "kind": "start",
+    "body": "plan step",
+    "role": "PM task call"
+   },
+   "n": 1324,
+   "at": "2026-12-10T00:20:51Z"
   }
  ],
- "last_n": 1323
+ "last_n": 1324
 }
