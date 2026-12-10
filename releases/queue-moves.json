@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (14-261210013502)",
-   "id": 14,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 14-261210013502: done \u00b7 plan set for #14 on ClientOrders.php (legs, boardState, deliverables), WorkOrders.php (goesTo, legWords, moveItems) and faq.md. The 318 KB client-order.php, setDelivery, tellVendor and tools.php are follow-ups. (cost $0.20) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48449602572",
-    "role": "PM task call"
-   },
-   "n": 1581,
-   "at": "2026-12-10T01:36:53Z"
-  },
-  {
    "session": "PM task call (8-261210013503)",
    "id": 8,
    "record": {
@@ -4243,7 +4232,18 @@
    "build_brief": "OpenLoads::batch: time budget from entry (Thresholds::get('load_batch_budget_secs'), default 80, under the worker's 120 s read); the fold/resolve/stage work runs over rows in chunks until spent, then stops and returns the usual counts plus 'rest' (rows left from the first unread, from the 2000-row slice) and 'secs'; the open_loads totals add only what was done. batchKeep stores that result, so a resent batch number answers the same without redoing it. Rows never dropped silently: 'rest' says what was left. loads.php: pass 'rest' and 'secs' through in the reply; error_log a batch over 60 s (dataset, key, batch, rows, secs). Thresholds.php: new GATES entry load_batch_budget_secs (number, 80, 10-110, seconds), beside draft_max_files; answers the earlier draft's question (file supplied). crawler.py open_load: replace the enumerate loop with a loop that, when a reply carries rest>0, sends the unread rows again as the next batch number (rows[i+done:]), so no row is lost; load_batch unchanged (already retries once). Tests: the apply session adds tools/crawler-tests/test_open_loads_budget.php (budget stops, rest is exact, a resent batch answers the stored result, no budget behaves as before) and a worker test for the resend of rest. Follow-up: geofabrikBatch and other endpoints are out of scope.",
    "n": 1980,
    "at": "2026-12-10T13:46:27Z"
+  },
+  {
+   "session": "PM task call (842-261210134503)",
+   "id": 842,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/crawler/OpenLoads.php, website/api/crawl/loads.php, app/lib/Thresholds.php, workers/crawler/crawler.py",
+    "role": "PM task call"
+   },
+   "n": 1981,
+   "at": "2026-12-10T13:46:29Z"
   }
  ],
- "last_n": 1980
+ "last_n": 1981
 }
