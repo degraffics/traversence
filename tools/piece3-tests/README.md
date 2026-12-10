@@ -45,3 +45,12 @@ Piece 3's tests (decisions/0179 rule 2; `handoffs/piece3-check.md`; its README):
   another file moved some other way; built on a withdrawn release; a name the site never took.
   Run: `php tools/piece3-tests/parallel.php <a copy of app/ in a folder of its own>`.
 - **Design before build (queue move 25, 2026-12-03):** `design-rules.test.mjs` (the design rules as code, `design-rules.mjs`, on a page served here at 1280 and 390: emoji, contrast, type size, an off-palette colour and dense words each block when a release adds them and never when they were there before; a long section that doesn't fold at 390; an admin page's own table; compare's rule "design", the audit for a page not reached; 33 checks), `done-when.test.mjs` (release.json's `"done_when"` checks read on the look's own page loads: each must hold, one not read is incomplete, one failing blocks even on a page reach didn't name; reach.py's refusals; 10 checks), `ba-screens.test.mjs` (the before-and-after screens: which pages, 1280 and 390, before and after, small JPEGs, the newest 40 releases kept; 6 checks). Run each with `node tools/piece3-tests/<name>.test.mjs`.
+- **#284 (2026-12-10): a sign-in that can't reach staging.** `signin-reach.test.mjs` (25 checks, no browser): a dropped or
+  refused connection, a page that navigated while read, a timeout or the host's bot check is staging's network
+  (`check-kit.mjs` `transient()`), tried again by `reaching()` (Thresholds `ba_signin_tries`, `ba_signin_wait_s`); still
+  unreachable, compare says it couldn't judge that account (incomplete when it alone checks a kind of page the change
+  names), never "could sign in before and can't after"; a site that answers and refuses still blocks; the second before
+  look stands in for the first (#469). `signin.test.mjs` now 11 checks. `before-retake.php` (11 checks, on MariaDB like
+  `ruling1.php`): a before look missing a sign-in in both passes is asked again as a before look, off staging,
+  `ba_before_looks` in all, each known by its run; the dispatch carries the sign-in tries and wait.
+  Run: `node tools/piece3-tests/signin-reach.test.mjs`; `php tools/piece3-tests/before-retake.php <root>/app`.

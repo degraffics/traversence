@@ -52,7 +52,7 @@ $tickets = fn (int $id) => $pdo->query("SELECT * FROM control_gauge_tasks WHERE 
 // ---- (1) an incomplete look: asked again, three looks in all
 $a = $toAfter('r1-a.zip'); $n0 = count($asks);
 $out = $look($a, 'incomplete', $run1 . '11');
-$t('look 1 incomplete: asked for its after look again, with its release, zip and blob', count($asks) === $n0 + 1 && end($asks)[1] === ['release' => (string) $a, 'phase' => 'after', 'zip' => 'r1-a.zip', 'blob' => $sha] && (bool) preg_grep('/incomplete look \(1 of 3\)/', $out), $out);
+$t('look 1 incomplete: asked for its after look again, with its release, zip and blob', count($asks) === $n0 + 1 && end($asks)[1] === ['release' => (string) $a, 'phase' => 'after', 'zip' => 'r1-a.zip', 'blob' => $sha, 'signin_tries' => '3', 'signin_wait_s' => '20'] && (bool) preg_grep('/incomplete look \(1 of 3\)/', $out), $out);
 $t('… it still waits on the check, on staging, unpublished', $ba($a)['phase'] === 'after' && $ba($a)['seen_runs'] === [$run1 . '11'] && $rel($a)['state'] === 'staged');
 $t('… nobody is asked to review it, and no ticket yet', Releases::review($pdo, $a) === null && $tickets($a) === [] && $item($a) === null);
 $t('… its card says which look it was and that it was asked again', (bool) preg_grep('/look 1 of 3\. Asked again/', array_column((array) $rel($a)['log'], 'msg')));

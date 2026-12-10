@@ -22,7 +22,7 @@
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { createHmac } from 'node:crypto';
-import { ACC, STAGING, CHECK_TOKEN, memberIn, staffIn, checkContext } from './check-kit.mjs';
+import { ACC, STAGING, CHECK_TOKEN, memberIn, staffIn, checkContext, transient } from './check-kit.mjs';
 import { STANDARDS, pageCheck } from './page-check.mjs';
 import { designWorse } from './design-rules.mjs';   // the design rules, worse only (queue move 25, part b)
 
@@ -240,7 +240,9 @@ async function capture(pages, out, shotDir, slow = new Set(), exp = {}, before =
         // a view that timed out in the first before look isn't tried again in a later look (the session manager, 2026-11-26:
         // #305's two slow pages cost half of each pass); it's noted slow on staging, never a block, since it timed out before too
         if (f.error && /Timeout/i.test(f.error) && slow.has(who + '|' + url + '|' + size)) console.log(`not retried: ${who} ${url} ${size} timed out in the first before look too`);
-        else if (f.error && /Timeout/i.test(f.error)) {   // a slow staging: once more, once only, logged, before it counts
+        // a slow staging, or a connection it dropped (#284: one request's blip is staging's network, not the page): once
+        // more, once only, logged, before it counts
+        else if (f.error && (/Timeout/i.test(f.error) || transient(f.error))) {
           const again = await pageCheck(ctx, who, url, size, opts); again.retried = f.error;
           console.log(`retried once: ${who} ${url} ${size} timed out (${f.error.split('\n')[0].slice(0, 80)}); again: ${again.error ? 'timed out too' : again.status}`); f = again;
         }
@@ -391,9 +393,19 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
       notes.unshift(`${key(f)}: fewer ${k} (${n0} before, ${n1} after, at least ${m.at_least}), named by the release: ${m.why}`);
     } else block('data', f, `Fewer ${k}: ${n0} before, ${n1} after` + (m ? ` (named by the release, but ${m.miss})` : ''), n0, n1);
   };
+  // an account signed in before when either before look signed it in (the second before look stands in for the first's
+  // missing views below; #469's look had no ops-staff before look in the first and never read the second)
+  const beforeOk = who => (b1.signins || {})[who] === 'ok' || (b2.signins || {})[who] === 'ok';
   for (const who of Object.keys(a.signins || {})) {
-    if (a.signins[who] !== 'ok' && (b1.signins || {})[who] === 'ok') blocks.push({ rule: 'access', rule_name: RULES.access, who, page: '(sign-in)', size: '-', what: 'This test account could sign in before and can\'t after', before: 'ok', after: a.signins[who] });
-    else if (a.signins[who] !== 'ok') notes.push(`${who} couldn't sign in before or after (${a.signins[who]}): its views weren't checked`);
+    if (a.signins[who] === 'ok') continue;
+    // couldn't reach staging after (a dropped or refused connection, a timeout, the host's bot check, still so after the
+    // sign-in's own tries: check-kit's reaching(), #284): staging's network, not the release, so the look couldn't judge
+    // this account, never "worse after"; it's left unchecked below (incomplete when it alone checks a kind of page the
+    // change names: asked again, never a pass). A site that answered and refused (a 4xx or 5xx, a code or password turned
+    // down) still blocks: a release that really breaks sign-in is stopped
+    if (beforeOk(who) && transient(a.signins[who])) notes.push(`${who} couldn't reach staging to sign in after, though it signed in before (${String(a.signins[who]).split('\n')[0].slice(0, 160)}): couldn't judge its views, not counted as worse (#284)`);
+    else if (beforeOk(who)) blocks.push({ rule: 'access', rule_name: RULES.access, who, page: '(sign-in)', size: '-', what: 'This test account could sign in before and can\'t after', before: 'ok', after: a.signins[who] });
+    else notes.push(`${who} couldn't sign in before or after (${a.signins[who]}): its views weren't checked`);
   }
   // a before look staging couldn't give (it answered 500 or more, as while a fresh copy goes in and every page says "Staging is
   // being refreshed", or it drew nothing to read) is no before look: compared with it, every rule would read the page coming
@@ -403,7 +415,8 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
   let compared = 0;
   const timedOut = x => !!(x && x.error && /Timeout/i.test(x.error));
   for (const f of a.results) {
-    let b = B.get(key(f)), bb = B2.get(key(f)); if (!b) { notes.push(`${key(f)}: no before look to compare`); continue; }
+    // the first before look's view, else the second's (an account that signed in only in the second, #469); with neither, nothing to compare
+    let b = B.get(key(f)) || B2.get(key(f)), bb = B2.get(key(f)); if (!b) { notes.push(`${key(f)}: no before look to compare`); continue; }
     // a before look that timed out holds only the part of the page drawn by then (#323's look, /admin/crawler-review.php at
     // 390: its header, not its "Find any listing to edit" box). When the second before look opened, it's the one compared
     // with (the CTO's Tier 4, 2026-11-27); when neither did, on a page the release doesn't reach, only drift and layout are
@@ -549,13 +562,15 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
   // of the change wasn't checked, so the look is incomplete (a person looks), never pass (#304, 2026-11-26: both staff logins
   // failed, the change was admin only, and it read pass)
   const SOLE = { member: ['member', 'public', 'admin'], executive: ['admin'], 'ops-staff': ['admin'] };
-  const failed = new Set([...Object.entries(b1.signins || {}), ...Object.entries(a.signins || {})].filter(([, s]) => s !== 'ok').map(([w]) => w));
+  // failed before only when neither before look signed it in (the second stands in for the first's views)
+  const failed = new Set([...Object.keys(b1.signins || {}).filter(w => !beforeOk(w)), ...Object.entries(a.signins || {}).filter(([, s]) => s !== 'ok').map(([w]) => w)]);
   // a backend-only release (reach.py, order 2) looks only for access and 0066 on its access pages: an account that alone checks
   // a kind of them and couldn't sign in leaves that role unchecked, so the look is incomplete there too (2026-12-03)
   const unchecked = [...failed].filter(w => SOLE[w] && [...expected, ...(exp.access_pages || [])].some(u => SOLE[w].includes(kindOf(u))));
   // what each failed sign-in said, and in which look, goes into the note (R0: the next diagnosis needs no log; 2026-12-04, #410's
   // look said only "couldn't sign in" and nobody could tell a spent one-time code from a broken login)
-  const why = unchecked.map(w => `${w}: ${[['before', b1], ['after', a]].filter(([, x]) => (x.signins || {})[w] && x.signins[w] !== 'ok').map(([n, x]) => n + ' ' + String(x.signins[w]).slice(0, 110)).join('; ')}`).join(' | ');
+  const looksOf = w => [['before', b1], ...(b2 !== b1 && (b2.signins || {})[w] !== (b1.signins || {})[w] ? [['before 2', b2]] : []), ['after', a]].filter(([n, x]) => (n === 'after' || !beforeOk(w)) && (x.signins || {})[w] && x.signins[w] !== 'ok');
+  const why = unchecked.map(w => `${w}: ${looksOf(w).map(([n, x]) => n + ' ' + String(x.signins[w]).slice(0, 110)).join('; ')}`).join(' | ');
   if (unchecked.length) notes.unshift('Not checked as ' + unchecked.join(' and ') + ' (couldn\'t sign in' + (why ? ': ' + why : '') + '), though the change names its pages: a person looks before it goes on');
   const incomplete = !a.results.length || !compared || Object.values(a.signins || {}).every(s => s !== 'ok') || heldUnread || unchecked.length > 0 || doneUnread.length > 0;
   if (!compared && a.results.length) notes.unshift('No view had a usable before look (staging was closed or erroring when it was taken): a person looks before it goes on');

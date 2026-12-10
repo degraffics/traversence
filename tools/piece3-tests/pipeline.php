@@ -44,7 +44,7 @@ Switches::set($pdo, 'before_after', 'on', 0, false, 'p32 test', 1);
 // 2. begin
 $id = $mk('p32-a.zip');
 $line = BeforeAfter::begin($pdo, $id, 'p32-a.zip', $sha, false);
-$t('on: it waits for its before look, and GitHub is asked with its release, phase, zip and blob', str_contains($line, 'waiting for its before look') && $asks[0][0] === 'before-after' && $asks[0][1] === ['release' => (string) $id, 'phase' => 'before', 'zip' => 'p32-a.zip', 'blob' => $sha], $asks);
+$t('on: it waits for its before look, and GitHub is asked with its release, phase, zip and blob, and the sign-in tries and wait (Thresholds, #284)', str_contains($line, 'waiting for its before look') && $asks[0][0] === 'before-after' && $asks[0][1] === ['release' => (string) $id, 'phase' => 'before', 'zip' => 'p32-a.zip', 'blob' => $sha, 'signin_tries' => '3', 'signin_wait_s' => '20'], $asks);
 $t('… the Releases page says so (its standing)', str_starts_with(Releases::standing($rel($id))[0], 'Waiting for its before look'), Releases::standing($rel($id)));
 $t('… a blob that isn\'t 40 hex characters is never asked for', BeforeAfter::begin($pdo, $mk('p32-bad.zip'), 'x.zip', 'nothex', false) === '');
 // 3. GitHub not reached, then asked
