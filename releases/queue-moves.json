@@ -1,16 +1,6 @@
 {
  "moves": [
   {
-   "id": 286,
-   "record": {
-    "kind": "result",
-    "body": "Batch msgbatch_014LHwQZXbvBJu2tEoJ5D2xm ended 2026-12-04T02:06:26.096669+00:00. Cost for this ticket's jobs: $0.0010. BLANK: 0.\nOutput: research/ai-results/0182-releases/identity2/t286id2.md.\n[t286id2] The fix is the final `assertLess` line in `test_key_check_step_names_the_error`. It now asserts that 'Who commits' comes before the key check, and that the key check comes before 'What was asked', 'Submit', 'Poll', and 'Fetch'. The rest of the file is unchanged.\n\n```python\nimport json, os, pathlib, re, sys, tempfile, unittest\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\nimport pm_batch as pb\n\nROOT = pathlib.Path(__file__).resolve().parents[2]\n\n\nclass Inputs(unittest.TestCase):\n    def env(self, **k):\n        e = {'JOBS': 'research/batch/a.jsonl', 'TICKET': '286', 'MAX_USD': '"
-   },
-   "session": "Batch (msgbatch_014LHwQZXbvBJu2tEoJ5D2xm)",
-   "n": 970,
-   "at": "2026-12-04T02:06:33Z"
-  },
-  {
    "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
    "id": 286,
    "record": {
@@ -4313,7 +4303,18 @@
    },
    "n": 1369,
    "at": "2026-12-10T00:32:44Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jkZhGGQL7dk8GH5ZB)",
+   "id": 628,
+   "record": {
+    "kind": "decision",
+    "body": "Suggest a change to 0163: collect_per_run default 3, because #628 said up to 3 collects per run; Tier 4 (COO/CTO) to authorize. Shipped as the default in Thresholds (System Configuration \u2192 Thresholds & gates); a Tier 4 verdict adjusts it there, no release needed.",
+    "role": "Builder"
+   },
+   "n": 1370,
+   "at": "2026-12-10T00:32:46Z"
   }
  ],
- "last_n": 1369
+ "last_n": 1370
 }
