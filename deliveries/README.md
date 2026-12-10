@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `draftcheck-g22-628.zip` | 3fd27b6 Sync: 2026-12-10 19:34 UTC | pending |  | `app/lib/DraftCheck.php` | G22: the draft check; built on Sync: 2026-12-10 19:34 UTC (3fd27b6) Sent through git (releases/inbox). |
 | `release-watch-g21b-628.zip` | 3fd27b6 Sync: 2026-12-10 19:34 UTC | pending |  | `app/lib/ReleaseWatch.php` | G21b: the release watch; built on Sync: 2026-12-10 19:34 UTC (3fd27b6) Sent through git (releases/inbox). |
 | `design-calls-904-2.zip` | 2022026 Sync: 2026-12-10 19:01 UTC | pending |  | `app/admin/sections.php`, `app/lib/GaugeTasks.php`, `app/lib/StepLedger.php`, `app/lib/TaskCall.php`, `app/lib/TeamRunner.php` … | #904 (#628 R4, G4): design calls with the Thresholds unit text at 7.65:1 (Design review pass, move 2942). Built on Sync: 2026-12-10 19:01 UTC Sent through git (releases/inbox). |
 | `design-calls-904.zip` | 2022026 Sync: 2026-12-10 19:01 UTC | withdrawn | withdrawn as Release #514 (per the release record, derived by verify) | `app/lib/GaugeTasks.php`, `app/lib/StepLedger.php`, `app/lib/TaskCall.php`, `app/lib/TeamRunner.php`, `app/lib/Thresholds.php` … | #904 (#628 R4, help plan G4): design calls rebuilt on G17's live TaskCall.php. Built on Sync: 2026-12-10 19:01 UTC Sent through git (releases/inbox). |
