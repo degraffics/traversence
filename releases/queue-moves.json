@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5jkZhGGQL7dk8GH5ZB)",
-   "id": 628,
-   "record": {
-    "kind": "decision",
-    "body": "Suggest a change to 0163: draft_wait_min default 30, because it is the value since #604 (a ticket the mirror didn't answer for isn't read again sooner); Tier 4 (COO/CTO) to authorize. Shipped as the default in Thresholds (System Configuration \u2192 Thresholds & gates); a Tier 4 verdict adjusts it there, no release needed.",
-    "role": "Builder"
-   },
-   "n": 1373,
-   "at": "2026-12-10T00:32:54Z"
-  },
-  {
    "session": "PM task call (11-261210003502)",
    "id": 11,
    "record": {
@@ -4262,7 +4251,18 @@
    },
    "n": 1772,
    "at": "2026-12-10T08:14:15Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 42,
+   "record": {
+    "kind": "decision",
+    "body": "Draft review: approved \u2014 site-draft-42-r3. Checked against the live mirror: DbUpdates::schema's t/c/i keys and the checks() test match line 68's; log() is keyed by file; ranAlready($pdo, $name, $sql) and autoRun's catch use $sql as live; DbCopies::strip is private but called inside DbCopies; changesData already loaded where autoRun uses it. seedsData's pattern tested in PHP: INSERT INTO, INSERT IGNORE \u2026 SELECT and REPLACE INTO are data; CREATE TABLE, ALTER TABLE and a commented-out INSERT are not. Effect, stricter only: a data migration is 'run' only by its own ok log entry, and an 'already exists' error on a data file is a failure, not a pass (R11: data migrations are safe twice, so they don't throw it). Tier 4 (0180 \u00a74 territory 2, data mutations): pass by the CEO's Prior Ruling Check: it enforces R11 and decisions/0110's migration runner; it mutates nothing itself. The apply session adds the test.",
+    "role": "CEO"
+   },
+   "n": 1773,
+   "at": "2026-12-10T08:14:47Z"
   }
  ],
- "last_n": 1772
+ "last_n": 1773
 }
