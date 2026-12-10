@@ -6,42 +6,47 @@
     "zip": "order-partials.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-10 22:16:30",
     "staged_at": "2026-12-10 22:16:32",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-10 22:19:57",
+    "live_at": "2026-12-10 22:19:57",
     "files": {
         "website/admin/client-order.php": {
             "sha": "26b950f8be90eca2971342815a9fc70e667cc7e1c3f04b6c3e9e028125e49086",
             "size": 305129,
-            "live_was": "f30f5749da0f418567c7d2b12fbbb156f1fa4191e34b6ebc204ca8807fee32fa"
+            "live_was": "f30f5749da0f418567c7d2b12fbbb156f1fa4191e34b6ebc204ca8807fee32fa",
+            "existed": true,
+            "old_sha": "f30f5749da0f418567c7d2b12fbbb156f1fa4191e34b6ebc204ca8807fee32fa"
         },
         "app/ui/order-files.php": {
             "sha": "acbb101b3d601da1671eccc8677411904bab0344742b61e2a6ab427d7a97b659",
             "size": 3778,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/ui/order-sections-css.php": {
             "sha": "bea4c43982a377da234e1f5a118b60101b56a458ae09e155077dc5c765753227",
             "size": 2149,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/ui/order-shipping.php": {
             "sha": "ecfed75492a33586d90ddb539103157ffdda39c41d2ec4264c6c8b9018dadc02",
             "size": 9680,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-10T22:16:32+00:00",
+        "where": "live",
+        "at": "2026-12-10T22:20:01+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,7 +56,7 @@
             [
                 "Pages answer",
                 true,
-                "4 pages answered on staging.trvgo.us"
+                "4 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -91,6 +96,31 @@
             "at": "2026-12-10T22:16:32+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-10T22:16:35+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-10T22:19:57+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-10T22:19:57+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-10T22:19:57+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-10T22:20:01+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
