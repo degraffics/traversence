@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (3-261210002502)",
-   "id": 3,
-   "record": {
-    "kind": "start",
-    "body": "plan step",
-    "role": "PM task call"
-   },
-   "n": 1348,
-   "at": "2026-12-10T00:25:56Z"
-  },
-  {
    "session": "PM task call (21-261210002502)",
    "id": 21,
    "scope": "app/lib/VendorDefaultAccount.php, app/lib/VendorBills.php, faq.md",
@@ -4256,7 +4245,18 @@
    "build_brief": "DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO on strip()ed text) and writesData(sql)=changesData||seedsData, beside changesData.\nDbUpdates::all: add 'logged' (log() ok=1 and hash equals sha1 of the file); state 'run' only when logged, or schema-only (!writesData) with all checks present; unlogged data file with all tables present is 'notrun'; some present stays 'partial'.\n::ranAlready: same rule.\n::autoRun: the 'already there' clear follows that state; the catch on 1050/1060/1061/1091 clears only when !writesData(sql), else records ok=0 with the error and stops.\nsections.php::tv_admin_mod_dbupdates: edit only the intro paragraph: a file is cleared only by its own log entry (schema-only files also when all they make exist).\nNo migrations file is touched (the old 'app/migrations' folder is not a scope).\nTests: the apply session adds a tools/ test running #284's case (data file, tables present, no log entry => notrun and runs) plus a schema-only file still clearing, and writes the 0162 note. Follow-up: none.",
    "n": 1747,
    "at": "2026-12-10T07:26:03Z"
+  },
+  {
+   "session": "PM task call (42-261210072503)",
+   "id": 42,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/DbCopies.php, app/lib/DbUpdates.php, app/admin/sections.php",
+    "role": "PM task call"
+   },
+   "n": 1748,
+   "at": "2026-12-10T07:26:05Z"
   }
  ],
- "last_n": 1747
+ "last_n": 1748
 }
