@@ -145,3 +145,11 @@ claim; release 2 was ticketed as #866 ("Queue truth, part 1, release 2: the page
 - The delivery log lagged a live, synced release (corrections-1): the zip check then blocked faq.md as "in flight". Running
   `deliveries.py verify` first cleared it; a send could run verify itself before the in-flight check.
 - Deleting dead code is a drop to the zip check even when R11 asks for it: plan the Prior Ruling Check before the build.
+
+## Release 2 Live (2026-12-10 10:28 UTC)
+
+Live as release #492, synced in `Sync: 2026-12-10 10:28 UTC` (76608d0); its 3 files byte-match the build; claims released by
+`deliveries.py verify`. Live read (`live-read.yml`, read `queue`, run 48525888214, its text in the run's log because this
+session can't reach the artifact's blob host): 334 open tickets; none carries Late or Stalled in its status word; no
+sub-line starts with a level; 29 start with their flags' detail. The queue export doesn't carry the row's `chips` field:
+add it to `live-read-queue.mjs` if a later read needs the chips themselves.
