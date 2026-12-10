@@ -4,19 +4,6 @@
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "new": {
     "gauge": "area:records",
-    "what": "URGENT: the Team's steps only propose and nothing applies them. Live test 2026-12-09 (team_runs 1855\u20131879): at the Implementation ceiling with the tree approved, steps that STEP_AT marks 'act' (sequence, support, billing-check, privacy\u2026) still end state 'proposed' (some with settled_at set, nothing applied); the brief step re-proposes the same words on #135 every hour. Make Tier 1\u20132 steps apply th",
-    "why": "Jason 2026-12-09: 'Fix it as an urgent fix. We need these agents to work correctly ASAP.' The Team's runner is off until this is live",
-    "source": "",
-    "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)",
-    "due_on": "2026-12-09"
-   },
-   "n": 1174,
-   "at": "2026-12-09T15:45:05Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "new": {
-    "gauge": "area:records",
     "what": "founder_mail_tick (FounderMail: the session manager's messages, the daily batch, Tier 5 briefs and token warnings to the Founder) hasn't run since 2026-12-03 14:48 UTC (the scheduler page: '*/16 * * * * \u00b7 last ran 6 days ago'; today's pre-flight holds 'Scheduled jobs'). Find why (cron line missing or changed in cPanel, a switch, a crash before it records) and fix it at the cause; prove one message",
     "why": "Jason 2026-12-09: 'fix this then too'; sessions can't reach Jason through the site's own email while it's down (R19)",
     "source": "",
@@ -4267,7 +4254,18 @@
    "build_brief": "Live mirror checked: none of legs, goesTo, legWords, setDelivery, tellVendor exist yet; boardState (ClientOrders.php:989) Delivery block (l.1005-1020) reads only stage/item status, so Order #12 (Will Call) says 'pickup at our shop' before Receive. Source: handoffs/order-management-m2.md 'M2b built'. No new names or migration; two legs on 0101's fields (order_work_orders.delivery/status/carrier/tracking, order_lines.ship_style/ship_carrier/tracking).\nClientOrders::legs (new, beside boardState): leg 1 = first work order out and not received; leg 2 after Receive = item ship style (Pick Up, Courier, Drop Ship) with carrier and tracking. No work order: as before.\nClientOrders::boardState: the Delivery block takes its word and sentence from legs(): Ready at <vendor> for us to collect, On its way to us, Out by courier from the vendor, then the client leg; keys stay ready/shipped/vendor/delivered so askGot and the Order line still work.\nClientOrders::deliverables: private to public.\nWorkOrders::goesTo (new): client for Blind Drop Ship or ship-to set; us for Will Call, Internal, Local with no ship-to (a shipping work order with no ship-to comes to us). WorkOrders::legWords (new, with a DELIVERY_MEANS constant): vendor-leg words. WorkOrders::moveItems: marks items delivered on the vendor's Complete only where goesTo is the client.\napp/ui/faq.md: one entry on how Delivery reads the vendor's leg until Receive.\nTest the apply session adds: tools/order-tests/m2b.php (Order #12 reads vendor leg before Receive and client leg after; goesTo cases; moveItems).\nFollow-ups, left out because website/admin/client-order.php (318 KB) is a top-level script with no named functions: the Shipping box's 'Pickup at our shop' (l.891), the how_goes and wo_courier handlers and Receive pane, WorkOrders::setDelivery and tellVendor, and app/admin/tools.php's work-orders page. Answer to the draft's questions: 0101 is decisions/0101 (order and work-order fields above); the no-ship-to case defaults the destination to us (goesTo).",
    "n": 1573,
    "at": "2026-12-10T01:36:13Z"
+  },
+  {
+   "session": "PM task call (14-261210013502)",
+   "id": 14,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/ClientOrders.php, app/lib/WorkOrders.php, app/ui/faq.md",
+    "role": "PM task call"
+   },
+   "n": 1574,
+   "at": "2026-12-10T01:36:15Z"
   }
  ],
- "last_n": 1573
+ "last_n": 1574
 }
