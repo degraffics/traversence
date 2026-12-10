@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T20:21:49.015Z",
+ "at": "2026-12-10T20:24:33.788Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -256,6 +256,14 @@
    "tier": null,
    "offered_utc": "2026-12-10T19:45:06Z",
    "at_utc": "2026-12-10T06:35:46Z"
+  },
+  {
+   "id": 711,
+   "what": "Decision tree panel's wording matches 0180's V12 roster and 0182",
+   "owner": "system · Project Manager",
+   "tier": 1,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T08:26:42Z"
   },
   {
    "id": 822,
@@ -2892,38 +2900,28 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
-   "returned": "Returned to the queue Dec 10, 20:21 UTC: PM task call (162-261210201827) was silent on it.",
+   "session": "PM task call (162-261210202411)",
+   "returned": "Returned to the queue Dec 10, 20:24 UTC: PM task call (162-261210202151) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 PNGs plus HTML: cards, brand SVG icons, no sideways scroll at 390 are fine, and failure/recovery a…, a new mockup with the changes the Editor (26) asked for: (1) 'Day 19 of 14 from tracked delivery' is confusing; write 'Reported 5 days after the 14-day limit'. (2) The upload e…, ",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 PNGs plus HTML: brand cream/brown, SVG icons (no emoji), cards edge to edge at 390, confirm gates …, a new mockup with the changes the Simplicity Guardian (15) asked for: Customer side is one screen, one next action, good. Staff queue rows show two actions plus pencil and menu ic",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/162/162-261210201827-1280.png design/mockups/162/162-261210201827-390.png design/mockups/162/162-261210201827.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 162 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390 PNGs plus HTML: brand cream/brown, SVG icons (no emoji), cards edge to edge at 390, confirm gates not browser dialogs, empty/failure/recovery states drawn. Changes: (1) record page 1280: the Approve/Decline row wraps so the pencil and menu icons drop to their own line; keep them on one line or in the state line per R23. (2) queue's empty state is only a grey sentence under the last row; draw it as its own card. (3) 'Overdue 26 h' row repeats 'Next: Approve or Decline' above the same two buttons; drop the text line."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/162/162-261210201827-1280.png design/mockups/162/162-261210201827-390.png design/mockups/162/162-261210201827.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 162 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: Customer side is one screen, one next action, good. Staff queue rows show two actions plus pencil and menu icons plus a 'Next:' text line plus a suggestion: too many next-action cues. Change: show one primary Approve, Decline secondary, and one suggestion line only. Record page: Notices box, findings list, second warning box, buttons and Recovery all stacked; merge 'Nothing is paid until you decide' into the confirm gate (already says it) and remove it from the page."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/162/162-261210201827-1280.png design/mockups/162/162-261210201827-390.png design/mockups/162/162-261210201827.html) for the simplicity veto and the brand's voice; record it: queue.py design 162 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/162/162-261210201827-1280.png design/mockups/162/162-261210201827-390.png design/mockups/162/162-261210201827.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 162 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-guest",
-     "name": "Guest advocate (A1)",
-     "ask": "Review the mockup (design/mockups/162/162-261210201827-1280.png design/mockups/162/162-261210201827-390.png design/mockups/162/162-261210201827.html) for the page as a visitor signed out sees it; record it: queue.py design 162 review --role advocate-guest --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Words are plain. Changes: (1) hint and 'Why it's off' lines are small (.82rem) grey on cream; raise to at least .9rem and check contrast reaches 4.5:1 (var(--meta)). (2) Customer rejected card says 'Reported 5 days after the 14-day limit' while the accepted card says 'Reported 6 days after delivery'; make rejected read 'Reported 19 days after delivery (limit 14)'. (3) Staff 'Tier 5' and 'payment guard' are internal terms; say 'Needs Jason's decision' and 'payment safety check'. (4) Customer 'Delivered 19 days ago... may be declined' vs. the rejected answer: say plainly whether code will decline it."
     }
    ],
    "offered_utc": "",
@@ -5545,16 +5543,16 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 1,
    "build_brief": "",
-   "session": "PM task call (711-261210202002)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 20:21 UTC: PM task call (711-261210202002) was silent on it.",
    "help": [],
    "lane": "editorial-director",
-   "ready": false,
+   "ready": true,
    "priority": 3,
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -5857,13 +5855,13 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "",
-   "session": "PM task call (722-261210202001)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 20:24 UTC: PM task call (722-261210202253) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11655,8 +11653,32 @@
    }
   ],
   "untyped": {
-   "count": 587,
+   "count": 588,
    "last_day": [
+    {
+     "record": 5862,
+     "ticket": 722,
+     "kind": "incident",
+     "words": "R6: PM task call (722-261210202253) · task #722 · 2026-12-10 20:24 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 5857,
+     "ticket": 162,
+     "kind": "incident",
+     "words": "R6: PM task call (162-261210202151) · task #162 · 2026-12-10 20:24 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 5848,
+     "ticket": 722,
+     "kind": "incident",
+     "words": "R6: PM task call (722-261210202001) · task #722 · 2026-12-10 20:21 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 5844,
+     "ticket": 711,
+     "kind": "incident",
+     "words": "R6: PM task call (711-261210202002) · task #711 · 2026-12-10 20:21 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 5835,
      "ticket": 162,
@@ -11752,30 +11774,6 @@
      "ticket": 237,
      "kind": "incident",
      "words": "R6: PM task call (237-261210200502) · task #237 · 2026-12-10 20:09 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 5727,
-     "ticket": 237,
-     "kind": "incident",
-     "words": "0182: Batch (site) · task #237 · 2026-12-10 20:09 UTC · the submit stopped: nothing was sent · Claude is held: Didn't a…"
-    },
-    {
-     "record": 5722,
-     "ticket": 85,
-     "kind": "incident",
-     "words": "R6: PM task call (85-261210200555) · task #85 · 2026-12-10 20:07 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 5715,
-     "ticket": 226,
-     "kind": "incident",
-     "words": "R6: PM task call (226-261210200502) · task #226 · 2026-12-10 20:06 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 5708,
-     "ticket": 85,
-     "kind": "incident",
-     "words": "R6: PM task call (85-261210200212) · task #85 · 2026-12-10 20:05 UTC · claim held after the session ended · evidence: h…"
     }
    ]
   },
@@ -11801,13 +11799,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1902,
+   "agent": 1921,
    "escalation": 95,
    "substitution": 478,
    "person": 211,
    "governance": 116
   },
-  "agent_share": 0.768,
+  "agent_share": 0.77,
   "days": [
    {
     "day": "2026-11-27",
@@ -11915,7 +11913,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1635,
+    "agent": 1654,
     "escalation": 95,
     "substitution": 210,
     "person": 0,
@@ -12005,7 +12003,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1644,
+    "agent": 1663,
     "escalation": 45,
     "substitution": 323,
     "person": 68,
@@ -12406,7 +12404,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1450,
+    "agent": 1469,
     "escalation": 45,
     "substitution": 140,
     "person": 0,
