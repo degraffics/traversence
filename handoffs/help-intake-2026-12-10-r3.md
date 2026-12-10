@@ -41,6 +41,8 @@ Read live: of the 10 checks behind the 5 escalations, 9 were the pipeline's, one
 
 Each by a `result` "Escalation done: …" (`TaskCall::onRecord`): it answers only the ticket's help requests and resumes its next call, so the calls' own questions stay open for their deciders (an `answer` record would have closed those too, QueueDispatch.php 337). #6 was also moved back to Building: its apply recorded `paid-ledger-6.zip` though the PR failed and the zip never reached main; branch `claude/paid-ledger-6` is left unmerged (older than the live files).
 
+**Checked on the live export (build-requests.json 20:03:54 UTC):** 9 tickets with open help, down from 27. 19 of the 21 stayed clear. #370's and #628's verify calls started on the resolution and now ran (the machinery cause is gone) but failed on their own Done when: #370 (move 3148) the queue page at 1280 and 390 and the sort clicks not shown, its test groups.php missing; #628 (move 3150) #372, #373 and #374 not drafted. Those are the tickets' own work, for their next steps, not this round's. #201 is new (three mockups sent back, DesignGate).
+
 ## The new groups, in order
 
 | Order | Group | Tickets | Tier | Size |
