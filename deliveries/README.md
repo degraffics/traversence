@@ -6,7 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `apply-names-release.zip` | 939873d Sync: 2026-12-10 04:12 UTC | pending |  | `app/lib/TaskCall.php` | An apply call names its release on the ticket (#628). Built on Sync: Sync: 2026-12-10 04:12 UTC Sent through git (releases/inbox). |
+| `verify-donewhen.zip` | 84f76da Sync: 2026-12-10 04:25 UTC | pending |  | `app/lib/GaugeTasks.php`, `app/lib/TaskCall.php` | Verify call at Confirmation for Done-when tickets (#628). Built on Sync: Sync: 2026-12-10 04:25 UTC Sent through git (releases/inbox). |
+| `apply-names-release.zip` | 939873d Sync: 2026-12-10 04:12 UTC | live | 84f76da Sync: 2026-12-10 04:25 UTC |  | An apply call names its release on the ticket (#628). Built on Sync: Sync: 2026-12-10 04:12 UTC Sent through git (releases/inbox). |
 | `fix-367-collation.zip` | b38c4aa Sync: 2026-12-10 02:50 UTC | live | 939873d Sync: 2026-12-10 04:12 UTC |  | built on Sync: 2026-12-10 02:50 UTC Sent through git (releases/inbox). |
 | `taskcall-fails.zip` | 77d119e Sync: 2026-12-10 02:21 UTC | live | 939873d Sync: 2026-12-10 04:12 UTC |  | Task-call failures count only task calls (#628). Built on Sync: Sync: 2026-12-10 02:21 UTC Sent through git (releases/inbox). |
 | `apply-unhold.zip` | 2a8da1c Sync: 2026-12-10 01:26 UTC | live | 77d119e Sync: 2026-12-10 02:21 UTC |  | An approved draft answers stale idle help requests; a refused apply says why (#628). Built on Sync: Sync: 2026-12-10 01:26 UTC Sent through git (releases/inbox). |
