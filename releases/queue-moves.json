@@ -1,16 +1,6 @@
 {
  "moves": [
   {
-   "id": 286,
-   "record": {
-    "kind": "result",
-    "body": "Batch msgbatch_01FMgMsqggnG2tTmWCsskFKC ended 2026-12-04T01:50:51.299573+00:00. Cost for this ticket's jobs: $0.0011. BLANK: 0.\nOutput: research/ai-results/0182-releases/ping/t286ping.md.\n[t286ping] ```yaml\nname: Batch on the record\n# decisions/0182 release 1, ticket #286 (widens move 879). The PM asks (AuditClock::batch \u2192 repository_dispatch 'pm-batch'\n# {jobs, ticket, max_usd}), or a person does (workflow_dispatch). Submit, record it on the ticket, poll with backoff\n# (1, 2, 4\u2026 min, capped at 10, 3 h), fetch, BLANK check, then commit the answers under research/ai-results/<name>/ with\n# the ticket's records (cost, BLANK, paths) in releases/queue-moves.json, the way beforeafter.yml commits its verdict.\n# A failure or timeout becomes an incident on the ticket (0182 \u00a72.4), never a retry. Re"
-   },
-   "session": "Batch (msgbatch_01FMgMsqggnG2tTmWCsskFKC)",
-   "n": 950,
-   "at": "2026-12-04T01:50:55Z"
-  },
-  {
    "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
    "id": 286,
    "record": {
@@ -4302,7 +4292,15 @@
    "build_brief": "app/lib/VendorDefaultAccount.php (new): vendorAccount(pdo, vendorName): [id,label]|null; reads the QuickBooks Vendor by DisplayName through the public QuickBooksPay::call (GET query), takes the default expense account field only if the sandbox shows it returns (QuickBooks's Vendor may carry no such field: sandbox check first, null then), checks the Account is active (call GET account/<id>); mock env returns a fixed pair; read-only, any error = null. app/lib/VendorBills.php: toQuickBooks() asks the helper first inside the withEnv call and passes its account, else self::account() (the setting), to createBill unchanged; event and qb_account text say 'vendor's own' or 'setting'; Vendor line 'Posts to' note says the vendor's own is used first. QuickBooksPay.php stays untouched (88 KB). faq.md: R16 entry that bills use the vendor's own category first, else Vendor bills post to. Answer to draft: QuickBooks's Vendor field is unconfirmed, so the helper degrades to the setting. Test the apply session adds: tools/order-tests/m1b.php cases (vendor default used, none/inactive falls back, mock env, no real money via guardReal).",
    "n": 1349,
    "at": "2026-12-10T00:26:08Z"
+  },
+  {
+   "session": "PM task call (11-261210002503)",
+   "id": 11,
+   "scope": "app/lib/ControlLedger.php, app/lib/crawler/OpenLoads.php",
+   "build_brief": "Cause: OpenLoads::batch answers {seen,staged,listed,closed,skipped}; ControlLedger::COUNTS maps only staged->review and skipped->refused, so listed and closed fall out (received 100, accounted for 80). Also in batch(): listed rows still stage (R11) so staged counts them again; ListingIdentity::fold merges rows silently; $touched is used before it is initialised.\napp/lib/crawler/OpenLoads.php batch(): make every row of seen land in exactly one bucket: initialise $touched first; add rows lost to fold() to skipped; count listed rows (same/covered) only in listed (still staged for identity, not counted in staged); staged = new-only (staged+auto_imported minus listed); stage() refusals/merges to skipped. Keep the reply keys and the open_loads insert unchanged. geofabrikBatch: same check (seen, kept; the rest named refused).\napp/lib/ControlLedger.php counts(): add a loads receipt branch beside the W0 receipt branch: when the answer has seen and staged, stored=listed, updated=closed, review=staged, refused=skipped (reason 'skipped'), receipt=true; geofabrik {seen,kept}: stored=kept, refused=seen-kept ('not kept').\nAnswers to the draft's questions: website/api/crawl/loads.php stays unchanged (reply shape is stable). Test: the apply session adds tools/control-board-tests/loads-receipt.php, modelled on w0-receipt.php: a 100-row batch with listed, closed, staged, skipped, folded rows gives counts summing to 100 and no count alarm.\nFollow-up (not this release): W2 places (reply {matched,closed}, no received count), refresh and identity replies need their own receipt reading; ticket them separately.",
+   "n": 1350,
+   "at": "2026-12-10T00:26:10Z"
   }
  ],
- "last_n": 1349
+ "last_n": 1350
 }
