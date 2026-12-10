@@ -1060,6 +1060,136 @@
    "state": "done: PR #2215 (queue.py: a PM task call records on its own ticket before the list shows it; test_queue_new_goal.py). Ticket: the G30 ticket (move 3736).",
    "order": 30,
    "route": "build session(s) by plan"
+  },
+  {
+   "group": "G31",
+   "name": "A design review whose specialists ask for changes ends 'fail', so the PM raises a help request for the review doing its job",
+   "tickets": [
+    139,
+    284,
+    838,
+    862
+   ],
+   "also": [
+    705
+   ],
+   "cause": "The design-review brief ends 'A failed check is \"fail\": record it and end' and offers no other result for a 'changes' verdict, so some review calls post RESULT: fail when a role asks for changes (139-261210211237, 284-261210220508, 705-261210230047, 838-261210222246, 862-261210224341) while others post done for the same records (618-261210225001, every #704 review). TaskCall::outcome then treats 'failed' as a failed call (incident and help request); only the scope, collect and mockup kinds have the G17 path (ASK_KINDS). Every named role's verdict was recorded on each; the next step (the designer's new mockup) was already due.",
+   "verified": "releases/queue-moves.json moves 3573-3581, 3839-3849, 3951-3953, 4058-4067, 4150-4204 (each call's design moves and its outcome); build-requests.json 23:05 UTC (each ticket's design_due names the designer's new mockup); TaskCall.php in the live mirror (Sync 2026-12-10 22:21 UTC, ec77d13) lines 770, 799-806, 896-902.",
+   "fix": "TaskCall::outcome: a design-review call that ended 'failed' while gateUnmet() finds every due review recorded is 'done' (its 'changes' verdicts are its result; the next mockup starts as for any done review), as G17 did for a recorded question; the design-review brief's result line says so (RESULT: pass when every role's verdict is recorded, whatever the verdicts). A missing verdict still fails it (#618's case).",
+   "tier": null,
+   "size": "one short session: TaskCall.php (site release) and task-call-test.php",
+   "files": [
+    "app/lib/TaskCall.php::outcome",
+    "app/lib/TaskCall.php (design-review brief, result line)"
+   ],
+   "decisions": [
+    "decisions/0182 §2.4 (a failed check, not a verdict)",
+    "decisions/0180 §8 and its note of 2026-12-03 (DesignGate)",
+    "help plan G17 (precedent)"
+   ],
+   "existing_tickets": [
+    1014
+   ],
+   "done_check": "A design-review call whose roles ask for changes posts done (no incident, no help request) and the designer's mockup call follows; a review call that leaves a due role unrecorded still fails.",
+   "returns_to_pm": "#139, #284, #838, #862 were answered by the intake (moves 4270-4273); #705 waits on its Tier 5 ruling (G6).",
+   "state": "open",
+   "order": 31,
+   "route": "a ticket the agents plan (Jason's direction 2026-12-10 ~23:20 UTC, #1014 move 4235 (3): the PM's scope and collect calls set its scope, files and brief; a session builds only what that plan names)"
+  },
+  {
+   "group": "G32",
+   "name": "A task call's gate or design move written after its own 'end' record is refused, because the sweep returns its claim on 'end'",
+   "tickets": [
+    770
+   ],
+   "also": [
+    1023,
+    727,
+    618
+   ],
+   "cause": "QueueDispatch::sweep (run on each event) returns any claim whose session's last record on the ticket is its own 'end'. A task call's records and moves are applied in order, so when a call writes 'end' and then a gate field or a review, the claim is already cleared and GaugeTasks::fromGit refuses the move (TaskCall::mayGate / mayDesign read the ticket's live session): #770's goal (move 3232 after end 3231: refused, live control_gauge_task_git 3232), #1023's Done when (3997), #727's goal (2671), #618's second UI/UX review (4117). The gate check then fails the call for the field it wrote ('a goal'). build-requests.json also labels such a return 'was silent on it'.",
+   "verified": "live-read run of control_gauge_task_git rows 3227, 3228, 3232 (2026-12-10 23:16 UTC): 3227-3228 applied, 3232 refused with task_id null; QueueDispatch.php 414-430 (sweep), GaugeTasks.php 908-912, TaskCall.php 597-602 in the live mirror (Sync 22:21 UTC); releases/queue-moves.json history (moves 2671, 3232, 3997, 4117 after their call's end).",
+   "fix": "QueueDispatch::sweep leaves a claim held by a 'PM task call (…)' to its outcome (TaskCall::outcome clears it, and silent() still returns a call that never posts one); the task brief keeps 'end' as the very last record (it says so; the order is now harmless). Optionally the returned label says 'ended' for a sweep return.",
+   "tier": null,
+   "size": "one short session: QueueDispatch.php::sweep (site release) and a test",
+   "files": [
+    "app/lib/QueueDispatch.php::sweep",
+    "app/lib/GaugeTasks.php (report's 'returned' words, optional)"
+   ],
+   "decisions": [
+    "decisions/0182 §2.5 (a call records only on its own ticket)",
+    "Jason 2026-12-04 (the queue tells the truth about who is working)"
+   ],
+   "existing_tickets": [
+    1014
+   ],
+   "done_check": "A scope call that records 'end' before its goal still has its goal applied (the gate move's result 'Saved'); a session that ends and keeps its claim is still returned.",
+   "returns_to_pm": "#770 answered by the intake (move 4275); #1023 and #727 have no help request (their next scope call refills the field).",
+   "state": "open",
+   "order": 32,
+   "route": "a ticket the agents plan (Jason's direction 2026-12-10 ~23:20 UTC, #1014 move 4235 (3): the PM's scope and collect calls set its scope, files and brief; a session builds only what that plan names)"
+  },
+  {
+   "group": "G33",
+   "name": "An apply call sends its zip but never commits, pushes or opens its PR, so land.py has nothing to land",
+   "tickets": [
+    711
+   ],
+   "also": [],
+   "cause": "Apply call 711-261210221708 applied the draft, updated ruling1-words.php, ran send.py (which writes releases/inbox/tree-words-711.zip and says 'Commit, PR and merge into main') and ended 'pass … land.py lands it after this call'. The apply brief says 'the job lands your PR after you (land.py)' but never says to commit and push a claude/ branch and open the PR, and land.py --from-call (run in the same job after the session) only merges an existing PR or committed branch: 'Refused: no open PR and no committed branch carries releases/inbox/tree-words-711.zip'. G24 then sent #711 back to Building.",
+   "verified": "pm-task run 48660721378: task job log line 949 (land.py Refused), report job LAND_WHY; the brief's apply lines (TaskCall.php 760-764 in the live mirror); send.py line 189; no PR or branch with 711 in its name (GitHub pulls and refs, 23:20 UTC).",
+   "fix": "land.py --from-call: when no PR or branch carries the zip but the job's working tree holds releases/inbox/<zip> (send.py's output) and its delivery record, it commits them on claude/<zip stem>, pushes and lands them as it lands a PR (R0: code does the routine step); the apply brief then says the job commits and lands what send.py wrote.",
+   "tier": null,
+   "size": "one short session: tools/pm-task/land.py and test_land.py (main, no site release); one brief line in TaskCall.php with G31's release",
+   "files": [
+    "tools/pm-task/land.py",
+    "tools/pm-task/test_land.py",
+    "app/lib/TaskCall.php (apply brief line 764)"
+   ],
+   "decisions": [
+    "R0",
+    "R2 (work counts once in main)",
+    "help plan G24"
+   ],
+   "existing_tickets": [
+    1014
+   ],
+   "done_check": "An apply call that runs send.py and ends without pushing has its zip landed on main by the job (releases/inbox/<zip> in main's history); test_land.py covers it.",
+   "returns_to_pm": "#711's help request stays open until this lands, then its session answers it so the apply runs once more (a retry before it would miss the same way).",
+   "state": "open",
+   "order": 33,
+   "route": "a ticket the agents plan (Jason's direction 2026-12-10 ~23:20 UTC, #1014 move 4235 (3): the PM's scope and collect calls set its scope, files and brief; a session builds only what that plan names)"
+  },
+  {
+   "group": "G34",
+   "name": "Design rounds don't converge: each new mockup is reviewed from scratch and roles raise new points, so tickets reach design_rounds_max",
+   "tickets": [
+    201,
+    837
+   ],
+   "also": [
+    162
+   ],
+   "cause": "DesignGate::state resets every review on a new mockup ('a newer mockup asks each again', 0180 §8 note), and each role reviews the whole mockup again, so a role that passed raises new points the next round: #837's UI/UX reviewer passed round 2 (move 3640) and asked three new changes in round 3 (3692); #201's round 3 brought changes from three roles (3071-3075); #162's round 3 asked six states not asked before (3307). After Thresholds design_rounds_max (3) rounds sent back, a help request asks the PM to settle.",
+   "verified": "releases/queue-moves.json design moves for #162 (3203-3316), #201 (3026-3080), #837 (3591-3700); DesignGate.php 130-159 in the live mirror (Sync 22:21 UTC); build-requests.json 23:05 UTC (each ticket's help).",
+   "fix": "Suggest a change to the design-review brief (TaskCall), within 0180 §8: on a newer mockup each named role is still asked again, and checks the changes it asked for and what the new mockup changed; a new point outside those is a pass with a note 'for the build' unless it breaks a page standard (R17, R23, R24, R26) or the Done when, as the Editorial Director already does. The PM settles #201 and #837 now (a mockup recorded, a reviewer unnamed with its reason, or the scope changed: DesignGate's help request).",
+   "tier": "Tier 3 (the PM's lane: the design gate; within 0180 §8's note, which this keeps: each role is still asked again)",
+   "size": "one brief paragraph in TaskCall.php (with G31's release); the settling is the PM's records",
+   "files": [
+    "app/lib/TaskCall.php (design-review brief)"
+   ],
+   "decisions": [
+    "decisions/0180 §8 and its note of 2026-12-03",
+    "Thresholds design_rounds_max"
+   ],
+   "existing_tickets": [
+    1014
+   ],
+   "done_check": "A re-review asks changes only for what it asked before, what the new mockup changed, or a standard broken; #201 and #837 settled by the PM's records.",
+   "returns_to_pm": "#201 and #837: the PM settles each (DesignGate's help request); #162 stays with its Tier 4 (G5).",
+   "state": "open",
+   "order": 34,
+   "route": "a ticket the agents plan (Jason's direction 2026-12-10 ~23:20 UTC, #1014 move 4235 (3): the PM's scope and collect calls set its scope, files and brief; a session builds only what that plan names)"
   }
  ],
  "tickets": [
@@ -3060,6 +3190,117 @@
     "ticket": 22,
     "cause": "records",
     "where": "left: G8"
+   }
+  ]
+ },
+ "round4": {
+  "at": "2026-12-10",
+  "by": "Help intake r4 (session_01CXLi5i8AuNyeKBaWHJLqXB)",
+  "ticket": 1014,
+  "source": "site-audit/results/build-requests.json at 2026-12-10T23:05:28Z (16 tickets with open help); releases/queue-moves.json and its history on main (moves 2613-4205); pm-task runs 48645450931, 48648748719, 48660721378, 48666383672 (job logs); live-read runs of control_gauge_task_git (3227, 3228, 3232, 3483) and control_ticket_sessions (6010-6017); live mirror degraffics/traverse-3way-sync Sync 2026-12-10 22:21 UTC (ec77d13)",
+  "direction": "The CEO (session_01CXLi5ikaekh9wqHbiZfE3e), 2026-12-10 ~23:05 UTC, on Jason's direction: round 4 of the intake; #628 is closed, so the summary is recorded on #1014. Jason's direction of ~23:20 UTC (#1014 move 4235): pipeline obstacles become tickets the agents plan.",
+  "counts": {
+   "design review's 'changes' counted as a failed call (G31)": 5,
+   "design rounds don't converge (G34; #162 with G5)": 3,
+   "own miss: a verdict claimed, not recorded (gate check right)": 1,
+   "gate move after the call's own 'end' refused (G32)": 1,
+   "apply's zip never pushed (G33)": 1,
+   "R5 link question, writes refused in the call (G18)": 1,
+   "pipeline redraft counted, before G22 went live": 1,
+   "waits on the nightly pass (G7)": 2,
+   "a Tier 3 review's changes: the ticket's own scope (the PM)": 1
+  },
+  "answered": "8 by 'answer' records (moves 4265-4276): #46 (G18), #139, #284, #838, #862 (G31), #618 (own miss), #770 (G32), #379 (G22 covers).",
+  "left": {
+   "162": "G5 (Tier 4 CFO); its design rounds are G34's cause",
+   "201": "the PM settles its design rounds (DesignGate); G34",
+   "837": "the PM settles its design rounds (DesignGate); G34",
+   "367": "G7 (the nightly pass)",
+   "667": "G7",
+   "704": "the PM's own Tier 3 review asked changes: FounderMail's two other kinds (session-manager messages, token-expiry notices) are out of its Done when; the ticket's scope, its lane's to settle",
+   "705": "G6 (Tier 5: its rename is a suggested change to decisions/0179, move 4071); its review failure is G31's cause",
+   "711": "G33 (answered once land.py commits a sent zip)"
+  },
+  "tickets": [
+   {
+    "ticket": 46,
+    "cause": "R5 link question; the call's queue writes refused, so no question recorded (move 3483)",
+    "where": "answered (G18)"
+   },
+   {
+    "ticket": 139,
+    "cause": "design review 'changes' ended fail",
+    "where": "answered; G31"
+   },
+   {
+    "ticket": 284,
+    "cause": "design review 'changes' ended fail",
+    "where": "answered; G31"
+   },
+   {
+    "ticket": 838,
+    "cause": "design review 'changes' ended fail",
+    "where": "answered; G31"
+   },
+   {
+    "ticket": 862,
+    "cause": "design review 'changes' ended fail",
+    "where": "answered; G31"
+   },
+   {
+    "ticket": 705,
+    "cause": "design review 'changes' ended fail",
+    "where": "left: G6 (Tier 5)"
+   },
+   {
+    "ticket": 618,
+    "cause": "Simplicity Guardian's review claimed, never recorded; gate check failed it",
+    "where": "answered"
+   },
+   {
+    "ticket": 770,
+    "cause": "goal written after the call's 'end'; refused (live 3232)",
+    "where": "answered; G32"
+   },
+   {
+    "ticket": 711,
+    "cause": "apply's zip never committed or pushed; land.py found nothing",
+    "where": "left: G33"
+   },
+   {
+    "ticket": 379,
+    "cause": "draft check 6016 'assumes code it was not given', 2 minutes before G22 went live",
+    "where": "answered (G22)"
+   },
+   {
+    "ticket": 162,
+    "cause": "design rounds max",
+    "where": "left: G5 (Tier 4); G34"
+   },
+   {
+    "ticket": 201,
+    "cause": "design rounds max",
+    "where": "left: the PM settles; G34"
+   },
+   {
+    "ticket": 837,
+    "cause": "design rounds max",
+    "where": "left: the PM settles; G34"
+   },
+   {
+    "ticket": 367,
+    "cause": "waits on the nightly pass",
+    "where": "left: G7"
+   },
+   {
+    "ticket": 667,
+    "cause": "waits on the nightly pass",
+    "where": "left: G7"
+   },
+   {
+    "ticket": 704,
+    "cause": "its Tier 3 review asked changes (own scope)",
+    "where": "left: the PM (Tier 3)"
    }
   ]
  }
