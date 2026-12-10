@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (162-261210202712)",
-   "id": 162,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 162-261210202712: done \u00b7 five role verdicts recorded on #162: UI/UX reviewer asked for changes (missing states); Simplicity Guardian, Editorial Director, Editor and Guest advocate passed. (cost $0.15) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48640118573",
-    "role": "PM task call"
-   },
-   "n": 3316,
-   "at": "2026-12-10T20:29:20Z"
-  },
-  {
    "session": "PM task call (807-261210202744)",
    "id": 807,
    "design": {
@@ -4226,7 +4215,23 @@
    },
    "n": 3715,
    "at": "2026-12-10T21:32:09Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
+   "new": {
+    "gauge": "area:records",
+    "what": "Task calls: the apply session updates an existing test that asserts what the draft replaces, instead of redrafting (help plan G23)",
+    "why": "Apply call 372-261210180613 applied #372's draft cleanly and ended fail because tools/staging-tests/collation.php still asserts the CONVERT form the draft removes; tests under tools/ are the apply session's (TaskCall collect brief, DraftCheck prompt), so no draft can change them and #372 loops on redrafts (moves 2635-2647).",
+    "source": "releases/help-plan.json G23; #628; #372",
+    "goal": "A live harm: #372 (and #373) loop on redrafts no draft can make, so their builds never ship",
+    "goal_words": "A live harm: #372 (and #373) loop on redrafts no draft can make, so their builds never ship",
+    "level": "urgent",
+    "done_when": "tools/queue-dispatch-tests/question-verdict.php: the apply brief says an existing test under tools/ asserting the replaced behaviour is updated by the apply session, and fail only on the draft's own fault. On live after Live: #372's next apply updates collation.php's checks and sends, or ends on a real fault of the draft."
+   },
+   "take": true,
+   "n": 3716,
+   "at": "2026-12-10T21:32:49Z"
   }
  ],
- "last_n": 3715
+ "last_n": 3716
 }
