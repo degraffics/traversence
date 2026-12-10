@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
-   "id": 996,
-   "record": {
-    "kind": "result",
-    "body": "G27 built and live: release #521 (live 21:51 UTC): BeforeAfter::tickPace re-reads the live releases_tick line every LOOK_MINUTES (10) while a release is in flight (hourly otherwise) and puts a drifted line (*/21) back; /api/releases-pull.php runs ReleaseWatch::tick, which takes a lock (one caller at a time). traverse-3way-sync PR #12 (merged after #521 was live): sync.yml pings /api/releases-pull.php after its Sync commit, so the byte check follows the sync. Tests: tickverdict 57/58 (3 new; its 1 failure, the before-and-after lock, is the same on the live code), watch.php 47/47 (2 new).",
-    "role": "Builder"
-   },
-   "n": 3756,
-   "at": "2026-12-10T21:54:16Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
    "id": 997,
    "record": {
     "kind": "result",
@@ -4389,7 +4378,19 @@
    },
    "n": 4155,
    "at": "2026-12-10T22:57:23Z"
+  },
+  {
+   "session": "PM task call (705-261210225610)",
+   "id": 705,
+   "record": {
+    "kind": "end",
+    "body": "design review recorded",
+    "role": "PM task call",
+    "cost_usd": 0.4
+   },
+   "n": 4156,
+   "at": "2026-12-10T22:57:25Z"
   }
  ],
- "last_n": 4155
+ "last_n": 4156
 }
