@@ -4,17 +4,6 @@
    "session": "PM task call (720-261210223236)",
    "id": 720,
    "record": {
-    "kind": "result",
-    "body": "Tier 4 CFO review: pass, cited 0178 note 2026-12-02 \u00a72, 0095, 0098",
-    "role": "PM task call"
-   },
-   "n": 4009,
-   "at": "2026-12-10T22:33:44Z"
-  },
-  {
-   "session": "PM task call (720-261210223236)",
-   "id": 720,
-   "record": {
     "kind": "end",
     "body": "pass",
     "role": "PM task call",
@@ -4466,7 +4455,15 @@
    },
    "n": 4408,
    "at": "2026-12-10T23:41:07Z"
+  },
+  {
+   "session": "PM task call (366-261210234003)",
+   "id": 366,
+   "scope": "app/lib/DbUpdates.php::all,ranAlready,run, app/lib/DbCopies.php::writesData",
+   "build_brief": "Live mirror already has the fix: DbUpdates::all() marks a file run only if its db_updates_log row is ok with the same sha1, else a fully-present data file is 'notrun' (DbCopies::writesData); ranAlready() returns false for data files with no log entry; the run loop's 'already exists' tolerance (~line 171) is skipped for data files. Draft: verify those three sites against the 5 checks of run #121; change only if a gap shows (e.g. a data file with checks cleared by tables alone, or log() capped at LIMIT 200 losing an older entry so a data file reruns/clears wrongly: query by file instead). DbCopies::writesData (changesData||seedsData) stays; confirm it covers UPDATE/DELETE/INSERT/REPLACE. Test the apply session adds: tools/migration-tests case with a seed file whose tables exist, no log entry -> state notrun, ranAlready false, then runs and logs; a schema-only file stays cleared. Follow-up: none.",
+   "n": 4409,
+   "at": "2026-12-10T23:41:14Z"
   }
  ],
- "last_n": 4408
+ "last_n": 4409
 }
