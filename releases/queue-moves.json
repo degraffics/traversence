@@ -3,16 +3,6 @@
   {
    "id": 368,
    "record": {
-    "kind": "start",
-    "body": "Batch msgbatch_01WKDGxA8DNSGNmHdV7aqM19 submitted. Model(s): claude-sonnet-5-5. Jobs: pm-tick. Estimated cost: $0.01 (--max-usd 1.00)."
-   },
-   "session": "Batch (msgbatch_01WKDGxA8DNSGNmHdV7aqM19)",
-   "n": 1079,
-   "at": "2026-12-04T17:41:03Z"
-  },
-  {
-   "id": 368,
-   "record": {
     "kind": "result",
     "body": "Batch msgbatch_01WKDGxA8DNSGNmHdV7aqM19 ended 2026-12-04T17:42:18.713833+00:00. Cost for this ticket's jobs: $0.0106. BLANK: 0.\nOutput: research/ai-results/tier4-0368-tick/pm-tick.md.\n[pm-tick] VERDICT: pass-with-conditions\n\nI could only review the diff. I could not see the ticket #368 text, the bodies of `pick()`, `run()`, `actOn`, `QueueDispatch::dispatch` or `setLane`, or the tests. Findings 1 and 2 are the conditions; 3 to 5 are follow-ups.\n\n1. **TeamRunner::tick, the step loop: no guarantee that `pick()` stops returning the same ticket.** The loop ends only on the budget (40s / 15 steps) or when `pick()` returns null. The loop relies on `run()` writing a `team_runs` row, so that the once-an-hour `$recent` rule in `pick()` excludes the ticket on the next iteration. If any `run()`"
    },
@@ -4208,7 +4198,19 @@
    },
    "n": 1478,
    "at": "2026-12-10T01:04:40Z"
+  },
+  {
+   "session": "PM task call (48-261210010008)",
+   "id": 48,
+   "record": {
+    "kind": "end",
+    "body": "ended; question recorded",
+    "role": "PM task call",
+    "cost_usd": 0.2
+   },
+   "n": 1479,
+   "at": "2026-12-10T01:04:42Z"
   }
  ],
- "last_n": 1478
+ "last_n": 1479
 }
