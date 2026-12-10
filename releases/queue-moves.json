@@ -3,16 +3,6 @@
   {
    "id": 218,
    "record": {
-    "kind": "start",
-    "body": "Batch msgbatch_018yMpdyikDMUdUUUwe1wDQE submitted. Model(s): claude-sonnet-5-5. Jobs: cto-t4-218. Estimated cost: $0.09 (--max-usd 1.00)."
-   },
-   "session": "Batch (msgbatch_018yMpdyikDMUdUUUwe1wDQE)",
-   "n": 1003,
-   "at": "2026-12-04T02:43:23Z"
-  },
-  {
-   "id": 218,
-   "record": {
     "kind": "result",
     "body": "Batch msgbatch_018yMpdyikDMUdUUUwe1wDQE ended 2026-12-04T02:46:53.204445+00:00. Cost for this ticket's jobs: $0.1000. BLANK: 0.\nOutput: research/ai-results/0182-releases/retake-410/cto-t4-218.md.\n[cto-t4-218] VERDICT: CHANGES\n\nPass:\n- (1) New look only. `retake` (BeforeAfter.php, retake body) requires `$v['phase'] === 'after-done'`, a verdict of pass or block (so never 'incomplete', 'waiting' or 'before-done'), a non-empty run URL, and a run URL not already in the item's detail. The tests cover each case (retake-410.php lines 33-40).\n- (2) Block withdraws. It goes through `Releases::checkedByAdvocates`, whose `ok === false` branch calls `selfWithdraw` and opens the ticket (Releases.php, checkedByAdvocates).\n- (3) Gates. A pass reaches `autoPublish`, which applies the pause (`held`), `agentGate`, `r"
    },
@@ -4305,7 +4295,18 @@
    },
    "n": 1402,
    "at": "2026-12-10T00:41:21Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jkZhGGQL7dk8GH5ZB)",
+   "id": 628,
+   "record": {
+    "kind": "decision",
+    "body": "Cost of a large draft (CEO's check, 2026-12-10): both lanes already price each draft from its real size before sending: BatchRun::fastDraft estimates chars/3.5 tokens (high side) at AiClient's price for claude-sonnet-5-5 ($2/$10 per 1M, no long-context premium on this model per Anthropic's model table) and refuses past the $2.00 a draft TeamRunner passes, and past the month's AI cap less FAST_RESERVE; the batch lane checks the same $2.00. A draft filling the whole 1M window is about 283k tokens by that estimate, about $0.65 with its answer. Suggest a change to 0163: draft_max_usd default 2.00 (now in code as TeamRunner's 2.0 and DraftCheck::REDRAFT_USD), because it is money a draft may spend and belongs in the register; Tier 4 (COO/CTO) to authorize, inside the $40 AI cap Jason set.",
+    "role": "Builder"
+   },
+   "n": 1403,
+   "at": "2026-12-10T00:41:25Z"
   }
  ],
- "last_n": 1402
+ "last_n": 1403
 }
