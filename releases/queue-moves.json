@@ -3,17 +3,6 @@
   {
    "session": "PM task call (3-261210002502)",
    "id": 3,
-   "record": {
-    "kind": "files",
-    "body": "app/admin/control-console.php, app/admin/module-cards.php, app/lib/Pulse.php, website/admin/api.php, app/ui/faq.md",
-    "role": "PM task call"
-   },
-   "n": 1354,
-   "at": "2026-12-10T00:26:17Z"
-  },
-  {
-   "session": "PM task call (3-261210002502)",
-   "id": 3,
    "scope": "app/admin/control-console.php, app/admin/module-cards.php, app/lib/Pulse.php, website/admin/api.php, app/ui/faq.md",
    "build_brief": "Live mirror still has Undo on acknowledgements (the no-undo build, handoffs/no-undo.md, never reached live), so the change is real. Earlier draft only asked questions; answers: Undo exists today (board row, module card, Pulse Reopen, API); delete the buttons, keep ControlAlarms::unack() for the r3a test (no edit to it); the state line shows after an acknowledgement only; surfaces = board row, module card, Pulse; ack is final (Undo the Resolve stays: it is an action).\n1. app/admin/control-console.php tv_cb_alarms (~l.677): drop the $btn('unack','Undo') branch; when acknowledged show no button and put 'Seen by <ack_name>, <time>' (tv-time, R27) as the info state line; keep Acknowledge/Seen buttons and the whole-workflow rule.\n2. app/admin/module-cards.php (~l.555): when ack_at is set, add no tv_mc_btn('unack', ...); the 'seen by X' count stays.\n3. app/lib/Pulse.php mark() case 'undo' (~l.1136): Reopen reopens the case only; remove the ControlAlarms::unack call.\n4. website/admin/api.php (~l.214): remove the 'unack' action (refuse with a plain message if called), so no path un-acknowledges.\n5. app/ui/faq.md: say an acknowledgement shows who saw it and when, and is not undone (R16).\nTest the apply session adds: tools/control-board-tests/no-undo.php (no 'unack' button on board row or card, 'Seen by X' line present, Pulse Reopen keeps ack_at, API unack refused); update board-views.php D5 and module-cards.php tests. Follow-up: delete ControlAlarms::unack() and its r3a test once nothing calls it.",
    "n": 1355,
@@ -4259,7 +4248,18 @@
    "build_brief": "DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO on strip()ed text) and writesData(sql)=changesData||seedsData, beside changesData.\nDbUpdates::all: add 'logged' (log() ok=1 and hash equals sha1 of the file); state 'run' only when logged, or schema-only (!writesData) with all checks present; unlogged data file with all tables present is 'notrun'; some present stays 'partial'; no checks stays 'unknown'.\n::ranAlready: same rule.\n::autoRun: the 'already there' clear follows that state; the catch on 1050/1060/1061/1091 clears only when !writesData(sql), else records ok=0 with the error and stops.\nsections.php::tv_admin_mod_dbupdates: edit only the intro paragraph: a file is cleared only by its own log entry (schema-only files also when all they make exist).\nNo migrations file is touched (the folder app/migrations is read, not changed, so it is not in the scope).\nTest: the apply session adds a tools/ test running #284's case on the bench: a data migration whose tables exist but has no log entry runs; a schema-only one is cleared. Follow-up: the 0162 note is written by the apply session in decisions/0162, outside the site's files.",
    "n": 1753,
    "at": "2026-12-10T07:31:38Z"
+  },
+  {
+   "session": "PM task call (42-261210073002)",
+   "id": 42,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/DbCopies.php, app/lib/DbUpdates.php, app/admin/sections.php",
+    "role": "PM task call"
+   },
+   "n": 1754,
+   "at": "2026-12-10T07:31:40Z"
   }
  ],
- "last_n": 1753
+ "last_n": 1754
 }
