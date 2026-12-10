@@ -4,17 +4,6 @@
    "session": "PM task call (4-261210014002)",
    "id": 4,
    "record": {
-    "kind": "result",
-    "body": "scope and brief set; faq.md and admin-control.js left out as follow-up",
-    "role": "PM task call"
-   },
-   "n": 1588,
-   "at": "2026-12-10T01:41:22Z"
-  },
-  {
-   "session": "PM task call (4-261210014002)",
-   "id": 4,
-   "record": {
     "kind": "end",
     "body": "done",
     "role": "PM task call",
@@ -4249,7 +4238,18 @@
    },
    "n": 1987,
    "at": "2026-12-10T14:17:21Z"
+  },
+  {
+   "session": "Session (session_01CXLi5h6TgNtDG8uo3GExZS)",
+   "id": 628,
+   "record": {
+    "kind": "result",
+    "body": "The 8 failures, verified (run id; the call's own records on main):\n1 verify #367 04:58 (run 48476020676): CORRECT fail. Release #469 Live 04:11 UTC; the nightly pass failed after it (alarm 2061, 04:45 UTC, error 1253: the CEO's 05:16 record on #367), so the ticket was not done. But the call failed only because the live read (READ=queue: /admin/config/control and queue.json) carries no alarms or job runs: its record says 'does not show alarm 2061 or the nightly pass result'. Machinery gap: the verify's live read.\n2 verify #667 05:40 (run 48481271683): MACHINERY. Release #473 Live 05:35 UTC (commit 3f8e6ab, 22:35 -07:00), called 5 minutes later; its Done when needs the next nightly pass, which can't have run yet. Its brief also had no line saying the mirror is checked out, so it ran collation.php 'without the live file' (its result record).\n3 apply #22 08:14 (run 48502739011): MACHINERY. Applied, tests 18/18, but send.py refused: queue-review-2 and queue-review-2-2 (not live) held app/lib/GaugeTasks.php. Nothing reads the claims before an apply starts (Corrections::TYPES apply-send-blocked names TaskCall::start('apply') as the fix's place).\n4 apply #22 08:51 (run 48508695626): CORRECT fail on the draft (0182 \u00a72.1: wrong or incomplete, record and fail): the zip check's R14 blocked control_gauge_task_posts, not classed in app/lib/staging-tables.php. Already fixed upstream: DraftCheck::RULES 'R14 staging' is live (Corrections draft-staging-tables). Side effect: its end record says send.py's claims stayed 4 h; the brief doesn't say to return them.\n5 apply #42 09:15 (run 48512629680): MACHINERY, fixed already. The job checked the mirror out (log: repository degraffics/traverse-3way-sync, path traverse-3way-sync) but the brief didn't say so; the session tried to clone it. The brief's mirror line (TaskCall::briefFrom, CEO 2026-12-10) is live; #843's 13:28 call read the mirror.\n6 verify #744 11:05 (run 48531706459): CORRECT fail. Done when: 'The old cron lines are removed'. The live Dispatcher.php says mode 'measure' is release 1 and 'run' is release 2 (the switch-over), so the ticket isn't done. Its live read again lacked the scheduler, switches and Thresholds pages.\n7 verify #42 11:05 (run 48531708721): CORRECT fail. Done when: '0162 has its note'; decisions/0162's last note is 2026-11-25 ('a finding, not yet a change'). Follow-up for #42: write the note (a docs file, outside an apply's site scope).\n8 apply #843 13:28 (run 48556699456): SESSION ERROR. It said hunk 2 'matches 0 times'; all six OLD blocks of draft-843 match exactly once in the live files (StagingSync.php sha1 64339957b58c1e53 = the draft's fingerprint, unchanged since the 05:36 sync). The session applied OLD/NEW blocks by hand; code should (R0).\nClasses: correct fail 4 (1, 4, 6, 7), machinery 3 (2, 3, 5; 5 already fixed), session error 1 (8). The session's own steps are hidden in every log ('full output hidden'), so 8's exact misstep can't be cited.",
+    "role": "Session"
+   },
+   "n": 1988,
+   "at": "2026-12-10T14:17:37Z"
   }
  ],
- "last_n": 1987
+ "last_n": 1988
 }
