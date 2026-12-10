@@ -1,157 +1,6 @@
 {
  "moves": [
   {
-   "id": 628,
-   "record": {
-    "kind": "result",
-    "body": "Escalation done: Help intake r3 (help plan round3, handoffs/help-intake-2026-12-10-r3.md). its call 628-261210181734 ended \"the live site could not be read\" at 18:29 UTC, but the live site was up: the job's live read exited because the queue export read 0 tickets (run 48614468338's log: \"The queue export read no tickets: no rows\"), since release #506 renamed the Work queue's sections. Fixed on main by PR #2193 (merged 18:37 UTC, live-read-queue.mjs reads the sections from config/wq; handoffs/2026-12-10-verify-reads-628.md), and #510 (help plan G15, 18:40 UTC) now retries a site-unreachable call without a help request. Cleared: the help request; the verify call starts again by itself.",
-    "role": "Session"
-   },
-   "session": "Session (session_01CXLi5iC3aHT6oeNnvJojrW)",
-   "n": 3107,
-   "at": "2026-12-10T19:56:28Z"
-  },
-  {
-   "id": 6,
-   "stage": "building",
-   "note": "Help intake r3: back to Building. The apply call 6-261210170503 recorded release paid-ledger-6.zip (move 2285) though its PR create failed and the zip never reached main or releases/inbox (branch claude/paid-ledger-6, 0fd7505, not merged), so #6 sat at Implementation with nothing live and its verify (6-261210180612) failed on the live read. The apply runs again on the live copy (a stale draft now redrafts, help plan G15). Help plan G24.",
-   "session": "Session (session_01CXLi5iC3aHT6oeNnvJojrW)",
-   "n": 3108,
-   "at": "2026-12-10T19:56:28Z"
-  },
-  {
-   "id": 6,
-   "record": {
-    "kind": "result",
-    "body": "Escalation done: Help intake r3 (help plan round3, handoffs/help-intake-2026-12-10-r3.md). call 6-261210180612 failed on the live read's 0-ticket exit (PR #2193, fixed 18:37 UTC; run 48612199836), and before it call 6-261210170503's PR create failed so paid-ledger-6.zip never reached main (moves 2284-2291), though its release move put #6 at Implementation. Cleared: the help request, and #6 is back at Building (this session's stage move) so its apply runs again on the live copy; the stale branch claude/paid-ledger-6 is not merged (its files are three hours older than the live site). The release-before-merge cause is help plan G24.",
-    "role": "Session"
-   },
-   "session": "Session (session_01CXLi5iC3aHT6oeNnvJojrW)",
-   "n": 3109,
-   "at": "2026-12-10T19:56:28Z"
-  },
-  {
-   "id": 4,
-   "record": {
-    "kind": "result",
-    "body": "Escalation done: Help intake r3 (help plan round3, handoffs/help-intake-2026-12-10-r3.md). its apply call 4-261210163002 was refused by apply_draft at 16:31 UTC only because control-console.php's fingerprint moved on (4260eb45 in the draft, 21d20668 live); that was before #510 (help plan G15, live 18:40 UTC). Cleared: the help request; the next apply call on the stale draft goes to DraftCheck::onStaleApply (#504), which redrafts on the live copy with no failure and no help request.",
-    "role": "Session"
-   },
-   "session": "Session (session_01CXLi5iC3aHT6oeNnvJojrW)",
-   "n": 3110,
-   "at": "2026-12-10T19:56:28Z"
-  },
-  {
-   "id": 891,
-   "record": {
-    "kind": "result",
-    "body": "Escalation done: Help intake r3 (help plan round3, handoffs/help-intake-2026-12-10-r3.md). its apply call 891-261210163003 was refused by apply_draft at 16:31 UTC only because TaskCall.php's fingerprint moved on (107ba334 in the draft, e2db9acf live); that was before #510 (help plan G15, live 18:40 UTC). Cleared: the help request; the next apply call on the stale draft goes to DraftCheck::onStaleApply (#504), which redrafts on the live copy with no failure and no help request.",
-    "role": "Session"
-   },
-   "session": "Session (session_01CXLi5iC3aHT6oeNnvJojrW)",
-   "n": 3111,
-   "at": "2026-12-10T19:56:28Z"
-  },
-  {
-   "id": 843,
-   "record": {
-    "kind": "result",
-    "body": "Escalation done: Help intake r3 (help plan round3, handoffs/help-intake-2026-12-10-r3.md). its apply call 843-261210132838 (13:29 UTC) found draft-843's hunk 2 matching 0 times in the live StagingSync.php: the call read an OLD block as whole lines (round-1 G7), fixed by release #497 (pm-pipeline-628, Live: apply by code with apply_draft.py, which checks the fingerprint and each OLD block exactly once); a draft that no longer matches is now redrafted (#510, help plan G15). Cleared: the help request; the next apply re-runs by code, and a stale draft redrafts. The nightly pass's confirmation stays with G7.",
-    "role": "Session"
-   },
-   "session": "Session (session_01CXLi5iC3aHT6oeNnvJojrW)",
-   "n": 3112,
-   "at": "2026-12-10T19:56:28Z"
-  },
-  {
-   "id": 42,
-   "record": {
-    "kind": "result",
-    "body": "Escalation done: Help intake r3 (help plan round3, handoffs/help-intake-2026-12-10-r3.md). its verify call 42-261210164725 (16:52 UTC) found the code and the 0162 note live and failed only because #284's bench case couldn't run without a database. Since 17:23 UTC (pm-task.yml, commit ec52e2f8) a verify call gets a MariaDB 10.11 test database and is told to run a tools/*-tests bench case against the live mirror's files; the CEO's run of tools/migration-tests/bench_284.php gave 4/4 (help plan G11). Cleared: the help request; the verify call starts again by itself.",
-    "role": "Session"
-   },
-   "session": "Session (session_01CXLi5iC3aHT6oeNnvJojrW)",
-   "n": 3113,
-   "at": "2026-12-10T19:56:28Z"
-  },
-  {
-   "id": 373,
-   "record": {
-    "kind": "result",
-    "body": "Escalation done: Help intake r3 (help plan round3, handoffs/help-intake-2026-12-10-r3.md). the 2 draft checks counted against it since its last resolution were the pipeline's, not the draft's (control_ticket_sessions rows read live, run 48633274376 and 48632674168): 4450 (17:17) and 4747 (17:51) are both 'stale: Its PLAN assumes code it was not given' (GaugeTasks::task, TeamRunner::TERRITORIES): references the collect step didn't carry, which the redraft carries. Help plan G22 makes the count skip these. Cleared: the escalation; the redraft on the live copy resumes by itself.",
-    "role": "Session"
-   },
-   "session": "Session (session_01CXLi5iC3aHT6oeNnvJojrW)",
-   "n": 3114,
-   "at": "2026-12-10T19:56:28Z"
-  },
-  {
-   "id": 760,
-   "record": {
-    "kind": "result",
-    "body": "Escalation done: Help intake r3 (help plan round3, handoffs/help-intake-2026-12-10-r3.md). the 2 draft checks counted against it since its last resolution were the pipeline's, not the draft's (control_ticket_sessions rows read live, run 48633274376 and 48632674168): 4589 (17:34) and 5098 (18:34) are both 'stale: Its PLAN assumes code it was not given' (Response::error, Thresholds::GATES, Response::json): references the collect step didn't carry. Help plan G22 makes the count skip these. Cleared: the escalation; the redraft on the live copy resumes by itself.",
-    "role": "Session"
-   },
-   "session": "Session (session_01CXLi5iC3aHT6oeNnvJojrW)",
-   "n": 3115,
-   "at": "2026-12-10T19:56:28Z"
-  },
-  {
-   "id": 698,
-   "record": {
-    "kind": "result",
-    "body": "Escalation done: Help intake r3 (help plan round3, handoffs/help-intake-2026-12-10-r3.md). the 2 draft checks counted against it since its last resolution were the pipeline's, not the draft's (control_ticket_sessions rows read live, run 48633274376 and 48632651716): 5090 (18:34) 'stale: control-console.php changed on the live site' (another release moved the file, 21d20668 to a809fafd), then 5164 (18:51) 'questions: not in the fixed format': the redraft only asked whether to trust the new fingerprint (research/ai-results/site-draft-698-r1). Help plan G22 makes the count skip these. Cleared: the escalation; the redraft on the live copy resumes by itself.",
-    "role": "Session"
-   },
-   "session": "Session (session_01CXLi5iC3aHT6oeNnvJojrW)",
-   "n": 3116,
-   "at": "2026-12-10T19:56:28Z"
-  },
-  {
-   "id": 678,
-   "record": {
-    "kind": "result",
-    "body": "Escalation done: Help intake r3 (help plan round3, handoffs/help-intake-2026-12-10-r3.md). the 2 draft checks counted against it since its last resolution were the pipeline's, not the draft's (control_ticket_sessions rows read live, run 48633274376 and 48632651716): 5092 (18:34) 'questions: It asks 1 question(s): none' (the draft's QUESTIONS said '- none', parsed as a question; research/ai-results/site-draft-678) and 5489 (19:34) 'stale: TaskCall.php changed on the live site' (cf7e5ba1 to a10dd39a, other releases). Help plan G22 makes the count skip these. Cleared: the escalation; the redraft on the live copy resumes by itself.",
-    "role": "Session"
-   },
-   "session": "Session (session_01CXLi5iC3aHT6oeNnvJojrW)",
-   "n": 3117,
-   "at": "2026-12-10T19:56:28Z"
-  },
-  {
-   "id": 822,
-   "record": {
-    "kind": "result",
-    "body": "Escalation done: Help intake r3 (help plan round3, handoffs/help-intake-2026-12-10-r3.md). the 2 draft checks counted against it since its last resolution were the pipeline's, not the draft's (control_ticket_sessions rows read live, run 48633274376 and 48632651716): 5095 (18:34) a real question (QueueDispatch::record's etype), answered by collect call 822-261210185502 (move 2819), and 5492 (19:34) 'stale: TaskCall.php changed on the live site' (cf7e5ba1 to a10dd39a, other releases). Help plan G22 makes the count skip these. Cleared: the escalation; the redraft on the live copy resumes by itself.",
-    "role": "Session"
-   },
-   "session": "Session (session_01CXLi5iC3aHT6oeNnvJojrW)",
-   "n": 3118,
-   "at": "2026-12-10T19:56:28Z"
-  },
-  {
-   "session": "PM task call (686-261210195502)",
-   "id": 686,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 686-261210195502: asked \u00b7 Ticket #686 is a privacy check and changes no page a person sees, and its words name no page to draw. Should the Project Manager record it as \"not a page\" with `queue.py design 686 notpage`? (cost $0.08) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48633787518",
-    "role": "PM task call"
-   },
-   "n": 3119,
-   "at": "2026-12-10T19:56:40Z"
-  },
-  {
-   "session": "PM task call (87-261210195501)",
-   "id": 87,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 87-261210195501: asked \u00b7 Design: #87 swaps the Play CDN for a built stylesheet and names no page and no visible change, so there is nothing to draw. The Project Manager decides (queue.py design 87 notpage). (cost $0.09) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48633792564",
-    "role": "PM task call"
-   },
-   "n": 3120,
-   "at": "2026-12-10T19:56:44Z"
-  },
-  {
    "session": "Session (session_01CXLi5iC3aHT6oeNnvJojrW)",
    "id": 628,
    "record": {
@@ -4259,7 +4108,161 @@
    },
    "n": 3506,
    "at": "2026-12-10T21:02:43Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 921,
+   "record": {
+    "kind": "result",
+    "body": "G21(b) built and live. Verified cause: ReleaseWatch::tick read the 40 oldest live releases of two days, checked or not (ORDER BY id LIMIT 40), so from #483 (live 08:47 UTC, the 41st) no release was byte-checked; sw:483-sw:515 sat at 'asked' (live reads 48636962988, 48638292712; #482 checked 08:27). And the byte check was written only to the release log, never to the release's tickets, where PmCommand::byteChecked looks. Release #516 release-watch-g21b-628.zip: live 20:34 UTC, byte-identical in Sync 20:35 (159366c) and 21:00 (a2d3a33). Each run reads only releases still waiting (oldest first, 12 a run); a byte check records 'Release #n (zip) synced and byte-checked by the site' on each ticket the release carries out; a first mismatch found late asks one more sync before a ticket. Its first run (20:42) byte-checked #483-#494 against c05a7e3; the backlog drains 12 a run (releases_tick runs */21). #42 reached Done 20:42:30 UTC ('Done: r42-migration-log-only.zip is live and byte-checked'). Tests: tools/release-watch-tests/watch.php \u00a711.",
+    "role": "builder"
+   },
+   "n": 3507,
+   "at": "2026-12-10T21:03:43Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 921,
+   "record": {
+    "kind": "release",
+    "body": "release-watch-g21b-628.zip",
+    "role": "builder"
+   },
+   "n": 3508,
+   "at": "2026-12-10T21:03:43Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 42,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G21(b): #42 reached Done at 20:42:30 UTC (control_gauge_tasks cleared_at; done_how \"Done: r42-migration-log-only.zip is live and byte-checked\") once release #516 (release-watch-g21b-628.zip) byte-checked #490 against Sync c05a7e3 and recorded it here.",
+    "role": "builder"
+   },
+   "n": 3509,
+   "at": "2026-12-10T21:03:43Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 924,
+   "record": {
+    "kind": "result",
+    "body": "G22 built and live. Release #517 draftcheck-g22-628.zip: live 20:36 UTC, byte-identical in Sync 21:00 (a2d3a33). Carries out the CEO's Tier 4 ruling (G3, move 2088; AT_APPLY): parse() takes 'none'/'None.'/'n/a'/'-' under QUESTIONS as no question; a moved file, an uncarried reference and a mirror that didn't answer are 'redraft' (not in FAILED, redrafted at once on the live copy, a silent mirror waits for the next run); the redraft after a moved file is told the files are carried fresh. Tests: tools/batch-tests/draftcheck_test.php 160/160 and the DraftCheck suites.",
+    "role": "builder"
+   },
+   "n": 3510,
+   "at": "2026-12-10T21:03:43Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 924,
+   "record": {
+    "kind": "release",
+    "body": "draftcheck-g22-628.zip",
+    "role": "builder"
+   },
+   "n": 3511,
+   "at": "2026-12-10T21:03:43Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 373,
+   "record": {
+    "kind": "result",
+    "body": "Escalation done: help plan G22 (#924, #628): the 2 draft checks behind this ticket's escalation were the pipeline's own redrafts (help-intake r3), and release #517 draftcheck-g22-628.zip (live 20:36 UTC, byte-identical in Sync 21:00) no longer counts them: a moved file, an uncarried reference or a silent mirror is recorded as \"Draft check: redraft\" and redrafted at once; \"none\" under QUESTIONS is no question. The count starts again here.",
+    "role": "builder"
+   },
+   "n": 3512,
+   "at": "2026-12-10T21:03:43Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 678,
+   "record": {
+    "kind": "result",
+    "body": "Escalation done: help plan G22 (#924, #628): the 2 draft checks behind this ticket's escalation were the pipeline's own redrafts (help-intake r3), and release #517 draftcheck-g22-628.zip (live 20:36 UTC, byte-identical in Sync 21:00) no longer counts them: a moved file, an uncarried reference or a silent mirror is recorded as \"Draft check: redraft\" and redrafted at once; \"none\" under QUESTIONS is no question. The count starts again here.",
+    "role": "builder"
+   },
+   "n": 3513,
+   "at": "2026-12-10T21:03:43Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 698,
+   "record": {
+    "kind": "result",
+    "body": "Escalation done: help plan G22 (#924, #628): the 2 draft checks behind this ticket's escalation were the pipeline's own redrafts (help-intake r3), and release #517 draftcheck-g22-628.zip (live 20:36 UTC, byte-identical in Sync 21:00) no longer counts them: a moved file, an uncarried reference or a silent mirror is recorded as \"Draft check: redraft\" and redrafted at once; \"none\" under QUESTIONS is no question. The count starts again here.",
+    "role": "builder"
+   },
+   "n": 3514,
+   "at": "2026-12-10T21:03:43Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 760,
+   "record": {
+    "kind": "result",
+    "body": "Escalation done: help plan G22 (#924, #628): the 2 draft checks behind this ticket's escalation were the pipeline's own redrafts (help-intake r3), and release #517 draftcheck-g22-628.zip (live 20:36 UTC, byte-identical in Sync 21:00) no longer counts them: a moved file, an uncarried reference or a silent mirror is recorded as \"Draft check: redraft\" and redrafted at once; \"none\" under QUESTIONS is no question. The count starts again here.",
+    "role": "builder"
+   },
+   "n": 3515,
+   "at": "2026-12-10T21:03:43Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 822,
+   "record": {
+    "kind": "result",
+    "body": "Escalation done: help plan G22 (#924, #628): the 2 draft checks behind this ticket's escalation were the pipeline's own redrafts (help-intake r3), and release #517 draftcheck-g22-628.zip (live 20:36 UTC, byte-identical in Sync 21:00) no longer counts them: a moved file, an uncarried reference or a silent mirror is recorded as \"Draft check: redraft\" and redrafted at once; \"none\" under QUESTIONS is no question. The count starts again here.",
+    "role": "builder"
+   },
+   "n": 3516,
+   "at": "2026-12-10T21:03:43Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 925,
+   "record": {
+    "kind": "result",
+    "body": "G24, G25 built and live. Release #518 taskcall-g24-g25-628.zip: live 20:59 UTC (its after look re-run once: the runner image's Playwright fonts), byte-identical in Sync 21:00 (a2d3a33). G24: outcome.py says when an apply's zip never reached main (land.py's check; truth/unlanded) and TaskCall::outcome reads it (NOT_ON_MAIN): the ticket's release is cleared and it goes back to Building with the reason. G25: TaskCall::machinery types MACHINERY_READER as 'live-read-empty' (MACHINERY, Corrections::TYPES): not counted, no help request, no retry, one ticket for the Release & QA Engineering Lead. Runner side in main after Live (PR #2209: live-read.mjs exit 2, pm-task.yml ok=2). #6's leftover (its release name kept it at Implementation after move 3108) gets its own data fix, g24-data-6.zip (PR #2210). Tests: question-verdict 32/32, test_outcome 25/25.",
+    "role": "builder"
+   },
+   "n": 3517,
+   "at": "2026-12-10T21:03:43Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 925,
+   "record": {
+    "kind": "release",
+    "body": "taskcall-g24-g25-628.zip",
+    "role": "builder"
+   },
+   "n": 3518,
+   "at": "2026-12-10T21:03:43Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 6,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G24 (#925): the help intake's move back to Building (3108) didn't hold, because #6 still named paid-ledger-6.zip and GaugeTasks::advance moved it to Implementation again. g24-data-6.zip (in main, PR #2210) clears that name and puts #6 at Building, while no release of that zip exists; and from #518 a failed apply whose zip never reached main does the same by itself.",
+    "role": "builder"
+   },
+   "n": 3519,
+   "at": "2026-12-10T21:03:43Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 628,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G21(b), G22, G24, G25 done by session_01CXLi5kWLxGcQ1Qj2yXz5SQ (handoffs/2026-12-10-help-g21b-g22-g24-g25.md): #516 release-watch-g21b-628.zip (live 20:34; #42 Done 20:42:30), #517 draftcheck-g22-628.zip (live 20:36), #518 taskcall-g24-g25-628.zip (live 20:59), each byte-identical in Sync 21:00 UTC (a2d3a33); PR #2209 (G25 runner side); g24-data-6.zip (#6). Tickets #921, #924, #925.",
+    "role": "builder"
+   },
+   "n": 3520,
+   "at": "2026-12-10T21:03:43Z"
   }
  ],
- "last_n": 3506
+ "last_n": 3520
 }
