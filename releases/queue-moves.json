@@ -1,39 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (42-261209233009)",
-   "id": 42,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 42-261209233009: done \u00b7 scope (app/lib/DbUpdates.php, app/lib/DbCopies.php, app/admin/sections.php) and build brief recorded on #42 (cost $0.15) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48431062992",
-    "role": "PM task call"
-   },
-   "n": 1269,
-   "at": "2026-12-09T23:32:03Z"
-  },
-  {
-   "session": "PM task call (367-261209233003)",
-   "id": 367,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 367-261209233003: done \u00b7 scope (app/lib/StagingSync.php) and build brief recorded on #367 via queue.py plan, with the files, result and end records. (cost $0.15) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48431049647",
-    "role": "PM task call"
-   },
-   "n": 1270,
-   "at": "2026-12-09T23:32:13Z"
-  },
-  {
-   "session": "PM task call (47-261209233004)",
-   "id": 47,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 47-261209233004: failed \u00b7 #47 touches no site file, only the harness and seeds in tools/order-tests, so I recorded a question for the Project Manager and set no plan. (cost $0.18) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48431066653",
-    "role": "PM task call"
-   },
-   "n": 1271,
-   "at": "2026-12-09T23:32:32Z"
-  },
-  {
    "session": "Session (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "id": 628,
    "record": {
@@ -4291,7 +4258,32 @@
    },
    "n": 1668,
    "at": "2026-12-10T06:31:37Z"
+  },
+  {
+   "cmd": "take",
+   "id": 284,
+   "session": "Builder (session_01CXLi5h6ZtjcbYNUFK1Lsb4)",
+   "n": 1669,
+   "at": "2026-12-10T06:31:45Z"
+  },
+  {
+   "cmd": "stage",
+   "id": 284,
+   "stage": "planning",
+   "note": "Cause found from the verdicts and run logs; fix planned at the cause in the check (tools/page-audit) and the site's before-look retry (BeforeAfter.php).",
+   "session": "Builder (session_01CXLi5h6ZtjcbYNUFK1Lsb4)",
+   "n": 1670,
+   "at": "2026-12-10T06:31:45Z"
+  },
+  {
+   "cmd": "record",
+   "id": 284,
+   "kind": "result",
+   "note": "Verified cause (Builder, 2026-12-10), from all 165 verdicts in site-audit/results/beforeafter/ and runs 48460021784, 48460541121, 48460792489, 48461062352, 48478552056, 48479232755: since the one-time-code fix (2026-11-28) every failed sign-in on staging is a single dropped connection, never a refusal by the site: #369 and #472 'socket hang up' on the first request (GET /api/auth/session.php), #469 net::ERR_CONNECTION_REFUSED on /admin/login.php, #380 'Execution context was destroyed' (staffIn reads the page with p.$ while the code box's auto-send navigates; unguarded). In each run every other account signed in and 44-62 views opened, so staging was up: one request out of a look failed. Four faults in the check turn that blip into a withdrawal: (1) check-kit.mjs memberIn/staffIn try each request once, so one dropped connection fails the account's whole look; (2) staffIn's first p.$('#code') isn't guarded against a navigation; (3) compare() blocks 'could sign in before and can't after' for any after failure, a dropped connection included, whatever the release touches; (4) a before look's failed sign-in is never taken again: the site re-asks only the AFTER look (BeforeAfter::step, INCOMPLETE_LOOKS), and compare reads only the first before look's views and sign-ins, so #469's three after looks could never judge ops-staff. Not the cause: the sign-in rate limits (StaffLogin locks after MAX_FAILS with 'Too many tries': never seen), the bot check (409 humans_: never seen in these), the staging guard (PHP; a refused connection is below it). Why the host drops one connection now and then isn't visible from our side (IT Manager's lane: Bluehost's connection limits).",
+   "session": "Builder (session_01CXLi5h6ZtjcbYNUFK1Lsb4)",
+   "n": 1671,
+   "at": "2026-12-10T06:31:45Z"
   }
  ],
- "last_n": 1668
+ "last_n": 1671
 }
