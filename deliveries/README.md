@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `step-ledger-628.zip` | 352cdc0 Sync: 2026-12-10 13:49 UTC | pending |  | `app/lib/GaugeTasks.php`, `app/lib/StepLedger.php` | #628 R1 step-ledger: StepLedger (a)/(b)/(c) per day and role from live records; GaugeTasks::report carries it. Tests: tools/queue-tests/step-ledger.php, queue-advance.php on MariaDB; built on Sync: 2026-12-10 13:49 UTC Sent through git (releases/inbox). |
 | `pm-pipeline-628.zip` | 352cdc0 Sync: 2026-12-10 13:49 UTC | pending |  | `app/lib/TaskCall.php` | Release pm-pipeline-628.zip (app/lib/TaskCall.php), built on Sync 2026-12-10 13:49 UTC Sent through git (releases/inbox). |
 | `draft-staging-tables.zip` | 90101bb Sync: 2026-12-10 13:39 UTC | pending |  | `app/lib/DraftCheck.php` | #890: a draft that makes a table not classed for staging goes back. Built on Sync: 2026-12-10 13:39 UTC (draft-references #495 live and byte-checked in it) Sent through git (releases/inbox). |
 | `draft-references.zip` | 18bf247 Sync: 2026-12-10 11:01 UTC | pending |  | `app/lib/Corrections.php`, `app/lib/DraftCheck.php` | #628 draft references: a draft carries the Class::member its ticket names as read-only references; the check sends back unseen assumptions and numbers in code; a redraft keeps the review. Built on Sync: 2026-12-10 11:01 UTC Sent through git (releases/inbox). |
