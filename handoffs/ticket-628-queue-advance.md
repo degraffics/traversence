@@ -28,3 +28,13 @@ Not a second fault: PM task calls ran at 10:38 (#842, #843, #864) and fast draft
 - A test of `queue()` must seed more than one ticket with a live release; the earlier tests had one.
 - send.py's zip check compares with the mirror's working tree: edit a copy, never the mirror checkout, or the zip reads
   "unchanged".
+
+## Verified live (2026-12-10, live reads of control_gauge_task_moves 99–106 and control_gauge_tasks 22)
+
+- Release #494 live 11:00:10 UTC; the mirror synced it by 11:04 (`$active` in `sync-app/lib/GaugeTasks.php`).
+- 11:04:57: #22 and #42 Implementation → Confirmation ("… is live"), and #744 at 11:04:58, by the system.
+- #42's verify call ran (pm-task run 48531708721, records on #42 from 11:07); #744's too (48531706459).
+- #22 has no verify call by design: it's claimed by Session (session_01CXLi5je9Ea5zmykToj2ty9) since 09:21:12, and
+  `TaskCall::onLive` leaves a claimed ticket to its session ("the session checks its own"). If that claim goes quiet 12 h,
+  `QueueDispatch` returns it and the Confirmation branch starts the call.
+- Drafting: fast drafts #842, #843 at 10:40; a collect call for #843 at 11:10.
