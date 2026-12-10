@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (4-261210002004)",
-   "id": 4,
-   "record": {
-    "kind": "start",
-    "body": "plan step started",
-    "role": "PM task call"
-   },
-   "n": 1326,
-   "at": "2026-12-10T00:20:59Z"
-  },
-  {
    "session": "PM task call (6-261210002003)",
    "id": 6,
    "scope": "app/admin/manifests.php, app/lib/PaidLedger.php, app/admin/paid-ledger-console.php",
@@ -4270,7 +4259,18 @@
    "session": "Builder (session_01CXLi5h6ZtjcbYNUFK1Lsb4)",
    "n": 1725,
    "at": "2026-12-10T06:51:59Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 22,
+   "record": {
+    "kind": "decision",
+    "body": "Draft review: returned \u2014 site-draft-22-r2: drop the GaugeTasks::report() 'thread' count. Nothing reads it (no caller of report()'s rows uses 'thread': website/admin/api.php, website/js/admin-control.js), and report() runs for every ticket each time build-requests.json is written (every few minutes), so TaskThread::count adds two queries per ticket to each run on Bluehost. Keep the rest as drafted (checked against the live mirror: tv_w_e, wqpSend(btn, body, id, at), $who/$uid/$tz/$in in scope at api.php's config/control branch). The Thread section is visible: the apply session gets the Design reviewer's look at 1280 and 390 before it sends (R7).",
+    "role": "CEO"
+   },
+   "n": 1726,
+   "at": "2026-12-10T06:57:05Z"
   }
  ],
- "last_n": 1725
+ "last_n": 1726
 }
