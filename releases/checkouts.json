@@ -27,6 +27,91 @@
    "expires": "2026-12-10T18:51:45Z",
    "release": "help-g1-stall-route.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/TaskCall.php",
+   "functions": [
+    "decide",
+    "failures",
+    "helpWords",
+    "onRecord",
+    "outcome"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iobVASErvWQWYYwFJ",
+   "why": "#628 \u00b7 #628 R2 returns-and-checks (help plan G3): failures counted since the last session resolution; the check decides, review-first replaced",
+   "since": "2026-12-10T14:55:42Z",
+   "expires": "2026-12-10T18:55:42Z",
+   "release": "returns-and-checks-628.zip",
+   "callers": {
+    "onRecord": [
+     "app/lib/QueueDispatch.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/DraftCheck.php",
+   "functions": [
+    "REVIEW_ROLE",
+    "SWITCH",
+    "applyGate",
+    "mayDraft",
+    "onAnswer",
+    "reviewFirst",
+    "waiting"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iobVASErvWQWYYwFJ",
+   "why": "#628 \u00b7 #628 R2 returns-and-checks (help plan G3): failures counted since the last session resolution; the check decides, review-first replaced",
+   "since": "2026-12-10T14:55:42Z",
+   "expires": "2026-12-10T18:55:42Z",
+   "release": "returns-and-checks-628.zip",
+   "callers": {
+    "waiting": [
+     "app/lib/GaugeTasks.php"
+    ],
+    "mayDraft": [
+     "app/lib/TeamRunner.php",
+     "app/lib/Thresholds.php"
+    ],
+    "onAnswer": [
+     "app/lib/BatchRun.php"
+    ],
+    "applyGate": [
+     "app/lib/TaskCall.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/GaugeTasks.php",
+   "functions": [
+    "report"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iobVASErvWQWYYwFJ",
+   "why": "#628 \u00b7 #628 R2 returns-and-checks (help plan G3): failures counted since the last session resolution; the check decides, review-first replaced",
+   "since": "2026-12-10T14:55:42Z",
+   "expires": "2026-12-10T18:55:42Z",
+   "release": "returns-and-checks-628.zip",
+   "callers": {
+    "report": [
+     "app/lib/StepLedger.php",
+     "website/api/health.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/Switches.php",
+   "functions": [
+    "'draft_review_first'"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5iobVASErvWQWYYwFJ",
+   "why": "#628 \u00b7 #628 R2 returns-and-checks (help plan G3): failures counted since the last session resolution; the check decides, review-first replaced",
+   "since": "2026-12-10T14:55:42Z",
+   "expires": "2026-12-10T18:55:42Z",
+   "release": "returns-and-checks-628.zip",
+   "callers": {}
   }
  ],
  "lapsed": [
