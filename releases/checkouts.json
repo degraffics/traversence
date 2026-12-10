@@ -143,6 +143,70 @@
    "expires": "2026-12-10T11:25:20Z",
    "release": "queue-review-1.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/GaugeTasks.php",
+   "functions": [
+    "counts",
+    "fromGit",
+    "queue"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kee2p5XsJsxGoy6Rs",
+   "why": "#618 \u00b7 #618 Under review and consolidated states",
+   "since": "2026-12-10T07:26:12Z",
+   "expires": "2026-12-10T11:26:12Z",
+   "release": "queue-review-1.zip",
+   "callers": {
+    "fromGit": [
+     "website/api/queue-pull.php"
+    ],
+    "queue": [
+     "app/admin/control-console.php",
+     "app/lib/ControlGauges.php",
+     "app/lib/QueueTruth.php",
+     "app/lib/TeamRunner.php"
+    ],
+    "counts": [
+     "app/lib/ControlGauges.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/QueueDispatch.php",
+   "functions": [
+    "drain",
+    "gateRun"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kee2p5XsJsxGoy6Rs",
+   "why": "#618 \u00b7 #618 Under review and consolidated states",
+   "since": "2026-12-10T07:26:12Z",
+   "expires": "2026-12-10T11:26:12Z",
+   "release": "queue-review-1.zip",
+   "callers": {
+    "drain": [
+     "app/scripts/queue_drain_tick.php"
+    ]
+   }
+  },
+  {
+   "path": "app/admin/control-console.php",
+   "functions": [
+    "tv_cb_wq_page",
+    "tv_cb_wq_trow"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kee2p5XsJsxGoy6Rs",
+   "why": "#618 \u00b7 #618 Under review and consolidated states",
+   "since": "2026-12-10T07:26:12Z",
+   "expires": "2026-12-10T11:26:12Z",
+   "release": "queue-review-1.zip",
+   "callers": {
+    "tv_cb_wq_page": [
+     "app/admin/design-review.php"
+    ]
+   }
   }
  ],
  "lapsed": [
