@@ -1,0 +1,34 @@
+{
+    "id": 473,
+    "title": "Staging's nightly full pass: each compared side converted to utf8mb4 before its collation",
+    "why": "Release #469 (ticket #367, the agents' first release) put COLLATE utf8mb4_unicode_ci straight on the MD5 hash and on literals; live MySQL refuses it when they come back binary (alarm 2061, 2026-12-10 04:45 UTC: error 1253, COLLATION 'utf8mb4_unicode_ci' is not valid for CHARACTER SET 'binary', StagingSync.php), so the nightly full pass still fails. Each side of the key join, the hash compare and the removed-rows query is now CONVERT(... USING utf8mb4) before COLLATE. Tested on MariaDB with the connection at utf8mb4, binary and latin1 (tools/staging-tests/collation.php --db): it runs and returns only the changed row. Staging only; no visitor-visible change.",
+    "proposals": "",
+    "zip": "fix-667-convert.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/StagingSync.php": {
+            "sha": "4df6f34e98d50cb7de5e603d2ac33dcc535b6a077922f73e2e66f2c66b96ff42",
+            "size": 45126,
+            "live_was": "ddb52107dc804495b07f6604753f4e318c528a13c028b564f4c44350a069820d"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T05:28:29+00:00",
+            "by": 0,
+            "msg": "Uploaded fix-667-convert.zip: 1 files."
+        }
+    ]
+}
