@@ -1,0 +1,41 @@
+{
+    "id": 499,
+    "title": "Help plan G1 data fix: the stall's refused-verify help requests on G1's 70 tickets answered",
+    "why": "Help plan G1 (releases/help-plan.json; handoffs/help-intake-2026-12-10.md), the data fix that follows help-g1-stall-route.zip (the cause: TeamRunner::askHelp started a verify call on tickets not Live; TaskCall refused it and the refusal was recorded as an open help request no role answers). This migration answers only those requests: a 'question' starting 'Help request (the Project Manager, from run #' with '(no task call: ' in it, on G1's 70 tickets. A failed call's help request, an escalation, a 'Draft needs' ask, the cut-short request of run #41 and every other question are left open. Backed up first: help_g1_answered keeps each answered row's id, ticket and its answered_at before (NULL); safe to run twice. Undo, written in the migration: UPDATE control_ticket_sessions s JOIN help_g1_answered b ON b.id = s.id SET s.answered_at = b.was_answered_at WHERE s.answered_at = b.at. Tests: tools/queue-dispatch-tests/stall-route.php part 6 (answers only these, backup, twice, Undo; MariaDB). Staff-only records: no page or FAQ change.",
+    "proposals": "",
+    "zip": "help-g1-stall-asks-data.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/migrations/2026-12-10-help-g1-stall-asks.sql": {
+            "sha": "5d20ab5881cb92ea93ed7737bb9a93fa1a0d40130c94d11229c9b4afeb7eb7fd",
+            "size": 2067,
+            "live_was": null
+        },
+        "app/lib/staging-tables.php": {
+            "sha": "f53163ebe02e5e11e35eae579c94f54876022a619766fd93da004390a42346ba",
+            "size": 34267,
+            "live_was": "c3df8e61974182834b629958ba271b6766bb3b08b5353c17c9b628a769f60225"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-10-help-g1-stall-asks.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T14:59:07+00:00",
+            "by": 0,
+            "msg": "Uploaded help-g1-stall-asks-data.zip: 2 files."
+        }
+    ]
+}
