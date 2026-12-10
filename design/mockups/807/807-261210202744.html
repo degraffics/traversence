@@ -1,0 +1,51 @@
+<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><style>
+:root{--tv-copper:#C85A17;--tv-btn:#92400E;--tv-btn-text:#E4DCC5;--tv-canvas:#EFE3C8;--ink:#3E2B1F;--ok:#1F6B3A;--bad:#A12A1E;--warn:#8A5A00}
+*{box-sizing:border-box}body{margin:0;background:var(--tv-canvas);color:var(--ink);font:14px Inter,system-ui,sans-serif;padding:16px}
+h1{font-size:18px;margin:0 0 4px}h2{font-size:15px;margin:20px 0 8px}p.s{margin:0 0 12px;opacity:.8}
+.card{background:#fff8ea;border:1px solid #d8c9a6;border-radius:8px;padding:12px;margin:0 0 10px}
+.chg{outline:2px dashed var(--tv-copper);outline-offset:3px;position:relative}
+.lbl{display:block;font-size:11px;color:var(--tv-copper);font-weight:700;margin:0 0 6px}
+.r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.n{font-weight:700}.st{font-size:13px}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+code{background:#eadfc3;padding:1px 4px;border-radius:4px;font-size:12px;word-break:break-all}
+.btn{background:var(--tv-btn);color:var(--tv-btn-text);border:0;border-radius:6px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer}
+.btn[disabled]{opacity:.5;cursor:not-allowed}.ic{width:30px;height:30px;border-radius:50%;border:1px solid #c9b88f;background:#fff;display:inline-flex;align-items:center;justify-content:center}
+.ic svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:2}
+.why{font-size:12px;opacity:.75;margin-top:4px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:768px){body{padding:8px 0}h1,h2,p.s{padding:0 12px}.card{border-radius:.5rem;margin:0 3px 8px}.grid{grid-template-columns:1fr}}
+</style>
+<h1>Admin › Settings › Service register: Email (SES), B.5</h1><p class=s>Sample data. Dashed = what #807 changes.</p>
+<svg width=0 height=0><defs><symbol id=ed viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol><symbol id=rf viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6M20 4v4h-4"/></symbol></defs></svg>
+
+<h2>A. Mode row (SES_MODE) — three states</h2>
+<div class=grid>
+<div class="card chg"><span class=lbl>Mode shown with its state and a switch (live stays Jason's)</span>
+<div class=r><span class=n>Email (SES): mode</span><span class="st warn">Practice mode: recorded, nothing sent</span></div>
+<div class=r style="margin-top:8px"><code>SES_MODE=mock</code><span><button class=btn disabled>Switch to live</button> <span class=ic><svg><use href="#ed"/></svg></span></span></div>
+<div class=why>Switch to live is Jason's call (0181); greyed for everyone else with this reason.</div></div>
+<div class="card chg"><span class=lbl>Live, key present</span>
+<div class=r><span class=n>Email (SES): mode</span><span class="st ok">Sending</span></div>
+<div class=r style="margin-top:8px"><code>SES_MODE=live</code><span><button class=btn>Back to practice</button></span></div></div>
+<div class="card chg"><span class=lbl>Failure: live, key missing</span>
+<div class=r><span class=n>Email (SES): mode</span><span class="st bad">On, but its key is missing</span></div>
+<div class=r style="margin-top:8px"><code>AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY</code><button class=btn>Back to practice</button></div>
+<div class=why>Way forward: set the keys, or return to practice mode.</div></div>
+<div class="card chg"><span class=lbl>Off (empty)</span>
+<div class=r><span class=n>Email (SES): mode</span><span class="st">Off</span></div>
+<div class=r style="margin-top:8px"><code>SES_MODE not set</code><button class=btn>Start practice mode</button></div></div>
+</div>
+
+<h2>B. Domain checks: DKIM and DMARC</h2>
+<div class=grid>
+<div class="card chg"><span class=lbl>Done: traversence.com</span>
+<div class=r><span class=n>traversence.com</span><span class=ic title="Check again"><svg><use href="#rf"/></svg></span></div>
+<div class=st>DKIM <b class=ok>verified</b> (SES) · DMARC <b class=ok>p=quarantine</b></div></div>
+<div class="card chg"><span class=lbl>Recovery: trvgo.us pending</span>
+<div class=r><span class=n>trvgo.us</span><span class=ic title="Check again"><svg><use href="#rf"/></svg></span></div>
+<div class=st>DKIM <b class=warn>pending</b> · DMARC <b class=warn>p=none</b></div>
+<div class=r style="margin-top:8px"><span class=why>3 DKIM CNAMEs not yet seen in public DNS.</span><button class=btn>Add the DNS records</button></div></div>
+<div class="card chg"><span class=lbl>Failure: DKIM failed</span>
+<div class=r><span class=n>trvgo.us</span><span class=ic title="Check again"><svg><use href="#rf"/></svg></span></div>
+<div class=st>DKIM <b class=bad>failed</b> · DMARC <b class=bad>no record</b></div>
+<div class=r style="margin-top:8px"><span class=why>Mail may land in Junk. Fix the records, then check again.</span><button class=btn>Show the records</button></div></div>
+</div>
