@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#958 Admin link failure page</title>
+<style>
+:root{--page:#E4DCC5;--section:#EDE6D5;--card:#F6F1E4;--ink:#2A1D14;--taupe:#7A6A52;--umber:#3E2B1F;--copper:#C85A17;--sage:#92BEA5;--amber:#8f5600;--edge:#cbbf9f}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+.bar{background:var(--umber);color:#EFE3C8;padding:.7rem 1rem;font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:1rem}
+h1{font:700 1.4rem Merriweather,Georgia,serif;margin:.2rem 0 .3rem}h2{font:700 1.05rem Merriweather,Georgia,serif;margin:0 0 .4rem}
+.lead{color:var(--taupe);margin:0 0 1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.mark{outline:2px dashed var(--copper);outline-offset:3px;border-radius:10px;padding:.5rem}
+.label{display:block;color:var(--copper);font-size:.78rem;font-weight:600;margin-bottom:.4rem}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:10px;padding:1rem}
+.state{display:flex;gap:.6rem;align-items:flex-start}
+.ico{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--amber);color:#fff}
+.ico.ok{background:var(--sage);color:var(--umber)}
+.ico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.why{color:var(--taupe);margin:.3rem 0 .8rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}
+.btn{font:600 .9rem Inter,sans-serif;padding:.55rem .9rem;border-radius:8px;border:1px solid var(--edge);background:var(--card);color:var(--ink);min-height:40px}
+.btn.p{background:var(--copper);border-color:var(--copper);color:#fff}
+code{background:var(--section);padding:.05rem .3rem;border-radius:4px;font-size:.85em}
+.keep{background:var(--section);border:1px solid var(--edge);border-radius:10px;padding:.8rem 1rem;margin-top:1rem;color:var(--taupe);font-size:.9rem}
+@media(max-width:767px){main{padding:.5rem 3px}.card,.keep{border-radius:.5rem}.mark{padding:.3rem}h1,.lead{padding:0 .5rem}.btn{flex:1 1 100%;text-align:center}}
+</style></head><body>
+<div class="bar">Traversence admin</div>
+<main>
+<h1>When an admin link fails: a page, never JSON</h1>
+<p class="lead">A failing browser-followed GET (Open staging, Download, report, document) shows the reason and three ways forward.</p>
+<div class="grid">
+
+<div><div class="mark"><span class="label">NEW: failure page (staging being refreshed)</span>
+<div class="card"><div class="state"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+<div><h2>Staging is being refreshed</h2>
+<p class="why">It usually takes a few minutes. Nothing was lost. Try again shortly.</p>
+<div class="row"><a class="btn p">Try again</a><a class="btn">Back</a><a class="btn">Ask our team</a></div></div></div></div></div></div>
+
+<div><div class="mark"><span class="label">NEW: failure page (download, file missing)</span>
+<div class="card"><div class="state"><span class="ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+<div><h2>That file isn't there any more</h2>
+<p class="why">The release's file couldn't be found. Try again, or ask us to look.</p>
+<div class="row"><a class="btn p">Try again</a><a class="btn">Back</a><a class="btn">Ask our team</a></div></div></div></div></div></div>
+
+<div><div class="mark"><span class="label">NEW: failure page (report or document error)</span>
+<div class="card"><div class="state"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
+<div><h2>The report couldn't be made</h2>
+<p class="why">Something went wrong reading its data. Our team can see this was tried.</p>
+<div class="row"><a class="btn p">Try again</a><a class="btn">Back</a><a class="btn">Ask our team</a></div></div></div></div></div></div>
+
+<div><div class="mark"><span class="label">Recovery: Try again succeeds, the link opens as before</span>
+<div class="card"><div class="state"><span class="ico ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+<div><h2>Opening staging…</h2><p class="why">The page you asked for opens here.</p></div></div></div></div></div>
+
+</div>
+<div class="keep"><strong>Unchanged:</strong> POSTs and the page's own fetches still return JSON (<code>{"ok":false,"error":…}</code>). Open staging first checks with <code>&amp;check=1</code> and shows the reason as a notice, so a refresh never navigates away.</div>
+</main></body></html>
