@@ -1,747 +1,6 @@
 {
  "moves": [
   {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 618,
-   "record": {
-    "kind": "decision",
-    "body": "Queue review (step 3): approved with these changes \u2014 research/ai-results/618-queue-review/proposals.json (batch msgbatch_012jVSqAjT7pMymPPnf75W2E, $3.80). (1) In-flight tickets anchor their group, never replaced: a group that replaces a ticket in the live draft loop (#6, #10, #11, #22, #43, #47, #48, #370, #372, #373) keeps that ticket as the group's ticket (its plan, drafts and review stay) and consolidates the others into it; no new ticket for those groups. (2) Merge overlaps: the two sign-in limiter groups (223,230,233 with 312,315,317,414) into one; the three privacy-check/Unstick loop groups (G1, G2, G3) into one; the two payments-checklist groups (109,110,111 with 429,444; it stays Tier 5 for the live switch) into one; the two ClientOrders money groups (247,248,249,320,321 with 238,250,318,323) into one. (3) Flags: keep open (not done, no evidence of done or exempt): #201, #216, #187, #188, #189, #186, #218, #151, #153, #628 (Tier 4 rulings on the Thresholds defaults and the verify gap still open). Accept as done with evidence: #613 (release #446), #622 (release #452), #624 (release #455), #609 (release #476), #656 (release #469 published 04:11 UTC). Accept retiring the Unstick/privacy children #336, #337, #351, #641, #371, #349, #672. (4) Everything else as proposed: 'already done' needs its cited release; retire as History, never delete (Jason, 2026-12-09). Apply in release 2 (handoffs/queue-review-618/README.md).",
-    "role": "CEO"
-   },
-   "n": 1764,
-   "at": "2026-12-10T07:53:44Z"
-  },
-  {
-   "session": "PM task call (42-261210075503)",
-   "id": 42,
-   "record": {
-    "kind": "start",
-    "body": "plan step: naming files",
-    "role": "PM task call"
-   },
-   "n": 1765,
-   "at": "2026-12-10T07:56:21Z"
-  },
-  {
-   "session": "PM task call (42-261210075503)",
-   "id": 42,
-   "scope": "app/lib/DbCopies.php, app/lib/DbUpdates.php::all,ranAlready,autoRun, app/admin/sections.php::tv_admin_mod_dbupdates",
-   "build_brief": "DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO on strip()ed text) and writesData(sql)=changesData||seedsData, beside changesData.\nDbUpdates::all: add 'logged' (log() ok=1 and hash equals sha1 of the file); state 'run' only when logged, or schema-only (!writesData) with all checks present; unlogged data file with all tables present is 'notrun'; some present stays 'partial'; no checks stays 'unknown'.\n::ranAlready: same rule.\n::autoRun: the 'already there' clear follows that state; the catch on 1050/1060/1061/1091 clears only when !writesData(sql), else records ok=0 with the error and stops.\nsections.php::tv_admin_mod_dbupdates: edit only the intro paragraph: a file is cleared only by its own log entry (schema-only files also when all they make exist).\nNo migrations file is touched (the folder is not a file; no migration changes). Apply session adds the tools/ test running #284's case (data file, tables present, no log entry => runs) and writes the 0162 note. Follow-up: none.",
-   "n": 1766,
-   "at": "2026-12-10T07:58:30Z"
-  },
-  {
-   "session": "PM task call (42-261210075503)",
-   "id": 42,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/DbCopies.php, app/lib/DbUpdates.php, app/admin/sections.php",
-    "role": "PM task call"
-   },
-   "n": 1767,
-   "at": "2026-12-10T07:58:32Z"
-  },
-  {
-   "session": "PM task call (42-261210075503)",
-   "id": 42,
-   "record": {
-    "kind": "result",
-    "body": "scope and brief set; migrations folder dropped",
-    "role": "PM task call"
-   },
-   "n": 1768,
-   "at": "2026-12-10T07:58:34Z"
-  },
-  {
-   "session": "PM task call (42-261210075503)",
-   "id": 42,
-   "record": {
-    "kind": "end",
-    "body": "done",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 1769,
-   "at": "2026-12-10T07:58:35Z"
-  },
-  {
-   "session": "PM task call (42-261210075503)",
-   "id": 42,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 42-261210075503: done \u00b7 scope (3 site files, functions named) and build brief set on #42; app/migrations dropped. (cost $0.10) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48499806958",
-    "role": "PM task call"
-   },
-   "n": 1770,
-   "at": "2026-12-10T07:59:09Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jJZWjYzTVUmYXAnbC)",
-   "id": 618,
-   "record": {
-    "kind": "release",
-    "body": "Release 2 sent: queue-review-2.zip (PR #2137, merged; built on Sync 2026-12-10 08:00 UTC): QueueReview::apply (the reviewed plan research/ai-results/618-queue-review/apply.json, sha1 631a1fd2\u2026), Undo, TeamRunner::pick skips Under review, new with replaces, the duplicate check. Plan from the CEO's move 1764: 67 new, 9 anchored, 354 consolidated, 44 done, 79 retired, 139 kept; 7 'already done' kept (cited release not live). After Live: the apply move, then a live read of the counts.",
-    "role": "Builder"
-   },
-   "n": 1771,
-   "at": "2026-12-10T08:08:24Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 22,
-   "record": {
-    "kind": "decision",
-    "body": "Draft review: approved \u2014 site-draft-22-r3: the report() 'thread' count is gone (r2's return carried into the redraft). Checked against the live mirror: GaugeTasks::history's OLD block matches; 'Task #<id> %' can't match a longer id (the space); ControlLog::add($pdo, 'control', '', words, $who, '', $tz) as GaugeTasks uses it; posting sits in api.php's config/control branch behind ControlBoard::can(); the form is hidden on a closed ticket; wqpSend(btn, body, id, at) as live. TaskThread.php passes php -l; its CREATE TABLE ran on MariaDB and took a post. The Thread section is visible: the apply session gets the Design reviewer's look at 1280 and 390 before it sends (R7), and adds the faq.md entry and the test.",
-    "role": "CEO"
-   },
-   "n": 1772,
-   "at": "2026-12-10T08:14:15Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 42,
-   "record": {
-    "kind": "decision",
-    "body": "Draft review: approved \u2014 site-draft-42-r3. Checked against the live mirror: DbUpdates::schema's t/c/i keys and the checks() test match line 68's; log() is keyed by file; ranAlready($pdo, $name, $sql) and autoRun's catch use $sql as live; DbCopies::strip is private but called inside DbCopies; changesData already loaded where autoRun uses it. seedsData's pattern tested in PHP: INSERT INTO, INSERT IGNORE \u2026 SELECT and REPLACE INTO are data; CREATE TABLE, ALTER TABLE and a commented-out INSERT are not. Effect, stricter only: a data migration is 'run' only by its own ok log entry, and an 'already exists' error on a data file is a failure, not a pass (R11: data migrations are safe twice, so they don't throw it). Tier 4 (0180 \u00a74 territory 2, data mutations): pass by the CEO's Prior Ruling Check: it enforces R11 and decisions/0110's migration runner; it mutates nothing itself. The apply session adds the test.",
-    "role": "CEO"
-   },
-   "n": 1773,
-   "at": "2026-12-10T08:14:47Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 8,
-   "record": {
-    "kind": "decision",
-    "body": "Draft review: returned \u2014 site-draft-8-r2: 'gone from the list = passed' clears fix rows on a failed read. ControlGauges::detail($pdo, $kind, $id) returns ?array (null when it can't read, ControlGauges.php ~265), so a null or empty list makes every row 'gone' and clears every open fix row of the release as passed. Keep forGauge's rule (GaugeTasks.php ~449): clear only when the item is in the list now and its bucket differs; an item missing from the list, or a list that didn't load, leaves the row open (not 'tried' either), and the notice says how many couldn't be checked. Checked as right: SiteHealth::open, Staging::here, site_release_settings (k, v) as Releases uses it; the moved functions are verbatim. QUESTIONS: leave the section out when there are none (not 'none').",
-    "role": "CEO"
-   },
-   "n": 1774,
-   "at": "2026-12-10T08:15:10Z"
-  },
-  {
-   "session": "PM task call (22-261210081422)",
-   "id": 22,
-   "record": {
-    "kind": "start",
-    "body": "apply batch fast-22-261210075005",
-    "role": "PM task call"
-   },
-   "n": 1775,
-   "at": "2026-12-10T08:15:12Z"
-  },
-  {
-   "session": "PM task call (8-261210081502)",
-   "id": 8,
-   "record": {
-    "kind": "start",
-    "body": "plan step",
-    "role": "PM task call"
-   },
-   "n": 1776,
-   "at": "2026-12-10T08:16:05Z"
-  },
-  {
-   "session": "PM task call (8-261210081502)",
-   "id": 8,
-   "scope": "app/lib/FixFollow.php, app/lib/Releases.php::goLive, app/lib/GaugeTasks.php::forGauge,clearFix,triedFix, app/admin/control-console.php::tv_cbg_finding,tv_cbg_bucket, app/ui/faq.md",
-   "build_brief": "1 app/lib/FixFollow.php (new): finding()/bucket() moved from control-console.php; onLive(PDO,array $release): staging or non-live does nothing, once per release (key 'ff:<id>' in site_release_settings, own get/put), never throws; re-checks open fix rows (kind fix, cleared_at/undone_at NULL, rel = release zip_name) for dev:<id> gauges only, using ControlGauges::detail('development',id) plus SiteHealth::open; item moved off its bucket or gone = pass -> clearFix; same bucket -> triedFix; rt:/area: rows stay open (follow-up). Returns ONE notice line or ''.\n2 Releases.php::goLive (~l.1551): own try/catch after the ReleaseWatch one, self::note($r,$line,$uid) when non-empty.\n3 GaugeTasks.php: add clearFix and triedFix beside forGauge (ControlLog lines); forGauge unchanged as fallback.\n4 control-console.php: tv_cbg_finding/tv_cbg_bucket become thin wrappers over FixFollow; tv_cbg_dev untouched.\n5 app/ui/faq.md: entry that a requested fix clears itself when its release goes live (check anchors first).\nCaveat: gauges-items.json may be pre-sync at the Live event, so still-failing = 'tried' only. Draft's 1 question (none) answered: nothing to decide. Apply session adds tools test (e.g. tools/fixfollow-tests/test_fixfollow.py): staging skipped, once per release, pass clears, same bucket tried, rt:/area: skipped, throw swallowed.",
-   "n": 1777,
-   "at": "2026-12-10T08:16:17Z"
-  },
-  {
-   "session": "PM task call (8-261210081502)",
-   "id": 8,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/FixFollow.php, app/lib/Releases.php, app/lib/GaugeTasks.php, app/admin/control-console.php, app/ui/faq.md",
-    "role": "PM task call"
-   },
-   "n": 1778,
-   "at": "2026-12-10T08:16:19Z"
-  },
-  {
-   "session": "PM task call (8-261210081502)",
-   "id": 8,
-   "record": {
-    "kind": "result",
-    "body": "scope and brief set via queue.py plan",
-    "role": "PM task call"
-   },
-   "n": 1779,
-   "at": "2026-12-10T08:16:20Z"
-  },
-  {
-   "session": "PM task call (8-261210081502)",
-   "id": 8,
-   "record": {
-    "kind": "end",
-    "body": "plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 1780,
-   "at": "2026-12-10T08:16:22Z"
-  },
-  {
-   "session": "PM task call (8-261210081502)",
-   "id": 8,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 8-261210081502: done \u00b7 scope (5 site files) and build brief recorded on #8 via queue.py plan (cost $0.11) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48502856796",
-    "role": "PM task call"
-   },
-   "n": 1781,
-   "at": "2026-12-10T08:16:53Z"
-  },
-  {
-   "session": "PM task call (22-261210081422)",
-   "id": 22,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/TaskThread.php (new), app/lib/GaugeTasks.php, app/admin/control-console.php, website/admin/api.php, website/js/admin-control.js, tools/control-board-tests/thread.php (new)",
-    "role": "PM task call"
-   },
-   "n": 1782,
-   "at": "2026-12-10T08:17:11Z"
-  },
-  {
-   "session": "PM task call (22-261210081422)",
-   "id": 22,
-   "record": {
-    "kind": "result",
-    "body": "thread.php: 18 passed, 0 failed (MySQL 8.4 bench); php -l and node --check clean. send.py REFUSED thread-22-r1.zip: BLOCK, another session zips (queue-review-2, queue-review-2-2) not yet live hold app/lib/GaugeTasks.php; wait for their Live and sync, then rebuild on the live copy. Nothing sent.",
-    "role": "PM task call"
-   },
-   "n": 1783,
-   "at": "2026-12-10T08:17:13Z"
-  },
-  {
-   "session": "PM task call (22-261210081422)",
-   "id": 22,
-   "record": {
-    "kind": "end",
-    "body": "applied and tested; send blocked by queue-review-2 on GaugeTasks.php; PM to re-issue after it is live. thread.php is in the working tree only, not committed.",
-    "role": "PM task call",
-    "cost_usd": 0.9
-   },
-   "n": 1784,
-   "at": "2026-12-10T08:17:15Z"
-  },
-  {
-   "session": "PM task call (22-261210081422)",
-   "id": 22,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 22-261210081422: failed \u00b7 applied and tested (18/18), but send.py blocked: queue-review-2 and queue-review-2-2 hold app/lib/GaugeTasks.php and aren't live; nothing sent (cost $0.43) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48502739011",
-    "role": "PM task call"
-   },
-   "n": 1785,
-   "at": "2026-12-10T08:17:49Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jJZWjYzTVUmYXAnbC)",
-   "id": 618,
-   "apply_review": {
-    "path": "research/ai-results/618-queue-review/apply.json",
-    "sha1": "631a1fd219cde234ca2ca026805ed9159d16d3fa"
-   },
-   "n": 1786,
-   "at": "2026-12-10T08:26:24Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jJZWjYzTVUmYXAnbC)",
-   "id": 618,
-   "record": {
-    "kind": "result",
-    "body": "Release 2 live (#482, 08:25 UTC) and applied (move 1786). Live read run 48505766348 (08:37 UTC): 240 open = 67 new + 9 in-flight anchors (open at Building, scope kept) + 139 kept + 25 made since the export; none of the 354 consolidated, 44 done or 79 retired is open. Matches apply.json's expect. Undo: queue.py undo-review 618 618-r2. Suggested for Tier 4 here: the duplicate-similarity threshold (now: same title only).",
-    "role": "Builder"
-   },
-   "n": 1787,
-   "at": "2026-12-10T08:39:07Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 22,
-   "record": {
-    "kind": "decision",
-    "body": "Draft review: approved \u2014 site-draft-22-r3, again: its apply (22-261210081422) applied and tested 18/18 but send.py was blocked by queue-review-2 / queue-review-2-2 holding app/lib/GaugeTasks.php; both are settled now (queue-review-2 replaced, queue-review-2-2 live as #482). Review as in move 1772.",
-    "role": "CEO"
-   },
-   "n": 1788,
-   "at": "2026-12-10T08:41:50Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 22,
-   "record": {
-    "kind": "answer",
-    "body": "Answer to the help request on call 22-261210081422 (failed): not a fault of the draft or the call. It applied and tested 18/18; send.py's zip check blocked it because queue-review-2 and queue-review-2-2 held app/lib/GaugeTasks.php and weren't live. Both are settled (queue-review-2 replaced; queue-review-2-2 live as release #482, synced). Start one fresh apply call.",
-    "role": "CEO"
-   },
-   "n": 1789,
-   "at": "2026-12-10T08:51:42Z"
-  },
-  {
-   "session": "PM task call (22-261210085151)",
-   "id": 22,
-   "record": {
-    "kind": "start",
-    "body": "apply batch fast-22-261210075005",
-    "role": "PM task call"
-   },
-   "n": 1790,
-   "at": "2026-12-10T08:52:50Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "new": {
-    "gauge": "area:records",
-    "what": "An apply call whose send.py is refused only because another session's zip, not live yet, holds the same file is recorded as a failed task call: it counts toward the 2-failure escalation, opens a help request, and nothing retries it when the blocking release goes live.",
-    "why": "2026-12-10 08:17 UTC: #22's apply (22-261210081422) applied and tested 18/18; send.py blocked it on queue-review-2 / queue-review-2-2 holding app/lib/GaugeTasks.php; the CEO had to answer the help request at 08:51 to start a fresh call. Suggest a change to 0182 \u00a72.4: a send blocked by a pending release ends 'waiting on release <zip>', not failed; the apply call starts again on that release's Live ",
-    "source": "",
-    "goal": "decisions/0182: the system runs the work (the Work queue tells the truth)",
-    "level": "due",
-    "due_on": "2026-12-11",
-    "done_when": "A blocked send ends 'waiting on release <zip>' without counting as a failure or opening a help request, and the apply call starts again when that release is live; tests cover it."
-   },
-   "n": 1791,
-   "at": "2026-12-10T08:53:04Z"
-  },
-  {
-   "session": "PM task call (22-261210085151)",
-   "id": 22,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/TaskThread.php, GaugeTasks.php, control-console.php, website/admin/api.php, admin-control.js, tools/control-board-tests/thread.php",
-    "role": "PM task call"
-   },
-   "n": 1792,
-   "at": "2026-12-10T08:54:44Z"
-  },
-  {
-   "session": "PM task call (22-261210085151)",
-   "id": 22,
-   "record": {
-    "kind": "result",
-    "body": "Draft applied to a built zip (php/node syntax ok; thread.php written, not run: no MariaDB here). Zip check BLOCK R14: control_gauge_task_posts has no class in app/lib/staging-tables.php, a file outside this scope the draft omitted. Nothing sent. Question: add staging-tables.php to scope and name the table Own (like control_gauge_task_git). The draft also had two OLD blocks cut mid-line in api.php and js, applied by their evident intent.",
-    "role": "PM task call"
-   },
-   "n": 1793,
-   "at": "2026-12-10T08:54:46Z"
-  },
-  {
-   "session": "PM task call (22-261210085151)",
-   "id": 22,
-   "record": {
-    "kind": "end",
-    "body": "failed at the zip check; nothing sent; claims taken by send.py remain for 4h",
-    "role": "PM task call",
-    "cost_usd": 0.9
-   },
-   "n": 1794,
-   "at": "2026-12-10T08:54:48Z"
-  },
-  {
-   "session": "PM task call (22-261210085151)",
-   "id": 22,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 22-261210085151: failed \u00b7 zip check BLOCK R14: control_gauge_task_posts needs a class in app/lib/staging-tables.php (outside scope, missing from the draft); nothing sent (cost $0.36) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48508695626",
-    "role": "PM task call"
-   },
-   "n": 1795,
-   "at": "2026-12-10T08:55:29Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iaSU7x1KxfTfvcKLb)",
-   "id": 743,
-   "take": true,
-   "n": 1796,
-   "at": "2026-12-10T09:07:36Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iaSU7x1KxfTfvcKLb)",
-   "id": 743,
-   "adrs": [
-    "0163",
-    "0171",
-    "0182"
-   ],
-   "n": 1797,
-   "at": "2026-12-10T09:07:38Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iaSU7x1KxfTfvcKLb)",
-   "id": 743,
-   "scope": "app/lib/SystemTickets.php (new), app/migrations/2026-12-10_system_tickets.sql (new), app/lib/ControlAlarms.php, app/lib/Preflight.php, app/lib/DailyReport.php, app/lib/Notify.php (the alarm kinds' words), app/ui/faq.md",
-   "build_brief": "Item 5 (Jason 2026-12-09, extended to alarms): a red pre-flight line opens/updates one ticket, closed when it passes; Pulse keeps only a person's step linked from the ticket; an alarm that recovers by itself is logged and counted in the daily report; one that stays down (tries out, or open control_fix_minutes) or keeps flapping (control_fix_tries times in a day) opens/updates one ticket for its owning role, closed when it clears; live harm (page, search, payments, database) staying down makes it Critical (FounderMail::critical tells Jason once); no alarm emails or pushes Jason; the daily report lists open and unhandled alarm tickets. Notes on 0163 \u00a710 and 0171 \u00a77.",
-   "n": 1798,
-   "at": "2026-12-10T09:07:41Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iaSU7x1KxfTfvcKLb)",
-   "id": 743,
-   "record": {
-    "kind": "decision",
-    "body": "Approved by Jason 2026-12-09 (\"Yes build 1 - 6\", item 5; extended the same day: alarm notices follow the same route); his approval authorizes the chain (R3a), Tier 3 triage settled by it. ADR manager check: set today: Preflight.php header and 0163 \u00a710's note (\"red lines are one Pulse case\"), 0171 \u00a77 (a trip emails the Founder at once), 0182 Settled 6 (Jason gets only Tier 5 briefs, live-harm alerts and the daily digest), #609's Critical (live harm, money or the site down: Jason told). The 'Suggest a change to 0163 \u00a710's note' is approved with item 5: recorded as notes on 0163 and 0171 citing his approval. Bounds from what's set, no new Thresholds: stays down = a trip the system no longer tries, or open control_fix_minutes; flapping = raised control_fix_tries times in a day. Stated assumption for Tier 4: live harm = duties page, search, payments, database (sign-in shares 'procedures' with releases; suggest a change to 0171 \u00a75 to give it its own duty). Removal carried out: the alarm.trip/escalated/recovered emails and pushes (ControlAlarms::mail/notifyOne bodies), as item 5 rules; no named function dropped.",
-    "role": ""
-   },
-   "n": 1799,
-   "at": "2026-12-10T09:07:49Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iaSU7x1KxfTfvcKLb)",
-   "id": 743,
-   "stage": "building",
-   "note": "plan set, tests pass on MariaDB",
-   "n": 1800,
-   "at": "2026-12-10T09:07:51Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iaSU7x1KxfTfvcKLb)",
-   "id": 743,
-   "release": "alarm-tickets.zip",
-   "n": 1801,
-   "at": "2026-12-10T09:10:28Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iaSU7x1KxfTfvcKLb)",
-   "id": 743,
-   "record": {
-    "kind": "release",
-    "body": "alarm-tickets.zip sent (PR #2141 merged into main, 2a01f01): SystemTickets, ControlAlarms, Preflight, DailyReport, Notify words, staging-tables, faq.md, migration system_tickets. Tests: system_tickets_db 29/0; control board critical 20/0, one-place 15/0, r4a 31/0, card-issue 15/0, backoff-gate 8/0; dispatcher r1 37/0, r2-notice 8/0 (updated to the new route), r3 43/1, r2 19/1, r4 41/1 (each the same one failure as on live); preflight-stall 12/0. Notes on decisions/0163 \u00a710 and 0171 \u00a77. Follow-ups for Tier 4: sign-in's own duty (0171 \u00a75) if a sign-in outage should reach Jason; the board's o-told gauge words ('trips sent') now count trips routed to tickets.",
-    "role": ""
-   },
-   "n": 1802,
-   "at": "2026-12-10T09:10:30Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 42,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 review of the draft: pass \u2014 site-draft-42-r3 (0180 \u00a74 territory 2, data mutations). Prior Ruling Check: it enforces R11 (a data migration is safe twice and is 'run' only by its own log entry) and decisions/0110's migration runner; it mutates no data itself. The release still needs the CIO's Tier 4 review of the release before it publishes (Releases::tier4Gate).",
-    "role": "CEO"
-   },
-   "n": 1803,
-   "at": "2026-12-10T09:15:02Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 42,
-   "record": {
-    "kind": "decision",
-    "body": "Draft review: approved \u2014 site-draft-42-r3, re-recorded after release #483 (a high-risk draft goes on once an executive's Tier 4 pass is recorded). Review as in move 1773.",
-    "role": "CEO"
-   },
-   "n": 1804,
-   "at": "2026-12-10T09:15:05Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 628,
-   "record": {
-    "kind": "result",
-    "body": "Learned (2026-12-10): a draft that creates a table must also class it in app/lib/staging-tables.php (the zip check's R14 block, decisions/0165), or its apply fails at send (#22's call 22-261210085151). Suggest for DraftCheck::RULES and the collect brief: 'a new table is classed in app/lib/staging-tables.php in the same draft; name that file in the scope'.",
-    "role": "CEO"
-   },
-   "n": 1805,
-   "at": "2026-12-10T09:15:15Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 21,
-   "record": {
-    "kind": "decision",
-    "body": "Draft review: returned \u2014 site-draft-21-r3 guesses QuickBooksPay's API (it says it couldn't see the file) and the guesses are wrong: (1) QuickBooksPay::call($pdo, $method, $path, ?array $body = null, array $query = [], string $requestId = '') builds '\u2026/' . $path . '?' . http_build_query($query + minorversion), so a path of 'query?query=\u2026' makes a URL with two '?' and a broken query; use QuickBooksPay::query($pdo, $sql) as createBill does (QuickBooksPay.php ~507, ~725) with self::q() for quoting (make the helper a QuickBooksPay method, or call a public query()), and call($pdo, 'GET', 'account/' . $id) for the account. (2) createBill cleans the vendor name with str_replace([':', '\"'], ['-', ''], \u2026) then mb_substr(\u2026, 0, 100) (~723), not quotes and backslashes: reuse it. (3) 'Tries a few call shapes defensively' isn't acceptable on a money path: name app/lib/QuickBooksPay.php in the scope (read it; carry createBill and query as excerpts if large) so the draft uses the real signatures. Money territory: the CFO's Tier 4 review comes before the apply (decisions/0180 \u00a74). R29: tests go through guardReal()/testHere().",
-    "role": "CEO"
-   },
-   "n": 1806,
-   "at": "2026-12-10T09:15:37Z"
-  },
-  {
-   "session": "PM task call (42-261210091511)",
-   "id": 42,
-   "record": {
-    "kind": "start",
-    "body": "Applying batch fast-42-261210075919",
-    "role": "PM task call"
-   },
-   "n": 1807,
-   "at": "2026-12-10T09:16:09Z"
-  },
-  {
-   "session": "PM task call (42-261210091511)",
-   "id": 42,
-   "record": {
-    "kind": "result",
-    "body": "Not applied: the three live files (DbCopies.php, DbUpdates.php, sections.php) are not in this repo, and the mirror degraffics/traverse-3way-sync is not readable from this session (clone asked for credentials; API 404). The batch's OLD blocks can't be matched without them. Needs the mirror added to this session's repo set (R1), then a fresh apply call.",
-    "role": "PM task call"
-   },
-   "n": 1808,
-   "at": "2026-12-10T09:16:23Z"
-  },
-  {
-   "session": "PM task call (42-261210091511)",
-   "id": 42,
-   "record": {
-    "kind": "end",
-    "body": "Ended with no change: live mirror unreachable.",
-    "role": "PM task call",
-    "cost_usd": 0.2
-   },
-   "n": 1809,
-   "at": "2026-12-10T09:16:26Z"
-  },
-  {
-   "session": "PM task call (42-261210091511)",
-   "id": 42,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 42-261210091511: failed \u00b7 the live mirror `degraffics/traverse-3way-sync` is unreadable from this session, so the batch's OLD blocks couldn't be matched; nothing was sent (cost $0.12) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48512629680",
-    "role": "PM task call"
-   },
-   "n": 1810,
-   "at": "2026-12-10T09:17:04Z"
-  },
-  {
-   "session": "Session (session_01CXLi5je9Ea5zmykToj2ty9)",
-   "id": 22,
-   "take": true,
-   "n": 1811,
-   "at": "2026-12-10T09:21:02Z"
-  },
-  {
-   "session": "Session (session_01CXLi5je9Ea5zmykToj2ty9)",
-   "id": 22,
-   "record": {
-    "kind": "start",
-    "body": "Builder session_01CXLi5je9Ea5zmykToj2ty9 (started by the CEO) applies draft-22 r3 as approved (moves 1772, 1788) from the newest live copies; adds control_gauge_task_posts to staging-tables.php as a Records table beside its ticket's other parts (decisions/0165 \u00a73, the register's 'Work queue and its tickets' parts' line), with its task_id/uid links; tools/control-board-tests/thread.php on MariaDB; faq.md; the 1280/390 design look.",
-    "role": ""
-   },
-   "n": 1812,
-   "at": "2026-12-10T09:21:05Z"
-  },
-  {
-   "session": "Session (session_01CXLi5je9Ea5zmykToj2ty9)",
-   "id": 22,
-   "release": "work-queue-phase2-thread-3.zip",
-   "n": 1813,
-   "at": "2026-12-10T09:23:08Z"
-  },
-  {
-   "session": "Session (session_01CXLi5je9Ea5zmykToj2ty9)",
-   "id": 22,
-   "design": {
-    "kind": "mockup",
-    "ref": "design/review/wq-thread-22-390.png, wq-thread-22-1280.png, wq-thread-22-empty-*.png, wq-thread-22-closed-*.png",
-    "note": "Thread section at 390 and 1280, every state"
-   },
-   "n": 1814,
-   "at": "2026-12-10T09:23:10Z"
-  },
-  {
-   "session": "Session (session_01CXLi5je9Ea5zmykToj2ty9)",
-   "id": 22,
-   "record": {
-    "kind": "result",
-    "body": "Sent work-queue-phase2-thread-3.zip (PR #2142, merged): 7 files built on Sync 09:19 UTC; zip check clean. thread.php 34/0 on MariaDB 10.11, thread-look.cjs 20/0 at 390/1280. Design reviewer: approved (one wording note applied: author-less lines read 'system'). From the draft: the section placed after 'Sessions on it' (new since the draft) so it stays last; one CSS rule so long posts wrap at 390. Waiting for Live and the sync.",
-    "role": ""
-   },
-   "n": 1815,
-   "at": "2026-12-10T09:23:12Z"
-  },
-  {
-   "session": "Session (session_01CXLi5je9Ea5zmykToj2ty9)",
-   "id": 22,
-   "record": {
-    "kind": "outcome",
-    "body": "Live: work-queue-phase2-thread-3.zip in Sync 2026-12-10 09:32 UTC (2915f08). All 7 files match the zip byte for byte; delivery log verified; claims released. In main (PR #2142, #2143). Admin's test: open a ticket: Thread last, Post works.",
-    "role": ""
-   },
-   "n": 1816,
-   "at": "2026-12-10T09:33:51Z"
-  },
-  {
-   "session": "Session (session_01CXLi5je9Ea5zmykToj2ty9)",
-   "id": 22,
-   "stage": "confirmation",
-   "note": "Live and byte-checked",
-   "n": 1817,
-   "at": "2026-12-10T09:33:54Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iaSU7x1KxfTfvcKLb)",
-   "id": 743,
-   "record": {
-    "kind": "result",
-    "body": "Release #484 (alarm-tickets.zip) Live 2026-12-10 09:17:55 UTC; synced (Sync 09:32 UTC, byte-equal). Live read 09:30 UTC (control_log): the watch's sweep opened tickets, not emails: today's held pre-flight lines Supabase #862 and the vector index #863, Library of Congress #865; alarms that stay down: W1 Listings #842 (two alarms, one ticket), W2 Keeping listings current #840, Staging nightly full pass #843, W3 Sources #864, and more (37 'opened by the system' lines). Found: two alarms on one part share one ticket and the first clearing would close it; fixed in alarm-tickets-2.zip (PR #2144 merged), tests 32/0.",
-    "role": ""
-   },
-   "n": 1818,
-   "at": "2026-12-10T09:38:33Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iaSU7x1KxfTfvcKLb)",
-   "id": 743,
-   "record": {
-    "kind": "result",
-    "body": "Release #486 (alarm-tickets-2.zip) Live 2026-12-10 09:44:50 UTC: a ticket shared by two alarms on one part closes with the last of them. Item 5 is built and live; the sync and byte check are the session manager's.",
-    "role": ""
-   },
-   "n": 1819,
-   "at": "2026-12-10T09:45:48Z"
-  },
-  {
-   "id": 612,
-   "take": true,
-   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
-   "n": 1820,
-   "at": "2026-12-10T09:49:36Z"
-  },
-  {
-   "id": 612,
-   "goal": "Item 9 of the 2026-12-09 list (Jason, approved 2026-12-09): the system learns from corrections, so the same mistakes stop recurring.",
-   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
-   "n": 1821,
-   "at": "2026-12-10T09:49:36Z"
-  },
-  {
-   "id": 612,
-   "adrs": [
-    "0182"
-   ],
-   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
-   "n": 1822,
-   "at": "2026-12-10T09:49:36Z"
-  },
-  {
-   "id": 612,
-   "record": {
-    "kind": "start",
-    "body": "Builder session started release corrections-1.zip: typed corrections (Corrections::TYPES, record --etype/--eby, the correct move), team_audit_tick runs on live and tallies daily, the second of a type opens one 'Make this a check or rule' ticket for its owning role, a done one reopens when its type returns, GaugeTasks::report carries the tally, trend and logic (the PM's status report).",
-    "role": "Builder"
-   },
-   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
-   "n": 1823,
-   "at": "2026-12-10T09:49:36Z"
-  },
-  {
-   "id": 612,
-   "record": {
-    "kind": "decision",
-    "body": "Prior check (R3/R20): set by item 9 (research/discussions/2026-12-09-batch-stall-and-scheduler.md, approved by Jason 2026-12-09), R0 (2026-12-03), decisions/0182 (the PM), the incident record format (QueueDispatch::record, #200 r2). #618's review keeps #612 unique and as the build (proposals.md 947, 534). Why team_audit_tick never ran: app/scripts/team_audit_tick.php exited on live before Scheduler::run (Staging::here() first) and the job sat in Scheduler::QUIET, while the queue it would audit lives on live (staging has no cron). Fix: record the run first; on live run the corrections tally ($0, no AI); the findings audit (0179 Piece 2) stays on staging as before. No drops. The only number is item 9's own 'second correction' (Corrections::REPEAT = 2); no Thresholds setting is needed.",
-    "role": "Builder"
-   },
-   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
-   "n": 1824,
-   "at": "2026-12-10T09:49:36Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jb8AYHkYXGJzw6mjj)",
-   "id": 746,
-   "record": {
-    "kind": "decision",
-    "body": "Built #746 (replaced #633) as release account-boundary.zip, PR #2146 merged into main (13a9602). One allow-list of Jason's four folders (2026-12-09) in app/lib/AccountBoundary.php::ROOTS; every CPanel::uapi/api2 call checks it before sending (writes, moves, deletes, folders, document roots, cron lines outside the four refused with the reason; Fileman reads look inside the home and report only; a cron edit or removal checks the line already there is ours; a Fileman change naming no folder is refused). StagingSite's folder and file writes, CLAIM_STORAGE and COMPANY_DOC_STORAGE pass the same check; staging's fallback in public_html/staging.trvgo.us is no longer offered (not one of the four). Paths resolved (../ walked, links and dangling links followed). StrayFolders' report says the folders are another site's (ours:false) and offers nothing. Test tools/hostfolders-tests/account-boundary.php: 60 passed (m2servcore.com, public_html/website_b4762934, ../ and link escapes, allowed paths, CPanel end to end); stray-folders.php 10 passed; staging job-offset 22 passed; DB-backed tests not runnable here. Recorded as decisions/0069's note of 2026-12-09, playbook R35, CLAUDE.md R35. Gap flagged, not built: mailboxes and DNS name domains, not folders (Suggest a change to 0069, CTO Tier 4).",
-    "role": "Builder"
-   },
-   "n": 1825,
-   "at": "2026-12-10T09:49:53Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
-   "id": 612,
-   "release": "corrections-1.zip",
-   "n": 1826,
-   "at": "2026-12-10T09:51:31Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 42,
-   "record": {
-    "kind": "answer",
-    "body": "Answer to the help request on call 42-261210091511 (failed: 'live mirror unreadable'): the mirror was checked out in that job at traverse-3way-sync/ (run 48512629680, the second checkout step, success); the apply brief didn't say where, and release #487 now does (read it there; send.py --mirror traverse-3way-sync). Start one fresh apply call. The CEO's draft review and Tier 4 review of the draft stand (moves 1803, 1804); the release still needs the CIO's Tier 4 review of the release.",
-    "role": "CEO"
-   },
-   "n": 1827,
-   "at": "2026-12-10T09:55:47Z"
-  },
-  {
-   "session": "PM task call (42-261210095556)",
-   "id": 42,
-   "record": {
-    "kind": "start",
-    "body": "applying batch fast-42-261210075919",
-    "role": "PM task call"
-   },
-   "n": 1828,
-   "at": "2026-12-10T09:56:51Z"
-  },
-  {
-   "session": "PM task call (42-261210095556)",
-   "id": 42,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/DbCopies.php, app/lib/DbUpdates.php, app/admin/sections.php",
-    "role": "PM task call"
-   },
-   "n": 1829,
-   "at": "2026-12-10T09:58:22Z"
-  },
-  {
-   "session": "PM task call (42-261210095556)",
-   "id": 42,
-   "record": {
-    "kind": "release",
-    "body": "r42-migration-log-only.zip",
-    "role": "PM task call"
-   },
-   "n": 1830,
-   "at": "2026-12-10T09:58:24Z"
-  },
-  {
-   "session": "PM task call (42-261210095556)",
-   "id": 42,
-   "release": "r42-migration-log-only.zip",
-   "n": 1831,
-   "at": "2026-12-10T09:58:26Z"
-  },
-  {
-   "session": "PM task call (42-261210095556)",
-   "id": 42,
-   "record": {
-    "kind": "result",
-    "body": "php -l clean on 3 files; DbCopies::writesData true for INSERT/REPLACE, false for CREATE and commented INSERT; zip check clean. #284's case on the bench not run here (no DB).",
-    "role": "PM task call"
-   },
-   "n": 1832,
-   "at": "2026-12-10T09:58:29Z"
-  },
-  {
-   "session": "PM task call (42-261210095556)",
-   "id": 42,
-   "record": {
-    "kind": "end",
-    "body": "applied batch fast-42-261210075919 as written; sent r42-migration-log-only.zip",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 1833,
-   "at": "2026-12-10T09:58:31Z"
-  },
-  {
-   "session": "PM task call (42-261210095556)",
-   "id": 42,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 42-261210095556: done \u00b7 applied batch fast-42-261210075919 to the three scoped files and sent r42-migration-log-only.zip. PR #2149 is merged, so the zip is in the inbox for staging. I didn't run #284's case on the bench, and 0162 has no note yet. (cost $0.28) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48519678222",
-    "role": "PM task call"
-   },
-   "n": 1834,
-   "at": "2026-12-10T09:59:27Z"
-  },
-  {
    "session": "Builder (session_01CXLi5jb8AYHkYXGJzw6mjj)",
    "id": 746,
    "record": {
@@ -4292,7 +3551,788 @@
    },
    "n": 2163,
    "at": "2026-12-10T16:52:49Z"
+  },
+  {
+   "id": 3,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2164,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 4,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2165,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 6,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2166,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 8,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2167,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 10,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2168,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 11,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2169,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 13,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2170,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 14,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2171,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 15,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2172,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 16,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2173,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 19,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2174,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 21,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2175,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 28,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2176,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 41,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2177,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 43,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2178,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 46,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2179,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 47,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2180,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 48,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2181,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 51,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2182,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 81,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2183,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 82,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2184,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 84,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2185,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 85,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2186,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 86,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2187,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 87,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2188,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 89,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2189,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 90,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2190,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 99,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2191,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 106,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2192,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 107,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2193,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 113,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2194,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 138,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2195,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 139,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2196,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 162,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2197,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 191,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2198,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 193,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2199,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 195,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2200,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 199,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2201,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 200,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2202,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 201,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2203,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 214,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2204,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 218,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2205,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 220,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2206,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 222,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2207,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 224,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2208,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 226,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2209,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 237,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2210,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 252,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2211,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 259,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2212,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 260,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2213,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 263,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2214,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 264,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2215,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 265,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2216,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 273,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2217,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 276,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2218,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 278,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2219,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 280,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2220,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 284,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2221,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 311,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2222,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 366,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2223,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 367,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2224,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 370,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2225,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 372,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2226,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 373,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2227,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 374,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2228,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 603,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2229,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 637,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2230,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 711,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2231,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 717,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2232,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 839,
+   "record": {
+    "kind": "result",
+    "body": "Help plan G1 (#628): the stall step's refused-verify help request on this ticket was answered by Release #499 (help-g1-stall-asks-data.zip, live 2026-12-10 15:05 UTC; backed up in help_g1_answered, Undo in the migration), and Release #500 (help-g1-stall-route.zip, live 16:12 UTC) makes the stall's ask start the call its stage fits (collect, apply, verify only once Live; else one 'Stall: no task call' decision), never a help request that holds its calls. Nothing else on the ticket changed. handoffs/2026-12-10-help-g1.md",
+    "role": "Session"
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2233,
+   "at": "2026-12-10T16:52:53Z"
+  },
+  {
+   "id": 628,
+   "record": {
+    "kind": "result",
+    "role": "Session",
+    "body": "Help plan G1 done (session_01CXLi5in1iv1cidPnj5M3Kz). Releases #499 (data fix, live 15:05 UTC) and #500 (stall ask routed by stage; live 16:12 UTC, Sync 16:13 byte-checked). Counts from the live records: refused-verify help requests on G1's 70 tickets 96 -> 0; G1 tickets with any open help request 70 -> 2 (#4, #367: their own failed calls); no 'not built yet' row newer than the release; the PM's calls started on G1's #4 and #21 (apply, 16:30 UTC); 9 stalled Planning tickets got one 'Stall: no task call' decision each, no help request. 70 tickets recorded. Handoff: handoffs/2026-12-10-help-g1.md; releases/help-plan.json G1 state done."
+   },
+   "session": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
+   "n": 2234,
+   "at": "2026-12-10T16:52:53Z"
   }
  ],
- "last_n": 2163
+ "last_n": 2234
 }
