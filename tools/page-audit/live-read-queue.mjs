@@ -26,19 +26,19 @@ export async function readQueue(secs, get, deep) {
     t.ticket = row.ticket || ''; t.stage_key = row.stage || ''; t.lane = row.lane || ''; t.due = row.due_on || ''; t.priority = row.priority ?? null;
     t.checklist = row.goal || ''; t.blocks = row.blocks || row.blocks_ids || ''; t.session = row.session || ''; t.owner = row.owner || ''; t.release = row.rel || '';
     if (!row.id) errors.push(`#${t.id}: its row didn't read`);
-    if (deep) {   // #618 (item 10's review): its words, who made it and when, and its History (the logbook's "Task #N …" lines: the newest 100, put oldest first)
+    if (deep) {   // #618 (item 10's review): its words, who made it and when, and its History (the logbook's "Task #N …" lines: the newest 15, put oldest first)
       t.what = row.what || ''; t.why = row.why || ''; t.source = row.source || ''; t.goal = row.goal || ''; t.in_scope = row.in_scope || '';
       t.out_scope = row.out_scope || ''; t.done_when = row.done_when || ''; t.created_by = row.who || ''; t.created_at = row.at || '';
       t.hold = row.hold || ''; t.level = row.level || ''; t.asked_by = row.asked_by || ''; t.parent = row.parent_id || ''; t.tier = row.tier ?? null;
       t.history = [];
-      for (let pg = 1; pg <= 4; pg++) {   // 25 a page (data.php's DB_PER_PAGE), newest first; history_total says if there were more
-        const h = await get(`/admin/api/data.php?action=rows&table=control_log&q=${encodeURIComponent('Task #' + t.id + ' ')}&sort=id&dir=desc&page=${pg}`);
-        const rows = (h && (h.rows || (h.data && h.data.rows))) || [];
-        // data.php's rows carry the table's label (control_log's what, first 120 characters) and its time, not every column
-        for (const x of rows) { const w = String(x.what || x._label || ''); if (w.startsWith('Task #' + t.id + ' ')) t.history.push([String(x.at || x._updated || ''), String(x.who || ''), w.slice(0, 400)]); }
-        t.history_total = (h && (h.total ?? (h.data && h.data.total))) ?? t.history.length;
-        if (rows.length < 25) break;
-      }
+      // data.php's rows give only each row's _pk, label and time (control_log's label is its tz), so: the newest 15 ids from its
+      // first page (newest first), then each line's own row, 15 at once; history_total says how many there are in all
+      const h = await get(`/admin/api/data.php?action=rows&table=control_log&q=${encodeURIComponent('Task #' + t.id + ' ')}&sort=id&dir=desc&page=1`);
+      const ids = ((h && (h.rows || (h.data && h.data.rows))) || []).map((x) => x._pk ?? x.id).filter((x) => x != null).slice(0, 15);
+      t.history_total = (h && (h.total ?? (h.data && h.data.total))) ?? ids.length;
+      const got = await Promise.all(ids.map((k) => get(`/admin/api/data.php?action=row&table=control_log&id=${k}`)));
+      for (const g of got) { const x = (g && (g.row || (g.data && g.data.row))) || {}; const w = String(x.what || '');
+        if (w.startsWith('Task #' + t.id + ' ')) t.history.push([String(x.at || ''), String(x.who || ''), w.slice(0, 400)]); }
       t.history.reverse();
     }
   }
