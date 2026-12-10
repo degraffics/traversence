@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (21-261210003502)",
-   "id": 21,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 21-261210003502: done \u00b7 scope (VendorDefaultAccount.php new, VendorBills.php::toQuickBooks,settingsCard, faq.md) and build brief recorded via queue.py plan; the draft's 6 questions are answered in the brief. (cost $0.15) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48441015564",
-    "role": "PM task call"
-   },
-   "n": 1391,
-   "at": "2026-12-10T00:37:17Z"
-  },
-  {
    "session": "PM task call (373-261210004004)",
    "id": 373,
    "record": {
@@ -4266,7 +4255,22 @@
    },
    "n": 1790,
    "at": "2026-12-10T08:52:50Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "new": {
+    "gauge": "area:records",
+    "what": "An apply call whose send.py is refused only because another session's zip, not live yet, holds the same file is recorded as a failed task call: it counts toward the 2-failure escalation, opens a help request, and nothing retries it when the blocking release goes live.",
+    "why": "2026-12-10 08:17 UTC: #22's apply (22-261210081422) applied and tested 18/18; send.py blocked it on queue-review-2 / queue-review-2-2 holding app/lib/GaugeTasks.php; the CEO had to answer the help request at 08:51 to start a fresh call. Suggest a change to 0182 \u00a72.4: a send blocked by a pending release ends 'waiting on release <zip>', not failed; the apply call starts again on that release's Live ",
+    "source": "",
+    "goal": "decisions/0182: the system runs the work (the Work queue tells the truth)",
+    "level": "due",
+    "due_on": "2026-12-11",
+    "done_when": "A blocked send ends 'waiting on release <zip>' without counting as a failure or opening a help request, and the apply call starts again when that release is live; tests cover it."
+   },
+   "n": 1791,
+   "at": "2026-12-10T08:53:04Z"
   }
  ],
- "last_n": 1790
+ "last_n": 1791
 }
