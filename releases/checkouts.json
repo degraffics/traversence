@@ -1,6 +1,36 @@
 {
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
- "claims": [],
+ "claims": [
+  {
+   "path": "app/lib/VendorDefaultAccount.php",
+   "functions": [],
+   "kind": "add",
+   "session": "PM-task-call-21-261210163003",
+   "why": "release vendor-default-category-21.zip",
+   "since": "2026-12-10T16:31:22Z",
+   "expires": "2026-12-10T20:31:22Z",
+   "release": "vendor-default-category-21.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/VendorBills.php",
+   "functions": [
+    "accounts",
+    "toQuickBooks"
+   ],
+   "kind": "change",
+   "session": "PM-task-call-21-261210163003",
+   "why": "release vendor-default-category-21.zip",
+   "since": "2026-12-10T16:31:22Z",
+   "expires": "2026-12-10T20:31:22Z",
+   "release": "vendor-default-category-21.zip",
+   "callers": {
+    "toQuickBooks": [
+     "website/admin/client-order.php"
+    ]
+   }
+  }
+ ],
  "lapsed": [
   {
    "path": "app/lib/GaugeTasks.php",
