@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T07:06:04.398Z",
+ "at": "2026-12-10T07:35:25.573Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -86,7 +86,7 @@
    "what": "The Ledger tab in Modules: one row per paid account, its cap, spend, bills and source",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-10T06:30:02Z",
+   "offered_utc": "2026-12-10T07:35:01Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -118,7 +118,7 @@
    "what": "M2b: how an order goes: two legs on 0101's fields, a shipping work order with no ship-to comes to us",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-10T06:30:02Z",
+   "offered_utc": "2026-12-10T07:35:01Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -283,7 +283,7 @@
    "build_brief": "Ask answered: sections.php is already out of scope (no function of it changes); operations-console.php (114 KB) is carried only as ::tv_ops_ctx plus its first lines. The last draft failed only because it saw manifests.php alone; the shapes are named here. 1) manifests.php: add 'paidledger' => $W('Ledger','chart',[['html','tv_admin_mod_paid_ledger']]) after 'costs' (line 176, config module). 2) operations-console.php::tv_ops_ctx: after the declare line (line 10) add require_once __DIR__.'/paid-ledger-console.php' (sections.php:13 already loads this file); nothing else. 3) lib/PaidLedger.php (new): PaidLedger::rows(PDO) walks Operations::register() (name, price, caps [[label,value,unit,how]], cost, use) and Operations::costs()['services'] (key=>usd, flat plans incl.), each service in its own try; row = name, cap (caps words else use cap), spend (register cost), bills (OutsideServices::COMPANIES[k][3] link labelled Billing), source (provider word, 'Our count only' unless a bill); paid = cost>0, caps, or flat plan; read-only (R29), PHP 8.0 (R37). 4) paid-ledger-console.php (new): tv_admin_mod_paid_ledger(PDO): string draws rows as a table, cards at 390 with tv-bleed, data-out on bill links, empty line with a way forward (R26); copy conventions of tv_admin_mod_costs in operations-console.php. Test the apply session adds: tools/control-board-tests/paid-ledger-test.php (cap, plan-only, throwing service keeps others, free omitted, no writes). Follow-up: faq.md entry (R16) as a short patch in a later part.",
    "session": "",
    "returned": "Returned to the queue Dec 10, 06:26 UTC: PM task call (6-261210062503) was silent on it.",
-   "draft_review": true,
+   "draft_review": false,
    "help": [
     "Help request (the Project Manager, from run #658, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #6: The Ledger tab in Modules: one row per paid account, its cap, spend, bills and source\nStage: Building, idle 9 days. Priority 2. Lane: Accounting Manager.\nIts gate still needs: its release named.\nIts Unstick ticket, task #332, is idle too.\nDecisions attached: 0171, 0175.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else. (no task call: not built yet: it is in building, and a verify call is only for a Live ticket (Implementation or Confirmation), #369.)"
    ],
@@ -292,7 +292,7 @@
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T06:30:02Z",
+   "offered_utc": "2026-12-10T07:35:01Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -540,7 +540,7 @@
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T06:30:02Z",
+   "offered_utc": "2026-12-10T07:35:01Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -1320,9 +1320,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "app/lib/DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO on strip()ed text) and writesData(sql)=changesData||seedsData, beside changesData.\napp/lib/DbUpdates.php::all: add 'logged' (log() ok=1 and sha1 equals the file's); state 'run' only when logged, or schema-only (!writesData) with all checks present; an unlogged data file with all tables present is 'notrun'.\n::ranAlready: same rule.\n::autoRun: the 'already there' clear follows that state; the catch on 1050/1060/1061/1091 clears only when !writesData(sql), else records ok=0 with the error.\napp/admin/sections.php::tv_admin_mod_dbupdates: edit only the intro paragraph: a file is cleared only by its own log entry (schema-only files also when all they make exist).\nNo app/migrations file is touched (a folder is not a file); 0162's note is a repo doc, left to the apply session as a follow-up.\nTest: the apply session adds a tools/ test running #284's case (data file, tables present, no log entry => notrun, then run and logged) on the bench.",
+   "build_brief": "DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO on strip()ed text) and writesData(sql)=changesData||seedsData, beside changesData.\nDbUpdates::all: add 'logged' (log() ok=1 and hash equals sha1 of the file); state 'run' only when logged, or schema-only (!writesData) with all checks present; unlogged data file with all tables present is 'notrun'; some present stays 'partial'; no checks stays 'unknown'.\n::ranAlready: same rule.\n::autoRun: the 'already there' clear follows that state; the catch on 1050/1060/1061/1091 clears only when !writesData(sql), else records ok=0 with the error and stops.\nsections.php::tv_admin_mod_dbupdates: edit only the intro paragraph: a file is cleared only by its own log entry (schema-only files also when all they make exist).\nNo migrations file is touched (the folder app/migrations is read, not changed, so it is not in the scope).\nTest: the apply session adds a tools/ test running #284's case on the bench: a data migration whose tables exist but has no log entry runs; a schema-only one is cleared. Follow-up: the 0162 note is written by the apply session in decisions/0162, outside the site's files.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 07:04 UTC: PM task call (42-261210070003) was silent on it.",
+   "returned": "Returned to the queue Dec 10, 07:32 UTC: PM task call (42-261210073002) was silent on it.",
    "draft_review": false,
    "help": [
     "Help request (the Project Manager, from run #106, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #42: The migration runner: a data migration is never cleared as already there unrun\nStage: Building, idle 23 hours. Priority 1. Lane: Project Manager.\nIts gate still needs: its release named.\nIts Unstick ticket, task #362, is idle too.\nDecisions attached: 0162.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else."
@@ -7290,7 +7290,7 @@
    "why": "Jason, 2026-12-04 ~00:22 UTC: 'New ticket for immediate actions.' His stated direction is the ruling (R20). Live harm (R5): a staging admin URL showed him raw JSON, and the test accounts can't sign in on staging, which also blocks #218's release #410 from being judged. Being fixed by the P1 Builder session_01CXLi5hURHTdhUJJnGjGfgc from staging's log.",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "ba-signin-284.zip",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
@@ -19166,12 +19166,74 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 680 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 681,
+   "at_utc": "2026-12-10T07:25:05Z",
+   "gauge": "area:backlog",
+   "build": "",
+   "item": "Unstick task #627: Privacy and 0066 check for task #617: Unstick task #593: Privacy and 0066 check for task #587: Unstick task #572: Privacy and 0066 check for task #567: Unstick task #550: Privacy and 0066 check for",
+   "what": "Unstick task #627: Privacy and 0066 check for task #617: Unstick task #593: Privacy and 0066 check for task #587: Unstick task #572: Privacy and 0066 check for task #567: Unstick task #550: Privacy and 0066 check for",
+   "was": "task",
+   "why": "Stalled 12 hours at Planning; it needs a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Accounting Manager.",
+   "source": "the Project Manager (stall of task #627)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "accounting-manager",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 682,
+   "at_utc": "2026-12-10T07:35:07Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "Privacy and 0066 check for task #670: Release #472 (Queue truth, part 1: four priority levels, late and stalled as flags, Working on) withdrew itself: send its fixed build",
+   "what": "Privacy and 0066 check for task #670: Release #472 (Queue truth, part 1: four priority levels, late and stalled as flags, Working on) withdrew itself: send its fixed build",
+   "was": "task",
+   "why": "Check before it ships: No held name (decisions/0066; HeldNames, /api/held-hashes.php) is shown, sent, logged or cached on any surface listed; No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen",
+   "source": "the Privacy Guards (privacy check of task #670)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 682 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
