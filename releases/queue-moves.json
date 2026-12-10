@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (761-261210172502)",
-   "id": 761,
-   "record": {
-    "kind": "question",
-    "body": "Same as move 2345: #761 has no site file to change. #22 shipped as release #485; what's left is the PM narrowing #22's Done when (move 1968) and closing #22, then #761: queue records only. Suggest: PM closes #22 and #761, no draft.",
-    "role": "PM task call"
-   },
-   "n": 2413,
-   "at": "2026-12-10T17:26:59Z"
-  },
-  {
    "session": "PM task call (877-261210172503)",
    "id": 877,
    "record": {
@@ -4171,7 +4160,15 @@
    },
    "n": 2812,
    "at": "2026-12-10T18:55:59Z"
+  },
+  {
+   "session": "PM task call (678-261210185502)",
+   "id": 678,
+   "scope": "app/lib/TaskCall.php::parseOutcome,outcome,onEvent,briefFrom,decide,failures, app/scripts/staging_night_tick.php",
+   "build_brief": "TaskCall::parseOutcome: accept a 4th status 'waiting' ('Task call <call>: waiting \u00b7 <event>').\nTaskCall::outcome: for a verify call, 'waiting' frees the ticket, files no incident and no help request, and records a decision 'Verify not yet observable: waits on <event>' (marker NOT_YET); a non-verify call that says waiting is a failure as before.\nTaskCall::failures: counts incidents only, so a waiting record never counts toward the 2-failure escalation (0182 \u00a72.4); a comment says so.\nTaskCall::decide: a waiting marker alone never trips 'already had its call' or escalation.\nTaskCall::onEvent(pdo,event) (new, beside onLive): starts one verify call per Live ticket whose latest marker waits on that event with no later verify call (R38).\nTaskCall::briefFrom (verify lines): a part needing a named event not yet run ends 'RESULT: waiting \u2014 <event>', not fail.\nstaging_night_tick.php: call TaskCall::onEvent('staging_night_tick') after the night state is saved; the early exits stay (the full pass didn't run).\nTest (apply session adds, under tools/): parseOutcome waiting; no incident and failures() unchanged; onEvent starts exactly one verify; escalation still at 2 real failures.\nAnswers: no draft questions. Follow-up: .github/workflows/pm-task.yml is not a site file, so it is out of scope; the apply session notes whether it needs a 'waiting' result line.",
+   "n": 2813,
+   "at": "2026-12-10T18:56:02Z"
   }
  ],
- "last_n": 2812
+ "last_n": 2813
 }
