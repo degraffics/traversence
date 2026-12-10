@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5m4CNb2PnUBGkn1v4u)",
-   "id": 628,
-   "record": {
-    "kind": "outcome",
-    "body": "Release 3 (help plan G2, gate-calls-628): live 16:48 UTC (Sync 19464e9), byte-checked, claims returned. Scope and approve calls run from the drain (gate_calls_running_max 3, once a day per kind per ticket). By 18:26 UTC: 5 of G2's 17 tickets had their gate filled by agent calls (#86, #200, #220, #222, #224; #86, #220, #222, #224 at Building), plus #760, #761 (Building) and #683 (waits on design, G4). 12 still wait their turn behind about 130 Planning tickets by priority: #46, #711 need a decision attached; #51, #264 a goal and Done when; #82, #85, #89, #106, #107, #138, #191, #237 a goal. The drain reaches them by itself. Each call's moves are 'PM task call (\u2026)', StepLedger 'agent' (2026-12-10: agent 883, escalation 86). Handoff: handoffs/2026-12-10-gate-calls-628.md.",
-    "role": "Builder"
-   },
-   "n": 2757,
-   "at": "2026-12-10T18:31:26Z"
-  },
-  {
    "session": "PM task call (21-261210182219)",
    "id": 21,
    "record": {
@@ -4227,7 +4216,18 @@
    },
    "n": 3156,
    "at": "2026-12-10T20:06:01Z"
+  },
+  {
+   "session": "PM task call (226-261210200502)",
+   "id": 226,
+   "record": {
+    "kind": "question",
+    "body": "Design: no page changes: the fix is in /api/tag-card.php (cache lines 15,17: drop the 3600s PageCache and the public max-age=600 so hidden/held things return the existing 404 'Unknown.' at once); the card's look and its unknown state are unchanged, nothing new to draw; the Project Manager decides (queue.py design 226 notpage --note \u2026)",
+    "role": "PM task call"
+   },
+   "n": 3157,
+   "at": "2026-12-10T20:06:06Z"
   }
  ],
- "last_n": 3156
+ "last_n": 3157
 }
