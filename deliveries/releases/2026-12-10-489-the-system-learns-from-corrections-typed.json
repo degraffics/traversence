@@ -1,0 +1,64 @@
+{
+    "id": 489,
+    "title": "The system learns from corrections: typed corrections and the Team's daily audit tally (item 9)",
+    "why": "Item 9 (Jason, 2026-12-09). A correction on a ticket (a returned draft review, an incident, a failed call) now carries an error type from a fixed list (Corrections::TYPES, 17 types incl. those in the CEO's corrections of 2026-12-10) and the role or step that made it (queue.py record --etype/--eby; the 'correct' move types one already recorded). team_audit_tick never ran: the script exited on live before recording its run and the job was QUIET, while the queue lives on live. Now it records its run first and on live tallies corrections daily by type and by role or step (correction_tallies); the second correction of a type opens one Work ticket 'Make this a check or rule: ...' for its owning role (lane), with the logic it points to and a Done when that requires the fix in code or rules; a done one reopens when its type returns (a withdrawn one stays withdrawn). GaugeTasks::report (build-requests.json, the PM's status report) carries the tally, trend, roles or steps, the drafts returned and checks refused in the last day, untyped corrections, and per pattern the logic to change. $0, no AI. Staging's findings audit (0179 Piece 2) unchanged. Tests: tools/corrections-tests/corrections_db.php 27/0 on MariaDB, test_queue_corrections.py 8/8; queue-dispatch silence/dispatch unchanged from baseline. No visitor-visible change apart from one FAQ entry.",
+    "proposals": "",
+    "zip": "corrections-1.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq.md": {
+            "sha": "6edea5afb06086cfcced7d53b97fb333b516b8fd644ee2ee76300040faf9d8ef",
+            "size": 529228,
+            "live_was": "1335f0dde9139cc660eb05498bd066b15570749cbeb9f15b65d0d5ef13aa569d"
+        },
+        "app/scripts/team_audit_tick.php": {
+            "sha": "f0169b7384bb4d6364d29400ad9ecb7b8eabd46f4aea960c5274acb8c1bd4c79",
+            "size": 1419,
+            "live_was": "fe094128c34728dd25ae524f6adbdc9a616b4b91d2cf0896dca3f9ab93e04707"
+        },
+        "app/lib/GaugeTasks.php": {
+            "sha": "dbc295b80a5011269c90aeb5cbce87fb2b7a5c9d3d4b6c3bc289015463be32a9",
+            "size": 95706,
+            "live_was": "d62291b39de16374923cbd79e20cee6b2f4d9638107ec4afe663fe7cc222ddcb"
+        },
+        "app/lib/Corrections.php": {
+            "sha": "e836266a9b03cbba184720c0f3e98932dd951390865f74e13bcc96014b67fc76",
+            "size": 23462,
+            "live_was": null
+        },
+        "app/lib/Scheduler.php": {
+            "sha": "709365d9ff7715cb5d42c6f9557645c5bea8004ea67a8902197eddc112126e1f",
+            "size": 44460,
+            "live_was": "785492a4a8487eb7351946cf0d869d3445ab8cff34e8d2fae894729649437166"
+        },
+        "app/lib/staging-tables.php": {
+            "sha": "c3df8e61974182834b629958ba271b6766bb3b08b5353c17c9b628a769f60225",
+            "size": 34077,
+            "live_was": "f5843ecc9251d3900660ae5dd90abaf67a44845e4c716670310e5a0be53fa3ac"
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "25d5b650ad60c816b060a72f578d1a359aeb9faee0731f5f66709ba2ad600a7b",
+            "size": 45680,
+            "live_was": "a28313e36ff478d343e98d7bfbdb4e8b5acf974c9481d58b88ecced5c290d733"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T09:52:02+00:00",
+            "by": 0,
+            "msg": "Uploaded corrections-1.zip: 7 files."
+        }
+    ]
+}
