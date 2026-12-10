@@ -143,7 +143,9 @@ try {
       console.log(`#${q.ticket}: ${q.ticket_releases.map((r) => `#${r.id} ${r.zip} ${r.state}${r.live_at ? ' Live ' + r.live_at : ''}`).join('; ') || 'no release'}; sandbox: ${q.sandbox?.error || (q.sandbox?.checks || []).map((c) => `${c.check} ${c.ok === true ? 'shown' : c.ok === false ? 'not shown' : 'couldn\'t run'}`).join('; ') || 'no check written'}`);
       for (const l of q.sandbox?.lines || []) console.log(`  sandbox ${l.check || ''}: ${l.ok === true ? 'shown' : l.ok === false ? 'not shown' : 'couldn\'t run'} · ${l.line}`);   // the sandbox's own test data (R29), never a person's
     }
-    if (!q.n) fail('The queue export read no tickets: ' + (q.errors[0] || 'no rows'));
+    // help plan G25: the site answered and the reader found nothing: a reader fault, exit 2 (never 1, the site unreachable), so
+    // pm-task.yml posts it as its own machinery type (outcome.py MACHINERY_READER) and doesn't retry a reader that fails the same way
+    if (!q.n) { console.log(`::error::The queue export read no tickets: ${q.errors[0] || 'no rows'} (the reader found no tickets: live-read-empty)`); process.exit(2); }
     if (process.env.TO_LOG === '1') {   // base64 in 60,000-character lines: GitHub's log masking turns '{' runs into *** (#151's lesson), and the artifact's blob host is refused here
       const b = Buffer.from(JSON.stringify(q)).toString('base64'); const n = Math.ceil(b.length / 60000);
       console.log('::group::queue.json'); for (let i = 0; i < n; i++) console.log(`QUEUEB64 ${i + 1}/${n} ` + b.slice(i * 60000, (i + 1) * 60000)); console.log('::endgroup::');

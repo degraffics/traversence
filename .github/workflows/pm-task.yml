@@ -84,7 +84,10 @@ jobs:
           npx playwright install --with-deps chromium
           for wait in 0 60 180; do
             sleep $wait
-            if node tools/page-audit/live-read.mjs; then echo "ok=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+            code=0; node tools/page-audit/live-read.mjs || code=$?
+            if [ "$code" = 0 ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+            # help plan G25: exit 2 is the reader's fault (the site answered, it found no tickets): said as such, never retried
+            if [ "$code" = 2 ]; then echo "ok=2" >> "$GITHUB_OUTPUT"; exit 1; fi
             echo "::warning::the live read didn't reach the site; trying again after a wait"
           done
           echo "ok=0" >> "$GITHUB_OUTPUT"
