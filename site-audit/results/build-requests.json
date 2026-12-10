@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T22:20:35.768Z",
+ "at": "2026-12-10T22:22:42.354Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -314,6 +314,14 @@
    "at_utc": "2026-12-10T08:26:42Z"
   },
   {
+   "id": 746,
+   "what": "Sessions, agents and site code touch only Traversence's own folders on the shared Bluehost account",
+   "owner": "system · System Architect",
+   "tier": 3,
+   "offered_utc": "2026-12-10T21:30:03Z",
+   "at_utc": "2026-12-10T08:26:54Z"
+  },
+  {
    "id": 822,
    "what": "An apply call whose send.py is refused only because another session's zip, not live yet, holds the same file is recorded as a failed task call: it counts toward the 2-failure escalation, opens a help request, and nothing retries it when the blocking release goes live.",
    "owner": "system · Project Manager",
@@ -378,6 +386,14 @@
    "at_utc": "2026-12-03T20:17:37Z"
   },
   {
+   "id": 273,
+   "what": "Suggest a change to 0180: mark the 32-role appendix superseded by G1 (V12)",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-10T21:45:02Z",
+   "at_utc": "2026-12-03T20:50:17Z"
+  },
+  {
    "id": 603,
    "what": "Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix: ai_batches rows 1–22 (failed 2026-12-04/05 on 'could not look at the batch: Couldn't reach Claude (getaddrinfo() thread failed to start)') back to 'sent', tries 0, next look now, backed up first, wi",
    "owner": "system · System Architect",
@@ -415,6 +431,14 @@
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-10T22:20:03Z",
+   "at_utc": "2026-12-10T08:30:03Z"
+  },
+  {
+   "id": 763,
+   "what": "Unstick task #47: M3's first fix: the order tests green again",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
    "at_utc": "2026-12-10T08:30:03Z"
   },
   {
@@ -536,6 +560,14 @@
    "tier": null,
    "offered_utc": "2026-12-10T22:20:03Z",
    "at_utc": "2026-12-10T22:05:06Z"
+  },
+  {
+   "id": 1015,
+   "what": "Unstick task #842: Alarm: W1 Listings stays down",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T22:20:07Z"
   }
  ],
  "requests": [
@@ -3972,11 +4004,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #273: Suggest a change to 0180: mark the 32-role appendix superseded by G1 (V12)\nWhy: Incident follow-up (Jason ~20:50 UTC: 'This was a violation in accuracy'; the CEO read 0180's role table as current and missed G1). R0 system-knowledge fix: an inline marker so no reader takes the table as current. Tier 1 wording; no rule changes (G1 is Jason's Tier 5 ruling of 2026-12-02). (source: 0180 G1 note (2026-12-03); CLAUDE.md R0, R20 (Tiers 1-2 publish alone))\nGoal: Stop a live harm: a reader taking 0180's 32-role appendix as current (the CEO did, 2026-12-03) when V12's 36 roles are the roster of record; R0 system-knowledge fix, Tier 1 wording, no rule change (0180 G1 note, 2026-12-03; R5 live harm)\nDone when: decisions/0180.md's appendix heading 'The 32 roles mapped to today's roster' carries an inline note marking it superseded by G1 (V12) and pointing to the V12 roster map (present at line 194); nothing else in 0180 changes.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (273-261210222003)",
-   "returned": "Returned to the queue Dec 10, 20:42 UTC: PM task call (273-261210204015) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:22 UTC: PM task call (273-261210222003) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -6563,11 +6595,11 @@
    "stage": "building",
    "tier": 3,
    "build_brief": "Task #746: Sessions, agents and site code touch only Traversence's own folders on the shared Bluehost account\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #633. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Live harm it protects against: another site on the shared account (m2servcore.com, the website_* folders) changed or deleted by our code. Per Jason, 2026-12-09, a session nearly proposed retiring m2servcore.com's folder.\nDone when: Every file action through CPanel.php, Fileman and StrayFolders refuses any path outside public_html/traversence, the staging folder and the trvgo.us folder, and a test proves it. Listings of other folders are read-only and only report.\nDecisions: 0069 Frontend and backend folders: website/ and app/",
-   "session": "PM task call (746-261210222003)",
-   "returned": "Returned to the queue Dec 10, 21:29 UTC: PM task call (746-261210212729) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:22 UTC: PM task call (746-261210222003) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "hold": "",
    "design_due": [],
@@ -7045,16 +7077,16 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (763-261210222001)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:22 UTC: PM task call (763-261210222001) was silent on it.",
    "help": [],
    "lane": "customer-service-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
-   "hold": "Still missing: a goal",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -9256,8 +9288,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (838-261210222002)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:22 UTC: PM task call (838-261210222002) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -9265,9 +9297,29 @@
    "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 838 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/838/838-261210222002-1280.png design/mockups/838/838-261210222002-390.png design/mockups/838/838-261210222002.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 838 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/838/838-261210222002-1280.png design/mockups/838/838-261210222002-390.png design/mockups/838/838-261210222002.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 838 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/838/838-261210222002-1280.png design/mockups/838/838-261210222002-390.png design/mockups/838/838-261210222002.html) for the simplicity veto and the brand's voice; record it: queue.py design 838 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/838/838-261210222002-1280.png design/mockups/838/838-261210222002-390.png design/mockups/838/838-261210222002.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 838 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/838/838-261210222002-1280.png design/mockups/838/838-261210222002-390.png design/mockups/838/838-261210222002.html) for the admin page as staff see it; record it: queue.py design 838 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -13780,16 +13832,16 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1015-261210222007)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:22 UTC: PM task call (1015-261210222007) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14213,8 +14265,38 @@
    }
   ],
   "untyped": {
-   "count": 704,
+   "count": 709,
    "last_day": [
+    {
+     "record": 6871,
+     "ticket": 838,
+     "kind": "incident",
+     "words": "R6: PM task call (838-261210222002) · task #838 · 2026-12-10 22:22 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6866,
+     "ticket": 1015,
+     "kind": "incident",
+     "words": "R6: PM task call (1015-261210222007) · task #1015 · 2026-12-10 22:22 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 6862,
+     "ticket": 746,
+     "kind": "incident",
+     "words": "R6: PM task call (746-261210222003) · task #746 · 2026-12-10 22:22 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6859,
+     "ticket": 273,
+     "kind": "incident",
+     "words": "R6: PM task call (273-261210222003) · task #273 · 2026-12-10 22:22 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6851,
+     "ticket": 763,
+     "kind": "incident",
+     "words": "R6: PM task call (763-261210222001) · task #763 · 2026-12-10 22:22 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 6840,
      "ticket": 711,
@@ -14304,36 +14386,6 @@
      "ticket": 1013,
      "kind": "incident",
      "words": "R6: PM task call (1013-261210220512) · task #1013 · 2026-12-10 22:07 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 6725,
-     "ticket": 1012,
-     "kind": "incident",
-     "words": "R6: PM task call (1012-261210220506) · task #1012 · 2026-12-10 22:07 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 6720,
-     "ticket": 195,
-     "kind": "incident",
-     "words": "R6: PM task call (195-261210220502) · task #195 · 2026-12-10 22:07 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6699,
-     "ticket": 907,
-     "kind": "incident",
-     "words": "R6: PM task call (907-261210220228) · task #907 · 2026-12-10 22:04 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6686,
-     "ticket": 908,
-     "kind": "incident",
-     "words": "R6: PM task call (908-261210220008) · task #908 · 2026-12-10 22:02 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6676,
-     "ticket": 907,
-     "kind": "incident",
-     "words": "R6: PM task call (907-261210220003) · task #907 · 2026-12-10 22:01 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -14359,13 +14411,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2438,
+   "agent": 2449,
    "escalation": 96,
    "substitution": 505,
-   "person": 250,
+   "person": 251,
    "governance": 116
   },
-  "agent_share": 0.802,
+  "agent_share": 0.803,
   "days": [
    {
     "day": "2026-11-27",
@@ -14473,10 +14525,10 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2171,
+    "agent": 2182,
     "escalation": 96,
     "substitution": 237,
-    "person": 39,
+    "person": 40,
     "governance": 107
    }
   ],
@@ -14563,10 +14615,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2179,
+    "agent": 2190,
     "escalation": 46,
     "substitution": 346,
-    "person": 98,
+    "person": 99,
     "governance": 56
    },
    {
@@ -14964,10 +15016,10 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1985,
+    "agent": 1996,
     "escalation": 46,
     "substitution": 163,
-    "person": 30,
+    "person": 31,
     "governance": 49
    },
    {
