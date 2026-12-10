@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T20:00:36.207Z",
+ "at": "2026-12-10T20:02:42.101Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -1321,7 +1321,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO on strip()ed text) and writesData(sql)=changesData||seedsData, beside changesData.\nDbUpdates::all: add 'logged' (log() ok=1 and hash equals sha1 of the file); state 'run' only when logged, or schema-only (!writesData) with all checks present; unlogged data file with all tables present is 'notrun'; some present stays 'partial'; no checks stays 'unknown'.\n::ranAlready: same rule.\n::autoRun: the 'already there' clear follows that state; the catch on 1050/1060/1061/1091 clears only when !writesData(sql), else records ok=0 with the error and stops.\nsections.php::tv_admin_mod_dbupdates: edit only the intro paragraph: a file is cleared only by its own log entry (schema-only files also when all they make exist).\nNo migrations file is touched (the folder is not a file; no migration changes). Apply session adds the tools/ test running #284's case (data file, tables present, no log entry => runs) and writes the 0162 note. Follow-up: none.",
-   "session": "PM task call (42-261210195642)",
+   "session": "",
    "returned": "Returned to the queue Dec 10, 09:17 UTC: PM task call (42-261210091511) was silent on it.",
    "help": [],
    "lane": "",
@@ -1740,22 +1740,28 @@
    "was": "task",
    "why": "#8A7355 and location-scope.js:249 against brand.md §4",
    "source": "research/launch-plan-jan1-2026-11-26.md §4 C.6 · brand.md §4",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (85-261210200007)",
-   "returned": "",
+   "session": "PM task call (85-261210200212)",
+   "returned": "Returned to the queue Dec 10, 20:02 UTC: PM task call (85-261210200007) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal",
-   "design_due": [],
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 85 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
-   "late": true
+   "late": false
   },
   {
    "id": 86,
@@ -2209,22 +2215,28 @@
    "was": "task",
    "why": "Founder and attorney",
    "source": "research/launch-plan-jan1-2026-11-26.md §4 F.7 · legal-seed.php",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (113-261210200001)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 20:02 UTC: PM task call (113-261210200001) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal",
-   "design_due": [],
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 113 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
-   "late": true
+   "late": false
   },
   {
    "id": 118,
@@ -11528,6 +11540,18 @@
    "count": 560,
    "last_day": [
     {
+     "record": 5682,
+     "ticket": 113,
+     "kind": "incident",
+     "words": "R6: PM task call (113-261210200001) · task #113 · 2026-12-10 20:02 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 5673,
+     "ticket": 85,
+     "kind": "incident",
+     "words": "R6: PM task call (85-261210200007) · task #85 · 2026-12-10 20:02 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
      "record": 5659,
      "ticket": 822,
      "kind": "incident",
@@ -11634,18 +11658,6 @@
      "ticket": 685,
      "kind": "incident",
      "words": "R6: PM task call (685-261210193002) · task #685 · 2026-12-10 19:32 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 5465,
-     "ticket": 191,
-     "kind": "incident",
-     "words": "R6: PM task call (191-261210192501) · task #191 · 2026-12-10 19:27 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 5461,
-     "ticket": 790,
-     "kind": "incident",
-     "words": "R6: PM task call (790-261210192502) · task #790 · 2026-12-10 19:27 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -11671,13 +11683,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1807,
+   "agent": 1818,
    "escalation": 95,
    "substitution": 478,
    "person": 211,
    "governance": 115
   },
-  "agent_share": 0.759,
+  "agent_share": 0.76,
   "days": [
    {
     "day": "2026-11-27",
@@ -11785,7 +11797,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1540,
+    "agent": 1551,
     "escalation": 95,
     "substitution": 210,
     "person": 0,
@@ -11875,7 +11887,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1549,
+    "agent": 1560,
     "escalation": 45,
     "substitution": 323,
     "person": 68,
@@ -12276,7 +12288,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1355,
+    "agent": 1366,
     "escalation": 45,
     "substitution": 140,
     "person": 0,
