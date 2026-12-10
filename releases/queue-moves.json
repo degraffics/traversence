@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CFO reviewer (session_01CXLi5gZmy2b9eN4FmMnKCx)",
-   "id": 286,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): changes. Pass: estimate reserved before submit and refused past $50 month-to-date (handoffs/site-batch-286/build/app/lib/BatchRun.php:146-152); settled at real cost on fetch (handoffs/site-batch-286/build/app/lib/BatchRun.php:249); ai_batches is apart from the $40 ai_jobs; StagingGate::hold at handoffs/site-batch-286/build/app/lib/BatchRun.php:99,140; ticket required and on start/result notes; no QuickBooks path (R29). Fix before live: (1) handoffs/site-batch-286/build/app/lib/BatchRun.php:88 sums only status<>'failed', so timeout() (handoffs/site-batch-286/build/app/lib/BatchRun.php:203, 'reserve stays counted') drops a possibly-charged batch out of the cap; count failed rows that have a batch_id. (2) handoffs/site-batch-286/build/app/lib/BatchRun.php:155-160 marks any POST failure (incl. curl timeout, code 0) failed with cost 0 although the batch may exist at Anthropic: uncounted spend; keep the reserve unless the API refused with a 4xx. (3) handoffs/site-batch-286/build/app/lib/BatchRun.php:147-152 check-then-insert has no lock or transaction, so two concurrent submits both pass the cap; take a GET_LOCK or insert-then-recheck. (4) No retry/double-submit guard: no unique key on (ticket, jobs_path) and submit() never looks for an open row, so a retry sends a second batch (migration line 3-23, handoffs/site-batch-286/build/app/lib/BatchRun.php:132-153). (5) handoffs/site-batch-286/build/app/lib/BatchRun.php:153-161 a crash between POST and UPDATE leaves a 'sending' row tick() never reads (handoffs/site-batch-286/build/app/lib/BatchRun.php:171), no incident; reconcile it. (6) handoffs/site-batch-286/build/app/lib/BatchRun.php:249 UPDATE not guarded by status='sent', so overlapping ticks can double-record the result (no double spend). (7) handoffs/site-batch-286/build/app/lib/BatchRun.php:88 date('Y-m-01') is server-zone vs UTC created_at; use gmdate. No cancel path exists; none needed.",
-    "role": ""
-   },
-   "n": 979,
-   "at": "2026-12-04T02:19:37Z"
-  },
-  {
    "session": "Builder (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
    "id": 286,
    "record": {
@@ -4312,7 +4301,19 @@
    },
    "n": 1378,
    "at": "2026-12-10T00:36:15Z"
+  },
+  {
+   "session": "PM task call (11-261210003502)",
+   "id": 11,
+   "record": {
+    "kind": "end",
+    "body": "plan recorded",
+    "role": "PM task call",
+    "cost_usd": 0.5
+   },
+   "n": 1379,
+   "at": "2026-12-10T00:36:18Z"
   }
  ],
- "last_n": 1378
+ "last_n": 1379
 }
