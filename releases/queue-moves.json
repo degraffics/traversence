@@ -3,14 +3,6 @@
   {
    "session": "PM task call (99-261210195002)",
    "id": 99,
-   "scope": "app/lib/Guides.php::draftTick,ringOrder,publishesItself, app/lib/ContentTemplates.php",
-   "build_brief": "Today draftTick (Guides.php) drafts the next unwritten tier 4/5 place with the most listings, not in rings. Change: (1) new Guides::ringOrder($pdo): ring 0 = the zone guide (hub/geo_hub tiers 2-3), ring 1 = the ~13 micro-clusters (tier 4) inside the circle, ring 2 = 1A's towns (tier 5 under those clusters), then the rest; each ring's places busiest first. (2) draftTick's auto branch walks ringOrder and takes the first unwritten place, never a later ring while an earlier one has unwritten places; the min_listings floor still applies except the zone and clusters. (3) draftTick stops queuing when the month's AI spend is at the $40 cap (AiClient feature budget for guide_draft_auto), so spend stays inside it. (4) ContentTemplates.php: the Place guide template's applies gets 'rings' => [[2,3],[4],[5]] and auto_tiers widened to [2,3,4,5] so the zone is written; default saved to the template. Publishing is unchanged: autoPublish already self-publishes at score >= guide_publish threshold; set that to 70 only if the template differs (check, not assumed). Test: apply session adds tools/guide-tests/test_guide_rings.py (ring order, no later ring first, cap stop, score 70 publishes). Open: the live mirror has no marker for which towns are 1A (grep finds none); the apply session reads it from regions.md/decisions/0131 and uses the cluster list there. Follow-up: working sub-70 town guides is the Editorial Director's lane, not this release.",
-   "n": 3085,
-   "at": "2026-12-10T19:51:21Z"
-  },
-  {
-   "session": "PM task call (99-261210195002)",
-   "id": 99,
    "record": {
     "kind": "files",
     "body": "app/lib/Guides.php, app/lib/ContentTemplates.php",
@@ -4271,7 +4263,18 @@
    },
    "n": 3484,
    "at": "2026-12-10T20:57:20Z"
+  },
+  {
+   "session": "PM task call (106-261210205505)",
+   "id": 106,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 106-261210205505: asked \u00b7 Does #106's Done when include switching SES_MODE to live (Jason's call per decisions/0181's SES note), or only showing it in the Service register? The Founder decides, through the CEO. Please also confirm the two domains are via.traversence.com and send.traversence.com (decisions/0137). (cost $0.11) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48645411531",
+    "role": "PM task call"
+   },
+   "n": 3485,
+   "at": "2026-12-10T20:57:24Z"
   }
  ],
- "last_n": 3484
+ "last_n": 3485
 }
