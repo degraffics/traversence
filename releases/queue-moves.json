@@ -1,21 +1,6 @@
 {
  "moves": [
   {
-   "id": 218,
-   "record": {
-    "kind": "result",
-    "body": "Batch msgbatch_018yMpdyikDMUdUUUwe1wDQE ended 2026-12-04T02:46:53.204445+00:00. Cost for this ticket's jobs: $0.1000. BLANK: 0.\nOutput: research/ai-results/0182-releases/retake-410/cto-t4-218.md.\n[cto-t4-218] VERDICT: CHANGES\n\nPass:\n- (1) New look only. `retake` (BeforeAfter.php, retake body) requires `$v['phase'] === 'after-done'`, a verdict of pass or block (so never 'incomplete', 'waiting' or 'before-done'), a non-empty run URL, and a run URL not already in the item's detail. The tests cover each case (retake-410.php lines 33-40).\n- (2) Block withdraws. It goes through `Releases::checkedByAdvocates`, whose `ok === false` branch calls `selfWithdraw` and opens the ticket (Releases.php, checkedByAdvocates).\n- (3) Gates. A pass reaches `autoPublish`, which applies the pause (`held`), `agentGate`, `r"
-   },
-   "spend": {
-    "channel": "batch",
-    "usd": 0.1,
-    "note": "batch msgbatch_018yMpdyikDMUdUUUwe1wDQE"
-   },
-   "session": "Batch (msgbatch_018yMpdyikDMUdUUUwe1wDQE)",
-   "n": 1004,
-   "at": "2026-12-04T02:46:57Z"
-  },
-  {
    "session": "CTO (5) (system agent, batch msgbatch_018yMpdyikDMUdUUUwe1wDQE)",
    "id": 218,
    "record": {
@@ -4306,7 +4291,15 @@
    },
    "n": 1403,
    "at": "2026-12-10T00:41:25Z"
+  },
+  {
+   "session": "PM task call (11-261210004003)",
+   "id": 11,
+   "scope": "app/lib/ControlLedger.php::counts, app/lib/crawler/OpenLoads.php::batch,geofabrikBatch",
+   "build_brief": "OpenLoads::batch: init $touched before the loop; add rows fold() merged go to skipped; listed rows (same/covered) still stage (R11) but count only in listed, so staged=(staged+auto_imported)-listed floored 0; rows sent minus those stage() took (incl. its already_known list) go to skipped, so received = listed+closed+staged+skipped. Reply keys and open_loads insert unchanged. geofabrikBatch: cap kept at seen. ControlLedger::counts: add a loads-receipt branch beside the W0 one when the answer has seen and staged: stored=listed, updated=closed, review=staged, refused=skipped, receipt=true; geofabrik {seen,kept}: stored=kept, refused=seen-kept. website/api/crawl/loads.php relays the answer, no change, so left out of scope. Draft answers: (1) yes, the apply session adds tools/control-board-tests/loads-receipt.php modelled on the W0 receipt test, asserting counts add up for 100 received/80 accounted. Follow-up: the over-2000-rows mismatch stays as is, a later ticket.",
+   "n": 1404,
+   "at": "2026-12-10T00:41:30Z"
   }
  ],
- "last_n": 1403
+ "last_n": 1404
 }
