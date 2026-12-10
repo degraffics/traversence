@@ -4,19 +4,6 @@
    "new": {
     "gauge": "area:control-board",
     "priority": "1",
-    "due": "2026-12-04",
-    "what": "Staging's nightly full pass fails 3 nights running: illegal mix of collations at StagingSync.php:608",
-    "why": "Live harm (R5). Control Board alarm 2061, 2026-12-04 09:15 UTC (Jason's screenshot): 'Uncaught PDOException: SQLSTATE[HY000]: General error: 1267 Illegal mix of collations (utf8mb4_general_ci,IMPLICIT) and (utf8mb4_unicode_ci,IMPLICIT) for operation = in app/lib/StagingSync.php:608', 3 failures in a row. Fix at the cause: one collation across the compared columns (migration, safe twice, R34), or an explicit COLLATE on the comparison; plus a check that flags mixed collations before a job breaks.",
-    "done_when": "The nightly full pass runs clean; alarm 2061 clears on its next good run; a check covers mixed collations"
-   },
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "n": 1051,
-   "at": "2026-12-04T16:20:49Z"
-  },
-  {
-   "new": {
-    "gauge": "area:control-board",
-    "priority": "1",
     "due": "2026-12-05",
     "what": "The Work queue tells the truth: no 'Working' row without a live worker; intake drafts don't sit 'being talked through' for days",
     "why": "Jason, 2026-12-04: 'not being able to see progress is an issue... I want to know for certain what is happening.' His screenshot of /admin/config/control: 'Active now 36 \u00b7 a session is working on it' with rows such as #77 Working 6 d and #158 Working 2 d, while those sessions are archived; 7 new tickets (#2-#13) 'Being talked through, not queued' since Dec 3; 'Today's batch: No batch from the session manager today' (the session manager no longer makes batches under 0182). decisions/0182 Settled 7 (reconciliation) and 6 (progress). Each row shows its real worker (agent step, task call, batch job, or none) and its last real event; a claim whose session has ended is returned at once; an intake draft idle 1 h is chased by the PM; retired lines (Today's batch) leave the page.",
@@ -4247,7 +4234,18 @@
    },
    "n": 1450,
    "at": "2026-12-10T00:56:05Z"
+  },
+  {
+   "session": "PM task call (22-261210005502)",
+   "id": 22,
+   "record": {
+    "kind": "result",
+    "body": "scope and brief set; control-console limited to tv_cb_wq_page",
+    "role": "PM task call"
+   },
+   "n": 1451,
+   "at": "2026-12-10T00:56:07Z"
   }
  ],
- "last_n": 1450
+ "last_n": 1451
 }
