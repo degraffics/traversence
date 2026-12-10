@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T21:27:13.825Z",
+ "at": "2026-12-10T21:28:31.771Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -18,9 +18,33 @@
    "at_utc": "2026-11-25T01:18:19Z"
   },
   {
+   "id": 51,
+   "what": "Audit cron callers of Access::can() (it returns true with no staff session)",
+   "owner": "system · Project Manager",
+   "tier": 2,
+   "offered_utc": "2026-12-10T21:22:49Z",
+   "at_utc": "2026-11-25T17:57:21Z"
+  },
+  {
    "id": 82,
    "what": "Repair the path checker: the sign-in selector and the staff two-step (C.2)",
    "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-10T21:05:03Z",
+   "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
+   "id": 89,
+   "what": "New paths in paths.mjs: each 1A town, the Shop, plan-buy and Marketplace-buy (C.3)",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-10T21:05:03Z",
+   "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
+   "id": 99,
+   "what": "Guides in rings: the zone, the ~13 cluster guides, then 1A's towns, inside the $40 cap (E.1)",
+   "owner": "system · Project Manager",
    "tier": null,
    "offered_utc": "2026-12-10T21:05:03Z",
    "at_utc": "2026-11-28T15:00:08Z"
@@ -1499,16 +1523,18 @@
    "ticket": "work",
    "stage": "building",
    "tier": 2,
-   "build_brief": "",
-   "session": "PM task call (51-261210212502)",
-   "returned": "Returned to the queue Dec 10, 21:22 UTC: PM task call (51-261210212001) was silent on it.",
+   "build_brief": "1) app/admin/Access.php::who,can,canAs: with no staff session on the CLI, who() stops reading the Founder; a scheduled job names its level once (new Access::actAs(level,dept) set in the script, cleared after) and can() then runs as canAs for it, never above executive. 2) app/lib/SystemStart.php::can, app/lib/Preflight.php::can, app/lib/ClientOrders.php::canRelease, app/lib/StagingSite.php::canManage: each CLI path gets a named level (executive for config.automation/config.preflight; staff-fin for release_unpaid; staging stays Founder-only so a job is refused). 3) app/lib/Releases.php::can: drop the PHP_SAPI==='cli' => true shortcut; a job passes only its named level, and the four perms stay Founder-only unless Permissions grants. 4) Audit list for the ticket record: every Scheduler::AUTO script (e.g. system_start_tick, preflight_tick, releases_tick, staging_*_tick, work_orders_tick, qb_orders_tick, team_tick) that reaches an Access::can caller, each with its level; Pulse, Operations, Blocks, VendorBills, ControlBoard, RecordFiles are admin-page callers, left as is. 5) Test (apply session adds tools/ one, e.g. access-cron-tests): Access::$cliTest=true with no session gives can()=false; actAs('executive','') passes config.preflight but refuses config.staging; Releases::can refuses with no named level. Follow-up: callers in lib/Pulse.php and admin consoles via cron paths if the audit finds any.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 21:27 UTC: PM task call (51-261210212502) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T21:22:49Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -1848,11 +1874,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #89: New paths in paths.mjs: each 1A town, the Shop, plan-buy and Marketplace-buy (C.3)\nWhy: No test moves real money: sandbox only (source: research/launch-plan-jan1-2026-11-26.md §4 C.3 · tools/path-checker-tests/buy-runners.mjs)\nGoal: Gate 2 of research/launch-plan-jan1-2026-11-26.md §3 (new paths pass: one per 1A town, plus Shop, plan-buy, Marketplace-buy in the sandbox) via §4 C.3; protects launch readiness (decisions/0145 §2, 0181 Launch Checklist) and R29 (no test moves real money)\nDone when: paths.mjs holds a path for each 1A town (eat, stay, see, read its guide), the Shop, plan-buy and Marketplace-buy (sandbox only, never real money); they run on the live site and fail honestly until they pass.\nDecisions: 0145 The Site Audit and Phased Releases; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (89-261210212503)",
-   "returned": "Returned to the queue Dec 10, 18:57 UTC: PM task call (89-261210185502) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 21:27 UTC: PM task call (89-261210212503) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "hold": "",
    "design_due": [],
@@ -2038,12 +2064,12 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Today draftTick (Guides.php) drafts the next unwritten tier 4/5 place with the most listings, not in rings. Change: (1) new Guides::ringOrder($pdo): ring 0 = the zone guide (hub/geo_hub tiers 2-3), ring 1 = the ~13 micro-clusters (tier 4) inside the circle, ring 2 = 1A's towns (tier 5 under those clusters), then the rest; each ring's places busiest first. (2) draftTick's auto branch walks ringOrder and takes the first unwritten place, never a later ring while an earlier one has unwritten places; the min_listings floor still applies except the zone and clusters. (3) draftTick stops queuing when the month's AI spend is at the $40 cap (AiClient feature budget for guide_draft_auto), so spend stays inside it. (4) ContentTemplates.php: the Place guide template's applies gets 'rings' => [[2,3],[4],[5]] and auto_tiers widened to [2,3,4,5] so the zone is written; default saved to the template. Publishing is unchanged: autoPublish already self-publishes at score >= guide_publish threshold; set that to 70 only if the template differs (check, not assumed). Test: apply session adds tools/guide-tests/test_guide_rings.py (ring order, no later ring first, cap stop, score 70 publishes). Open: the live mirror has no marker for which towns are 1A (grep finds none); the apply session reads it from regions.md/decisions/0131 and uses the cluster list there. Follow-up: working sub-70 town guides is the Editorial Director's lane, not this release.",
-   "session": "PM task call (99-261210212503)",
-   "returned": "Returned to the queue Dec 10, 19:52 UTC: PM task call (99-261210195002) was silent on it.",
+   "build_brief": "Guides.php: new ringOrder($pdo) returns places as [key,ring,listings], busiest first per ring: ring0 zone (tiers 2-3), ring1 busiest tier-4 clusters (up to applies ring1_max, default 13), ring2 tier-5 towns under ring-1 clusters, ring3 the rest. draftTick auto branch walks ringOrder, takes the first unwritten place of the earliest ring, never a later ring; min_listings floor skipped for rings 0-1; stops when aiOn(guide_draft_auto) says the month's cap is reached (no new money number in code, R36). publishesItself: unchanged unless guide_publish setting isn't the 70 score; check, don't assume. ContentTemplates.php placeGuide applies gets rings [[2,3],[4],[5]], auto_tiers [2,3,4,5], ring1_max 13; Guides::template merges code defaults, so no migration. Q (which towns are 1A): the mirror has no 1A marker, so ring 2 is all towns under ring-1 clusters (superset, stops at the cap); narrowing to 1A via regions.md is a follow-up. Test: apply session adds tools/guide-tests/test_guide_rings.py (ring order, no later ring early, zone/cluster floor exempt, stop at cap).",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 21:27 UTC: PM task call (99-261210212503) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "hold": "",
    "design_due": [],
@@ -4880,13 +4906,13 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (690-261210212502)",
-   "returned": "",
+   "session": "PM task call (690-261210212728)",
+   "returned": "Returned to the queue Dec 10, 21:27 UTC: PM task call (690-261210212502) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a decision attached (or \"No decision applies\") · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -6509,13 +6535,13 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "",
-   "session": "PM task call (746-261210212501)",
-   "returned": "",
+   "session": "PM task call (746-261210212729)",
+   "returned": "Returned to the queue Dec 10, 21:27 UTC: PM task call (746-261210212501) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a decision attached (or \"No decision applies\") · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "Tier 3: its lane manager triages it first (decisions/0180 §1)",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -9154,28 +9180,38 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (837-261210212533)",
-   "returned": "Returned to the queue Dec 10, 21:25 UTC: PM task call (837-261210212321) was silent on it.",
+   "session": "PM task call (837-261210212824)",
+   "returned": "Returned to the queue Dec 10, 21:28 UTC: PM task call (837-261210212533) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a new mockup with the changes the Editorial Director (12) asked for: Voice: replace jargon with plain words. Section heading 'Flapping: raised again' becomes 'Came back'; 'quiet clock runn…, a new mockup with the changes the Editor (26) asked for: Words: 'Flapping', 'raised' and 'quiet clock' are insider terms; use 'came back' and 'clear'. State 3 shows an unfilled…, a new mockup wi",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editorial Director (12)'s changes: Voice: replace jargon with plain words. Section heading 'Flapping: raised again' becomes 'Came back'; 'quiet clock running' becomes 'Waiting a day to be sure'. The pill 'Clear for 3 h 10 min; closes after 24 h' becomes 'Clear for 3 h 10 min. Closes after a full day clear.' Drop 'never a stream' from state 1's note."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/837/837-261210212533-1280.png design/mockups/837/837-261210212533-390.png design/mockups/837/837-261210212533.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 837 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Words: 'Flapping', 'raised' and 'quiet clock' are insider terms; use 'came back' and 'clear'. State 3 shows an unfilled '[close date, time zone]'; show a real value in the data-tv-time format. Pill text at .75rem is small for status text; raise it to at least 13px. Contrast on the meta text and pills passes."
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/837/837-261210212533-1280.png design/mockups/837/837-261210212533-390.png design/mockups/837/837-261210212533.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 837 review --role cognitive-load --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff view: state 4 (Stopped) shows no ticket link, so staff cannot reach the thread where the Data manager works; add 'Ticket #837' as in state 1. Also name who owns the next step in state 4 ('open for the Data manager'). The rest is clear for staff."
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/837/837-261210212533-1280.png design/mockups/837/837-261210212533-390.png design/mockups/837/837-261210212533.html) for the simplicity veto and the brand's voice; record it: queue.py design 837 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/837/837-261210212533-1280.png design/mockups/837/837-261210212533-390.png design/mockups/837/837-261210212533.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 837 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/837/837-261210212533-1280.png design/mockups/837/837-261210212533-390.png design/mockups/837/837-261210212533.html) for the admin page as staff see it; record it: queue.py design 837 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -13345,8 +13381,44 @@
    }
   ],
   "untyped": {
-   "count": 674,
+   "count": 680,
    "last_day": [
+    {
+     "record": 6520,
+     "ticket": 837,
+     "kind": "incident",
+     "words": "R6: PM task call (837-261210212533) · task #837 · 2026-12-10 21:28 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6508,
+     "ticket": 89,
+     "kind": "incident",
+     "words": "R6: PM task call (89-261210212503) · task #89 · 2026-12-10 21:27 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 6505,
+     "ticket": 99,
+     "kind": "incident",
+     "words": "R6: PM task call (99-261210212503) · task #99 · 2026-12-10 21:27 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 6500,
+     "ticket": 51,
+     "kind": "incident",
+     "words": "R6: PM task call (51-261210212502) · task #51 · 2026-12-10 21:27 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 6494,
+     "ticket": 746,
+     "kind": "incident",
+     "words": "R6: PM task call (746-261210212501) · task #746 · 2026-12-10 21:27 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6485,
+     "ticket": 690,
+     "kind": "incident",
+     "words": "R6: PM task call (690-261210212502) · task #690 · 2026-12-10 21:27 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 6475,
      "ticket": 837,
@@ -13430,42 +13502,6 @@
      "ticket": 82,
      "kind": "incident",
      "words": "R6: PM task call (82-261210212003) · task #82 · 2026-12-10 21:21 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 6391,
-     "ticket": 837,
-     "kind": "incident",
-     "words": "R6: PM task call (837-261210211748) · task #837 · 2026-12-10 21:20 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6384,
-     "ticket": 700,
-     "kind": "incident",
-     "words": "0182: ticket #700 · task #700 · 2026-12-10 21:20 UTC · No activity for 4.2 hours at Planning (Priority 2: its stall tim…"
-    },
-    {
-     "record": 6383,
-     "ticket": 771,
-     "kind": "incident",
-     "words": "0182: ticket #771 · task #771 · 2026-12-10 21:20 UTC · No activity for 12.8 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 6371,
-     "ticket": 769,
-     "kind": "decision",
-     "words": "Draft check: questions — It asks 1 question(s): None blocking. Assumption to verify: `ai_batches.ticket` exists (TeamRu…"
-    },
-    {
-     "record": 6366,
-     "ticket": 837,
-     "kind": "incident",
-     "words": "R6: PM task call (837-261210211502) · task #837 · 2026-12-10 21:17 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6356,
-     "ticket": 765,
-     "kind": "incident",
-     "words": "R6: PM task call (765-261210211501) · task #765 · 2026-12-10 21:16 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -13491,13 +13527,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2214,
+   "agent": 2236,
    "escalation": 96,
    "substitution": 491,
    "person": 237,
    "governance": 116
   },
-  "agent_share": 0.79,
+  "agent_share": 0.792,
   "days": [
    {
     "day": "2026-11-27",
@@ -13605,7 +13641,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1947,
+    "agent": 1969,
     "escalation": 96,
     "substitution": 223,
     "person": 26,
@@ -13695,7 +13731,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1955,
+    "agent": 1977,
     "escalation": 46,
     "substitution": 333,
     "person": 87,
@@ -14096,7 +14132,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1761,
+    "agent": 1783,
     "escalation": 46,
     "substitution": 150,
     "person": 19,
