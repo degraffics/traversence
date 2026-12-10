@@ -131,6 +131,11 @@ $as = $call(66, 'apply', '66-1'); $out(66, $as, '66-1', 'failed', 'RESULT: fail 
 $r66 = $pdo->query("SELECT stage, rel FROM control_gauge_tasks WHERE id = 66")->fetch(PDO::FETCH_ASSOC);
 $t('… a failed apply whose zip is on main (nothing said) keeps its stage and release', $r66['stage'] === 'implementation' && $r66['rel'] === 'other-66.zip', $r66);
 $t('… the apply brief says the zip counts only once on main', str_contains(TaskCall::briefFrom(['id' => 6, 'what' => 'x', 'goal' => '', 'done_when' => ''], 'apply', null, [], '6-1', TaskCall::AS_PREFIX . '6-1)', "a goal\n"), 'It counts only once the zip is on main'));
+// ---- G23 (#372): the apply session updates an existing test that asserts what the draft replaces; it doesn't redraft for it
+$ab = TaskCall::briefFrom(['id' => 372, 'what' => 'Staging collation', 'goal' => '', 'done_when' => ''], 'apply', null, ['app/lib/StagingSync.php'], '372-1', TaskCall::AS_PREFIX . '372-1)', "a goal\n");
+$t('G23: the apply brief says an existing test under tools/ that asserts the replaced behaviour is updated by the apply session', str_contains($ab, 'an existing test under tools/ that asserts what the draft replaces') && str_contains($ab, 'never ask for a redraft for it'));
+$t('… it ends fail only on the draft\'s own fault, and the brief still ends with its Result line', str_contains($ab, 'End RESULT: fail only when the draft\'s own behaviour is wrong') && str_contains($ab, '- Result line: the very last line'));
+$t('… only the apply brief says it', !str_contains(TaskCall::briefFrom(['id' => 372, 'what' => 'x', 'goal' => '', 'done_when' => ''], 'verify', null, [], '372-2', TaskCall::AS_PREFIX . '372-2)'), 'Tests are yours'));
 
 // ---- G20: the fence
 $t('fenceWhy: the Founder\'s ticket gets no apply, scope, collect or approve call; a verify of what is live still runs', TaskCall::fenceWhy('apply', 'A build reached a public page', 'build') !== '' && TaskCall::fenceWhy('scope', 'x', '') !== '' && TaskCall::fenceWhy('collect', 'x', '') !== '' && TaskCall::fenceWhy('verify', 'x', '') === '');

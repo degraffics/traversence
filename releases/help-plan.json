@@ -848,7 +848,7 @@
    ],
    "done_check": "#372's next apply updates collation.php's two checks and sends (or ends on a real fault of the draft), and the brief test passes.",
    "returns_to_pm": "#372's help request is answered by that session citing the release.",
-   "state": "open: found by Help intake r3 (session_01CXLi5iC3aHT6oeNnvJojrW)",
+   "state": "taken: session_01CXLi5kDAqU1vobMimM3cX6 (the CEO dispatch of 2026-12-10 ~21:25 UTC)",
    "order": 23,
    "route": "build session(s) by plan"
   },
@@ -916,6 +916,122 @@
    "state": "done: #518 (site: TaskCall::machinery 'live-read-empty', Corrections::TYPES, onReaderFault: one ticket for the Release & QA lead, no retry, not counted) and PR #2209 after Live (live-read.mjs exit 2, pm-task.yml ok=2, outcome.py MACHINERY_READER). Ticket #925.",
    "order": 25,
    "route": "build session(s) by plan"
+  },
+  {
+   "also": [],
+   "existing_tickets": [
+    628
+   ],
+   "route": "build session(s) by plan",
+   "returns_to_pm": "No ticket waits on it; recorded on #628.",
+   "group": "G26",
+   "name": "Release-watch tickets go to the Project Manager, not the Release & QA lead",
+   "tickets": [],
+   "cause": "ReleaseWatch::ticket sets its owner (the Release & QA Engineering Lead) only WHERE owner IS NULL OR owner = '', but GaugeTasks::add now fills 'system · Project Manager' first, so every release-watch ticket (sync not started, mismatch, late sync, stuck or withdrawn release) stays with the PM.",
+   "verified": "ReleaseWatch.php 417 and GaugeTasks::add in the live mirror (Sync 21:11 UTC dc0bb81); tools/release-watch-tests/watch.php fails the same 2 owner checks on the live code (handoffs/2026-12-10-help-g21b-g22-g24-g25.md).",
+   "fix": "ReleaseWatch::ticket treats an owner starting 'system' as empty, as TaskCall::onReaderFault does (owner LIKE 'system%'); watch.php's owner checks pass.",
+   "tier": null,
+   "size": "one short session: one line in ReleaseWatch.php",
+   "files": [
+    "app/lib/ReleaseWatch.php::ticket"
+   ],
+   "decisions": [
+    "decisions/0182 §2",
+    "R0"
+   ],
+   "done_check": "watch.php 45/45 on MariaDB; the next release-watch ticket's owner is the Release & QA lead.",
+   "state": "open: found by session_01CXLi5kWLxGcQ1Qj2yXz5SQ",
+   "order": 26
+  },
+  {
+   "also": [],
+   "existing_tickets": [
+    628
+   ],
+   "route": "build session(s) by plan",
+   "returns_to_pm": "No ticket waits on it; recorded on #628.",
+   "group": "G27",
+   "name": "A live release waits up to 21 minutes for its byte check: releases_tick's line drifted to */21 and the sync's end isn't an event",
+   "tickets": [],
+   "cause": "BeforeAfter::tickPace remembers the pace it last set (site_release_settings tick_pace) and returns at once when it matches, never re-reading the cron line, so a line changed elsewhere (*/21 on the Scheduled tasks page) is never put back, even while a release is in flight; and the 3-way sync's commit is not an event the site hears: the byte check waits for releases_tick's next run (R38: events, not timers).",
+   "verified": "BeforeAfter.php 402-421, releases_tick.php 29, releases-pull.php in the live mirror (Sync 21:11 UTC); the handoff's 21:00 run that moved nothing; sync.yml (traverse-3way-sync) has no ping after its commit.",
+   "fix": "(1) tickPace re-reads the live line whenever it wants 'minute' and the line isn't at it (a remembered pace is no proof); (2) /api/releases-pull.php also runs ReleaseWatch::tick, so a ping byte-checks at once; (3) the 3-way sync workflow pings /api/releases-pull.php after it commits a Sync, so the byte check follows the sync's end (event), and releases_tick stays the backstop.",
+   "tier": null,
+   "size": "one session: BeforeAfter.php, releases-pull.php (site release); sync.yml (traverse-3way-sync main)",
+   "files": [
+    "app/lib/BeforeAfter.php::tickPace",
+    "website/api/releases-pull.php",
+    "traverse-3way-sync .github/workflows/sync.yml"
+   ],
+   "decisions": [
+    "R38",
+    "decisions/0159 §5",
+    "#200 (ReleaseWatch)"
+   ],
+   "done_check": "A release goes Live, byte-checked within a minute or two of its Sync commit (its sw: row's checked time); tickPace's test puts a drifted line back.",
+   "state": "open: found by session_01CXLi5kWLxGcQ1Qj2yXz5SQ",
+   "order": 27
+  },
+  {
+   "also": [],
+   "existing_tickets": [
+    628
+   ],
+   "route": "build session(s) by plan",
+   "returns_to_pm": "No ticket waits on it; recorded on #628.",
+   "group": "G28",
+   "name": "The runners' Playwright install fails on some ubuntu-26.04 images, and its retries hold apt's lock",
+   "tickets": [],
+   "cause": "On runner images provisioned by 20261207.648 (ubuntu-26.04 20261207.23.1), apt-get update reached only packages.microsoft.com, not the Ubuntu archive, so 'npx playwright install --with-deps' couldn't find the font packages (fonts-unifont, xfonts-cyrillic, fonts-freefont-ttf…) and exited 1; the same image elsewhere fetched the archive and passed. beforeafter.yml's retry loop runs it under 'timeout', which can kill apt mid-install and leave the dpkg lock, so the retries in the same job fail too.",
+   "verified": "beforeafter runs 48575613534 and 48567484418 (step 'Playwright and Chromium'), live-read run 48642148895: 'E: Unable to locate package fonts-unifont' after an apt update that listed only packages.microsoft.com; live-read run of 21:13 UTC on the same image passed with the archive fetched.",
+   "fix": "One installer, tools/page-audit/pw-install.sh, used by beforeafter, live-read, pm-task, search-probe and site-checks: npm install playwright, then 'playwright install --with-deps chromium' once; when the deps step fails it installs the browser without deps (the runner image already carries Chromium's libraries; the fonts are only fallbacks) and says so; no 'timeout' around apt, and it waits for apt's lock instead of failing on it.",
+   "tier": null,
+   "size": "one short session: a script and five workflow lines (main, no site release)",
+   "files": [
+    "tools/page-audit/pw-install.sh",
+    ".github/workflows/beforeafter.yml",
+    ".github/workflows/live-read.yml",
+    ".github/workflows/pm-task.yml",
+    ".github/workflows/search-probe.yml",
+    ".github/workflows/site-checks.yml"
+   ],
+   "decisions": [
+    "R7",
+    "R38"
+   ],
+   "done_check": "A live read and a before-and-after look pass on a runner whose apt sees only packages.microsoft.com (the fallback line in the log).",
+   "state": "open: found by session_01CXLi5kWLxGcQ1Qj2yXz5SQ",
+   "order": 28
+  },
+  {
+   "also": [],
+   "existing_tickets": [
+    628
+   ],
+   "route": "build session(s) by plan",
+   "returns_to_pm": "No ticket waits on it; recorded on #628.",
+   "group": "G29",
+   "name": "A session's new ticket loses its goal, so the Planning gate refuses its stage moves (#921, #924, #925)",
+   "tickets": [
+    921,
+    924,
+    925
+   ],
+   "cause": "queue.py new writes the goal as 'goal'; GaugeTasks::fromGit uses 'goal' only to find a parent goal ticket (area:goals with that title) and sets the ticket's goal field from 'goal_words' alone, so a session's ticket is made with no goal: the Planning gate holds it ('Still missing: a goal') and refuses the session's stage moves (moves 3523, 3534 and their pairs), and the PM can't move it either.",
+   "verified": "build-requests.json 21:28 UTC: #921, #924, #925 at Planning, hold 'Still missing: a goal', releases named; GaugeTasks.php fromGit's new-ticket branch (live mirror Sync 21:11 UTC); queue.py new.",
+   "fix": "queue.py new also writes 'goal_words' (the goal's words), so the ticket gets its goal and the parent match still works; a test in tools/page-audit; goal moves for #921, #924, #925 (and any other session ticket made this way that is held for its goal), then their stage moves.",
+   "tier": null,
+   "size": "one short session: queue.py and its test (main, no site release); queue moves",
+   "files": [
+    "tools/page-audit/queue.py"
+   ],
+   "decisions": [
+    "#618 item 10 (5)",
+    "R3a"
+   ],
+   "done_check": "#921, #924, #925 leave Planning; a new ticket from queue.py new shows its goal on the site.",
+   "state": "open: found by session_01CXLi5kWLxGcQ1Qj2yXz5SQ",
+   "order": 29
   }
  ],
  "tickets": [
