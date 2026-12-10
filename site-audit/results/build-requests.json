@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T01:37:34.233Z",
+ "at": "2026-12-10T02:05:27.596Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -227,10 +227,10 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Diagnose (#4, 0171): one item's dependencies tested outside in; first failing step offers its fix. (1) app/lib/ControlDiagnose.php (new): steps(PDO,id) orders ControlRegister::dependsOn (services/workers, then nd: needs) outside in with each line's stored Preflight::results state (no live calls); first() returns the first non-ok step with its fix from ServiceHealth::fixOf / ControlAlarms::fixOf (R26, never a dead end), or Next when all ok. (2) app/lib/ControlRegister.php::dependsOn: append the item's own line as the last step only when it has none; order for existing callers unchanged. (3) app/admin/control-console.php::tv_cb_alarms,tv_cb_diagnose: tv_cb_alarms adds a Diagnose button to each issue (opens from any issue) next to its fix; new tv_cb_diagnose renders the steps one task at a time (R23), the failing step with its fix button, using the existing data-cb='check' action to re-test a step, so admin/api.php needs no change. (4) website/js/admin-control.js: open the Diagnose panel from the button, re-render the step after a check, show the next step on ok (no browser dialogs, R24). (5) app/ui/faq.md: a visitor-view line for Diagnose. Test: apply session adds tools/control-board-tests/diagnose-steps.php (order outside in, first failing step has a fix, all-ok gives Next, item with no deps gets its own line). Follow-up: Diagnose from the Modules page and a deep check beyond stored results are left to a later ticket. Earlier draft questions: none on file; control-console.php (370 KB) is carried by the two named functions only.",
+   "build_brief": "Diagnose (#4, 0171): one item's dependencies tested outside in; first failing step offers its fix. (1) app/lib/ControlDiagnose.php (new): steps(PDO,id) orders ControlRegister::dependsOn (services/workers, then needs) outside in, each with its stored Preflight::results state (no live calls); first() returns the first non-ok step with its fix from ServiceHealth::fixOf/ControlAlarms::fixOf (R26), or Next when all ok. (2) ControlRegister::dependsOn: append the item's own line last only when it has none; existing order unchanged. (3) control-console.php::tv_cb_alarms adds a Diagnose button per issue (next to its fix) opening the steps in a Peek drawer (data-peek-frame, R24); new tv_cb_diagnose (beside tv_cb_alarms) renders the steps as one task at a time, first failing one with its fix button (R23). Left out: faq.md (524 KB, can't be named as functions) and website/js/admin-control.js (the drawer needs no new JS): follow-up tickets for the R16 FAQ entry. Test: apply session adds tools/control-board-tests/diagnose-steps.php (order outside in, first failing step, all-ok gives Next, dependsOn order unchanged).",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 01:17 UTC: PM task call (4-261210011502) was silent on it.",
-   "draft_review": false,
+   "returned": "Returned to the queue Dec 10, 01:42 UTC: PM task call (4-261210014002) was silent on it.",
+   "draft_review": true,
    "help": [
     "Help request (the Project Manager, from run #660, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #4: Diagnose: a step-by-step process in Diagnostics, from one item's dependencies, from the outside in\nStage: Building, idle 9 days. Priority 2. Lane: Project Manager.\nIts gate still needs: its release named.\nIts Unstick ticket, task #331, is idle too.\nDecisions attached: 0171.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else. (no task call: not built yet: it is in building, and a verify call is only for a Live ticket (Implementation or Confirmation), #369.)",
     "Help request (the Project Manager, from run #1984, for a session):  (no task call: not built yet: it is in building, and a verify call is only for a Live ticket (Implementation or Confirmation), #369.)"
@@ -1496,7 +1496,8 @@
     "Help request (the Project Manager, from run #657, for a session):  (no task call: not built yet: it is in building, and a verify call is only for a Live ticket (Implementation or Confirmation), #369.)",
     "Help request (the Project Manager, from run #700, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #48: The order page at 390: Files and versions, Shipping\nStage: Building, idle 2 days. Priority 2. Lane: Editorial Director.\nIts gate still needs: its release named.\nIts Unstick ticket, task #452, is idle too.\nDecisions attached: 0127.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else. (no task call: not built yet: it is in building, and a verify call is only for a Live ticket (Implementation or Confirmation), #369.)",
     "Help request (the Project Manager, from run #768, for a session):  (no task call: not built yet: it is in building, and a verify call is only for a Live ticket (Implementation or Confirmation), #369.)",
-    "Help request (escalation): 4 task calls on this ticket failed, the latest 48-261210010008 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session takes it and its release comes back on this ticket. The Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+    "Help request (escalation): 4 task calls on this ticket failed, the latest 48-261210010008 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session takes it and its release comes back on this ticket. The Project Manager calls no more sessions on it (decisions/0182 §2.4).",
+    "Help request (escalation): 5 task calls on this ticket failed, the latest 48-261210013502 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session takes it and its release comes back on this ticket. The Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
    "lane": "",
    "ready": true,
@@ -9566,7 +9567,7 @@
    "build_brief": "StagingSync.php (43 KB) changes in passTable and ensure only.\n1. passTable: the key join already has COLLATE utf8mb4_unicode_ci, but the WHERE 'b.lh <> hashSql(...)' compares stg_base.lh (table collation) with an MD5/CONCAT_WS expression (connection collation): the illegal mix. Write it as b.lh COLLATE utf8mb4_unicode_ci <> (hashSql) COLLATE utf8mb4_unicode_ci. Also COLLATE both sides of 'b.tbl = $tn' in the two queries (the join and the removed-rows query).\n2. ensure: after the CREATE TABLEs, once per realm read information_schema.COLUMNS for string columns of stg_base, stg_changes, stg_conflicts, pub_journal in the staging schema; if any COLLATION_NAME is not utf8mb4_unicode_ci, run ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci (safe twice, no data change); guard with the existing $done flag.\nAnswers to the draft's questions: the existing test is tools/staging-tests/collation.php (a source check, no database); the apply session extends it in place, adding checks for the lh and tbl COLLATE forms and for the ensure guard (information_schema + CONVERT TO), keeping its current checks. No other file; the check covering mixed collations is that test, run on each build. Alarm 2061 clears on the next good nightly run (no site change). Follow-up: other StagingSync comparisons of stg_* columns with live expressions, if any fail, get their own ticket.",
    "session": "",
    "returned": "Returned to the queue Dec 10, 01:27 UTC: PM task call (367-261210012502) was silent on it.",
-   "draft_review": true,
+   "draft_review": false,
    "help": [
     "Help request (the Project Manager, from run #228, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #367: Staging's nightly full pass fails 3 nights running: illegal mix of collations at StagingSync.php:608\nStage: Building, idle 4 hours. Priority 1. Lane: Release & QA Engineering Lead.\nIts gate still needs: its release named.\nIts Unstick ticket, task #395, is idle too.\nDecisions attached: 0180, 0182.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else. (no task call: not built yet: it is in building, and a verify call is only for a Live ticket (Implementation or Confirmation), #369.)"
    ],
@@ -9667,9 +9668,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "control-console.php (370 KB, named fns only): TV_WQ_SECTIONS (const, defined at ~1736 in control-console.php, entries [name, say, open, ageCol]) is replaced beside itself by phase groups: needs(Waiting on approval: resolution+waiting), planning, building, implementation, confirmation (GaugeTasks::STAGES keys of work; audit/resolution stages map by position), stuck (stage==GaugeTasks::HOLD or _stale), done; same tuple shape so tv_cb_wq_tables loops unchanged. tv_cb_wq_trow: $sec comes from $closed→done, hold/stale→stuck, tier5→needs, else its stage key; no 7-day wording; row gains raw sort values (idn, atn=$at, duen=due_on) beside display strings. tv_cb_wq_sections: rows per group, done newest first. tv_cb_wq_list: new in keys sort (id,title,stage,role,area,age,due) and dir (asc,desc); orders server-side before paging, default order kept; sec=counts returns every group's count. tv_cb_wq_tables: a fold per group with count, Done last and closed. admin-control.js: wqtQ sends sort/dir from sec._wqt; wqtLoad makes each th a button (tap cycles asc, desc, default; aria-sort) and reloads the group; wqtRow/wqtInit keep per-group state and phone cards (390). WQ_EMPTY gets the new keys. Answers to draft: stage keys are GaugeTasks::STAGES/HOLD; TV_WQ_SECTIONS is in control-console.php; due is due_on, added raw; tools.php config/wq passes q through, needs no change. Test the apply session adds: tools/queue-table-tests/groups.php (mapping, sort, counts, Done holds only closed) plus a 1280/390 live read. Follow-up: Done paging beyond 25 and sort on other endpoints.",
+   "build_brief": "Answers to the draft's question: GaugeTasks::STAGES work=planning,building,implementation,confirmation; audit=found,diagnosing,confirmed; resolution=brief,waiting,decided; HOLD='hold' (lib/GaugeTasks.php:482,505). Group keys: needs(resolution waiting, Tier 5), planning, building, implementation, confirmation (audit found/diagnosing/confirmed and resolution brief/decided map by position to planning/building/implementation... decided/confirmed to confirmation), stuck (HOLD or _stale), done. control-console.php: TV_WQ_SECTIONS replaced in place, same [name,say,open,ageCol] tuples, done last, no 7-day wording (tv_cb_wq_tables loops unchanged but gets a count in each summary). tv_cb_wq_trow: section from closed->done, hold/stale->stuck, tier5->needs, else stage group; rows gain raw sort values (idn, atn, duen). tv_cb_wq_sections: rows per group, done newest first, drop the 7-day cut. tv_cb_wq_list: new in keys sort (id,title,stage,role,area,age,due) and dir (asc,desc), whitelisted, stable usort of the filtered rows before paging; counts stay per group (tools.php passes q through, no change). admin-control.js: wqtQ sends sort/dir from sec._wqt; wqtLoad draws th as sortable buttons (aria-sort, click toggles asc/desc, reloads that group); wqtRow unchanged columns; WQ_EMPTY gets entries for the new keys; wqtInit keeps sort across reload; table cards at 390 keep a sort select. Test the apply session adds: tools/queue-table-tests/groups.php (groups, counts, done leaves working list, each sort key both ways, bad key ignored); check at 1280 and 390. Follow-up: a Done archive page for old tickets.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 01:27 UTC: PM task call (370-261210012502) was silent on it.",
+   "returned": "Returned to the queue Dec 10, 01:42 UTC: PM task call (370-261210014002) was silent on it.",
    "draft_review": false,
    "help": [
     "Help request (escalation): 2 task calls on this ticket failed, the latest 370-261204230004 (refused). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session takes it and its release comes back on this ticket. The Project Manager calls no more sessions on it (decisions/0182 §2.4).",
@@ -13206,7 +13207,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -13242,7 +13243,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -13278,7 +13279,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -13396,7 +13397,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13426,7 +13427,7 @@
    "lane": "editorial-director",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -13462,7 +13463,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -13570,7 +13571,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -13924,7 +13925,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13980,7 +13981,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14044,7 +14045,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14072,7 +14073,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14100,7 +14101,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14128,7 +14129,7 @@
    "lane": "editorial-director",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14314,7 +14315,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14350,7 +14351,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14384,7 +14385,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14412,7 +14413,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14670,7 +14671,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14860,7 +14861,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14888,7 +14889,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -15074,7 +15075,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15110,7 +15111,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15252,7 +15253,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -15338,7 +15339,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15572,7 +15573,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -15600,7 +15601,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -15714,7 +15715,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15750,7 +15751,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15948,7 +15949,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16050,7 +16051,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16268,7 +16269,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16296,7 +16297,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16424,7 +16425,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16458,7 +16459,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16654,7 +16655,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16738,7 +16739,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16844,7 +16845,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16872,7 +16873,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16906,7 +16907,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16940,7 +16941,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -18075,13 +18076,137 @@
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
-   "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "priority": 2,
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 644 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 645,
+   "at_utc": "2026-12-10T01:55:02Z",
+   "gauge": "area:control-board",
+   "build": "",
+   "item": "Unstick task #642: Privacy and 0066 check for task #374: A release never publishes before its Tier 4 review is recorded",
+   "what": "Unstick task #642: Privacy and 0066 check for task #374: A release never publishes before its Tier 4 review is recorded",
+   "was": "task",
+   "why": "Stalled 1 hour at Planning; it needs a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
+   "source": "the Project Manager (stall of task #642)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 1,
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 646,
+   "at_utc": "2026-12-10T01:55:05Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Unstick task #603: Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix",
+   "what": "Unstick task #603: Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix",
+   "was": "task",
+   "why": "Stalled 12 hours at Planning; it needs a goal, Done when, a decision attached (or \"No decision applies\"). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
+   "source": "the Project Manager (stall of task #603)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": null,
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 647,
+   "at_utc": "2026-12-10T02:05:03Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Privacy and 0066 check for task #639: Unstick task #635: Privacy and 0066 check for task #630: Unstick task #625: Privacy and 0066 check for task #616: Unstick task #601: Privacy and 0066 check for",
+   "what": "Privacy and 0066 check for task #639: Unstick task #635: Privacy and 0066 check for task #630: Unstick task #625: Privacy and 0066 check for task #616: Unstick task #601: Privacy and 0066 check for",
+   "was": "task",
+   "why": "Check before it ships: No held name (decisions/0066; HeldNames, /api/held-hashes.php) is shown, sent, logged or cached on any surface listed; No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen",
+   "source": "the Privacy Guards (privacy check of task #639)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 1,
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 647 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 648,
+   "at_utc": "2026-12-10T02:05:03Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Privacy and 0066 check for task #638: Unstick task #636: Privacy and 0066 check for task #629: Unstick task #626: Privacy and 0066 check for task #615: Unstick task #602: Privacy and 0066 check for",
+   "what": "Privacy and 0066 check for task #638: Unstick task #636: Privacy and 0066 check for task #629: Unstick task #626: Privacy and 0066 check for task #615: Unstick task #602: Privacy and 0066 check for",
+   "was": "task",
+   "why": "Check before it ships: No held name (decisions/0066; HeldNames, /api/held-hashes.php) is shown, sent, logged or cached on any surface listed; No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen",
+   "source": "the Privacy Guards (privacy check of task #638)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 1,
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 648 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
