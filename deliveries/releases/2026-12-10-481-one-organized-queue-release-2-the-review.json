@@ -1,0 +1,71 @@
+{
+    "id": 481,
+    "title": "One organized queue, release 2: the reviewed apply, the Team honours Under review, new tickets with what they replace, the duplicate check",
+    "why": "Item 10 of research/discussions/2026-12-09-batch-stall-and-scheduler.md (Jason, 2026-12-09: \"Retire them, don't delete\"; 2026-12-10: \"Lets get our list pushed and confirmed\") and the CEO's recorded review on #618 (queue move 1764). QueueReview::apply runs the reviewed plan (research/ai-results/618-queue-review/apply.json on main, by its sha1) when a queue move asks for it: the tables copied first (decisions/0162), Under review only while it runs, each group's ticket issued (or its in-flight ticket kept as the group's, plan and drafts untouched) and the old ones Consolidated into it, done only with a live cited release, retired as History (never deleted), kept; open proposals and asks on closed tickets answered with their reason, repeated ones and stale claims on open ones cleared; the group tickets restocked by their gate in item 8's order (no agent step during the apply). Safe twice; Undo (undo-review) puts every ticket back and withdraws what it issued. TeamRunner::pick skips a ticket Under review. A new move may carry replaces. A plain new move names its goal; a title the same as an open ticket's isn't made twice (the duplicate check), and the intake flags it.",
+    "proposals": "",
+    "zip": "queue-review-2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq.md": {
+            "sha": "94f23a2ca7c6f97d79727453357daeaa7e0faa99c6c647af41acfa69a60e9479",
+            "size": 526340,
+            "live_was": "5d7b1d63d28fb722ed7412596fc3c2ad2bc07d530df2353098b1ff09203a54ba"
+        },
+        "app/migrations/2026-12-10_queue_review_apply.sql": {
+            "sha": "4ec2c349031f753444d79283e3b08c9437966bf80bcb401bfc0a00130b07ec8e",
+            "size": 686,
+            "live_was": null
+        },
+        "app/lib/GaugeTasks.php": {
+            "sha": "1ae5a67522702704e80b418a7364a0d2b7b4a902710c2f14d6da48dea0349e62",
+            "size": 94522,
+            "live_was": "dfa83e8758f8978286d47e316146bf013a171f177332667a01caf462b3002e4a"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "c43db0e55a8d6b22bc5771c4d80fb82beb96e1a591ea33eb22807372e5cba183",
+            "size": 267037,
+            "live_was": "b59f2f0fafff295cbb2ee8f6cc0ce69dbe2fcd8f14daf70578ffd411c97910ac"
+        },
+        "app/lib/TicketIntake.php": {
+            "sha": "ce04b2a28ef994fa28aad4dfcf5be599c0fad07ca4dd628a21c4954078942cb6",
+            "size": 55561,
+            "live_was": "f9ad5d11ff909bdddeab2459e2c8e49e900550d9261ffce36070911e9362dcdf"
+        },
+        "app/lib/staging-tables.php": {
+            "sha": "2498eea02bc47d00e427d68324da32870f3fefc63ae308b4192eda6e852aa176",
+            "size": 33417,
+            "live_was": "e5d00f4632225623a09b8c4a9d05dca65924d02e877ac7c15fa5ad9a5f5ecc2c"
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "a28313e36ff478d343e98d7bfbdb4e8b5acf974c9481d58b88ecced5c290d733",
+            "size": 45206,
+            "live_was": "8aaa6487b29360544da62ebbae5e43703cd302e177996fa553e9dbd8b66e58c6"
+        },
+        "app/lib/QueueReview.php": {
+            "sha": "41f6e46f89932ef8064d04a5e76f483efcf6a34862478bd70a0a301e9457a124",
+            "size": 38682,
+            "live_was": "86b5d8e3bcce909061b988d9eb4423f345a25207da2c3c3d9b9507820164774f"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-10_queue_review_apply.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T08:08:25+00:00",
+            "by": 0,
+            "msg": "Uploaded queue-review-2.zip: 8 files."
+        }
+    ]
+}
