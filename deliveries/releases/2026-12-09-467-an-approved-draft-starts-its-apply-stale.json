@@ -1,0 +1,39 @@
+{
+    "id": 467,
+    "title": "An approved draft starts its apply: stale idle help requests no longer hold it, and a refusal says why",
+    "why": "End-to-end test, 2026-12-10 01:50 UTC: the first draft to pass its check (#367, site-draft-367-r3) was approved by the CEO role, but no apply call started and nothing said why. TaskCall::decide holds an apply while any 'Help request' is open, and #367 still had the runner's idle help request of 2026-12-05 (record 985), which nobody answers. Now an approved draft answers the ticket's open stall help requests (its next action is the apply; an escalation's help request still holds), and an approval that doesn't start the apply records 'Apply call not started: <why>' on the ticket (R26: never a silent wait). No visitor-visible change.",
+    "proposals": "",
+    "zip": "apply-unhold.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DraftCheck.php": {
+            "sha": "3c751ec8b99258e4584d7e254be76e4c32ec254434e4506ad67e0606337ba723",
+            "size": 55588,
+            "live_was": "41b07b2d0dcd1d31ab92494f3e0188ce72cd75ff393eb6665c5c27e62d00580b"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "44e06d8f860f8d1afb577a48c3a61f06fd6db014e405c786e4160921c78422cc",
+            "size": 26940,
+            "live_was": "a797f6705fb40e4fe9c1c476ee40eb9ce639df341f9b99f72a9d7901c5ee11aa"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T02:14:13+00:00",
+            "by": 0,
+            "msg": "Uploaded apply-unhold.zip: 2 files."
+        }
+    ]
+}
