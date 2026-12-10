@@ -77,6 +77,7 @@ jobs:
           SITE: https://traversence.com
           CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
           READ: ${{ github.event.client_payload.read || 'verify' }}
+          TICKET: ${{ github.event.client_payload.ticket }}   # G16: its releases and sandbox checks in live-read/ticket.json
           OUT: live-read
         run: |
           npm install --no-save --no-audit --no-fund playwright@1.48.2
@@ -95,6 +96,7 @@ jobs:
           prompt: |
             ${{ github.event.client_payload.brief }}
             ${{ github.event.client_payload.kind == 'verify' && '- A test database is running in this job (MariaDB 10.11 at 127.0.0.1, user tv, password tv, database lv_main; BENCH_DB_* and DB_USERNAME/DB_PASSWORD are set): a Done when that asks for a test or bench case under tools/*-tests runs it here against the live mirror''s files (traverse-3way-sync/sync-app as app/). It is a test database, never the live one.' || '' }}
+            ${{ github.event.client_payload.kind == 'verify' && '- live-read/ticket.json (#628 G16): this ticket''s releases, matched by its release move (release.json''s ticket, the ticket''s own release, a zip named for it; never the title), each with its state, Live time (UTC) and byte-check line; and its sandbox checks (QuickBooksPay::testHere''s sandbox case, read-only, run by the site as the test account: ok true = shown, false = not shown, null = couldn''t run, with what the sandbox showed). queue.json''s tickets carry the same releases. Judge a Done when''s live release and its "Confirmed in the sandbox" on them; when the sandbox says no check is written for the ticket, say that.' || '' }}
           claude_args: --max-turns ${{ github.event.client_payload.max_turns }} --allowedTools "Bash,Read,Edit,Write,Glob,Grep"
       # #628: an apply's release reaches main by code, not by the session's hand. Call 21-261210163003 said "done · … PR #2175 open to
       # merge": the PR conflicted on the generated deliveries/README.md (main moved meanwhile) and nothing reached releases/inbox until

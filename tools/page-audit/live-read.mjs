@@ -17,6 +17,7 @@ import { readQueue, OPEN_SECTIONS } from './live-read-queue.mjs';
 const READ = process.env.READ || 'orders';
 const ID = String(process.env.ORDER_ID || '').trim();
 const TABLE = String(process.env.TABLE || '').trim();
+const TICKET = /^\d{1,7}$/.test(String(process.env.TICKET || '').trim()) ? +process.env.TICKET : 0;   // verify: the call's ticket (its releases and sandbox checks)
 const Q = String(process.env.ORDER_ID || '').trim();   // for rows: the search, in the order/run field
 const OUT = process.env.OUT || 'live-read';
 const PAGES = { orders: () => ['/admin/backoffice/orders'], order: () => (/^\d{1,9}$/.test(ID) ? [`/admin/backoffice/orders/${ID}`] : null),
@@ -56,7 +57,8 @@ const PAGES = { orders: () => ['/admin/backoffice/orders'], order: () => (/^\d{1
   // queue-review (#618, item 10): the queue export plus each ticket's words, creator and History, for the consolidation batch
   'queue-review': () => ['/admin/config/control'],
   // verify (#628): a PM verify call's read (pm-task.yml): the queue export, and the pages a Done when is judged on: the alarms, each
-  // job's last run and next due, Thresholds and Switches. 'queue' alone showed #367's verify no alarm or nightly run, and #744's no scheduler
+  // job's last run and next due, Thresholds and Switches. 'queue' alone showed #367's verify no alarm or nightly run, and #744's no scheduler.
+  // G16: with TICKET (the call's ticket), queue.json and ticket.json carry its releases (state, Live time, byte check) and its sandbox checks
   verify: () => ['/admin/config/control', '/admin/config/alarms', '/admin/config/scheduler?panel=1', '/admin/config/thresholds', '/admin/config/switches'],
   meta: () => (/^[a-z0-9_]{1,64}$/.test(TABLE) ? [`/admin/api/data.php?action=meta&table=${TABLE}`] : null) };
 
@@ -112,15 +114,34 @@ try {
     }
   }
   if (READ === 'queue' || READ === 'queue-review' || READ === 'verify') {
-    const q = await p.evaluate(async ([secs, src, deep]) => {
+    const q = await p.evaluate(async ([secs, src, deep, ticket]) => {
       const readQueue = (0, eval)('(' + src + ')');   // live-read-queue.mjs's readQueue, run in the signed-in page
-      const get = async (u) => { try { const r = await fetch(u, { credentials: 'same-origin' }); return await r.json(); } catch (e) { return { error: String(e) }; } };
+      const get = async (u) => { try { const r = await fetch(u, { credentials: 'same-origin', headers: { Accept: 'application/json' } }); return await r.json(); } catch (e) { return { error: String(e) }; } };
       const out = await readQueue(secs, null, deep);
       const rel = []; for (let pg = 1; pg <= 30; pg++) { const r = await get(`/admin/api/data.php?action=rows&table=site_releases&sort=id&dir=desc&page=${pg}`); const rows = r.rows || r.data?.rows || []; rel.push(...rows); if (rows.length < 25) break; }
-      return { at: new Date().toISOString(), ...out, releases: rel };
-    }, [OPEN_SECTIONS, readQueue.toString(), READ === 'queue-review']);
+      // #628 G16: each ticket's releases by its release move (release.json's ticket, the ticket's own release, a zip named for it;
+      // never the title), each with its state, Live time (UTC) and byte check: the site's config/verify_releases (VerifyReads)
+      const ids = [...new Set([...out.tickets.map((t) => t.id), ...(ticket > 0 ? [ticket] : [])])]; const byTicket = {};
+      for (let i = 0; i < ids.length; i += 100) {
+        const j = await get(`/admin/api/config/verify_releases?action=list&per=100&ids=${ids.slice(i, i + 100).join(',')}`);
+        if (!j || j.ok === false || !Array.isArray(j.rows)) { out.errors.push(`releases by ticket: ${(j && j.error && (j.error.message || j.error)) || 'no rows'}`); break; }
+        for (const r of j.rows) byTicket[r.ticket] = r.releases || [];
+      }
+      for (const t of out.tickets) t.releases = byTicket[t.id] || [];
+      // #628 G16: the call's ticket's sandbox checks (R29: QuickBooksPay::testHere's case, read-only, as this test account), when it has any
+      let sandbox = null;
+      if (ticket > 0) {
+        const j = await get(`/admin/api/config/sandbox_check?action=list&per=100&ticket=${ticket}`);
+        sandbox = (!j || j.ok === false || !Array.isArray(j.rows)) ? { ticket, error: (j && j.error && (j.error.message || j.error)) || 'not read' } : { ticket, checks: (j.counts && j.counts.checks) || [], lines: j.rows };
+      }
+      return { at: new Date().toISOString(), ...out, releases: rel, releases_by_ticket: byTicket, ...(ticket > 0 ? { ticket, ticket_releases: byTicket[ticket] || [], sandbox } : {}) };
+    }, [OPEN_SECTIONS, readQueue.toString(), READ === 'queue-review', READ === 'verify' ? TICKET : 0]);
     writeFileSync(`${OUT}/queue.json`, JSON.stringify(q));
     console.log(`queue: ${q.n} open tickets, ${q.releases.length} release records${q.errors.length ? '; not read: ' + q.errors.slice(0, 5).join('; ') : ''}`);
+    if (q.ticket) {   // the call's ticket: its releases and sandbox checks, in their own file too (what its Done when is judged on)
+      writeFileSync(`${OUT}/ticket.json`, JSON.stringify({ ticket: q.ticket, releases: q.ticket_releases, sandbox: q.sandbox }, null, 1));
+      console.log(`#${q.ticket}: ${q.ticket_releases.map((r) => `#${r.id} ${r.zip} ${r.state}${r.live_at ? ' Live ' + r.live_at : ''}`).join('; ') || 'no release'}; sandbox: ${q.sandbox?.error || (q.sandbox?.checks || []).map((c) => `${c.check} ${c.ok === true ? 'shown' : c.ok === false ? 'not shown' : 'couldn\'t run'}`).join('; ') || 'no check written'}`);
+    }
     if (!q.n) fail('The queue export read no tickets: ' + (q.errors[0] || 'no rows'));
     if (process.env.TO_LOG === '1') {   // base64 in 60,000-character lines: GitHub's log masking turns '{' runs into *** (#151's lesson), and the artifact's blob host is refused here
       const b = Buffer.from(JSON.stringify(q)).toString('base64'); const n = Math.ceil(b.length / 60000);
