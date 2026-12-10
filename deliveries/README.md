@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `gate-calls-628.zip` | d2af662 Sync: 2026-12-10 16:23 UTC | pending |  | `app/lib/GaugeTasks.php`, `app/lib/QueueDispatch.php`, `app/lib/TaskCall.php`, `app/lib/TeamRunner.php`, `app/lib/Thresholds.php` | #628 release 3 (help plan G2): scope and approve task calls for the Planning gate; tests gate-calls 34, returns-checks 21, step-ledger 22, chain 18, planstep 48, fastlane 22, draftcheck 137, task-call-test. Built on Sync: 2026-12-10 16:23 UTC Sent through git (releases/inbox). |
 | `returns-and-checks-628.zip` | f23bbe6 Sync: 2026-12-10 16:13 UTC | live | d2af662 Sync: 2026-12-10 16:23 UTC |  | #628 R2 returns-and-checks (help plan G3). Built on Sync: 2026-12-10 16:13 UTC (f23bbe6). Drops: Tier 4 Prior Ruling Check pass, #628 move 2093. Sent through git (releases/inbox). |
 | `help-g1-stall-route.zip` | a42c976 Sync: 2026-12-10 14:49 UTC | live | f23bbe6 Sync: 2026-12-10 16:13 UTC |  | Help plan G1 release A: stall ask routed by stage; built on Sync: 2026-12-10 14:49 UTC Sent through git (releases/inbox). |
 | `help-g1-stall-asks-data.zip` | a42c976 Sync: 2026-12-10 14:49 UTC | live | aa701d9 Sync: 2026-12-10 15:06 UTC |  | Help plan G1 release B: data fix (backup help_g1_answered, Undo in file); built on Sync: 2026-12-10 14:49 UTC Sent through git (releases/inbox). |

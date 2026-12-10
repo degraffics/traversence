@@ -9,7 +9,7 @@ It never retries: a failure is posted once, and the site turns it into an incide
 """
 import json, os, re, subprocess, sys
 
-KINDS = ('apply', 'verify', 'collect')
+KINDS = ('apply', 'verify', 'collect', 'scope', 'approve')   # #628 R3: the Planning gate's scope and approve calls
 RESULT = re.compile(r'^RESULT:\s*(pass|fail|refused)\b\s*[—:\-]*\s*(.*)$', re.M | re.I)
 MAP = {'pass': 'done', 'fail': 'failed', 'refused': 'refused'}
 
@@ -18,7 +18,7 @@ def check(env):
     if not re.fullmatch(r'\d{1,9}', env.get('TICKET', '')):
         return 'no ticket id'
     if env.get('KIND') not in KINDS:
-        return 'not a task kind (apply, verify, collect)'
+        return 'not a task kind (' + ', '.join(KINDS) + ')'
     call = env.get('CALL', '')
     if not re.fullmatch(r'\d{1,9}-\d{12}', call) or env.get('AS') != 'PM task call (%s)' % call:
         return 'no call id or name'

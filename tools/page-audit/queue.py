@@ -127,7 +127,7 @@ def move_of(a):
         m['what'] = a.what
     else:
         raise SystemExit('Which ticket? Its number, or --what "<its exact title>".')
-    if a.cmd in ('take', 'release', 'stage', 'lane', 'priority', 'record', 'correct', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'plan', 'review', 'unreview', 'consolidate'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
+    if a.cmd in ('take', 'release', 'stage', 'lane', 'priority', 'record', 'correct', 'ask', 'design', 'goal', 'done-when', 'brief', 'hold', 'unhold', 'plan', 'review', 'unreview', 'consolidate'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
         import ticket as ticket_rule
         why = ticket_rule.check(m.get('id') or m.get('what'), ticket_rule.DOCS if not a.local else os.getcwd())
         if why and not ((a.cmd == 'stage' or a.cmd in ANY_STAGE) and 'is at' in why):
@@ -148,6 +148,10 @@ def move_of(a):
         if not (a.arg or '').strip():
             raise SystemExit('Say its goal: goal <id> "<its Launch Checklist item or goal>".')
         m['goal'] = a.arg.strip()[:400]
+    elif a.cmd == 'done-when':   # its Done when (#628 R3: the scope call fills the Planning gate; a session may too)
+        if not (a.arg or '').strip():
+            raise SystemExit('Say its Done when: done-when <id> "<what a check confirms on the live site or in its records>".')
+        m['done_when'] = a.arg.strip()[:2000]
     elif a.cmd == 'due':
         if a.arg != 'none':
             datetime.date.fromisoformat(a.arg or '')
@@ -313,7 +317,7 @@ LEVELS = ['critical', 'urgent', 'due', 'routine']   # the queue's priority level
 
 def main(argv=None):
     p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
-    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review', 'undo-review', 'correct'])
+    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'done-when', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review', 'undo-review', 'correct'])
     p.add_argument('--replaces', help='new: the tickets it replaces (12,34), each consolidated into it (#618)')
     p.add_argument('--type', choices=['issue', 'idea', 'rules', 'report'])
     p.add_argument('--words')
