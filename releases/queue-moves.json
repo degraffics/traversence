@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 286,
-   "record": {
-    "kind": "decision",
-    "body": "Jason, 2026-12-04 ~02:12 UTC: 'have the site send batch jobs with its own key so GitHub needs none.' His ruling (R20). Release 1 changes: the site submits, polls with backoff, fetches and records each batch itself with its own Anthropic key (AiClient's), along the batch path 0180's \u00a76 note already sets: estimated cost reserved at submit, settled at the result, never past the cap, through StagingGate::hold(), failures counted. It counts against the $50 a month batch limit (0180:306), kept separate from the platform's $40. Answers are committed to research/ai-results/ through DocsRepo, and the API's own error line goes into any incident. batch.yml's submit is retired (remove BATCH_API_KEY's use); the GitHub secret is no longer needed. Bootstrap: until this is live, the session manager submits batches with batch.py as before today, each recorded on its ticket; that path closes the minute this is live.",
-    "role": ""
-   },
-   "n": 973,
-   "at": "2026-12-04T02:11:16Z"
-  },
-  {
    "id": 286,
    "record": {
     "kind": "start",
@@ -4314,7 +4303,18 @@
    },
    "n": 1372,
    "at": "2026-12-10T00:32:51Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5jkZhGGQL7dk8GH5ZB)",
+   "id": 628,
+   "record": {
+    "kind": "decision",
+    "body": "Suggest a change to 0163: draft_wait_min default 30, because it is the value since #604 (a ticket the mirror didn't answer for isn't read again sooner); Tier 4 (COO/CTO) to authorize. Shipped as the default in Thresholds (System Configuration \u2192 Thresholds & gates); a Tier 4 verdict adjusts it there, no release needed.",
+    "role": "Builder"
+   },
+   "n": 1373,
+   "at": "2026-12-10T00:32:54Z"
   }
  ],
- "last_n": 1372
+ "last_n": 1373
 }
