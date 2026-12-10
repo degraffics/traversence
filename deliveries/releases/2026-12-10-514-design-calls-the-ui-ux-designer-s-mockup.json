@@ -6,13 +6,13 @@
     "zip": "design-calls-904.zip",
     "switch": "pm_task_calls",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-10 19:10:07",
-    "staged_at": null,
+    "staged_at": "2026-12-10 19:10:09",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -48,7 +48,29 @@
         }
     },
     "migrations": [],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2026-12-10T19:10:10+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "5 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "3 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2026-12-10T19:04:58+00:00",
@@ -69,6 +91,11 @@
             "at": "2026-12-10T19:10:07+00:00",
             "by": 0,
             "msg": "Plan approved (switch pm_task_calls), advancing on schedule."
+        },
+        {
+            "at": "2026-12-10T19:10:10+00:00",
+            "by": 0,
+            "msg": "Put on staging (6 files); its checks passed."
         }
     ]
 }
