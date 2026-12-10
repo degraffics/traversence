@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T13:00:30.054Z",
+ "at": "2026-12-10T13:15:28.838Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -176,6 +176,46 @@
    "tier": null,
    "offered_utc": "2026-12-10T12:30:02Z",
    "at_utc": "2026-12-10T09:30:25Z"
+  },
+  {
+   "id": 887,
+   "what": "Make this a check or rule: A draft sent back (other)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T13:13:01Z"
+  },
+  {
+   "id": 888,
+   "what": "Make this a check or rule: A draft misreads a value's shape (a list read as a string, null read as empty)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T13:13:02Z"
+  },
+  {
+   "id": 889,
+   "what": "Make this a check or rule: A draft guesses an API it couldn't see",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T13:13:02Z"
+  },
+  {
+   "id": 890,
+   "what": "Make this a check or rule: A draft makes a table without classing it in staging-tables.php",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T13:13:02Z"
+  },
+  {
+   "id": 891,
+   "what": "Make this a check or rule: A task call couldn't read the live mirror",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T13:13:02Z"
   }
  ],
  "requests": [
@@ -9265,7 +9305,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 10, 12:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 10, 12:15 PM UTC · last started Dec 10, 12:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3720. Opened by ",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 10, 12:15 PM UTC · last started Dec 10, 12:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3720. Opened by the s",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10360,40 +10400,6 @@
    "late": false
   },
   {
-   "id": 875,
-   "at_utc": "2026-12-10T12:00:22Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: The crawler keeps flapping",
-   "what": "Alarm: The crawler keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (2,241 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3717. Opened by the syste",
-   "source": "The system: an alarm (ep:crawl/service:slow)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "",
-   "draft_review": false,
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 875 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "late": false
-  },
-  {
    "id": 876,
    "at_utc": "2026-12-10T12:30:04Z",
    "gauge": "area:alarms",
@@ -10718,11 +10724,187 @@
    ],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 887,
+   "at_utc": "2026-12-10T13:13:01Z",
+   "gauge": "area:corrections",
+   "build": "",
+   "item": "Make this a check or rule: A draft sent back (other)",
+   "what": "Make this a check or rule: A draft sent back (other)",
+   "was": "task",
+   "why": "Corrected 2 times (on #842, #864; made by draft 2). Points to: DraftCheck::RULES and the collect brief. The fix goes into code or rules (a check, a gate, a mapping fix, a charter line, a rule in rules.json; a rule change follows its tier and the rules fingerprint), never only a note (item 9 (4)).",
+   "source": "The system: the daily audit's corrections tally (item 9, #612): bad-draft",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "building",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "project-manager",
+   "ready": true,
+   "priority": 4,
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 888,
+   "at_utc": "2026-12-10T13:13:02Z",
+   "gauge": "area:corrections",
+   "build": "",
+   "item": "Make this a check or rule: A draft misreads a value's shape (a list read as a string, null read as empty)",
+   "what": "Make this a check or rule: A draft misreads a value's shape (a list read as a string, null read as empty)",
+   "was": "task",
+   "why": "Corrected 3 times (on #6, #8; made by batch draft 3). Points to: DraftCheck's collect: carry each called function's signature and return type from the live mirror, and a check that the draft uses them as typed. The fix goes into code or rules (a check, a gate, a mapping fix, a charter line, a rule in rules.json; a rule change follows its tier and the rules fingerprint), never only a note (item 9 (",
+   "source": "The system: the daily audit's corrections tally (item 9, #612): draft-data-shape",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "building",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "project-manager",
+   "ready": true,
+   "priority": 4,
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 889,
+   "at_utc": "2026-12-10T13:13:02Z",
+   "gauge": "area:corrections",
+   "build": "",
+   "item": "Make this a check or rule: A draft guesses an API it couldn't see",
+   "what": "Make this a check or rule: A draft guesses an API it couldn't see",
+   "was": "task",
+   "why": "Corrected 2 times (on #21, #843; made by batch draft 1, draft 1). Points to: DraftCheck::check: a draft that says it couldn't see a file it calls goes back as questions; the collect carries the called file. The fix goes into code or rules (a check, a gate, a mapping fix, a charter line, a rule in rules.json; a rule change follows its tier and the rules fingerprint), never only a note (item 9 (4)).",
+   "source": "The system: the daily audit's corrections tally (item 9, #612): draft-guessed-api",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "building",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "project-manager",
+   "ready": true,
+   "priority": 4,
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 890,
+   "at_utc": "2026-12-10T13:13:02Z",
+   "gauge": "area:corrections",
+   "build": "",
+   "item": "Make this a check or rule: A draft makes a table without classing it in staging-tables.php",
+   "what": "Make this a check or rule: A draft makes a table without classing it in staging-tables.php",
+   "was": "task",
+   "why": "Corrected 2 times (on #612, #628; made by batch draft 1, builder session 1). Points to: DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block). The fix goes into code or rules (a check, a gate, a mapping fix, a charter line, a rule in rules.json; a rule change follows its tier and the rules fingerprint), never only ",
+   "source": "The system: the daily audit's corrections tally (item 9, #612): draft-staging-tables",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "building",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": true,
+   "priority": 4,
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 891,
+   "at_utc": "2026-12-10T13:13:02Z",
+   "gauge": "area:corrections",
+   "build": "",
+   "item": "Make this a check or rule: A task call couldn't read the live mirror",
+   "what": "Make this a check or rule: A task call couldn't read the live mirror",
+   "was": "task",
+   "why": "Corrected 4 times (on #14, #42, #48; made by apply call 1, collect call 3). Points to: TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once. The fix goes into code or rules (a check, a gate, a mapping fix, a charter line, a rule in rules.json; a rule change follows its tier and the rules fingerprint), never only ",
+   "source": "The system: the daily audit's corrections tally (item 9, #612): mirror-unreadable",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "building",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": true,
+   "priority": 4,
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 892,
+   "at_utc": "2026-12-10T13:15:02Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Bluehost stays down",
+   "what": "Alarm: Bluehost stays down",
+   "was": "task",
+   "why": "It stays down: open since Dec 10, 13:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 4 overlapping job run(s), 1 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the way",
+   "source": "The system: an alarm (limit:bluehost)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 1,
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 892 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
-  "audit_last_run": "",
-  "audit_days": [],
+  "audit_last_run": "2026-12-10 06:13:01",
+  "audit_days": [
+   "2026-12-10"
+  ],
   "repeat_opens_ticket": 2,
   "types": [
    {
@@ -10738,7 +10920,11 @@
      "collect call": 3
     },
     "logic": "TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once",
-    "ticket": null,
+    "ticket": {
+     "id": 891,
+     "state": "building",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-891"
+    },
     "reopened": 0
    },
    {
@@ -10753,7 +10939,11 @@
      "batch draft": 3
     },
     "logic": "DraftCheck's collect: carry each called function's signature and return type from the live mirror, and a check that the draft uses them as typed",
-    "ticket": null,
+    "ticket": {
+     "id": 888,
+     "state": "building",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-888"
+    },
     "reopened": 0
    },
    {
@@ -10768,7 +10958,11 @@
      "draft": 2
     },
     "logic": "DraftCheck::RULES and the collect brief",
-    "ticket": null,
+    "ticket": {
+     "id": 887,
+     "state": "building",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-887"
+    },
     "reopened": 0
    },
    {
@@ -10784,7 +10978,11 @@
      "draft": 1
     },
     "logic": "DraftCheck::check: a draft that says it couldn't see a file it calls goes back as questions; the collect carries the called file",
-    "ticket": null,
+    "ticket": {
+     "id": 889,
+     "state": "building",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-889"
+    },
     "reopened": 0
    },
    {
@@ -10800,7 +10998,11 @@
      "builder session": 1
     },
     "logic": "DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block)",
-    "ticket": null,
+    "ticket": {
+     "id": 890,
+     "state": "building",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-890"
+    },
     "reopened": 0
    },
    {
@@ -11049,8 +11251,14 @@
    }
   ],
   "untyped": {
-   "count": 307,
+   "count": 308,
    "last_day": [
+    {
+     "record": 3861,
+     "ticket": 698,
+     "kind": "incident",
+     "words": "0182: ticket #698 · task #698 · 2026-12-10 13:10 UTC · No activity for 4.7 hours at Planning (Priority 2: its stall tim…"
+    },
     {
      "record": 3860,
      "ticket": 43,
@@ -11164,21 +11372,15 @@
      "ticket": 373,
      "kind": "incident",
      "words": "0182: ticket #373 · task #373 · 2026-12-10 10:55 UTC · No activity for 4.3 hours at Building (Priority 2: its stall tim…"
-    },
-    {
-     "record": 3742,
-     "ticket": 372,
-     "kind": "incident",
-     "words": "0182: ticket #372 · task #372 · 2026-12-10 10:55 UTC · No activity for 4.3 hours at Building (Priority 2: its stall tim…"
     }
    ]
   },
   "proposals": [
-   "mirror-unreadable (4): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · no ticket yet",
-   "draft-data-shape (3): DraftCheck's collect: carry each called function's signature and return type from the live mirror, and a check that the draft uses them as typed · no ticket yet",
-   "bad-draft (2): DraftCheck::RULES and the collect brief · no ticket yet",
-   "draft-guessed-api (2): DraftCheck::check: a draft that says it couldn't see a file it calls goes back as questions; the collect carries the called file · no ticket yet",
-   "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · no ticket yet"
+   "mirror-unreadable (4): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
+   "draft-data-shape (3): DraftCheck's collect: carry each called function's signature and return type from the live mirror, and a check that the draft uses them as typed · #888 building",
+   "bad-draft (2): DraftCheck::RULES and the collect brief · #887 building",
+   "draft-guessed-api (2): DraftCheck::check: a draft that says it couldn't see a file it calls goes back as questions; the collect carries the called file · #889 building",
+   "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 building"
   ]
  }
 }
