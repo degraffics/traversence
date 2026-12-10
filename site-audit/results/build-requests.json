@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T19:00:31.407Z",
+ "at": "2026-12-10T19:02:32.508Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -56,6 +56,14 @@
    "tier": null,
    "offered_utc": "2026-12-10T18:55:03Z",
    "at_utc": "2026-12-03T20:00:03Z"
+  },
+  {
+   "id": 237,
+   "what": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-03T20:00:05Z"
   },
   {
    "id": 372,
@@ -3600,13 +3608,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (226-261210190001)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 19:02 UTC: PM task call (226-261210190001) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -3630,16 +3638,16 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (237-261210190002)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 19:02 UTC: PM task call (237-261210190002) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
-   "hold": "Still missing: a goal",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -3660,13 +3668,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (252-261210190003)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 19:02 UTC: PM task call (252-261210190003) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal",
+   "hold": "Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10400,7 +10408,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (1,823 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3788. Opened by the syst",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (2,650 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3791. Opened by the syst",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10892,6 +10900,39 @@
    ],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 911,
+   "at_utc": "2026-12-10T19:02:14Z",
+   "gauge": "area:gate-security",
+   "build": "",
+   "item": "Privacy and 0066 check for task #226: S09: Tag cards keep serving hidden or held things from cache",
+   "what": "Privacy and 0066 check for task #226: S09: Tag cards keep serving hidden or held things from cache",
+   "was": "task",
+   "why": "Check before it ships: No held name (decisions/0066; HeldNames, /api/held-hashes.php) is shown, sent, logged or cached on any surface listed; Each public surface is checked in its page, its API answer and its page source, not only on screen; Only its words suggest it (no file, page or table named): a person confirms whether it touches the area at all. Surfaces: public: (it name",
+   "source": "the Privacy Guards (privacy check of task #226)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 911 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -11258,8 +11299,26 @@
    }
   ],
   "untyped": {
-   "count": 525,
+   "count": 528,
    "last_day": [
+    {
+     "record": 5280,
+     "ticket": 237,
+     "kind": "incident",
+     "words": "R6: PM task call (237-261210190002) · task #237 · 2026-12-10 19:02 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 5275,
+     "ticket": 226,
+     "kind": "incident",
+     "words": "R6: PM task call (226-261210190001) · task #226 · 2026-12-10 19:02 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 5271,
+     "ticket": 252,
+     "kind": "incident",
+     "words": "R6: PM task call (252-261210190003) · task #252 · 2026-12-10 19:02 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 5252,
      "ticket": 82,
@@ -11361,24 +11420,6 @@
      "ticket": 698,
      "kind": "incident",
      "words": "0182: ticket #698 · task #698 · 2026-12-10 18:40 UTC · A fetched batch answer (Dec 10, 18:34 UTC) not applied: no files…"
-    },
-    {
-     "record": 5122,
-     "ticket": 697,
-     "kind": "incident",
-     "words": "0182: ticket #697 · task #697 · 2026-12-10 18:40 UTC · A fetched batch answer (Dec 10, 17:51 UTC) not applied: no files…"
-    },
-    {
-     "record": 5107,
-     "ticket": 373,
-     "kind": "incident",
-     "words": "0182: ticket #373 · task #373 · 2026-12-10 18:40 UTC · A fetched batch answer (Dec 10, 17:51 UTC) not applied: no files…"
-    },
-    {
-     "record": 5104,
-     "ticket": 21,
-     "kind": "incident",
-     "words": "0182: PM task call (21-261210182219) · task #21 · 2026-12-10 18:35 UTC · its check failed or it gave no verdict: the ma…"
     }
    ]
   },
@@ -11404,9 +11445,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1603,
+   "agent": 1608,
    "escalation": 92,
-   "substitution": 411,
+   "substitution": 412,
    "person": 211,
    "governance": 115
   },
@@ -11518,9 +11559,9 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1336,
+    "agent": 1341,
     "escalation": 92,
-    "substitution": 169,
+    "substitution": 170,
     "person": 0,
     "governance": 106
    }
@@ -11608,7 +11649,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1346,
+    "agent": 1351,
     "escalation": 43,
     "substitution": 279,
     "person": 68,
@@ -11618,7 +11659,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 17,
-    "substitution": 34,
+    "substitution": 35,
     "person": 14,
     "governance": 21
    },
@@ -12000,7 +12041,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1152,
+    "agent": 1157,
     "escalation": 43,
     "substitution": 113,
     "person": 0,
@@ -12011,7 +12052,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 17,
-    "substitution": 13,
+    "substitution": 14,
     "person": 0,
     "governance": 20
    },
@@ -12053,6 +12094,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 903,
+    "at_utc": "2026-12-10T19:02:16Z",
+    "who": "Builder (session_01CXLi5gfktdhUXX7aNE2uvV)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 21,
     "at_utc": "2026-12-10T18:41:32Z",
@@ -12220,13 +12268,6 @@
     "who": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 372,
-    "at_utc": "2026-12-10T16:53:47Z",
-    "who": "Session (session_01CXLi5in1iv1cidPnj5M3Kz)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
    }
   ]
  }
