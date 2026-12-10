@@ -2,15 +2,6 @@
  "moves": [
   {
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 367,
-   "adrs": [
-    "0182"
-   ],
-   "n": 1122,
-   "at": "2026-12-04T20:36:00Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "new": {
     "gauge": "area:records",
     "what": "A ticket's stored hold text ('Still missing: a goal / a decision attached') isn't recomputed when the missing item is filled: #377 shows 'a goal' after move 1121 saved it, #367 shows 'a decision attached' with 0182 attached and is already Building",
@@ -4284,7 +4275,18 @@
    "build_brief": "app/admin/sections.php (264 KB) is dropped from scope: no function of it changes. 1) manifests.php: add 'paidledger' => $W('Ledger','chart',[['html','tv_admin_mod_paid_ledger']]) after 'costs' (line 176) in the config module. 2) operations-console.php (114 KB, carried whole): one require_once __DIR__.'/paid-ledger-console.php' after its declare line, so the callback loads wherever the admin loads it (it's already required by sections.php:13); no other change. 3) lib/PaidLedger.php (new): PaidLedger::rows(PDO) walks Operations::register() (name, price, caps, cost, use) and Operations::costs()['services'] (key=>usd, flat plans included), each service in its own try; row = service name, cap (caps words else use cap), spend (register cost), bills (OutsideServices::COMPANIES[k][3] link, Billing), source (provider 'Our count only' unless a real bill source); read-only, no charge (R29). 4) paid-ledger-console.php (new): tv_admin_mod_paid_ledger(PDO) renders one row per paid account as a table, stacked cards at 390 (R17), empty state with a way forward (R26). Test the apply session adds: tools/control-board-tests/paid-ledger-test.php (rows per paid service, a failing service does not drop the others, no write calls). Follow-up: faq.md entry per R16 shipped by the apply session.",
    "n": 1521,
    "at": "2026-12-10T01:16:17Z"
+  },
+  {
+   "session": "PM task call (6-261210011502)",
+   "id": 6,
+   "record": {
+    "kind": "result",
+    "body": "Scope set to 4 files; sections.php dropped (only a require line), loaded via operations-console.php instead.",
+    "role": "PM task call"
+   },
+   "n": 1522,
+   "at": "2026-12-10T01:16:21Z"
   }
  ],
- "last_n": 1521
+ "last_n": 1522
 }
