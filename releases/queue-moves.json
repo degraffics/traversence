@@ -3,14 +3,6 @@
   {
    "session": "PM task call (43-261209214801)",
    "id": 43,
-   "scope": "app/lib/service-defs.php, app/lib/OutsideServices.php, app/lib/Operations.php, app/lib/Thresholds.php, app/lib/Gemini.php, app/lib/AiClient.php",
-   "build_brief": "service-defs.php + OutsideServices.php: gemini card text says Paid tier (prepaid balance via Cloud Prepay), not free/not called yet; keep quota_reset only if still valid.\nThresholds.php: gemini_daily/per_minute labels drop 'free tier'; add a gemini_balance_usd setting (prepaid balance, dollars) as the cap, daily calls stay as pace limits.\nOperations.php: gemini caps list gets the balance; usage()/register show Paid tier and balance used vs cap (money true, unit dollars); ledger lines carry gemini micros.\nGemini.php: MODELS labels and header comment say paid tier; limits() and refusal text reflect paid; record micros from usageMetadata x price instead of 0; stop when balance used. 0164 \u00a70.8 untouched: safe() still refuses non-public input.\nAiClient.php: provider label 'Gemini (Google AI Studio, paid tier)'; monthUsd/record count gemini micros so the Ledger shows spend.\nTest: tools/*-tests style PHP test asserting register text, cap and ledger row say paid tier and balance; php -l on PHP 8.0 syntax.",
-   "n": 1201,
-   "at": "2026-12-09T21:49:04Z"
-  },
-  {
-   "session": "PM task call (43-261209214801)",
-   "id": 43,
    "record": {
     "kind": "files",
     "body": "app/lib/service-defs.php, OutsideServices.php, Operations.php, Thresholds.php, Gemini.php, AiClient.php",
@@ -4295,7 +4287,18 @@
    },
    "n": 1600,
    "at": "2026-12-10T02:43:23Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 367,
+   "record": {
+    "kind": "decision",
+    "body": "Draft review: approved \u2014 site-draft-367-r3, re-recorded after release #468 (task-call failures no longer count the batch's outage incidents 1151 and 1958). Review as in move 1599.",
+    "role": "CEO"
+   },
+   "n": 1601,
+   "at": "2026-12-10T02:49:39Z"
   }
  ],
- "last_n": 1600
+ "last_n": 1601
 }
