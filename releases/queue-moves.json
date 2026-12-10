@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5kUzrMBd5oFavhhRtw)",
-   "id": 604,
-   "record": {
-    "kind": "release",
-    "body": "Item 2 regression (of #445): team-lease.zip (PR #2095, in main). Confirmed cause: MySQL GET_LOCK('team_tick') was held since about 15:17 UTC by a connection whose run never ended (no team_tick job row started between 15:00 and 15:24 UTC; last team_runs row #1879 at 15:17:26). GET_LOCK is server-wide and lasts as long as its connection, and tick() ran setLanes, settleOpen and an unbounded draftBatch (every Building ticket's mirror files, 20 s a read, retried every run) before its 40 s budget. Fix: a lease row (team_settings tick_lock), stale after 180 s, cleared and recorded; every phase inside the budget, with a stop line; draftBatch at most 3 collects a run, resumes, waits 30 min, mirror timeout = budget left. Tests: tools/team-tests/tick-lease.php 30/30, draftcheck_test 71/71. Record: handoffs/2026-12-09-team-lease-604.md.",
-    "role": ""
-   },
-   "n": 1186,
-   "at": "2026-12-09T17:26:17Z"
-  },
-  {
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "new": {
     "gauge": "area:gate-security",
@@ -4281,7 +4270,15 @@
    },
    "n": 1585,
    "at": "2026-12-10T01:41:04Z"
+  },
+  {
+   "session": "PM task call (4-261210014002)",
+   "id": 4,
+   "scope": "app/lib/ControlDiagnose.php, app/lib/ControlRegister.php::dependsOn, app/admin/control-console.php::tv_cb_alarms,tv_cb_diagnose",
+   "build_brief": "Diagnose (#4, 0171): one item's dependencies tested outside in; first failing step offers its fix. (1) app/lib/ControlDiagnose.php (new): steps(PDO,id) orders ControlRegister::dependsOn (services/workers, then needs) outside in, each with its stored Preflight::results state (no live calls); first() returns the first non-ok step with its fix from ServiceHealth::fixOf/ControlAlarms::fixOf (R26), or Next when all ok. (2) ControlRegister::dependsOn: append the item's own line last only when it has none; existing order unchanged. (3) control-console.php::tv_cb_alarms adds a Diagnose button per issue (next to its fix) opening the steps in a Peek drawer (data-peek-frame, R24); new tv_cb_diagnose (beside tv_cb_alarms) renders the steps as one task at a time, first failing one with its fix button (R23). Left out: faq.md (524 KB, can't be named as functions) and website/js/admin-control.js (the drawer needs no new JS): follow-up tickets for the R16 FAQ entry. Test: apply session adds tools/control-board-tests/diagnose-steps.php (order outside in, first failing step, all-ok gives Next, dependsOn order unchanged).",
+   "n": 1586,
+   "at": "2026-12-10T01:41:19Z"
   }
  ],
- "last_n": 1585
+ "last_n": 1586
 }
