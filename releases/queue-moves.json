@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (47-261210000501)",
-   "id": 47,
-   "record": {
-    "kind": "start",
-    "body": "plan step started",
-    "role": "PM task call"
-   },
-   "n": 1283,
-   "at": "2026-12-10T00:06:35Z"
-  },
-  {
    "session": "PM task call (42-261210000501)",
    "id": 42,
    "record": {
@@ -4282,7 +4271,18 @@
    "build_brief": "StagingSync::ensure: create stg_base with k VARCHAR(191) COLLATE utf8mb4_unicode_ci; for an existing table read k's COLLATION_NAME from information_schema.COLUMNS (each realm's staging DB) and run ALTER ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci only when it differs (safe twice; no IF NOT EXISTS in ALTER, no DELIMITER, R34). Extend the existing table-loop ALTER at ~l.74 in place; do not drop it.\nStagingSync::passTable (~l.613, 621): the live code wraps b.k in CONVERT(b.k USING utf8mb4) COLLATE ..., which blocks the (tbl,k) PK; use the bare indexed b.k (and b.tbl) on one side and put the single CONVERT/COLLATE utf8mb4_unicode_ci on the keySql() expression side only (keeps error 1253 safe per the l.608 comment). Draft r3's OLD text no longer matches live: re-read the mirror first.\nMigration 2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE on DATABASE(); skips if stg_base absent or k already unicode_ci. ensure() is the authority per realm DB (answers draft Q2).\nTest: apply session extends tools/staging-tests/collation.php: run migration twice (second a no-op), EXPLAIN of both passTable queries shows key PRIMARY. The EXPLAIN needs a staging DB, so it runs there; the draft only asserts the SQL text has no COLLATE/CONVERT on b.k. Follow-up: none.",
    "n": 1682,
    "at": "2026-12-10T06:36:11Z"
+  },
+  {
+   "session": "PM task call (372-261210063502)",
+   "id": 372,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/StagingSync.php, app/migrations/2026-12-09_staging_collation.sql",
+    "role": "PM task call"
+   },
+   "n": 1683,
+   "at": "2026-12-10T06:36:13Z"
   }
  ],
- "last_n": 1682
+ "last_n": 1683
 }
