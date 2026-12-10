@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (8-261210002003)",
-   "id": 8,
-   "record": {
-    "kind": "start",
-    "body": "plan step",
-    "role": "PM task call"
-   },
-   "n": 1324,
-   "at": "2026-12-10T00:20:51Z"
-  },
-  {
-   "session": "PM task call (6-261210002003)",
-   "id": 6,
-   "record": {
-    "kind": "start",
-    "body": "plan step",
-    "role": "PM task call"
-   },
-   "n": 1325,
-   "at": "2026-12-10T00:20:54Z"
-  },
-  {
    "session": "PM task call (4-261210002004)",
    "id": 4,
    "record": {
@@ -4274,7 +4252,25 @@
    },
    "n": 1723,
    "at": "2026-12-10T06:51:36Z"
+  },
+  {
+   "cmd": "stage",
+   "id": 284,
+   "stage": "building",
+   "note": "Built: check side (check-kit.mjs, beforeafter.mjs, beforeafter.yml) and site side (ba-signin-284.zip: BeforeAfter.php, Thresholds.php). Both gaps in scope and done. Handoff: handoffs/ticket-284-staging-signin.md.",
+   "session": "Builder (session_01CXLi5h6ZtjcbYNUFK1Lsb4)",
+   "n": 1724,
+   "at": "2026-12-10T06:51:59Z"
+  },
+  {
+   "cmd": "record",
+   "id": 284,
+   "kind": "decision",
+   "note": "Suggest a change to decisions/0163 (Tier 4, the CTO): three Thresholds settings, defaults standing until authorized: ba_signin_tries 3 (a sign-in request that can't reach staging is tried this many times in all; the 4 failures were each a single request), ba_signin_wait_s 20 (between tries), ba_before_looks 2 (a before look missing a test account's sign-in in both passes is asked again once before the release goes on staging). Setting them to 1, 0 and 1 gives back the old behaviour. Not weakened: a site that answers and refuses (4xx, 5xx, a code or password turned down) still blocks as 'could sign in before and can't after'; an account still unreachable after its tries makes the look incomplete where it alone checks a kind of page the change names (asked again, never a pass).",
+   "session": "Builder (session_01CXLi5h6ZtjcbYNUFK1Lsb4)",
+   "n": 1725,
+   "at": "2026-12-10T06:51:59Z"
   }
  ],
- "last_n": 1723
+ "last_n": 1725
 }
