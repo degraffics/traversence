@@ -72,6 +72,7 @@ $t('… its lock let go', (int) $pdo->query('SELECT COUNT(*) FROM dispatch_locks
 
 // ---- running: the budget, two failures set aside, one alarm, one ticket, a good run clears
 Dispatcher::setMode($pdo, 'run');
+$pdo->exec('UPDATE dispatch_state SET last_start = 0');   // #744: the measuring plan above counts as their start; these runs start from the cron records alone
 $order = []; Dispatcher::$runner = function ($job, $kill) use (&$order, $now) { $order[] = $job; Dispatcher::$now = $now + ($job === 'team_tick' ? 40 : 3) * count($order); return $job === 'mail_sync' ? ['crash', 'its process ended with code 255'] : ['ok', '']; };
 Dispatcher::tick($pdo, 'fast');
 $st = $pdo->query("SELECT * FROM dispatch_state WHERE job = 'mail_sync'")->fetch(PDO::FETCH_ASSOC);
