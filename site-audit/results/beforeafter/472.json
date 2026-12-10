@@ -1,8 +1,83 @@
 {
  "release": "472",
- "phase": "before-done",
- "verdict": "waiting",
- "views": 62,
- "seconds": 119,
- "run": "https://github.com/degraffics/traversence/actions/runs/48478552056"
+ "at": "2026-12-10T05:26:44.153Z",
+ "verdict": "block",
+ "first": "Access or privacy (0066 included): This test account could sign in before and can't after (contributor, (sign-in), -)",
+ "blocks": [
+  {
+   "rule": "access",
+   "rule_name": "Access or privacy (0066 included)",
+   "who": "contributor",
+   "page": "(sign-in)",
+   "size": "-",
+   "what": "This test account could sign in before and can't after",
+   "before": "ok",
+   "after": "Error: apiRequestContext.get: socket hang up\nCall log:\n  - → GET https://staging.trvgo.us/api/auth/session.php\n  -   user-agent: Traversence site checks (support@traversence.com)\n  -   accept: */*\n  -"
+  },
+  {
+   "rule": "data",
+   "rule_name": "Missing data or a broken flow",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/control?tab=development",
+   "size": "desktop",
+   "what": "Fewer rows: 225 before, 220 after",
+   "before": "225",
+   "after": "220"
+  },
+  {
+   "rule": "data",
+   "rule_name": "Missing data or a broken flow",
+   "advocate": "advocate-staff-views",
+   "who": "executive",
+   "page": "/admin/config/control?tab=development",
+   "size": "phone",
+   "what": "Fewer rows: 225 before, 220 after",
+   "before": "225",
+   "after": "220"
+  }
+ ],
+ "blocks_total": 3,
+ "done_when": [],
+ "notes": [
+  "executive|/admin/config/control?tab=development|phone: already missed \"Cards 3px from the screen edge at 390px (0058 §11)\" before (Site health's, not this change's)"
+ ],
+ "named": [],
+ "far": [],
+ "tickets": [],
+ "audit": [],
+ "views": 57,
+ "seconds": 349,
+ "run": "https://github.com/degraffics/traversence/actions/runs/48479232755",
+ "phase": "after-done",
+ "screens": [
+  {
+   "page": "/admin/config/control?tab=development",
+   "size": 1280,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/472/admin-config-control-tab-development-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/472/admin-config-control-tab-development-1280-after.jpg"
+  },
+  {
+   "page": "/admin/config/control?tab=development",
+   "size": 390,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/472/admin-config-control-tab-development-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/472/admin-config-control-tab-development-390-after.jpg"
+  },
+  {
+   "page": "/admin/sitemap.php",
+   "size": 1280,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/472/admin-sitemap-php-1280-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/472/admin-sitemap-php-1280-after.jpg"
+  },
+  {
+   "page": "/admin/sitemap.php",
+   "size": 390,
+   "who": "executive",
+   "before": "site-audit/results/beforeafter/screens/472/admin-sitemap-php-390-before.jpg",
+   "after": "site-audit/results/beforeafter/screens/472/admin-sitemap-php-390-after.jpg"
+  }
+ ]
 }
