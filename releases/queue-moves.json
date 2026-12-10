@@ -1,15 +1,6 @@
 {
  "moves": [
   {
-   "cmd": "record",
-   "id": 284,
-   "kind": "decision",
-   "note": "Suggest a change to decisions/0163 (Tier 4, the CTO): three Thresholds settings, defaults standing until authorized: ba_signin_tries 3 (a sign-in request that can't reach staging is tried this many times in all; the 4 failures were each a single request), ba_signin_wait_s 20 (between tries), ba_before_looks 2 (a before look missing a test account's sign-in in both passes is asked again once before the release goes on staging). Setting them to 1, 0 and 1 gives back the old behaviour. Not weakened: a site that answers and refuses (4xx, 5xx, a code or password turned down) still blocks as 'could sign in before and can't after'; an account still unreachable after its tries makes the look incomplete where it alone checks a kind of page the change names (asked again, never a pass).",
-   "session": "Builder (session_01CXLi5h6ZtjcbYNUFK1Lsb4)",
-   "n": 1725,
-   "at": "2026-12-10T06:51:59Z"
-  },
-  {
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "id": 22,
    "record": {
@@ -4295,7 +4286,18 @@
    },
    "n": 2124,
    "at": "2026-12-10T16:31:51Z"
+  },
+  {
+   "session": "PM task call (21-261210163003)",
+   "id": 21,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/VendorBills.php, app/lib/VendorDefaultAccount.php",
+    "role": "PM task call"
+   },
+   "n": 2125,
+   "at": "2026-12-10T16:31:53Z"
   }
  ],
- "last_n": 2124
+ "last_n": 2125
 }
