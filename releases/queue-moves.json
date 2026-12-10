@@ -3,13 +3,6 @@
   {
    "session": "PM task call (764-261210180007)",
    "id": 764,
-   "done_when": "Every outbound message kind (Notify email, push, Pulse rows, notices) is in the path checker: its link lands on exactly what it names, its words match the real state, and a failing message blocks its release like a page drift (0181 gate 1 note; 0172 note of 2026-11-27).",
-   "n": 2590,
-   "at": "2026-12-10T18:01:18Z"
-  },
-  {
-   "session": "PM task call (764-261210180007)",
-   "id": 764,
    "adrs": [
     "0172",
     "0176",
@@ -4142,7 +4135,18 @@
    "build_brief": "New app/lib/ExpenseRegister.php (modelled on CompanyIdentity::ensure/putBack): ensure() creates expense_register and expense_register_log with CREATE TABLE IF NOT EXISTS via Database::t (vendor, spent_on, amount_cents, category, receipt_ref, paid_by, voided_at/by/reason, created_by); add() validates and logs; void() sets voided (never deletes) with a reason; undo = void; list(); mayView/mayEdit reuse Bookkeeper::VIEW/REVIEW (Finance, CFO lane) via Access::can. Moves no money, no QuickBooks call, no QuickBooksPay (R29). New app/admin/expenses-console.php: tv_admin_mod_expenses(PDO) in the bookkeeper-console.php shape (CSRF, Access greyed with reason, data-tv-flash, tv_command_strip not needed as a section); form to log an expense, register table with a Void/Undo icon (TvAsk data-confirm), voided rows struck and kept, time via data-tv-time. app/admin/manifests.php: add backoffice section 'expenses' (Expenses) beside 'money' using [['html','tv_admin_mod_expenses']]. app/admin/sections.php: require_once the new console beside the bookkeeper-console line. app/ui/faq.md: entry for the register, from a visitor/staff view, noting nothing posts to QuickBooks yet. Decisions: no separate migration file, table self-creates like CompanyIdentity (safe twice, R11/R34). Tests: apply session adds tools/ExpenseRegister test (add, validation, void, voided kept, permission refusal, no QuickBooks call). Follow-up (not this release): QuickBooks Purchase posting, recurring cadence, receipt upload via the uploader, bank-feed matching; CFO Tier 4 review applies (money territory).",
    "n": 2989,
    "at": "2026-12-10T19:26:35Z"
+  },
+  {
+   "session": "PM task call (790-261210192502)",
+   "id": 790,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/ExpenseRegister.php, app/admin/expenses-console.php, app/admin/manifests.php, app/admin/sections.php, app/ui/faq.md",
+    "role": "PM task call"
+   },
+   "n": 2990,
+   "at": "2026-12-10T19:26:36Z"
   }
  ],
- "last_n": 2989
+ "last_n": 2990
 }
