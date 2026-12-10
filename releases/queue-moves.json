@@ -4,17 +4,6 @@
    "session": "PM task call (47-261204164802)",
    "id": 47,
    "record": {
-    "kind": "files",
-    "body": "none touched",
-    "role": "PM task call"
-   },
-   "n": 1070,
-   "at": "2026-12-04T16:49:58Z"
-  },
-  {
-   "session": "PM task call (47-261204164802)",
-   "id": 47,
-   "record": {
     "kind": "result",
     "body": "Not verified. Only chargefor.php ran (3/3 ok). The other 7 suites (rulings, m1, release-a, ironclad, m2, m2b, m1b) need the design harness's migrated database and a stub Mailer in <root>/app/lib; on a bare MySQL 8.4 with the sync-app mirror they fail at setup (no tables, Mailer::$sent undeclared, WorkOrders::goesTo missing), which says nothing about the live files. No live-site read was available. Stopped per 0182 \u00a72.4; no retry.",
     "role": "PM task call"
@@ -4221,7 +4210,15 @@
    },
    "n": 1469,
    "at": "2026-12-10T01:01:19Z"
+  },
+  {
+   "session": "PM task call (22-261210010002)",
+   "id": 22,
+   "scope": "app/lib/TaskThread.php, app/lib/GaugeTasks.php::history,report, app/admin/control-console.php::tv_cb_wq_page, website/admin/api.php, website/js/admin-control.js",
+   "build_brief": "Release 1 of phase 2 (thread, no AI); Ask Claude, Start the build, Gemini read are follow-ups (releases 2, 3). faq.md is dropped from scope: it is markdown (no functions) and 524 KB, so it cannot be carried; the FAQ entry for the Thread section goes in a small follow-up ticket (R16). 1) TaskThread.php (new): ensure() creates control_gauge_task_posts (task_id, at, tz, who, body), safe twice; post(), posts(), thread() merge staff posts with GaugeTasks::history() lines, oldest first; render() returns the Thread section html (data-spell box, no browser dialogs, times via data-tv-time). 2) GaugeTasks.php::history,report: history rows carry a kind; report passes the thread count. 3) control-console.php::tv_cb_wq_page: add Thread section last after tv_cb_wq_runs, via TaskThread::render; nothing else touched. 4) api.php (64 KB, whole): new post-to-thread action, Access::can checked, returns the thread html. 5) admin-control.js (114 KB, whole): send handler using TvAsk.busy/say, appends the post, no dialogs. Test: the apply session adds tools/ test for TaskThread (ensure twice, post/posts order, history merge, empty body refused).",
+   "n": 1470,
+   "at": "2026-12-10T01:01:23Z"
   }
  ],
- "last_n": 1469
+ "last_n": 1470
 }
