@@ -3,17 +3,6 @@
   {
    "session": "PM task call (6-261210011502)",
    "id": 6,
-   "record": {
-    "kind": "files",
-    "body": "app/admin/manifests.php, app/admin/operations-console.php, app/lib/PaidLedger.php, app/admin/paid-ledger-console.php",
-    "role": "PM task call"
-   },
-   "n": 1520,
-   "at": "2026-12-10T01:16:15Z"
-  },
-  {
-   "session": "PM task call (6-261210011502)",
-   "id": 6,
    "scope": "app/admin/manifests.php, app/admin/operations-console.php, app/lib/PaidLedger.php, app/admin/paid-ledger-console.php",
    "build_brief": "app/admin/sections.php (264 KB) is dropped from scope: no function of it changes. 1) manifests.php: add 'paidledger' => $W('Ledger','chart',[['html','tv_admin_mod_paid_ledger']]) after 'costs' (line 176) in the config module. 2) operations-console.php (114 KB, carried whole): one require_once __DIR__.'/paid-ledger-console.php' after its declare line, so the callback loads wherever the admin loads it (it's already required by sections.php:13); no other change. 3) lib/PaidLedger.php (new): PaidLedger::rows(PDO) walks Operations::register() (name, price, caps, cost, use) and Operations::costs()['services'] (key=>usd, flat plans included), each service in its own try; row = service name, cap (caps words else use cap), spend (register cost), bills (OutsideServices::COMPANIES[k][3] link, Billing), source (provider 'Our count only' unless a real bill source); read-only, no charge (R29). 4) paid-ledger-console.php (new): tv_admin_mod_paid_ledger(PDO) renders one row per paid account as a table, stacked cards at 390 (R17), empty state with a way forward (R26). Test the apply session adds: tools/control-board-tests/paid-ledger-test.php (rows per paid service, a failing service does not drop the others, no write calls). Follow-up: faq.md entry per R16 shipped by the apply session.",
    "n": 1521,
@@ -4252,7 +4241,18 @@
    },
    "n": 1919,
    "at": "2026-12-10T12:13:24Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 22,
+   "record": {
+    "kind": "result",
+    "body": "Verified: my answer (move 1914) started no call, by design: TaskCall::failures() counts every PM task-call incident on the ticket and >= 2 keeps it escalated (TaskCall.php 167), so no task call, verify included, runs on #22 again; an answer only restarts calls below that count. Confirmation of #22 is a session's under the escalation flow. Its Done when is the transition plan's phase 2 live with cutover by Dec 15, broader than release #485's Thread, so the confirming session checks phase 2 as a whole.",
+    "role": "CEO"
+   },
+   "n": 1920,
+   "at": "2026-12-10T12:14:34Z"
   }
  ],
- "last_n": 1919
+ "last_n": 1920
 }
