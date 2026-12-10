@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T10:31:27.871Z",
+ "at": "2026-12-10T10:42:57.458Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -3127,7 +3127,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -3157,7 +3157,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -3223,7 +3223,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -3253,7 +3253,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -3389,7 +3389,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -3481,7 +3481,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ui-ux-reviewer",
@@ -3565,7 +3565,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -3871,7 +3871,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4442,7 +4442,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -4532,7 +4532,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4772,7 +4772,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6539,7 +6539,7 @@
    "stage": "implementation",
    "tier": 3,
    "build_brief": "",
-   "session": "Builder (session_01CXLi5itj48zyBVMLyuGDqK)",
+   "session": "",
    "returned": "",
    "draft_review": false,
    "help": [],
@@ -9408,10 +9408,10 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Cause (run #1290): overture_bulk's read timed out ('The read operation timed out') while a batch waited on the site; worker 2.17.0 already sends 100 rows and retries once, yet the site's per-row ListingIdentity::resolve plus IntakeStager::stage still can outlast the 120 s read. No earlier draft exists.\nOpenLoads.php::batch: add a time budget (about 80 s from entry, under the worker's 120 s read); resolve and stage rows until it is spent, then stop and return the usual counts plus 'rest' (rows left, from the first unread row) and 'secs' (elapsed). batchKeep stores that result so a resent batch number answers the same without redoing it. Keep the 2000-row cap, and never drop rows silently: 'rest' says what was left.\nloads.php: pass 'rest' and 'secs' through in the reply; log a batch over 60 s with error_log (dataset, key, batch, rows, secs) so a slow town is named in the run's why; the recheck after the reply stays as it is.\nTest: the apply session adds tools/crawler-tests/test_open_loads_budget.php (a batch with a tiny budget returns rest>0 and a resend answers the same; a normal batch returns rest=0).\nFollow-up, out of this scope (not site files): workers/crawler/crawler.py load_batch must send the 'rest' rows again as the next batch, and decide whether the timeout is in the Overture read itself (its own ticket); until then 'rest' is only reported. The alarm clears once a run ends ok and stays clear a day (no manual close).",
    "session": "",
-   "returned": "",
-   "draft_review": false,
+   "returned": "Returned to the queue Dec 10, 10:40 UTC: PM task call (842-261210103802) was silent on it.",
+   "draft_review": true,
    "help": [],
    "lane": "release-qa-lead",
    "ready": true,
@@ -9419,6 +9419,8 @@
    "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [],
    "offered_utc": "2026-12-10T10:24:02Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -9436,9 +9438,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Releases #469 and #473 fixed the collation error (1253) in StagingSync::passTable; the alarm stays because one failing table still ends the whole nightly run, and the next night's error isn't read. Changes: (1) app/lib/StagingSync.php::passTable: wrap each of its two key queries (live-vs-base, base-vs-live) in try/catch; on a throw, error_log table and message, put the message in the returned counts as 'error_sql' (count 1) and carry on with the keys found, so one table's SQL failure never stops the pass. (2) app/scripts/staging_night_tick.php: wrap each table's passTable call and followTables in try/catch (log table and message, continue); keep the failed tables and messages in the 'night' state (errors list) and echo them; exit non-zero only when every table failed, so Scheduler::run marks a partly good night as ran, which clears the alarm. Tested: the apply session adds tools/staging-tests/night_isolation.php (MariaDB, like collation.php): a table whose query fails leaves the other tables passed and the run counted done; a clean run still returns the same counts. Follow-up, not in this scope: if the first nightly run after release still shows a table error, a ticket for that table's own SQL (hashSql/keySql on that table's column types).",
    "session": "",
-   "returned": "",
+   "returned": "Returned to the queue Dec 10, 10:40 UTC: PM task call (843-261210103802) was silent on it.",
    "draft_review": false,
    "help": [],
    "lane": "project-manager",
@@ -9447,6 +9449,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T10:24:02Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -10146,9 +10150,11 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "",
+   "returned": "Returned to the queue Dec 10, 10:40 UTC: PM task call (864-261210103803) was silent on it.",
    "draft_review": false,
-   "help": [],
+   "help": [
+    "Help request: task call 864-261210103803 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": true,
    "priority": 4,
@@ -10474,6 +10480,11 @@
   ],
   "checks_refused_last_day": [
    {
+    "ticket": 843,
+    "type": "",
+    "why": "Draft check: questions — It asks 1 question(s): None."
+   },
+   {
     "ticket": 8,
     "type": "",
     "why": "Draft check: questions — It asks 1 question(s): none"
@@ -10567,16 +10578,47 @@
     "ticket": 373,
     "type": "",
     "why": "Draft check: questions — It asks 3 question(s): The three test files (tools/pm-command/pm_command_test.php, tools/approval-matrix-tests/matrix.php, and the file holding the ReleaseKind cases) were no…"
-   },
-   {
-    "ticket": 21,
-    "type": "",
-    "why": "Draft check: questions — It asks 3 question(s): QuickBooks's Vendor API may expose no default expense account at all. The field names in FIELDS (ExpenseAccountRef, DefaultExpenseAccountRef) are guess…"
    }
   ],
   "untyped": {
-   "count": 286,
+   "count": 292,
    "last_day": [
+    {
+     "record": 3736,
+     "ticket": 864,
+     "kind": "incident",
+     "words": "0182: PM task call (864-261210103803) · task #864 · 2026-12-10 10:40 UTC · its check failed or it gave no verdict: #864…"
+    },
+    {
+     "record": 3735,
+     "ticket": 864,
+     "kind": "outcome",
+     "words": "Task call 864-261210103803: failed · #864 names only the W3 part, not which of its alarm keys stays down. I recorded a …"
+    },
+    {
+     "record": 3733,
+     "ticket": 843,
+     "kind": "incident",
+     "words": "R6: PM task call (843-261210103802) · task #843 · 2026-12-10 10:40 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 3727,
+     "ticket": 843,
+     "kind": "decision",
+     "words": "Draft check: questions — It asks 1 question(s): None."
+    },
+    {
+     "record": 3722,
+     "ticket": 864,
+     "kind": "incident",
+     "words": "R6: PM task call (864-261210103803) · task #864 · 2026-12-10 10:40 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 3719,
+     "ticket": 842,
+     "kind": "incident",
+     "words": "R6: PM task call (842-261210103802) · task #842 · 2026-12-10 10:40 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 3685,
      "ticket": 367,
@@ -10660,42 +10702,6 @@
      "ticket": 8,
      "kind": "incident",
      "words": "0182: ticket #8 · task #8 · 2026-12-10 08:15 UTC · A fetched batch answer (Dec 10, 08:05 UTC) not applied: no files or …"
-    },
-    {
-     "record": 3303,
-     "ticket": 22,
-     "kind": "incident",
-     "words": "0182: ticket #22 · task #22 · 2026-12-10 08:14 UTC · A fetched batch answer (Dec 10, 07:50 UTC) not applied: no files o…"
-    },
-    {
-     "record": 3300,
-     "ticket": 623,
-     "kind": "incident",
-     "words": "0182: ticket #623 · task #623 · 2026-12-10 08:10 UTC · No activity for 13.8 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 3296,
-     "ticket": 8,
-     "kind": "decision",
-     "words": "Draft check: questions — It asks 1 question(s): none"
-    },
-    {
-     "record": 3291,
-     "ticket": 42,
-     "kind": "incident",
-     "words": "R6: PM task call (42-261210075503) · task #42 · 2026-12-10 07:59 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 3285,
-     "ticket": 42,
-     "kind": "decision",
-     "words": "Draft check: high-risk — It touches Deleting or reshaping major data: an executive's Tier 4 review comes first (decisio…"
-    },
-    {
-     "record": 3267,
-     "ticket": 667,
-     "kind": "incident",
-     "words": "0182: release fix-667-convert.zip · task #667 · 2026-12-10 07:40 UTC · Live (fix-667-convert.zip) without a byte-check …"
     }
    ]
   },
