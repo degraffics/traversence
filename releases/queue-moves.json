@@ -3,14 +3,6 @@
   {
    "session": "PM task call (90-261210223503)",
    "id": 90,
-   "scope": "app/lib/Billing.php, app/lib/ShortCodes.php, app/lib/CartPlans.php, website/shop/index.php, website/qr/manage.php, website/api/go-codes.php, website/api/plans.php",
-   "build_brief": "Billing.php::PLANS,planPrice,addonPrice,quote,start,addAddon,current: add QR plan (user, 1495/mo, yearly override 11940) and per-location Maps add-on (setup 12500 charged once as its own line at first charge, never at renewal; 5000/mo x locations, prorated like other add-ons; listing plans Basic and up); sandbox only via QuickBooksPay guardReal (R29); current() keeps one live plan per owner but the QR plan is read apart from personal_plus/pro so a user may hold both. ShortCodes.php::memberPlan,startTrial: Billing mirrors a paid QR subscription into member_plans (active on start/renew, canceled on end); memberPlan keeps reading member_plans; trial path stays. CartPlans.php::add,groups,pay: accept QR plan (month/year) and Maps lines (qty=locations, setup as due-now line). shop/index.php: QR plan and Maps cards with Add to cart. qr/manage.php: Start the QR plan opens cart/card entry. api/go-codes.php plan_add: pass cycle and new items. api/plans.php: list the new plan/add-on. Answers to draft questions: setup separate one-time line, add-on prorated; mirror into member_plans, user may hold QR plus personal plan. Test: apply session adds tools/order-tests/test_plans_qr_maps.php (sandbox buy of QR month/year and Maps, order in records). Follow-up: which items sell Jan 1 is Brief D.",
-   "n": 4020,
-   "at": "2026-12-10T22:36:18Z"
-  },
-  {
-   "session": "PM task call (90-261210223503)",
-   "id": 90,
    "record": {
     "kind": "files",
     "body": "app/lib/Billing.php, ShortCodes.php, CartPlans.php, website/shop/index.php, qr/manage.php, api/go-codes.php, api/plans.php",
@@ -4456,7 +4448,18 @@
    },
    "n": 4419,
    "at": "2026-12-10T23:41:50Z"
+  },
+  {
+   "session": "PM task call (366-261210234003)",
+   "id": 366,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 366-261210234003: done \u00b7 scope set to app/lib/DbUpdates.php and app/lib/DbCopies.php::writesData, with the build brief recorded on #366. (cost $0.12) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48674567873",
+    "role": "PM task call"
+   },
+   "n": 4420,
+   "at": "2026-12-10T23:41:53Z"
   }
  ],
- "last_n": 4419
+ "last_n": 4420
 }
