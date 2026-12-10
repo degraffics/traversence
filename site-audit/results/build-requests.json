@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T23:52:48.267Z",
+ "at": "2026-12-10T23:54:16.122Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -5908,38 +5908,25 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (721-261210235142)",
-   "returned": "Returned to the queue Dec 10, 23:51 UTC: PM task call (721-261210234822) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 23:53 UTC: PM task call (721-261210235142) was silent on it.",
+   "help": [
+    "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 against the brand CSS, components, states A-G3. Good: edge-to-edge cards at 390, brand SVG icons, …, a new mockup with the changes the Staff Views advocate (A12) asked for: Staff view F/G reads well (one queue, one record page, icons titled). Missing state: Sales record picker wh",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/721/721-261210234822-1280.png design/mockups/721/721-261210234822-390.png design/mockups/721/721-261210234822.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 721 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390 against the brand CSS, components, states A-G3. Good: edge-to-edge cards at 390, brand SVG icons, no dialogs, failure only after attempt, Undo only on a non-money action. Change: (1) at 1280 the Texts to review table is cramped: the claim code wraps (TV-/4821) and the three 30px icons stack vertically; widen the Code column (no wrap) and keep icons in one row. (2) Draw the sender-sent-STOP / expired or reused code state for a text from the right number, since the page can't say 'Verified' for it."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/721/721-261210234822-1280.png design/mockups/721/721-261210234822-390.png design/mockups/721/721-261210234822.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 721 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/721/721-261210234822-1280.png design/mockups/721/721-261210234822-390.png design/mockups/721/721-261210234822.html) for the simplicity veto and the brand's voice; record it: queue.py design 721 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/721/721-261210234822-1280.png design/mockups/721/721-261210234822-390.png design/mockups/721/721-261210234822.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 721 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/721/721-261210234822-1280.png design/mockups/721/721-261210234822-390.png design/mockups/721/721-261210234822.html) for the admin page as staff see it; record it: queue.py design 721 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff view F/G reads well (one queue, one record page, icons titled). Missing state: Sales record picker when the claim's business has no Sales record yet; draw it with the next step (e.g. a link to add a call record) so staff aren't dead-ended (R26). Also show the record page of a claim already verified by text (who/when), so staff can tell text from visit."
     }
    ],
    "offered_utc": "",
@@ -14734,11 +14721,6 @@
    {
     "ticket": 1015,
     "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: ListingIdentity::fold (app/lib/ListingIdentity.php). The redraft carries their definitions from the live mirror as references (#628; Cor…"
-   },
-   {
-    "ticket": 1015,
-    "type": "",
     "why": "Draft check: redraft — Its PLAN assumes code it was not given: IntakeStager::stage (app/lib/crawler/IntakeStager.php). The redraft carries their definitions from the live mirror as references (#628; …"
    },
    {
@@ -14828,8 +14810,14 @@
    }
   ],
   "untyped": {
-   "count": 804,
+   "count": 805,
    "last_day": [
+    {
+     "record": 7679,
+     "ticket": 721,
+     "kind": "incident",
+     "words": "R6: PM task call (721-261210235142) · task #721 · 2026-12-10 23:53 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 7671,
      "ticket": 707,
@@ -14943,12 +14931,6 @@
      "ticket": 716,
      "kind": "incident",
      "words": "R6: PM task call (716-261210233731) · task #716 · 2026-12-10 23:39 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7538,
-     "ticket": 747,
-     "kind": "incident",
-     "words": "R6: PM task call (747-261210233656) · task #747 · 2026-12-10 23:38 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -14974,7 +14956,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2949,
+   "agent": 2957,
    "escalation": 96,
    "substitution": 514,
    "person": 254,
@@ -15088,7 +15070,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2682,
+    "agent": 2690,
     "escalation": 96,
     "substitution": 246,
     "person": 43,
@@ -15178,7 +15160,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2686,
+    "agent": 2694,
     "escalation": 46,
     "substitution": 355,
     "person": 100,
@@ -15579,7 +15561,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 2492,
+    "agent": 2500,
     "escalation": 46,
     "substitution": 172,
     "person": 32,
