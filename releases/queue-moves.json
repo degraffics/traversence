@@ -3,14 +3,6 @@
   {
    "session": "PM task call (890-261210132502)",
    "id": 890,
-   "scope": "app/lib/DraftCheck.php::check,tableClassed,prompt",
-   "build_brief": "DraftCheck.php: RULES gains ['R14 / 0165 \u00a73', 'A new table (CREATE TABLE in a migration or ensure()) is classed in app/lib/staging-tables.php in the same draft', 'decisions/0165 \u00a73']; prompt() already prints RULES, so the drafter sees it. New pure static tableClassed(string $register, array $newTexts, string $table): bool = the table is named quoted in the register text, matches a StagingTables::FOLLOWS_LIKE pattern, or is added by a change to staging-tables.php. check(): after the scope loop and before the risk step, scan each change's NEW text for CREATE TABLE [IF NOT EXISTS] <name>; if any name is unclassed, return ['questions', 'It makes table <name> without classing it in app/lib/staging-tables.php (decisions/0165 \u00a73).']; reads the register via $read('app/lib/staging-tables.php') (200 only; other codes stale). A draft that needs staging-tables.php must name it in its scope; the plan step adds it whenever a ticket makes a table. Corrections.php draft-staging-tables entry already names DraftCheck::RULES, no change. Test (apply session adds it to tools/batch-tests/draftcheck_test.php): a change creating table foo_x without a register entry gives questions; with a staging-tables.php change naming it, or an existing name, or a *_cache name, passes. Follow-up: the collect brief's wording (TaskCall/queue plan step) to add staging-tables.php to scope automatically is left out of this release.",
-   "n": 1950,
-   "at": "2026-12-10T13:26:26Z"
-  },
-  {
-   "session": "PM task call (890-261210132502)",
-   "id": 890,
    "record": {
     "kind": "files",
     "body": "app/lib/DraftCheck.php",
@@ -4273,7 +4265,18 @@
    ],
    "n": 2349,
    "at": "2026-12-10T17:22:17Z"
+  },
+  {
+   "session": "PM task call (86-261210172002)",
+   "id": 86,
+   "record": {
+    "kind": "question",
+    "body": "Which Launch Checklist item (decisions/0181 \u00a72; area:goals #750) does this ticket tick? Set so far: 0181 \u00a71 gate 1 as a candidate item only; no executive has set it as an item, and 'around 10,000 rows' has no measure (which filter, what response time, on which device) in decisions/0058 or the launch plan. Decided by the Tier 4 executive owning the front end (UI/UX manager, 0181 \u00a71 roles) / the Project Manager.",
+    "role": "PM task call"
+   },
+   "n": 2350,
+   "at": "2026-12-10T17:22:19Z"
   }
  ],
- "last_n": 2349
+ "last_n": 2350
 }
