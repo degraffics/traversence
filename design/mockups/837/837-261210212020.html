@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listings pipeline alarm (#837)</title><style>
+:root{--page:#E4DCC5;--sec:#EDE6D5;--card:#F6F1E4;--ink:#2A1D14;--meta:#5a4a33;--cu:#C85A17;--sage:#92BEA5;--amber:#8f5600;--red:#a62b2b;--umber:#3E2B1F;--edge:#CDBF9C}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:14px Inter,system-ui,sans-serif}
+.bar{background:var(--umber);color:#F6F1E4;padding:.6rem 1rem;font-weight:700}
+.wrap{max-width:1100px;margin:0 auto;padding:1rem}
+h1{font:700 1.3rem Merriweather,Georgia,serif;margin:.2rem 0}h2{font:700 1rem Merriweather,Georgia,serif;margin:0}
+.meta{color:var(--meta);font-size:.85rem}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.6rem}
+.sec{background:var(--sec);border-radius:.6rem;padding:.6rem;margin:.8rem 0}
+.sech{font-weight:700;color:var(--meta);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;margin:.2rem .2rem .5rem}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:.5rem;padding:.7rem .8rem;margin:0 0 .4rem;position:relative}
+.mark{outline:2px dashed var(--cu);outline-offset:3px}
+.lbl{display:inline-block;background:var(--cu);color:#fff;font-size:.7rem;padding:.1rem .4rem;border-radius:.3rem;margin-bottom:.3rem}
+.row{display:flex;justify-content:space-between;gap:.6rem;align-items:flex-start;flex-wrap:wrap}
+.n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--umber);color:#fff;align-items:center;justify-content:center;font-size:.75rem;margin-right:.4rem}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;padding:.1rem .5rem;border-radius:1rem;border:1px solid}
+.ok{color:#2f5f45;border-color:var(--sage);background:#e3efe8}.held{color:var(--amber);border-color:var(--amber)}.bad{color:var(--red);border-color:var(--red)}.todo{color:var(--meta);border-color:var(--edge)}
+.btn{background:var(--cu);color:#fff;border:0;border-radius:.4rem;padding:.4rem .8rem;font:700 .85rem Inter,sans-serif;min-height:36px}
+.btn.sec2{background:transparent;color:var(--ink);border:1px solid var(--edge)}
+.ic{width:30px;height:30px;border-radius:50%;border:1px solid var(--edge);background:var(--card);display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.ic svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:2}
+.note{font-size:.85rem;margin:.3rem 0 0}.fail{background:#f6e3df;border:1px solid var(--red);color:var(--red);border-radius:.4rem;padding:.4rem .6rem;margin:.4rem 0 0;font-size:.85rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.qr{width:64px;height:64px;background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/16px 16px;border:4px solid #fff;outline:1px solid var(--edge)}
+code{background:var(--sec);padding:0 .25rem;border-radius:.25rem;word-break:break-all}
+@media(max-width:767px){.wrap{padding:.5rem 0}.strip,.meta.top,h1{padding:0 .6rem}.sec{margin:.6rem 0;border-radius:0;padding:.5rem 3px}.card{border-radius:.5rem;margin:0 0 3px}.grid{grid-template-columns:1fr}.mark{outline-offset:-2px}}
+.ic svg{stroke-linecap:round}</style>
+<div class="bar">System Control Board · /admin/config/control</div><div class="wrap">
+<div class="strip"><h1>Alarms: Listings pipeline</h1></div>
+<div class="sec"><div class="sech">1 · Flapping: raised again</div><div class="card mark"><div class="lbl">Change: one alarm line with its raise count</div><br><div class="row"><div><b>Listings pipeline (job)</b> <span class="pill held">Warning · came back 4 times in 6 h</span><div class="meta">Ticket <a href="#">#837</a> open for the Data manager. Next try in 5 min.</div></div><div><button class="btn">Check and start again</button></div></div><p class="note">Alarm raised, cleared and came back. The system keeps trying by itself; the count is on one ticket, never a stream.</p></div><div class="sech">2 · Clear: quiet clock running</div><div class="card mark"><div class="lbl">Change: "not raised again for a day" clock</div><br><div class="row"><div><b>Listings pipeline (job)</b> <span class="pill ok">Clear for 3 h 10 min; closes after 24 h</span><div class="meta">Ticket #837 stays open. If raised again, the clock restarts and the count goes up.</div></div></div><p class="note">Its check passed. The alarm stays on the board as clearing until a full day passes without a raise.</p></div><div class="sech">3 · Recovered: ticket closed by itself</div><div class="card mark"><div class="lbl">Change: closes by itself</div><br><div class="row"><div><b>Listings pipeline (job)</b> <span class="pill ok">Clear for 24 h</span><div class="meta">Closed <span data-tv-time>[close date, time zone]</span> · <a href="#">History</a></div></div></div><p class="note">No raise for a day. The ticket closed by itself; nothing for a person to do.</p></div><div class="sech">4 · Failure: still down after tries</div><div class="card"><div class="row"><div><b>Listings pipeline (job)</b> <span class="pill bad">Stopped · 3 of 3 tries used</span><div class="meta">Last error: listings source returned no rows. The fix opens in a drawer.</div></div><div><button class="btn" data-drawer="listings-source">Open drawer: Fix listings source</button></div></div><p class="note">The system could not fix it. The job is paused by the system with its reason; it clears itself when its check passes.</p></div><div class="sech">5 · Empty: no alarm</div><div class="card"><div class="row"><div><b>Listings pipeline (job)</b> <span class="pill ok">Running</span><div class="meta"></div></div></div><p class="note">No alarm raised in the last 7 days.</p></div></div></div></html>
