@@ -6,15 +6,16 @@ import { readQueue, OPEN_SECTIONS } from './live-read-queue.mjs';
 let ok = 0, bad = 0; const t = (w, p) => { p ? ok++ : bad++; console.log((p ? 'ok   ' : 'FAIL ') + w); };
 const row = (id, sec) => ({ id, title: `Ticket ${id}`, stage: sec === 'backlog' ? 'Planning' : 'Building', role: { name: 'Project Manager', ini: 'PM' }, area: 'Records', launch: 'Launch', status: { word: 'Open', tone: 'ok' }, sub: '', next: { label: 'Open it' } });
 const lists = { needs: [1], active: [2, 3], ready: [], backlog: Array.from({ length: 60 }, (_, i) => 100 + i) };
-const asked = [];
+const asked = []; const LOG = {};
 const get = async (u) => {
   asked.push(u); const q = new URL('https://x' + u).searchParams;
   if (u.startsWith('/admin/api/config/wq?')) { const ids = lists[q.get('sec')] || []; const p = +q.get('page'); return { ok: true, total: ids.length, rows: ids.slice(p * 25, p * 25 + 25).map((id) => row(id, q.get('sec'))) }; }
-  if (u.startsWith('/admin/api/data.php?action=row&')) { const id = +q.get('id'); return id === 159 ? { error: 'no' } : { row: { id, ticket: 'work', stage: 'planning', lane: 'it-manager', due_on: '2026-12-09', priority: 2, goal: 'Gate 1', session: '', owner: 'system · Project Manager', rel: '' } }; }
+  if (u.startsWith('/admin/api/data.php?action=row&table=control_gauge_tasks')) { const id = +q.get('id'); return id === 159 ? { error: 'no' } : { row: { id, ticket: 'work', stage: 'planning', lane: 'it-manager', due_on: '2026-12-09', priority: 2, goal: 'Gate 1', session: '', owner: 'system · Project Manager', rel: '' } }; }
+  if (u.startsWith('/admin/api/data.php?action=row&table=control_log')) { const k = +q.get('id'); return { row: LOG[k] || {} }; }
   if (u.startsWith('/admin/api/data.php?action=rows&table=control_log')) {   // #618: the newest first, 25 a page; another ticket's line never kept
     const id = +(q.get('q').match(/#(\d+)/) || [])[1]; const n = id === 2 ? 30 : 2; const p = +q.get('page');
-    const all = Array.from({ length: n }, (_, i) => ({ _pk: i, _updated: `2026-12-0${1 + (i % 9)} 10:00:00`, _label: `Task #${id} line ${n - i}` }));
-    if (id === 1) all.push({ _pk: 99, _updated: '', _label: 'Task #12 not mine' });   // data.php's rows: _pk, _label (120 characters), _status, _updated
+    const all = Array.from({ length: n }, (_, i) => { const k = id * 1000 + i; LOG[k] = { id: k, at: `2026-12-0${1 + (i % 9)} 10:00:00`, who: 'PM', what: `Task #${id} line ${n - i}` }; return { _pk: k, _label: 'UTC', _updated: null }; });
+    if (id === 1) { LOG[99] = { id: 99, at: '', who: '', what: 'Task #12 not mine' }; all.unshift({ _pk: 99, _label: '' }); }   // data.php's rows: _pk, _label (control_log's tz), _status, _updated
     return { rows: all.slice((p - 1) * 25, p * 25), total: all.length };
   }
   return { error: 'unknown' };
@@ -22,7 +23,7 @@ const get = async (u) => {
 const deep = await readQueue(['needs', 'active'], get, true);
 const d2 = deep.tickets.find((x) => x.id === 2), d1 = deep.tickets.find((x) => x.id === 1);
 t('#618 deep: words and creator are carried', 'what' in d2 && 'done_when' in d2 && 'created_by' in d2 && 'asked_by' in d2);
-t('#618 deep: History over two pages, put oldest first', d2.history.length === 30 && d2.history[0][2] === 'Task #2 line 1' && d2.history[29][2] === 'Task #2 line 30' && d2.history_total === 30);
+t('#618 deep: the newest 15 lines, each read from its own row, put oldest first', d2.history.length === 15 && d2.history[0][2] === 'Task #2 line 16' && d2.history[14][2] === 'Task #2 line 30' && d2.history_total === 30);
 t('#618 deep: a line for another ticket (#12 for #1) is never kept', d1.history.length === 2 && !d1.history.some((h) => h[2].includes('#12')));
 const q = await readQueue(OPEN_SECTIONS, get);
 t('every open ticket in every open section, paged (63)', q.n === 63 && new Set(q.tickets.map((x) => x.id)).size === 63);
