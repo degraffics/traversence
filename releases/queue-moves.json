@@ -3,14 +3,6 @@
   {
    "session": "PM task call (891-261210132503)",
    "id": 891,
-   "scope": "app/lib/TaskCall.php::briefFrom",
-   "build_brief": "Cause: pm-task.yml already checks the mirror out at traverse-3way-sync/, but briefFrom told only apply and verify calls where it is (the 2026-12-10 line, #42); a collect call is told 'read the live mirror' with no path, so it can call it unreadable. Change (TaskCall::briefFrom): emit the 'already checked out at traverse-3way-sync/ (sync-app/=app/ \u2026); read it there, never clone it again' line for every kind, collect included (the --mirror send.py clause stays apply/verify only, a collect sends nothing); make it one shared constant so no kind can lack it. Test the apply session adds: in tools/pm-task/task-call-test.php assert the brief of each kind (apply, verify, collect) contains 'traverse-3way-sync/' and 'never clone it again'; a later kind without the line fails the test (the rule that stops the error). Follow-up (not a site file, left out): a pm-task.yml step that fails the job at once if traverse-3way-sync/sync-app is missing, so an unreadable mirror is a refused call, not a guess; also point Corrections::TYPES 'mirror-unreadable' at TaskCall::briefFrom.",
-   "n": 1954,
-   "at": "2026-12-10T13:26:47Z"
-  },
-  {
-   "session": "PM task call (891-261210132503)",
-   "id": 891,
    "record": {
     "kind": "files",
     "body": "app/lib/TaskCall.php::briefFrom",
@@ -4276,7 +4268,18 @@
    },
    "n": 2353,
    "at": "2026-12-10T17:22:30Z"
+  },
+  {
+   "session": "PM task call (800-261210172003)",
+   "id": 800,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/AdrCheck.php::run,askAi,body",
+    "role": "PM task call"
+   },
+   "n": 2354,
+   "at": "2026-12-10T17:22:31Z"
   }
  ],
- "last_n": 2353
+ "last_n": 2354
 }
