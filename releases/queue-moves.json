@@ -3,21 +3,6 @@
   {
    "id": 297,
    "record": {
-    "kind": "result",
-    "body": "Batch msgbatch_01NykS1nsMHeUUDtdUqFEVob ended 2026-12-04T02:59:16.844582+00:00. Cost for this ticket's jobs: $0.0623. BLANK: 0.\nOutput: research/ai-results/0182-releases/rqa-r0/rqa-t4-agents-live-r0-recheck.md.\n[rqa-t4-agents-live-r0-recheck] VERDICT: CHANGES\n\nPass:\n- TeamRunner::tick: the `array_slice(self::sessionAsks($pdo), 0, 10)` cap resolves finding 1, and the test 'a backlog of asks: 10 a run at most' covers it. The lock is released in finally, and `$busy` stops re-entry.\n- TeamRunner::pick($only, $answered) and QueueDispatch::record: a person's answer ($kind === 'answer') clears that ticket from the hour's gap, and the test checks pick without and with `answered`. This resolves finding 2.\n- Finding 3: the Tier 4 verdict body (\"Tier 4 verdict, <role> (run #n, TeamRunner <step>)\") does not match the reader in Releases::tier4R"
-   },
-   "spend": {
-    "channel": "batch",
-    "usd": 0.0623,
-    "note": "batch msgbatch_01NykS1nsMHeUUDtdUqFEVob"
-   },
-   "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
-   "n": 1013,
-   "at": "2026-12-04T02:59:20Z"
-  },
-  {
-   "id": 297,
-   "record": {
     "kind": "start",
     "body": "Batch msgbatch_012QQEuBGVVXZ6GU7CmNJAfZ submitted. Model(s): claude-sonnet-5-5. Jobs: rqa-t4-agents-live-r0-recheck2. Estimated cost: $0.05 (--max-usd 3.00)."
    },
@@ -4295,7 +4280,15 @@
    },
    "n": 1412,
    "at": "2026-12-10T00:46:03Z"
+  },
+  {
+   "session": "PM task call (372-261210004505)",
+   "id": 372,
+   "scope": "app/lib/StagingSync.php::ensure,passTable, app/migrations/2026-12-09_staging_collation.sql, faq.md",
+   "build_brief": "StagingSync::ensure (~l.59-75): create stg_base with k COLLATE utf8mb4_unicode_ci; for an existing table read stg_base.k collation from information_schema.COLUMNS and ALTER ... CONVERT TO only if it differs (safe twice; R34: no IF NOT EXISTS in ALTER, no DELIMITER).\nStagingSync::passTable (~l.605, 613): drop both per-query COLLATE utf8mb4_unicode_ci so b.k = keySql(l) compares bare columns and uses the PK index.\nNew app/migrations/2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE aligning stg_base.k to utf8mb4_unicode_ci on the fixed live DB; ensure() carries the dynamic per-realm case (StagingSync::pairs).\nfaq.md: update the staging/sync entry if visitor-facing (R16); check faq.php anchors first.\nOnly the named functions are changed; the rest of StagingSync.php stays.\nTests: apply session adds tools/staging-tests/test_staging_collation.py (migration run twice is clean; passTable SQL has no COLLATE; EXPLAIN uses the index). Follow-up: aligning live key columns whose collation differs, if EXPLAIN still scans, is a later release.",
+   "n": 1413,
+   "at": "2026-12-10T00:46:10Z"
   }
  ],
- "last_n": 1412
+ "last_n": 1413
 }
