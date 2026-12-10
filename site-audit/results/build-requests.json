@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T22:45:44.694Z",
+ "at": "2026-12-10T22:46:52.460Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -9867,43 +9867,20 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (862-261210224341)",
-   "returned": "Returned to the queue Dec 10, 22:43 UTC: PM task call (862-261210224002) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:45 UTC: PM task call (862-261210224341) was silent on it.",
+   "help": [
+    "Help request: task call 862-261210224341 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/862/862-261210224002-1280.png design/mockups/862/862-261210224002-390.png design/mockups/862/862-261210224002.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 862 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/862/862-261210224002-1280.png design/mockups/862/862-261210224002-390.png design/mockups/862/862-261210224002.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 862 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/862/862-261210224002-1280.png design/mockups/862/862-261210224002-390.png design/mockups/862/862-261210224002.html) for the simplicity veto and the brand's voice; record it: queue.py design 862 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/862/862-261210224002-1280.png design/mockups/862/862-261210224002-390.png design/mockups/862/862-261210224002.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 862 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-guest",
-     "name": "Guest advocate (A1)",
-     "ask": "Review the mockup (design/mockups/862/862-261210224002-1280.png design/mockups/862/862-261210224002-390.png design/mockups/862/862-261210224002.html) for the page as a visitor signed out sees it; record it: queue.py design 862 review --role advocate-guest --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/862/862-261210224002-1280.png design/mockups/862/862-261210224002-390.png design/mockups/862/862-261210224002.html) for the admin page as staff see it; record it: queue.py design 862 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: 1) Fallback wording differs: 'keyword search (0164 §5.2)' vs 'the normal index'; use one phrase in both. 2) The 11px copper state labels are about 4:1 on cream; those are mockup annotations, but any 11px text shipped must reach 4.5:1 (use --tv-btn #92400E). 3) '(540)' needs a plain gloss, e.g. 'no answer (error 540)'. 4) 'row level security' needs a short meaning, e.g. 'turn on row level security (so only our key can read it) for tv_vectors'. 5) The 'task is off' failure should name what it holds, like the others."
     }
    ],
    "offered_utc": "",
@@ -14542,8 +14519,26 @@
    }
   ],
   "untyped": {
-   "count": 739,
+   "count": 742,
    "last_day": [
+    {
+     "record": 7110,
+     "ticket": 862,
+     "kind": "incident",
+     "words": "0182: PM task call (862-261210224341) · task #862 · 2026-12-10 22:45 UTC · its check failed or it gave no verdict: five…"
+    },
+    {
+     "record": 7109,
+     "ticket": 862,
+     "kind": "outcome",
+     "words": "Task call 862-261210224341: failed · five roles passed; the Editor asked for changes (one fallback phrase, a plain glos…"
+    },
+    {
+     "record": 7108,
+     "ticket": 862,
+     "kind": "incident",
+     "words": "R6: PM task call (862-261210224341) · task #862 · 2026-12-10 22:45 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 7097,
      "ticket": 862,
@@ -14645,24 +14640,6 @@
      "ticket": 847,
      "kind": "incident",
      "words": "0182: ticket #847 · task #847 · 2026-12-10 22:35 UTC · No activity for 13.1 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 7020,
-     "ticket": 691,
-     "kind": "incident",
-     "words": "R6: PM task call (691-261210223309) · task #691 · 2026-12-10 22:34 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7013,
-     "ticket": 720,
-     "kind": "incident",
-     "words": "R6: PM task call (720-261210223236) · task #720 · 2026-12-10 22:34 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7007,
-     "ticket": 90,
-     "kind": "decision",
-     "words": "Draft check: questions — FILES names no file with its fingerprint"
     }
    ]
   },
@@ -14688,13 +14665,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2566,
+   "agent": 2574,
    "escalation": 96,
    "substitution": 505,
    "person": 251,
    "governance": 116
   },
-  "agent_share": 0.81,
+  "agent_share": 0.811,
   "days": [
    {
     "day": "2026-11-27",
@@ -14802,7 +14779,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2299,
+    "agent": 2307,
     "escalation": 96,
     "substitution": 237,
     "person": 40,
@@ -14892,7 +14869,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2305,
+    "agent": 2313,
     "escalation": 46,
     "substitution": 346,
     "person": 99,
@@ -15293,7 +15270,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 2111,
+    "agent": 2119,
     "escalation": 46,
     "substitution": 163,
     "person": 31,
