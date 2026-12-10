@@ -1,0 +1,56 @@
+{
+    "id": 479,
+    "title": "One organized queue, release 1: Under review, Consolidated into #N, retired (the machinery)",
+    "why": "Item 10 of research/discussions/2026-12-09-batch-stall-and-scheduler.md (Jason, 2026-12-09: \"every one needs to be reviewed, slotted as under review and then once a new ticket consolidating like actions gets a new ticket issued in proper priority and the old tickets should be phased out\"; \"Retire them, don't delete\"). Adds the states only: nothing is paused or consolidated by this release. Under review pauses a ticket (no dispatch, no drain); a release in flight, a Resolution waiting for Jason, Critical and the live draft loop are never paused. Consolidated into #N closes an old ticket into its replacement, History kept; when #N is done its old tickets retire (hidden from every list, never deleted). Each has its Undo (queue.py unreview, unconsolidate, unretire). The Team's backstop pick honours the pause in release 2 (TeamRunner is claimed by #628 now).",
+    "proposals": "",
+    "zip": "queue-review-1.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/QueueReview.php": {
+            "sha": "86b5d8e3bcce909061b988d9eb4423f345a25207da2c3c3d9b9507820164774f",
+            "size": 11980,
+            "live_was": null
+        },
+        "app/lib/GaugeTasks.php": {
+            "sha": "dfa83e8758f8978286d47e316146bf013a171f177332667a01caf462b3002e4a",
+            "size": 90991,
+            "live_was": "1e5f5365469e063455b09cf67dbb8df6ff9eff666740a8d27dc438a6b5783421"
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "8aaa6487b29360544da62ebbae5e43703cd302e177996fa553e9dbd8b66e58c6",
+            "size": 45047,
+            "live_was": "e810b35e00a9c004da79db9f6e2e1c7133fc636cde9db4633e3885ef67d5f53d"
+        },
+        "app/admin/control-console.php": {
+            "sha": "afb7e862b524b601b3f0ae8a902d29f36abd155b62308e3077f1abf229cbd3f1",
+            "size": 373690,
+            "live_was": "1cecd3fa2ba9a7b28566eff0964392eed5e08e0cfd6058308d66cbab284fed36"
+        },
+        "app/migrations/2026-12-10_queue_review.sql": {
+            "sha": "61c5a49a7278555e005367416834e25d30f2dbe2dbd29d8f69c0599e13ca6c43",
+            "size": 2105,
+            "live_was": null
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-10_queue_review.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T07:37:14+00:00",
+            "by": 0,
+            "msg": "Uploaded queue-review-1.zip: 5 files."
+        }
+    ]
+}
