@@ -3,14 +3,6 @@
   {
    "session": "PM task call (842-261210134503)",
    "id": 842,
-   "scope": "app/lib/crawler/OpenLoads.php::batch,batchKeep, website/api/crawl/loads.php, app/lib/Thresholds.php::GATES, workers/crawler/crawler.py::open_load",
-   "build_brief": "OpenLoads::batch: time budget from entry (Thresholds::get('load_batch_budget_secs'), default 80, under the worker's 120 s read); the fold/resolve/stage work runs over rows in chunks until spent, then stops and returns the usual counts plus 'rest' (rows left from the first unread, from the 2000-row slice) and 'secs'; the open_loads totals add only what was done. batchKeep stores that result, so a resent batch number answers the same without redoing it. Rows never dropped silently: 'rest' says what was left. loads.php: pass 'rest' and 'secs' through in the reply; error_log a batch over 60 s (dataset, key, batch, rows, secs). Thresholds.php: new GATES entry load_batch_budget_secs (number, 80, 10-110, seconds), beside draft_max_files; answers the earlier draft's question (file supplied). crawler.py open_load: replace the enumerate loop with a loop that, when a reply carries rest>0, sends the unread rows again as the next batch number (rows[i+done:]), so no row is lost; load_batch unchanged (already retries once). Tests: the apply session adds tools/crawler-tests/test_open_loads_budget.php (budget stops, rest is exact, a resent batch answers the stored result, no budget behaves as before) and a worker test for the resend of rest. Follow-up: geofabrikBatch and other endpoints are out of scope.",
-   "n": 1980,
-   "at": "2026-12-10T13:46:27Z"
-  },
-  {
-   "session": "PM task call (842-261210134503)",
-   "id": 842,
    "record": {
     "kind": "files",
     "body": "app/lib/crawler/OpenLoads.php, website/api/crawl/loads.php, app/lib/Thresholds.php, workers/crawler/crawler.py",
@@ -4280,7 +4272,18 @@
    },
    "n": 2379,
    "at": "2026-12-10T17:23:52Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5m4CNb2PnUBGkn1v4u)",
+   "id": 628,
+   "record": {
+    "kind": "result",
+    "body": "R3 gate-calls-628 (G2) follow-up: tools/queue-dispatch-tests/stall-route.php's 3 askHelp failures on the live copy were the test, not the site. Its Planning fixtures had no decision attached, so by Jason's ruling 3 (move 1990) the stall step now gives the PM's scope call, as intended. Fixed on branch claude/628-r3-g2-live: fixtures attach 'No decision applies', plus a check that a missing gate field gives the scope call. 17 of 18 pass. The 4th failure is G1's data fix app/migrations/2026-12-10-help-g1-stall-asks.sql, absent from the live mirror (Sync 16:48 UTC), so it was never sent; G1 builder's, recorded for the PM.",
+    "role": "Builder"
+   },
+   "n": 2380,
+   "at": "2026-12-10T17:23:56Z"
   }
  ],
- "last_n": 2379
+ "last_n": 2380
 }
