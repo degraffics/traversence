@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T21:22:14.915Z",
+ "at": "2026-12-10T21:23:25.845Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -16,6 +16,22 @@
    "tier": null,
    "offered_utc": "2026-12-10T20:55:01Z",
    "at_utc": "2026-11-25T01:18:19Z"
+  },
+  {
+   "id": 51,
+   "what": "Audit cron callers of Access::can() (it returns true with no staff session)",
+   "owner": "system · Project Manager",
+   "tier": 2,
+   "offered_utc": "2026-12-10T21:22:49Z",
+   "at_utc": "2026-11-25T17:57:21Z"
+  },
+  {
+   "id": 82,
+   "what": "Repair the path checker: the sign-in selector and the staff two-step (C.2)",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-10T21:05:03Z",
+   "at_utc": "2026-11-28T15:00:08Z"
   },
   {
    "id": 89,
@@ -1494,22 +1510,22 @@
    "was": "task",
    "why": "Access::who() is the Founder when there is no staff session, so Access::can() allows everything in a scheduled job. Find every job or script that calls it and give each a named level (Access::canAs) or a real check.",
    "source": "handoffs/piece2-team.md §1 finding 2 (Piece 2, 2026-11-25)",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 2,
    "build_brief": "",
-   "session": "PM task call (51-261210212001)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 21:22 UTC: PM task call (51-261210212001) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
-   "late": true
+   "offered_utc": "2026-12-10T21:22:49Z",
+   "late": false
   },
   {
    "id": 57,
@@ -1699,7 +1715,7 @@
    "returned": "Returned to the queue Dec 10, 21:21 UTC: PM task call (82-261210212003) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "hold": "",
    "design_due": [],
@@ -7171,7 +7187,7 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Most of 0182 §2 is already live (TeamRunner::route sends code, then batch, then a session only for apply, verify and collect; TaskCall::send makes one-shot calls with turn, minute and dollar caps). What is missing is the proof for Done when: 'no standing session doing routine work'. 1) QueueDispatch.php::sweep: when it returns a claim, name whether the holder was a task call or a hand-started session. Record a Builder claim as one-shot only when it is tied to a release. A claim by a session that isn't a task call or a release Builder gets an R6 incident ('standing session on routine work'). 2) TaskCall.php::isSession: reuse it as the one test of who counts as a task call (PM task call (...)), so sweep and the report agree. 3) TeamRunner.php::route: add a routine-work list (checks, routing, drafting, review) that returns 'code' or 'batch' and never 'session'. Keep SESSION_TASKS as apply, verify and collect. 4) QueueDispatch.php::sweep also writes one 'result' record per ticket saying how each routine step ran (code, batch or task call), so the ticket shows the 0182 §3 routing. Tests (added by the apply session, in tools/team-tests): route() never gives 'session' for routine steps; sweep() records the incident for a hand-started claim and none for a task call or release Builder. Follow-up, not in scope: the Work queue page's spend and incident-per-rule view (0182 §5), and session-manager.md's usage guard text, which retires with the session manager.",
+   "build_brief": "Answer to the draft's question: yes, ai_batches.ticket exists; a release Builder is a claim whose ticket has a non-empty rel (control_gauge_tasks.rel), as QueueDispatch.php line 84 already tests. 1) TaskCall::isSession stays the one who-test (hand-started session only); add isHandStarted(who) beside it for sweep. 2) TeamRunner::route: add const ROUTINE_TASKS (check, route, draft, review); route() maps them to 'code' if code settles else 'batch', never 'session'; SESSION_TASKS unchanged. 3) QueueDispatch::sweep: for a claim held by a hand-started session on a ticket with empty rel, record one R6 incident 'standing session on routine work' (once per session and ticket, via incident()); task calls and release Builders get none. 4) sweep also writes one 'result' record per ticket 'Routing (0182 §3): ...' naming how each routine step ran (code, batch or task call), rewritten only when its text changes. Apply session adds tools/team-tests test: route() never gives 'session' for routine steps; sweep() incident for hand-started claim, none for task call or release Builder. Follow-up, not in scope: Work queue page's spend and incident-per-rule view (0182 §5); session-manager.md usage-guard text.",
    "session": "PM task call (769-261210212002)",
    "returned": "Returned to the queue Dec 10, 21:11 UTC: PM task call (769-261210211002) was silent on it.",
    "help": [],
@@ -9152,28 +9168,38 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (837-261210212020)",
-   "returned": "Returned to the queue Dec 10, 21:20 UTC: PM task call (837-261210211748) was silent on it.",
+   "session": "PM task call (837-261210212321)",
+   "returned": "Returned to the queue Dec 10, 21:22 UTC: PM task call (837-261210212020) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked components, brand CSS, 1280/390, states. Layout, tokens, 30px SVG icons, no sideways scroll all fine. Changes: …, a new mockup with the changes the Simplicity Guardian (15) asked for: Five stacked cards of one job with the same button repeated 5 times; three are disabled and add noise. Remove",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked components, brand CSS, 1280/390, states. Layout, tokens, 30px SVG icons, no sideways scroll all fine. Changes: (1) state 4 says 'Fix opens in a drawer' but draws no control; add the named drawer button (R14/R23). (2) Greyed 'Check and start again' in states 2, 3, 5 gives its reason only in a title tooltip, invisible on phone; show the reason as visible text or drop the button. (3) Edit (pencil) icon in states 1 and 4: say what value it edits, else remove (R23). (4) State 3 shows a close date of Dec 11, after today; use a placeholder that reads as sample."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/837/837-261210212020-1280.png design/mockups/837/837-261210212020-390.png design/mockups/837/837-261210212020.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 837 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: Five stacked cards of one job with the same button repeated 5 times; three are disabled and add noise. Remove the disabled button in states 2, 3, 5 (nothing to do = no button). Keep one next action per card. Drop the pencil/more icons from state 1 unless they do something named."
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/837/837-261210212020-1280.png design/mockups/837/837-261210212020-390.png design/mockups/837/837-261210212020.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 837 review --role cognitive-load --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Plain-word changes: 'Trip' -> 'Stopped'; 'raised 4 times' -> 'came back 4 times'; 'owning role' -> name the role; 'Fix opens in a drawer' -> name the button; remove '(sample)' from the error text; 'Cleared · quiet 3 h 10 min of 24 h' -> 'Clear for 3 h 10 min; closes after 24 h'. Meta text colour (~#7a6a52 on #F6F1E4) is borderline at 12-13px; darken it."
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/837/837-261210212020-1280.png design/mockups/837/837-261210212020-390.png design/mockups/837/837-261210212020.html) for the simplicity veto and the brand's voice; record it: queue.py design 837 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/837/837-261210212020-1280.png design/mockups/837/837-261210212020-390.png design/mockups/837/837-261210212020.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 837 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/837/837-261210212020-1280.png design/mockups/837/837-261210212020-390.png design/mockups/837/837-261210212020.html) for the admin page as staff see it; record it: queue.py design 837 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -11244,7 +11270,7 @@
    "returned": "Returned to the queue Dec 10, 21:21 UTC: PM task call (920-261210212003) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -13343,8 +13369,26 @@
    }
   ],
   "untyped": {
-   "count": 667,
+   "count": 670,
    "last_day": [
+    {
+     "record": 6448,
+     "ticket": 769,
+     "kind": "incident",
+     "words": "0182: ticket #769 · task #769 · 2026-12-10 21:23 UTC · A fetched batch answer (Dec 10, 21:17 UTC) not applied: no files…"
+    },
+    {
+     "record": 6439,
+     "ticket": 837,
+     "kind": "incident",
+     "words": "R6: PM task call (837-261210212020) · task #837 · 2026-12-10 21:22 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6434,
+     "ticket": 51,
+     "kind": "incident",
+     "words": "R6: PM task call (51-261210212001) · task #51 · 2026-12-10 21:22 UTC · claim held after the session ended · evidence: h…"
+    },
     {
      "record": 6428,
      "ticket": 920,
@@ -13446,24 +13490,6 @@
      "ticket": 139,
      "kind": "outcome",
      "words": "Task call 139-261210211237: failed · 3 roles passed (UI/UX, Simplicity, Editorial); Editor asked for wording changes an…"
-    },
-    {
-     "record": 6331,
-     "ticket": 139,
-     "kind": "incident",
-     "words": "R6: PM task call (139-261210211237) · task #139 · 2026-12-10 21:14 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6326,
-     "ticket": 687,
-     "kind": "incident",
-     "words": "R6: PM task call (687-261210211236) · task #687 · 2026-12-10 21:14 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6314,
-     "ticket": 139,
-     "kind": "incident",
-     "words": "R6: PM task call (139-261210210011) · task #139 · 2026-12-10 21:12 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -13489,13 +13515,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2183,
+   "agent": 2196,
    "escalation": 96,
    "substitution": 491,
    "person": 237,
    "governance": 116
   },
-  "agent_share": 0.788,
+  "agent_share": 0.789,
   "days": [
    {
     "day": "2026-11-27",
@@ -13603,7 +13629,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1916,
+    "agent": 1929,
     "escalation": 96,
     "substitution": 223,
     "person": 26,
@@ -13693,7 +13719,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1924,
+    "agent": 1937,
     "escalation": 46,
     "substitution": 333,
     "person": 87,
@@ -14094,7 +14120,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1730,
+    "agent": 1743,
     "escalation": 46,
     "substitution": 150,
     "person": 19,
