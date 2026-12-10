@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (755-261210181002)",
-   "id": 755,
-   "record": {
-    "kind": "end",
-    "body": "gate filled, one question",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 2664,
-   "at": "2026-12-10T18:11:40Z"
-  },
-  {
    "session": "PM task call (727-261210181001)",
    "id": 727,
    "done_when": "Tests on staging show: a card charge and its order_ledger row are written together or not at all (M15); a rental hold is booked paid only after capture (M22); a repeated deposit refund or capture runs once (M05); the last seat or rental date cannot be sold twice (M19); the Finance, Tax & Billing Ops checks pass, with no call to Stripe, Square or QuickBooks leaving for real (R29).",
@@ -4193,7 +4181,18 @@
    },
    "n": 3063,
    "at": "2026-12-10T19:46:17Z"
+  },
+  {
+   "session": "PM task call (47-261210194503)",
+   "id": 47,
+   "record": {
+    "kind": "question",
+    "body": "Ticket #47 touches no site file (app/, website/, trvgo/): the failures are the harness database lacking columns the live code already uses (order_files.kind, order_vendor_bills.qb_account) and seeds counting later seeds' orders; the fix is tools/order-tests only, which a draft may not touch. Decision for the Project Manager: run it as an apply-session-only ticket (harness schema + seeds under tools/order-tests, no draft), or name a site file if a migration for those columns is wanted (none found on the mirror creating order_vendor_bills).",
+    "role": "PM task call"
+   },
+   "n": 3064,
+   "at": "2026-12-10T19:46:19Z"
   }
  ],
- "last_n": 3063
+ "last_n": 3064
 }
