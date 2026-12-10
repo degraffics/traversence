@@ -117,6 +117,16 @@ $steps = Preflight::pulseSteps($pdo, fn ($t, $h, $a, $x = false, $e = '') => ['t
 $ok(count($items) === 1 && str_contains((string) $items[0][2], '1 step for a person'), 'Pulse\'s case counts only the person\'s step (' . ($items[0][2] ?? '') . ')');
 $ok(count(array_filter($steps, fn ($x) => str_contains($x['t'], 'PHP'))) === 1 && !array_filter($steps, fn ($x) => str_contains($x['t'], 'Scheduled jobs')) && (bool) array_filter($steps, fn ($x) => str_contains($x['h'], '#wq-' . $pid)), 'its steps: the .env line with its ticket (#' . $pid . '), not the line a button fixes');
 
+// 11. two alarms on one part share its ticket: it closes only when the last of them clears
+foreach (['job:v:a', 'job:v:b'] as $k) { ControlAlarms::raise($pdo, $k, 'job:v', 'warning', 'retry', 'V is late', 'm', 't', 'r'); $back($k, $mins + 1); }
+SystemTickets::sweep($pdo);
+$va = (int) ($tk('job:v:a')['task_id'] ?? 0);
+$ok($va > 0 && $va === (int) ($tk('job:v:b')['task_id'] ?? -1), 'two alarms on one part: one ticket (#' . $va . ')');
+ControlAlarms::clear($pdo, 'job:v:a', 'ok'); SystemTickets::sweep($pdo);
+$ok($task($va)['cleared_at'] === null, '…the first clears: the ticket stays open for the other');
+ControlAlarms::clear($pdo, 'job:v:b', 'ok');
+$ok($task($va)['cleared_at'] !== null, '…the last clears: it closes by itself');
+
 echo $f ? "\n$f failed\n" : "\nall passed\n";
 $pdo->exec('DROP DATABASE IF EXISTS st_test');
 exit($f ? 1 : 0);
