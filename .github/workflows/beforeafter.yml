@@ -83,11 +83,7 @@ jobs:
         # a hung download fails fast and is tried again, never 20 minutes held (#428 hung 21 min here, 2026-12-04; #218)
         timeout-minutes: 8
         run: |
-          for i in 1 2 3; do
-            timeout 150 npm install --no-save --no-audit --no-fund playwright@1.48.2 && timeout 200 npx playwright install --with-deps chromium && exit 0
-            echo "Playwright install try $i didn't finish; trying again"; sleep 5
-          done
-          exit 1
+          bash tools/page-audit/pw-install.sh   # help plan G28: no apt under timeout (it left dpkg's lock), the browser alone when the deps can't be had
 
       - name: Before (twice, on staging just before the change)
         if: env.PHASE == 'before'

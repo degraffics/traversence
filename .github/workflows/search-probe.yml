@@ -41,8 +41,7 @@ jobs:
       - name: A browser for the checks that type (Find a business, the phone layout)
         if: env.SKIP != '1'
         run: |
-          npm install --no-save --no-audit --no-fund playwright@1.48.2
-          npx playwright install --with-deps chromium
+          bash tools/page-audit/pw-install.sh   # help plan G28: the deps step can fail on a runner whose apt sees no Ubuntu archive
       - name: Probe the searches
         if: env.SKIP != '1'
         env:
