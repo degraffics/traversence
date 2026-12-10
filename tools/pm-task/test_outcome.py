@@ -92,5 +92,19 @@ class Truth(unittest.TestCase):
         self.assertIn(': done · ', o.post_argv(env)[-1])
 
 
+
+class SiteUnreachable(unittest.TestCase):
+    def test_read_failed_is_the_machinerys(self):
+        import io, contextlib
+        os.environ.update(KIND='verify', READ_OK='0'); os.environ.pop('GITHUB_OUTPUT', None)
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                o.main(['read', ''])
+        finally:
+            os.environ.pop('READ_OK'); os.environ.pop('KIND')
+        self.assertIn('status=failed', buf.getvalue()); self.assertIn('live site could not be read', buf.getvalue())
+
+
 if __name__ == '__main__':
     unittest.main()

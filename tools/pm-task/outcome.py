@@ -22,6 +22,11 @@ MAP = {'pass': 'done', 'fail': 'failed', 'refused': 'refused', 'stale': 'stale'}
 STALE = re.compile(r'fingerprint\b.{0,160}?(?:live file is [0-9a-f]{16}|(?:doesn\'t|does not|didn\'t|did not) match|mismatch)|Refused \(stale\)', re.I | re.S)
 
 
+# #628 (CEO, 2026-12-10: #21's verify, run 48598266078, posted "no execution file" and opened a help request when the job's sign-in
+# couldn't reach the site): the words TaskCall::machinery reads as 'site-unreachable' (not counted; the verify is called again).
+MACHINERY_SITE = 'the machinery: the live site could not be read by the job\'s live read (3 tries over about 4 minutes); no session was called'
+
+
 def stale(kind, status, line):
     """Pure: an apply that failed only on a stale fingerprint is 'stale'; anything else is as it was."""
     if kind != 'apply':
@@ -103,6 +108,13 @@ def main(argv):
             sys.exit('Refused: ' + why)
         return 0
     if cmd == 'read':
+        if os.environ.get('KIND') == 'verify' and os.environ.get('READ_OK') == '0':
+            # #628: the site not answering the job's live read is the machinery's (TaskCall::machinery 'site-unreachable'), not the ticket's
+            status, line = 'failed', MACHINERY_SITE
+            out = os.environ.get('GITHUB_OUTPUT')
+            text = 'status=%s\nline=%s\n' % (status, line)
+            open(out, 'a').write(text) if out else print(text, end='')
+            return 0
         try:
             data = json.load(open(argv[1])) if len(argv) > 1 and argv[1] else None
             status, line = verdict(data) if data is not None else ('failed', 'no execution file')
