@@ -3,14 +3,6 @@
   {
    "session": "PM task call (822-261210185502)",
    "id": 822,
-   "scope": "app/lib/TaskCall.php::outcome,machinery,blockedZip,onReleaseLive, app/lib/ReleaseWatch.php::onLive",
-   "build_brief": "Q answered: QueueDispatch::record's last param ($x) takes ['etype'=>\u2026] (checked by Corrections::check; apply-send-blocked is a TYPE), so the draft's call is valid. TaskCall::blockedZip (new, beside machinery): reads the release zip name from 'held by release <zip>' in a refusal detail, '' if none. TaskCall::outcome: a failed|refused apply/verify call with machinery()==='apply-send-blocked' and a zip files no incident and no help request: it records a 'Task call <call>: waiting on release <zip>' outcome via QueueDispatch::record with ['etype'=>'apply-send-blocked'] and returns 'waiting'; mirror-unreadable and real failures keep their path (failures() skips the typed row, so it never counts toward 2). TaskCall::onReleaseLive (new, beside onLive): for each ticket whose latest outcome says 'waiting on release <zip>' naming the release now Live, calls start(apply) at once (R38); start()'s held() re-check makes a still-held file wait again. ReleaseWatch::onLive: after the Live event, call it in try/catch with error_log, as GaugeTasks:677 does for onLive. Test the apply session adds: tools/pm-task/task-call-test.php cases (blocked outcome: waiting row, failures()==0, no incident or help request; second blocked still not escalated; Live starts apply; a real failure still escalates at 2). Follow-up: the drain's held() path stays as backstop.",
-   "n": 2819,
-   "at": "2026-12-10T18:56:16Z"
-  },
-  {
-   "session": "PM task call (822-261210185502)",
-   "id": 822,
    "record": {
     "kind": "files",
     "body": "app/lib/TaskCall.php, app/lib/ReleaseWatch.php",
@@ -4238,7 +4230,18 @@
    "build_brief": "Answer to the draft's question: the record is deliveries/<zip stem>.json (zip name WITHOUT '.zip', e.g. deliveries/0175-paused.json); top-level keys zip, built_on, recorded, note, status (pending|partial|live), live_in (string), files = map path -> {sha256, live:bool} (a map, never a list; see deliveries.py lines 39, 98-106). Strip a trailing '.zip' from zip_name before building the path; a missing record is a no-op.\nDocsRepo::saveDelivery (new, beside saveRecord): accepts only deliveries/<stem>.json (flat, no '..'), reuses putFile.\nReleaseWatch::check: in the no-mismatch branch (all files compared, none skipped/unread, not staging) call new private markDelivery after the 'checked' state is saved.\nReleaseWatch::markDelivery (new, beside check): read the record fresh via DocsRepo::now; if status is not 'live', set every files[path].live=true, status 'live', live_in 'Release #<id> (byte-checked by the site, sync <sha7>)'; save via saveDelivery. Best effort: errors are error_log'd and noted, never block the check; deliveries.py verify stays the backstop and must accept a record already live (it skips status live).\nOnly files whose sha256 matches the byte-checked file may be marked live; a record listing a file the check did not compare stays unchanged.\nTest (apply session adds, under tools/): a PHP/py test with a fake record in the shape above: all-ok marks live; skipped/unread/staging/missing record/already-live leave it unchanged; saveDelivery rejects subfolders and '..'. faq.md: no visitor-facing change. Follow-up: none.",
    "n": 3218,
    "at": "2026-12-10T20:16:22Z"
+  },
+  {
+   "session": "PM task call (708-261210201502)",
+   "id": 708,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/ReleaseWatch.php, app/lib/DocsRepo.php",
+    "role": "PM task call"
+   },
+   "n": 3219,
+   "at": "2026-12-10T20:16:24Z"
   }
  ],
- "last_n": 3218
+ "last_n": 3219
 }
