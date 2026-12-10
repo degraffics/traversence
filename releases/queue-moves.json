@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-   "id": 369,
-   "record": {
-    "kind": "result",
-    "body": "State at 16:30 UTC (live read, read-only): #367, #368, #369 at Planning, owner 'system \u00b7 Project Manager', lane empty, ready_to_run null: not dispatched, no batch (ai_batches empty), no task call. team_runs since 05:56 are proposals (ops-policy, cfo/coo/cio Tier 4, it-manager triage) never settled; the PM's only done steps are stall Unstick tickets (#356, #362, #365\u2026); pm_flags 229 repeated 'stall' rows. Where it stops: nothing settles 'proposed' steps, the session route never reaches TaskCall::dispatch, no step sends a site batch. Session manager stops until the usage reset (CEO).",
-    "role": "Session manager"
-   },
-   "n": 1056,
-   "at": "2026-12-04T16:33:30Z"
-  },
-  {
    "id": 367,
    "record": {
     "kind": "start",
@@ -4235,7 +4224,18 @@
    "build_brief": "StagingSync.php (43 KB) changes in two functions only.\n1. passTable: the key join already has COLLATE utf8mb4_unicode_ci, but line 608's 'b.lh <> hashSql(...)' compares CHAR(32) stg_base.lh (table collation) to an MD5/CONCAT_WS expression (connection collation): the illegal mix. Wrap as 'b.lh COLLATE utf8mb4_unicode_ci <> (hashSql) COLLATE utf8mb4_unicode_ci'. Also COLLATE the 'b.tbl = $tn' compare in both queries (b.tbl COLLATE utf8mb4_unicode_ci = $tn COLLATE utf8mb4_unicode_ci).\n2. ensure: after the CREATE TABLEs, one guard per realm: read information_schema.COLUMNS for stg_base, stg_changes, stg_conflicts, pub_journal string columns in the staging schema; if any COLLATION_NAME is not utf8mb4_unicode_ci run ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci (safe twice; no-op when equal; no DELIMITER/IF NOT EXISTS, R34). Add DEFAULT COLLATE utf8mb4_unicode_ci to the CREATE TABLEs so new tables match.\nTest (apply session adds tools/staging-tests/collation.php, extending the existing one): source-check that every stg_base string compare in passTable carries COLLATE, that ensure holds the information_schema guard, and a mixed-collation check that flags any stg_* column not utf8mb4_unicode_ci. PHP 8.0 only.\nFollow-up: alarm 2061 clears by itself on the next good nightly run; catchUpKey/baseRow compares use bound parameters (connection collation vs column) and are left out unless the check finds them failing.",
    "n": 1455,
    "at": "2026-12-10T00:56:15Z"
+  },
+  {
+   "session": "PM task call (367-261210005501)",
+   "id": 367,
+   "record": {
+    "kind": "result",
+    "body": "scope+brief set: StagingSync::passTable,ensure",
+    "role": "PM task call"
+   },
+   "n": 1456,
+   "at": "2026-12-10T00:56:16Z"
   }
  ],
- "last_n": 1455
+ "last_n": 1456
 }
