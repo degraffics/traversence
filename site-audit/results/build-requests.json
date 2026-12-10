@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T18:02:21.826Z",
+ "at": "2026-12-10T18:03:31.499Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -4078,10 +4078,10 @@
    "owner": "system · System Architect",
    "release": "t370-queue-groups.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Two files; live list already is per-group folds (config/wq 'list' in tools.php passes the query through to tv_cb_wq_list, so no third file). control-console.php: replace const TV_WQ_SECTIONS (just above tv_cb_wq_v12, a constant: replace it in place with tv_cb_wq_sections' edit) with groups needs, planning, building, implementation, confirmation, stuck, done (done last, no '7 days' wording; same [name,say,open,ageCol] tuples). tv_cb_wq_trow: section = closed->done, hold/stale->stuck, Tier 5 waiting->needs, else the stage group by position in GaugeTasks::STAGES (work/audit/resolution map by index; GaugeTasks::HOLD='hold'); rows gain raw sort values (id,title,stage index,role,area,age,due). tv_cb_wq_sections: array_fill_keys follows the new keys; done sorts by close time; others by existing rank. tv_cb_wq_list: whitelisted sort and dir (asc/desc) applied by stable usort after the filter, before paging; sec=counts keeps counting per group, done included, all groups return a count. tv_cb_wq_tables: each fold summary shows its count. admin-control.js: wqtQ sends sort/dir from sec._wqt; wqtRow/wqtInit header cells become buttons with aria-sort that toggle and reload that group; a sort select on cards at 390; wqtLoad/WQ_EMPTY gain the new keys; wqtCounts fills each group's count. Test the apply session adds: tools/queue-table-tests/groups.php (groups, done leaves working list, count per group, every column sorts asc/desc, bad sort key ignored); check at 1280 and 390. Draft questions: HOLD='hold' confirmed (lib/GaugeTasks.php:482,505); GaugeTasks::stageName exists and trow calls it; tools.php passes q unchanged (confirmed). Answer to the whole-function question: yes, whole-function replacement of the four PHP functions as named. Follow-up, not this release: sorting across groups at once.",
-   "session": "",
+   "session": "PM task call (370-261210180237)",
    "returned": "Returned to the queue Dec 10, 17:37 UTC: PM task call (370-261210173502) was silent on it.",
    "help": [],
    "lane": "",
@@ -6832,9 +6832,11 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (762-261210180001)",
-   "returned": "",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 18:02 UTC: PM task call (762-261210180001) was silent on it.",
+   "help": [
+    "Help request: task call 762-261210180001 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -6888,7 +6890,9 @@
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 10, 18:02 UTC: PM task call (764-261210180007) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 764-261210180007 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -10890,8 +10894,38 @@
    }
   ],
   "untyped": {
-   "count": 445,
+   "count": 450,
    "last_day": [
+    {
+     "record": 4885,
+     "ticket": 762,
+     "kind": "incident",
+     "words": "0182: PM task call (762-261210180001) · task #762 · 2026-12-10 18:03 UTC · its check failed or it gave no verdict: gate…"
+    },
+    {
+     "record": 4884,
+     "ticket": 762,
+     "kind": "outcome",
+     "words": "Task call 762-261210180001: failed · gate fields filled; one question open on naming release #490 for #42 and on ticket…"
+    },
+    {
+     "record": 4881,
+     "ticket": 764,
+     "kind": "incident",
+     "words": "0182: PM task call (764-261210180007) · task #764 · 2026-12-10 18:02 UTC · its check failed or it gave no verdict: goal…"
+    },
+    {
+     "record": 4880,
+     "ticket": 764,
+     "kind": "outcome",
+     "words": "Task call 764-261210180007: failed · goal, Done when and decisions 0172, 0176, 0181 and 0182 are recorded. One question…"
+    },
+    {
+     "record": 4879,
+     "ticket": 762,
+     "kind": "incident",
+     "words": "R6: PM task call (762-261210180001) · task #762 · 2026-12-10 18:02 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 4872,
      "ticket": 765,
@@ -10981,36 +11015,6 @@
      "ticket": 222,
      "kind": "incident",
      "words": "0182: PM task call (222-261210175002) · task #222 · 2026-12-10 17:52 UTC · its check failed or it gave no verdict: I re…"
-    },
-    {
-     "record": 4795,
-     "ticket": 222,
-     "kind": "outcome",
-     "words": "Task call 222-261210175002: failed · I recorded goal and decisions 0012 and 0181 on #222. The question of how the reset…"
-    },
-    {
-     "record": 4794,
-     "ticket": 224,
-     "kind": "incident",
-     "words": "R6: PM task call (224-261210175002) · task #224 · 2026-12-10 17:52 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4788,
-     "ticket": 678,
-     "kind": "incident",
-     "words": "R6: PM task call (678-261210175002) · task #678 · 2026-12-10 17:52 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4785,
-     "ticket": 822,
-     "kind": "incident",
-     "words": "R6: PM task call (822-261210175002) · task #822 · 2026-12-10 17:52 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 4777,
-     "ticket": 222,
-     "kind": "incident",
-     "words": "R6: PM task call (222-261210175002) · task #222 · 2026-12-10 17:52 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -11036,7 +11040,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1405,
+   "agent": 1411,
    "escalation": 89,
    "substitution": 399,
    "person": 211,
@@ -11150,7 +11154,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1138,
+    "agent": 1144,
     "escalation": 89,
     "substitution": 157,
     "person": 0,
@@ -11240,7 +11244,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1149,
+    "agent": 1155,
     "escalation": 41,
     "substitution": 273,
     "person": 68,
@@ -11632,7 +11636,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 955,
+    "agent": 961,
     "escalation": 41,
     "substitution": 107,
     "person": 0,
