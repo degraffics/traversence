@@ -4,22 +4,6 @@
    "session": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
    "new": {
     "gauge": "area:releases",
-    "what": "Release watch: its tickets go to the Release & QA lead, not the Project Manager (help plan G26)",
-    "why": "ReleaseWatch::ticket sets the Release & QA lead only when the owner is empty, but GaugeTasks::add now fills 'system \u00b7 Project Manager' first, so every release-watch ticket (sync not started, mismatch, late sync, stuck or withdrawn release) stays with the PM (watch.php's 2 failures on the live code).",
-    "source": "releases/help-plan.json G26; #628",
-    "goal": "A live harm: a release whose sync or byte check fails waits with the wrong owner",
-    "goal_words": "A live harm: a release whose sync or byte check fails waits with the wrong owner",
-    "level": "urgent",
-    "done_when": "tools/release-watch-tests/watch.php passes 45/45 on MariaDB; the next release-watch ticket's owner is the Release & QA Engineering Lead."
-   },
-   "take": true,
-   "n": 3717,
-   "at": "2026-12-10T21:33:02Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
-   "new": {
-    "gauge": "area:releases",
     "what": "Release watch: a live release is byte-checked as soon as its sync lands, not at releases_tick's next run (help plan G27)",
     "why": "releases_tick's cron line drifted to */21 and BeforeAfter::tickPace never re-reads it once its remembered pace matches; the 3-way sync's commit isn't an event the site hears, so a byte check waits up to 21 minutes (R38: events, not timers).",
     "source": "releases/help-plan.json G27; #628",
@@ -4347,7 +4331,19 @@
    },
    "n": 4116,
    "at": "2026-12-10T22:52:19Z"
+  },
+  {
+   "session": "PM task call (618-261210225001)",
+   "id": 618,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "changes",
+    "note": "Checked 1280 and 390 PNGs and HTML: components and brand CSS fit, no sideways scroll at 390, states 0-4 drawn. Change: (1) State 4 draws the empty message and loading skeleton bars together; split into separate loading and empty states. (2) Ticket's words name Goal -> project -> ticket on the queue page; the mockup draws no goal/project grouping. Draw it."
+   },
+   "n": 4117,
+   "at": "2026-12-10T22:52:24Z"
   }
  ],
- "last_n": 4116
+ "last_n": 4117
 }
