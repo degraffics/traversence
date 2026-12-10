@@ -3,17 +3,6 @@
   {
    "session": "PM task call (800-261210172003)",
    "id": 800,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/AdrCheck.php::run,askAi,body",
-    "role": "PM task call"
-   },
-   "n": 2354,
-   "at": "2026-12-10T17:22:31Z"
-  },
-  {
-   "session": "PM task call (800-261210172003)",
-   "id": 800,
    "scope": "app/lib/AdrCheck.php",
    "build_brief": "Lesson: read a decision's dated notes to the end before stating a role/rule/status, and cite the line. Today AdrCheck::body() hands run()/askAi() only the first 1500 chars of a decision, so a later '> **Note (YYYY-MM-DD\u2026' (e.g. 0180's V12 roster note) is never seen. One file, app/lib/AdrCheck.php: (1) new private static notes(string $body): array, beside body(): returns each '> **Note (date\u2026' block with its date, newest first. (2) run(): for each named or strong decision, keep the newest note in the candidate (new 'note' key, up to 400 chars, not cut at 1500) and append '; latest note <date>: <line>' to the 'already set:' line, so every answer cites the dated note. (3) askAi(): add the notes to the prompt and say 'a later note overrides the body; cite it'. (4) A ticket whose words say standby/retired/active/roster of a role gets that note cited in its line. Settled: 0180 line 122 note already says the IT Manager (11) is retired under V12, not on standby; no decision edit needed, so no decisions/ file in scope. Apply session adds tools/adr-check-tests/ test: a fixture decision with a body past 1500 chars and a later dated note; the check's line must cite the note's date; old fixtures still pass. Follow-up: a pre-send check on CEO/session statements to Jason is out of scope (needs its own ticket).",
    "n": 2355,
@@ -4175,7 +4164,18 @@
    },
    "n": 2753,
    "at": "2026-12-10T18:31:13Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5m4CNb2PnUBGkn1v4u)",
+   "id": 220,
+   "record": {
+    "kind": "answer",
+    "body": "Help plan G2 (#628 release 3, gate-calls-628, live 16:48 UTC): a scope call filled this ticket's gate with no session (PM task call moves; StepLedger counts them as agent). Its earlier help requests are answered; task-call failures count from this release.",
+    "role": "Builder"
+   },
+   "n": 2754,
+   "at": "2026-12-10T18:31:17Z"
   }
  ],
- "last_n": 2753
+ "last_n": 2754
 }
