@@ -3,14 +3,6 @@
   {
    "session": "PM task call (877-261210172503)",
    "id": 877,
-   "scope": "app/lib/DbUpdates.php",
-   "build_brief": "Confirmed live (release #490): DbUpdates::all() marks a file 'run' only by its db_updates_log ok+same hash, or (no row-writing, all tables/columns/indexes present) via DbCopies::writesData; ranAlready() returns false for data files; autoRun()'s 1050/1060/1061/1091 catch skips data files and records the failure. No behaviour change needed. Draft: app/lib/DbUpdates.php only, a comment on all() and autoRun() naming decisions/0162 note 2026-12-10, so #697 can move on. Zip-check refusal (tools/page-audit/zipcheck.py): ruled out, since the runtime now always runs a data file, so a file whose tables exist is harmless, and zipcheck has no live schema. Test: the apply session adds a tools/migration-tests case (a data file with CREATE TABLE IF NOT EXISTS on an existing table plus INSERT stays notrun and runs its inserts). No follow-up.",
-   "n": 2396,
-   "at": "2026-12-10T17:26:19Z"
-  },
-  {
-   "session": "PM task call (877-261210172503)",
-   "id": 877,
    "record": {
     "kind": "files",
     "body": "app/lib/DbUpdates.php",
@@ -4164,7 +4156,18 @@
    "build_brief": "Harm: deliveries.py verify runs only in site-audit.yml, so a byte-live release's deliveries/<zip>.json stays pending and zipcheck's others_pending blocks faq.md releases (R16). Fix: the site marks the record live itself at the byte check (it already compares each file to the sync commit).\napp/lib/DocsRepo.php::saveDelivery (new, beside saveRecord): like saveRecord but allows only deliveries/<zip>.json (no subfolder, no '..'), reuses putFile.\napp/lib/ReleaseWatch.php::check: in the no-mismatch branch (state 'checked', all files ok, none skipped/unread), call new private markDelivery($r, $c): read deliveries/<zip_name>.json via DocsRepo::raw(fresh); if status is not live, set each file live=true, status 'live', live_in 'Release #<id> (byte-checked by the site, sync <sha7>)', save via saveDelivery. Best effort: a failure is error_log'd and noted on the release, never blocks the check; once per release (guard with the existing $w state). Skip when no record exists (zip never recorded), files list includes any file not compared (skipped>0), or staging.\nNot changed: deliveries.py verify and site-audit.yml stay as the backstop and still do claim release (checkout.py release-live) and withdrawn/replaced closing; follow-up: let the site return claims at the same moment.\nTest the apply session adds: tools/page-audit test (e.g. test_release_watch_delivery.py) with a fake DocsRepo/GitHub: pending record -> live after check; already-live untouched; mismatch/skipped leaves pending; missing record is a no-op; saveDelivery refuses other paths; zipcheck others_pending clear on the resulting record.",
    "n": 2795,
    "at": "2026-12-10T18:51:41Z"
+  },
+  {
+   "session": "PM task call (708-261210185002)",
+   "id": 708,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/ReleaseWatch.php, app/lib/DocsRepo.php",
+    "role": "PM task call"
+   },
+   "n": 2796,
+   "at": "2026-12-10T18:51:43Z"
   }
  ],
- "last_n": 2795
+ "last_n": 2796
 }
