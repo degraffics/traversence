@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""An apply call's release, landed on main by code (#628; R2: work counts only once it is in main; R0: code does the routine work).
+
+    python3 tools/pm-task/land.py <zip>           # land the PR (or the committed branch) that carries releases/inbox/<zip>
+    python3 tools/pm-task/land.py --from-call     # pm-task.yml: the zip this call named on its ticket (env AS), landed if it isn't yet
+
+Call 21-261210163003 posted "done · … zip sent, PR #2175 open to merge": the PR conflicted on the generated deliveries/README.md
+because main moved meanwhile, and nothing reached releases/inbox until the CEO merged it by hand. So:
+- the release reaches main through its PR, merged here (as claude[bot] merged #2149 and #2120);
+- when the PR can't merge, its branch is rebuilt on main: main's copy of every generated file (deliveries/README.md, other
+  zips' delivery records) is kept, the branch's own files are put back on top, and deliveries/README.md is regenerated with
+  deliveries.py; a file both changed that isn't generated is a real conflict and is refused, never guessed;
+- "Landed" only when main's history has releases/inbox/<zip> (the site deletes the zip from the inbox once it takes it, so
+  the history, not the folder, is the proof). Otherwise "Refused: <why>". Exit 0 landed, 1 refused.
+
+Uses git and `gh api` (GH_TOKEN). Tests: test_land.py (a local bare origin; the GitHub calls are a seam).
+"""
+import argparse, json, os, re, subprocess, sys, tempfile, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+INBOX = 'releases/inbox/'
+README = 'deliveries/README.md'
+TRIES = 3          # rebuild-and-merge rounds before refusing (main moving faster than a merge is a refusal with why, not a loop)
+WAIT_S = 40        # how long GitHub may take to compute a PR's mergeability
+
+
+def git(*a, cwd=None, check=True):
+    p = subprocess.run(['git'] + list(a), cwd=cwd, capture_output=True, text=True)
+    if check and p.returncode != 0:
+        raise RuntimeError('git %s: %s' % (' '.join(a[:3]), (p.stderr or p.stdout).strip()[:300]))
+    return p.stdout.strip()
+
+
+def generated(path, stem):
+    """Pure: a file the delivery log writes, which on a rebuild is main's copy (README regenerated), never a conflict."""
+    if path == README:
+        return True
+    return bool(re.fullmatch(r'deliveries/[^/]+\.json', path)) and path != 'deliveries/%s.json' % stem
+
+
+def plan(ours, theirs, stem):
+    """Pure: the branch's files to put back on main, or why not. ours/theirs: {path: 'A'|'M'|'D'} since the merge base."""
+    keep, clash = {}, []
+    for p, st in sorted(ours.items()):
+        if generated(p, stem):
+            continue
+        if p in theirs:
+            clash.append(p)
+        keep[p] = st
+    return (keep, '') if not clash else ({}, 'a real conflict (both changed, not generated): ' + ', '.join(clash))
+
+
+def changes(base, head, cwd):
+    out = {}
+    for line in git('diff', '--name-status', '--no-renames', base, head, cwd=cwd).splitlines():
+        st, _, p = line.partition('\t')
+        if p:
+            out[p] = st[:1]
+    return out
+
+
+def on_main(zipname, cwd, remote='origin'):
+    """The commit on main that brought releases/inbox/<zip>, or ''."""
+    git('fetch', '-q', remote, 'main', cwd=cwd)
+    return git('log', '-1', '--format=%h', remote + '/main', '--', INBOX + zipname, cwd=cwd, check=False)
+
+
+def rebuild(branch, zipname, cwd, remote='origin'):
+    """Rebuilds <branch> on main (see the docstring) and force-pushes it. Returns '' or why not."""
+    stem = zipname[:-4] if zipname.endswith('.zip') else zipname
+    git('fetch', '-q', remote, 'main', branch, cwd=cwd)
+    head, main = remote + '/' + branch, remote + '/main'
+    base = git('merge-base', main, head, cwd=cwd)
+    keep, why = plan(changes(base, head, cwd), changes(base, main, cwd), stem)
+    if why:
+        return why
+    if INBOX + zipname not in keep:
+        return 'the branch %s does not add %s' % (branch, INBOX + zipname)
+    old = git('rev-parse', head, cwd=cwd)
+    wt = tempfile.mkdtemp(prefix='land-')
+    git('worktree', 'add', '-q', '--detach', wt, main, cwd=cwd)
+    try:
+        for p, st in keep.items():
+            if st == 'D':
+                git('rm', '-q', '--ignore-unmatch', '--', p, cwd=wt)
+            else:
+                git('checkout', old, '--', p, cwd=wt)
+        # the README from every delivery record now in the tree (deliveries.py write_readme, the worktree's own copy)
+        subprocess.run([sys.executable, '-c', 'import sys; sys.path.insert(0, "tools/page-audit"); import deliveries; deliveries.write_readme()'],
+                       cwd=wt, check=True, capture_output=True)
+        git('add', '-A', '--', README, *[p for p, st in keep.items() if st != 'D'], cwd=wt)
+        git('-c', 'user.name=PM task call', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com',
+            'commit', '-q', '-m', 'Rebuilt on main for %s: deliveries/README.md regenerated (tools/pm-task/land.py, #628)' % zipname, cwd=wt)
+        git('push', '-q', '--force-with-lease=refs/heads/%s:%s' % (branch, old), remote, 'HEAD:refs/heads/' + branch, cwd=wt)
+    finally:
+        git('worktree', 'remove', '--force', wt, cwd=cwd, check=False)
+    return ''
+
+
+# ------------------------------------------------------------------ GitHub (a seam: tests replace GH)
+
+class GH:
+    def __init__(self, repo):
+        self.repo = repo
+
+    def api(self, path, method='GET', fields=None):
+        cmd = ['gh', 'api', '-X', method, 'repos/%s/%s' % (self.repo, path)]
+        for k, v in (fields or {}).items():
+            cmd += ['-f', '%s=%s' % (k, v)]
+        p = subprocess.run(cmd, capture_output=True, text=True)
+        try:
+            body = json.loads(p.stdout or 'null')
+        except ValueError:
+            body = {'message': p.stdout.strip()[:300]}
+        return p.returncode == 0, body if body is not None else {}
+
+    def pr_for(self, zipname):
+        """The open PR whose files add releases/inbox/<zip>: its JSON, or None."""
+        for page in (1, 2):
+            ok, prs = self.api('pulls?state=open&per_page=100&page=%d' % page)
+            if not ok or not prs:
+                return None
+            for pr in prs:
+                ok, files = self.api('pulls/%d/files?per_page=100' % pr['number'])
+                if ok and any(f.get('filename') == INBOX + zipname for f in files):
+                    return pr
+        return None
+
+    def pr(self, n):
+        for _ in range(WAIT_S // 4):
+            ok, pr = self.api('pulls/%d' % n)
+            if ok and pr.get('mergeable') is not None:
+                return pr
+            time.sleep(4)
+        return pr if ok else {}
+
+    def merge(self, n, sha):
+        return self.api('pulls/%d/merge' % n, 'PUT', {'sha': sha, 'merge_method': 'merge'})
+
+    def open_pr(self, branch, title, body):
+        return self.api('pulls', 'POST', {'head': branch, 'base': 'main', 'title': title, 'body': body})
+
+    def ping(self):
+        # A merge made with the workflow's token starts no push workflow: ask release-ping.yml directly (the 10-minute job is the backstop).
+        self.api('actions/workflows/release-ping.yml/dispatches', 'POST', {'ref': 'main'})
+
+
+def branch_with(zipname, cwd):
+    """A local branch (not main) whose tip carries releases/inbox/<zip>: the session committed but didn't push or open a PR."""
+    for ref in git('for-each-ref', '--format=%(refname:short)', 'refs/heads', cwd=cwd).split():
+        if ref != 'main' and subprocess.run(['git', 'cat-file', '-e', '%s:%s%s' % (ref, INBOX, zipname)], cwd=cwd,
+                                            capture_output=True).returncode == 0:
+            return ref
+    return ''
+
+
+def land(zipname, gh, cwd='.', remote='origin', note=''):
+    """-> (landed, line)."""
+    if not re.fullmatch(r'[A-Za-z0-9._-]+\.zip', zipname or ''):
+        return False, 'no zip named (%r)' % zipname
+    sha = on_main(zipname, cwd, remote)
+    if sha:
+        return True, '%s is in main (%s)' % (zipname, sha)
+    pr = gh.pr_for(zipname)
+    if pr is None:
+        b = branch_with(zipname, cwd)
+        if not b:
+            return False, 'no open PR and no committed branch carries %s%s' % (INBOX, zipname)
+        git('push', '-q', remote, '%s:refs/heads/%s' % (b, b), cwd=cwd)
+        ok, pr = gh.open_pr(b, 'Release %s' % zipname, (note or 'Release %s, landed by tools/pm-task/land.py (#628).' % zipname)
+                            + '\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)')
+        if not ok:
+            return False, 'the PR for branch %s could not be opened: %s' % (b, str(pr.get('message', ''))[:200])
+    n, branch, why = pr['number'], pr['head']['ref'], ''
+    for _ in range(TRIES):
+        cur = gh.pr(n)
+        if cur.get('state') == 'closed' and not cur.get('merged'):
+            return False, 'PR #%d was closed without merging' % n
+        if cur.get('mergeable') is False:
+            why = rebuild(branch, zipname, cwd, remote)
+            if why:
+                return False, 'PR #%d does not merge with main: %s' % (n, why)
+            cur = gh.pr(n)
+        ok, res = gh.merge(n, cur.get('head', {}).get('sha', ''))
+        if ok and res.get('merged'):
+            sha = on_main(zipname, cwd, remote)
+            if sha:
+                gh.ping()
+                return True, '%s is in main (%s, PR #%d)' % (zipname, sha, n)
+            return False, 'PR #%d merged but main has no %s%s' % (n, INBOX, zipname)
+        why = str(res.get('message', res))[:200]
+        if not re.search(r'not mergeable|head branch was modified|Base branch was modified|merge conflict', why, re.I):
+            return False, 'PR #%d was not merged: %s' % (n, why)
+        why = rebuild(branch, zipname, cwd, remote)   # main moved between the check and the merge
+        if why:
+            return False, 'PR #%d does not merge with main: %s' % (n, why)
+    return False, 'PR #%d still not merged after %d rebuilds on main (main moving): %s' % (n, TRIES, why)
+
+
+def call_zip(moves, who):
+    """Pure: the zip the call named on its ticket (its last 'release' move in releases/queue-moves.json), or ''."""
+    z = ''
+    for m in (moves or {}).get('moves', []):
+        if m.get('session') == who:
+            if m.get('release'):
+                z = m['release']
+            elif (m.get('record') or {}).get('kind') == 'release' and re.fullmatch(r'\S+\.zip', (m['record'].get('body') or '').strip()):
+                z = z or m['record']['body'].strip()
+    return z
+
+
+def main_moves(cwd, remote='origin'):
+    git('fetch', '-q', remote, 'main', cwd=cwd)
+    try:
+        return json.loads(git('show', remote + '/main:releases/queue-moves.json', cwd=cwd))
+    except (RuntimeError, ValueError):
+        return {}
+
+
+def out(**kv):
+    f = os.environ.get('GITHUB_OUTPUT')
+    text = ''.join('%s=%s\n' % (k, re.sub(r'[\r\n]+', ' ', str(v))) for k, v in kv.items())
+    if f:
+        open(f, 'a').write(text)
+
+
+def main(argv=None):
+    a = argparse.ArgumentParser(description='Land an apply call\'s release on main.')
+    a.add_argument('zip', nargs='?')
+    a.add_argument('--from-call', action='store_true', help='the zip named by this call (env AS) on its ticket')
+    a.add_argument('--repo', default=os.environ.get('GITHUB_REPOSITORY', 'degraffics/traversence'))
+    a = a.parse_args(argv)
+    z = a.zip or ''
+    if a.from_call:
+        z = call_zip(main_moves('.'), os.environ.get('AS', ''))
+        if not z:
+            print('Nothing to land: this call named no zip on its ticket.')
+            out(zip='', landed='', why='no zip named on the ticket')
+            return 0
+    try:
+        ok, line = land(z, GH(a.repo))
+    except (RuntimeError, subprocess.CalledProcessError) as e:
+        ok, line = False, str(e)[:300]
+    print(('Landed: ' if ok else 'Refused: ') + line)
+    out(zip=z, landed='yes' if ok else '', why=line)
+    return 0 if ok else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -51,5 +51,46 @@ class Final(unittest.TestCase):
         self.assertIn('actions/runs/1', a[-1])
 
 
+
+class Stale(unittest.TestCase):
+    # calls 4-261210163002 and 891-261210163003, as the sessions worded them, and apply_draft.py's own line
+    def test_fingerprint_refusal_is_stale(self):
+        for line in ("apply_draft refused: the draft's fingerprint 0123456789abcdef doesn't match the live file",
+                     'Refused (stale): app/lib/X.php: the draft names fingerprint 0123456789abcdef, the live file is fedcba9876543210 (redraft it on the live copy). Nothing written.'):
+            self.assertEqual(o.stale('apply', 'failed', line), 'stale')
+
+    def test_other_failures_stay_failures(self):
+        self.assertEqual(o.stale('apply', 'failed', 'app/lib/X.php block 2 (OLD begins "x") occurs 0 times in the live file, not exactly once'), 'failed')
+        self.assertEqual(o.stale('verify', 'failed', "fingerprint doesn't match"), 'failed')
+        self.assertEqual(o.stale('verify', 'stale', 'x'), 'failed')
+        self.assertEqual(o.stale('apply', 'done', "fingerprint doesn't match"), 'done')
+
+    def test_result_stale_read(self):
+        self.assertEqual(o.verdict([{'type': 'result', 'result': 'RESULT: stale — fingerprint'}])[0], 'stale')
+        self.assertEqual(o.final('failure', 'stale', 'x'), ('stale', 'x'))
+
+
+class Truth(unittest.TestCase):
+    # call 21-261210163003: "done · … zip sent, PR #2175 open to merge" with nothing in releases/inbox on main
+    def test_done_needs_the_zip_on_main(self):
+        s, l = o.truth('apply', 'done', 'zip sent, PR #2175 open to merge', 'v.zip', '', 'PR #2175 does not merge with main: x')
+        self.assertEqual(s, 'failed'); self.assertIn('not in releases/inbox on main', l); self.assertIn('PR #2175 does not merge', l)
+        s, l = o.truth('apply', 'done', 'zip sent', 'v.zip', 'abc1234')
+        self.assertEqual(s, 'done'); self.assertIn('v.zip reached releases/inbox on main (abc1234)', l)
+
+    def test_no_zip_named(self):
+        self.assertEqual(o.truth('apply', 'done', 'ok', '', '')[0], 'failed')
+
+    def test_others_untouched(self):
+        self.assertEqual(o.truth('verify', 'done', 'ok', '', ''), ('done', 'ok'))
+        self.assertEqual(o.truth('apply', 'failed', 'x', '', ''), ('failed', 'x'))
+
+    def test_post_argv_applies_truth(self):
+        env = dict(GOOD, JOB_RESULT='success', STATUS='done', LINE='zip sent', RUN_URL='u', LAND_WHY='PR #9 not merged')
+        self.assertIn(': failed · ', o.post_argv(env, ('v.zip', ''))[-1])
+        self.assertIn(': done · ', o.post_argv(env, ('v.zip', 'abc1234'))[-1])
+        self.assertIn(': done · ', o.post_argv(env)[-1])
+
+
 if __name__ == '__main__':
     unittest.main()
