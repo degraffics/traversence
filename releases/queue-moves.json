@@ -3,14 +3,6 @@
   {
    "session": "PM task call (373-261210004004)",
    "id": 373,
-   "scope": "app/lib/PmCommand.php, app/lib/ReleaseKind.php, app/lib/ApprovalMatrix.php",
-   "build_brief": "PmCommand::approve(): keep the Tier 5 refusal; its record line says the approval covers only the plan and chain it names, never a Tier 5 ruling or a later new setting (R3a).\nPmCommand: new unapprove(pdo,id,who) beside approve(): refused at Tier 5 or once the ticket is past Planning or acted_at is set; else sets approved_at NULL and approved_by '' on its pm_approvals row, records 'Approval undone by <who>' via QueueDispatch::record (kind 'answer', no QueueDispatch change), then onEvent so the chase reads it as not approved (approvalNext already does).\nPmCommand::approved(): a parent's approval (R3a chain) never satisfies a ticket at Tier 5 (tierOf>=5): only its own Founder-answered Decision Brief row does.\nApprovalMatrix ticket.plan row: its note states the approve is undoable until Building (no no_undo flag) and that R3a never extends a Tier 5 ruling.\nReleaseKind::changesRows(): docblock and a named const state the data_reason exemption: only UPDATE/DELETE need a data_reason; INSERT/REPLACE are exempt (insertsRows), no behaviour change.\nLeft out: QueueDispatch.php (44 KB; needs no change, the undo is recorded as an answer).\nTest: the apply session adds cases to tools/pm-command/pm_command_test.php (undo restores Planning chase; undo refused at Tier 5 and after Building; child of a Tier 5 ticket not approved by parent) and tools/approval-matrix-tests/matrix.php (ticket.plan not no_undo; note text), and a ReleaseKind case for the exemption. Release & QA then rechecks and records a pass.",
-   "n": 1395,
-   "at": "2026-12-10T00:41:07Z"
-  },
-  {
-   "session": "PM task call (373-261210004004)",
-   "id": 373,
    "record": {
     "kind": "files",
     "body": "app/lib/PmCommand.php, app/lib/ReleaseKind.php, app/lib/ApprovalMatrix.php",
@@ -4271,7 +4263,18 @@
    },
    "n": 1794,
    "at": "2026-12-10T08:54:48Z"
+  },
+  {
+   "session": "PM task call (22-261210085151)",
+   "id": 22,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 22-261210085151: failed \u00b7 zip check BLOCK R14: control_gauge_task_posts needs a class in app/lib/staging-tables.php (outside scope, missing from the draft); nothing sent (cost $0.36) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48508695626",
+    "role": "PM task call"
+   },
+   "n": 1795,
+   "at": "2026-12-10T08:55:29Z"
   }
  ],
- "last_n": 1794
+ "last_n": 1795
 }
