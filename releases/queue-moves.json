@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (199-261210171501)",
-   "id": 199,
-   "record": {
-    "kind": "end",
-    "body": "gate filled; one question open",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 2335,
-   "at": "2026-12-10T17:16:32Z"
-  },
-  {
    "session": "PM task call (220-261210171502)",
    "id": 220,
    "record": {
@@ -4177,7 +4165,15 @@
    },
    "n": 2734,
    "at": "2026-12-10T18:26:23Z"
+  },
+  {
+   "session": "PM task call (222-261210182503)",
+   "id": 222,
+   "scope": "website/api/auth/email/revert.php, app/ui/faq.md",
+   "build_brief": "website/api/auth/email/revert.php (live still lacks the reset; line 61-84 comment promises it): before Database::transaction compute $locked = Auth::hashPassword(bin2hex(random_bytes(32))) (valid hash of a never-stored secret; bcrypt outside row locks); inside the transaction, after the collision check, set users.password_hash=:hash in the existing users UPDATE (single row, data_reason: owner reported takeover via revert link), keeping Auth::bumpSessionVersion; do not set is_suspended. Update the stale comment and the success message to say to use Forgot password at the restored address. Recovery stays the existing Auth::requestPasswordReset/resetPassword flow (no schema change, option A; B's must_reset flag needs a migration and login changes, a follow-up only if Jason wants it). Keep #227's collision guard intact (build on the live file). app/ui/faq.md: add/update the email-revert entry (visitor view: old password stops working, reset via Forgot password; check faq.php anchors first). Earlier draft: research/ai-results/ready/fix-security-revert-php/f02 (answers its question: choose A, no new setting). Test the apply session adds: tools test email-revert-forced-reset (from the f02 draft) asserting password_hash changes, password_verify of old password fails, session bumped, conflict path leaves hash untouched.",
+   "n": 2735,
+   "at": "2026-12-10T18:26:27Z"
   }
  ],
- "last_n": 2734
+ "last_n": 2735
 }
