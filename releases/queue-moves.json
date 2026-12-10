@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (13-261210001505)",
-   "id": 13,
-   "record": {
-    "kind": "end",
-    "body": "Plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 1320,
-   "at": "2026-12-10T00:16:35Z"
-  },
-  {
    "session": "PM task call (14-261210001504)",
    "id": 14,
    "record": {
@@ -4274,7 +4262,18 @@
    "build_brief": "app/lib/DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO on strip()ed text) and writesData(sql)=changesData||seedsData, beside changesData.\napp/lib/DbUpdates.php::all: add 'logged' (log() ok=1 and sha1 equals the file's); state 'run' only when logged, or schema-only (!writesData) with all checks present; an unlogged data file with all tables present is 'notrun'. ::ranAlready: same rule.\n::autoRun: the 'already there' clear follows that state; the catch on 1050/1060/1061/1091 clears only when !writesData(sql), else records ok=0 with the error.\napp/admin/sections.php::tv_admin_mod_dbupdates: edit only the intro paragraph: a file is cleared only by its own log entry (schema-only files also when all they make exists).\nScope names files only (no app/migrations folder).\nTest: the apply session adds tools/ test for #284's case (data file, tables exist, no log entry -> runs) and the 0162 note; follow-up: none.",
    "n": 1719,
    "at": "2026-12-10T06:51:00Z"
+  },
+  {
+   "session": "PM task call (42-261210065002)",
+   "id": 42,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/DbCopies.php, app/lib/DbUpdates.php, app/admin/sections.php",
+    "role": "PM task call"
+   },
+   "n": 1720,
+   "at": "2026-12-10T06:51:02Z"
   }
  ],
- "last_n": 1719
+ "last_n": 1720
 }
