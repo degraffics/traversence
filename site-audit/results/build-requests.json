@@ -1,6 +1,22 @@
 {
- "at": "2026-12-10T19:47:01.586Z",
+ "at": "2026-12-10T19:48:14.923Z",
  "ready_to_run": [
+  {
+   "id": 10,
+   "what": "A load batch the server answers 503 is retried after a pause, never failing the whole task",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-10T18:40:02Z",
+   "at_utc": "2026-11-24T12:56:42Z"
+  },
+  {
+   "id": 47,
+   "what": "M3's first fix: the order tests green again",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-10T18:40:02Z",
+   "at_utc": "2026-11-25T01:18:19Z"
+  },
   {
    "id": 82,
    "what": "Repair the path checker: the sign-in selector and the staff two-step (C.2)",
@@ -384,6 +400,14 @@
    "tier": null,
    "offered_utc": "2026-12-10T19:45:06Z",
    "at_utc": "2026-12-10T13:13:02Z"
+  },
+  {
+   "id": 900,
+   "what": "Release #505 (Design calls: the UI/UX designer's mockup and the specialists' review as agent c) withdrew itself: send its fixed build",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-10T18:47:47Z",
+   "at_utc": "2026-12-10T17:42:02Z"
   }
  ],
  "requests": [
@@ -608,7 +632,7 @@
    "returned": "Returned to the queue Dec 10, 19:46 UTC: PM task call (10-261210194503) was silent on it.",
    "help": [],
    "lane": "",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "hold": "",
    "design_due": [],
@@ -1394,7 +1418,7 @@
    "returned": "Returned to the queue Dec 10, 19:46 UTC: PM task call (47-261210194503) was silent on it.",
    "help": [],
    "lane": "customer-service-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "hold": "",
    "design_due": [],
@@ -3304,33 +3328,30 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (201-261210194538)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390, brand CSS, edge-to-edge cards, no sideways scroll, SVG icons: layout fine. Changes: (1) Site heal…, a new mockup with the changes the Simplicity Guardian (15) asked for: Done-when says one Decide button. The brief view has three buttons (Decide B, Decide A, Back) plus a free-tex",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/201/201-261210194240-1280.png design/mockups/201/201-261210194240-390.png design/mockups/201/201-261210194240.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 201 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390, brand CSS, edge-to-edge cards, no sideways scroll, SVG icons: layout fine. Changes: (1) Site health is drawn only collapsed; draw it expanded (the findings listed under the Release & QA lead's lane) and its empty state. (2) Draw the Decide in-progress state (TvAsk.busy) so the buttons show they are working. (3) Row and brief icons use text glyphs (the ⋯, ✓, !, ▾, ☰); use brand SVG icons per R17."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/201/201-261210194240-1280.png design/mockups/201/201-261210194240-390.png design/mockups/201/201-261210194240.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 201 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: Done-when says one Decide button. The brief view has three buttons (Decide B, Decide A, Back) plus a free-text box, and the list row has Decide plus ⋯. Change: show the recommended option preselected with one Decide button and options chosen by a radio/select; keep Back as a text link; fold the free-text answer under 'Answer in your words'. Also drop the explanatory .ex note from the real page (mockup scaffolding)."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/201/201-261210194240-1280.png design/mockups/201/201-261210194240-390.png design/mockups/201/201-261210194240.html) for the simplicity veto and the brand's voice; record it: queue.py design 201 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/201/201-261210194240-1280.png design/mockups/201/201-261210194240-390.png design/mockups/201/201-261210194240.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 201 review --role content-editor --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Change: (1) jargon for a founder: 'Tier 5 rulings', 'Resolution · Brief', 'Its high-risk territory' -> plain words (e.g. 'Needs your decision', 'Being written', 'What it touches'). (2) Ticket ids #131/#124 in the empty-state sentence: name the titles instead. (3) Uppercase labels at .7rem (~11px) and meta text at .72-.78rem are too small; use at least 12px. (4) Sub-line 'Not shown to you: still missing option b, b: pros...' use plain words: 'Still missing: the second option, its pros and cons, and the cost of waiting'."
     }
    ],
    "offered_utc": "",
@@ -10597,11 +10618,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #900: Release #505 (Design calls: the UI/UX designer's mockup and the specialists' review as agent c) withdrew itself: send its fixed build\nWhy: Withdrawn by itself: its checks on staging failed (Before and after (advocates): 2 problems: Design rules (brand, table standard, folds, contrast, type, reading level): Text contrast 4.5:1, large text 3:1 (css-theme-brand.md): 1 more: 4.26:1 #ffffff on #c85a17: 99+; 4.26:1 #ffffff on #c85a17: 1 (exe Its builder sends a fixed build as a new name (-2) with \"replaces\" (builder-playbook §3). Record: h (source: the release watch (#200))\nGoal: A live harm: Release #505 (design calls) is withdrawn by the admin count badge's contrast (white on #C85A17 = 4.26:1; design/css-theme-brand.md requires 4.5:1; builder-playbook §3: send the fix as -2 with replaces); carried by #903 (badge fix) and #904 (resend)\nDone when: The fixed build (-2, with replaces naming the withdrawn zip) is Live and byte-checked, and its Before-and-after check passes with no text-contrast problem (4.5:1 / 3:1).\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (900-261210194502)",
+   "session": "",
    "returned": "Returned to the queue Dec 10, 18:47 UTC: PM task call (900-261210184502) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -11542,7 +11563,7 @@
    }
   ],
   "untyped": {
-   "count": 562,
+   "count": 557,
    "last_day": [
     {
      "record": 5584,
@@ -11688,13 +11709,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1767,
+   "agent": 1782,
    "escalation": 95,
    "substitution": 455,
    "person": 211,
    "governance": 115
   },
-  "agent_share": 0.763,
+  "agent_share": 0.764,
   "days": [
    {
     "day": "2026-11-27",
@@ -11802,7 +11823,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1500,
+    "agent": 1515,
     "escalation": 95,
     "substitution": 187,
     "person": 0,
@@ -11892,7 +11913,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1509,
+    "agent": 1524,
     "escalation": 45,
     "substitution": 310,
     "person": 68,
@@ -12293,7 +12314,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1315,
+    "agent": 1330,
     "escalation": 45,
     "substitution": 127,
     "person": 0,
