@@ -3,17 +3,6 @@
   {
    "session": "PM task call (374-261209224501)",
    "id": 374,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/Releases.php, app/lib/ReleaseKind.php, tools/money-review-tests/tier4.php",
-    "role": "PM task call"
-   },
-   "n": 1231,
-   "at": "2026-12-09T22:46:12Z"
-  },
-  {
-   "session": "PM task call (374-261209224501)",
-   "id": 374,
    "scope": "app/lib/Releases.php, app/lib/ReleaseKind.php, tools/money-review-tests/tier4.php",
    "build_brief": "Today tier4Gate (Releases.php) holds a release only when ReleaseKind::territory() names a territory; a Tier 3-4 ticket with no territory file publishes unreviewed, and a recorded hold only holds (no withdraw). Changes: (1) Releases::ticketTier(pdo, r): reads the release ticket (site_release_settings ticket:<id>) tier from the queue, returns 0 when none. (2) autoPublish gate and the agent-build gate (both call tier4Gate after territory): when territory is empty and ticketTier is 3 or 4, call tier4Gate with area \"tier\" so it waits for the recorded verdict; TIER4_EXEC gets a \"tier\" entry resolving to the ticket lane executive. (3) tier4Gate: on a recorded verdict \"fail\" (add to the regex in tier4Review beside pass/hold/ruling), withdrawAs(pdo, r, 0, \"Withdrawn by itself: its Tier 4 review failed ...\") and return the reason; hold keeps waiting. (4) ReleaseKind::territory unchanged unless the Tier 4 territory list lacks a path class the ticket names (check). Test: extend tools/money-review-tests/tier4.php: a tier-4 ticket release with no territory file is held with no verdict, goes on after \"pass\", and a \"fail\" verdict withdraws it (state withdrawn, note names the reviewer); tier 1-2 unaffected. Keep PHP 8.0 syntax.",
    "n": 1232,
@@ -4291,7 +4280,18 @@
    },
    "n": 1630,
    "at": "2026-12-10T05:42:59Z"
+  },
+  {
+   "session": "PM task call (667-261210054002)",
+   "id": 667,
+   "record": {
+    "kind": "result",
+    "body": "Release #473 shows Live (2026-12-09 22:37 UTC) in live-read/queue.json. The nightly pass has not run since, so alarm 2061's clearing can't be seen yet. collation.php run here: some CONVERT checks FAIL, but app/lib/StagingSync.php isn't in this repo, so it was run without the live file. Not confirmed.",
+    "role": "PM task call"
+   },
+   "n": 1631,
+   "at": "2026-12-10T05:43:10Z"
   }
  ],
- "last_n": 1630
+ "last_n": 1631
 }
