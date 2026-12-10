@@ -5,19 +5,6 @@
     "gauge": "area:control-board",
     "priority": "1",
     "due": "2026-12-06",
-    "what": "Queue truth (#434): its 3 Tier 4 conditions: Undo for approve, R3a never extends a Tier 5 ruling, data_reason exemption stated",
-    "why": "#368's Tier 4 (Release & QA bootstrap batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J): pass with 3 conditions, recorded on #368. #434 went live before they were met.",
-    "done_when": "Each condition is in code with a test, and Release & QA rechecks and records a pass"
-   },
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "n": 1066,
-   "at": "2026-12-04T16:41:31Z"
-  },
-  {
-   "new": {
-    "gauge": "area:control-board",
-    "priority": "1",
-    "due": "2026-12-06",
     "what": "A release never publishes before its Tier 4 review is recorded",
     "why": "Incident on #367 (move 1064): #433 and #434 went live at 16:35-16:37 UTC before their Release & QA verdicts landed, and #433's verdict was FAIL. 0179 rule 2 and 0180 G14: Tier 4 is recorded before publish. #397 enforces this only for money releases. Extend the publish gate: any release whose ticket's tier is 3-4, or which touches a Tier 4 territory, waits for the recorded verdict; a FAIL withdraws it.",
     "done_when": "A test shows a Tier 4 release held until its verdict is recorded, and a FAIL withdraws it"
@@ -4226,7 +4213,18 @@
    },
    "n": 1465,
    "at": "2026-12-10T01:01:01Z"
+  },
+  {
+   "session": "PM task call (22-261210010002)",
+   "id": 22,
+   "record": {
+    "kind": "start",
+    "body": "collect call: naming faq.md functions",
+    "role": "PM task call"
+   },
+   "n": 1466,
+   "at": "2026-12-10T01:01:11Z"
   }
  ],
- "last_n": 1465
+ "last_n": 1466
 }
