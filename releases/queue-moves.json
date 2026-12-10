@@ -5,18 +5,6 @@
    "id": 1012,
    "design": {
     "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "pass",
-    "note": "One screen, one next action per row (Build/Open); chips under title add no new controls; empty state offers one Clear filters, failure one Try again."
-   },
-   "n": 3896,
-   "at": "2026-12-10T22:16:08Z"
-  },
-  {
-   "session": "PM task call (1012-261210221459)",
-   "id": 1012,
-   "design": {
-    "kind": "review",
     "role": "editorial-director",
     "verdict": "pass",
     "note": "Plain, true words: 'Stalled 3 d', 'Late 1 d', 'Asked by Jason'; empty and failure copy is calm and says nothing was changed."
@@ -4398,7 +4386,22 @@
    },
    "n": 4295,
    "at": "2026-12-10T23:24:15Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "A design review's 'changes' verdict is a done call, not a failure (help plan G31)",
+    "why": "TaskCall::outcome counts a design review that ends 'changes' as failed, raising an incident and a help request (5 tickets in intake r4: #139, #284, #838, #862 and one more). Fix in app/lib/TaskCall.php::outcome/parseOutcome; carries out the G17 pattern.",
+    "source": "releases/help-plan.json G31; handoffs/help-intake-2026-12-10-r4.md",
+    "goal": "Agents complete their own tickets without false failures (Jason's ruling 3 and direction of 2026-12-10, moves 1990, 4235)",
+    "goal_words": "Agents complete their own tickets without false failures (Jason's ruling 3 and direction of 2026-12-10, moves 1990, 4235)",
+    "level": "urgent",
+    "done_when": "A design review ending 'changes' raises no incident or help request, and the next design round starts"
+   },
+   "n": 4296,
+   "at": "2026-12-10T23:24:17Z"
   }
  ],
- "last_n": 4295
+ "last_n": 4296
 }
