@@ -3,14 +3,6 @@
   {
    "session": "PM task call (697-261210174003)",
    "id": 697,
-   "scope": "app/lib/DbUpdates.php::autoRun,all,ranAlready,clear, app/lib/DbCopies.php::writesData,seedsData, app/admin/sections.php",
-   "build_brief": "Release #490 (#284) already made all() report a data migration (DbCopies::writesData) whose tables exist as notrun, not run. This ticket closes what's left, so a data migration is logged ok=1 and its file removed only after its statements ran.\nDbUpdates::autoRun: the state==='run' shortcut (REPLACE ... 'already there', unlink) must never fire for a file where DbCopies::writesData($sql) is true; the 'already there' catch is already guarded the same way. Keep the log write after the last statement.\nDbUpdates::all and ranAlready: same guard for a data file with no checks (unknown) or partial; only its own db_updates_log ok=1 row with the same hash counts as run.\nDbUpdates::clear and app/admin/sections.php (Database updates, ~l.985 bulk clear and the sayRun clear): refuse to delete an unrun data file unless its own log row is ok; say why in the notice.\nDbCopies::writesData/seedsData: check INSERT ... SELECT, INSERT IGNORE, REPLACE and ON DUPLICATE KEY are caught, so none slips past as schema-only.\nTest (the apply session adds tools/migration-tests/test_697.php, beside bench_284.php): a data migration whose CREATE TABLE IF NOT EXISTS table exists but whose inserts have not run is run by autoRun, not cleared; clear() leaves it; it is safe run twice.\n#366's Tier 4 review is recorded on the ticket by its executive, not in the draft. Follow-up, out of scope: Releases.php publish path (l.550 ranAlready) is only checked, not changed.",
-   "n": 2479,
-   "at": "2026-12-10T17:41:50Z"
-  },
-  {
-   "session": "PM task call (697-261210174003)",
-   "id": 697,
    "record": {
     "kind": "files",
     "body": "app/lib/DbUpdates.php, app/lib/DbCopies.php, app/admin/sections.php",
@@ -4162,7 +4154,14 @@
    },
    "n": 2878,
    "at": "2026-12-10T19:06:17Z"
+  },
+  {
+   "session": "PM task call (767-261210190501)",
+   "id": 767,
+   "goal": "Serves the Jan 1 launch gates at $0 extra: Place guides (0131) get written for the Ancient Borderlands zone, then the ~13 micro-cluster guides, then 1A's towns, inside the $40 monthly AI cap (decisions/0181 'Guides go in rings' and note 'The launch area runs at $0 extra', E1; R36 no income, no expense)",
+   "n": 2879,
+   "at": "2026-12-10T19:06:19Z"
   }
  ],
- "last_n": 2878
+ "last_n": 2879
 }
