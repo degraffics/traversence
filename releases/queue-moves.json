@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "CIO (6) (session_01CXLi5kVHTohSH3VmMtz8Bz)",
-   "id": 228,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CIO): pass, re-check of the redraft. Auth.php: private passwordResetCapReached counts email_confirmations (password_reset, last hour, 3 or more) after the user lookup; at the cap requestPasswordReset returns null, the same quiet answer as an unknown address, so no enumeration signal; docblocks are in place. Still suggested for Tier 3: an outsider can use up an owner's 3 resets for an hour, so the over-limit answer might point to 'ask our team' (R26). The draft's false-failing test is the Builder's batch to fix, not a code finding.",
-    "role": ""
-   },
-   "n": 875,
-   "at": "2026-12-04T00:47:07Z"
-  },
-  {
-   "session": "CIO (6) (session_01CXLi5kVHTohSH3VmMtz8Bz)",
    "id": 229,
    "record": {
     "kind": "decision",
@@ -4309,7 +4298,15 @@
    },
    "n": 1274,
    "at": "2026-12-10T00:05:52Z"
+  },
+  {
+   "session": "PM task call (42-261210000501)",
+   "id": 42,
+   "scope": "app/lib/DbUpdates.php, app/lib/DbCopies.php",
+   "build_brief": "app/lib/DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO rows, beside changesData) and writesData(sql) = changesData||seedsData: the test for 'a data file' (changesData alone missed #284's seed INSERT); changesData's own callers (Releases, copies) stay unchanged. app/lib/DbUpdates.php all(): add a 'logged' flag from log() (ok=1 and same sha1 as ranAlready); state 'run' stays only for a logged file or a schema-only one (writesData false); an unlogged data file whose tables exist shows 'notrun' (waiting), so app/admin/sections.php (Clear, lists at l.985-994, 264 KB) needs no edit: it only clears state 'run'. autoRun(): the 'already there' clear on state==='run' now follows that state, so a data file is always run; the catch on 1050/1060/1061/1091 clears 'already there' only when writesData is false, else it is logged as failed with its error. Answers the earlier draft's questions: log table is db_updates_log(file, hash, ok, error, ran_at), made by ensureLog; the file is app/lib/DbUpdates.php (exists live). Test the apply session adds under tools/: a bench case for #284 (tables present, seed INSERT unlogged -> all() not run, autoRun runs it and logs ok=1 without 'already there'; schema-only file with tables present still clears), and a zipcheck/DbCopies test for seedsData. Follow-ups outside this release: the 0162 note (decisions/, not a site file) and the zipcheck.py refusal.",
+   "n": 1275,
+   "at": "2026-12-10T00:06:08Z"
   }
  ],
- "last_n": 1274
+ "last_n": 1275
 }
