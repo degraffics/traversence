@@ -3,14 +3,6 @@
   {
    "session": "PM task call (222-261210182503)",
    "id": 222,
-   "scope": "website/api/auth/email/revert.php, app/ui/faq.md",
-   "build_brief": "website/api/auth/email/revert.php (live still lacks the reset; line 61-84 comment promises it): before Database::transaction compute $locked = Auth::hashPassword(bin2hex(random_bytes(32))) (valid hash of a never-stored secret; bcrypt outside row locks); inside the transaction, after the collision check, set users.password_hash=:hash in the existing users UPDATE (single row, data_reason: owner reported takeover via revert link), keeping Auth::bumpSessionVersion; do not set is_suspended. Update the stale comment and the success message to say to use Forgot password at the restored address. Recovery stays the existing Auth::requestPasswordReset/resetPassword flow (no schema change, option A; B's must_reset flag needs a migration and login changes, a follow-up only if Jason wants it). Keep #227's collision guard intact (build on the live file). app/ui/faq.md: add/update the email-revert entry (visitor view: old password stops working, reset via Forgot password; check faq.php anchors first). Earlier draft: research/ai-results/ready/fix-security-revert-php/f02 (answers its question: choose A, no new setting). Test the apply session adds: tools test email-revert-forced-reset (from the f02 draft) asserting password_hash changes, password_verify of old password fails, session bumped, conflict path leaves hash untouched.",
-   "n": 2735,
-   "at": "2026-12-10T18:26:27Z"
-  },
-  {
-   "session": "PM task call (222-261210182503)",
-   "id": 222,
    "record": {
     "kind": "files",
     "body": "website/api/auth/email/revert.php, app/ui/faq.md",
@@ -4212,7 +4204,18 @@
    "done_when": "Traversence's attorney's review of the Terms and Seller Agreement templates is recorded on this ticket, and both are published as versions in effect (0142 \u00a71), shown on /terms.php and in the acceptance log.",
    "n": 3134,
    "at": "2026-12-10T20:01:39Z"
+  },
+  {
+   "session": "PM task call (113-261210200001)",
+   "id": 113,
+   "adrs": [
+    "0142",
+    "0057",
+    "0181"
+   ],
+   "n": 3135,
+   "at": "2026-12-10T20:01:41Z"
   }
  ],
- "last_n": 3134
+ "last_n": 3135
 }
