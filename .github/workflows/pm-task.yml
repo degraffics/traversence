@@ -28,6 +28,27 @@ jobs:
       MAX_TURNS: ${{ github.event.client_payload.max_turns }}
       MINUTES: ${{ github.event.client_payload.minutes }}
       QUEUE_AS: ${{ github.event.client_payload.as }}
+      # #628 (CEO, 2026-12-10: #42's verify 42-261210164725 failed only because "#284's bench case couldn't run here (no database)"):
+      # a verify call gets the local test database the tools/*-tests read (tools/migration-tests/bench_284.php: BENCH_DB_*; chain_test
+      # and the queue tests: DB_USERNAME/DB_PASSWORD). Never a live database.
+      BENCH_DB_HOST: 127.0.0.1
+      BENCH_DB_NAME: lv_main
+      BENCH_DB_USER: tv
+      BENCH_DB_PASS: tv
+      DB_HOST: 127.0.0.1
+      DB_USERNAME: tv
+      DB_PASSWORD: tv
+    services:
+      mariadb:
+        # only a verify call starts it (an empty image is no service)
+        image: ${{ github.event.client_payload.kind == 'verify' && 'mariadb:10.11' || '' }}
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: lv_main
+          MARIADB_USER: tv
+          MARIADB_PASSWORD: tv
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
     steps:
       - uses: actions/checkout@v6
         with:
@@ -43,7 +64,14 @@ jobs:
         run: |
           git config --global user.name "PM task call"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - name: A verify call reads the live site first (read-only, as the test Executive)
+      - name: The test database lets the tests create theirs (tv may make lv_main and others, as on a builder's machine)
+        if: github.event.client_payload.kind == 'verify'
+        run: docker exec ${{ job.services.mariadb.id }} mariadb -uroot -proot -e "GRANT ALL ON *.* TO 'tv'@'%'; FLUSH PRIVILEGES;" || echo "::warning::the test database's grant failed"
+      # #628 (CEO, 2026-12-10: #21's verify, run 48598266078, never started: "staff sign-in TRV-0002 couldn't reach the site in 3 tries"):
+      # the site not answering is the machinery's, retried here with waits; if it still can't be read, no session is called and the
+      # outcome says so as the machinery's (outcome.py MACHINERY_SITE), never the ticket's failure.
+      - id: read
+        name: A verify call reads the live site first (read-only, as the test Executive)
         if: github.event.client_payload.kind == 'verify'
         env:
           SITE: https://traversence.com
@@ -53,12 +81,20 @@ jobs:
         run: |
           npm install --no-save --no-audit --no-fund playwright@1.48.2
           npx playwright install --with-deps chromium
-          node tools/page-audit/live-read.mjs
+          for wait in 0 60 180; do
+            sleep $wait
+            if node tools/page-audit/live-read.mjs; then echo "ok=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+            echo "::warning::the live read didn't reach the site; trying again after a wait"
+          done
+          echo "ok=0" >> "$GITHUB_OUTPUT"
+          exit 1
       - id: claude
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          prompt: ${{ github.event.client_payload.brief }}
+          prompt: |
+            ${{ github.event.client_payload.brief }}
+            ${{ github.event.client_payload.kind == 'verify' && '- A test database is running in this job (MariaDB 10.11 at 127.0.0.1, user tv, password tv, database lv_main; BENCH_DB_* and DB_USERNAME/DB_PASSWORD are set): a Done when that asks for a test or bench case under tools/*-tests runs it here against the live mirror''s files (traverse-3way-sync/sync-app as app/). It is a test database, never the live one.' || '' }}
           claude_args: --max-turns ${{ github.event.client_payload.max_turns }} --allowedTools "Bash,Read,Edit,Write,Glob,Grep"
       # #628: an apply's release reaches main by code, not by the session's hand. Call 21-261210163003 said "done · … PR #2175 open to
       # merge": the PR conflicted on the generated deliveries/README.md (main moved meanwhile) and nothing reached releases/inbox until
@@ -74,6 +110,7 @@ jobs:
         if: always()
         env:
           EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+          READ_OK: ${{ steps.read.outputs.ok }}
         run: python3 tools/pm-task/outcome.py read "$EXEC_FILE"
       # #628: the session's own steps, kept with the run for one day as live-read.yml keeps its pages (never committed). The job's log
       # hides them ("full output hidden"), so a failed call's cause (#843's call 843-261210132838) could only be inferred, not cited.
