@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (722-261210202001)",
-   "id": 722,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 722-261210202001: done \u00b7 #722's goal, Done when and decisions 0179, 0180 and 0182 are recorded (moves 3260\u20133262), and the result and end records followed (moves 3263 and 3264). (cost $0.12) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48638706042",
-    "role": "PM task call"
-   },
-   "n": 3266,
-   "at": "2026-12-10T20:22:20Z"
-  },
-  {
    "session": "PM task call (162-261210202151)",
    "id": 162,
    "record": {
@@ -4237,7 +4226,15 @@
    },
    "n": 3665,
    "at": "2026-12-10T21:26:29Z"
+  },
+  {
+   "session": "PM task call (99-261210212503)",
+   "id": 99,
+   "scope": "app/lib/Guides.php::draftTick,ringOrder,publishesItself, app/lib/ContentTemplates.php",
+   "build_brief": "Guides.php: new ringOrder($pdo) returns places as [key,ring,listings], busiest first per ring: ring0 zone (tiers 2-3), ring1 busiest tier-4 clusters (up to applies ring1_max, default 13), ring2 tier-5 towns under ring-1 clusters, ring3 the rest. draftTick auto branch walks ringOrder, takes the first unwritten place of the earliest ring, never a later ring; min_listings floor skipped for rings 0-1; stops when aiOn(guide_draft_auto) says the month's cap is reached (no new money number in code, R36). publishesItself: unchanged unless guide_publish setting isn't the 70 score; check, don't assume. ContentTemplates.php placeGuide applies gets rings [[2,3],[4],[5]], auto_tiers [2,3,4,5], ring1_max 13; Guides::template merges code defaults, so no migration. Q (which towns are 1A): the mirror has no 1A marker, so ring 2 is all towns under ring-1 clusters (superset, stops at the cap); narrowing to 1A via regions.md is a follow-up. Test: apply session adds tools/guide-tests/test_guide_rings.py (ring order, no later ring early, zone/cluster floor exempt, stop at cap).",
+   "n": 3666,
+   "at": "2026-12-10T21:26:31Z"
   }
  ],
- "last_n": 3665
+ "last_n": 3666
 }
