@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T20:28:13.431Z",
+ "at": "2026-12-10T20:29:55.942Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -2900,38 +2900,20 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (162-261210202712)",
-   "returned": "Returned to the queue Dec 10, 20:27 UTC: PM task call (162-261210202411) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 20:29 UTC: PM task call (162-261210202712) was silent on it.",
+   "help": [
+    "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
+   ],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 01",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390: brand CSS, edge-to-edge cards, SVG icons, no sideways scroll, data-confirm gates, reason-required…, design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/162/162-261210202411-1280.png design/mockups/162/162-261210202411-390.png design/mockups/162/162-261210202411.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 162 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/162/162-261210202411-1280.png design/mockups/162/162-261210202411-390.png design/mockups/162/162-261210202411.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 162 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/162/162-261210202411-1280.png design/mockups/162/162-261210202411-390.png design/mockups/162/162-261210202411.html) for the simplicity veto and the brand's voice; record it: queue.py design 162 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/162/162-261210202411-1280.png design/mockups/162/162-261210202411-390.png design/mockups/162/162-261210202411.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 162 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-guest",
-     "name": "Guest advocate (A1)",
-     "ask": "Review the mockup (design/mockups/162/162-261210202411-1280.png design/mockups/162/162-261210202411-390.png design/mockups/162/162-261210202411.html) for the page as a visitor signed out sees it; record it: queue.py design 162 review --role advocate-guest --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390: brand CSS, edge-to-edge cards, SVG icons, no sideways scroll, data-confirm gates, reason-required decline all hold. Missing states to draw: (1) the customer's view after a person Declines or Approves and the refund is sent (final outcomes; only 'accepted, waiting' is shown); (2) a successfully uploaded proof (only the failure is drawn); (3) a kind whose proof is none (Charged twice / Wrong amount) so the form shows no uploader; (4) an order not yet delivered or unpaid (no tracked delivery date for 'Never arrived'); (5) a duplicate report on the same item; (6) staff record page for a Finance-only (T4) item with Approve greyed and the reason, per R23."
     }
    ],
    "offered_utc": "",
@@ -11783,8 +11765,14 @@
    }
   ],
   "untyped": {
-   "count": 592,
+   "count": 593,
    "last_day": [
+    {
+     "record": 5904,
+     "ticket": 162,
+     "kind": "incident",
+     "words": "R6: PM task call (162-261210202712) · task #162 · 2026-12-10 20:29 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 5891,
      "ticket": 806,
@@ -11898,12 +11886,6 @@
      "ticket": 162,
      "kind": "incident",
      "words": "R6: PM task call (162-261210201220) · task #162 · 2026-12-10 20:14 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 5769,
-     "ticket": 81,
-     "kind": "incident",
-     "words": "R6: PM task call (81-261210201300) · task #81 · 2026-12-10 20:14 UTC · claim held after the session ended · evidence: h…"
     }
    ]
   },
@@ -11929,7 +11911,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1937,
+   "agent": 1945,
    "escalation": 95,
    "substitution": 478,
    "person": 211,
@@ -12043,7 +12025,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1670,
+    "agent": 1678,
     "escalation": 95,
     "substitution": 210,
     "person": 0,
@@ -12133,7 +12115,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1679,
+    "agent": 1687,
     "escalation": 45,
     "substitution": 323,
     "person": 68,
@@ -12534,7 +12516,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1485,
+    "agent": 1493,
     "escalation": 45,
     "substitution": 140,
     "person": 0,
