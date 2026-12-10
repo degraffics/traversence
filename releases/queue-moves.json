@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-   "id": 286,
-   "record": {
-    "kind": "result",
-    "body": "msgbatch_01HQepGBj4k5NFutHZpYiEHE fetched ~01:20 UTC: $0.06 real, end_turn, no BLANK, 21 KB answer (new batch.py, test_batch_records.py, README note) at research/ai-results/batch-visible-286/batch-visible-879.md. Handed to Builder 2 to apply, test and merge (a repo tool change: no zip).",
-    "role": "Session manager"
-   },
-   "n": 918,
-   "at": "2026-12-04T01:18:59Z"
-  },
-  {
    "id": 286,
    "record": {
     "kind": "start",
@@ -4295,7 +4284,18 @@
    "build_brief": "app/lib/Scheduler.php only (17 JOBS lines use 'hourly' = :17; PACED/keepPace already re-time a drifted line, sync() only adds missing ones).\n1. PRESETS: add hourly presets at other minutes (e.g. 'hourly3' :07, 'hourly4' :27, 'hourly5' :37, 'hourly6' :47, 'hourly7' :52; keep 'hourly' :17 and 'hourly2' :02 so existing lines still match presetOf).\n2. JOBS: give each hourly job (lead scores, work_orders_tick, etc.) its own preset so no more than ~3 start in one minute; names/late values unchanged.\n3. PACED: add those spread jobs so keepPace() moves their existing live lines to the JOBS preset (a person's 'changed' and a Remove still stand); sync()'s hourly loop already calls keepPace for PACED, so sync now moves existing lines.\n4. offsetStaging() unchanged (follows live + offset).\nTest (apply session adds tools/ test, e.g. scheduler spread test): no JOBS minute holds over 3 hourly jobs; every JOBS preset exists in PRESETS; with $cpanel stub, sync() edits an existing :17 line to its new minute, leaves a 'changed' or removed job alone.\nFollow-up: none; Done-when 'every hourly job runs each hour' is checked on live's Scheduled tasks after sync.",
    "n": 1317,
    "at": "2026-12-10T00:16:29Z"
+  },
+  {
+   "session": "PM task call (13-261210001505)",
+   "id": 13,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/Scheduler.php",
+    "role": "PM task call"
+   },
+   "n": 1318,
+   "at": "2026-12-10T00:16:31Z"
   }
  ],
- "last_n": 1317
+ "last_n": 1318
 }
