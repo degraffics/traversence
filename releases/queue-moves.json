@@ -5,17 +5,6 @@
    "id": 628,
    "record": {
     "kind": "decision",
-    "body": "Suggest a change to 0163: draft_change_chars default 40000, because it is the value since #604 (the OLD+NEW text of a draft's changes); with whole files now carried, the COO/CTO may raise it; Tier 4 (COO/CTO) to authorize. Shipped as the default in Thresholds (System Configuration \u2192 Thresholds & gates); a Tier 4 verdict adjusts it there, no release needed.",
-    "role": "Builder"
-   },
-   "n": 1366,
-   "at": "2026-12-10T00:32:36Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jkZhGGQL7dk8GH5ZB)",
-   "id": 628,
-   "record": {
-    "kind": "decision",
     "body": "Suggest a change to 0163: draft_max default 3, because it is the value since #604 (a first draft and two redrafts, never a loop); Tier 4 (COO/CTO) to authorize. Shipped as the default in Thresholds (System Configuration \u2192 Thresholds & gates); a Tier 4 verdict adjusts it there, no release needed.",
     "role": "Builder"
    },
@@ -4264,7 +4253,15 @@
    },
    "n": 1765,
    "at": "2026-12-10T07:56:21Z"
+  },
+  {
+   "session": "PM task call (42-261210075503)",
+   "id": 42,
+   "scope": "app/lib/DbCopies.php, app/lib/DbUpdates.php::all,ranAlready,autoRun, app/admin/sections.php::tv_admin_mod_dbupdates",
+   "build_brief": "DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO on strip()ed text) and writesData(sql)=changesData||seedsData, beside changesData.\nDbUpdates::all: add 'logged' (log() ok=1 and hash equals sha1 of the file); state 'run' only when logged, or schema-only (!writesData) with all checks present; unlogged data file with all tables present is 'notrun'; some present stays 'partial'; no checks stays 'unknown'.\n::ranAlready: same rule.\n::autoRun: the 'already there' clear follows that state; the catch on 1050/1060/1061/1091 clears only when !writesData(sql), else records ok=0 with the error and stops.\nsections.php::tv_admin_mod_dbupdates: edit only the intro paragraph: a file is cleared only by its own log entry (schema-only files also when all they make exist).\nNo migrations file is touched (the folder is not a file; no migration changes). Apply session adds the tools/ test running #284's case (data file, tables present, no log entry => runs) and writes the 0162 note. Follow-up: none.",
+   "n": 1766,
+   "at": "2026-12-10T07:58:30Z"
   }
  ],
- "last_n": 1765
+ "last_n": 1766
 }
