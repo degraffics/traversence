@@ -776,7 +776,7 @@
    "cause": "Found by G16 (session_01CXLi5k5bBQkqHgntT39Huz), 2026-12-10 18:45 UTC. (a) The sandbox check (config/sandbox_check, as the test account) reads the sandbox connection (Sandbox Company US aa2c) but QuickBooks answers the token call 401 invalid_client: the sandbox app keys the site sends (QuickBooksPay::key, QB_SANDBOX_CLIENT_ID / QB_SANDBOX_CLIENT_SECRET in .env; the plain QB_ keys only when QB_ENV=sandbox) are missing or don't match the Intuit app that made the connection. #21's 'Confirmed in the sandbox' can't be shown until then. (b) ReleaseWatch's 'Live, byte-checked' line is in neither #503's (live 16:52) nor #508's (live 18:18) record after the syncs of 17:26, 18:04 and 18:20, both files byte-identical by hand; config/verify_releases reports byte_check ''.",
    "fix": "(a) Jason (a .env secret, R35): set QB_SANDBOX_CLIENT_ID and QB_SANDBOX_CLIENT_SECRET to the Intuit developer app's Development keys, or, if they are set, reconnect the sandbox on https://traversence.com/admin/backoffice/payments; then live-read.yml (read verify, order_id 21) shows the vendors. Routed to the CEO. (b) The release-watch session: read site_release_settings sw:503 / sw:508 and the releases_tick job's last runs (live-read jobs) and fix why the byte check doesn't record.",
    "tier": 3,
-   "state": "open: found by session_01CXLi5k5bBQkqHgntT39Huz (G16), 2026-12-10 18:50 UTC",
+   "state": "(b) done: #516 release-watch-g21b-628.zip (live 20:34 UTC, byte-identical Sync 20:35 159366c and 21:00 a2d3a33). Verified cause: ReleaseWatch::tick read the 40 oldest live releases of two days, checked or not, so from #483 (the 41st, 08:47) none was byte-checked (sw:483-515 'asked'; #482 checked 08:27), and a byte check never reached the release's tickets (PmCommand::byteChecked). Now only waiting releases are read (12 a run) and each ticket the release carries out gets the outcome; #483-#494 checked at 20:42, #42 Done 20:42:30 UTC; the rest drain 12 a run (releases_tick */21). Ticket #921. (a) open: Jason's sandbox keys, with the CEO.",
    "order": 21
   },
   {
@@ -817,7 +817,7 @@
    ],
    "done_check": "draftcheck tests: '- none' parses to no question; a guessed-API or moved-file check records 'redraft' and failedChecks stays 0; two real questions still escalate. On the live site after Live: no new 'Help request (escalation): … draft checks' row whose two counted checks are of kinds (a)-(c) (a rows live read of 'Draft check:').",
    "returns_to_pm": "The 5 escalations were cleared here (moves to 3118); the session records the release on #628 and messages the PM.",
-   "state": "open: found by Help intake r3 (session_01CXLi5iC3aHT6oeNnvJojrW)",
+   "state": "done: #517 draftcheck-g22-628.zip (live 20:36 UTC, byte-identical Sync 21:00 a2d3a33): 'none' is no question; a moved file, an uncarried reference and a silent mirror are 'redraft', not counted, redrafted at once; the redraft after a moved file is told the files are fresh. 'Escalation done' recorded on #373, #678, #698, #760, #822. Ticket #924.",
    "order": 22,
    "route": "build session(s) by plan"
   },
@@ -878,7 +878,7 @@
    ],
    "done_check": "A task call's release move for a zip not in main's releases/inbox leaves the ticket at Building with the reason (a test); #6 reaches Implementation only with its zip on main.",
    "returns_to_pm": "None open after this round (#6 answered here).",
-   "state": "open: found by Help intake r3 (session_01CXLi5iC3aHT6oeNnvJojrW)",
+   "state": "done: #518 taskcall-g24-g25-628.zip (live 20:59 UTC, byte-identical Sync 21:00): a failed apply whose zip never reached main (outcome.py truth/unlanded, land.py's check) clears its release and goes back to Building (TaskCall::notOnMain). #6: move 3108 didn't hold (its release name moved it straight back to Implementation); g24-data-6.zip (PR #2210) clears it. Ticket #925.",
    "order": 24,
    "route": "build session(s) by plan"
   },
@@ -913,7 +913,7 @@
    ],
    "done_check": "A read with 0 tickets posts 'live-read-empty' and opens an incident, never 'site-unreachable' (test_outcome and a TaskCall test).",
    "returns_to_pm": "No ticket waits on it.",
-   "state": "open: found by Help intake r3 (session_01CXLi5iC3aHT6oeNnvJojrW)",
+   "state": "done: #518 (site: TaskCall::machinery 'live-read-empty', Corrections::TYPES, onReaderFault: one ticket for the Release & QA lead, no retry, not counted) and PR #2209 after Live (live-read.mjs exit 2, pm-task.yml ok=2, outcome.py MACHINERY_READER). Ticket #925.",
    "order": 25,
    "route": "build session(s) by plan"
   }
