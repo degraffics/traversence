@@ -1,0 +1,36 @@
+{
+    "id": 475,
+    "title": "Collect calls per ticket a day: at the setting's ceiling, so drafting doesn't stop for the day",
+    "why": "Tier 4 verdict (CEO, #628, recorded on the ticket): every ticket still drafting used its 3 collect calls by 01:40 UTC, so no draft ran from 01:45 UTC on and none would until midnight UTC. Thresholds collect_per_day goes from its suggested 3 to its ceiling 50; the loop stays bounded by draft_max (3 drafts a ticket), the collect-failure escalation (0182 §2.4) and collect_running_max (3 at once). Implements Jason's 'no sitting' and his removal of the day cap (2026-12-09). Undo: System Configuration → Thresholds → collect_per_day → Reset. No visitor-visible change.",
+    "proposals": "",
+    "zip": "collect-ceiling.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/migrations/2026-12-10_collect_per_day_ceiling.sql": {
+            "sha": "a5ae489e936ff5b8b8fb3a46f8efcf82d94e9e26865352671b235c298c9cb56c",
+            "size": 624,
+            "live_was": null
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-10_collect_per_day_ceiling.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T06:14:51+00:00",
+            "by": 0,
+            "msg": "Uploaded collect-ceiling.zip: 1 files."
+        }
+    ]
+}
