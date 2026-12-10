@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T21:25:07.492Z",
+ "at": "2026-12-10T21:27:13.825Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -276,7 +276,7 @@
   {
    "id": 711,
    "what": "Decision tree panel's wording matches 0180's V12 roster and 0182",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "tier": 1,
    "offered_utc": "2026-12-10T20:25:03Z",
    "at_utc": "2026-12-10T08:26:42Z"
@@ -5509,12 +5509,12 @@
    "was": "task",
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #380, #388.",
    "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": 1,
-   "build_brief": "",
+   "build_brief": "Task #711: Decision tree panel's wording matches 0180's V12 roster and 0182\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #380, #388. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Keeps the Founder-approved decision tree truthful to accepted decisions (no retired rules shown: spend $0.00, daily batch, IT Manager, Tier 3 answering), so his approval stays valid and the panel can be trusted (R0, R7 words kept true; decisions/0182 note 2026-12-04 17:25 'A'; decisions/0180 V12 roster, G1 note 2026-12-03)\nDone when: Every line on the decision tree panel (admin team console) matches decisions/0180 V12 (36 roles, no IT Manager, eight middle managers) and decisions/0182's Settled list (limits-bound spend, no daily batch, PM obtains Tier 3-5 approvals); the wording change leaves the tree fingerprint unchanged.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "",
    "returned": "Returned to the queue Dec 10, 20:21 UTC: PM task call (711-261210202002) was silent on it.",
    "help": [],
@@ -5524,6 +5524,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T20:25:03Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -9152,28 +9154,28 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (837-261210212321)",
-   "returned": "Returned to the queue Dec 10, 21:22 UTC: PM task call (837-261210212020) was silent on it.",
+   "session": "PM task call (837-261210212533)",
+   "returned": "Returned to the queue Dec 10, 21:25 UTC: PM task call (837-261210212321) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the Editorial Director (12) asked for: Voice: replace jargon with plain words. Section heading 'Flapping: raised again' becomes 'Came back'; 'quiet clock runn…, a new mockup with the changes the Editor (26) asked for: Words: 'Flapping', 'raised' and 'quiet clock' are insider terms; use 'came back' and 'clear'. State 3 shows an unfilled…, a new mockup wi",
    "design_due": [
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/837/837-261210212020-1280.png design/mockups/837/837-261210212020-390.png design/mockups/837/837-261210212020.html) for the simplicity veto and the brand's voice; record it: queue.py design 837 review --role editorial-director --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: Voice: replace jargon with plain words. Section heading 'Flapping: raised again' becomes 'Came back'; 'quiet clock running' becomes 'Waiting a day to be sure'. The pill 'Clear for 3 h 10 min; closes after 24 h' becomes 'Clear for 3 h 10 min. Closes after a full day clear.' Drop 'never a stream' from state 1's note."
     },
     {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/837/837-261210212020-1280.png design/mockups/837/837-261210212020-390.png design/mockups/837/837-261210212020.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 837 review --role content-editor --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Words: 'Flapping', 'raised' and 'quiet clock' are insider terms; use 'came back' and 'clear'. State 3 shows an unfilled '[close date, time zone]'; show a real value in the data-tv-time format. Pill text at .75rem is small for status text; raise it to at least 13px. Contrast on the meta text and pills passes."
     },
     {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/837/837-261210212020-1280.png design/mockups/837/837-261210212020-390.png design/mockups/837/837-261210212020.html) for the admin page as staff see it; record it: queue.py design 837 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff view: state 4 (Stopped) shows no ticket link, so staff cannot reach the thread where the Data manager works; add 'Ticket #837' as in state 1. Also name who owns the next step in state 4 ('open for the Data manager'). The rest is clear for staff."
     }
    ],
    "offered_utc": "",
@@ -13343,8 +13345,14 @@
    }
   ],
   "untyped": {
-   "count": 673,
+   "count": 674,
    "last_day": [
+    {
+     "record": 6475,
+     "ticket": 837,
+     "kind": "incident",
+     "words": "R6: PM task call (837-261210212321) · task #837 · 2026-12-10 21:25 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 6470,
      "ticket": 776,
@@ -13458,12 +13466,6 @@
      "ticket": 765,
      "kind": "incident",
      "words": "R6: PM task call (765-261210211501) · task #765 · 2026-12-10 21:16 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6352,
-     "ticket": 766,
-     "kind": "incident",
-     "words": "R6: PM task call (766-261210211502) · task #766 · 2026-12-10 21:16 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -13489,7 +13491,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2207,
+   "agent": 2214,
    "escalation": 96,
    "substitution": 491,
    "person": 237,
@@ -13603,7 +13605,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1940,
+    "agent": 1947,
     "escalation": 96,
     "substitution": 223,
     "person": 26,
@@ -13693,7 +13695,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1948,
+    "agent": 1955,
     "escalation": 46,
     "substitution": 333,
     "person": 87,
@@ -14094,7 +14096,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1754,
+    "agent": 1761,
     "escalation": 46,
     "substitution": 150,
     "person": 19,
