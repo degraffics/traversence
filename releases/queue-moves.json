@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (42-261209233009)",
-   "id": 42,
-   "scope": "app/lib/DbUpdates.php, app/lib/DbCopies.php, app/admin/sections.php",
-   "build_brief": "app/lib/DbUpdates.php: autoRun() stops clearing a file as 'already there' just because all()'s state is 'run' (checks() all exist); a data-changing file (DbCopies::changesData) is always run, and any file counts as run only by its own db_updates_log row (ok=1, same hash). all(): state 'run' stays a schema fact for display, add a 'logged' flag from log()/ranAlready() so a file is 'run' only when logged. The catch on 1050/1060/1061/1091 in autoRun clears as 'already there' only for schema-only (non-data) files. app/lib/DbCopies.php: reuse changesData() as the data-file test (extend only if a seed INSERT/REPLACE is missed, as #284's was). app/admin/sections.php (~l.985, 994): 'Clear' of state-run files only for logged or schema-only files; data files shown as waiting, not run. Tests: bench case for #284 (a file that creates a table that exists and seeds rows: runs, rows present, logged ok with empty error), plus a schema-only file still cleared as already there. Outside site scope, in the same release: tools/page-audit/zipcheck.py migration_review refuses a data migration whose checks() are all present; decisions/0162 gets its note.",
-   "n": 1258,
-   "at": "2026-12-09T23:31:14Z"
-  },
-  {
    "session": "PM task call (367-261209233003)",
    "id": 367,
    "scope": "app/lib/StagingSync.php",
@@ -4291,7 +4283,18 @@
    },
    "n": 1657,
    "at": "2026-12-10T06:31:06Z"
+  },
+  {
+   "session": "PM task call (42-261210063008)",
+   "id": 42,
+   "record": {
+    "kind": "result",
+    "body": "Scope and brief set via queue.py plan; sections.php OLD anchor given literally",
+    "role": "PM task call"
+   },
+   "n": 1658,
+   "at": "2026-12-10T06:31:08Z"
   }
  ],
- "last_n": 1657
+ "last_n": 1658
 }
