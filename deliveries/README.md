@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `corrections-1.zip` | a876394 Sync: 2026-12-10 09:47 UTC | pending |  | `app/lib/Corrections.php`, `app/lib/GaugeTasks.php`, `app/lib/QueueDispatch.php`, `app/lib/Scheduler.php`, `app/lib/staging-tables.php` … | Item 9 (#612): typed corrections and the daily tally; built on Sync: 2026-12-10 09:47 UTC Sent through git (releases/inbox). |
 | `account-boundary.zip` | a876394 Sync: 2026-12-10 09:47 UTC | pending |  | `app/lib/AccountBoundary.php`, `app/lib/CPanel.php`, `app/lib/Claims.php`, `app/lib/CompanyIdentity.php`, `app/lib/StagingSite.php` … | Account boundary (#746), built on the mirror at a876394 Sent through git (releases/inbox). |
 | `brief-mirror.zip` | 2915f08 Sync: 2026-12-10 09:32 UTC | pending |  | `app/lib/TaskCall.php` | Apply/verify briefs name the mirror folder (#628). Built on Sync: Sync: 2026-12-10 09:32 UTC Sent through git (releases/inbox). |
 | `alarm-tickets-2.zip` | 2915f08 Sync: 2026-12-10 09:32 UTC | pending |  | `app/lib/SystemTickets.php` | built on Sync: 2026-12-10 09:32 UTC Sent through git (releases/inbox). |
