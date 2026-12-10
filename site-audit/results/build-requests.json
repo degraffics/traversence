@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T22:07:57.899Z",
+ "at": "2026-12-10T22:09:43.808Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -336,6 +336,14 @@
    "tier": null,
    "offered_utc": "2026-12-10T21:40:04Z",
    "at_utc": "2026-12-03T12:08:13Z"
+  },
+  {
+   "id": 195,
+   "what": "Project: the Bookkeeper module, standalone to industry standard first, then plugged into our platform and outside services",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-10T21:40:04Z",
+   "at_utc": "2026-12-03T12:51:56Z"
   },
   {
    "id": 214,
@@ -3344,7 +3352,7 @@
    "returned": "Returned to the queue Dec 10, 22:07 UTC: PM task call (195-261210220502) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -4150,7 +4158,9 @@
    "build_brief": "",
    "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 284-261210220508 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
@@ -13693,9 +13703,29 @@
    "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1012 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/1012/1012-261210220721-1280.png design/mockups/1012/1012-261210220721-390.png design/mockups/1012/1012-261210220721.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1012 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/1012/1012-261210220721-1280.png design/mockups/1012/1012-261210220721-390.png design/mockups/1012/1012-261210220721.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1012 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/1012/1012-261210220721-1280.png design/mockups/1012/1012-261210220721-390.png design/mockups/1012/1012-261210220721.html) for the simplicity veto and the brand's voice; record it: queue.py design 1012 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/1012/1012-261210220721-1280.png design/mockups/1012/1012-261210220721-390.png design/mockups/1012/1012-261210220721.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1012 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/1012/1012-261210220721-1280.png design/mockups/1012/1012-261210220721-390.png design/mockups/1012/1012-261210220721.html) for the admin page as staff see it; record it: queue.py design 1012 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -13717,7 +13747,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1013-261210220836)",
    "returned": "Returned to the queue Dec 10, 22:07 UTC: PM task call (1013-261210220512) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -13749,7 +13779,7 @@
    "ticket": "work",
    "stage": "planning",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Move the Files & versions section (l.1097-1118) and the Shipping & manifests section (l.1119-1180) into app/ui/order-files.php and app/ui/order-shipping.php (pack-form.php's pattern), and their CSS (l.468-472, 523-524) into tv_order_shipping_css() / tv_order_files_css() in app/ui/order-sections-css.php; nothing else changes. Proof: the page reassembled from the partials is the live file byte for byte; a runtime render of both sections old vs new is identical in 4 states; live-read of order #12 at 1280 and 390 before and after.",
    "session": "G10 build session (cse_01CXLi5i52tVYwM2SErj5Xyh)",
    "returned": "",
    "help": [],
@@ -13765,6 +13795,8 @@
     }
    ],
    "offered_utc": "",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   }
  ],
@@ -14278,10 +14310,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2377,
+   "agent": 2381,
    "escalation": 96,
    "substitution": 505,
-   "person": 247,
+   "person": 249,
    "governance": 116
   },
   "agent_share": 0.798,
@@ -14392,10 +14424,10 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2110,
+    "agent": 2114,
     "escalation": 96,
     "substitution": 237,
-    "person": 36,
+    "person": 38,
     "governance": 107
    }
   ],
@@ -14482,10 +14514,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2118,
+    "agent": 2122,
     "escalation": 46,
     "substitution": 346,
-    "person": 95,
+    "person": 97,
     "governance": 56
    },
    {
@@ -14883,10 +14915,10 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1924,
+    "agent": 1928,
     "escalation": 46,
     "substitution": 163,
-    "person": 27,
+    "person": 29,
     "governance": 49
    },
    {
