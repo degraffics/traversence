@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T22:06:13.739Z",
+ "at": "2026-12-10T22:07:57.899Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -3339,9 +3339,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #195: Project: the Bookkeeper module, standalone to industry standard first, then plugged into our platform and outside services\nWhy: Jason, 2026-12-03: 'we must have industry standard practices in place because it is a standalone module as well as a module capable of plugging into outside services. We must look at this first as a self-containing module with its abilities and standards, then as how it plugs into our own system/platform and conforms to how we process, support, and require it to interact.' Builds on 0166 (our own (source: CEO session_01CXLi5iCdnq53AU3mLSTS9w)\nGoal: Protects the money record (R5, indirect): the Bookkeeper is our ledger, the true record from which connectors post (decisions/0166 §2-3); ticks the Money item of the Jan 1 launch gates (decisions/0181 §1 item 5) by keeping the ledger correct and read-and-report only (0178 §4).\nDone when: The Bookkeeper standard is written and approved; the module passes its own tests standalone; it conforms to platform rules (0166, 0178, 0180); each connector works through its adapter within the service's limits; every stage has tickets and passed checks.\nDecisions: 0166 Provider-neutral payments and bookkeeping: our own ledger, connectors, and QuickBooks set up once; 0178 Order money policy: refunds, cancelling, credit, terms, cards and delivery with a balance; 0180 The organization and five-tier governance: who decides what, and the hard money line",
-   "session": "PM task call (195-261210220502)",
-   "returned": "Returned to the queue Dec 10, 20:37 UTC: PM task call (195-261210203510) was silent on it.",
+   "build_brief": "Stage 1 only (standalone, read-only; 0166 §2 'no bookkeeper: an export goes to an accountant'; 0178 §4). Bookkeeper.php: add exportRows(PDO,from,to) beside period(): one row per money event (date, source table, ref, account, debit/credit, USD, tag) from order_ledger/ai_jobs/crawl_costs, plus a balanced-total check; flags() gains an 'unbalanced period' flag from that check; entries() gets a period filter. Console tv_admin_mod_money: a read-only 'Export for your accountant (CSV)' button for the chosen period, nothing posted. faq.md: entry on the export. Test the apply session adds: tools/bookkeeper-tests (export rows sum to period() totals, CSV escaping, no writes, no QuickBooks call). Follow-ups, out of scope: connector adapter/posting (0166 §3, Books.php), double-entry ledger (0166 note), period close, plugging into platform/outside services. No draft questions to answer (no earlier draft).",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:07 UTC: PM task call (195-261210220502) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -4148,7 +4148,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (284-261210220508)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -4157,34 +4157,9 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Member advocate, a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/284/284-261210220229-1280.png design/mockups/284/284-261210220229-390.png design/mockups/284/284-261210220229.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 284 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/284/284-261210220229-1280.png design/mockups/284/284-261210220229-390.png design/mockups/284/284-261210220229.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 284 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/284/284-261210220229-1280.png design/mockups/284/284-261210220229-390.png design/mockups/284/284-261210220229.html) for the simplicity veto and the brand's voice; record it: queue.py design 284 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/284/284-261210220229-1280.png design/mockups/284/284-261210220229-390.png design/mockups/284/284-261210220229.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 284 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-member",
-     "name": "Member advocate",
-     "ask": "Review the mockup (design/mockups/284/284-261210220229-1280.png design/mockups/284/284-261210220229-390.png design/mockups/284/284-261210220229.html) for the page as a member sees it; record it: queue.py design 284 review --role advocate-member --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/284/284-261210220229-1280.png design/mockups/284/284-261210220229-390.png design/mockups/284/284-261210220229.html) for the admin page as staff see it; record it: queue.py design 284 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Viewed 1280 and 390: brand CSS, shell, SVG icons, edge-to-edge cards and no sideways scroll all hold. Changes: (1) Recovery state draws only the notice; show the Sign in form beneath it (email kept, password empty, Show/Hide, Sign in button) so the failed state is the real screen. (2) Failure state's command strip drops the menu (☰) that After 1 has (R15); keep the same strip. (3) State that the reset link on staging safe mode (nothing emails) says so or points a test account to our team, so it is not a dead end (R26)."
     }
    ],
    "offered_utc": "",
@@ -13709,13 +13684,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1012-261210220506)",
-   "returned": "",
+   "session": "PM task call (1012-261210220721)",
+   "returned": "Returned to the queue Dec 10, 22:07 UTC: PM task call (1012-261210220506) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -13742,13 +13717,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1013-261210220512)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:07 UTC: PM task call (1013-261210220512) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14157,8 +14132,38 @@
    }
   ],
   "untyped": {
-   "count": 687,
+   "count": 692,
    "last_day": [
+    {
+     "record": 6737,
+     "ticket": 284,
+     "kind": "incident",
+     "words": "0182: PM task call (284-261210220508) · task #284 · 2026-12-10 22:07 UTC · its check failed or it gave no verdict: UI/U…"
+    },
+    {
+     "record": 6736,
+     "ticket": 284,
+     "kind": "outcome",
+     "words": "Task call 284-261210220508: failed · UI/UX reviewer asked for changes (the recovery state needs the sign-in form, the f…"
+    },
+    {
+     "record": 6733,
+     "ticket": 1013,
+     "kind": "incident",
+     "words": "R6: PM task call (1013-261210220512) · task #1013 · 2026-12-10 22:07 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 6725,
+     "ticket": 1012,
+     "kind": "incident",
+     "words": "R6: PM task call (1012-261210220506) · task #1012 · 2026-12-10 22:07 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 6720,
+     "ticket": 195,
+     "kind": "incident",
+     "words": "R6: PM task call (195-261210220502) · task #195 · 2026-12-10 22:07 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 6699,
      "ticket": 907,
@@ -14248,36 +14253,6 @@
      "ticket": 837,
      "kind": "incident",
      "words": "R6: PM task call (837-261210212824) · task #837 · 2026-12-10 21:29 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6536,
-     "ticket": 690,
-     "kind": "incident",
-     "words": "R6: PM task call (690-261210212728) · task #690 · 2026-12-10 21:29 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6529,
-     "ticket": 746,
-     "kind": "incident",
-     "words": "R6: PM task call (746-261210212729) · task #746 · 2026-12-10 21:29 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6520,
-     "ticket": 837,
-     "kind": "incident",
-     "words": "R6: PM task call (837-261210212533) · task #837 · 2026-12-10 21:28 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6508,
-     "ticket": 89,
-     "kind": "incident",
-     "words": "R6: PM task call (89-261210212503) · task #89 · 2026-12-10 21:27 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 6505,
-     "ticket": 99,
-     "kind": "incident",
-     "words": "R6: PM task call (99-261210212503) · task #99 · 2026-12-10 21:27 UTC · claim held after the session ended · evidence: h…"
     }
    ]
   },
@@ -14303,13 +14278,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2360,
+   "agent": 2377,
    "escalation": 96,
    "substitution": 505,
    "person": 247,
    "governance": 116
   },
-  "agent_share": 0.797,
+  "agent_share": 0.798,
   "days": [
    {
     "day": "2026-11-27",
@@ -14417,7 +14392,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2093,
+    "agent": 2110,
     "escalation": 96,
     "substitution": 237,
     "person": 36,
@@ -14507,7 +14482,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2101,
+    "agent": 2118,
     "escalation": 46,
     "substitution": 346,
     "person": 95,
@@ -14908,7 +14883,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1907,
+    "agent": 1924,
     "escalation": 46,
     "substitution": 163,
     "person": 27,
