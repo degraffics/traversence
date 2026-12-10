@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5m4CNb2PnUBGkn1v4u)",
-   "id": 628,
-   "record": {
-    "kind": "decision",
-    "body": "Plan (#628, Jason's rulings move 1990 and 1991; this session is session_01CXLi5m4CNb2PnUBGkn1v4u: move 1992's 'session_01CXLi5jfSb4vfYx2u1Vu3Mm' was a typo for it). What's set, cited: 0182 \u00a72 (route code \u2192 batch \u2192 session; a session task only for steps needing the repository and tools; Report: two failed calls \u2192 escalation; Confirm: the PM moves stages), \u00a74 table (Tier 4 reviews as recorded verdicts on the ticket), Settled 3 (PM approves Tiers 1-2, obtains 3-5; PmCommand::approval/pm_approvals asks and chases but no call gives the verdict); 0180 note 2026-12-02 (escalation: agent \u2192 PM help request \u2192 COO by rule \u2192 a session \u2192 back on the ticket), \u00a74 (high-risk: Tier 4 review recorded), \u00a78/DesignGate (mockup by the UI/UX designer 27, each named specialist passes it, PM approves; DesignGate::due lists who is due but only asks build-requests.json, no call); 0179 (Tier 1-2 publish alone, Tier 5 only to Jason); R7 (design review at 1280 and 390); R29 (no call moves real money). Gap: TaskCall::KINDS and TeamRunner::SESSION_TASKS = apply, verify, collect only.\nReleases, each its own session under 200k, in this order:\nR1 step-ledger (this session; touches no file the pm-pipeline-628 builder holds): app/lib/StepLedger.php classifies every ticket step from control_ticket_sessions and control_gauge_task_moves as (a) its role's agent call (who is 'PM task call (\u2026', 'system \u00b7 \u2026' or a role's batch/code step), (b) a session on a ticket with a help request open at that moment (escalation), (c) a session with none open (substitution); per day (UTC) and per role; shown on the PM status report (GaugeTasks::report \u2192 build-requests.json 'steps') and the Work queue page's report strip; live records only, never GitHub's run status. Test: tools/queue-tests on MariaDB.\nR2 returns-and-checks (after pm-pipeline-628 is live; TaskCall.php, DraftCheck.php): (i) failures and help counted since the ticket's last session resolution (a session's 'Resolved:' record answering the escalation help request), so a cleared ticket returns to the agents (#22); (ii) ruling 1: the review-first switch draft_review_first and the CEO review record leave applyGate (replaced: the check decides; stale/questions redraft as now; MAX_FAILS failed checks since the last resolution \u2192 'Help request (escalation)' by the flow above); high-risk keeps tier4Passed, its verdict given by R3's Tier 4 role call. Prior Ruling Check for the removal recorded on #628 first (R3, 0180 note 2026-12-10).\nR3 scope-and-approval calls (TaskCall.php, TeamRunner.php, PmCommand.php, QueueDispatch.php): kinds 'scope' (the PM: goal, Done when, attached decisions via the ADR manager's check, owner = its role; event: a planning ticket whose gate misses them) and 'approve' (the tier's role: Tier 3 the lane manager, Tier 4 its executive incl. CFO for money, with the Prior Ruling Check; event: pm_approvals asked, or a Tier 3/4, 'Its words suggest' or 'Real money' hold; verdict recorded pass/changes/Tier 5; Tier 5 only \u2192 CEO \u2192 Jason as a Decision Brief; never moves money, R29).\nR4 design calls (DesignGate.php, TaskCall.php, pm-task.yml): kinds 'mockup' (UI/UX designer 27: mockups at 1280 and 390, recorded with queue.py design mockup) and 'design-review' (each named specialist: queue.py design review), started by DesignGate::askOnce on its event instead of only build-requests.json.\nSuggest a change to decisions/0182 \u00a72.1 (Jason's ruling 3 carried out, decided by it): the session task kinds become apply, verify, collect, scope, approve, mockup, design-review; TeamRunner::SESSION_TASKS follows. Every call records its result on the ticket; a failed one goes help request \u2192 escalation as \u00a72.4; failures counted since the last session resolution.",
-    "role": "Session"
-   },
-   "n": 1993,
-   "at": "2026-12-10T14:24:01Z"
-  },
-  {
    "session": "Session (session_01CXLi5h6TgNtDG8uo3GExZS)",
    "id": 628,
    "release": "pm-pipeline-628.zip",
@@ -4273,7 +4262,18 @@
    "done_when": "rules.json is regenerated on every CLAUDE.md or decision change, a brief carries only its in-scope rules, and send.py refuses what a rule's check refuses. After a Live the delivery record and claims are current within 5 minutes with no session; a Tier 4 review runs as a batch job with its verdict on the ticket; no session manager runs.",
    "n": 2392,
    "at": "2026-12-10T17:26:10Z"
+  },
+  {
+   "session": "PM task call (194-261210172502)",
+   "id": 194,
+   "record": {
+    "kind": "start",
+    "body": "scope call: fill goal, done-when, adr",
+    "role": "PM task call"
+   },
+   "n": 2393,
+   "at": "2026-12-10T17:26:13Z"
   }
  ],
- "last_n": 2392
+ "last_n": 2393
 }
