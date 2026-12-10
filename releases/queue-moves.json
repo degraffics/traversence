@@ -4,17 +4,6 @@
    "session": "PM task call (41-261210175501)",
    "id": 41,
    "record": {
-    "kind": "files",
-    "body": "none changed",
-    "role": "PM task call"
-   },
-   "n": 2572,
-   "at": "2026-12-10T17:56:23Z"
-  },
-  {
-   "session": "PM task call (41-261210175501)",
-   "id": 41,
-   "record": {
     "kind": "result",
     "body": "Filled Done when and adr 0180,0181,0182 (searched decisions/, handoffs/session-manager.md item 6, task-seed); goal left as a question.",
     "role": "PM task call"
@@ -4155,7 +4144,18 @@
    },
    "n": 2971,
    "at": "2026-12-10T19:21:48Z"
+  },
+  {
+   "session": "PM task call (603-261210192002)",
+   "id": 603,
+   "record": {
+    "kind": "question",
+    "body": "No site file is left to change: (1) pm_task_calls is already in Switches::DEFS (default off) and TaskCall::on() reads it, so it lists on System Configuration \u2192 Switches; (2) the data fix is a one-off migration (app/migrations, needing a release data_reason), and handoffs/help-intake-2026-12-10.md says the 22 answers were applied (moves 1607, 1834) and ai_batches rows 1-22 were not read. Project Manager: read ai_batches 1-22 and the switch on the live site; if both hold, close #603 as done, else reopen with the one data-fix migration (UPDATE ai_batches SET status='sent', tries=0, next_at=UTC_TIMESTAMP() WHERE id<=22 AND status='failed', backup first) as a release, not a draft.",
+    "role": "PM task call"
+   },
+   "n": 2972,
+   "at": "2026-12-10T19:21:50Z"
   }
  ],
- "last_n": 2971
+ "last_n": 2972
 }
