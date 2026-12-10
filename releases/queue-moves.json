@@ -3,14 +3,6 @@
   {
    "session": "PM task call (42-261210070003)",
    "id": 42,
-   "scope": "app/lib/DbCopies.php::changesData, app/lib/DbUpdates.php::all,ranAlready,autoRun, app/admin/sections.php::tv_admin_mod_dbupdates",
-   "build_brief": "app/lib/DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO on strip()ed text) and writesData(sql)=changesData||seedsData, beside changesData.\napp/lib/DbUpdates.php::all: add 'logged' (log() ok=1 and sha1 equals the file's); state 'run' only when logged, or schema-only (!writesData) with all checks present; an unlogged data file with all tables present is 'notrun'.\n::ranAlready: same rule.\n::autoRun: the 'already there' clear follows that state; the catch on 1050/1060/1061/1091 clears only when !writesData(sql), else records ok=0 with the error.\napp/admin/sections.php::tv_admin_mod_dbupdates: edit only the intro paragraph: a file is cleared only by its own log entry (schema-only files also when all they make exist).\nNo app/migrations file is touched (a folder is not a file); 0162's note is a repo doc, left to the apply session as a follow-up.\nTest: the apply session adds a tools/ test running #284's case (data file, tables present, no log entry => notrun, then run and logged) on the bench.",
-   "n": 1730,
-   "at": "2026-12-10T07:03:15Z"
-  },
-  {
-   "session": "PM task call (42-261210070003)",
-   "id": 42,
    "record": {
     "kind": "result",
     "body": "scope and brief set via plan",
@@ -4294,7 +4286,18 @@
    },
    "n": 2129,
    "at": "2026-12-10T16:32:03Z"
+  },
+  {
+   "session": "PM task call (21-261210163003)",
+   "id": 21,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 21-261210163003: done \u00b7 draft applied (2 files), checks clean, zip sent, PR #2175 open to merge (cost $0.18) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48593507366",
+    "role": "PM task call"
+   },
+   "n": 2130,
+   "at": "2026-12-10T16:32:39Z"
   }
  ],
- "last_n": 2129
+ "last_n": 2130
 }
