@@ -6,7 +6,7 @@
     "zip": "queue-truth-1c.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -81,9 +81,9 @@
         "app/migrations/2026-12-10_queue_truth.sql"
     ],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-10T06:09:32+00:00",
+        "at": "2026-12-10T06:12:55+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -114,9 +114,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "4 logs read"
+            ],
+            [
+                "Before and after (advocates)",
+                false,
+                "2 problems: Missing data or a broken flow: Fewer rows: 225 before, 221 after (executive, /admin/config/control?tab=development, desktop) · https://github.com/degraffics/traversence/actions/runs/48485096955"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Before and after (advocates): 2 problems: Missing data or a broken flow: Fewer rows: 225 before, 221 after (executive, /admin/config/control?tab=development, desktop) · https://github.com/degraffics/traversence/actions/runs/48485096955"
     },
     "log": [
         {
@@ -148,6 +153,21 @@
             "at": "2026-12-10T06:09:32+00:00",
             "by": 0,
             "msg": "Put on staging (12 files); its checks passed."
+        },
+        {
+            "at": "2026-12-10T06:09:34+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-10T06:12:55+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: blocked it: Missing data or a broken flow: Fewer rows: 225 before, 221 after (executive, /admin/config/control?tab=development, desktop)"
+        },
+        {
+            "at": "2026-12-10T06:12:55+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Before and after (advocates): 2 problems: Missing data or a broken flow: Fewer rows: 225 before, 221 after (executive, /admin/config/control?tab=development, desktop) · https://github.com/degraffics/traversence/actions/runs/48485096955). Nothing on the live site changed; the session that built it sends a fixed build (10 files back to live's copy on staging; 1 taken off staging (its migrations, and files that were new))."
         }
     ]
 }
