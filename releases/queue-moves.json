@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 6,
-   "record": {
-    "kind": "decision",
-    "body": "Draft review: returned \u2014 site-draft-6-r2: the bill link is wrong. OutsideServices::COMPANIES[$k][3] is a list of [label, url] pairs (e.g. cloudflare: [['Dashboard', \u2026], ['R2 buckets', \u2026], ['Turnstile', \u2026], ['Billing', 'https://dash.cloudflare.com/?to=/:account/billing']]), not a string, so is_string($co[3]) is always false and every row would read 'No bill link' / 'Our count only'. Take the url of the pair labelled 'Billing' (none: 'No bill link'). Also: the register's 'provider' is the words 'Our count only\u2026' (Operations.php ~348), not a provider's name, so Source should say 'Their bill' when a Billing link exists and 'Our count only' otherwise. Checked as right: Operations::register/costs()['services']/num exist; manifests' 'costs' line matches; operations-console.php is loaded by sections.php. The tab is visible: the apply session gets the Design reviewer's look at 1280 and 390 (R7).",
-    "role": "CEO"
-   },
-   "n": 1727,
-   "at": "2026-12-10T06:57:21Z"
-  },
-  {
    "session": "PM task call (42-261210070003)",
    "id": 42,
    "record": {
@@ -4297,7 +4286,14 @@
    },
    "n": 2126,
    "at": "2026-12-10T16:31:55Z"
+  },
+  {
+   "session": "PM task call (21-261210163003)",
+   "id": 21,
+   "release": "vendor-default-category-21.zip",
+   "n": 2127,
+   "at": "2026-12-10T16:31:58Z"
   }
  ],
- "last_n": 2126
+ "last_n": 2127
 }
