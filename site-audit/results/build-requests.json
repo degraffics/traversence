@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T10:10:25.847Z",
+ "at": "2026-12-10T10:21:02.882Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -152,6 +152,30 @@
    "tier": null,
    "offered_utc": "2026-12-10T10:10:01Z",
    "at_utc": "2026-11-25T01:18:19Z"
+  },
+  {
+   "id": 842,
+   "what": "Alarm: W1 Listings stays down",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T09:30:13Z"
+  },
+  {
+   "id": 843,
+   "what": "Alarm: Staging: the nightly full pass stays down",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T09:30:14Z"
+  },
+  {
+   "id": 864,
+   "what": "Alarm: W3 Sources and the place store stays down",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T09:30:25Z"
   }
  ],
  "requests": [
@@ -6510,19 +6534,19 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #608, #652.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "dispatch-ready.zip",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "implementation",
    "tier": 3,
    "build_brief": "",
-   "session": "",
+   "session": "Builder (session_01CXLi5itj48zyBVMLyuGDqK)",
    "returned": "",
    "draft_review": false,
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a decision attached (or \"No decision applies\") · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "Tier 3: its lane manager triages it first (decisions/0180 §1)",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -9382,7 +9406,7 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "session": "",
@@ -9390,7 +9414,7 @@
    "draft_review": false,
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [],
@@ -9410,7 +9434,7 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "session": "",
@@ -9418,7 +9442,7 @@
    "draft_review": false,
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -10118,7 +10142,7 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "session": "",
@@ -10126,7 +10150,7 @@
    "draft_review": false,
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -10178,7 +10202,7 @@
    "why": "Release 2 of #609 (item 8 part 1 of research/discussions/2026-12-09-batch-stall-and-scheduler.md; Jason 2026-12-09: 'Item 8 is approved to build'); #609 was closed by #618's review on release #476 alone, the CEO's error, so release 2 is ticketed here (CEO, 2026-12-10). Plan: handoffs/queue-truth-609/README.md 'Next: release 2': the level, Late, Stalled and Special request as chips on each row, a S",
    "source": "handoffs/queue-truth-609/README.md",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "queue-truth-2.zip",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
@@ -10201,5 +10225,416 @@
    "offered_utc": "",
    "late": false
   }
- ]
+ ],
+ "corrections": {
+  "audit_last_run": "",
+  "audit_days": [],
+  "repeat_opens_ticket": 2,
+  "types": [
+   {
+    "type": "mirror-unreadable",
+    "label": "A task call couldn't read the live mirror",
+    "step": "collect",
+    "role": "release-qa-lead",
+    "total": 4,
+    "new_since_last_audit": 4,
+    "trend": "new",
+    "by": {
+     "apply call": 1,
+     "collect call": 3
+    },
+    "logic": "TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once",
+    "ticket": null,
+    "reopened": 0
+   },
+   {
+    "type": "draft-data-shape",
+    "label": "A draft misreads a value's shape (a list read as a string, null read as empty)",
+    "step": "draft",
+    "role": "project-manager",
+    "total": 3,
+    "new_since_last_audit": 3,
+    "trend": "new",
+    "by": {
+     "batch draft": 3
+    },
+    "logic": "DraftCheck's collect: carry each called function's signature and return type from the live mirror, and a check that the draft uses them as typed",
+    "ticket": null,
+    "reopened": 0
+   },
+   {
+    "type": "draft-staging-tables",
+    "label": "A draft makes a table without classing it in staging-tables.php",
+    "step": "draft",
+    "role": "release-qa-lead",
+    "total": 2,
+    "new_since_last_audit": 2,
+    "trend": "new",
+    "by": {
+     "batch draft": 1,
+     "builder session": 1
+    },
+    "logic": "DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block)",
+    "ticket": null,
+    "reopened": 0
+   },
+   {
+    "type": "apply-send-blocked",
+    "label": "An apply blocked at send (its files held by another release)",
+    "step": "apply",
+    "role": "release-qa-lead",
+    "total": 1,
+    "new_since_last_audit": 1,
+    "trend": "new",
+    "by": {
+     "apply call": 1
+    },
+    "logic": "TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts",
+    "ticket": null,
+    "reopened": 0
+   },
+   {
+    "type": "draft-dead-code",
+    "label": "A draft adds what nothing reads",
+    "step": "draft",
+    "role": "project-manager",
+    "total": 1,
+    "new_since_last_audit": 1,
+    "trend": "new",
+    "by": {
+     "batch draft": 1
+    },
+    "logic": "DraftCheck::RULES: R11 (dead code: nothing calls it on the live mirror)",
+    "ticket": null,
+    "reopened": 0
+   },
+   {
+    "type": "draft-folder-scope",
+    "label": "A folder in a ticket's scope (the plan loops)",
+    "step": "collect",
+    "role": "project-manager",
+    "total": 1,
+    "new_since_last_audit": 1,
+    "trend": "new",
+    "by": {
+     "collect (DraftCheck::scopeFor)": 1
+    },
+    "logic": "DraftCheck::scopeFor: files and functions only, never a folder; the same plan refused twice escalates",
+    "ticket": null,
+    "reopened": 0
+   },
+   {
+    "type": "draft-guessed-api",
+    "label": "A draft guesses an API it couldn't see",
+    "step": "draft",
+    "role": "project-manager",
+    "total": 1,
+    "new_since_last_audit": 1,
+    "trend": "new",
+    "by": {
+     "batch draft": 1
+    },
+    "logic": "DraftCheck::check: a draft that says it couldn't see a file it calls goes back as questions; the collect carries the called file",
+    "ticket": null,
+    "reopened": 0
+   },
+   {
+    "type": "review-sql-unrun",
+    "label": "A review approved SQL without running it",
+    "step": "review",
+    "role": "release-qa-lead",
+    "total": 1,
+    "new_since_last_audit": 1,
+    "trend": "new",
+    "by": {
+     "CEO review": 1
+    },
+    "logic": "the review and apply steps: a draft that changes SQL runs against a test MariaDB before approval and before send",
+    "ticket": null,
+    "reopened": 0
+   },
+   {
+    "type": "review-unverified-cause",
+    "label": "A cause named and fixed before it was verified",
+    "step": "review",
+    "role": "project-manager",
+    "total": 1,
+    "new_since_last_audit": 1,
+    "trend": "new",
+    "by": {
+     "CEO review": 1
+    },
+    "logic": "R7 in the review and incident steps: a fix names the record that proves its cause",
+    "ticket": null,
+    "reopened": 0
+   }
+  ],
+  "by_role_or_step": {
+   "batch draft": 6,
+   "collect call": 3,
+   "apply call": 2,
+   "CEO review": 2,
+   "collect (DraftCheck::scopeFor)": 1,
+   "builder session": 1
+  },
+  "drafts_returned_last_day": [
+   {
+    "ticket": 21,
+    "type": "draft-guessed-api",
+    "why": "Draft review: returned — site-draft-21-r3 guesses QuickBooksPay's API (it says it couldn't see the file) and the guesses are wrong: (1) QuickBooksPay::call($pdo, $method, $path, ?array $body = null, …"
+   },
+   {
+    "ticket": 8,
+    "type": "draft-data-shape",
+    "why": "Draft review: returned — site-draft-8-r2: 'gone from the list = passed' clears fix rows on a failed read. ControlGauges::detail($pdo, $kind, $id) returns ?array (null when it can't read, ControlGauge…"
+   },
+   {
+    "ticket": 6,
+    "type": "draft-data-shape",
+    "why": "Draft review: returned — site-draft-6-r3 repeats r2's bug and makes it worse: (string) OutsideServices::COMPANIES[$k][3] casts a list of [label, url] pairs to the string 'Array' (a PHP warning, and h…"
+   },
+   {
+    "ticket": 6,
+    "type": "draft-data-shape",
+    "why": "Draft review: returned — site-draft-6-r2: the bill link is wrong. OutsideServices::COMPANIES[$k][3] is a list of [label, url] pairs (e.g. cloudflare: [['Dashboard', …], ['R2 buckets', …], ['Turnstile…"
+   },
+   {
+    "ticket": 22,
+    "type": "draft-dead-code",
+    "why": "Draft review: returned — site-draft-22-r2: drop the GaugeTasks::report() 'thread' count. Nothing reads it (no caller of report()'s rows uses 'thread': website/admin/api.php, website/js/admin-control.…"
+   }
+  ],
+  "checks_refused_last_day": [
+   {
+    "ticket": 8,
+    "type": "",
+    "why": "Draft check: questions — It asks 1 question(s): none"
+   },
+   {
+    "ticket": 42,
+    "type": "",
+    "why": "Draft check: high-risk — It touches Deleting or reshaping major data: an executive's Tier 4 review comes first (decisions/0180 §4)."
+   },
+   {
+    "ticket": 370,
+    "type": "",
+    "why": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
+   },
+   {
+    "ticket": 42,
+    "type": "",
+    "why": "Draft check: questions — It asks 1 question(s): The sections.php OLD text is not in the carried file as a literal string (\"Nothing to do by hand: a release's migrations run as the first step…\" is the…"
+   },
+   {
+    "ticket": 370,
+    "type": "",
+    "why": "Draft check: questions — FILES names no file with its fingerprint"
+   },
+   {
+    "ticket": 372,
+    "type": "",
+    "why": "Draft check: questions — It asks 1 question(s): The EXPLAIN check (key PRIMARY) can only be confirmed by running the extended test against a live staging DB; I cannot verify it here."
+   },
+   {
+    "ticket": 8,
+    "type": "",
+    "why": "Draft check: questions — FILES names no file with its fingerprint"
+   },
+   {
+    "ticket": 13,
+    "type": "",
+    "why": "Draft check: questions — It asks 2 question(s): The tools/ test file and its path are not among the files given; the apply session must add it (it needs the PHP 8.0-safe reading of Scheduler::JOBS/PR…"
+   },
+   {
+    "ticket": 13,
+    "type": "",
+    "why": "Draft check: questions — It asks 2 question(s): The ticket says to move 12 of 16 jobs, but keeping three at :17 leaves 13 to move; this draft moves 13 (ending at 3, 3, 3, 3, 3, 1 per preset), so the …"
+   },
+   {
+    "ticket": 22,
+    "type": "",
+    "why": "Draft check: questions — It asks 4 question(s): The tools/ test (ensure twice, post/posts order, history merge, empty body refused) is not drafted: I cannot see the tools/ test conventions or runner.…"
+   },
+   {
+    "ticket": 367,
+    "type": "",
+    "why": "Draft check: questions — It asks 2 question(s): The ticket says to extend an existing tools/staging-tests file, but none was supplied, so I cannot give a tested edit of it. The new tools/staging-test…"
+   },
+   {
+    "ticket": 370,
+    "type": "",
+    "why": "Draft check: questions — FILES names no file with its fingerprint"
+   },
+   {
+    "ticket": 372,
+    "type": "",
+    "why": "Draft check: questions — It asks 2 question(s): tools/staging-tests/collation.php was not provided. The apply session needs to extend it as the ticket says: run ensure() twice, assert k's collation, …"
+   },
+   {
+    "ticket": 373,
+    "type": "",
+    "why": "Draft check: questions — It asks 2 question(s): The ReleaseKind KINDS OLD block shows only the start of that line; the apply session should confirm it matches the file exactly once."
+   },
+   {
+    "ticket": 374,
+    "type": "",
+    "why": "Draft check: questions — It asks 3 question(s): The agentGate OLD anchor sits right after its docblock, so ticketTier is inserted between the docblock and agentGate. The docblock then attaches to tic…"
+   },
+   {
+    "ticket": 373,
+    "type": "",
+    "why": "Draft check: questions — It asks 1 question(s): ReleaseKind::writes() reads its verbs from TeamRunner::TERRITORIES, which I did not see. I assumed it includes UPDATE and DELETE, since the old code re…"
+   },
+   {
+    "ticket": 372,
+    "type": "",
+    "why": "Draft check: questions — It asks 3 question(s): Does live's key column collation equal `utf8mb4_unicode_ci` for every carried table? If not, the bare compare will error or scan until those columns ar…"
+   },
+   {
+    "ticket": 374,
+    "type": "",
+    "why": "Draft check: questions — It asks 3 question(s): tools/money-review-tests/tier4.php was not given, so no test is included. Send it and I will add the four cases: held until a verdict, pass publishes, …"
+   },
+   {
+    "ticket": 373,
+    "type": "",
+    "why": "Draft check: questions — It asks 3 question(s): The three test files (tools/pm-command/pm_command_test.php, tools/approval-matrix-tests/matrix.php, and the file holding the ReleaseKind cases) were no…"
+   },
+   {
+    "ticket": 21,
+    "type": "",
+    "why": "Draft check: questions — It asks 3 question(s): QuickBooks's Vendor API may expose no default expense account at all. The field names in FIELDS (ExpenseAccountRef, DefaultExpenseAccountRef) are guess…"
+   }
+  ],
+  "untyped": {
+   "count": 288,
+   "last_day": [
+    {
+     "record": 3685,
+     "ticket": 367,
+     "kind": "incident",
+     "words": "0182: ticket #367 · task #367 · 2026-12-10 10:05 UTC · No activity for 4.8 hours at Confirmation (Priority 2: its stall…"
+    },
+    {
+     "record": 3662,
+     "ticket": 42,
+     "kind": "incident",
+     "words": "0182: PM task call (42-261210091511) · task #42 · 2026-12-10 09:17 UTC · its check failed or it gave no verdict: the li…"
+    },
+    {
+     "record": 3660,
+     "ticket": 42,
+     "kind": "incident",
+     "words": "R6: PM task call (42-261210091511) · task #42 · 2026-12-10 09:17 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 3655,
+     "ticket": 21,
+     "kind": "incident",
+     "words": "0182: ticket #21 · task #21 · 2026-12-10 09:15 UTC · A fetched batch answer (Dec 10, 08:50 UTC) not applied: no files o…"
+    },
+    {
+     "record": 3644,
+     "ticket": 22,
+     "kind": "incident",
+     "words": "0182: PM task call (22-261210085151) · task #22 · 2026-12-10 08:55 UTC · its check failed or it gave no verdict: zip ch…"
+    },
+    {
+     "record": 3643,
+     "ticket": 22,
+     "kind": "outcome",
+     "words": "Task call 22-261210085151: failed · zip check BLOCK R14: control_gauge_task_posts needs a class in app/lib/staging-tabl…"
+    },
+    {
+     "record": 3642,
+     "ticket": 22,
+     "kind": "incident",
+     "words": "R6: PM task call (22-261210085151) · task #22 · 2026-12-10 08:55 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 3626,
+     "ticket": 284,
+     "kind": "incident",
+     "words": "0182: ticket #284 · task #284 · 2026-12-10 08:35 UTC · No activity for 4.2 hours at Planning (Priority 2: its stall tim…"
+    },
+    {
+     "record": 3328,
+     "ticket": 627,
+     "kind": "incident",
+     "words": "0182: ticket #627 · task #627 · 2026-12-10 08:25 UTC · No activity for 13 hours at Planning (Priority 4: its stall time…"
+    },
+    {
+     "record": 3327,
+     "ticket": 624,
+     "kind": "incident",
+     "words": "0182: ticket #624 · task #624 · 2026-12-10 08:20 UTC · No activity for 13.6 hours at Planning (Priority 3: its stall ti…"
+    },
+    {
+     "record": 3324,
+     "ticket": 22,
+     "kind": "incident",
+     "words": "0182: PM task call (22-261210081422) · task #22 · 2026-12-10 08:17 UTC · its check failed or it gave no verdict: applie…"
+    },
+    {
+     "record": 3322,
+     "ticket": 22,
+     "kind": "incident",
+     "words": "R6: PM task call (22-261210081422) · task #22 · 2026-12-10 08:17 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 3316,
+     "ticket": 8,
+     "kind": "incident",
+     "words": "R6: PM task call (8-261210081502) · task #8 · 2026-12-10 08:17 UTC · claim held after the session ended · evidence: htt…"
+    },
+    {
+     "record": 3307,
+     "ticket": 8,
+     "kind": "incident",
+     "words": "0182: ticket #8 · task #8 · 2026-12-10 08:15 UTC · A fetched batch answer (Dec 10, 08:05 UTC) not applied: no files or …"
+    },
+    {
+     "record": 3303,
+     "ticket": 22,
+     "kind": "incident",
+     "words": "0182: ticket #22 · task #22 · 2026-12-10 08:14 UTC · A fetched batch answer (Dec 10, 07:50 UTC) not applied: no files o…"
+    },
+    {
+     "record": 3300,
+     "ticket": 623,
+     "kind": "incident",
+     "words": "0182: ticket #623 · task #623 · 2026-12-10 08:10 UTC · No activity for 13.8 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 3296,
+     "ticket": 8,
+     "kind": "decision",
+     "words": "Draft check: questions — It asks 1 question(s): none"
+    },
+    {
+     "record": 3291,
+     "ticket": 42,
+     "kind": "incident",
+     "words": "R6: PM task call (42-261210075503) · task #42 · 2026-12-10 07:59 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 3285,
+     "ticket": 42,
+     "kind": "decision",
+     "words": "Draft check: high-risk — It touches Deleting or reshaping major data: an executive's Tier 4 review comes first (decisio…"
+    },
+    {
+     "record": 3267,
+     "ticket": 667,
+     "kind": "incident",
+     "words": "0182: release fix-667-convert.zip · task #667 · 2026-12-10 07:40 UTC · Live (fix-667-convert.zip) without a byte-check …"
+    }
+   ]
+  },
+  "proposals": [
+   "mirror-unreadable (4): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · no ticket yet",
+   "draft-data-shape (3): DraftCheck's collect: carry each called function's signature and return type from the live mirror, and a check that the draft uses them as typed · no ticket yet",
+   "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · no ticket yet"
+  ]
+ }
 }
