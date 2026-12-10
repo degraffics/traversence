@@ -98,6 +98,10 @@ ok(!DraftCheck::parse("I can't draft this: I can't see the repository.")['ok'], 
 ok(!DraftCheck::parse("PLAN:\nx\nFILES:\napp/lib/Foo.php @ $fp\n")['ok'], 'no CHANGES: not a draft');
 ok(!DraftCheck::parse(str_replace('app/lib/Foo.php @', 'app/lib/Bar.php @', $good))['ok'], 'a change to a file FILES does not list is refused');
 $q = DraftCheck::parse($good . "QUESTIONS:\n- Which tier is this?\n"); ok(!$q['ok'] && $q['questions'] === ['Which tier is this?'], 'questions make it not ready');
+// G22 (c): "none" under QUESTIONS is no question (#678's "- none", #43's "None.")
+foreach (["- none", "None.", "n/a", "-", "No questions.", "- None", "* nothing"] as $nq) { $q = DraftCheck::parse($good . "QUESTIONS:\n" . $nq . "\n"); ok($q['ok'] && $q['questions'] === [], 'QUESTIONS "' . $nq . '" is no question: the draft is ready'); }
+$q = DraftCheck::parse($good . "QUESTIONS:\n- none\n- Which lane owns it?\n"); ok(!$q['ok'] && $q['questions'] === ['Which lane owns it?'], 'a real question beside a "none" still counts');
+ok(!DraftCheck::noQuestion('None of the callers pass a tier: which default?'), 'a question that starts with "None" is a question');
 ok(DraftCheck::parse("PLAN:\nx\nFILES:\nnot a path\nCHANGES:\n")['ok'] === false, 'junk is not a draft');
 
 // ---- (b) check
@@ -110,7 +114,7 @@ ok($chk($t, $q)[0] === 'questions', 'questions → questions');
 ok($chk(['goal' => 'changed'] + $t, $d)[0] === 'stale', 'the ticket changed → stale');
 foreach ([['stage', 'planning'], ['stage', 'implementation'], ['cleared_at', '2026-12-09'], ['undone_at', '2026-12-09'], ['state', 'withdrawn']] as [$k, $v]) ok($chk([$k => $v] + $t, $d)[0] === 'stale', "not open at Building ($k) → stale");
 $files['app/lib/Foo.php'] .= "// edited\n"; $live();
-ok(str_contains($chk($t, $d)[1], 'changed on the live site') && $chk($t, $d)[0] === 'stale', 'a file changed since its fingerprint → stale');
+ok(str_contains($chk($t, $d)[1], 'changed on the live site') && $chk($t, $d)[0] === 'redraft', 'a file changed since its fingerprint → redraft (another release moved it: the pipeline\'s, not the draft\'s; G22)');
 $files['app/lib/Foo.php'] = str_replace("// edited\n", '', $files['app/lib/Foo.php']); $live();
 $d2 = $d; $d2['changes'][0][1] = 'return 9;'; ok($chk($t, $d2)[0] === 'stale', 'an OLD block that is not in the file → stale');
 $d3 = $d; $d3['changes'][0][1] = ' '; ok($chk($t, $d3)[0] === 'stale', 'an OLD block must match once');
@@ -146,6 +150,9 @@ $R12 = fn (string $k, string $b) => QueueDispatch::record($pdo, 12, 'x', $k, $b,
 $pdo->exec("INSERT INTO ai_batches (ticket, status) VALUES (12, 'done')");
 $R12('decision', 'Draft check: stale — a file changed'); ok(!DraftCheck::escalate($pdo, 12) && DraftCheck::failedChecks($pdo, 12) === 1, 'one failed check: redrafted, no escalation');
 $R12('decision', 'Draft check: high-risk — Money'); ok(DraftCheck::failedChecks($pdo, 12) === 1, 'high-risk is not a failed check');
+$R12('decision', 'Draft check: redraft — app/lib/X.php changed on the live site since the draft carried it (a → b).'); $R12('decision', 'Draft check: redraft — Its PLAN ' . DraftCheck::ASSUMED . 'Svc::X (app/lib/Svc.php).');
+ok(DraftCheck::failedChecks($pdo, 12) === 1 && !DraftCheck::escalate($pdo, 12), 'the pipeline\'s redrafts (a moved file, an uncarried reference) are not failed checks: no escalation (G22)');
+ok(DraftCheck::resultOf('Draft check: redraft — x') === 'redraft', 'resultOf reads redraft');
 $R12('decision', 'Draft check: questions — Brief unclear'); ok(DraftCheck::escalate($pdo, 12), 'MAX_FAILS failed checks: the escalation help request');
 ok(!DraftCheck::escalate($pdo, 12) && (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = 12 AND body LIKE 'Help request (escalation)%'")->fetchColumn() === 1, '… once while it is open');
 ok(DraftCheck::escalated($pdo, 12) && !DraftCheck::mayDraft($pdo, 12), 'no draft while a session has it');
@@ -225,12 +232,12 @@ $ctxr = DraftCheck::collect($tr, ['app/lib/Foo.php'])['ctx']; $ctx0 = ['refs' =>
 $ck = fn ($dd, $cx, $sc = ['app/lib/Foo.php']) => DraftCheck::check($tr, $cx, $dd, $sc, 1.0, $read, $no);
 ok(DraftCheck::assumeLines("- x\n- Assumes: Sched::run('staging_night_tick') marks the run as ran unless the script exits non-zero.\n- Because I can't see `QuickBooksPay`, try shapes\n- y") === ["- Assumes: Sched::run('staging_night_tick') marks the run as ran unless the script exits non-zero.", "- Because I can't see `QuickBooksPay`, try shapes"], 'assumeLines: an Assumes line and an "I can\'t see" line (#843 r1, #21 r3)');
 $r1 = $ck($da("- Assumes: Sched::run('staging_night_tick') marks the run as ran unless the script exits non-zero."), $ctx0);
-ok($r1[0] === 'stale' && str_contains($r1[1], DraftCheck::ASSUMED . 'Sched::run (app/lib/crawler/Sched.php)'), 'a draft assuming code it wasn\'t given (defined in the live app/lib) → stale, naming it, for a redraft that carries it: ' . $r1[1]);
+ok($r1[0] === 'redraft' && str_contains($r1[1], DraftCheck::ASSUMED . 'Sched::run (app/lib/crawler/Sched.php)'), 'a draft assuming code it wasn\'t given (defined in the live app/lib) → stale, naming it, for a redraft that carries it: ' . $r1[1]);
 ok($ck($da("- Assumes: Sched::run marks it ran."), $ctxr)[0] === 'pass', 'given as a reference → pass');
 ok($ck($da("- Assumes: Foo::a is called once; Nope::x exists; Svc::nothing is a list; PDO::FETCH_ASSOC rows."), $ctx0)[0] === 'pass', 'a carried file\'s class, a class not in the mirror, a member not defined there, PHP\'s own: not refused on a guess');
 $ra = $ck($da("- Svc::COMPANIES is read (nothing taken on faith)."), $ctx0); ok($ra[0] === "pass", "only assumption lines count: " . $ra[1]);
-ok($ck($da("- Assumes: Svc::COMPANIES[\$k][3] is the bill url."), ['refs' => [], 'v' => 1] + $ctxr)[0] === 'stale', 'an older context (v1, no references): the class\'s file not carried → stale');
-ok($ck($da("- Assumes: Foo::a."), ['excerpts' => ['app/lib/Foo.php' => ['a']]] + $ctxr)[0] === 'pass' && $ck($da("- Assumes: Foo::a."), ['excerpts' => ['app/lib/Foo.php' => ['b']]] + $ctxr)[0] === 'stale', 'a file carried as excerpts gives only the functions it carried');
+ok($ck($da("- Assumes: Svc::COMPANIES[\$k][3] is the bill url."), ['refs' => [], 'v' => 1] + $ctxr)[0] === 'redraft', 'an older context (v1, no references): the class\'s file not carried → redraft');
+ok($ck($da("- Assumes: Foo::a."), ['excerpts' => ['app/lib/Foo.php' => ['a']]] + $ctxr)[0] === 'pass' && $ck($da("- Assumes: Foo::a."), ['excerpts' => ['app/lib/Foo.php' => ['b']]] + $ctxr)[0] === 'redraft', 'a file carried as excerpts gives only the functions it carried');
 // numbers in code (#842: BUDGET_SECS = 80)
 $n1 = $ck($da('- x', "    private const BUDGET_SECS = 80;   // under the worker's 120 s read\n    public static function a(): int { return 2; }"), $ctxr);
 ok($n1[0] === 'questions' && str_contains($n1[1], DraftCheck::NUMBER . 'BUDGET_SECS = 80 (app/lib/Foo.php)') && str_contains($n1[1], 'Add app/lib/Thresholds.php to the scope') && DraftCheck::collectDue('Draft needs the Project Manager: ' . $n1[1], 0, 0, true) === '', 'a new numeric constant → questions the collect call answers (add Thresholds.php to the scope): ' . $n1[1]);
@@ -257,6 +264,9 @@ $files['app/lib/Foo.php'] = "<?php\nfinal class Foo { public static function a()
 $pdo->exec("DELETE FROM control_ticket_sessions WHERE task_id = 9"); $R9 = fn (string $b) => QueueDispatch::record($pdo, 9, 'x', 'decision', $b, 'CEO');
 $R9('Draft review: returned — the bill link is a list of [label, url] pairs'); $R9('Draft check: stale — Its PLAN ' . DraftCheck::ASSUMED . 'Svc::COMPANIES (app/lib/Svc.php). The redraft carries …');
 $fb = DraftCheck::feedback($pdo, 9); ok(str_contains($fb, 'a list of [label, url] pairs') && str_contains($fb, DraftCheck::ASSUMED), 'feedback: the review and the newer check both ride');
+ok(!str_contains($fb, DraftCheck::FRESH), 'a draft\'s own stale check carries no "carried fresh" note');
+$R9('Draft check: redraft — app/lib/Svc.php changed on the live site since the draft carried it (aaaa → bbbb).');
+$fb = DraftCheck::feedback($pdo, 9); ok(str_contains($fb, 'changed on the live site') && str_contains($fb, DraftCheck::FRESH), 'G22 (d): after a moved file the redraft is told the files are carried fresh, so it drafts instead of asking about the fingerprint');
 $R9('Draft check: pass — ok'); $R9('Draft review: returned — second fault'); $fb = DraftCheck::feedback($pdo, 9);
 ok(str_contains($fb, 'second fault') && !str_contains($fb, 'pairs') && !str_contains($fb, DraftCheck::ASSUMED), 'feedback: a newer review alone when no check is newer');
 
@@ -264,6 +274,8 @@ ok(str_contains($fb, 'second fault') && !str_contains($fb, 'pairs') && !str_cont
 $src = fn (string $f) => file_get_contents($dir . '/' . $f);
 $br = $src('BatchRun.php'); $tr = $src('TeamRunner.php'); $tc = $src('TaskCall.php'); $qd = $src('QueueDispatch.php'); $gt = $src('GaugeTasks.php'); $sw = $src('Switches.php');
 ok(str_contains($br, 'DraftCheck::onAnswer($pdo, $ticket, $tx)') && str_contains($br, "string \$tag = ''") && str_contains($br, "'site:draft-' . \$ticket . (\$tag"), 'BatchRun checks a settled site draft and names a redraft apart');
+$dsrc = (string) file_get_contents($dir . '/DraftCheck.php'); $oa = substr($dsrc, strpos($dsrc, 'public static function onAnswer('), 2600);
+ok(str_contains($oa, "\$res === 'redraft' && !str_contains(\$why, 'did not answer')") && str_contains($oa, 'TeamRunner::onPlan($pdo, $id)') && !in_array('redraft', DraftCheck::FAILED, true), 'G22: onAnswer redrafts the pipeline\'s redraft at once (a mirror that didn\'t answer waits for the next run), never as a failed check');
 ok(str_contains($tr, 'DraftCheck::collect($t, DraftCheck::scopeFor($pdo, $t), $read, DraftCheck::fnsFor($pdo, $t))') && str_contains($tr, 'DraftCheck::mayDraft($pdo, $id)') && str_contains($tr, 'DraftCheck::backToPm') && str_contains($tr, 'DraftCheck::keepContext') && str_contains($tr, 'public static function draftJob(array $t, ?array $collected = null)') && str_contains($tr, "'system' => DraftCheck::system()") && str_contains($tr, "'model' => DraftCheck::DRAFT_MODEL, 'max_tokens' => DraftCheck::DRAFT_OUT_TOKENS"), 'the draft collects first and goes back to the PM when it can\'t');
 ok(str_contains($tc, 'DraftCheck::applyGate($pdo, $id)') && str_contains($tc, 'DraftCheck::startsApply($kind, $body)'), 'TaskCall asks the gate and starts on a pass or approval');
 ok(str_contains($qd, "['outcome', 'result', 'answer', 'decision']"), 'QueueDispatch passes decision records to TaskCall');
