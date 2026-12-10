@@ -6,15 +6,15 @@
     "zip": "taskcall-g17-data.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-10 19:28:41",
     "staged_at": "2026-12-10 19:28:43",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-10 19:32:58",
+    "live_at": "2026-12-10 19:32:58",
     "files": {
         "app/migrations/2026-12-10-help-g17-question-asks.sql": {
             "sha": "aa1d3fec96ab7e9744bf46125e69cfe1231455eb784ce3d93e0a62c7d9cf1475",
@@ -24,7 +24,9 @@
         "app/lib/staging-tables.php": {
             "sha": "4e8b12283d9910d3b85b067cfd5e8d94fe742d2bba6141bd477d946f31f8eb55",
             "size": 34476,
-            "live_was": "f53163ebe02e5e11e35eae579c94f54876022a619766fd93da004390a42346ba"
+            "live_was": "f53163ebe02e5e11e35eae579c94f54876022a619766fd93da004390a42346ba",
+            "existed": true,
+            "old_sha": "f53163ebe02e5e11e35eae579c94f54876022a619766fd93da004390a42346ba"
         }
     },
     "migrations": [
@@ -32,8 +34,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-10T19:28:44+00:00",
+        "where": "live",
+        "at": "2026-12-10T19:33:02+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,24 +43,9 @@
                 "1 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Data changes have a reason",
-                true,
-                "2026-12-10-help-g17-question-asks.sql change rows: Help plan G17: answers the help requests that the scope and collect briefs' RESULT: fail created on G17's 14 tickets (calls that recorded their question did their job); backed up in help_g17_answered, Undo in the file. (a copy of every table they touch is kept first)"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-10-help-g17-question-asks.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -103,6 +90,31 @@
             "at": "2026-12-10T19:28:44+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-10T19:28:46+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-10T19:32:58+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-10T19:32:58+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-10T19:32:58+00:00",
+            "by": 0,
+            "msg": "Published: 1 files, after its 1 migration ran first (2026-12-10-help-g17-question-asks.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-10T19:33:02+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
