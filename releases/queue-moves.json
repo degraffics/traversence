@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 367,
-   "record": {
-    "kind": "result",
-    "body": "Help intake: group G7 \u2014 Staging's nightly full pass: one cause, four tickets waiting on one event (also G1, G3). This ticket: fix live (#473); verify waits on the nightly run. Tier: none; order 8 of 13. Plan: handoffs/help-intake-2026-12-10.md, releases/help-plan.json (PR #2165).",
-    "role": "Session"
-   },
-   "session": "Session (session_01CXLi5kYAMWii7zhB46V5T4)",
-   "n": 2067,
-   "at": "2026-12-10T14:46:28Z"
-  },
-  {
    "id": 370,
    "record": {
     "kind": "result",
@@ -4233,7 +4222,18 @@
    "build_brief": "Audit: scheduled jobs (Scheduler::JOBS/AUTO) reach Access::can() through Releases::can (StagingPublish publish/rollback, staging_publish_tick/releases_tick), StagingSite::canManage (staging_*_tick), ControlBoard/SystemStart::can (ControlAlarms, control_tick/system_start_tick), Blocks/Operations/Preflight::can. Access.php::can,who: with no staff session on the CLI who() is the Founder, so can() is true; add one explicit CLI-only helper (e.g. Access::cron(label)) that returns [true,''] only when PHP_SAPI==='cli' and records the job's name, never from the web, and keep can() refusing with no staff session off the CLI. Releases.php::can: replace the bare PHP_SAPI cli bypass with it (acts on what a person approved). StagingPublish.php and StagingSite.php::canManage: call it for the job path, canAs for any level-based check. ControlAlarms.php: its ControlBoard/SystemStart::can calls get the same job path. Test: apply session adds tools/access-tests/cron.php: lists each JOBS/AUTO caller of can(), checks the web with no staff login is refused and the CLI job passes. Follow-up: Operations/Preflight/Blocks web callers are already staff-gated; left out.",
    "n": 2466,
    "at": "2026-12-10T17:41:24Z"
+  },
+  {
+   "session": "PM task call (379-261210174002)",
+   "id": 379,
+   "record": {
+    "kind": "files",
+    "body": "app/admin/Access.php, app/lib/Releases.php, app/lib/StagingPublish.php, app/lib/StagingSite.php, app/lib/ControlAlarms.php",
+    "role": "PM task call"
+   },
+   "n": 2467,
+   "at": "2026-12-10T17:41:26Z"
   }
  ],
- "last_n": 2466
+ "last_n": 2467
 }
