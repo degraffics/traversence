@@ -4,17 +4,6 @@
    "session": "PM task call (372-261204230004)",
    "id": 372,
    "record": {
-    "kind": "files",
-    "body": "none touched",
-    "role": "PM task call"
-   },
-   "n": 1152,
-   "at": "2026-12-04T23:01:13Z"
-  },
-  {
-   "session": "PM task call (372-261204230004)",
-   "id": 372,
-   "record": {
     "kind": "result",
     "body": "Cannot verify: no live DB/EXPLAIN access from here, and no nightly-pass result after Live in the repo. Only evidence: #433 (collation-fix.zip, StagingSync.php, Live 2026-12-04 16:35, checks ok) fixed the error with COLLATE on both sides, no migration; so the ticket's migration (tested twice) and index-use EXPLAIN are not shown. alarms.json still lists the nightly pass failing (earlier). Needs a post-Live nightly run's result plus EXPLAIN.",
     "role": "PM task call"
@@ -4270,7 +4259,15 @@
    },
    "n": 1551,
    "at": "2026-12-10T01:26:04Z"
+  },
+  {
+   "session": "PM task call (367-261210012502)",
+   "id": 367,
+   "scope": "app/lib/StagingSync.php",
+   "build_brief": "StagingSync.php (43 KB) changes in passTable and ensure only.\n1. passTable: the key join already has COLLATE utf8mb4_unicode_ci, but the WHERE 'b.lh <> hashSql(...)' compares stg_base.lh (table collation) with an MD5/CONCAT_WS expression (connection collation): the illegal mix. Write it as b.lh COLLATE utf8mb4_unicode_ci <> (hashSql) COLLATE utf8mb4_unicode_ci. Also COLLATE both sides of 'b.tbl = $tn' in the two queries (the join and the removed-rows query).\n2. ensure: after the CREATE TABLEs, once per realm read information_schema.COLUMNS for string columns of stg_base, stg_changes, stg_conflicts, pub_journal in the staging schema; if any COLLATION_NAME is not utf8mb4_unicode_ci, run ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci (safe twice, no data change); guard with the existing $done flag.\nAnswers to the draft's questions: the existing test is tools/staging-tests/collation.php (a source check, no database); the apply session extends it in place, adding checks for the lh and tbl COLLATE forms and for the ensure guard (information_schema + CONVERT TO), keeping its current checks. No other file; the check covering mixed collations is that test, run on each build. Alarm 2061 clears on the next good nightly run (no site change). Follow-up: other StagingSync comparisons of stg_* columns with live expressions, if any fail, get their own ticket.",
+   "n": 1552,
+   "at": "2026-12-10T01:26:14Z"
   }
  ],
- "last_n": 1551
+ "last_n": 1552
 }
