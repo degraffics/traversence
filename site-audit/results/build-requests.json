@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T16:30:29.963Z",
+ "at": "2026-12-10T16:32:05.508Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -55,6 +55,14 @@
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-10T16:30:02Z",
+   "at_utc": "2026-11-24T12:56:42Z"
+  },
+  {
+   "id": 4,
+   "what": "Diagnose: a step-by-step process in Diagnostics, from one item's dependencies, from the outside in",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-10T15:25:02Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -208,9 +216,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Diagnose (#4, 0171): one item's dependencies tested outside in; first failing step offers its fix. (1) app/lib/ControlDiagnose.php (new): steps(PDO,id) orders ControlRegister::dependsOn (services/workers, then needs) outside in, each with its stored Preflight::results state (no live calls); first() returns the first non-ok step with its fix from ServiceHealth::fixOf/ControlAlarms::fixOf (R26), or Next when all ok. (2) ControlRegister::dependsOn: append the item's own line last only when it has none; existing order unchanged. (3) control-console.php::tv_cb_alarms adds a Diagnose button per issue (next to its fix) opening the steps in a Peek drawer (data-peek-frame, R24); new tv_cb_diagnose (beside tv_cb_alarms) renders the steps as one task at a time, first failing one with its fix button (R23). Left out: faq.md (524 KB, can't be named as functions) and website/js/admin-control.js (the drawer needs no new JS): follow-up tickets for the R16 FAQ entry. Test: apply session adds tools/control-board-tests/diagnose-steps.php (order outside in, first failing step, all-ok gives Next, dependsOn order unchanged).",
-   "session": "PM task call (4-261210163002)",
-   "returned": "Returned to the queue Dec 10, 01:42 UTC: PM task call (4-261210014002) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 16:31 UTC: PM task call (4-261210163002) was silent on it.",
+   "help": [
+    "Help request: task call 4-261210163002 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "",
    "ready": false,
    "priority": 3,
@@ -1071,11 +1081,9 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO on strip()ed text) and writesData(sql)=changesData||seedsData, beside changesData.\nDbUpdates::all: add 'logged' (log() ok=1 and hash equals sha1 of the file); state 'run' only when logged, or schema-only (!writesData) with all checks present; unlogged data file with all tables present is 'notrun'; some present stays 'partial'; no checks stays 'unknown'.\n::ranAlready: same rule.\n::autoRun: the 'already there' clear follows that state; the catch on 1050/1060/1061/1091 clears only when !writesData(sql), else records ok=0 with the error and stops.\nsections.php::tv_admin_mod_dbupdates: edit only the intro paragraph: a file is cleared only by its own log entry (schema-only files also when all they make exist).\nNo migrations file is touched (the folder is not a file; no migration changes). Apply session adds the tools/ test running #284's case (data file, tables present, no log entry => runs) and writes the 0162 note. Follow-up: none.",
-   "session": "",
+   "session": "PM task call (42-261210163044)",
    "returned": "Returned to the queue Dec 10, 09:17 UTC: PM task call (42-261210091511) was silent on it.",
-   "help": [
-    "Help request: task call 42-261210162428 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "",
    "ready": false,
    "priority": 2,
@@ -10083,9 +10091,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Cause: pm-task.yml already checks the mirror out at traverse-3way-sync/, but briefFrom told only apply and verify calls where it is (the 2026-12-10 line, #42); a collect call is told 'read the live mirror' with no path, so it can call it unreadable. Change (TaskCall::briefFrom): emit the 'already checked out at traverse-3way-sync/ (sync-app/=app/ …); read it there, never clone it again' line for every kind, collect included (the --mirror send.py clause stays apply/verify only, a collect sends nothing); make it one shared constant so no kind can lack it. Test the apply session adds: in tools/pm-task/task-call-test.php assert the brief of each kind (apply, verify, collect) contains 'traverse-3way-sync/' and 'never clone it again'; a later kind without the line fails the test (the rule that stops the error). Follow-up (not a site file, left out): a pm-task.yml step that fails the job at once if traverse-3way-sync/sync-app is missing, so an unreadable mirror is a refused call, not a guess; also point Corrections::TYPES 'mirror-unreadable' at TaskCall::briefFrom.",
-   "session": "PM task call (891-261210163003)",
-   "returned": "Returned to the queue Dec 10, 13:28 UTC: PM task call (891-261210132503) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 16:31 UTC: PM task call (891-261210163003) was silent on it.",
+   "help": [
+    "Help request: task call 891-261210163003 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
@@ -10620,8 +10630,44 @@
    }
   ],
   "untyped": {
-   "count": 329,
+   "count": 335,
    "last_day": [
+    {
+     "record": 4178,
+     "ticket": 4,
+     "kind": "incident",
+     "words": "0182: PM task call (4-261210163002) · task #4 · 2026-12-10 16:32 UTC · its check failed or it gave no verdict: apply_dr…"
+    },
+    {
+     "record": 4177,
+     "ticket": 4,
+     "kind": "outcome",
+     "words": "Task call 4-261210163002: failed · apply_draft refused: control-console.php's live fingerprint (21d20668e4ebb0f6) diffe…"
+    },
+    {
+     "record": 4175,
+     "ticket": 891,
+     "kind": "incident",
+     "words": "0182: PM task call (891-261210163003) · task #891 · 2026-12-10 16:31 UTC · its check failed or it gave no verdict: appl…"
+    },
+    {
+     "record": 4174,
+     "ticket": 891,
+     "kind": "outcome",
+     "words": "Task call 891-261210163003: failed · apply_draft refused: the draft's fingerprint for app/lib/TaskCall.php (107ba334…) …"
+    },
+    {
+     "record": 4173,
+     "ticket": 4,
+     "kind": "incident",
+     "words": "R6: PM task call (4-261210163002) · task #4 · 2026-12-10 16:31 UTC · claim held after the session ended · evidence: htt…"
+    },
+    {
+     "record": 4169,
+     "ticket": 891,
+     "kind": "incident",
+     "words": "R6: PM task call (891-261210163003) · task #891 · 2026-12-10 16:31 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 4159,
      "ticket": 42,
@@ -10705,42 +10751,6 @@
      "ticket": 842,
      "kind": "decision",
      "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 3972,
-     "ticket": 843,
-     "kind": "incident",
-     "words": "0182: PM task call (843-261210132838) · task #843 · 2026-12-10 13:30 UTC · its check failed or it gave no verdict: draf…"
-    },
-    {
-     "record": 3971,
-     "ticket": 843,
-     "kind": "outcome",
-     "words": "Task call 843-261210132838: failed · draft-843 hunk 2 for app/lib/StagingSync.php matches 0 times in the live mirror (i…"
-    },
-    {
-     "record": 3969,
-     "ticket": 843,
-     "kind": "incident",
-     "words": "R6: PM task call (843-261210132838) · task #843 · 2026-12-10 13:30 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 3962,
-     "ticket": 864,
-     "kind": "incident",
-     "words": "0182: ticket #864 · task #864 · 2026-12-10 13:28 UTC · A fetched batch answer (Dec 10, 12:35 UTC) not applied: no files…"
-    },
-    {
-     "record": 3955,
-     "ticket": 891,
-     "kind": "incident",
-     "words": "R6: PM task call (891-261210132503) · task #891 · 2026-12-10 13:28 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 3944,
-     "ticket": 890,
-     "kind": "incident",
-     "words": "R6: PM task call (890-261210132502) · task #890 · 2026-12-10 13:27 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -10766,13 +10776,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1091,
+   "agent": 1098,
    "escalation": 84,
-   "substitution": 323,
+   "substitution": 324,
    "person": 211,
    "governance": 112
   },
-  "agent_share": 0.728,
+  "agent_share": 0.729,
   "days": [
    {
     "day": "2026-11-27",
@@ -10880,9 +10890,9 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 824,
+    "agent": 831,
     "escalation": 84,
-    "substitution": 81,
+    "substitution": 82,
     "person": 0,
     "governance": 103
    }
@@ -10970,7 +10980,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 836,
+    "agent": 843,
     "escalation": 41,
     "substitution": 233,
     "person": 68,
@@ -10996,7 +11006,7 @@
     "role": "System Architect",
     "agent": 0,
     "escalation": 16,
-    "substitution": 12,
+    "substitution": 13,
     "person": 4,
     "governance": 8
    },
@@ -11362,7 +11372,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 642,
+    "agent": 649,
     "escalation": 41,
     "substitution": 67,
     "person": 0,
@@ -11391,7 +11401,7 @@
     "role": "System Architect",
     "agent": 0,
     "escalation": 16,
-    "substitution": 10,
+    "substitution": 11,
     "person": 0,
     "governance": 8
    },
@@ -11406,6 +11416,97 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 42,
+    "at_utc": "2026-12-10T16:30:44Z",
+    "who": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+    "step": "answer",
+    "role": "System Architect"
+   },
+   {
+    "ticket": 628,
+    "at_utc": "2026-12-10T16:29:32Z",
+    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
+    "step": "outcome",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 373,
+    "at_utc": "2026-12-10T16:25:02Z",
+    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
+    "step": "answer",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 372,
+    "at_utc": "2026-12-10T16:25:01Z",
+    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
+    "step": "answer",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 370,
+    "at_utc": "2026-12-10T16:25:01Z",
+    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
+    "step": "answer",
+    "role": "System Architect"
+   },
+   {
+    "ticket": 194,
+    "at_utc": "2026-12-10T16:25:01Z",
+    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
+    "step": "answer",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 48,
+    "at_utc": "2026-12-10T16:25:01Z",
+    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
+    "step": "answer",
+    "role": "System Architect"
+   },
+   {
+    "ticket": 47,
+    "at_utc": "2026-12-10T16:25:01Z",
+    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
+    "step": "answer",
+    "role": "Customer Service Manager"
+   },
+   {
+    "ticket": 43,
+    "at_utc": "2026-12-10T16:25:01Z",
+    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
+    "step": "answer",
+    "role": "Accounting Manager"
+   },
+   {
+    "ticket": 42,
+    "at_utc": "2026-12-10T16:24:28Z",
+    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
+    "step": "answer",
+    "role": "System Architect"
+   },
+   {
+    "ticket": 14,
+    "at_utc": "2026-12-10T16:24:28Z",
+    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
+    "step": "answer",
+    "role": "System Architect"
+   },
+   {
+    "ticket": 10,
+    "at_utc": "2026-12-10T16:24:28Z",
+    "who": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
+    "step": "answer",
+    "role": "System Architect"
+   },
+   {
+    "ticket": 628,
+    "at_utc": "2026-12-10T16:01:24Z",
+    "who": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 628,
     "at_utc": "2026-12-10T16:29:32Z",
@@ -11573,13 +11674,6 @@
     "who": "Session (session_01CXLi5jTexUzrKFZKEhqX1N)",
     "step": "outcome",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 887,
-    "at_utc": "2026-12-10T13:42:08Z",
-    "who": "Session (session_01CXLi5jTexUzrKFZKEhqX1N)",
-    "step": "outcome",
-    "role": "Project Manager"
    }
   ]
  }
