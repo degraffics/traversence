@@ -111,3 +111,45 @@ on the Development tab in `also_changes` before sending.
   then blocks the next send on it. Mark it withdrawn after verify, or let the site's release record carry it.
 - The before-and-after check's "could sign in before and can't after" has now withdrawn three unrelated releases (#369,
   #380, #472) on different test accounts: a candidate check for the session manager (a sign-in retry before it blocks).
+
+## Release 2 sent (session_01CXLi5iEh532iVXZadbkDCA, 2026-12-10), ticket #866
+
+#618's review closed #609 as done on release #476 alone (the CEO's error, said on 2026-12-10), so checkout.py refused the
+claim; release 2 was ticketed as #866 ("Queue truth, part 1, release 2: the page's level and flag chips and filters", Due
+2026-12-11, asked by Jason) on the CEO's word. `queue-truth-2.zip`, built on Sync: 2026-12-10 10:08 UTC (690d680), PR #2151.
+
+- Each open row's chips under its title: the level, Late, Stalled, "Asked by …" (a special request), never in the status
+  word; the sub-line gives the flags' detail first and wraps in full (max 26rem). Under review's line says what the review
+  waits on ("Paused for the queue review, #618: …"), not its scope; a Consolidated row says it once.
+- Filters: Priority (Critical, Urgent, Due, Routine); Status adds Under review, Special request, Consolidated (counted in
+  Done and withdrawn; choosing it opens that fold). Every count is the rows it shows (tested per value). "N stalled" beside
+  the count filters in one tap (aria-pressed, its title says what a tap does).
+- Release 1's minors: the editor's meanings in a grid (indented alike, 12.5px, 5.6:1); the special request's explanation as
+  helper text (aria-describedby); the Due ✎ right-aligned; " · " joined with a no-break space so no line starts with "·".
+  Also: `tv_cb_workqueue`'s sort warned on an Under review ticket ('review' missing from $order): fixed.
+- `tv_cb_wq_row` (dead) **kept**: the zip check counts its removal as a drop (R3: `--drops` only after the Tier 4 Prior
+  Ruling Check citing R11 is recorded on the ticket). Next: record that check on #866, then delete it in a later release.
+- Tests: `tools/queue-truth-tests/queue_truth_page.php <bench app> <build admin-control.js>` 31/31 (MariaDB);
+  release 1's 44/44 and 17/17 unchanged. Bench: the live sync-app with the build over it, release 1's migration from
+  `release-1.patch` in `migrations/` (the mirror has no migrations folder); `AUTO_INCREMENT = 900001` so gauges.json's
+  pickups (ids 1…) don't make bench rows read "Being fixed".
+- Design reviewer (1280 and 390): changes (Under review's words contradicted its status; the sub-line cut at 1280), then
+  approved. Left: each empty fold repeats "Nothing here matches… Clear them" after a filter (existing behaviour, its own
+  ticket); confirm the editor's buttons get the site's style on staging (the bench has no button CSS).
+
+## What the system learned (release 2)
+
+- A queue review that closes a ticket as "done" from a live release must check the ticket's own plan for releases still to
+  come (#609 had release 2 named in its hand-off). Candidate check for #618's apply: a ticket whose hand-off names a next
+  release isn't "already done".
+- The delivery log lagged a live, synced release (corrections-1): the zip check then blocked faq.md as "in flight". Running
+  `deliveries.py verify` first cleared it; a send could run verify itself before the in-flight check.
+- Deleting dead code is a drop to the zip check even when R11 asks for it: plan the Prior Ruling Check before the build.
+
+## Release 2 Live (2026-12-10 10:28 UTC)
+
+Live as release #492, synced in `Sync: 2026-12-10 10:28 UTC` (76608d0); its 3 files byte-match the build; claims released by
+`deliveries.py verify`. Live read (`live-read.yml`, read `queue`, run 48525888214, its text in the run's log because this
+session can't reach the artifact's blob host): 334 open tickets; none carries Late or Stalled in its status word; no
+sub-line starts with a level; 29 start with their flags' detail. The queue export doesn't carry the row's `chips` field:
+add it to `live-read-queue.mjs` if a later read needs the chips themselves.

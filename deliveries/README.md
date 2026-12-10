@@ -6,8 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `queue-truth-2.zip` | 690d680 Sync: 2026-12-10 10:08 UTC | pending |  | `app/admin/control-console.php`, `app/ui/faq.md`, `website/js/admin-control.js` | Queue truth, part 1, release 2 (#866, from #609). Built on Sync: 2026-12-10 10:08 UTC Sent through git (releases/inbox). |
-| `dispatch-ready.zip` | 690d680 Sync: 2026-12-10 10:08 UTC | pending |  | `app/lib/Dispatcher.php` | built on Sync: 2026-12-10 09:59 UTC Sent through git (releases/inbox). |
+| `queue-truth-2.zip` | 690d680 Sync: 2026-12-10 10:08 UTC | live | 76608d0 Sync: 2026-12-10 10:28 UTC |  | Queue truth, part 1, release 2 (#866, from #609). Built on Sync: 2026-12-10 10:08 UTC Sent through git (releases/inbox). |
+| `dispatch-ready.zip` | 690d680 Sync: 2026-12-10 10:08 UTC | live | 76608d0 Sync: 2026-12-10 10:28 UTC |  | built on Sync: 2026-12-10 09:59 UTC Sent through git (releases/inbox). |
 | `r42-migration-log-only.zip` | a876394 Sync: 2026-12-10 09:47 UTC | live | 690d680 Sync: 2026-12-10 10:08 UTC |  | Ticket #42: a data migration is cleared only by its own log entry; built on Sync: 2026-12-10 Sent through git (releases/inbox). |
 | `corrections-1.zip` | a876394 Sync: 2026-12-10 09:47 UTC | live | 690d680 Sync: 2026-12-10 10:08 UTC |  | Item 9 (#612): typed corrections and the daily tally; built on Sync: 2026-12-10 09:47 UTC Sent through git (releases/inbox). |
 | `account-boundary.zip` | a876394 Sync: 2026-12-10 09:47 UTC | live | 690d680 Sync: 2026-12-10 10:08 UTC |  | Account boundary (#746), built on the mirror at a876394 Sent through git (releases/inbox). |
