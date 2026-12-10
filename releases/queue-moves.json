@@ -1,16 +1,6 @@
 {
  "moves": [
   {
-   "id": 293,
-   "record": {
-    "kind": "result",
-    "body": "Batch msgbatch_01GBc5MbbgTVyRiQEgM3LtFn ended 2026-12-04T01:50:45.596863+00:00. Cost for this ticket's jobs: $0.8431. BLANK: 0.\nOutput: research/ai-results/0182-releases/r23b/r3-pm-command-924-b.md.\n[r3-pm-command-924-b] # 0182 release 3 (move 924): the PM in full command\n\nFour attached files are needed but not here, so those parts stop:\n\n- **`app/lib/Scheduler.php`**: I can't add the 5-minute `pm_backstop_tick` job row without its `JOBS` table. Until it lands, `PmCommand::backstop()` runs inside the drain, which runs every 10 minutes.\n- **`app/lib/ReleaseWatch.php`**: I can't see what record its byte-check writes. Evidence is matched by `PmCommand::BYTE_CHECK` (see the Suggest lines below).\n- **`app/lib/AiClient.php`**: the platform's $40 counter isn't wired to `PmCommand::spend()`. The `platform` channel is "
-   },
-   "session": "Batch (msgbatch_01GBc5MbbgTVyRiQEgM3LtFn)",
-   "n": 953,
-   "at": "2026-12-04T01:52:24Z"
-  },
-  {
    "id": 286,
    "session": "Batch (task #286, not sent)",
    "record": {
@@ -4301,7 +4291,19 @@
    },
    "n": 1352,
    "at": "2026-12-10T00:26:14Z"
+  },
+  {
+   "session": "PM task call (11-261210002503)",
+   "id": 11,
+   "record": {
+    "kind": "end",
+    "body": "done",
+    "role": "PM task call",
+    "cost_usd": 0.8
+   },
+   "n": 1353,
+   "at": "2026-12-10T00:26:16Z"
   }
  ],
- "last_n": 1352
+ "last_n": 1353
 }
