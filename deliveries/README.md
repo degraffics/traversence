@@ -6,7 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `work-queue-phase2-thread-3.zip` | 1a6242d Sync: 2026-12-10 09:19 UTC | pending |  | `app/admin/control-console.php`, `app/lib/GaugeTasks.php`, `app/lib/TaskThread.php`, `app/lib/staging-tables.php`, `app/ui/faq.md` … | Ticket #22: a ticket's Thread (draft-22 r3, applied), built on Sync: 2026-12-10 09:19 UTC Sent through git (releases/inbox). |
+| `work-queue-phase2-thread-3.zip` | 1a6242d Sync: 2026-12-10 09:19 UTC | live | 2915f08 Sync: 2026-12-10 09:32 UTC |  | Ticket #22: a ticket's Thread (draft-22 r3, applied), built on Sync: 2026-12-10 09:19 UTC Sent through git (releases/inbox). |
 | `alarm-tickets.zip` | ac23174 Sync: 2026-12-10 08:48 UTC | live | 1a6242d Sync: 2026-12-10 09:19 UTC |  | built on Sync: 2026-12-10 08:48 UTC Sent through git (releases/inbox). |
 | `tier4-draft.zip` | fed4249 Sync: 2026-12-10 08:27 UTC | live | 1a6242d Sync: 2026-12-10 09:19 UTC |  | A high-risk draft goes on once a Tier 4 pass is recorded (#628). Built on Sync: Sync: 2026-12-10 08:27 UTC Sent through git (releases/inbox). |
 | `queue-review-2-2.zip` | 4792fbc Sync: 2026-12-10 08:00 UTC | live | Release #482 (its files since changed by later releases) | `app/ui/faq.md` | #618 release 2 sent again (-2) after #481's after look couldn't connect to staging's database Sent through git (releases/inbox). |
