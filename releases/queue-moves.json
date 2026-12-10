@@ -3,14 +3,6 @@
   {
    "session": "PM task call (889-261210132003)",
    "id": 889,
-   "scope": "app/lib/DraftCheck.php::check,collect,prompt",
-   "build_brief": "DraftCheck.php only (the draft's own gate; Corrections::TYPES already names this check for 'draft-guessed-api').\n1. New pure DraftCheck::unseenCalls(array $d, array $ctx, callable $read): list each Class::method( and new Class( in the NEW blocks of the draft's CHANGES; a class is seen when its file (app/lib/<Class>.php) is among the draft's carried files or exists on the live mirror ($read) and defines that method (regex 'function <name>('); the rest are unseen. Classes the draft itself adds (new file in FILES) and PHP built-ins are skipped.\n2. check(): after the scope test, if the PLAN or any QUESTION says it could not see, assumed or guessed a file/API (words: couldn't see, could not see, assume, guess, not visible, unseen), or unseenCalls() is non-empty, return ['questions', 'It calls <Class::method> it was not shown: carry the file.'] (no apply).\n3. collect(): for each carried file, find Class:: references in its text, read app/lib/<Class>.php from the mirror, and carry those files read-only after the scope files (a 'context' flag, never in FILES/ctx files, bounded by room(); drop the largest first when it does not fit).\n4. prompt(): list the read-only files under a heading 'Called, not changeable', and add one line to the rules: never call a function not shown; ask a question instead.\nTest (apply session adds tools/batch-tests/draftcheck_test.php cases): a draft calling Foo::missing() returns questions; one calling a method present in a carried or mirror file passes; a PLAN saying 'I couldn't see X' returns questions; collect carries the called file. Reopen: Corrections::reopenIfReturned already reopens #889 on a later 'draft-guessed-api' correction.\nFollow-up (not here): 'draft-data-shape' signature checks (#887-type tickets).",
-   "n": 1928,
-   "at": "2026-12-10T13:21:39Z"
-  },
-  {
-   "session": "PM task call (889-261210132003)",
-   "id": 889,
    "record": {
     "kind": "files",
     "body": "app/lib/DraftCheck.php::check,collect,prompt",
@@ -4286,7 +4278,18 @@
    ],
    "n": 2327,
    "at": "2026-12-10T17:16:14Z"
+  },
+  {
+   "session": "PM task call (214-261210171502)",
+   "id": 214,
+   "record": {
+    "kind": "result",
+    "body": "Filled goal, done-when, adr 0163,0166,0180,0182 from commercial.md \u00a75, 0166, 0180 \u00a74.1. Nothing unsettled.",
+    "role": "PM task call"
+   },
+   "n": 2328,
+   "at": "2026-12-10T17:16:16Z"
   }
  ],
- "last_n": 2327
+ "last_n": 2328
 }
