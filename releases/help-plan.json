@@ -542,6 +542,34 @@
    "state": "open",
    "order": 13,
    "route": "build session(s) by plan"
+  },
+  {
+   "group": "G14",
+   "name": "The before-and-after check withdraws a release for a live count badge's contrast, not its files",
+   "tickets": [
+    628
+   ],
+   "also": [],
+   "cause": "Release #505 (design-calls-628.zip, #628 R4) was withdrawn at 17:30 UTC: 'Text contrast 4.5:1: 1 more: 4.26:1 #ffffff on #c85a17: 99+; … : 1 (executive, /admin/config/thresholds, desktop)'. The text is the admin shell's count badges (app/ui/app-shell.php 334 .ta-b, 497 .ta-mb; js/header-nav.js 42), white on --tv-copper #C85A17 (4.26:1, below css-theme-brand.md's 4.5:1). Their count is live data: a badge showing '1' in the after look and not in the before is counted as the release's. design-rules.mjs designWorse (line 127) excuses only what differs between the two before looks.",
+   "verified": "verified from the release record (deliveries/releases/2026-12-10-505-…json), run 48604382698's log, the eg text ('99+', '1'), and the live code's badges; the artifact itself could not be fetched here (its host is not allowed).",
+   "fix": "Two parts: (1) the badges' colours meet 4.5:1 (e.g. --tv-btn #92400E with --tv-btn-text, 5.18:1, as .ak-b.go does), a design change through the Design reviewer (R7); (2) designWorse leaves out elements whose text is only a count (digits or '99+'), or compares them by colour pair alone, so live counts never block a release.",
+   "tier": 2,
+   "size": "one session (the CSS colour and the check's count rule)",
+   "files": [
+    "app/ui/app-shell.php",
+    "website/js/header-nav.js",
+    "tools/page-audit/design-rules.mjs"
+   ],
+   "decisions": [
+    "design/css-theme-brand.md (4.5:1)",
+    "R7",
+    "decisions/0058 §11"
+   ],
+   "existing_tickets": [],
+   "done_check": "A release that changes no badge is never withdrawn for a count badge's contrast; the badges measure at least 4.5:1.",
+   "returns_to_pm": "Record on #628 which releases it held (#505), and that design-calls-628-2.zip was sent again unchanged.",
+   "state": "open: found by session_01CXLi5gfktdhUXX7aNE2uvV (#628 R4), 2026-12-10 17:55 UTC",
+   "order": 14
   }
  ],
  "tickets": [
