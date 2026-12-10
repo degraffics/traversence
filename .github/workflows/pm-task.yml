@@ -14,10 +14,12 @@ jobs:
     permissions:
       contents: write
       id-token: write
-      actions: read
+      actions: write          # land.py asks release-ping.yml directly: a merge made with this token starts no push workflow
+      pull-requests: write    # land.py merges the call's PR (#628)
     outputs:
       status: ${{ steps.outcome.outputs.status }}
       line: ${{ steps.outcome.outputs.line }}
+      land_why: ${{ steps.land.outputs.why }}
     env:
       TICKET: ${{ github.event.client_payload.ticket }}
       KIND: ${{ github.event.client_payload.kind }}
@@ -58,6 +60,16 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: ${{ github.event.client_payload.brief }}
           claude_args: --max-turns ${{ github.event.client_payload.max_turns }} --allowedTools "Bash,Read,Edit,Write,Glob,Grep"
+      # #628: an apply's release reaches main by code, not by the session's hand. Call 21-261210163003 said "done · … PR #2175 open to
+      # merge": the PR conflicted on the generated deliveries/README.md (main moved meanwhile) and nothing reached releases/inbox until
+      # the CEO merged it. land.py merges the call's PR; on a conflict in generated files it rebuilds the branch on main, regenerates
+      # the README with deliveries.py and retries. The report job then posts "done" only when the zip is in main's history.
+      - id: land
+        name: Land an apply's release on main
+        if: always() && github.event.client_payload.kind == 'apply'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/pm-task/land.py --from-call || true
       - id: outcome
         if: always()
         env:
@@ -85,8 +97,10 @@ jobs:
       actions: write
     env:
       TICKET: ${{ github.event.client_payload.ticket }}
+      KIND: ${{ github.event.client_payload.kind }}
       CALL: ${{ github.event.client_payload.call }}
       AS: ${{ github.event.client_payload.as }}
+      LAND_WHY: ${{ needs.task.outputs.land_why }}
       JOB_RESULT: ${{ needs.task.result }}
       STATUS: ${{ needs.task.outputs.status }}
       LINE: ${{ needs.task.outputs.line }}
