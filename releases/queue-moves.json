@@ -4,17 +4,6 @@
    "session": "PM task call (10-261210001002)",
    "id": 10,
    "record": {
-    "kind": "question",
-    "body": "The 503 retry sits in the worker, not the site: workers/crawler/crawler.py load_batch() (line ~465) retries only timeouts/connection errors and re-raises HTTP errors; geofabrik_send() (~3729) already waits 30/90/180 s on 502/503/504 and resends. The fix is to give load_batch the same wait-and-resend on 50[234] (batch number makes a resend safe, per handoffs/loads-reply.md), with a test in workers/crawler/tests/. The site's loads.php/OpenLoads.php need no change (its only 503 is 'not_configured'). No app/, website/ or trvgo/ file can carry it, so queue.py plan would be refused. Ask: widen the draft scope to workers/crawler/crawler.py (large, 4101 lines; a short hook there plus a new helper file workers/crawler/load_retry.py) or Split the ticket: worker retry as its own worker release.",
-    "role": "PM task call"
-   },
-   "n": 1293,
-   "at": "2026-12-10T00:11:02Z"
-  },
-  {
-   "session": "PM task call (10-261210001002)",
-   "id": 10,
-   "record": {
     "kind": "result",
     "body": "No plan set: change is worker-only; question recorded.",
     "role": "PM task call"
@@ -4284,7 +4273,18 @@
    },
    "n": 1692,
    "at": "2026-12-10T06:37:02Z"
+  },
+  {
+   "session": "PM task call (373-261210063503)",
+   "id": 373,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 373-261210063503: done \u00b7 scope (PmCommand, ReleaseKind, ApprovalMatrix) and build brief set on #373 via queue.py plan; the draft's question is answered in the brief. (cost $0.12) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48488540269",
+    "role": "PM task call"
+   },
+   "n": 1693,
+   "at": "2026-12-10T06:38:12Z"
   }
  ],
- "last_n": 1692
+ "last_n": 1693
 }
