@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (372-261210012003)",
-   "id": 372,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 372-261210012003: done \u00b7 scope (StagingSync.php, staging_collation migration) and build brief recorded on #372, both draft questions answered (cost $0.11) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48447492590",
-    "role": "PM task call"
-   },
-   "n": 1547,
-   "at": "2026-12-10T01:21:55Z"
-  },
-  {
    "session": "PM task call (3-261210012002)",
    "id": 3,
    "record": {
@@ -4251,7 +4240,18 @@
    "build_brief": "DraftCheck.php only (the draft's own gate; Corrections::TYPES already names 'draft-guessed-api').\n1. New pure DraftCheck::unseenCalls(array $d, array $ctx, callable $read), placed beside check(): lists each Class::method( and new Class( in the NEW blocks of CHANGES; a class is seen when app/lib/<Class>.php is carried (ctx seen/files) or readable on the mirror via $read and defines the method (regex function <name>(); classes the draft adds (new in FILES), PHP built-ins and self/static/parent are skipped.\n2. check(): after the scope test, return ['questions','It calls <Class::method> it was not shown: carry the file.'] when the PLAN or a QUESTION says it could not see/guessed/not visible/unseen (or assumed a file/api/class/method/function/signature), or unseenCalls() is non-empty. Plain 'Assumes:' lines do not trip it.\n3. collect(): for each carried file, find Class:: references, read app/lib/<Class>.php from the mirror and carry unseen ones read-only under $out['context'] (not in files/FILES), bounded by room(), largest dropped first; ctx['seen'] stores path => defined function names.\n4. prompt(): a 'Called, not changeable' heading lists the context files; one rule line: never call a function not shown, ask a question instead.\nTest: the apply session adds tools/batch-tests/draftcheck_test.php cases: Foo::missing() => questions; method present in carried/mirror file => pass; PLAN 'I couldn't see X' => questions; collect carries the called file. Follow-up: none.",
    "n": 1946,
    "at": "2026-12-10T13:26:17Z"
+  },
+  {
+   "session": "PM task call (889-261210132502)",
+   "id": 889,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/DraftCheck.php",
+    "role": "PM task call"
+   },
+   "n": 1947,
+   "at": "2026-12-10T13:26:19Z"
   }
  ],
- "last_n": 1946
+ "last_n": 1947
 }
