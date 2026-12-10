@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (4-261210014002)",
-   "id": 4,
-   "record": {
-    "kind": "end",
-    "body": "done",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 1589,
-   "at": "2026-12-10T01:41:24Z"
-  },
-  {
    "session": "PM task call (370-261210014002)",
    "id": 370,
    "record": {
@@ -4249,7 +4237,18 @@
    },
    "n": 1988,
    "at": "2026-12-10T14:17:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5h6TgNtDG8uo3GExZS)",
+   "id": 628,
+   "record": {
+    "kind": "decision",
+    "body": "Plan (release pm-pipeline-628), against what's set (0182 \u00a72.2-2.4; Corrections::TYPES apply-send-blocked and mirror-unreadable; R0; live-read.yml, Jason 2026-11-23):\na) The verify's live read: live-read.mjs gets READ 'verify' (the queue export plus Alarms, Scheduled tasks, Thresholds and Switches, the same read-only pages other reads open); TaskCall::send asks for it; the verify brief says what live-read/ holds. (failures 1, 2, 6)\nb) TaskCall::start('apply') reads the claims (Checkouts::now, releases/checkouts.json) and doesn't start while another release holds a scope file; it says so on the ticket and the drain offers it again (QueueDispatch::drain, hourly). (3)\nc) tools/pm-task/apply_draft.py: code applies a draft's OLD/NEW blocks onto the mirror (each OLD exactly once, as DraftCheck::check requires) and names any block that doesn't, with its count; the apply brief runs it instead of applying by hand. (8)\nd) The apply brief: when nothing is sent, return send.py's claims (checkout.py release). (4's side effect)\ne) pm-task.yml keeps the call's execution file as the run's artifact for one day (live-read.yml's precedent), so a failure's cause is read from the session's own steps. (all 8: the logs hide them)\nSuggest a change to decisions/0182 \u00a72.4 (not built here; its tier decides): a verify whose Done when names an event that can't have happened since Live (the next nightly pass, 'for a day') ends 'RESULT: wait \u2014 until <UTC time>: <event>': no incident, no help request; the PM calls it once more at that time, and that call gives pass or fail. (2; #367 and #667 would have waited for 09:13 UTC's pass)",
+    "role": "Session"
+   },
+   "n": 1989,
+   "at": "2026-12-10T14:17:48Z"
   }
  ],
- "last_n": 1988
+ "last_n": 1989
 }
