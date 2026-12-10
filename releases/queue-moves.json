@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Builder (session_01CXLi5jmTGxf6nX3N7XfYvW)",
-   "id": 218,
-   "record": {
-    "kind": "result",
-    "body": "Cause of #426 sitting Vetted (session manager's live read: state vetted, advance schedule, schedule_at null). Releases::autoPublish (Releases.php ~980) sets state 'vetted' and saves, then calls publish(). publish() refuses when a live file 'Changed on the live site since this release was built' (live_was is stale). #426 was built on #425 while #425 was pending (--allow-pending), and #425 went live first. The refusal is caught ('passed on staging but didn't go live') and the release stays Vetted with nothing retrying it. #410 is likely the same. Workaround sent: agents-live-r0-switch-2.zip on the live copy (replaces #426). Fix needed (P1, the pipeline): when a pending release goes live, re-base the live_was of later staged releases built on it (each file's live_was equal to the earlier release's built sha), or say a vetted refusal on the Work queue and retry it on events.",
-    "role": "Builder"
-   },
-   "n": 1032,
-   "at": "2026-12-04T04:23:09Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jmTGxf6nX3N7XfYvW)",
    "id": 297,
    "record": {
     "kind": "result",
@@ -4268,7 +4257,18 @@
    "build_brief": "Draft's question answered: TeamRunner::TERRITORIES['data']['sql'] = UPDATE, DELETE, DROP, MODIFY, RENAME, TRUNCATE, CHANGE, so ReleaseKind::writes() does return UPDATE and DELETE; changesRows's intersect with ['UPDATE','DELETE'] is unchanged in behaviour.\nPmCommand::approve: record line says approval covers only the plan and chain named, never a Tier 5 ruling or a later new setting (R3a); Tier 5 refusal kept.\nPmCommand::unapprove (new, beside approve): refused at Tier 5, past Planning, or acted_at set; else approved_at NULL and approved_by '' on pm_approvals, records 'Approval undone by <who>' via QueueDispatch::record, then onEvent.\nPmCommand::approved: a parent's approval never satisfies a ticket at tierOf>=5; only its own Founder-answered Brief row.\nApprovalMatrix ticket.plan row: record-column note says approve is undoable until Building and R3a never extends Tier 5 (no no_undo flag).\nReleaseKind: const ROW_CHANGING_VERBS=['UPDATE','DELETE'] used by changesRows; docblock states INSERT/REPLACE are exempt from data_reason (see insertsRows).\nTests: the apply session adds cases to tools/pm-command/pm_command_test.php (unapprove refusals and success, parent approval vs Tier 5, record wording) and tools/approval-matrix-tests/matrix.php (row note, const). Follow-up: an endpoint/button for unapprove in the admin is left out of this release.",
    "n": 1431,
    "at": "2026-12-10T00:50:58Z"
+  },
+  {
+   "session": "PM task call (373-261210005002)",
+   "id": 373,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/PmCommand.php, app/lib/ReleaseKind.php, app/lib/ApprovalMatrix.php",
+    "role": "PM task call"
+   },
+   "n": 1432,
+   "at": "2026-12-10T00:50:59Z"
   }
  ],
- "last_n": 1431
+ "last_n": 1432
 }
