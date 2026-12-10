@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T22:03:28.869Z",
+ "at": "2026-12-10T22:04:46.602Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -4159,19 +4159,34 @@
    "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390: no sideways scroll, cards edge to edge at 390, brand SVG arrow icon, no emoji, no dialogs, all fo…, a new mockup with the changes the Editor (26) asked for: Words are plain. Change: the link (default blue on cream) and the 12px orange/grey caption text are low contrast; use t…, ",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390: no sideways scroll, cards edge to edge at 390, brand SVG arrow icon, no emoji, no dialogs, all four states drawn. Change: (1) password box needs Show/Hide (R30); (2) the 'Send me a reset link' link renders browser-default blue, use the brand link colour from css/; (3) draw the rendered admin page inside the admin shell with its command strip (R15), not a bare card, so the fix is judged on the real layout."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/284/284-261210220229-1280.png design/mockups/284/284-261210220229-390.png design/mockups/284/284-261210220229.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 284 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Words are plain. Change: the link (default blue on cream) and the 12px orange/grey caption text are low contrast; use the brand link colour and at least 4.5:1 for readable text. Also 'Wrong password' should read 'That email and password don't match' so it matches the real sign-in wording."
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/284/284-261210220229-1280.png design/mockups/284/284-261210220229-390.png design/mockups/284/284-261210220229.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 284 review --role cognitive-load --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff view: the after state shows a card, not the admin page they use. Show the Work queue in the admin shell (module nav, command strip) and, in the failure state, show a short reference of the failed route so staff can tell our team what failed."
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/284/284-261210220229-1280.png design/mockups/284/284-261210220229-390.png design/mockups/284/284-261210220229.html) for the simplicity veto and the brand's voice; record it: queue.py design 284 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/284/284-261210220229-1280.png design/mockups/284/284-261210220229-390.png design/mockups/284/284-261210220229.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 284 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-member",
+     "name": "Member advocate",
+     "ask": "Review the mockup (design/mockups/284/284-261210220229-1280.png design/mockups/284/284-261210220229-390.png design/mockups/284/284-261210220229.html) for the page as a member sees it; record it: queue.py design 284 review --role advocate-member --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/284/284-261210220229-1280.png design/mockups/284/284-261210220229-390.png design/mockups/284/284-261210220229.html) for the admin page as staff see it; record it: queue.py design 284 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -10916,8 +10931,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (907-261210220228)",
-   "returned": "Returned to the queue Dec 10, 22:01 UTC: PM task call (907-261210220003) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:04 UTC: PM task call (907-261210220228) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -14045,8 +14060,14 @@
    }
   ],
   "untyped": {
-   "count": 684,
+   "count": 687,
    "last_day": [
+    {
+     "record": 6699,
+     "ticket": 907,
+     "kind": "incident",
+     "words": "R6: PM task call (907-261210220228) · task #907 · 2026-12-10 22:04 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 6686,
      "ticket": 908,
@@ -14160,12 +14181,6 @@
      "ticket": 99,
      "kind": "incident",
      "words": "R6: PM task call (99-261210212503) · task #99 · 2026-12-10 21:27 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 6500,
-     "ticket": 51,
-     "kind": "incident",
-     "words": "R6: PM task call (51-261210212502) · task #51 · 2026-12-10 21:27 UTC · claim held after the session ended · evidence: h…"
     }
    ]
   },
@@ -14191,13 +14206,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2349,
+   "agent": 2355,
    "escalation": 96,
    "substitution": 505,
    "person": 247,
    "governance": 116
   },
-  "agent_share": 0.796,
+  "agent_share": 0.797,
   "days": [
    {
     "day": "2026-11-27",
@@ -14305,7 +14320,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2082,
+    "agent": 2088,
     "escalation": 96,
     "substitution": 237,
     "person": 36,
@@ -14395,7 +14410,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2090,
+    "agent": 2096,
     "escalation": 46,
     "substitution": 346,
     "person": 95,
@@ -14796,7 +14811,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1896,
+    "agent": 1902,
     "escalation": 46,
     "substitution": 163,
     "person": 27,
