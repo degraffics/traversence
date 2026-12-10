@@ -18,7 +18,7 @@ ok(str_contains($tr, 'self::settleOpen($pdo);') && str_contains($tr, 'self::sett
 // (b) lane
 ok(str_contains($tr, 'public static function setLanes(') && str_contains($tr, 'QueueDispatch::setLane($pdo, (int) $t[\'id\'], TeamRoster::lane($pdo, $t)') && str_contains($tr, 'self::setLanes($pdo); self::settleOpen($pdo);') && str_contains($tr, 'self::setLanes($pdo, $id);'), 'the PM sets an empty lane from TeamRoster::lane, each run and on each event');
 // (c) session ask
-ok(str_contains($tr, "TaskCall::start(\$pdo, (int) \$r['task_id'], 'verify')") && str_contains($tr, 'if ($why === \'\') return true;'), 'a route:session ask calls the task session; its own record stands for it');
+ok(str_contains($tr, 'TaskCall::forStall($pdo, $tid)') && str_contains($tr, 'if ($why === \'\') return true;') && !str_contains($tr, "TaskCall::start(\$pdo, (int) \$r['task_id'], 'verify')"), 'a route:session ask calls the task session its stage fits, never a verify by default (Help plan G1); its own record stands for it');
 ok(str_contains($tr, "' (no task call: '"), 'a refused call leaves the Help request with the reason');
 // (d) batch draft
 $t = ['id' => 7, 'ticket' => 'work', 'stage' => 'building', 'state' => 'open', 'goal' => 'g', 'what' => 'w', 'done_when' => 'd', 'cleared_at' => null, 'undone_at' => null];
