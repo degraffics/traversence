@@ -3,17 +3,6 @@
   {
    "session": "PM task call (42-261210000501)",
    "id": 42,
-   "record": {
-    "kind": "start",
-    "body": "Plan call: naming files and brief",
-    "role": "PM task call"
-   },
-   "n": 1274,
-   "at": "2026-12-10T00:05:52Z"
-  },
-  {
-   "session": "PM task call (42-261210000501)",
-   "id": 42,
    "scope": "app/lib/DbUpdates.php, app/lib/DbCopies.php",
    "build_brief": "app/lib/DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO rows, beside changesData) and writesData(sql) = changesData||seedsData: the test for 'a data file' (changesData alone missed #284's seed INSERT); changesData's own callers (Releases, copies) stay unchanged. app/lib/DbUpdates.php all(): add a 'logged' flag from log() (ok=1 and same sha1 as ranAlready); state 'run' stays only for a logged file or a schema-only one (writesData false); an unlogged data file whose tables exist shows 'notrun' (waiting), so app/admin/sections.php (Clear, lists at l.985-994, 264 KB) needs no edit: it only clears state 'run'. autoRun(): the 'already there' clear on state==='run' now follows that state, so a data file is always run; the catch on 1050/1060/1061/1091 clears 'already there' only when writesData is false, else it is logged as failed with its error. Answers the earlier draft's questions: log table is db_updates_log(file, hash, ok, error, ran_at), made by ensureLog; the file is app/lib/DbUpdates.php (exists live). Test the apply session adds under tools/: a bench case for #284 (tables present, seed INSERT unlogged -> all() not run, autoRun runs it and logs ok=1 without 'already there'; schema-only file with tables present still clears), and a zipcheck/DbCopies test for seedsData. Follow-ups outside this release: the 0162 note (decisions/, not a site file) and the zipcheck.py refusal.",
    "n": 1275,
@@ -4283,7 +4272,18 @@
    },
    "n": 1673,
    "at": "2026-12-10T06:31:59Z"
+  },
+  {
+   "session": "PM task call (14-261210063002)",
+   "id": 14,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 14-261210063002: done \u00b7 scope and build brief recorded on #14, with the large files named by function (ClientOrders.php::legs,boardState,deliverables; WorkOrders.php::goesTo,legWords,moveItems; faq.md whole). I dropped client-order.php and tools.php from the scope because they only display boardState's output. (cost $0.13) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48487858076",
+    "role": "PM task call"
+   },
+   "n": 1674,
+   "at": "2026-12-10T06:32:11Z"
   }
  ],
- "last_n": 1673
+ "last_n": 1674
 }
