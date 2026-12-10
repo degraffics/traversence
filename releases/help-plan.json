@@ -615,7 +615,9 @@
     "website/api (the queue export)",
     "app/lib/QuickBooksPay.php"
    ],
-   "state": "taken: session_01CXLi5k5bBQkqHgntT39Huz (the CEO's G16 send, 2026-12-10 18:01 UTC); release verify-reads-628.zip in main (PR #2186), waiting for Live"
+   "state": "done: release #508 verify-reads-628.zip (Live 18:18:57 UTC, byte-identical in Sync 18:20 3e96668; PR #2186) and the queue export's sections (PR #2193); session_01CXLi5k5bBQkqHgntT39Huz",
+   "outcome": "#21's verify 21-261210184132 observed its Done when from live-read/ticket.json: release #503 Live 2026-12-10T16:52:41Z, checks passed; the sandbox check ran and couldn't read the sandbox (401 invalid_client at the token call), so 'Confirmed in the sandbox' is not shown: the sandbox's keys, not #21's code (G21). Handoff: handoffs/2026-12-10-verify-reads-628.md.",
+   "brief_lines_left": "TaskCall::briefFrom's verify line (TaskCall.php held by session_01CXLi5gfktdhUXX7aNE2u, design-calls-628-3.zip): after 'live-read/ holds queue.json (every open ticket\\'s row' say ', each with its releases: state, Live time (UTC) and byte check, matched by its release move' and add 'and ticket.json (this ticket\\'s releases and its sandbox checks: QuickBooksPay::testHere\\'s sandbox case, read-only; ok true shown, false not shown, null couldn\\'t run)'; and name the test database and tools/*-tests (pm-task.yml's prompt carries both until then). For the G15 session or whoever next holds TaskCall.php."
   },
   {
    "group": "G17",
@@ -751,6 +753,21 @@
    "returns_to_pm": "Answer #220's help request with the reach result.",
    "state": "taken: session_01CXLi5i6UTRpDVad5k7ftBj (TaskCall session, sent by the CEO 2026-12-10 18:20 UTC; ticket move 2729)",
    "order": 20
+  },
+  {
+   "group": "G21",
+   "name": "Sandbox QuickBooks keys refused, and the site's byte check silent on #503 and #508",
+   "tickets": [
+    628
+   ],
+   "also": [
+    21
+   ],
+   "cause": "Found by G16 (session_01CXLi5k5bBQkqHgntT39Huz), 2026-12-10 18:45 UTC. (a) The sandbox check (config/sandbox_check, as the test account) reads the sandbox connection (Sandbox Company US aa2c) but QuickBooks answers the token call 401 invalid_client: the sandbox app keys the site sends (QuickBooksPay::key, QB_SANDBOX_CLIENT_ID / QB_SANDBOX_CLIENT_SECRET in .env; the plain QB_ keys only when QB_ENV=sandbox) are missing or don't match the Intuit app that made the connection. #21's 'Confirmed in the sandbox' can't be shown until then. (b) ReleaseWatch's 'Live, byte-checked' line is in neither #503's (live 16:52) nor #508's (live 18:18) record after the syncs of 17:26, 18:04 and 18:20, both files byte-identical by hand; config/verify_releases reports byte_check ''.",
+   "fix": "(a) Jason (a .env secret, R35): set QB_SANDBOX_CLIENT_ID and QB_SANDBOX_CLIENT_SECRET to the Intuit developer app's Development keys, or, if they are set, reconnect the sandbox on https://traversence.com/admin/backoffice/payments; then live-read.yml (read verify, order_id 21) shows the vendors. Routed to the CEO. (b) The release-watch session: read site_release_settings sw:503 / sw:508 and the releases_tick job's last runs (live-read jobs) and fix why the byte check doesn't record.",
+   "tier": 3,
+   "state": "open: found by session_01CXLi5k5bBQkqHgntT39Huz (G16), 2026-12-10 18:50 UTC",
+   "order": 21
   }
  ],
  "tickets": [
