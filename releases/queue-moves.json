@@ -3,14 +3,6 @@
   {
    "session": "PM task call (14-261210010502)",
    "id": 14,
-   "scope": "app/lib/ClientOrders.php::legs,boardState,deliverables, app/lib/WorkOrders.php::goesTo,legWords,setDelivery,tellVendor,moveItems, website/admin/client-order.php, app/admin/tools.php, app/ui/faq.md",
-   "build_brief": "Source: handoffs/order-management-m2.md 'M2b built' (live mirror not readable by this call; the draft must re-check each function against it and carry only what is missing). Two legs on 0101's existing fields, no new names, no migration.\nClientOrders::legs (new, beside boardState): leg 1 = first work order out and not received (WorkOrders.delivery); leg 2 after Receive = item ship style (Pick Up/Courier/Drop Ship), carrier, tracking.\nClientOrders::boardState: Delivery line reads legs(): vendor leg until Receive (Ready at <vendor> for us to collect, On its way to us, Out by courier from the vendor), then the client leg. Order #12 (Will Call) no longer says 'pickup at our shop' before Receive. ClientOrders::deliverables made public if not yet.\nWorkOrders::goesTo: destination rule (Blind Drop Ship -> client; Will Call/Internal Transfer -> us; Ship/Freight/Local/Courier -> its ship_to, none -> us). legWords: leg wording. setDelivery: change how it goes, old value to History. tellVendor: email 'delivery changed' only when changed, keeps the message if it did not go. moveItems: items delivered on Complete only where goesTo is the client.\nclient-order.php: Delivery line text and its menu (Courier booked: add tracking; Change how it goes..., an Edit, never Undo); POST cases wo_courier, how_goes beside picked_up. tools.php: backoffice/work_orders shows Courier booked on a Will Call, 'emailed' only when sent. faq.md: entries for the two legs.\nTests (apply session adds): tools/order-tests/m2b.php and m2b-seed.php; Order #12 reads 'Ready at Competition Printing for us to collect' before Receive, 'Ready for pickup at our shop' after. Follow-up: no outside courier booking or freight quote.",
-   "n": 1489,
-   "at": "2026-12-10T01:08:14Z"
-  },
-  {
-   "session": "PM task call (14-261210010502)",
-   "id": 14,
    "record": {
     "kind": "files",
     "body": "app/lib/ClientOrders.php, app/lib/WorkOrders.php, website/admin/client-order.php, app/admin/tools.php, app/ui/faq.md",
@@ -4237,7 +4229,15 @@
    },
    "n": 1888,
    "at": "2026-12-10T10:56:17Z"
+  },
+  {
+   "session": "PM task call (864-261210105502)",
+   "id": 864,
+   "scope": "app/lib/Preflight.php, app/lib/ControlAlarms.php",
+   "build_brief": "The ticket's words name only the W3 part (ControlAlarms::partName), not which alarm; the live alarm row isn't in the mirror, so the brief targets W3's own lines. 1) Preflight.php 'sources' need (line ~79) reads ours(source_facts): empty or stale raises 'Sources read regularly (W3)' red, which stays down on a fresh or idle store; change ours() and that need so an empty source_facts table is 'na/waits' (its fallback is 'waits') when the crawler line rw:crawler is ok, and only a table that is missing or stale past its days is red. 2) ControlAlarms.php (w3:offregion raise, ~line 1363, and the clear path): the warning must clear once off-region sources are paused or read; check it closes itself instead of repeating. 3) Alarm text names the cause and one action so the ticket words are specific. Tested by the apply session adding tools/ test (preflight W3 sources: empty table is not red; alarm clears and is not re-raised within a day). Follow-up: if the live alarm is another key (check control_alarms for proc W3), the apply session records a question 'Split the ticket' rather than guessing.",
+   "n": 1889,
+   "at": "2026-12-10T10:56:39Z"
   }
  ],
- "last_n": 1888
+ "last_n": 1889
 }
