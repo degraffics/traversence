@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#721 mockup: claim verification by the Twilio number</title>
+<style>
+:root{--tv-ink:#3E2B1F;--tv-meta:#5C4632;--tv-sec:#F7EFDC;--tv-card-a:#FFFBF2;--tv-line-strong:#CBB98D;--tv-sage:#8FBCA8;--tv-link:#92400E;--tv-umber:#3E2B1F;--tv-crimson:#991B1B}
+*{box-sizing:border-box}body{margin:0;background:#F3E9CF;color:var(--tv-ink);font:16px/1.45 system-ui,sans-serif}
+.wrap{max-width:62rem;margin:0 auto;padding:1rem}
+h1{font:700 1.8rem Georgia,serif;margin:.2rem 0}h2{font:700 1.05rem Georgia,serif;margin:.6rem 0 .2rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.state{margin-top:1rem}.state>h3{font:700 .8rem system-ui;text-transform:uppercase;letter-spacing:.05em;color:var(--tv-meta);margin:0 0 .3rem}
+.cl-card{background:var(--tv-sec);border:1px solid rgba(203,185,141,.7);border-radius:1rem;padding:1rem 1.1rem}
+.cl-s{font-size:.8rem;color:var(--tv-meta);margin:.25rem 0}.cl-m{font-size:.8rem;color:#5C4632}
+.cl-in{width:100%;background:var(--tv-card-a);border:1px solid var(--tv-line-strong);border-radius:.6rem;padding:.5rem .7rem;font-size:.9rem}
+.cl-lb{display:block;font-size:.75rem;font-weight:600;margin:.6rem 0 .2rem}
+.cl-b{display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;font-weight:600;border:1px solid var(--tv-line-strong);background:var(--tv-card-a);border-radius:.7rem;padding:.45rem .9rem;color:var(--tv-ink)}
+.cl-b.go{background:#B8863B;border-color:#B8863B}
+.cl-code{font-family:ui-monospace,monospace;font-size:1.4rem;font-weight:700;letter-spacing:.06em;background:var(--tv-umber);color:#F7EFDC;border-radius:.6rem;padding:.25rem .7rem;display:inline-block}
+.cl-pill{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:.15rem .6rem;background:#E3D3AC}.cl-pill.v{background:var(--tv-sage)}
+.cl-msg{font-size:.85rem;margin-top:.6rem}.cl-msg.ok{color:#166534}.cl-msg.bad{color:var(--tv-crimson)}
+details.cl-more{margin-top:.6rem}details.cl-more summary{cursor:pointer;font-weight:600;font-size:.85rem;color:var(--tv-link)}
+a{color:var(--tv-link)}
+.chg{outline:2px dashed #B45309;outline-offset:3px;border-radius:.5rem;position:relative;margin-top:1.4rem;padding:.2rem}
+.chg::before{content:attr(data-label);position:absolute;top:-1.25rem;left:0;font:700 .68rem system-ui;color:#B45309;background:#F3E9CF;padding:0 .3rem;max-width:100%}
+.note{border:1px solid #F3D9A4;background:#FFF8EA;border-radius:.6rem;padding:.5rem .7rem;font-size:.85rem}
+.sms{display:flex;flex-direction:column;gap:.35rem;background:var(--tv-card-a);border:1px solid var(--tv-line-strong);border-radius:1rem;padding:.7rem}
+.sms span{max-width:85%;padding:.4rem .7rem;border-radius:1rem;font-size:.85rem}.sms .me{align-self:flex-end;background:var(--tv-umber);color:#F7EFDC}.sms .tw{align-self:flex-start;background:#E3D3AC}
+.sms small{align-self:center;font-size:.7rem;color:#5C4632}
+table{width:100%;border-collapse:collapse;font-size:.85rem}th{text-align:left;color:#5C4632;font-weight:600;padding:.3rem .4rem;border-bottom:1px solid var(--tv-line-strong)}td{padding:.4rem;border-bottom:1px solid rgba(203,185,141,.5);vertical-align:top}
+.ib{width:30px;height:30px;border-radius:50%;border:1px solid var(--tv-line-strong);background:var(--tv-sec);display:inline-flex;align-items:center;justify-content:center;color:#B45309}
+.ib svg{width:16px;height:16px}
+.flex{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.bar{background:var(--tv-umber);color:#F7EFDC;padding:.6rem 1rem;font:700 1rem Georgia,serif}
+@media(max-width:767px){.wrap{padding:.5rem 0}.wrap>h1,.wrap>p,.state>h3,.state>p{margin-left:.7rem;margin-right:.7rem}.grid{grid-template-columns:1fr}
+.cl-card{border-radius:.5rem;margin-left:3px;margin-right:3px}.chg{margin-left:6px;margin-right:6px}.sms,.tbl{margin-left:3px;margin-right:3px}
+table.rs,table.rs tbody,table.rs tr,table.rs td{display:block;width:100%}table.rs tr:first-child{display:none}table.rs tr{border:1px solid var(--tv-line-strong);border-radius:.5rem;padding:.4rem .6rem;margin-bottom:.5rem;background:var(--tv-card-a)}table.rs td{border:0;padding:.15rem 0}table.rs td[data-l]::before{content:attr(data-l);display:block;font-size:.7rem;color:#5C4632}}
+.cl-pill{display:inline-flex;align-items:center;gap:.3rem}.cl-pill svg{width:13px;height:13px}.cl-b[aria-disabled]{opacity:.55}.strip{display:flex;justify-content:space-between;align-items:center;background:var(--tv-umber);color:#F7EFDC;padding:.5rem .8rem;border-radius:.5rem;margin-bottom:.6rem;font-weight:700}.strip .cl-b{padding:.3rem .7rem}.strip span.back{display:inline-flex;gap:.4rem;align-items:center}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</defs></svg>
+<div class="wrap">
+<h1>Claim page, Step 2: verify by text</h1>
+<p class="cl-s">Mockup for #721. Sample data only (555 numbers). Dashed outline = what the ticket changes. Failure lines appear only after a failed attempt.</p>
+<div class="grid"><div>
+<div class="state"><h3>A. Twilio number live: waiting for the text</h3>
+<div class="cl-card"><span class="cl-pill">Not verified yet</span><h2>Step 2: get verified</h2>
+<div class="chg" data-label="Changed: the Traversence Verify number (Twilio) only; no personal number"><p class="cl-s">Text this code from your listed number to <b><a href="#">(555) 010-0142</a></b>. This page updates when it arrives.</p>
+<p style="margin:.4rem 0"><span class="cl-code">TV-4821</span></p></div></div></div>
+
+<div class="state"><h3>B. Recovery: text received from the listed number</h3>
+<div class="cl-card"><span class="cl-pill v"><svg><use href="#i-check"/></svg>Verified</span>
+<div class="chg" data-label="Changed: verified by the inbound text"><p class="cl-msg ok" style="margin:.2rem 0">Your text arrived from (555) 010-0177. Your listing is confirmed.</p></div>
+<p class="cl-s">Its name, phone, address and website are yours to edit.</p></div></div>
+
+<div class="state"><h3>C. Text from a different number</h3>
+<div class="cl-card"><span class="cl-pill">Not verified yet</span>
+<div class="chg" data-label="Changed: a mismatch goes to the claims queue, and says so; no button"><div class="note"><b>We got your text</b> from (555) 010-0199, which isn't the number on the listing. Our team will review it and email you.</div></div></div></div>
+</div><div>
+<div class="state"><h3>D. Twilio number not yet live: text option hidden</h3>
+<div class="cl-card"><span class="cl-pill">Not verified yet</span><h2>Step 2: get verified</h2>
+<div class="chg" data-label="Changed: no text option, no number, until a test text passes on live"><p class="cl-s">Texting isn't switched on yet. Send your listing to our team and they will verify it.</p></div>
+<div style="margin-top:.6rem"><span class="cl-b go">Send verification request</span></div></div></div>
+
+<div class="state"><h3>D2. Request sent</h3>
+<div class="cl-card"><span class="cl-pill">Request sent</span>
+<div class="chg" data-label="Changed: confirmation after Send verification request"><p class="cl-msg ok" style="margin:.2rem 0">Sent. Our team will review it and email you.</p></div></div></div>
+
+<div class="state"><h3>E. Rep's visit verified: what the owner sees</h3>
+<div class="cl-card"><span class="cl-pill v"><svg><use href="#i-check"/></svg>Verified</span>
+<div class="chg" data-label="Changed: verified by a rep's visit, through the admin"><p class="cl-s" style="margin-top:.5rem">A Traversence rep visited <b>Sample Hardware</b> on Dec 4 and confirmed it in person.</p></div></div></div>
+
+<div class="state"><h3>Phone: the texts people see (STOP/HELP live here only)</h3>
+<div class="sms"><small>Text Message · (555) 010-0142</small><span class="me">TV-4821</span><span class="tw">Traversence: thanks, Sample Hardware is verified.</span>
+<span class="me">HELP</span><span class="tw">Traversence: text your claim code from your listed number. Help: support@traversence.com. Reply STOP to opt out.</span>
+<span class="me">STOP</span><span class="tw">Traversence: you're opted out and won't get more texts from us.</span></div></div>
+</div></div>
+
+<div class="grid" style="margin-top:1rem"><div>
+<div class="state"><h3>F. Admin → Claims → Texts to review (filled)</h3>
+<div class="cl-card tbl"><div class="bar" style="border-radius:.5rem;margin-bottom:.6rem">Claims · Texts to review</div>
+<table class="rs"><tr><th>Received</th><th>Sender</th><th>Code</th><th>Listing</th><th></th></tr>
+<tr><td data-l="Received">Dec 9, 3:12 PM MST</td><td data-l="Sender">(555) 010-0199</td><td data-l="Code"><b>TV-4821</b></td><td data-l="Listing"><a href="#">Sample Hardware</a></td>
+<td data-l=""><span class="flex"><span class="ib" title="Verify this claim"><svg><use href="#i-check"/></svg></span><span class="ib" title="Contact the claimant"><svg><use href="#i-chat"/></svg></span><span class="ib" title="Dismiss"><svg><use href="#i-x"/></svg></span></span></td></tr>
+<tr><td data-l="Received">Dec 9, 4:40 PM MST</td><td data-l="Sender">(555) 010-0123</td><td data-l="Code">no code found</td><td data-l="Listing">No claim matched</td><td data-l=""><span class="ib" title="Dismiss"><svg><use href="#i-x"/></svg></span></td></tr></table></div></div>
+<div class="state"><h3>F2. Texts to review (empty queue)</h3>
+<div class="cl-card tbl"><div class="bar" style="border-radius:.5rem;margin-bottom:.6rem">Claims · Texts to review</div>
+<div style="text-align:center;padding:1.2rem .5rem"><span class="ib" style="width:42px;height:42px"><svg><use href="#i-check"/></svg></span><p class="cl-s" style="margin:.5rem 0 0"><b>No texts to review.</b> Matching texts verify by themselves.</p></div></div></div>
+</div><div>
+<div class="state"><h3>G. Admin → Claims → Sample Hardware: rep's visit (nothing entered yet)</h3>
+<div class="cl-card tbl"><div class="strip"><span class="back">&larr; Claims · Sample Hardware</span><span class="cl-b go">Close</span></div>
+<span class="cl-pill">Not verified yet</span>
+<div class="chg" data-label="Changed: rep's visit verifies from the claim's own record page">
+<h2 style="margin-top:0">Verify Sample Hardware by a rep's visit</h2>
+<span class="cl-lb">Visit photo</span><div class="cl-in" style="border-style:dashed;display:flex;align-items:center;gap:.5rem"><span class="ib"><svg><use href="#i-up"/></svg></span><span class="cl-s" style="margin:0">Choose from the Gallery or drop a photo</span></div>
+<span class="cl-lb">Sales record</span><div class="cl-in">Pick a record…</div>
+<div style="margin-top:.6rem"><span class="cl-b go">Verify by visit</span></div></div></div></div>
+
+<div class="state"><h3>G2. After a failed attempt</h3>
+<div class="cl-card tbl"><div class="chg" data-label="Changed: failure shown only after the attempt">
+<span class="cl-lb" style="margin-top:0">Visit photo</span><div class="cl-in" style="border-color:var(--tv-crimson)">Missing</div>
+<span class="cl-lb">Sales record</span><div class="cl-in">Sample call, Dec 4</div>
+<p class="cl-msg bad">Add a visit photo, then try again.</p>
+<div style="margin-top:.4rem"><span class="cl-b go">Verify by visit</span></div></div></div></div>
+
+<div class="state"><h3>G3. Rep's visit verified (confirmation)</h3>
+<div class="cl-card tbl"><span class="cl-pill v"><svg><use href="#i-check"/></svg>Verified</span>
+<div class="chg" data-label="Changed: success confirmation, with Undo"><p class="cl-msg ok" style="margin:.4rem 0">Verified by the visit on Dec 4. The owner can now edit the listing.</p><span class="cl-b">Undo</span></div></div></div>
+</div></div>
+</div></body></html>
