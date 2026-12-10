@@ -3,14 +3,6 @@
   {
    "session": "PM task call (11-261210003502)",
    "id": 11,
-   "scope": "app/lib/ControlLedger.php::counts, app/lib/crawler/OpenLoads.php::batch,geofabrikBatch",
-   "build_brief": "OpenLoads::batch: init $touched before the loop; add rows fold() merged to skipped; listed rows (same/covered) still stage (R11) but count only in listed, so staged = (staged+auto_imported) - listed, floored 0; rows sent minus those stage() took (incl. its already_known list) go to skipped. Reply keys and open_loads insert unchanged. geofabrikBatch: cap kept at seen. ControlLedger::counts: add a loads-receipt branch beside the W0 one when the answer has seen and staged: stored=listed, updated=closed, review=staged, refused=skipped, receipt=true; geofabrik {seen,kept}: stored=kept, refused=seen-kept. website/api/crawl/loads.php needs no change (it relays the answer). Answers to draft questions: (1) yes, the apply session adds tools/control-board-tests/loads-receipt.php modelled on w0-receipt.php (seen = listed+closed+staged+skipped for mixed rows; kept<=seen); (2) stage() returns staged, already_known, auto_imported: skipped by subtraction is correct and already_known lands in skipped; (3) listed rows that stage() merges into an existing record are in its staged list (refreshed in place), so staged-minus-listed holds, floored at 0. Follow-up: W2 places/refresh/identity warnings on other endpoints are outside this release.",
-   "n": 1376,
-   "at": "2026-12-10T00:36:11Z"
-  },
-  {
-   "session": "PM task call (11-261210003502)",
-   "id": 11,
    "record": {
     "kind": "files",
     "body": "app/lib/ControlLedger.php, app/lib/crawler/OpenLoads.php",
@@ -4262,7 +4254,18 @@
    },
    "n": 1775,
    "at": "2026-12-10T08:15:12Z"
+  },
+  {
+   "session": "PM task call (8-261210081502)",
+   "id": 8,
+   "record": {
+    "kind": "start",
+    "body": "plan step",
+    "role": "PM task call"
+   },
+   "n": 1776,
+   "at": "2026-12-10T08:16:05Z"
   }
  ],
- "last_n": 1775
+ "last_n": 1776
 }
