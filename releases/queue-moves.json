@@ -3,14 +3,6 @@
   {
    "session": "PM task call (191-261210201502)",
    "id": 191,
-   "scope": "app/lib/LaunchChecklist.php, app/lib/GaugeTasks.php::ensure,edit, app/admin/control-console.php::tv_cb_wq_launch,tv_cb_wq_trow,tv_cb_wq_filters,tv_cb_wq_page, app/ui/faq.md",
-   "build_brief": "LaunchChecklist (new app/lib/LaunchChecklist.php): ensure() makes launch_items (id, owner role, title, check_how, check_key, adrs, tier, ticked_at, ticked_by_check) and items()/add()/edit() per executive role, tick() sets ticked only when its named live check returns pass (never by hand), ticketsOf(item), labelFor(ticket). GaugeTasks::ensure adds launch_item (INT NULL) to control_gauge_tasks; GaugeTasks::edit accepts launch_item or 'after' (a ticket is Launch with its item or After launch). control-console.php::tv_cb_wq_launch replaces the provisional regex with the ticket's stored item (title) else After launch; tv_cb_wq_trow shows it; tv_cb_wq_filters adds an Item group; new tv_cb_wq_checklist renders the Launch Checklist panel on the Work-queue page (items by executive, check, tickets, ticked/not) and is called from tv_cb_wq_page/tables. faq.md: entry on the Launch Checklist. Test: apply session adds tools/queue-tests/test_launch_checklist.py (item needs owner+check; tick refused without passing check; ticket labelled Launch with item or After launch; board lists all items). Follow-ups out of scope: queue.py 'launch' command and executives' seeding of items (tools/), backfilling open tickets' labels.",
-   "n": 3222,
-   "at": "2026-12-10T20:16:33Z"
-  },
-  {
-   "session": "PM task call (191-261210201502)",
-   "id": 191,
    "record": {
     "kind": "files",
     "body": "app/lib/LaunchChecklist.php (new), app/lib/GaugeTasks.php, app/admin/control-console.php, app/ui/faq.md",
@@ -4230,7 +4222,18 @@
    "done_when": "A list in the ticket's record names every scheduled script (Scheduler::AUTO, app/scripts/*_tick.php) that reaches an Access::can() caller (SystemStart, ClientOrders, StagingSite, Preflight, Releases at least), each given a named level via Access::canAs or a real check, and a test shows none passes as the Founder with no session.",
    "n": 3621,
    "at": "2026-12-10T21:21:37Z"
+  },
+  {
+   "session": "PM task call (82-261210212003)",
+   "id": 82,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 82-261210212003: asked \u00b7 #82 touches no site file (the fix is in tools/page-audit/paths.mjs, check-kit.mjs and tools/path-checker-tests/staff-in.mjs), so the Project Manager must route it to a tools/ apply session instead of a site draft. (cost $0.10) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48650156490",
+    "role": "PM task call"
+   },
+   "n": 3622,
+   "at": "2026-12-10T21:21:39Z"
   }
  ],
- "last_n": 3621
+ "last_n": 3622
 }
