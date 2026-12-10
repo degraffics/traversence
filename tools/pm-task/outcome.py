@@ -9,7 +9,7 @@ It never retries: a failure is posted once, and the site turns it into an incide
 """
 import json, os, re, subprocess, sys
 
-KINDS = ('apply', 'verify', 'collect', 'scope', 'approve')   # #628 R3: the Planning gate's scope and approve calls
+KINDS = ('apply', 'verify', 'collect', 'scope', 'approve', 'mockup', 'design-review')   # #628 R3: the Planning gate's scope and approve calls; R4: its design calls
 RESULT = re.compile(r'^RESULT:\s*(pass|fail|refused)\b\s*[—:\-]*\s*(.*)$', re.M | re.I)
 MAP = {'pass': 'done', 'fail': 'failed', 'refused': 'refused'}
 
