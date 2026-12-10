@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T23:18:01.525Z",
+ "at": "2026-12-10T23:24:34.479Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -1476,9 +1476,7 @@
    "build_brief": "",
    "session": "",
    "returned": "",
-   "help": [
-    "Help request: task call 46-261210205518 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
@@ -2636,24 +2634,37 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 21:14 UTC: PM task call (139-261210211237) was silent on it.",
-   "help": [
-    "Help request: task call 139-261210211237 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "returned": "Returned to the queue Dec 10, 23:24 UTC: PM task call (139-261210232219) was silent on it.",
+   "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
    "hold": "Still missing: a new mockup with the changes the Editor (26) asked for: (1) 'Held · 2 to finish' is jargon: use 'Not ready · 2 to finish'. (2) 'Allow search (they said yes)' is vague: use 'Le…, a new mockup with the changes the Member advocate asked for: The member's side is not drawn: show what a member sees when granted a trial (the notice with the end date, 'no card ne…, design approval from th",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: (1) 'Held · 2 to finish' is jargon: use 'Not ready · 2 to finish'. (2) 'Allow search (they said yes)' is vague: use 'Let search engines list this page'. (3) Greyed 'Grant Core trial…' label has weak contrast: keep the reason line beside it and raise the label contrast to meet 4.5:1."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/139/139-261210232219-1280.png design/mockups/139/139-261210232219-390.png design/mockups/139/139-261210232219.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 139 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Member advocate's changes: The member's side is not drawn: show what a member sees when granted a trial (the notice with the end date, 'no card needed', how to end it) and the member's view when no trial is granted. Also draw the 'Grant Core trial…' member picker state."
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/139/139-261210232219-1280.png design/mockups/139/139-261210232219-390.png design/mockups/139/139-261210232219.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 139 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/139/139-261210232219-1280.png design/mockups/139/139-261210232219-390.png design/mockups/139/139-261210232219.html) for the simplicity veto and the brand's voice; record it: queue.py design 139 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/139/139-261210232219-1280.png design/mockups/139/139-261210232219-390.png design/mockups/139/139-261210232219.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 139 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-member",
+     "name": "Member advocate",
+     "ask": "Review the mockup (design/mockups/139/139-261210232219-1280.png design/mockups/139/139-261210232219-390.png design/mockups/139/139-261210232219.html) for the page as a member sees it; record it: queue.py design 139 review --role advocate-member --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -4204,20 +4215,43 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (284-261210232220)",
    "returned": "",
-   "help": [
-    "Help request: task call 284-261210220508 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
    "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Viewed 1280 and 390: brand CSS, shell, SVG icons, edge-to-edge cards and no sideways scroll all hold. Changes: (1) Reco…, design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Viewed 1280 and 390: brand CSS, shell, SVG icons, edge-to-edge cards and no sideways scroll all hold. Changes: (1) Recovery state draws only the notice; show the Sign in form beneath it (email kept, password empty, Show/Hide, Sign in button) so the failed state is the real screen. (2) Failure state's command strip drops the menu (☰) that After 1 has (R15); keep the same strip. (3) State that the reset link on staging safe mode (nothing emails) says so or points a test account to our team, so it is not a dead end (R26)."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/284/284-261210232220-1280.png design/mockups/284/284-261210232220-390.png design/mockups/284/284-261210232220.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 284 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/284/284-261210232220-1280.png design/mockups/284/284-261210232220-390.png design/mockups/284/284-261210232220.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 284 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/284/284-261210232220-1280.png design/mockups/284/284-261210232220-390.png design/mockups/284/284-261210232220.html) for the simplicity veto and the brand's voice; record it: queue.py design 284 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/284/284-261210232220-1280.png design/mockups/284/284-261210232220-390.png design/mockups/284/284-261210232220.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 284 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-member",
+     "name": "Member advocate",
+     "ask": "Review the mockup (design/mockups/284/284-261210232220-1280.png design/mockups/284/284-261210232220-390.png design/mockups/284/284-261210232220.html) for the page as a member sees it; record it: queue.py design 284 review --role advocate-member --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/284/284-261210232220-1280.png design/mockups/284/284-261210232220-390.png design/mockups/284/284-261210232220.html) for the admin page as staff see it; record it: queue.py design 284 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -4448,9 +4482,7 @@
    "build_brief": "Audit: scheduled jobs (Scheduler::JOBS/AUTO) reach Access::can() through Releases::can (StagingPublish publish/rollback, staging_publish_tick/releases_tick), StagingSite::canManage (staging_*_tick), ControlBoard/SystemStart::can (ControlAlarms, control_tick/system_start_tick), Blocks/Operations/Preflight::can. Access.php::can,who: with no staff session on the CLI who() is the Founder, so can() is true; add one explicit CLI-only helper (e.g. Access::cron(label)) that returns [true,''] only when PHP_SAPI==='cli' and records the job's name, never from the web, and keep can() refusing with no staff session off the CLI. Releases.php::can: replace the bare PHP_SAPI cli bypass with it (acts on what a person approved). StagingPublish.php and StagingSite.php::canManage: call it for the job path, canAs for any level-based check. ControlAlarms.php: its ControlBoard/SystemStart::can calls get the same job path. Test: apply session adds tools/access-tests/cron.php: lists each JOBS/AUTO caller of can(), checks the web with no staff login is refused and the CLI job passes. Follow-up: Operations/Preflight/Blocks web callers are already staff-gated; left out.",
    "session": "",
    "returned": "Returned to the queue Dec 10, 17:42 UTC: PM task call (379-261210174002) was silent on it.",
-   "help": [
-    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
-   ],
+   "help": [],
    "lane": "project-manager",
    "ready": true,
    "priority": 2,
@@ -4595,13 +4627,11 @@
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 10, 22:53 UTC: PM task call (618-261210225001) was silent on it.",
-   "help": [
-    "Help request: task call 618-261210225001 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Business owner advocate, a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 PNGs and HTML: components and brand CSS fit, no sideways scroll at 390, states 0-4 drawn. Change: …, a design review from the Simplicity Guardian (15), a new mockup with the changes the Editor (26) asked for: Rows' secondary lines (Replaces, Retires when..., tile captions) render",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7289,9 +7319,7 @@
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 10, 20:17 UTC: PM task call (770-261210201501) was silent on it.",
-   "help": [
-    "Help request: task call 770-261210201501 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -9285,39 +9313,37 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 22:24 UTC: PM task call (838-261210222246) was silent on it.",
-   "help": [
-    "Help request: task call 838-261210222246 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "returned": "Returned to the queue Dec 10, 23:24 UTC: PM task call (838-261210232220) was silent on it.",
+   "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390, all 4 states, brand colours, 30px icons, no sideways scroll at 390: layout is sound. Changes: (1)…, a new mockup with the changes the Simplicity Guardian (15) asked for: State 1 has two buttons ('Check and start again' primary plus 'Open its ticket #838'): one screen, one next a",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390, all 4 states, brand colours, 30px icons, no sideways scroll at 390: layout is sound. Changes: (1) the Logbook icon in state 3 renders as an empty square, not a recognisable brand SVG; redraw it so it reads as a book/log. (2) The 12-cell bar stands for 24 h in state 2 but shows 12 checks in state 1; label what one cell is (e.g. '2 h each') so both bars read the same. (3) The state 3 heading rows should keep the pill on the same line as the title at 390 as in state 1 (consistent wrap)."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/838/838-261210232220-1280.png design/mockups/838/838-261210232220-390.png design/mockups/838/838-261210232220.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 838 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: State 1 has two buttons ('Check and start again' primary plus 'Open its ticket #838'): one screen, one next action. Keep one button; make the ticket a plain text link in the note. Also state 1 says 'Check and start again' while state 2 says 'Check now': use one verb ('Check now') for the same task. Everything else is fine."
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/838/838-261210232220-1280.png design/mockups/838/838-261210232220-390.png design/mockups/838/838-261210232220.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 838 review --role cognitive-load --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editorial Director (12)'s changes: Voice: 'Flapping' and 'Line that flips: site:health' are engineer words. Say 'Keeps switching between red and green · 6 times in 24 h' and name the cause in plain words (what failed), not a code id. 'Quiet' is unclear: use 'Holding green · 9 h of 24 h'. 'Cleared' and the empty line are good."
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/838/838-261210232220-1280.png design/mockups/838/838-261210232220-390.png design/mockups/838/838-261210232220.html) for the simplicity veto and the brand's voice; record it: queue.py design 838 review --role editorial-director --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Legibility: notes are .85rem (~13px) in a muted brown on white; raise to at least 14px and darken for contrast. Words: replace 'Flapping', 'site:health (sample)', 'Quiet' with plain labels (see Editorial). The state 2 sentence is long with two ideas; split: 'Cleared at 6:10 am. Closes by itself at 6:10 am tomorrow.' then 'One more red and the day starts over.' Bars are colour only: add a short text key (green = passed, red = failed) so it does not rely on colour."
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/838/838-261210232220-1280.png design/mockups/838/838-261210232220-390.png design/mockups/838/838-261210232220.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 838 review --role content-editor --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff view: state 1 gives a cause but no instruction on what staff should do, and 'Check and start again' is ambiguous (does it rerun or reset the day?). Name the result ('Run the check now; the day count restarts only if red'). The bar needs an aria-label on all three bars and a text equivalent (only state 1 has one). Show the time zone with times per R27 (6:10 am, 4 min ago use data-tv-time). Failure state needs also a 'could not run the check' sub-state shown, since a failed check run is a failure case not drawn."
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/838/838-261210232220-1280.png design/mockups/838/838-261210232220-390.png design/mockups/838/838-261210232220.html) for the admin page as staff see it; record it: queue.py design 838 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -9855,13 +9881,11 @@
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 10, 22:45 UTC: PM task call (862-261210224341) was silent on it.",
-   "help": [
-    "Help request: task call 862-261210224341 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the Editor (26) asked for: 1) Fallback wording differs: 'keyword search (0164 §5.2)' vs 'the normal index'; use one phrase in both. 2) The 11px co…, design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -12311,9 +12335,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "QueueDispatch.php: record() keeps context_k on any record kind (now only 'end'), so a working session's progress records carry its context. New contextWatch(): for each claimed working session (as silent() selects them), read its newest context_k from control_ticket_sessions; over Thresholds 'session_context_k' (new, default 200, = R6's guide) and no 'handoff-told' note since that figure, record a 'note' (kind handoff-told: 'over 200k: hand off at your next handoff point (R6)', context_k) and tell the session manager via AuditClock::dispatch('gauge-requests','context'). One note per session per crossing; never moves the ticket's stage or takes the claim away. sweep() (runs on each event and in the 5-minute backstop) calls contextWatch() and adds its lines, so the event log shows every checked session. Thresholds.php: add session_context_k (number, 200, 50-1000, 'k tokens'). Test the apply session adds: tools/queue-tests/test_context_watch.php (session at 250k gets one note, 150k none, repeat run adds no second note, ended/unclaimed sessions skipped). Follow-up (out of scope): session manager's own hand-off records in handoffs/ reporting it, and a control-console line.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 23:12 UTC: PM task call (956-261210231001) was silent on it.",
+   "returned": "Returned to the queue Dec 10, 23:21 UTC: PM task call (956-261210232003) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -12321,6 +12345,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T23:15:02Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -12338,9 +12364,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "control-console.php::tv_cb_wq_trow adds row fields entered (ticket's own created time t.at, ISO) and sort.entered, plus isNew (entered under 24h and not yet opened by this viewer is client-side); ::tv_cb_wq_list accepts sort key entered (add to the allowed list; newest = dir desc). admin-control.js: WQ_COLS gains Entered (sortable, data-tv-time painted via TvTime.fmt in viewer zone, R27) and a New badge beside the title for entered under 24h; wqReload compares ids to the last seen (localStorage tv-wq-seen) and TvAsk.say a notice 'N new tickets entered' with a link to sort by newest; refresh within a minute by the existing reload. Phone 390: card shows 'Entered <time>' in .wq-cm and badge, no sideways scroll. faq.md: add entry on New badge and Entered sort. Test: apply session adds tools test (php row fields + sort entered ordering) and a 1280/390 browser check. Follow-up: a Done-section entered column left out.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 23:12 UTC: PM task call (957-261210231002) was silent on it.",
+   "returned": "Returned to the queue Dec 10, 23:22 UTC: PM task call (957-261210232003) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -12348,6 +12374,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T23:15:02Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -12366,13 +12394,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (958-261210231609)",
-   "returned": "Returned to the queue Dec 10, 23:15 UTC: PM task call (958-261210231210) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 23:18 UTC: PM task call (958-261210231609) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "project-manager",
@@ -13757,9 +13785,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #1012: Unstick task #866: Queue truth, part 1, release 2: the page's level and flag chips and filters\nWhy: Stalled 12 hours at Planning; it needs a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager. (source: the Project Manager (stall of task #866))\nGoal: Queue truth item 8, part 1, release 2: the Work queue page shows each ticket's level and its Late/Stalled/special-request flags as chips and filters, so the queue tells the truth about priority and stall. Approved by Jason 2026-12-09 ('Item 8 is approved to build', research/discussions/2026-12-09-batch-stall-and-scheduler.md item 8) and asked by Jason (#866); release 1 is Live (#476). Built and Li\nDone when: On the live Work queue page (1280 and 390), each open row shows its level and Late, Stalled and Asked-by chips under the title (never in the status word); the Priority and Status filters (Under review, Special request, Consolidated) and the 'N stalled' toolbar filter show counts equal to the rows they list. Evidence: release #492 Live and byte-checked, queue_truth_page.php 31/31.\nDecisions: 0058 Public Profiles, Journey Management, and Adult Accounts; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0181 The Jan 1 launch: its gates, its area and the search lock; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
+   "build_brief": "Live mirror already has the chips (tv_cb_wq_trow ~1835: level, Late, Stalled, Asked-by under the title) and the Priority/Status filters (tv_cb_wq_filters); this release makes the counts equal the rows. control-console.php::tv_cb_wq_filters: Priority levels exclude done/withdrawn but not 'review' rows consistently; give every filter value one shared 'open' test so its count and its list agree; Consolidated (3rd element true) counts from $all['done'], so its rows must be listed from the same set. tv_cb_wq_list: the sec=counts branch counts filters over $open (all non-done sections) while sec rows come per section, so make the toolbar 'N stalled' count use the same $hit/filter test as the rows it lists. tv_cb_wq_trow: chips come only from flags()/level/asked_by, never the status word; check _late/_stalled/_ask/_merged keys feed filters and chips alike. tv_cb_wq_sections: build each _flag once so chip and filter read one value. QueueTruth.php::flags: single source for late/stalled (no second calc in the page). ui/faq.md: update the Work queue entry (chips, filters, counts). Test: apply session adds tools/queue-truth-tests/queue_truth_filter_counts.php (each filter's count == rows listed, Under review/Special request/Consolidated/stalled; chips never in the status word) and re-runs queue_truth_page.php (31/31). Live check at 1280 and 390 after release. Follow-up: none.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 22:16 UTC: PM task call (1012-261210221459) was silent on it.",
+   "returned": "Returned to the queue Dec 10, 23:21 UTC: PM task call (1012-261210232004) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -14279,6 +14307,60 @@
    ],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 1030,
+   "at_utc": "2026-12-10T23:24:27Z",
+   "gauge": "area:control-board",
+   "build": "",
+   "item": "A design review's 'changes' verdict is a done call, not a failure (help plan G31)",
+   "what": "A design review's 'changes' verdict is a done call, not a failure (help plan G31)",
+   "was": "task",
+   "why": "TaskCall::outcome counts a design review that ends 'changes' as failed, raising an incident and a help request (5 tickets in intake r4: #139, #284, #838, #862 and one more). Fix in app/lib/TaskCall.php::outcome/parseOutcome; carries out the G17 pattern.",
+   "source": "releases/help-plan.json G31; handoffs/help-intake-2026-12-10-r4.md",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 2,
+   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1031,
+   "at_utc": "2026-12-10T23:24:27Z",
+   "gauge": "area:control-board",
+   "build": "",
+   "item": "QueueDispatch::sweep keeps a task call's claim until its outcome (help plan G32)",
+   "what": "QueueDispatch::sweep keeps a task call's claim until its outcome (help plan G32)",
+   "was": "task",
+   "why": "The sweep frees a running task call's claim before its outcome posts (#618, #770 in intake r4), so a second call or a session can start on the same ticket. Fix in app/lib/QueueDispatch.php::sweep.",
+   "source": "releases/help-plan.json G32; handoffs/help-intake-2026-12-10-r4.md",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 2,
+   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -14645,8 +14727,56 @@
    }
   ],
   "untyped": {
-   "count": 766,
+   "count": 772,
    "last_day": [
+    {
+     "record": 7409,
+     "ticket": 838,
+     "kind": "incident",
+     "words": "R6: PM task call (838-261210232220) · task #838 · 2026-12-10 23:24 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7400,
+     "ticket": 139,
+     "kind": "incident",
+     "words": "R6: PM task call (139-261210232219) · task #139 · 2026-12-10 23:24 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7379,
+     "ticket": 957,
+     "kind": "incident",
+     "words": "R6: PM task call (957-261210232003) · task #957 · 2026-12-10 23:22 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7370,
+     "ticket": 956,
+     "kind": "incident",
+     "words": "R6: PM task call (956-261210232003) · task #956 · 2026-12-10 23:21 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7366,
+     "ticket": 956,
+     "kind": "incident",
+     "words": "0182: Batch (site) · task #956 · 2026-12-10 23:21 UTC · the submit stopped: nothing was sent · Claude is held: Didn't a…"
+    },
+    {
+     "record": 7363,
+     "ticket": 1012,
+     "kind": "incident",
+     "words": "R6: PM task call (1012-261210232004) · task #1012 · 2026-12-10 23:21 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 7348,
+     "ticket": 757,
+     "kind": "incident",
+     "words": "0182: ticket #757 · task #757 · 2026-12-10 23:20 UTC · No activity for 4 hours at Planning (Priority 2: its stall time …"
+    },
+    {
+     "record": 7346,
+     "ticket": 958,
+     "kind": "incident",
+     "words": "R6: PM task call (958-261210231609) · task #958 · 2026-12-10 23:18 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 7337,
      "ticket": 834,
@@ -14718,54 +14848,6 @@
      "ticket": 705,
      "kind": "incident",
      "words": "0182: PM task call (705-261210230047) · task #705 · 2026-12-10 23:03 UTC · its check failed or it gave no verdict: the …"
-    },
-    {
-     "record": 7276,
-     "ticket": 705,
-     "kind": "outcome",
-     "words": "Task call 705-261210230047: failed · the UI/UX reviewer asked for changes: the 390 card list shows only 7 of the 9 stat…"
-    },
-    {
-     "record": 7275,
-     "ticket": 704,
-     "kind": "incident",
-     "words": "R6: PM task call (704-261210230119) · task #704 · 2026-12-10 23:03 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7268,
-     "ticket": 705,
-     "kind": "incident",
-     "words": "R6: PM task call (705-261210230047) · task #705 · 2026-12-10 23:02 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7260,
-     "ticket": 880,
-     "kind": "incident",
-     "words": "R6: PM task call (880-261210230001) · task #880 · 2026-12-10 23:02 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7250,
-     "ticket": 704,
-     "kind": "incident",
-     "words": "R6: PM task call (704-261210225923) · task #704 · 2026-12-10 23:00 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7244,
-     "ticket": 920,
-     "kind": "incident",
-     "words": "0182: ticket #920 · task #920 · 2026-12-10 23:00 UTC · A fetched batch answer (Dec 10, 21:51 UTC) not applied: no files…"
-    },
-    {
-     "record": 7242,
-     "ticket": 705,
-     "kind": "incident",
-     "words": "R6: PM task call (705-261210225807) · task #705 · 2026-12-10 22:59 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7234,
-     "ticket": 704,
-     "kind": "outcome",
-     "words": "Task call 704-261210225705: done · mockup revised (tag wraps at 390, \"Nothing to send\" row dropped from log, Run now on…"
     }
    ]
   },
@@ -14791,9 +14873,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2728,
+   "agent": 2757,
    "escalation": 96,
-   "substitution": 505,
+   "substitution": 514,
    "person": 254,
    "governance": 117
   },
@@ -14905,9 +14987,9 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2461,
+    "agent": 2490,
     "escalation": 96,
-    "substitution": 237,
+    "substitution": 246,
     "person": 43,
     "governance": 108
    }
@@ -14995,9 +15077,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2467,
+    "agent": 2496,
     "escalation": 46,
-    "substitution": 346,
+    "substitution": 355,
     "person": 100,
     "governance": 57
    },
@@ -15396,9 +15478,9 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 2273,
+    "agent": 2302,
     "escalation": 46,
-    "substitution": 163,
+    "substitution": 172,
     "person": 32,
     "governance": 50
    },
@@ -15449,6 +15531,69 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1014,
+    "at_utc": "2026-12-10T23:23:59Z",
+    "who": "Session (session_01CXLi5i8AuNyeKBaWHJLqXB)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 379,
+    "at_utc": "2026-12-10T23:22:22Z",
+    "who": "Session (session_01CXLi5i8AuNyeKBaWHJLqXB)",
+    "step": "answer",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 770,
+    "at_utc": "2026-12-10T23:22:22Z",
+    "who": "Session (session_01CXLi5i8AuNyeKBaWHJLqXB)",
+    "step": "answer",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 618,
+    "at_utc": "2026-12-10T23:22:22Z",
+    "who": "Session (session_01CXLi5i8AuNyeKBaWHJLqXB)",
+    "step": "answer",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 862,
+    "at_utc": "2026-12-10T23:22:21Z",
+    "who": "Session (session_01CXLi5i8AuNyeKBaWHJLqXB)",
+    "step": "answer",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 838,
+    "at_utc": "2026-12-10T23:22:20Z",
+    "who": "Session (session_01CXLi5i8AuNyeKBaWHJLqXB)",
+    "step": "answer",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 284,
+    "at_utc": "2026-12-10T23:22:20Z",
+    "who": "Session (session_01CXLi5i8AuNyeKBaWHJLqXB)",
+    "step": "answer",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 139,
+    "at_utc": "2026-12-10T23:22:19Z",
+    "who": "Session (session_01CXLi5i8AuNyeKBaWHJLqXB)",
+    "step": "answer",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 46,
+    "at_utc": "2026-12-10T23:21:43Z",
+    "who": "Session (session_01CXLi5i8AuNyeKBaWHJLqXB)",
+    "step": "answer",
+    "role": "Project Manager"
+   },
    {
     "ticket": 864,
     "at_utc": "2026-12-10T22:01:56Z",
@@ -15560,69 +15705,6 @@
     "who": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
     "step": "release",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 925,
-    "at_utc": "2026-12-10T21:03:53Z",
-    "who": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 822,
-    "at_utc": "2026-12-10T21:03:53Z",
-    "who": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 760,
-    "at_utc": "2026-12-10T21:03:53Z",
-    "who": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 698,
-    "at_utc": "2026-12-10T21:03:53Z",
-    "who": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 678,
-    "at_utc": "2026-12-10T21:03:53Z",
-    "who": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 373,
-    "at_utc": "2026-12-10T21:03:53Z",
-    "who": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 924,
-    "at_utc": "2026-12-10T21:03:52Z",
-    "who": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
-    "step": "release",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 924,
-    "at_utc": "2026-12-10T21:03:52Z",
-    "who": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 42,
-    "at_utc": "2026-12-10T21:03:52Z",
-    "who": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
-    "step": "result",
-    "role": "System Architect"
    }
   ]
  }
