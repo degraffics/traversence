@@ -6,15 +6,15 @@
     "zip": "g24-data-6.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-10 21:07:00",
     "staged_at": "2026-12-10 21:07:02",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-10 21:10:40",
+    "live_at": "2026-12-10 21:10:40",
     "files": {
         "app/migrations/2026-12-10-help-g24-unrelease-6.sql": {
             "sha": "2277b2cc7731d3b8ed7f6af6eb521491e00ce0d1c7b7461949f38c7bae57826e",
@@ -27,8 +27,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-10T21:07:02+00:00",
+        "where": "live",
+        "at": "2026-12-10T21:10:44+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -36,24 +36,9 @@
                 "0 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Data changes have a reason",
-                true,
-                "2026-12-10-help-g24-unrelease-6.sql change rows: One ticket's release name (control_gauge_tasks #6, rel paid-ledger-6.zip) for a zip that never reached main: cleared and the ticket put back at Building, only while it still names that zip at Implementation and no release of it exists; safe twice; its History gets the move and a decision with the ol (a copy of every table they touch is kept first)"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-10-help-g24-unrelease-6.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -93,6 +78,31 @@
             "at": "2026-12-10T21:07:02+00:00",
             "by": 0,
             "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2026-12-10T21:07:05+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-10T21:10:40+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-10T21:10:40+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-10T21:10:40+00:00",
+            "by": 0,
+            "msg": "Published: 0 files, after its 1 migration ran first (2026-12-10-help-g24-unrelease-6.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-10T21:10:44+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
