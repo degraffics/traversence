@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (99-261210185502)",
-   "id": 99,
-   "goal": "Ticks Launch Checklist item E.1 (guides in rings inside the $40 AI cap): the zone, the ~13 cluster guides, then 1A's towns, so 1A has guides at launch at $0 extra (Jason, E1 and C7, 2026-11-27; research/launch-plan-jan1-2026-11-26.md \u00a74 E.1; decisions/0181 Notes; decisions/0131 note)",
-   "n": 2822,
-   "at": "2026-12-10T18:56:22Z"
-  },
-  {
    "session": "PM task call (89-261210185502)",
    "id": 89,
    "done_when": "paths.mjs holds a path for each 1A town (eat, stay, see, read its guide), the Shop, plan-buy and Marketplace-buy (sandbox only, never real money); they run on the live site and fail honestly until they pass.",
@@ -4242,7 +4235,15 @@
    },
    "n": 3221,
    "at": "2026-12-10T20:16:29Z"
+  },
+  {
+   "session": "PM task call (191-261210201502)",
+   "id": 191,
+   "scope": "app/lib/LaunchChecklist.php, app/lib/GaugeTasks.php::ensure,edit, app/admin/control-console.php::tv_cb_wq_launch,tv_cb_wq_trow,tv_cb_wq_filters,tv_cb_wq_page, app/ui/faq.md",
+   "build_brief": "LaunchChecklist (new app/lib/LaunchChecklist.php): ensure() makes launch_items (id, owner role, title, check_how, check_key, adrs, tier, ticked_at, ticked_by_check) and items()/add()/edit() per executive role, tick() sets ticked only when its named live check returns pass (never by hand), ticketsOf(item), labelFor(ticket). GaugeTasks::ensure adds launch_item (INT NULL) to control_gauge_tasks; GaugeTasks::edit accepts launch_item or 'after' (a ticket is Launch with its item or After launch). control-console.php::tv_cb_wq_launch replaces the provisional regex with the ticket's stored item (title) else After launch; tv_cb_wq_trow shows it; tv_cb_wq_filters adds an Item group; new tv_cb_wq_checklist renders the Launch Checklist panel on the Work-queue page (items by executive, check, tickets, ticked/not) and is called from tv_cb_wq_page/tables. faq.md: entry on the Launch Checklist. Test: apply session adds tools/queue-tests/test_launch_checklist.py (item needs owner+check; tick refused without passing check; ticket labelled Launch with item or After launch; board lists all items). Follow-ups out of scope: queue.py 'launch' command and executives' seeding of items (tools/), backfilling open tickets' labels.",
+   "n": 3222,
+   "at": "2026-12-10T20:16:33Z"
   }
  ],
- "last_n": 3221
+ "last_n": 3222
 }
