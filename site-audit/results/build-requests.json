@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T23:35:32.058Z",
+ "at": "2026-12-10T23:40:28.369Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -72,14 +72,6 @@
    "tier": null,
    "offered_utc": "2026-12-10T23:25:02Z",
    "at_utc": "2026-12-03T20:00:05Z"
-  },
-  {
-   "id": 366,
-   "what": "Tier 4 review of task #42: The migration runner: a data migration is never cleared as already there unrun",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-10T23:25:02Z",
-   "at_utc": "2026-12-04T15:24:02Z"
   },
   {
    "id": 372,
@@ -302,7 +294,7 @@
    "what": "Every find and listing in its real area: duplicate areas merged with Undo (W15, 0170)",
    "owner": "system · System Architect",
    "tier": 4,
-   "offered_utc": "2026-12-10T22:35:03Z",
+   "offered_utc": "2026-12-10T23:40:03Z",
    "at_utc": "2026-12-10T08:26:36Z"
   },
   {
@@ -320,6 +312,14 @@
    "tier": 1,
    "offered_utc": "2026-12-10T23:35:03Z",
    "at_utc": "2026-12-10T08:26:42Z"
+  },
+  {
+   "id": 716,
+   "what": "The Marketplace's four sections live for Jan 1: Shops and the Aftermarket live, Regional showing what qualifies, Trade \"coming\"",
+   "owner": "system · System Architect",
+   "tier": 4,
+   "offered_utc": "2026-12-10T23:40:03Z",
+   "at_utc": "2026-12-10T08:26:43Z"
   },
   {
    "id": 746,
@@ -4302,11 +4302,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #366: Tier 4 review of task #42: The migration runner: a data migration is never cleared as already there unrun\nWhy: Tier 4 review (decisions/0180 §4) of task #42: data, by the Chief Information Officer with the Chief Technology Officer. Its 5 checks are in the logbook under this ticket's number (run #121). (source: the CIO (Tier 4 review of task #42))\nGoal: Protects live data from a live harm: a row-writing migration cleared as already run when its tables exist (release #284's seed never ran). Tier 4 review of task #42, built in release #490 (decisions/0162 notes 2026-11-25 and 2026-12-10; review lane decisions/0180 §4).\nDone when: The Tier 4 review's 5 checks (logbook run #121) pass for task #42; DbUpdates counts a file as run only by its own db_updates_log entry and never clears a data file because its tables exist (DbCopies::writesData), checked in the live mirror's sync-app/.\nDecisions: 0162 Migrations at publish, copied first; leftovers after a rollback tracked and removed by release; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "",
+   "session": "PM task call (366-261210234003)",
    "returned": "Returned to the queue Dec 10, 20:12 UTC: PM task call (366-261210201001) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "hold": "",
    "design_due": [],
@@ -4985,7 +4985,7 @@
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T22:35:03Z",
+   "offered_utc": "2026-12-10T23:40:03Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -5727,21 +5727,23 @@
    "was": "task",
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #119, #427.",
    "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 4,
-   "build_brief": "",
-   "session": "PM task call (716-261210233502)",
-   "returned": "",
+   "build_brief": "Task #716: The Marketplace's four sections live for Jan 1: Shops and the Aftermarket live, Regional showing what qualifies, Trade \"coming\"\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #119, #427. (source: research/ai-results/618-queue-review/apply.json)\nGoal: The Jan 1 launch (#118) and the money it protects: Shops and the Aftermarket selling on Jan 1 (decisions/0135 note 2026-11-27, 'For Jan 1'; 0181 §2 launch plan)\nDone when: On live: Shops and the Aftermarket are open, Regional (Experiences & Regional Goods) shows what qualifies (event tickets, bookings, harvest/perishables, made to order, by geo_hub_id), Trade says 'coming'; the Tier 4 review is recorded on the ticket before release (decisions/0135 note 2026-11-27, 'How it's built for Jan 1').\nDecisions: 0135 The Marketplace and Storefronts (the one record); 0141 Market 360° Architecture: Four Levels, Six Modules, Nine Item Kinds; 0181 The Jan 1 launch: its gates, its area and the search lock; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 23:39 UTC: PM task call (716-261210233731) was silent on it.",
    "help": [],
    "lane": "sales-director",
-   "ready": false,
+   "ready": true,
    "priority": 3,
-   "hold": "Still missing: a decision attached (or \"No decision applies\") · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-10T23:40:03Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -5874,13 +5876,13 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (721-261210233501)",
-   "returned": "",
+   "session": "PM task call (721-261210233731)",
+   "returned": "Returned to the queue Dec 10, 23:36 UTC: PM task call (721-261210233501) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6619,13 +6621,13 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (747-261210233502)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 23:38 UTC: PM task call (747-261210233656) was silent on it.",
    "help": [],
    "lane": "marketing-director",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -9776,7 +9778,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (857-261210234002)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -9976,7 +9978,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10642,7 +10644,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10729,7 +10731,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10905,7 +10907,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -11052,7 +11054,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11085,7 +11087,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -13935,7 +13937,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13962,7 +13964,7 @@
    "lane": "editorial-director",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13989,7 +13991,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14016,7 +14018,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14049,7 +14051,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14103,13 +14105,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1024-261210234003)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14746,8 +14748,44 @@
    }
   ],
   "untyped": {
-   "count": 781,
+   "count": 787,
    "last_day": [
+    {
+     "record": 7550,
+     "ticket": 90,
+     "kind": "incident",
+     "words": "0182: ticket #90 · task #90 · 2026-12-10 23:40 UTC · A fetched batch answer (Dec 10, 23:34 UTC) not applied: no files o…"
+    },
+    {
+     "record": 7547,
+     "ticket": 716,
+     "kind": "incident",
+     "words": "R6: PM task call (716-261210233731) · task #716 · 2026-12-10 23:39 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7538,
+     "ticket": 747,
+     "kind": "incident",
+     "words": "R6: PM task call (747-261210233656) · task #747 · 2026-12-10 23:38 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7527,
+     "ticket": 721,
+     "kind": "incident",
+     "words": "R6: PM task call (721-261210233501) · task #721 · 2026-12-10 23:36 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7522,
+     "ticket": 716,
+     "kind": "incident",
+     "words": "R6: PM task call (716-261210233502) · task #716 · 2026-12-10 23:36 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7518,
+     "ticket": 747,
+     "kind": "incident",
+     "words": "R6: PM task call (747-261210233502) · task #747 · 2026-12-10 23:36 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 7510,
      "ticket": 817,
@@ -14831,42 +14869,6 @@
      "ticket": 139,
      "kind": "incident",
      "words": "R6: PM task call (139-261210232500) · task #139 · 2026-12-10 23:27 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7409,
-     "ticket": 838,
-     "kind": "incident",
-     "words": "R6: PM task call (838-261210232220) · task #838 · 2026-12-10 23:24 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7400,
-     "ticket": 139,
-     "kind": "incident",
-     "words": "R6: PM task call (139-261210232219) · task #139 · 2026-12-10 23:24 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7379,
-     "ticket": 957,
-     "kind": "incident",
-     "words": "R6: PM task call (957-261210232003) · task #957 · 2026-12-10 23:22 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7370,
-     "ticket": 956,
-     "kind": "incident",
-     "words": "R6: PM task call (956-261210232003) · task #956 · 2026-12-10 23:21 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7366,
-     "ticket": 956,
-     "kind": "incident",
-     "words": "0182: Batch (site) · task #956 · 2026-12-10 23:21 UTC · the submit stopped: nothing was sent · Claude is held: Didn't a…"
-    },
-    {
-     "record": 7363,
-     "ticket": 1012,
-     "kind": "incident",
-     "words": "R6: PM task call (1012-261210232004) · task #1012 · 2026-12-10 23:21 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -14892,13 +14894,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2840,
+   "agent": 2863,
    "escalation": 96,
    "substitution": 514,
    "person": 254,
    "governance": 117
   },
-  "agent_share": 0.823,
+  "agent_share": 0.824,
   "days": [
    {
     "day": "2026-11-27",
@@ -15006,7 +15008,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2573,
+    "agent": 2596,
     "escalation": 96,
     "substitution": 246,
     "person": 43,
@@ -15096,7 +15098,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2577,
+    "agent": 2600,
     "escalation": 46,
     "substitution": 355,
     "person": 100,
@@ -15497,7 +15499,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 2383,
+    "agent": 2406,
     "escalation": 46,
     "substitution": 172,
     "person": 32,
