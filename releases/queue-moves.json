@@ -3,14 +3,6 @@
   {
    "session": "PM task call (379-261210174002)",
    "id": 379,
-   "scope": "app/admin/Access.php, app/lib/Releases.php, app/lib/StagingPublish.php, app/lib/StagingSite.php, app/lib/ControlAlarms.php",
-   "build_brief": "Audit: scheduled jobs (Scheduler::JOBS/AUTO) reach Access::can() through Releases::can (StagingPublish publish/rollback, staging_publish_tick/releases_tick), StagingSite::canManage (staging_*_tick), ControlBoard/SystemStart::can (ControlAlarms, control_tick/system_start_tick), Blocks/Operations/Preflight::can. Access.php::can,who: with no staff session on the CLI who() is the Founder, so can() is true; add one explicit CLI-only helper (e.g. Access::cron(label)) that returns [true,''] only when PHP_SAPI==='cli' and records the job's name, never from the web, and keep can() refusing with no staff session off the CLI. Releases.php::can: replace the bare PHP_SAPI cli bypass with it (acts on what a person approved). StagingPublish.php and StagingSite.php::canManage: call it for the job path, canAs for any level-based check. ControlAlarms.php: its ControlBoard/SystemStart::can calls get the same job path. Test: apply session adds tools/access-tests/cron.php: lists each JOBS/AUTO caller of can(), checks the web with no staff login is refused and the CLI job passes. Follow-up: Operations/Preflight/Blocks web callers are already staff-gated; left out.",
-   "n": 2466,
-   "at": "2026-12-10T17:41:24Z"
-  },
-  {
-   "session": "PM task call (379-261210174002)",
-   "id": 379,
    "record": {
     "kind": "files",
     "body": "app/admin/Access.php, app/lib/Releases.php, app/lib/StagingPublish.php, app/lib/StagingSite.php, app/lib/ControlAlarms.php",
@@ -4154,7 +4146,19 @@
    },
    "n": 2865,
    "at": "2026-12-10T19:01:51Z"
+  },
+  {
+   "session": "PM task call (237-261210190002)",
+   "id": 237,
+   "record": {
+    "kind": "end",
+    "body": "scope done",
+    "role": "PM task call",
+    "cost_usd": 0.4
+   },
+   "n": 2866,
+   "at": "2026-12-10T19:01:54Z"
   }
  ],
- "last_n": 2865
+ "last_n": 2866
 }
