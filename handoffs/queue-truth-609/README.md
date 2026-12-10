@@ -69,3 +69,16 @@ ended sessions): Working now needs activity.
 - A stored reason ("Still missing…") must be rewritten by the events that change it, or computed when read; never left.
 - `GaugeTasks::gate` asks for design (a GitHub call) as a side effect: never call it from a read path.
 - `tools/queue-tests/queue-moves.php` no longer runs (symlinked libs: "Cannot declare class GaugeTasks"); it needs fixing.
+
+## Release 1 sent (session_01CXLi5k2xvnaQ5S51ohwK9B, 2026-12-10)
+
+`queue-truth-1.zip`, built on Sync 04:59 UTC (after #471 went Live); the patch applied clean; tests 44/44 and 17/17.
+Design reviewer (1280 and 390): approved after two fixes in `control-console.php`: a ticket's pill carries the whole state
+("Waiting on its scope") with only the detail after it, and a Working row's sub-line says "Needs its scope: …", never a
+second state. Also taken: Active rows being fixed say "Being fixed" (as the counts do); the late flag's date as the Due
+section shows it ("Dec 1, 2026"); "With Builder (…)" on a working ticket; one form "Urgent · a special request of …";
+the header counts "N on hold". Left for release 2 (the reviewer's minors): the editor's meanings indented alike at 390
+and its ~11px meaning text checked against brand.md's 4.5:1; the special-request label's bracket as helper text; a
+wrapped flag starting its line with "·"; the Due ✎ right-aligned (as before). Bench render scripts: the queue and the
+ticket page drawn from `queue_truth_db.php`'s database kept (its last DROP removed), the list served from
+`tv_cb_wq_list`, the ticket page inside `#cb-sp-wq .wqp-body` with the queue's styles.
