@@ -4,17 +4,6 @@
    "session": "PM task call (711-261210202002)",
    "id": 711,
    "record": {
-    "kind": "result",
-    "body": "Gate filled: goal, done-when, adr 0180,0182. Searched decisions/, handoffs/, live mirror (TeamRoster, ApprovalMatrix, team-console). Note: 0182's 2026-12-04 note says the fingerprint moves with rule changes; Done-when covers wording-only change.",
-    "role": "PM task call"
-   },
-   "n": 3258,
-   "at": "2026-12-10T20:21:30Z"
-  },
-  {
-   "session": "PM task call (711-261210202002)",
-   "id": 711,
-   "record": {
     "kind": "end",
     "body": "scope call done, no files changed",
     "role": "PM task call",
@@ -4235,7 +4224,15 @@
    },
    "n": 3657,
    "at": "2026-12-10T21:26:11Z"
+  },
+  {
+   "session": "PM task call (51-261210212502)",
+   "id": 51,
+   "scope": "app/admin/Access.php, app/lib/SystemStart.php, app/lib/Preflight.php, app/lib/ClientOrders.php, app/lib/StagingSite.php, app/lib/Releases.php",
+   "build_brief": "1) app/admin/Access.php::who,can,canAs: with no staff session on the CLI, who() stops reading the Founder; a scheduled job names its level once (new Access::actAs(level,dept) set in the script, cleared after) and can() then runs as canAs for it, never above executive. 2) app/lib/SystemStart.php::can, app/lib/Preflight.php::can, app/lib/ClientOrders.php::canRelease, app/lib/StagingSite.php::canManage: each CLI path gets a named level (executive for config.automation/config.preflight; staff-fin for release_unpaid; staging stays Founder-only so a job is refused). 3) app/lib/Releases.php::can: drop the PHP_SAPI==='cli' => true shortcut; a job passes only its named level, and the four perms stay Founder-only unless Permissions grants. 4) Audit list for the ticket record: every Scheduler::AUTO script (e.g. system_start_tick, preflight_tick, releases_tick, staging_*_tick, work_orders_tick, qb_orders_tick, team_tick) that reaches an Access::can caller, each with its level; Pulse, Operations, Blocks, VendorBills, ControlBoard, RecordFiles are admin-page callers, left as is. 5) Test (apply session adds tools/ one, e.g. access-cron-tests): Access::$cliTest=true with no session gives can()=false; actAs('executive','') passes config.preflight but refuses config.staging; Releases::can refuses with no named level. Follow-up: callers in lib/Pulse.php and admin consoles via cron paths if the audit finds any.",
+   "n": 3658,
+   "at": "2026-12-10T21:26:14Z"
   }
  ],
- "last_n": 3657
+ "last_n": 3658
 }
