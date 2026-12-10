@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T23:15:28.730Z",
+ "at": "2026-12-10T23:16:44.933Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -9112,8 +9112,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (833-261210231501)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 23:16 UTC: PM task call (833-261210231501) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -9145,8 +9145,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (834-261210231501)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 23:16 UTC: PM task call (834-261210231501) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -12366,18 +12366,38 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (958-261210231210)",
-   "returned": "Returned to the queue Dec 10, 23:12 UTC: PM task call (958-261210231002) was silent on it.",
+   "session": "PM task call (958-261210231609)",
+   "returned": "Returned to the queue Dec 10, 23:15 UTC: PM task call (958-261210231210) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 958 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/958/958-261210231210-1280.png design/mockups/958/958-261210231210-390.png design/mockups/958/958-261210231210.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 958 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/958/958-261210231210-1280.png design/mockups/958/958-261210231210-390.png design/mockups/958/958-261210231210.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 958 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/958/958-261210231210-1280.png design/mockups/958/958-261210231210-390.png design/mockups/958/958-261210231210.html) for the simplicity veto and the brand's voice; record it: queue.py design 958 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/958/958-261210231210-1280.png design/mockups/958/958-261210231210-390.png design/mockups/958/958-261210231210.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 958 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/958/958-261210231210-1280.png design/mockups/958/958-261210231210-390.png design/mockups/958/958-261210231210.html) for the admin page as staff see it; record it: queue.py design 958 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -14645,8 +14665,26 @@
    }
   ],
   "untyped": {
-   "count": 763,
+   "count": 766,
    "last_day": [
+    {
+     "record": 7337,
+     "ticket": 834,
+     "kind": "incident",
+     "words": "R6: PM task call (834-261210231501) · task #834 · 2026-12-10 23:16 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7330,
+     "ticket": 833,
+     "kind": "incident",
+     "words": "R6: PM task call (833-261210231501) · task #833 · 2026-12-10 23:16 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7324,
+     "ticket": 958,
+     "kind": "incident",
+     "words": "R6: PM task call (958-261210231210) · task #958 · 2026-12-10 23:15 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 7307,
      "ticket": 957,
@@ -14748,24 +14786,6 @@
      "ticket": 704,
      "kind": "outcome",
      "words": "Task call 704-261210225705: done · mockup revised (tag wraps at 390, \"Nothing to send\" row dropped from log, Run now on…"
-    },
-    {
-     "record": 7232,
-     "ticket": 879,
-     "kind": "incident",
-     "words": "R6: PM task call (879-261210225736) · task #879 · 2026-12-10 22:59 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7227,
-     "ticket": 704,
-     "kind": "incident",
-     "words": "R6: PM task call (704-261210225705) · task #704 · 2026-12-10 22:59 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7219,
-     "ticket": 705,
-     "kind": "incident",
-     "words": "R6: PM task call (705-261210225610) · task #705 · 2026-12-10 22:57 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -14791,11 +14811,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2713,
+   "agent": 2720,
    "escalation": 96,
    "substitution": 505,
    "person": 254,
-   "governance": 116
+   "governance": 117
   },
   "agent_share": 0.819,
   "days": [
@@ -14905,11 +14925,11 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2446,
+    "agent": 2453,
     "escalation": 96,
     "substitution": 237,
     "person": 43,
-    "governance": 107
+    "governance": 108
    }
   ],
   "roles": [
@@ -14995,11 +15015,11 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2452,
+    "agent": 2459,
     "escalation": 46,
     "substitution": 346,
     "person": 100,
-    "governance": 56
+    "governance": 57
    },
    {
     "role": "Release & QA Engineering Lead",
@@ -15396,11 +15416,11 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 2258,
+    "agent": 2265,
     "escalation": 46,
     "substitution": 163,
     "person": 32,
-    "governance": 49
+    "governance": 50
    },
    {
     "day": "2026-12-10",
