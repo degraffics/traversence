@@ -259,6 +259,63 @@
    "expires": "2026-12-10T13:50:32Z",
    "release": "corrections-1.zip",
    "callers": {}
+  },
+  {
+   "path": "app/admin/sections.php",
+   "functions": [
+    "tv_admin_mod_dbupdates"
+   ],
+   "kind": "change",
+   "session": "42-261210095556",
+   "why": "release r42-migration-log-only.zip",
+   "since": "2026-12-10T09:57:53Z",
+   "expires": "2026-12-10T13:57:53Z",
+   "release": "r42-migration-log-only.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/DbUpdates.php",
+   "functions": [
+    "all",
+    "autoRun",
+    "ranAlready"
+   ],
+   "kind": "change",
+   "session": "42-261210095556",
+   "why": "release r42-migration-log-only.zip",
+   "since": "2026-12-10T09:57:53Z",
+   "expires": "2026-12-10T13:57:53Z",
+   "release": "r42-migration-log-only.zip",
+   "callers": {
+    "autoRun": [
+     "app/admin/sections.php",
+     "app/lib/Preflight.php",
+     "app/lib/Releases.php",
+     "app/lib/Scheduler.php",
+     "app/lib/SystemStart.php",
+     "website/api/staging-updates.php"
+    ],
+    "all": [
+     "app/admin/sections.php",
+     "app/lib/Operations.php",
+     "app/lib/Preflight.php",
+     "app/lib/SystemStart.php"
+    ],
+    "ranAlready": [
+     "app/lib/Releases.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/DbCopies.php",
+   "functions": [],
+   "kind": "add",
+   "session": "42-261210095556",
+   "why": "release r42-migration-log-only.zip",
+   "since": "2026-12-10T09:57:53Z",
+   "expires": "2026-12-10T13:57:53Z",
+   "release": "r42-migration-log-only.zip",
+   "callers": {}
   }
  ],
  "lapsed": [
