@@ -3,14 +3,6 @@
   {
    "session": "PM task call (708-261210201502)",
    "id": 708,
-   "scope": "app/lib/ReleaseWatch.php::check,markDelivery, app/lib/DocsRepo.php::saveDelivery",
-   "build_brief": "Answer to the draft's question: the record is deliveries/<zip stem>.json (zip name WITHOUT '.zip', e.g. deliveries/0175-paused.json); top-level keys zip, built_on, recorded, note, status (pending|partial|live), live_in (string), files = map path -> {sha256, live:bool} (a map, never a list; see deliveries.py lines 39, 98-106). Strip a trailing '.zip' from zip_name before building the path; a missing record is a no-op.\nDocsRepo::saveDelivery (new, beside saveRecord): accepts only deliveries/<stem>.json (flat, no '..'), reuses putFile.\nReleaseWatch::check: in the no-mismatch branch (all files compared, none skipped/unread, not staging) call new private markDelivery after the 'checked' state is saved.\nReleaseWatch::markDelivery (new, beside check): read the record fresh via DocsRepo::now; if status is not 'live', set every files[path].live=true, status 'live', live_in 'Release #<id> (byte-checked by the site, sync <sha7>)'; save via saveDelivery. Best effort: errors are error_log'd and noted, never block the check; deliveries.py verify stays the backstop and must accept a record already live (it skips status live).\nOnly files whose sha256 matches the byte-checked file may be marked live; a record listing a file the check did not compare stays unchanged.\nTest (apply session adds, under tools/): a PHP/py test with a fake record in the shape above: all-ok marks live; skipped/unread/staging/missing record/already-live leave it unchanged; saveDelivery rejects subfolders and '..'. faq.md: no visitor-facing change. Follow-up: none.",
-   "n": 3218,
-   "at": "2026-12-10T20:16:22Z"
-  },
-  {
-   "session": "PM task call (708-261210201502)",
-   "id": 708,
    "record": {
     "kind": "files",
     "body": "app/lib/ReleaseWatch.php, app/lib/DocsRepo.php",
@@ -4235,7 +4227,18 @@
    },
    "n": 3617,
    "at": "2026-12-10T21:21:30Z"
+  },
+  {
+   "session": "PM task call (920-261210212003)",
+   "id": 920,
+   "record": {
+    "kind": "result",
+    "body": "Scope and brief set via queue.py plan; no code drafted",
+    "role": "PM task call"
+   },
+   "n": 3618,
+   "at": "2026-12-10T21:21:31Z"
   }
  ],
- "last_n": 3617
+ "last_n": 3618
 }
