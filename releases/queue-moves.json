@@ -3,14 +3,6 @@
   {
    "session": "PM task call (6-261210002003)",
    "id": 6,
-   "scope": "app/admin/manifests.php, app/lib/PaidLedger.php, app/admin/paid-ledger-console.php",
-   "build_brief": "1) app/admin/manifests.php (24KB): add a 'paidledger' section (Ledger) to the config module beside 'register' and 'costs', html renderer tv_admin_mod_paid_ledger, plus one require_once of the new console file at the top (so the 265KB sections.php and 114KB operations-console.php stay untouched).\n2) app/lib/PaidLedger.php (new): PaidLedger::rows(PDO) builds one row per paid account from Operations::register() (caps, cost this month, provider/source words) and Operations::costs() (services spend, plans); fields service, cap, spend, bills (link to the service's billing page from OutsideServices), source ('our count', 'the bill', '.env cap'); each service in its own try so one unreadable row never blanks the table; no duplicate figures, Services::PLANS reused for flat plans; 'paid' = a service with a cap, plan or spend.\n3) app/admin/paid-ledger-console.php (new): tv_admin_mod_paid_ledger(PDO) draws the rows as a table (cards at 390 with tv-bleed, no sideways scroll, brand SVG icons, Bills as an outbound link with data-out), an empty state, and a Copy-by-section hook; read-only, no money moves (R29). PHP 8.0 safe (R37).\nTest: the apply session adds tools/control-board-tests/paid-ledger-test.php: every service in OutsideServices::COMPANIES with a cap, plan or spend appears once; a throwing service leaves the other rows; manifests names the renderer.\nFollow-up (not this release): faq.md entry (524KB file, add by short patch in a later ticket part), and a live-read of the tab.",
-   "n": 1327,
-   "at": "2026-12-10T00:21:13Z"
-  },
-  {
-   "session": "PM task call (6-261210002003)",
-   "id": 6,
    "record": {
     "kind": "files",
     "body": "app/admin/manifests.php, app/lib/PaidLedger.php, app/admin/paid-ledger-console.php",
@@ -4270,7 +4262,18 @@
    },
    "n": 1726,
    "at": "2026-12-10T06:57:05Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 6,
+   "record": {
+    "kind": "decision",
+    "body": "Draft review: returned \u2014 site-draft-6-r2: the bill link is wrong. OutsideServices::COMPANIES[$k][3] is a list of [label, url] pairs (e.g. cloudflare: [['Dashboard', \u2026], ['R2 buckets', \u2026], ['Turnstile', \u2026], ['Billing', 'https://dash.cloudflare.com/?to=/:account/billing']]), not a string, so is_string($co[3]) is always false and every row would read 'No bill link' / 'Our count only'. Take the url of the pair labelled 'Billing' (none: 'No bill link'). Also: the register's 'provider' is the words 'Our count only\u2026' (Operations.php ~348), not a provider's name, so Source should say 'Their bill' when a Billing link exists and 'Our count only' otherwise. Checked as right: Operations::register/costs()['services']/num exist; manifests' 'costs' line matches; operations-console.php is loaded by sections.php. The tab is visible: the apply session gets the Design reviewer's look at 1280 and 390 (R7).",
+    "role": "CEO"
+   },
+   "n": 1727,
+   "at": "2026-12-10T06:57:21Z"
   }
  ],
- "last_n": 1726
+ "last_n": 1727
 }
