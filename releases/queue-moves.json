@@ -4,17 +4,6 @@
    "session": "PM task call (14-261210001504)",
    "id": 14,
    "record": {
-    "kind": "question",
-    "body": "Split the ticket: the Delivery line is read inside ClientOrders::boardState (lines ~989-1080 of app/lib/ClientOrders.php, 245910 bytes) and shown by website/admin/client-order.php (318315 bytes); no smaller file can hold that read. Suggest: (A) release 1 = new app/lib/OrderLegs.php (leg reader: vendor leg until WorkOrders::receive, then client leg; destination rule) + WorkOrders.php (66570 bytes) changeHow() and the vendor email text, tested by a new tools/order-tests file; (B) release 2 = a ~10-line hook in boardState delivery branch only, with the apply session given just that function's range (not the whole file) and client-order.php lines ~688-738 and ~823 for the Delivery line menu. Or the PM names the functions to carry (boardState 989-1080, delivery 2149) instead of whole files.",
-    "role": "PM task call"
-   },
-   "n": 1310,
-   "at": "2026-12-10T00:16:15Z"
-  },
-  {
-   "session": "PM task call (14-261210001504)",
-   "id": 14,
-   "record": {
     "kind": "files",
     "body": "read only: app/lib/ClientOrders.php, app/lib/WorkOrders.php, website/admin/client-order.php",
     "role": "PM task call"
@@ -4278,7 +4267,18 @@
    },
    "n": 1709,
    "at": "2026-12-10T06:41:48Z"
+  },
+  {
+   "session": "PM task call (374-261210064002)",
+   "id": 374,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 374-261210064002: done \u00b7 scope app/lib/Releases.php::rule2,agentGate,tier4Review,tier4Gate,ticketTier and the brief recorded on #374 via queue.py plan (cost $0.15) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48489199141",
+    "role": "PM task call"
+   },
+   "n": 1710,
+   "at": "2026-12-10T06:42:02Z"
   }
  ],
- "last_n": 1709
+ "last_n": 1710
 }
