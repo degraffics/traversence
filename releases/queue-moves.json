@@ -3,14 +3,6 @@
   {
    "session": "PM task call (86-261210185503)",
    "id": 86,
-   "scope": "website/api/search_listings.php, website/directory/index.php, app/migrations/2026121001_directory_filter_indexes.php",
-   "build_brief": "Get Local at ~10,000 rows. api/search_listings.php: the page's COUNT(*) and the facet queries (kinds, towns, up to 3 more scans of the same subquery) run once per request; cache the facet block per (q, place, has/open) for a short time and skip the loose-fallback recount when strict total is enough; keep per_page cap 100 and LIMIT/OFFSET; fetch only the page's ids then rows (already so). directory/index.php: Table view column filters (TF/TS, paintTable rows filter+sort) re-run over S.items on every keystroke: debounce the column-menu search (~150ms), build each column's value list/counts once per paint and not per open, and cap rows painted (Show more adds the next) so 10,000 loaded rows never render at once; Refine toggles/Sort refetch with the existing seq guard. New migration app/migrations/2026121001_directory_filter_indexes.php: guarded (information_schema, safe twice, no IF NOT EXISTS in ALTER) indexes for the columns the finder filters and sorts on (category_id, city, is_suppressed) on the listing source table; find its database first (DataMove::GROUPS). Test the apply session adds: a tools/search-tests/ script seeding 10,000 listings and asserting the API answers a filtered page in under 1s and the Table view paints the capped rows. Follow-up (not here): a map-pin query at 10,000 (MAX_PINS).",
-   "n": 2834,
-   "at": "2026-12-10T18:56:50Z"
-  },
-  {
-   "session": "PM task call (86-261210185503)",
-   "id": 86,
    "record": {
     "kind": "files",
     "body": "website/api/search_listings.php, website/directory/index.php, app/migrations/2026121001_directory_filter_indexes.php (new)",
@@ -4241,7 +4233,18 @@
    },
    "n": 3233,
    "at": "2026-12-10T20:17:06Z"
+  },
+  {
+   "session": "PM task call (162-261210201521)",
+   "id": 162,
+   "record": {
+    "kind": "start",
+    "body": "design review of mockup 162-261210201220",
+    "role": "PM task call"
+   },
+   "n": 3234,
+   "at": "2026-12-10T20:17:08Z"
   }
  ],
- "last_n": 3233
+ "last_n": 3234
 }
