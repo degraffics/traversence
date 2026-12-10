@@ -1,21 +1,6 @@
 {
  "moves": [
   {
-   "id": 218,
-   "record": {
-    "kind": "result",
-    "body": "Batch msgbatch_01FN5s7bvb7SHK8WXrBZRiEz ended 2026-12-04T03:44:32.314836+00:00. Cost for this ticket's jobs: $0.0139. BLANK: 0.\nOutput: research/ai-results/0182-releases/rqa-r0/rqa-t4-ba-retake-426-recheck.md.\n[rqa-t4-ba-retake-426-recheck] VERDICT: PASS\n\nPass:\n- BeforeAfter.php:retake, once-only order. `REPLACE INTO site_release_settings ('ba-retake:<id>', run)` is written before `decideFn` or `Releases::checkedByAdvocates`, and the no-item branch reaches that same line, so a throwing decision on a no-item release cannot repeat. retake-410.php now has the case (a throwing decision on a no-item release run 3 times, one decide, 18/18). This closes my fix 1.\n- BeforeAfter.php:waiting, the whole read sits in `try { ... } catch (Throwable $x) {}` and returns `[]` on failure. A failed read therefore cannot abort retake(). The `[]` fal"
-   },
-   "spend": {
-    "channel": "batch",
-    "usd": 0.0139,
-    "note": "batch msgbatch_01FN5s7bvb7SHK8WXrBZRiEz"
-   },
-   "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
-   "n": 1028,
-   "at": "2026-12-04T03:44:39Z"
-  },
-  {
    "session": "Release & QA Engineering Lead (Tier 4, system agent, batch msgbatch_01FN5s7bvb7S",
    "id": 218,
    "record": {
@@ -4278,7 +4263,18 @@
    },
    "n": 1427,
    "at": "2026-12-10T00:46:56Z"
+  },
+  {
+   "session": "PM task call (374-261210004504)",
+   "id": 374,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 374-261210004504: done \u00b7 scope (app/lib/Releases.php by function) and build brief recorded on #374 via queue.py plan (cost $0.11) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48442505281",
+    "role": "PM task call"
+   },
+   "n": 1428,
+   "at": "2026-12-10T00:47:22Z"
   }
  ],
- "last_n": 1427
+ "last_n": 1428
 }
