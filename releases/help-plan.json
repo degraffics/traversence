@@ -614,6 +614,141 @@
     "website/api (the queue export)",
     "app/lib/QuickBooksPay.php"
    ]
+  },
+  {
+   "group": "G17",
+   "name": "A planning call that ends on its one precise question is recorded as a failed call and raises a help request",
+   "tickets": [
+    84,
+    86,
+    199,
+    222,
+    224,
+    637,
+    702,
+    752,
+    753,
+    761,
+    800,
+    801,
+    802,
+    864
+   ],
+   "also": [],
+   "cause": "TaskCall.php 563 (collect) and 574 (scope) tell the call: record one question \"and end with RESULT: fail\". outcome() (TaskCall.php 622-640) records every non-done call as an incident and a \"Help request: task call ... ended (failed)\", though line 603 names \"one precise question\" as a scope call's result and gateUnmet (642-652) accepts a question as its evidence. So 14 calls that did their job (gate filled, the open point asked of its decider) became 15 help requests, and a second one escalates (helpWords, MAX_FAILS).",
+   "verified": "verified in the live mirror (Sync 2026-12-10 17:26 UTC) and in each call's moves (releases/round2.tickets)",
+   "fix": "The scope brief (574) and the collect brief (563) end \"RESULT: pass\" when the call recorded its one question (the question is the result, as 603 and gateUnmet say); outcome() raises no incident and no help request for it, and the question stays open for the decider it names (the PM routes it by tier). A collect call on a ticket that touches no site file (#761, #801) says so in its question and the PM closes by records (G8).",
+   "tier": null,
+   "size": "one short session: two brief lines and a test; TaskCall.php is claimed by G4's whole-file release (releases/checkouts.json), so it goes in after G4's release (or folded into it); same file and function as G15 (outcome): one TaskCall session after G4's release takes G15, G17 and G20 together",
+   "files": [
+    "app/lib/TaskCall.php::briefFrom,outcome"
+   ],
+   "decisions": [
+    "decisions/0182 §2.4",
+    "#628 R3 (TaskCall.php 603, 628-652)",
+    "CEO ruling on #678 (move 2000: a wait is not a failure)",
+    "R3a"
+   ],
+   "existing_tickets": [
+    628,
+    678,
+    160
+   ],
+   "done_check": "A scope call that records one question ends pass, with no incident and no \"Help request: task call\" row (a test in tools/queue-dispatch-tests); build-requests.json shows none of the 14 with a new failed-call help request after the release.",
+   "returns_to_pm": "Answer the 15 open help requests on these tickets citing the release; each ticket's open question goes to its decider (G18, G19, G6, G8, G13).",
+   "state": "open: found by Help intake r2 (session_01CXLi5ij1f15yiKegULrDkc)",
+   "order": 17
+  },
+  {
+   "group": "G18",
+   "name": "The R5 link question: \"which Launch Checklist item does this tick?\" is already ruled",
+   "tickets": [
+    84,
+    86,
+    199,
+    637,
+    702,
+    752,
+    753
+   ],
+   "also": [
+    800
+   ],
+   "cause": "Seven scope calls asked which Launch Checklist item the ticket ticks (CLAUDE.md R5's wording). Jason ruled 2026-12-10 (#628 move 1990, point 3): \"Agents process any ticket under their role and responsibility; no queue filter (launch-only or otherwise) limits what they take.\" Each goal already states its indirect link, which R5 allows.",
+   "verified": "verified from move 1990 and each call's question record",
+   "fix": "The ADR manager answers each R5 question \"already set: Jason's ruling of 2026-12-10, #628 move 1990 (3)\", and the CEO records R5's wording against that ruling (R20: his stated direction is the ruling; \"Suggest a change to CLAUDE.md R5\"). The second questions go to their deciders: #86 the response time at 10,000 rows (UI/UX lane); #637 where run #1968's 5 checks are (the PM, from the run log); #702 whether it confirms #612's build (the PM; handoffs/612-corrections.md); #752 who clears the stale #372 delivery record (Release and QA lead).",
+   "tier": null,
+   "size": "no build session: records (the ADR manager and the PM)",
+   "files": [],
+   "decisions": [
+    "#628 move 1990 (3)",
+    "CLAUDE.md R5, R20",
+    "decisions/0181 §2"
+   ],
+   "existing_tickets": [
+    191,
+    750
+   ],
+   "done_check": "Each of the seven carries the ADR manager's \"already set\" answer and its second question answered or routed; none waits on an R5 link.",
+   "returns_to_pm": "The PM starts each ticket's next gate step (design or approve).",
+   "state": "open: found by Help intake r2 (session_01CXLi5ij1f15yiKegULrDkc)",
+   "order": 18
+  },
+  {
+   "group": "G19",
+   "name": "Two security drafts wait on a Tier 4 security answer",
+   "tickets": [
+    222,
+    224
+   ],
+   "also": [
+    227
+   ],
+   "cause": "#222: which mechanism forces the password reset after an email revert; revert.php's comment contradicts itself and no decision sets it (decisions/0012 names only email_revert and session_version); options (a) a must_reset flag at login, (b) invalidate password_hash and send the forgot-password link, (c) session invalidation only and the comment corrected; sequence after #227 (same file). #224: the site's CSRF token source and the client script that sends the suggestion x (draft f05 lists both as unverified); the live mirror's search.php 67-70 still blocks on a GET with no token.",
+   "verified": "verified from the calls' questions (moves 2523, 2531) and the live mirror's website/api/search.php 67-70",
+   "fix": "The Tier 4 security executive records #222's choice as \"Suggest a change to decisions/0012\" (and its tier), and confirms #224's token source and script from the live code; then each draft is applied.",
+   "tier": 4,
+   "size": "no build session until the answers; then each ticket's own apply",
+   "files": [],
+   "decisions": [
+    "decisions/0012",
+    "decisions/0063 §3",
+    "decisions/0180 §4 (high-risk auth)",
+    "R20"
+   ],
+   "existing_tickets": [
+    227
+   ],
+   "done_check": "Both tickets carry the Tier 4 answer and their next apply call starts.",
+   "returns_to_pm": "The answer record on each ticket.",
+   "state": "open: found by Help intake r2 (session_01CXLi5ij1f15yiKegULrDkc)",
+   "order": 19
+  },
+  {
+   "group": "G20",
+   "name": "An apply call starts on a ticket the fence holds for the Founder, then send.py refuses it",
+   "tickets": [
+    220
+   ],
+   "also": [],
+   "cause": "send.py fence_check refuses a zip whose ticket's brief_to is \"founder\" (send.py 114-115), set by TeamRunner::briefFor when the change reaches a public page or a front: setting exists (TeamRunner.php 418-424). TaskCall never checks briefFor before an apply (no \"founder\" or fence check in TaskCall.php), and send.py checks the fence only when --team-ticket is passed (send.py 176-177): 43 tickets carry brief_to \"founder\" in build-requests.json, and #370 (brief_to founder) went live as #506 while #220 was refused.",
+   "verified": "verified in send.py, the live mirror's TeamRunner.php and TaskCall.php, and build-requests.json at 17:55 UTC; whether #220's files (Preflight.php, ControlAlarms.php, Vectors.php) reach a public page is unverified (reach.py not run)",
+   "fix": "One rule for both ends: TaskCall::decide starts no apply while briefFor is \"founder\" (the ticket's next step is the Founder's brief, said on it), and the apply brief always passes --team-ticket so the fence is checked the same way for every agent's release. For #220: run reach.py on its three files; if none reaches a public page, its front: setting (or frontOf's reading) is wrong and is cleared on that evidence.",
+   "tier": 3,
+   "size": "one short session (TaskCall.php after G4's claim; the apply brief line); same file and function as G15 (outcome): one TaskCall session after G4's release takes G15, G17 and G20 together",
+   "files": [
+    "app/lib/TaskCall.php::decide,briefFrom",
+    "tools/page-audit/reach.py (read only)"
+   ],
+   "decisions": [
+    "decisions/0179 note \"agents work on the backend first\" (P3-6)",
+    "decisions/0182 §2"
+   ],
+   "existing_tickets": [],
+   "done_check": "No apply call starts on a ticket whose brief_to is \"founder\"; every agent apply is fence-checked; #220 is either sent or held for the Founder with its reason.",
+   "returns_to_pm": "Answer #220's help request with the reach result.",
+   "state": "open: found by Help intake r2 (session_01CXLi5ij1f15yiKegULrDkc)",
+   "order": 20
   }
  ],
  "tickets": [
@@ -2273,5 +2408,184 @@
    "note": "needs the open alarm key",
    "still_open": true
   }
- ]
+ ],
+ "round2": {
+  "at": "2026-12-10",
+  "by": "Help intake r2 (session_01CXLi5ij1f15yiKegULrDkc)",
+  "ticket": 628,
+  "source": "site-audit/results/build-requests.json at 2026-12-10T17:55:29.418Z (27 tickets with help); releases/queue-moves.json (moves 1616-2561) and its history on main; live mirror degraffics/traverse-3way-sync Sync 2026-12-10 17:26 UTC",
+  "direction": "The CEO (session_01CXLi5ikaekh9wqHbiZfE3e), 2026-12-10 ~18:00 UTC, on Jason's direction (#628 move 2002): round 2 of the intake.",
+  "counts": {
+   "machinery": 1,
+   "Done when not observable": 4,
+   "stale draft": 4,
+   "real failure": 2,
+   "other": 16
+  },
+  "covered_by": "the R5 builder (session_01CXLi5hn9dYXJwpnmMNrRTn): machinery as a help request, the bench DB, the sandbox and queue.json gaps, the stale-draft redraft (#504 live 17:25 UTC); not rebuilt here; its groups G15 (the stale-apply and unreachable-site hook) and G16 (the verify can observe: sandbox check, queue export)",
+  "tickets": [
+   {
+    "ticket": 4,
+    "cause": "stale draft",
+    "where": "covered (G15)",
+    "evidence": "apply 4-261210163002: control-console.php fingerprint 4260eb45 in draft vs live 21d20668 (moves 2118-2124); the R5 builder (session_01CXLi5hn9dYXJwpnmMNrRTn), release #504 draft-stale-628 live 17:25 UTC redrafts a stale apply"
+   },
+   {
+    "ticket": 6,
+    "cause": "machinery",
+    "where": "covered",
+    "evidence": "apply 6-261210170503: applied and zip-checked, PR create failed twice (GitHub GraphQL error); paid-ledger-6.zip on branch claude/paid-ledger-6 (0fd7505), not in main, no PR (moves 2265-2291); test unrun (needs the app database); the R5 builder (session_01CXLi5hn9dYXJwpnmMNrRTn) (land.py lands an apply's release)"
+   },
+   {
+    "ticket": 21,
+    "cause": "Done when not observable",
+    "where": "covered (G16)",
+    "evidence": "verify 21-261210172345: code in the mirror; \"confirmed in the sandbox\" not shown, queue.json has no release record or Live time for vendor-default-category-21.zip (moves 2420-2423); the R5 builder (session_01CXLi5hn9dYXJwpnmMNrRTn)"
+   },
+   {
+    "ticket": 22,
+    "cause": "other",
+    "where": "G8",
+    "evidence": "stall help request (run #2546), not a task call: #22 shipped as release #485; the CEO's ruling (move 1968) narrows its Done when and says the PM edits it and closes #22 on the evidence recorded"
+   },
+   {
+    "ticket": 42,
+    "cause": "Done when not observable",
+    "where": "covered (G16)",
+    "evidence": "verify 42-261210164725: code and the 0162 note live; #284's bench case could not run (no database) (moves 2141-2163); the R5 builder (session_01CXLi5hn9dYXJwpnmMNrRTn)"
+   },
+   {
+    "ticket": 84,
+    "cause": "other",
+    "where": "G17, G18",
+    "evidence": "scope 84-261210174002: goal and Done when recorded; one question (which Launch Checklist item, or a live harm the PM accepts; the 0.1 CLS target is the ticket's own) ended the call \"fail\" (moves 2463-2494)"
+   },
+   {
+    "ticket": 86,
+    "cause": "other",
+    "where": "G17, G18",
+    "evidence": "scope 86-261210172002: goal and decisions 0058, 0181 recorded; question: Launch Checklist item, and the response time that counts at 10,000 rows (moves 2341-2366)"
+   },
+   {
+    "ticket": 199,
+    "cause": "other",
+    "where": "G17, G18",
+    "evidence": "scope 199-261210171501: goal, Done when, decisions 0171, 0180, 0182 recorded; question: the Launch Checklist item or R5 live-harm link (moves 2318-2338)"
+   },
+   {
+    "ticket": 220,
+    "cause": "other",
+    "where": "G20",
+    "evidence": "apply 220-261210175210: draft applied, lint clean; send.py refused at the fence: \"brief waits for the Founder (front end, behind the fence)\" (send.py:114-115); claims returned (moves 2556-2561)"
+   },
+   {
+    "ticket": 222,
+    "cause": "other",
+    "where": "G17, G19",
+    "evidence": "scope 222-261210175002: goal and decisions 0012, 0181 recorded; question: which mechanism forces the reset after an email revert (no decision sets it; Suggest a change to decisions/0012), Tier 4 security; sequence after #227 (moves 2517-2540)"
+   },
+   {
+    "ticket": 224,
+    "cause": "other",
+    "where": "G17, G19",
+    "evidence": "scope 224-261210175002: goal and decisions 0063, 0181 recorded; question: the site's CSRF token source and the client script that sends the suggestion x, needed to ship draft f05 (moves 2519-2549)"
+   },
+   {
+    "ticket": 367,
+    "cause": "Done when not observable",
+    "where": "covered",
+    "evidence": "verify 367-261210045852: collation check 7/7, release #469 live; the nightly pass and alarm 2061 not observable (moves 1616-1621); then back to Building (move 1621) and its fix is #372; the R5 builder (session_01CXLi5hn9dYXJwpnmMNrRTn); round-1 G7 and #678 (verify \"wait\", CEO move 2000)"
+   },
+   {
+    "ticket": 372,
+    "cause": "real failure",
+    "where": "answered",
+    "evidence": "apply 372-261210173419: draft applied (5 blocks, StagingSync.php and the migration); in-scope test tools/tests/staging-tests/collation.php fails 2 of 7 (it still asserts the old CONVERT(... USING utf8mb4) COLLATE comparisons); the draft changes no test; nothing sent (moves 2424-2434)"
+   },
+   {
+    "ticket": 373,
+    "cause": "stale draft",
+    "where": "covered",
+    "evidence": "escalation: 2 draft checks failed (questions or stale); the R5 builder (session_01CXLi5hn9dYXJwpnmMNrRTn) (#504 live) and round-1 G3"
+   },
+   {
+    "ticket": 637,
+    "cause": "other",
+    "where": "G17, G18",
+    "evidence": "scope 637-261210173502: goal, Done when, decisions 0180, 0182 recorded; question: the R5 link, and run #1968's 5 checks not found in the repository (moves 2427-2456)"
+   },
+   {
+    "ticket": 667,
+    "cause": "Done when not observable",
+    "where": "covered",
+    "evidence": "verify 667-261210054002: release #473 live, the nightly pass had not run since (moves 1630-1633); the R5 builder (session_01CXLi5hn9dYXJwpnmMNrRTn); round-1 G7 and #678"
+   },
+   {
+    "ticket": 702,
+    "cause": "other",
+    "where": "G17, G18",
+    "evidence": "scope 702-261210172002: gate filled; question: does #702 overlap #612's built work (handoffs/612-corrections.md), and which tier decides the 0145/0179 change (moves 2357-2381)"
+   },
+   {
+    "ticket": 744,
+    "cause": "real failure",
+    "where": "answered, G12",
+    "evidence": "verify 744-261210110458: Dispatcher.php and the dispatch jobs are live but default to measure mode; no switch to run, no cron-line removal, no Thresholds settings shown (moves 1896-1901, 1999)"
+   },
+   {
+    "ticket": 752,
+    "cause": "other",
+    "where": "G17, G18",
+    "evidence": "scope 752-261210172502: gate filled; question: the Launch Checklist item order 1 serves, and who clears the stale #372 delivery record (moves 2385-2416)"
+   },
+   {
+    "ticket": 753,
+    "cause": "other",
+    "where": "G17, G18",
+    "evidence": "scope 753-261210172502: gate filled; question: the R5 link (0182 names none) (moves 2383-2417)"
+   },
+   {
+    "ticket": 761,
+    "cause": "other",
+    "where": "G17, G8",
+    "evidence": "collect 761-261210172002 and 761-261210172502: no site file to name; #761 only unsticks #22 (moves 2344-2418)"
+   },
+   {
+    "ticket": 800,
+    "cause": "other",
+    "where": "G17, G8",
+    "evidence": "scope 800-261210165502: gate filled; question: are 0180's note of 2026-12-03 and the R20 check enough knowledge for incident #276 (R0) (moves 2238-2261)"
+   },
+   {
+    "ticket": 801,
+    "cause": "other",
+    "where": "G17, G8",
+    "evidence": "scope 801-261210165502 and plan 801-261210172503: gate filled; no site file; #278's lesson already set in R5, R20 and decisions/0180 (moves 2236-2259, 2384-2410)"
+   },
+   {
+    "ticket": 802,
+    "cause": "other",
+    "where": "G17, G6",
+    "evidence": "scope 802-261210165503: gate filled (Launch gate 5); question for the Founder: who the attorney is and the review date (moves 2237-2260)"
+   },
+   {
+    "ticket": 843,
+    "cause": "stale draft",
+    "where": "covered",
+    "evidence": "apply 843-261210132838: hunk 2 of StagingSync.php matches 0 times in the mirror (moves 1965-1969); the R5 builder (session_01CXLi5hn9dYXJwpnmMNrRTn) (#504)"
+   },
+   {
+    "ticket": 864,
+    "cause": "other",
+    "where": "G17, G13",
+    "evidence": "collect 864-261210103803: the ticket names only W3, not which alarm key stays down; question recorded (moves 1871-1885)"
+   },
+   {
+    "ticket": 891,
+    "cause": "stale draft",
+    "where": "covered (G15)",
+    "evidence": "apply 891-261210163003: TaskCall.php fingerprint 107ba334 in draft vs live e2db9acf (moves 2117-2123); the R5 builder (session_01CXLi5hn9dYXJwpnmMNrRTn) (#504)"
+   }
+  ]
+ }
 }
