@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "new": {
-    "gauge": "area:gate-security",
-    "what": "Hard boundary: sessions, agents and site code act only inside Traversence's own folders on the shared Bluehost account (public_html/traversence, the staging and trvgo.us folders). Every file action through CPanel.php / Fileman / StrayFolders refuses any other path, with a test; read-only listings of other folders report only. Other sites on the account (m2servcore.com and the website_* folders) ar",
-    "why": "Jason 2026-12-09: m2servcore.com is a completely separate site; a session nearly proposed retiring its folder",
-    "source": "",
-    "goal": "decisions/0182: the system runs the work (the PM in full command; progress Jason can see)",
-    "due_on": "2026-12-10"
-   },
-   "n": 1198,
-   "at": "2026-12-09T20:58:17Z"
-  },
-  {
    "session": "Session (session_01CXLi5j3qycV8L1GuJ4Cmio)",
    "what": "Identify the unused folders public_html/website_b4762934/ and public_html/website_b8a47050/ (outside the site's layout, R13; bots probe them in the error log) and retire them: a backup kept with Undo, then removed from the web root, through the site's cPanel API (R35), never by hand",
    "withdraw": "Withdrawn: other sites on the shared account are out of scope (Jason, 2026-12-09)",
@@ -4294,7 +4281,18 @@
    },
    "n": 1597,
    "at": "2026-12-10T01:50:06Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 367,
+   "record": {
+    "kind": "decision",
+    "body": "Tier 4 verdict (CEO, 0180 \u00a74 territory 2, major data mutations): pass (re-recorded with the CEO role; move 1596 carried no role). ALTER TABLE \u2026 CONVERT TO utf8mb4_unicode_ci only on StagingSync's own bookkeeping tables in the staging schema, rows kept, only where information_schema shows another collation (R34). No Founder ruling touched.",
+    "role": "CEO"
+   },
+   "n": 1598,
+   "at": "2026-12-10T02:21:25Z"
   }
  ],
- "last_n": 1597
+ "last_n": 1598
 }
