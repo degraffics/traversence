@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CFO reviewer (session_01CXLi5gZmy2b9eN4FmMnKCx)",
-   "id": 286,
-   "record": {
-    "kind": "decision",
-    "body": "Tier 4 (CFO): pass. Re-checked 5f0ace80: all seven fixed. handoffs/site-batch-286/build/app/lib/BatchRun.php:92 every row counts (refused = 0, possibly charged keeps its reserve), gmdate; :152-164 GET_LOCK around cap, duplicate and reserve, released in finally; :155-157 open-file guard; :167-172 only a 4xx books $0; :186-191 orphan 'sending' closed with reserve and incident; :196-198 tick claim; :274-276 settle guarded by status='sent'. Migration line 23 KEY ticket_file. Reserve-before-submit, $50 refusal, real-cost settle, apart from the $40, StagingGate::hold, ticket on every row, no real money (R29): pass. Note (not blocking): a refused file waits 10 minutes before it can be asked again.",
-    "role": ""
-   },
-   "n": 981,
-   "at": "2026-12-04T02:21:18Z"
-  },
-  {
    "id": 286,
    "ask": "For the CFO (4), through the PM: the Tier 4 money review of the site batch path (BatchRun, ai_batches ledger, batch_tick; handoffs/site-batch-286/build). The checks are 0180 \u00a76's batch-path note and the $50 a month limit (0180:306). The system's CFO step (TeamRunner 'tier4-money') does it, not a session.",
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
@@ -4313,7 +4302,15 @@
    },
    "n": 1380,
    "at": "2026-12-10T00:36:19Z"
+  },
+  {
+   "session": "PM task call (374-261210003502)",
+   "id": 374,
+   "scope": "app/lib/Releases.php::rule2,agentGate,tier4Review,tier4Gate,ticketTier",
+   "build_brief": "Today tier4Gate runs only when ReleaseKind::territory() names a territory, so a Tier 3-4 ticket with no territory file publishes unreviewed, and a recorded hold only holds. ReleaseKind.php needs no change. Releases.php: (1) new ticketTier(pdo, r) beside tier4Review: reads the wqticket:<id> ticket's tier from the queue task row, 0 when none or unreadable. (2) rule2 and agentGate: when territory is empty and ticketTier is 3 or 4, call tier4Gate with area 'tier' so it waits for the recorded verdict; TIER4_EXEC gets 'tier' => the ticket lane's executive (okRole accepts it). (3) tier4Review: add 'fail' to the verdict regex beside pass/hold/ruling. (4) tier4Gate: on verdict fail call withdrawAs(pdo, r, 0, 'Withdrawn by itself: its Tier 4 review failed') once (a withdrawn state is not re-withdrawn) and return the reason; pass and hold stay as they are. No money moves (R29). Test: the apply session adds tools/money-review-tests/tier4.php cases: Tier 4 ticket with no territory is held with no verdict, held on hold, goes on after pass by the right executive, and a fail withdraws it. Follow-up: none.",
+   "n": 1381,
+   "at": "2026-12-10T00:36:21Z"
   }
  ],
- "last_n": 1380
+ "last_n": 1381
 }
