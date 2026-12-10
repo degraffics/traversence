@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T23:40:28.369Z",
+ "at": "2026-12-10T23:43:14.195Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -592,6 +592,14 @@
    "tier": null,
    "offered_utc": "2026-12-10T23:30:02Z",
    "at_utc": "2026-12-10T22:20:07Z"
+  },
+  {
+   "id": 1024,
+   "what": "Tier 4 review of task #690: Every find and listing in its real area: duplicate areas merged with Undo (W15, 0170)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-10T23:42:24Z",
+   "at_utc": "2026-12-10T22:32:26Z"
   }
  ],
  "requests": [
@@ -4301,9 +4309,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #366: Tier 4 review of task #42: The migration runner: a data migration is never cleared as already there unrun\nWhy: Tier 4 review (decisions/0180 §4) of task #42: data, by the Chief Information Officer with the Chief Technology Officer. Its 5 checks are in the logbook under this ticket's number (run #121). (source: the CIO (Tier 4 review of task #42))\nGoal: Protects live data from a live harm: a row-writing migration cleared as already run when its tables exist (release #284's seed never ran). Tier 4 review of task #42, built in release #490 (decisions/0162 notes 2026-11-25 and 2026-12-10; review lane decisions/0180 §4).\nDone when: The Tier 4 review's 5 checks (logbook run #121) pass for task #42; DbUpdates counts a file as run only by its own db_updates_log entry and never clears a data file because its tables exist (DbCopies::writesData), checked in the live mirror's sync-app/.\nDecisions: 0162 Migrations at publish, copied first; leftovers after a rollback tracked and removed by release; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (366-261210234003)",
-   "returned": "Returned to the queue Dec 10, 20:12 UTC: PM task call (366-261210201001) was silent on it.",
+   "build_brief": "Live mirror already has the fix: DbUpdates::all() marks a file run only if its db_updates_log row is ok with the same sha1, else a fully-present data file is 'notrun' (DbCopies::writesData); ranAlready() returns false for data files with no log entry; the run loop's 'already exists' tolerance (~line 171) is skipped for data files. Draft: verify those three sites against the 5 checks of run #121; change only if a gap shows (e.g. a data file with checks cleared by tables alone, or log() capped at LIMIT 200 losing an older entry so a data file reruns/clears wrongly: query by file instead). DbCopies::writesData (changesData||seedsData) stays; confirm it covers UPDATE/DELETE/INSERT/REPLACE. Test the apply session adds: tools/migration-tests case with a seed file whose tables exist, no log entry -> state notrun, ranAlready false, then runs and logs; a schema-only file stays cleared. Follow-up: none.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 23:42 UTC: PM task call (366-261210234003) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -5876,18 +5884,38 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (721-261210233731)",
-   "returned": "Returned to the queue Dec 10, 23:36 UTC: PM task call (721-261210233501) was silent on it.",
+   "session": "PM task call (721-261210234301)",
+   "returned": "Returned to the queue Dec 10, 23:43 UTC: PM task call (721-261210234049) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390, all states A-F. Changes: (1) State F table at 390 breaks words mid-letter (Liste/d/phone, Sampl/e…, a new mockup with the changes the Simplicity Guardian (15) asked for: State A packs two paths (Send request, Or confirm by text) plus Check now and a 5-sentence paragraph on one c",
    "design_due": [
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 721 mockup --link \"…-1280.png …-390.png\""
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390, all states A-F. Changes: (1) State F table at 390 breaks words mid-letter (Liste/d/phone, Sampl/e, TV-482/1); on phone render each text row as a stacked card (R17: edge to edge, no sideways scroll), not a 6-column table. (2) State D shows 'Other ways to confirm' as an empty closed details: fill it or remove it. (3) State F failure line says the button stays off but the button is drawn active: draw it disabled in that state. (4) Rep-visit fields are drawn as plain text boxes: show the Gallery upload control (R31) and a Sales record picker."
+    },
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: State A packs two paths (Send request, Or confirm by text) plus Check now and a 5-sentence paragraph on one card. Changes: keep one next action visible; shorten the paragraph to: text the code from your listed number; we confirm within a minute; other senders go to our team. Move STOP/HELP to a small line. Drop 'Check now' if the page updates itself, else say why it is there. State C's three actions (wait, send request, meet an agent) should be one."
+    },
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: Voice mostly warm and plain. Changes: state C says 'meet with an agent' with no explanation or link: say what it means or drop it. State D 'Verify another way below' points to an empty section (dead end, R26). The 48 hours promise appears twice; state it once."
+    },
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Changes: (1) State A paragraph is too dense for the reading level; split into short lines. (2) Small type: .75rem and .8rem body text, and #8A7355 on cream is about 3.5:1, under 4.5:1: raise size to at least .875rem and darken the colour. (3) The check mark in 'Verified' is a text glyph; use the brand SVG icon. (4) 'Check now' and 'Verify by visit' are fine verbs; 'Texts to review' admin label should say what to do, e.g. 'Texts to match to a claim'."
+    },
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Admin Claims view: the 6-column table is unreadable at 390 (words split mid-letter), staff on a phone at a shop visit need stacked cards. Changes: (1) stack rows on phone with Verify/Contact/Dismiss as 30px icons with titles. (2) Show the empty state drawn, not only described. (3) Dismiss needs a way back (Undo) or a confirm via TvAsk.gate, and the Verify icon should show what it will do. (4) Rep-visit form: show the claim it belongs to and the Gallery upload."
     }
    ],
    "offered_utc": "",
@@ -9778,18 +9806,38 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (857-261210234002)",
-   "returned": "",
+   "session": "PM task call (857-261210234301)",
+   "returned": "Returned to the queue Dec 10, 23:42 UTC: PM task call (857-261210234002) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 857 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/857/857-261210234002-1280.png design/mockups/857/857-261210234002-390.png design/mockups/857/857-261210234002.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 857 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/857/857-261210234002-1280.png design/mockups/857/857-261210234002-390.png design/mockups/857/857-261210234002.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 857 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/857/857-261210234002-1280.png design/mockups/857/857-261210234002-390.png design/mockups/857/857-261210234002.html) for the simplicity veto and the brand's voice; record it: queue.py design 857 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/857/857-261210234002-1280.png design/mockups/857/857-261210234002-390.png design/mockups/857/857-261210234002.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 857 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/857/857-261210234002-1280.png design/mockups/857/857-261210234002-390.png design/mockups/857/857-261210234002.html) for the admin page as staff see it; record it: queue.py design 857 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -14102,18 +14150,18 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1024-261210234003)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 23:42 UTC: PM task call (1024-261210234003) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-10T23:42:24Z",
    "late": false
   },
   {
@@ -14748,8 +14796,38 @@
    }
   ],
   "untyped": {
-   "count": 787,
+   "count": 792,
    "last_day": [
+    {
+     "record": 7591,
+     "ticket": 721,
+     "kind": "incident",
+     "words": "R6: PM task call (721-261210234049) · task #721 · 2026-12-10 23:43 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7587,
+     "ticket": 857,
+     "kind": "incident",
+     "words": "R6: PM task call (857-261210234002) · task #857 · 2026-12-10 23:42 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7578,
+     "ticket": 1024,
+     "kind": "incident",
+     "words": "R6: PM task call (1024-261210234003) · task #1024 · 2026-12-10 23:42 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 7573,
+     "ticket": 366,
+     "kind": "incident",
+     "words": "R6: PM task call (366-261210234003) · task #366 · 2026-12-10 23:42 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7561,
+     "ticket": 721,
+     "kind": "incident",
+     "words": "R6: PM task call (721-261210233731) · task #721 · 2026-12-10 23:40 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 7550,
      "ticket": 90,
@@ -14839,36 +14917,6 @@
      "ticket": 139,
      "kind": "incident",
      "words": "R6: PM task call (139-261210232948) · task #139 · 2026-12-10 23:32 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7459,
-     "ticket": 838,
-     "kind": "incident",
-     "words": "R6: PM task call (838-261210232719) · task #838 · 2026-12-10 23:29 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7454,
-     "ticket": 139,
-     "kind": "incident",
-     "words": "R6: PM task call (139-261210232718) · task #139 · 2026-12-10 23:29 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7439,
-     "ticket": 1015,
-     "kind": "incident",
-     "words": "R6: PM task call (1015-261210232502) · task #1015 · 2026-12-10 23:27 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 7434,
-     "ticket": 838,
-     "kind": "incident",
-     "words": "R6: PM task call (838-261210232500) · task #838 · 2026-12-10 23:27 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7430,
-     "ticket": 139,
-     "kind": "incident",
-     "words": "R6: PM task call (139-261210232500) · task #139 · 2026-12-10 23:27 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -14894,13 +14942,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2863,
+   "agent": 2890,
    "escalation": 96,
    "substitution": 514,
    "person": 254,
    "governance": 117
   },
-  "agent_share": 0.824,
+  "agent_share": 0.826,
   "days": [
    {
     "day": "2026-11-27",
@@ -15008,7 +15056,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2596,
+    "agent": 2623,
     "escalation": 96,
     "substitution": 246,
     "person": 43,
@@ -15098,7 +15146,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2600,
+    "agent": 2627,
     "escalation": 46,
     "substitution": 355,
     "person": 100,
@@ -15499,7 +15547,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 2406,
+    "agent": 2433,
     "escalation": 46,
     "substitution": 172,
     "person": 32,
