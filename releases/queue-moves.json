@@ -2,13 +2,6 @@
  "moves": [
   {
    "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-   "id": 297,
-   "ask": "For the Release & QA Lead, P1 (blocks Jason's 04:00 UTC 'agents in control'): release #426 (agents-live-r0-switch.zip, team_runner on by default) passed its before-and-after at 03:08 UTC (site-audit/results/beforeafter/426.json, after-done pass, on main), but its release record has no Before-and-after item and it hasn't published. A release ping at 03:27 UTC got {\"ok\":true,\"lines\":[]}. #410 is the same despite retake-410 (#424) being live. The site appears not to take passing verdicts from main. Needed: name the gate (Releases::advance / agentGate / the verdict read) and fix it, or publish by the rules.",
-   "n": 1022,
-   "at": "2026-12-04T03:27:40Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
    "id": 218,
    "record": {
     "kind": "incident",
@@ -4278,7 +4271,15 @@
    },
    "n": 1421,
    "at": "2026-12-10T00:46:33Z"
+  },
+  {
+   "session": "PM task call (374-261210004504)",
+   "id": 374,
+   "scope": "app/lib/Releases.php::rule2,agentGate,tier4Review,tier4Gate,ticketTier",
+   "build_brief": "app/lib/Releases.php only (175 KB, by function). Today tier4Gate runs only when ReleaseKind::territory() names an area, so a Tier 3-4 ticket with no territory publishes unreviewed. (1) New private ticketTier(pdo,r) beside tier4Review: reads wqticket:<id> from site_release_settings, then control_gauge_tasks.tier; 0 when none/unreadable. (2) rule2 and agentGate: when $t3 is empty and ticketTier>=3, set $t3 to the tier so tier4Gate waits for the recorded verdict. (3) tier4Review: add fail to the verdict regex. (4) tier4Gate: a fail verdict withdraws the release once (flag tier4withdrawn:<rid> in site_release_settings, then withdrawAs(pdo,r,0,reason), which exists at Releases.php:1706) and returns the words. Answers: the executive for a numeric area comes from TeamRoster::laneName(pdo, TeamRoster::lane(pdo,<task row>)) (both exist; lane takes the task row array, so ticketTier path must load the control_gauge_tasks row); TIER4_EXEC stays a const and is not edited. Test: the apply session adds tools/money-review-tests/tier4.php cases: held until a verdict; pass publishes; hold holds; fail withdraws once. Follow-up: none.",
+   "n": 1422,
+   "at": "2026-12-10T00:46:43Z"
   }
  ],
- "last_n": 1421
+ "last_n": 1422
 }
