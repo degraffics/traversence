@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T21:06:31.693Z",
+ "at": "2026-12-10T21:12:33.181Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -151,6 +151,14 @@
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-10T20:50:02Z",
+   "at_utc": "2026-11-24T12:56:42Z"
+  },
+  {
+   "id": 6,
+   "what": "The Ledger tab in Modules: one row per paid account, its cap, spend, bills and source",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-10T16:00:02Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -611,16 +619,16 @@
    "why": "The session manager's spec, 2026-11-23",
    "source": "handoffs/decided-not-live.md, Control board 5",
    "owner": "system · System Architect",
-   "release": "paid-ledger-6.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "building",
    "tier": null,
    "build_brief": "Ask answered: sections.php is already out of scope (no function of it changes); operations-console.php (114 KB) is carried only as ::tv_ops_ctx plus its first lines. The last draft failed only because it saw manifests.php alone; the shapes are named here. 1) manifests.php: add 'paidledger' => $W('Ledger','chart',[['html','tv_admin_mod_paid_ledger']]) after 'costs' (line 176, config module). 2) operations-console.php::tv_ops_ctx: after the declare line (line 10) add require_once __DIR__.'/paid-ledger-console.php' (sections.php:13 already loads this file); nothing else. 3) lib/PaidLedger.php (new): PaidLedger::rows(PDO) walks Operations::register() (name, price, caps [[label,value,unit,how]], cost, use) and Operations::costs()['services'] (key=>usd, flat plans incl.), each service in its own try; row = name, cap (caps words else use cap), spend (register cost), bills (OutsideServices::COMPANIES[k][3] link labelled Billing), source (provider word, 'Our count only' unless a bill); paid = cost>0, caps, or flat plan; read-only (R29), PHP 8.0 (R37). 4) paid-ledger-console.php (new): tv_admin_mod_paid_ledger(PDO): string draws rows as a table, cards at 390 with tv-bleed, data-out on bill links, empty line with a way forward (R26); copy conventions of tv_admin_mod_costs in operations-console.php. Test the apply session adds: tools/control-board-tests/paid-ledger-test.php (cap, plan-only, throwing service keeps others, free omitted, no writes). Follow-up: faq.md entry (R16) as a short patch in a later part.",
    "session": "",
    "returned": "Returned to the queue Dec 10, 06:26 UTC: PM task call (6-261210062503) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "hold": "",
    "design_due": [],
@@ -2578,8 +2586,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (139-261210210011)",
-   "returned": "Returned to the queue Dec 10, 17:57 UTC: PM task call (139-261210175502) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 21:12 UTC: PM task call (139-261210210011) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -2587,9 +2595,29 @@
    "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 139 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/139/139-261210210011-1280.png design/mockups/139/139-261210210011-390.png design/mockups/139/139-261210210011.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 139 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/139/139-261210210011-1280.png design/mockups/139/139-261210210011-390.png design/mockups/139/139-261210210011.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 139 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/139/139-261210210011-1280.png design/mockups/139/139-261210210011-390.png design/mockups/139/139-261210210011.html) for the simplicity veto and the brand's voice; record it: queue.py design 139 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/139/139-261210210011-1280.png design/mockups/139/139-261210210011-390.png design/mockups/139/139-261210210011.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 139 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-member",
+     "name": "Member advocate",
+     "ask": "Review the mockup (design/mockups/139/139-261210210011-1280.png design/mockups/139/139-261210210011-390.png design/mockups/139/139-261210210011.html) for the page as a member sees it; record it: queue.py design 139 review --role advocate-member --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -4723,7 +4751,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 16:52 UTC: PM task call (683-261210165001) was silent on it.",
+   "returned": "Returned to the queue Dec 10, 21:11 UTC: PM task call (683-261210211001) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -4849,12 +4877,12 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "",
+   "returned": "Returned to the queue Dec 10, 21:11 UTC: PM task call (687-261210211002) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6038,8 +6066,8 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (727-261210210502)",
-   "returned": "Returned to the queue Dec 10, 18:14 UTC: PM task call (727-261210181258) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 21:07 UTC: PM task call (727-261210210502) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -7057,7 +7085,7 @@
    "lane": "customer-service-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7232,9 +7260,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Most of 0182 §2 is already live (TeamRunner::route sends code, then batch, then a session only for apply, verify and collect; TaskCall::send makes one-shot calls with turn, minute and dollar caps). What is missing is the proof for Done when: 'no standing session doing routine work'. 1) QueueDispatch.php::sweep: when it returns a claim, name whether the holder was a task call or a hand-started session. Record a Builder claim as one-shot only when it is tied to a release. A claim by a session that isn't a task call or a release Builder gets an R6 incident ('standing session on routine work'). 2) TaskCall.php::isSession: reuse it as the one test of who counts as a task call (PM task call (...)), so sweep and the report agree. 3) TeamRunner.php::route: add a routine-work list (checks, routing, drafting, review) that returns 'code' or 'batch' and never 'session'. Keep SESSION_TASKS as apply, verify and collect. 4) QueueDispatch.php::sweep also writes one 'result' record per ticket saying how each routine step ran (code, batch or task call), so the ticket shows the 0182 §3 routing. Tests (added by the apply session, in tools/team-tests): route() never gives 'session' for routine steps; sweep() records the incident for a hand-started claim and none for a task call or release Builder. Follow-up, not in scope: the Work queue page's spend and incident-per-rule view (0182 §5), and session-manager.md's usage guard text, which retires with the session manager.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 20:17 UTC: PM task call (769-261210201501) was silent on it.",
+   "returned": "Returned to the queue Dec 10, 21:11 UTC: PM task call (769-261210211002) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -7242,6 +7270,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T20:20:03Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -10585,7 +10615,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10672,7 +10702,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13390,8 +13420,68 @@
    }
   ],
   "untyped": {
-   "count": 638,
+   "count": 648,
    "last_day": [
+    {
+     "record": 6314,
+     "ticket": 139,
+     "kind": "incident",
+     "words": "R6: PM task call (139-261210210011) · task #139 · 2026-12-10 21:12 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6309,
+     "ticket": 769,
+     "kind": "incident",
+     "words": "R6: PM task call (769-261210211002) · task #769 · 2026-12-10 21:11 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6301,
+     "ticket": 687,
+     "kind": "incident",
+     "words": "R6: PM task call (687-261210211002) · task #687 · 2026-12-10 21:11 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6295,
+     "ticket": 683,
+     "kind": "incident",
+     "words": "R6: PM task call (683-261210211001) · task #683 · 2026-12-10 21:11 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6287,
+     "ticket": 813,
+     "kind": "incident",
+     "words": "0182: ticket #813 · task #813 · 2026-12-10 21:10 UTC · No activity for 12.3 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 6286,
+     "ticket": 812,
+     "kind": "incident",
+     "words": "0182: ticket #812 · task #812 · 2026-12-10 21:10 UTC · No activity for 12.3 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 6285,
+     "ticket": 811,
+     "kind": "incident",
+     "words": "0182: ticket #811 · task #811 · 2026-12-10 21:10 UTC · No activity for 12.3 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 6284,
+     "ticket": 810,
+     "kind": "incident",
+     "words": "0182: ticket #810 · task #810 · 2026-12-10 21:10 UTC · No activity for 12.3 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 6283,
+     "ticket": 809,
+     "kind": "incident",
+     "words": "0182: ticket #809 · task #809 · 2026-12-10 21:10 UTC · No activity for 12.3 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 6277,
+     "ticket": 727,
+     "kind": "incident",
+     "words": "R6: PM task call (727-261210210502) · task #727 · 2026-12-10 21:07 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 6270,
      "ticket": 767,
@@ -13451,66 +13541,6 @@
      "ticket": 46,
      "kind": "incident",
      "words": "0182: PM task call (46-261210205518) · task #46 · 2026-12-10 20:57 UTC · its check failed or it gave no verdict: it end…"
-    },
-    {
-     "record": 6203,
-     "ticket": 28,
-     "kind": "incident",
-     "words": "R6: PM task call (28-261210205515) · task #28 · 2026-12-10 20:57 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 6197,
-     "ticket": 106,
-     "kind": "incident",
-     "words": "R6: PM task call (106-261210205505) · task #106 · 2026-12-10 20:57 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6192,
-     "ticket": 107,
-     "kind": "incident",
-     "words": "R6: PM task call (107-261210205507) · task #107 · 2026-12-10 20:57 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6188,
-     "ticket": 90,
-     "kind": "incident",
-     "words": "R6: PM task call (90-261210205509) · task #90 · 2026-12-10 20:57 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 6163,
-     "ticket": 798,
-     "kind": "incident",
-     "words": "0182: ticket #798 · task #798 · 2026-12-10 20:55 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 6162,
-     "ticket": 797,
-     "kind": "incident",
-     "words": "0182: ticket #797 · task #797 · 2026-12-10 20:55 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 6161,
-     "ticket": 800,
-     "kind": "incident",
-     "words": "0182: ticket #800 · task #800 · 2026-12-10 20:55 UTC · A fetched batch answer (Dec 10, 19:51 UTC) not applied: no files…"
-    },
-    {
-     "record": 6160,
-     "ticket": 792,
-     "kind": "incident",
-     "words": "0182: ticket #792 · task #792 · 2026-12-10 20:55 UTC · A fetched batch answer (Dec 10, 19:51 UTC) not applied: no files…"
-    },
-    {
-     "record": 6157,
-     "ticket": 796,
-     "kind": "incident",
-     "words": "0182: ticket #796 · task #796 · 2026-12-10 20:50 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 6156,
-     "ticket": 795,
-     "kind": "incident",
-     "words": "0182: ticket #795 · task #795 · 2026-12-10 20:50 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -13536,13 +13566,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2110,
+   "agent": 2127,
    "escalation": 96,
    "substitution": 491,
-   "person": 223,
+   "person": 225,
    "governance": 116
   },
-  "agent_share": 0.782,
+  "agent_share": 0.784,
   "days": [
    {
     "day": "2026-11-27",
@@ -13650,10 +13680,10 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1843,
+    "agent": 1860,
     "escalation": 96,
     "substitution": 223,
-    "person": 12,
+    "person": 14,
     "governance": 107
    }
   ],
@@ -13671,7 +13701,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 60,
-    "person": 37,
+    "person": 39,
     "governance": 21
    },
    {
@@ -13700,7 +13730,7 @@
    },
    {
     "role": "Chief Operating Officer",
-    "agent": 65,
+    "agent": 66,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13740,7 +13770,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1852,
+    "agent": 1868,
     "escalation": 46,
     "substitution": 333,
     "person": 78,
@@ -14063,7 +14093,7 @@
     "agent": 0,
     "escalation": 11,
     "substitution": 19,
-    "person": 0,
+    "person": 2,
     "governance": 21
    },
    {
@@ -14096,7 +14126,7 @@
    {
     "day": "2026-12-10",
     "role": "Chief Operating Officer",
-    "agent": 11,
+    "agent": 12,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14141,7 +14171,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1658,
+    "agent": 1674,
     "escalation": 46,
     "substitution": 150,
     "person": 10,
