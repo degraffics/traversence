@@ -4,17 +4,6 @@
    "session": "PM task call (807-261210202744)",
    "id": 807,
    "record": {
-    "kind": "result",
-    "body": "Mockup rendered at 1280 and 390, no sideways scroll",
-    "role": "PM task call"
-   },
-   "n": 3319,
-   "at": "2026-12-10T20:29:39Z"
-  },
-  {
-   "session": "PM task call (807-261210202744)",
-   "id": 807,
-   "record": {
     "kind": "end",
     "body": "Mockup recorded",
     "role": "PM task call",
@@ -4241,7 +4230,23 @@
    "take": true,
    "n": 3718,
    "at": "2026-12-10T21:33:04Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
+   "new": {
+    "gauge": "area:releases",
+    "what": "Runners: Playwright installs without failing on an image whose apt can't see the Ubuntu archive (help plan G28)",
+    "why": "On some ubuntu-26.04 runners apt-get update reaches only packages.microsoft.com, so 'playwright install --with-deps' can't find its fonts and the after look or live read fails (runs 48575613534, 48567484418, 48642148895); beforeafter.yml's retries run apt under timeout and can leave dpkg's lock.",
+    "source": "releases/help-plan.json G28; #628",
+    "goal": "A live harm: releases' after looks and the PM's live reads fail on the runner, not the site",
+    "goal_words": "A live harm: releases' after looks and the PM's live reads fail on the runner, not the site",
+    "level": "urgent",
+    "done_when": "One installer (tools/page-audit/pw-install.sh) in the five workflows; when the deps step fails it installs the browser alone and says so; a live read on main passes."
+   },
+   "take": true,
+   "n": 3719,
+   "at": "2026-12-10T21:33:07Z"
   }
  ],
- "last_n": 3718
+ "last_n": 3719
 }
