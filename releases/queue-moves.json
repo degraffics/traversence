@@ -4,22 +4,6 @@
    "session": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
    "new": {
     "gauge": "area:records",
-    "what": "Task calls: a call on a ticket made a minute ago can record on it before the site's list in git shows it (help plan G30)",
-    "why": "The PM started scope call 996-261210213326 seconds after #996 was made; its start, result and end records were refused by queue.py ('ticket #996 isn't open on the Work queue') because build-requests.json on main didn't list #996 yet, so the call's outcome failed to post (3 report jobs failed, 21:33-21:36 UTC).",
-    "source": "releases/help-plan.json G30; #628",
-    "goal": "A live harm: a new ticket's first task call loses its records and reads as failed",
-    "goal_words": "A live harm: a new ticket's first task call loses its records and reads as failed",
-    "level": "urgent",
-    "done_when": "tools/batch-tests/test_queue_new_goal.py: a PM task call's records on its own ticket pass while the list doesn't show it; another ticket or a session is still refused. On live: no 'isn't open' refusal of a call on its own ticket."
-   },
-   "take": true,
-   "n": 3736,
-   "at": "2026-12-10T21:40:22Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
-   "new": {
-    "gauge": "area:records",
     "what": "Drafts: the drafter sees the ticket's why and source, so an alarm ticket's draft knows its alarm (help plan G13)",
     "why": "#864 'Alarm: W3 Sources and the place store stays down' carries its alarm key (source 'The system: an alarm (w3:offregion)') and the alarm's state in its why, but DraftCheck::prompt gives the drafter only the title, goal, Done when, scope and brief, so its drafts guessed between pf:nd:sources and w3:offregion and were returned (site-draft-864-r3).",
     "source": "releases/help-plan.json G13; #628; #864",
@@ -4367,7 +4351,19 @@
    },
    "n": 4135,
    "at": "2026-12-10T22:56:07Z"
+  },
+  {
+   "session": "PM task call (704-261210225445)",
+   "id": 704,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "pass",
+    "note": "Voice is plain and brand-true; 'Decision (nothing changes on the site yet)' opener kept; no chatter kinds listed."
+   },
+   "n": 4136,
+   "at": "2026-12-10T22:56:09Z"
   }
  ],
- "last_n": 4135
+ "last_n": 4136
 }
