@@ -3,16 +3,6 @@
   {
    "id": 286,
    "record": {
-    "kind": "start",
-    "body": "Batch msgbatch_013bujHhaprbfvuHCBPJWC4f submitted. Model(s): claude-haiku-5-5. Jobs: t286key2. Estimated cost: $0.00 (--max-usd 0.50)."
-   },
-   "session": "Batch (msgbatch_013bujHhaprbfvuHCBPJWC4f)",
-   "n": 961,
-   "at": "2026-12-04T01:57:22Z"
-  },
-  {
-   "id": 286,
-   "record": {
     "kind": "result",
     "body": "Batch msgbatch_013bujHhaprbfvuHCBPJWC4f ended 2026-12-04T01:59:06.932414+00:00. Cost for this ticket's jobs: $0.0009. BLANK: 0.\nOutput: research/ai-results/0182-releases/key2/t286key2.md.\n[t286key2] ```python\nimport json, os, pathlib, re, sys, tempfile, unittest\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\nimport pm_batch as pb\n\nROOT = pathlib.Path(__file__).resolve().parents[2]\n\n\nclass Inputs(unittest.TestCase):\n    def env(self, **k):\n        e = {'JOBS': 'research/batch/a.jsonl', 'TICKET': '286', 'MAX_USD': '10', 'BATCH_IN': ''}\n        e.update(k)\n        return e\n\n    def test_ok(self):\n        i = pb.inputs(self.env())\n        self.assertEqual((i['ticket'], i['name'], i['out']), (286, 'a', 'research/ai-results/a'))\n\n    def test_refused(self):\n        for k in ({'J"
    },
@@ -4304,7 +4294,18 @@
    },
    "n": 1360,
    "at": "2026-12-10T00:26:35Z"
+  },
+  {
+   "session": "PM task call (11-261210002503)",
+   "id": 11,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 11-261210002503: done \u00b7 scope (ControlLedger.php, OpenLoads.php) and build brief recorded on #11 via queue.py plan (cost $0.18) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48439545273",
+    "role": "PM task call"
+   },
+   "n": 1361,
+   "at": "2026-12-10T00:26:46Z"
   }
  ],
- "last_n": 1360
+ "last_n": 1361
 }
