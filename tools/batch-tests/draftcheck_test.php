@@ -13,8 +13,10 @@ file_put_contents($w . '/QueueDispatch.php', '<?php final class QueueDispatch { 
   public static function record(PDO $p, int $id, string $s, string $k, string $b, string $r = "", array $x = []): int { $p->prepare("INSERT INTO control_ticket_sessions (task_id, session, role, kind, body) VALUES (?,?,?,?,?)")->execute([$id, $s, $r, $k, $b]); return (int) $p->lastInsertId(); } }');
 file_put_contents($w . '/Switches.php', '<?php final class Switches { public static $state = "on"; public static function ready(PDO $p): bool { return true; } public static function all(PDO $p): array { return ["draft_review_first" => ["killed" => false, "state" => self::$state]]; } }');
 // TaskCall's resolution point stands in (the real one is tested on MariaDB in tools/queue-tests/returns-checks.php)
+// TeamRunner::onPlan stands in for the redraft's event (#628: a stale draft at apply is redrafted now on the live copy)
+file_put_contents($w . '/TeamRunner.php', '<?php final class TeamRunner { public static $asked = []; public static function onPlan(PDO $p, int $id): string { self::$asked[] = $id; return "Draft asked for #" . $id; } }');
 file_put_contents($w . '/TaskCall.php', '<?php final class TaskCall { public const MAX_FAILS = 2; public const DONE = "Escalation done"; public static $at = 0; public static function resolvedAt(PDO $p, int $id): int { return self::$at; } }');
-require $w . '/DraftCheck.php'; require $w . '/SearchIndex.php';
+require $w . '/DraftCheck.php'; require $w . '/SearchIndex.php'; require_once $w . '/TeamRunner.php';
 $pass = 0; $fail = 0;
 function ok($c, string $m): void { global $pass, $fail; if ($c) $pass++; else { $fail++; echo "FAIL: $m\n"; } }
 
@@ -151,6 +153,25 @@ $last = (int) $pdo->query("SELECT MAX(id) FROM control_ticket_sessions WHERE tas
 $pdo->exec("UPDATE control_ticket_sessions SET answered_at = 'now' WHERE task_id = 12"); TaskCall::$at = $last;
 ok(DraftCheck::failedChecks($pdo, 12) === 0 && !DraftCheck::escalated($pdo, 12) && DraftCheck::mayDraft($pdo, 12), 'after the session\'s resolution: the count starts again and drafts resume');
 TaskCall::$at = 0;
+
+// ---- a draft gone stale before its apply (#628, 2026-12-10: calls 4-261210163002 and 891-261210163003 became failures and help requests)
+ok(DraftCheck::staleAtApply("apply_draft refused: the draft's fingerprint 0123456789abcdef doesn't match the live file") && DraftCheck::staleAtApply('Refused (stale): app/lib/X.php: the draft names fingerprint 0123456789abcdef, the live file is fedcba9876543210'), 'the fingerprint refusal is read as stale, in the session\'s words or apply_draft.py\'s');
+ok(!DraftCheck::staleAtApply('app/lib/X.php block 2 (OLD begins "x") occurs 0 times in the live file') && !DraftCheck::staleAtApply('tests failed'), '… and nothing else is');
+$pdo->exec("DELETE FROM control_ticket_sessions WHERE task_id = 13"); $pdo->exec("DELETE FROM ai_batches WHERE ticket = 13");
+$R13 = fn (string $k, string $b) => QueueDispatch::record($pdo, 13, 'x', $k, $b, 'project-manager');
+$pdo->exec("INSERT INTO ai_batches (ticket, status) VALUES (13, 'done')");
+$R13('result', "Batch msgbatch_13 ended.\nOutput: research/ai-results/site-draft-13/draft-13.md.");
+$R13('decision', 'Draft check: stale — a file changed'); $R13('decision', 'Draft check: pass — ok');
+ok(DraftCheck::applyGate($pdo, 13) === '' && !DraftCheck::mayDraft($pdo, 13), 'a passed draft applies and is not redrafted');
+TeamRunner::$asked = [];
+$line = DraftCheck::onStaleApply($pdo, 13, '13-261210163002', "apply_draft refused: the draft's fingerprint 0123456789abcdef doesn't match the live file · run: https://github.com/x/actions/runs/1");
+$rec = (string) $pdo->query("SELECT body FROM control_ticket_sessions WHERE task_id = 13 ORDER BY id DESC LIMIT 1")->fetchColumn();
+ok(str_starts_with($rec, DraftCheck::AT_APPLY . 'task call 13-261210163002: apply_draft refused') && !str_contains($rec, 'run: https') && DraftCheck::resultOf($rec) === 'stale', 'the reason is carried on the ticket as a stale check (the run link left to the outcome record)');
+ok(TeamRunner::$asked === [13] && $line === 'Draft asked for #13', 'the redraft is asked at once (TeamRunner::onPlan, R38)');
+ok(DraftCheck::mayDraft($pdo, 13) && str_contains(DraftCheck::applyGate($pdo, 13), 'stale'), 'the redraft may start (2 checked drafts of draft_max 3: the at-apply record is not one), and the stale draft is not applied');
+ok(DraftCheck::failedChecks($pdo, 13) === 1 && !DraftCheck::escalate($pdo, 13), 'it is not a failed check: the one earlier stale stays the only one, no escalation');
+ok((int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = 13 AND kind IN ('question', 'incident')")->fetchColumn() === 0, 'no help request and no incident');
+$R13('decision', 'Draft check: questions — Brief unclear'); ok(DraftCheck::escalate($pdo, 13), 'a redraft that fails its check goes the normal way (2 failed checks: escalation)');
 
 // ---- redraft rules
 $pdo->exec("DELETE FROM control_ticket_sessions WHERE task_id = 8");
