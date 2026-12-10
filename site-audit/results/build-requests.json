@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T22:50:27.235Z",
+ "at": "2026-12-10T22:53:55.125Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -4577,18 +4577,20 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (618-261210225001)",
-   "returned": "Returned to the queue Dec 10, 20:43 UTC: PM task call (618-261210204021) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:53 UTC: PM task call (618-261210225001) was silent on it.",
+   "help": [
+    "Help request: task call 618-261210225001 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Business owner advocate, a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/618/618-261210204021-1280.png design/mockups/618/618-261210204021-390.png design/mockups/618/618-261210204021.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 618 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390 PNGs and HTML: components and brand CSS fit, no sideways scroll at 390, states 0-4 drawn. Change: (1) State 4 draws the empty message and loading skeleton bars together; split into two separate states (loading, empty). (2) Ticket's words name Goal -> project -> ticket on the queue page; the mockup draws no goal/project grouping. Draw it."
     },
     {
      "role": "cognitive-load",
@@ -4596,24 +4598,14 @@
      "ask": "Review the mockup (design/mockups/618/618-261210204021-1280.png design/mockups/618/618-261210204021-390.png design/mockups/618/618-261210204021.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 618 review --role cognitive-load --verdict pass|changes"
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/618/618-261210204021-1280.png design/mockups/618/618-261210204021-390.png design/mockups/618/618-261210204021.html) for the simplicity veto and the brand's voice; record it: queue.py design 618 review --role editorial-director --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Rows' secondary lines (Replaces, Retires when..., tile captions) render small and low-contrast at 390; raise to at least 13px with darker colour. Reword 'Nothing is Under review' to 'No tickets are waiting for review'."
     },
     {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/618/618-261210204021-1280.png design/mockups/618/618-261210204021-390.png design/mockups/618/618-261210204021.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 618 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-business-owner",
-     "name": "Business owner advocate",
-     "ask": "Review the mockup (design/mockups/618/618-261210204021-1280.png design/mockups/618/618-261210204021-390.png design/mockups/618/618-261210204021.html) for the page as a business owner sees it; record it: queue.py design 618 review --role advocate-business-owner --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/618/618-261210204021-1280.png design/mockups/618/618-261210204021-390.png design/mockups/618/618-261210204021.html) for the admin page as staff see it; record it: queue.py design 618 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: New ticket rows show level and owner but not the Goal or Done when the ticket requires; show Goal (and its project) on each new row or its group header so staff see them without opening. Also draw how a retired old ticket looks once its new ticket is confirmed done."
     }
    ],
    "offered_utc": "",
@@ -5380,38 +5372,23 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "",
-   "session": "PM task call (704-261210225002)",
-   "returned": "Returned to the queue Dec 10, 20:40 UTC: PM task call (704-261210203718) was silent on it.",
+   "session": "PM task call (704-261210225213)",
+   "returned": "Returned to the queue Dec 10, 22:52 UTC: PM task call (704-261210225002) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Viewed 1280 and 390: components, states (on schedule, quiet, late, failed, recovered, staging) and log empty state are …, a new mockup with the changes the Editor (26) asked for: Change: the recovery line shows the internal name 'founder_mail_sent'; say 'each went once, none twice' without it. Mut…, ",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/704/704-261210203718-1280.png design/mockups/704/704-261210203718-390.png design/mockups/704/704-261210203718.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 704 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Viewed 1280 and 390: components, states (on schedule, quiet, late, failed, recovered, staging) and log empty state are drawn, no sideways scroll, no emoji. Changes: (1) Done-when says each kind carries only what he needs plus its link, but only the Tier 5 email is drawn; add the live-harm Critical email and the daily batch email, each with one link. (2) At 390 the run icon drops onto its own line in the ok and Late rows, wasting height; keep it top right as in R17/R23."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/704/704-261210203718-1280.png design/mockups/704/704-261210203718-390.png design/mockups/704/704-261210203718.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 704 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/704/704-261210203718-1280.png design/mockups/704/704-261210203718-390.png design/mockups/704/704-261210203718.html) for the simplicity veto and the brand's voice; record it: queue.py design 704 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/704/704-261210203718-1280.png design/mockups/704/704-261210203718-390.png design/mockups/704/704-261210203718.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 704 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-guest",
-     "name": "Guest advocate (A1)",
-     "ask": "Review the mockup (design/mockups/704/704-261210203718-1280.png design/mockups/704/704-261210203718-390.png design/mockups/704/704-261210203718.html) for the page as a visitor signed out sees it; record it: queue.py design 704 review --role advocate-guest --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Change: the recovery line shows the internal name 'founder_mail_sent'; say 'each went once, none twice' without it. Muted grey small text (about 12px) in the state notes and log footers should be darkened/enlarged to meet contrast and type-size checks. Otherwise plain words and clear labels."
     }
    ],
    "offered_utc": "",
@@ -5433,38 +5410,23 @@
    "stage": "planning",
    "tier": 5,
    "build_brief": "",
-   "session": "",
-   "returned": "Returned to the queue Dec 10, 22:50 UTC: PM task call (705-261210224653) was silent on it.",
+   "session": "PM task call (705-261210225353)",
+   "returned": "Returned to the queue Dec 10, 22:53 UTC: PM task call (705-261210225034) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 5: a Founder ruling first (decisions/0180 §3)",
+   "hold": "Still missing: a new mockup with the changes the Simplicity Guardian (15) asked for: Drop the struck-through old stage next to every row's status (clutter, a second word per row to read); keep the old-to-…, a new mockup with the changes the Editor (26) asked for: 1) Decision card uses internal terms (four levels, flags, computed, Tier 5): say it plainly. 2) 'In review' is describe…, design approva",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/705/705-261210224653-1280.png design/mockups/705/705-261210224653-390.png design/mockups/705/705-261210224653.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 705 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: Drop the struck-through old stage next to every row's status (clutter, a second word per row to read); keep the old-to-new map only in the legend. Decision card: cut 'four levels, flags' and 'Tier 5' jargon so the card reads as one question with two buttons."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/705/705-261210224653-1280.png design/mockups/705/705-261210224653-390.png design/mockups/705/705-261210224653.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 705 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/705/705-261210224653-1280.png design/mockups/705/705-261210224653-390.png design/mockups/705/705-261210224653.html) for the simplicity veto and the brand's voice; record it: queue.py design 705 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/705/705-261210224653-1280.png design/mockups/705/705-261210224653-390.png design/mockups/705/705-261210224653.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 705 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-guest",
-     "name": "Guest advocate (A1)",
-     "ask": "Review the mockup (design/mockups/705/705-261210224653-1280.png design/mockups/705/705-261210224653-390.png design/mockups/705/705-261210224653.html) for the page as a visitor signed out sees it; record it: queue.py design 705 review --role advocate-guest --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: 1) Decision card uses internal terms (four levels, flags, computed, Tier 5): say it plainly. 2) 'In review' is described as 'checks and byte-check running' but means no person is reviewing; legend must say 'Release sent; the site is checking it' (no 'byte-check'). 3) 'Live' row meaning 'steps to confirm' is unclear for a status named Live: say 'Live on the site; steps still to confirm'. Contrast and sizes (.78rem status) otherwise legible."
     }
    ],
    "offered_utc": "",
@@ -14444,6 +14406,31 @@
   ],
   "checks_refused_last_day": [
    {
+    "ticket": 6,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Operations::num (app/lib/Operations.php). The redraft carries their definitions from the live mirror as references (#628; Corrections dr…"
+   },
+   {
+    "ticket": 691,
+    "type": "",
+    "why": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
+   },
+   {
+    "ticket": 822,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Releases::get (app/lib/Releases.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draft-…"
+   },
+   {
+    "ticket": 678,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: QueueDispatch::record (app/lib/QueueDispatch.php). The redraft carries their definitions from the live mirror as references (#628; Corre…"
+   },
+   {
+    "ticket": 690,
+    "type": "",
+    "why": "Draft check: questions — FILES names no file with its fingerprint"
+   },
+   {
     "ticket": 90,
     "type": "",
     "why": "Draft check: questions — FILES names no file with its fingerprint"
@@ -14517,36 +14504,47 @@
     "ticket": 698,
     "type": "",
     "why": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
-   },
-   {
-    "ticket": 760,
-    "type": "",
-    "why": "Draft check: stale — Its PLAN assumes code it was not given: Response::json (app/lib/Response.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draft-g…"
-   },
-   {
-    "ticket": 822,
-    "type": "",
-    "why": "Draft check: questions — It asks 1 question(s): Does QueueDispatch::record's last parameter accept ['etype' => …] (it takes ['rule'=>…,'who'=>…] in incident())? If not, the etype must be set by Corre…"
-   },
-   {
-    "ticket": 678,
-    "type": "",
-    "why": "Draft check: questions — It asks 1 question(s): none"
-   },
-   {
-    "ticket": 698,
-    "type": "",
-    "why": "Draft check: stale — app/admin/control-console.php changed on the live site since the draft carried it (21d20668e4ebb0f6 → a809fafd0ff64f16)."
-   },
-   {
-    "ticket": 697,
-    "type": "",
-    "why": "Draft check: high-risk — It touches Deleting or reshaping major data: an executive's Tier 4 review comes first (decisions/0180 §4)."
    }
   ],
   "untyped": {
-   "count": 744,
+   "count": 750,
    "last_day": [
+    {
+     "record": 7179,
+     "ticket": 618,
+     "kind": "incident",
+     "words": "0182: PM task call (618-261210225001) · task #618 · 2026-12-10 22:53 UTC · its check failed or it gave no verdict: it s…"
+    },
+    {
+     "record": 7177,
+     "ticket": 618,
+     "kind": "incident",
+     "words": "R6: PM task call (618-261210225001) · task #618 · 2026-12-10 22:53 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7173,
+     "ticket": 705,
+     "kind": "incident",
+     "words": "R6: PM task call (705-261210225034) · task #705 · 2026-12-10 22:53 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7166,
+     "ticket": 704,
+     "kind": "incident",
+     "words": "R6: PM task call (704-261210225002) · task #704 · 2026-12-10 22:52 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7157,
+     "ticket": 691,
+     "kind": "decision",
+     "words": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
+    },
+    {
+     "record": 7142,
+     "ticket": 690,
+     "kind": "decision",
+     "words": "Draft check: questions — FILES names no file with its fingerprint"
+    },
     {
      "record": 7134,
      "ticket": 705,
@@ -14630,42 +14628,6 @@
      "ticket": 865,
      "kind": "incident",
      "words": "0182: ticket #865 · task #865 · 2026-12-10 22:40 UTC · No activity for 13.2 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 7065,
-     "ticket": 771,
-     "kind": "incident",
-     "words": "R6: PM task call (771-261210223502) · task #771 · 2026-12-10 22:37 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7056,
-     "ticket": 691,
-     "kind": "incident",
-     "words": "R6: PM task call (691-261210223503) · task #691 · 2026-12-10 22:37 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7048,
-     "ticket": 701,
-     "kind": "incident",
-     "words": "R6: PM task call (701-261210223502) · task #701 · 2026-12-10 22:37 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7043,
-     "ticket": 90,
-     "kind": "incident",
-     "words": "R6: PM task call (90-261210223503) · task #90 · 2026-12-10 22:37 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 7030,
-     "ticket": 851,
-     "kind": "incident",
-     "words": "0182: ticket #851 · task #851 · 2026-12-10 22:35 UTC · No activity for 13.1 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 7029,
-     "ticket": 850,
-     "kind": "incident",
-     "words": "0182: ticket #850 · task #850 · 2026-12-10 22:35 UTC · No activity for 13.1 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -14691,13 +14653,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2585,
+   "agent": 2625,
    "escalation": 96,
    "substitution": 505,
-   "person": 253,
+   "person": 254,
    "governance": 116
   },
-  "agent_share": 0.811,
+  "agent_share": 0.814,
   "days": [
    {
     "day": "2026-11-27",
@@ -14805,10 +14767,10 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2318,
+    "agent": 2358,
     "escalation": 96,
     "substitution": 237,
-    "person": 42,
+    "person": 43,
     "governance": 107
    }
   ],
@@ -14895,7 +14857,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2324,
+    "agent": 2364,
     "escalation": 46,
     "substitution": 346,
     "person": 100,
@@ -14922,7 +14884,7 @@
     "agent": 0,
     "escalation": 19,
     "substitution": 29,
-    "person": 8,
+    "person": 9,
     "governance": 8
    },
    {
@@ -15296,7 +15258,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 2130,
+    "agent": 2170,
     "escalation": 46,
     "substitution": 163,
     "person": 32,
@@ -15326,7 +15288,7 @@
     "agent": 0,
     "escalation": 19,
     "substitution": 27,
-    "person": 4,
+    "person": 5,
     "governance": 8
    },
    {
