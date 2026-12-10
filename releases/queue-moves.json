@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 628,
-   "record": {
-    "kind": "decision",
-    "body": "Jason's yes (2026-12-10 ~14:28 UTC): a schedule brings a session to help requests. Built as a scheduled task, 'Escalation dispatcher: one help request per run' (trig_01Y5hKJUVvRrwd21VNN57XT9). It runs hourly at :29 UTC; Jason asked for every 15 minutes, and the platform's minimum is 1 hour. Each run starts a fresh session that reads build-requests.json (76 tickets with open help requests at 14:25 UTC). It skips claimed tickets and money/Tier 5 ones, takes the highest-priority oldest, claims it, finds and records the obstacle, clears only that (an answer, a fix released through send.py, or a split ticket), answers the help request, releases the claim, and messages the CEO. It ends at once when there's nothing to take. Interim until #160 builds the COO's rule-based approval in code.",
-    "role": "CEO"
-   },
-   "n": 1997,
-   "at": "2026-12-10T14:29:18Z"
-  },
-  {
    "session": "Session (session_01CXLi5m4CNb2PnUBGkn1v4u)",
    "id": 628,
    "release": "step-ledger-628.zip",
@@ -4266,7 +4255,18 @@
    "build_brief": "Confirmed live (release #490): DbUpdates::all() marks a file 'run' only by its db_updates_log ok+same hash, or (no row-writing, all tables/columns/indexes present) via DbCopies::writesData; ranAlready() returns false for data files; autoRun()'s 1050/1060/1061/1091 catch skips data files and records the failure. No behaviour change needed. Draft: app/lib/DbUpdates.php only, a comment on all() and autoRun() naming decisions/0162 note 2026-12-10, so #697 can move on. Zip-check refusal (tools/page-audit/zipcheck.py): ruled out, since the runtime now always runs a data file, so a file whose tables exist is harmless, and zipcheck has no live schema. Test: the apply session adds a tools/migration-tests case (a data file with CREATE TABLE IF NOT EXISTS on an existing table plus INSERT stays notrun and runs its inserts). No follow-up.",
    "n": 2396,
    "at": "2026-12-10T17:26:19Z"
+  },
+  {
+   "session": "PM task call (877-261210172503)",
+   "id": 877,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/DbUpdates.php",
+    "role": "PM task call"
+   },
+   "n": 2397,
+   "at": "2026-12-10T17:26:21Z"
   }
  ],
- "last_n": 2396
+ "last_n": 2397
 }
