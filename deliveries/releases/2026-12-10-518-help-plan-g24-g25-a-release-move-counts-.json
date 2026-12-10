@@ -1,0 +1,39 @@
+{
+    "id": 518,
+    "title": "Help plan G24, G25: a release move counts only once its zip is on main; a live-read reader fault is its own machinery type",
+    "why": "G24 (#6): apply call 6-261210170503 named paid-ledger-6.zip while its PR had failed twice, so #6 went to Implementation with nothing in main. Now outcome.py (land.py's check) says when an apply's zip never reached main, and TaskCall::outcome reads it (NOT_ON_MAIN): the ticket's release is cleared and it goes back to Building with the reason; the apply brief says the zip counts only once on main. G25 (#370, #628, #744, #6, 18:02-18:37 UTC): a live read that reached the site but found no tickets was posted as 'the live site could not be read' and retried. Now TaskCall::machinery types outcome.py's MACHINERY_READER as 'live-read-empty' (in MACHINERY and Corrections::TYPES): not counted, no help request, no retry, and one ticket for the Release & QA Engineering Lead (onReaderFault). The runner side (live-read.mjs exit 2, pm-task.yml ok=2) goes to main once this is live, so the site reads the type before the runner posts it. Corrections' LOOKS leave out G22's 'Draft check: redraft' (the pipeline's, not a correction). Tests: question-verdict 32/32 (8 new), test_outcome 25, stale-apply, gate-calls, design-calls, returns-checks, step-ledger, queue-advance, stall-route, task-call-test pass; corrections_db's 4 failures are the same on the live code.",
+    "proposals": "",
+    "zip": "taskcall-g24-g25-628.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TaskCall.php": {
+            "sha": "72042f0a26bde7175561525fb9476cf29c3a211563a288eb27f04185e4dde649",
+            "size": 93249,
+            "live_was": "45f4654b7e9d459bd4d163288ca810dd53bf3645318433fb6db58b5118225433"
+        },
+        "app/lib/Corrections.php": {
+            "sha": "a862b51aebf83ed2d6c7183febd0e4b21d72ae7cb8202d79d5cdbef678e1b5c7",
+            "size": 24192,
+            "live_was": "04b36d62a9be9e6badd697f88ee04c260760945d8859e030d189f52e63e121f6"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T20:36:22+00:00",
+            "by": 0,
+            "msg": "Uploaded taskcall-g24-g25-628.zip: 2 files."
+        }
+    ]
+}
