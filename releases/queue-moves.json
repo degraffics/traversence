@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (760-261210172002)",
-   "id": 760,
-   "scope": "website/api/crawl/loads.php",
-   "build_brief": "Cause: the open load's load_batch() (workers/crawler/crawler.py, Railway, not a site file) retries only a timeout/URLError; a 502/503/504 from loads.php raises RuntimeError 'said 503' and fails the whole task. Geofabrik's geofabrik_send() already waits out 502-504 (GEOFABRIK_WAITS) and is the pattern to copy.\nWorker change (apply session, workers/crawler/crawler.py::load_batch, bump WORKER_V 2.17.1): on RuntimeError matching ' said 50[234]: ', wait (30, 90, 180 s, 3 tries) and resend the same payload (same batch number: the site answers a taken batch with what it did, so a resend changes nothing, 0164); other refusals and the 4th failure still raise. 409 handled likewise if the site sends it. Not in scope here: the worker file is outside the site-path scope; apply session edits it with this ticket.\nSite file website/api/crawl/loads.php: its 503 (line 17, OpenLoads::ready false, 'not_configured') is a real not-ready state; add a Retry-After header to that answer so the worker can wait by it, keeping the body unchanged. No other change.\nTest (apply session adds workers/crawler/tests/test_load_batches.py cases): 503 then ok = one resend, same payload and batch number; 503 x4 = raises; 400/406 = no resend; timeout path unchanged; sleeps patched. Confirm in the crawler's task log on the live mirror. Follow-up: Indexer's batch halving on 503 already exists; open_load's per-town RuntimeError handling left as is.",
-   "n": 2358,
-   "at": "2026-12-10T17:22:44Z"
-  },
-  {
    "session": "PM task call (761-261210172002)",
    "id": 761,
    "record": {
@@ -4178,7 +4170,18 @@
    },
    "n": 2757,
    "at": "2026-12-10T18:31:26Z"
+  },
+  {
+   "session": "PM task call (21-261210182219)",
+   "id": 21,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 21-261210182219: failed \u00b7 the machinery: the live site could not be read by the job's live read (3 tries over about 4 minutes); no session was called \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48615412100",
+    "role": "PM task call"
+   },
+   "n": 2758,
+   "at": "2026-12-10T18:35:16Z"
   }
  ],
- "last_n": 2757
+ "last_n": 2758
 }
