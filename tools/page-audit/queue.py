@@ -41,6 +41,12 @@ No release per move. New work is a ticket first.
                                                                         # its plan: the site files it touches (in_scope) and its build
                                                                         # brief (build_brief), each recorded on the ticket; a scope answers
                                                                         # a "Draft needs the Project Manager" ask (CEO move 1190; DraftCheck::setPlan)
+    python3 tools/page-audit/queue.py review  <id> --note "why"         # Under review (#618): agents stop working it; a release in flight,
+                                                                        # a Resolution for Jason, Critical and the live draft loop keep running
+    python3 tools/page-audit/queue.py unreview <id> [--note "why"]      # back from review (its Undo)
+    python3 tools/page-audit/queue.py consolidate <id> <new id>         # "Consolidated into #N": closed, History kept; retired (hidden, never
+                                                                        # deleted) when #N is done (#618; Jason, 2026-12-09: "Retire them, don't delete")
+    python3 tools/page-audit/queue.py unconsolidate <id>                # its Undo; unretire <id> puts a retired one back open
     python3 tools/page-audit/queue.py list                              # the moves on main, newest last
 
 <id> is the ticket's number on the queue (https://traversence.com/admin/config/control#cb-wq), or --what "<exact title>".
@@ -101,7 +107,7 @@ def move_of(a):
         m['what'] = a.what
     else:
         raise SystemExit('Which ticket? Its number, or --what "<its exact title>".')
-    if a.cmd in ('take', 'release', 'stage', 'lane', 'priority', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'plan'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
+    if a.cmd in ('take', 'release', 'stage', 'lane', 'priority', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'plan', 'review', 'unreview', 'consolidate'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
         import ticket as ticket_rule
         why = ticket_rule.check(m.get('id') or m.get('what'), ticket_rule.DOCS if not a.local else os.getcwd())
         if why and not ((a.cmd == 'stage' or a.cmd in ANY_STAGE) and 'is at' in why):
@@ -205,6 +211,18 @@ def move_of(a):
             raise SystemExit('Say why it goes on hold: --note "…" (it shows on its row and stays in its History).')
         m['hold'] = a.note[:300]
         a.note = ''
+    elif a.cmd == 'review':   # #618: Under review while the queue is reviewed (exempt ones are left running, named in its History)
+        if not a.note:
+            raise SystemExit('Say why it is under review: --note "the queue review, #618".')
+        m['review'] = a.note[:250]
+    elif a.cmd == 'unreview':
+        m['unreview'] = (a.note or '')[:250]
+    elif a.cmd == 'consolidate':   # #618: Consolidated into #N (closed, its History kept; retired when #N is done)
+        if not a.arg or not re.fullmatch(r'#?\d+', a.arg):
+            raise SystemExit('Name the ticket that replaces it: consolidate <id> <new id>.')
+        m['consolidate'] = int(a.arg.lstrip('#'))
+    elif a.cmd in ('unconsolidate', 'unretire'):   # #618's Undo
+        m[a.cmd] = True
     elif a.cmd == 'unhold':
         m['unhold'] = (a.note or '')[:300]
         a.note = ''
@@ -249,7 +267,7 @@ LEVELS = ['critical', 'urgent', 'due', 'routine']   # the queue's priority level
 
 def main(argv=None):
     p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
-    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority'])
+    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire'])
     p.add_argument('--type', choices=['issue', 'idea', 'rules', 'report'])
     p.add_argument('--words')
     p.add_argument('--ref', action='append')
