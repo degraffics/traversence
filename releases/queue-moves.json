@@ -3,14 +3,6 @@
   {
    "session": "PM task call (11-261210002503)",
    "id": 11,
-   "scope": "app/lib/ControlLedger.php, app/lib/crawler/OpenLoads.php",
-   "build_brief": "Cause: OpenLoads::batch answers {seen,staged,listed,closed,skipped}; ControlLedger::COUNTS maps only staged->review and skipped->refused, so listed and closed fall out (received 100, accounted for 80). Also in batch(): listed rows still stage (R11) so staged counts them again; ListingIdentity::fold merges rows silently; $touched is used before it is initialised.\napp/lib/crawler/OpenLoads.php batch(): make every row of seen land in exactly one bucket: initialise $touched first; add rows lost to fold() to skipped; count listed rows (same/covered) only in listed (still staged for identity, not counted in staged); staged = new-only (staged+auto_imported minus listed); stage() refusals/merges to skipped. Keep the reply keys and the open_loads insert unchanged. geofabrikBatch: same check (seen, kept; the rest named refused).\napp/lib/ControlLedger.php counts(): add a loads receipt branch beside the W0 receipt branch: when the answer has seen and staged, stored=listed, updated=closed, review=staged, refused=skipped (reason 'skipped'), receipt=true; geofabrik {seen,kept}: stored=kept, refused=seen-kept ('not kept').\nAnswers to the draft's questions: website/api/crawl/loads.php stays unchanged (reply shape is stable). Test: the apply session adds tools/control-board-tests/loads-receipt.php, modelled on w0-receipt.php: a 100-row batch with listed, closed, staged, skipped, folded rows gives counts summing to 100 and no count alarm.\nFollow-up (not this release): W2 places (reply {matched,closed}, no received count), refresh and identity replies need their own receipt reading; ticket them separately.",
-   "n": 1350,
-   "at": "2026-12-10T00:26:10Z"
-  },
-  {
-   "session": "PM task call (11-261210002503)",
-   "id": 11,
    "record": {
     "kind": "files",
     "body": "app/lib/ControlLedger.php, app/lib/crawler/OpenLoads.php",
@@ -4259,7 +4251,19 @@
    },
    "n": 1749,
    "at": "2026-12-10T07:26:07Z"
+  },
+  {
+   "session": "PM task call (42-261210072503)",
+   "id": 42,
+   "record": {
+    "kind": "end",
+    "body": "plan recorded",
+    "role": "PM task call",
+    "cost_usd": 0.4
+   },
+   "n": 1750,
+   "at": "2026-12-10T07:26:08Z"
   }
  ],
- "last_n": 1749
+ "last_n": 1750
 }
