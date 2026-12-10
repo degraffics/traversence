@@ -3,17 +3,6 @@
   {
    "session": "PM task call (162-261210201521)",
    "id": 162,
-   "record": {
-    "kind": "start",
-    "body": "design review of mockup 162-261210201220",
-    "role": "PM task call"
-   },
-   "n": 3234,
-   "at": "2026-12-10T20:17:08Z"
-  },
-  {
-   "session": "PM task call (162-261210201521)",
-   "id": 162,
    "design": {
     "kind": "review",
     "role": "ui-ux-reviewer",
@@ -4241,7 +4230,15 @@
    },
    "n": 3633,
    "at": "2026-12-10T21:22:50Z"
+  },
+  {
+   "session": "PM task call (769-261210212002)",
+   "id": 769,
+   "scope": "app/lib/QueueDispatch.php::sweep, app/lib/TeamRunner.php::route, app/lib/TaskCall.php::isSession",
+   "build_brief": "Answer to the draft's question: yes, ai_batches.ticket exists; a release Builder is a claim whose ticket has a non-empty rel (control_gauge_tasks.rel), as QueueDispatch.php line 84 already tests. 1) TaskCall::isSession stays the one who-test (hand-started session only); add isHandStarted(who) beside it for sweep. 2) TeamRunner::route: add const ROUTINE_TASKS (check, route, draft, review); route() maps them to 'code' if code settles else 'batch', never 'session'; SESSION_TASKS unchanged. 3) QueueDispatch::sweep: for a claim held by a hand-started session on a ticket with empty rel, record one R6 incident 'standing session on routine work' (once per session and ticket, via incident()); task calls and release Builders get none. 4) sweep also writes one 'result' record per ticket 'Routing (0182 \u00a73): ...' naming how each routine step ran (code, batch or task call), rewritten only when its text changes. Apply session adds tools/team-tests test: route() never gives 'session' for routine steps; sweep() incident for hand-started claim, none for task call or release Builder. Follow-up, not in scope: Work queue page's spend and incident-per-rule view (0182 \u00a75); session-manager.md usage-guard text.",
+   "n": 3634,
+   "at": "2026-12-10T21:23:18Z"
   }
  ],
- "last_n": 3633
+ "last_n": 3634
 }
