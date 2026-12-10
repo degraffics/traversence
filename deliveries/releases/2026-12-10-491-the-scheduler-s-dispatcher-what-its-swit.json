@@ -1,0 +1,34 @@
+{
+    "id": 491,
+    "title": "The scheduler's dispatcher: what its switch-over was missing (still measuring)",
+    "why": "Ticket #744 (item 6 of research/discussions/2026-12-09-batch-stall-and-scheduler.md, approved by Jason 2026-12-09). The live reads of 2026-12-10 (dispatch_runs and Scheduled tasks) showed the switch-over isn't safe yet: measuring never counted its own plan as a start, so the plans re-planned the same jobs every run and couldn't be compared with what cron ran; the kill timers were never checked against measured run times (staging_carry_tick averages 147.5 s against Fast's 45 s); and the Heavy class would have moved staging's nightly pass from 2:13 to 1:00 am. This release builds only that: a planned job counts as started while measuring; a heavy job whose schedule falls in the night window keeps its own time; and Dispatcher::check() reads, for every job, its plans against its cron starts and its longest run against its class's kill timer (ready, longer than its kill timer, not measured), in one dispatch_runs row (cls 'check') that each Routine run updates. Still measuring: nothing runs through the dispatcher and no cron line changes. Tests: tools/dispatch-tests/r2.php (26) and r1.php (48) on MariaDB. No visitor-visible change.",
+    "proposals": "",
+    "zip": "dispatch-ready.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Dispatcher.php": {
+            "sha": "261e044f23691acda6f4bd8b775a3b43ba6c81a75ed63633e9fc0a36c8684eff",
+            "size": 31731,
+            "live_was": "aa0f8cc6858d995600e7721ed9cce74d86e81623ddffd1910f4656b64f8b3205"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T10:16:02+00:00",
+            "by": 0,
+            "msg": "Uploaded dispatch-ready.zip: 1 files."
+        }
+    ]
+}
