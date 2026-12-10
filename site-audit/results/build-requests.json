@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T22:30:32.080Z",
+ "at": "2026-12-10T22:35:28.633Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -250,6 +250,14 @@
    "at_utc": "2026-11-25T01:18:19Z"
   },
   {
+   "id": 85,
+   "what": "Contrast and focus (C.6)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-10T22:20:03Z",
+   "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
    "id": 86,
    "what": "Get Local's filter at around 10,000 rows (C.7)",
    "owner": "system · Project Manager",
@@ -280,6 +288,14 @@
    "tier": null,
    "offered_utc": "2026-12-10T21:55:03Z",
    "at_utc": "2026-12-10T06:35:46Z"
+  },
+  {
+   "id": 690,
+   "what": "Every find and listing in its real area: duplicate areas merged with Undo (W15, 0170)",
+   "owner": "system · System Architect",
+   "tier": 4,
+   "offered_utc": "2026-12-10T22:35:03Z",
+   "at_utc": "2026-12-10T08:26:36Z"
   },
   {
    "id": 711,
@@ -1798,12 +1814,12 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "location-scope.js (style string l.248-255): .tv-pbox-in loses outline:none reliance; .tv-pbox:focus-within gets outline:2px solid var(--tv-focus,#C85A17) offset 1px; placeholder #8A7355 -> var(--tv-meta,#6B5A43); line 518 text-[#8A7355] -> text-[#6B5A43]. theme-tokens.php: add one global rule mapping the leftover [class*='text-[#8A7355]'] meta text to var(--tv-meta) (4.5:1 on #EFE3C8) and a shared :focus-visible ring in --tv-focus / --tv-focus-dark on umber. header.php (.tvs-* rules): the '›' and small text using #B45309 as text colour -> var(--tv-link,#92400E) (5.6:1); icon colours stay. gallery-ui.php, location-modal.php, hub/build.php: replace the text uses of #8A7355 with var(--tv-meta). Follow-up (not this release): the ~177 text-[#8A7355] uses in admin pages and remaining js/ files; they are not public views. Test the apply session adds: tools/page-audit contrast test asserting no #8A7355 text colour or #B45309 text on public files in scope, and location-scope.js sets a focus-within outline in --tv-focus; then the page-audit contrast and focus check on live at 1280 and 390.",
-   "session": "PM task call (85-261210223003)",
-   "returned": "Returned to the queue Dec 10, 20:32 UTC: PM task call (85-261210203004) was silent on it.",
+   "build_brief": "location-scope.js (style string l.248-255): .tv-pbox:focus-within gets outline:2px solid var(--tv-focus,#C85A17) offset 1px (input keeps outline:none, pill carries the ring); placeholder #8A7355 -> var(--tv-meta,#6B5A43); l.518 text-[#8A7355] -> text-[#6B5A43]. theme-tokens.php (tv_theme_tokens): --tv-meta/--tv-link/--tv-focus and a light :focus-visible exist; add one rule mapping leftover [class*='text-[#8A7355]'] to var(--tv-meta) and a :focus-visible ring in --tv-focus-dark on umber surfaces. header.php (.tvs-go,.tvs-peekb,.tvs-more,.tvs-gmap span,.tvs-link,.tvs-call): text uses of #B45309 -> var(--tv-link,#92400E) (5.6:1); icon colours stay. gallery-ui.php (4 uses), location-modal.php (2), hub/build.php (3): #8A7355 text -> var(--tv-meta). Answer to draft: the '›' is the #B45309 text glyph in header .tvs-* rules; the modal's &rsaquo; inherits cream on umber, no change. Apply session adds tools/page-audit test checking no #8A7355 text colour and a focus rule on .tv-pbox in these files. Follow-up (not this release): ~177 text-[#8A7355] uses in admin pages and other js/ files (the theme-tokens rule covers them meanwhile).",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:32 UTC: PM task call (85-261210223003) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "hold": "",
    "design_due": [],
@@ -1918,9 +1934,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #90: Plans and the Shop buyable end to end: the QR plan and the Maps add-on (F.3)\nWhy: Priced (commercial §1.3, §2) but can't be bought (source: research/launch-plan-jan1-2026-11-26.md §4 F.3 · commercial.md)\nGoal: Revenue goal and launch gate: the QR plan ($14.95/mo, $119.40/yr, commercial §1.3) and the Maps add-on ($125 setup + $50/mo per location, commercial §2) are priced but can't be bought; the Shop and plan-buy must pass in the sandbox for Jan 1 (decisions/0181 §1 gate 2, carried into the Launch Checklist by §2; research/launch-plan-jan1-2026-11-26.md §4 F.3; decisions/0169)\nDone when: Each priced item (the QR plan, monthly and yearly, and the Maps add-on) completes a sandbox purchase on the live site as a test account, with no real money moved (R29), and the order shows in the records. Which items sell on Jan 1 is Brief D's (F.3), not this ticket's.\nDecisions: 0145 The Site Audit and Phased Releases; 0169 The Shop's App store, and one lifecycle for every app; 0181 The Jan 1 launch: its gates, its area and the search lock",
-   "session": "PM task call (90-261210223004)",
-   "returned": "Returned to the queue Dec 10, 20:57 UTC: PM task call (90-261210205509) was silent on it.",
+   "build_brief": "Billing.php: add the QR plan (user, 1495/mo, 11940/yr = 8 months, so planPrice/quote get a yearly override instead of x10) and a per-location Maps add-on (setup 12500 once + 5000/mo, listing plans Basic and up) to PLANS/ADDONS, charged via start/addAddon/charge/quote on QuickBooksPay sandbox (R29 guardReal). ShortCodes.php::startTrial,memberPlan: QR plan active when a paid QR subscription exists (trial path stays until billing opens). CartPlans.php::add,groups,pay: accept the QR plan and Maps add-on lines (qty = locations; setup shown as a due-now line). shop/index.php: QR plan (month/year) and Maps cards with Add to cart for the right account. qr/manage.php: Start the QR plan opens the cart/card entry. api/go-codes.php plan_add: pass cycle year and the new items. Test: apply session adds tools/order-tests/test_plans_qr_maps.php (sandbox purchase as test account, order in records, no real money). Follow-up: which items sell Jan 1 is Brief D; Orders listing of subscription orders if the records page needs it.",
+   "session": "PM task call (90-261210223503)",
+   "returned": "Returned to the queue Dec 10, 22:33 UTC: PM task call (90-261210223004) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -4937,16 +4953,16 @@
    "ticket": "work",
    "stage": "building",
    "tier": 4,
-   "build_brief": "Task #690: Every find and listing in its real area: duplicate areas merged with Undo (W15, 0170)\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #29, #40, #96. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Launch gate 3 (#91): 1A's towns built, each under its real area; Launch Checklist item per decisions/0181 §2 (gate 3); build released by decisions/0170's hold-release note (Jason, 2026-11-27): every find and listing goes to its real area, existing duplicates merged with Undo, never deleted\nDone when: No duplicate areas remain, 1A sits under its real area, the ten \"Albuquerque\" clusters are resolved, and every merge has an Undo (decisions/0170 hold-release note: merged, never deleted)\nDecisions: 0170 Everything placed in the discovery funnel, by location, active or planned; 0181 The Jan 1 launch: its gates, its area and the search lock",
-   "session": "PM task call (690-261210223003)",
-   "returned": "Returned to the queue Dec 10, 21:29 UTC: PM task call (690-261210212728) was silent on it.",
+   "build_brief": "ClusterAdmin::merge: snapshot the from-cluster row and its repointed refs into a merge log before DELETE, so nothing is deleted without a way back; add undoMerge(pdo, logId) restoring the row and refs. ClusterRecluster::apply: merge same-name/duplicate areas through ClusterAdmin::merge (Undo-able) rather than raw inserts/deletes; the ten 'Albuquerque' clusters and 1A resolved to their real area via plan(). CrawlerIngest (insert at ~l.160): find an existing cluster covering the ZIP/name before inserting, so nothing auto-seeds duplicate areas. website/admin/cluster-tools.php: list merges with an Undo button (case c_merge/new c_unmerge, data-confirm, CSRF), notice states the merge and Undo. Test (apply session adds under tools/): merge then undo restores clusters, ZIPs and refs byte for byte; duplicate ingest reuses the area. Tier 4 review recorded before live (0170 hold-release note). Follow-up: a migration for the merge-log table, and the one-time run of the existing duplicates.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:32 UTC: PM task call (690-261210223003) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T21:30:03Z",
+   "offered_utc": "2026-12-10T22:35:03Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -4961,21 +4977,23 @@
    "was": "task",
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #97, #103.",
    "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 3,
-   "build_brief": "",
-   "session": "PM task call (691-261210223001)",
-   "returned": "",
+   "build_brief": "Task #691: Laws read from their official sources, so Colorado and Utah open on team-reviewed records\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #97, #103. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Launch gate 3 (#91; 0181 §1 gate 3): 1A's towns open with guides that passed 0164's checks and a person's read, so Colorado and Utah open once their law records are reviewed against the official text (0164 'Laws read from their sources'; region opens on its team-reviewed record, §J1b)\nDone when: Federal law is read through GovInfo, the eCFR and the Federal Register APIs and state law through the states' official sites; the US, AZ, NM, CO and UT records show as team-reviewed; Jurisdictions::OPENED is removed on the live mirror (J1b).\nDecisions: 0164 The Knowledge Engine: rule book, phases, workflows and sources; 0181 The Jan 1 launch: its gates, its area and the search lock",
+   "session": "PM task call (691-261210223503)",
+   "returned": "Returned to the queue Dec 10, 22:34 UTC: PM task call (691-261210223309) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a decision attached (or \"No decision applies\") · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -5259,7 +5277,7 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (701-261210223502)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -5828,13 +5846,13 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (720-261210223007)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:34 UTC: PM task call (720-261210223236) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a decision attached (or \"No decision applies\") · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "hold": "Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7302,13 +7320,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (771-261210223502)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7335,7 +7353,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7362,7 +7380,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7395,7 +7413,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7422,7 +7440,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7449,7 +7467,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7476,7 +7494,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7503,7 +7521,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7530,7 +7548,7 @@
    "lane": "editorial-director",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7557,7 +7575,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7584,7 +7602,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7611,7 +7629,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7638,7 +7656,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7665,7 +7683,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7698,7 +7716,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7785,7 +7803,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7812,7 +7830,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7926,7 +7944,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7953,7 +7971,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -7980,7 +7998,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -8007,7 +8025,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -8034,7 +8052,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -8061,7 +8079,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -8094,7 +8112,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13334,12 +13352,12 @@
    "was": "task",
    "why": "On some ubuntu-26.04 runners apt-get update reaches only packages.microsoft.com, so 'playwright install --with-deps' can't find its fonts and the after look or live read fails (runs 48575613534, 48567484418, 48642148895); beforeafter.yml's retries run apt under timeout and can leave dpkg's lock.",
    "source": "releases/help-plan.json G28; #628",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Task #997: Runners: Playwright installs without failing on an image whose apt can't see the Ubuntu archive (help plan G28)\nWhy: On some ubuntu-26.04 runners apt-get update reaches only packages.microsoft.com, so 'playwright install --with-deps' can't find its fonts and the after look or live read fails (runs 48575613534, 48567484418, 48642148895); beforeafter.yml's retries run apt under timeout and can leave dpkg's lock. (source: releases/help-plan.json G28; #628)\nGoal: A live harm: releases' after looks and the PM's live reads fail on the runner, not the site\nDone when: One installer (tools/page-audit/pw-install.sh) in the five workflows; when the deps step fails it installs the browser alone and says so; a live read on main passes.\nDecisions: 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
    "returned": "",
    "help": [],
@@ -13349,6 +13367,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -14041,13 +14061,40 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1023-261210223006)",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:32 UTC: PM task call (1023-261210223006) was silent on it.",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1024,
+   "at_utc": "2026-12-10T22:32:26Z",
+   "gauge": "area:gate-data",
+   "build": "",
+   "item": "Tier 4 review of task #690: Every find and listing in its real area: duplicate areas merged with Undo (W15, 0170)",
+   "what": "Tier 4 review of task #690: Every find and listing in its real area: duplicate areas merged with Undo (W15, 0170)",
+   "was": "task",
+   "why": "Tier 4 review (decisions/0180 §4) of task #690: data, by the Chief Information Officer with the Chief Technology Officer. Its 5 checks are in the logbook under this ticket's number (run #2869).",
+   "source": "the CIO (Tier 4 review of task #690)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14316,6 +14363,21 @@
   ],
   "checks_refused_last_day": [
    {
+    "ticket": 90,
+    "type": "",
+    "why": "Draft check: questions — FILES names no file with its fingerprint"
+   },
+   {
+    "ticket": 822,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Corrections::TYPES (app/lib/Corrections.php). The redraft carries their definitions from the live mirror as references (#628; Correction…"
+   },
+   {
+    "ticket": 678,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Scheduler::run (app/lib/Scheduler.php), GaugeTasks::task (app/lib/GaugeTasks.php). The redraft carries their definitions from the live m…"
+   },
+   {
     "ticket": 366,
     "type": "",
     "why": "Draft check: questions — FILES names no file with its fingerprint"
@@ -14399,26 +14461,95 @@
     "ticket": 697,
     "type": "",
     "why": "Draft check: high-risk — It touches Deleting or reshaping major data: an executive's Tier 4 review comes first (decisions/0180 §4)."
-   },
-   {
-    "ticket": 637,
-    "type": "",
-    "why": "Draft check: stale — Its PLAN assumes code it was not given: GaugeTasks::task (app/lib/GaugeTasks.php), QueueDispatch::record (app/lib/QueueDispatch.php). The redraft carries their definitions from t…"
-   },
-   {
-    "ticket": 379,
-    "type": "",
-    "why": "Draft check: stale — Its PLAN assumes code it was not given: ControlBoard::can (app/lib/ControlBoard.php). The redraft carries their definitions from the live mirror as references (#628; Corrections …"
-   },
-   {
-    "ticket": 373,
-    "type": "",
-    "why": "Draft check: stale — Its PLAN assumes code it was not given: TeamRunner::TERRITORIES (app/lib/TeamRunner.php). The redraft carries their definitions from the live mirror as references (#628; Correcti…"
    }
   ],
   "untyped": {
-   "count": 720,
+   "count": 734,
    "last_day": [
+    {
+     "record": 7030,
+     "ticket": 851,
+     "kind": "incident",
+     "words": "0182: ticket #851 · task #851 · 2026-12-10 22:35 UTC · No activity for 13.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 7029,
+     "ticket": 850,
+     "kind": "incident",
+     "words": "0182: ticket #850 · task #850 · 2026-12-10 22:35 UTC · No activity for 13.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 7028,
+     "ticket": 849,
+     "kind": "incident",
+     "words": "0182: ticket #849 · task #849 · 2026-12-10 22:35 UTC · No activity for 13.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 7027,
+     "ticket": 848,
+     "kind": "incident",
+     "words": "0182: ticket #848 · task #848 · 2026-12-10 22:35 UTC · No activity for 13.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 7026,
+     "ticket": 847,
+     "kind": "incident",
+     "words": "0182: ticket #847 · task #847 · 2026-12-10 22:35 UTC · No activity for 13.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 7020,
+     "ticket": 691,
+     "kind": "incident",
+     "words": "R6: PM task call (691-261210223309) · task #691 · 2026-12-10 22:34 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7013,
+     "ticket": 720,
+     "kind": "incident",
+     "words": "R6: PM task call (720-261210223236) · task #720 · 2026-12-10 22:34 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7007,
+     "ticket": 90,
+     "kind": "decision",
+     "words": "Draft check: questions — FILES names no file with its fingerprint"
+    },
+    {
+     "record": 6988,
+     "ticket": 90,
+     "kind": "incident",
+     "words": "R6: PM task call (90-261210223004) · task #90 · 2026-12-10 22:33 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 6981,
+     "ticket": 1023,
+     "kind": "incident",
+     "words": "R6: PM task call (1023-261210223006) · task #1023 · 2026-12-10 22:32 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 6972,
+     "ticket": 691,
+     "kind": "incident",
+     "words": "R6: PM task call (691-261210223001) · task #691 · 2026-12-10 22:32 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6968,
+     "ticket": 720,
+     "kind": "incident",
+     "words": "R6: PM task call (720-261210223007) · task #720 · 2026-12-10 22:32 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6963,
+     "ticket": 85,
+     "kind": "incident",
+     "words": "R6: PM task call (85-261210223003) · task #85 · 2026-12-10 22:32 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 6955,
+     "ticket": 690,
+     "kind": "incident",
+     "words": "R6: PM task call (690-261210223003) · task #690 · 2026-12-10 22:32 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 6940,
      "ticket": 844,
@@ -14454,90 +14585,6 @@
      "ticket": 841,
      "kind": "incident",
      "words": "R6: PM task call (841-261210222503) · task #841 · 2026-12-10 22:26 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6914,
-     "ticket": 840,
-     "kind": "incident",
-     "words": "R6: PM task call (840-261210222502) · task #840 · 2026-12-10 22:26 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6909,
-     "ticket": 700,
-     "kind": "incident",
-     "words": "R6: PM task call (700-261210222502) · task #700 · 2026-12-10 22:26 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6900,
-     "ticket": 831,
-     "kind": "incident",
-     "words": "0182: ticket #831 · task #831 · 2026-12-10 22:25 UTC · No activity for 13.1 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 6899,
-     "ticket": 830,
-     "kind": "incident",
-     "words": "0182: ticket #830 · task #830 · 2026-12-10 22:25 UTC · No activity for 13.1 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 6898,
-     "ticket": 904,
-     "kind": "incident",
-     "words": "R6: PM task call (904-261210182402) · task #904 · 2026-12-10 22:25 UTC · silent on its claimed ticket since Dec 10, 18:…"
-    },
-    {
-     "record": 6896,
-     "ticket": 903,
-     "kind": "incident",
-     "words": "R6: PM task call (903-261210182329) · task #903 · 2026-12-10 22:25 UTC · silent on its claimed ticket since Dec 10, 18:…"
-    },
-    {
-     "record": 6888,
-     "ticket": 838,
-     "kind": "incident",
-     "words": "0182: PM task call (838-261210222246) · task #838 · 2026-12-10 22:24 UTC · its check failed or it gave no verdict: all …"
-    },
-    {
-     "record": 6887,
-     "ticket": 838,
-     "kind": "outcome",
-     "words": "Task call 838-261210222246: failed · all five roles returned \"changes\" on the #838 mockup. The Project Manager sends it…"
-    },
-    {
-     "record": 6886,
-     "ticket": 838,
-     "kind": "incident",
-     "words": "R6: PM task call (838-261210222246) · task #838 · 2026-12-10 22:24 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6871,
-     "ticket": 838,
-     "kind": "incident",
-     "words": "R6: PM task call (838-261210222002) · task #838 · 2026-12-10 22:22 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6866,
-     "ticket": 1015,
-     "kind": "incident",
-     "words": "R6: PM task call (1015-261210222007) · task #1015 · 2026-12-10 22:22 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 6862,
-     "ticket": 746,
-     "kind": "incident",
-     "words": "R6: PM task call (746-261210222003) · task #746 · 2026-12-10 22:22 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6859,
-     "ticket": 273,
-     "kind": "incident",
-     "words": "R6: PM task call (273-261210222003) · task #273 · 2026-12-10 22:22 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6851,
-     "ticket": 763,
-     "kind": "incident",
-     "words": "R6: PM task call (763-261210222001) · task #763 · 2026-12-10 22:22 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -14563,13 +14610,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2485,
+   "agent": 2534,
    "escalation": 96,
    "substitution": 505,
    "person": 251,
    "governance": 116
   },
-  "agent_share": 0.805,
+  "agent_share": 0.808,
   "days": [
    {
     "day": "2026-11-27",
@@ -14677,7 +14724,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2218,
+    "agent": 2267,
     "escalation": 96,
     "substitution": 237,
     "person": 40,
@@ -14711,7 +14758,7 @@
    },
    {
     "role": "Chief Information Officer",
-    "agent": 3,
+    "agent": 4,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14767,7 +14814,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2225,
+    "agent": 2273,
     "escalation": 46,
     "substitution": 346,
     "person": 99,
@@ -15105,7 +15152,7 @@
    {
     "day": "2026-12-10",
     "role": "Chief Information Officer",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15168,7 +15215,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 2031,
+    "agent": 2079,
     "escalation": 46,
     "substitution": 163,
     "person": 31,
