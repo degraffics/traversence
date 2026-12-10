@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-   "id": 218,
-   "record": {
-    "kind": "result",
-    "body": "#410 before-and-after re-run (after #414's raw-JSON fix went live): before run 47243252542 and after run 47244811015, run one at a time; verdict PASS (site-audit/results/beforeafter/410.json, 10faf84d). Waiting for the site to take the verdict and publish #410; then byte-check, and #282 can send.",
-    "role": "Session manager"
-   },
-   "n": 935,
-   "at": "2026-12-04T01:40:29Z"
-  },
-  {
    "id": 286,
    "record": {
     "kind": "result",
@@ -4296,7 +4285,15 @@
    },
    "n": 1334,
    "at": "2026-12-10T00:21:28Z"
+  },
+  {
+   "session": "PM task call (4-261210002004)",
+   "id": 4,
+   "scope": "app/lib/ControlDiagnose.php, app/lib/ControlRegister.php, app/admin/control-console.php, website/js/admin-control.js, app/ui/faq.md",
+   "build_brief": "Diagnose (#4, 0171): one item's dependencies tested outside in, first failing step offers its fix. app/lib/ControlDiagnose.php (new): steps(PDO,id) takes ControlRegister::dependsOn (services/workers first, then nd: needs), orders it outside in, reads each line's stored Preflight::result (no live calls); run(PDO,id,step) re-tests one line via Preflight::run; first() returns the first non-ok step with its fix from ServiceHealth::fixOf / ControlAlarms::fixOf (never a dead end, R26), plus Next when ok. app/lib/ControlRegister.php: dependsOn gains the item's own line as the last step only if it has none (small hook, order unchanged for refreshFor). app/admin/control-console.php: Diagnostics view gets a Diagnose panel (renders ControlDiagnose steps, one task at a time per R23; action 'diagnose-step' behind Access::can, read-only retest), and a Diagnose button on each alarm and Paused-now item opening it with that item's id (render hook in the alarm/paused item builders; the file is large so only these hooks, no restructuring). website/js/admin-control.js: opens the panel from the button, marks each step pass/fail/untested, runs the step on tap via TvAsk.busy, stops at the first failure and shows its fix button. app/ui/faq.md: entry for Diagnose from a visitor-staff view. Test the apply session adds: tools/control-board-tests/diagnose-steps.php (order outside in, first failing step carries its fix, all-ok gives none, unknown id gives a message, no write or money call). Follow-up: reverse (inside-out) view and auto-run on alarm open.",
+   "n": 1335,
+   "at": "2026-12-10T00:21:33Z"
   }
  ],
- "last_n": 1334
+ "last_n": 1335
 }
