@@ -1,0 +1,34 @@
+{
+    "id": 522,
+    "title": "Help plan G13: the drafter sees the ticket's why and source, so an alarm ticket's draft knows its alarm",
+    "why": "#864 'Alarm: W3 Sources and the place store stays down' carries its alarm key in its source ('The system: an alarm (w3:offregion)') and the alarm's state and line in its why (SystemTickets::openAlarmTicket), but DraftCheck::prompt gave the drafter only the title, goal, Done when, scope and brief, so its drafts guessed between pf:nd:sources and w3:offregion and were returned (site-draft-864-r3). Now the prompt carries 'Why (its words)' (800 chars) and 'Source' under the title, when the ticket has them. Tests: draftcheck_test 162/162 (2 new); chain 18, fastlane 22, planstep 48, gate-calls 34, stale-apply 12.",
+    "proposals": "",
+    "zip": "draftcheck-g13-628.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DraftCheck.php": {
+            "sha": "db49cd7732e42b35a382a44970ed60f8ae19a844025461ba99d039db434f7911",
+            "size": 80014,
+            "live_was": "a3fc9eb10d3e8e5951d43f823827b402e5134998bb6c3d5ddb58d0bda6144f4d"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-10T21:53:53+00:00",
+            "by": 0,
+            "msg": "Uploaded draftcheck-g13-628.zip: 1 files."
+        }
+    ]
+}
