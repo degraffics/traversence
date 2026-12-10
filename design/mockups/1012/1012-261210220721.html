@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#1012 mockup</title>
+<style>
+:root{--page:#E4DCC5;--sec:#EDE6D5;--card:#F6F1E4;--line:#D9CDAF;--line2:#CBB98D;--ink:#2A1D14;--meta:#6B5B45;--umber:#3E2B1F;
+  --btn:#92400E;--btn-text:#F6F1E4;--link:#92400E;--sage:#92BEA5;--sage-ink:#2F5A45;--amber:#8f5600;--red:#a62b2b;--copper:#C85A17}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:400 14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.bar{background:var(--umber);color:#F6F1E4;height:48px;display:flex;align-items:center;gap:.8rem;padding:0 1rem;font-weight:600}
+.bar small{font-weight:400;opacity:.8}
+main{max-width:1240px;margin:0 auto;padding:1rem}
+h1{font:700 1.35rem/1.2 Merriweather,Georgia,serif;margin:.2rem 0 .8rem}
+.top{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
+.srch{flex:1 1 18rem;display:flex;align-items:center;gap:.45rem;background:var(--card);border:1px solid var(--line2);border-radius:.6rem;padding:.45rem .7rem;color:var(--meta)}
+.srch kbd{margin-left:auto;font:600 .72rem system-ui;border:1px solid var(--line2);border-radius:.3rem;padding:0 .35rem;color:var(--meta)}
+.fb{display:inline-flex;align-items:center;gap:.35rem;background:var(--card);border:1px solid var(--line2);border-radius:.6rem;padding:.45rem .8rem;font:600 .88rem system-ui;color:var(--ink)}
+.fb b{background:var(--sage);color:var(--umber);border-radius:999px;padding:0 .4rem;font-size:.75rem}
+.go{background:var(--btn);color:var(--btn-text);border:0;border-radius:.6rem;padding:.5rem .95rem;font:700 .88rem system-ui}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap;margin:-.3rem 0 .7rem}.tag{background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:.1rem .3rem .1rem .65rem;font-size:.8rem}
+.tag i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:999px;margin-left:.25rem;color:var(--meta)}
+.cnt{color:var(--meta);font-size:.82rem;margin-left:auto}
+section.s{background:var(--sec);border:1px solid var(--line);border-radius:.9rem;margin:0 0 .8rem;overflow:hidden}
+.sh{display:flex;align-items:center;gap:.55rem;padding:.6rem .9rem;font:700 .95rem system-ui;cursor:pointer}
+.sh .n{font:600 .78rem system-ui;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:0 .5rem;color:var(--meta)}
+.sh .tw{width:18px;color:var(--meta)}.sh .why{font:400 .8rem system-ui;color:var(--meta);margin-left:.2rem}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th{font:600 .74rem system-ui;color:var(--meta);text-align:left;padding:.45rem .6rem;background:var(--sec);border-top:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap}
+th.r,td.r{text-align:right}
+td{padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:middle;height:44px}
+tr:hover td{background:#F1EAD8}
+.st{display:inline-flex;align-items:center;gap:.35rem;font:600 .78rem system-ui;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:999px;display:inline-block}
+.st.need .dot{background:var(--copper)}.st.need{color:#8A3A0C}
+.st.run .dot{background:var(--sage);box-shadow:0 0 0 3px #92BEA544}.st.run{color:var(--sage-ink)}
+.st.ready .dot{background:#fff;border:2px solid var(--sage-ink)}.st.ready{color:var(--sage-ink)}
+.st.held .dot{background:var(--amber)}.st.held{color:var(--amber)}
+.st.stale .dot{background:#B8AA8A}.st.stale{color:var(--meta)}
+.id{font:600 .8rem ui-monospace,Menlo,monospace;color:var(--meta)}
+.t a{color:var(--ink);font-weight:600;text-decoration:none}.t a:hover{text-decoration:underline}
+.sub{display:block;color:var(--meta);font-size:.78rem;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30rem}
+.badge{display:inline-block;font:600 .72rem system-ui;border-radius:.35rem;padding:.05rem .4rem;margin-left:.35rem;vertical-align:1px}
+.badge.held{background:#8f56001a;color:var(--amber);border:1px solid #8f560055}
+.stg{font-size:.82rem;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:.3rem;background:#fff;border:1px solid var(--line2);border-radius:999px;padding:.12rem .55rem .12rem .25rem;font:600 .78rem system-ui;white-space:nowrap}
+.pill .av{width:20px;height:20px;border-radius:999px;background:var(--umber);color:#F6F1E4;font:700 .62rem system-ui;display:grid;place-items:center}
+.pill .pm{color:var(--meta);font-weight:400}
+.area{font-size:.82rem;color:var(--meta)}
+.age{font-size:.8rem;color:var(--meta);white-space:nowrap}
+.act{white-space:nowrap;text-align:right}
+.b1{background:none;border:1px solid var(--link);color:var(--link);border-radius:.5rem;padding:.3rem .65rem;font:600 .8rem system-ui}
+.b1.fill{background:var(--btn);color:var(--btn-text);border-color:var(--btn)}
+.ic{width:30px;height:30px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);display:inline-grid;place-items:center;vertical-align:middle;margin-left:.3rem;font-weight:700}
+.sess{display:block;font:500 .74rem ui-monospace,Menlo,monospace;color:var(--sage-ink)}
+.compact td{height:36px;padding-top:.25rem;padding-bottom:.25rem}
+.foot{display:flex;align-items:center;gap:.6rem;padding:.5rem .8rem;color:var(--meta);font-size:.8rem;background:var(--sec)}
+.foot .pg{margin-left:auto;display:flex;gap:.25rem}.foot .pg span{border:1px solid var(--line2);border-radius:.4rem;padding:.05rem .45rem;background:var(--card)}
+.foot .pg .on{background:var(--btn);color:var(--btn-text);border-color:var(--btn)}
+/* the Assign menu, open on #182 */
+.menu{position:absolute;z-index:20;width:19rem;background:var(--card);border:1px solid var(--line2);border-radius:.8rem;box-shadow:0 14px 34px -14px rgba(42,29,20,.5);padding:.5rem}
+.menu h4{margin:.1rem .3rem .35rem;font:700 .82rem system-ui;display:flex;justify-content:space-between}.menu h4 i{font-style:normal;color:var(--meta);cursor:pointer}
+.menu .lb{font:600 .7rem system-ui;color:var(--meta);text-transform:uppercase;letter-spacing:.06em;margin:.35rem .35rem .15rem}
+.menu button{display:flex;align-items:center;gap:.5rem;width:100%;text-align:left;border:0;background:none;padding:.42rem .45rem;border-radius:.45rem;font:500 .86rem system-ui;color:var(--ink)}
+.menu button:hover,.menu button.hi{background:#EDE3CC}
+.menu button small{margin-left:auto;color:var(--meta);font-size:.72rem}
+.menu input{width:100%;border:1px solid var(--line2);background:#fff;border-radius:.45rem;padding:.4rem .55rem;font:inherit;margin:.3rem 0}
+.menu .all{color:var(--link);font-weight:600}
+/* the toast, TvAsk.say */
+.toast{position:fixed;right:1rem;bottom:1rem;background:var(--umber);color:#F6F1E4;border-radius:.7rem;padding:.65rem .9rem;font:500 .88rem system-ui;box-shadow:0 10px 26px -10px rgba(0,0,0,.5);display:flex;gap:.6rem;align-items:center;max-width:26rem}
+.toast b{color:var(--sage)}.toast u{color:#F6F1E4}
+.note{font-size:.78rem;color:var(--meta);margin:.4rem .2rem 1rem}
+/* phones: each row a card, edge to edge (table-standard §12, decisions/0058 §11) */
+.cards{display:none}
+@media (max-width:767px){
+  main{padding:.6rem 3px}h1{margin-left:.5rem}.top{padding:0 .5rem}.tags{padding:0 .5rem}
+  section.s{border-radius:.5rem}table{display:none}.cards{display:block;background:var(--card)}
+  .cd{border-bottom:1px solid var(--line);padding:.6rem .7rem;display:grid;grid-template-columns:1fr auto;gap:.15rem .5rem}
+  .cd .l1{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}.cd .t a{font-size:.95rem}
+  .cd .l2{grid-column:1/-1;display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;font-size:.78rem;color:var(--meta)}
+  .cd .acts{grid-row:1/3;grid-column:2;display:flex;align-items:start;gap:.3rem}
+  .sh .why{display:none}
+  .srch kbd{display:none}.fb span.w{display:none}.go{padding:.5rem .7rem}
+  .foot .pg span:not(.keep){display:none}
+  .menu{left:3px!important;right:3px;width:auto!important;top:auto!important;bottom:0;position:fixed;border-radius:.8rem .8rem 0 0}
+  .toast{left:.5rem;right:.5rem;bottom:.5rem}
+}
+
+
+.menu,.toast{display:none}
+html.st-assign .menu{display:block}html.st-toast #t-ok,html.st-fail #t-bad{display:flex}
+.toast.bad{background:#fff;color:var(--ink);border:2px solid var(--red)}.toast.bad b{color:var(--red)}
+.toast .u{margin-left:.4rem;background:none;border:1px solid #F6F1E4;color:#F6F1E4;border-radius:.45rem;padding:.2rem .6rem;font:600 .8rem system-ui}
+.toast.bad .u{border-color:var(--link);color:var(--link)}
+.menu button[disabled]{opacity:1;color:var(--meta);cursor:not-allowed}.menu button[disabled] .pill{opacity:.55}
+.menu .why{display:block;font-size:.72rem;color:var(--meta);margin:-.2rem 0 .2rem 2.1rem}
+.empty{background:var(--card);padding:1rem;color:var(--meta);font-size:.88rem}
+.sk{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#E9E0C9,#F3ECDC,#E9E0C9);background-size:200% 100%}
+.age[title]{text-decoration:underline dotted var(--line2);text-underline-offset:3px;cursor:help}
+.sess a{color:var(--sage-ink)}
+
+.nf-empty,.an-load,.rr-open{display:none}
+html.st-empty .nf-full{display:none}html.st-empty .nf-empty{display:block}
+html.st-loading .an-full{display:none}html.st-loading .an-load{display:block}
+
+.chips{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.2rem}
+.chip{font:600 .7rem system-ui;border-radius:.35rem;padding:.05rem .45rem;border:1px solid var(--line2);background:var(--card);color:var(--meta)}
+.chip.lv{background:var(--umber);color:#F6F1E4;border-color:var(--umber)}
+.chip.st{background:#8f56001a;color:var(--amber);border-color:#8f560055}
+.chip.late{background:#a62b2b14;color:var(--red);border-color:#a62b2b55}
+.chip.ask{background:#C85A1722;color:#8A3A0C;border-color:#C85A1766}
+.chip.sp{background:#7D6B8D22;color:#5a4a6b;border-color:#7D6B8D66}
+.mark{outline:2px dashed var(--copper);outline-offset:3px;position:relative}
+.lbl{font:600 .72rem system-ui;color:var(--copper);margin:.2rem 0 .3rem;display:block}
+.dd{background:var(--card);border:1px solid var(--line2);border-radius:.8rem;padding:.6rem .8rem;margin:0 0 1rem;max-width:24rem;box-shadow:0 14px 34px -14px rgba(42,29,20,.4)}
+.dd h4{margin:.3rem 0 .2rem;font:700 .72rem system-ui;color:var(--meta);text-transform:uppercase;letter-spacing:.06em}
+.dd label{display:flex;gap:.5rem;align-items:center;padding:.3rem 0;font-size:.88rem;min-height:30px}
+.dd label b{margin-left:auto;font:600 .75rem system-ui;background:var(--sage);color:var(--umber);border-radius:999px;padding:0 .45rem}
+.state{background:var(--sec);border:1px solid var(--line);border-radius:.9rem;padding:1rem;margin:0 0 1rem}
+.state.bad{border:2px solid var(--red);background:var(--card)}
+.state p{margin:.2rem 0 .6rem}
+@media(max-width:767px){.state,.dd{margin-left:3px;margin-right:3px;border-radius:.5rem;max-width:none}.cd .chips{margin-top:0}}
+</style></head><body>
+<div class="bar">Traversence <small>Admin · Work queue</small></div><main>
+<h1>Work queue</h1>
+<div class="top"><div class="srch">Search tickets<kbd>/</kbd></div>
+<span class="fb mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg> Filters <b>2</b></span>
+<span class="fb mark" style="border-color:var(--amber);color:var(--amber)">3 stalled</span><span class="cnt">3 of 214 tickets</span></div>
+<span class="lbl">▼ Change: one Filters dropdown holds Priority and Status; “3 stalled” is a toolbar filter; every count equals the rows it lists</span>
+<div class="dd mark"><h4>Priority</h4>
+<label><input type="checkbox" checked> L1 · Urgent <b>1</b></label><label><input type="checkbox"> L2 · High <b>1</b></label><label><input type="checkbox"> L3 · Normal <b>2</b></label><label><input type="checkbox"> L4 · Low <b>1</b></label>
+<h4>Status</h4><label><input type="checkbox"> Under review <b>1</b></label><label><input type="checkbox" checked> Special request <b>1</b></label><label><input type="checkbox"> Consolidated <b>1</b></label></div>
+<div class="tags"><span class="tag">Priority: L1<i>×</i></span><span class="tag">Special request<i>×</i></span></div>
+<span class="lbl">▼ Change: level and Late / Stalled / Asked-by chips sit under the title; the status word stays just the stage</span>
+<section class="s"><div class="sh"><span class="tw">▾</span>Open tickets <span class="n">5</span></div>
+<table><thead><tr><th>Status</th><th>ID</th><th>Title</th><th class="r">Next</th></tr></thead><tbody class="mark"><tr><td><span class="st run"><i class="dot"></i>Building</span></td><td class="id">#1012</td><td class="t"><a href="#">Queue truth, part 1, release 2: level and flag chips</a><span class="chips"><span class="chip lv">L2 · High</span><span class="chip fl st">Stalled 3 d</span></span></td><td class="r"><button class="b1">Build</button></td></tr><tr><td><span class="st need"><i class="dot"></i>Needs Founder</span></td><td class="id">#1013</td><td class="t"><a href="#">Help plan G10: session handoff file</a><span class="chips"><span class="chip lv">L1 · Urgent</span><span class="chip fl ask">Asked by Jason</span></span></td><td class="r"><button class="b1">Decide</button></td></tr><tr><td><span class="st held"><i class="dot"></i>Held</span></td><td class="id">#284</td><td class="t"><a href="#">Launch checklist: payment test accounts</a><span class="chips"><span class="chip lv">L3 · Normal</span><span class="chip fl late">Late 2 d</span></span></td><td class="r"><button class="b1">Open</button></td></tr><tr><td><span class="st ready"><i class="dot"></i>Under review</span></td><td class="id">#861</td><td class="t"><a href="#">Consolidated: three duplicate crawler tickets</a><span class="chips"><span class="chip lv">L3 · Normal</span><span class="chip fl sp">Consolidated</span></span></td><td class="r"><button class="b1">Review</button></td></tr><tr><td><span class="st stale"><i class="dot"></i>Building</span></td><td class="id">#904</td><td class="t"><a href="#">Order management: print queue sort</a><span class="chips"><span class="chip lv">L4 · Low</span><span class="chip fl st">Stalled 6 d</span><span class="chip fl late">Late 1 d</span></span></td><td class="r"><button class="b1">Open</button></td></tr></tbody></table>
+<div class="cards mark"><div class="cd"><div class="l1"><span class="id">#1012</span><span class="t"><a href="#">Queue truth, part 1, release 2: level and flag chips</a></span></div><div class="acts"><button class="b1">Build</button></div><div class="l2"><span class="st run"><i class="dot"></i>Building</span></div><div class="l2 chips"><span class="chip lv">L2 · High</span><span class="chip fl st">Stalled 3 d</span></div></div><div class="cd"><div class="l1"><span class="id">#1013</span><span class="t"><a href="#">Help plan G10: session handoff file</a></span></div><div class="acts"><button class="b1">Decide</button></div><div class="l2"><span class="st need"><i class="dot"></i>Needs Founder</span></div><div class="l2 chips"><span class="chip lv">L1 · Urgent</span><span class="chip fl ask">Asked by Jason</span></div></div><div class="cd"><div class="l1"><span class="id">#284</span><span class="t"><a href="#">Launch checklist: payment test accounts</a></span></div><div class="acts"><button class="b1">Open</button></div><div class="l2"><span class="st held"><i class="dot"></i>Held</span></div><div class="l2 chips"><span class="chip lv">L3 · Normal</span><span class="chip fl late">Late 2 d</span></div></div><div class="cd"><div class="l1"><span class="id">#861</span><span class="t"><a href="#">Consolidated: three duplicate crawler tickets</a></span></div><div class="acts"><button class="b1">Review</button></div><div class="l2"><span class="st ready"><i class="dot"></i>Under review</span></div><div class="l2 chips"><span class="chip lv">L3 · Normal</span><span class="chip fl sp">Consolidated</span></div></div><div class="cd"><div class="l1"><span class="id">#904</span><span class="t"><a href="#">Order management: print queue sort</a></span></div><div class="acts"><button class="b1">Open</button></div><div class="l2"><span class="st stale"><i class="dot"></i>Building</span></div><div class="l2 chips"><span class="chip lv">L4 · Low</span><span class="chip fl st">Stalled 6 d</span><span class="chip fl late">Late 1 d</span></div></div></div></section>
+<span class="lbl">▼ Empty state: a filter with no rows</span>
+<div class="state"><b>No tickets match “Stalled” with “L1 · Urgent”.</b><p>0 stalled tickets at that level. The counts in Filters read 0 for these, so you are never sent to an empty list.</p><button class="b1">Clear filters</button></div>
+<span class="lbl">▼ Failure and recovery: counts could not load</span>
+<div class="state bad"><b style="color:var(--red)">Level and flag counts did not load.</b><p>The rows are shown, but their chips and counts may be out of date. Nothing was changed.</p><button class="b1 fill">Try again</button></div>
+<div class="state"><b>Recovered:</b> counts loaded; <span class="chips" style="display:inline-flex"><span class="chip lv">L2 · High</span><span class="chip st">Stalled 3 d</span></span> are shown again.</div>
+</main></body></html>
