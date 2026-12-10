@@ -1,50 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (14-261210064003)",
-   "id": 14,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 14-261210064003: done \u00b7 scope narrowed to functions in ClientOrders.php, WorkOrders.php and faq.md, with the build brief recorded; I couldn't read the live mirror, so the function names are unverified. (cost $0.10) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48489202724",
-    "role": "PM task call"
-   },
-   "n": 1709,
-   "at": "2026-12-10T06:41:48Z"
-  },
-  {
-   "session": "PM task call (374-261210064002)",
-   "id": 374,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 374-261210064002: done \u00b7 scope app/lib/Releases.php::rule2,agentGate,tier4Review,tier4Gate,ticketTier and the brief recorded on #374 via queue.py plan (cost $0.15) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48489199141",
-    "role": "PM task call"
-   },
-   "n": 1710,
-   "at": "2026-12-10T06:42:02Z"
-  },
-  {
-   "session": "PM task call (13-261210064002)",
-   "id": 13,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 13-261210064002: done \u00b7 scope app/lib/Scheduler.php and build brief set on #13 with both draft questions answered; the tools/ test is left to the apply session. (cost $0.10) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48489202002",
-    "role": "PM task call"
-   },
-   "n": 1711,
-   "at": "2026-12-10T06:42:17Z"
-  },
-  {
-   "session": "PM task call (42-261210064502)",
-   "id": 42,
-   "record": {
-    "kind": "start",
-    "body": "plan step: naming files, brief",
-    "role": "PM task call"
-   },
-   "n": 1712,
-   "at": "2026-12-10T06:45:56Z"
-  },
-  {
    "session": "PM task call (42-261210064502)",
    "id": 42,
    "scope": "app/lib/DbCopies.php, app/lib/DbUpdates.php, app/admin/sections.php::tv_admin_mod_dbupdates",
@@ -4286,7 +4242,52 @@
    },
    "n": 2108,
    "at": "2026-12-10T16:24:42Z"
+  },
+  {
+   "session": "PM task call (42-261210162428)",
+   "id": 42,
+   "record": {
+    "kind": "start",
+    "body": "verify call: checking Done when from live-read and mirror",
+    "role": "PM task call"
+   },
+   "n": 2109,
+   "at": "2026-12-10T16:28:25Z"
+  },
+  {
+   "session": "PM task call (42-261210162428)",
+   "id": 42,
+   "record": {
+    "kind": "files",
+    "body": "none changed; read traverse-3way-sync/sync-app/lib/DbUpdates.php, decisions/0162, live-read/queue.json",
+    "role": "PM task call"
+   },
+   "n": 2110,
+   "at": "2026-12-10T16:28:51Z"
+  },
+  {
+   "session": "PM task call (42-261210162428)",
+   "id": 42,
+   "record": {
+    "kind": "result",
+    "body": "Fix part: live (release 490, Live 2026-12-10 03:07; queue.json). Mirror DbUpdates.php:77 makes a file with all tables present 'notrun' when DbCopies::writesData, and 'run' only by a matching ok db_updates_log entry (line 75); autoRun line 148 then clears only that state; the catch at ~171 keeps 'already there' only for non-data files. NOT SHOWN: a bench run of #284's case (no test in tools/ covers a row-writing file whose tables exist; tools/task-seed-tests/seed*.php are seed tests only). NOT SHOWN: 0162's note on the fix: decisions/0162 still ends with the 2026-11-25 note 'a finding, not yet a change'; no fix note. Batch answer research/ai-results/site-draft-42-r3/draft-42.md not applied to 0162 (outside scope paths anyway).",
+    "role": "PM task call"
+   },
+   "n": 2111,
+   "at": "2026-12-10T16:28:53Z"
+  },
+  {
+   "session": "PM task call (42-261210162428)",
+   "id": 42,
+   "record": {
+    "kind": "end",
+    "body": "fail: Done when half shown",
+    "role": "PM task call",
+    "cost_usd": 0.5
+   },
+   "n": 2112,
+   "at": "2026-12-10T16:28:55Z"
   }
  ],
- "last_n": 2108
+ "last_n": 2112
 }
