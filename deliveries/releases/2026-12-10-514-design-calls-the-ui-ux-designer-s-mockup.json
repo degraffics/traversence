@@ -6,7 +6,7 @@
     "zip": "design-calls-904.zip",
     "switch": "pm_task_calls",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -49,9 +49,9 @@
     },
     "migrations": [],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-10T19:10:10+00:00",
+        "at": "2026-12-10T19:13:23+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -67,9 +67,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
+            ],
+            [
+                "Before and after (advocates)",
+                false,
+                "2 problems: Design rules (brand, table standard, folds, contrast, type, reading level): Text contrast 4.5:1, large text 3:1 (css-theme-brand.md): 1 more: 1.91:1 #a62b2b on #3e2b1f: 47; 4.36:1 #8a7355 on #fffbf2: score (executive, /admin/config/thresholds, desktop) · https://github.com/degraffics/traversence/actions/runs/48624920387"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Before and after (advocates): 2 problems: Design rules (brand, table standard, folds, contrast, type, reading level): Text contrast 4.5:1, large text 3:1 (css-theme-brand.md): 1 more: 1.91:1 #a62b2b on #3e2b1f: 47; 4.36:1 #8a7355 on #fffbf2: score (executive, /admin/config/thresholds, desktop) · https://github.com/degraffics/traversence/actions/runs/48624920387"
     },
     "log": [
         {
@@ -96,6 +101,21 @@
             "at": "2026-12-10T19:10:10+00:00",
             "by": 0,
             "msg": "Put on staging (6 files); its checks passed."
+        },
+        {
+            "at": "2026-12-10T19:10:12+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-10T19:13:23+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: blocked it: Design rules (brand, table standard, folds, contrast, type, reading level): Text contrast 4.5:1, large text 3:1 (css-theme-brand.md): 1 more: 1.91:1 #a62b2b on #3e2b1f: 47; 4.36:1 #8a7355 on #fffbf2: score (executive, /admin/config/thresholds, desktop)"
+        },
+        {
+            "at": "2026-12-10T19:13:23+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Before and after (advocates): 2 problems: Design rules (brand, table standard, folds, contrast, type, reading level): Text contrast 4.5:1, large text 3:1 (css-theme-brand.md): 1 more: 1.91:1 #a62b2b on #3e2b1f: 47; 4.36:1 #8a7355 on #fffbf2: score (executive, /admin/config/thresholds, desktop) · https://github.com/degraffics/traversence/actions/runs/48624920387). Nothing on the live site changed; the session that built it sends a fixed build (6 files back to live's copy on staging)."
         }
     ]
 }
