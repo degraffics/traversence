@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kuTWWtPsowHsGiy4G)",
-   "id": 628,
-   "record": {
-    "kind": "result",
-    "body": "Cause found (#42, #22 stuck at Implementation with their releases live): GaugeTasks::queue() reads the live releases into $live, then the 06:27 UTC release (#476, queue truth, #609) set $live again inside its loop as each row's Working flag. From the second ticket on, isset($live[$rel]) read a bool, so advance() never saw a live release: no Implementation \u2192 Confirmation, no TaskCall::onLive verify call. #367 moved at 04:25, before that release. Reproduced on MariaDB (tools/queue-tests/queue-advance.php: 3 FAIL on the live code, all pass with the fix). Fix: the row's flag renamed $active. Release r628-queue-advance.zip.",
-    "role": "Builder"
-   },
-   "n": 1887,
-   "at": "2026-12-10T10:54:01Z"
-  },
-  {
    "session": "PM task call (864-261210105502)",
    "id": 864,
    "record": {
@@ -4310,7 +4299,18 @@
    },
    "n": 2286,
    "at": "2026-12-10T17:07:16Z"
+  },
+  {
+   "session": "PM task call (6-261210170503)",
+   "id": 6,
+   "record": {
+    "kind": "result",
+    "body": "apply_draft ok (4 files); php -l clean; send.py zip check passed. Test paid-ledger-test.php written but not run (needs the app database). PR create failed twice with a GitHub GraphQL error, so the zip is on branch claude/paid-ledger-6, pushed, not merged; PM to open the PR/merge. faq.md not touched (outside scope).",
+    "role": "PM task call"
+   },
+   "n": 2287,
+   "at": "2026-12-10T17:07:18Z"
   }
  ],
- "last_n": 2286
+ "last_n": 2287
 }
