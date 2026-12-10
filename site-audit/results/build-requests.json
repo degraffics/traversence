@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T18:45:30.698Z",
+ "at": "2026-12-10T18:48:41.072Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -304,6 +304,14 @@
    "tier": null,
    "offered_utc": "2026-12-10T18:40:02Z",
    "at_utc": "2026-12-10T13:13:02Z"
+  },
+  {
+   "id": 900,
+   "what": "Release #505 (Design calls: the UI/UX designer's mockup and the specialists' review as agent c) withdrew itself: send its fixed build",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-10T18:47:47Z",
+   "at_utc": "2026-12-10T17:42:02Z"
   }
  ],
  "requests": [
@@ -835,9 +843,11 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "app/lib/VendorDefaultAccount.php (new): vendorAccount(pdo,name):[id,label]|null; read-only lookup of the Vendor via QuickBooksPay::call GET query (name cleaned as createBill does), default expense ref only from fields the sandbox returns, then GET account/<id>, Active required, label 'number · name'; mock env returns a fixed pair; any Throwable = null. app/lib/VendorBills.php::toQuickBooks: inside withEnv ask the helper first, else self::account(); event/qb_account text says vendor's own or the setting. settingsCard: one line saying a vendor's own category is used first. createBill unchanged. Test the apply session adds: tools/order-tests/m1b.php (mock: vendor pair first; null falls back to setting; error falls back). Left out: app/ui/faq.md (524 KB markdown with no functions to name; the entry for the R16 rule is a follow-up ticket or the apply session's, staff-only change so no visitor text is needed now); the 'Posts to' note in website/admin/client-order.php is a follow-up; the sandbox confirmation needs a person.",
-   "session": "PM task call (21-261210184132)",
+   "session": "",
    "returned": "Returned to the queue Dec 10, 06:26 UTC: PM task call (21-261210062504) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 21-261210184132 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
@@ -4343,7 +4353,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10531,18 +10541,18 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (900-261210184502)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 18:47 UTC: PM task call (900-261210184502) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-10T18:47:47Z",
    "late": false
   },
   {
@@ -11144,8 +11154,26 @@
    }
   ],
   "untyped": {
-   "count": 511,
+   "count": 514,
    "last_day": [
+    {
+     "record": 5149,
+     "ticket": 21,
+     "kind": "incident",
+     "words": "0182: PM task call (21-261210184132) · task #21 · 2026-12-10 18:47 UTC · its check failed or it gave no verdict: #21 is…"
+    },
+    {
+     "record": 5148,
+     "ticket": 21,
+     "kind": "outcome",
+     "words": "Task call 21-261210184132: failed · #21 isn't confirmed in the sandbox. Release #503 is Live (2026-12-10T16:52:41Z) wit…"
+    },
+    {
+     "record": 5146,
+     "ticket": 900,
+     "kind": "incident",
+     "words": "R6: PM task call (900-261210184502) · task #900 · 2026-12-10 18:47 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 5135,
      "ticket": 822,
@@ -11247,24 +11275,6 @@
      "ticket": 224,
      "kind": "incident",
      "words": "R6: PM task call (224-261210182503) · task #224 · 2026-12-10 18:29 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 5066,
-     "ticket": 801,
-     "kind": "incident",
-     "words": "0182: PM task call (801-261210182502) · task #801 · 2026-12-10 18:27 UTC · its check failed or it gave no verdict: #801…"
-    },
-    {
-     "record": 5065,
-     "ticket": 801,
-     "kind": "outcome",
-     "words": "Task call 801-261210182502: failed · #801 touches no site files, so I recorded no scope or brief. Help plan G8 says the…"
-    },
-    {
-     "record": 5063,
-     "ticket": 222,
-     "kind": "incident",
-     "words": "R6: PM task call (222-261210182503) · task #222 · 2026-12-10 18:26 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -11290,13 +11300,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1529,
+   "agent": 1537,
    "escalation": 90,
    "substitution": 411,
    "person": 211,
    "governance": 114
   },
-  "agent_share": 0.753,
+  "agent_share": 0.754,
   "days": [
    {
     "day": "2026-11-27",
@@ -11404,7 +11414,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1262,
+    "agent": 1270,
     "escalation": 90,
     "substitution": 169,
     "person": 0,
@@ -11494,7 +11504,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1272,
+    "agent": 1280,
     "escalation": 42,
     "substitution": 279,
     "person": 68,
@@ -11886,7 +11896,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1078,
+    "agent": 1086,
     "escalation": 42,
     "substitution": 113,
     "person": 0,
