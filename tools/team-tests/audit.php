@@ -88,8 +88,9 @@ $t('words alone, each area: Tier 2 with its flag, never a Founder ruling', TeamR
 $t('the phone layout is Tier 1, not a privacy flag: "phone" alone isn\'t in the words, "phone number" is', TeamRunner::tier('the phone layout overflows at 390') === [1, '', ''] && TeamRunner::tier('a phone number shown')[2] === 'privacy');
 $t('the FAQ\'s typo is Tier 1', TeamRunner::tier('the FAQ answer has a typo') === [1, '', '']);
 $t('a file in a finding\'s detail is a target (app/lib/Billing.php → lib:Billing)', in_array('lib:Billing', TeamRunner::targetsOf('', [], 'R04 in app/lib/Billing.php line 4'), true) && in_array('path:/order.php', TeamRunner::targetsOf('/order.php'), true));
-$t('the audit job: daily, set up by itself, QUIET, staging only', Scheduler::JOBS['team_audit_tick'][2] === 'daily' && in_array('team_audit_tick', Scheduler::AUTO, true) && in_array('team_audit_tick', Scheduler::QUIET, true)
-    && preg_match('/if \(!Staging::here\(\)\) exit\(0\);[\s\S]*Scheduler::run/', (string) file_get_contents($app . '/scripts/team_audit_tick.php')) === 1);
+// item 9 (#612): the job runs and logs on live too (the corrections' tally; it never ran there), the findings audit stays staging's
+$t('the audit job: daily, set up by itself, logs on live (not QUIET); the findings audit on staging only', Scheduler::JOBS['team_audit_tick'][2] === 'daily' && in_array('team_audit_tick', Scheduler::AUTO, true) && !in_array('team_audit_tick', Scheduler::QUIET, true)
+    && preg_match('/Scheduler::run\(\'team_audit_tick\'\);[\s\S]*if \(Staging::here\(\)\) \{[^}]*TeamRunner::audit[\s\S]*Corrections::audit/', (string) file_get_contents($app . '/scripts/team_audit_tick.php')) === 1);
 $tools = require $app . '/admin/tools.php'; $T = $tools['config/team'];
 $d = ($T['get'])($pdo, (int) TeamRoster::bySlug($pdo, 'ops-reconciliation')['id']); $au = array_values(array_filter($d['acts'], fn ($x) => $x['key'] === 'audit'))[0] ?? null;
 $t('its drawer offers Run the audit now (on staging, its switch on)', $au && $au['off'] === '', $au);

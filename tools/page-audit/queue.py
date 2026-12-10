@@ -51,6 +51,13 @@ No release per move. New work is a ticket first.
                                                                         # (each Consolidated into it in the same move; one in flight is kept)
     python3 tools/page-audit/queue.py apply-review <ticket> <plan.json> # #618 release 2: the reviewed apply (its plan on main, by its sha1;
                                                                         # safe twice); undo-review <ticket> <key> is its Undo
+    python3 tools/page-audit/queue.py record  <id> <kind> --note "…" --etype <type> --eby "<role or step>"
+                                                                        # a correction carries its error type and who or what made it
+                                                                        # (item 9, #612): required on an incident and a "Draft review:
+                                                                        # returned …"; the daily audit tallies them (Corrections::TYPES)
+    python3 tools/page-audit/queue.py correct <id> --match "<words in it>" --etype <type> --eby "<role or step>"
+                                                                        # types a correction already on the ticket (its newest record
+                                                                        # containing those words)
     python3 tools/page-audit/queue.py list                              # the moves on main, newest last
 
 <id> is the ticket's number on the queue (https://traversence.com/admin/config/control#cb-wq), or --what "<exact title>".
@@ -68,7 +75,12 @@ STAGES = ('planning', 'building', 'implementation', 'confirmation')
 RECORDS = ('start', 'end', 'decision', 'question', 'answer', 'files', 'release', 'result', 'outcome', 'incident')   # QueueDispatch::RECORD_KINDS (incident: #200 r2)
 DESIGN = ('mockup', 'review', 'approve', 'name', 'unname', 'page', 'notpage')   # DesignGate::KINDS
 BRIEF = ('decision', 'why_you', 'boundary', 'a_text', 'a_pros', 'a_cons', 'b_text', 'b_pros', 'b_cons', 'recommend', 'delay_impact', 'cost')   # GaugeTasks::BRIEF
-ANY_STAGE = ('record', 'ask', 'brief', 'hold', 'unhold', 'plan')   # documenting a ticket works at Brief, Waiting and On hold too (#201)
+ANY_STAGE = ('record', 'correct', 'ask', 'brief', 'hold', 'unhold', 'plan')   # documenting a ticket works at Brief, Waiting and On hold too (#201)
+# A correction's error type (item 9, #612): Corrections::TYPES on the site (tools/corrections-tests checks they agree). A new
+# type is added to both as it appears.
+ETYPES = ('wrong-role', 'empty-brief', 'no-done-when', 'no-priority', 'stale-claim', 'wrong-stage', 'bad-draft', 'draft-data-shape',
+          'draft-guessed-api', 'draft-dead-code', 'draft-staging-tables', 'draft-folder-scope', 'apply-send-blocked', 'mirror-unreadable',
+          'review-sql-unrun', 'session-rule', 'review-unverified-cause')
 KEEP = 400   # moves kept in the file (the site has applied the older ones; it remembers each number it applied)
 
 
@@ -115,7 +127,7 @@ def move_of(a):
         m['what'] = a.what
     else:
         raise SystemExit('Which ticket? Its number, or --what "<its exact title>".')
-    if a.cmd in ('take', 'release', 'stage', 'lane', 'priority', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'plan', 'review', 'unreview', 'consolidate'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
+    if a.cmd in ('take', 'release', 'stage', 'lane', 'priority', 'record', 'correct', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'plan', 'review', 'unreview', 'consolidate'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
         import ticket as ticket_rule
         why = ticket_rule.check(m.get('id') or m.get('what'), ticket_rule.DOCS if not a.local else os.getcwd())
         if why and not ((a.cmd == 'stage' or a.cmd in ANY_STAGE) and 'is at' in why):
@@ -170,7 +182,19 @@ def move_of(a):
         if a.arg == 'incident':   # a rule broken: its rule first, as the site keeps its history per rule and per session
             if not re.match(r'^(R\d{1,2}[a-z]?|0\d{3})\b', a.note.strip()):
                 raise SystemExit('An incident starts with its rule ("R6: …", or a decision "0179: …"), then who, the evidence link and the action.')
+        if a.etype or a.eby:   # a correction's type and who made it (item 9, #612)
+            if a.etype not in ETYPES:
+                raise SystemExit('An error type is one of: %s (a new one is added to queue.py ETYPES and Corrections::TYPES).' % ', '.join(ETYPES))
+            m['record']['etype'] = a.etype
+            if (a.eby or '').strip():
+                m['record']['eby'] = a.eby.strip()[:80]
+        elif a.arg == 'incident' or a.note.strip().startswith('Draft review: returned'):
+            raise SystemExit('A correction carries its error type and who made it (item 9, #612): --etype <%s> --eby "<role or step>".' % '|'.join(ETYPES))
         a.note = ''
+    elif a.cmd == 'correct':   # a correction already recorded, typed (item 9, #612)
+        if a.etype not in ETYPES or len((a.match or '').strip()) < 4:
+            raise SystemExit('correct <id> --match "<words in the record>" --etype <%s> --eby "<role or step>".' % '|'.join(ETYPES))
+        m['correct'] = {'match': a.match.strip()[:200], 'type': a.etype, 'by': (a.eby or '').strip()[:80]}
     elif a.cmd == 'design':
         if a.arg not in DESIGN:
             raise SystemExit('A design step is one of: ' + ', '.join(DESIGN) + '.')
@@ -289,7 +313,7 @@ LEVELS = ['critical', 'urgent', 'due', 'routine']   # the queue's priority level
 
 def main(argv=None):
     p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
-    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review', 'undo-review'])
+    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review', 'undo-review', 'correct'])
     p.add_argument('--replaces', help='new: the tickets it replaces (12,34), each consolidated into it (#618)')
     p.add_argument('--type', choices=['issue', 'idea', 'rules', 'report'])
     p.add_argument('--words')
@@ -301,6 +325,9 @@ def main(argv=None):
     p.add_argument('--priority', choices=LEVELS)
     p.add_argument('--asked-by', dest='asked_by', help='new/priority: a special request\'s tag, who asked (it starts Urgent)')
     p.add_argument('--brief', dest='brief', help='plan: the ticket\'s build brief')
+    p.add_argument('--etype', help='record/correct: a correction\'s error type (ETYPES; item 9, #612)')
+    p.add_argument('--eby', help='record/correct: the role or step that made the error (CEO review, batch draft, collect, apply…)')
+    p.add_argument('--match', help='correct: words the record contains (its draft, call id or first words)')
     p.add_argument('--take', action='store_true')
     p.add_argument('--context', type=int, help='record end: the session\'s context at hand-off, in thousands of tokens')
     p.add_argument('--cost', type=float, help='record end: the session\'s cost in US dollars (get_session)')
