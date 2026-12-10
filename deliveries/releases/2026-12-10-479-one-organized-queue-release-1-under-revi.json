@@ -6,35 +6,42 @@
     "zip": "queue-review-1.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-10 07:40:23",
     "staged_at": "2026-12-10 07:40:25",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-10 07:44:02",
+    "live_at": "2026-12-10 07:44:03",
     "files": {
         "app/lib/QueueReview.php": {
             "sha": "86b5d8e3bcce909061b988d9eb4423f345a25207da2c3c3d9b9507820164774f",
             "size": 11980,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/GaugeTasks.php": {
             "sha": "dfa83e8758f8978286d47e316146bf013a171f177332667a01caf462b3002e4a",
             "size": 90991,
-            "live_was": "1e5f5365469e063455b09cf67dbb8df6ff9eff666740a8d27dc438a6b5783421"
+            "live_was": "1e5f5365469e063455b09cf67dbb8df6ff9eff666740a8d27dc438a6b5783421",
+            "existed": true,
+            "old_sha": "1e5f5365469e063455b09cf67dbb8df6ff9eff666740a8d27dc438a6b5783421"
         },
         "app/lib/QueueDispatch.php": {
             "sha": "8aaa6487b29360544da62ebbae5e43703cd302e177996fa553e9dbd8b66e58c6",
             "size": 45047,
-            "live_was": "e810b35e00a9c004da79db9f6e2e1c7133fc636cde9db4633e3885ef67d5f53d"
+            "live_was": "e810b35e00a9c004da79db9f6e2e1c7133fc636cde9db4633e3885ef67d5f53d",
+            "existed": true,
+            "old_sha": "e810b35e00a9c004da79db9f6e2e1c7133fc636cde9db4633e3885ef67d5f53d"
         },
         "app/admin/control-console.php": {
             "sha": "afb7e862b524b601b3f0ae8a902d29f36abd155b62308e3077f1abf229cbd3f1",
             "size": 373690,
-            "live_was": "1cecd3fa2ba9a7b28566eff0964392eed5e08e0cfd6058308d66cbab284fed36"
+            "live_was": "1cecd3fa2ba9a7b28566eff0964392eed5e08e0cfd6058308d66cbab284fed36",
+            "existed": true,
+            "old_sha": "1cecd3fa2ba9a7b28566eff0964392eed5e08e0cfd6058308d66cbab284fed36"
         },
         "app/migrations/2026-12-10_queue_review.sql": {
             "sha": "61c5a49a7278555e005367416834e25d30f2dbe2dbd29d8f69c0599e13ca6c43",
@@ -47,8 +54,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-10T07:40:27+00:00",
+        "where": "live",
+        "at": "2026-12-10T07:44:07+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -56,19 +63,9 @@
                 "4 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-10_queue_review.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -108,6 +105,31 @@
             "at": "2026-12-10T07:40:27+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2026-12-10T07:40:29+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-10T07:44:02+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-10T07:44:02+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-10T07:44:03+00:00",
+            "by": 0,
+            "msg": "Published: 4 files, after its 1 migration ran first (2026-12-10_queue_review.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-10T07:44:07+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
