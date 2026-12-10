@@ -2,19 +2,6 @@
  "moves": [
   {
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 864,
-   "record": {
-    "kind": "decision",
-    "body": "Draft review: returned \u2014 the code contradicts its plan. The plan says an empty source_facts waits when rw:crawler is ok, but need() already gives warn (amber) when a later source works (first !== null). The change sets 'wait' only when first === null, i.e. when the crawler line and Common Crawl are also not ok: a real W3 outage would show Waiting instead of red. Redraft: leave the no-source-works case red; find why rw:crawler isn't ok (its line's result) and fix or word that; if the alarm should say 'nothing read yet', change only the words for the empty-table source.",
-    "role": "CEO",
-    "etype": "bad-draft",
-    "eby": "draft"
-   },
-   "n": 1918,
-   "at": "2026-12-10T12:13:21Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "id": 842,
    "record": {
     "kind": "decision",
@@ -4300,7 +4287,18 @@
    },
    "n": 2317,
    "at": "2026-12-10T17:15:42Z"
+  },
+  {
+   "session": "PM task call (199-261210171501)",
+   "id": 199,
+   "record": {
+    "kind": "start",
+    "body": "scope call: fill gate",
+    "role": "PM task call"
+   },
+   "n": 2318,
+   "at": "2026-12-10T17:15:47Z"
   }
  ],
- "last_n": 2317
+ "last_n": 2318
 }
