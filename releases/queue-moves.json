@@ -1,165 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (22-261210005502)",
-   "id": 22,
-   "scope": "app/lib/TaskThread.php, app/lib/GaugeTasks.php::history,report, app/admin/control-console.php::tv_cb_wq_page, website/admin/api.php, website/js/admin-control.js, app/ui/faq.md",
-   "build_brief": "Release 1 of phase 2 (thread, no AI); Ask Claude, Start the build, Gemini read are follow-ups (releases 2, 3). 1) TaskThread.php (new): ensure() creates control_gauge_task_posts (task_id, at, tz, who, body), safe twice; post(), posts(), thread() merge staff posts with GaugeTasks::history() system lines, oldest first; render(,$id) returns the Thread section html (data-spell box, no browser dialogs, times via data-tv-time). 2) GaugeTasks.php::history,report: history rows carry a kind for the thread; report passes the thread count (short hook only; file is 83KB, fine whole). 3) control-console.php::tv_cb_wq_page: add the Thread section last, after the tv_cb_wq_runs call, via TaskThread::render; no other function touched (file is 370KB: only that function carried). 4) api.php: new action qpost beside qhistory/qstep (Access check as qstep, calls TaskThread::post, returns message); qthread returns posts. 5) admin-control.js: post-box handler using TvAsk.busy/say, appends the new line on success. 6) faq.md: entry that a task has a thread for notes. Left out: releases/task-notes.json merge (follow-up). Test the apply session adds: tools/ test for TaskThread (ensure twice, post/posts order, history merge, empty-body refused).",
-   "n": 1449,
-   "at": "2026-12-10T00:56:03Z"
-  },
-  {
-   "session": "PM task call (22-261210005502)",
-   "id": 22,
-   "record": {
-    "kind": "files",
-    "body": "TaskThread.php, GaugeTasks.php, control-console.php::tv_cb_wq_page, api.php, admin-control.js, faq.md",
-    "role": "PM task call"
-   },
-   "n": 1450,
-   "at": "2026-12-10T00:56:05Z"
-  },
-  {
-   "session": "PM task call (22-261210005502)",
-   "id": 22,
-   "record": {
-    "kind": "result",
-    "body": "scope and brief set; control-console limited to tv_cb_wq_page",
-    "role": "PM task call"
-   },
-   "n": 1451,
-   "at": "2026-12-10T00:56:07Z"
-  },
-  {
-   "session": "PM task call (22-261210005502)",
-   "id": 22,
-   "record": {
-    "kind": "end",
-    "body": "plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.6
-   },
-   "n": 1452,
-   "at": "2026-12-10T00:56:08Z"
-  },
-  {
-   "session": "PM task call (367-261210005501)",
-   "id": 367,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/StagingSync.php::passTable,ensure",
-    "role": "PM task call"
-   },
-   "n": 1453,
-   "at": "2026-12-10T00:56:10Z"
-  },
-  {
-   "session": "PM task call (42-261210005502)",
-   "id": 42,
-   "record": {
-    "kind": "start",
-    "body": "collect call: naming functions for DbUpdates/DbCopies/sections.php",
-    "role": "PM task call"
-   },
-   "n": 1454,
-   "at": "2026-12-10T00:56:12Z"
-  },
-  {
-   "session": "PM task call (367-261210005501)",
-   "id": 367,
-   "scope": "app/lib/StagingSync.php::passTable,ensure",
-   "build_brief": "StagingSync.php (43 KB) changes in two functions only.\n1. passTable: the key join already has COLLATE utf8mb4_unicode_ci, but line 608's 'b.lh <> hashSql(...)' compares CHAR(32) stg_base.lh (table collation) to an MD5/CONCAT_WS expression (connection collation): the illegal mix. Wrap as 'b.lh COLLATE utf8mb4_unicode_ci <> (hashSql) COLLATE utf8mb4_unicode_ci'. Also COLLATE the 'b.tbl = $tn' compare in both queries (b.tbl COLLATE utf8mb4_unicode_ci = $tn COLLATE utf8mb4_unicode_ci).\n2. ensure: after the CREATE TABLEs, one guard per realm: read information_schema.COLUMNS for stg_base, stg_changes, stg_conflicts, pub_journal string columns in the staging schema; if any COLLATION_NAME is not utf8mb4_unicode_ci run ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci (safe twice; no-op when equal; no DELIMITER/IF NOT EXISTS, R34). Add DEFAULT COLLATE utf8mb4_unicode_ci to the CREATE TABLEs so new tables match.\nTest (apply session adds tools/staging-tests/collation.php, extending the existing one): source-check that every stg_base string compare in passTable carries COLLATE, that ensure holds the information_schema guard, and a mixed-collation check that flags any stg_* column not utf8mb4_unicode_ci. PHP 8.0 only.\nFollow-up: alarm 2061 clears by itself on the next good nightly run; catchUpKey/baseRow compares use bound parameters (connection collation vs column) and are left out unless the check finds them failing.",
-   "n": 1455,
-   "at": "2026-12-10T00:56:15Z"
-  },
-  {
-   "session": "PM task call (367-261210005501)",
-   "id": 367,
-   "record": {
-    "kind": "result",
-    "body": "scope+brief set: StagingSync::passTable,ensure",
-    "role": "PM task call"
-   },
-   "n": 1456,
-   "at": "2026-12-10T00:56:16Z"
-  },
-  {
-   "session": "PM task call (367-261210005501)",
-   "id": 367,
-   "record": {
-    "kind": "end",
-    "body": "plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 1457,
-   "at": "2026-12-10T00:56:18Z"
-  },
-  {
-   "session": "PM task call (42-261210005502)",
-   "id": 42,
-   "scope": "app/lib/DbUpdates.php, app/lib/DbCopies.php",
-   "build_brief": "app/lib/DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO rows, beside changesData, using strip()) and writesData(sql)=changesData||seedsData: the test for 'a data file'; changesData's callers stay as they are. app/lib/DbUpdates.php::all: add a 'logged' flag from log() (ok=1 and sha1 equals the file's); state 'run' only when logged, or when the file is schema-only (writesData false) and all its checks exist; an unlogged data file whose tables exist is 'notrun' (waiting). app/lib/DbUpdates.php::autoRun: the 'already there' clear on state==='run' now follows that state, so an unlogged data file always runs; the catch on 1050/1060/1061/1091 clears 'already there' only when !writesData(sql), else records the failure (ok=0, error). app/admin/sections.php (264 KB) needs no edit: its Clear (l.985) and lists (l.994) only read state 'run', which now means logged or schema-only; it is left out of scope. Answers to the draft's questions: DbUpdates lives at app/lib/DbUpdates.php (exists on the mirror; log table db_updates_log: file, hash, ok, error, ran_at); the zip check is not touched here (follow-up if wanted); decision 0162's note and the #284 case (seed INSERT file with its tables present, unlogged) are done by the apply session. Test the apply session adds: tools/ migration-runner test with a #284-style seed file whose table exists and no log row: all() says notrun, autoRun runs it and logs ok=1; a schema-only file with existing tables stays 'run'; an unlogged data file hitting 1050 records a failure.",
-   "n": 1458,
-   "at": "2026-12-10T00:56:25Z"
-  },
-  {
-   "session": "PM task call (42-261210005502)",
-   "id": 42,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/DbUpdates.php, app/lib/DbCopies.php",
-    "role": "PM task call"
-   },
-   "n": 1459,
-   "at": "2026-12-10T00:56:26Z"
-  },
-  {
-   "session": "PM task call (42-261210005502)",
-   "id": 42,
-   "record": {
-    "kind": "result",
-    "body": "Scope and brief set via queue.py plan; sections.php left out (needs no edit)",
-    "role": "PM task call"
-   },
-   "n": 1460,
-   "at": "2026-12-10T00:56:28Z"
-  },
-  {
-   "session": "PM task call (42-261210005502)",
-   "id": 42,
-   "record": {
-    "kind": "end",
-    "body": "plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 1461,
-   "at": "2026-12-10T00:56:30Z"
-  },
-  {
-   "session": "PM task call (22-261210005502)",
-   "id": 22,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 22-261210005502: done \u00b7 Scope and build brief for #22 set via queue.py plan. The 370 KB control-console.php is limited to tv_cb_wq_page. (cost $0.13) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48443930384",
-    "role": "PM task call"
-   },
-   "n": 1462,
-   "at": "2026-12-10T00:56:38Z"
-  },
-  {
-   "session": "PM task call (367-261210005501)",
-   "id": 367,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 367-261210005501: done \u00b7 scope `app/lib/StagingSync.php::passTable,ensure` and a short build brief recorded on #367, for the Project Manager's next batch draft. (cost $0.13) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48443932323",
-    "role": "PM task call"
-   },
-   "n": 1463,
-   "at": "2026-12-10T00:56:57Z"
-  },
-  {
    "session": "PM task call (42-261210005502)",
    "id": 42,
    "record": {
@@ -4233,7 +4074,174 @@
    },
    "n": 1848,
    "at": "2026-12-10T10:18:13Z"
+  },
+  {
+   "id": 628,
+   "correct": {
+    "match": "named a likely cause",
+    "type": "review-unverified-cause",
+    "by": "CEO review"
+   },
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1849,
+   "at": "2026-12-10T10:19:52Z"
+  },
+  {
+   "id": 628,
+   "correct": {
+    "match": "approved a COLLATE on the MD5 hash",
+    "type": "review-sql-unrun",
+    "by": "CEO review"
+   },
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1850,
+   "at": "2026-12-10T10:19:52Z"
+  },
+  {
+   "id": 628,
+   "correct": {
+    "match": "change of collect_per_day to its ceiling",
+    "type": "draft-folder-scope",
+    "by": "collect (DraftCheck::scopeFor)"
+   },
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1851,
+   "at": "2026-12-10T10:19:52Z"
+  },
+  {
+   "id": 628,
+   "correct": {
+    "match": "must also class it in app/lib/staging-tables.php",
+    "type": "draft-staging-tables",
+    "by": "batch draft"
+   },
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1852,
+   "at": "2026-12-10T10:19:52Z"
+  },
+  {
+   "id": 22,
+   "correct": {
+    "match": "returned \u2014 site-draft-22-r2",
+    "type": "draft-dead-code",
+    "by": "batch draft"
+   },
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1853,
+   "at": "2026-12-10T10:19:52Z"
+  },
+  {
+   "id": 6,
+   "correct": {
+    "match": "returned \u2014 site-draft-6-r2",
+    "type": "draft-data-shape",
+    "by": "batch draft"
+   },
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1854,
+   "at": "2026-12-10T10:19:52Z"
+  },
+  {
+   "id": 6,
+   "correct": {
+    "match": "returned \u2014 site-draft-6-r3",
+    "type": "draft-data-shape",
+    "by": "batch draft"
+   },
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1855,
+   "at": "2026-12-10T10:19:52Z"
+  },
+  {
+   "id": 8,
+   "correct": {
+    "match": "returned \u2014 site-draft-8-r2",
+    "type": "draft-data-shape",
+    "by": "batch draft"
+   },
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1856,
+   "at": "2026-12-10T10:19:52Z"
+  },
+  {
+   "id": 21,
+   "correct": {
+    "match": "returned \u2014 site-draft-21-r3",
+    "type": "draft-guessed-api",
+    "by": "batch draft"
+   },
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1857,
+   "at": "2026-12-10T10:19:52Z"
+  },
+  {
+   "id": 22,
+   "correct": {
+    "match": "Task call 22-261210081422",
+    "type": "apply-send-blocked",
+    "by": "apply call"
+   },
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1858,
+   "at": "2026-12-10T10:19:52Z"
+  },
+  {
+   "id": 48,
+   "correct": {
+    "match": "Task call 48-261210010008",
+    "type": "mirror-unreadable",
+    "by": "collect call"
+   },
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1859,
+   "at": "2026-12-10T10:19:52Z"
+  },
+  {
+   "id": 14,
+   "correct": {
+    "match": "Task call 14-261210010502",
+    "type": "mirror-unreadable",
+    "by": "collect call"
+   },
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1860,
+   "at": "2026-12-10T10:19:52Z"
+  },
+  {
+   "id": 14,
+   "correct": {
+    "match": "Task call 14-261210064003",
+    "type": "mirror-unreadable",
+    "by": "collect call"
+   },
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1861,
+   "at": "2026-12-10T10:19:52Z"
+  },
+  {
+   "id": 42,
+   "correct": {
+    "match": "Task call 42-261210091511",
+    "type": "mirror-unreadable",
+    "by": "apply call"
+   },
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1862,
+   "at": "2026-12-10T10:19:52Z"
+  },
+  {
+   "id": 612,
+   "record": {
+    "kind": "result",
+    "body": "Correction (evidence, 2026-12-10 09:50 UTC): this build's own first send of corrections-1.zip was blocked by the zip check's R14: two new tables (correction_tallies, correction_patterns) had no class in app/lib/staging-tables.php, the same error as #22's call 22-261210085151; fixed in the same release.",
+    "role": "Builder",
+    "etype": "draft-staging-tables",
+    "eby": "builder session"
+   },
+   "session": "Builder (session_01CXLi5iChmAwVeBRMwMXrdm)",
+   "n": 1863,
+   "at": "2026-12-10T10:19:52Z"
   }
  ],
- "last_n": 1848
+ "last_n": 1863
 }
