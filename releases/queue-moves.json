@@ -3,14 +3,6 @@
   {
    "session": "PM task call (8-261210013503)",
    "id": 8,
-   "scope": "app/lib/FixFollow.php, app/lib/Releases.php::goLive, app/lib/GaugeTasks.php::clearFix,triedFix, app/admin/control-console.php::tv_cbg_bucket,tv_cbg_finding,tv_cbg_dev",
-   "build_brief": "1 app/lib/FixFollow.php (new): bucket(it,find) and finding(it,find) hold the rule moved from control-console.php; onLive(PDO,array $release): string, staging or non-live does nothing, once per release (guard: ReleaseWatch::get/put-style key 'ff:<id>' in site_release_settings, its own get/put since put is private), never throws. Re-checks open fix rows (kind fix, cleared_at/undone_at NULL, rel = release zip_name) only for dev:<id> gauges: now = bucket per item from ControlGauges::detail('development',id) list plus SiteHealth::open findings. Pass (item moved off its row's bucket, or gone from the list = pass, as forGauge already treats an item that left) -> GaugeTasks::clearFix; still same bucket -> triedFix; rt:/area: gauges skipped, rows stay open (follow-up). Returns ONE notice line ('Fix follow-through: n cleared, m still failing') or ''. 2 app/lib/Releases.php::goLive (~line 1552): after the ReleaseWatch try/catch, own try/catch calling FixFollow::onLive, line via self::note($r,line,$uid). 3 app/lib/GaugeTasks.php::clearFix,triedFix beside forGauge: clearFix(pdo,id,rel) sets cleared_at, done_how 'Cleared: its check passed in <rel>', ControlLog line; triedFix keeps the row open, done_how 'Fix tried in <rel>, still failing', ControlLog line; no new column or migration; forGauge's clear stays as the board-open fallback. 4 app/admin/control-console.php::tv_cbg_bucket,tv_cbg_finding,tv_cbg_dev: bucket/finding become thin wrappers calling FixFollow; tv_cbg_dev unchanged in output. Caveat: gauges-items.json is read from the synced repo (hour cache in PageCache), so at the Live event it may be pre-sync; a still-failing result is therefore 'tried', never a final verdict, and the next board open clears by forGauge. Questions answered: ReleaseWatch/ControlGauges are in the live mirror, not needed whole (only detail() is called); vanished item = pass; done_how on an open row is fine, the notice is the release note plus ControlLog. Test: apply session adds tools/ test FixFollow (staging no-op, once per release, pass clears, fail stays open, rt: skipped, never throws, bucket wrapper parity). FAQ entry (app/ui/faq.md) is a follow-up for the apply session, kept out of scope for size.",
-   "n": 1577,
-   "at": "2026-12-10T01:36:31Z"
-  },
-  {
-   "session": "PM task call (8-261210013503)",
-   "id": 8,
    "record": {
     "kind": "files",
     "body": "app/lib/FixFollow.php, app/lib/Releases.php, app/lib/GaugeTasks.php, app/admin/control-console.php",
@@ -4244,7 +4236,18 @@
    },
    "n": 1976,
    "at": "2026-12-10T13:41:59Z"
+  },
+  {
+   "session": "Session (session_01CXLi5jTexUzrKFZKEhqX1N)",
+   "id": 889,
+   "record": {
+    "kind": "outcome",
+    "body": "Fixed by release #495 (draft-references.zip, live and byte-checked 13:39 UTC, #628): check sends back (stale, auto-redraft) a draft whose Assumes or 'can't see' lines name code defined in the live app/lib that its input didn't carry; fnsFor reads the names back and the redraft carries their definitions; collect carries the code the ticket names from the start. Replay: #21 r3 (QuickBooksPay::call, ::env) and #843 r1 (Scheduler::run) caught. site-draft-889 is stale by fingerprint. Test: draftcheck_test.php, planstep_test.php (@refs).",
+    "role": "Session"
+   },
+   "n": 1977,
+   "at": "2026-12-10T13:42:01Z"
   }
  ],
- "last_n": 1976
+ "last_n": 1977
 }
