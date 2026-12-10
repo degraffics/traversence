@@ -1,80 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (372-261210063502)",
-   "id": 372,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 372-261210063502: done \u00b7 scope (StagingSync::ensure,passTable plus the new migration) and build brief recorded on #372. (cost $0.11) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48488540181",
-    "role": "PM task call"
-   },
-   "n": 1692,
-   "at": "2026-12-10T06:37:02Z"
-  },
-  {
-   "session": "PM task call (373-261210063503)",
-   "id": 373,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 373-261210063503: done \u00b7 scope (PmCommand, ReleaseKind, ApprovalMatrix) and build brief set on #373 via queue.py plan; the draft's question is answered in the brief. (cost $0.12) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48488540269",
-    "role": "PM task call"
-   },
-   "n": 1693,
-   "at": "2026-12-10T06:38:12Z"
-  },
-  {
-   "session": "PM task call (14-261210064003)",
-   "id": 14,
-   "record": {
-    "kind": "start",
-    "body": "collect: naming functions",
-    "role": "PM task call"
-   },
-   "n": 1694,
-   "at": "2026-12-10T06:40:48Z"
-  },
-  {
-   "session": "PM task call (374-261210064002)",
-   "id": 374,
-   "record": {
-    "kind": "start",
-    "body": "plan call",
-    "role": "PM task call"
-   },
-   "n": 1695,
-   "at": "2026-12-10T06:40:57Z"
-  },
-  {
-   "session": "PM task call (13-261210064002)",
-   "id": 13,
-   "record": {
-    "kind": "start",
-    "body": "collect call: plan scope and brief",
-    "role": "PM task call"
-   },
-   "n": 1696,
-   "at": "2026-12-10T06:41:01Z"
-  },
-  {
-   "session": "PM task call (14-261210064003)",
-   "id": 14,
-   "scope": "app/lib/ClientOrders.php::legs,boardState,deliverables, app/lib/WorkOrders.php::goesTo,legWords,moveItems, app/ui/faq.md::Delivery",
-   "build_brief": "ClientOrders.php::legs (new, beside boardState): leg 1 = first work order out and not received (At the vendor / Ready at <vendor> for us to collect / On its way to us, with carrier and tracking from order_work_orders.delivery/status/carrier/tracking); leg 2 after Receive = item ship style (Pick Up, Courier, Drop Ship) with order_lines.ship_carrier/tracking. No work order: as before. No migration.\nClientOrders.php::boardState (l.989, Delivery block l.1005-1020): word and sentence come from legs(), not the stage-only reading, so Order #12 (Will Call) no longer says 'Ready for pickup at our shop' before Receive.\nClientOrders.php::deliverables: use legs() for the delivery line where it shows the leg.\nWorkOrders.php::goesTo (new): a shipping work order with no ship-to goes to us (our address), never blank.\nWorkOrders.php::legWords (new): one wording for a work order's leg, shared by legs() and the vendor email.\nWorkOrders.php::moveItems: on Receive, the order's delivery switches from leg 1 to leg 2.\nfaq.md: delivery entry updated from the visitor's view (check faq.php# anchors first).\nMirror not checked out in this call (no traverse-3way-sync present); names taken from the ticket's earlier live check. Apply session adds tools/order-tests/m2b.php: Order #12 reads vendor leg before Receive and client leg after; no-ship-to work order goes to us. Follow-up: client-order.php and tools.php untouched.",
-   "n": 1697,
-   "at": "2026-12-10T06:41:06Z"
-  },
-  {
-   "session": "PM task call (14-261210064003)",
-   "id": 14,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/ClientOrders.php, app/lib/WorkOrders.php, app/ui/faq.md",
-    "role": "PM task call"
-   },
-   "n": 1698,
-   "at": "2026-12-10T06:41:08Z"
-  },
-  {
    "session": "PM task call (13-261210064002)",
    "id": 13,
    "scope": "app/lib/Scheduler.php",
@@ -4278,7 +4204,86 @@
    },
    "n": 2091,
    "at": "2026-12-10T14:51:51Z"
+  },
+  {
+   "session": "Session (session_01CXLi5iobVASErvWQWYYwFJ)",
+   "id": 628,
+   "record": {
+    "kind": "question",
+    "body": "Tier 4 (COO/CTO) Prior Ruling Check for drops, #628 R2 returns-and-checks (help plan G3; builder session_01CXLi5iobVASErvWQWYYwFJ): the release removes the review-first gate that Jason's ruling 1 of 2026-12-10 (move 1990: 'the CEO review-first switch, DraftCheck draft_review_first, is replaced, not extended') replaces: DraftCheck::reviewFirst, DraftCheck::waiting, DraftCheck::SWITCH, DraftCheck::REVIEW_ROLE, Switches 'draft_review_first', and GaugeTasks::report's 'draft_review' flag. In its place: the draft's check decides (pass applies; stale/questions redraft as now; high-risk keeps tier4Passed), and 2 failed checks since the ticket's last session resolution raise 'Help request (escalation)' by 0180's flow (plan move 1993, R2 ii). It carries out Jason's ruling 1 and 0182 \u00a72.4; it weakens no ADR. Record: '<role> Tier 4 Prior Ruling Check (G3 drops): pass|fails \u2014 \u2026'.",
+    "role": "Session"
+   },
+   "n": 2092,
+   "at": "2026-12-10T14:55:09Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 628,
+   "record": {
+    "kind": "decision",
+    "body": "CEO Tier 4 Prior Ruling Check (G3 drops): pass. Removing DraftCheck::reviewFirst, its waiting path and REVIEW_ROLE (the review-first gate) carries out Jason's ruling 1 of 2026-12-10 (move 1990): a draft's review follows the escalation process, and the CEO review-first switch is replaced, not extended. 0182 \u00a72.4 and 0180's escalation note govern what replaces it; high-risk drafts keep their Tier 4 review by the Tier 4 role (0180 \u00a74). No ruling it would undo: the review-first gate was the CEO's own interim measure (#604). Answers move 2092.",
+    "role": "CEO"
+   },
+   "n": 2093,
+   "at": "2026-12-10T15:33:56Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 628,
+   "record": {
+    "kind": "result",
+    "body": "Finding (verified 15:36 UTC): release #440 (r1158-pm-switch.zip) has been staged since 2026-12-09 13:59 UTC and was never published. Its app/lib/Switches.php was built on live sha a55c84b8\u2026; live is now 818a3bac\u2026 and already carries pm_task_calls, so #440's copy is stale and publishing it would overwrite newer code. It blocks every Switches.php change (the G3 release leaves the unread draft_review_first entry in place because of it). No session-side path withdraws a staged release; withdrawing it on the Releases page is a live-site action for Jason (on his office list). System gap for the Release & QA lead: a staged release whose files' live copies have changed since it was built is never flagged as superseded.",
+    "role": "CEO"
+   },
+   "n": 2094,
+   "at": "2026-12-10T15:34:23Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 628,
+   "record": {
+    "kind": "result",
+    "body": "Correction to move 2094: release #440 is live, not staged. A live read of site_releases row 440 (15:59 UTC) shows it live at 2026-12-09 14:02:08. The repo's record deliveries/releases/2026-12-09-440-\u2026 still said 'staged', and the CEO repeated it without reading the live row; Jason's search on the Releases page found no staged #440. Fixed: the record is corrected from the live row, and deliveries.py verify closed r1158-pm-switch as live (commit 16d63e0b0), so Switches.php changes are no longer held. Gap for the Release & QA lead: the site's release-record write for #440 never reached the repo, and nothing compares the repo's records with site_releases.",
+    "role": "CEO",
+    "etype": "review-unverified-cause",
+    "eby": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)"
+   },
+   "n": 2095,
+   "at": "2026-12-10T16:01:15Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 28,
+   "record": {
+    "kind": "decision",
+    "body": "ADR check (R20) on help plan G5's 'Tier 5, new spend (R36)': already set, so this doesn't go to Jason. decisions/0169 is accepted (Jason, 2026-11-16, 'perfect', with the order of the first apps) and gives the build order; \u00a74 says a paid app is charged first through the order system 'so it never costs us before it's paid'. Note 2026-11-20: built on 0175. No new spend. What it actually waits on is its hold, 'Still missing: Done when', which is help plan G2 (the PM's gate fields). Suggested Done when, from 0169's Build order step 1: 'The Shop has departments with the App store, and one app goes through the lifecycle (0169 \u00a71\u2013\u00a76, 0175's stages) on the live site.'",
+    "role": "CEO"
+   },
+   "n": 2096,
+   "at": "2026-12-10T16:03:24Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 43,
+   "record": {
+    "kind": "decision",
+    "body": "ADR check (R20) on help plan G5's 'Tier 5, new spend (R36)': already set, so this doesn't go to Jason. Jason switched Gemini to the paid tier himself (billing linked, $20 on Cloud Prepay; relayed 2026-11-24, handoffs/task-seed.md item 2). The ticket's goal is to show that in the Service register and Ledger with the prepaid balance as the cap, so no spend beyond what he funded. Build it with decisions/0164 \u00a70.8 unchanged: nothing private to Gemini's free tier, and the key and tier checked per caller. The one open question is separate and is NOT this ticket's blocker: handoffs/work-queue-phase2.md gap 1 suggests changing 0164 \u00a70.8 to allow internal staff text to the paid key. That is a Founder ruling for Jason's office list. What actually blocks #43 is the escalation latch (6 failed calls, help plan G3, being fixed in #628 R2).",
+    "role": "CEO"
+   },
+   "n": 2097,
+   "at": "2026-12-10T16:03:27Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 43,
+   "record": {
+    "kind": "decision",
+    "body": "Jason's ruling (2026-12-10), recorded as a note on decisions/0164 \u00a70.8 (PR #2170): staff text may go to Gemini's paid key only for a named job where it is essential to progress, and only after the same privacy removal as a public page (Gemini::safe()). A person's own words and private material stay on Claude. The free tier is unchanged. #43 builds without it.",
+    "role": "CEO"
+   },
+   "n": 2098,
+   "at": "2026-12-10T16:07:35Z"
   }
  ],
- "last_n": 2091
+ "last_n": 2098
 }

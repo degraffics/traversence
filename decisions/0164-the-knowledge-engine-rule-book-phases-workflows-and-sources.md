@@ -1614,3 +1614,16 @@ or flagging the kind with Undo; (3) whatever is still unsourced in 1A on **Dec 2
 `legacy_unsourced`, its count to the CEO by Dec 18, so 1A meets §3.5 in full on Jan 1; (4) outside 1A, `legacy_unsourced`
 runs once 1A's pass shows its accuracy. Until a listing is confirmed or taken down it stays labelled Unconfirmed, as now.
 In Jason's daily batch with (1)'s counts.
+
+**Note on §0.8 (Jason, 2026-12-10, through the CEO): staff text to Gemini's paid tier, only when essential and private-safe.**
+Asked about the suggestion in `handoffs/work-queue-phase2.md` gap 1 (internal staff text, such as a ticket's words, a
+thread, a staff note or a build brief, to Gemini's paid key), Jason ruled: "Staff text should be allowed only if
+essential to progress and only if it does not violate privacy rules." So:
+1. Gemini's free tier is unchanged: public pages only, after `Gemini::safe()`.
+2. Staff text may go to Gemini's **paid** key only for a named job where it is **essential to progress**: the job can't
+   go forward without Gemini reading it. A job that Claude already does is not essential. Each such job is named in
+   `AiClient::INPUT` with its own class, checked per call against the key and tier in use.
+3. It never violates privacy rules: staff text passes the same removal as a public page (`Gemini::safe()`: R6's private
+   details, R7's held places, 0066's nation-sensitive names) before it leaves. A person's own words (R5, 0051) and
+   private material stay on Claude, always. When the removal finds any, nothing is sent and the job stays on Claude.
+4. Until a job meets (2), nothing changes in code; `Gemini::refused()` keeps everything that isn't public on Claude.

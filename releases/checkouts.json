@@ -3,71 +3,66 @@
  "claims": [
   {
    "path": "app/lib/DraftCheck.php",
-   "functions": [],
+   "functions": [
+    "REVIEW_ROLE",
+    "SWITCH",
+    "applyGate",
+    "mayDraft",
+    "onAnswer",
+    "reviewFirst",
+    "waiting"
+   ],
    "kind": "change",
-   "session": "session_01CXLi5jTexUzrKFZKEhqX1N",
-   "why": "#890 \u00b7 #890: a draft that makes a table not classed in staging-tables.php goes back",
-   "since": "2026-12-10T13:22:52Z",
-   "expires": "2026-12-10T17:40:33Z",
-   "release": "draft-staging-tables.zip",
+   "session": "session_01CXLi5iobVASErvWQWYYwFJ",
+   "why": "#628 \u00b7 #628 R2 returns-and-checks (help plan G3): failures counted since the last session resolution; the check decides, review-first replaced",
+   "since": "2026-12-10T14:55:42Z",
+   "expires": "2026-12-10T18:55:42Z",
+   "release": "returns-and-checks-628.zip",
    "callers": {
-    "collect": [
-     "app/lib/TeamRunner.php"
-    ],
-    "feedback": [
-     "app/lib/TeamRunner.php"
-    ],
-    "fnsFor": [
-     "app/lib/TeamRunner.php"
+    "waiting": [
+     "app/lib/GaugeTasks.php"
     ],
     "mayDraft": [
      "app/lib/TeamRunner.php",
      "app/lib/Thresholds.php"
     ],
-    "mirrorRead": [
-     "app/lib/TeamRunner.php"
+    "onAnswer": [
+     "app/lib/BatchRun.php"
     ],
-    "excerpt": [
-     "app/lib/Thresholds.php"
+    "applyGate": [
+     "app/lib/TaskCall.php"
     ]
    }
   },
   {
-   "path": "app/lib/Corrections.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5jTexUzrKFZKEhqX1N",
-   "why": "#628 \u00b7 #628: draft-guessed-api and draft-data-shape remedies now name the built fix (DraftCheck references and the Assumes check)",
-   "since": "2026-12-10T13:28:38Z",
-   "expires": "2026-12-10T17:30:19Z",
-   "release": "draft-references.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/TeamRunner.php",
+   "path": "app/lib/GaugeTasks.php",
    "functions": [
-    "askHelp"
+    "report"
    ],
    "kind": "change",
-   "session": "session_01CXLi5in1iv1cidPnj5M3Kz",
-   "why": "#628 \u00b7 #628 \u00b7 Help plan G1: the stall's ask starts the call its stage fits, never a verify before Live",
-   "since": "2026-12-10T14:51:45Z",
-   "expires": "2026-12-10T18:51:45Z",
-   "release": "help-g1-stall-route.zip",
-   "callers": {}
+   "session": "session_01CXLi5iobVASErvWQWYYwFJ",
+   "why": "#628 \u00b7 #628 R2 returns-and-checks (help plan G3): failures counted since the last session resolution; the check decides, review-first replaced",
+   "since": "2026-12-10T14:55:42Z",
+   "expires": "2026-12-10T18:55:42Z",
+   "release": "returns-and-checks-628.zip",
+   "callers": {
+    "report": [
+     "app/lib/StepLedger.php",
+     "website/api/health.php"
+    ]
+   }
   },
   {
-   "path": "app/lib/TaskCall.php",
+   "path": "app/lib/Switches.php",
    "functions": [
-    "forStall",
-    "state"
+    "'draft_review_first'"
    ],
    "kind": "change",
-   "session": "session_01CXLi5in1iv1cidPnj5M3Kz",
-   "why": "#628 \u00b7 #628 \u00b7 Help plan G1: the stall's ask starts the call its stage fits, never a verify before Live",
-   "since": "2026-12-10T14:51:45Z",
-   "expires": "2026-12-10T18:51:45Z",
-   "release": "help-g1-stall-route.zip",
+   "session": "session_01CXLi5iobVASErvWQWYYwFJ",
+   "why": "#628 \u00b7 #628 R2 returns-and-checks (help plan G3): failures counted since the last session resolution; the check decides, review-first replaced",
+   "since": "2026-12-10T14:55:42Z",
+   "expires": "2026-12-10T18:55:42Z",
+   "release": "returns-and-checks-628.zip",
    "callers": {}
   }
  ],
