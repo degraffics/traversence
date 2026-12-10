@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 367,
-   "record": {
-    "kind": "decision",
-    "body": "Draft review: approved \u2014 site-draft-367-r3 (batch, $0.03): COLLATE on both sides of the stg_base key join and the lh hash compare in passTable and the removed-rows query; ensure() converts the four staging tables found off utf8mb4_unicode_ci. Checked against the live mirror: $c/$s in scope, the three OLD blocks occur once, hashSql is MD5(\u2026) so COLLATE on it is valid. Apply session extends tools/staging-tests/collation.php (the draft's PLAN).",
-    "role": ""
-   },
-   "n": 1597,
-   "at": "2026-12-10T01:50:06Z"
-  },
-  {
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "id": 367,
    "record": {
@@ -4246,7 +4235,18 @@
    },
    "n": 1996,
    "at": "2026-12-10T14:25:10Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 628,
+   "record": {
+    "kind": "decision",
+    "body": "Jason's yes (2026-12-10 ~14:28 UTC): a schedule brings a session to help requests. Built as a scheduled task, 'Escalation dispatcher: one help request per run' (trig_01Y5hKJUVvRrwd21VNN57XT9). It runs hourly at :29 UTC; Jason asked for every 15 minutes, and the platform's minimum is 1 hour. Each run starts a fresh session that reads build-requests.json (76 tickets with open help requests at 14:25 UTC). It skips claimed tickets and money/Tier 5 ones, takes the highest-priority oldest, claims it, finds and records the obstacle, clears only that (an answer, a fix released through send.py, or a split ticket), answers the help request, releases the claim, and messages the CEO. It ends at once when there's nothing to take. Interim until #160 builds the COO's rule-based approval in code.",
+    "role": "CEO"
+   },
+   "n": 1997,
+   "at": "2026-12-10T14:29:18Z"
   }
  ],
- "last_n": 1996
+ "last_n": 1997
 }
