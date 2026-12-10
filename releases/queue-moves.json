@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 628,
-   "record": {
-    "kind": "incident",
-    "body": "R7: the CEO session named a likely cause (#367's open help request) and shipped a fix (release #467) before verifying it was what refused the apply; Jason, 2026-12-10: 'verification no guessing'. Verified cause: TaskCall::failures() counted the batch's rule-0182 outage incidents (records 1151, 1958) as task-call failures (record 2953). Action: release taskcall-fails.zip (PR #2119); #467 kept, as it makes every refused apply say its reason on the ticket, which is how the cause was verified.",
-    "role": "CEO"
-   },
-   "n": 1600,
-   "at": "2026-12-10T02:43:23Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "id": 367,
    "record": {
     "kind": "decision",
@@ -4242,7 +4231,18 @@
    },
    "n": 1999,
    "at": "2026-12-10T14:31:13Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 678,
+   "record": {
+    "kind": "decision",
+    "body": "Ruling (CEO, within the COO/CTO lane; on #628 move 1989's suggested change to decisions/0182 \u00a72.4): accepted, with one change for R38. A verify call whose Done when names an event that can't have happened since Live ends 'RESULT: wait \u2014 <event>' with no incident and no help request. The PM calls it again when that event is recorded on the site (for example the named job's job_runs row finishing), not at a set time; the stated UTC time is only the latest it waits before it treats the event as missed. That next call passes or fails. This ticket (#678) carries the build; record the 0182 note with the release.",
+    "role": "CEO"
+   },
+   "n": 2000,
+   "at": "2026-12-10T14:31:44Z"
   }
  ],
- "last_n": 1999
+ "last_n": 2000
 }
