@@ -5,18 +5,6 @@
    "id": 1012,
    "design": {
     "kind": "review",
-    "role": "editorial-director",
-    "verdict": "pass",
-    "note": "Plain, true words: 'Stalled 3 d', 'Late 1 d', 'Asked by Jason'; empty and failure copy is calm and says nothing was changed."
-   },
-   "n": 3897,
-   "at": "2026-12-10T22:16:10Z"
-  },
-  {
-   "session": "PM task call (1012-261210221459)",
-   "id": 1012,
-   "design": {
-    "kind": "review",
     "role": "content-editor",
     "verdict": "pass",
     "note": "Labels plain and consistent (L2 \u00b7 High); chips 12px with tooltips giving the full meaning; amber/red/ink on cream text contrast reads fine; headings clear."
@@ -4401,7 +4389,22 @@
    },
    "n": 4296,
    "at": "2026-12-10T23:24:17Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "new": {
+    "gauge": "area:control-board",
+    "what": "QueueDispatch::sweep keeps a task call's claim until its outcome (help plan G32)",
+    "why": "The sweep frees a running task call's claim before its outcome posts (#618, #770 in intake r4), so a second call or a session can start on the same ticket. Fix in app/lib/QueueDispatch.php::sweep.",
+    "source": "releases/help-plan.json G32; handoffs/help-intake-2026-12-10-r4.md",
+    "goal": "Agents complete their own tickets without false failures (Jason's ruling 3 and direction of 2026-12-10, moves 1990, 4235)",
+    "goal_words": "Agents complete their own tickets without false failures (Jason's ruling 3 and direction of 2026-12-10, moves 1990, 4235)",
+    "level": "urgent",
+    "done_when": "No claim held by a 'PM task call (\u2026)' is freed before its outcome record; a test on MariaDB shows it"
+   },
+   "n": 4297,
+   "at": "2026-12-10T23:24:20Z"
   }
  ],
- "last_n": 4296
+ "last_n": 4297
 }
