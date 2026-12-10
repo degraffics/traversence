@@ -2,49 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/Preflight.php",
-   "functions": [
-    "(top)",
-    "supabase"
-   ],
-   "kind": "change",
-   "session": "PM task call (220-261210175210)",
-   "why": "release release-220-vector-behind.zip",
-   "since": "2026-12-10T17:54:21Z",
-   "expires": "2026-12-10T21:54:21Z",
-   "release": "release-220-vector-behind.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/Vectors.php",
-   "functions": [
-    "embed",
-    "tick"
-   ],
-   "kind": "change",
-   "session": "PM task call (220-261210175210)",
-   "why": "release release-220-vector-behind.zip",
-   "since": "2026-12-10T17:54:21Z",
-   "expires": "2026-12-10T21:54:21Z",
-   "release": "release-220-vector-behind.zip",
-   "callers": {
-    "tick": [
-     "app/scripts/vectors_tick.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/ControlAlarms.php",
-   "functions": [],
-   "kind": "add",
-   "session": "PM task call (220-261210175210)",
-   "why": "release release-220-vector-behind.zip",
-   "since": "2026-12-10T17:54:21Z",
-   "expires": "2026-12-10T21:54:21Z",
-   "release": "release-220-vector-behind.zip",
-   "callers": {}
-  },
-  {
    "path": "app/migrations/2026-12-10-help-g24-unrelease-6.sql",
    "functions": [],
    "kind": "add",
@@ -121,9 +78,66 @@
    "expires": "2026-12-11T01:53:14Z",
    "release": "draftcheck-g13-628.zip",
    "callers": {}
+  },
+  {
+   "path": "website/admin/client-order.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5i52tVYwM2SErj5Xyh",
+   "why": "pending \"Split client-order.php's Files and versions and Shipping sec\" \u00b7 G10: move two sections into partials, render unchanged",
+   "since": "2026-12-10T22:06:42Z",
+   "expires": "2026-12-11T02:06:42Z",
+   "release": "order-partials",
+   "callers": {}
   }
  ],
  "lapsed": [
+  {
+   "path": "app/lib/Preflight.php",
+   "functions": [
+    "(top)",
+    "supabase"
+   ],
+   "kind": "change",
+   "session": "PM task call (220-261210175210)",
+   "why": "release release-220-vector-behind.zip",
+   "since": "2026-12-10T17:54:21Z",
+   "expires": "2026-12-10T21:54:21Z",
+   "release": "release-220-vector-behind.zip",
+   "callers": {},
+   "lapsed": "2026-12-10T22:06:42Z"
+  },
+  {
+   "path": "app/lib/Vectors.php",
+   "functions": [
+    "embed",
+    "tick"
+   ],
+   "kind": "change",
+   "session": "PM task call (220-261210175210)",
+   "why": "release release-220-vector-behind.zip",
+   "since": "2026-12-10T17:54:21Z",
+   "expires": "2026-12-10T21:54:21Z",
+   "release": "release-220-vector-behind.zip",
+   "callers": {
+    "tick": [
+     "app/scripts/vectors_tick.php"
+    ]
+   },
+   "lapsed": "2026-12-10T22:06:42Z"
+  },
+  {
+   "path": "app/lib/ControlAlarms.php",
+   "functions": [],
+   "kind": "add",
+   "session": "PM task call (220-261210175210)",
+   "why": "release release-220-vector-behind.zip",
+   "since": "2026-12-10T17:54:21Z",
+   "expires": "2026-12-10T21:54:21Z",
+   "release": "release-220-vector-behind.zip",
+   "callers": {},
+   "lapsed": "2026-12-10T22:06:42Z"
+  },
   {
    "path": "app/lib/PaidLedger.php",
    "functions": [],
@@ -738,56 +752,6 @@
    "session": "session_01CXLi5iAy5magAU62jYiAxM",
    "why": "Pause: no new listings published by the system, on Jason's call 2026-11-28 ('Pause it. Yes')",
    "since": "2026-11-28T01:35:51Z",
-   "expires": "2026-11-28T08:32:27Z",
-   "release": "pause-1a-3.zip",
-   "callers": {},
-   "lapsed": "2026-11-28T13:11:02Z"
-  },
-  {
-   "path": "app/ui/admin-dashboard.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iAy5magAU62jYiAxM",
-   "why": "Pause: no new listings published by the system, on Jason's call 2026-11-28 ('Pause it. Yes')",
-   "since": "2026-11-28T01:35:53Z",
-   "expires": "2026-11-28T08:32:27Z",
-   "release": "pause-1a-3.zip",
-   "callers": {},
-   "lapsed": "2026-11-28T13:11:02Z"
-  },
-  {
-   "path": "app/lib/Suggestions.php",
-   "functions": [
-    "create"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5iAy5magAU62jYiAxM",
-   "why": "Pause: About text and hours held for Review on every machine path (the IT Manager's Tier 4)",
-   "since": "2026-11-28T02:06:03Z",
-   "expires": "2026-11-28T08:32:27Z",
-   "release": "pause-1a-3.zip",
-   "callers": {
-    "create": [
-     "app/lib/DataCleanup.php",
-     "app/lib/GuideLinks.php",
-     "app/lib/ListingLocation.php",
-     "app/lib/Sales.php",
-     "app/lib/crawler/LiveDupes.php",
-     "app/lib/crawler/Refresh.php",
-     "website/api/suggestion.php"
-    ]
-   },
-   "lapsed": "2026-11-28T13:11:02Z"
-  },
-  {
-   "path": "app/lib/HelpFind.php",
-   "functions": [
-    "promoteSome"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5iAy5magAU62jYiAxM",
-   "why": "Pause: a Help us find card comes back only on a person's phone or address while paused (the IT Manager's Tier 4)",
-   "since": "2026-11-28T02:15:52Z",
    "expires": "2026-11-28T08:32:27Z",
    "release": "pause-1a-3.zip",
    "callers": {},
