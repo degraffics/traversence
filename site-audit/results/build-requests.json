@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T20:20:34.594Z",
+ "at": "2026-12-10T20:21:49.015Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -2892,8 +2892,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (162-261210201827)",
-   "returned": "Returned to the queue Dec 10, 20:17 UTC: PM task call (162-261210201521) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 20:21 UTC: PM task call (162-261210201827) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -2901,19 +2901,29 @@
    "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 PNGs plus HTML: cards, brand SVG icons, no sideways scroll at 390 are fine, and failure/recovery a…, a new mockup with the changes the Editor (26) asked for: (1) 'Day 19 of 14 from tracked delivery' is confusing; write 'Reported 5 days after the 14-day limit'. (2) The upload e…, ",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390 PNGs plus HTML: cards, brand SVG icons, no sideways scroll at 390 are fine, and failure/recovery are drawn. Change: (1) the staff record page has no tv_command_strip (R15: Back + short name left, Close/menu right), so draw it. (2) Approve credit memo / Approve refund / Decline need a data-confirm gate (R24) drawn, with a required reason on Decline. (3) State lines should show the suggested action, edit and more icons (R23); only a lone edit icon is shown. (4) Draw the state where the customer reports past 14 days (the rule told before send, which the caption promises). (5) Recovery 'Try again' is a default blue link; use the brand link or button style. (6) Disabled Send report is faint; say why it is disabled."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/162/162-261210201827-1280.png design/mockups/162/162-261210201827-390.png design/mockups/162/162-261210201827.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 162 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: (1) 'Day 19 of 14 from tracked delivery' is confusing; write 'Reported 5 days after the 14-day limit'. (2) The upload error tells iPhone users with .heic photos to use JPG/PNG with no way forward (R26); accept HEIC and convert it, or say how to switch the camera to JPG. (3) Disabled button and 13px grey meta text need checked contrast (disabled at 50% opacity looks below 4.5:1); make the disabled reason readable. (4) 'Finance is reviewing' should say who to contact if there is no answer in 24 hours. Headings, labels and reading level are otherwise fine."
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/162/162-261210201827-1280.png design/mockups/162/162-261210201827-390.png design/mockups/162/162-261210201827.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 162 review --role cognitive-load --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Guest advocate (A1)'s changes: The mockup never shows a signed-out visitor. Draw: (1) a customer who is not signed in and opens an order link from an email, who should get a sign-in step that returns to the Report form (no dead end, R26). (2) A guest-checkout order with no account reporting a problem, and how they get the answer ('here and by email' assumes an account). (3) A visible link to the Terms rule for each kind, since a visitor has no other way to read it."
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/162/162-261210201827-1280.png design/mockups/162/162-261210201827-390.png design/mockups/162/162-261210201827.html) for the simplicity veto and the brand's voice; record it: queue.py design 162 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/162/162-261210201827-1280.png design/mockups/162/162-261210201827-390.png design/mockups/162/162-261210201827.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 162 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-guest",
+     "name": "Guest advocate (A1)",
+     "ask": "Review the mockup (design/mockups/162/162-261210201827-1280.png design/mockups/162/162-261210201827-390.png design/mockups/162/162-261210201827.html) for the page as a visitor signed out sees it; record it: queue.py design 162 review --role advocate-guest --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -11252,6 +11262,33 @@
    "design_due": [],
    "offered_utc": "2026-12-10T20:20:03Z",
    "late": false
+  },
+  {
+   "id": 921,
+   "at_utc": "2026-12-10T20:21:08Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Release watch: every live release gets its byte check, and its tickets are told (help plan G21b)",
+   "what": "Release watch: every live release gets its byte check, and its tickets are told (help plan G21b)",
+   "was": "task",
+   "why": "ReleaseWatch::tick reads live releases ORDER BY id LIMIT 40 over two days; checked releases keep their slots, so from #483 (08:47 UTC, the 41st) no release was byte-checked: sw:483 to sw:515 stay 'asked' (live reads 48636962988, 48638292712; #482 checked 08:27). And a byte check is recorded only on the release log, never on the release's ticket, so PmCommand::byteChecked can't see it: #42 (release",
+   "source": "releases/help-plan.json G21(b); #628; #42",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "Builder (session_01CXLi5iC3aHT6oeNnvJojrW-G21b)",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 2,
+   "hold": "Still missing: a goal",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -11618,8 +11655,14 @@
    }
   ],
   "untyped": {
-   "count": 586,
+   "count": 587,
    "last_day": [
+    {
+     "record": 5835,
+     "ticket": 162,
+     "kind": "incident",
+     "words": "R6: PM task call (162-261210201827) · task #162 · 2026-12-10 20:21 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 5829,
      "ticket": 678,
@@ -11733,12 +11776,6 @@
      "ticket": 85,
      "kind": "incident",
      "words": "R6: PM task call (85-261210200212) · task #85 · 2026-12-10 20:05 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 5703,
-     "ticket": 373,
-     "kind": "incident",
-     "words": "0182: Batch (site) · task #373 · 2026-12-10 20:05 UTC · the submit stopped: nothing was sent · Claude is held: Didn't a…"
     }
    ]
   },
@@ -11764,7 +11801,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 1899,
+   "agent": 1902,
    "escalation": 95,
    "substitution": 478,
    "person": 211,
@@ -11878,7 +11915,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 1632,
+    "agent": 1635,
     "escalation": 95,
     "substitution": 210,
     "person": 0,
@@ -11968,7 +12005,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1641,
+    "agent": 1644,
     "escalation": 45,
     "substitution": 323,
     "person": 68,
@@ -12369,7 +12406,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1447,
+    "agent": 1450,
     "escalation": 45,
     "substitution": 140,
     "person": 0,
