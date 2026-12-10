@@ -36,6 +36,10 @@ $c = DraftCheck::collect($t, ['app/lib/Foo.php']);
 ok($c['why'] === '' && $c['files']['app/lib/Foo.php']['fp'] === DraftCheck::fp($files['app/lib/Foo.php']) && $c['ctx']['hash'] === DraftCheck::ticketHash($t), 'collect carries the file, fingerprinted');
 $p = DraftCheck::prompt($t, $c);
 ok(str_contains($p, 'fingerprint="' . $c['files']['app/lib/Foo.php']['fp'] . '"') && str_contains($p, 'final class Foo') && str_contains($p, 'R37') && str_contains($p, 'CLAUDE.md R3') && str_contains($p, 'Done when: Foo::a() is 2'), 'the prompt has the file, its fingerprint, the rules with sources and the ticket');
+// help plan G13 (#864): the drafter sees the ticket's why and source (an alarm ticket's open alarm and its key), not only its title
+$pa = DraftCheck::prompt(['why' => 'It stays down: open since Nov 18. Now: 77 sources are read outside our region.', 'source' => 'The system: an alarm (w3:offregion)'] + $t, $c);
+ok(str_contains($pa, "Ticket #7: Foo returns 2\nWhy (its words): It stays down") && str_contains($pa, 'Source: The system: an alarm (w3:offregion)') && strpos($pa, 'Source:') < strpos($pa, 'Goal:'), 'G13: the prompt carries the ticket\'s why and source under its title');
+ok(!str_contains($p, 'Why (its words):') && !str_contains($p, "\nSource:"), 'G13: … and nothing when the ticket has neither');
 ok(str_contains(DraftCheck::formatWords(), 'PLAN:') && str_contains(DraftCheck::formatWords(), '<<<<<<< OLD'), 'the format is told');
 foreach ([['build_brief', '', 'a Brief'], ['done_when', '  ', 'Done when']] as [$k, $v, $m]) { $e = DraftCheck::collect([$k => $v] + $t, ['app/lib/Foo.php']); ok($e['why'] !== '' && str_contains($e['why'], $m) && !$e['retry'] && !$e['files'], "no draft without $m"); }
 ok(str_contains(DraftCheck::collect($t, [])['why'], 'names no file') && str_contains(DraftCheck::collect($t, ['tools/x.py', 'releases/a.json'])['why'], 'names no file'), 'no draft with no site file in the plan');
