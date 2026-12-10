@@ -5,17 +5,6 @@
    "id": 628,
    "record": {
     "kind": "decision",
-    "body": "Suggest a change to 0163: draft_max default 3, because it is the value since #604 (a first draft and two redrafts, never a loop); Tier 4 (COO/CTO) to authorize. Shipped as the default in Thresholds (System Configuration \u2192 Thresholds & gates); a Tier 4 verdict adjusts it there, no release needed.",
-    "role": "Builder"
-   },
-   "n": 1367,
-   "at": "2026-12-10T00:32:39Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5jkZhGGQL7dk8GH5ZB)",
-   "id": 628,
-   "record": {
-    "kind": "decision",
     "body": "Suggest a change to 0163: draft_excerpt_lines default 40, because the CEO's #628 brief (2026-12-10) named ~40 first lines carried with an excerpt's functions; Tier 4 (COO/CTO) to authorize. Shipped as the default in Thresholds (System Configuration \u2192 Thresholds & gates); a Tier 4 verdict adjusts it there, no release needed.",
     "role": "Builder"
    },
@@ -4261,7 +4250,18 @@
    "build_brief": "DbCopies.php: add seedsData(sql) (INSERT/REPLACE INTO on strip()ed text) and writesData(sql)=changesData||seedsData, beside changesData.\nDbUpdates::all: add 'logged' (log() ok=1 and hash equals sha1 of the file); state 'run' only when logged, or schema-only (!writesData) with all checks present; unlogged data file with all tables present is 'notrun'; some present stays 'partial'; no checks stays 'unknown'.\n::ranAlready: same rule.\n::autoRun: the 'already there' clear follows that state; the catch on 1050/1060/1061/1091 clears only when !writesData(sql), else records ok=0 with the error and stops.\nsections.php::tv_admin_mod_dbupdates: edit only the intro paragraph: a file is cleared only by its own log entry (schema-only files also when all they make exist).\nNo migrations file is touched (the folder is not a file; no migration changes). Apply session adds the tools/ test running #284's case (data file, tables present, no log entry => runs) and writes the 0162 note. Follow-up: none.",
    "n": 1766,
    "at": "2026-12-10T07:58:30Z"
+  },
+  {
+   "session": "PM task call (42-261210075503)",
+   "id": 42,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/DbCopies.php, app/lib/DbUpdates.php, app/admin/sections.php",
+    "role": "PM task call"
+   },
+   "n": 1767,
+   "at": "2026-12-10T07:58:32Z"
   }
  ],
- "last_n": 1766
+ "last_n": 1767
 }
