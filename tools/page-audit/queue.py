@@ -8,12 +8,13 @@ A session writes each move on its ticket to releases/queue-moves.json on main; t
 No release per move. New work is a ticket first.
 
     python3 tools/page-audit/queue.py new  --gauge area:records --goal "<goal's title>" --what "…" --why "…" [--source …]
-                                          [--priority 1] [--due 2026-12-05] [--done-when "…"] [--take]
+                                          [--priority routine] [--asked-by NAME] [--due 2026-12-05] [--done-when "…"] [--take]
     python3 tools/page-audit/queue.py take    <id>                      # it's yours (who has it: your role and session)
     python3 tools/page-audit/queue.py release <id> <zip>                # being fixed in <zip>; done by itself once live
     python3 tools/page-audit/queue.py stage   <id> <planning|building|implementation|confirmation> [--note "why"]
     python3 tools/page-audit/queue.py free    <id> [--note "why"]       # given back to the queue
     python3 tools/page-audit/queue.py due     <id> <YYYY-MM-DD|none>    # its due date
+    python3 tools/page-audit/queue.py priority <id> <critical|urgent|due|routine> [--asked-by NAME]   # its level (#609; #262)
     python3 tools/page-audit/queue.py goal    <id> "<its goal>"          # its goal, e.g. its Launch Checklist item (#185, #194)
     python3 tools/page-audit/queue.py adr     <id> <0179[,0180…]|none>  # the decisions it rests on (none: No decision applies)
     python3 tools/page-audit/queue.py withdraw <id> --note "why"         # withdrawn with its reason (a duplicate, not needed)
@@ -77,8 +78,10 @@ def move_of(a):
         if not a.what or not a.why or not re.fullmatch(r'(dev|rt|area):[A-Za-z0-9_-]{1,60}', a.gauge or ''):
             raise SystemExit('A new ticket needs --gauge (area:…), --what and --why.')
         n = {'gauge': a.gauge, 'what': a.what[:400], 'why': a.why[:400], 'source': (a.source or '')[:255], 'goal': a.goal or ''}
-        if a.priority:
-            n['priority'] = str(a.priority)
+        if a.priority:   # its level (#609): critical, urgent, due (with --due) or routine; none: the PM sets it
+            n['level'] = a.priority
+        if a.asked_by is not None:   # a special request: a tag (who asked), starting Urgent
+            n['asked_by'] = a.asked_by.strip()[:120]
         if a.due:
             datetime.date.fromisoformat(a.due)
             n['due_on'] = a.due
@@ -98,7 +101,7 @@ def move_of(a):
         m['what'] = a.what
     else:
         raise SystemExit('Which ticket? Its number, or --what "<its exact title>".')
-    if a.cmd in ('take', 'release', 'stage', 'lane', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'plan'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
+    if a.cmd in ('take', 'release', 'stage', 'lane', 'priority', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'plan'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
         import ticket as ticket_rule
         why = ticket_rule.check(m.get('id') or m.get('what'), ticket_rule.DOCS if not a.local else os.getcwd())
         if why and not ((a.cmd == 'stage' or a.cmd in ANY_STAGE) and 'is at' in why):
@@ -128,6 +131,13 @@ def move_of(a):
         if not v or not all(x == 'none' or re.fullmatch(r'\d{1,4}', x) for x in v):
             raise SystemExit('Decisions by number (0179,0180), or none.')
         m['adrs'] = [x if x == 'none' else x.zfill(4) for x in v]
+    elif a.cmd == 'priority':   # its level (#609; #262): Critical emails Jason, so only for live harm, money or the site down
+        if a.arg not in LEVELS and a.asked_by is None:
+            raise SystemExit('A priority is one of %s (Critical only for live harm, money or the site down), and/or --asked-by NAME.' % ', '.join(LEVELS))
+        if a.arg in LEVELS:
+            m['level'] = a.arg
+        if a.asked_by is not None:
+            m['asked_by'] = a.asked_by.strip()[:120]
     elif a.cmd == 'lane':
         if not re.fullmatch(r'[a-z-]{3,40}', a.arg or ''):
             raise SystemExit('Its area role as a lane: accounting-manager, project-manager, it-manager, customer-service-manager, …')
@@ -234,9 +244,12 @@ def commit(apply, msg, local):
         checkout.REL, checkout.norm = old, old_norm
 
 
+LEVELS = ['critical', 'urgent', 'due', 'routine']   # the queue's priority levels (#609; QueueTruth::LEVELS)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
-    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list'])
+    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority'])
     p.add_argument('--type', choices=['issue', 'idea', 'rules', 'report'])
     p.add_argument('--words')
     p.add_argument('--ref', action='append')
@@ -244,7 +257,8 @@ def main(argv=None):
     p.add_argument('arg', nargs='?')
     for f in ('--gauge', '--goal', '--what', '--why', '--source', '--due', '--done-when', '--note', '--role', '--verdict', '--link', '--scope'):
         p.add_argument(f)
-    p.add_argument('--priority', type=int, choices=[1, 2, 3])
+    p.add_argument('--priority', choices=LEVELS)
+    p.add_argument('--asked-by', dest='asked_by', help='new/priority: a special request\'s tag, who asked (it starts Urgent)')
     p.add_argument('--brief', dest='brief', help='plan: the ticket\'s build brief')
     p.add_argument('--take', action='store_true')
     p.add_argument('--context', type=int, help='record end: the session\'s context at hand-off, in thousands of tokens')

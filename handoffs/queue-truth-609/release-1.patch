@@ -1,0 +1,824 @@
+--- a/app/lib/GaugeTasks.php
++++ b/app/lib/GaugeTasks.php
+@@ -20,6 +20,7 @@
+ 
+ require_once __DIR__ . '/Database.php';
+ require_once __DIR__ . '/ControlLog.php';
++require_once __DIR__ . '/QueueTruth.php';
+ 
+ final class GaugeTasks
+ {
+@@ -81,6 +82,7 @@
+         $pdo->prepare('UPDATE control_gauge_tasks SET ticket = ?, stage = ?, stage_at = UTC_TIMESTAMP(), parent_id = ? WHERE id = ?')->execute([$ticket, array_key_first(self::stagesOf($ticket)), $parent, $id]);
+         if ($ticket === 'resolution') $pdo->prepare('INSERT INTO control_gauge_task_briefs (task_id, decision) VALUES (?, ?)')->execute([$id, mb_substr($what, 0, 4000)]);
+         ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' added to the Work queue' . ($ticket !== 'work' ? ' as ' . strtolower(self::TICKETS[$ticket][0]) : '') . ': ' . $what, $who, '', $tz);
++        QueueTruth::onNew($pdo, $id, $tz);   // the PM sets a priority on every new ticket (#609)
+         if ($ticket === 'work') {   // the PM sets the lane and dispatches a new Work ticket the moment it exists (an event, R38; 0182, 2026-12-04)
+             try { require_once __DIR__ . '/TeamRunner.php'; require_once __DIR__ . '/QueueDispatch.php'; TeamRunner::setLanes($pdo, $id); QueueDispatch::dispatch($pdo, $id, QueueDispatch::pm($pdo), $tz); }
+             catch (Throwable $x) { error_log('new ticket #' . $id . ': ' . $x->getMessage()); }
+@@ -88,6 +90,17 @@
+         return $id;
+     }
+ 
++    /** A held Planning ticket's gate read again at once when its scope changes (R38; move 1123: a filled gap leaves no "Still missing…" behind; #609). */
++    private static function regate(PDO $pdo, array $r, string $who, string $tz = ''): void
++    {
++        if ((((string) ($r['ticket'] ?? 'work')) ?: 'work') !== 'work' || (string) ($r['stage'] ?? '') !== 'planning' || trim((string) ($r['hold'] ?? '')) === '') return;
++        // only its words are read again (the gate's own reasons, as the drain would write them); the move itself stays the drain's and the events'
++        try { require_once __DIR__ . '/QueueDispatch.php'; $t = self::task($pdo, (int) $r['id']); if (!$t) return;
++            $h = mb_substr(implode(' · ', QueueDispatch::scope($pdo, $t, trim((string) $t['owner']) === '' ? QueueDispatch::pm($pdo) : '')), 0, 400);
++            if ($h !== (string) $t['hold']) $pdo->prepare('UPDATE control_gauge_tasks SET hold = ? WHERE id = ?')->execute([$h, (int) $t['id']]);
++        } catch (Throwable $x) { error_log('regate #' . $r['id'] . ': ' . $x->getMessage()); }
++    }
++
+     /** One task row, or null. */
+     public static function task(PDO $pdo, int $id): ?array
+     {
+@@ -103,7 +116,7 @@
+         if (!$r || $r['undone_at'] !== null || $r['cleared_at'] !== null) throw new RuntimeException('That task is done or withdrawn: it can\'t be edited. It\'s in the logbook.');
+         $set = []; $vals = []; $log = [];
+         foreach (['what' => [400, 'what'], 'why' => [400, 'why'], 'source' => [255, 'source'], 'gauge' => [80, 'place'],
+-            'goal' => [2000, 'goal'], 'in_scope' => [4000, 'in scope'], 'out_scope' => [4000, 'out of scope'], 'done_when' => [2000, 'done when'], 'priority' => [1, 'priority'], 'due_on' => [10, 'due']] as $k => [$max, $word]) {
++            'goal' => [2000, 'goal'], 'in_scope' => [4000, 'in scope'], 'out_scope' => [4000, 'out of scope'], 'done_when' => [2000, 'done when'], 'due_on' => [10, 'due']] as $k => [$max, $word]) {
+             if (!array_key_exists($k, $in)) continue;
+             if ($k === 'due_on') {   // its due date (decisions/0181 §2's note of 2026-12-02): a day, or none
+                 if (!array_key_exists('due_on', $r)) throw new RuntimeException('Due dates aren\'t on the queue yet: they come with its update.');
+@@ -113,9 +126,6 @@
+                 $set[] = 'due_on = ?'; $vals[] = $v === '' ? null : $v; $log[] = 'due ' . ((string) ($r['due_on'] ?? '') ?: 'not set') . ' → ' . ($v ?: 'not set'); continue; }
+             $multi = in_array($k, self::SCOPE, true);   // the scope keeps its lines; the one-line fields fold their spaces
+             $v = $multi ? trim(str_replace("\r", '', (string) $in[$k])) : trim(preg_replace('/\s+/', ' ', (string) $in[$k]));
+-            if ($k === 'priority') { if ($v !== '' && !in_array($v, ['1', '2', '3'], true)) throw new RuntimeException('Priority is 1, 2 or 3.');
+-                if ($v === (string) ($r['priority'] ?? '')) continue;
+-                $set[] = 'priority = ?'; $vals[] = $v === '' ? null : (int) $v; $log[] = 'priority ' . ((string) ($r['priority'] ?? '') ?: 'not set') . ' → ' . ($v ?: 'not set'); continue; }
+             if ($k === 'gauge' && !self::gaugeOk($v)) throw new RuntimeException('Which gauge or area is it for?');
+             if (in_array($k, ['what', 'why'], true) && $v === '') throw new RuntimeException('Its ' . $word . ' can\'t be empty.');
+             if ($v === (string) ($r[$k] ?? '')) continue;
+@@ -123,10 +133,17 @@
+             if ($k === 'what') { $set[] = 'item = ?'; $vals[] = mb_substr($v, 0, 255); }
+             $log[] = $word . ' "' . mb_substr((string) ($r[$k] ?? ''), 0, 120) . '" → "' . mb_substr($v, 0, 120) . '"';
+         }
+-        if (!$set) return 'Nothing changed.';
+-        $vals[] = $id; $pdo->prepare('UPDATE control_gauge_tasks SET ' . implode(', ', $set) . ' WHERE id = ?')->execute($vals);
+-        ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' edited: ' . implode('; ', $log), $who, '', $tz);
+-        return 'Saved. The old words are in its History.';
++        // its priority level and a special request's tag (QueueTruth, #609): after the date, so Due finds the date just set
++        $lv = array_key_exists('level', $in) ? (string) $in['level'] : (array_key_exists('priority', $in) ? (string) $in['priority'] : null);
++        if ($lv !== null && QueueTruth::parse($lv) === '') throw new RuntimeException('Choose its priority: Critical, Urgent, Due or Routine.');
++        if (!$set && $lv === null && !array_key_exists('asked_by', $in)) return 'Nothing changed.';
++        if ($set) { $vals[] = $id; $pdo->prepare('UPDATE control_gauge_tasks SET ' . implode(', ', $set) . ' WHERE id = ?')->execute($vals);
++            ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' edited: ' . implode('; ', $log), $who, '', $tz); }
++        $say = [];
++        if (array_key_exists('asked_by', $in)) $say[] = QueueTruth::ask($pdo, $id, (string) $in['asked_by'], $who, $tz);
++        if ($lv !== null) $say[] = QueueTruth::set($pdo, $id, QueueTruth::parse($lv), $who, '', $tz);
++        if ($set) self::regate($pdo, $r, $who, $tz);
++        return $set ? trim('Saved. The old words are in its History. ' . implode(' ', $say)) : implode(' ', $say);
+     }
+ 
+     /**
+@@ -186,7 +203,7 @@
+ 
+     /**
+      * The queue: every open task and fix request, and those done or withdrawn in the last 7 days, each with its state
+-     * (open | taken | fixing | late | done | withdrawn) and the line that says it. $pickups: gauges.json's pickups (id =>
++     * (open | working | waiting | hold | fixing | done | withdrawn; #609), its level, flags and what it waits on. $pickups: gauges.json's pickups (id =>
+      * [session, release]), the sessions' own record; a task done when its release is live is closed here, at once, and logged.
+      */
+     public static function queue(PDO $pdo, array $pickups = []): array
+@@ -194,20 +211,30 @@
+         self::ensure($pdo);
+         $live = [];
+         try { foreach ($pdo->query("SELECT zip_name, live_at FROM site_releases WHERE state = 'live' AND zip_name <> ''")->fetchAll(PDO::FETCH_ASSOC) as $x) $live[(string) $x['zip_name']] = (string) $x['live_at']; } catch (Throwable $x) {}
+-        $out = [];
++        $out = []; $now = time();
++        // the truth about each (QueueTruth, #609): its activity, and what it waits on, read once for the whole queue
++        QueueTruth::ensure($pdo); $act = QueueTruth::lastActivity($pdo); $ctx = QueueTruth::context($pdo);
++        $adr = []; try { $adr = array_flip(array_map('intval', $pdo->query('SELECT DISTINCT task_id FROM control_gauge_task_adrs WHERE removed_at IS NULL')->fetchAll(PDO::FETCH_COLUMN))); } catch (Throwable $x) {}
++        if (!class_exists('PmCommand')) require_once __DIR__ . '/PmCommand.php';
+         foreach ($pdo->query("SELECT * FROM control_gauge_tasks WHERE kind = 'fix' AND ((undone_at IS NULL AND cleared_at IS NULL) OR COALESCE(cleared_at, undone_at) > UTC_TIMESTAMP() - INTERVAL 7 DAY) ORDER BY id")->fetchAll(PDO::FETCH_ASSOC) as $r) {
+             $pk = $pickups[(int) $r['id']] ?? null;
+             $owner = (string) $r['owner'] !== '' ? (string) $r['owner'] : (string) ($pk['session'] ?? '');
+             $rel = (string) $r['rel'] !== '' ? (string) $r['rel'] : (string) ($pk['release'] ?? '');
+             if ($r['cleared_at'] === null && $r['undone_at'] === null) $r = self::advance($pdo, $r, $rel, isset($live[$rel]) && $rel !== '');   // the stages the system moves by its own checks
+-            $age = time() - (int) strtotime($r['at'] . ' UTC');
+-            // its due date (decisions/0181 §2's note of 2026-12-02: "give each a real due date"; the target "0 late P1 by Dec 9"):
+-            // a ticket with a due date is late once that day has passed (UTC) and it isn't being fixed, whoever has it; one with
+-            // none is late as before, a day old with nobody on it
+-            $due = (string) ($r['due_on'] ?? ''); $past = $due !== '' && $due < gmdate('Y-m-d');
+-            $state = $r['undone_at'] !== null ? 'withdrawn' : ($r['cleared_at'] !== null ? 'done' : ($rel !== '' ? 'fixing' : ($past ? 'late' : ($owner !== '' ? 'taken' : ($due === '' && $age > self::LATE_HOURS * 3600 ? 'late' : 'open')))));
+-            if ($state !== 'done' && $state !== 'withdrawn' && ($r['ticket'] ?? '') === 'resolution' && ($r['stage'] ?? '') === 'waiting') $state = 'waiting';   // a Founder ruling's brief (Tier 5): waiting for Jason, whoever has it
+-            $out[] = $r + ['state' => $state, 'owner_now' => $owner, 'rel_now' => $rel, 'task' => $r['bucket'] === 'task'];
++            // its state, from what is happening now (#609; Jason, 2026-12-09: "refresh the priorities and statuses"): Working only
++            // while there's activity (a session's claim, which QueueDispatch::sweep clears when it goes quiet, or a person or
++            // session named as its owner with activity inside its stall time); Waiting on… what, named; late and stalled are flags
++            $id = (int) $r['id']; $last = $act[$id] ?? (int) strtotime($r['at'] . ' UTC'); $sg = (string) ($r['stage'] ?? '');
++            $person = $owner !== '' && !str_starts_with($owner, 'system · ');
++            $live = trim((string) ($r['session'] ?? '')) !== '' || ($person && $now - $last < PmCommand::stallMinutes(isset($r['priority']) ? (int) $r['priority'] : null) * 60);
++            $closed = $r['undone_at'] !== null || $r['cleared_at'] !== null;
++            $gate = !$closed && $sg === 'planning' && (((string) ($r['ticket'] ?? 'work')) ?: 'work') === 'work' ? array_values(array_filter([trim((string) $r['goal']) === '' ? 'a goal' : '', trim((string) $r['done_when']) === '' ? 'Done when' : '',
++                !isset($adr[$id]) ? 'a decision attached (or "No decision applies")' : '', trim((string) $r['owner']) === '' ? 'someone to have it (Take it)' : ''])) : [];   // the Planning gate's scope part, read now (no design ask from a read)
++            $design = []; if (!$closed && $sg === 'planning') { try { require_once __DIR__ . '/DesignGate.php'; $design = DesignGate::due($pdo, $r); } catch (Throwable $x) {} }
++            $wait = QueueTruth::waitingOn($r, ['hold' => $sg === 'planning' ? (string) ($r['hold'] ?? '') : '', 'gate' => $gate, 'approval' => $ctx['approval'][$id] ?? '', 'design' => $design, 'batch' => $ctx['batch'][$id] ?? '', 'help' => $ctx['help'][$id] ?? []]);
++            $state = $r['undone_at'] !== null ? 'withdrawn' : ($r['cleared_at'] !== null ? 'done' : ($rel !== '' ? 'fixing' : ($sg === self::HOLD ? 'hold' : ($live ? 'working' : ($wait ? 'waiting' : 'open')))));
++            $out[] = $r + ['state' => $state, 'owner_now' => $owner, 'rel_now' => $rel, 'task' => $r['bucket'] === 'task', 'level' => QueueTruth::level($r),
++                'waiting_on' => $wait, 'flags' => QueueTruth::flags($r, $now, $last, $wait[0] ?? ''), 'last_at' => $last];
+         }
+         return $out;
+     }
+@@ -215,7 +242,9 @@
+     /** The scope's fields (Jason, 2026-11-24: "Each task must open and allow me to scope and set priorities and work that needs to be done"). */
+     public const SCOPE = ['goal', 'in_scope', 'out_scope', 'done_when'];
+     /** Priority, each with its meaning (CLAUDE.md "Words and lists": a choice that needs explaining carries it). */
+-    public const PRIORITY = [1 => ['Priority 1', 'first: the next one taken'], 2 => ['Priority 2', 'next, once the 1s are taken'], 3 => ['Priority 3', 'when there\'s room']];
++    /** The priority levels by their number (QueueTruth::LEVELS, #609). */
++    public const PRIORITY = [1 => ['Critical', 'live harm, money or the site down: starts at once, stalled after 1 hour, Jason told'], 2 => ['Urgent', 'today: stalled after 4 hours'],
++        3 => ['Due', 'by its due date, overdue first'], 4 => ['Routine', 'oldest first, rising as it waits']];
+ 
+     /** A task's steps, in order: each a see, do, confirm (CLAUDE.md "Every action is a task"). */
+     public static function steps(PDO $pdo, int $id): array
+@@ -303,6 +332,7 @@
+         foreach (self::adrs($pdo, $id) as $a) if ($a['adr'] === $adr) return $adr . ' is already attached.';
+         $pdo->prepare('INSERT INTO control_gauge_task_adrs (task_id, adr, at, who) VALUES (?, ?, UTC_TIMESTAMP(), ?)')->execute([$id, $adr, mb_substr($who, 0, 80)]);
+         ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' decision ' . $adr . ' attached: ' . $all[$adr]['title'], $who, '', $tz);
++        if ($t = self::task($pdo, $id)) self::regate($pdo, $t, $who, $tz);
+         return 'Attached: ' . $adr . ', ' . $all[$adr]['title'] . '.';
+     }
+ 
+@@ -328,11 +358,14 @@
+         } catch (Throwable $x) { return []; }
+     }
+ 
+-    /** The queue's counts for its gauge: open, taken, fixing, late, done (7 days), withdrawn (7 days). */
++    /** The queue's counts for its gauge: open, working, waiting, on hold, fixing, done (7 days), withdrawn (7 days); late, stalled and Jason's. */
+     public static function counts(array $queue): array
+     {
+-        $c = ['open' => 0, 'taken' => 0, 'fixing' => 0, 'late' => 0, 'done' => 0, 'withdrawn' => 0, 'waiting' => 0];
+-        foreach ($queue as $t) $c[$t['state']]++;
++        // states, and the flags and Jason's share counted beside them (#609): late and stalled are flags, not states
++        $c = ['open' => 0, 'working' => 0, 'waiting' => 0, 'hold' => 0, 'fixing' => 0, 'done' => 0, 'withdrawn' => 0, 'late' => 0, 'stalled' => 0, 'founder' => 0];
++        foreach ($queue as $t) { $c[$t['state']] = ($c[$t['state']] ?? 0) + 1;
++            if (($t['flags']['late'] ?? '') !== '') $c['late']++; if (($t['flags']['stalled'] ?? '') !== '') $c['stalled']++;
++            if (($t['waiting_on'][0] ?? '') === 'jason') $c['founder']++; }
+         return $c;
+     }
+ 
+@@ -663,6 +696,7 @@
+         foreach (self::adrs($pdo, $id) as $a) if ($a['adr'] === 'none') return 'It already says no decision applies.';
+         $pdo->prepare('INSERT INTO control_gauge_task_adrs (task_id, adr, at, who) VALUES (?, ?, UTC_TIMESTAMP(), ?)')->execute([$id, 'none', mb_substr($who, 0, 80)]);
+         ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' decision none attached: no decision applies', $who, '', $tz);
++        if ($t = self::task($pdo, $id)) self::regate($pdo, $t, $who, $tz);
+         return 'Saved: no decision applies. ✎ takes it off.';
+     }
+ 
+@@ -729,7 +763,7 @@
+         $pid = self::add($pdo, (string) $r['gauge'], 'Record the precedent of task #' . $id . ': ' . mb_substr((string) $r['what'], 0, 300),
+             'The Founder decided ' . mb_substr($say, 0, 300) . '. A Founder ruling becomes standing precedent: a note in the decision it touches (or a new one) and a CLAUDE.md line where it changes how sessions work (decisions/0179 rule 4).',
+             'Task #' . $id . ' (Resolution)', $who, 0, $tz, 'work', $id);
+-        $pdo->prepare('UPDATE control_gauge_tasks SET priority = 1 WHERE id = ?')->execute([$pid]);
++        try { QueueTruth::set($pdo, $pid, 'urgent', $who, 'a Founder ruling\'s precedent is recorded today', $tz); } catch (Throwable $x) { error_log('precedent #' . $pid . ': ' . $x->getMessage()); }
+         return 'Decided: ' . $say . '. Task #' . $pid . ' records it as precedent; this one closes when that\'s done.';
+     }
+ 
+@@ -857,7 +891,7 @@
+             try {
+                 if ($who === '') throw new RuntimeException('no session named');
+                 // a task call only records and names its release; it never moves or changes the ticket (decisions/0182 §2.5; R0)
+-                if (str_starts_with($who, 'PM task call (') && array_intersect(array_keys($m), ['new', 'stage', 'take', 'free', 'withdraw', 'lane', 'hold', 'unhold', 'brief', 'design', 'adrs', 'goal', 'due']))
++                if (str_starts_with($who, 'PM task call (') && array_intersect(array_keys($m), ['new', 'stage', 'take', 'free', 'withdraw', 'lane', 'hold', 'unhold', 'brief', 'design', 'adrs', 'goal', 'due', 'level', 'asked_by']))
+                     throw new RuntimeException('a task call never moves stages or changes the ticket (decisions/0182 §2.5, R0): it records and sends its release only');
+                 if (is_array($m['new'] ?? null)) {   // new work is a ticket first
+                     $x = $m['new']; $parent = null;
+@@ -876,7 +910,8 @@
+                         $res[] = $said;
+                     } else {
+                         $id = self::add($pdo, (string) ($x['gauge'] ?? ''), (string) ($x['what'] ?? ''), (string) ($x['why'] ?? ''), (string) ($x['source'] ?? ''), $who, 0, '', 'work', $parent);
+-                        $ed = array_intersect_key($x, array_flip(['goal_words', 'done_when', 'priority', 'due_on'])); if (isset($ed['goal_words'])) { $ed['goal'] = $ed['goal_words']; unset($ed['goal_words']); }
++                        $ed = array_intersect_key($x, array_flip(['goal_words', 'done_when', 'due_on', 'level', 'asked_by'])); if (isset($ed['goal_words'])) { $ed['goal'] = $ed['goal_words']; unset($ed['goal_words']); }
++                        if (!isset($ed['level']) && isset($x['priority'])) $ed['level'] = QueueTruth::fromPriority($x['priority'], $x['due_on'] ?? '');   // a move's old number 1–3, read by the mapping (#609)
+                         $ed = array_map('strval', $ed); if ($ed) self::edit($pdo, $id, $ed, $who);
+                         $res[] = 'made task #' . $id;
+                     }
+@@ -895,6 +930,8 @@
+                 // a session takes it: the Project Manager stays its owner, the session is recorded as working it (Jason, 2026-12-03)
+                 if (!empty($m['take'])) $res[] = $qd ? QueueDispatch::takeBySession($pdo, $id, $who) : self::assign($pdo, $id, $who, $who);
+                 if ($qd && trim((string) ($m['lane'] ?? '')) !== '') $res[] = QueueDispatch::setLane($pdo, $id, trim((string) $m['lane']), $who);   // its area role
++                if (array_key_exists('asked_by', $m)) $res[] = QueueTruth::ask($pdo, $id, (string) $m['asked_by'], $who);   // a special request's tag (#609)
++                if (trim((string) ($m['level'] ?? '')) !== '') { $lv = QueueTruth::parse((string) $m['level']); if ($lv === '') throw new RuntimeException('a priority is critical, urgent, due or routine'); $res[] = QueueTruth::set($pdo, $id, $lv, $who); }   // its priority (#262, #609)
+                 if ($qd && is_array($m['record'] ?? null)) { QueueDispatch::record($pdo, $id, $who, (string) ($m['record']['kind'] ?? ''), (string) ($m['record']['body'] ?? ''), (string) ($m['record']['role'] ?? ''), array_intersect_key($m['record'], ['context_k' => 1, 'cost_usd' => 1])); $res[] = 'recorded (' . (string) ($m['record']['kind'] ?? '') . ')'; }
+                 if (is_array($m['design'] ?? null)) { require_once __DIR__ . '/DesignGate.php'; $res[] = DesignGate::fromMove($pdo, $id, $m['design'], $who); }   // a step of its design review (#189)
+                 if ($qd && trim((string) ($m['ask'] ?? '')) !== '') { QueueDispatch::record($pdo, $id, $who, 'question', (string) $m['ask']); $res[] = 'asked on the ticket'; }   // a question goes to the ticket (Jason, 2026-12-03)
+--- a/app/lib/ControlGauges.php
++++ b/app/lib/ControlGauges.php
+@@ -383,7 +383,7 @@
+         $pk = []; foreach ((array) (self::config($pdo)['pickups'] ?? []) as $id => $r) if (is_array($r) && (string) ($r[0] ?? '') !== '') $pk[(int) $id] = ['session' => (string) $r[0], 'release' => (string) ($r[1] ?? '')];
+         try { GaugeTasks::applyAnswers($pdo, (array) (self::config($pdo)['answers'] ?? [])); } catch (Throwable $x) {}   // the Founder's emailed answers, relayed (P2-5)
+         $q = GaugeTasks::queue($pdo, $pk); $c = GaugeTasks::counts($q);
+-        $active = $c['open'] + $c['taken'] + $c['fixing'] + $c['late'] + ($c['waiting'] ?? 0);   // a Founder ruling (Tier 5) waiting is open, and on time (Piece 2)
++        $active = $c['open'] + $c['working'] + $c['waiting'] + $c['hold'] + $c['fixing'];   // every open ticket; late is a flag on some of them (#609)
+         $reading = $active ? round(($active - $c['late']) / $active * 100, 1) : 100.0;
+         $text = $active ? ($active - $c['late']) . ' of ' . $active . ' on time' : 'Nothing open';
+         $apT = GaugeTasks::approvals($pdo)['rt:' . self::QUEUE['id']]['target'] ?? null;
+--- a/app/lib/FounderMail.php
++++ b/app/lib/FounderMail.php
+@@ -8,6 +8,7 @@
+ //   - the session manager's messages, from releases/batch.json's "messages", each by its id: read straight from main
+ //     (DocsRepo, kept 10 minutes) and from gauges.json's copy (gauges.py), so a message reaches Jason within minutes of
+ //     its merge, not whenever a session next runs gauges.py (2026-12-09);
++//   - a Critical ticket (#609): when it becomes Critical, and if it stalls past its hour (QueueTruth);
+ //   - a GitHub token near its expiry (Preflight's 'github' line, Preflight::TOKEN_WARN_DAYS; #200 move 162): once per token
+ //     and expiry date, with the page that makes a new one (R21).
+ // What was sent is kept in founder_mail_sent (key, when), so nothing goes twice. Never from staging: the job doesn't run
+@@ -83,6 +84,30 @@
+             ['title' => 'Founder ruling for you: ' . mb_substr((string) $t['what'], 0, 150), 'body' => $body]) ? 'Emailed the Founder task #' . $id . '\'s decision.' : '';
+     }
+ 
++    /**
++     * A Critical ticket (#609; Jason's words for item 8: "Critical (live harm, money, site down: starts at once by event,
++     * stalled after 1 h, Jason told)"): once when it becomes Critical, and once more if it stalls, each per time it was set.
++     */
++    public static function critical(PDO $pdo, int $id, bool $stalled, string $why = ''): string
++    {
++        require_once __DIR__ . '/GaugeTasks.php';
++        $t = GaugeTasks::task($pdo, $id);
++        if (!$t || ($t['level'] ?? '') !== 'critical' || $t['cleared_at'] !== null || $t['undone_at'] !== null) return '';
++        $set = (string) ($t['level_at'] ?? '');
++        $body = ($stalled ? 'A Critical ticket has stalled: ' . $why . ".
++
++" : "A ticket is Critical (live harm, money or the site down). Its next step started at once.
++
++")
++            . 'Task #' . $id . ': ' . $t['what'] . "
++Why: " . $t['why'] . "
++
++Its page: " . self::DEV . '#wq-' . $id . "
++Or reply to this email.";
++        return self::once($pdo, ($stalled ? 'critical-stall:' : 'critical:') . $id . ':' . $set, 'founder.critical', ['thread' => 'task:' . $id, 'url' => '/admin/config/control?tab=development#wq-' . $id],
++            ['title' => ($stalled ? 'Critical, stalled: ' : 'Critical: ') . mb_substr((string) $t['what'], 0, 150), 'body' => $body]) ? 'Emailed the Founder task #' . $id . ($stalled ? ' (stalled).' : '.') : '';
++    }
++
+     /** Messages from releases/batch.json as it is on main now, then gauges.json's (older) copy; the first of an id wins. */
+     public static function allMessages(array $cfg, ?string $batchJson): array
+     {
+--- a/app/lib/Notify.php
++++ b/app/lib/Notify.php
+@@ -82,6 +82,7 @@
+         // batch, a Founder ruling (Tier 5) waiting, the session manager's messages. Email on, and not one that can be turned off.
+         'founder.batch'    => ['Today\'s batch for your OK', 'The releases waiting for your approval today (decisions/0179 rule 1), with the link to approve them.', 'alert', 'staff', 'Team', true, false, 'system', ''],
+         'founder.decision' => ['A Founder ruling for you (Tier 5)', 'A 4-part Decision Brief waiting for your ruling (decisions/0180): the decision, why it needs you, the options and the recommendation.', 'urgent', 'staff', 'Team', true, false, 'system', ''],
++        'founder.critical' => ['A Critical ticket', 'A Work-queue ticket set Critical (live harm, money or the site down), or one that has stalled past its hour (#609).', 'urgent', 'staff', 'Team', true, false, 'system', ''],
+         'founder.message'  => ['A message from the session manager', 'What the session manager needs you to know or answer, sent by the site.', 'alert', 'staff', 'Team', true, false, 'system', ''],
+         // staging's own news to whoever pressed (2026-11-26: "Staging is refreshed" had gone to a staff login's hidden address):
+         // a fresh copy finished or stopped, a publish done or stopped (StagingSite::tellPerson)
+--- a/app/lib/QueueDispatch.php
++++ b/app/lib/QueueDispatch.php
+@@ -237,19 +237,20 @@
+         try {
+             $out = []; $moved = 0; $held = 0; $cad = self::CADENCE_MIN;
+             $st = $pdo->query("SELECT * FROM control_gauge_tasks WHERE kind = 'fix' AND cleared_at IS NULL AND undone_at IS NULL AND COALESCE(ticket, 'work') = 'work' AND stage = 'planning'
+-                AND (owner = '' OR owner LIKE 'system · %') AND (hold_at IS NULL OR hold_at < UTC_TIMESTAMP() - INTERVAL $cad MINUTE) ORDER BY COALESCE(priority, 4), id LIMIT 40");
++                AND (owner = '' OR owner LIKE 'system · %') AND (hold_at IS NULL OR hold_at < UTC_TIMESTAMP() - INTERVAL $cad MINUTE) ORDER BY COALESCE(priority, 4), COALESCE(due_on, DATE(at)), id LIMIT 40");
+             foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+                 // nobody has it: checked, and taken only when its gate passes (a hold is shown, nobody's queue changes)
+                 $d = self::gateRun($pdo, (int) $r['id'], 'the queue\'s drain', '', trim((string) $r['owner']) !== '');   // the drain is the backstop's: team_tick takes the agents' steps, not one per ticket here
+                 if ($d['state'] === 'ready') { $moved++; $out[] = 'Task #' . $r['id'] . ': Building, Ready to Run.'; } elseif ($d['state'] === 'held') $held++;
+             }
+             $st = $pdo->query("SELECT * FROM control_gauge_tasks WHERE kind = 'fix' AND cleared_at IS NULL AND undone_at IS NULL AND stage = 'building' AND rel = '' AND owner LIKE 'system · %'
+-                AND (offered_at IS NULL OR offered_at < UTC_TIMESTAMP() - INTERVAL $cad MINUTE) ORDER BY COALESCE(priority, 4), id LIMIT 40");
++                AND (offered_at IS NULL OR offered_at < UTC_TIMESTAMP() - INTERVAL $cad MINUTE) ORDER BY COALESCE(priority, 4), COALESCE(due_on, DATE(at)), id LIMIT 40");
+             $again = self::offer($pdo, $st->fetchAll(PDO::FETCH_ASSOC));
+             if ($again) $out[] = $again . ' Ready to Run ticket' . ($again === 1 ? '' : 's') . ' offered to the session manager (build-requests.json).';
+             if ($held) $out[] = $held . ' held at Planning, each with its reason on its row.';
+             foreach (self::silent($pdo) as $l) $out[] = $l;
+             foreach (self::sweep($pdo) as $l) $out[] = $l;
++            try { require_once __DIR__ . '/QueueTruth.php'; foreach (QueueTruth::stallCheck($pdo) as $l) $out[] = $l; } catch (Throwable $x) { error_log('critical stall: ' . $x->getMessage()); }   // a Critical ticket stalled past 1 hour: Jason told (#609)
+             // the PM's backstop (decisions/0182 Settled 1) rides the drain until Scheduler holds its own 5-minute job
+             try { foreach (PmCommand::backstop($pdo) as $l) $out[] = $l; } catch (Throwable $x) { error_log('pm backstop: ' . $x->getMessage()); }
+             return $out ?: ['Nothing to move: no ticket due its hourly check.'];
+--- a/app/lib/TeamRunner.php
++++ b/app/lib/TeamRunner.php
+@@ -718,11 +718,11 @@
+         try { $pdo->prepare('DELETE FROM team_settings WHERE k = ? AND v = ?')->execute([self::LOCK_KEY, $tok]); } catch (Throwable $x) { error_log('team unlock: ' . $x->getMessage()); }
+     }
+ 
+-    /** Pure: the queue's order for work: priority first (none counts as 4), then the newest ticket first. */
+-    public static function order(array $q): array
++    /** The queue's order for work (#609, QueueTruth::order): Critical, Urgent, Due by its date (overdue first), Routine oldest first, rising as it waits. */
++    public static function order(array $q, ?PDO $pdo = null): array
+     {
+-        usort($q, fn ($a, $b) => [((int) ($a['priority'] ?? 0)) ?: 4, -(int) $a['id']] <=> [((int) ($b['priority'] ?? 0)) ?: 4, -(int) $b['id']]);
+-        return $q;
++        require_once __DIR__ . '/QueueTruth.php';
++        return QueueTruth::order($q, time(), QueueTruth::riseDays($pdo));
+     }
+ 
+     /**
+@@ -755,7 +755,7 @@
+         try { $st = $pdo->prepare('SELECT DISTINCT task_id FROM team_runs WHERE at > UTC_TIMESTAMP() - INTERVAL ' . self::GAP_MINUTES . ' MINUTE'); $st->execute(); foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $x) $recent[(int) $x] = true; } catch (Throwable $x) {}
+         if ($only > 0 && $answered) unset($recent[$only]);   // a person's answer on it: its next step needn't wait the hour
+         $q = array_filter(GaugeTasks::queue($pdo), fn ($t) => ($only === 0 || (int) $t['id'] === $only) && !in_array($t['state'], ['done', 'withdrawn'], true) && !isset($recent[(int) $t['id']]) && !isset($skip[(int) $t['id']]) && self::mayWork($t));
+-        $q = self::order($q);
++        $q = self::order($q, $pdo);
+         foreach ($q as $t) foreach ($roles as $step => $role) if (self::mayWork($t, $role) && self::applies($pdo, $step, $t)) return [$t, $step, $role];
+         return null;
+     }
+--- a/app/lib/Thresholds.php
++++ b/app/lib/Thresholds.php
+@@ -27,6 +27,8 @@
+         'heritage_cataloged' => ['A heritage fact is cataloged (and may be told)', 'rule', 'A primary record, or two independent sources, at least one of which our source register lets us keep and show', null, null, null, '', 'Heritage::extract (decisions/0133). The research brief never counts as a source.'],
+         'ai_free_asks' => ['Free AI Assist asks a day (members with a paid plan)', 'number', 3, 0, 10, 1, 'asks', 'AiCredits. Then each ask uses a credit. Each ask costs us about 1 to 2 cents.'],
+         'ai_cover' => ['The most a member\'s asks may cost in a month', 'number', 0.5, 0.1, 0.9, 0.05, 'share of what their plans pay', 'AiCredits: whatever the credits say, a member\'s AI cost stays under this share of their plans\' monthly price.'],
++        // the Work queue's Routine rise (#609, item 8 part 1): its default stands until Tier 4 (COO/CTO) authorizes it ("Suggest a change to 0163")
++        'queue_routine_rise_days' => ['A Routine ticket rises into the Due order after', 'number', 7, 1, 60, 1, 'days', 'QueueTruth (the Work queue): Routine is oldest first, rising as it waits; after this many days it is taken with the Due tickets, as if due that day.'],
+         'takedown_hours' => ['A takedown request is hidden within', 'rule', '24 hours (at once for a protected reason)', null, null, null, '', 'Takedowns (decisions/0133, the protected-information standard).'],
+         'takedown_per_day' => ['Takedown requests one person may send a day', 'number', 5, 1, 20, 1, 'requests', 'Takedowns. Counted by a one-way daily hash, never who.'],
+         // paid backups by a director's override (decisions/0163's source map, step 3; PaidOverride): 0 = off
+--- a/app/admin/control-console.php
++++ b/app/admin/control-console.php
+@@ -18,6 +18,7 @@
+ require_once __DIR__ . '/../lib/ControlAlarms.php';
+ require_once __DIR__ . '/../lib/ControlMaintenance.php';
+ require_once __DIR__ . '/../lib/ControlIncidents.php';
++require_once __DIR__ . '/../lib/QueueTruth.php';
+ require_once __DIR__ . '/../ui/score-gauge.php';
+ // the gauges' one reader (the build log §7's contract: runtime, development, workflows, source), written beside this view
+ if (!class_exists('ControlGauges') && is_file(__DIR__ . '/../lib/ControlGauges.php')) require_once __DIR__ . '/../lib/ControlGauges.php';
+@@ -1392,7 +1393,7 @@
+     $place = $places[(string) $t['gauge']][1] ?? (string) $t['gauge'];
+     $what = (string) ($t['what'] !== '' ? $t['what'] : $t['item']);
+     $when = fn ($d, $tz = '') => '<time datetime="' . $e(gmdate('c', (int) strtotime($d . ' UTC'))) . '" data-tv-time' . ($tz !== '' ? ' data-tz="' . $e($tz) . '"' : '') . '>' . $e(gmdate('M j, H:i', (int) strtotime($d . ' UTC'))) . ' UTC</time>';
+-    $pill = ['open' => ['Open', 'n'], 'taken' => ['Taken', 'a'], 'fixing' => ['Being fixed', 'r'], 'late' => ['Late', 'late'], 'done' => ['Done', 'g'], 'withdrawn' => ['Withdrawn', 'w'], 'waiting' => ['Waiting for you', 'late']][$st];
++    $pill = ['open' => ['Open', 'n'], 'working' => ['Working', 'a'], 'hold' => ['On hold', 'w'], 'fixing' => ['Being fixed', 'r'], 'done' => ['Done', 'g'], 'withdrawn' => ['Withdrawn', 'w'], 'waiting' => ['Waiting on…', 'late']][$st] ?? ['Open', 'n'];
+     $owner = (string) $t['owner_now']; $rel = (string) $t['rel_now'];
+     // its due date (decisions/0181 §2's note of 2026-12-02): a day, shown as the day it is; late once it has passed
+     $due = (string) ($t['due_on'] ?? ''); $dueW = $due !== '' ? '<time datetime="' . $e($due) . '">' . $e(gmdate('M j, Y', (int) strtotime($due . ' 00:00 UTC'))) . '</time>' : '';
+@@ -1637,17 +1638,20 @@
+     $q = null; foreach (GaugeTasks::queue($pdo) as $t) if ((int) $t['id'] === $id) $q = $t;
+     $st = $q['state'] ?? ($r['undone_at'] !== null ? 'withdrawn' : 'done');
+     $closed = in_array($st, ['done', 'withdrawn'], true);
+-    $pill = ['open' => ['Open', 'n'], 'taken' => ['Taken', 'a'], 'fixing' => ['Being fixed', 'r'], 'late' => ['Late', 'late'], 'done' => ['Done', 'g'], 'withdrawn' => ['Withdrawn', 'w'], 'waiting' => ['Waiting for you', 'late']][$st];
++    $pill = ['open' => ['Open', 'n'], 'working' => ['Working', 'a'], 'hold' => ['On hold', 'w'], 'fixing' => ['Being fixed', 'r'], 'done' => ['Done', 'g'], 'withdrawn' => ['Withdrawn', 'w'], 'waiting' => ['Waiting on…', 'late']][$st] ?? ['Open', 'n'];
+     $when = fn ($d, $tz = '') => '<time datetime="' . $e(gmdate('c', (int) strtotime($d . ' UTC'))) . '" data-tv-time' . ($tz !== '' ? ' data-tz="' . $e($tz) . '"' : '') . '>' . $e(gmdate('M j, H:i', (int) strtotime($d . ' UTC'))) . ' UTC</time>';
+     $what = (string) ($r['what'] !== '' ? $r['what'] : $r['item']);
+-    $line = ['waiting' => 'A Founder ruling (Tier 5) only the Founder gives. Answer below, or in reply to the daily summary.', 'open' => 'Nobody has it yet.', 'late' => 'Nobody has taken it, over a day old.', 'taken' => 'With ' . $e((string) ($q['owner_now'] ?? '')) . '.',
++    $wt = (array) ($q['waiting_on'] ?? []); $fl = array_filter((array) ($q['flags'] ?? []));
++    $line = ['waiting' => $e((string) ($wt[1] ?? 'Waiting.')) . (($wt[0] ?? '') === 'jason' ? ' Answer below, or in reply to the daily summary.' : ''), 'open' => ($q['owner_now'] ?? '') !== '' ? 'With ' . $e((string) $q['owner_now']) . ', nobody working it now.' : 'Nobody has it yet.',
++        'working' => 'Working: ' . $e((string) (($q['session'] ?? '') !== '' ? $q['session'] : ($q['owner_now'] ?? ''))) . '.', 'hold' => 'On hold: ' . $e(GaugeTasks::holdWhy($pdo, $id) ?: 'no reason recorded') . '.',
+         'fixing' => 'Being fixed in <b>' . $e((string) ($q['rel_now'] ?? '')) . '</b>. Done by itself when that release is live.',
+         'done' => $e((string) ($r['done_how'] ?: 'Done')) . ($r['cleared_at'] ? ', ' . $when((string) $r['cleared_at']) : '') . '.',
+         'withdrawn' => $e((string) $r['done_how']) . ($r['undone_at'] ? ', ' . $when((string) $r['undone_at']) : '') . '.'][$st];
+     $ic = fn ($attrs, $icon, $title) => '<button type="button" class="cbg-ic" ' . $attrs . ' title="' . $e($title) . '" aria-label="' . $e($title) . '">' . tv_icon($icon, 'cbg-svg') . '</button>';
+     $h .= '<div class="wqp" data-wqp-id="' . $id . '"><p class="cb-crumb">Work queue · #' . $id . '</p><h3 class="cb-title">' . $e($what) . '</h3>'
+         . '<p class="wqp-st"><span class="wq-pill wq-p-' . $pill[1] . '">' . $pill[0] . '</span> <span>' . $line . '</span>'
+-        . (in_array($st, ['open', 'late'], true) ? '<button type="button" class="cbg-b cbg-sm cbg-o" data-wqp="take">Take it</button>' : ($st === 'taken' ? '<button type="button" class="cbg-b cbg-sm cbg-o" data-wqp="rel">Name its release</button>' : '')) . '</p>'
++        . ($fl ? ' <span>' . $e(implode(' · ', array_map(fn ($k, $v) => ucfirst($k) . ': ' . $v, array_keys($fl), $fl))) . '.</span>' : '')
++        . ($st === 'open' ? '<button type="button" class="cbg-b cbg-sm cbg-o" data-wqp="take">Take it</button>' : ($st === 'working' ? '<button type="button" class="cbg-b cbg-sm cbg-o" data-wqp="rel">Name its release</button>' : '')) . '</p>'
+         . ($closed ? '<p data-tv-status="info" data-tv-label="Kept as it was:">A task that\'s done or withdrawn keeps its scope and steps as they were; its History has every change.</p>' : '')
+         . tv_cb_wq_stages($pdo, $r, $closed);
+     if (($r['ticket'] ?? '') === 'resolution') $h .= tv_cb_wq_brief($pdo, $r, $closed);
+@@ -1659,9 +1663,9 @@
+         $h .= '<div class="wqp-f" data-wqp-f="' . $k . '"><dt>' . $e($lb) . '</dt><dd>' . ($v !== '' ? '<span class="wqp-v">' . nl2br($e($v)) . '</span>' : '<span class="wqp-none">Not set yet · ' . $e($hint) . '</span>')
+             . (!$closed ? $ic('data-wqp="edit" data-f="' . $k . '" data-v="' . $e($v) . '" data-l="' . $e($lb) . '"', 'pen', 'Edit ' . strtolower($lb) . ' of task #' . $id) : '') . '</dd></div>';
+     }
+-    $p = (int) ($r['priority'] ?? 0);
+-    $h .= '</dl><h4 class="wqp-h">Priority</h4><div class="wqp-f wqp-pr"><span>' . ($p ? '<b>' . $e(GaugeTasks::PRIORITY[$p][0]) . '</b> · ' . $e(GaugeTasks::PRIORITY[$p][1]) : '<span class="wqp-none">Not set yet</span>') . '</span>'
+-        . (!$closed ? $ic('data-wqp="prio" data-v="' . ($p ?: '') . '"', 'pen', 'Edit the priority of task #' . $id) : '') . '</div>';
++    $lv = QueueTruth::level($r); $p = QueueTruth::LEVELS[$lv][0]; $ab = trim((string) ($r['asked_by'] ?? ''));   // its level (#609): its own, else read from the priority it had
++    $h .= '</dl><h4 class="wqp-h">Priority</h4><div class="wqp-f wqp-pr"><span><b>' . $e(QueueTruth::name($lv)) . '</b> · ' . $e(QueueTruth::LEVELS[$lv][2]) . ($ab !== '' ? ' · a special request of ' . $e($ab) : '') . '</span>'
++        . (!$closed ? $ic('data-wqp="prio" data-v="' . $p . '" data-ab="' . $e($ab) . '"', 'pen', 'Edit the priority of task #' . $id) : '') . '</div>';
+     // its due date (decisions/0181 §2's note of 2026-12-02: every open ticket a real due date), ✎ Edit with its History
+     if (array_key_exists('due_on', $r)) { $dd = (string) ($r['due_on'] ?? '');
+         $h .= '<h4 class="wqp-h">Due</h4><div class="wqp-f wqp-du"><span>' . ($dd !== '' ? '<b><time datetime="' . $e($dd) . '">' . $e(gmdate('M j, Y', (int) strtotime($dd . ' 00:00 UTC'))) . '</time></b>' . (!$closed && $dd < gmdate('Y-m-d') ? ' · passed: it\'s late' : '') : '<span class="wqp-none">Not set yet · late a day after it\'s added, while nobody has it</span>') . '</span>'
+@@ -1855,7 +1859,9 @@
+     $tier5 = !$closed && $tk === 'resolution' && $sg === 'waiting';
+     $parked = !$closed && $sg === GaugeTasks::HOLD; $draft = !$closed && !$parked && $tk === 'resolution' && $sg === 'brief';
+     $byPerson = $owner !== '' && !str_starts_with($owner, 'system · ') && tv_cb_wq_v12($owner) === '';
+-    $sec = $closed ? 'done' : ($tier5 ? 'needs' : ($parked ? 'backlog' : ($sess !== '' || $st === 'fixing' || $byPerson ? 'active' : ($ready ? 'ready' : 'backlog'))));
++    // Working only while there's activity (#609, GaugeTasks::queue's 'working'): a live claim, or its person active inside its stall time
++    $sec = $closed ? 'done' : ($tier5 ? 'needs' : ($parked ? 'backlog' : ($st === 'working' || $st === 'fixing' ? 'active' : ($ready ? 'ready' : 'backlog'))));
++    $wait = (array) ($t['waiting_on'] ?? []); $fl = array_filter((array) ($t['flags'] ?? [])); $lvW = QueueTruth::name((string) ($t['level'] ?? ''));
+     [$area, $areaWord, $sug] = tv_cb_wq_route($t);
+     // the pill: the role that has it (an assigned role, else the area's own), "· PM" beside it: the PM is on every ticket
+     $ownRole = tv_cb_wq_v12($owner);
+@@ -1875,15 +1881,19 @@
+         : ($draft ? ['tone' => 'held', 'word' => 'Brief']
+         : ($ready ? ['tone' => 'ok', 'word' => 'Ready']
+         : ($stale ? ['tone' => 'held', 'word' => 'Stale']
+-        : ($hold !== '' ? ['tone' => 'held', 'word' => 'Held']
+-        : ($st === 'late' ? ['tone' => 'held', 'word' => 'Late'] : ['tone' => 'info', 'word' => 'Open']))))))));
++        : ($wait ? ['tone' => 'held', 'word' => 'Waiting on ' . (QueueTruth::WAIT_KINDS[$wait[0]] ?? 'something')]
++        : ['tone' => 'info', 'word' => 'Open'])))))));
++    // late and stalled are flags beside the status, not a status (#609)
++    if (!$closed && $fl) $status['word'] .= ' · ' . implode(' · ', array_map('ucfirst', array_keys($fl)));
+     $gate = !$closed ? (array) ($t['_gate'] ?? []) : [];
+     $sub = $closed ? (string) $t['done_how']
+         : ($tier5 ? 'Its brief is complete: answer A, B or in your words'
+         : ($parked ? 'On hold: ' . (GaugeTasks::holdWhy($pdo, $id) ?: 'no reason recorded')
+         : ($draft ? ($gate ? 'Brief: still missing ' . implode(', ', $gate) . ' · the ' . TV_WQ_BRIEF_ROLE . ' writes it' : 'Brief complete: ready to send to the Founder')
+         : ($stale ? ($dupOf ? 'A duplicate of #' . $dupOf : 'Quiet 7+ days and past its due date (' . $due . ')')
+-        : ($hold !== '' ? $hold : ($rel !== '' ? 'In ' . $rel : ''))))));
++        : ($wait ? $wait[1] : ($rel !== '' ? 'In ' . $rel : ''))))));
++    // its priority level first, then its flags in words (#609)
++    if (!$closed) $sub = trim(($lvW !== '' ? $lvW . ((string) ($t['asked_by'] ?? '') !== '' ? ' (a special request of ' . $t['asked_by'] . ')' : '') : '') . ($fl ? ' · ' . implode(' · ', array_map(fn ($k, $v) => ucfirst($k) . ': ' . $v, array_keys($fl), $fl)) : '') . ($sub !== '' ? ' · ' . $sub : ''), ' ·');
+     if ($sec === 'backlog' && !$parked && !$draft) $sub = trim($sub . ($sub !== '' ? ' · ' : '') . tv_cb_wq_launch($t, (string) ($parents[(int) ($t['parent_id'] ?? 0)] ?? '')));
+     if (!$closed && ($openQ[$id] ?? 0)) $sub = trim($sub . ' · ' . $openQ[$id] . ' open question' . ($openQ[$id] === 1 ? '' : 's'), ' ·');
+     // one button: the next step, its verb what happens now (R23)
+@@ -1891,7 +1901,7 @@
+         : ($tier5 ? ['label' => 'Decide', 'act' => 'page']
+         : ($sec === 'active' || $parked || $draft ? ['label' => 'Open', 'act' => 'page']
+         : ($ready ? ['label' => 'Request session', 'act' => 'request']
+-        : ($hold !== '' || $stale ? ['label' => 'Open', 'act' => 'page']
++        : ($wait || $stale ? ['label' => 'Open', 'act' => 'page']
+         : ($owner === '' ? ['label' => 'Take it', 'act' => 'take'] : ['label' => 'Assign', 'act' => 'assign'])))));
+     $sgName = (method_exists('GaugeTasks', 'stageName') ? GaugeTasks::stageName($tk, $sg) : '') ?: ($closed ? ($st === 'done' ? 'Done' : 'Withdrawn') : 'Planning');
+     $design = '';
+@@ -1907,7 +1917,7 @@
+         'area' => $areaWord, 'areaKey' => $area, 'status' => $status,
+         'at' => gmdate('c', $at), 'age' => tv_cb_wq_ago($now - $at), 'last' => $last ? gmdate('c', $last) : '',
+         'next' => $next, 'launch' => tv_cb_wq_launch($t, (string) ($parents[(int) ($t['parent_id'] ?? 0)] ?? '')), 'owner' => $owner,
+-        '_sug' => $sug, '_state' => $st, '_tk' => $tk, '_stage' => $sg, '_stale' => $stale, '_hold' => $hold !== '', '_off' => array_filter($off)];
++        '_sug' => $sug, '_state' => $st, '_tk' => $tk, '_stage' => $sg, '_stale' => $stale, '_hold' => (bool) $wait, '_late' => isset($fl['late']), '_stalled' => isset($fl['stalled']), '_lv' => (string) ($t['level'] ?? ''), '_off' => array_filter($off)];
+     return [$sec, $row];
+ }
+ 
+@@ -1932,7 +1942,7 @@
+         [$sec, $row] = tv_cb_wq_trow($pdo, $t, $places, $openQ, $parents);
+         $out[$sec][] = $row;
+     }
+-    $rank = fn ($r) => [$r['_stale'] ? 1 : 0, ['late' => 0, 'waiting' => 0, 'open' => 1, 'taken' => 2, 'fixing' => 3][$r['_state']] ?? 4, strtotime($r['at'])];
++    $rank = fn ($r) => [$r['_stale'] ? 1 : 0, ['critical' => 0, 'urgent' => 1, 'due' => 2, 'routine' => 3][$r['_lv']] ?? 4, $r['_stalled'] || $r['_late'] ? 0 : 1, ['waiting' => 0, 'open' => 1, 'working' => 2, 'fixing' => 3][$r['_state']] ?? 4, strtotime($r['at'])];   // by level, flagged first (#609)
+     foreach ($out as $s => &$rows) usort($rows, fn ($a, $b) => $s === 'done' ? strtotime($b['at']) <=> strtotime($a['at']) : $rank($a) <=> $rank($b)); unset($rows);
+     return $out;
+ }
+@@ -1943,7 +1953,7 @@
+     $areas = []; foreach (TV_WQ_AREAS as $k => [$w]) $areas[$k] = [$w, fn ($r) => $r['areaKey'] === $k];
+     return [
+         'area' => ['Area', $areas],
+-        'status' => ['Status', ['held' => ['Held', fn ($r) => $r['_hold']], 'late' => ['Late', fn ($r) => $r['_state'] === 'late'], 'stale' => ['Stale', fn ($r) => $r['_stale']]]],
++        'status' => ['Status', ['held' => ['Waiting on…', fn ($r) => $r['_hold']], 'late' => ['Late', fn ($r) => $r['_late']], 'stalled' => ['Stalled', fn ($r) => $r['_stalled']], 'stale' => ['Stale', fn ($r) => $r['_stale']]]],
+         'launch' => ['Launch', ['launch' => ['Launch', fn ($r) => str_starts_with($r['launch'], 'Launch')], 'after' => ['After launch', fn ($r) => str_starts_with($r['launch'], 'After')]]],
+         'type' => ['Type', ['work' => ['Work', fn ($r) => $r['_tk'] === 'work'], 'audit' => ['Audit', fn ($r) => $r['_tk'] === 'audit'], 'resolution' => ['Resolution', fn ($r) => $r['_tk'] === 'resolution']]],
+     ];
+@@ -2031,7 +2041,7 @@
+         return '<section class="ak-card tv-bleed cb-box" id="cb-wq"><h3 class="cb-title">Work queue</h3><p data-tv-status="bad" data-tv-label="Couldn\'t read the queue:">' . $e($x->getMessage()) . ' Reload the page to try again.</p></section>'; }
+     $c = $q['counts']; $tasks = $q['tasks']; $places = tv_cb_wq_places($pdo, $tasks);
+     if (is_file(__DIR__ . '/../lib/QueueDispatch.php')) require_once __DIR__ . '/../lib/QueueDispatch.php';   // Ready to Run and holds (Jason, 2026-12-03 §1)
+-    $order = ['waiting' => -1, 'late' => 0, 'open' => 1, 'taken' => 2, 'fixing' => 3, 'done' => 4, 'withdrawn' => 5];   // a Founder ruling waiting first (Piece 2)
++    $order = ['waiting' => -1, 'open' => 1, 'working' => 2, 'hold' => 2, 'fixing' => 3, 'done' => 4, 'withdrawn' => 5];   // a Founder ruling waiting first (Piece 2)
+     foreach ($tasks as &$tk) $tk['_gate'] = in_array($tk['state'], ['done', 'withdrawn'], true) ? [] : GaugeTasks::gate($pdo, $tk); unset($tk);
+     // its lane (decisions/0180 R2: the owning middle manager, by who does the work; TeamRoster::lane) and who may hand it off
+     try { require_once __DIR__ . '/../lib/TeamRoster.php'; foreach ($tasks as &$tk) $tk['_lane'] = TeamRoster::lane($pdo, $tk); unset($tk);
+@@ -2047,7 +2057,7 @@
+     $types = []; foreach ($tasks as $x) $types[(int) $x['id']] = (string) ($x['ticket'] ?? '');
+     foreach ($tasks as &$tk) $tk['_agent'] = ['found' => ($tk['ticket'] ?? '') === 'audit' || ($types[(int) ($tk['parent_id'] ?? 0)] ?? '') === 'audit', 'sug' => $sug[(int) $tk['id']] ?? 0, 'flag' => (string) ($tk['flag'] ?? '') !== '']; unset($tk);
+     // late and open by priority first (1, 2, 3, then not set), as they were added within each (Jason, 2026-11-24: "set priorities")
+-    $pk = fn ($t) => in_array($t['state'], ['late', 'open'], true) ? ((int) ($t['priority'] ?? 0) ?: 4) : 0;
++    $pk = fn ($t) => in_array($t['state'], ['waiting', 'open'], true) ? (QueueTruth::LEVELS[(string) ($t['level'] ?? '')][0] ?? 4) : 0;
+     usort($tasks, fn ($a, $b) => [$order[$a['state']], $pk($a), (int) $a['id']] <=> [$order[$b['state']], $pk($b), (int) $b['id']]);
+     // each task's steps, counted for its row
+     try { $sc = []; foreach ($pdo->query('SELECT task_id, COUNT(*) n, SUM(done_at IS NOT NULL) d FROM control_gauge_task_steps GROUP BY task_id')->fetchAll(PDO::FETCH_ASSOC) as $x) $sc[(int) $x['task_id']] = [(int) $x['n'], (int) $x['d']];
+@@ -2059,13 +2069,13 @@
+     $closed = array_filter($tasks, fn ($t) => in_array($t['state'], ['done', 'withdrawn'], true));
+     $stage = $q['k']; $score = (float) $q['score'];
+     $label = 'Work queue: ' . number_format($score, 0) . ' percent, ' . TV_SG_STAGES[$stage][0];
+-    $sum = ($c['waiting'] ?? 0 ? $c['waiting'] . ' waiting for you · ' : '') . $c['late'] . ' late · ' . $c['open'] . ' open · ' . $c['taken'] . ' taken · ' . $c['fixing'] . ' being fixed · ' . $c['done'] . ' done this week';
++    $sum = ($c['founder'] ? $c['founder'] . ' waiting on you · ' : '') . $c['late'] . ' late · ' . $c['stalled'] . ' stalled · ' . $c['open'] . ' open · ' . $c['working'] . ' working · ' . $c['waiting'] . ' waiting · ' . $c['fixing'] . ' being fixed · ' . $c['done'] . ' done this week';
+     $target = $q['target_approved']
+         ? '<p class="wq-tg">Target: <b>' . $e((string) $q['target']) . '</b> (approved by ' . $e((string) $q['target_approved']['who']) . ').</p>'
+         : '<div class="cbg-acts wq-tg"><span>Target: not set · proposed: <b>' . $e(ControlGauges::QUEUE['target_proposed']) . '</b></span>'
+           . '<button type="button" class="cbg-b cbg-sm cbg-o" data-cbg="target" data-g="rt:' . $e(ControlGauges::QUEUE['id']) . '" data-value="' . $e(ControlGauges::QUEUE['target_proposed']) . '" data-title="Work queue">Approve the target</button></div>';
+     // the filter: one dropdown button (CLAUDE.md "Filters on a list or queue are one dropdown button like Shortcuts")
+-    $f = [['all', 'Everything open', count($active)], ['waiting', 'Waiting for you', $c['waiting'] ?? 0], ['late', 'Late', $c['late']], ['open', 'Open', $c['open']], ['taken', 'Taken', $c['taken']], ['fixing', 'Being fixed', $c['fixing']]];
++    $f = [['all', 'Everything open', count($active)], ['waiting', 'Waiting on…', $c['waiting']], ['open', 'Open', $c['open']], ['working', 'Working', $c['working']], ['fixing', 'Being fixed', $c['fixing']]];
+     // and by type and stage (Piece 2, handoffs/piece2-team.md §4.1): the same one button, each with its count
+     foreach (GaugeTasks::TICKETS as $k => [$nm]) $f[] = ['tk:' . $k, $nm . ' tickets', count(array_filter($active, fn ($t) => ((string) ($t['ticket'] ?? 'work') ?: 'work') === $k))];
+     foreach (GaugeTasks::STAGES['work'] as $k => [$nm]) $f[] = ['stage:' . $k, 'Work at ' . $nm, count(array_filter($active, fn ($t) => (string) ($t['stage'] ?? '') === $k))];
+--- a/website/admin/api.php
++++ b/website/admin/api.php
+@@ -255,7 +255,7 @@
+                         Response::success(['id' => $nid, 'message' => (time() - (int) strtotime((string) (GaugeTasks::task($pdo, $nid)['at'] ?? '') . ' UTC') > 10 ? 'It\'s already in the queue as task #' . $nid . ': the one task stands.' : 'Added as task #' . $nid . '. It\'s late if nobody takes it within a day.')]); }
+                     if ($act === 'qhistory') { $rows = GaugeTasks::history($pdo, $tid);
+                         Response::success(['rows' => array_map(fn ($r) => ['at' => gmdate('c', (int) strtotime($r['at'] . ' UTC')), 'tz' => (string) $r['tz'], 'what' => (string) $r['what'], 'who' => (string) $r['who']], $rows)]); }
+-                    if ($act === 'qedit') Response::success(['message' => GaugeTasks::edit($pdo, $tid, array_intersect_key((array) $in, array_flip(['what', 'why', 'source', 'gauge', 'goal', 'in_scope', 'out_scope', 'done_when', 'priority', 'due_on'])), $who, $tz)]);
++                    if ($act === 'qedit') Response::success(['message' => GaugeTasks::edit($pdo, $tid, array_intersect_key((array) $in, array_flip(['what', 'why', 'source', 'gauge', 'goal', 'in_scope', 'out_scope', 'done_when', 'priority', 'due_on', 'asked_by'])), $who, $tz)]);
+                     // a task's steps (its page): add one; edit its words or whether it's confirmed (a record, corrected by Edit)
+                     if ($act === 'qstep') { $sid = GaugeTasks::stepAdd($pdo, $tid, (string) ($in['see'] ?? ''), (string) ($in['do_what'] ?? ''), (string) ($in['confirm'] ?? ''), $who, $tz); Response::success(['id' => $sid, 'message' => 'Step added.']); }
+                     // the decisions it rests on: found in the admin's own list, attached once, detached through Edit
+--- a/website/js/admin-control.js
++++ b/website/js/admin-control.js
+@@ -993,9 +993,10 @@
+     }
+     if (act === 'prio') {   // the priority, in place: each choice with what it means (CLAUDE.md "Words and lists")
+       var pr = t.closest('.wqp-pr'); if (pr.nextElementSibling && pr.nextElementSibling.classList.contains('wqp-pf')) { pr.nextElementSibling.querySelector('input').focus(); return; }
+-      var cur = t.getAttribute('data-v') || '', ch = [['1', 'Priority 1', 'first: the next one taken'], ['2', 'Priority 2', 'next, once the 1s are taken'], ['3', 'Priority 3', 'when there\'s room'], ['', 'Not set', 'listed after the ones with a priority']];
++      var cur = t.getAttribute('data-v') || '', ch = [['1', 'Critical', 'live harm, money or the site down: starts at once, stalled after 1 hour, Jason told'], ['2', 'Urgent', 'today: stalled after 4 hours'], ['3', 'Due', 'by its due date, overdue first (set the date first)'], ['4', 'Routine', 'oldest first, rising as it waits']], ab = t.getAttribute('data-ab') || '';   // the levels (#609)
+       var pf = document.createElement('form'); pf.className = 'wq-form wqp-ef wqp-pf';
+       pf.innerHTML = '<fieldset class="wqp-ch"><legend>Priority</legend>' + ch.map(function (c) { return '<label><input type="radio" name="p" value="' + c[0] + '"' + (c[0] === cur ? ' checked' : '') + '> <b>' + c[1] + '</b> <small>' + cbgEsc(c[2]) + '</small></label>'; }).join('') + '</fieldset>'
++        + '<label>A special request of (who asked; empty when it isn\'t one; it starts Urgent)<input type="text" name="ab" maxlength="120" data-spell value="' + cbgEsc(ab) + '"></label>'
+         + '<div class="cbg-acts"><button type="submit" class="cbg-b">Save the priority</button><button type="button" class="cbg-b cbg-o" data-wqp="ecancel">Cancel</button></div>';
+       pr.insertAdjacentElement('afterend', pf); pf.querySelector('input:checked, input').focus(); return;
+     }
+@@ -1041,7 +1042,9 @@
+     if (f.classList.contains('wqp-ae')) { wqpSend(btn, { action: 'qadrkeep', id: id, keep: [].map.call(f.querySelectorAll('input[name=keep]:checked'), function (x) { return x.value; }) }, id, '.wqp-adrs'); return; }
+     if (f.classList.contains('wqp-rf')) { wqpSend(btn, { action: 'qrelease', id: id, rel: f.rel.value.trim() }, id, '.wqp-st'); return; }
+     if (f.classList.contains('wqp-df')) { wqpSend(btn, { action: 'qedit', id: id, due_on: f.d.value }, id, '.wqp-du'); return; }
+-    if (f.classList.contains('wqp-pf')) { var pv = f.querySelector('input[name=p]:checked'); wqpSend(btn, { action: 'qedit', id: id, priority: pv ? pv.value : '' }, id, '.wqp-pr'); return; }
++    if (f.classList.contains('wqp-pf')) { var pv = f.querySelector('input[name=p]:checked'), pb = f.previousElementSibling.querySelector('[data-wqp=prio]'), pd = { action: 'qedit', id: id };   // only what changed: a new tag alone starts Urgent (#609)
++      if (pv && pv.value !== (pb && pb.getAttribute('data-v') || '')) pd.priority = pv.value; if (f.ab.value.trim() !== (pb && pb.getAttribute('data-ab') || '')) pd.asked_by = f.ab.value.trim();
++      wqpSend(btn, pd, id, '.wqp-pr'); return; }
+     if (f.classList.contains('wqp-xf')) {   // Piece 2: back a stage, a brief's choice, the Founder's answer in words
+       var x = f.getAttribute('data-x');
+       if (x === 'back') { wqpSend(btn, { action: 'qmove', id: id, to: f.to.value, why: f.why.value }, id, '.wqp-gate'); return; }
+--- a/app/lib/QueueTruth.php
++++ b/app/lib/QueueTruth.php
+@@ -0,0 +1,264 @@
++<?php
++// app/lib/QueueTruth.php — the Work queue tells the truth (ticket #609, item 8 part 1 of research/discussions/
++// 2026-12-09-batch-stall-and-scheduler.md; approved by Jason 2026-12-09: "Item 8 is approved to build"; "Go ahead" 2026-12-10).
++// One place for the queue's priority levels, its flags and what a ticket waits on, read by GaugeTasks::queue (the page and
++// the gauge), TeamRunner::order (the Team's pick) and QueueDispatch (the drain and the Critical stall check).
++//   Levels (Jason's words): Critical (live harm, money, the site down: starts at once by event, stalled after 1 hour, Jason
++//     told), Urgent (today: stalled after 4 hours), Due (by its date, overdue first), Routine (oldest first, rising as it
++//     waits). Stored in control_gauge_tasks.level; priority is kept as its number (1 Critical, 2 Urgent, 3 Due, 4 Routine)
++//     so every reader of priority (QueueDispatch::silent, TeamRunner::STALL_HOURS, PmCommand::stallMinutes; decisions/0182
++//     Settled 1: P1 1 hour, P2 4 hours) keeps working unchanged. The number before (1–3) is kept in priority_was.
++//   Mapping of the old priorities (2026-12-10_queue_truth.sql, safe twice): 1 → Urgent; 2, 3 and not set → Due when the
++//     ticket has a due date, else Routine. Nothing becomes Critical by mapping: Critical needs its live-harm reason, and it
++//     emails Jason.
++//   Special request: a tag (asked_by: who asked), not a level; tagging an untagged Due or Routine ticket makes it Urgent.
++//   Flags, not statuses: late (past its due date; an Urgent or Critical one not done the day it was set) and stalled (a
++//     Critical or Urgent ticket with no activity past its stall time, on hold and waiting on Jason excepted).
++//   Waiting on… computed from the ticket as it is now (replaces the stored "Still missing…" hold text, move 1123): Jason,
++//     an approval, design, a batch answer, a help request, its scope, the release pipeline.
++// The one bound not in Jason's words, the Routine rise, is the Thresholds setting queue_routine_rise_days.
++declare(strict_types=1);
++
++final class QueueTruth
++{
++    /** key => [the number in priority, its name, what it means]. */
++    public const LEVELS = [
++        'critical' => [1, 'Critical', 'live harm, money or the site down: starts at once, stalled after 1 hour, Jason told'],
++        'urgent' => [2, 'Urgent', 'today: stalled after 4 hours'],
++        'due' => [3, 'Due', 'by its due date, overdue first'],
++        'routine' => [4, 'Routine', 'oldest first, rising as it waits'],
++    ];
++    /** The rise's setting (Thresholds::GATES); its default stands until Tier 4 (COO/CTO) authorizes it (#609). */
++    public const RISE_KEY = 'queue_routine_rise_days';
++    public const WAIT_KINDS = ['jason' => 'Jason', 'approval' => 'approval', 'design' => 'design', 'batch' => 'a batch answer', 'help' => 'a help request', 'scope' => 'its scope', 'pipeline' => 'the release pipeline'];
++    private static bool $ready = false;
++
++    /** The columns (the migration adds them; here too where it hasn't run yet, as QueueDispatch::ensure does). */
++    public static function ensure(PDO $pdo): void
++    {
++        if (self::$ready) return;
++        $have = array_flip(array_map('strtolower', array_column($pdo->query("SHOW COLUMNS FROM control_gauge_tasks")->fetchAll(PDO::FETCH_ASSOC), 'Field')));
++        foreach (['level' => "VARCHAR(10) NOT NULL DEFAULT ''", 'level_at' => 'DATETIME NULL', 'priority_was' => 'TINYINT NULL', 'asked_by' => "VARCHAR(120) NOT NULL DEFAULT ''"] as $c => $def)
++            if (!isset($have[$c])) { try { $pdo->exec("ALTER TABLE control_gauge_tasks ADD COLUMN $c $def"); } catch (Throwable $x) { error_log('queue truth: ' . $x->getMessage()); } }
++        self::$ready = true;
++    }
++
++    /** The mapping of a priority as it was (1–3 or none) and a due date onto a level. */
++    public static function fromPriority($p, $due): string
++    {
++        return (int) $p === 1 ? 'urgent' : (trim((string) $due) !== '' ? 'due' : 'routine');
++    }
++
++    /** A row's level: its own, else its priority read as the level's number (1–4), else the mapping. */
++    public static function level(array $r): string
++    {
++        $l = (string) ($r['level'] ?? '');
++        if (isset(self::LEVELS[$l])) return $l;
++        return self::fromPriority($r['priority'] ?? null, $r['due_on'] ?? '');
++    }
++
++    /** A level from the editor's or a move's value: a key, a name, or the number 1–4. '' when it isn't one. */
++    public static function parse(string $v): string
++    {
++        $v = strtolower(trim($v));
++        if (isset(self::LEVELS[$v])) return $v;
++        foreach (self::LEVELS as $k => [$n]) if ($v === (string) $n) return $k;
++        return '';
++    }
++
++    public static function name(string $level): string { return self::LEVELS[$level][1] ?? ''; }
++
++    /** The stall time in minutes for Critical and Urgent (the decision tree's STALL_HOURS through PmCommand); null for the rest. */
++    public static function stallMinutes(string $level): ?int
++    {
++        if ($level !== 'critical' && $level !== 'urgent') return null;
++        if (!class_exists('PmCommand')) require_once __DIR__ . '/PmCommand.php';
++        return PmCommand::stallMinutes(self::LEVELS[$level][0]);
++    }
++
++    /** The Routine rise in days (Thresholds; its default when the setting can't be read). */
++    public static function riseDays(?PDO $pdo = null): int
++    {
++        $d = 7;
++        if ($pdo) { try { if (!class_exists('Thresholds')) require_once __DIR__ . '/Thresholds.php'; $v = Thresholds::get($pdo, self::RISE_KEY); if (is_numeric($v) && (int) $v > 0) $d = (int) $v; } catch (Throwable $x) {} }
++        return $d;
++    }
++
++    /** Is the ticket closed (done or withdrawn)? */
++    private static function closed(array $r): bool { return ($r['cleared_at'] ?? null) !== null || ($r['undone_at'] ?? null) !== null; }
++
++    /**
++     * Its flags: ['late' => words or '', 'stalled' => words or '']. $last: its last activity (unix time: a move, a record, a
++     * claim, a level set); $waiting: its waiting-on kind ('' when none).
++     */
++    public static function flags(array $r, int $now, int $last, string $waiting = ''): array
++    {
++        $out = ['late' => '', 'stalled' => ''];
++        if (self::closed($r)) return $out;
++        $lv = self::level($r); $today = gmdate('Y-m-d', $now);
++        $due = trim((string) ($r['due_on'] ?? ''));
++        $set = !empty($r['level_at']) ? gmdate('Y-m-d', (int) strtotime($r['level_at'] . ' UTC')) : '';
++        if ($due !== '' && $due < $today) $out['late'] = 'was due ' . $due;
++        elseif (($lv === 'urgent' || $lv === 'critical') && $set !== '' && $set < $today) $out['late'] = self::name($lv) . ' since ' . $set . ', not done that day';
++        $m = self::stallMinutes($lv);
++        if ($m !== null && (string) ($r['stage'] ?? '') !== 'hold' && $waiting !== 'jason' && $last > 0 && $now - $last >= $m * 60)
++            $out['stalled'] = 'no activity for ' . self::span($now - $last) . ' (' . self::name($lv) . ' stalls after ' . self::span($m * 60) . ')';
++        return $out;
++    }
++
++    private static function span(int $s): string
++    {
++        if ($s < 3600) return max(1, intdiv($s, 60)) . ' min';
++        if ($s < 172800) { $h = intdiv($s, 3600); return $h . ' hour' . ($h === 1 ? '' : 's'); }
++        return intdiv($s, 86400) . ' days';
++    }
++
++    /**
++     * What it waits on, now: [kind, words] or null. $c: 'hold' (the stored hold's reasons, the tier, money and pipeline ones
++     * still standing), 'gate' (GaugeTasks::gate now), 'approval' (the approver asked, not yet answered), 'design'
++     * (DesignGate::due), 'batch' (a batch submitted with no answer yet), 'help' (open help requests).
++     */
++    public static function waitingOn(array $r, array $c): ?array
++    {
++        if (self::closed($r)) return null;
++        $tk = (string) ($r['ticket'] ?? 'work') ?: 'work'; $sg = (string) ($r['stage'] ?? '');
++        if ($sg === 'hold') return null;
++        if ($tk === 'resolution' && $sg === 'waiting') return ['jason', 'Waiting on Jason: his ruling on its brief'];
++        $hold = array_values(array_filter(array_map('trim', explode(' · ', (string) ($c['hold'] ?? '')))));
++        foreach ($hold as $h) if (str_starts_with($h, 'Tier 5')) return ['jason', 'Waiting on Jason: a Founder ruling first'];
++        if (($c['approval'] ?? '') !== '') return ['approval', 'Waiting on approval: ' . $c['approval']];
++        foreach ($hold as $h) if (preg_match('/^(Tier [34]|Its words suggest|Real money)/', $h)) return ['approval', 'Waiting on approval: ' . $h];
++        if (!empty($c['design'])) { $d = $c['design'][0]; return ['design', 'Waiting on design: ' . ($d['name'] ?? 'the Design reviewer')]; }
++        if (!empty($c['batch'])) return ['batch', 'Waiting on a batch answer: ' . $c['batch']];
++        if (!empty($c['help'])) return ['help', 'Waiting on a help request: ' . mb_substr(preg_replace('/^Help request:?\s*/i', '', (string) $c['help'][0]), 0, 140)];
++        if ($sg === 'planning' && !empty($c['gate'])) return ['scope', 'Waiting on its scope: ' . implode(', ', (array) $c['gate'])];
++        foreach ($hold as $h) if (str_starts_with($h, 'Guard STOP')) return ['pipeline', 'Waiting on the release pipeline: ' . $h];
++        return null;
++    }
++
++    /**
++     * Its place in the order: [band, date, id]. Critical 0, Urgent 1 (each oldest first), Due 2 by its date (overdue first),
++     * Routine 3 oldest first; a Routine ticket older than the rise joins the Due band at the day it rose.
++     */
++    public static function sortKey(array $r, int $now, int $rise): array
++    {
++        $lv = self::level($r); $at = (int) strtotime(((string) ($r['at'] ?? '')) . ' UTC') ?: $now;
++        $setAt = !empty($r['level_at']) ? (int) strtotime($r['level_at'] . ' UTC') : $at;
++        if ($lv === 'critical') return [0, gmdate('Y-m-d H:i:s', $setAt), (int) $r['id']];
++        if ($lv === 'urgent') return [1, gmdate('Y-m-d H:i:s', $setAt), (int) $r['id']];
++        $due = trim((string) ($r['due_on'] ?? ''));
++        if ($lv === 'due' && $due !== '') return [2, $due, (int) $r['id']];
++        $rose = gmdate('Y-m-d', $at + $rise * 86400);
++        if ($rose <= gmdate('Y-m-d', $now)) return [2, $rose, (int) $r['id']];
++        return [3, gmdate('Y-m-d H:i:s', $at), (int) $r['id']];
++    }
++
++    /** The queue in the order the Team takes it. */
++    public static function order(array $q, ?int $now = null, ?int $rise = null): array
++    {
++        $now = $now ?? time(); $rise = $rise ?? self::riseDays();
++        usort($q, fn ($a, $b) => self::sortKey($a, $now, $rise) <=> self::sortKey($b, $now, $rise));
++        return $q;
++    }
++
++    /**
++     * Set a ticket's level (the editor, a move, the PM's default): level, its number, when; a History line. A new Critical
++     * is dispatched at once (the event, R38) and Jason told. Returns the words for its toast.
++     */
++    public static function set(PDO $pdo, int $id, string $level, string $who, string $why = '', string $tz = ''): string
++    {
++        self::ensure($pdo);
++        if (!isset(self::LEVELS[$level])) throw new RuntimeException('A priority is Critical, Urgent, Due or Routine.');
++        $r = GaugeTasks::task($pdo, $id); if (!$r) throw new RuntimeException('Task #' . $id . ' isn\'t there.');
++        $was = (string) ($r['level'] ?? '');
++        if ($level === 'due' && trim((string) ($r['due_on'] ?? '')) === '') throw new RuntimeException('Due needs its due date: set the date first.');
++        if ($was === $level) return 'It\'s ' . self::name($level) . ' already.';
++        $pdo->prepare('UPDATE control_gauge_tasks SET level = ?, priority = ?, level_at = UTC_TIMESTAMP() WHERE id = ?')->execute([$level, self::LEVELS[$level][0], $id]);
++        ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' priority ' . (self::name($was) ?: 'not set') . ' → ' . self::name($level) . ($why !== '' ? ': ' . $why : ''), $who, '', $tz);
++        if ($level === 'critical') return 'Critical: ' . self::critical($pdo, $id, $who, $tz);
++        return 'Priority: ' . self::name($level) . '.';
++    }
++
++    /** Tag a special request (who asked); an untagged Due or Routine ticket becomes Urgent. '' clears the tag. */
++    public static function ask(PDO $pdo, int $id, string $by, string $who, string $tz = ''): string
++    {
++        self::ensure($pdo);
++        $r = GaugeTasks::task($pdo, $id); if (!$r) throw new RuntimeException('Task #' . $id . ' isn\'t there.');
++        $by = mb_substr(trim($by), 0, 120); $was = (string) ($r['asked_by'] ?? '');
++        if ($by === $was) return $by === '' ? 'It isn\'t a special request.' : 'It\'s a special request of ' . $by . ' already.';
++        $pdo->prepare('UPDATE control_gauge_tasks SET asked_by = ? WHERE id = ?')->execute([$by, $id]);
++        ControlLog::add($pdo, 'control', '', 'Task #' . $id . ($by !== '' ? ' tagged a special request of ' . $by : ' no longer a special request') . ($was !== '' ? ' (was ' . $was . ')' : ''), $who, '', $tz);
++        if ($by !== '' && $was === '' && in_array(self::level($r), ['due', 'routine'], true)) { self::set($pdo, $id, 'urgent', $who, 'a special request of ' . $by . ' starts Urgent', $tz); return 'A special request of ' . $by . ': Urgent.'; }
++        return $by !== '' ? 'A special request of ' . $by . '.' : 'No longer a special request.';
++    }
++
++    /** The PM's priority on a new ticket (Jason, 2026-12-09: "the PM sets a priority on every new ticket"): Due with a date, else Routine. */
++    public static function onNew(PDO $pdo, int $id, string $tz = ''): void
++    {
++        try {
++            self::ensure($pdo); $r = GaugeTasks::task($pdo, $id);
++            if (!$r || isset(self::LEVELS[(string) ($r['level'] ?? '')])) return;
++            $lv = trim((string) ($r['due_on'] ?? '')) !== '' ? 'due' : 'routine';
++            require_once __DIR__ . '/QueueDispatch.php';
++            self::set($pdo, $id, $lv, QueueDispatch::pm($pdo), 'the Project Manager\'s priority for a new ticket (✎ to change it)', $tz);
++        } catch (Throwable $x) { error_log('queue truth new #' . $id . ': ' . $x->getMessage()); }
++    }
++
++    /** A Critical ticket: its next step now (QueueDispatch::dispatch, the event) and Jason told (FounderMail, once per Critical). */
++    public static function critical(PDO $pdo, int $id, string $who, string $tz = ''): string
++    {
++        $out = [];
++        try { require_once __DIR__ . '/QueueDispatch.php'; $d = QueueDispatch::dispatch($pdo, $id, $who, $tz, true); if (($d['message'] ?? '') !== '') $out[] = $d['message']; } catch (Throwable $x) { error_log('critical dispatch #' . $id . ': ' . $x->getMessage()); }
++        try { require_once __DIR__ . '/FounderMail.php'; $m = FounderMail::critical($pdo, $id, false); $out[] = $m !== '' ? 'Jason is told.' : 'Jason is told by the daily summary (no email went now).'; } catch (Throwable $x) { error_log('critical mail #' . $id . ': ' . $x->getMessage()); }
++        return implode(' ', $out) ?: 'started.';
++    }
++
++    /**
++     * The Critical stall check (the drain, every 10 minutes): a Critical ticket with no activity past its stall time tells
++     * Jason once per Critical. Lines for the drain's run.
++     */
++    public static function stallCheck(PDO $pdo): array
++    {
++        $out = [];
++        try {
++            self::ensure($pdo); require_once __DIR__ . '/FounderMail.php';
++            foreach ($pdo->query("SELECT * FROM control_gauge_tasks WHERE kind = 'fix' AND cleared_at IS NULL AND undone_at IS NULL AND level = 'critical' ORDER BY id LIMIT 40")->fetchAll(PDO::FETCH_ASSOC) as $r) {
++                $f = self::flags($r, time(), self::lastActivity($pdo, [(int) $r['id']])[(int) $r['id']] ?? 0);
++                if ($f['stalled'] !== '' && FounderMail::critical($pdo, (int) $r['id'], true, $f['stalled']) !== '') $out[] = 'Task #' . $r['id'] . ': Critical and stalled, Jason told.';
++            }
++        } catch (Throwable $x) { error_log('queue truth stall: ' . $x->getMessage()); }
++        return $out;
++    }
++
++    /** Each ticket's last activity (unix time): its claim, level, stage, owner, or a move, record or Team step on it. $ids: [] for all open. */
++    public static function lastActivity(PDO $pdo, array $ids = []): array
++    {
++        $out = []; $in = $ids ? ' AND task_id IN (' . implode(',', array_map('intval', $ids)) . ')' : '';
++        $put = function ($id, $at) use (&$out) { $t = $at ? (int) strtotime($at . ' UTC') : 0; if ($t > ($out[(int) $id] ?? 0)) $out[(int) $id] = $t; };
++        try {
++            foreach ($pdo->query("SELECT id, at, owner_at, session_at, level_at FROM control_gauge_tasks WHERE kind = 'fix' AND cleared_at IS NULL AND undone_at IS NULL" . ($ids ? ' AND id IN (' . implode(',', array_map('intval', $ids)) . ')' : ''))->fetchAll(PDO::FETCH_ASSOC) as $r)
++                foreach (['at', 'owner_at', 'session_at', 'level_at'] as $k) $put($r['id'], $r[$k] ?? null);
++            foreach ([['control_gauge_task_moves', ''], ['control_ticket_sessions', " AND kind <> 'incident'"], ['team_runs', '']] as [$t, $w]) {
++                if (!$pdo->query("SHOW TABLES LIKE '$t'")->fetchColumn()) continue;
++                foreach ($pdo->query("SELECT task_id, MAX(at) m FROM $t WHERE 1 = 1$w$in GROUP BY task_id")->fetchAll(PDO::FETCH_ASSOC) as $x) $put($x['task_id'], $x['m']);
++            }
++        } catch (Throwable $x) { error_log('queue truth activity: ' . $x->getMessage()); }
++        return $out;
++    }
++
++    /** What the queue's rows wait on, read once for all: ['approval' => id => approver, 'batch' => id => batch, 'help' => id => [words]]. */
++    public static function context(PDO $pdo): array
++    {
++        $c = ['approval' => [], 'batch' => [], 'help' => []];
++        try { if ($pdo->query("SHOW TABLES LIKE 'pm_approvals'")->fetchColumn())
++            foreach ($pdo->query("SELECT task_id, approver FROM pm_approvals WHERE asked_at IS NOT NULL AND approved_at IS NULL")->fetchAll(PDO::FETCH_ASSOC) as $x) $c['approval'][(int) $x['task_id']] = (string) $x['approver'] ?: 'its approver'; } catch (Throwable $x) {}
++        try { if ($pdo->query("SHOW TABLES LIKE 'control_ticket_sessions'")->fetchColumn()) {
++            $last = [];
++            foreach ($pdo->query("SELECT id, task_id, body FROM control_ticket_sessions WHERE body LIKE 'Batch % submitted%' OR body LIKE 'Batch % ended%' ORDER BY id")->fetchAll(PDO::FETCH_ASSOC) as $x)
++                $last[(int) $x['task_id']] = preg_match('/^Batch (\S+) submitted/', (string) $x['body'], $m) ? $m[1] : '';
++            $c['batch'] = array_filter($last, fn ($b) => $b !== '');
++            foreach ($pdo->query("SELECT task_id, body FROM control_ticket_sessions WHERE kind = 'question' AND answered_at IS NULL AND body LIKE 'Help request%' ORDER BY id")->fetchAll(PDO::FETCH_ASSOC) as $x) $c['help'][(int) $x['task_id']][] = (string) $x['body'];
++        } } catch (Throwable $x) {}
++        return $c;
++    }
++}
+--- a/app/migrations/2026-12-10_queue_truth.sql
++++ b/app/migrations/2026-12-10_queue_truth.sql
+@@ -0,0 +1,25 @@
++-- 2026-12-10_queue_truth.sql: the Work queue's priority levels (ticket #609, item 8 part 1; Jason, 2026-12-09: "Item 8 is
++-- approved to build"). Adds level, level_at, priority_was and asked_by to control_gauge_tasks, then maps each ticket's old
++-- priority onto a level, once: 1 → Urgent; 2, 3 and not set → Due when it has a due date, else Routine. Nothing becomes
++-- Critical by mapping (Critical needs its live-harm reason, and it emails Jason). The old number is kept in priority_was;
++-- priority then holds the level's number (1 Critical, 2 Urgent, 3 Due, 4 Routine), which the stall rules already read
++-- (decisions/0182 Settled 1: 1 → 1 hour, 2 → 4 hours). Safe twice: the mapping takes only rows with no level yet, and the
++-- second step only writes each level's own number.
++-- Way back: UPDATE control_gauge_tasks SET priority = priority_was WHERE kind = 'fix' AND level <> '' (the columns stay).
++SET @s = (SELECT IF(COUNT(*) = 0, 'ALTER TABLE control_gauge_tasks ADD COLUMN level VARCHAR(10) NOT NULL DEFAULT ''''', 'DO 0')
++  FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'control_gauge_tasks' AND COLUMN_NAME = 'level');
++PREPARE q FROM @s; EXECUTE q; DEALLOCATE PREPARE q;
++SET @s = (SELECT IF(COUNT(*) = 0, 'ALTER TABLE control_gauge_tasks ADD COLUMN level_at DATETIME NULL', 'DO 0')
++  FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'control_gauge_tasks' AND COLUMN_NAME = 'level_at');
++PREPARE q FROM @s; EXECUTE q; DEALLOCATE PREPARE q;
++SET @s = (SELECT IF(COUNT(*) = 0, 'ALTER TABLE control_gauge_tasks ADD COLUMN priority_was TINYINT NULL', 'DO 0')
++  FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'control_gauge_tasks' AND COLUMN_NAME = 'priority_was');
++PREPARE q FROM @s; EXECUTE q; DEALLOCATE PREPARE q;
++SET @s = (SELECT IF(COUNT(*) = 0, 'ALTER TABLE control_gauge_tasks ADD COLUMN asked_by VARCHAR(120) NOT NULL DEFAULT ''''', 'DO 0')
++  FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'control_gauge_tasks' AND COLUMN_NAME = 'asked_by');
++PREPARE q FROM @s; EXECUTE q; DEALLOCATE PREPARE q;
++UPDATE control_gauge_tasks SET priority_was = priority,
++  level = CASE WHEN priority = 1 THEN 'urgent' WHEN due_on IS NOT NULL THEN 'due' ELSE 'routine' END
++  WHERE kind = 'fix' AND level = '';
++UPDATE control_gauge_tasks SET priority = CASE level WHEN 'critical' THEN 1 WHEN 'urgent' THEN 2 WHEN 'due' THEN 3 ELSE 4 END
++  WHERE kind = 'fix' AND level IN ('critical', 'urgent', 'due', 'routine');
