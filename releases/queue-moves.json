@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (42-261210012503)",
-   "id": 42,
-   "record": {
-    "kind": "start",
-    "body": "collect: naming sections.php functions",
-    "role": "PM task call"
-   },
-   "n": 1551,
-   "at": "2026-12-10T01:26:04Z"
-  },
-  {
    "session": "PM task call (367-261210012502)",
    "id": 367,
    "scope": "app/lib/StagingSync.php",
@@ -4249,7 +4238,18 @@
    "build_brief": "DraftCheck.php: RULES gains ['R14 / 0165 \u00a73', 'A new table (CREATE TABLE in a migration or ensure()) is classed in app/lib/staging-tables.php in the same draft', 'decisions/0165 \u00a73']; prompt() already prints RULES, so the drafter sees it. New pure static tableClassed(string $register, array $newTexts, string $table): bool = the table is named quoted in the register text, matches a StagingTables::FOLLOWS_LIKE pattern, or is added by a change to staging-tables.php. check(): after the scope loop and before the risk step, scan each change's NEW text for CREATE TABLE [IF NOT EXISTS] <name>; if any name is unclassed, return ['questions', 'It makes table <name> without classing it in app/lib/staging-tables.php (decisions/0165 \u00a73).']; reads the register via $read('app/lib/staging-tables.php') (200 only; other codes stale). A draft that needs staging-tables.php must name it in its scope; the plan step adds it whenever a ticket makes a table. Corrections.php draft-staging-tables entry already names DraftCheck::RULES, no change. Test (apply session adds it to tools/batch-tests/draftcheck_test.php): a change creating table foo_x without a register entry gives questions; with a staging-tables.php change naming it, or an existing name, or a *_cache name, passes. Follow-up: the collect brief's wording (TaskCall/queue plan step) to add staging-tables.php to scope automatically is left out of this release.",
    "n": 1950,
    "at": "2026-12-10T13:26:26Z"
+  },
+  {
+   "session": "PM task call (890-261210132502)",
+   "id": 890,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/DraftCheck.php",
+    "role": "PM task call"
+   },
+   "n": 1951,
+   "at": "2026-12-10T13:26:28Z"
   }
  ],
- "last_n": 1950
+ "last_n": 1951
 }
