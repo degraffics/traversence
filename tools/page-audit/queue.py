@@ -100,6 +100,8 @@ def move_of(a):
         if not a.what or not a.why or not re.fullmatch(r'(dev|rt|area):[A-Za-z0-9_-]{1,60}', a.gauge or ''):
             raise SystemExit('A new ticket needs --gauge (area:…), --what and --why.')
         n = {'gauge': a.gauge, 'what': a.what[:400], 'why': a.why[:400], 'source': (a.source or '')[:255], 'goal': a.goal or ''}
+        if (a.goal or '').strip():   # help plan G29: the site sets the ticket's goal from goal_words ('goal' only finds a parent goal
+            n['goal_words'] = a.goal.strip()[:400]   # ticket), so without it #921, #924 and #925 were made with no goal and held at Planning
         if a.priority:   # its level (#609): critical, urgent, due (with --due) or routine; none: the PM sets it
             n['level'] = a.priority
         if a.asked_by is not None:   # a special request: a tag (who asked), starting Urgent
