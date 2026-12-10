@@ -1,9 +1,38 @@
 <?php
-// Staging's nightly full pass failed 3 nights ("illegal mix of collations", StagingSync.php passTable): both comparisons of stg_base's
-// key with live's key now name utf8mb4_unicode_ci on each side. A source check (no database): php collation.php <app folder>
+// Staging's nightly full pass failed 3 nights ("illegal mix of collations", StagingSync.php passTable), then failed again after
+// release #469 with error 1253 (COLLATE utf8mb4_unicode_ci on a binary MD5 hash; #667). Every comparison of stg_base's columns
+// with live's values now CONVERTs each side to utf8mb4 before COLLATE. Usage: php collation.php <app folder> [--db]
+// The source check needs no database; with --db it also runs the passTable comparisons on a local MySQL/MariaDB (root over the
+// socket) under the connection charsets utf8mb4, binary and latin1 (the CEO's review rule of 2026-12-10: SQL is run, not read).
 $app = rtrim($argv[1] ?? '', '/'); $s = (string) @file_get_contents("$app/lib/StagingSync.php"); $f = 0;
-foreach (["AND b.k COLLATE utf8mb4_unicode_ci = ' . self::keySql(\$m['pk'], 'l') . ' COLLATE utf8mb4_unicode_ci", "' l ON b.k COLLATE utf8mb4_unicode_ci = ' . self::keySql(\$m['pk'], 'l') . ' COLLATE utf8mb4_unicode_ci WHERE"] as $n) { $ok = str_contains($s, $n); echo ($ok ? '  ok  ' : 'FAIL  ') . substr($n, 0, 40) . "\n"; if (!$ok) $f++; }
-foreach (["b.tbl COLLATE utf8mb4_unicode_ci = ' . \$tn . ' COLLATE utf8mb4_unicode_ci", "b.lh COLLATE utf8mb4_unicode_ci <> ('", "CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"] as $n) { $ok = str_contains($s, $n); echo ($ok ? '  ok  ' : 'FAIL  ') . substr($n, 0, 40) . "\n"; if (!$ok) $f++; }
-$bareTbl = preg_match("/b\\.tbl = ' \\. \\\$tn/", $s); echo ($bareTbl ? 'FAIL' : '  ok ') . "  no bare b.tbl = table-name comparison\n"; if ($bareTbl) $f++;
-$bare = preg_match("/b\\.k = ' \\. self::keySql/", $s); echo ($bare ? 'FAIL' : '  ok ') . "  no bare b.k = keySql comparison\n"; if ($bare) $f++;
+$t = function (string $n, bool $ok) use (&$f) { echo ($ok ? '  ok  ' : 'FAIL  ') . $n . "\n"; if (!$ok) $f++; };
+foreach ([
+    "CONVERT(b.tbl USING utf8mb4) COLLATE utf8mb4_unicode_ci = CONVERT(' . \$tn . ' USING utf8mb4) COLLATE utf8mb4_unicode_ci",
+    "CONVERT(b.k USING utf8mb4) COLLATE utf8mb4_unicode_ci = CONVERT(' . self::keySql(\$m['pk'], 'l') . ' USING utf8mb4) COLLATE utf8mb4_unicode_ci",
+    "CONVERT(b.lh USING utf8mb4) COLLATE utf8mb4_unicode_ci <> CONVERT((' . self::hashSql(\$cols, 'l') . ') USING utf8mb4) COLLATE utf8mb4_unicode_ci",
+    "CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci",
+] as $n) $t(substr($n, 0, 60) . '…', str_contains($s, $n));
+$t('no COLLATE straight on the MD5 hash', !preg_match("/hashSql\\(\\\$cols, 'l'\\) \\. '\\) COLLATE/", $s));
+$t('no bare b.tbl = table-name comparison', !preg_match("/b\\.tbl = ' \\. \\\$tn/", $s));
+$t('no bare b.k = keySql comparison', !preg_match("/b\\.k = ' \\. self::keySql/", $s));
+if (in_array('--db', $argv, true)) {
+    $hash = "MD5(CONCAT_WS('|', IFNULL(HEX(CAST(l.id AS BINARY)),'N'), IFNULL(HEX(CAST(l.name AS BINARY)),'N')))";
+    $u = fn (string $x) => 'CONVERT(' . $x . ' USING utf8mb4) COLLATE utf8mb4_unicode_ci';
+    $sql = 'SELECT l.id FROM l LEFT JOIN b ON ' . $u('b.tbl') . ' = ' . $u("'l'") . ' AND ' . $u('b.k') . ' = ' . $u('CAST(l.id AS CHAR)')
+         . ' WHERE (b.k IS NULL OR ' . $u('b.lh') . ' <> ' . $u('(' . $hash . ')') . ') ORDER BY l.id';
+    $pdo = new PDO('mysql:unix_socket=' . (getenv('MYSQL_SOCKET') ?: '/run/mysqld/mysqld.sock'), getenv('MYSQL_USER') ?: 'root', getenv('MYSQL_PASS') ?: '');
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->exec('CREATE DATABASE IF NOT EXISTS stg_collation_test'); $pdo->exec('USE stg_collation_test');
+    $pdo->exec('DROP TABLE IF EXISTS b'); $pdo->exec('DROP TABLE IF EXISTS l');
+    $pdo->exec('CREATE TABLE b (tbl VARCHAR(64), k VARCHAR(191), lh CHAR(32)) DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_general_ci');
+    $pdo->exec('CREATE TABLE l (id INT, name VARCHAR(20)) DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci');
+    $pdo->exec("INSERT INTO l VALUES (1,'a'),(2,'b')");
+    $pdo->exec("INSERT INTO b SELECT 'l', CAST(l.id AS CHAR), " . $hash . " FROM l WHERE l.id = 1");
+    foreach (['utf8mb4', 'binary', 'latin1'] as $cs) {
+        $pdo->exec('SET NAMES ' . $cs);
+        try { $ids = $pdo->query($sql)->fetchAll(PDO::FETCH_COLUMN); $t('runs with the connection at ' . $cs . ', only the changed row', array_map('intval', $ids) === [2]); }
+        catch (Throwable $x) { $t('runs with the connection at ' . $cs . ': ' . $x->getMessage(), false); }
+    }
+    $pdo->exec('DROP DATABASE stg_collation_test');
+}
 exit($f ? 1 : 0);
