@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T00:38:05.884Z",
+ "at": "2026-12-10T00:47:51.532Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -441,9 +441,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "OpenLoads::batch: init $touched before the loop; add rows fold() merged to skipped; listed rows (same/covered) still stage (R11) but count only in listed, so staged = (staged+auto_imported) - listed, floored 0; rows sent minus those stage() took (incl. its already_known list) go to skipped. Reply keys and open_loads insert unchanged. geofabrikBatch: cap kept at seen. ControlLedger::counts: add a loads-receipt branch beside the W0 one when the answer has seen and staged: stored=listed, updated=closed, review=staged, refused=skipped, receipt=true; geofabrik {seen,kept}: stored=kept, refused=seen-kept. website/api/crawl/loads.php needs no change (it relays the answer). Answers to draft questions: (1) yes, the apply session adds tools/control-board-tests/loads-receipt.php modelled on w0-receipt.php (seen = listed+closed+staged+skipped for mixed rows; kept<=seen); (2) stage() returns staged, already_known, auto_imported: skipped by subtraction is correct and already_known lands in skipped; (3) listed rows that stage() merges into an existing record are in its staged list (refreshed in place), so staged-minus-listed holds, floored at 0. Follow-up: W2 places/refresh/identity warnings on other endpoints are outside this release.",
+   "build_brief": "OpenLoads::batch: init $touched before the loop; add rows fold() merged go to skipped; listed rows (same/covered) still stage (R11) but count only in listed, so staged=(staged+auto_imported)-listed floored 0; rows sent minus those stage() took (incl. its already_known list) go to skipped, so received = listed+closed+staged+skipped. Reply keys and open_loads insert unchanged. geofabrikBatch: cap kept at seen. ControlLedger::counts: add a loads-receipt branch beside the W0 one when the answer has seen and staged: stored=listed, updated=closed, review=staged, refused=skipped, receipt=true; geofabrik {seen,kept}: stored=kept, refused=seen-kept. website/api/crawl/loads.php relays the answer, no change, so left out of scope. Draft answers: (1) yes, the apply session adds tools/control-board-tests/loads-receipt.php modelled on the W0 receipt test, asserting counts add up for 100 received/80 accounted. Follow-up: the over-2000-rows mismatch stays as is, a later ticket.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 00:37 UTC: PM task call (11-261210003502) was silent on it.",
+   "returned": "Returned to the queue Dec 10, 00:42 UTC: PM task call (11-261210004003) was silent on it.",
    "draft_review": false,
    "help": [
     "Help request (the Project Manager, from run #739, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #11: The ledger's receipt counts: \"/api/crawl/loads: received 100, accounted for 80\" and W2's places, refresh and identity warnings\nStage: Building, idle 10 days. Priority 3. Lane: Project Manager.\nIts gate still needs: its release named.\nIts Unstick ticket, task #350, is idle too.\nDecisions attached: none.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else. (no task call: not built yet: it is in building, and a verify call is only for a Live ticket (Implementation or Confirmation), #369.)"
@@ -4447,7 +4447,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -4477,7 +4477,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -4507,7 +4507,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4573,7 +4573,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -4603,7 +4603,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4639,7 +4639,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -4675,7 +4675,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -5097,7 +5097,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -5217,7 +5217,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ui-ux-reviewer",
@@ -5301,7 +5301,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -6609,7 +6609,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6705,7 +6705,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6741,7 +6741,7 @@
    "lane": "editorial-director",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -6777,7 +6777,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": null,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -9141,7 +9141,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": true
@@ -9169,7 +9169,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": true
@@ -9197,7 +9197,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": true
@@ -9726,9 +9726,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "StagingSync::ensure() (line ~64): create stg_base with COLLATE utf8mb4_unicode_ci; for an existing table, read stg_base.k's collation from information_schema.COLUMNS and ALTER ... CONVERT TO only if it differs (safe twice, R34: no IF NOT EXISTS in ALTER, no DELIMITER).\nStagingSync::passTable() (lines ~605, ~613): drop both per-query COLLATE utf8mb4_unicode_ci so b.k = keySql(l) compares bare columns and uses the PK index; bound values stay uncollated.\nNew app/migrations/2026-12-09_staging_collation.sql: one-time, information_schema-guarded (PREPARE/EXECUTE, no procedures) aligning stg_base.k and the live key columns the pass compares to utf8mb4_unicode_ci; staging DB name is dynamic per realm (StagingSync::pairs), so ensure() carries the general case and the .sql covers the fixed live DB. Check live key columns' collation first (some tables are general_ci) and convert only the key columns, with a data_reason note.\nTests: new tools/staging-tests/test_staging_collation.py: run the migration twice (second is a no-op), assert both sides report unicode_ci, the pass SQL has no COLLATE, and EXPLAIN on the passTable join shows key=PRIMARY not a full scan; nightly pass run clean.\nfaq.md: no visitor-facing change; touch only if wording needs it (R16).",
+   "build_brief": "StagingSync::ensure (~l.59-75): create stg_base with k COLLATE utf8mb4_unicode_ci; for an existing table read stg_base.k collation from information_schema.COLUMNS and ALTER ... CONVERT TO only if it differs (safe twice; R34: no IF NOT EXISTS in ALTER, no DELIMITER).\nStagingSync::passTable (~l.605, 613): drop both per-query COLLATE utf8mb4_unicode_ci so b.k = keySql(l) compares bare columns and uses the PK index.\nNew app/migrations/2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE aligning stg_base.k to utf8mb4_unicode_ci on the fixed live DB; ensure() carries the dynamic per-realm case (StagingSync::pairs).\nfaq.md: update the staging/sync entry if visitor-facing (R16); check faq.php anchors first.\nOnly the named functions are changed; the rest of StagingSync.php stays.\nTests: apply session adds tools/staging-tests/test_staging_collation.py (migration run twice is clean; passTable SQL has no COLLATE; EXPLAIN uses the index). Follow-up: aligning live key columns whose collation differs, if EXPLAIN still scans, is a later release.",
    "session": "",
-   "returned": "Returned to the queue Dec 9, 23:07 UTC: PM task call (372-261209230502) was silent on it.",
+   "returned": "Returned to the queue Dec 10, 00:47 UTC: PM task call (372-261210004505) was silent on it.",
    "draft_review": false,
    "help": [
     "Help request (escalation): 2 task calls on this ticket failed, the latest 372-261204230004 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session takes it and its release comes back on this ticket. The Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -9758,9 +9758,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "PmCommand::approve(): keep the Tier 5 refusal, and make the R3a line in its record say the approval covers only the plan and chain it names, never a Tier 5 ruling or a later new setting (a Tier 5 ticket only through the Founder's Decision Brief).\nPmCommand: add unapprove(pdo,id,who): clears the pm_approvals row (approved_at NULL), records 'Approval undone' via QueueDispatch::record, re-runs onEvent; refused once the ticket is past Planning or Tier 5.\nQueueDispatch::record(): accept the 'approval-undone' kind and make the chase/reconcile read an undone approval as not approved.\nPmCommand::approved(): a plan-approval never satisfies a Tier 5 gate; only the Founder's answered Decision Brief does.\nApprovalMatrix: ticket.plan row flags the approve as undoable (no no_undo) and states R3a never extends a Tier 5 ruling.\nReleaseKind::changesRows(): state the exemption in its docblock and code: queue-state UPDATEs by the system's own routines (pm_approvals, pm_flags upserts) are not a migration and need no data_reason; only app/migrations UPDATE/DELETE do.\nTests: extend tools/pm-command/pm_command_test.php (approve then unapprove restores Planning gate; Tier 5 approve refused; R3a record text) and tools/approval-matrix-tests/matrix.php (undoable row); a ReleaseKind case for the exemption. Release & QA then rechecks #368's 3 conditions and records a pass.",
+   "build_brief": "PmCommand::approve: keep Tier 5 refusal; record line says approval covers only the plan and chain named, never a Tier 5 ruling or later new setting (R3a). PmCommand::unapprove (new, beside approve): refused at Tier 5, past Planning, or acted_at set; else approved_at NULL and approved_by '' on pm_approvals, records 'Approval undone by <who>' via QueueDispatch::record, then onEvent. PmCommand::approved: a parent's approval never satisfies a ticket at tierOf>=5; only its own Founder-answered Brief row. ApprovalMatrix ticket.plan row: record-column note says approve is undoable until Building and R3a never extends Tier 5 (no no_undo flag). ReleaseKind: const ROW_CHANGING_VERBS=['UPDATE','DELETE'] used by changesRows; docblock states INSERT/REPLACE exempt from data_reason (see insertsRows); behaviour unchanged. Answers to draft's 3 questions: the test files are not in the draft's scope; the apply session adds tools/pm-command/pm_command_test.php cases (unapprove refusals and success, Tier 5 parent chain), tools/approval-matrix-tests/matrix.php (ticket.plan undoable and note), and a ReleaseKind case (changesRows true for UPDATE/DELETE, false for INSERT). Follow-up: none.",
    "session": "",
-   "returned": "Returned to the queue Dec 9, 23:07 UTC: PM task call (373-261209230502) was silent on it.",
+   "returned": "Returned to the queue Dec 10, 00:47 UTC: PM task call (373-261210004504) was silent on it.",
    "draft_review": false,
    "help": [
     "Help request (escalation): 2 task calls on this ticket failed, the latest 373-261204230004 (refused). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session takes it and its release comes back on this ticket. The Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -9790,9 +9790,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Today tier4Gate runs only when ReleaseKind::territory() names a territory, so a Tier 3-4 ticket with no territory file publishes unreviewed, and a recorded hold only holds. ReleaseKind.php needs no change. Releases.php: (1) new ticketTier(pdo, r) beside tier4Review: reads the wqticket:<id> ticket's tier from the queue task row, 0 when none or unreadable. (2) rule2 and agentGate: when territory is empty and ticketTier is 3 or 4, call tier4Gate with area 'tier' so it waits for the recorded verdict; TIER4_EXEC gets 'tier' => the ticket lane's executive (okRole accepts it). (3) tier4Review: add 'fail' to the verdict regex beside pass/hold/ruling. (4) tier4Gate: on verdict fail call withdrawAs(pdo, r, 0, 'Withdrawn by itself: its Tier 4 review failed') once (a withdrawn state is not re-withdrawn) and return the reason; pass and hold stay as they are. No money moves (R29). Test: the apply session adds tools/money-review-tests/tier4.php cases: Tier 4 ticket with no territory is held with no verdict, held on hold, goes on after pass by the right executive, and a fail withdraws it. Follow-up: none.",
+   "build_brief": "app/lib/Releases.php only (175 KB, by function). Today tier4Gate runs only when ReleaseKind::territory() names an area, so a Tier 3-4 ticket with no territory publishes unreviewed. (1) New private ticketTier(pdo,r) beside tier4Review: reads wqticket:<id> from site_release_settings, then control_gauge_tasks.tier; 0 when none/unreadable. (2) rule2 and agentGate: when $t3 is empty and ticketTier>=3, set $t3 to the tier so tier4Gate waits for the recorded verdict. (3) tier4Review: add fail to the verdict regex. (4) tier4Gate: a fail verdict withdraws the release once (flag tier4withdrawn:<rid> in site_release_settings, then withdrawAs(pdo,r,0,reason), which exists at Releases.php:1706) and returns the words. Answers: the executive for a numeric area comes from TeamRoster::laneName(pdo, TeamRoster::lane(pdo,<task row>)) (both exist; lane takes the task row array, so ticketTier path must load the control_gauge_tasks row); TIER4_EXEC stays a const and is not edited. Test: the apply session adds tools/money-review-tests/tier4.php cases: held until a verdict; pass publishes; hold holds; fail withdraws once. Follow-up: none.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 00:37 UTC: PM task call (374-261210003502) was silent on it.",
+   "returned": "Returned to the queue Dec 10, 00:47 UTC: PM task call (374-261210004504) was silent on it.",
    "draft_review": false,
    "help": [
     "Help request (the Project Manager, from run #226, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #374: A release never publishes before its Tier 4 review is recorded\nStage: Building, idle 5 hours. Priority 1. Lane: Project Manager.\nIts gate still needs: its release named.\nIts Unstick ticket, task #394, is idle too.\nDecisions attached: 0180, 0182.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else. (no task call: not built yet: it is in building, and a verify call is only for a Live ticket (Implementation or Confirmation), #369.)"
@@ -12189,7 +12189,7 @@
    "lane": "editorial-director",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -12783,7 +12783,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -13365,7 +13365,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13659,7 +13659,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14245,7 +14245,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14503,7 +14503,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14949,7 +14949,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -15143,7 +15143,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15681,7 +15681,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -15855,7 +15855,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16321,7 +16321,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16517,7 +16517,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -17263,7 +17263,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -17543,7 +17543,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -17964,13 +17964,47 @@
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
+   "priority": 3,
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 641 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 642,
+   "at_utc": "2026-12-10T00:47:29Z",
+   "gauge": "area:control-board",
+   "build": "",
+   "item": "Privacy and 0066 check for task #374: A release never publishes before its Tier 4 review is recorded",
+   "what": "Privacy and 0066 check for task #374: A release never publishes before its Tier 4 review is recorded",
+   "was": "task",
+   "why": "Check before it ships: No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen; Only its words suggest it (no file, page or table named): a person confirms whether it touches the area at all. Surfa",
+   "source": "the Privacy Guards (privacy check of task #374)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "draft_review": false,
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
    "priority": null,
    "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 641 mockup --link \"…-1280.png …-390.png\""
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 642 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
