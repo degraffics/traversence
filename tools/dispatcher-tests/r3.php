@@ -113,7 +113,7 @@ $t('…the case opened with &fix=1 opens its panel on Fix it; the step\'s button
 // a push and an email
 $t('a push or an email opens the thread\'s Pulse row, with the panel on its fix', ControlAlarms::pulseUrl($pdo, $by($a40)) === '/admin/dashboard/stream#case=alarm:' . $a40 . '&fix=1' && ControlAlarms::pulseUrl($pdo, $by($aCr)) === '/admin/dashboard/stream#case=alarm:' . $aCr);
 $ca = (string) file_get_contents($app . '/lib/ControlAlarms.php');
-$t('…the trip\'s email and its Escalation Notice use it; Recovered keeps the board\'s line', str_contains($ca, "'url' => self::pulseUrl(\$pdo, \$a), 'from'") && str_contains($ca, "\$kind === 'alarm.recovered' ? '/admin/config/control#cb-alarm-' . (int) \$a['id'] : self::pulseUrl(\$pdo, \$a)"));
+$t('…no alarm sends an email or a push any more (item 5, 2026-12-10): its Work-queue ticket links the alarm instead', !str_contains($ca, 'Notify::send') && str_contains((string) file_get_contents($app . '/lib/SystemTickets.php'), "'/admin/config/control#cb-alarm-'") === false && str_contains((string) file_get_contents($app . '/lib/SystemTickets.php'), 'https://traversence.com/admin/config/control#cb-alarm-'));
 
 // after acting
 $oc = (string) file_get_contents($app . '/admin/operations-console.php');

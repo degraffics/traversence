@@ -78,13 +78,12 @@ $fa = ControlAlarms::facts($pdo, $a);
 $t('…its status: "Paused by the system (second_look (W2))", its checks going on (02 §0a ruling 5)', str_starts_with($fa['status'], 'Paused by the system (second_look (W2)) since {t:') && str_contains($fa['status'], 'next check at {t:'), $fa['status']);
 $t('…what it affects: what it paused', in_array('Paused by the system: second_look (W2)', $fa['affects'], true), $fa['affects']);
 $t('…what the system is doing: only what uses it waits, and it closes as Recovered when its check passes', str_contains($fa['doing'], 'Only what uses it waits') && str_contains($fa['doing'], 'closes as Recovered when its check passes'), $fa['doing']);
-$t('…one message to the founder, thing alarm:<id>, shown by its Pulse item (no second row)', count($m) === 1 && $m[0]['kind'] === 'alarm.trip' && $m[0]['thing'] === 'alarm:' . $id && $m[0]['pulse_ref'] === 'alarm:' . $id, $m);
-// the alarm notice (0176's notes, 2026-11-20, release 2 part 2): the title "SYSTEM ALARM NOTICE: <item>: <action>"; the words
-// start with the action and its status, then what's going on, what it means, what to do
-$t('…its title is the alarm notice, its words begin with its status', $m[0]['title'] === 'SYSTEM ALARM NOTICE: /api/crawl/verify: Paused by the system' /* 02 §4.8 row 21: the subject names the component (our endpoint), never its first workflow */ && str_starts_with((string) $m[0]['body'], 'Paused by the system (second_look (W2)) since ') && str_contains((string) $m[0]['body'], "\nWhat's going on: W2: its task second_look failed"), [$m[0]['title'], $m[0]['body'] ?? '']);
-$t('…one push: "SYSTEM ALARM: <item>", its body the action and status only', count(WebPush::$sent) === 1 && WebPush::$sent[0]['title'] === 'SYSTEM ALARM: /api/crawl/verify' && str_starts_with(WebPush::$sent[0]['body'], 'Paused by the system (second_look (W2)) since ') && !str_contains(WebPush::$sent[0]['body'], 'What it means'), WebPush::$sent);
-$t('…and an email (0171 §7: every trip emails the founder at once)', count(Mailer::$sent) === 1);
-$raise(); $t('the same fault again: still one message, nothing re-sent', count($msgs()) === 1 && count(WebPush::$sent) === 1 && count(Mailer::$sent) === 1);
+// since item 5 (Jason, 2026-12-09; decisions/0171 §7's note of 2026-12-10) a trip no longer messages, pushes or emails the founder:
+// it shows on the board and in Pulse (its own item, below), and one that stays down becomes one Work-queue ticket (SystemTickets)
+require_once $app . '/lib/SystemTickets.php';
+$t('…the founder isn\'t told by the alarm itself: no message, no push, no email (item 5)', !$m && !WebPush::$sent && !Mailer::$sent, $m);
+$t('…a trip the system gave up on stays down: one Work-queue ticket for it', SystemTickets::ticketOf($pdo, 'task:failed:second_look') > 0);
+$raise(); $t('the same fault again: still nothing sent, still one ticket', !$msgs() && !WebPush::$sent && !Mailer::$sent && (int) $pdo->query("SELECT COUNT(*) FROM system_tickets WHERE k = 'task:failed:second_look'")->fetchColumn() === 1);
 
 // Pulse's item: the shape's words, everything but the details (0176 §2)
 require_once $app . '/lib/Pulse.php';
@@ -100,27 +99,23 @@ WebPush::$sent = []; Mailer::$sent = [];
 ControlAlarms::clear($pdo, 'task:failed:second_look', 'Its next run finished.');
 $m = $msgs(); $a = ControlAlarms::byId($pdo, $id);
 $t('its check passes: the trip closes as Recovered (0175\'s note)', $a['cleared_at'] !== null && str_starts_with((string) $a['cleared_how'], 'Recovered:'), $a['cleared_how']);
-$t('…the same message, now Recovered: a Notice, still one row', count($m) === 1 && $m[0]['kind'] === 'alarm.recovered' && $m[0]['lvl'] === 'notice' && (int) $m[0]['times'] === 2, $m);
-$t('…shown in Pulse as its own row now that the trip\'s item is gone (pulse_ref cleared)', $m[0]['pulse_ref'] === null);
-$t('…its notice says Recovered: its title and its first line, nothing to do', str_ends_with((string) $m[0]['title'], ': Recovered') && str_starts_with((string) $m[0]['body'], 'Recovered: ') && str_contains((string) $m[0]['body'], 'What to do: nothing; this is a notice.'), [$m[0]['title'], $m[0]['body']]);
-$t('…quietly: no push (a Notice; staff push by default at Alert and up)', !WebPush::$sent, WebPush::$sent);
-$route = (string) $pdo->query("SELECT GROUP_CONCAT(detail SEPARATOR ' | ') FROM comms_route WHERE message_id = " . (int) $m[0]['id'])->fetchColumn();
-$t('…its route says it was updated in place', str_contains($route, 'Updated in place: A part recovered by itself'), $route);
-$lg = $pdo->query("SELECT what, why FROM control_log WHERE kind = 'clear' ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+$t('…no message for its recovery either: logged and counted in the daily report (item 5)', !$m && !WebPush::$sent && !Mailer::$sent, $m);
+$t('…its ticket closes by itself', SystemTickets::ticketOf($pdo, 'task:failed:second_look') === 0);
+$lg = $pdo->query("SELECT what, why FROM control_log WHERE kind = 'clear' AND what LIKE 'Cleared:%' ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
 $t('the logbook keeps the finished story: title, how it closed, what it affected', $lg && str_starts_with((string) $lg['why'], 'W2: its task second_look failed. Status: Closed ') && str_contains((string) $lg['why'], 'Recovered'), $lg);
 
 // ---- 5. a critical part: tripped at once, its Escalation Notice the same message raised (§4 steps 2, 4b) ---------------
 WebPush::$sent = []; Mailer::$sent = [];
 $qb = fn () => ControlAlarms::raise($pdo, 'x:qb', 'svc:quickbooks', 'trip', 'crash', 'QuickBooks failed', 'Payments fail.', 'Check its key.');
 $q = $qb(); $m = array_values(array_filter($msgs(), fn ($x) => $x['thing'] === 'alarm:' . $q));
-$t('a critical part\'s first failure: one message at once, its status "Down: the system is still trying, 0 of 3, next at …"', count($m) === 1 && str_contains((string) $m[0]['body'], 'Down: the system is still trying, 0 of 3, next at ') && count(WebPush::$sent) === 1, $m);
+$t('a critical part\'s first failure: nobody is messaged while the system tries (item 5); the board and Pulse show it', !$m && !WebPush::$sent, $m);
 $fq = ControlAlarms::facts($pdo, ControlAlarms::byId($pdo, $q));
 $t('…what it affects: each need that uses QuickBooks, with its backup or "no backup"', (bool) array_filter($fq['affects'], fn ($l) => str_starts_with($l, 'Our orders\' payments: no backup (wire or check)')), $fq['affects']);
 $qb(); $qb(); $tryOut($q); $m = array_values(array_filter($msgs(), fn ($x) => $x['thing'] === 'alarm:' . $q));
-$t('its tries run out: the Escalation Notice is the same message, raised (not a second row)', count($m) === 1 && $m[0]['kind'] === 'alarm.escalated' && $m[0]['lvl'] === 'critical' && str_ends_with((string) $m[0]['title'], ': Retries unsuccessful, now admin required') && str_starts_with((string) $m[0]['body'], 'Retries unsuccessful, now admin required: '), $m);
-$t('…still shown by the trip\'s own Pulse item', ($m[0]['pulse_ref'] ?? '') === 'alarm:' . $q);
-$t('…unread again (it\'s Critical)', $m[0]['read_at'] === null);
-$t('…one more push, for the level\'s rise (Critical renotifies, 0172\'s push-polish note), on the same tag', count(WebPush::$sent) === 2 && WebPush::$sent[1]['tag'] === WebPush::$sent[0]['tag'] && WebPush::$sent[1]['renotify'] === true, WebPush::$sent);
+$tk = SystemTickets::ticketOf($pdo, 'x:qb'); $tr = $tk ? GaugeTasks::task($pdo, $tk) : null;
+$t('its tries run out: no Escalation Notice message; one Work-queue ticket, Critical (payments: live harm that stays down)', !$m && $tr && (string) $tr['level'] === 'critical', $tr);
+$fm = array_values(array_filter($msgs(), fn ($x) => $x['kind'] === 'founder.critical'));
+$t('…the founder told once, by the Critical ticket (FounderMail::critical), not by the alarm', count($fm) === 1 && str_contains((string) $fm[0]['title'], 'stays down'), $fm);
 $fq = ControlAlarms::facts($pdo, ControlAlarms::byId($pdo, $q));
 $t('…its status says the Escalation Notice went, read from the logbook', str_starts_with($fq['status'], 'Escalation Notice {t:') && str_contains($fq['status'], 'retries unsuccessful, an admin is needed'), $fq['status']);
 

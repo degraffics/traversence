@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `alarm-tickets.zip` | ac23174 Sync: 2026-12-10 08:48 UTC | pending |  | `app/lib/ControlAlarms.php`, `app/lib/DailyReport.php`, `app/lib/Notify.php`, `app/lib/Preflight.php`, `app/lib/SystemTickets.php` … | built on Sync: 2026-12-10 08:48 UTC Sent through git (releases/inbox). |
 | `tier4-draft.zip` | fed4249 Sync: 2026-12-10 08:27 UTC | pending |  | `app/lib/DraftCheck.php` | A high-risk draft goes on once a Tier 4 pass is recorded (#628). Built on Sync: Sync: 2026-12-10 08:27 UTC Sent through git (releases/inbox). |
 | `queue-review-2-2.zip` | 4792fbc Sync: 2026-12-10 08:00 UTC | live | Release #482 (its files since changed by later releases) | `app/ui/faq.md` | #618 release 2 sent again (-2) after #481's after look couldn't connect to staging's database Sent through git (releases/inbox). |
 | `queue-review-2.zip` | 4792fbc Sync: 2026-12-10 08:00 UTC | replaced | withdrawn as Release #481 (per the release record, derived by verify) | `app/migrations/2026-12-10_queue_review_apply.sql` (can't be checked from the mirror; live per the release record), `app/ui/faq.md` | #618 release 2, built on Sync: 2026-12-10 08:00 UTC Sent through git (releases/inbox). |
