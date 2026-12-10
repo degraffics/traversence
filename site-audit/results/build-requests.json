@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T23:02:42.722Z",
+ "at": "2026-12-10T23:04:02.957Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -5372,9 +5372,11 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "",
-   "session": "PM task call (704-261210230119)",
-   "returned": "Returned to the queue Dec 10, 23:00 UTC: PM task call (704-261210225923) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 23:03 UTC: PM task call (704-261210230119) was silent on it.",
+   "help": [
+    "Help request: the Project Manager (its lane manager)'s Tier 3 review asks changes before Building: Prior Ruling Check: decisions/0182 Settled 6 (line 27: Jason gets only Tier 5 Decision Briefs, live-harm alerts and the daily digest); decisions/0171 §7 note of 2026-12-09 (#743: alarm notices no longer email; live harm = Critical told once via FounderMail::critical); R19 (site's own email), R21 (full link). The goal and the three kinds named (Tier 5 brief = FounderMail::decision, live-harm Critical = ::critical, daily batch = ::batch) fit what is set, and #614's fmtick release (deliveries/fmtick.json) is live. But the live mirror (sync-app/lib/FounderMail.php) sends two more kinds under 'founder.message': (1) ::messages() emails any free-form session-manager message from releases/batch.json (up to 20, subject and 2000-char body, link only to the control board), which can carry anything and is not one of the three kinds; (2) ::tokenExpiry() emails GitHub-token expiry notices (Jason must act, but it is not a Tier 5 brief, live-harm Critical or digest item). Change needed: either restrict FounderMail to the three kinds (route messages and token expiry into the daily digest, or onto Pre-flight/the board, as 0171 §7's note did for alarms), or the Done when must name them and a Founder  Answer here once the plan is changed; the next approve call starts then (decisions/0182 §2.4)."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -5401,7 +5403,9 @@
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 10, 23:02 UTC: PM task call (705-261210230047) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 705-261210230047 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -14590,8 +14594,26 @@
    }
   ],
   "untyped": {
-   "count": 757,
+   "count": 760,
    "last_day": [
+    {
+     "record": 7277,
+     "ticket": 705,
+     "kind": "incident",
+     "words": "0182: PM task call (705-261210230047) · task #705 · 2026-12-10 23:03 UTC · its check failed or it gave no verdict: the …"
+    },
+    {
+     "record": 7276,
+     "ticket": 705,
+     "kind": "outcome",
+     "words": "Task call 705-261210230047: failed · the UI/UX reviewer asked for changes: the 390 card list shows only 7 of the 9 stat…"
+    },
+    {
+     "record": 7275,
+     "ticket": 704,
+     "kind": "incident",
+     "words": "R6: PM task call (704-261210230119) · task #704 · 2026-12-10 23:03 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 7268,
      "ticket": 705,
@@ -14693,24 +14715,6 @@
      "ticket": 705,
      "kind": "incident",
      "words": "R6: PM task call (705-261210225034) · task #705 · 2026-12-10 22:53 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7166,
-     "ticket": 704,
-     "kind": "incident",
-     "words": "R6: PM task call (704-261210225002) · task #704 · 2026-12-10 22:52 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7157,
-     "ticket": 691,
-     "kind": "decision",
-     "words": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
-    },
-    {
-     "record": 7142,
-     "ticket": 690,
-     "kind": "decision",
-     "words": "Draft check: questions — FILES names no file with its fingerprint"
     }
    ]
   },
@@ -14736,13 +14740,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2689,
+   "agent": 2693,
    "escalation": 96,
    "substitution": 505,
    "person": 254,
    "governance": 116
   },
-  "agent_share": 0.817,
+  "agent_share": 0.818,
   "days": [
    {
     "day": "2026-11-27",
@@ -14850,7 +14854,7 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2422,
+    "agent": 2426,
     "escalation": 96,
     "substitution": 237,
     "person": 43,
@@ -14940,7 +14944,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2428,
+    "agent": 2432,
     "escalation": 46,
     "substitution": 346,
     "person": 100,
@@ -15341,7 +15345,7 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 2234,
+    "agent": 2238,
     "escalation": 46,
     "substitution": 163,
     "person": 32,
