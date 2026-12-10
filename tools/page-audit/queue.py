@@ -132,6 +132,12 @@ def move_of(a):
     if a.cmd in ('take', 'release', 'stage', 'lane', 'priority', 'record', 'correct', 'ask', 'design', 'goal', 'done-when', 'brief', 'hold', 'unhold', 'plan', 'review', 'unreview', 'consolidate'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
         import ticket as ticket_rule
         why = ticket_rule.check(m.get('id') or m.get('what'), ticket_rule.DOCS if not a.local else os.getcwd())
+        # help plan G30: the site starts a task call only on an open ticket, and a call on a ticket made a minute ago runs before the
+        # site's list in git shows it (#996's call 996-261210213326: its start, result and end were refused, "isn't open"); the call's
+        # own ticket passes here, and the site checks it again when it applies the move
+        own = re.fullmatch(r'PM task call \((\d+)-\d+\)', who(a))
+        if why and own and int(own.group(1)) == m.get('id') and "isn't open on the Work queue" in why:
+            why = ''
         if why and not ((a.cmd == 'stage' or a.cmd in ANY_STAGE) and 'is at' in why):
             raise SystemExit('Refused: ' + why)
     if a.cmd == 'take':
