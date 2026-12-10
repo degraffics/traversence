@@ -117,7 +117,7 @@ $t('task calls switched off: no collect call', $sent === [] && $w !== '', $w);
 $pdo->exec("UPDATE feature_switches SET state = 'on' WHERE switch_key = 'pm_task_calls'"); Switches::fresh($pdo, 'pm_task_calls');
 $add(380); $ask(380, $NOFILE);
 QueueDispatch::record($pdo, 380, 'system · Project Manager', 'question', 'Help request (the Project Manager, from run #41, for a session): Code couldn\'t settle this.', 'project-manager');
-foreach (['380-a', '380-b'] as $c) QueueDispatch::incident($pdo, 380, '0182', 'PM task call (' . $c . ')', 'its check failed', '', 'not retried');
+foreach (['380-a', '380-b'] as $c) { QueueDispatch::record($pdo, 380, 'system · Project Manager', 'decision', 'Called a task session (apply, call ' . $c . '): repository_dispatch pm-task', 'project-manager'); QueueDispatch::incident($pdo, 380, '0182', 'PM task call (' . $c . ')', 'its check failed', '', 'not retried'); }   // two failed apply calls (only apply and verify count, #628 R2)
 $sent = []; $w = DraftCheck::askCollect($pdo, 380);
 $t('an open help request and an apply escalation do not hold a collect call', $w === '' && count($sent) === 1 && $sent[0][1]['kind'] === 'collect', $w);
 $t('… while an apply on that ticket is still held by them', str_contains(TaskCall::decide(TaskCall::state($pdo, 380), true, 'session', 'apply'), 'escalated'));

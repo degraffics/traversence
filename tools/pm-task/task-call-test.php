@@ -5,11 +5,13 @@ require $argv[1] ?? __DIR__ . '/../../sync-app/lib/TaskCall.php';
 $fail = 0;
 function ok(bool $c, string $m): void { global $fail; if (!$c) $fail++; echo ($c ? 'ok: ' : 'FAIL: ') . $m . "\n"; }
 
-class StubStmt { public function __construct(public $v) {} public function execute($a = null) { return true; } public function fetch($m = 0) { return $this->v; } public function fetchColumn($c = 0) { return $this->v; } }
+class StubStmt { public function __construct(public $v) {} public function execute($a = null) { return true; } public function fetch($m = 0) { return $this->v; } public function fetchColumn($c = 0) { return $this->v; } public function fetchAll($m = 0) { return (array) $this->v; } }
 class StubPDO extends PDO {
     public function __construct(public array $a) {}
     #[\ReturnTypeWillChange]
     public function prepare($sql, $o = []) {
+        if (str_contains($sql, "OR kind = 'answer'")) return new StubStmt($this->a['records'] ?? []);   // resolvedAt (#628 R2)
+        if (str_contains($sql, "i.kind = 'incident'")) return new StubStmt($this->a['fails']);   // failures(): apply and verify since the resolution
         if (str_contains($sql, "kind = 'result'")) return new StubStmt($this->a['answer']);
         if (str_contains($sql, 'Called a task session')) return new StubStmt($this->a['calls']);
         if (str_contains($sql, "AND id > ? AND kind = 'incident'")) return new StubStmt($this->a['fails_since']);
@@ -83,5 +85,22 @@ ok(TaskCall::parseOutcome('Task call 923-1: timeout · the job stopped · run: h
 ok(TaskCall::parseOutcome('started work') === null, 'failure: a non-outcome record is ignored');
 ok(str_starts_with(TaskCall::helpWords(1, 'c', 'timeout'), 'Help request: ') && str_contains(TaskCall::helpWords(1, 'c', 'timeout'), 'not retried'), 'failure: first → help request, no retry');
 ok(str_contains(TaskCall::helpWords(2, 'c', 'failed'), 'escalation flow'), 'failure: second → escalation');
+
+// #628 R2 (CEO Tier 4 ruling G3, move 2088): counted since the last session resolution; the machinery's failures typed and not counted
+$q = fn (int $i, string $b) => ['id' => $i, 'kind' => 'question', 'session' => 'system · Project Manager', 'body' => $b];
+$a = fn (int $i, string $k, string $who, string $b) => ['id' => $i, 'kind' => $k, 'session' => $who, 'body' => $b];
+ok(TaskCall::resolution([]) === 0, 'resolution: none on a new ticket');
+ok(TaskCall::resolution([$q(1, TaskCall::helpWords(2, 'c', 'failed')), $a(2, 'result', 'Builder (session_x)', 'Escalation done: the mirror reads again')]) === 2, 'resolution: a session\'s "Escalation done" result');
+ok(TaskCall::resolution([$q(1, TaskCall::helpWords(1, 'c', 'failed')), $a(3, 'answer', 'CEO (session_c)', 'Answered: the brief now names the mirror')]) === 3, 'resolution: a session\'s answer to a failure\'s help request');
+ok(TaskCall::resolution([$q(1, 'Help request (the Project Manager, from run #41, for a session): idle'), $a(3, 'answer', 'CEO (session_c)', 'x')]) === 0, 'resolution: an answer to a stall\'s ask is not one');
+ok(TaskCall::resolution([$q(1, TaskCall::helpWords(2, 'c', 'failed')), $a(2, 'answer', 'system · ADR manager', 'already set'), $a(3, 'result', 'PM task call (9-1)', 'Escalation done: x')]) === 0, 'resolution: neither the system\'s answer nor a task call\'s "Escalation done"');
+ok(TaskCall::resolution([$q(1, TaskCall::helpWords(2, 'c', 'failed')), $a(4, 'answer', 'Builder (session_x)', 'a'), $a(5, 'answer', 'Builder (session_x)', 'b')]) === 4, 'resolution: a second answer with no help request open is not a new one');
+ok(TaskCall::isSession('Session (session_01X)') && !TaskCall::isSession('PM task call (12-1)') && !TaskCall::isSession('system · Project Manager') && !TaskCall::isSession('Jason'), 'isSession: a session\'s name only');
+ok(TaskCall::machinery('RESULT: refused — send.py refused: app/lib/GaugeTasks.php is held by release queue-review-2.zip') === 'apply-send-blocked', 'machinery: files held by another release');
+ok(TaskCall::machinery('RESULT: fail — the live mirror is unreadable in this job') === 'mirror-unreadable', 'machinery: the mirror unreadable');
+ok(TaskCall::machinery('RESULT: fail — Done when: "0162 has its note"; its last note is 2026-11-25') === '', 'machinery: a ticket\'s own failed check is not');
+ok(str_contains(TaskCall::helpWords(2, 'c', 'failed'), TaskCall::DONE . ': <what it cleared>') && str_contains(TaskCall::helpWords(2, 'c', 'failed'), 'since its last resolution'), 'escalation words: how it returns to the agents');
+$s0 = TaskCall::state(new StubPDO(['answer' => ['id' => 55, 'body' => $body], 'calls' => 0, 'fails_since' => 0, 'fails' => 0, 'help' => 0, 'records' => []]), 923);
+ok(TaskCall::decide($s0, true, 'session', 'apply') === '' && TaskCall::decide($s0, true, 'session', 'verify') === '', 'after a resolution (no failures counted, no help open): apply and verify start again');
 
 echo $fail ? "$fail failed\n" : "all passed\n"; exit($fail ? 1 : 0);

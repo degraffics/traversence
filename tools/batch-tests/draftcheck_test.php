@@ -12,6 +12,8 @@ file_put_contents($w . '/Database.php', '<?php final class Database { public sta
 file_put_contents($w . '/QueueDispatch.php', '<?php final class QueueDispatch { public static function pm(PDO $p): string { return "system · Project Manager"; }
   public static function record(PDO $p, int $id, string $s, string $k, string $b, string $r = "", array $x = []): int { $p->prepare("INSERT INTO control_ticket_sessions (task_id, session, role, kind, body) VALUES (?,?,?,?,?)")->execute([$id, $s, $r, $k, $b]); return (int) $p->lastInsertId(); } }');
 file_put_contents($w . '/Switches.php', '<?php final class Switches { public static $state = "on"; public static function ready(PDO $p): bool { return true; } public static function all(PDO $p): array { return ["draft_review_first" => ["killed" => false, "state" => self::$state]]; } }');
+// TaskCall's resolution point stands in (the real one is tested on MariaDB in tools/queue-tests/returns-checks.php)
+file_put_contents($w . '/TaskCall.php', '<?php final class TaskCall { public const MAX_FAILS = 2; public const DONE = "Escalation done"; public static $at = 0; public static function resolvedAt(PDO $p, int $id): int { return self::$at; } }');
 require $w . '/DraftCheck.php'; require $w . '/SearchIndex.php';
 $pass = 0; $fail = 0;
 function ok($c, string $m): void { global $pass, $fail; if ($c) $pass++; else { $fail++; echo "FAIL: $m\n"; } }
@@ -130,13 +132,25 @@ $R('result', "Batch msgbatch_1 ended. Cost: \$0.1.\nOutput: research/ai-results/
 ok(str_contains(DraftCheck::applyGate($pdo, 7), 'not been checked'), 'a draft not yet checked does not apply');
 $R('decision', 'Draft check: stale — a file changed'); ok(str_contains(DraftCheck::applyGate($pdo, 7), 'stale'), 'a stale draft does not apply');
 $R('decision', 'Draft check: pass — ok');
-ok(str_contains(DraftCheck::applyGate($pdo, 7), 'review first'), 'review first (on): a passing draft waits');
-ok(DraftCheck::waiting($pdo) === [7], 'the PM\'s status lists it as waiting for review');
-$R('decision', 'Draft review: approved — fine', 'Project Manager'); ok(str_contains(DraftCheck::applyGate($pdo, 7), 'review first'), 'only the CEO role\'s review counts');
-$R('decision', 'Draft review: approved — fine', 'CEO'); ok(DraftCheck::applyGate($pdo, 7) === '' && DraftCheck::waiting($pdo) === [], 'the CEO role\'s approval releases the apply; nothing waits');
-$R('decision', 'Draft check: pass — second'); ok(str_contains(DraftCheck::applyGate($pdo, 7), 'review first'), 'an approval of an older check does not carry to a newer draft');
-Switches::$state = 'off'; ok(DraftCheck::applyGate($pdo, 7) === '' && DraftCheck::waiting($pdo) === [], 'review-first off: a passing draft applies at once');
-Switches::$state = 'on';
+// #628 R2 (Jason's ruling 1 of 2026-12-10, move 1990): the check decides; no person-review gate
+ok(DraftCheck::applyGate($pdo, 7) === '', 'the check decides: a passing draft applies at once, with no review record');
+ok(!method_exists('DraftCheck', 'reviewFirst') && !method_exists('DraftCheck', 'waiting') && !defined('DraftCheck::SWITCH'), 'review-first is replaced: no switch, no waiting list');
+$R('decision', 'Draft check: high-risk — Money'); ok(str_contains(DraftCheck::applyGate($pdo, 7), 'Tier 4'), 'high-risk still waits for its Tier 4 review');
+$R('decision', 'Tier 4 review of the draft: pass — fine', 'CFO'); ok(DraftCheck::applyGate($pdo, 7) === '', '… and applies once an executive\'s Tier 4 pass is recorded');
+
+// ---- failed checks since the last resolution → the escalation flow (#628 R2; CEO Tier 4 ruling G3, move 2088)
+$pdo->exec("DELETE FROM control_ticket_sessions WHERE task_id = 12"); $pdo->exec("DELETE FROM ai_batches WHERE ticket = 12");
+$R12 = fn (string $k, string $b) => QueueDispatch::record($pdo, 12, 'x', $k, $b, 'project-manager');
+$pdo->exec("INSERT INTO ai_batches (ticket, status) VALUES (12, 'done')");
+$R12('decision', 'Draft check: stale — a file changed'); ok(!DraftCheck::escalate($pdo, 12) && DraftCheck::failedChecks($pdo, 12) === 1, 'one failed check: redrafted, no escalation');
+$R12('decision', 'Draft check: high-risk — Money'); ok(DraftCheck::failedChecks($pdo, 12) === 1, 'high-risk is not a failed check');
+$R12('decision', 'Draft check: questions — Brief unclear'); ok(DraftCheck::escalate($pdo, 12), 'MAX_FAILS failed checks: the escalation help request');
+ok(!DraftCheck::escalate($pdo, 12) && (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = 12 AND body LIKE 'Help request (escalation)%'")->fetchColumn() === 1, '… once while it is open');
+ok(DraftCheck::escalated($pdo, 12) && !DraftCheck::mayDraft($pdo, 12), 'no draft while a session has it');
+$last = (int) $pdo->query("SELECT MAX(id) FROM control_ticket_sessions WHERE task_id = 12")->fetchColumn();
+$pdo->exec("UPDATE control_ticket_sessions SET answered_at = 'now' WHERE task_id = 12"); TaskCall::$at = $last;
+ok(DraftCheck::failedChecks($pdo, 12) === 0 && !DraftCheck::escalated($pdo, 12) && DraftCheck::mayDraft($pdo, 12), 'after the session\'s resolution: the count starts again and drafts resume');
+TaskCall::$at = 0;
 
 // ---- redraft rules
 $pdo->exec("DELETE FROM control_ticket_sessions WHERE task_id = 8");
@@ -232,7 +246,7 @@ ok(str_contains($br, 'DraftCheck::onAnswer($pdo, $ticket, $tx)') && str_contains
 ok(str_contains($tr, 'DraftCheck::collect($t, DraftCheck::scopeFor($pdo, $t), $read, DraftCheck::fnsFor($pdo, $t))') && str_contains($tr, 'DraftCheck::mayDraft($pdo, $id)') && str_contains($tr, 'DraftCheck::backToPm') && str_contains($tr, 'DraftCheck::keepContext') && str_contains($tr, 'public static function draftJob(array $t, ?array $collected = null)') && str_contains($tr, "'system' => DraftCheck::system()") && str_contains($tr, "'model' => DraftCheck::DRAFT_MODEL, 'max_tokens' => DraftCheck::DRAFT_OUT_TOKENS"), 'the draft collects first and goes back to the PM when it can\'t');
 ok(str_contains($tc, 'DraftCheck::applyGate($pdo, $id)') && str_contains($tc, 'DraftCheck::startsApply($kind, $body)'), 'TaskCall asks the gate and starts on a pass or approval');
 ok(str_contains($qd, "['outcome', 'result', 'answer', 'decision']"), 'QueueDispatch passes decision records to TaskCall');
-ok(str_contains($gt, "'draft_review' => isset(\$rev[(int) \$r['id']])") && str_contains($sw, "'draft_review_first'") && str_contains($sw, "'on'],\n        'staging_ai'"), 'the PM\'s status carries drafts waiting; the switch is on');
+ok(!str_contains($gt, "'draft_review'") && !str_contains($sw, "'draft_review_first'") && !str_contains($tc . $gt, 'DraftCheck::waiting'), 'review-first is gone from the PM\'s status and the switches (#628 R2)');
 foreach (['DraftCheck', 'BatchRun', 'TeamRunner', 'TaskCall', 'QueueDispatch', 'GaugeTasks', 'Switches'] as $f) { exec('php -l ' . escapeshellarg($dir . '/' . $f . '.php') . ' 2>&1', $o, $rc); ok($rc === 0, "$f parses"); }
 ok(!preg_match('/\breadonly\s+(class|public|private|protected|\$)|\benum\s+\w+\s*[{:]/', $src('DraftCheck.php')), 'PHP 8.0 (R37)');
 echo "draftcheck: $pass passed, $fail failed\n"; exit($fail ? 1 : 0);
