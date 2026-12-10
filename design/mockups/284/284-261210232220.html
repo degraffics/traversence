@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#284 staging</title><style>
+*{box-sizing:border-box}body{margin:0;background:#E4DCC5;color:#2A1D14;font:15px Inter,system-ui,sans-serif}
+a{color:#3B5A6B;text-decoration:underline;font-weight:600}
+.bar{background:#3E2B1F;color:#EFE3C8;padding:.7rem 1rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.env{background:#8f5600;color:#fff;border-radius:99px;padding:.1rem .6rem;font-size:.75rem;font-weight:700}
+main{max-width:1180px;margin:0 auto;padding:1rem;display:flex;flex-direction:column;gap:.4rem}
+.tag{font-size:.8rem;color:#5E5038;text-transform:uppercase;letter-spacing:.04em;font-weight:700;margin-top:.8rem}
+.lbl{font-size:.8rem;color:#8C3A23;font-weight:700;margin:.1rem 0 .4rem}
+h2{font:700 1rem Merriweather,Georgia,serif;margin:.2rem 0}
+.card{background:#F6F1E4;border:1px solid #D8C79D;border-radius:.6rem;padding:.8rem}
+.chg{outline:2px dashed #8C3A23;outline-offset:3px}
+.shell{display:grid;grid-template-columns:190px 1fr;border:1px solid #D8C79D;border-radius:.6rem;overflow:hidden;background:#EDE6D5}
+.nav{background:#3E2B1F;color:#EFE3C8;padding:.6rem;display:flex;flex-direction:column;gap:.15rem;font-size:.85rem}
+.nav span{padding:.35rem .5rem;border-radius:.3rem}.nav .on{background:#EFE3C8;color:#3E2B1F;font-weight:700}
+.body{padding:0;min-width:0}
+.strip{display:flex;align-items:center;gap:.5rem;padding:.5rem .7rem;background:#F6F1E4;border-bottom:1px solid #D8C79D}
+.strip .sp{flex:1;font-weight:700}
+.ib{width:30px;height:30px;border-radius:50%;border:1px solid #BFAE86;display:inline-flex;align-items:center;justify-content:center;color:#3E2B1F;background:none}
+.pad{padding:.7rem;display:flex;flex-direction:column;gap:.5rem}
+.note{border-left:4px solid #8f5600;background:#FBF3E0;padding:.55rem .7rem;border-radius:.3rem}
+.note.ok{border-color:#4F6347;background:#EEF3EA}.note.bad{border-color:#a62b2b;background:#F8EAE6}
+.ref{font:12px ui-monospace,monospace;color:#2A1D14;background:#E4DCC5;padding:.1rem .35rem;border-radius:.25rem;word-break:break-all}
+label{font-weight:600;font-size:.9rem}
+input{width:100%;padding:.5rem;border:1px solid #8A7650;border-radius:.4rem;background:#F6F1E4;margin:.2rem 0 .6rem;font:inherit}
+.pw{display:flex;gap:.4rem;align-items:flex-start}.pw input{flex:1}
+.btn{display:inline-flex;align-items:center;gap:.4rem;background:#A94A10;color:#fff;border:0;border-radius:.4rem;padding:.55rem .9rem;font:700 15px inherit}
+.btn.g{background:none;color:#3E2B1F;border:1px solid #8A7650}
+.btn.s{padding:.3rem .6rem;font-size:.85rem;margin-top:.2rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{text-align:left;padding:.4rem .5rem;border-bottom:1px solid #D8C79D}th{color:#5E5038}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.login{max-width:420px;margin:0 auto}
+@media(max-width:768px){main{padding:3px}.shell{grid-template-columns:1fr;border-radius:.5rem}.nav{flex-direction:row;overflow:hidden;flex-wrap:wrap}.card{border-radius:.5rem}.hide-s{display:none}.tag,.lbl{padding:0 .5rem}}
+</style></head><body>
+<div class="bar"><b>Traversence</b><span class="env">Staging · safe mode</span></div>
+<main>
+
+<div class="tag">Before: live harm</div>
+<div class="card"><h2>/admin/work/queue on staging showed</h2><pre style="margin:0;background:#231D17;color:#EFE3C8;padding:.6rem;border-radius:.4rem;font-size:.8rem;white-space:pre-wrap;word-break:break-all">{"ok":false,"error":"staging_route_unhandled","path":"/admin/work/queue"}</pre>
+<p class="note" style="margin-bottom:0">Test accounts could not sign in: “That email and password don’t match.”</p></div>
+
+<div class="tag">After 1 · Admin page renders (the Work queue, in the admin shell)</div>
+<div class="chg shell"><div class="nav"><b>Work</b><span class="on">Queue</span><span>Releases</span><span>People</span><span>Money</span></div>
+<div class="body"><div class="strip"><a class="ib" href="#" title="Back" style="text-decoration:none"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><span class="sp">Work queue</span><button class="btn s g">Close</button><span class="ib" title="More"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div>
+<div class="pad"><div class="note ok">Staging is the live site in safe mode: nothing here emails or charges.</div>
+<table><tr><th>#</th><th>Ticket</th><th class="hide-s">Stage</th></tr><tr><td>284</td><td>Immediate actions (sample)</td><td class="hide-s">Built</td></tr><tr><td>218</td><td>Sample ticket</td><td class="hide-s">Planned</td></tr></table></div></div></div>
+<div class="lbl">Change: admin routes return the page inside the shell, never JSON, on staging.</div>
+
+<div class="tag">After 2 · Sign in as a test account</div>
+<div class="chg card login"><h2>Sign in</h2><label>Email</label><input value="test.executive@example.test"><label>Password</label><div class="pw"><input type="password" value="••••••••••"><button class="btn g" style="margin-top:.2rem">Show</button></div><button class="btn"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Sign in</button></div>
+<div class="lbl">Change: test accounts exist on staging and sign in (password box with Show/Hide, R30).</div>
+
+<div class="tag">Failure · an admin page can’t load</div>
+<div class="chg shell"><div class="nav"><b>Work</b><span class="on">Queue</span><span>Releases</span><span>People</span><span>Money</span></div>
+<div class="body"><div class="strip"><a class="ib" href="#" title="Back" style="text-decoration:none"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><span class="sp">Work queue</span><button class="btn s g">Close</button><span class="ib" title="More"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div>
+<div class="pad"><div class="note bad">This page couldn’t load on staging. Nothing was changed.<br>Tell our team this reference: <span class="ref">GET /admin/work/queue · 502 · ref ST-4F2A9</span></div>
+<p style="margin:0"><button class="btn">Try again</button> <button class="btn g">Tell our team</button></p></div></div></div>
+<div class="lbl">Change: a failure shows a notice, the failed route as a reference for staff, and a way forward (R26), never JSON.</div>
+
+<div class="tag">Recovery · sign-in failed</div>
+<div class="chg card login"><h2>Sign in</h2><div class="note bad">That email and password don’t match.<br>Staging is in safe mode, so nothing emails: a reset link won’t arrive here. Test accounts: <a href="#">ask our team</a> to set your password.</div><label>Email</label><input value="test.executive@example.test"><label>Password</label><div class="pw"><input type="password" placeholder="Password"><button class="btn g" style="margin-top:.2rem">Show</button></div><button class="btn"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Sign in</button></div>
+<div class="lbl">Change: failed sign-in keeps the form (email kept, password empty) and, in safe mode, points to our team instead of an email that never comes (R26).</div>
+</main></body></html>
