@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T22:00:18.645Z",
+ "at": "2026-12-10T22:03:28.869Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -4150,43 +4150,28 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (284-261210215952)",
+   "session": "PM task call (284-261210220229)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Member advocate, a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390: no sideways scroll, cards edge to edge at 390, brand SVG arrow icon, no emoji, no dialogs, all fo…, a new mockup with the changes the Editor (26) asked for: Words are plain. Change: the link (default blue on cream) and the 12px orange/grey caption text are low contrast; use t…, ",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/284/284-261210215501-1280.png design/mockups/284/284-261210215501-390.png design/mockups/284/284-261210215501.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 284 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390: no sideways scroll, cards edge to edge at 390, brand SVG arrow icon, no emoji, no dialogs, all four states drawn. Change: (1) password box needs Show/Hide (R30); (2) the 'Send me a reset link' link renders browser-default blue, use the brand link colour from css/; (3) draw the rendered admin page inside the admin shell with its command strip (R15), not a bare card, so the fix is judged on the real layout."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/284/284-261210215501-1280.png design/mockups/284/284-261210215501-390.png design/mockups/284/284-261210215501.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 284 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Words are plain. Change: the link (default blue on cream) and the 12px orange/grey caption text are low contrast; use the brand link colour and at least 4.5:1 for readable text. Also 'Wrong password' should read 'That email and password don't match' so it matches the real sign-in wording."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/284/284-261210215501-1280.png design/mockups/284/284-261210215501-390.png design/mockups/284/284-261210215501.html) for the simplicity veto and the brand's voice; record it: queue.py design 284 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/284/284-261210215501-1280.png design/mockups/284/284-261210215501-390.png design/mockups/284/284-261210215501.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 284 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-member",
-     "name": "Member advocate",
-     "ask": "Review the mockup (design/mockups/284/284-261210215501-1280.png design/mockups/284/284-261210215501-390.png design/mockups/284/284-261210215501.html) for the page as a member sees it; record it: queue.py design 284 review --role advocate-member --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/284/284-261210215501-1280.png design/mockups/284/284-261210215501-390.png design/mockups/284/284-261210215501.html) for the admin page as staff see it; record it: queue.py design 284 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff view: the after state shows a card, not the admin page they use. Show the Work queue in the admin shell (module nav, command strip) and, in the failure state, show a short reference of the failed route so staff can tell our team what failed."
     }
    ],
    "offered_utc": "",
@@ -10931,14 +10916,20 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (907-261210220003)",
-   "returned": "",
+   "session": "PM task call (907-261210220228)",
+   "returned": "Returned to the queue Dec 10, 22:01 UTC: PM task call (907-261210220003) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
-   "design_due": [],
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 907 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   },
@@ -10958,13 +10949,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (908-261210220008)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 10, 22:02 UTC: PM task call (908-261210220008) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -13688,33 +13679,6 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
-  },
-  {
-   "id": 1011,
-   "at_utc": "2026-12-10T21:43:05Z",
-   "gauge": "area:records",
-   "build": "",
-   "item": "Drafts: the drafter sees the ticket's why and source, so an alarm ticket's draft knows its alarm (help plan G13)",
-   "what": "Drafts: the drafter sees the ticket's why and source, so an alarm ticket's draft knows its alarm (help plan G13)",
-   "was": "task",
-   "why": "#864 'Alarm: W3 Sources and the place store stays down' carries its alarm key (source 'The system: an alarm (w3:offregion)') and the alarm's state in its why, but DraftCheck::prompt gives the drafter only the title, goal, Done when, scope and brief, so its drafts guessed between pf:nd:sources and w3:offregion and were returned (site-draft-864-r3).",
-   "source": "releases/help-plan.json G13; #628; #864",
-   "owner": "system · Project Manager",
-   "release": "draftcheck-g13-628.zip",
-   "ticket": "work",
-   "stage": "implementation",
-   "tier": null,
-   "build_brief": "",
-   "session": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 2,
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "late": false
   }
  ],
  "corrections": {
@@ -14084,6 +14048,18 @@
    "count": 684,
    "last_day": [
     {
+     "record": 6686,
+     "ticket": 908,
+     "kind": "incident",
+     "words": "R6: PM task call (908-261210220008) · task #908 · 2026-12-10 22:02 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 6676,
+     "ticket": 907,
+     "kind": "incident",
+     "words": "R6: PM task call (907-261210220003) · task #907 · 2026-12-10 22:01 UTC · claim held after the session ended · evidence:…"
+    },
+    {
      "record": 6656,
      "ticket": 955,
      "kind": "incident",
@@ -14190,18 +14166,6 @@
      "ticket": 51,
      "kind": "incident",
      "words": "R6: PM task call (51-261210212502) · task #51 · 2026-12-10 21:27 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 6494,
-     "ticket": 746,
-     "kind": "incident",
-     "words": "R6: PM task call (746-261210212501) · task #746 · 2026-12-10 21:27 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 6485,
-     "ticket": 690,
-     "kind": "incident",
-     "words": "R6: PM task call (690-261210212502) · task #690 · 2026-12-10 21:27 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -14227,10 +14191,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 2331,
+   "agent": 2349,
    "escalation": 96,
-   "substitution": 503,
-   "person": 246,
+   "substitution": 505,
+   "person": 247,
    "governance": 116
   },
   "agent_share": 0.796,
@@ -14341,10 +14305,10 @@
    },
    {
     "day": "2026-12-10",
-    "agent": 2064,
+    "agent": 2082,
     "escalation": 96,
-    "substitution": 235,
-    "person": 35,
+    "substitution": 237,
+    "person": 36,
     "governance": 107
    }
   ],
@@ -14431,10 +14395,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2072,
+    "agent": 2090,
     "escalation": 46,
-    "substitution": 344,
-    "person": 94,
+    "substitution": 346,
+    "person": 95,
     "governance": 56
    },
    {
@@ -14832,10 +14796,10 @@
    {
     "day": "2026-12-10",
     "role": "Project Manager",
-    "agent": 1878,
+    "agent": 1896,
     "escalation": 46,
-    "substitution": 161,
-    "person": 26,
+    "substitution": 163,
+    "person": 27,
     "governance": 49
    },
    {
@@ -14885,6 +14849,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 864,
+    "at_utc": "2026-12-10T22:01:56Z",
+    "who": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
+    "step": "answer",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 1011,
+    "at_utc": "2026-12-10T22:01:56Z",
+    "who": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1010,
     "at_utc": "2026-12-10T21:54:44Z",
@@ -15045,20 +15023,6 @@
     "who": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
     "step": "result",
     "role": "System Architect"
-   },
-   {
-    "ticket": 921,
-    "at_utc": "2026-12-10T21:03:52Z",
-    "who": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
-    "step": "release",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 921,
-    "at_utc": "2026-12-10T21:03:52Z",
-    "who": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
-    "step": "result",
-    "role": "Project Manager"
    }
   ]
  }
