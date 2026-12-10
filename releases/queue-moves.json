@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-   "id": 218,
-   "ask": "For the Release & QA Lead (0179's 11-28 note: a check that can't judge a release is its diagnosis): release #410 (company-identity-2.zip) has sat 'staged, waits for a person' since 2026-12-03 22:20 UTC. Its before-and-after was re-run at 01:30-01:40 UTC (runs 47243252542 and 47244811015, one at a time) and passed (site-audit/results/beforeafter/410.json, verdict pass, 10faf84d), but the release record never took the new verdict. Its claims on app/admin/manifests.php, DataMove.php and staging-tables.php now block #286 (site batch path, CFO-passed), #282 and the next releases. Needed: the site takes the passing verdict (or says why not) and publishes #410.",
-   "n": 985,
-   "at": "2026-12-04T02:23:07Z"
-  },
-  {
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "what": "The PM calls a session for one task: Task Brief, pm-task dispatch, pm-task.yml, results on the ticket (0182 release 2)",
    "record": {
@@ -4316,7 +4309,15 @@
    },
    "n": 1384,
    "at": "2026-12-10T00:36:27Z"
+  },
+  {
+   "session": "PM task call (21-261210003502)",
+   "id": 21,
+   "scope": "app/lib/VendorDefaultAccount.php, app/lib/VendorBills.php::toQuickBooks,settingsCard, faq.md",
+   "build_brief": "app/lib/VendorDefaultAccount.php (new): vendorAccount(pdo, name): [id,label]|null. Real API: QuickBooksPay::call(PDO,method,path,?body,array query,requestId) returns decoded JSON array, throws RuntimeException; QuickBooksPay::query() is private, so use call(pdo,'GET','query',null,['query'=>\"select * from Vendor where DisplayName = '...'\"]) with the name cleaned as createBill does (strip : and \", max 100, quotes escaped). Read the vendor's default expense account only from the field the sandbox returns (QuickBooks's Vendor API may expose none; candidates unconfirmed): none = null. If found, call(pdo,'GET','account/<id>') and require Active; label 'number \u00b7 name'. Mock env returns a fixed pair; any Throwable = null (read-only). app/lib/VendorBills.php::toQuickBooks: inside the withEnv closure ask the helper first, else self::account($pdo); createBill reads only [0] and [1] of the array (id, label), so passing [id,label] is safe and QuickBooksPay.php stays untouched; event text says vendor's own or the setting. ::settingsCard: one line saying a vendor's own category is used first. faq.md: R16 entry. Test the apply session adds: tools/order-tests/m1b.php (mock: vendor pair first, null falls back to setting, error falls back). Follow-up, not in this scope: the 'Posts to' note on the Vendor line is in admin/client-order.php (large, line ~778), and 'Done when' (sandbox shows the field) needs a person's sandbox check.",
+   "n": 1385,
+   "at": "2026-12-10T00:36:39Z"
   }
  ],
- "last_n": 1384
+ "last_n": 1385
 }
