@@ -3,14 +3,6 @@
   {
    "session": "PM task call (224-261210182503)",
    "id": 224,
-   "scope": "website/api/search.php, website/js/search-panel.js",
-   "build_brief": "website/api/search.php (the ?removed= branch, ~l.68-71; suggest branch): the staff id reaches SuggestionFlags::remove only when the request is a POST and its token field 'csrf' matches $_SESSION['csrf_token'] by hash_equals; a GET or a bad token still counts the visitor's \u00d7 (null staff, as now), never blocks. The suggest reply gives can_teach staff the session token as 'csrf' (create it if empty, as ai-assist.php does), and session_write_close stays after it. Response::requireCsrf reads only the header, which sendBeacon can't set, so compare the field inline. website/js/search-panel.js (~l.1175, the sendBeacon of removed=): send a POST with the token (FormData field csrf, kept from the last suggest reply's csrf) instead of a bare URL; a visitor has no token and still counts. Test: the apply session adds tools/search-tests/ a PHP-lint/source check that removed-with-staff needs POST+token and a GET with a staff session passes null staff. Follow-up, not here: other staff GET actions on search.php, if any.",
-   "n": 2747,
-   "at": "2026-12-10T18:28:57Z"
-  },
-  {
-   "session": "PM task call (224-261210182503)",
-   "id": 224,
    "record": {
     "kind": "files",
     "body": "website/api/search.php, website/js/search-panel.js",
@@ -4223,7 +4215,19 @@
    },
    "n": 3146,
    "at": "2026-12-10T20:02:27Z"
+  },
+  {
+   "session": "PM task call (628-261210195640)",
+   "id": 628,
+   "record": {
+    "kind": "end",
+    "body": "verify ended: fail",
+    "role": "PM task call",
+    "cost_usd": 0.3
+   },
+   "n": 3147,
+   "at": "2026-12-10T20:02:30Z"
   }
  ],
- "last_n": 3146
+ "last_n": 3147
 }
