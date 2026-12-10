@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5kee2p5XsJsxGoy6Rs)",
-   "id": 618,
-   "record": {
-    "kind": "release",
-    "body": "Release 1 Live: #479 queue-review-1.zip, synced and byte-matched (Sync 2026-12-10 07:45 UTC). States only: Under review (exempt: release in flight, Resolution waiting for Jason, Critical, the draft loop), Consolidated into #N, retired (hidden, kept), each with Undo; migration 2026-12-10_queue_review.sql (columns only). Tests: tools/queue-review-tests/queue_review_db.php all pass on MariaDB. Left for release 2: TeamRunner::pick honours the pause (file claimed by #628).",
-    "role": "Builder"
-   },
-   "n": 1759,
-   "at": "2026-12-10T07:46:25Z"
-  },
-  {
    "id": 618,
    "record": {
     "kind": "start",
@@ -4294,7 +4283,18 @@
    },
    "n": 2158,
    "at": "2026-12-10T16:51:54Z"
+  },
+  {
+   "session": "PM task call (42-261210164725)",
+   "id": 42,
+   "record": {
+    "kind": "result",
+    "body": "Code: live mirror has DbCopies::writesData (DbCopies.php:77) used at DbUpdates.php:77,117,171, so a data file is cleared only by its db_updates_log entry. 0162 note present (decisions/0162 line 77, release #490 live 2026-12-10 10:07 UTC; live-read/queue.json release 490 status live). Bench: tools/migration-tests/bench_284.php exists but could not run here (needs a MySQL connection; Database connection failed), so #284 case run on the bench is not shown by this call; needs a bench job with a database.",
+    "role": "PM task call"
+   },
+   "n": 2159,
+   "at": "2026-12-10T16:51:56Z"
   }
  ],
- "last_n": 2158
+ "last_n": 2159
 }
