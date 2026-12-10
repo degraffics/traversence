@@ -3,16 +3,6 @@
   {
    "id": 297,
    "record": {
-    "kind": "start",
-    "body": "Batch msgbatch_01NykS1nsMHeUUDtdUqFEVob submitted. Model(s): claude-sonnet-5-5. Jobs: rqa-t4-agents-live-r0-recheck. Estimated cost: $0.07 (--max-usd 3.00)."
-   },
-   "session": "Release & QA Engineering Lead (Tier 4, system agent, batch)",
-   "n": 1012,
-   "at": "2026-12-04T02:57:52Z"
-  },
-  {
-   "id": 297,
-   "record": {
     "kind": "result",
     "body": "Batch msgbatch_01NykS1nsMHeUUDtdUqFEVob ended 2026-12-04T02:59:16.844582+00:00. Cost for this ticket's jobs: $0.0623. BLANK: 0.\nOutput: research/ai-results/0182-releases/rqa-r0/rqa-t4-agents-live-r0-recheck.md.\n[rqa-t4-agents-live-r0-recheck] VERDICT: CHANGES\n\nPass:\n- TeamRunner::tick: the `array_slice(self::sessionAsks($pdo), 0, 10)` cap resolves finding 1, and the test 'a backlog of asks: 10 a run at most' covers it. The lock is released in finally, and `$busy` stops re-entry.\n- TeamRunner::pick($only, $answered) and QueueDispatch::record: a person's answer ($kind === 'answer') clears that ticket from the hour's gap, and the test checks pick without and with `answered`. This resolves finding 2.\n- Finding 3: the Tier 4 verdict body (\"Tier 4 verdict, <role> (run #n, TeamRunner <step>)\") does not match the reader in Releases::tier4R"
    },
@@ -4294,7 +4284,18 @@
    },
    "n": 1411,
    "at": "2026-12-10T00:45:58Z"
+  },
+  {
+   "session": "PM task call (372-261210004505)",
+   "id": 372,
+   "record": {
+    "kind": "start",
+    "body": "collect: naming functions for StagingSync",
+    "role": "PM task call"
+   },
+   "n": 1412,
+   "at": "2026-12-10T00:46:03Z"
   }
  ],
- "last_n": 1411
+ "last_n": 1412
 }
