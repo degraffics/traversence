@@ -4,17 +4,6 @@
    "session": "PM task call (769-261210201501)",
    "id": 769,
    "record": {
-    "kind": "files",
-    "body": "none changed",
-    "role": "PM task call"
-   },
-   "n": 3216,
-   "at": "2026-12-10T20:16:18Z"
-  },
-  {
-   "session": "PM task call (769-261210201501)",
-   "id": 769,
-   "record": {
     "kind": "result",
     "body": "Gate filled: goal, done-when, adr 0180,0182. Searched decisions/0180-0182, handoffs/session-manager.md, session-jobs, queue-moves.",
     "role": "PM task call"
@@ -4238,7 +4227,15 @@
    },
    "n": 3615,
    "at": "2026-12-10T21:21:22Z"
+  },
+  {
+   "session": "PM task call (920-261210212003)",
+   "id": 920,
+   "scope": "app/lib/ControlAlarms.php::tick, app/lib/Releases.php::fromGit,fromGitLocked,lastLooked",
+   "build_brief": "Alarm 'Releases keeps flapping' is rel:job:quiet (ControlAlarms::tick, ~l.1319): raised when git_seen_job (Releases::lastLooked) is >30 min old, cleared when it looks again; flaps >= control_fix_tries/day (SystemTickets, 0171 \u00a77 note).\nCause in code: fromGit returns at the tv_rel_git lock ('Another check is taking builds') before fromGitLocked writes any look, so a job run that loses the lock to the ping or Check for builds records nothing; and the watch reads only the 'job' look, ignoring the ping's and hand's looks that did reach git.\nReleases.php::fromGit,fromGitLocked: when the lock is busy, count it as a look (the holder is looking right now): write git_seen_job with at=now and why='another check held the lock'; keep the -1 GitHub-didn't-answer case as is.\nReleases.php::lastLooked: unchanged output shape; add a helper/field so the watch can take the newest successful look from any source (found >= 0).\nControlAlarms::tick: raise rel:job:quiet only when the newest successful look of ANY source is >30 min old; clear when any looks; words still name the job's last look.\nNot changed: thresholds, SystemTickets close rule (closes itself after a day without a raise).\nTest (apply session adds tools/release-watch-tests/test_job_quiet_flap.py): lock-busy run stamps a look; a recent ping look keeps rel:job:quiet cleared; a 31-min-stale look of all sources raises once; look again clears; no new raise in 24 h so the ticket closes.\nFollow-up: if the real cause is the releases_tick cron line being stopped (Scheduler), the live read of its log decides; not settled here.",
+   "n": 3616,
+   "at": "2026-12-10T21:21:28Z"
   }
  ],
- "last_n": 3615
+ "last_n": 3616
 }
