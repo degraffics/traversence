@@ -1,131 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5iC3aHT6oeNnvJojrW)",
-   "id": 628,
-   "record": {
-    "kind": "result",
-    "body": "Help intake round 3 (handoffs/help-intake-2026-12-10-r3.md, releases/help-plan.json round3; in main, PR #2203 f9ef697d). 27 tickets with open help at 19:42 UTC: 9 scope calls that asked before #510 (G17's cause past #512's list), 4 'site unreachable' that were the live read's 0-ticket exit (PR #2193), 3 stale drafts before G15, 1 verify with no bench DB (#42), 5 draft-check escalations that were the pipeline's (9 of their 10 counted checks: references not carried, a file another release moved, 'none' parsed as a question), 2 wait on the nightly pass (G7), 1 own work (#372), #21 (Jason's sandbox keys, G21), #22 (G8). Cleared 21 by 'Escalation done' results (moves to 3118; the calls' own questions stay open; #6 back to Building, its zip never reached main). New groups in order: G22 draft check counts the pipeline's redrafts (Tier 4 COO/CTO, carries out ruling G3), G23 apply brief: update a test that asserts replaced code (#372), G24 release move before the zip is in main (#6), G25 live-read reader fault posted as site-unreachable. G18 gains #218, 265, 41, 456, 803, 804; G19 gains #755.",
-    "role": "Session"
-   },
-   "n": 3121,
-   "at": "2026-12-10T19:58:13Z"
-  },
-  {
-   "session": "PM task call (85-261210200007)",
-   "id": 85,
-   "record": {
-    "kind": "start",
-    "body": "scope call: filling goal, done-when, adr",
-    "role": "PM task call"
-   },
-   "n": 3122,
-   "at": "2026-12-10T20:00:58Z"
-  },
-  {
-   "session": "PM task call (113-261210200001)",
-   "id": 113,
-   "record": {
-    "kind": "start",
-    "body": "scope call: gate fill",
-    "role": "PM task call"
-   },
-   "n": 3123,
-   "at": "2026-12-10T20:01:01Z"
-  },
-  {
-   "session": "PM task call (42-261210195642)",
-   "id": 42,
-   "record": {
-    "kind": "start",
-    "body": "verify #42",
-    "role": "PM task call"
-   },
-   "n": 3124,
-   "at": "2026-12-10T20:01:08Z"
-  },
-  {
-   "session": "PM task call (85-261210200007)",
-   "id": 85,
-   "goal": "Fix the accessibility gap in the launch plan's 'Visitor front end' item C.6: contrast fails on 59 of 124 public views (#8A7355 meta text, the #B45309 '\u203a') and focus is invisible in 'Town or ZIP' (location-scope.js:249). Serves R5's standing standard of a fully functional, user-friendly platform at launch and brand.md \u00a74's accessibility standard (research/launch-plan-jan1-2026-11-26.md row 84 and \u00a7",
-   "n": 3125,
-   "at": "2026-12-10T20:01:14Z"
-  },
-  {
-   "session": "PM task call (85-261210200007)",
-   "id": 85,
-   "done_when": "Standard text on the public views, including the former #8A7355 meta text and the '\u203a', meets 4.5:1 against the #EFE3C8 canvas (brand.md \u00a74), and 'Town or ZIP' (location-scope.js) shows a visible focus ring in an active system token (#C85A17, #92BEA5 or #7D6B8D); confirmed by the page-audit contrast and focus check on live.",
-   "n": 3126,
-   "at": "2026-12-10T20:01:16Z"
-  },
-  {
-   "session": "PM task call (85-261210200007)",
-   "id": 85,
-   "adrs": [
-    "0058",
-    "0181"
-   ],
-   "n": 3127,
-   "at": "2026-12-10T20:01:18Z"
-  },
-  {
-   "session": "PM task call (85-261210200007)",
-   "id": 85,
-   "record": {
-    "kind": "result",
-    "body": "Goal, Done when, adr 0058,0181 set. Searched decisions/ (no 4.5:1 rule outside brand.md \u00a74 line 154), faq.md, launch plan \u00a74 C.6 and row 84. Note: 0058 has no contrast text; 0181 is the Launch Checklist authority. No checklist item names a11y explicitly; goal cites R5 standing standard.",
-    "role": "PM task call"
-   },
-   "n": 3128,
-   "at": "2026-12-10T20:01:20Z"
-  },
-  {
-   "session": "PM task call (85-261210200007)",
-   "id": 85,
-   "record": {
-    "kind": "end",
-    "body": "scope done",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 3129,
-   "at": "2026-12-10T20:01:22Z"
-  },
-  {
-   "session": "PM task call (42-261210195642)",
-   "id": 42,
-   "record": {
-    "kind": "result",
-    "body": "Verify pass. Bench: tools/migration-tests/bench_284.php against traverse-3way-sync/sync-app: 4/4 ok (data file with existing table stays notrun, inserts ran, own db_updates_log entry ok+same hash, safe twice). Mirror: sync-app/lib/DbUpdates.php (writesData -> notrun, ranAlready false for data, 1050/1060/1061/1091 catch skips data files) and DbCopies::writesData present. 0162 has the 2026-12-10 note (decisions/0162*.md). Live: release #490 live 2026-12-10T10:07:03Z (live-read/ticket.json); byte_check line empty there (not shown). No sandbox check written for #42.",
-    "role": "PM task call"
-   },
-   "n": 3130,
-   "at": "2026-12-10T20:01:25Z"
-  },
-  {
-   "session": "PM task call (42-261210195642)",
-   "id": 42,
-   "record": {
-    "kind": "end",
-    "body": "verify done: pass",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 3131,
-   "at": "2026-12-10T20:01:27Z"
-  },
-  {
-   "session": "PM task call (370-261210195640)",
-   "id": 370,
-   "record": {
-    "kind": "start",
-    "body": "verify start",
-    "role": "PM task call"
-   },
-   "n": 3132,
-   "at": "2026-12-10T20:01:30Z"
-  },
-  {
    "session": "PM task call (113-261210200001)",
    "id": 113,
    "goal": "Protects marketplace revenue and the money Traversence is liable for: no seller can sell, and checkout can't run for real, on unreviewed legal text; the attorney-reviewed Terms and Seller Agreement are what the acceptance log records (research/launch-plan-jan1-2026-11-26.md \u00a74 F.7; decisions/0142 \u00a71, \u00a72; 0181 \u00a71 gate 5, money)",
@@ -4262,7 +4137,94 @@
    },
    "n": 3520,
    "at": "2026-12-10T21:03:43Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 921,
+   "adr": "0182",
+   "n": 3521,
+   "at": "2026-12-10T21:03:52Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 921,
+   "take": true,
+   "n": 3522,
+   "at": "2026-12-10T21:03:52Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 921,
+   "stage": "building",
+   "note": "Built by its plan (releases/help-plan.json, the CEO's dispatch of 2026-12-10 ~20:05 UTC): its release is live",
+   "n": 3523,
+   "at": "2026-12-10T21:03:52Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 921,
+   "release": "release-watch-g21b-628.zip",
+   "n": 3524,
+   "at": "2026-12-10T21:03:52Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 924,
+   "adr": "0182",
+   "n": 3525,
+   "at": "2026-12-10T21:03:52Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 924,
+   "take": true,
+   "n": 3526,
+   "at": "2026-12-10T21:03:52Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 924,
+   "stage": "building",
+   "note": "Built by its plan (releases/help-plan.json, the CEO's dispatch of 2026-12-10 ~20:05 UTC): its release is live",
+   "n": 3527,
+   "at": "2026-12-10T21:03:52Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 924,
+   "release": "draftcheck-g22-628.zip",
+   "n": 3528,
+   "at": "2026-12-10T21:03:52Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 925,
+   "adr": "0182",
+   "n": 3529,
+   "at": "2026-12-10T21:03:52Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 925,
+   "take": true,
+   "n": 3530,
+   "at": "2026-12-10T21:03:52Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 925,
+   "stage": "building",
+   "note": "Built by its plan (releases/help-plan.json, the CEO's dispatch of 2026-12-10 ~20:05 UTC): its release is live",
+   "n": 3531,
+   "at": "2026-12-10T21:03:52Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
+   "id": 925,
+   "release": "taskcall-g24-g25-628.zip",
+   "n": 3532,
+   "at": "2026-12-10T21:03:52Z"
   }
  ],
- "last_n": 3520
+ "last_n": 3532
 }
