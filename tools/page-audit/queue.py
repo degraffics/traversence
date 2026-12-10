@@ -47,6 +47,10 @@ No release per move. New work is a ticket first.
     python3 tools/page-audit/queue.py consolidate <id> <new id>         # "Consolidated into #N": closed, History kept; retired (hidden, never
                                                                         # deleted) when #N is done (#618; Jason, 2026-12-09: "Retire them, don't delete")
     python3 tools/page-audit/queue.py unconsolidate <id>                # its Undo; unretire <id> puts a retired one back open
+    python3 tools/page-audit/queue.py new … --replaces 12,34            # #618 release 2: a new ticket issued with the tickets it replaces
+                                                                        # (each Consolidated into it in the same move; one in flight is kept)
+    python3 tools/page-audit/queue.py apply-review <ticket> <plan.json> # #618 release 2: the reviewed apply (its plan on main, by its sha1;
+                                                                        # safe twice); undo-review <ticket> <key> is its Undo
     python3 tools/page-audit/queue.py list                              # the moves on main, newest last
 
 <id> is the ticket's number on the queue (https://traversence.com/admin/config/control#cb-wq), or --what "<exact title>".
@@ -93,6 +97,10 @@ def move_of(a):
             n['due_on'] = a.due
         if a.done_when:
             n['done_when'] = a.done_when
+        if not a.type and not (a.goal or '').strip():   # item 10 (5) (#618): a new ticket names its goal (the session way's is its intake plan's)
+            raise SystemExit('A new ticket names its goal: --goal "<its Launch Checklist item, a live harm, the revenue goal or the money it protects>".')
+        if a.replaces:   # #618: the tickets it replaces, consolidated into it in the same move
+            n['replaces'] = [int(x.strip().lstrip('#')) for x in a.replaces.split(',') if x.strip()]
         if a.type:   # the session way: through the intake's own path on the site (TicketIntake::fromSession)
             n['type'] = a.type
             n['words'] = (a.words or a.why)[:20000]
@@ -223,6 +231,20 @@ def move_of(a):
         m['consolidate'] = int(a.arg.lstrip('#'))
     elif a.cmd in ('unconsolidate', 'unretire'):   # #618's Undo
         m[a.cmd] = True
+    elif a.cmd == 'apply-review':   # #618 release 2: the plan on main, applied only as reviewed (its sha1)
+        path = os.path.relpath(os.path.abspath(a.arg or ''), checkout.DOCS)
+        if not re.fullmatch(r'research/ai-results/[a-z0-9-]+/apply[a-z0-9-]*\.json', path):
+            raise SystemExit('Name the plan: research/ai-results/<folder>/apply.json (committed on main).')
+        import hashlib, subprocess
+        subprocess.run(['git', '-C', checkout.DOCS, 'fetch', '-q', 'origin', 'main'], capture_output=True)
+        r = subprocess.run(['git', '-C', checkout.DOCS, 'show', 'origin/main:' + path], capture_output=True)   # its bytes as on main (the site's sha1)
+        if r.returncode != 0:
+            raise SystemExit('The plan isn\'t on main yet: merge it first (the site reads it from main).')
+        m['apply_review'] = {'path': path, 'sha1': hashlib.sha1(r.stdout).hexdigest()}
+    elif a.cmd == 'undo-review':
+        if not re.fullmatch(r'[a-z0-9-]{3,40}', a.arg or ''):
+            raise SystemExit('Name the apply to undo by its key (e.g. 618-r2).')
+        m['undo_review'] = a.arg
     elif a.cmd == 'unhold':
         m['unhold'] = (a.note or '')[:300]
         a.note = ''
@@ -267,7 +289,8 @@ LEVELS = ['critical', 'urgent', 'due', 'routine']   # the queue's priority level
 
 def main(argv=None):
     p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
-    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire'])
+    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review', 'undo-review'])
+    p.add_argument('--replaces', help='new: the tickets it replaces (12,34), each consolidated into it (#618)')
     p.add_argument('--type', choices=['issue', 'idea', 'rules', 'report'])
     p.add_argument('--words')
     p.add_argument('--ref', action='append')

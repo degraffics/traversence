@@ -57,6 +57,30 @@ routine; none Critical), 63 already done (evidence), 77 no longer needed (why), 
 4. Step 4: a new ticket names its goal and passes the duplicate check (R3/R20; `GaugeTasks::add` / `TicketIntake`).
 Any bound (how similar is a duplicate, how many moves at once) is a Thresholds setting suggested for Tier 4 on #618.
 
+## Release 2: sent (queue-review-2.zip, built on Sync 2026-12-10 08:00 UTC; builder session_01CXLi5jJZWjYzTVUmYXAnbC)
+
+- `QueueReview::apply` (the reviewed apply): reads its plan from main (`research/ai-results/618-queue-review/apply.json`, by
+  its sha1) when a queue move asks (`queue.py apply-review 618 research/ai-results/618-queue-review/apply.json`). The tables
+  copied first (DbCopies, 0162); Under review only while it runs; per group: an in-flight anchor kept (plan, drafts, review
+  untouched) or a new ticket issued (title, goal, Done when, level, tier, due, lane through RETIRED_LANES, the brief as a
+  record) and the old ones consolidated; done only with a live cited release; retired as History; kept. Any ticket exempt at
+  apply time (a release in flight, the draft loop, a Resolution waiting, Critical) is kept, with why. Clearing: closed
+  tickets' open proposals settled and asks answered with the reason; on open ones the older of repeated asks/proposals and
+  claims silent past QueueDispatch::SILENT_MINUTES. Restock: lane, then the gate (dispatch with no agent step during the
+  apply: `QueueReview::$applying`), in item 8's order. Safe twice (`control_queue_apply`, one row per step); Undo:
+  `queue.py undo-review 618 618-r2` (each ticket back from its row before; issued ones withdrawn, kept).
+- `TeamRunner::pick` skips state `review`. `new` moves: `replaces` (consolidated in the same move), a plain move names its
+  goal, the same title as an open ticket isn't made twice (`QueueReview::duplicates`; the intake flags it as `dup`).
+- The plan: `tools/queue-review-tests/build_apply.py` applies the CEO's move 1764 to proposals.json: 67 new, 9 anchored,
+  354 consolidated, 44 done, 79 retired, 139 kept (625). Seven "already done" were kept because their cited release isn't
+  live (#215 #405, #274/#275 #408, #298 #426, #603/#646 #440, #273 none named): listed in apply.json's problems.
+- Tests: `php tools/queue-review-tests/queue_review_apply_db.php <app>` (all pass), release 1's queue_review_db (all pass),
+  queue_truth_db, dispatch (47/4) and silence (44/5) the same as the live baseline. A bench run of the real plan on the
+  exported 625 tickets: the tally equals `expect`, twice the same, Undo back.
+- **Suggest for Tier 4 on #618 (Thresholds):** how similar a different title may be before it's a duplicate (today: only the
+  same title, folded), and how many moves at once (the apply runs as one move, resumable).
+- Next after Live: the apply move, then a live read (`queue-review`) comparing the counts with `expect` and the anchors' plans.
+
 ## What the system learned
 
 - The admin data API's `rows` returns only `_pk`, a label column picked by name (else the first string column: `tz` for
