@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1009-261211022513)",
-   "id": 1009,
-   "record": {
-    "kind": "question",
-    "body": "Does #865 change a page (0180 design-before-build note, queue move 25)? Its words only say the LoC pre-flight line is not ready: a service/data fix needs no mockup; a page change needs one from the UI/UX designer (27). The Project Manager (8) decides at Planning. #865's own record isn't in releases/queue-moves.json, so its original cause is unread.",
-    "role": "PM task call"
-   },
-   "n": 6192,
-   "at": "2026-12-11T02:31:03Z"
-  },
-  {
    "session": "PM task call (1041-261211022517)",
    "id": 1041,
    "record": {
@@ -4162,7 +4151,15 @@
    },
    "n": 6591,
    "at": "2026-12-11T02:43:54Z"
+  },
+  {
+   "session": "PM task call (972-261211024005)",
+   "id": 972,
+   "scope": "app/admin/control-console.php, app/lib/TeamContent.php, app/lib/crawler/AutoImport.php, app/lib/TeamRoster.php, app/lib/HelpFind.php, app/lib/Identity.php",
+   "build_brief": "Wording only; lane slugs (it-manager, retired to release-qa-lead per TeamRoster::RETIRED_LANES) stay, since stored tickets use them.\ncontrol-console.php: TV_WQ_LANE_AREA (l.1728) and the role map (l.1708): drop the 'IT Manager' label so the lane reads Release & QA Engineering Lead (Data & Trust Governance Lead where its data/privacy territory applies); keep the l.1741 and l.1988 slug handling.\nTeamRoster.php: label map (l.217) 'it-manager' => 'Release & QA Engineering Lead'; comment l.153 names the V12 roles.\nTeamContent.php (header l.8, out_scope l.81, l.87), AutoImport.php (l.609), HelpFind.php (l.130), Identity.php (l.296): comments and out_scope text say Release & QA Engineering Lead / Data & Trust Governance Lead, not IT Manager.\nLeft out (follow-up): TeamRunner, Releases, Preflight (STALL_OWNER), BeforeAfter, SiteHealth, TaskCall, ItManager.php names and the faq mentions; they are behaviour or data strings, not the roster/lane display the done-when names.\nTest the apply session adds: tools/ test that git-greps the named files for no 'IT Manager' text and checks TeamRoster label and TV_WQ lane label resolve to Release & QA Engineering Lead; run php -l on each file.",
+   "n": 6592,
+   "at": "2026-12-11T02:43:57Z"
   }
  ],
- "last_n": 6591
+ "last_n": 6592
 }
