@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `fastlane-1014.zip` | ec77d13 Sync: 2026-12-10 22:21 UTC | pending |  | `app/lib/AiClient.php`, `app/lib/TeamRunner.php` | Fast lane back for ticket drafts (#1014), built on Sync: 2026-12-10 22:21 UTC Sent through git (releases/inbox). |
 | `order-partials.zip` | e1cb96b Sync: 2026-12-10 22:01 UTC | pending |  | `app/ui/order-files.php`, `app/ui/order-sections-css.php`, `app/ui/order-shipping.php`, `website/admin/client-order.php` | G10: client-order.php's Files & versions and Shipping & manifests sections into partials, nothing renders differently; built on Sync: 2026-12-10 22:01 UTC Sent through git (releases/inbox). |
 | `draftcheck-g13-628.zip` | ea5531f Sync: tell the live site when a Sync commit lands (Traversence help plan G27, #996) (#12) | pending |  | `app/lib/DraftCheck.php` | G13: DraftCheck prompt; built on Sync: 2026-12-10 21:11 UTC (dc0bb81) Sent through git (releases/inbox). |
 | `release-watch-g26-g27-628.zip` | dc0bb81 Sync: 2026-12-10 21:11 UTC | pending |  | `app/lib/BeforeAfter.php`, `app/lib/ReleaseWatch.php`, `website/api/releases-pull.php` | G26, G27: ReleaseWatch, BeforeAfter, releases-pull.php; built on Sync: 2026-12-10 21:11 UTC (dc0bb81) Sent through git (releases/inbox). |
