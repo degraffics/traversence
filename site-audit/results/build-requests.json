@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T01:32:00.490Z",
+ "at": "2026-12-11T01:33:14.828Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -271,6 +271,14 @@
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-11T01:00:05Z",
+   "at_utc": "2026-11-25T01:18:19Z"
+  },
+  {
+   "id": 46,
+   "what": "Attach a document to a task",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T01:32:44Z",
    "at_utc": "2026-11-25T01:18:19Z"
   },
   {
@@ -1628,22 +1636,22 @@
    "was": "task",
    "why": "Jason: a task can link governance docs and ADRs, the md files as references",
    "source": "handoffs/task-adrs.md (Attach a decision, the same pattern)",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (46-261211013001)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 01:32 UTC: PM task call (46-261211013001) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
-   "late": true
+   "offered_utc": "2026-12-11T01:32:44Z",
+   "late": false
   },
   {
    "id": 47,
@@ -4754,33 +4762,43 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (618-261211013002)",
-   "returned": "Returned to the queue Dec 10, 22:53 UTC: PM task call (618-261210225001) was silent on it.",
+   "session": "PM task call (618-261211013245)",
+   "returned": "Returned to the queue Dec 11, 01:32 UTC: PM task call (618-261211013002) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 PNGs and HTML: components and brand CSS fit, no sideways scroll at 390, states 0-4 drawn. Change: …, a design review from the Simplicity Guardian (15), a new mockup with the changes the Editor (26) asked for: Rows' secondary lines (Replaces, Retires when..., tile captions) render",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Business owner advocate, a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390 PNGs and HTML: components and brand CSS fit, no sideways scroll at 390, states 0-4 drawn. Change: (1) State 4 draws the empty message and loading skeleton bars together; split into two separate states (loading, empty). (2) Ticket's words name Goal -> project -> ticket on the queue page; the mockup draws no goal/project grouping. Draw it."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/618/618-261211013002-1280.png design/mockups/618/618-261211013002-390.png design/mockups/618/618-261211013002.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 618 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
      "role": "cognitive-load",
      "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/618/618-261210204021-1280.png design/mockups/618/618-261210204021-390.png design/mockups/618/618-261210204021.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 618 review --role cognitive-load --verdict pass|changes"
+     "ask": "Review the mockup (design/mockups/618/618-261211013002-1280.png design/mockups/618/618-261211013002-390.png design/mockups/618/618-261211013002.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 618 review --role cognitive-load --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Rows' secondary lines (Replaces, Retires when..., tile captions) render small and low-contrast at 390; raise to at least 13px with darker colour. Reword 'Nothing is Under review' to 'No tickets are waiting for review'."
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/618/618-261211013002-1280.png design/mockups/618/618-261211013002-390.png design/mockups/618/618-261211013002.html) for the simplicity veto and the brand's voice; record it: queue.py design 618 review --role editorial-director --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: New ticket rows show level and owner but not the Goal or Done when the ticket requires; show Goal (and its project) on each new row or its group header so staff see them without opening. Also draw how a retired old ticket looks once its new ticket is confirmed done."
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/618/618-261211013002-1280.png design/mockups/618/618-261211013002-390.png design/mockups/618/618-261211013002.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 618 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-business-owner",
+     "name": "Business owner advocate",
+     "ask": "Review the mockup (design/mockups/618/618-261211013002-1280.png design/mockups/618/618-261211013002-390.png design/mockups/618/618-261211013002.html) for the page as a business owner sees it; record it: queue.py design 618 review --role advocate-business-owner --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/618/618-261211013002-1280.png design/mockups/618/618-261211013002-390.png design/mockups/618/618-261211013002.html) for the admin page as staff see it; record it: queue.py design 618 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -14746,8 +14764,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1044-261211013005)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 01:32 UTC: PM task call (1044-261211013005) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -15128,8 +15146,26 @@
    }
   ],
   "untyped": {
-   "count": 823,
+   "count": 826,
    "last_day": [
+    {
+     "record": 8524,
+     "ticket": 618,
+     "kind": "incident",
+     "words": "R6: PM task call (618-261211013002) · task #618 · 2026-12-11 01:32 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 8517,
+     "ticket": 46,
+     "kind": "incident",
+     "words": "R6: PM task call (46-261211013001) · task #46 · 2026-12-11 01:32 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 8512,
+     "ticket": 1044,
+     "kind": "incident",
+     "words": "R6: PM task call (1044-261211013005) · task #1044 · 2026-12-11 01:32 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 8501,
      "ticket": 960,
@@ -15231,24 +15267,6 @@
      "ticket": 811,
      "kind": "incident",
      "words": "R6: PM task call (811-261211010501) · task #811 · 2026-12-11 01:07 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 8357,
-     "ticket": 812,
-     "kind": "incident",
-     "words": "R6: PM task call (812-261211010502) · task #812 · 2026-12-11 01:07 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 8352,
-     "ticket": 986,
-     "kind": "incident",
-     "words": "R6: PM task call (986-261211010502) · task #986 · 2026-12-11 01:07 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 8336,
-     "ticket": 718,
-     "kind": "incident",
-     "words": "0182: PM task call (718-261211010024) · task #718 · 2026-12-11 01:02 UTC · its check failed or it gave no verdict: two …"
     }
    ]
   },
@@ -15274,13 +15292,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 3485,
+   "agent": 3498,
    "escalation": 96,
    "substitution": 514,
    "person": 256,
    "governance": 120
   },
-  "agent_share": 0.851,
+  "agent_share": 0.852,
   "days": [
    {
     "day": "2026-11-28",
@@ -15388,7 +15406,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 507,
+    "agent": 520,
     "escalation": 0,
     "substitution": 0,
     "person": 2,
@@ -15478,7 +15496,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 3218,
+    "agent": 3231,
     "escalation": 46,
     "substitution": 355,
     "person": 102,
@@ -15951,7 +15969,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 503,
+    "agent": 516,
     "escalation": 0,
     "substitution": 0,
     "person": 2,
