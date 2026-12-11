@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (46-261211022540)",
-   "id": 46,
-   "record": {
-    "kind": "start",
-    "body": "plan step",
-    "role": "PM task call"
-   },
-   "n": 6201,
-   "at": "2026-12-11T02:31:21Z"
-  },
-  {
    "session": "PM task call (1003-261211022511)",
    "id": 1003,
    "record": {
@@ -4160,7 +4149,15 @@
    },
    "n": 6600,
    "at": "2026-12-11T02:44:10Z"
+  },
+  {
+   "session": "PM task call (978-261211024006)",
+   "id": 978,
+   "scope": "app/lib/GaugeTasks.php::ensure,edit, app/lib/GoalCheck.php, app/lib/Scheduler.php, app/admin/control-console.php",
+   "build_brief": "Live mirror has the area:goals gauge, parent_id and the Planning gate (goal, done when, decision, owner) but no goal measure column and no GoalCheck.php (tools/team-tests/goal-check.php already expects it, with measure, due_on, lane columns).\nGaugeTasks::ensure: add guarded columns measure VARCHAR(255), due_on, lane if absent (R34: information_schema guard, safe twice).\nGaugeTasks::edit: allow 'measure' (max 255) beside due_on, logged as the others; goals only.\nGoalCheck.php (new, PHP 8.0): gaps() lists each area:goals parent lacking owner, measure, due_on or a decision (adrs row, incl. 'none'), and each open ticket lacking parent goal or decision; tick() opens one ticket per gap kind for the lane manager, no doubles, closes itself when cleared; stall (3 days) and at-risk rules per the test.\nScheduler.php: add goal_check_tick to JOBS and AUTO (daily, $0, no AI).\ncontrol-console.php (parents block ~l.1889): show each goal's owner, measure, due date and decision; gaps greyed with the reason.\nData (placing every ticket under its goal, attaching decisions from handoffs/adr-manager/ticket-decisions-2026-12-02.md) is done by queue moves after release, not code.\nTest: apply session adds tools/team-tests/goal-check.php run (exists) plus a test for ensure/edit measure and the gaps report. Follow-up: the one-time back-fill of goals' values.",
+   "n": 6601,
+   "at": "2026-12-11T02:44:13Z"
   }
  ],
- "last_n": 6600
+ "last_n": 6601
 }
