@@ -117,13 +117,13 @@ $t('a verdict by a call that isn\'t its approve call: nothing', TaskCall::verdic
 $outcome(712, 'done');
 $t('an approve call done with its verdict recorded is no failure', TaskCall::kindFailures($pdo, 712, 'approve') === 0);
 
-// 7. the ceiling, the switch, and the stall step
+// 7. no running ceiling (#1014 move 5014), the switch, and the stall step
 $pdo->exec("DELETE FROM control_ticket_sessions WHERE body LIKE 'Called a task session%'");
 foreach ([1, 2, 3] as $i) QueueDispatch::record($pdo, 733, 'system · Project Manager', 'decision', 'Called a task session (scope, call 9' . $i . '-1): repository_dispatch pm-task', 'project-manager');
 $add(734); $sent = [];
 $w = TaskCall::onHeld($pdo, $row(734), []);
-$t('three gate calls running: the next waits (Thresholds gate_calls_running_max)', $sent === [] && str_contains($w, 'gate_calls_running_max'), $w);
-$pdo->exec("DELETE FROM control_ticket_sessions WHERE body LIKE 'Called a task session%'");
+$t('three gate calls running: the next starts all the same (gate_calls_running_max removed, Jason 2026-12-11, #1014 move 5014)', $w === '' && ($sent[0]['kind'] ?? '') === 'scope', [$w, $sent]);
+$pdo->exec("DELETE FROM control_ticket_sessions WHERE body LIKE 'Called a task session%' OR body LIKE 'Task call %'"); $pdo->exec("UPDATE control_gauge_tasks SET session = '' WHERE id = 734"); $sent = [];
 $sw('pm_task_calls', 'off'); $w = TaskCall::onHeld($pdo, $row(734), []);
 $t('task calls switched off: none', $sent === [] && $w === 'task calls are switched off');
 $sw('pm_task_calls', 'on');
