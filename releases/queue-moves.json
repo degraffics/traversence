@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1020-261211015507)",
-   "id": 1020,
-   "record": {
-    "kind": "end",
-    "body": "scope done",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 5240,
-   "at": "2026-12-11T01:57:27Z"
-  },
-  {
    "session": "PM task call (905-261211015501)",
    "id": 905,
    "done_when": "A scope or collect call that records its question ends pass with no incident or help request; a stale apply redrafts and an unreachable verify retries with no help request; no apply starts on a brief_to founder ticket; G17's tickets have no open help requests (releases/help-plan.json states G15, G17, G20 done via #510/#512).",
@@ -4116,7 +4104,19 @@
    "build_brief": "api/search.php (the ?removed= block, lines 66-71): the staff id is passed to SuggestionFlags::remove only when the request is a POST and its X-CSRF-Token matches the session's csrf_token (hash_equals, as Response::requireCsrf; not called itself, since a failed token must still count the visitor's x, never reject it); otherwise remove(..., null) counts the visitor x and records no staff block, never who. A GET ?removed= is always the visitor count. Header comment updated. js/search-panel.js::clicks (line 1175): the x sends a POST via fetch (keepalive, credentials include, X-CSRF-Token from the session's csrf as the suggestion.php call at 1184 gets it, fetched once from /api/auth/session.php csrf_token when missing) in place of sendBeacon GET; a visitor with no token still counts. SuggestionFlags.php unchanged: remove($staff null) already counts a visitor. Test (apply session adds tools/ test): GET and POST-without-token with a staff session leave blocked=0 and removed_n+1; POST with token blocks with blocked_by; byte-check api/search.php. Follow-up (not in scope): other GET beacons in search.php (?count=1) are not state-changing for staff.",
    "n": 5639,
    "at": "2026-12-11T02:11:30Z"
+  },
+  {
+   "session": "PM task call (729-261211020521)",
+   "id": 729,
+   "record": {
+    "kind": "end",
+    "body": "done",
+    "role": "PM task call",
+    "cost_usd": 0.4
+   },
+   "n": 5640,
+   "at": "2026-12-11T02:11:31Z"
   }
  ],
- "last_n": 5639
+ "last_n": 5640
 }
