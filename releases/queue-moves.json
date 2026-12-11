@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 964,
-   "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "n": 8446,
-   "at": "2026-12-11T17:59:09Z"
-  },
-  {
    "id": 965,
    "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
@@ -3680,7 +3673,14 @@
    "build_brief": "Tools-only; no site file. paths.mjs already holds the 1A town paths (LAUNCH_TOWNS, ~442-451) and plan-buy, shop-buy, market-buy (~491-495, run:null, runners in paths-staging.mjs 325/348/369, sandbox on staging, R29). Gap: buy-runners.mjs's harness default IDS is 'shop-buy,plan-buy', so market-buy is never exercised. Change: default IDS to 'plan-buy,shop-buy,market-buy' (plan-buy first per paths.mjs comment) and update the header comment; keep the non-staging guard (0 taps) and add a market-buy guard line. Test: run the file on the design harness (QB_ENV=mock) and expect goal true for each id plus guard taps 0; honest failures on live stay as failures. No decision needed.",
    "n": 8845,
    "at": "2026-12-11T18:48:29Z"
+  },
+  {
+   "session": "PM task call (1161-261211184512)",
+   "id": 1161,
+   "goal": "Releases that add a page (e.g. #408/#218's /admin/config/identity) are not withdrawn by the before-and-after check as a false drop, so launch-checklist releases ship (R5; decisions/0179 Piece 3, decisions/0181 \u00a72; handoffs/ba-named/README.md)",
+   "n": 8846,
+   "at": "2026-12-11T18:48:31Z"
   }
  ],
- "last_n": 8845
+ "last_n": 8846
 }
