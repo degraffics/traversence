@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#847 Did it arrive? alarm — mockup</title>
+<style>
+:root{--bg:#faf6ef;--ink:#2b2a27;--mut:#6b665d;--line:#e3dccd;--card:#fff;--cb-hold:#8f5600;--cb-hold-bg:#fbf0dc;--ok:#2f6b4a;--ok-bg:#e6f1ea;--cop:#C85A17;--info:#2a5c8a;--info-bg:#e5eef7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:.2rem 0 .8rem}h2{font-size:1rem;margin:1.4rem 0 .5rem;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px}
+.mk{position:relative;outline:2px dashed var(--cop);outline-offset:3px}
+.lab{display:block;color:var(--cop);font-size:.78rem;font-weight:600;margin:0 0 6px}
+.row{display:flex;gap:10px;align-items:flex-start}
+.m{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.m svg{width:16px;height:16px}
+.warn{background:var(--cb-hold-bg);color:var(--cb-hold)}.okk{background:var(--ok-bg);color:var(--ok)}.inf{background:var(--info-bg);color:var(--info)}
+.row b{display:block}.row small{color:var(--mut);display:block}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font:inherit;color:var(--ink)}
+.btn.p{background:var(--cop);border-color:var(--cop);color:#fff}
+.note{background:var(--info-bg);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:.9rem}
+@media(max-width:767px){main{padding:8px 0}.card{border-radius:.5rem;margin:0 3px 10px}h1,h2{padding:0 10px}}
+</style></head><body><main>
+<h1>Control · Alarms</h1>
+<h2>1 · Raised (today: it flaps back after each clear)</h2>
+<div class="card mk"><span class="lab">Changed: says it was raised again and why, with its one fix</span>
+<div class="row"><span class="m warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6v8M12 18.5v.01"/></svg></span>
+<div><b>Warning: Did it arrive? did not run on time</b><small>Raised 3 times in the last day · hourly job · last run 2 h late</small>
+<div class="note">What it means: the reminder is sent once, 72 h after an order is all out. Nothing is lost; the next run catches up.</div>
+<div class="btns"><button class="btn p">Run it now</button><button class="btn">Acknowledge</button></div></div></div></div>
+
+<h2>2 · Recovery: it ran, the alarm clears by itself</h2>
+<div class="card mk"><span class="lab">Changed: clears itself after a good run, then stays quiet for a day</span>
+<div class="row"><span class="m okk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+<div><b>Cleared: Did it arrive? ran on time</b><small>Cleared by itself after its last run · not raised again before tomorrow 9:40 am (your time zone)</small>
+<div class="btns"><button class="btn">Open in logbook</button></div></div></div></div>
+
+<h2>3 · Quiet day: a late run inside the day is noted, not raised</h2>
+<div class="card mk"><span class="lab">Changed: a notice in the logbook instead of a new alarm</span>
+<div class="row"><span class="m inf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 11v6M12 7v.01"/></svg></span>
+<div><b>Noted: Did it arrive? ran 40 min late</b><small>Quiet until tomorrow 9:40 am. If it is still late then, the alarm is raised again.</small></div></div></div>
+
+<h2>4 · Empty: no open alarm for it</h2>
+<div class="card mk"><span class="lab">Changed: its ticket closes by itself after the quiet day</span>
+<div class="row"><span class="m okk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+<div><b>No open alarms for Did it arrive?</b><small>Quiet for a day · Alarm: Did it arrive? keeps flapping closed itself</small></div></div></div>
+</main></body></html>
