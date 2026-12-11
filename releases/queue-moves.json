@@ -3,17 +3,6 @@
   {
    "session": "PM task call (1004-261211022511)",
    "id": 1004,
-   "adrs": [
-    "0105",
-    "0171",
-    "0180"
-   ],
-   "n": 6117,
-   "at": "2026-12-11T02:28:48Z"
-  },
-  {
-   "session": "PM task call (1004-261211022511)",
-   "id": 1004,
    "record": {
     "kind": "result",
     "body": "Gate filled from decisions/0171 \u00a77 note (flapping rule), 0105, 0180 design-before-build note. Open: flap cause and whether Services & usage is live harm not stated.",
@@ -4118,7 +4107,18 @@
    "build_brief": "Cause: ses_setup_tick is a 15min routine-class job started by Dispatcher::tick('routine'), itself on a 15min cron with a 720s budget; the job's start slips past due+5min whenever the routine run is late or defers it, so the joblate alarm (ControlAlarms::tick) raises, then clears at the next start: 10 raises a day. 1) app/lib/ControlAlarms.php::tick: judge a Dispatcher-run job (Dispatcher::CLASS_OF) late only after its due time plus the class's cycle (routine 15 min + budget 720s, fast 5 min) not a fixed 5 min; keep the cron-line wording; a job never starts earlier than before. 2) app/lib/Dispatcher.php::tick: when a due job is deferred by the budget, record it so the alarm says 'deferred by the routine budget' (cause, not just lateness); ses_setup_tick stays routine (it calls AWS and cPanel, too slow for fast's 45s kill). 3) app/scripts/ses_setup_tick.php: unchanged except its early 'Nothing to set up' exit stays after Scheduler::run so every start is logged. Test: apply session adds tools test for the lateness grace (a routine job 8 min past due: no alarm; 25 min past: alarm; a fast job unchanged) and flapping (raise/clear/raise counted once). Follow-up: whether routine's 720s budget is too crowded is a Dispatcher tuning ticket, not this release.",
    "n": 6516,
    "at": "2026-12-11T02:41:09Z"
+  },
+  {
+   "session": "PM task call (857-261211023534)",
+   "id": 857,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/ControlAlarms.php, app/lib/Dispatcher.php",
+    "role": "PM task call"
+   },
+   "n": 6517,
+   "at": "2026-12-11T02:41:11Z"
   }
  ],
- "last_n": 6516
+ "last_n": 6517
 }
