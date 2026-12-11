@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `tv-1018-badge-contrast.zip` | 98adb70 Sync: 2026-12-11 15:17 UTC | pending |  | `app/ui/header.php` | Header badge contrast 5.18:1, built on Sync: 2026-12-11 Sent through git (releases/inbox). |
 | `release-829.zip` | a375cd8 Sync: 2026-12-11 14:22 UTC | pending |  | `app/lib/Dispatcher.php`, `app/lib/Scheduler.php`, `app/scripts/team_audit_tick.php` | Draft 829 applied (corrections tally scheduler fix). built on Sync: 2026-12-11 Sent through git (releases/inbox). |
 | `vector-behind-220.zip` | a375cd8 Sync: 2026-12-11 14:22 UTC | pending |  | `app/lib/ControlAlarms.php`, `app/lib/Preflight.php`, `app/lib/Vectors.php` | Vector index Behind not Down (#220), built on Sync: 2026-12-11 Sent through git (releases/inbox). |
 | `staging-collation-372.zip` | a375cd8 Sync: 2026-12-11 14:22 UTC | pending |  | `app/lib/StagingSync.php`, `app/migrations/2026-12-09_staging_collation.sql` (can't be checked from the mirror; live per the release record) | Staging collation #372; built on Sync: 2026-12-11T14:22Z Sent through git (releases/inbox). |
