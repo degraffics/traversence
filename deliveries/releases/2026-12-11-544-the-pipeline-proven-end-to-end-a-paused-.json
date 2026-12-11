@@ -6,13 +6,13 @@
     "zip": "pipeline-chain-1136-r5.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-11 22:33:55",
-    "staged_at": null,
+    "staged_at": "2026-12-11 22:33:56",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -35,7 +35,44 @@
     "migrations": [
         "app/migrations/2026-12-11_reopen_unverified_done.sql"
     ],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2026-12-11T22:33:57+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "2 checked"
+            ],
+            [
+                "Migrations only add",
+                true,
+                "1 checked"
+            ],
+            [
+                "Data changes have a reason",
+                true,
+                "2026-12-11_reopen_unverified_done.sql change rows: #367 (and any Work ticket like it since 2026-12-10) closed on its byte-check alone while its Done when waited on a verify call that never passed; the migration puts it back at Confirmation, open, with a record on the ticket. Undo: the queue's own move closes it again once its verify passes; by hand, (a copy of every table they touch is kept first)"
+            ],
+            [
+                "Migrations ran on staging",
+                true,
+                "Ran 2026-12-11_reopen_unverified_done.sql"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2026-12-11T22:30:14+00:00",
@@ -61,6 +98,11 @@
             "at": "2026-12-11T22:33:55+00:00",
             "by": 0,
             "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-11T22:33:57+00:00",
+            "by": 0,
+            "msg": "Put on staging (3 files); its checks passed."
         }
     ]
 }
