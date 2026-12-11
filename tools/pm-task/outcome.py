@@ -54,6 +54,32 @@ def check(env):
     return ''
 
 
+def limit_tail(msgs):
+    """Pure (#1014 move 5014, A0): the run's Claude rate-limit status, when its messages carry one, as ' (limit <type> <status>[ NN%][,
+    resets <ISO>Z])' for UsageMeter's second signal; the seven-day window first. '' when none (the execution file may carry none)."""
+    seen = []
+    for m in msgs:
+        if not isinstance(m, dict):
+            continue
+        info = m.get('rate_limit_info') if m.get('type') == 'rate_limit_event' else None
+        if not isinstance(info, dict):
+            continue
+        kind = str(info.get('rateLimitType') or info.get('rate_limit_type') or 'unknown')
+        status = str(info.get('status') or 'unknown')
+        if not re.fullmatch(r'\w{1,40}', kind) or not re.fullmatch(r'\w{1,40}', status):
+            continue
+        u = info.get('utilization')
+        pct = '' if not isinstance(u, (int, float)) else ' %s%%' % ('%.1f' % (u * 100 if u <= 1 else u)).rstrip('0').rstrip('.')
+        r = info.get('resetsAt', info.get('resets_at'))
+        when = ''
+        if isinstance(r, (int, float)) and r > 0:
+            import datetime
+            when = ', resets ' + datetime.datetime.fromtimestamp(r / 1000 if r > 1e11 else r, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        seen.append((kind.startswith('seven_day'), ' (limit %s %s%s%s)' % (kind, status, pct, when)))
+    week = [t for w, t in seen if w]
+    return week[-1] if week else (seen[-1][1] if seen else '')
+
+
 def verdict(data):
     """-> (status, line) from claude-code-action's execution file (its messages; the last a 'result')."""
     msgs = data if isinstance(data, list) else [data]
@@ -62,6 +88,7 @@ def verdict(data):
         return 'failed', 'no result from the session'
     cost = res.get('total_cost_usd')
     tail = ' (cost $%.2f)' % cost if isinstance(cost, (int, float)) else ''
+    tail += limit_tail(msgs)
     found = RESULT.findall(str(res.get('result') or ''))
     if found:
         v, line = found[-1]

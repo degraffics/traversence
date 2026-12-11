@@ -158,5 +158,22 @@ class Asked(unittest.TestCase):   # help plan G17: a planning call's question is
         self.assertIn('status=stale', buf.getvalue())
 
 
+class RateLimit(unittest.TestCase):
+    """#1014 move 5014 (A0): a run's rate-limit status rides on its line for UsageMeter's second signal."""
+    RES = {'type': 'result', 'result': 'RESULT: pass — ok', 'total_cost_usd': 1.234}
+
+    def test_seven_day_first(self):
+        msgs = [{'type': 'rate_limit_event', 'rate_limit_info': {'status': 'allowed_warning', 'rateLimitType': 'seven_day', 'utilization': 0.42, 'resetsAt': 1797548400}},
+                {'type': 'rate_limit_event', 'rate_limit_info': {'status': 'allowed', 'rateLimitType': 'five_hour', 'utilization': 0.1}}, self.RES]
+        self.assertEqual(o.verdict(msgs), ('done', 'ok (cost $1.23) (limit seven_day allowed_warning 42%, resets 2026-12-17T23:00:00Z)'))
+
+    def test_none_is_as_before(self):
+        self.assertEqual(o.verdict([self.RES]), ('done', 'ok (cost $1.23)'))
+
+    def test_odd_words_are_dropped(self):
+        msgs = [{'type': 'rate_limit_event', 'rate_limit_info': {'status': 'x) (cost $99', 'rateLimitType': 'seven_day'}}, self.RES]
+        self.assertEqual(o.verdict(msgs), ('done', 'ok (cost $1.23)'))
+
+
 if __name__ == '__main__':
     unittest.main()

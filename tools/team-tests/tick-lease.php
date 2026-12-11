@@ -6,7 +6,7 @@
 // Checks: the lock is a lease row (team_settings 'tick_lock') per database; a fresh one held means "Another run"; one older than
 // LOCK_STALE_S is taken over with "Stale lock cleared" (its words and the logbook); a run that exits gives it back (shutdown);
 // a run whose lease was taken over stops (renew false); nested takes are given back by the outermost; MySQL's old
-// GET_LOCK('team_tick') held elsewhere blocks nothing; draftBatch collects at most draft_collects (Thresholds) tickets a run, P1 and newest
+// GET_LOCK('team_tick') held elsewhere blocks nothing; draftBatch collects every wanting ticket a run (#1014), P1 first and newest
 // first, resumes after where it stopped, never re-collects a waiting ticket whose words are unchanged, and stops at the budget;
 // mirror reads get the budget left as their timeout; every step before the loop is inside the budget; TeamVet uses the lease.
 // Run: php tick-lease.php <root>/app   (it resets lv_main; MariaDB or MySQL, user tv/tv; a .env naming DB_DATABASE=lv_main)
@@ -82,12 +82,10 @@ $q = []; for ($i = 1; $i <= 8; $i++) $q[] = $tk($i, $i === 3 ? 1 : 2);
 $reads = []; $down = function (string $p) use (&$reads) { $reads[] = $p; return [503, null]; };   // the mirror doesn't answer
 $out = TeamRunner::draftBatch($pdo, 0, $q, $down);
 $first = $reads;
-$t('at most draft_collects (Thresholds) tickets collected a run (3), each read once', count($reads) === DraftCheck::lim('draft_collects') && $out === '', $reads);
-$t('… P1 first, then newest first', $first === ['app/lib/F3.php', 'app/lib/F8.php', 'app/lib/F7.php'], $first);
-$reads = []; TeamRunner::draftBatch($pdo, 0, $q, $down);
-$t('the next run starts after where it stopped, and doesn\'t re-collect the waiting ones', $reads === ['app/lib/F6.php', 'app/lib/F5.php', 'app/lib/F4.php'], $reads);
+$t('every ticket wanting a draft is collected in one run, each read once (draft_collects removed, Jason 2026-12-11, #1014 move 5014)', count($reads) === 8 && count(array_unique($reads)) === 8 && $out === '', $reads);
+$t('… P1 first', $first[0] === 'app/lib/F3.php', $first);
 $reads = []; TeamRunner::draftBatch($pdo, 0, $q, $down); TeamRunner::draftBatch($pdo, 0, $q, $down);
-$t('… round the list: every ticket gets its turn, then none is re-collected while it waits', $reads === ['app/lib/F2.php', 'app/lib/F1.php'], $reads);
+$t('… and none is re-collected while it waits (draft_wait_min, kept: the mirror is backed off, never hammered)', $reads === [], $reads);
 $pdo->exec("UPDATE team_settings SET v = JSON_SET(v, '$.until', 0) WHERE k = 'tick_draft:5'");
 $reads = []; TeamRunner::draftBatch($pdo, 0, $q, $down);
 $t('… once its wait has passed, it is tried again', $reads === ['app/lib/F5.php'], $reads);
