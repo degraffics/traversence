@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1095-261211144016)",
-   "id": 1095,
-   "adrs": [
-    "0066",
-    "0180",
-    "0182"
-   ],
-   "n": 7379,
-   "at": "2026-12-11T14:45:37Z"
-  },
-  {
    "session": "PM task call (1090-261211144016)",
    "id": 1090,
    "design": {
@@ -4264,7 +4253,15 @@
    },
    "n": 7778,
    "at": "2026-12-11T15:13:22Z"
+  },
+  {
+   "session": "PM task call (726-261211151009)",
+   "id": 726,
+   "scope": "app/lib/AiCredits.php, app/lib/AiAssist.php, app/lib/ItemWriter.php",
+   "build_brief": "AiCredits.php::count,state,pots: count() and the month-spend read must not swallow DB errors into 0; on Throwable state() returns next=null, why='error' (fail closed). AiCredits::reserve(pdo,uid,want) new beside state: under a per-member GET_LOCK it re-counts done+pending jobs and inserts a pending ai_jobs row with charged_to, returning the pot or null, so parallel asks can't pass the credits left. AiAssist.php::ask and ItemWriter.php::write,can: call reserve() instead of state()->next then record(); mark the reservation failed on error (frees the credit). Co-owner cover: cover compares the pot's charged_to spend by all owners against the pot's plan cents (owners share credits, decisions/0133), not per created_by; the reading goes in the header comment for the CFO to confirm. Follow-up: /ai/ and api/ai-assist.php only show the new why='error' wording. Test: the apply session adds a tools/ test for DB-error fail-closed, two parallel asks with one credit left, and co-owner cover.",
+   "n": 7779,
+   "at": "2026-12-11T15:13:25Z"
   }
  ],
- "last_n": 7778
+ "last_n": 7779
 }
