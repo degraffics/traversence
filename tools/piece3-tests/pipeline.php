@@ -70,7 +70,7 @@ $t('… the run\'s minutes are counted (DB4)', BeforeAfter::budget($pdo)[0] >= 2
 $stagedNow = function (int $id) use ($pdo) { $pdo->prepare("UPDATE site_releases SET state = 'staged', checks_ok = 1, checks = ? WHERE id = ?")->execute([json_encode(['ok' => true, 'items' => [['PHP files parse', true, '1 checked']], 'first_fail' => '']), $id]); };
 $stagedNow($id); $n0 = count($asks); $out = BeforeAfter::advance($pdo);
 $t('on staging with its checks passed: the after look is asked', $ba($id)['phase'] === 'after' && end($asks)[1]['phase'] === 'after' && count($asks) === $n0 + 1, $out);
-$t('… the Releases page says the advocates are looking again', str_contains(Releases::standing($rel($id))[0], 'the advocates are looking again'), Releases::standing($rel($id)));
+$t('… the Releases page says the release check is looking again', str_contains(Releases::standing($rel($id))[0], 'the release check is looking again'), Releases::standing($rel($id)));
 // 6. a block
 $verdict($id, ['phase' => 'after-done', 'verdict' => 'block', 'first' => 'Layout or phone: Sideways scroll at 390 (member, /user/trips.php, phone)', 'blocks_total' => 2, 'views' => 40, 'seconds' => 300, 'run' => 'https://github.com/degraffics/traversence/actions/runs/2']);
 $out = BeforeAfter::advance($pdo); $r = $rel($id);

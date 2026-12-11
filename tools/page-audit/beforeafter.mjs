@@ -1,4 +1,5 @@
-// tools/page-audit/beforeafter.mjs — Piece 3's before-and-after check (decisions/0179 rule 2 and its notes "How the Team's
+// tools/page-audit/beforeafter.mjs — the release check, before and after (Piece 3; the advocates' audit is separate, on its own
+// schedule, and never blocks a release: decisions/0180's note of 2026-11-28, ticket #1123) (decisions/0179 rule 2 and its notes "How the Team's
 // capacity grows" §4 and "Piece 3's decisions"; handoffs/piece3-check.md). Read only: it signs in as the test accounts and
 // the staff test logins (check-kit.mjs), opens pages and reads them; it never sends a form or changes anything.
 //
@@ -20,7 +21,7 @@
 //
 // The advocates (team_roster, P2-2; Staff Views added in P3-2, Jason 2026-11-25): each bound to a test account key.
 import { chromium } from 'playwright';
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { createHmac } from 'node:crypto';
 import { ACC, STAGING, CHECK_TOKEN, memberIn, staffIn, checkContext, transient } from './check-kit.mjs';
 import { STANDARDS, pageCheck } from './page-check.mjs';
@@ -277,6 +278,77 @@ async function capture(pages, out, shotDir, slow = new Set(), exp = {}, before =
   console.log(`captured ${results.length} views in ${Math.round((Date.now() - t0) / 1000)}s → ${out}`);
 }
 
+// ---- cause, not page (ticket #1123; Jason, 2026-11-28 and 2026-12-11) --------------------------------------------------
+// A finding blocks only when the release's own changed lines cause it. What a finding leaves to trace it by (ev: a colour,
+// an emoji) is looked for in the lines the release added (reach.py's diff against the live mirror). Not there, but in the
+// live source already: older, or caused elsewhere (release #528 was withdrawn for #3f6212, a colour #526 introduced and
+// #528 only drew for the first time): the audit and a Work-queue ticket, never a block. In neither: it stays the
+// release's (on a page its changed files draw, with nothing to show it older). Access and 0066 never come here.
+/** Does this text hold the token? A colour in any of its written forms (#3f6212, #abc for #aabbcc, rgb(63, 98, 18)). */
+export function holds(text, tok) {
+  const t = String(text).toLowerCase(); const v = String(tok.v).toLowerCase();
+  if (tok.k !== 'colour' || !/^#[0-9a-f]{6}$/.test(v)) return v !== '' && t.includes(v);
+  const forms = [v]; if (v[1] === v[2] && v[3] === v[4] && v[5] === v[6]) forms.push('#' + v[1] + v[3] + v[5]);
+  for (const f of forms) for (let i = t.indexOf(f); i >= 0; i = t.indexOf(f, i + 1)) if (!/[0-9a-f]/.test(t[i + f.length] || '')) return true;
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16));
+  return new RegExp(`rgba?\\(\\s*${r}\\s*[, ]\\s*${g}\\s*[, ]\\s*${b}(?![0-9])`).test(t);
+}
+/** The live source as it is before the release (the mirror): fn(tok) → the first file that holds it, '' when none does. */
+export function liveSource(dir) {
+  let files = null;
+  const walk = d => { let out = []; let list = []; try { list = readdirSync(d, { withFileTypes: true }); } catch { return out; }
+    for (const e of list) { const p = d + '/' + e.name;
+      if (e.isDirectory()) { if (!/^(uploads|image|images|vendor|node_modules|storage|data|\.git)$/.test(e.name)) out = out.concat(walk(p)); }
+      else if (/\.(php|js|css|html?|svg)$/i.test(e.name)) { try { if (statSync(p).size < 3e6) out.push(p); } catch { /* skipped */ } } }
+    return out; };
+  return tok => { if (!dir) return '';
+    if (!files) files = [dir + '/sync-storage', dir + '/sync-app', dir + '/sync-trvgo'].flatMap(walk).map(p => [p, null]);
+    for (const x of files) { if (x[1] === null) { try { x[1] = readFileSync(x[0], 'utf8'); } catch { x[1] = ''; } } if (holds(x[1], tok)) return x[0].slice(dir.length + 1); }
+    return ''; };
+}
+/** Whose a finding is: {own, why}. diff: reach.py's {added: [[file, line]]}; older: liveSource()'s fn (none: nothing is shown older). */
+export function causeOf(x, expected, diff, older) {
+  if (x.rule === 'access' || x.rule === 'done' || x.page === '(sign-in)') return { own: true, why: 'access, 0066 and Done when are read on every page' };
+  if (!expected.has(x.page)) return { own: false, why: 'on a page this release\'s changed code doesn\'t run' };
+  const ev = x.ev || [];
+  if (!ev.length || !diff || !Array.isArray(diff.added)) return { own: true, why: 'on a page its changed files draw; absent before' };
+  const mine = [], old = [];
+  for (const t of ev) {
+    const hit = diff.added.find(([, line]) => holds(line, t));
+    if (hit) { mine.push(`${t.v} is in a line it adds (${hit[0]})`); continue; }
+    const o = older ? older(t) : '';
+    if (o) old.push(`${t.v} is in ${o} on the live site already`); else mine.push(`${t.v} isn't in the live source, so nothing shows it older`);
+  }
+  return mine.length ? { own: true, why: mine.slice(0, 3).join('; ') } : { own: false, why: 'older, or caused elsewhere: ' + old.slice(0, 3).join('; ') + '; none of it in the lines this release changes' };
+}
+/** The audit's lane for a finding: plain words are the Editorial Director's; the rest the IT Manager's (held by the Release & QA Lead, 0180 V12). */
+export const auditLane = x => /reading level/i.test(x.what || '') ? ['Editorial Director', 'editorial-director'] : ['IT Manager (11)', 'it-manager'];
+
+/**
+ * The resend fast path's part of a verdict (ticket #1123, part 2; Jason, 2026-12-11: "should the recheck not just confirm
+ * the specific issue has been resolved and if so expedite the release?"). v: this release's verdict, compared with the
+ * withdrawn release's before looks; old: that release's verdict (its blocks are the rule that withdrew it); a: the look
+ * after; uncovered: pages this release reaches that the reused before look never opened. Resolved: every view the old
+ * verdict blocked on was looked at again and isn't blocked by that rule now. A view not looked at, or a page with no
+ * before look, leaves it incomplete (a person looks), never a pass.
+ */
+export function fastPath(v, old, a, reuse, uncovered = []) {
+  const was = (old?.blocks || []).map(x => ({ rule: x.rule, who: x.who, page: x.page, size: x.size, what: x.what }));
+  const looked = new Set((a.results || []).filter(f => !f.error).map(f => `${f.who}|${f.url}|${f.size}`));
+  const still = was.filter(x => (v.blocks || []).some(y => y.rule === x.rule && y.who === x.who && y.page === x.page && y.size === x.size));
+  const unread = was.filter(x => x.page !== '(sign-in)' && !looked.has(`${x.who}|${x.page}|${x.size}`));
+  const resolved = was.length > 0 && !still.length && !unread.length;
+  const pages = [...new Set(was.map(x => x.page))];
+  const line = `Resend fast path: release #${reuse}'s before look reused (staging unchanged since); rechecked what withdrew it (${(old?.first || 'its block').slice(0, 160)}) on ${pages.slice(0, 3).join(', ') || 'its pages'} and the pages its changed files reach: ` +
+    (resolved ? 'resolved' : still.length ? 'still there' : unread.length ? 'not looked at again (' + unread.slice(0, 2).map(x => `${x.who} ${x.page} ${x.size}`).join('; ') + ')' : 'the withdrawn release\'s verdict names no block') + '; no new before look.';
+  v.fast = { reused: String(reuse), withdrew: was.slice(0, 10), resolved, line };
+  v.notes = [line, ...(v.notes || [])].slice(0, 30);
+  if (uncovered.length) v.notes.unshift(`Resend fast path: ${uncovered.slice(0, 3).join(', ')} had no before look to reuse: a person looks before it goes on`);
+  if (v.verdict === 'pass' && (!resolved || uncovered.length)) v.verdict = 'incomplete';
+  v.seconds = a.seconds || 0;   // the reused looks' minutes were counted with the withdrawn release
+  return v;
+}
+
 // ---- compare ---------------------------------------------------------------------------------------------------------
 const RULES = { access: 'Access or privacy (0066 included)', layout: 'Layout or phone', data: 'Missing data or a broken flow', drift: 'Out-of-scope drift', done: 'Done when: what the ticket asked for', design: 'Design rules (brand, table standard, folds, contrast, type, reading level)' };
 const key = f => `${f.who}|${f.url}|${f.size}`;
@@ -384,7 +456,7 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
   const blocks = [], notes = [], far = [], tickets = [];   // tickets: a page skipped 3 releases in a row (the CTO's Tier 4)   // far: the slow pages reached only through a shared file, for the release's card
   if (heldUnread) notes.push('0066 not checked: the held names couldn\'t be read (' + String(exp.held.error).slice(0, 120) + ')');
   else if (!exp.held) notes.push('0066: no held names given to this run (held.json)');
-  const block = (rule, f, what, before = '', after = '') => blocks.push({ rule, rule_name: RULES[rule], advocate: f.advocate, who: f.who, page: f.url, size: f.size, what, before: String(before).slice(0, 300), after: String(after).slice(0, 300) });
+  const block = (rule, f, what, before = '', after = '', ev = []) => blocks.push({ rule, rule_name: RULES[rule], advocate: f.advocate, who: f.who, page: f.url, size: f.size, what, before: String(before).slice(0, 300), after: String(after).slice(0, 300), ...(ev && ev.length ? { ev } : {}) });
   // fewer cards, rows or pins: missing data (rule 3), unless the release named that drop on that page with a floor (also_changes
   // [{page, why, fewer, at_least}], move 185; #201's Builder's v2, accepted in the CEO's Tier 3 review, 2026-12-03): then a note,
   // "named by the release", and an entry in the verdict's "named" (the release's card shows them later, move 209). Below the floor,
@@ -501,7 +573,7 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
       }
     if (isNew) { seeVis(f); notes.push(`${key(f)}: new in this release (no before page): its standards were checked; drop, data and drift rules not compared with the page it fell back to`); continue; }
     // 2b. the design rules (queue move 25, part b): what the release made worse, never what was there before
-    for (const w of designWorse(b, bb, f)) block('design', f, w.what, w.before, w.after);
+    for (const w of designWorse(b, bb, f)) block('design', f, w.what, w.before, w.after, w.ev);
     const more = (k, what) => { const n0 = (b.ba?.[k] || []).length, n1 = (f.ba?.[k] || []).length; if (n1 > n0 && !moving(x => (x.ba?.[k] || []).length)) block('layout', f, what + ': ' + (f.ba[k] || []).slice(0, 2).join('; '), n0, n1); };
     more('overlap', 'Controls drawn over each other'); more('clipped', 'Text cut off'); more('offscreen', 'A control off the screen');
     for (const pmy of b.ba?.primary || []) if (!(f.ba?.primary || []).includes(pmy)) block('layout', f, 'The page\'s main action is gone: ' + pmy, pmy, '');
@@ -560,10 +632,14 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
   // (reach.py's expected, narrowed to the callers of what changed). Layout, data and drift found anywhere else go to the
   // daily audit as a Work-queue ticket for the owning lane, never a block. Access (an account's reach, another account's
   // email, an error, 0066's held names) still blocks on every page: no check of security, private data or 0066 is weakened.
-  const reached = (x) => x.rule === 'access' || x.rule === 'done' || x.page === '(sign-in)' || expected.has(x.page);
-  const uniq = all.filter(reached);
-  const audit = all.filter(x => !reached(x)).map(x => ({ lane: 'IT Manager (11)', rule: x.rule, who: x.who, page: x.page, size: x.size, what: x.what, before: x.before, after: x.after, release: String(release), why: 'found by the before-and-after check on a page this release\'s changed code doesn\'t run: the audit, a Work-queue fix' }));
-  for (const x of audit) notes.push(`${x.who}|${x.page}|${x.size}: ${x.what} (on a page this release's changed code doesn't run: passed to the audit, a Work-queue ticket, not a block)`);
+  // Cause, not page (ticket #1123; Jason, 2026-12-11: "I've asked for the before and after check to change, but it has not
+  // changed"): on a page the release reaches too, a finding blocks only when its own changed lines cause it (causeOf). What
+  // is older or caused elsewhere goes to the audit with its cause, for a ticket in its owner's lane.
+  const older = typeof exp.olderFn === 'function' ? exp.olderFn : null;
+  const judged = all.map(x => [x, causeOf(x, expected, exp.diff, older)]);
+  const uniq = judged.filter(([, c]) => c.own).map(([x, c]) => { const { ev, ...y } = x; return { ...y, cause: c.why }; });
+  const audit = judged.filter(([, c]) => !c.own).map(([x, c]) => ({ lane: auditLane(x)[0], owner: auditLane(x)[1], rule: x.rule, who: x.who, page: x.page, size: x.size, what: x.what, before: x.before, after: x.after, release: String(release), cause: c.why, why: 'found by the release check (before and after), ' + c.why + ': the audit, a Work-queue fix, never a block' }));
+  for (const x of audit) notes.push(`${x.who}|${x.page}|${x.size}: ${x.what} (${x.cause}: passed to the audit, a Work-queue ticket, not a block)`);
   // an account that alone checks a kind of page (the Member advocate every page as a member, the Executive and the Staff login
   // the admin pages as staff) and couldn't sign in, before or after, while the change names a page of that kind: that view
   // of the change wasn't checked, so the look is incomplete (a person looks), never pass (#304, 2026-11-26: both staff logins
@@ -608,12 +684,16 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   else if (mode === 'compare') {
     const rd = f => JSON.parse(readFileSync(f, 'utf8'));
     const exp = arg('expected') ? rd(arg('expected')) : {};
+    if (arg('mirror')) exp.olderFn = liveSource(arg('mirror'));   // the live source, to tell what is older from what the release adds (#1123)
     if (arg('held')) { try { exp.held = rd(arg('held')); } catch (x) { exp.held = { error: 'held.json unreadable' }; } }
     exp.skips = priorSkips(arg('verdicts', 'site-audit/results/beforeafter'), arg('release'));   // the CTO's Tier 4: no page unchecked forever
     exp.missed = priorMissed(arg('verdicts', 'site-audit/results/beforeafter'), arg('release'));   // a page's own layout faults that come and go (#325)
-    const v = compare(rd(arg('before')), rd(arg('before2') || arg('before')), rd(arg('after')), exp, arg('release'));
+    const after = rd(arg('after'));
+    const v = compare(rd(arg('before')), rd(arg('before2') || arg('before')), after, exp, arg('release'));
+    // the resend fast path (#1123): the before looks are the withdrawn release's; what withdrew it must be resolved
+    if (arg('reuse')) { let old = {}; try { old = rd(arg('old-verdict')); } catch (x) { old = {}; } fastPath(v, old, after, arg('reuse'), arg('uncovered') ? rd(arg('uncovered')) : []); }
     writeFileSync(arg('out', 'ba-verdict.json'), JSON.stringify(v, null, 1) + '\n');
     console.log(`${v.verdict}${v.first ? ': ' + v.first : ''} (${v.views} views, ${v.blocks_total} block${v.blocks_total === 1 ? '' : 's'})`);
     process.exit(v.verdict === 'pass' ? 0 : 1);
-  } else { console.log('usage: beforeafter.mjs capture --pages p.json --out c.json [--slow a] [--expected e] [--before a --before2 b] | compare --before a --before2 b --after c [--expected e] [--release N] [--out v]'); process.exit(2); }
+  } else { console.log('usage: beforeafter.mjs capture --pages p.json --out c.json [--slow a] [--expected e] [--before a --before2 b] | compare --before a --before2 b --after c [--expected e] [--mirror dir] [--reuse N --old-verdict v0 [--uncovered u.json]] [--release N] [--out v]'); process.exit(2); }
 }

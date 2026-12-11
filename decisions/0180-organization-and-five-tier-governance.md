@@ -431,6 +431,7 @@ the same date).
 ## Note (Jason, 2026-11-28): the advocates are an independent audit, not a release gate
 
 Jason: "The account advocates should also act like the audit, and independently operations vs attached to key deployment work." (1) The advocates come out of the release path: a release's before-and-after check is only the narrowed regression check (pages running the changed code, worse only; 0179's note of the same date). (2) The advocates run on their own schedule as an independent audit of the live site: each walks its own account type's paths (0180's appendix) at 1280 and 390, and each finding becomes a Work-queue ticket in the owning lane, its gate or harm named, in the daily audit and the daily report. (3) Advocates never block a release and no deployment session runs them; their tickets follow the normal tiers, a live harm escalating at once. Owners: IT Manager (11) and PM (8). The scheduled audit is the release line's build after the check change (batch-drafted).
+**Built (2026-12-11, ticket #1123):** the release's check is recorded and described as the release check, not the advocates' look, and blocks only on what the release's own changed lines cause (0179's note of 2026-12-11); the advocates' audit stays on its own schedule, raises tickets and never blocks a release.
 
 **Note (Jason, 2026-12-02, ~13:30 UTC, through the CEO): no paid-API tier; the session manager is the agents' AI;
 replaces the note to §6's rung (2) for agents and the correction "Separate each"'s budget (3).** Jason: "the session

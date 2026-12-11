@@ -194,7 +194,7 @@ $t('a pass with a slow page that opened when tried again: the Design reviewer\'s
 $t('… slow before too: its own sentence, naming the slow-pages ticket', count(array_filter($m, fn ($x) => $x === "Before-and-after check: /admin/crawler-review.php (as the test Ops staff, at 1280) was slow before this release too, and still didn't open after it. Staging is slow there; it's reached only through website/js/tv-ask.js. The slow-pages ticket has it.")) === 1, $m);
 $t('… a block\'s entry isn\'t written there (its block says it), and an entry with a bad name or address is left out', !preg_grep('#/admin/other\.php|javascript|Bad Name#', $m), $m);
 $t('… and Site health\'s notes aren\'t copied there', !preg_grep('/already missed/', $m), $m);
-$t('… then its verdict as before', (bool) preg_grep('/before-and-after check: passed/', $m), $m);
+$t('… then its verdict as before', (bool) preg_grep('/release check \(before and after\): passed/', $m), $m);
 
 // (a) releases_tick's cron line (BeforeAfter::tickPace, 2026-12-03; it replaced tickLine's one-time */10): every minute
 // while a release is in flight, every 10 when none is; cPanel read and changed only when the pace wanted changes

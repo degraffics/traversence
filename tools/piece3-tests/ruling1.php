@@ -73,7 +73,7 @@ $t('… and never a second ticket', count($tickets($a)) === 1);
 
 // ---- a later look that judges it is acted on as ever
 $b = $toAfter('r1-b.zip'); $look($b, 'incomplete', $run1 . '21'); $out = $look($b, 'pass', $run1 . '22');
-$t('incomplete, then a pass on the second look: passed and published by itself, as a pass always is', $rel($b)['state'] === 'live' && $tickets($b) === [] && !$ba($b) && Releases::review($pdo, $b) === null && (bool) preg_grep('/before-and-after check: passed/', array_column((array) $rel($b)['log'], 'msg')), [$rel($b)['state'], $out]);
+$t('incomplete, then a pass on the second look: passed and published by itself, as a pass always is', $rel($b)['state'] === 'live' && $tickets($b) === [] && !$ba($b) && Releases::review($pdo, $b) === null && (bool) preg_grep('/release check \(before and after\): passed/', array_column((array) $rel($b)['log'], 'msg')), [$rel($b)['state'], $out]);
 $c = $toAfter('r1-c.zip'); $look($c, 'incomplete', $run1 . '31'); $out = $look($c, 'block', $run1 . '32', ['first' => 'Layout or phone: Sideways scroll at 390', 'blocks_total' => 1]);
 $t('incomplete, then a block: it withdraws itself with its ticket, as a block always does', $rel($c)['state'] === 'withdrawn' && $item($c)[1] === false && (int) $pdo->query("SELECT COUNT(*) FROM control_gauge_tasks WHERE audit_key = 'ba:$c'")->fetchColumn() === 1, $out);
 $d = $toAfter('r1-d.zip'); $n0 = count($asks); $out = $look($d, 'incomplete', '');

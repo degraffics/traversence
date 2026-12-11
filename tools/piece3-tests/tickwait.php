@@ -58,5 +58,5 @@ $n0 = count($asks); $logN = count($rel($c)['log']); $out = BeforeAfter::advance(
 $msgs = array_column(array_slice($rel($c)['log'], $logN), 'msg');
 $t('its before look in and already on staging: the after look is asked', $ba($c)['phase'] === 'after' && end($asks)[1]['phase'] === 'after' && count($asks) === $n0 + 1, $out);
 $t('… with no "its plan needs a look" written on it', !preg_grep('/plan needs a look|approved already/', $msgs), $msgs);
-$t('… and its card says the advocates look again', str_contains(Releases::standing($rel($c))[0], 'the advocates are looking again') || (bool) preg_grep('/advocates look again/', $msgs), $msgs);
+$t('… and its card says the release check looks again', str_contains(Releases::standing($rel($c))[0], 'the release check is looking again') || (bool) preg_grep('/release check looks again/', $msgs), $msgs);
 echo "\n$pass passed, $fail failed\n"; exit($fail ? 1 : 0);

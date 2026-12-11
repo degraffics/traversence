@@ -1,0 +1,15 @@
+{
+ "title": "The release check blocks on cause, a resend takes a fast path, and it is recorded as the release check",
+ "why": "Jason's rulings, through the CEO's order of 2026-12-11 (ticket #1123). 2026-11-28: \"The found issue should be passed to the audit and the specific issue should be addressed in a subsequent work queue fix.\" and \"The account advocates should also act like the audit, and independently operations vs attached to key deployment work.\" 2026-12-11: \"should the recheck not just confirm the specific issue has been resolved and if so expedite the release?\" and \"I've asked for the before and after check to change, but it has not changed\". Release #528 was withdrawn for a colour #526 introduced and #528 only drew for the first time; its resend #529 reran the full before and after looks. Already set and kept: decisions/0179's note of 2026-11-28 (what blocks; access and 0066 never weakened) and 0180's note of 2026-11-28 (the advocates are an independent audit, not a release gate); the check's switch, its daily minutes, its re-asks and its tickets. No new setting.",
+ "ticket": 1123,
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {"what": "A finding the release check passes to the audit (the release's changed lines didn't cause it: it is older, or caused elsewhere) opens one Work-queue ticket in its owner's lane, the same finding on the same page never twice, and the release's log says so. Never a block. Access and decisions/0066 still block on every page.", "where": "app/lib/BeforeAfter.php (auditTickets, auditOf)"},
+  {"what": "The resend fast path: a release that replaces one the release check withdrew (named in replaces, or the same Work ticket) reuses that release's before look when staging hasn't changed since, the look is under 20 hours old and it changes no file that one didn't. No before look is asked for; its after look carries reuse, and its log says \"Resend fast path\".", "where": "app/lib/BeforeAfter.php (reusable, begin, step, ask); app/lib/Releases.php (fromGit passes replaces)"},
+  {"what": "The check is recorded on a release as \"Release check (before and after)\" and its lines say the release check, not the advocates; releases recorded under the old name still read as checked.", "where": "app/lib/BeforeAfter.php, Releases.php, TeamRunner.php, ItManager.php, Switches.php"},
+  {"what": "The FAQ's entry on the before-and-after check says all three.", "where": "https://traversence.com/faq.php"}
+ ],
+ "checks": {"bench": "tools/piece3-tests/resend-fast.php 17 of 17, ruling1.php 42, pipeline.php 22, before-retake.php 11, tickwait.php 6 on MariaDB with the edited files; cause.test.mjs 18 of 18 (compare on its own); publish-refused.php's one failure is the same on the live copy (the bench has no sync token).", "php": "php -l on the five files"},
+ "notes": "Confirm on real records (the ticket's Done when): the first release after this one shows in its log either \"The release check passed N finding(s) to the audit, not a block\" or \"Resend fast path\"."
+}

@@ -211,6 +211,32 @@ def new_sections(mirror, pages, rel):
             out.append(u)
     return list(dict.fromkeys(out))
 
+DIFF_TEXT = re.compile(r'\.(php|js|mjs|css|html?|svg)$', re.I)
+DIFF_ROOTS = (('website/', 'sync-storage/'), ('app/', 'sync-app/'), ('trvgo/', 'sync-trvgo/'))
+
+def release_diff(mirror, z, files, cap=6000):
+    """The release's own changed lines against the live mirror (ticket #1123, "cause, not page"; Jason, 2026-11-28 and
+    2026-12-11): {"added": [[file, line]], "removed": [[file, line]]}, a line being one the other side doesn't hold at
+    all (stripped). beforeafter.mjs compare() blocks only on what these lines cause; a finding whose evidence is in the
+    live source already, and not here, is older and goes to the audit."""
+    out = {'added': [], 'removed': []}
+    for f in files:
+        if not DIFF_TEXT.search(f):
+            continue
+        new = z.read(f).decode('utf-8', 'replace').splitlines()
+        old = []
+        for a, b in DIFF_ROOTS:
+            if f.startswith(a):
+                try:
+                    old = open(os.path.join(mirror, b + f[len(a):]), encoding='utf-8', errors='replace').read().splitlines()
+                except Exception:
+                    old = []
+        o, n = {l.strip() for l in old}, {l.strip() for l in new}
+        out['added'] += [[f, l[:600]] for l in dict.fromkeys(x.strip() for x in new) if l and l not in o]
+        out['removed'] += [[f, l[:600]] for l in dict.fromkeys(x.strip() for x in old) if l and l not in n]
+    return {k: v[:cap] for k, v in out.items()}
+
+
 def for_release(mirror, zpath):
     """A release zip's pages and expected list for beforeafter.mjs: its own pages (Releases::pagesOf's rule, with / and
     /faq.php), the pages its files reach (nearest first), and every address its release.json's changes name; an admin
@@ -325,6 +351,8 @@ def main():
         sys.exit(1 if out else 0)
     if a.zip:
         pages, exp = for_release(a.mirror, a.zip)
+        import zipfile
+        exp['diff'] = release_diff(a.mirror, zipfile.ZipFile(a.zip), exp.get('files') or [])   # its own changed lines (#1123)
         json.dump(pages, open(a.out_pages, 'w'), indent=1)
         json.dump(exp, open(a.out_expected, 'w'), indent=1)
         print(f'{len(pages)} pages to look at, {len(exp["pages"])} expected to change')
