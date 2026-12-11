@@ -4,18 +4,6 @@
    "session": "PM task call (815-261211000234)",
    "id": 815,
    "record": {
-    "kind": "end",
-    "body": "mockup recorded",
-    "role": "PM task call",
-    "cost_usd": 1.2
-   },
-   "n": 4566,
-   "at": "2026-12-11T00:04:55Z"
-  },
-  {
-   "session": "PM task call (815-261211000234)",
-   "id": 815,
-   "record": {
     "kind": "outcome",
     "body": "Task call 815-261211000234: done \u00b7 mockup for #815 drawn and rendered at 1280 and 390 (no sideways scroll), pushed to main and recorded as a design record; the existing \"Ledger\" tab (worker calls) shares the `ledger` key and needs a decision. (cost $0.25) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48677953452",
     "role": "PM task call"
@@ -4369,7 +4357,18 @@
    "build_brief": "ClusterAdmin::merge,undoMerge,ensureLog,merges: lazy cluster_merges log (id, from_id, into_id, from_row JSON, into_zips_before JSON, refs JSON of repointed ids per table incl. cluster_subgroups rows, merged_at, undone_at); merge snapshots before DELETE and returns the log id; undoMerge re-inserts the row with its id and restores refs and ZIPs. Subgroups::moveCluster is as live (DELETE same-name rows, UPDATE cluster_id): merge logs the from-cluster's cluster_subgroups ids and rows before calling it, so no Subgroups.php change. ClusterRecluster::apply: stub deletes go through ClusterAdmin::merge (Undo-able); plan keys duplicates by same geo-hub and same ZIP-city name (the ten Albuquerque clusters, 1A), lowest-id curated one kept, no ids hand-listed. CrawlerIngest::resolveMicroClusterId: look up an existing cluster by geo-hub and town name before inserting; uq_micro_clusters_geo_hub_slug is the only unique key (slug via the -2,-3 helper). cluster-tools.php: c_merge keeps the log id and adds an Undo button (c_undo) plus a list of recent merges; never deletes. Test (apply session adds tools/ test): merge then undoMerge restores rows, refs, ZIPs; Albuquerque duplicates merge to one; re-ingest of a ZIP makes no duplicate. Follow-up: none.",
    "n": 4965,
    "at": "2026-12-11T01:11:09Z"
+  },
+  {
+   "session": "PM task call (690-261211011002)",
+   "id": 690,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/crawler/ClusterAdmin.php, app/lib/crawler/ClusterRecluster.php, app/lib/CrawlerIngest.php, website/admin/cluster-tools.php",
+    "role": "PM task call"
+   },
+   "n": 4966,
+   "at": "2026-12-11T01:11:11Z"
   }
  ],
- "last_n": 4965
+ "last_n": 4966
 }
