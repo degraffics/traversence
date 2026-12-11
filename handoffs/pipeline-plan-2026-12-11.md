@@ -88,6 +88,7 @@ Built by the agents through the pipeline (A3 lets them). Sessions step in only o
 | B6 | Withdrawn release → back to Building; data fix for #149, #169 | S8, fix 13 | 2 |
 | B7 | Verify "wait until <event>" (#678, already ruled) | fix 14 | ruled |
 | B8 | Design auto-approval and tests: verify S18 first, then fix | S18, fix 23 | 3 |
+| B9 | **Done needs a passing verify:** GaugeTasks::advance closes a ticket only when its last verify outcome after the release went live is done, not on the byte check alone. #21 and #370 were closed at 21:21 UTC on 2026-12-10 with failed verifies; they return to Confirmation (data fix, with Undo). Found 2026-12-11 (move 5275) | new | 2 |
 
 **Exit check:** no "asked" question older than an hour without its answerer's call; design rounds settle within 2; tickets
 move Planning → Building without a session.
@@ -117,7 +118,7 @@ hand.
 
 ### Tier decisions waiting (not code)
 G5 money (CFO Tier 4, then Jason), G6 Tier 5 briefs, G7 nightly pass, G9 Tier 4 reviews, G12 #744's switch (Tier 3), G19
-security (Tier 4), G21a QuickBooks sandbox keys (Jason, .env), R5's wording (Jason). These are on his office list.
+security (Tier 4), #21's sandbox 401 (Jason confirms the keys are set: check which Intuit app issued the connection's token), R5's wording (Jason). These are on his office list.
 
 ## 4. Run, measure, adjust
 - **Run:** the agents work the queue continuously; the hourly help session answers help requests.
