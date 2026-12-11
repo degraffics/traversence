@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (964-261211023502)",
-   "id": 964,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 964-261211023502: done \u00b7 #964's goal, Done when and decisions 0098, 0178, 0180 and 0182 are recorded. They rest on 0178's 2026-11-27 note and 0098 \u00a74. I found no code in the live mirror that closes downloads on refund, and the result record says so. (cost $0.13) (limit five_hour allowed, resets 2026-12-11T05:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48699270161",
-    "role": "PM task call"
-   },
-   "n": 6538,
-   "at": "2026-12-11T02:41:58Z"
-  },
-  {
    "session": "PM task call (944-261211023538)",
    "id": 944,
    "record": {
@@ -4335,7 +4324,18 @@
    "build_brief": "Cause: joblate (ControlAlarms::tick) judges every job late at due+5min, but a routine job (ses_setup_tick) starts on a 15min cron with a 720s budget, so it slips, raises, then clears at next start. 1) ControlAlarms.php::tick: both lateness checks (candidate pass and cron-line pass) use Dispatcher::graceFor(job) instead of the fixed 300s when non-null (routine 900+720, fast 60+50 s; heavy/undispatched keep 300); cron-line wording unchanged; a job never starts earlier. 2) Dispatcher.php: new graceFor(job) (class cycle+budget, null for heavy/undispatched) and deferNote(pdo,job) beside now(); tick() records a budget-deferred job (last_result 'deferred', last_note 'deferred by the routine budget') without touching strikes; ControlAlarms adds that note to the joblate 'means' line. ses_setup_tick.php stays unchanged (still routine, calls AWS/cPanel). Draft question (OLD blocks ending mid-line): every OLD block must be whole lines copied verbatim from the live file, including the long 'means' raise line in ControlAlarms (quote full line, not a prefix). Test: apply session adds tools/ test asserting graceFor values, a routine job 20min past due not raised, one 40min past due raised, and the deferred note. Follow-up: none.",
    "n": 6937,
    "at": "2026-12-11T14:26:37Z"
+  },
+  {
+   "session": "PM task call (889-261211142506)",
+   "id": 889,
+   "record": {
+    "kind": "result",
+    "body": "apply_draft refused (stale): app/lib/DraftCheck.php: draft fingerprint a27b8c46f403d82a, live b5b96ddcf3ff6ec9 (redraft on live copy). Nothing written.",
+    "role": "PM task call"
+   },
+   "n": 6938,
+   "at": "2026-12-11T14:26:39Z"
   }
  ],
- "last_n": 6937
+ "last_n": 6938
 }
