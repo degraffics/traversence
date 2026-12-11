@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 877,
-   "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "n": 8366,
-   "at": "2026-12-11T17:59:09Z"
-  },
-  {
    "id": 878,
    "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
@@ -3399,7 +3392,18 @@
    },
    "n": 8765,
    "at": "2026-12-11T18:45:35Z"
+  },
+  {
+   "session": "PM task call (688-261211184157)",
+   "id": 688,
+   "record": {
+    "kind": "decision",
+    "body": "the Project Manager (its lane manager) Tier 3 answer: (1) Link: already set: Jason's ruling 2026-12-10, #628 move 1990 (3), agents process any ticket under their role; R5 allows the stated indirect link (provisional per #56), so gate 4's wording is no blocker. (2) Value: open, not set. ADR check found no admin page-load setting or number in decisions/ (0045, 0046, 0133, 0145, 0159, 0181, 0182), faq.md or traverse-3way-sync/sync-app/lib/Thresholds.php; the nearest existing settings are pf_slow_ms (5000 ms, pre-flight checks, Thresholds.php:89) and the ba_* before-and-after settings (tries/waits, :130-132), neither is a page-load limit. Choosing a value is a Tier 4 setting in Thresholds & gates (decisions/0180 s1, R3a): it is not mine to set, and it is not a Founder ruling, so not tier 5. Suggest a change to decisions/0133 Thresholds & gates: add a setting 'Admin page load on staging (ba_admin_load_ms)' for the Tier 4 executive to set, with pf_slow_ms's 5000 ms as the reference starting point; the before-and-after check then reads it. The ticket stays held on that value, the #618 review and the missing mockup/design approval; I move nothing (R0).",
+    "role": "PM task call"
+   },
+   "n": 8766,
+   "at": "2026-12-11T18:45:38Z"
   }
  ],
- "last_n": 8765
+ "last_n": 8766
 }
