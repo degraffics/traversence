@@ -6,35 +6,43 @@
     "zip": "usage-stop-real-signal-2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-11 14:02:07",
     "staged_at": "2026-12-11 14:02:08",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-11 14:21:32",
+    "live_at": "2026-12-11 14:21:32",
     "files": {
         "app/admin/sections.php": {
             "sha": "1e53469d7bb114610d200622ccb86888cb88b04a4c033dbc1f68237053dfc1bb",
             "size": 271034,
-            "live_was": "3865929f6ec5201ac7cafbe0b43569a495ffaf20d1fe03fe6e8dd78a1ffc9894"
+            "live_was": "3865929f6ec5201ac7cafbe0b43569a495ffaf20d1fe03fe6e8dd78a1ffc9894",
+            "existed": true,
+            "old_sha": "3865929f6ec5201ac7cafbe0b43569a495ffaf20d1fe03fe6e8dd78a1ffc9894"
         },
         "app/lib/TaskCall.php": {
             "sha": "2493b5b03a6acee315f51fabbc5119661ae15d7e4da55adb8474cd1e56848bbd",
             "size": 94974,
-            "live_was": "1b93b5f49098bb5ecfd7093f3de2ae62c7cf3f35dd295f7d3968d76980a53f6d"
+            "live_was": "1b93b5f49098bb5ecfd7093f3de2ae62c7cf3f35dd295f7d3968d76980a53f6d",
+            "existed": true,
+            "old_sha": "1b93b5f49098bb5ecfd7093f3de2ae62c7cf3f35dd295f7d3968d76980a53f6d"
         },
         "app/lib/Thresholds.php": {
             "sha": "9aa40d14a5fd99fbc8e4786863031972174295c8e4a8690bea916bdc5e768e5d",
             "size": 40158,
-            "live_was": "cef949e29644a8b97a87df8b89e744cc7ee2e5030de739ba3d1b5112ebf87da7"
+            "live_was": "cef949e29644a8b97a87df8b89e744cc7ee2e5030de739ba3d1b5112ebf87da7",
+            "existed": true,
+            "old_sha": "cef949e29644a8b97a87df8b89e744cc7ee2e5030de739ba3d1b5112ebf87da7"
         },
         "app/lib/UsageMeter.php": {
             "sha": "8f52ea3f0a3e98007e5b748c0aacbb5bda7decde5d7eadb23799eaa8fde37a09",
             "size": 13804,
-            "live_was": "fa1402158e505badf484843ce48cb9a14336cf2e6fd7b3a2bc6e0002b1c8f487"
+            "live_was": "fa1402158e505badf484843ce48cb9a14336cf2e6fd7b3a2bc6e0002b1c8f487",
+            "existed": true,
+            "old_sha": "fa1402158e505badf484843ce48cb9a14336cf2e6fd7b3a2bc6e0002b1c8f487"
         },
         "app/migrations/2026-12-11_usage_reading_1117.sql": {
             "sha": "969045d2e46d316067216154de00fd8b2456b5e21d5beff1322c769f5be86eff",
@@ -44,7 +52,9 @@
         "app/ui/faq.md": {
             "sha": "4f81de42142da0031be402b1aec08b2a8beb23635f86a12364490cf3de8066a4",
             "size": 532840,
-            "live_was": "360cb23e231d8f4b5167d3fe6eaca9c9d182dc6630a6b63c55e2a5871471afe8"
+            "live_was": "360cb23e231d8f4b5167d3fe6eaca9c9d182dc6630a6b63c55e2a5871471afe8",
+            "existed": true,
+            "old_sha": "360cb23e231d8f4b5167d3fe6eaca9c9d182dc6630a6b63c55e2a5871471afe8"
         }
     },
     "migrations": [
@@ -52,8 +62,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-11T14:02:09+00:00",
+        "where": "live",
+        "at": "2026-12-11T14:21:35+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -61,24 +71,9 @@
                 "4 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Data changes have a reason",
-                true,
-                "2026-12-11_usage_reading_1117.sql change rows: Jason's own reading of the week's Claude usage (48% at 2026-12-11 13:05 UTC, Tier 5, through the CEO, #1117) is added to the one row search_index_state k = 'claude_week_readings' (inserted with the seed where no readings are stored; appended once where they are). Nothing is deleted; safe twice (adde (a copy of every table they touch is kept first)"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-11_usage_reading_1117.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "3 pages answered on staging.trvgo.us"
+                "3 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -118,6 +113,41 @@
             "at": "2026-12-11T14:02:09+00:00",
             "by": 0,
             "msg": "Put on staging (6 files); its checks passed."
+        },
+        {
+            "at": "2026-12-11T14:02:11+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-11T14:08:02+00:00",
+            "by": 0,
+            "msg": "The before-and-after check couldn't judge it (the test accounts couldn't sign in): look 1 of 3. Asked again; it stays on staging, unpublished, until a look judges it."
+        },
+        {
+            "at": "2026-12-11T14:14:46+00:00",
+            "by": 0,
+            "msg": "The before-and-after check couldn't judge it (the test accounts couldn't sign in): look 2 of 3. Asked again; it stays on staging, unpublished, until a look judges it."
+        },
+        {
+            "at": "2026-12-11T14:21:32+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-11T14:21:32+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-11T14:21:32+00:00",
+            "by": 0,
+            "msg": "Published: 5 files, after its 1 migration ran first (2026-12-11_usage_reading_1117.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-11T14:21:35+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
