@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#1052 mockup</title>
+<style>
+:root{--page:#E4DCC5;--sec:#EDE6D5;--card:#F6F1E4;--line:#D9CDAF;--line2:#CBB98D;--ink:#2A1D14;--meta:#6B5B45;--umber:#3E2B1F;--btn:#92400E;--btn-text:#F6F1E4;--sage:#92BEA5;--sage-ink:#2F5A45;--red:#a62b2b;--copper:#C85A17}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif}
+.bar{background:var(--umber);color:#F6F1E4;height:48px;display:flex;align-items:center;padding:0 1rem;font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:1rem}
+h1{font:700 1.35rem/1.2 Merriweather,Georgia,serif;margin:.2rem 0 .3rem}
+.sub{color:var(--meta);margin:0 0 .9rem}
+.chg{outline:2px dashed var(--copper);outline-offset:3px;position:relative;margin-bottom:1.5rem}
+.lbl{display:block;font:700 .72rem system-ui;color:#8A3A0C;margin:-.1rem 0 .35rem}
+.state{font:700 .8rem system-ui;color:var(--meta);margin:1.1rem 0 .4rem;text-transform:uppercase;letter-spacing:.04em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.9rem;padding:.7rem .9rem}
+.row{display:flex;gap:.6rem;align-items:flex-start;flex-wrap:wrap}
+.row .main{flex:1 1 16rem;min-width:0}
+.name{font-weight:700}.meta{color:var(--meta);font-size:.82rem}
+.pill{display:inline-flex;align-items:center;gap:.35rem;font:600 .78rem system-ui;border-radius:999px;padding:.05rem .6rem;border:1px solid var(--line2);background:var(--sec)}
+.pill i{width:9px;height:9px;border-radius:99px;display:inline-block}
+.red i{background:var(--red)}.grn i{background:var(--sage-ink)}.amb i{background:var(--copper)}
+.acts{display:flex;gap:.4rem}
+.ic{width:30px;height:30px;border-radius:99px;border:1px solid var(--line2);background:var(--sec);display:grid;place-items:center}
+.ic svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{background:var(--btn);color:var(--btn-text);border:0;border-radius:.6rem;padding:.45rem .9rem;font:700 .85rem system-ui}
+.note{margin-top:.5rem;padding:.5rem .7rem;border-radius:.6rem;background:var(--sec);border:1px solid var(--line);font-size:.85rem}
+.note.fail{border-color:#d9a3a3;background:#f3e1df}
+.tl{display:flex;gap:.3rem;margin-top:.5rem;align-items:flex-end;min-height:8px}.leg{font-size:.78rem;color:var(--meta);margin:.3rem 0 0}.leg u{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:.25rem;text-decoration:none}.miss{margin:.4rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.3rem}.miss li{font:600 .78rem system-ui;border:1px solid #d9a3a3;background:#f3e1df;border-radius:99px;padding:.05rem .55rem}.open{display:inline-flex;align-items:center;gap:.4rem;font:600 .8rem system-ui}
+.tl b{flex:1;max-width:14px;background:var(--sage-ink);border-radius:2px;height:8px}.tl b.r{background:var(--red);height:28px}
+@media(max-width:767px){main{padding:.6rem 0}h1,.sub,.state{padding:0 .75rem}.chg{margin-left:.2rem;margin-right:.2rem}.card{border-radius:.5rem;border-left:0;border-right:0;margin:0 -.2rem}}
+</style></head><body>
+<div class="bar">Traversence admin · Config</div>
+<main>
+<h1>System Control Board: Alarms</h1>
+<p class="sub">/admin/config/control · Did it arrive? (job <code>got_it_tick</code>, hourly)</p>
+
+
+<div class="state">1 · Failure: keeps failing (today)</div><div class="chg"><span class="lbl">CHANGED: the job starts hourly on time, so this alarm does not go off again</span><div class="card"><div class="row"><div class="main"><div class="name">Did it arrive? <span class="pill red"><i></i>Keeps failing</span></div><div class="meta">Missed or late runs: 6 · alarm went off 3 times in 24 h (limit 3) · last ran 09:00 · ticket #1052 follows it</div><div class="tl" aria-label="Hourly runs, last 24 h"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b class="r" title="missed 21:00 (yesterday)"></b><b></b><b></b><b class="r" title="missed 00:00"></b><b></b><b></b><b class="r" title="missed 03:00"></b><b></b><b class="r" title="missed 05:00"></b><b></b><b class="r" title="late 07:00"></b><b class="r" title="missed 08:00"></b><b></b></div><div class="leg"><u style="background:var(--sage-ink)"></u>on time &nbsp; <u style="background:var(--red)"></u>missed or late. Each bar is one hourly run, oldest left (10:00 yesterday), newest right (09:00).</div><ul class="miss" aria-label="Missed or late hours"><li>missed 21:00 (yesterday)</li><li>missed 00:00</li><li>missed 03:00</li><li>missed 05:00</li><li>late 07:00</li><li>missed 08:00</li></ul><div class="note fail">The 72-hour "Did it arrive?" reminders to clients are not going out.</div></div><div class="acts"><button class="btn">Check and clear</button><span class="ic" title="Open job"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span><span class="open">Open job</span></div></div></div></div><div class="state">2 · Recovery: job on time</div><div class="chg"><span class="lbl">CHANGED: last runs show each hourly start on time</span><div class="card"><div class="row"><div class="main"><div class="name">Did it arrive? <span class="pill amb"><i></i>Clearing</span></div><div class="meta">Last 6 runs: 04:00 05:00 06:00 07:00 08:00 09:00, each started within 1 min</div><div class="tl" aria-label="Hourly runs, last 24 h"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="leg"><u style="background:var(--sage-ink)"></u>on time &nbsp; <u style="background:var(--red)"></u>missed or late. Each bar is one hourly run, oldest left (10:00 yesterday), newest right (09:00).</div><div class="note">Alarm went off 0 times in the last 24 h. Clears at the next check.</div></div><div class="acts"><span class="ic" title="Open job"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span><span class="open">Open job</span></div></div></div></div><div class="state">3 · Clear, ticket closed</div><div class="chg"><span class="lbl">CHANGED: alarm clear; ticket #1052 closes by itself</span><div class="card"><div class="row"><div class="main"><div class="name">Did it arrive? <span class="pill grn"><i></i>Clear</span></div><div class="meta">Hourly, last ran 10:00 on time · ticket #1052 closed automatically</div><div class="note">Nothing to do. Clients get their 72-hour reminder.</div></div><div class="acts"><span class="ic" title="Open job"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span><span class="open">Open job</span></div></div></div></div></main></body></html>
