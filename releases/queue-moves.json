@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1041-261211022517)",
-   "id": 1041,
-   "done_when": "DraftCheck's 'R14 staging' rule (UNCLASSED) is live on the mirror and the #890 block in tools/batch-tests/draftcheck_test.php passes; ticket closed as already built.",
-   "n": 6247,
-   "at": "2026-12-11T02:32:52Z"
-  },
-  {
    "session": "PM task call (950-261211023002)",
    "id": 950,
    "record": {
@@ -4185,7 +4178,18 @@
    "build_brief": "AiCredits::count: throw a new AiCreditsUnavailable (or return null) on a DB error instead of 0; pots()/state() catch it and return why='unavailable', next=null (ask refused); state()'s spent query and the pots try/catch stop swallowing errors into 'no pots/0 spent'. funded() on error stays false (the Chameleon read just doesn't run).\nAiClient::monthUsd: on DB error return INF (not 0.0) so overCap() is true and allow() refuses with 'The AI cap can't be checked right now: try again in a few minutes' (R26 way forward); used() likewise fails closed (daily/month at limit). capUsd() unchanged.\nParallel asks: AiClient::reserve(pdo, kind, refId, uid, charged, estMicros) inserts an ai_jobs row status 'working' in a transaction after re-reading the pot's used/left and the month's spend with SELECT ... FOR UPDATE (or GET_LOCK per pot key and 'ai_cap'); refuses when left<=0, free used up, spend+reservations >= cover or cap. finish/record then update that row (done/failed with real cost) instead of inserting a second; count()/monthUsd count status IN ('done','working') so reservations hold the slot. A failed ask releases it (status 'failed', cost 0 unless paid, per paidFailure).\nAiAssist::ask: after state() and allow(), reserve before write(); on throw release; record updates the reservation. ItemWriter::write: same around claudeAsk (can() stays the button's read-only check). Failed ItemWriter rows currently charge 'free': keep, but release the reservation.\nFollow-up (not in scope): other AiClient::allow callers (Topics, guide jobs) get the fail-closed change only via allow(); their per-run reservation is left. Stale 'working' reservations older than ~10 min are ignored by count (no migration needed; ai_jobs already has status/charged_to).\nTests: the apply session adds tools/ai-credits-tests/ai-credits.php: (1) PDO that throws on ai_jobs reads -> AiCredits::state next=null why='unavailable', AiClient::allow false; (2) two reserve() calls on a pot with 1 credit left (and a month cap with room for one) -> second refused; release frees it. Each recorded in the release's records.",
    "n": 6646,
    "at": "2026-12-11T02:46:28Z"
+  },
+  {
+   "session": "PM task call (963-261211024004)",
+   "id": 963,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/AiCredits.php, AiClient.php, AiAssist.php, ItemWriter.php",
+    "role": "PM task call"
+   },
+   "n": 6647,
+   "at": "2026-12-11T02:46:30Z"
   }
  ],
- "last_n": 6646
+ "last_n": 6647
 }
