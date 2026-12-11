@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1004-261211022511)",
-   "id": 1004,
-   "record": {
-    "kind": "start",
-    "body": "scope: fill gate",
-    "role": "PM task call"
-   },
-   "n": 6107,
-   "at": "2026-12-11T02:28:29Z"
-  },
-  {
    "session": "PM task call (933-261211022503)",
    "id": 933,
    "goal": "Jan 1 launch standard (R5): the Marketplace's four sections are all named, as Jason ruled 2026-11-27 (decisions/0135 note 'the Marketplace's four sections'; decisions/0181 Marketplace note). Serves the revenue goal: Shops and Aftermarket are where listings and sales happen.",
@@ -4108,7 +4097,15 @@
    "goal": "Money it protects: no automatic refunds; every billing issue becomes an investigated ticket on its order, so a person authorizes any refund (decisions/0178 notes of 2026-12-02 ~14:10, ~14:20, ~14:30 UTC; 0180 \u00a74.1; R29)",
    "n": 6506,
    "at": "2026-12-11T02:40:52Z"
+  },
+  {
+   "session": "PM task call (923-261211023534)",
+   "id": 923,
+   "scope": "app/lib/TeamRunner.php::applies,stallFor,accept, app/lib/QueueReview.php::consolidate",
+   "build_brief": "TeamRunner::applies (privacy step, line ~815): also skip tickets whose source starts with PM_SOURCE (an Unstick ticket gets no privacy check). TeamRunner::stallFor (~1855): also return null for PRIVACY_SOURCE tickets, so a check ticket never gets an Unstick. TeamRunner::accept (~2829): before opening a check ticket, return without one when the ticket's source is PM_SOURCE or PRIVACY_SOURCE (inherits the parent's gate; no new design run). QueueReview::consolidate: when the old ticket is a PM_SOURCE/PRIVACY_SOURCE meta ticket, accept a root-resolving call (walk source '#N)' to the first non-meta ticket) so the PM can fold each chain into its root with Undo (unconsolidate already exists); no new tickets opened for it. The 196-ticket cleanup itself is a PM run of consolidate, not code. Test the apply session adds: tools/queue-review-tests/test_meta_chain.py (a PM-source ticket gets no privacy check, a privacy ticket no stall, chain resolves to root, unconsolidate restores). Follow-up: none.",
+   "n": 6507,
+   "at": "2026-12-11T02:40:53Z"
   }
  ],
- "last_n": 6506
+ "last_n": 6507
 }
