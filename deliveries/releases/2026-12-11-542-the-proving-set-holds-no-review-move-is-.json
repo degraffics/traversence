@@ -1,0 +1,39 @@
+{
+    "id": 542,
+    "title": "The proving set holds: no review move is lost before the site reads it, and a proving set holds the draft loop too",
+    "why": "Ticket #1136, release 3, ordered by the CEO on Jason's approved proving set (2026-12-11). Live harm: after release #538 went live (19:31 UTC) and pm-task.yml came back (19:33), 40 task calls (about $19) started on tickets outside the proving set (#81, #82, #193, #603, #696, #726, #1031 and others). Cause 1: tools/page-audit/queue.py cut releases/queue-moves.json to its newest 400 moves as it wrote, so the CEO's 548-move batch (move 8618, 17:59 UTC) reached the site without its first 148 review moves (every ticket below #701, among them #41, #81, #82, #193, #603, #696); the site applied the rest and nothing said a move was missing. Cause 2: a proving review left a ticket in #618's draft loop running (#726, #769, #920, #1031, #1114), and the loop always has a step, so the exemption never ended. Fixed at both causes; the lost reviews are sent again.",
+    "proposals": "",
+    "zip": "review-hold-1136-r3.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/GaugeTasks.php": {
+            "sha": "d42ac3cbf797d16021604ad914a3c8352a598459d4955e635ce1a2f214943589",
+            "size": 113566,
+            "live_was": "09816e3e99e55f6b4b80454391635ab3d95827efe87b2a7b18adfd316838abe6"
+        },
+        "app/lib/QueueReview.php": {
+            "sha": "9be8ba16ce8511ae131ff9259bd36b85ef5083a7f7a1568079e381eee8a44a3d",
+            "size": 57517,
+            "live_was": "d90475fbc4d3d4d27efb6db912887867ea40dc098991b63cd74a657d5537c34a"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-11T20:23:02+00:00",
+            "by": 0,
+            "msg": "Uploaded review-hold-1136-r3.zip: 2 files."
+        }
+    ]
+}
