@@ -3,14 +3,6 @@
   {
    "session": "PM task call (1015-261210232502)",
    "id": 1015,
-   "scope": "app/lib/crawler/OpenLoads.php, website/api/crawl/loads.php, app/lib/Thresholds.php",
-   "build_brief": "Builds #842's named release (alarm: overture_bulk read timeout, run #1290). OpenLoads::batch (+batchKeep): time budget from entry (Thresholds::get('load_batch_budget_secs'), default 80, under the worker's 120 s read); fold/resolve/stage rows in chunks until spent, then stop and return the usual counts plus 'rest' (rows left) and 'secs'; open_loads totals add only what was done; batchKeep stores the result so a resent batch number answers the same. website/api/crawl/loads.php: pass 'rest' and 'secs' through in the reply; error_log a batch over 60 s. Thresholds.php: new GATES entry load_batch_budget_secs (number, 80, 10-110) beside draft_max_files. Test the apply session adds: tools/crawler-tests/test_open_loads_budget.php (budget stops, rest exact, resent batch returns stored result, no budget = old behaviour). Follow-up, out of scope: workers/crawler/crawler.py open_load must resend rows[done:] when rest>0 (a worker file, not a site path; own ticket); geofabrikBatch and other endpoints.",
-   "n": 4310,
-   "at": "2026-12-10T23:26:11Z"
-  },
-  {
-   "session": "PM task call (1015-261210232502)",
-   "id": 1015,
    "record": {
     "kind": "files",
     "body": "app/lib/crawler/OpenLoads.php, website/api/crawl/loads.php, app/lib/Thresholds.php",
@@ -4401,7 +4393,17 @@
    },
    "n": 4709,
    "at": "2026-12-11T00:26:06Z"
+  },
+  {
+   "session": "PM task call (1033-261211002502)",
+   "id": 1033,
+   "adrs": [
+    "0180",
+    "0182"
+   ],
+   "n": 4710,
+   "at": "2026-12-11T00:26:11Z"
   }
  ],
- "last_n": 4709
+ "last_n": 4710
 }
