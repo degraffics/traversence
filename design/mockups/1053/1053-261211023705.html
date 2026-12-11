@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#1053 mockup</title>
+<style>
+:root{--page:#E4DCC5;--sec:#EDE6D5;--card:#F6F1E4;--line:#D9CDAF;--line2:#CBB98D;--ink:#2A1D14;--meta:#6B5B45;--umber:#3E2B1F;--btn:#92400E;--btn-text:#F6F1E4;--sage:#92BEA5;--sage-ink:#2F5A45;--red:#a62b2b;--copper:#C85A17}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif}
+.bar{background:var(--umber);color:#F6F1E4;height:48px;display:flex;align-items:center;padding:0 1rem;font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:1rem}
+h1{font:700 1.35rem/1.2 Merriweather,Georgia,serif;margin:.2rem 0 .3rem}
+.sub{color:var(--meta);margin:0 0 .9rem}
+.chg{outline:2px dashed var(--copper);outline-offset:3px;position:relative;margin-bottom:1.5rem}
+.lbl{display:block;font:700 .72rem system-ui;color:#8A3A0C;margin:-.1rem 0 .35rem}
+.state{font:700 .8rem system-ui;color:var(--meta);margin:1.1rem 0 .4rem;text-transform:uppercase;letter-spacing:.04em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.9rem;padding:.7rem .9rem}
+.row{display:flex;gap:.6rem;align-items:flex-start;flex-wrap:wrap}
+.row .main{flex:1 1 16rem;min-width:0}
+.name{font-weight:700}.meta{color:var(--meta);font-size:.82rem}
+.pill{display:inline-flex;align-items:center;gap:.35rem;font:600 .78rem system-ui;border-radius:999px;padding:.05rem .6rem;border:1px solid var(--line2);background:var(--sec)}
+.pill i{width:9px;height:9px;border-radius:99px;display:inline-block}
+.red i{background:var(--red)}.grn i{background:var(--sage-ink)}.amb i{background:var(--copper)}
+.acts{display:flex;gap:.4rem}
+.ic{width:30px;height:30px;border-radius:99px;border:1px solid var(--line2);background:var(--sec);display:grid;place-items:center}
+.ic svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{background:var(--btn);color:var(--btn-text);border:0;border-radius:.6rem;padding:.45rem .9rem;font:700 .85rem system-ui}
+.note{margin-top:.5rem;padding:.5rem .7rem;border-radius:.6rem;background:var(--sec);border:1px solid var(--line);font-size:.85rem}
+.note.fail{border-color:#d9a3a3;background:#f3e1df}
+.tl{display:flex;gap:.3rem;margin-top:.5rem;align-items:flex-end;height:30px}
+.tl b{flex:1;max-width:14px;background:var(--sage-ink);border-radius:2px;height:8px}.tl b.r{background:var(--red);height:28px}
+@media(max-width:767px){main{padding:.6rem 0}h1,.sub,.state{padding:0 .75rem}.chg{margin-left:.2rem;margin-right:.2rem}.card{border-radius:.5rem;border-left:0;border-right:0;margin:0 -.2rem}}
+</style></head><body>
+<div class="bar">Traversence admin · Config</div>
+<main>
+<h1>System Control Board: Alarms</h1>
+<p class="sub">/admin/config/control#cb-alarm-3862 · Payment reminders (job <code>pay_wait_tick</code>, every 15 min)</p>
+
+<div class="state">1 · Raised: flapping, job not starting</div>
+<div class="chg"><span class="lbl">CHANGED: the alarm says the job is late and offers one button, "Start it now and clear"</span>
+<div class="card"><div class="row"><div class="main">
+<div class="name">Payment reminders <span class="pill red"><i></i>Flapping</span></div>
+<div class="meta">Raised 3 times in 24 h · due every 15 min · last started 09:45 (late by 1 h 10 min) · ticket #1053 follows it</div>
+<div class="tl" aria-label="Runs, last 24 h"><b></b><b></b><b class="r"></b><b></b><b class="r"></b><b></b><b></b><b class="r"></b><b class="r"></b><b class="r"></b><b class="r"></b></div>
+<div class="note">Wire and check reminders to clients and support wait on this job. Nothing is lost: unconfirmed orders keep their reminders, they go out when it runs.</div>
+</div><div class="acts"><button class="btn">Start it now and clear</button>
+<span class="ic" title="Edit the job"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5l4 4L8 20l-5 1 1-5z"/></svg></span>
+<span class="ic" title="More"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span></div></div></div></div>
+
+<div class="state">2 · Failure: still late after the start</div>
+<div class="chg"><span class="lbl">CHANGED: a failed start keeps the alarm, says why, and offers a way forward</span>
+<div class="card"><div class="row"><div class="main">
+<div class="name">Payment reminders <span class="pill red"><i></i>Still late</span></div>
+<div class="note fail">Started at 11:02, but Scheduled tasks still shows it late: no run finished within 15 min. Try 2 of 3 this hour. The alarm stays and the ticket stays open; after 3 tries the Project Manager is asked. Or ask our team.</div>
+</div><div class="acts"><button class="btn">Start it again</button></div></div></div></div>
+
+<div class="state">3 · Recovery: on schedule, quiet for a day</div>
+<div class="chg"><span class="lbl">CHANGED: Scheduled tasks shows it not late; the alarm clears and is not raised again for 24 h</span>
+<div class="card"><div class="row"><div class="main">
+<div class="name">Payment reminders <span class="pill grn"><i></i>On schedule</span></div>
+<div class="meta">Ran 11:15, next 11:30 · alarm cleared 11:16, held quiet until 11:16 tomorrow (control_fix_tries) · ticket #1053 closed</div>
+<div class="tl"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+</div><div class="acts"><span class="ic" title="History"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg></span></div></div></div></div>
+
+<div class="state">4 · Empty: no alarms</div>
+<div class="chg"><span class="lbl">CHANGED: nothing raised, nothing to do</span>
+<div class="card"><div class="name">No alarms raised <span class="pill grn"><i></i>All quiet</span></div><div class="meta">Payment reminders and every other job ran on time in the last 24 h.</div></div></div>
+</main></body></html>
