@@ -5,18 +5,6 @@
    "id": 770,
    "design": {
     "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "changes",
-    "note": "Checked 1280 and 390, brand CSS, SVG icons, cards edge to edge, no sideways scroll: all good; Needs Founder, Backlog, brief view, empty, failure and recovery are drawn. Change: the Site health section shows only a ready ticket row. Draw its missing states: zero open findings (empty), a finding that already has a ticket (no second one opened, link to it), and failure to open the ticket with a way forward (R26). Also say in the empty state why #124 is on hold."
-   },
-   "n": 5150,
-   "at": "2026-12-11T01:45:45Z"
-  },
-  {
-   "session": "PM task call (770-261211014435)",
-   "id": 770,
-   "design": {
-    "kind": "review",
     "role": "cognitive-load",
     "verdict": "pass",
     "note": "One ticket and one filled Decide button per screen; '1 of N waiting' keeps the queue short; the brief view has one recommended option first. Optional: hide 'Cost (optional)' when it is empty."
@@ -4152,7 +4140,17 @@
    "done_when": "On the live mirror (sync-app/lib/PmCommand.php): (1) an approval can be revoked with an Undo and approved() then returns false; (2) approved() never lets a parent's approval carry a Tier 5 (Founder) ruling to a child, with a test; (3) the release states that pm_approvals/pm_flags/pm_watch/pm_spend are operational tables exempt from data_reason, or carries it. Recorded on the ticket as met.",
    "n": 5549,
    "at": "2026-12-11T02:08:34Z"
+  },
+  {
+   "session": "PM task call (781-261211020504)",
+   "id": 781,
+   "adrs": [
+    "0180",
+    "0182"
+   ],
+   "n": 5550,
+   "at": "2026-12-11T02:08:36Z"
   }
  ],
- "last_n": 5549
+ "last_n": 5550
 }
