@@ -15,7 +15,7 @@ $pdo->exec('DROP DATABASE IF EXISTS lv_main'); $pdo->exec('CREATE DATABASE lv_ma
 $pdo->exec("CREATE TABLE team_roster (id INT AUTO_INCREMENT PRIMARY KEY, slug VARCHAR(60))");
 $pdo->exec("CREATE TABLE feature_switches (switch_key VARCHAR(60) PRIMARY KEY, state VARCHAR(10), share_pct INT DEFAULT 0, killed TINYINT DEFAULT 0, note VARCHAR(255), updated_by INT NULL, updated_at DATETIME)");
 $pdo->exec("CREATE TABLE search_index_state (k VARCHAR(190) PRIMARY KEY, v VARCHAR(200), v_long MEDIUMTEXT NULL)");
-foreach (['GaugeTasks', 'QueueDispatch', 'TaskCall', 'TeamRunner', 'Switches', 'Thresholds', 'UsageMeter'] as $c) require_once $app . '/lib/' . $c . '.php';
+foreach (['GaugeTasks', 'QueueDispatch', 'TaskCall', 'TeamRunner', 'Switches', 'Thresholds', 'UsageMeter', 'SearchIndex'] as $c) require_once $app . '/lib/' . $c . '.php';
 GaugeTasks::ensure($pdo); QueueDispatch::ensure($pdo); QueueDispatch::ensureRecords($pdo); TeamRunner::ensure($pdo);
 $pass = 0; $fail = 0;
 $t = function (string $n, bool $ok, $got = null) use (&$pass, &$fail) { if ($ok) { $pass++; echo "  ok  $n\n"; } else { $fail++; echo "FAIL  $n" . ($got !== null ? ' — ' . json_encode($got, JSON_UNESCAPED_UNICODE) : '') . "\n"; } };
@@ -34,6 +34,9 @@ $t('limitOf reads outcome.py\'s rate-limit status', $l === ['seven_day', 'allowe
 $t('resetBefore: Thursday 23:00 UTC, seen from Friday 01:00 → the Thursday before', UsageMeter::resetBefore($at('2026-12-11 01:00:00'), 4, 23) === $at('2026-12-10 23:00:00'));
 $t('… seen from Thursday 22:00 → the Thursday a week before', UsageMeter::resetBefore($at('2026-12-10 22:00:00'), 4, 23) === $at('2026-12-03 23:00:00'));
 
+$t('the default reset is Jason\'s: Wednesday 01:00 UTC (Tuesday 6 pm Phoenix; the CEO, 2026-12-11)', Thresholds::GATES['claude_week_reset_day'][2] === 3 && Thresholds::GATES['claude_week_reset_hour'][2] === 1);
+$t('… so the week in progress started 2026-12-09 01:00 UTC and resets 2026-12-16 01:00 UTC', UsageMeter::resetBefore($at('2026-12-11 01:30:00'), 3, 1) === $at('2026-12-09 01:00:00'));
+$set('claude_week_reset_day', 0);   // the fallbacks below: as if no reset were set
 // 2. the seed calibration: $19.00 recorded from the week's first record to Jason's 38% → $0.50 a percent
 UsageMeter::$now = $at('2026-12-11 01:30:00');
 $rec('2026-12-05 10:00:00', 'outcome', 'Task call 9-1: done · x (cost $4.00) · run: u');
