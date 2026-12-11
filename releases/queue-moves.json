@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (89-261211185139)",
-   "id": 89,
-   "record": {
-    "kind": "end",
-    "body": "committed on pm-task-89-261211185139",
-    "role": "PM task call",
-    "cost_usd": 0.5
-   },
-   "n": 9034,
-   "at": "2026-12-11T18:54:44Z"
-  },
-  {
    "session": "PM task call (280-261211185044)",
    "id": 280,
    "record": {
@@ -4426,7 +4414,15 @@
    },
    "n": 9433,
    "at": "2026-12-11T19:56:36Z"
+  },
+  {
+   "session": "PM task call (700-261211195506)",
+   "id": 700,
+   "scope": "tools/page-audit/paths.mjs, tools/page-audit/promise-check.mjs, tools/path-checker-tests/promise.mjs, tools/path-checker-tests/README.md",
+   "build_brief": "Tools-only (no site file; app/lib/Notify.php is read, not changed). Already live: staff sign-in+two-step (check-kit staffIn, staff-in.mjs), 1A towns (LAUNCH), plan/shop/market-buy runners. Missing: sign-in selector assertion and the promise check (0181 \u00a72).\n1) NEW promise-check.mjs::promiseCheck({ACC,STAGING,hooks,...}): reads Notify.php KINDS keys as text (regex; notice.<kind> from Notices::KINDS), calls hooks.fire(kind) -> [{channel email|push|pulse|notice, link, words, state, target}], opens each link as guest/member/owner; fails on >=400, dashboard fallback, URL not under target, or page lacking state words. Returns [{kind,channel,link,problem}].\n2) paths.mjs::LAUNCH section: assert the sign-in selector; call promiseCheck on staging only with its own time share; findings become path problems (J01 bad link, J02 words vs state), write a 'Promise check' section to paths.md/paths.json, exit non-zero on any finding so the release is blocked. Never runs on live.\n3) Answer to draft question (staging endpoint to fire a kind): none exists today (no api/staging-promise.php; Notify::send(pdo,kind,to,about,words) and comms_route hold the data). Decided: hooks is injected; with no hooks the check reports 'waits for the staging fire endpoint', not a pass. Follow-up ticket (site, own release): a staff-only staging-only endpoint that calls Notify::send to a test account and returns the held email, Pulse row and notice with link/words/target. Not in this scope.\nTest: path-checker-tests/promise.mjs with fake hooks (good link, 404, dashboard fallback, wrong words, no hooks=waits) + README line.",
+   "n": 9434,
+   "at": "2026-12-11T19:56:39Z"
   }
  ],
- "last_n": 9433
+ "last_n": 9434
 }
