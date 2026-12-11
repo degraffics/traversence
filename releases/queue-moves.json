@@ -3,14 +3,6 @@
   {
    "session": "PM task call (709-261211023004)",
    "id": 709,
-   "scope": "app/lib/QueueDispatch.php::record,spend,overGuide,incident, app/admin/control-console.php",
-   "build_brief": "QueueDispatch::record logs an R6 incident (QueueDispatch::incident) when a session's 'end' record carries context_k over CONTEXT_GUIDE_K=200 or cost_usd over $10 per hour; new QueueDispatch::overGuide(pdo,id) lists such hand-offs (context, cost, who) beside spend(), whose result gains 'over' (count past 200k). control-console.php's spend line (~1656) shows 'N hand-offs past 200k' so the breach is visible per ticket. The session manager's own check each event is its handoffs/session-manager.md routine, not site code: follow-up, out of this release. Test the apply session adds: tools/ queue test that an end record at 735k makes one R6 incident, one at 150k makes none, spend() reports over. Ticket's words name no other site file.",
-   "n": 6318,
-   "at": "2026-12-11T02:34:56Z"
-  },
-  {
-   "session": "PM task call (709-261211023004)",
-   "id": 709,
    "record": {
     "kind": "result",
     "body": "scope set: QueueDispatch.php, control-console.php",
@@ -4266,7 +4258,14 @@
    "goal": "Work reaches the right role and Jason is asked only when he must act (decisions/0180 G1 note of 2026-12-03, V12 roster; 0179; CLAUDE.md R20); protects Jason's attention and keeps tickets out of retired lanes (indirect link to R5: stated, no Launch Checklist item named).",
    "n": 6717,
    "at": "2026-12-11T02:51:25Z"
+  },
+  {
+   "session": "PM task call (696-261211025007)",
+   "id": 696,
+   "done_when": "0180's 32-role appendix is marked superseded by G1 (V12; already so at decisions/0180 Appendix); queue lanes match G1 with it-manager read-only, so new tickets no longer land in its lane; incidents #272, #276, #277, #278 each closed with the correction recorded; the CEO's brief cites 0179 for in-tier data fixes.",
+   "n": 6718,
+   "at": "2026-12-11T02:51:27Z"
   }
  ],
- "last_n": 6717
+ "last_n": 6718
 }
