@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (709-261211015515)",
-   "id": 709,
-   "record": {
-    "kind": "end",
-    "body": "plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.6
-   },
-   "n": 5239,
-   "at": "2026-12-11T01:57:26Z"
-  },
-  {
    "session": "PM task call (1020-261211015507)",
    "id": 1020,
    "record": {
@@ -4120,7 +4108,15 @@
    ],
    "n": 5638,
    "at": "2026-12-11T02:11:28Z"
+  },
+  {
+   "session": "PM task call (772-261211020539)",
+   "id": 772,
+   "scope": "website/api/search.php, website/js/search-panel.js",
+   "build_brief": "api/search.php (the ?removed= block, lines 66-71): the staff id is passed to SuggestionFlags::remove only when the request is a POST and its X-CSRF-Token matches the session's csrf_token (hash_equals, as Response::requireCsrf; not called itself, since a failed token must still count the visitor's x, never reject it); otherwise remove(..., null) counts the visitor x and records no staff block, never who. A GET ?removed= is always the visitor count. Header comment updated. js/search-panel.js::clicks (line 1175): the x sends a POST via fetch (keepalive, credentials include, X-CSRF-Token from the session's csrf as the suggestion.php call at 1184 gets it, fetched once from /api/auth/session.php csrf_token when missing) in place of sendBeacon GET; a visitor with no token still counts. SuggestionFlags.php unchanged: remove($staff null) already counts a visitor. Test (apply session adds tools/ test): GET and POST-without-token with a staff session leave blocked=0 and removed_n+1; POST with token blocks with blocked_by; byte-check api/search.php. Follow-up (not in scope): other GET beacons in search.php (?count=1) are not state-changing for staff.",
+   "n": 5639,
+   "at": "2026-12-11T02:11:30Z"
   }
  ],
- "last_n": 5638
+ "last_n": 5639
 }
