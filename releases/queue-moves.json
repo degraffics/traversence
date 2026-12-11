@@ -4,17 +4,6 @@
    "session": "PM task call (10-261211184626)",
    "id": 10,
    "record": {
-    "kind": "question",
-    "body": "Split the ticket / widen the scope rule: #10's fix is workers/crawler/crawler.py::load_batch only (wrap site_call's RuntimeError 'said 503' in a wait-and-resend loop like GEOFABRIK_WAITS 30/90/180 s; same batch number so resend is safe; test workers/crawler/tests/test_load_batch_503.py). queue.py plan refuses workers/ paths (accepts only app/, website/, trvgo/, tools/, .github/). Who decides: Project Manager (Tier 2) - allow workers/ in a tools-only scope or apply it by another lane.",
-    "role": "PM task call"
-   },
-   "n": 8865,
-   "at": "2026-12-11T18:49:05Z"
-  },
-  {
-   "session": "PM task call (10-261211184626)",
-   "id": 10,
-   "record": {
     "kind": "result",
     "body": "plan refused: workers/crawler not an allowed scope path; question recorded",
     "role": "PM task call"
@@ -4408,7 +4397,18 @@
    },
    "n": 9264,
    "at": "2026-12-11T19:08:41Z"
+  },
+  {
+   "session": "PM task call (1166-261211190750)",
+   "id": 1166,
+   "record": {
+    "kind": "decision",
+    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 1 answer: already set: decisions/0171-the-control-board.md \u00a77 note (Jason, 2026-12-09, ticket #743): an alarm that stays down opens one Work-queue ticket (area alarms), made Critical when the part is live harm (page load/database duty), and is closed by itself when the alarm clears. So #1155 is an outage to wait out, not a code defect: no file is named and none is to be changed; its Done when (Bluehost light green, traversence.com loads, #1155 self-closes) is met by the host recovering. Escalation is already by Critical (FounderMail::critical). No probe or escalation defect is named; one found later is ticketed on evidence. Real money untouched (R29).",
+    "role": "PM task call"
+   },
+   "n": 9265,
+   "at": "2026-12-11T19:08:47Z"
   }
  ],
- "last_n": 9264
+ "last_n": 9265
 }
