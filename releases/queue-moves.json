@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1162-261211184514)",
-   "id": 1162,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1162-261211184514: done \u00b7 #1162's goal, Done when and decisions 0180 and 0182 are recorded. The goal's link to the Launch Checklist is only indirect, because the ticket's words name no checklist item. (cost $0.11) (limit five_hour allowed, resets 2026-12-11T22:50:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48850773949",
-    "role": "PM task call"
-   },
-   "n": 8933,
-   "at": "2026-12-11T18:51:08Z"
-  },
-  {
    "session": "PM task call (700-261211184614)",
    "id": 700,
    "record": {
@@ -4396,7 +4385,18 @@
    "build_brief": "New app/lib/LadderReport.php: ensure() makes ladder_reports (week DATE PK, counts JSON, filed_at) like DailyReport::ensure; build() returns only ints/null for the past 7 days. Sources (real, git grep confirmed): visitors = SUM(visits) of platform_counts metric 'land' (PlatformCounts::total, no ids; day-level, no identity); taps per listing = platform_counts metric 'act' keys that are data-out taps (apply session confirms the exact key prefix in ListingActions 'out' + PlatformCounts::add callers), total and total/listings tapped; invites = COUNT of listing_invites + people_invites rows created in window (listing_invites is in lib/Clients.php/Team.php); claims = COUNT listing_claims created in window (status column; table checked via Claims::ready-style SELECT 1); multipliers partnered: no table named multiplier exists in the mirror, so count it from whatever Clients/Team marks as a partner (apply session git greps; if none exists, store null and say 'not yet tracked'). Each query in try/catch returning null. file() INSERT IGNORE one row per week (Monday, Arizona), safe twice; tick() files when the week's row is missing. New app/scripts/ladder_report.php: CLI-only like scripts/daily_report.php (Scheduler::run then LadderReport::tick). Scheduler.php::JOBS,AUTO: add 'ladder_report' hourly2-style job and AUTO entry. staging-tables.php: add 'ladder_reports' to the records list (R14 class). Apply session adds tools/ test: build() returns only ints/null, file twice leaves one row, tick files the first report; also files the first dated report. Follow-up: admin view with 4a/4b targets beside counts; answer to draft Q: table names resolved as above, the multiplier source is the one open assumption.",
    "n": 9332,
    "at": "2026-12-11T19:41:36Z"
+  },
+  {
+   "session": "PM task call (138-261211194013)",
+   "id": 138,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/LadderReport.php, app/scripts/ladder_report.php, app/lib/Scheduler.php, app/lib/staging-tables.php",
+    "role": "PM task call"
+   },
+   "n": 9333,
+   "at": "2026-12-11T19:41:38Z"
   }
  ],
- "last_n": 9332
+ "last_n": 9333
 }
