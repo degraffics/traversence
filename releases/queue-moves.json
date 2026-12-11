@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1090-261211144016)",
-   "id": 1090,
-   "record": {
-    "kind": "start",
-    "body": "design review of mockup 1090-261211143728",
-    "role": "PM task call"
-   },
-   "n": 7348,
-   "at": "2026-12-11T14:44:38Z"
-  },
-  {
    "session": "PM task call (1085-261211144014)",
    "id": 1085,
    "record": {
@@ -4251,7 +4240,15 @@
    ],
    "n": 7747,
    "at": "2026-12-11T15:12:15Z"
+  },
+  {
+   "session": "PM task call (733-261211151009)",
+   "id": 733,
+   "scope": "app/migrations/2026-12-02_task_seed_10.sql, app/lib/GaugeTasks.php, app/lib/staging-tables.php, website/api/queue-pull.php",
+   "build_brief": "Cause (both): a staging sign-in request that never reached staging (#369 viewer socket hang up on session.php; #380 ops-staff context destroyed in staffIn), not a real access loss; neither release touched sign-in; fixed by ba-signin-284 (handoffs/ticket-284-staging-signin.md). Resend each as a fixed build with 'replaces' #369/#380: app/migrations/2026-12-02_task_seed_10.sql (#369; safe to run twice, data_reason on any UPDATE/DELETE); app/lib/GaugeTasks.php, app/lib/staging-tables.php, website/api/queue-pull.php (#380; byte-compare each to the live mirror and carry only what differs; if live already holds the same bytes, record superseded by the live release instead). Write both causes on the ticket. Tested by the apply session adding a test under tools/piece3-tests/ and the before-and-after check passing. Follow-up: none.",
+   "n": 7748,
+   "at": "2026-12-11T15:12:17Z"
   }
  ],
- "last_n": 7747
+ "last_n": 7748
 }
