@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T03:00:26.896Z",
+ "at": "2026-12-11T03:01:38.300Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -1084,7 +1084,7 @@
   {
    "id": 1020,
    "what": "Unstick task #905: TaskCall: a question is the next step, a stale apply redrafts, an unreachable site retries, a fenced ticket gets no build call (help plan G17, G15, G20)",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-11T02:00:17Z",
    "at_utc": "2026-12-10T22:25:09Z"
@@ -5632,38 +5632,33 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "",
-   "session": "PM task call (694-261211025856)",
-   "returned": "Returned to the queue Dec 11, 02:57 UTC: PM task call (694-261211025426) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 03:00 UTC: PM task call (694-261211025856) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Viewed 1280 and 390 and the HTML. Changes: (1) the top bar shows a breadcrumb 'Automation › Scheduled tasks' (R17 no br…, a new mockup with the changes the Simplicity Guardian (15) asked for: One screen should have one next action. Remove the 'Before' strip and the stand-alone Empty section (explaine",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/694/694-261211025426-1280.png design/mockups/694/694-261211025426-390.png design/mockups/694/694-261211025426.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 694 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Viewed 1280 and 390 and the HTML. Changes: (1) the top bar shows a breadcrumb 'Automation › Scheduled tasks' (R17 no breadcrumbs): show the module name only. (2) At 390 the cards drop the Run now action and the Work order reminders row that the table has: every row and its 30px Run now icon must appear on both widths. (3) The late state is drawn only as a banner: also draw the table row/card with a red 'Late' pill, and the 'Waiting on service' pill is shown but the failure banner's Run now is a text button while rows use an icon: keep one button per task, where the task is shown. (4) Empty state duplicates the 0-late counter: show it in place of the banner area only, not as its own section. (5) The Before/After minute strip is an explainer, not a page state: replace with a 'Minute' column in the table."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/694/694-261211025426-1280.png design/mockups/694/694-261211025426-390.png design/mockups/694/694-261211025426.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 694 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: One screen should have one next action. Remove the 'Before' strip and the stand-alone Empty section (explainers, not states the page shows). Show late jobs first; 4 summary tiles plus table plus strip plus 3 banners crowds it: keep 0-late tile, the table, and the late banner only when a job is late."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/694/694-261211025426-1280.png design/mockups/694/694-261211025426-390.png design/mockups/694/694-261211025426.html) for the simplicity veto and the brand's voice; record it: queue.py design 694 review --role editorial-director --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: Voice: plain words only. Replace 'Live event', '(fix to 0161 §6)', 'gate 4', 'Pace', 'cron' style words with visitor-and-staff plain language (e.g. 'Runs when a sync finishes', 'Last 7 days on time'). Remove internal ticket/decision references from the page."
     },
     {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/694/694-261211025426-1280.png design/mockups/694/694-261211025426-390.png design/mockups/694/694-261211025426.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 694 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-guest",
-     "name": "Guest advocate (A1)",
-     "ask": "Review the mockup (design/mockups/694/694-261211025426-1280.png design/mockups/694/694-261211025426-390.png design/mockups/694/694-261211025426.html) for the page as a visitor signed out sees it; record it: queue.py design 694 review --role advocate-guest --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Labels: 'Runs' and 'Pace' columns overlap; use 'Starts when' and 'How often'. 'Waiting on service' pill needs its reason in the row (Wikimedia limit). Banner text is long: lead with the state, then the reason, then what happens next. Banner small text .78rem captions are below comfortable size: use at least .85rem. Amber text #8f5600 on #f3e4c4 should be contrast-checked (aim 4.5:1)."
     }
    ],
    "offered_utc": "",
@@ -11129,7 +11124,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 15 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (1,928 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3847. Opened by the syst",
+   "why": "It keeps flapping: raised 16 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (3,476 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3871. Opened by the syst",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11162,7 +11157,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 22 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,177 ms for 250 records (usual 0.3 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
+   "why": "It keeps flapping: raised 23 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,629 ms for 250 records (usual 0.2 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -14703,12 +14698,12 @@
    "was": "task",
    "why": "Stalled 4 hours at Planning; it needs a goal, a decision attached (or \"No decision applies\"). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
    "source": "the Project Manager (stall of task #905)",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Task #1020: Unstick task #905: TaskCall: a question is the next step, a stale apply redrafts, an unreachable site retries, a fenced ticket gets no build call (help plan G17, G15, G20)\nWhy: Stalled 4 hours at Planning; it needs a goal, a decision attached (or \"No decision applies\"). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager. (source: the Project Manager (stall of task #905))\nGoal: Live harm (R5; indirect, allowed by Jason's 2026-12-10 ruling, #628 move 1990 point 3): task calls that did their job (a scope call's one question; a stale apply; an unreachable site; an apply on a ticket the fence holds for the Founder) are recorded as failures and raise help requests, stalling tickets the PM then must unstick (decisions/0182 §2.4, §2.5); source releases/help-plan.json G15, G17,\nDone when: In app/lib/TaskCall.php on the live mirror: (1) a scope or collect call that records its one question ends as a question, not a failure, and raises no help request (G17); (2) a stale apply redrafts via DraftCheck::onStaleApply and a site-unreachable verify retries without a help request under MAX_FAILS (G15); (3) decide starts no apply while the ticket's brief_to is founder (G20); each with a test in tools/, and the release Live and byte-checked.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0181 The Jan 1 launch: its gates, its area and the search lock; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "",
    "returned": "Returned to the queue Dec 11, 02:19 UTC: PM task call (1020-261211021534) was silent on it.",
    "help": [],
@@ -14718,6 +14713,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-11T02:00:17Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -16191,8 +16188,14 @@
    }
   ],
   "untyped": {
-   "count": 1186,
+   "count": 1187,
    "last_day": [
+    {
+     "record": 11123,
+     "ticket": 694,
+     "kind": "incident",
+     "words": "R6: PM task call (694-261211025856) · task #694 · 2026-12-11 03:00 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 11101,
      "ticket": 986,
@@ -16306,12 +16309,6 @@
      "ticket": 1047,
      "kind": "incident",
      "words": "0182: ticket #1047 · task #1047 · 2026-12-11 02:55 UTC · A fetched batch answer (Dec 11, 02:20 UTC) not applied: no fil…"
-    },
-    {
-     "record": 10975,
-     "ticket": 693,
-     "kind": "incident",
-     "words": "R6: PM task call (693-261211025319) · task #693 · 2026-12-11 02:55 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -16337,7 +16334,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4826,
+   "agent": 4833,
    "escalation": 96,
    "substitution": 515,
    "person": 257,
@@ -16451,7 +16448,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 1848,
+    "agent": 1855,
     "escalation": 0,
     "substitution": 1,
     "person": 3,
@@ -16541,7 +16538,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 4557,
+    "agent": 4564,
     "escalation": 46,
     "substitution": 356,
     "person": 103,
@@ -17014,7 +17011,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 1842,
+    "agent": 1849,
     "escalation": 0,
     "substitution": 1,
     "person": 3,
