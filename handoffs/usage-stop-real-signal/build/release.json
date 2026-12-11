@@ -18,6 +18,10 @@
   {
    "what": "FAQ: When does agent work pause for the week's Claude usage?",
    "where": "https://traversence.com/faq.php"
+  },
+  {
+   "what": "The bar's colours come from the brand palette (design/css-theme-brand.md): Muted Sage while it runs, Grounded Amber near the stop, System Red when agent work is paused.",
+   "where": "https://traversence.com/admin/config/thresholds#claude-week"
   }
  ],
  "proposals": [],
@@ -39,5 +43,8 @@
    "who": "executive"
   }
  ],
- "notes": "Admin's test: (1) Agent work runs: he sees his reading (48%), 'Agent work runs' and what would pause it; nothing to press. (2) Paused by his reading: he sees which reading, the reset, and 'save your new reading below and agent work starts again at once'; he presses Save the reading. (3) Paused by Claude's own rate limit: he sees the call's status and the reset; nothing to press, it lifts at the reset. Tests (MariaDB 10.11, the live lib with this build over it): tools/queue-tests/usage-meter.php 48/48 (the estimate alone never stops, even past 100%; a reading of 75% stops and TaskCall::start starts nothing; 48% runs; 24 hours; a newer lower reading lifts; a reading from before the reset doesn't count; a rejected seven-day limit stops and lifts at its reset; a warning stops only at or past the stop; five_hour and allowed stop nothing; the migration alone, twice, onto stored readings, onto a bad value, and its Undo). Unchanged against the live code: gate-calls 34/34, design-calls 34/34, step-ledger, task-call-test 48/48. Rendered with sample state (runs, paused by a reading, paused by a rejected limit) at 1280 and 390: no sideways scroll; Save the reading not pressed in the render (the form and its handler are #526's, unchanged). Way back: Roll back (the previous copy of each file); the reading's Undo is in the migration file."
+ "notes": "Admin's test: (1) Agent work runs: he sees his reading (48%), 'Agent work runs' and what would pause it; nothing to press. (2) Paused by his reading: he sees which reading, the reset, and 'save your new reading below and agent work starts again at once'; he presses Save the reading. (3) Paused by Claude's own rate limit: he sees the call's status and the reset; nothing to press, it lifts at the reset. Tests (MariaDB 10.11, the live lib with this build over it): tools/queue-tests/usage-meter.php 48/48 (the estimate alone never stops, even past 100%; a reading of 75% stops and TaskCall::start starts nothing; 48% runs; 24 hours; a newer lower reading lifts; a reading from before the reset doesn't count; a rejected seven-day limit stops and lifts at its reset; a warning stops only at or past the stop; five_hour and allowed stop nothing; the migration alone, twice, onto stored readings, onto a bad value, and its Undo). Unchanged against the live code: gate-calls 34/34, design-calls 34/34, step-ledger, task-call-test 48/48. Rendered with sample state (runs, paused by a reading, paused by a rejected limit) at 1280 and 390: no sideways scroll; Save the reading not pressed in the render (the form and its handler are #526's, unchanged). Way back: Roll back (the previous copy of each file); the reading's Undo is in the migration file. Rebuilt after #528 withdrew itself on staging: the bar, drawn on staging for the first time (the reading gives it a width), showed #526's green #3F6212, which isn't a palette colour (design-rules.mjs, both sizes). The three bar colours are now the palette's (#92BEA5, #8f5600, #a62b2b); nothing else changed.",
+ "replaces": [
+  "usage-stop-real-signal.zip"
+ ]
 }
