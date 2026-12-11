@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T19:03:14.777Z",
+ "at": "2026-12-11T19:05:10.657Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -10,12 +10,28 @@
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
+   "id": 47,
+   "what": "M3's first fix: the order tests green again",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T18:15:03Z",
+   "at_utc": "2026-11-25T01:18:19Z"
+  },
+  {
    "id": 51,
    "what": "Audit cron callers of Access::can() (it returns true with no staff session)",
    "owner": "system · Project Manager",
    "tier": 2,
    "offered_utc": "2026-12-11T18:40:01Z",
    "at_utc": "2026-11-25T17:57:21Z"
+  },
+  {
+   "id": 81,
+   "what": "The promise check: every outbound message kind tested in the path checker, its link landing on exactly what it names and its words matching the real state, a failing message blocks its release",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T18:41:43Z",
+   "at_utc": "2026-11-28T15:00:08Z"
   },
   {
    "id": 82,
@@ -298,6 +314,14 @@
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
+   "id": 41,
+   "what": "Your cleanup, visual fixes, purge lists",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T18:25:02Z",
+   "at_utc": "2026-11-24T13:54:18Z"
+  },
+  {
    "id": 43,
    "what": "Gemini on the paid tier",
    "owner": "system · System Architect",
@@ -486,7 +510,7 @@
    "what": "Suggest a change to 0145/0179: the learning loop",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "",
+   "offered_utc": "2026-12-11T19:05:02Z",
    "at_utc": "2026-12-03T20:17:01Z"
   },
   {
@@ -504,6 +528,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T18:48:33Z",
    "at_utc": "2026-12-03T20:25:20Z"
+  },
+  {
+   "id": 273,
+   "what": "Suggest a change to 0180: mark the 32-role appendix superseded by G1 (V12)",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T18:15:03Z",
+   "at_utc": "2026-12-03T20:50:17Z"
   },
   {
    "id": 603,
@@ -1142,7 +1174,7 @@
    "what": "Unstick task #678: A verify call that can't yet observe its Done when (it waits on a named event: #367 and #667 wait on staging's nightly full pass, 09:13 UTC) is recorded as a failed task call, counts toward the 2-fail",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T18:00:02Z",
+   "offered_utc": "2026-12-11T19:05:02Z",
    "at_utc": "2026-12-11T05:45:09Z"
   },
   {
@@ -1182,7 +1214,7 @@
    "what": "Tier 4 review of task #1056: Privacy and 0066 check for task #772: Unstick task #224: S05: Search ?removed= staff block is a GET with no CSRF",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T18:00:02Z",
+   "offered_utc": "2026-12-11T19:05:02Z",
    "at_utc": "2026-12-11T07:35:05Z"
   },
   {
@@ -1266,11 +1298,19 @@
    "at_utc": "2026-12-11T15:35:24Z"
   },
   {
+   "id": 1165,
+   "what": "Tier 4 review of task #603: Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T19:00:02Z",
+   "at_utc": "2026-12-11T18:53:02Z"
+  },
+  {
    "id": 1166,
    "what": "Unstick task #1155: Alarm: Bluehost stays down",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "",
+   "offered_utc": "2026-12-11T19:05:02Z",
    "at_utc": "2026-12-11T19:00:30Z"
   }
  ],
@@ -2164,7 +2204,7 @@
    "returned": "Returned to the queue Dec 11, 19:02 UTC: PM task call (41-261211190006) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -2257,11 +2297,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Fix: bring the harness schema (rulings-seed.php's CREATE TABLEs, the base the other seeds build on) to the live tables: add order_files.kind and order_vendor_bills.qb_account, plus any other column the live migrations have (diff app/migrations against it, by function-free schema block); m1-seed.php and m1b-seed.php delete every order table first (orders, lines, ledger, files, vendor bills, work orders) so the board's tile counts hold only what each seed inserts, with a comment on each count; m1.php, m1.cjs, collect-balance.cjs, complete-owed.cjs, m1b.cjs and m1b.php expected counts follow the seeds. No site file changes, no migration. Test: rerun every suite in tools/order-tests (m1 38, m1b, rulings 83, release-a, m2, ironclad etc.) on the harness; all green. README.md index updated. Answers the empty draft: tools-only, per Question 5580.",
-   "session": "PM task call (47-261211190019)",
-   "returned": "Returned to the queue Dec 11, 18:50 UTC: PM task call (47-261211184618) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 19:03 UTC: PM task call (47-261211190019) was silent on it.",
    "help": [],
    "lane": "customer-service-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -2528,7 +2568,7 @@
    "returned": "Returned to the queue Dec 11, 19:02 UTC: PM task call (81-261211190025) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4909,7 +4949,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-11T19:05:02Z",
    "late": false
   },
   {
@@ -4996,7 +5036,7 @@
     "Help request: task call 273-261211184727 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5803,8 +5843,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #687: Privacy and 0066 check for task #675: Unstick task #665: Privacy and 0066 check for task #659: Unstick task #647: Privacy and 0066 check for task #639: Unstick task #635: Privacy and 0066 check for\nWhy: Check before it ships: No held name (decisions/0066; HeldNames, /api/held-hashes.php) is shown, sent, logged or cached on any surface listed; No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen (source: the Privacy Guards (privacy check of task #675))\nGoal: Protects against a live harm (R5): a held nation name (decisions/0066) or a personal detail reaching a public page, API answer or log; source: the Privacy Guards check of task #675, decisions/0179 (urgent fixes still honour 0066 and the privacy guardrails)\nDone when: On each surface listed on task #675, the page, its API answer and its page source show no held name (HeldNames, /api/held-hashes.php) and no email, phone number or test account; the check's result is recorded on the ticket.\nDecisions: 0066 Public data, the Discovery funnel, and expansion that grows on its own; 0179 Publish authority and escalation: what the team finishes alone, and what comes to Jason; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
-   "session": "PM task call (687-261211190138)",
-   "returned": "Returned to the queue Dec 11, 19:01 UTC: PM task call (687-261211190007) was silent on it.",
+   "session": "PM task call (687-261211190409)",
+   "returned": "Returned to the queue Dec 11, 19:03 UTC: PM task call (687-261211190138) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -15891,7 +15931,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T18:00:02Z",
+   "offered_utc": "2026-12-11T19:05:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -16184,7 +16224,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T18:00:02Z",
+   "offered_utc": "2026-12-11T19:05:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -17483,40 +17523,20 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "session": "PM task call (1161-261211190300)",
-   "returned": "Returned to the queue Dec 11, 19:02 UTC: PM task call (1161-261211185947) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 19:04 UTC: PM task call (1161-261211190300) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390: no sideways scroll, cards edge to edge, SVG icons, all states drawn. Change: the 'Blocked' pill o…, a new mockup with the changes the Editor (26) asked for: Plain words: replace 'live manifest' with 'the live site's page list', 'fallback page' with 'a different page', and 'Do…, ",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8) · Still missing in its conversation: What should happen instead of what you see now",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1161/1161-261211185947-1280.png design/mockups/1161/1161-261211185947-390.png design/mockups/1161/1161-261211185947.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1161 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/1161/1161-261211185947-1280.png design/mockups/1161/1161-261211185947-390.png design/mockups/1161/1161-261211185947.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1161 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/1161/1161-261211185947-1280.png design/mockups/1161/1161-261211185947-390.png design/mockups/1161/1161-261211185947.html) for the simplicity veto and the brand's voice; record it: queue.py design 1161 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/1161/1161-261211185947-1280.png design/mockups/1161/1161-261211185947-390.png design/mockups/1161/1161-261211185947.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1161 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/1161/1161-261211185947-1280.png design/mockups/1161/1161-261211185947-390.png design/mockups/1161/1161-261211185947.html) for the admin page as staff see it; record it: queue.py design 1161 review --role advocate-staff-views --verdict pass|changes"
+     "role": "project-manager",
+     "name": "Project Manager (8)",
+     "ask": "Every specialist passed: approve it (queue.py design 1161 approve)"
     }
    ],
    "offered_utc": "",
@@ -17631,11 +17651,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1165-261211190256)",
-   "returned": "Returned to the queue Dec 11, 19:02 UTC: PM task call (1165-261211190018) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 19:04 UTC: PM task call (1165-261211190256) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -17664,42 +17684,13 @@
    "returned": "Returned to the queue Dec 11, 19:02 UTC: PM task call (1166-261211190030) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T19:00:02Z",
-   "late": false
-  },
-  {
-   "id": 1166,
-   "at_utc": "2026-12-11T19:00:30Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Unstick task #1155: Alarm: Bluehost stays down",
-   "what": "Unstick task #1155: Alarm: Bluehost stays down",
-   "was": "task",
-   "why": "Stalled 1 hour at Planning; it needs a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
-   "source": "the Project Manager (stall of task #1155)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1166-261211190030)",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
-   "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-11T19:05:02Z",
    "late": false
   }
  ],
@@ -18043,8 +18034,32 @@
    }
   ],
   "untyped": {
-   "count": 1592,
+   "count": 1595,
    "last_day": [
+    {
+     "record": 14749,
+     "ticket": 1161,
+     "kind": "incident",
+     "words": "R6: PM task call (1161-261211190300) · task #1161 · 2026-12-11 19:04 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 14744,
+     "ticket": 1165,
+     "kind": "incident",
+     "words": "R6: PM task call (1165-261211190256) · task #1165 · 2026-12-11 19:04 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 14734,
+     "ticket": 687,
+     "kind": "incident",
+     "words": "R6: PM task call (687-261211190138) · task #687 · 2026-12-11 19:03 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 14723,
+     "ticket": 47,
+     "kind": "incident",
+     "words": "R6: PM task call (47-261211190019) · task #47 · 2026-12-11 19:03 UTC · claim held after the session ended · evidence: h…"
+    },
     {
      "record": 14711,
      "ticket": 263,
@@ -18140,30 +18155,6 @@
      "ticket": 81,
      "kind": "incident",
      "words": "0182: ticket #81 · task #81 · 2026-12-11 19:00 UTC · A fetched batch answer (Dec 11, 18:51 UTC) not applied: no files o…"
-    },
-    {
-     "record": 14614,
-     "ticket": 263,
-     "kind": "incident",
-     "words": "R6: PM task call (263-261211185835) · task #263 · 2026-12-11 19:00 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14601,
-     "ticket": 41,
-     "kind": "incident",
-     "words": "0182: ticket #41 · task #41 · 2026-12-11 19:00 UTC · A fetched batch answer (Dec 11, 18:51 UTC) not applied: no files o…"
-    },
-    {
-     "record": 14596,
-     "ticket": 280,
-     "kind": "incident",
-     "words": "R6: PM task call (280-261211185830) · task #280 · 2026-12-11 18:59 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14584,
-     "ticket": 10,
-     "kind": "incident",
-     "words": "R6: PM task call (10-261211185755) · task #10 · 2026-12-11 18:59 UTC · claim held after the session ended · evidence: h…"
     }
    ]
   },
@@ -18190,9 +18181,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 6638,
+   "agent": 6656,
    "escalation": 96,
-   "substitution": 528,
+   "substitution": 529,
    "person": 267,
    "governance": 122
   },
@@ -18304,9 +18295,9 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 3660,
+    "agent": 3678,
     "escalation": 0,
-    "substitution": 14,
+    "substitution": 15,
     "person": 13,
     "governance": 5
    }
@@ -18394,9 +18385,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6275,
+    "agent": 6293,
     "escalation": 46,
-    "substitution": 365,
+    "substitution": 366,
     "person": 109,
     "governance": 62
    },
@@ -18903,9 +18894,9 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 3560,
+    "agent": 3578,
     "escalation": 0,
-    "substitution": 10,
+    "substitution": 11,
     "person": 9,
     "governance": 5
    },
@@ -18929,6 +18920,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1136,
+    "at_utc": "2026-12-11T19:04:45Z",
+    "who": "Session (session_01CXLi5hG876L92keG63AQ52)",
+    "step": "release",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1126,
     "at_utc": "2026-12-11T18:17:34Z",
@@ -19095,13 +19093,6 @@
     "at_utc": "2026-12-10T22:01:56Z",
     "who": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
     "step": "answer",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1011,
-    "at_utc": "2026-12-10T22:01:56Z",
-    "who": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
-    "step": "result",
     "role": "Project Manager"
    }
   ]
