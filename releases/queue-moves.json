@@ -5,18 +5,6 @@
    "id": 721,
    "design": {
     "kind": "review",
-    "role": "editorial-director",
-    "verdict": "changes",
-    "note": "Voice is plain and warm. Fix the contradictory promises: C says our team will contact within 48 hours, D says we check usually the same day, A says a minute; pick one honest wording per path. 'Texting isn't switched on yet.' should say what to do next in the same line. Replace 'Managed by owner' pill on states mid-verification only if the status is true."
-   },
-   "n": 4463,
-   "at": "2026-12-10T23:47:27Z"
-  },
-  {
-   "session": "PM task call (721-261210234609)",
-   "id": 721,
-   "design": {
-    "kind": "review",
     "role": "content-editor",
     "verdict": "changes",
     "note": "Contrast/size: .cl-m (#8A7355 on #F7EFDC, ~3.6:1) and 12px text (STOP/HELP line, table headers, sms caption) fail AA; darken to the meta brown #5C4632 and use at least 14px for body notes. Labels: 'Send a verification request' (C) vs 'Send verification request' (D) must match. 'no code found' and 'No claim matched' in the queue need plain meaning (e.g. 'Text had no claim code'). Empty-state wording 'No texts to review.' is fine."
@@ -4385,7 +4373,18 @@
    "build_brief": "QueueDispatch::sweep: in its first query (claims whose last own record is 'end'), add AND t.session NOT LIKE 'PM task call (%' (use TaskCall::AS_PREFIX), so a task call that records its 'end' before its outcome keeps its claim; TaskCall::outcome already clears it. The second (no live sign) query and silent() are unchanged, so a call that never posts an outcome is still returned, and so is a session that ends and keeps its claim. Test (apply session adds, MariaDB): tools/queue-tests/ case with a ticket claimed by 'PM task call (x)' with a last 'end' record: sweep returns none; after TaskCall::outcome the claim is clear; a plain session with a last 'end' is still returned; silent() still returns a stale call claim. No other file changes.",
    "n": 4862,
    "at": "2026-12-11T00:51:43Z"
+  },
+  {
+   "session": "PM task call (1031-261211005003)",
+   "id": 1031,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/QueueDispatch.php::sweep",
+    "role": "PM task call"
+   },
+   "n": 4863,
+   "at": "2026-12-11T00:51:45Z"
   }
  ],
- "last_n": 4862
+ "last_n": 4863
 }
