@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (969-261211024308)",
-   "id": 969,
-   "record": {
-    "kind": "start",
-    "body": "Mockup call started",
-    "role": "PM task call"
-   },
-   "n": 6600,
-   "at": "2026-12-11T02:44:10Z"
-  },
-  {
    "session": "PM task call (978-261211024006)",
    "id": 978,
    "scope": "app/lib/GaugeTasks.php::ensure,edit, app/lib/GoalCheck.php, app/lib/Scheduler.php, app/admin/control-console.php",
@@ -4308,7 +4297,15 @@
    "build_brief": "Files: (1) QueueDispatch::record: an incident record with no etype is typed 'session-rule' at insert, eby = its rule code, so every incident feeds Corrections' tally and the daily audit (REPEAT 2) opens this ticket per rule; QueueDispatch::incident passes the code. (2) Corrections: new const RULE_CHECKS (rule code => live check that stops it: R6 => QueueDispatch::sweep/silent claim return; R4, R2, R20 => none yet) and ruleCheck($code); Corrections::open names, per rule code in $bys, its live check or 'no check yet: add one' in the ticket's why, so Done-when names a check per rule; Corrections::audit reopens on an incident after Done. Follow-up, not in scope: new R4/R20 checks in the session manager's watch, rules.json edits. Apply session adds tools/corrections-tests/test_session_rule.py: incident gets etype session-rule + eby code; two incidents open one ticket; a later one reopens it after Done. No earlier draft exists.",
    "n": 6999,
    "at": "2026-12-11T14:28:25Z"
+  },
+  {
+   "session": "PM task call (952-261211142503)",
+   "id": 952,
+   "scope": "app/lib/Corrections.php, app/scripts/team_audit_tick.php, app/lib/GaugeTasks.php, app/lib/Scheduler.php",
+   "build_brief": "Already built and live (#612, corrections-1; mirror has all four). Remaining: confirm on live, change only what a check shows missing. Corrections.php::audit,report: confirm daily tally into correction_tallies and the second-correction 'Make this a check or rule' ticket; team_audit_tick.php: Scheduler::run first, then Corrections::audit on live; GaugeTasks.php::report: corrections gauge by type and role/step into build-requests.json (its 'corrections' is empty in the repo copy: find why); Scheduler.php: JOBS/AUTO entry, not QUIET. Test: apply session runs tools/corrections-tests/ and adds an assertion that report() returns by-type and by-role keys after one audit. Follow-up: none.",
+   "n": 7000,
+   "at": "2026-12-11T14:28:26Z"
   }
  ],
- "last_n": 6999
+ "last_n": 7000
 }
