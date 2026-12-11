@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (700-261211185328)",
-   "id": 700,
-   "record": {
-    "kind": "start",
-    "body": "plan collect started",
-    "role": "PM task call"
-   },
-   "n": 9049,
-   "at": "2026-12-11T18:55:17Z"
-  },
-  {
    "session": "PM task call (699-261211185008)",
    "id": 699,
    "record": {
@@ -4419,7 +4408,15 @@
    },
    "n": 9448,
    "at": "2026-12-11T19:57:18Z"
+  },
+  {
+   "session": "PM task call (265-261211195507)",
+   "id": 265,
+   "scope": "tools/page-audit/stray-pages.py, tools/page-audit/test_stray_pages.py",
+   "build_brief": "Tooling-only (no site file); Done-when is site-audit/stray-pages.md; no new check (R5). tools/page-audit/stray-pages.py (--mirror traverse-3way-sync, --docs): import routes-check.py via importlib (hyphenated name) and reuse routes_named() (pages.md addresses), MENUS (app/ui/section-rails.php, admin/manifests.php, header.php, footer.php, routes.php) and REWRITE. main(): flags = missing (pages.md not on mirror), unlisted (on mirror, in neither pages.md nor archive.md), archived-in-menu (archive.md Archived rows whose file or address is named in a MENUS file), removed-but-reachable (archive.md Removed rows whose file still exists under sync-storage/sync-app), dead menu/rail links (hrefs in MENUS files and website nav that match no page file, R26). read_archive(): parses archive.md tables for address, file, status. Writes site-audit/stray-pages.md: header cites 0145 \u00a71a, mirror commit (git -C mirror rev-parse HEAD) and date; one table per flag, rows address + file + flag + suggested settle (live, archive or remove), 'None' when empty. Answers the draft's questions: formats are in routes-check.py (pages.md first-column backticked '/path' cells, status last cell). Test tools/page-audit/test_stray_pages.py (apply session adds): fixture mirror and docs in a temp dir, one row per flag, an empty-flag 'None' case, and archive.md parsing. Follow-up: fixing/archiving the pages found is a later ticket (part 2 of #198).",
+   "n": 9449,
+   "at": "2026-12-11T19:57:21Z"
   }
  ],
- "last_n": 9448
+ "last_n": 9449
 }
