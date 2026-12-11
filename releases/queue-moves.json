@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1016-261211025502)",
-   "id": 1016,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1016-261211025502: done \u00b7 #1016's gate is filled with a goal, a Done when, and decisions 0165, 0180 and 0182. (cost $0.11) (limit five_hour allowed, resets 2026-12-11T05:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48701849973",
-    "role": "PM task call"
-   },
-   "n": 6873,
-   "at": "2026-12-11T02:57:27Z"
-  },
-  {
    "session": "PM task call (694-261211025426)",
    "id": 694,
    "record": {
@@ -4225,7 +4214,15 @@
    "goal": "Serves the user-friendly platform standard Jason set for launch (decisions/0181 note 2026-12-03 'a standard, a Launch Checklist'; R5 indirect link): the admin rail's count badges become readable (4.5:1), a Tier 1 contrast fix (decisions/0180 tier table); this ticket re-sends release #511's fixed build after it withdrew itself",
    "n": 7272,
    "at": "2026-12-11T14:42:20Z"
+  },
+  {
+   "session": "PM task call (46-261211144013)",
+   "id": 46,
+   "scope": "app/lib/GaugeTasks.php::ensure,docs,docAttach,docKeep,docFind, app/admin/control-console.php, website/admin/api.php, website/js/admin-control.js, app/admin/sections.php::tv_admin_mod_decisions, app/lib/staging-tables.php",
+   "build_brief": "Q1 (staging-tables.php OLD blocks from a long line): add control_gauge_task_docs beside control_gauge_task_adrs in the class list (~line 43) and the task_id parent map (~line 126); draft each OLD block as the short unique substring 'control_gauge_task_adrs' with its neighbours, not the whole line. Q2 (other four files not carried): name their functions so the draft carries them. GaugeTasks::ensure,docs,docAttach,docKeep,docFind: new table control_gauge_task_docs (task_id,path,at,who,removed_at,removed_by; safe twice); path = .md under handoffs/ research/ design/ decisions/, no .., DocsRepo::raw non-null; once only; History 'Task #n document <path> attached/detached'; docFind max 15. api.php: qdoc,qdockeep,qdocfind join the qadr actions. admin-control.js: docadd/docpick/docedit mirror the adr ones. control-console.php: Documents section beside Decisions with data-peek-frame links to ?f=; not part of the Planning gate. sections.php::tv_admin_mod_decisions: ?f=<path> read-only via DocsRepo::html, same allowlist, before ?d=. Apply session adds tools test for attach/once/detach/History/bad path, and faq.md entry. Follow-up: Thresholds setting for the 15 limit.",
+   "n": 7273,
+   "at": "2026-12-11T14:42:21Z"
   }
  ],
- "last_n": 7272
+ "last_n": 7273
 }
