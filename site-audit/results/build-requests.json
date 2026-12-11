@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T19:50:21.474Z",
+ "at": "2026-12-11T19:51:57.270Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -512,14 +512,6 @@
    "tier": null,
    "offered_utc": "2026-12-11T19:20:01Z",
    "at_utc": "2026-12-03T20:50:17Z"
-  },
-  {
-   "id": 603,
-   "what": "Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix: ai_batches rows 1–22 (failed 2026-12-04/05 on 'could not look at the batch: Couldn't reach Claude (getaddrinfo() thread failed to start)') back to 'sent', tries 0, next look now, backed up first, wi",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-11T19:20:01Z",
-   "at_utc": "2026-12-09T13:51:33Z"
   },
   {
    "id": 646,
@@ -4249,9 +4241,9 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/193/193-261211184719-1280.png design/mockups/193/193-261211184719-390.png design/mockups/193/193-261211184719.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 193 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390 PNGs and HTML: no sideways scroll, cards keep 3px edge margin, brand check/info/x SVG icons, no emoji, one button per task. Change: state 4 (hold after a note that fails) shows no Approve button, yet says 'holds for your press'; draw the same single Approve the decision tree button as state 2 (and its disabled non-Founder form). Also show the plain-text decisions/0190 as a link."
     },
     {
      "role": "cognitive-load",
@@ -5409,11 +5401,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "#603 build brief. (1) Switch: no file change. pm_task_calls is already in Switches::DEFS (app/lib/Switches.php:22, default off) and TaskCall::on() reads it, so it lists Off on System Configuration → Switches; the apply session only verifies that (grep + Switches::all). (2) New app/migrations/2026-12-11_ai_batches_collect_603.sql, data only, safe twice, with \"data_reason\": first CREATE TABLE IF NOT EXISTS ai_batches_bak_603 AS SELECT * FROM ai_batches WHERE id BETWEEN 1 AND 22 (the backup and the Undo source; guarded so a second run does not overwrite it); then UPDATE ai_batches SET status='sent', tries=0, next_at=UTC_TIMESTAMP(), error='' , done_at=NULL WHERE id BETWEEN 1 AND 22 AND status='failed' AND error LIKE '%getaddrinfo() thread failed to start%' AND batch_id<>'' (cost_micros reset to NULL so BatchRun::tick's finish() records the real cost; check the ledger's column defaults in 2026-12-04_ai_batches.sql). BatchRun::tick (lib/BatchRun.php:285) then looks at rows status='sent' AND next_at<=now and fetches answers; no code change. Test the apply session adds: tools/ test that runs the migration twice on a scratch ai_batches (rows 1-22 failed, row 23 other) and asserts rows 1-22 sent/tries 0, the backup holds the originals, other rows untouched, and a second run changes nothing. Follow-up (out of scope): a Switches/Undo entry for the data fix if the Migrations page has none; the real cost on the ticket is recorded by BatchRun::finish after the next look.",
-   "session": "",
+   "session": "PM task call (603-261211195139)",
    "returned": "Returned to the queue Dec 11, 18:53 UTC: PM task call (603-261211185006) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -15030,8 +15022,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "TaskCall::briefFrom (design-review branch, after the 'Review it as each role' line): add one paragraph for a re-review (a newer mockup after earlier verdicts): each named role checks (1) the changes it asked for earlier, (2) what the new mockup changed from the previous one, (3) a page standard broken (R17, R23, R24, R26) or the Done when unmet. Any other new point is a pass with the note 'for the build', not changes (as the Editorial Director already does). Each role is still asked again, so 0180 §8's note holds. A first review keeps its whole-mockup check. Named-function size: one function; no change to DesignGate, Thresholds or queue.py. Test: the apply session adds a tools/ test that builds a design-review brief for a ticket with a prior 'changes' verdict and asserts the paragraph and its three checks appear (and the first-review brief is unchanged). Follow-up, not in scope: the PM settles #201 and #837 by records (DesignGate help request); #162 stays with G5. Ships with G31's TaskCall release.",
-   "session": "PM task call (1033-261211195002)",
-   "returned": "Returned to the queue Dec 11, 15:26 UTC: PM task call (1033-261211152505) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 19:51 UTC: PM task call (1033-261211195002) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -17901,6 +17893,26 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 699,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Checkouts::now (app/lib/Checkouts.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draf…"
+   },
+   {
+    "ticket": 700,
+    "type": "",
+    "why": "Draft check: questions — It asks 1 question(s): What staging endpoint (or helper) fires one Notify kind to a test account and returns its held email, Pulse row and notice with each link, words and ta…"
+   },
+   {
+    "ticket": 686,
+    "type": "",
+    "why": "Draft check: redraft — app/lib/TeamRunner.php changed on the live site since the draft carried it (19e68eb44d1ee5d6 → 2d4e2b16aa117f73)."
+   },
+   {
+    "ticket": 265,
+    "type": "",
+    "why": "Draft check: questions — FILES names no file with its fingerprint"
+   },
+   {
     "ticket": 792,
     "type": "",
     "why": "Draft check: stale (at apply) — task call 792-261211194502: apply_draft refused the draft as stale: it names app/lib/DraftCheck.php fingerprint 26de4312c1964652, but the live file is 0bea8842f3fb071b…"
@@ -17979,31 +17991,41 @@
     "ticket": 970,
     "type": "",
     "why": "Draft check: stale — An OLD block of app/lib/GaugeTasks.php no longer matches the live file exactly once."
-   },
-   {
-    "ticket": 733,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
-   },
-   {
-    "ticket": 970,
-    "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: TaskCall::forStall (app/lib/TaskCall.php). The redraft carries their definitions from the live mirror as references (#628; Corrections d…"
-   },
-   {
-    "ticket": 708,
-    "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Releases::get (app/lib/Releases.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draft-…"
-   },
-   {
-    "ticket": 708,
-    "type": "",
-    "why": "Draft check: stale (at apply) — task call 708-261211152504: apply_draft.py refused the draft as stale: the draft was written against `app/lib/ReleaseWatch.php` fingerprint d875a43992f618c8, but the l…"
    }
   ],
   "untyped": {
-   "count": 1609,
+   "count": 1614,
    "last_day": [
+    {
+     "record": 15082,
+     "ticket": 107,
+     "kind": "incident",
+     "words": "0182: PM task call (107-261211194647) · task #107 · 2026-12-11 19:51 UTC · its check failed or it gave no verdict: W0 b…"
+    },
+    {
+     "record": 15081,
+     "ticket": 107,
+     "kind": "outcome",
+     "words": "Task call 107-261211194647: failed · W0 busy-hours pacing is live and byte-checked, but no many-visitors load test or i…"
+    },
+    {
+     "record": 15080,
+     "ticket": 1033,
+     "kind": "incident",
+     "words": "R6: PM task call (1033-261211195002) · task #1033 · 2026-12-11 19:51 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 15069,
+     "ticket": 700,
+     "kind": "decision",
+     "words": "Draft check: questions — It asks 1 question(s): What staging endpoint (or helper) fires one Notify kind to a test accou…"
+    },
+    {
+     "record": 15061,
+     "ticket": 265,
+     "kind": "decision",
+     "words": "Draft check: questions — FILES names no file with its fingerprint"
+    },
     {
      "record": 15056,
      "ticket": 708,
@@ -18093,36 +18115,6 @@
      "ticket": 976,
      "kind": "incident",
      "words": "R6: PM task call (976-261211194504) · task #976 · 2026-12-11 19:46 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14995,
-     "ticket": 769,
-     "kind": "incident",
-     "words": "R6: PM task call (769-261211194502) · task #769 · 2026-12-11 19:46 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14978,
-     "ticket": 1031,
-     "kind": "decision",
-     "words": "Draft check: stale (at apply) — task call 1031-261211194002: apply_draft refused the draft as stale: it was drafted aga…"
-    },
-    {
-     "record": 14976,
-     "ticket": 1031,
-     "kind": "incident",
-     "words": "R6: PM task call (1031-261211194002) · task #1031 · 2026-12-11 19:42 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 14970,
-     "ticket": 138,
-     "kind": "incident",
-     "words": "R6: PM task call (138-261211194013) · task #138 · 2026-12-11 19:42 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14961,
-     "ticket": 637,
-     "kind": "incident",
-     "words": "0182: ticket #637 · task #637 · 2026-12-11 19:42 UTC · No activity for 4.6 hours at Building (Priority 2: its stall tim…"
     }
    ]
   },
@@ -18149,7 +18141,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 6812,
+   "agent": 6830,
    "escalation": 96,
    "substitution": 530,
    "person": 270,
@@ -18263,7 +18255,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 3834,
+    "agent": 3852,
     "escalation": 0,
     "substitution": 16,
     "person": 16,
@@ -18353,7 +18345,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6449,
+    "agent": 6467,
     "escalation": 46,
     "substitution": 367,
     "person": 111,
@@ -18862,7 +18854,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 3734,
+    "agent": 3752,
     "escalation": 0,
     "substitution": 12,
     "person": 11,
