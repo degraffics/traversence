@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (46-261211022540)",
-   "id": 46,
-   "scope": "app/lib/GaugeTasks.php, app/admin/control-console.php, website/admin/api.php, website/js/admin-control.js, app/admin/tools.php",
-   "build_brief": "Mirror the task's decisions (ADR) attach for repo docs; no new module/page. GaugeTasks.php: ensure() adds table control_gauge_task_docs (task_id, path, at, who, removed_at, removed_by; safe twice); new docs(), docAttach() (path must be an .md under handoffs/, research/, design/ or decisions/, checked with DocsRepo::raw; once only; History line 'Task #n document <path> attached'), docKeep() (detach, logged, row kept), docFind() (search a path list, max 15). control-console.php: task page gets a 'Documents' section beside Decisions: each path a link with data-peek-frame to /admin/config/decisions?f=<path>, Attach a document (find box), pen icon to detach; none when closed. api.php: actions qdoc, qdockeep, qdocfind added to the qadr action list, same who/tz handling. admin-control.js: docadd/docpick/docedit mirroring adradd/adrpick/adredit (reuse wqpFind/wqpSend). tools.php Decisions page: read-only ?f=<path> view rendering the allowlisted md via DocsRepo::raw+html (no write, no other path). Test the apply session adds: tools/ task-docs test (attach once, bad path/traversal refused, detach keeps row, History lines, closed task has no button). Follow-ups: faq.md unchanged (staff-only); showing docs on the board card and doc search by words are a later part.",
-   "n": 6219,
-   "at": "2026-12-11T02:31:55Z"
-  },
-  {
    "session": "PM task call (931-261211022503)",
    "id": 931,
    "record": {
@@ -4170,7 +4162,19 @@
    },
    "n": 6618,
    "at": "2026-12-11T02:44:53Z"
+  },
+  {
+   "session": "PM task call (969-261211024308)",
+   "id": 969,
+   "record": {
+    "kind": "end",
+    "body": "Recorded question; no mockup drawn",
+    "role": "PM task call",
+    "cost_usd": 0.2
+   },
+   "n": 6619,
+   "at": "2026-12-11T02:44:55Z"
   }
  ],
- "last_n": 6618
+ "last_n": 6619
 }
