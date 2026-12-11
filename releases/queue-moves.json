@@ -4,21 +4,6 @@
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "new": {
     "gauge": "area:control-board",
-    "what": "QueueDispatch::sweep keeps a task call's claim until its outcome (help plan G32)",
-    "why": "The sweep frees a running task call's claim before its outcome posts (#618, #770 in intake r4), so a second call or a session can start on the same ticket. Fix in app/lib/QueueDispatch.php::sweep.",
-    "source": "releases/help-plan.json G32; handoffs/help-intake-2026-12-10-r4.md",
-    "goal": "Agents complete their own tickets without false failures (Jason's ruling 3 and direction of 2026-12-10, moves 1990, 4235)",
-    "goal_words": "Agents complete their own tickets without false failures (Jason's ruling 3 and direction of 2026-12-10, moves 1990, 4235)",
-    "level": "urgent",
-    "done_when": "No claim held by a 'PM task call (\u2026)' is freed before its outcome record; a test on MariaDB shows it"
-   },
-   "n": 4297,
-   "at": "2026-12-10T23:24:20Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "new": {
-    "gauge": "area:control-board",
     "what": "land.py commits and lands a zip that send.py wrote but nobody pushed (help plan G33)",
     "why": "An apply's zip was written by send.py but never reached main, so the release never started (#711 in intake r4). Fix in tools/pm-task/land.py: commit and push the zip and its delivery record, then land as today.",
     "source": "releases/help-plan.json G33; handoffs/help-intake-2026-12-10-r4.md",
@@ -4426,7 +4411,18 @@
    },
    "n": 4696,
    "at": "2026-12-11T00:21:34Z"
+  },
+  {
+   "session": "PM task call (959-261211001955)",
+   "id": 959,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 959-261211001955: done \u00b7 all five roles passed the #959 mockup (five states, 1280 and 390, brand-consistent, one clear action per state) (cost $0.10) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48680609786",
+    "role": "PM task call"
+   },
+   "n": 4697,
+   "at": "2026-12-11T00:21:50Z"
   }
  ],
- "last_n": 4696
+ "last_n": 4697
 }
