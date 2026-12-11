@@ -15,6 +15,9 @@ No release per move. New work is a ticket first.
     python3 tools/page-audit/queue.py free    <id> [--note "why"]       # given back to the queue
     python3 tools/page-audit/queue.py due     <id> <YYYY-MM-DD|none>    # its due date
     python3 tools/page-audit/queue.py priority <id> <critical|urgent|due|routine> [--asked-by NAME]   # its level (#609; #262)
+    python3 tools/page-audit/queue.py expedite <id> "<Jason, 2026-12-11, queue move 7899>"|none   # taken next, ahead of the queue's order (#1136): only on the
+                                                                        # Founder's recorded direction, cited (who and where: a queue move, a decision or
+                                                                        # its date); none clears it (its Undo). The order only: no gate or review is skipped
     python3 tools/page-audit/queue.py goal    <id> "<its goal>"          # its goal, e.g. its Launch Checklist item (#185, #194)
     python3 tools/page-audit/queue.py adr     <id> <0179[,0180…]|none>  # the decisions it rests on (none: No decision applies)
     python3 tools/page-audit/queue.py withdraw <id> --note "why"         # withdrawn with its reason (a duplicate, not needed)
@@ -122,6 +125,8 @@ def move_of(a):
         m['new'] = n
         if a.take:
             m['take'] = True
+        if a.expedite:   # #1136: taken next once it is a ticket, on the Founder's recorded direction (cited)
+            m['expedite'] = expedite_cite(a.expedite)
         return m
     if a.id:
         m['id'] = int(a.id)
@@ -129,7 +134,7 @@ def move_of(a):
         m['what'] = a.what
     else:
         raise SystemExit('Which ticket? Its number, or --what "<its exact title>".')
-    if a.cmd in ('take', 'release', 'stage', 'lane', 'priority', 'record', 'correct', 'ask', 'design', 'goal', 'done-when', 'brief', 'hold', 'unhold', 'plan', 'review', 'unreview', 'consolidate'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
+    if a.cmd in ('take', 'release', 'stage', 'lane', 'priority', 'expedite', 'record', 'correct', 'ask', 'design', 'goal', 'done-when', 'brief', 'hold', 'unhold', 'plan', 'review', 'unreview', 'consolidate'):   # no ticket, no work (Jason, 2026-12-03): an unknown id is refused before anything is written
         import ticket as ticket_rule
         why = ticket_rule.check(m.get('id') or m.get('what'), ticket_rule.DOCS if not a.local else os.getcwd())
         # help plan G30: the site starts a task call only on an open ticket, and a call on a ticket made a minute ago runs before the
@@ -176,6 +181,8 @@ def move_of(a):
             m['level'] = a.arg
         if a.asked_by is not None:
             m['asked_by'] = a.asked_by.strip()[:120]
+    elif a.cmd == 'expedite':   # #1136: taken next, ahead of the queue's order; none: back in its order (the Undo)
+        m['expedite'] = '' if (a.arg or '').strip().lower() == 'none' else expedite_cite(a.arg or a.expedite or '')
     elif a.cmd == 'lane':
         if not re.fullmatch(r'[a-z-]{3,40}', a.arg or ''):
             raise SystemExit('Its area role as a lane: accounting-manager, project-manager, it-manager, customer-service-manager, …')
@@ -183,7 +190,10 @@ def move_of(a):
     elif a.cmd == 'record':
         if a.arg not in RECORDS or not (a.note or '').strip():
             raise SystemExit('A record is one of %s, with --note "what happened".' % ', '.join(RECORDS))
-        m['record'] = {'kind': a.arg, 'body': a.note[:8000], 'role': (a.as_ or '').split(' (')[0][:80]}
+        # the role it acts as (Jason, 2026-12-11, #1136 move 7967: sessions mirror the agents): --role "<role or call kind>" (apply, verify, collect,
+        # scope, approve, mockup, design-review, or "<role> · <kind>"), else the role in --as; the site reads a session's question and outcome
+        # records under a call kind's role as that call's (TaskCall::actsAs, openAsked, sessionOutcome)
+        m['record'] = {'kind': a.arg, 'body': a.note[:8000], 'role': ((a.role or '').strip() or (a.as_ or '').split(' (')[0])[:80]}
         if a.context is not None or a.cost is not None:   # a hand-off's spend, totalled on the ticket (#200 r2; plan O3)
             if a.arg != 'end':
                 raise SystemExit('--context and --cost go on the hand-off move: record <id> end --context <k tokens> --cost <usd>.')
@@ -243,8 +253,10 @@ def move_of(a):
         if a.scope is None and a.brief is None:
             raise SystemExit('A plan move says --scope "<the site files it touches>" or --brief "<its build brief>", or both.')
         if a.scope is not None:
-            if not re.search(r'(?<![\w/])(app|website|trvgo)/[\w./-]+', a.scope):
-                raise SystemExit('A scope names the site files it touches: app/…, website/… or trvgo/… paths.')
+            # #1136 (decisions/0182 §2.1–2.2, note of 2026-12-11): a fix to this repository's own tooling that touches no site file names
+            # its tools/… or .github/… files; the site drafts them from this repository and its apply lands on main with no site release
+            if not re.search(r'(?<![\w/])(app|website|trvgo|tools|\.github)/[\w./-]+', a.scope):
+                raise SystemExit('A scope names the site files it touches (app/…, website/… or trvgo/… paths) or, for a tools-only fix, its tools/… or .github/… files.')
             m['scope'] = a.scope.strip()[:4000]
         if a.brief is not None:
             if not a.brief.strip():
@@ -293,6 +305,16 @@ def move_of(a):
     return m
 
 
+def expedite_cite(v):
+    """An expedite's citation (#1136; QueueTruth::expedite refuses the same): the Founder's recorded direction, naming him and
+    where it is recorded (a queue move, a decision or its date)."""
+    v = ' '.join((v or '').split())[:255]
+    if not re.search(r'\b(Jason|the Founder|Founder)\b', v, re.I) or not re.search(r'(\bmove\s+#?\d+|\bdecisions/\d{4}|\b20\d\d-\d\d-\d\d\b)', v, re.I):
+        raise SystemExit('An expedite cites the Founder\'s recorded direction: who (Jason) and where it is recorded (a queue move, a decision '
+                         'or its date), e.g. expedite 1136 "Jason, 2026-12-11, queue move 7899"; or none to clear it.')
+    return v
+
+
 def add(d, m):
     d.setdefault('moves', [])
     m = dict(m, n=max([int(x.get('n', 0)) for x in d['moves']] + [int(d.get('last_n', 0))]) + 1,
@@ -325,7 +347,7 @@ LEVELS = ['critical', 'urgent', 'due', 'routine']   # the queue's priority level
 
 def main(argv=None):
     p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
-    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'done-when', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review', 'undo-review', 'correct'])
+    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'done-when', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'expedite', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review', 'undo-review', 'correct'])
     p.add_argument('--replaces', help='new: the tickets it replaces (12,34), each consolidated into it (#618)')
     p.add_argument('--type', choices=['issue', 'idea', 'rules', 'report'])
     p.add_argument('--words')
@@ -336,6 +358,7 @@ def main(argv=None):
         p.add_argument(f)
     p.add_argument('--priority', choices=LEVELS)
     p.add_argument('--asked-by', dest='asked_by', help='new/priority: a special request\'s tag, who asked (it starts Urgent)')
+    p.add_argument('--expedite', help='new: taken next once it is a ticket, on the Founder\'s recorded direction, cited (#1136; see expedite)')
     p.add_argument('--brief', dest='brief', help='plan: the ticket\'s build brief')
     p.add_argument('--etype', help='record/correct: a correction\'s error type (ETYPES; item 9, #612)')
     p.add_argument('--eby', help='record/correct: the role or step that made the error (CEO review, batch draft, collect, apply…)')

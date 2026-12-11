@@ -1,0 +1,60 @@
+--- a/app/lib/TeamRunner.php
++++ b/app/lib/TeamRunner.php
+@@ -259,6 +259,17 @@
+     public const PRIVACY_SOURCE = 'the Privacy Guards (privacy check of task #';
+ 
+     /**
++     * A ticket about a ticket: the Project Manager's Unstick ticket ('unstick') or the Privacy Guards' check ticket ('privacy'), by the
++     * source line each is opened with; '' for any other. Neither step makes a ticket about one of these (#1136; the pipeline map of
++     * 2026-12-11, S7 and order 10): a check ticket stalled, got an Unstick ticket, which got a check ticket, 7 deep.
++     */
++    public static function metaKind(array $t): string
++    {
++        $src = (string) ($t['source'] ?? '');
++        return str_starts_with($src, self::PM_SOURCE) ? 'unstick' : (str_starts_with($src, self::PRIVACY_SOURCE) ? 'privacy' : '');
++    }
++
++    /**
+      * The lean questions a step asks a session when code can't settle it (decisions/0180 §6: "gets only the change, the areas it
+      * touches and the ADR sections it may rely on, never the whole history"). {key} is filled by prompt(). Wording, not rules:
+      * not in ruleData.
+@@ -617,6 +628,7 @@
+             if (!self::over()) { $phase = 'the fence'; $back = self::applyRefusals($pdo); }
+             if (!self::over()) { $phase = 'setting lanes'; self::setLanes($pdo); }
+             if (!self::over()) { $phase = 'settling proposals'; self::settleOpen($pdo); }
++            if (!self::over()) { $phase = 'the meta tickets'; try { require_once __DIR__ . '/QueueReview.php'; $m = QueueReview::consolidateMeta($pdo); if ($m !== '') $pre[] = $m; } catch (Throwable $x) { error_log('team tick, meta tickets: ' . $x->getMessage()); } }   // #1136: once, with its copy and Undo
+             if (!self::over()) { $phase = 'batch drafts'; $d = self::draftBatch($pdo); if ($d !== '') $pre[] = $d; }
+             // every ticket that needs a step, P1 and newest first, within the same budget (not one step a run; the 0182 fix of 2026-12-04)
+             $done = [];
+@@ -811,8 +823,9 @@
+         if ($step === 'tier4-ops') return $tk === 'work' && !self::openProposal($pdo, (int) $t['id'], 'tier4-ops') && self::tier4OpsFor($pdo, $t) !== null;   // the COO (role 3): only proposes
+         if ($step === 'schema') return $tk === 'work' && self::schemaFor($pdo, $t) !== null;   // Schema & Migration Guards (role 24): only proposes, once per reading of a release's migrations
+         // the Privacy Guards (role 25): a Work ticket before it ships, one proposal per ticket ever (open, accepted or dismissed), never
+-        // a Resolution ticket (the Founder answers those), never one whose check ticket is already open
+-        if ($step === 'privacy') return $tk === 'work' && in_array($sg, ['planning', 'building'], true) && !str_starts_with((string) ($t['source'] ?? ''), self::PRIVACY_SOURCE) /* never its own check ticket */ && !self::openProposal($pdo, (int) $t['id'], 'privacy')
++        // a Resolution ticket (the Founder answers those), never one whose check ticket is already open, never a ticket about a ticket
++        // (its own check ticket, or an Unstick ticket, which only repeats its parent's words: the parent has the check; #1136, map S7)
++        if ($step === 'privacy') return $tk === 'work' && in_array($sg, ['planning', 'building'], true) && self::metaKind($t) === '' /* never a check or Unstick ticket */ && !self::openProposal($pdo, (int) $t['id'], 'privacy')
+             && !self::settledBefore($pdo, (int) $t['id'], 'privacy') && self::privacyTicket($pdo, (int) $t['id']) === 0 && self::privacyFor($pdo, $t) !== null;
+         if ($step === 'flow') return $tk === 'work' && in_array($sg, ['planning', 'building'], true)   // the UI/UX Designers (27): a wireframe or flow, proposed once; a dismissal is final
+             && !self::openProposal($pdo, (int) $t['id'], 'flow') && !self::dismissedBefore($pdo, (int) $t['id'], 'flow', 0) && self::flowFor($pdo, $t) !== null;
+@@ -1845,14 +1858,15 @@
+     }
+ 
+     /**
+-     * Is a Work ticket stalled (the Project Manager's stall step): open, idle past stallHours(its priority) at its stage, and not one
+-     * of the Project Manager's own Unstick tickets. 'ticket' when no Unstick ticket is open for it; 'session' when its Unstick
+-     * ticket is idle as long too and no question was asked about that one. Else null.
++     * Is a Work ticket stalled (the Project Manager's stall step): open, idle past stallHours(its priority) at its stage, and not a
++     * ticket about a ticket (the Project Manager's own Unstick tickets, or a privacy-check ticket: its parent's stall covers it; #1136,
++     * map S7). 'ticket' when no Unstick ticket is open for it; 'session' when its Unstick ticket is idle as long too and no question
++     * was asked about that one. Else null.
+      */
+     public static function stallFor(PDO $pdo, array $t): ?array
+     {
+         if ((string) ($t['ticket'] ?? 'work') !== 'work' || ($t['cleared_at'] ?? null) !== null || ($t['undone_at'] ?? null) !== null) return null;
+-        if (str_starts_with((string) ($t['source'] ?? ''), self::PM_SOURCE)) return null;
++        if (self::metaKind($t) !== '') return null;   // no Unstick of an Unstick, none of a privacy-check ticket
+         $p = (int) ($t['priority'] ?? 0); $limit = self::stallHours($p);   // P1 1 h, P2 4 h, else 12 h (0182 Settled 1)
+         $sg = (string) ($t['stage'] ?? ''); $names = GaugeTasks::stagesOf('work'); if (!isset($names[$sg])) return null;
+         $id = (int) $t['id']; $hours = self::idleHours((string) (($t['stage_at'] ?? '') ?: $t['at']), time());

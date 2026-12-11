@@ -1,0 +1,82 @@
+--- a/app/lib/GaugeTasks.php
++++ b/app/lib/GaugeTasks.php
+@@ -680,12 +680,12 @@
+                 $steps = self::steps($pdo, (int) $r['id']); $open = count(array_filter($steps, fn ($s) => $s['done_at'] === null));
+                 // Done only on evidence (decisions/0182 Settled 7): a named release also needs its byte-check recorded
+                 // not done yet and no verify call since it reached Confirmation (its Live event passed before it could start one, as #367's
+-                // did when its release was named after the publish): the verify call starts now, once per Confirmation (R38: on the event, not a timer)
++                // did when its release was named after the publish): the verify call starts now, once per Confirmation (R38: on the event, not a timer);
++                // a verify call that was lost (no outcome: TaskCall::onLost, #1136) doesn't count as that one (TaskCall::verifyCalledSince)
+                 if (!($open === 0 && ($rel === '' || self::pmByteChecked($pdo, (int) $r['id'])))) {
+                     try {
+-                        $st = $pdo->prepare("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = ? AND kind = 'decision' AND (body LIKE 'Called a task session (verify%' OR body LIKE 'Verify call not started%') AND at >= ?");
+-                        $st->execute([(int) $r['id'], (string) ($r['stage_at'] ?? '1970-01-01 00:00:00')]);
+-                        if ((int) $st->fetchColumn() === 0) { require_once __DIR__ . '/TaskCall.php'; TaskCall::onLive($pdo, (int) $r['id']); }
++                        require_once __DIR__ . '/TaskCall.php';
++                        if (!TaskCall::verifyCalledSince($pdo, (int) $r['id'], (string) ($r['stage_at'] ?? '1970-01-01 00:00:00'))) TaskCall::onLive($pdo, (int) $r['id']);
+                     } catch (Throwable $x) { error_log('verify at confirmation #' . $r['id'] . ': ' . $x->getMessage()); }
+                 }
+                 if ($open === 0 && ($rel === '' || self::pmByteChecked($pdo, (int) $r['id']))) $done($steps ? 'Done: ' . ($rel !== '' ? $rel . ' is live, byte-checked, and ' : '') . 'every step is confirmed' : 'Done: ' . ($rel !== '' ? $rel . ' is live and byte-checked' : 'confirmed'));
+--- a/app/lib/Corrections.php
++++ b/app/lib/Corrections.php
+@@ -52,6 +52,7 @@
+         'apply-send-blocked' => ['An apply blocked at send (its files held by another release)', 'apply', 'release-qa-lead', 'TaskCall::start(\'apply\'): read the claims (releases/checkouts.json) before an apply call starts'],
+         'site-unreachable' => ['A verify call\'s live read couldn\'t reach the site', 'verify', 'release-qa-lead', 'pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15)'],
+         'live-read-empty' => ['A task call\'s live read reached the site but its reader found no tickets', 'verify', 'release-qa-lead', 'live-read.mjs exits 2 for a read that reached the site and found nothing; pm-task.yml and outcome.py post it as its own type, never site-unreachable; TaskCall::onReaderFault opens one ticket for the Release & QA lead at once, no retry (help plan G25)'],
++        'call-lost' => ['A task call came back with no outcome (the run never started, was cancelled, or its report job failed)', 'dispatch', 'release-qa-lead', 'QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind\'s minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request'],
+         'mirror-unreadable' => ['A task call couldn\'t read the live mirror', 'collect', 'release-qa-lead', 'TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once'],
+         'review-sql-unrun' => ['A review approved SQL without running it', 'review', 'release-qa-lead', 'the review and apply steps: a draft that changes SQL runs against a test MariaDB before approval and before send'],
+         'session-rule' => ['A session broke a working rule (its rule code on the incident)', 'session', 'project-manager', 'the rule\'s own check in the session manager\'s watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder'],
+--- a/tools/page-audit/queue.py
++++ b/tools/page-audit/queue.py
+@@ -183,7 +183,10 @@
+     elif a.cmd == 'record':
+         if a.arg not in RECORDS or not (a.note or '').strip():
+             raise SystemExit('A record is one of %s, with --note "what happened".' % ', '.join(RECORDS))
+-        m['record'] = {'kind': a.arg, 'body': a.note[:8000], 'role': (a.as_ or '').split(' (')[0][:80]}
++        # the role it acts as (Jason, 2026-12-11, #1136 move 7967: sessions mirror the agents): --role "<role or call kind>" (apply, verify, collect,
++        # scope, approve, mockup, design-review, or "<role> · <kind>"), else the role in --as; the site reads a session's question and outcome
++        # records under a call kind's role as that call's (TaskCall::actsAs, openAsked, sessionOutcome)
++        m['record'] = {'kind': a.arg, 'body': a.note[:8000], 'role': ((a.role or '').strip() or (a.as_ or '').split(' (')[0])[:80]}
+         if a.context is not None or a.cost is not None:   # a hand-off's spend, totalled on the ticket (#200 r2; plan O3)
+             if a.arg != 'end':
+                 raise SystemExit('--context and --cost go on the hand-off move: record <id> end --context <k tokens> --cost <usd>.')
+--- a/tools/queue-dispatch-tests/question-verdict.php
++++ b/tools/queue-dispatch-tests/question-verdict.php
+@@ -62,15 +62,20 @@
+ 
+ // ---- G17: a scope call that asked
+ $add(84, ['stage' => 'planning']); $pdo->exec("UPDATE control_gauge_tasks SET goal = '', done_when = '' WHERE id = 84");
+-$as = $call(84, 'scope', '84-261210174002'); $ask(84, $as, 'Which Launch Checklist item does it tick? The PM decides (Tier 2).');
+-$out(84, $as, '84-261210174002', 'asked', 'Which Launch Checklist item');
++// #1136 (pipeline map 2026-12-11, order 9): a question is now answered at once (by code where it is set, else by an answer call:
++// tools/pipeline-repairs-tests/questions.php). G17's own behaviour is checked here with the answer call unable to start (GitHub refusing
++// it), so the question stays open as G17 leaves it; the R5 link question, which code answers, is questions.php's.
++$keep = TaskCall::$sender; TaskCall::$sender = function (string $ev, array $p) use (&$sent) { if (($p['kind'] ?? '') === 'approve') return 'GitHub refused it (the bench)'; $sent[] = $p; return ''; };
++$as = $call(84, 'scope', '84-261210174002'); $ask(84, $as, 'Which response time counts for it? Not set; the PM decides (Tier 2).');
++$out(84, $as, '84-261210174002', 'asked', 'Which response time');
+ $t('a scope call that asked: no incident, no help request', $inc(84) === 0 && $openQ(84, 'Help request%') === 0);
+-$t('… said on the ticket as its result, the question left open for its decider', $rec(84, 'Task call 84-261210174002 (scope) ended on its question%') === 1 && $openQ(84, 'Which Launch Checklist%') === 1);
++$t('… said on the ticket as its result, the question left open for its decider', $rec(84, 'Task call 84-261210174002 (scope) ended on its question%') === 1 && $openQ(84, 'Which response time%') === 1);
+ $t('… the call is cleared and not counted', (string) $pdo->query('SELECT session FROM control_gauge_tasks WHERE id = 84')->fetchColumn() === '' && TaskCall::kindFailures($pdo, 84, 'scope') === 0);
+ $s84 = TaskCall::state($pdo, 84);
+ $t('… the next scope call waits for the answer', $s84['asked'] === 1 && str_contains(TaskCall::decide($s84, true, 'session', 'scope'), 'open question'));
+ QueueDispatch::record($pdo, 84, 'CEO (session_01X)', 'answer', 'The 0.1 CLS target: Launch Checklist item 4.', 'ceo');
+ $t('… and starts again once it is answered', TaskCall::decide(TaskCall::state($pdo, 84), true, 'session', 'scope') === '');
++TaskCall::$sender = $keep;
+ 
+ // an older brief's call: the question recorded, then "failed"
+ $add(86, ['stage' => 'planning']);
+--- a/tools/queue-tests/design-calls.php
++++ b/tools/queue-tests/design-calls.php
+@@ -117,7 +117,9 @@
+ QueueDispatch::record($pdo, 803, $as, 'question', 'Design: no page changes what a person sees: the cache serves the same card (its words, Done when); the Project Manager decides (queue.py design 803 notpage --note …)', 'task call');
+ $outcome(803, 'asked', 'RESULT: question — no page changes');
+ $t('ended on one precise question ("asked", help plan G17): not a failure, no help request, its result said', TaskCall::kindFailures($pdo, 803, 'mockup') === 0 && $openQ(803, 'Help request%') === 0 && $rec(803, 'Task call % (mockup) ended on its question%') === 1);
+-$t('… and the next mockup call waits for its answer', str_starts_with(TaskCall::start($pdo, 803, 'mockup'), 'waiting on its open question'), TaskCall::start($pdo, 803, 'mockup'));
++// #1136 (pipeline map 2026-12-11, orders 8 and 9): its words name a page path (/tag/), so code doesn't say "no page"; the question goes to the
++// role with authority at its tier at once (an answer call), and no mockup call starts while it is open (tools/pipeline-repairs-tests/questions.php)
++$t('… its question goes to its tier\'s role (an answer call), and no mockup call starts meanwhile', in_array('approve', array_column($sent, 'kind'), true) && $openQ(803, 'Design: no page changes%') === 1 && TaskCall::start($pdo, 803, 'mockup') !== '' && (int) $pdo->query("SELECT COUNT(*) FROM control_design_reviews WHERE task_id = 803 AND kind = 'notpage'")->fetchColumn() === 0, TaskCall::start($pdo, 803, 'mockup'));
+ // two failures since the last resolution: the escalation
+ $add(804); QueueDispatch::dispatch($pdo, 804, 'test', '', false); $outcome(804, 'failed', 'RESULT: fail — a');
+ QueueDispatch::record($pdo, 804, 'Project Manager (session_01Y)', 'answer', 'try again', 'Session'); $pdo->exec("UPDATE control_ticket_sessions SET answered_at = UTC_TIMESTAMP() WHERE task_id = 804");

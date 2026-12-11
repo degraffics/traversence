@@ -62,15 +62,20 @@ $t('parseOutcome reads "asked" and "stale"', TaskCall::parseOutcome('Task call 1
 
 // ---- G17: a scope call that asked
 $add(84, ['stage' => 'planning']); $pdo->exec("UPDATE control_gauge_tasks SET goal = '', done_when = '' WHERE id = 84");
-$as = $call(84, 'scope', '84-261210174002'); $ask(84, $as, 'Which Launch Checklist item does it tick? The PM decides (Tier 2).');
-$out(84, $as, '84-261210174002', 'asked', 'Which Launch Checklist item');
+// #1136 (pipeline map 2026-12-11, order 9): a question is now answered at once (by code where it is set, else by an answer call:
+// tools/pipeline-repairs-tests/questions.php). G17's own behaviour is checked here with the answer call unable to start (GitHub refusing
+// it), so the question stays open as G17 leaves it; the R5 link question, which code answers, is questions.php's.
+$keep = TaskCall::$sender; TaskCall::$sender = function (string $ev, array $p) use (&$sent) { if (($p['kind'] ?? '') === 'approve') return 'GitHub refused it (the bench)'; $sent[] = $p; return ''; };
+$as = $call(84, 'scope', '84-261210174002'); $ask(84, $as, 'Which response time counts for it? Not set; the PM decides (Tier 2).');
+$out(84, $as, '84-261210174002', 'asked', 'Which response time');
 $t('a scope call that asked: no incident, no help request', $inc(84) === 0 && $openQ(84, 'Help request%') === 0);
-$t('… said on the ticket as its result, the question left open for its decider', $rec(84, 'Task call 84-261210174002 (scope) ended on its question%') === 1 && $openQ(84, 'Which Launch Checklist%') === 1);
+$t('… said on the ticket as its result, the question left open for its decider', $rec(84, 'Task call 84-261210174002 (scope) ended on its question%') === 1 && $openQ(84, 'Which response time%') === 1);
 $t('… the call is cleared and not counted', (string) $pdo->query('SELECT session FROM control_gauge_tasks WHERE id = 84')->fetchColumn() === '' && TaskCall::kindFailures($pdo, 84, 'scope') === 0);
 $s84 = TaskCall::state($pdo, 84);
 $t('… the next scope call waits for the answer', $s84['asked'] === 1 && str_contains(TaskCall::decide($s84, true, 'session', 'scope'), 'open question'));
 QueueDispatch::record($pdo, 84, 'CEO (session_01X)', 'answer', 'The 0.1 CLS target: Launch Checklist item 4.', 'ceo');
 $t('… and starts again once it is answered', TaskCall::decide(TaskCall::state($pdo, 84), true, 'session', 'scope') === '');
+TaskCall::$sender = $keep;
 
 // an older brief's call: the question recorded, then "failed"
 $add(86, ['stage' => 'planning']);

@@ -1,0 +1,10 @@
+--- a/app/lib/Releases.php
++++ b/app/lib/Releases.php
+@@ -1712,6 +1712,7 @@
+         $r['state'] = 'withdrawn'; $r['schedule_at'] = null;
+         self::note($r, $why . ($put !== '' ? ' ' . $put : '') . '.', $uid);
+         self::save($pdo, $r); self::record($pdo, $r);
++        try { require_once __DIR__ . '/GaugeTasks.php'; GaugeTasks::onReleaseWithdrawn($pdo, (string) $r['zip_name']); } catch (Throwable $e) { error_log('release #' . $r['id'] . ' withdrawn, its tickets: ' . $e->getMessage()); }   // #1136: a ticket naming it goes back to Building, or on to the build that replaced it (R38)
+         return 'Withdrawn.' . ($put !== '' ? ' ' . $put : '');
+     }
+ 

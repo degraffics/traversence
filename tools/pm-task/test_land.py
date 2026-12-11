@@ -146,6 +146,67 @@ class Land(unittest.TestCase):
         self.assertFalse(land.land('../x', FakeGH(self.origin, ''), self.job)[0])
 
 
+class ToolsOnly(unittest.TestCase):
+    """#1136 (decisions/0182 §2.1–2.2, note of 2026-12-11): a tools-only call's branch pm-task-<call>, landed with no zip."""
+    CALL = '1032-261211160000'
+
+    def setUp(self):
+        Land.setUp(self)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def work(self, files):
+        sh(self.job, 'git', 'checkout', '-q', '-b', 'pm-task-' + self.CALL)
+        for p, t in files.items():
+            write(self.job, p, t)
+        commit(self.job, '#1032: tooling')
+        return sh(self.job, 'git', 'rev-parse', 'HEAD')
+
+    def gh(self):
+        g = FakeGH(self.origin, ''); g.pr_for_branch = lambda b: None
+        return g
+
+    def test_tooling_branch_lands_and_names_its_commit(self):
+        tip = self.work({'tools/pm-task/x.py': 'print(1)\n', '.github/labeler.yml': 'a: b\n'})
+        gh = self.gh()
+        ok, line, found = land.land_branch(self.CALL, gh, self.job)
+        self.assertTrue(ok, line); self.assertTrue(found)
+        self.assertEqual(gh.opened, ['pm-task-' + self.CALL])
+        self.assertIn('pm-task-%s is in main (%s' % (self.CALL, tip), line)
+        self.assertTrue(land.in_main(tip, self.job))
+        self.assertEqual(sh(self.job, 'git', 'show', 'origin/main:tools/pm-task/x.py'), 'print(1)')
+        # twice: already in main, nothing opened again
+        gh2 = self.gh(); ok, line, _ = land.land_branch(self.CALL, gh2, self.job)
+        self.assertTrue(ok); self.assertEqual(gh2.opened, [])
+
+    def test_a_site_or_other_file_is_refused_and_nothing_lands(self):
+        tip = self.work({'tools/pm-task/x.py': 'print(1)\n', 'notes.md': 'changed\n', 'app/lib/X.php': '<?php\n'})
+        gh = self.gh()
+        ok, line, found = land.land_branch(self.CALL, gh, self.job)
+        self.assertFalse(ok); self.assertTrue(found)
+        self.assertIn('outside tools/ and .github/', line); self.assertIn('app/lib/X.php', line); self.assertIn('notes.md', line)
+        self.assertEqual(gh.opened, []); self.assertFalse(land.in_main(tip, self.job))
+
+    def test_no_branch_is_not_found(self):
+        ok, line, found = land.land_branch(self.CALL, self.gh(), self.job)
+        self.assertFalse(ok); self.assertFalse(found)
+        self.assertEqual(land.land_branch('x; rm', self.gh(), self.job)[2], False)
+
+    def test_a_branch_that_does_not_merge_is_refused_never_rebuilt(self):
+        write(self.seed, 'tools/pm-task/x.py', 'print(0)\n'); commit(self.seed, 'x'); sh(self.seed, 'git', 'push', '-q', 'origin', 'HEAD:main')
+        sh(self.job, 'git', 'pull', '-q', 'origin', 'main')
+        tip = self.work({'tools/pm-task/x.py': 'print(1)\n'})
+        write(self.seed, 'tools/pm-task/x.py', 'print(2)\n'); commit(self.seed, 'main moves'); sh(self.seed, 'git', 'push', '-q', 'origin', 'HEAD:main')
+        ok, line, found = land.land_branch(self.CALL, self.gh(), self.job)
+        self.assertFalse(ok); self.assertIn('does not merge with main', line); self.assertFalse(land.in_main(tip, self.job))
+
+    def test_pure(self):
+        self.assertEqual(land.call_branch('1032-261211160000'), 'pm-task-1032-261211160000')
+        self.assertEqual(land.call_branch('main'), '')
+        self.assertEqual(land.outside(['tools/a.py', '.github/workflows/x.yml', 'toolsx/a', 'website/a.php']), ['toolsx/a', 'website/a.php'])
+
+
 class Pure(unittest.TestCase):
     def test_generated(self):
         self.assertTrue(land.generated('deliveries/README.md', 'v21'))

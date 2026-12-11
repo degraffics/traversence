@@ -75,8 +75,8 @@ $r = $mv(1, ['session' => 'PM task call (someone-else)', 'id' => $cid, 'scope' =
 $t('a task call that is not the ticket\'s running collect call is refused', str_contains($r, 'refused') && trim((string) $task($cid)['in_scope']) === '', $r);
 $r = $mv(2, ['session' => $ocall['as'], 'id' => $cid, 'scope' => 'app/lib/Foo.php']);
 $t('… nor may another ticket\'s collect call set it', str_contains($r, 'refused'), $r);
-$r = $mv(3, ['session' => $call['as'], 'id' => $cid, 'scope' => 'tools/x.py, releases/y.json']);
-$t('a scope naming no file of the site is refused, nothing written, the ask still open', str_contains($r, 'refused') && str_contains($r, 'none named') && $open($cid) === 1, $r);
+$r = $mv(3, ['session' => $call['as'], 'id' => $cid, 'scope' => 'workers/x.py, releases/y.json']);   // #1136: tools/ and .github/ files are a tools-only plan now (tools/pipeline-repairs-tests/tools-only.php)
+$t('a scope naming no file of the site (and none of the repository\'s tooling) is refused, nothing written, the ask still open', str_contains($r, 'refused') && str_contains($r, 'none named') && $open($cid) === 1, $r);
 $r = $mv(4, ['session' => $call['as'], 'id' => $cid, 'scope' => "app/lib/Foo.php\nwebsite/admin/x.php", 'build_brief' => "Foo::a(): compare the collation.\nTest: tools/x."]);
 $tk = $task($cid);
 $t('the running collect call sets scope and brief', str_contains($r, 'Plan set: scope app/lib/Foo.php, website/admin/x.php; build brief') && $tk['in_scope'] === "app/lib/Foo.php\nwebsite/admin/x.php" && $tk['build_brief'] === "Foo::a(): compare the collation.\nTest: tools/x.", $r);

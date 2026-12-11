@@ -8,10 +8,36 @@ with OLD/NEW blocks). Each OLD block is exact text that occurs once in the live 
 lines (#843's call 843-261210132838 did, found its hunk 2 "0 times" and stopped, though all six blocks occur exactly once). An empty OLD
 makes a new file. Every file's fingerprint must match the live mirror's, as DraftCheck::check requires. Nothing is written unless every
 block applies: then each changed file goes to <out>/<site path> (app/…, website/…, trvgo/…), ready to zip. Exit 0 applied, 1 refused.
+
+A tools-only draft (#1136; decisions/0182 §2.1–2.2, note of 2026-12-11): every file is this repository's own tooling (tools/…, .github/…).
+
+    python3 tools/pm-task/apply_draft.py <draft-<id>.md> --repo . --out .
+
+Its files are read from --repo and written to <out>/<path> (--out . writes them in place); nothing is zipped or sent. A draft that
+mixes site files and tooling is refused: a site file reaches the site only through a release, and the tests beside it are the apply
+session's.
 """
 import argparse, hashlib, os, re, sys
 
 MIRROR = {'app': 'sync-app', 'website': 'sync-storage', 'trvgo': 'sync-trvgo'}
+TOOLING = ('tools', '.github')   # DraftCheck::TOOLING
+
+
+def repo_path(repo, path):
+    """A tooling file's place in this repository, or None (not tooling, or a path that climbs out)."""
+    top, _, rest = path.partition('/')
+    if top not in TOOLING or not rest or '..' in path.split('/') or path.startswith('/'):
+        return None
+    return os.path.join(repo, path)
+
+
+def kind(files):
+    """Pure: 'site', 'tools', 'mixed' or 'other' (a file that is neither), from the draft's FILES."""
+    site = [p for p in files if p.partition('/')[0] in MIRROR]
+    tools = [p for p in files if p.partition('/')[0] in TOOLING]
+    if len(site) + len(tools) != len(files):
+        return 'other'
+    return 'mixed' if site and tools else ('tools' if tools else 'site')
 
 
 def parse(text):
@@ -82,15 +108,25 @@ def apply(files, changes, read):
 def main(argv=None):
     a = argparse.ArgumentParser(description='Apply a draft (DraftCheck format) onto the live mirror, by code.')
     a.add_argument('draft')
-    a.add_argument('--mirror', required=True, help='the traverse-3way-sync checkout')
+    a.add_argument('--mirror', help='the traverse-3way-sync checkout (a site draft)')
+    a.add_argument('--repo', help='this repository\'s checkout (a tools-only draft: tools/…, .github/…)')
     a.add_argument('--out', required=True, help='where the changed files go, at their site paths')
     a = a.parse_args(argv)
     files, changes, why = parse(open(a.draft, encoding='utf-8').read())
-    if not why and any(mirror_path(a.mirror, p) is None for p in files):
-        why = 'a file outside app/, website/ or trvgo/: %s' % next(p for p in files if mirror_path(a.mirror, p) is None)
+    k = kind(files) if not why else ''
+    if not why and k == 'other':
+        why = 'a file outside app/, website/ or trvgo/ (and outside tools/ and .github/): %s' % next(
+            p for p in files if p.partition('/')[0] not in MIRROR and p.partition('/')[0] not in TOOLING)
+    if not why and k == 'mixed':
+        why = 'the draft mixes site files and repository tooling: a site file goes through a release, tooling lands on main by itself'
+    if not why and k == 'tools' and (not a.repo or any(repo_path(a.repo, p) is None for p in files)):
+        why = 'a tools-only draft needs --repo (this repository\'s checkout)' if not a.repo else 'a tooling path that leaves the repository'
+    if not why and k == 'site' and (not a.mirror or any(mirror_path(a.mirror, p) is None for p in files)):
+        why = 'a site draft needs --mirror (the traverse-3way-sync checkout)' if not a.mirror else 'a file outside app/, website/ or trvgo/: %s' % next(
+            p for p in files if mirror_path(a.mirror, p) is None)
 
     def read(p):
-        f = mirror_path(a.mirror, p)
+        f = repo_path(a.repo, p) if k == 'tools' else mirror_path(a.mirror, p)
         return open(f, encoding='utf-8').read() if os.path.isfile(f) else None
 
     out = {}

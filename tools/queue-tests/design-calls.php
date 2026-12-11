@@ -117,7 +117,9 @@ $add(803, ['what' => 'Cache the tag cards on /tag/ pages', 'done_when' => 'Hidde
 QueueDispatch::record($pdo, 803, $as, 'question', 'Design: no page changes what a person sees: the cache serves the same card (its words, Done when); the Project Manager decides (queue.py design 803 notpage --note …)', 'task call');
 $outcome(803, 'asked', 'RESULT: question — no page changes');
 $t('ended on one precise question ("asked", help plan G17): not a failure, no help request, its result said', TaskCall::kindFailures($pdo, 803, 'mockup') === 0 && $openQ(803, 'Help request%') === 0 && $rec(803, 'Task call % (mockup) ended on its question%') === 1);
-$t('… and the next mockup call waits for its answer', str_starts_with(TaskCall::start($pdo, 803, 'mockup'), 'waiting on its open question'), TaskCall::start($pdo, 803, 'mockup'));
+// #1136 (pipeline map 2026-12-11, orders 8 and 9): its words name a page path (/tag/), so code doesn't say "no page"; the question goes to the
+// role with authority at its tier at once (an answer call), and no mockup call starts while it is open (tools/pipeline-repairs-tests/questions.php)
+$t('… its question goes to its tier\'s role (an answer call), and no mockup call starts meanwhile', in_array('approve', array_column($sent, 'kind'), true) && $openQ(803, 'Design: no page changes%') === 1 && TaskCall::start($pdo, 803, 'mockup') !== '' && (int) $pdo->query("SELECT COUNT(*) FROM control_design_reviews WHERE task_id = 803 AND kind = 'notpage'")->fetchColumn() === 0, TaskCall::start($pdo, 803, 'mockup'));
 // two failures since the last resolution: the escalation
 $add(804); QueueDispatch::dispatch($pdo, 804, 'test', '', false); $outcome(804, 'failed', 'RESULT: fail — a');
 QueueDispatch::record($pdo, 804, 'Project Manager (session_01Y)', 'answer', 'try again', 'Session'); $pdo->exec("UPDATE control_ticket_sessions SET answered_at = UTC_TIMESTAMP() WHERE task_id = 804");

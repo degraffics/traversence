@@ -1,0 +1,199 @@
+--- a/app/lib/TicketIntake.php
++++ b/app/lib/TicketIntake.php
+@@ -5,7 +5,8 @@
+ // a draft first. The Project Manager's rules (code, $0, no AI: decisions/0180 §6's note) draft its plan: the tier it infers
+ // (TeamRunner::tier, 0180 §1, §4), its scope and boundaries, what it needs, its checks and Done when, with every conflict
+ // shown: a rule (CLAUDE.md), a decision (its number replaced or missing, or one already setting the same thing) and an
+-// active check-out claim (Checkouts::now, 0161 §10). Nothing is queued or claimed until a person presses Approve: then it
++// active check-out claim (Checkouts::now, 0161 §10). On the page nothing is queued or claimed until a person presses Approve
++// (the session way, below, queues by tier): then it
+ // is one Work ticket at Planning (GaugeTasks::add, with its goal, scope, Done when, tier and decisions), and its references
+ // are linked to it. Every step has its Undo and its way back (CLAUDE.md R23, R24, R26): an edit, a reference removed, the
+ // draft discarded, and the approval itself (the ticket withdrawn within a day, the draft back as it was).
+@@ -22,8 +23,19 @@
+ // active claims, and asks for what is missing. Its rules run at $0 every time; where the site's own AI may run (AiClient::allow
+ // for 'ticket_pm': connected, inside the month's cap, switched on), Claude words the reply and the plan, every call counted
+ // (R36; ai_jobs). It learns from outcomes: when approved tickets of a Type keep ending at another tier than it inferred, it
+-// infers that tier next time and says so (learnedTier). Only the Founder approves, and nothing is queued or claimed before.
++// infers that tier next time and says so (learnedTier). On the page only the Founder approves, and nothing is queued or claimed
++// before: his own drafts (0180's note of 2026-12-03 (7)).
+ // Table control_ticket_msgs (2026-12-03_ticket_thread.sql; ensure() too); drafts gain pm_tier and kept.
++//
++// The session way (fromSession; #1136, pipeline repairs): only Tier 5 goes to the Founder. Jason, 2026-12-11 (queue move 7899 on
++// #1136): "Tier 5 holds are the only reason something should come to me and all agents and sessions should already be authorized
++// to do their work and process should [not] have to recheck authorization based on some arbitrary reason, especially since I've
++// approved work from a session, otherwise it would have never commenced." With decisions/0180's note of 2026-12-03 (7) ("nothing
++// is queued until Jason approves" covers only his own drafts and true Tier 5; other tickets follow their tier): a session's ticket
++// at Tier 1–4 is queued and dispatched at once, whatever its conflicts or territory; those stay on the ticket (AdrCheck::record,
++// its flag) and are checked where the decisions put them: the Pre-Build Scope Gate holds a Tier 3–4 ticket at Planning for its
++// lane manager's or executive's approve call (0180 §1, §4; CLAUDE.md R20), never for the Founder. A Tier 5 draft still waits
++// for him under New tickets, and a true duplicate still makes no second ticket (#618).
+ declare(strict_types=1);
+ 
+ require_once __DIR__ . '/Database.php';
+@@ -166,9 +178,10 @@
+ 
+     /**
+      * Start a conversation (the A-fix): a Title, a Type and the first words. The area follows the Type (no gauge list); the
+-     * Project Manager answers in the thread. Nothing is queued. Returns the draft's id.
++     * Project Manager answers in the thread. Nothing is queued here. $session: fromSession's draft, so its logbook line says
++     * how a session's ticket is queued (by its tier), not "until the Founder approves". Returns the draft's id.
+      */
+-    public static function start(PDO $pdo, string $title, string $intent, string $words, string $who, int $uid, string $tz = ''): int
++    public static function start(PDO $pdo, string $title, string $intent, string $words, string $who, int $uid, string $tz = '', bool $session = false): int
+     {
+         self::ensure($pdo);
+         if ($who === '') throw new RuntimeException('Only a staff member can create a ticket.');
+@@ -178,7 +191,7 @@
+         $pdo->prepare("INSERT INTO control_ticket_drafts (at, tz, who, uid, intent, ticket, gauge, what, why, source, updated_at) VALUES (UTC_TIMESTAMP(), ?, ?, ?, ?, 'work', ?, ?, ?, ?, UTC_TIMESTAMP())")
+             ->execute([self::tz($tz), mb_substr($who, 0, 80), $uid, $intent, self::INTENTS[$intent][2], mb_substr($title, 0, 400), mb_substr(self::one($words), 0, 400), mb_substr($who . ', in Create new ticket, ' . gmdate('Y-m-d H:i') . ' UTC', 0, 255)]);
+         $id = (int) $pdo->lastInsertId();
+-        ControlLog::add($pdo, 'control', '', 'Ticket draft #' . $id . ' started (' . self::INTENTS[$intent][0] . '): ' . $title . '. Nothing is queued until the Founder approves.', $who, '', $tz);
++        ControlLog::add($pdo, 'control', '', 'Ticket draft #' . $id . ' started (' . self::INTENTS[$intent][0] . '): ' . $title . ($session ? '. The session way: queued by its tier once its plan is drafted; only Tier 5 waits for the Founder (#1136).' : '. Nothing is queued until the Founder approves.'), $who, '', $tz);
+         self::say($pdo, $id, $words, $who, $uid, $tz);
+         return $id;
+     }
+@@ -323,11 +336,14 @@
+     {
+         $d = self::get($pdo, $id); if (!$d) throw new RuntimeException('That draft isn\'t here any more.');
+         $text = self::text($pdo, $d); $intent = (string) $d['intent'];
+-        // its tier (0180 §1, §4): what it touches first, words only flag; an intent sets its own (rules: a Founder ruling; a report: Tier 1)
++        // its tier (0180 §1, §4): what it touches first, words only flag; an intent sets its own (rules: a Founder ruling; a report: Tier 1).
++        // A territory is Tier 4, its executive's review (#1136; 0180 §4: "Tier 4 review, Tier 5 on the triggers in §3", which that review's
++        // Prior Ruling Check decides), as QueueDispatch::scope and PmCommand::tierOf read it: TeamRunner::tier still answers 5 for one, from
++        // before the Tier 4 review, and that made every territory ticket a Founder hold here and its ADR check say "a Founder ruling (Tier 5)"
+         $tier = 2; $terr = ''; $flag = '';
+         try { require_once __DIR__ . '/TeamRunner.php'; [$tier, $terr, $flag] = TeamRunner::tier($text, TeamRunner::targetsOf('', [], $text)); } catch (Throwable $x) {}
+         $fixed = self::INTENTS[$intent][3];
+-        if ($fixed === 5) $tier = 5; elseif ($fixed === 1 && $terr === '' && $flag === '') $tier = 1;
++        if ($fixed === 5) $tier = 5; elseif ($terr !== '') $tier = 4; elseif ($fixed === 1 && $flag === '') $tier = 1;
+         $raw = $tier;   // the rules' own tier, kept as pm_tier: what the Founder's approvals are compared with
+         if ($fixed !== 5 && $terr === '' && ($l = self::learnedTier($pdo, $intent, $tier)) !== null) $tier = $l[0];   // learned from outcomes; never below a territory's review
+         $area = $terr !== '' ? $terr : $flag;
+@@ -493,13 +509,13 @@
+         return 'Undone: ' . ($what !== '' ? lcfirst($what) : 'its last step') . '.';
+     }
+ 
+-    /** Discard a draft (nothing was queued); Undo brings it back for a day. */
+-    public static function discard(PDO $pdo, int $id, string $who, string $tz = ''): string
++    /** Discard a draft (nothing was queued); Undo brings it back for a day. $why: its reason, kept as the step's words (#1136: a duplicate, the catch-up). */
++    public static function discard(PDO $pdo, int $id, string $who, string $tz = '', string $why = ''): string
+     {
+         $d = self::draftOpen($pdo, $id);
+-        self::remember($pdo, $d, 'Discarded');
++        self::remember($pdo, $d, 'Discarded' . ($why !== '' ? ': ' . $why : ''));
+         $pdo->prepare("UPDATE control_ticket_drafts SET state = 'discarded', updated_at = UTC_TIMESTAMP() WHERE id = ?")->execute([$id]);
+-        ControlLog::add($pdo, 'control', '', 'Ticket draft #' . $id . ' discarded (nothing was queued): ' . $d['what'], $who, '', $tz);
++        ControlLog::add($pdo, 'control', '', 'Ticket draft #' . $id . ' discarded (nothing was queued): ' . $d['what'], $who, $why, $tz);
+         return 'Draft #' . $id . ' discarded: nothing was queued. Undo brings it back for a day.';
+     }
+ 
+@@ -537,9 +553,17 @@
+      * The session way in (Jason, 2026-12-03, through the CEO: "a two setup, system way, and session way but they reach the same
+      * conclusion, a ticket getting worked on accurately"): a session's queue.py new with the intake's fields (what = the title,
+      * type = one of the four, words = the conversation, refs = [{name, text}] for its references' words) goes through the same
+-     * path as Create new ticket: start() (the plan, the tier, the conflicts, the PM's answer), then the same rule decides. Tier 1
+-     * or 2 with nothing to check (no rule, decision or claim conflict, no territory) is queued as the Founder's Approve queues
+-     * it, and dispatched; anything else stays here under New tickets for the Founder (Needs Founder), never skipping him.
++     * path as Create new ticket: start() (the plan, the tier, the conflicts, the PM's answer), then its tier decides (#1136;
++     * Jason, 2026-12-11, queue move 7899: "Tier 5 holds are the only reason something should come to me"; decisions/0180's note
++     * of 2026-12-03 (7): other tickets follow their tier):
++     *   - Tier 5 (a Founder ruling: 0180 §2, §3) stays here under New tickets for the Founder (Needs Founder), never skipping him;
++     *   - Tier 1–4 is queued as the Founder's Approve queues it, and dispatched. Its conflicts (a rule, a decision, a claim) and
++     *     its territory aren't a reason to wait for him: they are recorded on the ticket (AdrCheck::record, its flag) and its
++     *     tier's own check holds it at Planning (QueueDispatch::scope: Tier 3 its lane manager, Tier 4 or a territory its
++     *     executive, by their approve call; 0180 §1, §4; CLAUDE.md R20). The work a session was approved to do isn't approved again;
++     *   - a true duplicate (the same title open in the queue: the one task stands, #618) makes no second ticket: the draft is
++     *     discarded (its Undo stays for a day) and the move goes on with the ticket that stands.
++     * A change that touches a high-risk territory is Tier 4 (plan(); 0180 §4), so it is queued for its executive's review too.
+      * Returns [task id, or 0 while it waits for the Founder; the line for the move's result].
+      */
+     public static function fromSession(PDO $pdo, array $x, string $who): array
+@@ -548,19 +572,77 @@
+         $intent = isset(self::INTENTS[$type]) ? $type : (array_keys(self::INTENTS)[$byName[strtolower($type)] ?? -1] ?? '');
+         $words = trim((string) ($x['words'] ?? '')) ?: trim((string) ($x['why'] ?? ''));
+         foreach ((array) ($x['refs'] ?? []) as $rf) if (is_array($rf) && trim((string) ($rf['text'] ?? '')) !== '') $words .= "\n\nReference " . mb_substr((string) ($rf['name'] ?? 'file'), 0, 120) . ":\n" . mb_substr((string) $rf['text'], 0, 20000);
+-        $did = self::start($pdo, (string) ($x['what'] ?? ''), $intent, $words, $who, 0);
++        $did = self::start($pdo, (string) ($x['what'] ?? ''), $intent, $words, $who, 0, '', true);
+         $set = []; foreach (['goal' => 'goal_words', 'done_when' => 'done_when', 'adrs' => 'adrs'] as $k => $src) if (trim((string) ($x[$src] ?? '')) !== '') $set[$k] = (string) $x[$src];
+         if ($set) self::edit($pdo, $did, $set, $who);
+-        $d = self::get($pdo, $did); $tier = (int) ($d['tier'] ?: 2);
+-        $stop = array_values(array_filter((array) $d['conflicts'], fn ($c) => in_array((string) ($c['kind'] ?? ''), ['rule', 'adr', 'claim', 'dup'], true)));   // dup: the duplicate check (#618)
+-        $why = $tier > 2 ? self::TIERS[$tier] : ((string) $d['territory'] !== '' ? 'it touches ' . (GaugeTasks::BOUNDARIES[(string) $d['territory']] ?? $d['territory']) : ($stop ? count($stop) . ' conflict' . (count($stop) === 1 ? '' : 's') . ' to check (' . mb_strimwidth((string) $stop[0]['what'], 0, 120, '…') . ')' : ''));
+-        if ($why !== '') {
+-            ControlLog::add($pdo, 'control', '', 'Ticket draft #' . $did . ' (opened by ' . $who . ') waits for the Founder: ' . $why, $who);
+-            return [0, 'draft #' . $did . ' waits for the Founder under New tickets (Needs Founder): ' . $why . '.'];
++        return self::settle($pdo, $did, $who);
++    }
++
++    /**
++     * What a session's drafted ticket becomes, by its tier (fromSession, and the catch-up for drafts held under the old rule):
++     * a duplicate is discarded for the ticket that stands, Tier 5 waits for the Founder, Tier 1–4 is queued and dispatched.
++     * $who: who it is logged by; the ticket keeps its opener. Returns [task id, or 0 while it waits; the line].
++     */
++    private static function settle(PDO $pdo, int $did, string $who, string $via = 'the session way'): array
++    {
++        $d = self::get($pdo, $did); $tier = (int) ($d['tier'] ?: 2); $terr = (string) $d['territory']; $by = (string) $d['who'] !== '' ? (string) $d['who'] : $who;
++        // the one task stands (#618; GaugeTasks::add): the same title already open makes no second ticket, and isn't a Founder hold
++        $dupId = 0;
++        foreach ((array) $d['conflicts'] as $c) if ((string) ($c['kind'] ?? '') === 'dup' && preg_match('/#(\d+)/', (string) ($c['what'] ?? ''), $mm)) { $dupId = (int) $mm[1]; break; }
++        if (!$dupId && ($open = GaugeTasks::openFor($pdo, (string) $d['gauge'], (string) $d['what']))) $dupId = (int) $open['id'];
++        if ($dupId) {
++            self::discard($pdo, $did, $who, '', 'already task #' . $dupId . ' (the same title: the duplicate check, #618)');
++            ControlLog::add($pdo, 'control', '', 'Ticket draft #' . $did . ' (opened by ' . $by . ') not queued: already task #' . $dupId . ' (the same title: the duplicate check, #618). The draft is discarded; Undo brings it back for a day.', $who);
++            return [$dupId, 'already task #' . $dupId . ' (the same title: the duplicate check, not made twice; draft #' . $did . ' discarded, Undo for a day)'];
++        }
++        if ($tier >= 5) {   // the only reason a session's ticket comes to the Founder (Jason, 2026-12-11, #1136 move 7899)
++            ControlLog::add($pdo, 'control', '', 'Ticket draft #' . $did . ' (opened by ' . $by . ') waits for the Founder: ' . self::TIERS[5], $who);
++            return [0, 'draft #' . $did . ' waits for the Founder under New tickets (Needs Founder): ' . self::TIERS[5] . '.'];
++        }
++        // what its tier's own check reads on the ticket (recorded by approve(): AdrCheck::record and its flag), said on the move and in the logbook
++        $stop = array_values(array_filter((array) $d['conflicts'], fn ($c) => in_array((string) ($c['kind'] ?? ''), ['rule', 'adr', 'claim'], true)));
++        $note = array_values(array_filter([$terr !== '' ? 'it touches ' . (GaugeTasks::BOUNDARIES[$terr] ?? $terr) : '',
++            $stop ? count($stop) . ' conflict' . (count($stop) === 1 ? '' : 's') . ' recorded on it (' . mb_strimwidth((string) $stop[0]['what'], 0, 100, '…') . ')' : '']));
++        $with = $note ? implode('; ', $note) . ': checked in its lane, not by the Founder' : 'nothing to check';
++        [$tid, $msg] = self::approve($pdo, $did, $by, 0, '', true);   // the same queueing the Founder's press does; its tier (1–4) stands in for the press (#1136; 0180's note of 2026-12-03 (7))
++        ControlLog::add($pdo, 'control', '', 'Ticket draft #' . $did . ' queued ' . $via . ' (Tier ' . $tier . ', ' . $with . '): task #' . $tid, $who);
++        return [$tid, 'made task #' . $tid . ' ' . $via . ' (draft #' . $did . ', ' . self::TIERS[$tier] . ($note ? '; ' . $with : '') . '). ' . $msg];
++    }
++
++    /** A draft is left alone by the catch-up while it is this fresh (a move's own fromSession may still be settling it). */
++    public const CATCHUP_QUIET_MIN = 5;
++
++    /**
++     * The catch-up (#1136; the CEO, 2026-12-11, under the Founder's ruling of queue move 7899): the drafts sessions opened that
++     * still sit under New tickets only because of the old rule (Tier 3–4, a territory, a conflict) are settled as fromSession
++     * settles a new one: planned again (so a territory reads Tier 4), then a duplicate of an open ticket is discarded with its
++     * reason (Undo for a day), a Tier 1–4 one is queued by its tier and dispatched, a Tier 5 one stays for the Founder. Only a
++     * session's drafts (uid 0: start()'s session way): a person's own conversation on the page, the Founder's included, is never
++     * touched. It rides the queue's drain (QueueDispatch::drain), at most $max a run, and is safe to run any number of times:
++     * once settled a draft is queued or discarded; a rule's draft (its Type is a Founder ruling) and a tier a person set to 5
++     * are never read. A draft whose queueing fails is left as it is, the reason on the draft (last_act), in the error log and
++     * in the run's line, and isn't tried again by itself.
++     * Returns the lines for the drain's run.
++     */
++    public static function catchUp(PDO $pdo, int $max = 20): array
++    {
++        self::ensure($pdo); $out = [];
++        $st = $pdo->query("SELECT id FROM control_ticket_drafts WHERE state = 'draft' AND uid = 0 AND task_id IS NULL AND intent <> 'rules' AND NOT (COALESCE(tier, 2) >= 5 AND FIND_IN_SET('tier', kept) > 0) AND last_act NOT LIKE 'Catch-up couldn''t queue it%' AND updated_at < UTC_TIMESTAMP() - INTERVAL " . self::CATCHUP_QUIET_MIN . " MINUTE ORDER BY id LIMIT " . max(1, min(100, $max)));
++        if ($ids = $st->fetchAll(PDO::FETCH_COLUMN)) { require_once __DIR__ . '/QueueDispatch.php'; $pm = QueueDispatch::pm($pdo); }
++        foreach ($ids as $id) {
++            $id = (int) $id;
++            try {
++                $d = self::plan($pdo, $id, true);   // planned again: the tier as the rules read it now (what a person set stays)
++                if ((int) ($d['tier'] ?: 2) >= 5) continue;   // a Founder ruling: it stays for him (a rule's Type, or a tier a person set, is never read here)
++                [$tid, $line] = self::settle($pdo, $id, $pm, 'by the catch-up for drafts held under the old rule (#1136)');
++                $out[] = 'Ticket draft #' . $id . ': ' . $line;
++            } catch (Throwable $x) {
++                error_log('intake catch-up #' . $id . ': ' . $x->getMessage());
++                $pdo->prepare('UPDATE control_ticket_drafts SET last_act = ? WHERE id = ?')->execute([mb_substr('Catch-up couldn\'t queue it: ' . $x->getMessage(), 0, 255), $id]);   // said on the draft, and not tried again every run
++                $out[] = 'Ticket draft #' . $id . ' not queued by the catch-up: ' . mb_substr($x->getMessage(), 0, 200);
++            }
+         }
+-        [$tid, $msg] = self::approve($pdo, $did, $who, 0, '', true);   // the same queueing the Founder's press does; the rule above stands in for it (Tier 1–2, nothing to check)
+-        ControlLog::add($pdo, 'control', '', 'Ticket draft #' . $did . ' queued the session way (Tier ' . $tier . ', nothing to check): task #' . $tid, $who);
+-        return [$tid, 'made task #' . $tid . ' the session way (draft #' . $did . ', ' . self::TIERS[$tier] . '). ' . $msg];
++        return $out;
+     }
+ 
+     /** Undo an approval: the ticket withdrawn (its History says why) and the draft back as it was, while nobody has started it. */
