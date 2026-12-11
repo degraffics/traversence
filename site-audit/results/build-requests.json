@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T00:49:40.729Z",
+ "at": "2026-12-11T00:50:52.214Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -144,30 +144,6 @@
    "tier": 3,
    "offered_utc": "2026-12-11T00:35:03Z",
    "at_utc": "2026-12-10T08:26:41Z"
-  },
-  {
-   "id": 1031,
-   "what": "QueueDispatch::sweep keeps a task call's claim until its outcome (help plan G32)",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-11T00:27:38Z",
-   "at_utc": "2026-12-10T23:24:27Z"
-  },
-  {
-   "id": 1032,
-   "what": "land.py commits and lands a zip that send.py wrote but nobody pushed (help plan G33)",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-11T00:27:39Z",
-   "at_utc": "2026-12-10T23:24:59Z"
-  },
-  {
-   "id": 1033,
-   "what": "Re-reviews check only what they asked for and what changed (help plan G34)",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-11T00:27:03Z",
-   "at_utc": "2026-12-10T23:24:59Z"
   },
   {
    "id": 3,
@@ -500,7 +476,7 @@
   {
    "id": 772,
    "what": "Unstick task #224: S05: Search ?removed= staff block is a GET with no CSRF",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-10T23:50:02Z",
    "at_utc": "2026-12-10T08:30:05Z"
@@ -5837,28 +5813,43 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (717-261211004735)",
-   "returned": "Returned to the queue Dec 11, 00:47 UTC: PM task call (717-261211004515) was silent on it.",
+   "session": "PM task call (717-261211004955)",
+   "returned": "Returned to the queue Dec 11, 00:49 UTC: PM task call (717-261211004735) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390, components, states. Changes: (1) remove state 5 (source-link check with 'Editorial re-checks it')…, a new mockup with the changes the Simplicity Guardian (15) asked for: Guide page has one clear primary action, but it also carries a second button, a notice and three source links",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), a design review from the Privacy & 0066 Guards (25), design approval from the Project Manager (8) · Tier 4 review: it touches a high-ri",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390, components, states. Changes: (1) remove state 5 (source-link check with 'Editorial re-checks it'): the ticket asks for guides and FAQ only, no link-checker feature (R5, 0180 §8 'only what the ticket changes'); if a dead source must be handled, show only the existing never-a-dead-end pattern (plain link to the Board's site). (2) At 390 the numbered step cards sit inset inside the guide card; make steps plain rows or run the cards edge to edge per R17. Rest passes: brand colours, SVG icons, no breadcrumbs, no dialogs, no sideways scroll."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/717/717-261211004735-1280.png design/mockups/717/717-261211004735-390.png design/mockups/717/717-261211004735.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 717 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: Guide page has one clear primary action, but it also carries a second button, a notice and three source links. Changes: drop the 'Read the FAQ' secondary button (the FAQ links back to the guide already) and remove state 5 with its two buttons and two notices. Then one screen, one next action."
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/717/717-261211004735-1280.png design/mockups/717/717-261211004735-390.png design/mockups/717/717-261211004735.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 717 review --role cognitive-load --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Changes: (1) step 3 'a maker's own statement is theirs to make' is unclear; say plainly e.g. 'Ask the seller who made it. A seller may describe their own work in their own words.' (2) Replace jargon 'truth-in-marketing law' with 'a law against false claims about who made Native American arts and crafts'. (3) Give 'Indian artisan certified by a tribe' a short plain gloss. (4) The sources line's bare [2] and [3] links need readable names. Headings, contrast and 14px+ type are fine."
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/717/717-261211004735-1280.png design/mockups/717/717-261211004735-390.png design/mockups/717/717-261211004735.html) for the simplicity veto and the brand's voice; record it: queue.py design 717 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/717/717-261211004735-1280.png design/mockups/717/717-261211004735-390.png design/mockups/717/717-261211004735.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 717 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-guest",
+     "name": "Guest advocate (A1)",
+     "ask": "Review the mockup (design/mockups/717/717-261211004735-1280.png design/mockups/717/717-261211004735-390.png design/mockups/717/717-261211004735.html) for the page as a visitor signed out sees it; record it: queue.py design 717 review --role advocate-guest --verdict pass|changes"
+    },
+    {
+     "role": "privacy-guards",
+     "name": "Privacy & 0066 Guards (25)",
+     "ask": "Review the mockup (design/mockups/717/717-261211004735-1280.png design/mockups/717/717-261211004735-390.png design/mockups/717/717-261211004735.html) for what the page could expose: private data, held names (0066); record it: queue.py design 717 review --role privacy-guards --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -7442,12 +7433,12 @@
    "was": "task",
    "why": "Stalled 6 days at Planning; it needs a goal, a decision attached (or \"No decision applies\"). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
    "source": "the Project Manager (stall of task #224)",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Task #772: Unstick task #224: S05: Search ?removed= staff block is a GET with no CSRF\nWhy: Stalled 6 days at Planning; it needs a goal, a decision attached (or \"No decision applies\"). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager. (source: the Project Manager (stall of task #224))\nGoal: Live harm (R5): stop a cross-site GET from setting a staff block on search suggestions (api/search.php:68-71 ?removed= calls SuggestionFlags::remove with the staff id and no CSRF token); source handoffs/audits/wave3-live-check-2026-12-03.md s05, decisions/0181 §2 launch gates\nDone when: On live, a ?removed= request carrying a staff session but no valid CSRF token records no staff block (visitor × still counted, never who); the staff block is a CSRF-checked POST. Confirmed by a test and a byte-check of api/search.php.\nDecisions: 0063 Lexicon and syntax: how search reads each word, and how a person corrects it; 0181 The Jan 1 launch: its gates, its area and the search lock; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "",
    "returned": "Returned to the queue Dec 10, 23:47 UTC: PM task call (772-261210234501) was silent on it.",
    "help": [],
@@ -7457,6 +7448,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-10T23:50:02Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -9693,38 +9686,25 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (848-261211004831)",
-   "returned": "Returned to the queue Dec 11, 00:48 UTC: PM task call (848-261211004551) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 00:50 UTC: PM task call (848-261211004831) was silent on it.",
+   "help": [
+    "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
+   ],
    "lane": "editorial-director",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the Editor (26) asked for: Change: (1) the disabled 'Check and start again' in state 4 is at .45 opacity, below readable contrast: raise it to at …, a new mockup with the changes the Staff Views advocate (A12) asked for: Change: (1) the 24-bar strip is colour-only with the meaning only in a hover title (no hover on a phone): add a visible…, design appro",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/848/848-261211004551-1280.png design/mockups/848/848-261211004551-390.png design/mockups/848/848-261211004551.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 848 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Change: (1) the disabled 'Check and start again' in state 4 is at .45 opacity, below readable contrast: raise it to at least 4.5:1 or drop the button and keep the reason line. (2) Pill 'Down · stays down' repeats itself: use 'Down' or 'Still down'. (3) Pill text is .72rem: raise to .8rem."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/848/848-261211004551-1280.png design/mockups/848/848-261211004551-390.png design/mockups/848/848-261211004551.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 848 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/848/848-261211004551-1280.png design/mockups/848/848-261211004551-390.png design/mockups/848/848-261211004551.html) for the simplicity veto and the brand's voice; record it: queue.py design 848 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/848/848-261211004551-1280.png design/mockups/848/848-261211004551-390.png design/mockups/848/848-261211004551.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 848 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/848/848-261211004551-1280.png design/mockups/848/848-261211004551-390.png design/mockups/848/848-261211004551.html) for the admin page as staff see it; record it: queue.py design 848 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Change: (1) the 24-bar strip is colour-only with the meaning only in a hover title (no hover on a phone): add a visible caption '24 h ago → now · red = alarm hour' and a text count, so it works for colour-blind staff and at 390. (2) State 4's disabled button explains itself only in a title: the reason line above is good, so keep it and mark the button 'Held until the limit resets' visibly."
     }
    ],
    "offered_utc": "",
@@ -10074,7 +10054,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10746,7 +10726,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10833,7 +10813,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10943,18 +10923,38 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (903-261211004713)",
-   "returned": "Returned to the queue Dec 11, 00:47 UTC: PM task call (903-261211004502) was silent on it.",
+   "session": "PM task call (903-261211005023)",
+   "returned": "Returned to the queue Dec 11, 00:49 UTC: PM task call (903-261211004713) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 903 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/903/903-261211004713-1280.png design/mockups/903/903-261211004713-390.png design/mockups/903/903-261211004713.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 903 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/903/903-261211004713-1280.png design/mockups/903/903-261211004713-390.png design/mockups/903/903-261211004713.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 903 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/903/903-261211004713-1280.png design/mockups/903/903-261211004713-390.png design/mockups/903/903-261211004713.html) for the simplicity veto and the brand's voice; record it: queue.py design 903 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/903/903-261211004713-1280.png design/mockups/903/903-261211004713-390.png design/mockups/903/903-261211004713.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 903 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/903/903-261211004713-1280.png design/mockups/903/903-261211004713-390.png design/mockups/903/903-261211004713.html) for the admin page as staff see it; record it: queue.py design 903 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -11009,7 +11009,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -11156,7 +11156,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11189,7 +11189,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11719,7 +11719,7 @@
    "lane": "marketing-director",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14045,7 +14045,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14072,7 +14072,7 @@
    "lane": "editorial-director",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14099,7 +14099,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14126,7 +14126,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14159,7 +14159,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14428,11 +14428,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1031-261211005003)",
    "returned": "Returned to the queue Dec 11, 00:27 UTC: PM task call (1031-261211002501) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "hold": "",
    "design_due": [],
@@ -14455,11 +14455,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1032-261211005003)",
    "returned": "Returned to the queue Dec 11, 00:27 UTC: PM task call (1032-261211002501) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "hold": "",
    "design_due": [],
@@ -14482,11 +14482,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1033-261211005004)",
    "returned": "Returned to the queue Dec 11, 00:27 UTC: PM task call (1033-261211002502) was silent on it.",
    "help": [],
    "lane": "editorial-director",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "hold": "",
    "design_due": [],
@@ -14912,8 +14912,32 @@
    }
   ],
   "untyped": {
-   "count": 817,
+   "count": 821,
    "last_day": [
+    {
+     "record": 8199,
+     "ticket": 848,
+     "kind": "incident",
+     "words": "R6: PM task call (848-261211004831) · task #848 · 2026-12-11 00:50 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 8188,
+     "ticket": 162,
+     "kind": "incident",
+     "words": "0182: ticket #162 · task #162 · 2026-12-11 00:50 UTC · No activity for 4.3 hours at Planning (Priority 2: its stall tim…"
+    },
+    {
+     "record": 8184,
+     "ticket": 903,
+     "kind": "incident",
+     "words": "R6: PM task call (903-261211004713) · task #903 · 2026-12-11 00:49 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 8179,
+     "ticket": 717,
+     "kind": "incident",
+     "words": "R6: PM task call (717-261211004735) · task #717 · 2026-12-11 00:49 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 8170,
      "ticket": 848,
@@ -15009,30 +15033,6 @@
      "ticket": 849,
      "kind": "incident",
      "words": "R6: PM task call (849-261211003502) · task #849 · 2026-12-11 00:37 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 8053,
-     "ticket": 690,
-     "kind": "decision",
-     "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 8040,
-     "ticket": 1035,
-     "kind": "incident",
-     "words": "R6: PM task call (1035-261211003008) · task #1035 · 2026-12-11 00:32 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 8023,
-     "ticket": 6,
-     "kind": "incident",
-     "words": "0182: ticket #6 · task #6 · 2026-12-11 00:30 UTC · A fetched batch answer (Dec 10, 23:34 UTC) not applied: no files or …"
-    },
-    {
-     "record": 8020,
-     "ticket": 366,
-     "kind": "incident",
-     "words": "0182: ticket #366 · task #366 · 2026-12-11 00:30 UTC · A fetched batch answer (Dec 10, 23:51 UTC) not applied: no files…"
     }
    ]
   },
@@ -15058,13 +15058,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 3284,
+   "agent": 3305,
    "escalation": 96,
    "substitution": 514,
    "person": 254,
    "governance": 118
   },
-  "agent_share": 0.843,
+  "agent_share": 0.844,
   "days": [
    {
     "day": "2026-11-28",
@@ -15172,7 +15172,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 306,
+    "agent": 327,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15262,7 +15262,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 3019,
+    "agent": 3040,
     "escalation": 46,
     "substitution": 355,
     "person": 100,
@@ -15726,7 +15726,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 304,
+    "agent": 325,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
