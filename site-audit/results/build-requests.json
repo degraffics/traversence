@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T18:25:32.534Z",
+ "at": "2026-12-11T18:30:34.840Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -586,6 +586,14 @@
    "at_utc": "2026-12-10T08:26:55Z"
   },
   {
+   "id": 754,
+   "what": "One daily digest of what went live and what needs Jason replaces the per-release Live emails",
+   "owner": "system · System Architect",
+   "tier": 3,
+   "offered_utc": "2026-12-11T18:30:02Z",
+   "at_utc": "2026-12-10T08:26:55Z"
+  },
+  {
    "id": 760,
    "what": "Unstick task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task",
    "owner": "system · Project Manager",
@@ -864,6 +872,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T17:35:02Z",
    "at_utc": "2026-12-10T20:15:03Z"
+  },
+  {
+   "id": 923,
+   "what": "Unstick task #687: Privacy and 0066 check for task #675: Unstick task #665: Privacy and 0066 check for task #659: Unstick task #647: Privacy and 0066 check for task #639: Unstick task #635: Privacy and 0066 check for",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T18:30:02Z",
+   "at_utc": "2026-12-10T20:25:08Z"
   },
   {
    "id": 927,
@@ -4387,7 +4403,7 @@
    "tier": null,
    "build_brief": "website/api/auth/email/revert.php (live still lacks the reset; line 61-84 comment promises it): before Database::transaction compute $locked = Auth::hashPassword(bin2hex(random_bytes(32))) (valid hash of a never-stored secret; bcrypt outside row locks); inside the transaction, after the collision check, set users.password_hash=:hash in the existing users UPDATE (single row, data_reason: owner reported takeover via revert link), keeping Auth::bumpSessionVersion; do not set is_suspended. Update the stale comment and the success message to say to use Forgot password at the restored address. Recovery stays the existing Auth::requestPasswordReset/resetPassword flow (no schema change, option A; B's must_reset flag needs a migration and login changes, a follow-up only if Jason wants it). Keep #227's collision guard intact (build on the live file). app/ui/faq.md: add/update the email-revert entry (visitor view: old password stops working, reset via Forgot password; check faq.php anchors first). Earlier draft: research/ai-results/ready/fix-security-revert-php/f02 (answers its question: choose A, no new setting). Test the apply session adds: tools test email-revert-forced-reset (from the f02 draft) asserting password_hash changes, password_verify of old password fails, session bumped, conflict path leaves hash untouched.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 18:26 UTC: PM task call (222-261210182503) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -4416,7 +4432,7 @@
    "tier": null,
    "build_brief": "website/api/search.php (the ?removed= branch, ~l.68-71; suggest branch): the staff id reaches SuggestionFlags::remove only when the request is a POST and its token field 'csrf' matches $_SESSION['csrf_token'] by hash_equals; a GET or a bad token still counts the visitor's × (null staff, as now), never blocks. The suggest reply gives can_teach staff the session token as 'csrf' (create it if empty, as ai-assist.php does), and session_write_close stays after it. Response::requireCsrf reads only the header, which sendBeacon can't set, so compare the field inline. website/js/search-panel.js (~l.1175, the sendBeacon of removed=): send a POST with the token (FormData field csrf, kept from the last suggest reply's csrf) instead of a bare URL; a visitor has no token and still counts. Test: the apply session adds tools/search-tests/ a PHP-lint/source check that removed-with-staff needs POST+token and a GET with a staff session passes null staff. Follow-up, not here: other staff GET actions on search.php, if any.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 18:29 UTC: PM task call (224-261210182503) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -7533,15 +7549,17 @@
    "stage": "building",
    "tier": 3,
    "build_brief": "Live mirror checked: FounderMail::messages (one 'founder.message' per releases/batch.json message) is the only per-release Live email; DailyReport::build/html/text/box already make the one daily email. Releases.php: new static digestStats(PDO,from,to) reads site_releases only: releases live in the UTC window (id,title,live_at), count, per_day, median minutes created_at to live_at (TIMESTAMPDIFF); stores nothing. DailyReport.php::build adds 'live' (yesterday AZ converted to UTC), 'N live' in the subject, and a day with releases is not 'all clear'; html() adds a 'Went live' box via box() (each release, releases per day, median inbox to Live); text() the same lines; 'what needs Jason' stays the existing 'now'/Founder rulings. FounderMail.php::messages skips messages whose id starts 'live:' or whose subject reads 'is live'/': Live', so no per-release Live email; decision, critical, batch, tokenExpiry and alarms untouched and still go at once. Test (apply session adds a tools/ test): digestStats median/odd/even/empty, build subject and text show Went live with the median, messages skips a Live message but sends an alarm. Follow-up (not this release): the session manager stops writing Live messages into batch.json. Draft's question: none.",
-   "session": "PM task call (754-261211182502)",
-   "returned": "Returned to the queue Dec 11, 02:35 UTC: PM task call (754-261211023006) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 18:26 UTC: PM task call (754-261211182502) was silent on it.",
+   "help": [
+    "Help request: task call 754-261211182502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T17:20:04Z",
+   "offered_utc": "2026-12-11T18:30:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -8889,7 +8907,7 @@
    "tier": null,
    "build_brief": "Task #801: Unstick task #278: Incident: Tier escalation: the CEO asked Jason to OK a delivery-record data fix (~20:52 UTC)\nWhy: Stalled 6 days at Planning. Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager. (source: the Project Manager (stall of task #278))\nGoal: Close incident #278 as knowledge, not a task: a delivery-record data fix is Tier 1-2 work that publishes on its checks, backed up, with Undo, without asking Jason (CLAUDE.md R5, R20; decisions/0180 §3 Prior Ruling Check and the 2026-12-10 note on data fixes; help plan G8, handoffs/help-intake-2026-12-10.md §6). Serves the live-harm line: Founder escalations that need no Founder.\nDone when: Source ticket #278 is closed with its lesson recorded as a check or a decision note (R0), and the daily summary or ticket shows no delivery-record data fix waiting on Jason; a data fix with data_reason is shown as published on its checks with its backup and Undo.\nDecisions: 0179 Publish authority and escalation: what the team finishes alone, and what comes to Jason; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 18:26 UTC: PM task call (801-261210182502) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -9911,7 +9929,7 @@
    "item": "Alarm: Businesses' domains keeps flapping",
    "what": "Alarm: Businesses' domains keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Businesses' domains is late (due Dec 11, 5:15 PM UTC · last started Dec 11, 5:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4010. Opened by the sy",
+   "why": "It stays down: open since Dec 11, 18:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Businesses' domains is late (due Dec 11, 6:15 PM UTC · last started Dec 11, 6:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4022. Opened by ",
    "source": "The system: an alarm (joblate:domains_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10196,7 +10214,7 @@
    "item": "Alarm: Landmark and place photos (job) keeps flapping",
    "what": "Alarm: Landmark and place photos (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Landmark and place photos is late (due Dec 11, 4:17 PM UTC · last started Dec 11, 3:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4007. Opened by ",
+   "why": "It stays down: open since Dec 11, 18:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Landmark and place photos is late (due Dec 11, 6:17 PM UTC · last started Dec 11, 5:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4024. Open",
    "source": "The system: an alarm (joblate:landmark_photos_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10262,7 +10280,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 11, 5:15 PM UTC · last started Dec 11, 5:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4016. Opened by the s",
+   "why": "It stays down: open since Dec 11, 18:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 11, 6:15 PM UTC · last started Dec 11, 6:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4026. Opened by ",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -10945,7 +10963,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 30 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (5,677 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4021. Opened by the syst",
+   "why": "It keeps flapping: raised 29 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (5,677 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4021. Opened by the syst",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11788,15 +11806,15 @@
    "stage": "building",
    "tier": null,
    "build_brief": "TeamRunner::applies (privacy step, line ~815): also skip tickets whose source starts with PM_SOURCE (an Unstick ticket gets no privacy check). TeamRunner::stallFor (~1855): also return null for PRIVACY_SOURCE tickets, so a check ticket never gets an Unstick. TeamRunner::accept (~2829): before opening a check ticket, return without one when the ticket's source is PM_SOURCE or PRIVACY_SOURCE (inherits the parent's gate; no new design run). QueueReview::consolidate: when the old ticket is a PM_SOURCE/PRIVACY_SOURCE meta ticket, accept a root-resolving call (walk source '#N)' to the first non-meta ticket) so the PM can fold each chain into its root with Undo (unconsolidate already exists); no new tickets opened for it. The 196-ticket cleanup itself is a PM run of consolidate, not code. Test the apply session adds: tools/queue-review-tests/test_meta_chain.py (a PM-source ticket gets no privacy check, a privacy ticket no stall, chain resolves to root, unconsolidate restores). Follow-up: none.",
-   "session": "PM task call (923-261211182503)",
-   "returned": "Returned to the queue Dec 11, 02:42 UTC: PM task call (923-261211023534) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 18:26 UTC: PM task call (923-261211182503) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T17:20:05Z",
+   "offered_utc": "2026-12-11T18:30:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -15535,7 +15553,7 @@
    "item": "Alarm: Services & usage keeps flapping",
    "what": "Alarm: Services & usage keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Services & usage is late (due Dec 11, 10:17 AM UTC · last started Dec 11, 9:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3932. Opened by the syst",
+   "why": "It stays down: open since Dec 11, 18:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Services & usage is late (due Dec 11, 6:17 PM UTC · last started Dec 11, 5:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4025. Opened by the",
    "source": "The system: an alarm (joblate:services_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -15659,7 +15677,7 @@
    "item": "Alarm: Lead scores keeps flapping",
    "what": "Alarm: Lead scores keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 17:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Lead scores is late (due Dec 11, 5:17 PM UTC · last started Dec 11, 4:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4015. Opened by the syst",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Lead scores is late (due Dec 11, 5:17 PM UTC · last started Dec 11, 4:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4015. Opened by the system; it",
    "source": "The system: an alarm (joblate:sales_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -18433,6 +18451,39 @@
    ],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 1157,
+   "at_utc": "2026-12-11T18:30:04Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Suggested journeys (job) keeps flapping",
+   "what": "Alarm: Suggested journeys (job) keeps flapping",
+   "was": "task",
+   "why": "It stays down: open since Dec 11, 18:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Suggested journeys is late (due Dec 11, 6:17 PM UTC · last started Dec 11, 5:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4023. Opened by t",
+   "source": "The system: an alarm (joblate:journeys_tick)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "PM task call (1157-261211183005)",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1157 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -18658,6 +18709,11 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 923,
+    "type": "",
+    "why": "Draft check: stale (at apply) — task call 923-261211182503: apply_draft refused the draft as stale: the draft's fingerprint for app/lib/TeamRunner.php is 4fd126e3d182cee1 but the live file is 4a0ca03…"
+   },
+   {
     "ticket": 970,
     "type": "",
     "why": "Draft check: redraft — app/lib/TeamRunner.php changed on the live site since the draft carried it (887db702cced130f → 4a0ca03219702d44)."
@@ -18751,16 +18807,41 @@
     "ticket": 887,
     "type": "",
     "why": "Draft check: redraft — Its PLAN assumes code it was not given: Thresholds::GATES (app/lib/Thresholds.php), TaskCall::scopeOf (app/lib/TaskCall.php). The redraft carries their definitions from the liv…"
-   },
-   {
-    "ticket": 887,
-    "type": "",
-    "why": "Draft check: stale (at apply) — task call 887-261211142504: apply_draft.py refused the draft as stale: it names fingerprint a27b8c46f403d82a for app/lib/DraftCheck.php, but the live file is b5b96ddcf…"
    }
   ],
   "untyped": {
-   "count": 1497,
+   "count": 1493,
    "last_day": [
+    {
+     "record": 13532,
+     "ticket": 754,
+     "kind": "incident",
+     "words": "0182: PM task call (754-261211182502) · task #754 · 2026-12-11 18:26 UTC · its check failed or it gave no verdict: appl…"
+    },
+    {
+     "record": 13531,
+     "ticket": 754,
+     "kind": "outcome",
+     "words": "Task call 754-261211182502: failed · apply_draft refused the draft as stale: the draft names fingerprint 5d96cc06dcf768…"
+    },
+    {
+     "record": 13527,
+     "ticket": 923,
+     "kind": "decision",
+     "words": "Draft check: stale (at apply) — task call 923-261211182503: apply_draft refused the draft as stale: the draft's fingerp…"
+    },
+    {
+     "record": 13525,
+     "ticket": 754,
+     "kind": "incident",
+     "words": "R6: PM task call (754-261211182502) · task #754 · 2026-12-11 18:26 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 13521,
+     "ticket": 923,
+     "kind": "incident",
+     "words": "R6: PM task call (923-261211182503) · task #923 · 2026-12-11 18:26 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 13509,
      "ticket": 1155,
@@ -18850,36 +18931,6 @@
      "ticket": 1153,
      "kind": "incident",
      "words": "0182: PM task call (1153-261211172517) · task #1153 · 2026-12-11 17:27 UTC · its check failed or it gave no verdict: no…"
-    },
-    {
-     "record": 13447,
-     "ticket": 1153,
-     "kind": "outcome",
-     "words": "Task call 1153-261211172517: failed · no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-…"
-    },
-    {
-     "record": 13443,
-     "ticket": 1152,
-     "kind": "incident",
-     "words": "0182: PM task call (1152-261211171516) · task #1152 · 2026-12-11 17:16 UTC · its check failed or it gave no verdict: no…"
-    },
-    {
-     "record": 13442,
-     "ticket": 1152,
-     "kind": "outcome",
-     "words": "Task call 1152-261211171516: failed · no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-…"
-    },
-    {
-     "record": 13440,
-     "ticket": 1151,
-     "kind": "incident",
-     "words": "0182: PM task call (1151-261211171006) · task #1151 · 2026-12-11 17:15 UTC · its check failed or it gave no verdict: no…"
-    },
-    {
-     "record": 13439,
-     "ticket": 1151,
-     "kind": "outcome",
-     "words": "Task call 1151-261211171006: failed · no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-…"
     }
    ]
   },
@@ -18905,7 +18956,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5963,
+   "agent": 5970,
    "escalation": 96,
    "substitution": 528,
    "person": 266,
@@ -19019,7 +19070,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 2985,
+    "agent": 2992,
     "escalation": 0,
     "substitution": 14,
     "person": 12,
@@ -19109,7 +19160,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 5670,
+    "agent": 5677,
     "escalation": 46,
     "substitution": 365,
     "person": 108,
@@ -19618,7 +19669,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 2955,
+    "agent": 2962,
     "escalation": 0,
     "substitution": 10,
     "person": 8,
