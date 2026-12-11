@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (87-261211184509)",
-   "id": 87,
-   "scope": "app/ui/page-shell.php, app/ui/auth-nav.php, app/ui/csp.php, app/lib/StagingGate.php, app/lib/OutsideServices.php, app/lib/Preflight.php, website/index.php, website/directory/classic.php, website/listing/confirm-referral.php, website/user/dashboard.php, website/css/tv-tailwind.css",
-   "build_brief": "Swap the Play CDN for one built stylesheet website/css/tv-tailwind.css (new; built by tailwindcss CLI v3 from the config in page-shell.php: fontFamily serif/display/sans, content = app/ui and website php/js; committed minified, no CDN call). page-shell.php: replace the CDN script and tailwind.config block with a <link rel=stylesheet href=/css/tv-tailwind.css?v=filemtime>. auth-nav.php::tv_nav_head: same link (keep $loadTailwind flag, now loads the sheet). index.php, directory/classic.php, listing/confirm-referral.php, user/dashboard.php: same swap (keep the early background paint in the first two). csp.php: drop https://cdn.tailwindcss.com from script-src (line 63); StagingGate.php: same in its script-src (line 314) and its 'tailwind' allow row. OutsideServices.php (rows at 188, 288, 365, case 937) and Preflight.php (line 105 styles check, case 1144): retire the tailwind service, probe the sheet at /css/tv-tailwind.css instead. Test the apply session adds: tools/ test that no site file references cdn.tailwindcss.com and the sheet exists, defines the font-serif/display/sans tokens and the classes the pages use; then Design reviewer at 1280 and 390 per page kind. Follow-up: Automation.php 'tailwind' label, privacy.php/faq.md wording and the CLI build step in CI are left to a later part.",
-   "n": 8806,
-   "at": "2026-12-11T18:47:16Z"
-  },
-  {
    "session": "PM task call (1158-261211184505)",
    "id": 1158,
    "adrs": [
@@ -4369,7 +4361,18 @@
    },
    "n": 9205,
    "at": "2026-12-11T19:02:09Z"
+  },
+  {
+   "session": "PM task call (687-261211190007)",
+   "id": 687,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 687-261211190007: asked \u00b7 #687 is a check of checks and names no site or tooling file, so I set no scope and recorded a question. The Project Manager should close it as Consolidated into #675, as questions #14003 and #14502 already ruled. (cost $0.09) (limit five_hour allowed, resets 2026-12-11T22:50:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48853448153",
+    "role": "PM task call"
+   },
+   "n": 9206,
+   "at": "2026-12-11T19:02:12Z"
   }
  ],
- "last_n": 9205
+ "last_n": 9206
 }
