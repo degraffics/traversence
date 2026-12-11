@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1068-261211144007)",
-   "id": 1068,
-   "record": {
-    "kind": "start",
-    "body": "scope call begins",
-    "role": "PM task call"
-   },
-   "n": 7231,
-   "at": "2026-12-11T14:41:08Z"
-  },
-  {
    "session": "PM task call (1080-261211144011)",
    "id": 1080,
    "record": {
@@ -4167,7 +4156,19 @@
    "build_brief": "search.php: the ?removed= block takes POST only (a GET answers 405 and changes nothing) and calls Response::requireCsrf() before SuggestionFlags::remove, reading q, removed and rk from the POST body; a new read-only ?csrf=1 branch next to it returns {ok, csrf} from $_SESSION[csrf_token] (made if empty), as pin.php does. search-panel.js clicks(): the [data-rm] handler drops navigator.sendBeacon and fetches ?csrf=1 once (cached in a variable), then POSTs with X-CSRF-Token, keepalive:true, credentials:include; the row still removes at once. Test the apply session adds: tools/search-tests/removed_csrf_test.php (GET refused and no row written; POST without token 403; POST with token counts; staff user id kept) plus a cjs check that no sendBeacon ?removed= remains. Also on the ticket: the CIO records the Tier 4 review of #772 (5 checks, run #3157) with its Prior Ruling Check citing decisions/0063 \u00a73. Follow-up, out of scope: the other state-changing sendBeacon GETs (?count, ?outcome, ?opened) count only anonymous readings and are not CSRF-sensitive.",
    "n": 7630,
    "at": "2026-12-11T15:06:42Z"
+  },
+  {
+   "session": "PM task call (774-261211150503)",
+   "id": 774,
+   "record": {
+    "kind": "end",
+    "body": "No mockup: ticket changes no visible page",
+    "role": "PM task call",
+    "cost_usd": 0.3
+   },
+   "n": 7631,
+   "at": "2026-12-11T15:06:43Z"
   }
  ],
- "last_n": 7630
+ "last_n": 7631
 }
