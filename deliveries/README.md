@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `caps-usage-1014-2.zip` | 320f9dc Sync: 2026-12-11 01:07 UTC | pending |  | `app/admin/sections.php`, `app/lib/DraftCheck.php`, `app/lib/TaskCall.php`, `app/lib/TeamRunner.php`, `app/lib/Thresholds.php` … | A0 (#1014) rebuilt: done_when as the Executive; reset Wed 01:00 UTC, built on Sync: 2026-12-11 01:07 UTC Sent through git (releases/inbox). |
 | `caps-usage-1014.zip` | 320f9dc Sync: 2026-12-11 01:07 UTC | pending |  | `app/admin/sections.php`, `app/lib/DraftCheck.php`, `app/lib/TaskCall.php`, `app/lib/TeamRunner.php`, `app/lib/Thresholds.php` … | A0 (#1014): pace caps removed, weekly Claude usage meter and its 75% stop, built on Sync: 2026-12-11 01:07 UTC Sent through git (releases/inbox). |
 | `fastlane-1014.zip` | ec77d13 Sync: 2026-12-10 22:21 UTC | live | 320f9dc Sync: 2026-12-11 01:07 UTC |  | Fast lane back for ticket drafts (#1014), built on Sync: 2026-12-10 22:21 UTC Sent through git (releases/inbox). |
 | `order-partials.zip` | e1cb96b Sync: 2026-12-10 22:01 UTC | live | 320f9dc Sync: 2026-12-11 01:07 UTC |  | G10: client-order.php's Files & versions and Shipping & manifests sections into partials, nothing renders differently; built on Sync: 2026-12-10 22:01 UTC Sent through git (releases/inbox). |
