@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1007-261211022512)",
-   "id": 1007,
-   "record": {
-    "kind": "start",
-    "body": "scope call: fill gate",
-    "role": "PM task call"
-   },
-   "n": 6123,
-   "at": "2026-12-11T02:28:59Z"
-  },
-  {
    "session": "PM task call (946-261211022507)",
    "id": 946,
    "record": {
@@ -4121,7 +4110,15 @@
    },
    "n": 6522,
    "at": "2026-12-11T02:41:20Z"
+  },
+  {
+   "session": "PM task call (829-261211023533)",
+   "id": 829,
+   "scope": "app/lib/Scheduler.php, app/lib/Dispatcher.php, app/scripts/team_audit_tick.php",
+   "build_brief": "Mirror already carries #612's build (Corrections.php, team_audit_tick.php records its run first, not QUIET); the job still has no job_runs row, so the cause is the start, not the script. app/lib/Scheduler.php::sync,mark: the job's cron line is added only if no job_setup row exists (line 'if (isset($known[$job])) continue'), so a team_audit_tick marked 'removed' (it never ran, so health may have set it) is never re-added: re-add an AUTO job with state removed that has no job_runs row ever (and none in the dispatcher's dispatch_state), and mark it added. app/lib/Dispatcher.php::dueAt,tick: Heavy runs only 1-5 am Arizona from dispatch_heavy; in measure mode the job's own cron line must run it, so check the heavy line exists and that a heavy job with no run in 26h is flagged. app/scripts/team_audit_tick.php: on failure of Corrections::audit write the error to the run note so a run is never silent. Test (apply session adds tools/corrections-tests/scheduler_resync.php): job_setup removed + no runs -> sync re-adds; with runs -> left removed; dueAt for team_audit_tick inside the window; existing corrections_db.php and audit.php still pass. Follow-up, not in scope: live byte-check and 2 consecutive days of job_runs rows are the Live confirmation.",
+   "n": 6523,
+   "at": "2026-12-11T02:41:22Z"
   }
  ],
- "last_n": 6522
+ "last_n": 6523
 }
