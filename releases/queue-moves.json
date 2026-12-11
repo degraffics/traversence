@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1053-261211023705)",
-   "id": 1053,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1053-261211023705: done \u00b7 mockup for #1053 in four states rendered at 1280 and 390, pushed to main, design recorded (cost $0.19) (limit five_hour allowed, resets 2026-12-11T05:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48699538075",
-    "role": "PM task call"
-   },
-   "n": 6608,
-   "at": "2026-12-11T02:44:26Z"
-  },
-  {
    "session": "PM task call (978-261211024006)",
    "id": 978,
    "record": {
@@ -4301,7 +4290,15 @@
    },
    "n": 7007,
    "at": "2026-12-11T14:28:38Z"
+  },
+  {
+   "session": "PM task call (696-261211142509)",
+   "id": 696,
+   "scope": "app/lib/TeamRoster.php, app/lib/SiteHealth.php, app/lib/TaskCall.php, app/lib/Releases.php, app/admin/control-console.php",
+   "build_brief": "Lanes match G1/V12: it-manager is read-only (RETIRED_LANES already maps it to release-qa-lead), so no code sets it on a new ticket. TeamRoster.php::lane: audit tickets return release-qa-lead, not it-manager. SiteHealth.php: LANE const and laneFor fallback become release-qa-lead. TaskCall.php (reader-fault ticket, ~l.866): setLane release-qa-lead. Releases.php (before-and-after ticket, ~l.2030): UPDATE lane = 'release-qa-lead'. control-console.php: TV_WQ_LANE_AREA/lane label keep it-manager only to display old tickets; new lanes never offered. Test the apply session adds: tools/team-tests lane test that no new audit, site-health, reader-fault or before-after ticket gets it-manager, and RETIRED_LANES re-lanes old ones. Follow-ups, no site file: incidents #272, #276, #277, #278 closed with corrections recorded; the CEO brief's 0179 cite for in-tier data fixes (not found in app/lib; the Project Manager must locate the brief text or ticket it as a decision/doc change); 0180 appendix already marked superseded.",
+   "n": 7008,
+   "at": "2026-12-11T14:28:39Z"
   }
  ],
- "last_n": 7007
+ "last_n": 7008
 }
