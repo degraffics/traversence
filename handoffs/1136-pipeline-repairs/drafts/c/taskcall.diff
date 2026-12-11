@@ -1,0 +1,153 @@
+--- a/app/lib/TaskCall.php
++++ b/app/lib/TaskCall.php
+@@ -38,6 +38,12 @@
+ // --role <slug> --verdict pass|changes); the PM's approval then follows by rule (DesignGate::autoApprove). Both start on the ticket's hold
+ // (onHeld) once its scope is filled (the mockup is drawn from Done when), once per change of its design records a day; a "changes"
+ // verdict starts the next mockup, at most Thresholds design_rounds_max rounds before a help request. Failures count per kind as above.
++// A tools-only ticket (#1136; decisions/0182 §2.1–2.2, note of 2026-12-11; pipeline map S14, order 4): its plan names repository tooling
++// (tools/…, .github/…) and no site file. Its apply call changes those files in this repository on its own branch (pm-task-<call>) and sends
++// no release; the job lands the branch on main (tools/pm-task/land.py) and its outcome says "landed on main with no site release
++// (<commit>)". landed() then asks GitHub itself whether main holds that commit and, when it does, records "Landed on main: <commit>" on
++// the ticket as the Project Manager's: the ticket's evidence (GaugeTasks::advance moves it to Confirmation and starts its verify call).
++// A commit not in main doesn't count (a failure, the normal way); GitHub not answering is asked again at the 5-minute backstop.
+ // A task call never moves stages (R0; GaugeTasks::fromGit refuses it). No AI is called here; the call itself runs inside the
+ // Claude Max limits (0182 Settled 2).
+ declare(strict_types=1);
+@@ -681,6 +687,10 @@
+     public static function briefFrom(array $t, string $kind, ?array $answer, array $paths, string $call, string $as, string $ask = ''): string
+     {
+         [$turns, $mins, $usd, $does] = self::KINDS[$kind]; $id = (int) $t['id'];
++        // #1136 (decisions/0182 §2.1–2.2, note of 2026-12-11): a plan that names repository tooling and no site file is applied in this
++        // repository and landed on main by the job, with no site release
++        require_once __DIR__ . '/DraftCheck.php'; $tools = $kind === 'apply' && DraftCheck::toolsOnly($paths);
++        if ($tools) $does = 'Apply the fetched batch answer onto this repository\'s own tooling (tools/, .github/), run its tests, and commit it on the call\'s branch: the job lands it on main; a tools-only ticket has no site release and send.py is not used';
+         $q = 'python3 tools/page-audit/queue.py record ' . $id; $by = ' --as "' . $as . '"';
+         $or = fn ($v, $d) => trim((string) $v) !== '' ? trim((string) $v) : $d;
+         $L = ['TASK BRIEF · decisions/0182 §2.2 · task #' . $id . ' · ' . $kind . ' · call ' . $call,
+@@ -699,13 +709,13 @@
+             $L[] = ''; $L[] = '3a. The plan step (what this collect call is for)';
+             $L[] = '- The ask on the ticket: ' . ($ask !== '' ? mb_strimwidth(trim($ask), 0, 600, '…') : 'none open: record that and end with RESULT: refused');
+             $L[] = '- Its words: ' . mb_strimwidth(trim((string) ($t['what'] ?? '')), 0, 1500, '…') . (trim((string) ($t['in_scope'] ?? '')) !== '' ? ' · Scope so far: ' . mb_strimwidth(trim((string) $t['in_scope']), 0, 800, '…') : '') . (trim((string) ($t['build_brief'] ?? '')) !== '' ? ' · Brief so far: ' . mb_strimwidth(trim((string) $t['build_brief']), 0, 800, '…') : '');
+-            $L[] = '- Read the live mirror (traverse-3way-sync/) for what the ticket\'s words name (git grep the classes, functions, tables and pages) and decide which files of the site the change touches: at most ' . (class_exists('DraftCheck') ? DraftCheck::lim('draft_max_files') : 12) . ' (Thresholds draft_max_files), each a file (not a folder), as app/…, website/… or trvgo/… paths (the site\'s paths, not the mirror\'s sync-… ones); a new file may be named; when the files together are too large for one draft (the ask says so), the large ones are named with the functions they change, as path::fn1,fn2.';
++            $L[] = '- Read the live mirror (traverse-3way-sync/) for what the ticket\'s words name (git grep the classes, functions, tables and pages) and decide which files of the site the change touches: at most ' . (class_exists('DraftCheck') ? DraftCheck::lim('draft_max_files') : 12) . ' (Thresholds draft_max_files), each a file (not a folder), as app/…, website/… or trvgo/… paths (the site\'s paths, not the mirror\'s sync-… ones); a new file may be named; a ticket that fixes this repository\'s own tooling (the pipeline\'s runner, checks or workflows) and touches no site file names those files instead, as tools/… or .github/… paths only (decisions/0182 §2.1–2.2, note of 2026-12-11: its draft carries them from this repository and its apply lands on main with no site release; a .github/workflows/ file waits for a Tier 4 review of its draft); when the files together are too large for one draft (the ask says so), the large ones are named with the functions they change, as path::fn1,fn2.';
+             $L[] = '- Write a short build brief (at most 12 lines): what changes in each file, by function, and how it is tested. Draft no code.';
+             $L[] = '- The ticket\'s earlier drafts, when any, are in this repository at research/ai-results/site-draft-' . $id . '*/ (PLAN, FILES, CHANGES, QUESTIONS): read the newest one first.';
+-            $L[] = '- If the ask quotes a draft\'s questions, answer each one in the brief (decide it from the decisions and the live mirror; a question only Jason can answer goes in a question record instead). The draft changes only the site\'s files: tests under tools/ are written by the apply session, so never name a tools/ file in the scope, and say in the brief which test the apply session adds. What the ticket can\'t settle in this release (another endpoint, a later part) is left out of the scope and said in the brief as a follow-up.';
++            $L[] = '- If the ask quotes a draft\'s questions, answer each one in the brief (decide it from the decisions and the live mirror; a question only Jason can answer goes in a question record instead). A draft for a ticket that touches the site changes only the site\'s files: tests under tools/ are written by the apply session, so never name a tools/ file beside a site file in the scope, and say in the brief which test the apply session adds (only a tools-only ticket\'s scope names tools/ or .github/ files). What the ticket can\'t settle in this release (another endpoint, a later part) is left out of the scope and said in the brief as a follow-up.';
+             $L[] = '- If the ask says a file is too large to carry whole, name the functions it changes as path::fn1,fn2 (functions or methods, at most ~6 (the CEO\'s #628 brief, 2026-12-10), named as the file has them, commas without spaces; a new function goes beside a named one): the draft carries only those, with the file\'s first lines. When the change can\'t be said as named functions, record a question "Split the ticket: <how>" and end with RESULT: question — <it, in one line>.';
+-            $L[] = '- Record them on the ticket in one move: python3 tools/page-audit/queue.py plan ' . $id . $by . ' --scope "<path>, <path>" --brief "<the brief>". The site refuses a scope that names no file of the site; setting it answers the ask, and the Project Manager drafts it by batch on its next run.';
+-            $L[] = '- If the ticket\'s words are not enough to name the files, record one question (' . $q . ' question' . $by . ' --note "<exactly what is missing, and who decides it>"; when the ticket touches no site file, say so in it) instead and end with RESULT: question — <it, in one line>. The question is your result, not a failure: the role it names answers it, then the next call starts (help plan G17).';
++            $L[] = '- Record them on the ticket in one move: python3 tools/page-audit/queue.py plan ' . $id . $by . ' --scope "<path>, <path>" --brief "<the brief>". The site refuses a scope that names no file of the site and none of the repository\'s tooling; setting it answers the ask, and the Project Manager drafts it by batch on its next run.';
++            $L[] = '- If the ticket\'s words are not enough to name the files, record one question (' . $q . ' question' . $by . ' --note "<exactly what is missing, and who decides it>"; when the ticket touches no site file and none of this repository\'s tooling, say so in it) instead and end with RESULT: question — <it, in one line>. The question is your result, not a failure: the role it names answers it, then the next call starts (help plan G17).';
+         }
+         if ($kind === 'scope') {   // the Planning gate's step (#628 R3, help plan G2): the PM fills it from what is set, or asks one precise question
+             [$miss, $have] = array_pad(explode("\n", $ask, 2), 2, '');
+@@ -754,26 +764,33 @@
+         $L[] = '- Max turns: ' . $turns . ' · minutes: ' . $mins . ' · dollars: $' . number_format($usd, 2) . ' (decisions/0182 Settled 2; R6: about $10 an hour on Claude Max). Stop at whichever comes first.';
+         $L[] = ''; $L[] = '5. What you leave behind';
+         $L[] = '- Records, each' . $by . ': first ' . $q . ' start --note "…"; ' . $q . ' files --note "<paths>"; ' . $q . ' release --note "<zip>" if you sent one; '
+-            . $q . ' result --note "<what the tests or the check showed>"; last ' . $q . ' end --cost <usd> --note "…".';
++            . $q . ' result --note "<what the tests or the check showed>"; last ' . $q . ' end --cost <usd> --note "…".' . ($tools ? ' (No release record: this ticket has no zip.)' : '');
+         // an apply names its release on the ticket (the 'release' move, not only a record): that is what moves it to Implementation, and on Live to
+         // Confirmation and its verify call (GaugeTasks::advance). CEO, 2026-12-10: #367's release #469 went live with the ticket still at Building.
+         // the job has already checked out the live mirror (pm-task.yml); an apply session that didn't know where called it unreadable and
+         // ended without a change (CEO, 2026-12-10: #42's call 42-261210091511, although the job's checkout of the mirror succeeded)
+-        if ($kind === 'apply' || $kind === 'verify') $L[] = '- The live mirror is already checked out in this job at traverse-3way-sync/ (sync-app/ = app/, sync-storage/ = website/, sync-trvgo/ = trvgo/): read it there, start every changed file from it, and pass --mirror traverse-3way-sync to send.py; never clone it again.';
++        if ($tools) {
++            $br = 'pm-task-' . $call;
++            $L[] = '- Tools-only: this ticket\'s plan names only this repository\'s own tooling (' . implode(', ', $paths) . ') and no site file. Its files are read and changed here, in this repository; the live mirror (traverse-3way-sync/) is for reading only. No zip, no send.py, no claims, no release named on the ticket (decisions/0182 §2.1–2.2, note of 2026-12-11).';
++            $L[] = '- Apply the draft with code, never by hand: python3 tools/pm-task/apply_draft.py <the draft-<id>.md named above> --repo . --out . It checks each file\'s fingerprint against this repository and that each OLD block (exact text, which may end mid-line) occurs exactly once, and writes the changed files in place; it refuses a draft that names a site file. When it refuses, record its line as your result and end RESULT: fail.';
++            $L[] = '- Tests are yours: run the tests beside each changed file (tools/**/test_*.py with python3 -m pytest or unittest, the *-tests/ scripts its Done when names) and update one that asserts what the draft replaces, in the same commit, named in your result record. End RESULT: fail only when the draft\'s own behaviour is wrong against the ticket\'s Done when, or it breaks a test of something it doesn\'t touch.';
++            $L[] = '- Commit only the draft\'s files and their tests, on the branch ' . $br . ', and stop there: git checkout -b ' . $br . ' && git add <the paths> && git commit -m "#' . $id . ': <what changed> (task call ' . $call . ')". Never push to main and never merge: the job lands the branch after you (tools/pm-task/land.py: every changed file must be under tools/ or .github/, else it is refused) and its outcome says "landed on main" only once main holds your commit. The site then checks main itself, and the ticket goes to Confirmation and its verify call.';
++        }
++        if (!$tools && ($kind === 'apply' || $kind === 'verify')) $L[] = '- The live mirror is already checked out in this job at traverse-3way-sync/ (sync-app/ = app/, sync-storage/ = website/, sync-trvgo/ = trvgo/): read it there, start every changed file from it, and pass --mirror traverse-3way-sync to send.py; never clone it again.';
+         // #628: code applies the draft, not the session by hand. #843's call 843-261210132838 read an OLD block as whole lines, found it 0 times and
+         // stopped, although each of the draft's six OLD blocks occurs exactly once in the live file (an OLD block may end mid-line: DraftCheck::parse)
+-        if ($kind === 'apply') $L[] = '- Apply the draft with code, never by hand: python3 tools/pm-task/apply_draft.py <the draft-<id>.md named above> --mirror traverse-3way-sync --out build. It checks each file\'s fingerprint and that each OLD block (exact text, which may end mid-line) occurs exactly once, and writes the changed files under build/ at their site paths; zip from there. When it refuses, record its line as your result and end RESULT: fail.';
++        if ($kind === 'apply' && !$tools) $L[] = '- Apply the draft with code, never by hand: python3 tools/pm-task/apply_draft.py <the draft-<id>.md named above> --mirror traverse-3way-sync --out build. It checks each file\'s fingerprint and that each OLD block (exact text, which may end mid-line) occurs exactly once, and writes the changed files under build/ at their site paths; zip from there. When it refuses, record its line as your result and end RESULT: fail.';
+         // help plan G23 (#372): tests under tools/ are the apply session's (the collect brief above, DraftCheck's draft prompt), so no draft can
+         // change one; call 372-261210180613 applied cleanly and ended fail because tools/staging-tests/collation.php still asserted the CONVERT form the
+         // draft removes, asking for a redraft no draft could make (moves 2635-2647)
+-        if ($kind === 'apply') $L[] = '- Tests are yours: an existing test under tools/ that asserts what the draft replaces (the old behaviour, an old query, an old line) is updated by you to the draft\'s behaviour, in the same PR, and named in your result record; never ask for a redraft for it. End RESULT: fail only when the draft\'s own behaviour is wrong against the ticket\'s Done when, or it breaks a test of something it doesn\'t touch.';
++        if ($kind === 'apply' && !$tools) $L[] = '- Tests are yours: an existing test under tools/ that asserts what the draft replaces (the old behaviour, an old query, an old line) is updated by you to the draft\'s behaviour, in the same PR, and named in your result record; never ask for a redraft for it. End RESULT: fail only when the draft\'s own behaviour is wrong against the ticket\'s Done when, or it breaks a test of something it doesn\'t touch.';
+         // A7 (#1014 move 6005): an agent's release is marked so the site reviews its effect on staging; send.py refuses only a ticket the Team holds
+-        if ($kind === 'apply') $L[] = '- Send it with --team-ticket ' . $id . ', and put "team_ticket": ' . $id . ' in its release.json: the site reviews an agent\'s release on staging (a change to a visitor-facing page holds for the Design reviewer and its Tier 4 executive). When send.py refuses it (the Team holds the ticket for the Founder), record its line as your result and end RESULT: refused — held: <its line>.';
+-        if ($kind === 'apply') $L[] = '- If nothing was sent, return the claims send.py took: python3 tools/page-audit/checkout.py release <the paths> --release <zip> (#22\'s call 22-261210085151 left them for 4 hours).';
+-        if ($kind === 'apply') $L[] = '- When you send a zip, name it on the ticket too: python3 tools/page-audit/queue.py release ' . $id . ' <zip>' . $by . ' (the record alone doesn\'t: without it the ticket stays at Building and no verify call follows its Live). It counts only once the zip is on main: the job lands your PR after you (land.py), and a zip that never reaches main sends the ticket back to Building with why (help plan G24); say in your RESULT line whether your PR merged.';
++        if ($kind === 'apply' && !$tools) $L[] = '- Send it with --team-ticket ' . $id . ', and put "team_ticket": ' . $id . ' in its release.json: the site reviews an agent\'s release on staging (a change to a visitor-facing page holds for the Design reviewer and its Tier 4 executive). When send.py refuses it (the Team holds the ticket for the Founder), record its line as your result and end RESULT: refused — held: <its line>.';
++        if ($kind === 'apply' && !$tools) $L[] = '- If nothing was sent, return the claims send.py took: python3 tools/page-audit/checkout.py release <the paths> --release <zip> (#22\'s call 22-261210085151 left them for 4 hours).';
++        if ($kind === 'apply' && !$tools) $L[] = '- When you send a zip, name it on the ticket too: python3 tools/page-audit/queue.py release ' . $id . ' <zip>' . $by . ' (the record alone doesn\'t: without it the ticket stays at Building and no verify call follows its Live). It counts only once the zip is on main: the job lands your PR after you (land.py), and a zip that never reaches main sends the ticket back to Building with why (help plan G24); say in your RESULT line whether your PR merged.';
+         if ($kind === 'verify') $L[] = '- The live site: this job already read it, read-only, as the test Executive (tools/page-audit/live-read.mjs, read \'verify\'): live-read/ holds queue.json (every open ticket\'s row and the release records with their Live times) and the text of the Control Board, Alarms, Scheduled tasks (each job\'s last run and next due), Thresholds and Switches pages (live-read/verify-<page>-1280.txt and .json, one per page: verify-control-, verify-alarms-, verify-scheduler-, verify-thresholds-, verify-switches-). Judge the ticket\'s Done when from them and the live mirror; if live-read/ is missing, end RESULT: fail, not refused.';
+         if ($kind === 'verify') $L[] = '- In your result record, say for each part of the Done when what you saw and where (the file in live-read/ or the mirror\'s path); a part none of them shows is said as "not shown", with the event it needs and when that event is next due if the Scheduled tasks page says.';
+-        $L[] = '- Release: ' . ['apply' => 'send it with send.py as its plan says, and record its zip', 'verify' => 'none: you check, you send nothing', 'collect' => 'none: your result is the ticket\'s scope and build brief (queue.py plan), named in your result record',
++        $L[] = '- Release: ' . ['apply' => $tools ? 'none: a tools-only ticket has no site release; your result is the commit on your branch, landed on main by the job' : 'send it with send.py as its plan says, and record its zip', 'verify' => 'none: you check, you send nothing', 'collect' => 'none: your result is the ticket\'s scope and build brief (queue.py plan), named in your result record',
+             'scope' => 'none: your result is its gate\'s fields (queue.py goal, done-when, adr) or one precise question, named in your result record', 'approve' => 'none: your result is the verdict record',
+             'mockup' => 'none: your result is the mockup\'s files on main and its design record, or one precise question', 'design-review' => 'none: your result is one review record per role'][$kind] . '.';
+         $L[] = '- Result line: the very last line of your answer is exactly "RESULT: pass — <one line>", "RESULT: fail — <one line>"' . (in_array($kind, self::ASK_KINDS, true) ? ', "RESULT: question — <the question you recorded>"' : '') . ' or "RESULT: refused — <why>". A failed check is "fail": record it and end.';
+@@ -810,6 +827,8 @@
+         // #628 R3: a gate call is done only on its evidence: a scope call's gate filled or its question asked, an approve call's verdict recorded
+         // help plan G24: an apply whose zip never reached main (outcome.py, land.py's check) leaves its release move uncounted: back to Building
+         if ($kind === 'apply' && $status === 'failed' && preg_match(self::NOT_ON_MAIN, $detail, $nm)) self::notOnMain($pdo, $id, $call, (string) ($nm[1] ?? ''), $pm);
++        // #1136: a tools-only apply's change landed on main with no site release (outcome.py's truth): the site checks main itself, then it is the ticket's evidence
++        if ($kind === 'apply' && $status === 'done' && preg_match(DraftCheck::LANDED, $detail, $lm) && ($lw = self::landed($pdo, $id, $call, $lm[1], $pm)) !== '') { $status = 'failed'; $detail = trim($lw . ($detail !== '' ? ' · ' . $detail : '')); }
+         if ($status === 'done' && in_array($kind, self::GATE_KINDS, true) && ($miss = self::gateUnmet($pdo, $id, $kind, $session)) !== '') { $status = 'failed'; $detail = trim($miss . ($detail !== '' ? ' · ' . $detail : '')); }
+         if ($status === 'done' && in_array($kind, ['scope', 'mockup', 'design-review'], true)) { try { QueueDispatch::dispatch($pdo, $id, $pm, '', true); } catch (Throwable $x) { error_log('scope done #' . $id . ': ' . $x->getMessage()); } }   // its gate runs again now: the PM's lock takes an empty owner (Jason, 2026-12-03)
+         if ($status === 'done') { ControlLog::add($pdo, 'control', '', 'Task #' . $id . ': task call ' . $call . ' done; its release and checks are judged by ReleaseWatch, and the Project Manager moves it (decisions/0182 §2.5)', $pm); return 'done'; }
+@@ -849,6 +868,57 @@
+         } catch (Throwable $x) { error_log('not on main #' . $id . ': ' . $x->getMessage()); }
+     }
+ 
++    /** The decision a landing waits under while GitHub doesn't answer (landed(), confirmLanding()). */
++    public const LANDING_WAITS = 'Landing not confirmed yet: ';
++
++    /**
++     * #1136: an apply call's outcome says its tools-only change landed on main as commit $sha. '' when it counts or still waits, else why
++     * it doesn't (the caller fails the call with it). It counts only for a ticket whose plan names repository tooling and no site file
++     * (DraftCheck::toolsOnly: a site file reaches the site only through a release), and only once GitHub itself says main holds the
++     * commit (DraftCheck::onMain; decisions/0182 Settled 7: a stage moves only on evidence). Then the Project Manager's "Landed on
++     * main: <commit>" record is written and the ticket's own moves are read at once (R38). Never throws.
++     */
++    public static function landed(PDO $pdo, int $id, string $call, string $sha, string $pm): string
++    {
++        try {
++            require_once __DIR__ . '/DraftCheck.php';
++            $t = GaugeTasks::task($pdo, $id); if (!$t) return 'no ticket #' . $id;
++            if (!DraftCheck::toolsOnly(DraftCheck::scopeFor($pdo, $t))) return 'the job says its change landed on main with no site release (' . $sha . '), but the ticket\'s plan names site files: they reach the site only through a release (send.py), and it named no zip on the ticket';
++            $on = DraftCheck::onMain($sha);
++            if ($on === false) return 'the job says its change landed on main (' . $sha . '), but GitHub says main doesn\'t hold that commit: the landing doesn\'t count';
++            if ($on === null) {
++                QueueDispatch::record($pdo, $id, $pm, 'decision', self::LANDING_WAITS . 'GitHub didn\'t answer for commit ' . $sha . ' (task call ' . $call . '). The site asks again by itself (the 5-minute backstop); the ticket stays at Building until main is seen to hold it.', 'project-manager');
++                return '';
++            }
++            QueueDispatch::record($pdo, $id, $pm, 'release', DraftCheck::ON_MAIN . $sha . ' — repository tooling only, no site release: the site saw the commit in main (task call ' . $call . '). Its evidence for Confirmation (decisions/0182 Settled 7; §2.1–2.2, note of 2026-12-11).', 'project-manager');
++            GaugeTasks::advanceOne($pdo, $id);
++            return '';
++        } catch (Throwable $x) { error_log('landed #' . $id . ': ' . $x->getMessage()); return ''; }
++    }
++
++    /**
++     * The backstop for a landing GitHub didn't confirm (GaugeTasks::advance asks it for a tools-only ticket at Building with no evidence
++     * yet): the newest "Landing not confirmed yet" decision with no "Landed on main" record after it is asked again, at most once per
++     * PmCommand::BACKSTOP_MINUTES (its time is moved on each try, so GitHub is never hammered: R38). true when the evidence was recorded.
++     */
++    public static function confirmLanding(PDO $pdo, int $id): bool
++    {
++        try {
++            require_once __DIR__ . '/DraftCheck.php'; if (!class_exists('PmCommand')) require_once __DIR__ . '/PmCommand.php';
++            $st = $pdo->prepare("SELECT id, body, at FROM control_ticket_sessions WHERE task_id = ? AND kind = 'decision' AND body LIKE ? ORDER BY id DESC LIMIT 1"); $st->execute([$id, self::LANDING_WAITS . '%']);
++            $w = $st->fetch(PDO::FETCH_ASSOC); if (!$w || !preg_match('/for commit ([0-9a-f]{7,40}) \(task call ([0-9-]+)\)/', (string) $w['body'], $m)) return false;
++            $st = $pdo->prepare("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = ? AND id > ? AND ((kind = 'release' AND body LIKE ?) OR (kind = 'decision' AND body LIKE 'Landing not counted:%'))"); $st->execute([$id, (int) $w['id'], DraftCheck::ON_MAIN . '%']);
++            if ((int) $st->fetchColumn() > 0) return false;
++            if (strtotime((string) $w['at'] . ' UTC') > time() - PmCommand::BACKSTOP_MINUTES * 60) return false;
++            $pdo->prepare('UPDATE control_ticket_sessions SET at = UTC_TIMESTAMP() WHERE id = ?')->execute([(int) $w['id']]);   // this try's time: the next is a backstop later
++            $on = DraftCheck::onMain($m[1]); $pm = QueueDispatch::pm($pdo);
++            if ($on === null) return false;
++            if ($on === false) { QueueDispatch::record($pdo, $id, $pm, 'decision', 'Landing not counted: GitHub says main doesn\'t hold commit ' . $m[1] . ' (task call ' . $m[2] . '). The ticket stays at Building; its apply is called again when its draft allows.', 'project-manager'); return false; }
++            QueueDispatch::record($pdo, $id, $pm, 'release', DraftCheck::ON_MAIN . $m[1] . ' — repository tooling only, no site release: the site saw the commit in main (task call ' . $m[2] . ', confirmed at the backstop). Its evidence for Confirmation (decisions/0182 Settled 7; §2.1–2.2, note of 2026-12-11).', 'project-manager');
++            return true;
++        } catch (Throwable $x) { error_log('confirm landing #' . $id . ': ' . $x->getMessage()); return false; }
++    }
++
+     /**
+      * Help plan G25: the job's live read reached the site but its reader found no tickets (live-read.mjs exit 2, outcome.py
+      * MACHINERY_READER). Not the site's outage and not the ticket's failure: no retry (a broken reader fails again) and no help request;

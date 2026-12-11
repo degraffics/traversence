@@ -1,0 +1,202 @@
+--- a/app/lib/GaugeTasks.php
++++ b/app/lib/GaugeTasks.php
+@@ -490,7 +490,7 @@
+                     'build_brief' => (string) ($r['build_brief'] ?? ''),   // the System Architect's brief for the session manager (Piece 2, P2-3)
+                     // Ready to Run, and a hold's reason (QueueDispatch; Jason, 2026-12-03 §1): the session manager picks a Ready to Run
+                     // ticket up from build-requests.json's ready_to_run, since the site can't start a session itself
+-                    'session' => (string) ($r['session'] ?? ''), 'returned' => $ret[(int) $r['id']] ?? '', 'help' => $help[(int) $r['id']] ?? [] /* the PM's open help requests (an agent's ask, a failed task call; decisions/0182 release 0) */, 'lane' => (string) ($r['lane'] ?? ''), 'ready' => self::readyToRun($r), 'priority' => isset($r['priority']) ? (int) $r['priority'] : null, 'hold' => (string) ($r['hold'] ?? ''), 'design_due' => (function () use ($pdo, $r) { try { require_once __DIR__ . '/DesignGate.php'; return DesignGate::due($pdo, $r); } catch (Throwable $x) { return []; } })(), 'offered_utc' => !empty($r['offered_at']) ? str_replace(' ', 'T', (string) $r['offered_at']) . 'Z' : ''];
++                    'session' => (string) ($r['session'] ?? ''), 'returned' => $ret[(int) $r['id']] ?? '', 'help' => $help[(int) $r['id']] ?? [] /* the PM's open help requests (an agent's ask, a failed task call; decisions/0182 release 0) */, 'lane' => (string) ($r['lane'] ?? ''), 'ready' => self::readyToRun($r), 'priority' => isset($r['priority']) ? (int) $r['priority'] : null, 'expedited_utc' => !empty($r['expedited_at']) ? str_replace(' ', 'T', (string) $r['expedited_at']) . 'Z' : '' /* #1136: taken next, ahead of priority; '' when not */, 'expedited_why' => (string) ($r['expedited_why'] ?? ''), 'hold' => (string) ($r['hold'] ?? ''), 'design_due' => (function () use ($pdo, $r) { try { require_once __DIR__ . '/DesignGate.php'; return DesignGate::due($pdo, $r); } catch (Throwable $x) { return []; } })(), 'offered_utc' => !empty($r['offered_at']) ? str_replace(' ', 'T', (string) $r['offered_at']) . 'Z' : ''];
+             // where the System Architect's briefs go (Jason, 2026-11-25): a build session takes them itself from Implementation on
+             // … behind the fence (P3-6): "founder" for a brief whose change reaches a public page while Implementation reaches Backend only
+             try {
+@@ -908,7 +908,7 @@
+                 $callGate = str_starts_with($who, 'PM task call (') && array_intersect(array_keys($m), $gateKeys) && is_file(__DIR__ . '/TaskCall.php') && (require_once __DIR__ . '/TaskCall.php') && TaskCall::mayGate($pdo, (int) ($m['id'] ?? 0), $who);
+                 // #628 R4: the running mockup call records the ticket's mockup, the running design-review call its reviews (TaskCall::mayDesign), nothing else
+                 $callDesign = str_starts_with($who, 'PM task call (') && is_array($m['design'] ?? null) && is_file(__DIR__ . '/TaskCall.php') && (require_once __DIR__ . '/TaskCall.php') && TaskCall::mayDesign($pdo, (int) ($m['id'] ?? 0), $who, (string) ($m['design']['kind'] ?? ''));
+-                if (str_starts_with($who, 'PM task call (') && array_intersect(array_diff(array_keys($m), $callGate ? $gateKeys : [], $callDesign ? ['design'] : []), ['new', 'stage', 'take', 'free', 'withdraw', 'lane', 'hold', 'unhold', 'brief', 'design', 'adrs', 'goal', 'done_when', 'due', 'level', 'asked_by', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'replaces', 'apply_review', 'undo_review', 'approve']))
++                if (str_starts_with($who, 'PM task call (') && array_intersect(array_diff(array_keys($m), $callGate ? $gateKeys : [], $callDesign ? ['design'] : []), ['new', 'stage', 'take', 'free', 'withdraw', 'lane', 'hold', 'unhold', 'brief', 'design', 'adrs', 'goal', 'done_when', 'due', 'level', 'asked_by', 'expedite', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'replaces', 'apply_review', 'undo_review', 'approve']))
+                     throw new RuntimeException('a task call never moves stages or changes the ticket (decisions/0182 §2.5, R0): it records and sends its release only; its running scope call fills only its gate\'s goal, Done when and decisions, its design calls only their mockup or reviews');
+                 // #618 release 2: the reviewed apply (its plan read from main, applied only as reviewed: its sha1) and its Undo
+                 if (is_array($m['apply_review'] ?? null)) { $id = (int) ($m['id'] ?? 0); $res[] = self::applyReview($pdo, (array) $m['apply_review'], $who); $line = 'Move ' . $n . ' (' . $who . ')' . ($id ? ', task #' . $id : '') . ': ' . implode(' ', $res);
+@@ -929,8 +929,9 @@
+                     elseif (trim((string) ($x['type'] ?? '')) !== '' && is_file(__DIR__ . '/TicketIntake.php')) {
+                         // the session way (Jason, 2026-12-03: "a two setup, system way, and session way but they reach the same
+                         // conclusion"): the intake's fields (title, type, words, references) through the SAME path as Create new
+-                        // ticket: its plan, tier and conflicts; Tier 1–2 with nothing to check is queued and dispatched; anything
+-                        // else waits under New tickets for the Founder (Needs Founder), never skipping him
++                        // ticket: its plan, tier and conflicts; Tier 1–4 is queued and dispatched, its conflicts and territory recorded
++                        // on it for its tier's own check (0180 §1, §4); only Tier 5 waits under New tickets for the Founder (Needs
++                        // Founder), never skipping him (Jason, 2026-12-11, #1136 move 7899; 0180's note of 2026-12-03 (7))
+                         require_once __DIR__ . '/TicketIntake.php';
+                         [$id, $said] = TicketIntake::fromSession($pdo, $x, $who);
+                         $res[] = $said;
+@@ -946,7 +947,7 @@
+                     if ($id <= 0 && trim((string) ($m['what'] ?? '')) !== '') { $st = $pdo->prepare("SELECT id FROM control_gauge_tasks WHERE kind = 'fix' AND item = ? AND cleared_at IS NULL AND undone_at IS NULL ORDER BY id LIMIT 1"); $st->execute([trim((string) $m['what'])]); $id = (int) $st->fetchColumn(); }
+                     if ($id <= 0 || !self::task($pdo, $id)) throw new RuntimeException('no open ticket by that id or title');
+                 }
+-                if (!$id) { $line = 'Move ' . $n . ' (' . $who . '): ' . implode(' ', $res);   // the session way's ticket waits for the Founder: nothing else applies yet
++                if (!$id) { $line = 'Move ' . $n . ' (' . $who . '): ' . implode(' ', $res);   // the session way's Tier 5 ticket waits for the Founder (the only one that does, #1136): nothing else applies yet
+                     $pdo->prepare('UPDATE control_gauge_task_git SET result = ? WHERE n = ?')->execute([mb_substr($line, 0, 400), $n]); $out[] = $line; continue; }
+                 // the plan step (CEO move 1190): a ticket's scope and build brief; a task call only while it is the ticket's collect call
+                 $plan = array_key_exists('scope', $m) || array_key_exists('build_brief', $m);
+@@ -957,6 +958,7 @@
+                 if (!empty($m['take'])) $res[] = $qd ? QueueDispatch::takeBySession($pdo, $id, $who) : self::assign($pdo, $id, $who, $who);
+                 if ($qd && trim((string) ($m['lane'] ?? '')) !== '') $res[] = QueueDispatch::setLane($pdo, $id, trim((string) $m['lane']), $who);   // its area role
+                 if (array_key_exists('asked_by', $m)) $res[] = QueueTruth::ask($pdo, $id, (string) $m['asked_by'], $who);   // a special request's tag (#609)
++                if (array_key_exists('expedite', $m)) $res[] = QueueTruth::expedite($pdo, $id, (string) $m['expedite'], $who);   // #1136: taken next, on the Founder's recorded direction (cited); '' clears it
+                 if (trim((string) ($m['level'] ?? '')) !== '') { $lv = QueueTruth::parse((string) $m['level']); if ($lv === '') throw new RuntimeException('a priority is critical, urgent, due or routine'); $res[] = QueueTruth::set($pdo, $id, $lv, $who); }   // its priority (#262, #609)
+                 if ($qd && is_array($m['record'] ?? null)) { QueueDispatch::record($pdo, $id, $who, (string) ($m['record']['kind'] ?? ''), (string) ($m['record']['body'] ?? ''), (string) ($m['record']['role'] ?? ''), array_intersect_key($m['record'], ['context_k' => 1, 'cost_usd' => 1]) + array_intersect_key($m['record'], ['etype' => 1, 'eby' => 1])); $res[] = 'recorded (' . (string) ($m['record']['kind'] ?? '') . (trim((string) ($m['record']['etype'] ?? '')) !== '' ? ', ' . trim((string) $m['record']['etype']) : '') . ')'; }
+                 // a correction already recorded, typed (item 9, #612): {"correct": {"match": "<words in it>", "type": "<Corrections::TYPES>", "by": "<role or step>"}}
+--- a/app/lib/QueueDispatch.php
++++ b/app/lib/QueueDispatch.php
+@@ -239,21 +239,24 @@
+     public static function drain(PDO $pdo): array
+     {
+         self::ensure($pdo); require_once __DIR__ . '/QueueReview.php'; QueueReview::ensure($pdo);   // #618: a ticket under review is left where it is
++        require_once __DIR__ . '/QueueTruth.php'; QueueTruth::ensure($pdo);   // #1136: the drain's order reads expedited_at (an expedited ticket first, then the queue's order)
+         if ((int) $pdo->query("SELECT GET_LOCK('queue_drain', 0)")->fetchColumn() !== 1) return ['Another drain is running: this one did nothing.'];
+         try {
+             $out = []; $moved = 0; $held = 0; $cad = self::CADENCE_MIN;
+             $st = $pdo->query("SELECT * FROM control_gauge_tasks WHERE kind = 'fix' AND cleared_at IS NULL AND undone_at IS NULL AND COALESCE(ticket, 'work') = 'work' AND stage = 'planning' AND review_at IS NULL
+-                AND (owner = '' OR owner LIKE 'system · %') AND (hold_at IS NULL OR hold_at < UTC_TIMESTAMP() - INTERVAL $cad MINUTE) ORDER BY COALESCE(priority, 4), COALESCE(due_on, DATE(at)), id LIMIT 40");
++                AND (owner = '' OR owner LIKE 'system · %') AND (hold_at IS NULL OR hold_at < UTC_TIMESTAMP() - INTERVAL $cad MINUTE) ORDER BY expedited_at IS NULL, expedited_at, COALESCE(priority, 4), COALESCE(due_on, DATE(at)), id LIMIT 40");
+             foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+                 // nobody has it: checked, and taken only when its gate passes (a hold is shown, nobody's queue changes)
+                 $d = self::gateRun($pdo, (int) $r['id'], 'the queue\'s drain', '', trim((string) $r['owner']) !== '');   // the drain is the backstop's: team_tick takes the agents' steps, not one per ticket here
+                 if ($d['state'] === 'ready') { $moved++; $out[] = 'Task #' . $r['id'] . ': Building, Ready to Run.'; } elseif ($d['state'] === 'held') $held++;
+             }
+             $st = $pdo->query("SELECT * FROM control_gauge_tasks WHERE kind = 'fix' AND cleared_at IS NULL AND undone_at IS NULL AND stage = 'building' AND rel = '' AND review_at IS NULL AND owner LIKE 'system · %'
+-                AND (offered_at IS NULL OR offered_at < UTC_TIMESTAMP() - INTERVAL $cad MINUTE) ORDER BY COALESCE(priority, 4), COALESCE(due_on, DATE(at)), id LIMIT 40");
++                AND (offered_at IS NULL OR offered_at < UTC_TIMESTAMP() - INTERVAL $cad MINUTE) ORDER BY expedited_at IS NULL, expedited_at, COALESCE(priority, 4), COALESCE(due_on, DATE(at)), id LIMIT 40");
+             $again = self::offer($pdo, $st->fetchAll(PDO::FETCH_ASSOC));
+             if ($again) $out[] = $again . ' Ready to Run ticket' . ($again === 1 ? '' : 's') . ' offered to the session manager (build-requests.json).';
+             if ($held) $out[] = $held . ' held at Planning, each with its reason on its row.';
++            // #1136: a session's draft still held under the old Founder rule is settled by its tier (queued, or discarded as a duplicate); Tier 5 stays
++            try { require_once __DIR__ . '/TicketIntake.php'; if (method_exists('TicketIntake', 'catchUp')) foreach (TicketIntake::catchUp($pdo) as $l) $out[] = $l; } catch (Throwable $x) { error_log('intake catch-up: ' . $x->getMessage()); }
+             foreach (self::silent($pdo) as $l) $out[] = $l;
+             foreach (self::sweep($pdo) as $l) $out[] = $l;
+             try { require_once __DIR__ . '/QueueTruth.php'; foreach (QueueTruth::stallCheck($pdo) as $l) $out[] = $l; } catch (Throwable $x) { error_log('critical stall: ' . $x->getMessage()); }   // a Critical ticket stalled past 1 hour: Jason told (#609)
+--- a/app/lib/TeamRunner.php
++++ b/app/lib/TeamRunner.php
+@@ -718,7 +718,7 @@
+         try { $pdo->prepare('DELETE FROM team_settings WHERE k = ? AND v = ?')->execute([self::LOCK_KEY, $tok]); } catch (Throwable $x) { error_log('team unlock: ' . $x->getMessage()); }
+     }
+ 
+-    /** The queue's order for work (#609, QueueTruth::order): Critical, Urgent, Due by its date (overdue first), Routine oldest first, rising as it waits. */
++    /** The queue's order for work (#609, QueueTruth::order): an expedited ticket first (#1136), then Critical, Urgent, Due by its date (overdue first), Routine oldest first, rising as it waits. */
+     public static function order(array $q, ?PDO $pdo = null): array
+     {
+         require_once __DIR__ . '/QueueTruth.php';
+@@ -2519,7 +2519,7 @@
+             $want = array_values(array_filter(self::order($queue ?? GaugeTasks::queue($pdo)), fn ($t) => ($only <= 0 || (int) $t['id'] === $only) && self::wantsDraft($t)));
+             if (!$want) return '';
+             $after = (int) (self::state($pdo, 'tick_draft_after') ?? 0);
+-            $want = self::rotate($want, $after);
++            $want = QueueTruth::ahead(self::rotate($want, $after));   // #1136: an expedited ticket is drafted first, whatever the turn; the rest keep their turn
+             $read = $read ?? function (string $p): array { return self::over() ? [0, null] : DraftCheck::mirrorRead($p, (int) max(1, min(20, self::left()))); };
+             $collects = 0; $last = $after; $out = ''; $called = 0; $said = [];
+             // the plan step (CEO move 1190): an open "Draft needs the Project Manager" ask is answered by the PM's collect task call,
+--- a/app/lib/QueueTruth.php
++++ b/app/lib/QueueTruth.php
+@@ -17,6 +17,14 @@
+ //   Waiting on… computed from the ticket as it is now (replaces the stored "Still missing…" hold text, move 1123): Jason,
+ //     an approval, design, a batch answer, a help request, its scope, the release pipeline.
+ // The one bound not in Jason's words, the Routine rise, is the Thresholds setting queue_routine_rise_days.
++//   Expedited (#1136, pipeline repairs; approved by the CEO with the Founder, 2026-12-11, on the scope call's suggestion in
++//     queue move 7895: "an expedite flag set only by a recorded Founder direction (cited on the ticket) moves it ahead in
++//     queue order"; Jason, 2026-12-11: "a new ticket can be created and expedited with extreme speed from concept to live"):
++//     a flag, not a level. An expedited ticket is taken next, ahead of every level, wherever the order is computed (sortKey
++//     for the Team's pick, lanes and drafts; QueueDispatch::drain; build-requests.json for the sessions). It is set only
++//     with the Founder's recorded direction cited (expedite(); kept in expedited_why and in the ticket's History), never by
++//     a task call (GaugeTasks::fromGit), and it changes the order only: every gate, tier check and review stays as it is.
++//     Its level, stall time and flags are unchanged. Clearing it (an empty citation) is its Undo.
+ declare(strict_types=1);
+ 
+ final class QueueTruth
+@@ -38,7 +46,8 @@
+     {
+         if (self::$ready) return;
+         $have = array_flip(array_map('strtolower', array_column($pdo->query("SHOW COLUMNS FROM control_gauge_tasks")->fetchAll(PDO::FETCH_ASSOC), 'Field')));
+-        foreach (['level' => "VARCHAR(10) NOT NULL DEFAULT ''", 'level_at' => 'DATETIME NULL', 'priority_was' => 'TINYINT NULL', 'asked_by' => "VARCHAR(120) NOT NULL DEFAULT ''"] as $c => $def)
++        foreach (['level' => "VARCHAR(10) NOT NULL DEFAULT ''", 'level_at' => 'DATETIME NULL', 'priority_was' => 'TINYINT NULL', 'asked_by' => "VARCHAR(120) NOT NULL DEFAULT ''",
++            'expedited_at' => 'DATETIME NULL', 'expedited_why' => "VARCHAR(255) NOT NULL DEFAULT ''" /* #1136: 2026-12-11-pipeline-repairs-1136-expedite.sql adds them; here too where it hasn't run yet */] as $c => $def)
+             if (!isset($have[$c])) { try { $pdo->exec("ALTER TABLE control_gauge_tasks ADD COLUMN $c $def"); } catch (Throwable $x) { error_log('queue truth: ' . $x->getMessage()); } }
+         self::$ready = true;
+     }
+@@ -137,11 +146,13 @@
+     }
+ 
+     /**
+-     * Its place in the order: [band, date, id]. Critical 0, Urgent 1 (each oldest first), Due 2 by its date (overdue first),
+-     * Routine 3 oldest first; a Routine ticket older than the rise joins the Due band at the day it rose.
++     * Its place in the order: [band, date, id]. Expedited -1 (the one expedited first comes first; #1136), then Critical 0,
++     * Urgent 1 (each oldest first), Due 2 by its date (overdue first), Routine 3 oldest first; a Routine ticket older than
++     * the rise joins the Due band at the day it rose.
+      */
+     public static function sortKey(array $r, int $now, int $rise): array
+     {
++        if (self::expedited($r)) return [-1, (string) $r['expedited_at'], (int) $r['id']];   // taken next, ahead of the queue's order (#1136)
+         $lv = self::level($r); $at = (int) strtotime(((string) ($r['at'] ?? '')) . ' UTC') ?: $now;
+         $setAt = !empty($r['level_at']) ? (int) strtotime($r['level_at'] . ' UTC') : $at;
+         if ($lv === 'critical') return [0, gmdate('Y-m-d H:i:s', $setAt), (int) $r['id']];
+@@ -161,6 +172,49 @@
+         return $q;
+     }
+ 
++    /** Is the ticket expedited (#1136): the flag set, with the Founder's direction cited? */
++    public static function expedited(array $r): bool { return trim((string) ($r['expedited_at'] ?? '')) !== ''; }
++
++    /** Pure: the expedited tickets first, each group in the order it came in (for a list that was rotated after it was ordered: TeamRunner::draftBatch). */
++    public static function ahead(array $q): array
++    {
++        return array_merge(array_values(array_filter($q, fn ($t) => self::expedited((array) $t))), array_values(array_filter($q, fn ($t) => !self::expedited((array) $t))));
++    }
++
++    /** What a citation of the Founder's recorded direction names: him, and where it is recorded (a queue move, a decision or its date). */
++    public const EXPEDITE_WHO = '/\b(Jason|the Founder|Founder)\b/i';
++    public const EXPEDITE_WHERE = '/(\bmove\s+#?\d+|\bdecisions\/\d{4}|\b20\d\d-\d\d-\d\d\b)/i';
++
++    /**
++     * Expedite a ticket (#1136): taken next, ahead of the queue's order. $cite: the Founder's recorded direction, naming him and
++     * where it is recorded (e.g. 'Jason, 2026-12-11, queue move 7899'); '' clears the flag (its Undo). The order only: no gate,
++     * tier check or review is skipped. A newly expedited ticket's next step runs now (QueueDispatch::dispatch, the event, R38),
++     * as a new Critical's does; nobody is emailed (its level is unchanged). Returns the words for the move's result.
++     */
++    public static function expedite(PDO $pdo, int $id, string $cite, string $who, string $tz = ''): string
++    {
++        self::ensure($pdo);
++        $r = GaugeTasks::task($pdo, $id); if (!$r) throw new RuntimeException('Task #' . $id . ' isn\'t there.');
++        $cite = mb_substr(trim((string) preg_replace('/\s+/', ' ', $cite)), 0, 255); $was = self::expedited($r);
++        if ($cite === '') {
++            if (!$was) return 'It isn\'t expedited.';
++            $pdo->prepare("UPDATE control_gauge_tasks SET expedited_at = NULL, expedited_why = '' WHERE id = ?")->execute([$id]);
++            ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' no longer expedited: back in the queue\'s order (was: ' . (string) ($r['expedited_why'] ?? '') . ')', $who, '', $tz);
++            return 'No longer expedited: back in the queue\'s order.';
++        }
++        if (self::closed($r)) throw new RuntimeException('Task #' . $id . ' is closed: only an open ticket is expedited.');
++        if (!preg_match(self::EXPEDITE_WHO, $cite) || !preg_match(self::EXPEDITE_WHERE, $cite))
++            throw new RuntimeException('an expedite cites the Founder\'s recorded direction: who (Jason) and where it is recorded (a queue move, a decision or its date), e.g. "Jason, 2026-12-11, queue move 7899" (#1136)');
++        if ($was && (string) ($r['expedited_why'] ?? '') === $cite) return 'It\'s expedited already.';
++        // its place among the expedited is kept when only the citation changes
++        $pdo->prepare('UPDATE control_gauge_tasks SET expedited_at = COALESCE(expedited_at, UTC_TIMESTAMP()), expedited_why = ? WHERE id = ?')->execute([$cite, $id]);
++        ControlLog::add($pdo, 'control', '', 'Task #' . $id . ($was ? ' expedited, its citation changed: ' : ' expedited: taken next, ahead of the queue\'s order. The Founder\'s recorded direction: ') . $cite, $who, '', $tz);
++        if ($was) return 'Expedited: its citation is changed.';
++        $said = '';
++        try { require_once __DIR__ . '/QueueDispatch.php'; $d = QueueDispatch::dispatch($pdo, $id, $who, $tz, true); $said = (string) ($d['message'] ?? ''); } catch (Throwable $x) { error_log('expedite dispatch #' . $id . ': ' . $x->getMessage()); }
++        return trim('Expedited: taken next, ahead of the queue\'s order. ' . $said);
++    }
++
+     /**
+      * Set a ticket's level (the editor, a move, the PM's default): level, its number, when; a History line. A new Critical
+      * is dispatched at once (the event, R38) and Jason told. Returns the words for its toast.
+--- a/app/lib/staging-tables.php
++++ b/app/lib/staging-tables.php
+@@ -82,7 +82,7 @@
+     public const FOLLOWS_LIKE = ['/_cache$/', '/_counts?$/', '/_tally$/', '/_loads$/', '/^search_/', '/^crawl_/', '/^ip_/', '/_log$/', '/^tvchk_/', '/^_moved_/'];
+ 
+     /** Staging's own: kept; never carried. Views and taps from staging visits are staging's (Jason, 2026-11-15, choice 5). */
+-    public const OWN = ['dispatch_state', 'dispatch_runs' /* the scheduler's dispatcher (Dispatcher, #608): each site's own jobs, set-asides and runs */, 'founder_mail_sent' /* what the site emailed the Founder (FounderMail): each site its own; staging sends nothing */, 'control_gauge_task_git' /* the sessions' queue moves each site applied (GaugeTasks::fromGit): live's own; staging never reads git */, 'control_queue_apply' /* the queue review's apply, step by step with each ticket's row before it for Undo (QueueReview::apply, #618): run by a queue move from git, so live's own, as control_gauge_task_git */, 'help_g1_answered' /* Help plan G1's data fix (2026-12-10, #628): the stall help requests it answered, each with its answered_at before, for its Undo; live's own, as control_queue_apply */, 'help_g17_answered' /* Help plan G17's data fix (2026-12-10, #628): the help requests of calls that ended on their question, each with its answered_at before, for its Undo; live's own, as help_g1_answered */, 'open_load_batches' /* a load's batch keys (IR-0001, 2026-11-24): what each batch did, so a resend does nothing twice */, 'control_alarms' /* the Control Board's alarms (decisions/0171 §7): each site raises its own */, 'control_incidents' /* their Incident Reports, IR-#### (the one engine, P12): each site's own, as its alarms are */, 'control_errors' /* the board's sensor: server errors on critical paths, path and status only, 7 days (0171 §5's note) */, 'control_maintenance' /* and its maintenance windows (0171 §2.5): each site's own */, 'system_pauses' /* what the system paused at a fault, with its alarm (decisions/0175 §3): each site's own, as its alarms are */, 'control_readings' /* the historian's readings (0171 §6): each site's own */, 'control_daily' /* and its daily rows */, 'control_log' /* the board's logbook (0171 §10): each site's own */, 'team_runs' /* the Team's runner's log (TeamRunner, Piece 2 P2-3): it runs on each site (on live since decisions/0182 release 0), so its runs are each site's own; what they did travels in the queue's records */, 'pm_approvals', 'pm_flags', 'pm_watch', 'pm_spend' /* the Project Manager's approvals, flags, watch and spend ledger (PmCommand, decisions/0182 release 3): each site's own, as team_runs */, 'preflight_results' /* each site's own pre-flight diagnosis (Preflight.php) */, 'system_tickets' /* which ticket each red pre-flight line or alarm opened (SystemTickets, item 5): live's own; staging opens none */, 'preflight_runs' /* and its run log, each with its report */, 'staging_mail', 'staging_s3', 'staging_held', 'staging_allow', 'staging_pace', 'stg_plan', 'stg_base', 'stg_changes', 'stg_renumber', 'stg_id_refs', 'stg_conflicts', 'stg_outbox_seen', 'pub_journal', 'stg_bar_used',
++    public const OWN = ['dispatch_state', 'dispatch_runs' /* the scheduler's dispatcher (Dispatcher, #608): each site's own jobs, set-asides and runs */, 'founder_mail_sent' /* what the site emailed the Founder (FounderMail): each site its own; staging sends nothing */, 'control_gauge_task_git' /* the sessions' queue moves each site applied (GaugeTasks::fromGit): live's own; staging never reads git */, 'control_queue_apply' /* the queue review's apply, step by step with each ticket's row before it for Undo (QueueReview::apply, #618): run by a queue move from git, so live's own, as control_gauge_task_git */, 'pipeline_1136_drafts_discarded' /* #1136's data fix (2026-12-11): the three replaced "flow release" drafts it discarded, each with its state, prev, last_act and updated_at before, for its Undo; live's own, as help_g1_answered */, 'help_g1_answered' /* Help plan G1's data fix (2026-12-10, #628): the stall help requests it answered, each with its answered_at before, for its Undo; live's own, as control_queue_apply */, 'help_g17_answered' /* Help plan G17's data fix (2026-12-10, #628): the help requests of calls that ended on their question, each with its answered_at before, for its Undo; live's own, as help_g1_answered */, 'open_load_batches' /* a load's batch keys (IR-0001, 2026-11-24): what each batch did, so a resend does nothing twice */, 'control_alarms' /* the Control Board's alarms (decisions/0171 §7): each site raises its own */, 'control_incidents' /* their Incident Reports, IR-#### (the one engine, P12): each site's own, as its alarms are */, 'control_errors' /* the board's sensor: server errors on critical paths, path and status only, 7 days (0171 §5's note) */, 'control_maintenance' /* and its maintenance windows (0171 §2.5): each site's own */, 'system_pauses' /* what the system paused at a fault, with its alarm (decisions/0175 §3): each site's own, as its alarms are */, 'control_readings' /* the historian's readings (0171 §6): each site's own */, 'control_daily' /* and its daily rows */, 'control_log' /* the board's logbook (0171 §10): each site's own */, 'team_runs' /* the Team's runner's log (TeamRunner, Piece 2 P2-3): it runs on each site (on live since decisions/0182 release 0), so its runs are each site's own; what they did travels in the queue's records */, 'pm_approvals', 'pm_flags', 'pm_watch', 'pm_spend' /* the Project Manager's approvals, flags, watch and spend ledger (PmCommand, decisions/0182 release 3): each site's own, as team_runs */, 'preflight_results' /* each site's own pre-flight diagnosis (Preflight.php) */, 'system_tickets' /* which ticket each red pre-flight line or alarm opened (SystemTickets, item 5): live's own; staging opens none */, 'preflight_runs' /* and its run log, each with its report */, 'staging_mail', 'staging_s3', 'staging_held', 'staging_allow', 'staging_pace', 'stg_plan', 'stg_base', 'stg_changes', 'stg_renumber', 'stg_id_refs', 'stg_conflicts', 'stg_outbox_seen', 'pub_journal', 'stg_bar_used',
+         'journey_views', 'member_post_views', 'content_likes', 'journey_likes', 'gallery_downloads', 'gallery_uses', 'gallery_picks', 'gallery_pick_sends', 'gallery_guest', 'gallery_guest_items',
+         'gallery_guest_keys', 'market_saves', 'market_contacts', 'search_opens', 'member_post_holds', 'member_post_prefs', 'messages', 'message_threads', 'message_members', 'business_messages',
+         'comms_messages', 'comms_route' /* the one dispatcher's messages and their routes (decisions/0172): staging's own, as its messages are */, 'comms_setup_log' /* Communications' changes made on staging (0167) */, 'listing_requests', 'listing_request_sends' /* visitors' requests to unclaimed listings' emails and their pace (0172 §3.3): staging never sends them */, 'business_message_reads', 'business_message_mutes', 'guest_inquiries', 'guest_inquiry_messages', 'contact_requests', 'site_form_entries', 'verify_requests', 'verification_attempts',

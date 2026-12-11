@@ -1,0 +1,481 @@
+--- a/tools/pm-task/apply_draft.py
++++ b/tools/pm-task/apply_draft.py
+@@ -8,10 +8,36 @@
+ lines (#843's call 843-261210132838 did, found its hunk 2 "0 times" and stopped, though all six blocks occur exactly once). An empty OLD
+ makes a new file. Every file's fingerprint must match the live mirror's, as DraftCheck::check requires. Nothing is written unless every
+ block applies: then each changed file goes to <out>/<site path> (app/…, website/…, trvgo/…), ready to zip. Exit 0 applied, 1 refused.
++
++A tools-only draft (#1136; decisions/0182 §2.1–2.2, note of 2026-12-11): every file is this repository's own tooling (tools/…, .github/…).
++
++    python3 tools/pm-task/apply_draft.py <draft-<id>.md> --repo . --out .
++
++Its files are read from --repo and written to <out>/<path> (--out . writes them in place); nothing is zipped or sent. A draft that
++mixes site files and tooling is refused: a site file reaches the site only through a release, and the tests beside it are the apply
++session's.
+ """
+ import argparse, hashlib, os, re, sys
+ 
+ MIRROR = {'app': 'sync-app', 'website': 'sync-storage', 'trvgo': 'sync-trvgo'}
++TOOLING = ('tools', '.github')   # DraftCheck::TOOLING
++
++
++def repo_path(repo, path):
++    """A tooling file's place in this repository, or None (not tooling, or a path that climbs out)."""
++    top, _, rest = path.partition('/')
++    if top not in TOOLING or not rest or '..' in path.split('/') or path.startswith('/'):
++        return None
++    return os.path.join(repo, path)
++
++
++def kind(files):
++    """Pure: 'site', 'tools', 'mixed' or 'other' (a file that is neither), from the draft's FILES."""
++    site = [p for p in files if p.partition('/')[0] in MIRROR]
++    tools = [p for p in files if p.partition('/')[0] in TOOLING]
++    if len(site) + len(tools) != len(files):
++        return 'other'
++    return 'mixed' if site and tools else ('tools' if tools else 'site')
+ 
+ 
+ def parse(text):
+@@ -82,15 +108,25 @@
+ def main(argv=None):
+     a = argparse.ArgumentParser(description='Apply a draft (DraftCheck format) onto the live mirror, by code.')
+     a.add_argument('draft')
+-    a.add_argument('--mirror', required=True, help='the traverse-3way-sync checkout')
++    a.add_argument('--mirror', help='the traverse-3way-sync checkout (a site draft)')
++    a.add_argument('--repo', help='this repository\'s checkout (a tools-only draft: tools/…, .github/…)')
+     a.add_argument('--out', required=True, help='where the changed files go, at their site paths')
+     a = a.parse_args(argv)
+     files, changes, why = parse(open(a.draft, encoding='utf-8').read())
+-    if not why and any(mirror_path(a.mirror, p) is None for p in files):
+-        why = 'a file outside app/, website/ or trvgo/: %s' % next(p for p in files if mirror_path(a.mirror, p) is None)
++    k = kind(files) if not why else ''
++    if not why and k == 'other':
++        why = 'a file outside app/, website/ or trvgo/ (and outside tools/ and .github/): %s' % next(
++            p for p in files if p.partition('/')[0] not in MIRROR and p.partition('/')[0] not in TOOLING)
++    if not why and k == 'mixed':
++        why = 'the draft mixes site files and repository tooling: a site file goes through a release, tooling lands on main by itself'
++    if not why and k == 'tools' and (not a.repo or any(repo_path(a.repo, p) is None for p in files)):
++        why = 'a tools-only draft needs --repo (this repository\'s checkout)' if not a.repo else 'a tooling path that leaves the repository'
++    if not why and k == 'site' and (not a.mirror or any(mirror_path(a.mirror, p) is None for p in files)):
++        why = 'a site draft needs --mirror (the traverse-3way-sync checkout)' if not a.mirror else 'a file outside app/, website/ or trvgo/: %s' % next(
++            p for p in files if mirror_path(a.mirror, p) is None)
+ 
+     def read(p):
+-        f = mirror_path(a.mirror, p)
++        f = repo_path(a.repo, p) if k == 'tools' else mirror_path(a.mirror, p)
+         return open(f, encoding='utf-8').read() if os.path.isfile(f) else None
+ 
+     out = {}
+--- a/tools/pm-task/land.py
++++ b/tools/pm-task/land.py
+@@ -13,6 +13,12 @@
+ - "Landed" only when main's history has releases/inbox/<zip> (the site deletes the zip from the inbox once it takes it, so
+   the history, not the folder, is the proof). Otherwise "Refused: <why>". Exit 0 landed, 1 refused.
+ 
++A tools-only call (#1136; decisions/0182 §2.1–2.2, note of 2026-12-11) names no zip: its ticket's plan names only this repository's
++tooling, and the session committed its change on the branch pm-task-<call>. --from-call lands that branch the same way (its PR
++opened and merged here), but only when every file it changes is under tools/ or .github/ (anything else reaches the site through
++a release, never this way), and a branch that doesn't merge is refused, never rebuilt. "Landed" only when main holds the branch's
++commit; the line names it ("pm-task-<call> is in main (<commit>)"), and outcome.py and the site each check main again.
++
+ Uses git and `gh api` (GH_TOKEN). Tests: test_land.py (a local bare origin; the GitHub calls are a seam).
+ """
+ import argparse, json, os, re, subprocess, sys, tempfile, time
+@@ -22,6 +28,8 @@
+ README = 'deliveries/README.md'
+ TRIES = 3          # rebuild-and-merge rounds before refusing (main moving faster than a merge is a refusal with why, not a loop)
+ WAIT_S = 40        # how long GitHub may take to compute a PR's mergeability
++TOOLING = ('tools/', '.github/')   # what a tools-only call's branch may change (DraftCheck::TOOLING)
++CALL = re.compile(r'\d{1,9}-\d{12}')
+ 
+ 
+ def git(*a, cwd=None, check=True):
+@@ -137,6 +145,11 @@
+     def merge(self, n, sha):
+         return self.api('pulls/%d/merge' % n, 'PUT', {'sha': sha, 'merge_method': 'merge'})
+ 
++    def pr_for_branch(self, branch):
++        """The open PR from this repository's branch: its JSON, or None."""
++        ok, prs = self.api('pulls?state=open&head=%s:%s' % (self.repo.split('/')[0], branch))
++        return prs[0] if ok and isinstance(prs, list) and prs else None
++
+     def open_pr(self, branch, title, body):
+         return self.api('pulls', 'POST', {'head': branch, 'base': 'main', 'title': title, 'body': body})
+ 
+@@ -197,6 +210,64 @@
+     return False, 'PR #%d still not merged after %d rebuilds on main (main moving): %s' % (n, TRIES, why)
+ 
+ 
++def call_branch(call):
++    """Pure: a tools-only call's branch, or '' when the call id isn't one."""
++    return 'pm-task-' + call if CALL.fullmatch(call or '') else ''
++
++
++def in_main(sha, cwd, remote='origin'):
++    """main holds this commit (R2: git merge-base --is-ancestor)."""
++    git('fetch', '-q', remote, 'main', cwd=cwd)
++    return bool(sha) and subprocess.run(['git', 'merge-base', '--is-ancestor', sha, remote + '/main'], cwd=cwd, capture_output=True).returncode == 0
++
++
++def outside(paths):
++    """Pure: the paths a tools-only branch may not change (anything not under tools/ or .github/)."""
++    return sorted(p for p in paths if not p.startswith(TOOLING))
++
++
++def land_branch(call, gh, cwd='.', remote='origin'):
++    """A tools-only call's branch, landed on main. -> (landed, line, found): found False when the call left no such branch."""
++    b = call_branch(call)
++    if not b:
++        return False, 'no call id (%r)' % call, False
++    local = subprocess.run(['git', 'rev-parse', '-q', '--verify', 'refs/heads/' + b], cwd=cwd, capture_output=True, text=True)
++    tip = local.stdout.strip() if local.returncode == 0 else ''
++    if not tip:
++        git('fetch', '-q', remote, 'refs/heads/%s:refs/remotes/%s/%s' % (b, remote, b), cwd=cwd, check=False)
++        tip = git('rev-parse', '-q', '--verify', 'refs/remotes/%s/%s' % (remote, b), cwd=cwd, check=False)
++        if not tip:
++            return False, 'no branch %s' % b, False
++    if in_main(tip, cwd, remote):
++        return True, '%s is in main (%s)' % (b, tip), True
++    base = git('merge-base', remote + '/main', tip, cwd=cwd)
++    changed = changes(base, tip, cwd)
++    if not changed:
++        return False, 'the branch %s changes nothing' % b, True
++    bad = outside(changed)
++    if bad:
++        return False, 'the branch %s changes %s, outside tools/ and .github/: a site file goes through a release (send.py)' % (b, ', '.join(bad[:5])), True
++    git('push', '-q', remote, '%s:refs/heads/%s' % (tip, b), cwd=cwd)
++    pr = gh.pr_for_branch(b)
++    if pr is None:
++        ok, pr = gh.open_pr(b, 'Tooling %s' % b, 'Repository tooling only (%s), landed by tools/pm-task/land.py with no site release (#1136; decisions/0182 §2.1–2.2).'
++                            % ', '.join(sorted(changed)[:12]) + '\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)')
++        if not ok:
++            return False, 'the PR for branch %s could not be opened: %s' % (b, str(pr.get('message', ''))[:200]), True
++    n = pr['number']
++    cur = gh.pr(n)
++    if cur.get('state') == 'closed' and not cur.get('merged'):
++        return False, 'PR #%d was closed without merging' % n, True
++    if cur.get('mergeable') is False:
++        return False, 'PR #%d does not merge with main (tooling is never rebuilt by guess: apply it again on main)' % n, True
++    ok, res = gh.merge(n, cur.get('head', {}).get('sha', '') or tip)
++    if not (ok and res.get('merged')):
++        return False, 'PR #%d was not merged: %s' % (n, str(res.get('message', res))[:200]), True
++    if not in_main(tip, cwd, remote):
++        return False, 'PR #%d merged but main does not hold %s' % (n, tip), True
++    return True, '%s is in main (%s, PR #%d)' % (b, tip, n), True
++
++
+ def call_zip(moves, who):
+     """Pure: the zip the call named on its ticket (its last 'release' move in releases/queue-moves.json), or ''."""
+     z = ''
+@@ -234,9 +305,18 @@
+     if a.from_call:
+         z = call_zip(main_moves('.'), os.environ.get('AS', ''))
+         if not z:
+-            print('Nothing to land: this call named no zip on its ticket.')
+-            out(zip='', landed='', why='no zip named on the ticket')
+-            return 0
++            # #1136: a tools-only call names no zip; its branch pm-task-<call> is landed instead, when there is one
++            try:
++                ok, line, found = land_branch(os.environ.get('CALL', ''), GH(a.repo))
++            except (RuntimeError, subprocess.CalledProcessError) as e:
++                ok, line, found = False, str(e)[:300], True
++            if not found:
++                print('Nothing to land: this call named no zip on its ticket and left no branch %s.' % (call_branch(os.environ.get('CALL', '')) or 'pm-task-<call>'))
++                out(zip='', landed='', why='no zip named on the ticket')
++                return 0
++            print(('Landed: ' if ok else 'Refused: ') + line)
++            out(zip='', landed='yes' if ok else '', why=line)
++            return 0 if ok else 1
+     try:
+         ok, line = land(z, GH(a.repo))
+     except (RuntimeError, subprocess.CalledProcessError) as e:
+--- a/tools/pm-task/outcome.py
++++ b/tools/pm-task/outcome.py
+@@ -9,6 +9,9 @@
+ #628 (2026-12-10): an apply is "done" only when its zip reached main (releases/inbox/<zip> in main's history; land.py lands it):
+ call 21-261210163003 said done with PR #2175 unmerged. An apply that apply_draft.py refused only because the draft's fingerprint
+ no longer matches the live file is "stale": the site redrafts it on the live copy (DraftCheck::onStaleApply), no failure counted.
++#1136 (decisions/0182 §2.1–2.2, note of 2026-12-11): a tools-only apply names no zip; it is "done" only when main holds the commit of
++its branch pm-task-<call> (land.py's line, checked here against main again), and its line then ends "landed on main with no site
++release (<commit>)", which the site reads (DraftCheck::LANDED) and checks itself before it counts.
+ Help plan G17: a scope or collect call that recorded its one question ends "RESULT: question", posted "asked": its result, neither a
+ failure nor a help request (TaskCall::onAsked); the role the question names answers it.
+ """
+@@ -112,10 +115,23 @@
+     return ('Task call %s: %s · %s · run: %s' % (call, status, re.sub(r'\s+', ' ', line).strip(), url))[:4000]
+ 
+ 
+-def truth(kind, status, line, zipname, sha, why=''):
+-    """Pure: an apply is done only when its zip reached main; else failed, with why (#628: call 21-261210163003, PR #2175)."""
++LANDED = re.compile(r'^(pm-task-\d{1,9}-\d{12}) is in main \(([0-9a-f]{40})\b')
++
++
++def tools_commit(call, why, in_main):
++    """The commit a tools-only call landed, from land.py's line, only when it is this call's branch and main holds it (in_main(sha)); else ''."""
++    m = LANDED.match(why or '')
++    if not m or m.group(1) != 'pm-task-' + (call or ''):
++        return ''
++    return m.group(2) if in_main(m.group(2)) else ''
++
++
++def truth(kind, status, line, zipname, sha, why='', commit=''):
++    """Pure: an apply is done only when its zip reached main, or (tools-only, no zip) its commit did; else failed, with why (#628: call 21-261210163003, PR #2175)."""
+     if kind != 'apply' or status != 'done':
+         return status, line
++    if not zipname and commit:
++        return 'done', '%s · landed on main with no site release (%s)' % (line, commit)
+     if not zipname:
+         return 'failed', 'the session said pass but named no zip on the ticket (queue.py release): nothing reached releases/inbox · ' + line
+     if not sha:
+@@ -131,11 +147,11 @@
+     return status, '%s · %s is not in releases/inbox on main (%s)' % (line, zipname, why or 'its PR not merged')
+ 
+ 
+-def post_argv(env, landed=None):
+-    """landed: (zip, sha on main) for an apply, read from main by post; None reads nothing (a test, or not an apply)."""
++def post_argv(env, landed=None, commit=''):
++    """landed: (zip, sha on main) for an apply, read from main by post; None reads nothing (a test, or not an apply). commit: a tools-only call's commit on main."""
+     status, line = final(env.get('JOB_RESULT', ''), env.get('STATUS', ''), env.get('LINE', ''))
+     if landed is not None:
+-        status, line = truth(env.get('KIND', ''), status, line, landed[0], landed[1], env.get('LAND_WHY', ''))
++        status, line = truth(env.get('KIND', ''), status, line, landed[0], landed[1], env.get('LAND_WHY', ''), commit)
+         status, line = unlanded(env.get('KIND', ''), status, line, landed[0], landed[1], env.get('LAND_WHY', ''))
+     return ['python3', 'tools/page-audit/queue.py', 'record', env['TICKET'], 'outcome', '--as', env['AS'],
+             '--note', note(env['CALL'], status, line, env.get('RUN_URL', ''))]
+@@ -175,14 +191,17 @@
+         if check(dict(os.environ, KIND='apply', MAX_TURNS='1', MINUTES='1')):
+             sys.exit('Refused: no ticket or call to post to.')
+         landed = None
++        commit = ''
+         if os.environ.get('KIND') == 'apply':
+             try:
+                 z = land.call_zip(land.main_moves('.'), os.environ.get('AS', ''))
+                 landed = (z, land.on_main(z, '.') if z else '')
++                if not z:   # #1136: a tools-only call: land.py's line, and main read again here
++                    commit = tools_commit(os.environ.get('CALL', ''), os.environ.get('LAND_WHY', ''), lambda s: land.in_main(s, '.'))
+             except (RuntimeError, OSError) as e:
+                 landed = ('', '')
+                 os.environ['LAND_WHY'] = 'main unreadable: %s' % e
+-        return subprocess.call(post_argv(os.environ, landed))
++        return subprocess.call(post_argv(os.environ, landed, commit))
+     sys.exit(__doc__)
+ 
+ 
+--- a/tools/pm-task/test_apply_draft.py
++++ b/tools/pm-task/test_apply_draft.py
+@@ -69,5 +69,50 @@
+         self.assertIn('$after = 0;', got); self.assertIn('return $out ?? [];', got)
+ 
+ 
++
++class ToolsOnly(unittest.TestCase):
++    """#1136: a tools-only draft is applied onto this repository, in place; a mixed one is refused."""
++    PY = "KEEP = 400\n\ndef f():\n    return KEEP\n"
++
++    def setUp(self):
++        self.d = tempfile.mkdtemp()
++        os.makedirs(os.path.join(self.d, 'repo/tools/pm-task')); os.makedirs(os.path.join(self.d, 'mirror/sync-app/lib'))
++        open(os.path.join(self.d, 'repo/tools/pm-task/land.py'), 'w').write(self.PY)
++        open(os.path.join(self.d, 'mirror/sync-app/lib/S.php'), 'w').write(LIVE)
++
++    def run_it(self, text, args=None):
++        f = os.path.join(self.d, 'draft.md'); open(f, 'w').write(text)
++        repo = os.path.join(self.d, 'repo')
++        return A.main([f] + (args if args is not None else ['--repo', repo, '--out', repo]))
++
++    def test_applied_in_place(self):
++        rc = self.run_it(draft(sha(self.PY), [('    return KEEP', '    return KEEP + 1')], path='tools/pm-task/land.py'))
++        self.assertEqual(rc, 0)
++        self.assertIn('return KEEP + 1', open(os.path.join(self.d, 'repo/tools/pm-task/land.py')).read())
++
++    def test_new_workflow_file(self):
++        rc = self.run_it(draft('new', [('', 'name: x')], path='.github/workflows/x.yml'))
++        self.assertEqual(rc, 0); self.assertEqual(open(os.path.join(self.d, 'repo/.github/workflows/x.yml')).read(), 'name: x')
++
++    def test_stale_fingerprint_refused(self):
++        self.assertEqual(self.run_it(draft('0' * 16, [('    return KEEP', 'x')], path='tools/pm-task/land.py')), 1)
++        self.assertEqual(open(os.path.join(self.d, 'repo/tools/pm-task/land.py')).read(), self.PY)
++
++    def test_needs_repo(self):
++        self.assertEqual(self.run_it(draft(sha(self.PY), [('    return KEEP', 'x')], path='tools/pm-task/land.py'),
++                                     ['--mirror', os.path.join(self.d, 'mirror'), '--out', os.path.join(self.d, 'out')]), 1)
++
++    def test_mixed_refused_nothing_written(self):
++        text = ('PLAN:\n- x\n\nFILES:\ntools/pm-task/land.py @ %s\napp/lib/S.php @ %s\n\nCHANGES:\n=== tools/pm-task/land.py ===\n'
++                '<<<<<<< OLD\n    return KEEP\n=======\n    return 1\n>>>>>>> NEW\n' % (sha(self.PY), sha(LIVE)))
++        rc = self.run_it(text, ['--repo', os.path.join(self.d, 'repo'), '--mirror', os.path.join(self.d, 'mirror'), '--out', os.path.join(self.d, 'repo')])
++        self.assertEqual(rc, 1); self.assertEqual(open(os.path.join(self.d, 'repo/tools/pm-task/land.py')).read(), self.PY)
++
++    def test_path_out_of_tooling_refused(self):
++        self.assertEqual(self.run_it(draft('new', [('', 'x')], path='tools/../CLAUDE.md')), 1)
++        self.assertEqual(self.run_it(draft('new', [('', 'x')], path='decisions/0001.md')), 1)
++        self.assertEqual(A.kind({'tools/a.py': 'new'}), 'tools'); self.assertEqual(A.kind({'app/a.php': 'new'}), 'site')
++        self.assertEqual(A.kind({'tools/a.py': 'new', 'app/a.php': 'new'}), 'mixed'); self.assertEqual(A.kind({'x/a': 'new'}), 'other')
++
+ if __name__ == '__main__':
+     unittest.main()
+--- a/tools/pm-task/test_land.py
++++ b/tools/pm-task/test_land.py
+@@ -146,6 +146,67 @@
+         self.assertFalse(land.land('../x', FakeGH(self.origin, ''), self.job)[0])
+ 
+ 
++class ToolsOnly(unittest.TestCase):
++    """#1136 (decisions/0182 §2.1–2.2, note of 2026-12-11): a tools-only call's branch pm-task-<call>, landed with no zip."""
++    CALL = '1032-261211160000'
++
++    def setUp(self):
++        Land.setUp(self)
++
++    def tearDown(self):
++        shutil.rmtree(self.tmp)
++
++    def work(self, files):
++        sh(self.job, 'git', 'checkout', '-q', '-b', 'pm-task-' + self.CALL)
++        for p, t in files.items():
++            write(self.job, p, t)
++        commit(self.job, '#1032: tooling')
++        return sh(self.job, 'git', 'rev-parse', 'HEAD')
++
++    def gh(self):
++        g = FakeGH(self.origin, ''); g.pr_for_branch = lambda b: None
++        return g
++
++    def test_tooling_branch_lands_and_names_its_commit(self):
++        tip = self.work({'tools/pm-task/x.py': 'print(1)\n', '.github/labeler.yml': 'a: b\n'})
++        gh = self.gh()
++        ok, line, found = land.land_branch(self.CALL, gh, self.job)
++        self.assertTrue(ok, line); self.assertTrue(found)
++        self.assertEqual(gh.opened, ['pm-task-' + self.CALL])
++        self.assertIn('pm-task-%s is in main (%s' % (self.CALL, tip), line)
++        self.assertTrue(land.in_main(tip, self.job))
++        self.assertEqual(sh(self.job, 'git', 'show', 'origin/main:tools/pm-task/x.py'), 'print(1)')
++        # twice: already in main, nothing opened again
++        gh2 = self.gh(); ok, line, _ = land.land_branch(self.CALL, gh2, self.job)
++        self.assertTrue(ok); self.assertEqual(gh2.opened, [])
++
++    def test_a_site_or_other_file_is_refused_and_nothing_lands(self):
++        tip = self.work({'tools/pm-task/x.py': 'print(1)\n', 'notes.md': 'changed\n', 'app/lib/X.php': '<?php\n'})
++        gh = self.gh()
++        ok, line, found = land.land_branch(self.CALL, gh, self.job)
++        self.assertFalse(ok); self.assertTrue(found)
++        self.assertIn('outside tools/ and .github/', line); self.assertIn('app/lib/X.php', line); self.assertIn('notes.md', line)
++        self.assertEqual(gh.opened, []); self.assertFalse(land.in_main(tip, self.job))
++
++    def test_no_branch_is_not_found(self):
++        ok, line, found = land.land_branch(self.CALL, self.gh(), self.job)
++        self.assertFalse(ok); self.assertFalse(found)
++        self.assertEqual(land.land_branch('x; rm', self.gh(), self.job)[2], False)
++
++    def test_a_branch_that_does_not_merge_is_refused_never_rebuilt(self):
++        write(self.seed, 'tools/pm-task/x.py', 'print(0)\n'); commit(self.seed, 'x'); sh(self.seed, 'git', 'push', '-q', 'origin', 'HEAD:main')
++        sh(self.job, 'git', 'pull', '-q', 'origin', 'main')
++        tip = self.work({'tools/pm-task/x.py': 'print(1)\n'})
++        write(self.seed, 'tools/pm-task/x.py', 'print(2)\n'); commit(self.seed, 'main moves'); sh(self.seed, 'git', 'push', '-q', 'origin', 'HEAD:main')
++        ok, line, found = land.land_branch(self.CALL, self.gh(), self.job)
++        self.assertFalse(ok); self.assertIn('does not merge with main', line); self.assertFalse(land.in_main(tip, self.job))
++
++    def test_pure(self):
++        self.assertEqual(land.call_branch('1032-261211160000'), 'pm-task-1032-261211160000')
++        self.assertEqual(land.call_branch('main'), '')
++        self.assertEqual(land.outside(['tools/a.py', '.github/workflows/x.yml', 'toolsx/a', 'website/a.php']), ['toolsx/a', 'website/a.php'])
++
++
+ class Pure(unittest.TestCase):
+     def test_generated(self):
+         self.assertTrue(land.generated('deliveries/README.md', 'v21'))
+--- a/tools/pm-task/test_outcome.py
++++ b/tools/pm-task/test_outcome.py
+@@ -175,5 +175,33 @@
+         self.assertEqual(o.verdict(msgs), ('done', 'ok (cost $1.23)'))
+ 
+ 
++
++class ToolsOnly(unittest.TestCase):
++    """#1136: a tools-only apply is done only when main holds its branch's commit."""
++    SHA = 'a' * 40
++    WHY = 'pm-task-1032-261211160000 is in main (%s, PR #9)' % ('a' * 40)
++
++    def test_commit_only_for_this_calls_branch_and_only_when_main_holds_it(self):
++        self.assertEqual(o.tools_commit('1032-261211160000', self.WHY, lambda s: True), self.SHA)
++        self.assertEqual(o.tools_commit('1032-261211160000', self.WHY, lambda s: False), '')
++        self.assertEqual(o.tools_commit('7-261211160000', self.WHY, lambda s: True), '')
++        self.assertEqual(o.tools_commit('1032-261211160000', 'v.zip is in main (abc)', lambda s: True), '')
++        self.assertEqual(o.tools_commit('1032-261211160000', '', lambda s: True), '')
++
++    def test_truth(self):
++        st, line = o.truth('apply', 'done', 'tests pass', '', '', self.WHY, self.SHA)
++        self.assertEqual(st, 'done'); self.assertTrue(line.endswith('landed on main with no site release (%s)' % self.SHA))
++        st, line = o.truth('apply', 'done', 'tests pass', '', '', 'the branch changes app/x.php, outside tools/ and .github/', '')
++        self.assertEqual(st, 'failed'); self.assertIn('named no zip on the ticket', line)
++        self.assertEqual(o.truth('apply', 'failed', 'x', '', '', self.WHY, self.SHA), ('failed', 'x'))
++        self.assertEqual(o.truth('verify', 'done', 'x', '', '', self.WHY, self.SHA), ('done', 'x'))
++        st, line = o.truth('apply', 'done', 'ok', 'v.zip', 'abc123', '', self.SHA)   # a zip named: the release path, as before
++        self.assertEqual(st, 'done'); self.assertIn('v.zip reached releases/inbox on main', line)
++
++    def test_post_argv(self):
++        env = {'TICKET': '1032', 'KIND': 'apply', 'CALL': '1032-261211160000', 'AS': 'PM task call (1032-261211160000)', 'JOB_RESULT': 'success', 'STATUS': 'done', 'LINE': 'ok', 'LAND_WHY': self.WHY}
++        self.assertIn('Task call 1032-261211160000: done · ok · landed on main with no site release (%s)' % self.SHA, o.post_argv(env, ('', ''), self.SHA)[-1])
++        self.assertIn(': failed · ', o.post_argv(env, ('', ''), '')[-1])
++
+ if __name__ == '__main__':
+     unittest.main()
+--- a/tools/page-audit/queue.py
++++ b/tools/page-audit/queue.py
+@@ -243,8 +243,10 @@
+         if a.scope is None and a.brief is None:
+             raise SystemExit('A plan move says --scope "<the site files it touches>" or --brief "<its build brief>", or both.')
+         if a.scope is not None:
+-            if not re.search(r'(?<![\w/])(app|website|trvgo)/[\w./-]+', a.scope):
+-                raise SystemExit('A scope names the site files it touches: app/…, website/… or trvgo/… paths.')
++            # #1136 (decisions/0182 §2.1–2.2, note of 2026-12-11): a fix to this repository's own tooling that touches no site file names
++            # its tools/… or .github/… files; the site drafts them from this repository and its apply lands on main with no site release
++            if not re.search(r'(?<![\w/])(app|website|trvgo|tools|\.github)/[\w./-]+', a.scope):
++                raise SystemExit('A scope names the site files it touches (app/…, website/… or trvgo/… paths) or, for a tools-only fix, its tools/… or .github/… files.')
+             m['scope'] = a.scope.strip()[:4000]
+         if a.brief is not None:
+             if not a.brief.strip():
+--- a/tools/batch-tests/planstep_test.php
++++ b/tools/batch-tests/planstep_test.php
+@@ -75,8 +75,8 @@
+ $t('a task call that is not the ticket\'s running collect call is refused', str_contains($r, 'refused') && trim((string) $task($cid)['in_scope']) === '', $r);
+ $r = $mv(2, ['session' => $ocall['as'], 'id' => $cid, 'scope' => 'app/lib/Foo.php']);
+ $t('… nor may another ticket\'s collect call set it', str_contains($r, 'refused'), $r);
+-$r = $mv(3, ['session' => $call['as'], 'id' => $cid, 'scope' => 'tools/x.py, releases/y.json']);
+-$t('a scope naming no file of the site is refused, nothing written, the ask still open', str_contains($r, 'refused') && str_contains($r, 'none named') && $open($cid) === 1, $r);
++$r = $mv(3, ['session' => $call['as'], 'id' => $cid, 'scope' => 'workers/x.py, releases/y.json']);   // #1136: tools/ and .github/ files are a tools-only plan now (tools/pipeline-repairs-tests/tools-only.php)
++$t('a scope naming no file of the site (and none of the repository\'s tooling) is refused, nothing written, the ask still open', str_contains($r, 'refused') && str_contains($r, 'none named') && $open($cid) === 1, $r);
+ $r = $mv(4, ['session' => $call['as'], 'id' => $cid, 'scope' => "app/lib/Foo.php\nwebsite/admin/x.php", 'build_brief' => "Foo::a(): compare the collation.\nTest: tools/x."]);
+ $tk = $task($cid);
+ $t('the running collect call sets scope and brief', str_contains($r, 'Plan set: scope app/lib/Foo.php, website/admin/x.php; build brief') && $tk['in_scope'] === "app/lib/Foo.php\nwebsite/admin/x.php" && $tk['build_brief'] === "Foo::a(): compare the collation.\nTest: tools/x.", $r);
+--- a/tools/batch-tests/draftcheck_test.php
++++ b/tools/batch-tests/draftcheck_test.php
+@@ -42,7 +42,7 @@
+ ok(!str_contains($p, 'Why (its words):') && !str_contains($p, "\nSource:"), 'G13: … and nothing when the ticket has neither');
+ ok(str_contains(DraftCheck::formatWords(), 'PLAN:') && str_contains(DraftCheck::formatWords(), '<<<<<<< OLD'), 'the format is told');
+ foreach ([['build_brief', '', 'a Brief'], ['done_when', '  ', 'Done when']] as [$k, $v, $m]) { $e = DraftCheck::collect([$k => $v] + $t, ['app/lib/Foo.php']); ok($e['why'] !== '' && str_contains($e['why'], $m) && !$e['retry'] && !$e['files'], "no draft without $m"); }
+-ok(str_contains(DraftCheck::collect($t, [])['why'], 'names no file') && str_contains(DraftCheck::collect($t, ['tools/x.py', 'releases/a.json'])['why'], 'names no file'), 'no draft with no site file in the plan');
++ok(str_contains(DraftCheck::collect($t, [])['why'], 'names no file') && str_contains(DraftCheck::collect($t, ['workers/x.py', 'releases/a.json'])['why'], 'names no file'), 'no draft with no site file (and no repository tooling: #1136) in the plan');
+ $room = DraftCheck::room();
+ ok($room === 1000000 - 8000 && DraftCheck::DRAFT_MODEL === 'claude-sonnet-5-5', 'a draft\'s room is its model\'s context window (1M tokens, the Models API) less its answer\'s 8000 tokens, counted in bytes (a token is at least a byte)');
+ $files['app/admin/mid.php'] = "<?php\n" . str_repeat("// a 400 KB file, larger than the old 160 KB gate ...........................\n", 5000);
+--- a/tools/batch-tests/test_queue_plan.py
++++ b/tools/batch-tests/test_queue_plan.py
+@@ -43,10 +43,15 @@
+         self.assertNotIn('scope', run('plan', '372', '--brief', 'Only the brief.'))
+ 
+     def test_refusals(self):
+-        for argv in (['plan', '372'], ['plan', '372', '--scope', 'tools/x.py'], ['plan', '372', '--brief', '  '], ['plan', '999', '--scope', 'app/lib/A.php']):
++        for argv in (['plan', '372'], ['plan', '372', '--scope', 'workers/x.py'], ['plan', '372', '--brief', '  '], ['plan', '999', '--scope', 'app/lib/A.php']):
+             with self.assertRaises(SystemExit, msg=argv):
+                 run(*argv)
+ 
++    def test_tools_only_scope(self):
++        # #1136 (decisions/0182 §2.1–2.2, note of 2026-12-11): a fix to the repository's own tooling names its tools/ or .github/ files
++        m = run('plan', '372', '--scope', 'tools/pm-task/land.py, .github/workflows/pm-task.yml')
++        self.assertEqual(m['scope'], 'tools/pm-task/land.py, .github/workflows/pm-task.yml')
++
+ 
+ if __name__ == '__main__':
+     unittest.main()

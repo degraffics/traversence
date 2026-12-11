@@ -1,0 +1,188 @@
+--- a/app/lib/GaugeTasks.php
++++ b/app/lib/GaugeTasks.php
+@@ -660,10 +660,25 @@
+      * once its release is named; Implementation → Confirmation once that release is live; Confirmation → Done once every step
+      * is confirmed (a task with no steps is Done at once, as before). A Resolution closes once its precedent ticket is done.
+      * A task from before the stages (stage empty) is done when its release is live, as #281 said.
++     * #1136 (handoffs/pipeline-map-2026-12-11.md): a ticket whose own named release was withdrawn goes back to Building, its release
++     * cleared, with which release and why (S8, order 13: #149 and #169 sat at Implementation since Dec 2–3); when a fixed build replaced
++     * the withdrawn one, the ticket names that build instead. A tools-only ticket (its plan names repository tooling and no site file:
++     * S14, order 4; decisions/0182 §2.1–2.2, note of 2026-12-11) has no release to name: its evidence is its change on main, recorded
++     * by the Project Manager ("Landed on main: <commit>"); with it the ticket leaves Building, and it is Done once every step is
++     * confirmed or, with no steps, its verify call passed (decisions/0182 Settled 7: a stage moves only on evidence).
+      */
+     private static function advance(PDO $pdo, array $r, string $rel, bool $live): array
+     {
+         $tk = (string) ($r['ticket'] ?? 'work'); $sg = (string) ($r['stage'] ?? '');
++        // its own named release withdrawn (never a pickup's, which isn't the ticket's to clear): back to Building, or on to the build that replaced it
++        if ($tk === 'work' && in_array($sg, ['building', 'implementation'], true) && $rel !== '' && !$live && (string) $r['rel'] === $rel && ($w = self::relWithdrawn($pdo, $rel)) !== null) {
++            $r = self::relGone($pdo, $r, $w); $rel = (string) $r['rel']; $sg = (string) $r['stage']; $live = $rel !== '' && $w['live'];
++        }
++        $landed = $tk === 'work' && $rel === '' && in_array($sg, ['building', 'confirmation'], true) ? self::landedOnMain($pdo, $r) : '';   // a tools-only ticket's evidence
++        // a landing GitHub didn't confirm when its call ended: asked again here, at most once a backstop (TaskCall::confirmLanding)
++        if ($landed === '' && $tk === 'work' && $sg === 'building' && $rel === '' && (str_contains((string) ($r['in_scope'] ?? ''), 'tools/') || str_contains((string) ($r['in_scope'] ?? ''), '.github/'))) {
++            try { require_once __DIR__ . '/TaskCall.php'; if (TaskCall::confirmLanding($pdo, (int) $r['id'])) { $r = self::task($pdo, (int) $r['id']) ?? $r; $sg = (string) ($r['stage'] ?? ''); $landed = self::landedOnMain($pdo, $r); } } catch (Throwable $x) { error_log('confirm landing #' . $r['id'] . ': ' . $x->getMessage()); }
++        }
+         $done = function (string $how) use ($pdo, &$r) {
+             $pdo->prepare('UPDATE control_gauge_tasks SET cleared_at = UTC_TIMESTAMP(), done_how = ? WHERE id = ? AND cleared_at IS NULL')->execute([mb_substr($how, 0, 255), (int) $r['id']]);
+             $r['cleared_at'] = gmdate('Y-m-d H:i:s'); $r['done_how'] = $how;
+@@ -672,23 +687,33 @@
+         if ($tk === 'work') {
+             if ($sg === '') { if ($live) $done('Done: ' . $rel . ' is live'); return $r; }
+             if ($sg === 'building' && $rel !== '') { self::setStage($pdo, $r, 'implementation', 'the system', 'its release is named: ' . $rel); $r['stage'] = $sg = 'implementation'; }
++            // a record's own event may have read the queue and moved it already: its stage is read again before this move
++            if ($sg === 'building' && $rel === '' && $landed !== '' && ($now = self::task($pdo, (int) $r['id'])) && (string) $now['stage'] !== 'building') { $r = $now; $sg = (string) $r['stage']; }
++            if ($sg === 'building' && $rel === '' && $landed !== '') {   // #1136: no site release to name or to go live; on main is its Live
++                self::setStage($pdo, $r, 'implementation', 'the system', 'its change is on main (' . $landed . '): repository tooling only, no site release to name'); $r['stage'] = 'implementation';
++                self::setStage($pdo, $r, 'confirmation', 'the system', 'on main (' . $landed . ') is where repository tooling runs: nothing waits on a release going live'); $r['stage'] = $sg = 'confirmation'; $r['stage_at'] = gmdate('Y-m-d H:i:s');
++                try { require_once __DIR__ . '/TaskCall.php'; TaskCall::onLive($pdo, (int) $r['id']); } catch (Throwable $x) { error_log('verify on landed #' . $r['id'] . ': ' . $x->getMessage()); }
++            }
+             if ($sg === 'implementation' && $live) {
+                 self::setStage($pdo, $r, 'confirmation', 'the system', $rel . ' is live'); $r['stage'] = $sg = 'confirmation';
+                 try { require_once __DIR__ . '/TaskCall.php'; TaskCall::onLive($pdo, (int) $r['id']); } catch (Throwable $x) { error_log('verify on live #' . $r['id'] . ': ' . $x->getMessage()); }   // #628 item 1: Live → the verify call at once
+             }
+             if ($sg === 'confirmation') {
+                 $steps = self::steps($pdo, (int) $r['id']); $open = count(array_filter($steps, fn ($s) => $s['done_at'] === null));
+-                // Done only on evidence (decisions/0182 Settled 7): a named release also needs its byte-check recorded
++                // Done only on evidence (decisions/0182 Settled 7): a named release also needs its byte-check recorded; a tools-only
++                // ticket (no release; its change landed on main) its steps confirmed by a person or, with none, its verify call's pass
++                $evid = $rel !== '' ? self::pmByteChecked($pdo, (int) $r['id']) : ($landed === '' || $steps || self::verifyPassed($pdo, $r));
+                 // not done yet and no verify call since it reached Confirmation (its Live event passed before it could start one, as #367's
+                 // did when its release was named after the publish): the verify call starts now, once per Confirmation (R38: on the event, not a timer)
+-                if (!($open === 0 && ($rel === '' || self::pmByteChecked($pdo, (int) $r['id'])))) {
++                if (!($open === 0 && $evid)) {
+                     try {
+                         $st = $pdo->prepare("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = ? AND kind = 'decision' AND (body LIKE 'Called a task session (verify%' OR body LIKE 'Verify call not started%') AND at >= ?");
+                         $st->execute([(int) $r['id'], (string) ($r['stage_at'] ?? '1970-01-01 00:00:00')]);
+                         if ((int) $st->fetchColumn() === 0) { require_once __DIR__ . '/TaskCall.php'; TaskCall::onLive($pdo, (int) $r['id']); }
+                     } catch (Throwable $x) { error_log('verify at confirmation #' . $r['id'] . ': ' . $x->getMessage()); }
+                 }
+-                if ($open === 0 && ($rel === '' || self::pmByteChecked($pdo, (int) $r['id']))) $done($steps ? 'Done: ' . ($rel !== '' ? $rel . ' is live, byte-checked, and ' : '') . 'every step is confirmed' : 'Done: ' . ($rel !== '' ? $rel . ' is live and byte-checked' : 'confirmed'));
++                if ($open === 0 && $evid) $done($steps ? 'Done: ' . ($rel !== '' ? $rel . ' is live, byte-checked, and ' : ($landed !== '' ? 'its change is on main (' . $landed . '), and ' : '')) . 'every step is confirmed'
++                    : 'Done: ' . ($rel !== '' ? $rel . ' is live and byte-checked' : ($landed !== '' ? 'its change is on main (' . $landed . ') and its verify call passed' : 'confirmed')));
+             }
+         } elseif ($tk === 'audit' && $sg === 'confirmed') {
+             $st = $pdo->prepare("SELECT id FROM control_gauge_tasks WHERE parent_id = ? AND cleared_at IS NOT NULL AND undone_at IS NULL LIMIT 1"); $st->execute([(int) $r['id']]);
+@@ -700,6 +725,122 @@
+         return $r;
+     }
+ 
++    // ---- #1136: a withdrawn release, and a tools-only ticket's evidence (pipeline map 2026-12-11: S8/order 13, S14/order 4) -------------
++
++    /**
++     * Was the release a ticket names withdrawn? The newest release by that zip name decides (a resend under the same name is a release
++     * in flight: null). ['id', 'zip', 'why' (its record's last line), 'next' (the zip of the fixed build that replaced it: "replaces" in
++     * its release.json, Releases::replaceEarlier, followed while that one was replaced too; '' when none stands), 'next_id', 'live'
++     * (that build is live)], or null when it wasn't withdrawn or the releases can't be read.
++     */
++    public static function relWithdrawn(PDO $pdo, string $rel): ?array
++    {
++        if ($rel === '') return null;
++        try {
++            $st = $pdo->prepare('SELECT id, zip_name, state, log FROM site_releases WHERE zip_name = ? ORDER BY id DESC LIMIT 1'); $st->execute([$rel]);
++            $x = $st->fetch(PDO::FETCH_ASSOC);
++            if (!$x || (string) $x['state'] !== 'withdrawn') return null;
++            $last = function (array $row): string { $l = json_decode((string) ($row['log'] ?? ''), true); $e = is_array($l) && $l ? end($l) : null; return is_array($e) ? trim((string) ($e['msg'] ?? '')) : ''; };
++            $out = ['id' => (int) $x['id'], 'zip' => (string) $x['zip_name'], 'why' => $last($x), 'next' => '', 'next_id' => 0, 'live' => false];
++            $by = $pdo->prepare('SELECT id, zip_name, state, log FROM site_releases WHERE id = ?'); $cur = $x;
++            for ($i = 0; $i < 5 && preg_match('/^Replaced by release #(\d+)\b/', $last($cur), $m); $i++) {   // at most 5 fixed builds in a row are followed: decisions/0182 Settled 7 (reconcile against the releases' own records); a longer chain is left as withdrawn, never guessed
++                $by->execute([(int) $m[1]]); $n = $by->fetch(PDO::FETCH_ASSOC); if (!$n) break;
++                if ((string) $n['state'] !== 'withdrawn') { $out['next'] = (string) $n['zip_name']; $out['next_id'] = (int) $n['id']; $out['live'] = (string) $n['state'] === 'live'; break; }
++                $cur = $n;
++            }
++            if ($out['next'] === $out['zip']) return null;   // the fixed build carries the same name: the ticket already names it
++            return $out;
++        } catch (Throwable $x) { return null; }
++    }
++
++    /**
++     * A ticket whose own named release was withdrawn ($w: relWithdrawn): it names the fixed build that replaced it, or goes back to
++     * Building with its release cleared; either way its History and its record say which release and why. The way back: name a release
++     * again (queue.py release <id> <zip>). Returns the row as it is now. Never throws.
++     */
++    private static function relGone(PDO $pdo, array $r, array $w): array
++    {
++        $id = (int) $r['id']; $zip = (string) $w['zip']; $what = $zip . ' (release #' . (int) $w['id'] . ')'; $why = $w['why'] !== '' ? mb_strimwidth((string) $w['why'], 0, 220, '…') : 'no reason in its record';
++        try {
++            $u = $pdo->prepare('UPDATE control_gauge_tasks SET rel = ? WHERE id = ? AND rel = ? AND cleared_at IS NULL AND undone_at IS NULL'); $u->execute([(string) $w['next'], $id, $zip]);
++            if ($u->rowCount() !== 1) return $r;   // named anew meanwhile, or closed: nothing to do
++            $r['rel'] = (string) $w['next'];
++            if ($w['next'] !== '') {
++                $line = 'its release ' . $what . ' was withdrawn: replaced by release #' . (int) $w['next_id'] . ' (' . $w['next'] . '), a fixed build. The ticket names ' . $w['next'] . ' now';
++                ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' being fixed in ' . $w['next'] . ': ' . $line, 'the system');
++            } else {
++                $line = 'its release ' . $what . ' was withdrawn: ' . $why;
++                if ((string) $r['stage'] === 'implementation') { self::setStage($pdo, $r, 'building', 'the system', mb_substr($line, 0, 400)); $r['stage'] = 'building'; $r['stage_at'] = gmdate('Y-m-d H:i:s'); }
++                else ControlLog::add($pdo, 'control', '', 'Task #' . $id . ' release cleared: ' . mb_substr($line, 0, 340), 'the system');
++                $line .= '. Back at Building with no release named: a fixed build, named on the ticket, moves it on. To put it back: queue.py release ' . $id . ' ' . $zip;
++            }
++            if (is_file(__DIR__ . '/QueueDispatch.php')) { require_once __DIR__ . '/QueueDispatch.php'; QueueDispatch::record($pdo, $id, QueueDispatch::pm($pdo), 'decision', mb_substr('Release withdrawn: ' . $line . ' (#1136; a withdrawn release never holds a ticket at Implementation).', 0, 1200), 'project-manager'); }
++        } catch (Throwable $x) { error_log('withdrawn release #' . $id . ': ' . $x->getMessage()); }
++        return $r;
++    }
++
++    /**
++     * The withdrawal's own event (Releases::withdrawAs, R38): every open ticket at Building or Implementation that names this zip is
++     * read at once (the queue's read is the catch-up for any the event missed, as #149 and #169). Returns how many changed. Never throws.
++     */
++    public static function onReleaseWithdrawn(PDO $pdo, string $zip): int
++    {
++        $n = 0;
++        try {
++            if ($zip === '' || ($w = self::relWithdrawn($pdo, $zip)) === null) return 0;
++            self::ensure($pdo);
++            $st = $pdo->prepare("SELECT * FROM control_gauge_tasks WHERE kind = 'fix' AND rel = ? AND cleared_at IS NULL AND undone_at IS NULL AND COALESCE(ticket, 'work') = 'work' AND stage IN ('building', 'implementation') ORDER BY id");
++            $st->execute([$zip]);
++            foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) { self::relGone($pdo, $r, $w); $a = self::task($pdo, (int) $r['id']); if ($a && (string) $a['rel'] !== $zip) $n++; }   // read again: a move's own event may have read the queue and moved the next one already
++        } catch (Throwable $x) { error_log('release withdrawn (' . $zip . '): ' . $x->getMessage()); }
++        return $n;
++    }
++
++    /**
++     * A tools-only ticket's evidence (decisions/0182 Settled 7; §2.1–2.2 note of 2026-12-11): the commit of the Project Manager's "Landed
++     * on main: <commit>" record (a system role's, never a session's or a call's own: TaskCall::landed writes it once the site itself saw the commit in main), made since the ticket last
++     * came to Building. '' when none. A ticket that names a release never reads it.
++     */
++    public static function landedOnMain(PDO $pdo, array $r): string
++    {
++        try {
++            $plan = (string) ($r['in_scope'] ?? '') . "\n" . (string) ($r['build_brief'] ?? '');
++            if ((!str_contains($plan, 'tools/') && !str_contains($plan, '.github/')) || !is_file(__DIR__ . '/DraftCheck.php')) return '';   // no tooling named: no read (the queue's read asks this of every ticket)
++            require_once __DIR__ . '/DraftCheck.php';
++            $st = $pdo->prepare("SELECT s.body FROM control_ticket_sessions s WHERE s.task_id = ? AND s.kind = 'release' AND s.session LIKE 'system · %' AND s.body LIKE ?
++                AND s.at >= COALESCE((SELECT MAX(m.at) FROM control_gauge_task_moves m WHERE m.task_id = s.task_id AND m.to_stage = 'building'), '1970-01-01') ORDER BY s.id DESC LIMIT 1");
++            $st->execute([(int) $r['id'], DraftCheck::ON_MAIN . '%']);
++            return preg_match('/^' . preg_quote(DraftCheck::ON_MAIN, '/') . '([0-9a-f]{7,40})\b/', (string) $st->fetchColumn(), $m) ? $m[1] : '';
++        } catch (Throwable $x) { return ''; }
++    }
++
++    /** A verify call made since the ticket reached Confirmation ended "done" (its outcome, posted by the job). Unreadable: no. */
++    private static function verifyPassed(PDO $pdo, array $r): bool
++    {
++        try {
++            $st = $pdo->prepare("SELECT body FROM control_ticket_sessions WHERE task_id = ? AND kind = 'decision' AND body LIKE 'Called a task session (verify, call %' AND at >= ? ORDER BY id DESC");
++            $st->execute([(int) $r['id'], (string) (($r['stage_at'] ?? '') ?: '1970-01-01 00:00:00')]);
++            $o = $pdo->prepare("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = ? AND kind = 'outcome' AND session = ? AND body LIKE ?");
++            foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $b) {
++                if (!preg_match('/^Called a task session \(verify, call ([0-9-]+)\)/', (string) $b, $m)) continue;
++                $o->execute([(int) $r['id'], 'PM task call (' . $m[1] . ')', 'Task call ' . $m[1] . ': done%']);
++                if ((int) $o->fetchColumn() > 0) return true;
++            }
++        } catch (Throwable $x) {}
++        return false;
++    }
++
++    /** One ticket's own moves read now, on its event (a landing recorded, R38), as the queue's read does for every ticket. Never throws. */
++    public static function advanceOne(PDO $pdo, int $id): void
++    {
++        try {
++            $r = self::task($pdo, $id); if (!$r || $r['cleared_at'] !== null || $r['undone_at'] !== null) return;
++            $rel = (string) $r['rel']; $live = false;
++            if ($rel !== '') { try { $st = $pdo->prepare("SELECT 1 FROM site_releases WHERE state = 'live' AND zip_name = ? LIMIT 1"); $st->execute([$rel]); $live = (bool) $st->fetchColumn(); } catch (Throwable $x) {} }
++            self::advance($pdo, $r, $rel, $live);
++        } catch (Throwable $x) { error_log('advance #' . $id . ': ' . $x->getMessage()); }
++    }
++
+     /** "No decision applies" (the Planning gate's other answer): kept as a decision row 'none', detached with ✎ like any other. */
+     public static function noDecision(PDO $pdo, int $id, string $who, string $tz = ''): string
+     {

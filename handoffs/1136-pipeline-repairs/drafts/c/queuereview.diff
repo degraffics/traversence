@@ -1,0 +1,157 @@
+--- a/app/lib/QueueReview.php
++++ b/app/lib/QueueReview.php
+@@ -13,12 +13,20 @@
+ //   Retired: when #N is done, its consolidated tickets are retired (retired_at): hidden from every list, never deleted;
+ //     their rows, History and records stay (R3; item 9 learns from them). Undo (unretire) puts one back open.
+ // No numbers of its own: what to pause and what replaces what come from the CEO's recorded review on #618 (queue moves).
++// The meta-ticket loop's cleanup (#1136; handoffs/pipeline-map-2026-12-11.md §3 S7, §5 order 10: "consolidate the … meta tickets into
++//   their roots (QueueReview's consolidate, with Undo)"): consolidateMeta() closes, once, the open tickets about a ticket that the loop
++//   made (an Unstick or privacy-check ticket whose subject is itself one; an Unstick ticket whose ticket is closed), each consolidated
++//   into its root with why in its History, a copy of the tables first, recorded step by step in control_queue_apply as the reviewed
++//   apply is, so its Undo is the same one (undoApply; queue.py undo-review <ticket> meta-1136). A privacy and 0066 check of a real
++//   ticket is never closed (decisions/0066; CLAUDE.md R33), nor an Unstick of a real ticket still open (its stall's first step).
+ declare(strict_types=1);
+ 
+ final class QueueReview
+ {
+     public const BY = 'system · the queue review (#618)';
+     public const PREFIX = 'Consolidated into #';
++    /** Who the meta tickets' cleanup acts as (#1136): the Project Manager's own cleanup, by code (map order 10: "the PM, with Undo, as #618's review"). */
++    public const META_BY = 'system · the meta tickets\' cleanup (#1136)';
+     /** True while the review's apply runs (release 2): a ticket it dispatches gets its gate, not an agent step; the Team's backstop picks after, in item 8's order. */
+     public static bool $applying = false;
+     private static bool $ready = false;
+@@ -59,7 +67,7 @@
+             $last = function (string $like) use ($pdo, $id): int { $st = $pdo->prepare("SELECT COALESCE(MAX(id), 0) FROM control_ticket_sessions WHERE task_id = ? AND kind = 'decision' AND body LIKE ?"); $st->execute([$id, $like]); return (int) $st->fetchColumn(); };
+             $pass = $last(DraftCheck::PREFIX . 'pass%'); $chk = $last(DraftCheck::PREFIX . '%'); $rev = $last(DraftCheck::REVIEW . '%');
+             if ($pass > 0 && $pass === $chk && $rev < $pass) return 'in the draft loop: waiting for the CEO\'s review';
+-            if ($last(DraftCheck::PLAN . '%') > 0 && trim((string) ($r['in_scope'] ?? '')) !== '' && DraftCheck::sitePaths((string) $r['in_scope'])) return 'in the draft loop: planned with its files';
++            if ($last(DraftCheck::PLAN . '%') > 0 && trim((string) ($r['in_scope'] ?? '')) !== '' && DraftCheck::planPaths((string) $r['in_scope'])) return 'in the draft loop: planned with its files';   // its site files, or a tools-only plan's tooling files (#1136)
+         } catch (Throwable $x) {}
+         return '';
+     }
+@@ -396,6 +404,124 @@
+         return $n;
+     }
+ 
++    // ---- #1136: the meta-ticket loop's cleanup (pipeline map 2026-12-11, S7 and order 10) -----------------------------------
++
++    /** The cleanup's key in control_queue_apply (its Undo: queue.py undo-review 1136 meta-1136 → undoApply). */
++    public const META_KEY = 'meta-1136';
++    public const META_TICKET = 1136;
++    /** How far a chain of tickets about tickets is walked up to its root (the loop reached 7; a guard against a cycle, not a limit on work). */
++    private const META_WALK = 40;   // decisions/0182 Settled 7 (reconcile against reality): a walk that can't end stops, the ticket is kept
++
++    /**
++     * Pure: what the cleanup does with one open ticket about a ticket. $chain: its ancestors by parent_id, nearest first, each
++     * ['id', 'meta' ('unstick'|'privacy'|''), 'closed' (done, withdrawn or retired), 'undone' (withdrawn, not consolidated),
++     * 'merged_into']; the first with meta '' is its root (a real ticket). Returns ['keep', why], ['merge', rootId, why] or
++     * ['retire', rootId, why].
++     *   keep:   a privacy and 0066 check of a real ticket (decisions/0066, CLAUDE.md R33: a real control, whatever its ticket's state);
++     *           an Unstick ticket of a real ticket still open (the stall step's first step, decisions/0180 §5 role 8; closed, the stall
++     *           step would only open it again); one whose root can't be found.
++     *   merge:  nested (its subject is itself a ticket about a ticket), or an Unstick ticket whose ticket is closed: consolidated into
++     *           its root, or the ticket its root was consolidated into.
++     *   retire: the same, when its root is withdrawn (nothing to consolidate into): retired as History, never deleted.
++     */
++    public static function metaPlan(string $kind, array $chain): array
++    {
++        if ($kind === '' || !$chain) return ['keep', 'not a ticket about a ticket, or its subject is gone'];
++        $nested = (string) ($chain[0]['meta'] ?? '') !== '';
++        $root = null; foreach ($chain as $a) if ((string) ($a['meta'] ?? '') === '') { $root = $a; break; }
++        if ($root === null) return ['keep', 'its root wasn\'t found (the chain doesn\'t end at a real ticket)'];
++        $rid = (int) $root['id'];
++        if (!$nested && $kind === 'privacy') return ['keep', 'a privacy and 0066 check of a real ticket (#' . $rid . '): a real control (decisions/0066, CLAUDE.md R33)'];
++        if (!$nested && empty($root['closed'])) return ['keep', 'an Unstick ticket of a real ticket still open (#' . $rid . '): its stall\'s first step (decisions/0180 §5, role 8)'];
++        $what = $kind === 'privacy' ? 'a privacy check' : 'an Unstick ticket';
++        $why = $nested
++            ? $what . ' of a ticket that is itself ' . ((string) $chain[0]['meta'] === 'privacy' ? 'a privacy-check' : 'an Unstick') . ' ticket (#' . (int) $chain[0]['id'] . '): the stall and privacy steps no longer make a ticket about a ticket'
++            : 'an Unstick ticket whose ticket (#' . $rid . ') is closed: nothing is left to unstick';
++        $why .= ' (#' . self::META_TICKET . '; pipeline map 2026-12-11, S7 and order 10). Its root: #' . $rid;
++        if ((int) ($root['merged_into'] ?? 0) > 0) return ['merge', (int) $root['merged_into'], $why . ', consolidated into #' . (int) $root['merged_into']];
++        if (!empty($root['undone'])) return ['retire', $rid, $why . ', which is withdrawn'];
++        return ['merge', $rid, $why];
++    }
++
++    /** A ticket's ancestors for metaPlan (nearest first), read from the queue's own rows: closed ones too. */
++    private static function metaChain(PDO $pdo, array $r): array
++    {
++        require_once __DIR__ . '/TeamRunner.php';
++        $out = []; $seen = [(int) $r['id'] => true]; $pid = (int) ($r['parent_id'] ?? 0);
++        $st = $pdo->prepare('SELECT id, parent_id, source, cleared_at, undone_at, retired_at, merged_into FROM control_gauge_tasks WHERE id = ?');
++        while ($pid > 0 && !isset($seen[$pid]) && count($out) < self::META_WALK) {
++            $seen[$pid] = true; $st->execute([$pid]); $a = $st->fetch(PDO::FETCH_ASSOC); if (!$a) break;
++            $m = TeamRunner::metaKind($a); $into = (int) ($a['merged_into'] ?? 0);
++            if ($m === '') { for ($i = 0; $i < 5 && $into > 0; $i++) { $st->execute([$into]); $n = $st->fetch(PDO::FETCH_ASSOC); if (!$n || (int) ($n['merged_into'] ?? 0) <= 0) break; $into = (int) $n['merged_into']; } }   // "name that one": the ticket it ended in
++            $out[] = ['id' => (int) $a['id'], 'meta' => $m, 'closed' => $a['cleared_at'] !== null || $a['undone_at'] !== null || $a['retired_at'] !== null,
++                'undone' => $a['undone_at'] !== null && $into <= 0, 'merged_into' => $m === '' ? $into : 0];
++            if ($m === '') break;
++            $pid = (int) ($a['parent_id'] ?? 0);
++        }
++        return $out;
++    }
++
++    /**
++     * The cleanup, once (the Team's run calls it; '' when it has run or has nothing to say). Safe twice: each step is recorded once by
++     * (META_KEY, step) and its 'end' stops any later run; a run cut short finishes on the next. A copy of the tables first (decisions/0162):
++     * it never runs without it. For each open ticket about a ticket (TeamRunner::metaKind) that metaPlan closes: Consolidated into its
++     * root (consolidate(): closed as withdrawn, done_how "Consolidated into #N", its History kept) or, its root withdrawn, retired as
++     * History; its History says why and names its root; its open proposals and asks are closed with that reason (clearClosed). One with
++     * a release in flight or in the draft loop is kept (exempt()). Never deletes a row. Undo: undoApply(META_KEY) puts every ticket
++     * back open as it stood and reopens what was closed with it.
++     */
++    public static function consolidateMeta(PDO $pdo, string $who = self::META_BY): string
++    {
++        self::ensure($pdo); self::ensureApply($pdo); require_once __DIR__ . '/QueueDispatch.php'; require_once __DIR__ . '/TeamRunner.php';
++        $key = self::META_KEY;
++        $have = function (string $step) use ($pdo, $key): ?array { $st = $pdo->prepare('SELECT * FROM control_queue_apply WHERE plan = ? AND step = ?'); $st->execute([$key, $step]); return $st->fetch(PDO::FETCH_ASSOC) ?: null; };
++        if ($have('end')) return '';   // it has run (or was undone: an Undo is never run over)
++        $rec = function (string $step, ?int $id, string $act, ?array $before, string $res) use ($pdo, $key): void {
++            $pdo->prepare('INSERT INTO control_queue_apply (plan, step, task_id, act, before_row, result, at) VALUES (?, ?, ?, ?, ?, ?, UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE result = VALUES(result)')
++                ->execute([$key, $step, $id, $act, $before === null ? null : json_encode($before), mb_substr($res, 0, 400)]); };
++        $st = $pdo->prepare("SELECT * FROM control_gauge_tasks WHERE kind = 'fix' AND cleared_at IS NULL AND undone_at IS NULL AND retired_at IS NULL AND (source LIKE ? OR source LIKE ?) ORDER BY id");
++        $st->execute([TeamRunner::PM_SOURCE . '%', TeamRunner::PRIVACY_SOURCE . '%']);
++        $todo = [];
++        foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
++            $plan = self::metaPlan(TeamRunner::metaKind($r), self::metaChain($pdo, $r));
++            if ($plan[0] !== 'keep') $todo[] = [$r, $plan];
++        }
++        if ($todo && !$have('copy')) {
++            require_once __DIR__ . '/DbCopies.php';
++            $cp = DbCopies::before($pdo, 'queue-review-' . $key, 'UPDATE control_gauge_tasks SET id = id; UPDATE team_runs SET id = id; UPDATE control_ticket_sessions SET id = id;', 'the meta tickets\' cleanup (#' . self::META_TICKET . ')');
++            if (($cp['error'] ?? '') !== '') throw new RuntimeException('The copy first couldn\'t be made, so nothing changed: ' . $cp['error']);
++            $rec('copy', null, 'copy', null, 'copy ' . (string) ($cp['id'] ?? '') . ': ' . implode(', ', array_map(fn ($t) => is_array($t) ? (string) ($t['table'] ?? '') : (string) $t, (array) ($cp['tables'] ?? []))));
++            ControlLog::add($pdo, 'control', '', 'Task #' . self::META_TICKET . ': the meta tickets\' cleanup (' . $key . ') starts: ' . count($todo) . ' tickets about a ticket to close into their roots; the tables are copied first (' . (string) ($cp['id'] ?? '') . ', Restore on Database updates)', $who);
++        }
++        $n = ['consolidated' => 0, 'retired' => 0, 'kept' => 0, 'cleared' => 0];
++        @set_time_limit(300);
++        foreach ($todo as [$r, $plan]) {
++            [$act, $root, $why] = $plan; $id = (int) $r['id']; $step = ($act === 'merge' ? 'merge:' : 'retire:') . $id;
++            if ($have($step)) continue;
++            $x = self::exempt($pdo, $r);
++            if ($x !== '') { $rec($step, $id, 'kept', null, 'kept: ' . $x); $n['kept']++; continue; }
++            $before = array_intersect_key($r, array_flip(self::COLS));
++            if ($act === 'merge') {
++                try { self::consolidate($pdo, $id, $root, $who); } catch (Throwable $e) { $rec($step, $id, 'kept', null, 'kept: ' . $e->getMessage()); $n['kept']++; continue; }
++                $rec($step, $id, 'merge', $before, 'consolidated into #' . $root); $n['consolidated']++;
++                $reason = 'consolidated into its root #' . $root . ' by the meta tickets\' cleanup (#' . self::META_TICKET . ')';
++            } else {
++                $how = mb_substr('Retired: ' . $why, 0, 255);
++                $pdo->prepare("UPDATE control_gauge_tasks SET undone_at = UTC_TIMESTAMP(), retired_at = UTC_TIMESTAMP(), done_how = ?, review_at = NULL, review_why = '', session = '' WHERE id = ? AND cleared_at IS NULL AND undone_at IS NULL")->execute([$how, $id]);
++                $rec($step, $id, 'retire', $before, $how); $n['retired']++;
++                $reason = 'retired as History by the meta tickets\' cleanup (#' . self::META_TICKET . '): its root #' . $root . ' is withdrawn';
++            }
++            // its History: why, its root, and the way back (the logbook line is the ticket's History, GaugeTasks::history)
++            ControlLog::add($pdo, 'control', '', mb_substr('Task #' . $id . ' closed: ' . $why . '. Undo: queue.py undo-review ' . self::META_TICKET . ' ' . $key, 0, 400), $who);
++            $n['cleared'] += self::clearClosed($pdo, $key, $id, $reason, $who, $rec, $have);
++        }
++        $tot = self::tally($pdo, $key);
++        $rec('end', null, 'end', null, json_encode($tot));
++        $line = 'The meta tickets\' cleanup (' . $key . ', #' . self::META_TICKET . ') ran: ' . (int) $tot['consolidated'] . ' consolidated into their roots, ' . (int) $tot['retired'] . ' retired (root withdrawn), ' . (int) $tot['kept'] . ' kept (a release or draft in flight), ' . (int) $tot['cleared'] . ' proposals and asks closed with them. Undo puts each back (queue.py undo-review ' . self::META_TICKET . ' ' . $key . ')';
++        ControlLog::add($pdo, 'control', '', 'Task #' . self::META_TICKET . ': ' . mb_substr($line, 0, 380), $who);
++        return $line . '.';
++    }
++
+     /**
+      * Undo of the apply: every ticket put back as it stood (its columns from its row before), the tickets it issued withdrawn
+      * with the reason (kept, never deleted), proposals and asks it closed opened again. Safe twice. Returns its words.

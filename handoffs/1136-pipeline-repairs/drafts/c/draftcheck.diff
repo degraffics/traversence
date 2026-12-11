@@ -1,0 +1,214 @@
+--- a/app/lib/DraftCheck.php
++++ b/app/lib/DraftCheck.php
+@@ -24,6 +24,14 @@
+ //   changed on the live site after the draft passed its check, and each became a failure and a help request. Now onStaleApply() records
+ //   "Draft check: stale (at apply) — …" with the reason and asks the redraft on the live copy at once (TeamRunner::onPlan, R38); it is
+ //   neither a failed check (failedChecks) nor one of draft_max's drafts (mayDraft), and no incident or help request is raised.
++// Repository tooling (#1136; decisions/0182 §2.1–2.2, note of 2026-12-11; handoffs/pipeline-map-2026-12-11.md S14, order 4): a ticket that
++//   fixes the pipeline's own runner (tools/…, .github/…) and touches no site file had no path: its scope was refused ("names no file of
++//   the site") and each ended in a question. Now a plan that names no site file may name tooling files (TOOLING): its draft carries them
++//   from this repository's main (repoRead, the docs token), the same check runs on them, and its apply lands on main with no site release
++//   (TaskCall's brief; tools/pm-task/land.py). A plan that names any site file is a site release as before: its draft carries only the
++//   site's files, and tests under tools/ stay the apply session's. A draft that touches .github/workflows/ (the jobs that hold the
++//   secrets and permissions) is high-risk: it waits for an executive's Tier 4 review of the draft (0180 §4's review, its notes of
++//   2026-11-28: never one of money, security, private data or 0066).
+ // Nothing here moves a stage or touches money (R0, R29).
+ declare(strict_types=1);
+ 
+@@ -55,6 +63,16 @@
+     public const CONTEXT = 'Draft context: ';
+     public const REVIEW_ASK = 'Draft review requested: ';
+     public const MAP = ['app/' => 'sync-app/', 'website/' => 'sync-storage/', 'trvgo/' => 'sync-trvgo/'];
++    /** The docs repository (this one's records and tooling) and the folders of its own tooling a tools-only plan may name (#1136; 0182 §2.1–2.2 note of 2026-12-11). */
++    public const REPO = 'degraffics/traversence';
++    public const TOOLING = ['tools/', '.github/'];
++    /** Tooling that holds the jobs' secrets and permissions: a draft touching it is high-risk (Tier 4 review of the draft first). */
++    public const TOOLING_GUARDED = ['.github/workflows/'];
++    public const TOOLING_GUARDED_WHY = 'the repository\'s workflows (the jobs that hold its secrets and permissions: security)';
++    /** The words an apply call's outcome carries when its tools-only change is on main (tools/pm-task/outcome.py truth()); TaskCall::outcome reads the commit. */
++    public const LANDED = '/landed on main with no site release \(([0-9a-f]{7,40})\b/';
++    /** The evidence on the ticket that a tools-only change is on main (GaugeTasks::advance reads it; decisions/0182 Settled 7). */
++    public const ON_MAIN = 'Landed on main: ';
+     /** Where a Class named Class::member is looked for: the live mirror's app/lib and its folders (sync-app/lib, crawler/, stock/; 2026-12-10). */
+     public const REF_DIRS = ['app/lib/', 'app/lib/crawler/', 'app/lib/stock/'];
+     /** A check's words naming the code a draft assumed without its input carrying it (fnsFor() reads them back for the redraft). */
+@@ -119,8 +137,84 @@
+         return null;
+     }
+ 
++    /** Pure: a path of this repository's own tooling (tools/…, .github/…), never a site file. */
++    public static function repoPath(string $path): bool
++    {
++        foreach (self::TOOLING as $d) if (str_starts_with($path, $d) && strlen($path) > strlen($d)) return true;
++        return false;
++    }
++
+     /**
+-     * A file of the live mirror's main: [code, text]. 404: [404, null] only when the mirror itself was read with the same token (the file
++     * Pure: the files a draft carries, from the paths a plan names: its site files (app/, website/, trvgo/) when it names any, as
++     * before (a site release; whatever else it names stays the apply session's); else its repository tooling files (tools/, .github/),
++     * a tools-only plan (#1136). [] when it names neither.
++     */
++    public static function draftPaths(array $paths): array
++    {
++        $site = array_values(array_filter($paths, fn ($p) => self::mirrorPath((string) $p) !== null));
++        return $site ?: array_values(array_filter($paths, fn ($p) => self::repoPath((string) $p)));
++    }
++
++    /** Pure: a plan that names repository tooling and no site file: drafted from this repository, landed on main with no site release. */
++    public static function toolsOnly(array $paths): bool
++    {
++        $d = self::draftPaths($paths);
++        return $d !== [] && self::repoPath((string) $d[0]);
++    }
++
++    /** Pure: the high-risk tooling a draft's paths touch (TOOLING_GUARDED), in words, or ''. */
++    public static function toolingRisk(array $paths): string
++    {
++        foreach ($paths as $p) foreach (self::TOOLING_GUARDED as $g) if (str_starts_with((string) $p, $g)) return self::TOOLING_GUARDED_WHY;
++        return '';
++    }
++
++    /**
++     * A tooling file of this repository's main: [code, text], with mirrorRead's rules: 404 only when the repository itself was read with
++     * the same token (its folder answered), so a token that can't see it is never "a new file". The docs token (GITHUB_DOCS_TOKEN). Never throws.
++     */
++    public static function repoRead(string $path, int $timeout = 20): array
++    {
++        if (!self::repoPath($path) || !preg_match('#^[A-Za-z0-9._/\-]+$#', $path) || str_contains($path, '..')) return [404, null];
++        if (self::$read !== null && PHP_SAPI === 'cli' && getenv('TV_TEST')) { $t = (self::$read)($path); return $t === null ? [404, null] : [200, $t]; }
++        require_once __DIR__ . '/StagingGate.php';
++        $base = 'https://api.github.com/repos/' . self::REPO . '/contents/';
++        if (($w = StagingGate::hold($base . $path, 'GitHub docs read', 'draft')) !== null) return [0, null];
++        $get = self::$get ?? [self::class, 'httpGet'];
++        try { Database::readEnv(); } catch (Throwable $x) {}
++        $tok = trim((string) (getenv('GITHUB_DOCS_TOKEN') ?: ''));
++        [$code, $body] = $get($base . $path . '?ref=' . self::BRANCH, $tok, $timeout);
++        if ($code === 200 && is_string($body)) return [200, $body];
++        if ($code !== 404) return [$code, null];
++        [$pc] = $get($base . rtrim((string) strtok($path, '/'), '/') . '?ref=' . self::BRANCH, $tok, $timeout);
++        return $pc === 200 ? [404, null] : [403, null];
++    }
++
++    /**
++     * Is a commit in this repository's main (GitHub's compare, main...<sha>: "behind" or "identical" means main holds it)? true, false, or
++     * null when GitHub didn't answer (asked again later, never guessed). The site's own check of a tools-only landing (0182 Settled 7).
++     */
++    public static function onMain(string $sha, int $timeout = 20): ?bool
++    {
++        if (!preg_match('/^[0-9a-f]{7,40}$/', $sha)) return false;
++        if (self::$onMain !== null && PHP_SAPI === 'cli' && getenv('TV_TEST')) return (self::$onMain)($sha);
++        require_once __DIR__ . '/StagingGate.php';
++        $url = 'https://api.github.com/repos/' . self::REPO . '/compare/' . self::BRANCH . '...' . $sha;
++        if (StagingGate::hold($url, 'GitHub docs read', 'draft') !== null) return null;
++        $get = self::$get ?? [self::class, 'httpGet'];
++        try { Database::readEnv(); } catch (Throwable $x) {}
++        [$code, $body] = $get($url, trim((string) (getenv('GITHUB_DOCS_TOKEN') ?: '')), $timeout);
++        if ($code === 404) return false;   // no such commit in the repository
++        if ($code !== 200 || !is_string($body)) return null;
++        $j = json_decode($body, true); $st = is_array($j) ? (string) ($j['status'] ?? '') : '';
++        return $st === '' ? null : in_array($st, ['behind', 'identical'], true);
++    }
++
++    /** Tests only: fn(sha): ?bool answers onMain(). */
++    public static $onMain = null;
++
++    /**
++     * A file of the live mirror's main (or, for a repository tooling path, of this repository's main: repoRead): [code, text]. 404: [404, null] only when the mirror itself was read with the same token (the file
+      * is truly not there: a new file). Never throws. $timeout: seconds at most (the caller's budget left; #604).
+      * #628 (2026-12-09): the first drafts with files called app/lib/StagingSync.php and app/lib/DbUpdates.php "new": the read used
+      * GITHUB_DOCS_TOKEN (degraffics/traversence only), and GitHub answers 404 for a private repository a token can't see. So the mirror's
+@@ -129,6 +223,7 @@
+      */
+     public static function mirrorRead(string $path, int $timeout = 20): array
+     {
++        if (self::repoPath($path)) return self::repoRead($path, $timeout);   // #1136: a tools-only plan's files, from this repository
+         $m = self::mirrorPath($path);
+         if ($m === null || !preg_match('#^[A-Za-z0-9._/\-]+$#', $m) || str_contains($m, '..')) return [404, null];
+         if (self::$read !== null && PHP_SAPI === 'cli' && getenv('TV_TEST')) { $t = (self::$read)($path); return $t === null ? [404, null] : [200, $t]; }
+@@ -185,7 +280,7 @@
+     /**
+      * Gathers a draft's input. ['why' => '' when it may be drafted, else why not; 'retry' => true when only the mirror didn't answer;
+      * 'files' => [path => ['fp', 'text' (null: a new file)]]; 'rules' => RULES; 'ctx' => what the check compares against later].
+-     * $paths: the files the ticket's plan names (TaskCall::scopeOf); $fns: the functions it names in them ([path => [fn, …]], fnsFor()),
++     * $paths: the files the ticket's plan names (TaskCall::scopeOf): its site files, or for a tools-only plan its tooling files (draftPaths); $fns: the functions it names in them ([path => [fn, …]], fnsFor()),
+      * which a file is carried as when the draft would not fit its model's context window whole (files[p]['excerpt']: the names found; 'bytes': the whole file's size).
+      */
+     public static function collect(array $t, array $paths, ?callable $read = null, array $fns = []): array
+@@ -197,14 +292,14 @@
+         if (trim((string) ($t['build_brief'] ?? '')) === '') $m[] = 'a Brief';
+         if (trim((string) ($t['done_when'] ?? '')) === '') $m[] = 'Done when';
+         if ($m) { $out['why'] = 'Not drafted: the ticket still lacks ' . implode(' and ', $m) . '. Back to the Project Manager to fill.'; return $out; }
+-        $live = array_values(array_filter($paths, fn ($p) => self::mirrorPath((string) $p) !== null));
+-        if (!$live) { $out['why'] = 'Not drafted: its plan names no file of the site (app/, website/ or trvgo/). Back to the Project Manager to name them.'; return $out; }
++        $live = self::draftPaths($paths);
++        if (!$live) { $out['why'] = 'Not drafted: its plan names no file of the site (app/, website/ or trvgo/), nor, for a fix to the repository\'s own tooling, of tools/ or .github/. Back to the Project Manager to name them.'; return $out; }
+         if (count($live) > self::lim('draft_max_files')) { $out['why'] = 'Not drafted: its plan names ' . count($live) . ' files (at most ' . self::lim('draft_max_files') . ' in one draft, Thresholds draft_max_files). Split the ticket.'; return $out; }
+         $whole = [];
+         foreach ($live as $p) {
+             [$code, $text] = $read($p);
+-            if ($code === 404 && !preg_match('#\.(php|js|css|sql|md|json)$#', $p)) { $out['why'] = 'Not drafted: ' . $p . ' is not a file (name the file, not the folder).'; return $out; }
+-            if ($code !== 200 && $code !== 404) { $out['why'] = 'The live mirror did not answer for ' . $p . ' (HTTP ' . $code . '): asked again later.'; $out['retry'] = true; return $out; }
++            if ($code === 404 && !preg_match(self::repoPath($p) ? '#\.(py|php|js|mjs|cjs|sh|yml|yaml|json|md|sql|txt)$#' : '#\.(php|js|css|sql|md|json)$#', $p)) { $out['why'] = 'Not drafted: ' . $p . ' is not a file (name the file, not the folder).'; return $out; }
++            if ($code !== 200 && $code !== 404) { $out['why'] = (self::repoPath($p) ? 'The repository' : 'The live mirror') . ' did not answer for ' . $p . ' (HTTP ' . $code . '): asked again later.'; $out['retry'] = true; return $out; }
+             $whole[$p] = $text;
+             $out['files'][$p] = ['fp' => self::fp($text), 'text' => $text];
+         }
+@@ -406,6 +501,8 @@
+         if (trim((string) ($t['why'] ?? '')) !== '') $more[] = 'Why (its words): ' . mb_strimwidth(trim((string) $t['why']), 0, 800, '…');
+         if (trim((string) ($t['source'] ?? '')) !== '') $more[] = 'Source: ' . mb_strimwidth(trim((string) $t['source']), 0, 200, '…');
+         if ($more) array_splice($L, 1, 0, $more);
++        // #1136: a tools-only plan's files are the repository's own (0182 §2.1–2.2 note of 2026-12-11), and they are the ones this draft changes
++        if ($c['files'] && self::repoPath((string) array_key_first($c['files']))) $L[] = 'TOOLING: this ticket changes the repository\'s own tooling, not the site: the files below are from ' . self::REPO . '\'s main (tools/, .github/) and are the ones you change, tests among them when they are given; the PHP and migration rules below apply only to PHP or SQL you write. Its apply lands on main with no site release.';
+         foreach ($c['rules'] as [$id, $words, $src]) $L[] = '- ' . $id . ': ' . $words . ' (' . $src . ')';
+         $ex = array_filter($c['files'], fn ($f) => isset($f['excerpt']));
+         if ($ex) $L[] = "\nEXCERPTS: " . implode(', ', array_keys($ex)) . ' ' . (count($ex) === 1 ? 'is' : 'are') . ' carried as excerpts of a larger file (its first ' . self::lim('draft_excerpt_lines') . ' lines and the functions named in the plan), not whole: OLD blocks are exact text from inside one excerpt, occurring exactly once in the whole file.';
+@@ -689,11 +786,18 @@
+     // Collect calls: no count a day, a run or running at once (Jason, 2026-12-11, Tier 5, #1014 move 5014: arbitrary caps removed; before
+     // it collect_per_day, collect_per_run and collect_running_max held them). A call is due on its open ask; a call that asked waits for the
+     // answer (TaskCall::decide); two failures go to the escalation flow (0182 §2.4); the week's usage stop is at TaskCall::start.
+-    /** What a collect call can answer: the plan names no files, or no Brief; a draft's questions; a file too large to carry whole (CEO,
++    /** What a collect call can answer: the plan names no files (of the site, or of the repository's tooling), or no Brief; a draft's questions; a file too large to carry whole (CEO,
+      *  2026-12-09: #11's questions and #370/#374's large files sat as "the PM's to fill", which nothing answers). "Done when" and "Split the
+      *  ticket" stay the PM's. */
+     public const COLLECTABLE = ['names no file', 'lacks a Brief', 'is not a file', 'question(s):', 'too large to carry whole', self::NUMBER, self::UNCLASSED];
+ 
++    /** The files a scope's words name for its draft: its site files, or for a tools-only plan its tooling files (draftPaths; #1136). */
++    public static function planPaths(string $scope): array
++    {
++        require_once __DIR__ . '/TaskCall.php';
++        return self::draftPaths(TaskCall::scopeOf($scope));
++    }
++
+     /** The site paths a scope's words name (app/, website/, trvgo/), in order, once each (the path of a `path::fn1,fn2`; its functions: TaskCall::scopeFns). */
+     public static function sitePaths(string $scope): array
+     {
+@@ -703,7 +807,8 @@
+ 
+     /**
+      * Sets a ticket's scope (in_scope: the site files it touches, one per line) and/or its build brief, each recorded on the ticket.
+-     * A scope must name a file of the site. Setting a scope closes the ticket's open "Draft needs" ask (its draft is asked again).
++     * A scope must name a file of the site, or, for a fix to the repository's own tooling that touches no site file, a file under
++     * tools/ or .github/ (#1136; decisions/0182 §2.1–2.2 note of 2026-12-11). Setting a scope closes the ticket's open "Draft needs" ask (its draft is asked again).
+      * Returns the line for the move's result. Throws on a refusal (nothing written).
+      */
+     public static function setPlan(PDO $pdo, int $id, ?string $scope, ?string $brief, string $who): string
+@@ -716,8 +821,8 @@
+         $set = []; $vals = []; $said = [];
+         if ($scope !== null) {
+             $scope = mb_substr(trim(str_replace("\r", '', $scope)), 0, 4000);
+-            $paths = self::sitePaths($scope);
+-            if (!$paths) throw new RuntimeException('A scope names the site files it touches (app/…, website/… or trvgo/…): none named.');
++            $paths = self::planPaths($scope);
++            if (!$paths) throw new RuntimeException('A scope names the site files it touches (app/…, website/… or trvgo/…), or, for a fix to the repository\'s own tooling, its tools/… or .github/… files: none named.');
+             $fns = TaskCall::scopeFns($scope); $named = array_map(fn ($p) => isset($fns[$p]) ? $p . '::' . implode(',', $fns[$p]) : $p, $paths);   // #628: the functions named in a file
+             if ($scope !== trim((string) ($t['in_scope'] ?? ''))) { $set[] = 'in_scope = ?'; $vals[] = $scope; $said[] = 'scope ' . implode(', ', array_slice($named, 0, self::lim('draft_max_files'))) . (count($paths) > self::lim('draft_max_files') ? ' (+' . (count($paths) - self::lim('draft_max_files')) . ')' : ''); }
+         }
+@@ -802,6 +907,7 @@
+         $scope = self::scopeFor($pdo, $t);
+         $tier = isset($t['tier']) && $t['tier'] !== null && $t['tier'] !== '' ? (int) $t['tier'] : 0;
+         $risk = function (array $paths) use ($tier): string {
++            if (($g = self::toolingRisk($paths)) !== '') return $g;   // #1136: a workflow change stays high-risk (never loosened by the tools-only path)
+             $b = TeamRunner::touches(TeamRunner::targetsOf('', $paths, implode(' ', $paths)));
+             return $b !== '' ? (string) (GaugeTasks::BOUNDARIES[$b] ?? $b) : ($tier >= 4 ? 'a Tier ' . $tier . ' ticket\'s territory' : '');
+         };
