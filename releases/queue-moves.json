@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (820-261211022002)",
-   "id": 820,
-   "record": {
-    "kind": "files",
-    "body": "none changed",
-    "role": "PM task call"
-   },
-   "n": 5904,
-   "at": "2026-12-11T02:21:23Z"
-  },
-  {
    "session": "PM task call (824-261211022003)",
    "id": 824,
    "done_when": "A task shows its linked docs (each opening beside the board) and its History keeps each change; a file attached goes through the one uploader's task-documents target (decisions/0127 note, 2026-11-27).",
@@ -4081,7 +4070,18 @@
    "build_brief": "1) app/lib/ChainTest.php (new): open(PDO) creates one flagged test ticket on staging only (Staging::STAGING_ONLY guard; refuses on live), status(PDO,id) reads the ticket's records for the four steps (PM gate, Tier 4 verdict, publish, sync) and returns step=>done/waiting/at; recorded via QueueDispatch::record, no stage moves by the call. 2) TeamRunner::tick,run: when the ticket is a chain test, each step it runs writes a record 'chain:<step>' (role, tier, time) so the chain is proved from records, not chat; real tickets unchanged; no new tier powers. 3) control-console.php::tv_cb_workqueue: adds one line at the top of the Work queue: 'The Team's runner: On/Off (live read via Switches::fresh, team_runner)' plus the chain test's four steps with state and a 'Run the chain test' button (staging only, via TvAsk gate) beside the existing tv_wq_team block. Questions: none. Follow-up (not this release): showing the same on the health page (SiteHealth), and any publish/sync on live. Tests the apply session adds: tools/ test asserting ChainTest refuses on live, status maps records to steps, switch off shows 'Off', and the Work queue renders the switch line.",
    "n": 6303,
    "at": "2026-12-11T02:34:32Z"
+  },
+  {
+   "session": "PM task call (742-261211023005)",
+   "id": 742,
+   "record": {
+    "kind": "files",
+    "body": "app/admin/control-console.php, app/lib/TeamRunner.php, app/lib/ChainTest.php",
+    "role": "PM task call"
+   },
+   "n": 6304,
+   "at": "2026-12-11T02:34:33Z"
   }
  ],
- "last_n": 6303
+ "last_n": 6304
 }
