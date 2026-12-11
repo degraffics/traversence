@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `tag-card-no-cache-226.zip` | 975a67c Sync: 2026-12-11 19:32 UTC | pending |  | `website/api/tag-card.php` | Tag cards never cached; hidden/held things not served. built on Sync: 2026-12-11 Sent through git (releases/inbox). |
 | `w0-busy-hours-107.zip` | 975a67c Sync: 2026-12-11 19:32 UTC | pending |  | `app/lib/Thresholds.php`, `app/lib/crawler/Frontier.php`, `website/api/crawl/index.php` | W0 busy-hours pacing, built on Sync: 2026-12-11 Sent through git (releases/inbox). |
 | `review-hold-1136-r2.zip` | be5f376 Sync: 2026-12-11 18:41 UTC | pending |  | `app/lib/GaugeTasks.php`, `app/lib/QueueReview.php`, `app/lib/TaskCall.php`, `app/lib/TeamRunner.php` | #1136 release 2: no task call or draft on a ticket under review (a review that waited on its exemption takes effect when it ends); new tickets born under review while a proving set is in force. Built on Sync: 2026-12-11 18:41 UTC Sent through git (releases/inbox). |
 | `pipeline-repairs-1136.zip` | d8052a1 Sync: 2026-12-11 15:55 UTC | live | be5f376 Sync: 2026-12-11 18:41 UTC |  | #1136 Pipeline repairs: only Tier 5 waits for the Founder, lost calls retried, questions answered, the Unstick/Privacy loop stopped, withdrawn releases back to Building, a tools-only path, expedite; built on Sync: 2026-12-11 15:55 UTC Sent through git (releases/inbox). |
