@@ -1,0 +1,39 @@
+{
+    "id": 524,
+    "title": "Ticket drafts take the fast lane again: no 20-a-day limit on it (the AI cap bounds it), and a batch fallback says why",
+    "why": "1. Cause (#1014): AiClient's pm_draft feature (Ticket drafts, the quick lane) had a default of 20 runs a day, counted on the server's date. Its 20th run that day was fast-864 at 13:40 UTC on 2026-12-10 (ai_jobs pm_draft: 20 rows for the server's Dec 10), so AiClient::allow refused every fast draft after it and TeamRunner::draftBatch sent each to the Batch API instead, saying nothing on the ticket. Drafts went on by batch (ai_batches 127-151), each taking up to an hour, so no 'Fast draft … sent' record or commit appeared. The 13:40 GitHub 504 only failed that one save; it left no hold. 2. Fix: pm_draft's default is no runs-a-day limit (the platform's AI cap and its 10% reserve still bound the cost, R36; a limit set in System Configuration → AI use still applies). 3. When a draft goes by batch, the ticket now gets 'Drafted by batch, not the fast lane: <why>', so a fallback is never silent.",
+    "proposals": "",
+    "zip": "fastlane-1014.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TeamRunner.php": {
+            "sha": "2680b897d8f13692eaad06a0da67fe56b85e7d7a5160d0907e037a8b5fe85f1a",
+            "size": 268970,
+            "live_was": "b83a5dce94623de1336c8927e0e5c8e0d9bbd4a422a4b4c40e0abff1a0cb3e7d"
+        },
+        "app/lib/AiClient.php": {
+            "sha": "5ac117e5530c1238853dce837a253a299513932c611ce2ae3c13cf2b116c37be",
+            "size": 42521,
+            "live_was": "5d12b82fd56bf368f110b2a8303166eabddbeac58b0a69364c329de39543c82d"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-11T00:57:00+00:00",
+            "by": 0,
+            "msg": "Uploaded fastlane-1014.zip: 2 files."
+        }
+    ]
+}
