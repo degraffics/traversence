@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T00:17:51.056Z",
+ "at": "2026-12-11T00:19:04.444Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -266,6 +266,14 @@
    "at_utc": "2026-11-28T15:00:08Z"
   },
   {
+   "id": 90,
+   "what": "Plans and the Shop buyable end to end: the QR plan and the Maps add-on (F.3)",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T00:05:02Z",
+   "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
    "id": 107,
    "what": "Capacity: one test of many visitors at once on staging, W0 paced in busy hours (B.6)",
    "owner": "system · System Architect",
@@ -280,6 +288,22 @@
    "tier": null,
    "offered_utc": "2026-12-11T00:15:03Z",
    "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
+   "id": 678,
+   "what": "A verify call that can't yet observe its Done when (it waits on a named event: #367 and #667 wait on staging's nightly full pass, 09:13 UTC) is recorded as a failed task call, counts toward the 2-failure escalation (0182 §2.4) and isn't run again after that event.",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T00:00:04Z",
+   "at_utc": "2026-12-10T06:35:46Z"
+  },
+  {
+   "id": 690,
+   "what": "Every find and listing in its real area: duplicate areas merged with Undo (W15, 0170)",
+   "owner": "system · System Architect",
+   "tier": 4,
+   "offered_utc": "2026-12-10T23:40:03Z",
+   "at_utc": "2026-12-10T08:26:36Z"
   },
   {
    "id": 691,
@@ -1995,7 +2019,7 @@
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "hold": "",
    "design_due": [],
@@ -4757,7 +4781,7 @@
    "returned": "Returned to the queue Dec 11, 00:17 UTC: PM task call (678-261211001503) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "hold": "",
    "design_due": [],
@@ -5005,7 +5029,7 @@
    "returned": "Returned to the queue Dec 11, 00:17 UTC: PM task call (690-261211001504) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "hold": "",
    "design_due": [],
@@ -8645,13 +8669,15 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (815-261211001611)",
-   "returned": "Returned to the queue Dec 11, 00:16 UTC: PM task call (815-261211001305) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 00:18 UTC: PM task call (815-261211001611) was silent on it.",
+   "help": [
+    "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
+   ],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Member advocate, a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 PNGs and HTML: brand colours, SVG icons, 30px round actions, one filter dropdown, edge-to-edge car…, a new mockup with the changes the Simplicity Guardian (15) asked for: Desktop table has 10 columns plus two icons per row. Fold sign-in account and plan under the service name as ",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -8669,14 +8695,9 @@
      "ask": "A new mockup with the Editor (26)'s changes: Reword the jargon: 'Our count · gap' needs a plain meaning (e.g. 'Our own count; the service's figure differs'), via a title or the line beneath; 'Read the services again' -> 'Refresh from the services'; the 'Owed now / Credit left' header is explained only by a hover title, so write the meaning in a visible line under the totals or table. Sample name 'Sample cloud' is fine. Type size and contrast are adequate."
     },
     {
-     "role": "advocate-member",
-     "name": "Member advocate",
-     "ask": "Review the mockup (design/mockups/815/815-261211001305-1280.png design/mockups/815/815-261211001305-390.png design/mockups/815/815-261211001305.html) for the page as a member sees it; record it: queue.py design 815 review --role advocate-member --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/815/815-261211001305-1280.png design/mockups/815/815-261211001305-390.png design/mockups/815/815-261211001305.html) for the admin page as staff see it; record it: queue.py design 815 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff can see cap, spend, bills and source, which meets the Done when. Change: the over-cap note's next step 'pause its key' is a text link only; per R23 give it one button where shown (or state plainly that pausing happens on the service's billing page via the icon). Also show the source-failed state on the row itself, not only in a note, so the failing account can be spotted in the table."
     }
    ],
    "offered_utc": "",
@@ -14822,8 +14843,14 @@
    }
   ],
   "untyped": {
-   "count": 816,
+   "count": 817,
    "last_day": [
+    {
+     "record": 7947,
+     "ticket": 815,
+     "kind": "incident",
+     "words": "R6: PM task call (815-261211001611) · task #815 · 2026-12-11 00:18 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 7937,
      "ticket": 690,
@@ -14937,12 +14964,6 @@
      "ticket": 691,
      "kind": "incident",
      "words": "0182: ticket #691 · task #691 · 2026-12-11 00:05 UTC · A fetched batch answer (Dec 10, 22:51 UTC) not applied: no files…"
-    },
-    {
-     "record": 7790,
-     "ticket": 85,
-     "kind": "incident",
-     "words": "0182: ticket #85 · task #85 · 2026-12-11 00:05 UTC · A fetched batch answer (Dec 10, 22:51 UTC) not applied: no files o…"
     }
    ]
   },
@@ -14968,7 +14989,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 3125,
+   "agent": 3129,
    "escalation": 96,
    "substitution": 514,
    "person": 254,
@@ -15082,7 +15103,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 147,
+    "agent": 151,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15172,7 +15193,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2862,
+    "agent": 2866,
     "escalation": 46,
     "substitution": 355,
     "person": 100,
@@ -15627,7 +15648,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 147,
+    "agent": 151,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
