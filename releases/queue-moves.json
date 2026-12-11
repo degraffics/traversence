@@ -3,14 +3,6 @@
   {
    "session": "PM task call (970-261211150502)",
    "id": 970,
-   "scope": "app/lib/TeamRunner.php::stallFor,askHelp, app/lib/QueueDispatch.php::sweep,holdMissing,drain, app/lib/GaugeTasks.php::regate",
-   "build_brief": "1) TeamRunner::stallFor: one open stall flag per ticket per stall period: return null while any stall help request or Unstick ticket for it (open or answered inside the period) exists, so a new Unstick child never raises a second 'session' ask; no Unstick of an Unstick. 2) TeamRunner::askHelp: record a stall request only if none is open for the ticket; pick the call by stage (collect in Planning, apply in Building, verify only in Implementation/Confirmation), never verify by default (help-intake G1). 3) QueueDispatch::sweep: Working = a live session claim or named-person activity inside the stall time; stale claims already return to the queue, so also show them Open/Stalled and clear session_at. 4) QueueDispatch::holdMissing and ::drain: recompute the hold each pass; when missingWords() and the gate are empty, clear the stored hold text (a filled gap leaves no 'Still missing'), also for tickets no longer in Planning. 5) GaugeTasks::regate: drop the Planning-and-nonempty-hold guard so a hold clears at any stage when the gate is empty. Test (apply session adds, tools/queue-dispatch-tests/): stale claim shows no Working; filled gap clears hold; two Unstick children give one stall request. Follow-up: TaskCall::decide/state (stall request never holds calls) is G1's own ticket, left out.",
-   "n": 7615,
-   "at": "2026-12-11T15:06:14Z"
-  },
-  {
-   "session": "PM task call (970-261211150502)",
-   "id": 970,
    "record": {
     "kind": "files",
     "body": "app/lib/TeamRunner.php, app/lib/QueueDispatch.php, app/lib/GaugeTasks.php",
@@ -4326,7 +4318,18 @@
    },
    "n": 8014,
    "at": "2026-12-11T15:37:06Z"
+  },
+  {
+   "session": "PM task call (829-261211152910)",
+   "id": 829,
+   "record": {
+    "kind": "start",
+    "body": "verify: reading live-read/ for team_audit_tick and correction_tallies",
+    "role": "PM task call"
+   },
+   "n": 8015,
+   "at": "2026-12-11T15:37:08Z"
   }
  ],
- "last_n": 8014
+ "last_n": 8015
 }
