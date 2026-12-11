@@ -1,0 +1,26 @@
+{
+ "title": "Under review means no call: a review that waited on its exemption takes effect when it ends; new tickets born under review while a proving set is in force",
+ "why": "Ticket #1136, release 2, ordered by the CEO on Jason's approved proving set (2026-12-11). Live harm: 547 tickets were put under review (QueueReview, #618) so agents work only the proving set (#10, #13, #47, #51, #222, #224, #237, #367, #698, #708, #1126, #1136), yet since 18:40 UTC 72 task calls (about $29) started on tickets outside it: #41, #81, #82, #193, #603 (left running by the pause for #618's draft-loop exemption, never paused after it ended) and new tickets #1159-#1166 (born after the pause, so never under review). Fixed at the cause: the exemption no longer drops the review, and a new ticket inherits the proving set's review.",
+ "ticket": 1136,
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "No task call of any kind starts on a ticket under review, and a check that can't be read refuses rather than lets the call through. A review asked while a ticket was exempt (#618's exemptions: a draft out, a draft waiting for the CEO's review, a plan set with its files, a release in flight, Critical, a Resolution waiting) keeps its words; when the exemption ends the review takes effect at the next call's start (marked, logged, refused). While a proving set is in force, a ticket its moves left running for an exemption before this release (control_gauge_task_git 'not paused: ...') is treated the same. #618's exemptions stand while they hold. Undo: unreview also withdraws a waiting review.",
+   "where": "app/lib/QueueReview.php (pause, resume, held, deferredByProving, provingWhy); app/lib/TaskCall.php (underReview)"
+  },
+  {
+   "what": "No fast or batch draft, and no collect call, on a ticket under review (a draft is a paid call too).",
+   "where": "app/lib/TeamRunner.php (draftBatch)"
+  },
+  {
+   "what": "While a proving set is in force (an open ticket under review whose words start 'Proving set'), a new ticket is born under review with the set's words, unless it is a live alarm (SystemTickets' 'The system: an alarm'), Critical or otherwise exempt by its row, or the loop's own ticket for a ticket that runs (its parent open and not under review: a proving ticket's Tier 4 review, privacy check or split). When the set ends, new tickets are born running again.",
+   "where": "app/lib/GaugeTasks.php (add); app/lib/QueueReview.php (onNew, PROVING, ALARM_SOURCE)"
+  }
+ ],
+ "checks": {
+  "bench": "2026-12-11 on MariaDB, live be5f376 (Sync 2026-12-11 18:41 UTC) with this build over it: proving-set 26 (new), review-pause 13, meta-loop 62, withdrawn 25, lost-call 35, questions 38, session-records 18, tools-only 52, intake-tier5 57, stall-route 17, question-verdict 35, queue_review_apply_db all passed; queue_review_db 32 of 33 (its migration file isn't mirrored), the same on the untouched live copy.",
+  "php": "php -l clean on PHP 8.3; nothing past PHP 8.0 used."
+ },
+ "notes": "No FAQ entry: nothing a visitor or an admin page shows changes. No migration (no columns or rows change by migration; review_why already exists). Confirm on live: no 'Called a task session' record on a ticket outside the proving set after this goes live, except a live alarm or Critical; a ticket made after it is 'under review' on the board; #41/#81/#82/#193/#603 are marked under review at their next call's attempt."
+}
