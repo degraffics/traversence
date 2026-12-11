@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T20:31:44.502Z",
+ "at": "2026-12-11T20:45:30.337Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -22,7 +22,7 @@
    "what": "Audit cron callers of Access::can() (it returns true with no staff session)",
    "owner": "system · Project Manager",
    "tier": 2,
-   "offered_utc": "2026-12-11T19:40:03Z",
+   "offered_utc": "2026-12-11T20:45:02Z",
    "at_utc": "2026-11-25T17:57:21Z"
   },
   {
@@ -70,7 +70,7 @@
    "what": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T19:40:02Z",
+   "offered_utc": "2026-12-11T20:45:02Z",
    "at_utc": "2026-12-03T20:00:05Z"
   },
   {
@@ -126,7 +126,7 @@
    "what": "The Control Board shows the gauges from the last good gauges.json, with its age, and names a failed read",
    "owner": "system · System Architect",
    "tier": 2,
-   "offered_utc": "2026-12-11T19:40:02Z",
+   "offered_utc": "2026-12-11T20:45:02Z",
    "at_utc": "2026-12-10T08:26:39Z"
   },
   {
@@ -142,7 +142,7 @@
    "what": "Delivery records read live within minutes of each sync, so faq.md releases aren't blocked",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-11T19:40:02Z",
+   "offered_utc": "2026-12-11T20:45:02Z",
    "at_utc": "2026-12-10T08:26:41Z"
   },
   {
@@ -2178,7 +2178,9 @@
    "build_brief": "1) website/user/api/notices.php: delete via the sync's delete path (a drop: R3 needs the Tier 4 Prior Ruling Check on the ticket citing decisions/0137 §6 first; git grep on the mirror finds no caller of user/api/notices.php in app/, website/ or trvgo/, only Notices.php lib stays). 2) website/admin/settings.php: NOT in scope: DEFAULT_GEO_HUB_SLUG is read by app/lib/crawler/IntakeStager.php, IntakeClusters.php and website/api/ingest.php, so the 'Default place' row (line 164) stays; recorded why. Follow-ups, own tickets: _moved_npi_orgs/_moved_irs_orgs drop (migration, Jason's OK), S3 bucket purge and AWS key narrowing, merged-branch cleanup, unused-names list (Control Board). Visual fixes list done (#153,#158,#159). Test the apply session adds: a tools/ test that the file is absent from the release zip's live set and no file in app/ or website/ references user/api/notices.",
    "session": "",
    "returned": "Returned to the queue Dec 11, 19:02 UTC: PM task call (41-261211190006) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
+   ],
    "lane": "project-manager",
    "ready": true,
    "priority": 3,
@@ -2374,7 +2376,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T19:40:03Z",
+   "offered_utc": "2026-12-11T20:45:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -4712,7 +4714,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T19:40:02Z",
+   "offered_utc": "2026-12-11T20:45:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6120,7 +6122,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T19:40:02Z",
+   "offered_utc": "2026-12-11T20:45:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6439,7 +6441,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T19:40:02Z",
+   "offered_utc": "2026-12-11T20:45:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -10922,7 +10924,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 20:42 UTC: PM task call (878-261210204002) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -17521,7 +17523,7 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #1166: Unstick task #1155: Alarm: Bluehost stays down\nWhy: Stalled 1 hour at Planning; it needs a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager. (source: the Project Manager (stall of task #1155))\nGoal: Live harm: Bluehost (a core host; red when down, decisions/0171 colours note; hosting has no backup, so the site is down, decisions/0163 services table) stays down; its alarm opens this Work-queue ticket by itself (decisions/0171 §7 note 2026-12-09, SystemTickets)\nDone when: The Bluehost alarm is clear: its Control Board light is green again, traversence.com loads, and the alarm's ticket (#1155) closes by itself (decisions/0171 §7 note).\nDecisions: 0163 Operations: one view of outside services, workflows and spend; 0171 The System Control Board: start-to-finish management and control of the whole system; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (1166-261211191702)",
+   "session": "PM task call (1166-261211204002)",
    "returned": "Returned to the queue Dec 11, 19:16 UTC: PM task call (1166-261211191514) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -17674,11 +17676,11 @@
     "label": "A task call came back with no outcome (the run never started, was cancelled, or its report job failed)",
     "step": "dispatch",
     "role": "release-qa-lead",
-    "total": 28,
-    "new_since_last_audit": 28,
+    "total": 29,
+    "new_since_last_audit": 29,
     "trend": "new",
     "by": {
-     "TaskCall": 28
+     "TaskCall": 29
     },
     "logic": "QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request",
     "ticket": null,
@@ -17885,7 +17887,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 28,
+   "TaskCall": 29,
    "batch draft": 6,
    "draft": 5,
    "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 5,
@@ -17899,6 +17901,41 @@
   },
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
+   {
+    "ticket": 700,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Notify::KINDS (app/lib/Notify.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draft-gu…"
+   },
+   {
+    "ticket": 1114,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: GaugeTasks::task (app/lib/GaugeTasks.php). The redraft carries their definitions from the live mirror as references (#628; Corrections d…"
+   },
+   {
+    "ticket": 699,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Releases::fromGitBuild (app/lib/Releases.php). The redraft carries their definitions from the live mirror as references (#628; Correctio…"
+   },
+   {
+    "ticket": 792,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: GaugeTasks::steps (app/lib/GaugeTasks.php). The redraft carries their definitions from the live mirror as references (#628; Corrections …"
+   },
+   {
+    "ticket": 920,
+    "type": "",
+    "why": "Draft check: stale — The ticket is no longer open at Building (stage building)."
+   },
+   {
+    "ticket": 138,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: PlatformCounts::METRICS (app/lib/PlatformCounts.php), Database::t (app/lib/Database.php), Database::connection (app/lib/Database.php), A…"
+   },
+   {
+    "ticket": 41,
+    "type": "",
+    "why": "Draft check: questions — It gives no CHANGES, only questions"
+   },
    {
     "ticket": 888,
     "type": "",
@@ -17963,46 +18000,23 @@
     "ticket": 792,
     "type": "",
     "why": "Draft check: stale (at apply) — task call 792-261211194502: apply_draft refused the draft as stale: it names app/lib/DraftCheck.php fingerprint 26de4312c1964652, but the live file is 0bea8842f3fb071b…"
-   },
-   {
-    "ticket": 920,
-    "type": "",
-    "why": "Draft check: stale (at apply) — task call 920-261211194503: apply_draft.py refused the draft as stale. It names fingerprint 6ec4da66068da58e for app/lib/Releases.php, but the live file is 1253e81d54c…"
-   },
-   {
-    "ticket": 769,
-    "type": "",
-    "why": "Draft check: stale (at apply) — task call 769-261211194502: apply_draft.py refused the draft as stale. The draft's fingerprint for app/lib/TaskCall.php is 103fe34e96064974, but the live file is 9e95a…"
-   },
-   {
-    "ticket": 1031,
-    "type": "",
-    "why": "Draft check: stale (at apply) — task call 1031-261211194002: apply_draft refused the draft as stale: it was drafted against `app/lib/QueueDispatch.php` fingerprint 12000edc62b474ab, but the live file…"
-   },
-   {
-    "ticket": 699,
-    "type": "",
-    "why": "Draft check: redraft — app/lib/TaskCall.php changed on the live site since the draft carried it (ed883268d96deb7c → 9e95a168f9a3c2b2)."
-   },
-   {
-    "ticket": 695,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
-   },
-   {
-    "ticket": 138,
-    "type": "",
-    "why": "Draft check: questions — It asks 1 question(s): None blocking: the real table and column names (visits, outbound taps, invites, claims, multiplier partners) are marked as assumptions in SRC for the a…"
-   },
-   {
-    "ticket": 603,
-    "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Database::t (app/lib/Database.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draft-gu…"
    }
   ],
   "untyped": {
-   "count": 1610,
+   "count": 1590,
    "last_day": [
+    {
+     "record": 15376,
+     "ticket": 920,
+     "kind": "decision",
+     "words": "Draft check: stale — The ticket is no longer open at Building (stage building)."
+    },
+    {
+     "record": 15366,
+     "ticket": 41,
+     "kind": "decision",
+     "words": "Draft check: questions — It gives no CHANGES, only questions"
+    },
     {
      "record": 15351,
      "ticket": 686,
@@ -18110,23 +18124,11 @@
      "ticket": 646,
      "kind": "incident",
      "words": "0182: ticket #646 · task #646 · 2026-12-11 19:57 UTC · A fetched batch answer (Dec 11, 19:52 UTC) not applied: no files…"
-    },
-    {
-     "record": 15229,
-     "ticket": 47,
-     "kind": "incident",
-     "words": "R6: PM task call (47-261211195506) · task #47 · 2026-12-11 19:57 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 15225,
-     "ticket": 1160,
-     "kind": "incident",
-     "words": "R6: PM task call (1160-261211195502) · task #1160 · 2026-12-11 19:57 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
   "proposals": [
-   "call-lost (28): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · no ticket yet",
+   "call-lost (29): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · no ticket yet",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
    "mirror-unreadable (4): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
@@ -18148,13 +18150,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 6972,
+   "agent": 6994,
    "escalation": 96,
    "substitution": 531,
    "person": 272,
    "governance": 123
   },
-  "agent_share": 0.917,
+  "agent_share": 0.918,
   "days": [
    {
     "day": "2026-11-28",
@@ -18262,7 +18264,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 3994,
+    "agent": 4016,
     "escalation": 0,
     "substitution": 17,
     "person": 18,
@@ -18352,7 +18354,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6609,
+    "agent": 6631,
     "escalation": 46,
     "substitution": 368,
     "person": 113,
@@ -18861,7 +18863,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 3894,
+    "agent": 3916,
     "escalation": 0,
     "substitution": 13,
     "person": 13,
