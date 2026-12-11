@@ -3,14 +3,6 @@
   {
    "session": "PM task call (864-261211021013)",
    "id": 864,
-   "scope": "app/lib/Preflight.php::need,ours",
-   "build_brief": "File: app/lib/Preflight.php only (mirror sync-app/lib/Preflight.php; NEEDS 'sources' line 79; need() ~1401, ours() ~1379). Earlier draft r4 found the 'run the crawler once' wording false (crawl_runs has rows, rw:crawler passes on any row), so do NOT claim the crawler never ran.\n1) need(): when $k==='sources' and $state==='bad', replace the generic head 'No source works, so \u2026' with one naming the cause from the stored results already read in need() ($res): which of rw:crawler and svc:commoncrawl is new (not tested yet), wait, na or bad, plus whether source_facts is empty/missing/stale; one action: 'Re-run the <line> test on Pre-flight' for the failing line. No new queries, no guessing beyond stored s values.\n2) need(): same case puts the failing lines' fix links (fixTool #pf-rw-crawler, #pf-svc-commoncrawl) first in $fix; no external URL. Other needs and ok/warn states unchanged (ControlAlarms w3:offregion already self-clears, left out).\n3) ours(): empty-table words become '<table> is empty (nothing read yet)'; ok flag unchanged (empty stays not-ok); the 'loaded' wording is shared by other needs, so check NEEDS users of ours() and keep the old words if any test asserts them.\nDraft question (stored s/said/at of rw:crawler, svc:commoncrawl, nd:sources): not answerable from the mirror; the change reads them live and words the cause from them, so it needs no answer. Test the apply session adds: tools/ preflight need('sources') test, with stored results faked as new/wait/bad/ok combinations, asserting head, fix order and unchanged ok/warn. Follow-up: why the stored lines are red (data fix) is outside this release.",
-   "n": 5689,
-   "at": "2026-12-11T02:13:28Z"
-  },
-  {
-   "session": "PM task call (864-261211021013)",
-   "id": 864,
    "record": {
     "kind": "files",
     "body": "app/lib/Preflight.php::need,ours",
@@ -4166,7 +4158,18 @@
    "done_when": "Each of the named timed jobs acts on its event (a timer only as fallback, recorded as such) and each outside-service job calls within its stated rate limit with caching and backoff, confirmed by the check's record on the ticket.",
    "n": 6088,
    "at": "2026-12-11T02:27:56Z"
+  },
+  {
+   "session": "PM task call (946-261211022507)",
+   "id": 946,
+   "adrs": [
+    "0180",
+    "0181",
+    "0182"
+   ],
+   "n": 6089,
+   "at": "2026-12-11T02:27:59Z"
   }
  ],
- "last_n": 6088
+ "last_n": 6089
 }
