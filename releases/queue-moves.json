@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (992-261211021503)",
-   "id": 992,
-   "goal": "Stop the scheduler job 'Did it arrive?' (got_it_tick, hourly; decisions/0101 follow-up 2026-10-30) from keeping flapping, so clients get the 72-hour reminder that completes their orders (indirect link to the revenue goal: completed orders), and its alarm ticket closes (decisions/0171 \u00a77 note 2026-12-09)",
-   "n": 5791,
-   "at": "2026-12-11T02:16:49Z"
-  },
-  {
    "session": "PM task call (988-261211021502)",
    "id": 988,
    "goal": "Stop the nightly pre-flight job (preflight_tick, decisions/0171 \u00a73 Pre-flight) from late-flapping, so the pre-start check that gates starting every process (0171 \u00a77: a process starts only when its needs are green) runs on time. Not a live-harm duty by 0171's 2026-12-09 alarm note (#743); Launch Checklist link is not stated on the ticket.",
@@ -4140,7 +4133,18 @@
    },
    "n": 6190,
    "at": "2026-12-11T02:31:00Z"
+  },
+  {
+   "session": "PM task call (998-261211022516)",
+   "id": 998,
+   "record": {
+    "kind": "question",
+    "body": "Ticket #998 touches no site file: queue.py new already writes goal_words (commit 84b25aac0) and tools/batch-tests/test_queue_new_goal.py exists; GaugeTasks.php fromGit already reads goal_words (line ~939). What remains is data: goal moves for #921, #924, #925 and #998, then their stage moves, which only the Project Manager does. Project Manager: confirm the test passes, make those goal moves, and close or re-scope this ticket (no scope can be set: no site file).",
+    "role": "PM task call"
+   },
+   "n": 6191,
+   "at": "2026-12-11T02:31:02Z"
   }
  ],
- "last_n": 6190
+ "last_n": 6191
 }
