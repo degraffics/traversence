@@ -6,7 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `review-hold-1136-r3.zip` | fdfc21b Sync: 2026-12-11 20:02 UTC | pending |  | `app/lib/GaugeTasks.php`, `app/lib/QueueReview.php` | #1136 release 3: no review move lost before the site reads it (lost moves recorded); a proving set holds the draft loop too. Built on Sync: 2026-12-11 20:02 UTC (fdfc21b) Sent through git (releases/inbox). |
+| `review-hold-1136-r3.zip` | fdfc21b Sync: 2026-12-11 20:02 UTC | live | 5074743 Sync: 2026-12-11 20:30 UTC |  | #1136 release 3: no review move lost before the site reads it (lost moves recorded); a proving set holds the draft loop too. Built on Sync: 2026-12-11 20:02 UTC (fdfc21b) Sent through git (releases/inbox). |
 | `promise-81.zip` | 47963fd Sync: 2026-12-11 19:49 UTC | live | fdfc21b Sync: 2026-12-11 20:02 UTC |  | Built on Sync: 2026-12-11 Sent through git (releases/inbox). |
 | `w0-busy-hours-107.zip` | 975a67c Sync: 2026-12-11 19:32 UTC | live | fdfc21b Sync: 2026-12-11 20:02 UTC |  | W0 busy-hours pacing, built on Sync: 2026-12-11 Sent through git (releases/inbox). |
 | `tag-card-no-cache-226.zip` | 975a67c Sync: 2026-12-11 19:32 UTC | live | fdfc21b Sync: 2026-12-11 20:02 UTC |  | Tag cards never cached; hidden/held things not served. built on Sync: 2026-12-11 Sent through git (releases/inbox). |
