@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T00:15:39.346Z",
+ "at": "2026-12-11T00:17:51.056Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -1988,9 +1988,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Billing.php::PLANS,planPrice,addonPrice,quote,start,addAddon,current: add QR plan (user, 1495/mo, yearly override 11940) and per-location Maps add-on (setup 12500 charged once as its own line at first charge, never at renewal; 5000/mo x locations, prorated like other add-ons; listing plans Basic and up); sandbox only via QuickBooksPay guardReal (R29); current() keeps one live plan per owner but the QR plan is read apart from personal_plus/pro so a user may hold both. ShortCodes.php::memberPlan,startTrial: Billing mirrors a paid QR subscription into member_plans (active on start/renew, canceled on end); memberPlan keeps reading member_plans; trial path stays. CartPlans.php::add,groups,pay: accept QR plan (month/year) and Maps lines (qty=locations, setup as due-now line). shop/index.php: QR plan and Maps cards with Add to cart. qr/manage.php: Start the QR plan opens cart/card entry. api/go-codes.php plan_add: pass cycle and new items. api/plans.php: list the new plan/add-on. Answers to draft questions: setup separate one-time line, add-on prorated; mirror into member_plans, user may hold QR plus personal plan. Test: apply session adds tools/order-tests/test_plans_qr_maps.php (sandbox buy of QR month/year and Maps, order in records). Follow-up: which items sell Jan 1 is Brief D.",
-   "session": "PM task call (90-261211001504)",
-   "returned": "Returned to the queue Dec 10, 22:37 UTC: PM task call (90-261210223503) was silent on it.",
+   "build_brief": "Billing.php: PLANS gets 'qr_plan' (user, 1495/mo; planPrice yearly = 11940 as an override, not 10x); ADDONS gets 'maps_location' (5000/mo, qty = locations, listing plans Basic and up only); addonPrice unchanged per qty; addAddon charges the 12500 x locations setup as its own line once at first add (key sub<id>-maps-setup-<aid>), renew never repeats it; current() gets an optional plan-kind arg so the QR plan is read apart from personal_plus/pro (a user may hold both; subscriptions has no unique key on owner, current() only takes the newest row, so QR rows are selected by plan key). All charges via QuickBooksPay guardReal (R29). ShortCodes.php: memberPlan keeps reading member_plans; start/renew of a paid QR plan writes member_plans active, end writes canceled; trial path stays. CartPlans.php: add/groups/pay accept QR plan (month/year) and Maps lines (qty=locations, setup as a due-now line), reusing the cart_plans ON DUPLICATE KEY qty stacking. shop/index.php and qr/manage.php: show the QR plan and Maps add-on with price, Buy button, honest state; plans.php: quote/start/addAddon for the two items. Draft questions: location = the add-on qty on the listing's subscription (no separate location table is needed for the sale; per-location setup is qty x 12500); QR plan lives as its own subscriptions row (owner_type user), read by plan key. Which items sell Jan 1 is Brief D's, left out. Follow-up: Maps feature gating by locations. Test the apply session adds: tools/order-tests/test_plans_qr_maps.php (sandbox month, year, Maps setup once, renewal without setup, both plans held, no real money).",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 00:17 UTC: PM task call (90-261211001504) was silent on it.",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
@@ -4752,9 +4752,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "TaskCall::parseOutcome: accept a 4th status 'waiting' ('Task call <call>: waiting · <event>').\nTaskCall::outcome: for a verify call, 'waiting' frees the ticket, files no incident and no help request, and records a decision 'Verify not yet observable: waits on <event>' (marker NOT_YET); a non-verify call that says waiting is a failure as before.\nTaskCall::failures: counts incidents only, so a waiting record never counts toward the 2-failure escalation (0182 §2.4); a comment says so.\nTaskCall::decide: a waiting marker alone never trips 'already had its call' or escalation.\nTaskCall::onEvent(pdo,event) (new, beside onLive): starts one verify call per Live ticket whose latest marker waits on that event with no later verify call (R38).\nTaskCall::briefFrom (verify lines): a part needing a named event not yet run ends 'RESULT: waiting — <event>', not fail.\nstaging_night_tick.php: call TaskCall::onEvent('staging_night_tick') after the night state is saved; the early exits stay (the full pass didn't run).\nTest (apply session adds, under tools/): parseOutcome waiting; no incident and failures() unchanged; onEvent starts exactly one verify; escalation still at 2 real failures.\nAnswers: no draft questions. Follow-up: .github/workflows/pm-task.yml is not a site file, so it is out of scope; the apply session notes whether it needs a 'waiting' result line.",
-   "session": "PM task call (678-261211001503)",
-   "returned": "Returned to the queue Dec 10, 18:57 UTC: PM task call (678-261210185502) was silent on it.",
+   "build_brief": "Q answered: the event name is the job key 'staging_night_tick'; the verify call writes 'RESULT: waiting — staging_night_tick' (the brief tells it so, naming the key not the 09:13 UTC clock time), and onEvent matches that key.\nTaskCall::parseOutcome: accept a 4th status 'waiting' ('Task call <call>: waiting · <event>').\nTaskCall::outcome: verify + waiting frees the ticket, files no incident or help request, records decision 'Verify not yet observable: waits on <event>' (marker NOT_YET); non-verify waiting is a failure as before.\nTaskCall::failures: counts incidents only, so waiting never counts toward the 2-failure escalation (0182 §2.4); comment says so.\nTaskCall::decide: a waiting marker alone never trips 'already had its call' or escalation.\nTaskCall::onEvent(pdo,event) (new, beside onLive): starts one verify call per Live ticket whose latest NOT_YET marker names the event and has no later verify call (R38).\nTaskCall::briefFrom (verify lines): a part needing a named event not yet run ends 'RESULT: waiting — <event>', not fail.\napp/scripts/staging_night_tick.php: after the night state is stored, call TaskCall::onEvent(pdo,'staging_night_tick') in try/catch.\nTests: apply session adds tools/ test covering parseOutcome, outcome, failures, decide, onEvent. Follow-up (not site files): pm-task.yml and its outcome mapping accept the waiting RESULT line.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 00:17 UTC: PM task call (678-261211001503) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -5000,9 +5000,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": 4,
-   "build_brief": "ClusterAdmin::merge: snapshot the from-cluster row and its repointed refs into a merge log before DELETE, so nothing is deleted without a way back; add undoMerge(pdo, logId) restoring the row and refs. ClusterRecluster::apply: merge same-name/duplicate areas through ClusterAdmin::merge (Undo-able) rather than raw inserts/deletes; the ten 'Albuquerque' clusters and 1A resolved to their real area via plan(). CrawlerIngest (insert at ~l.160): find an existing cluster covering the ZIP/name before inserting, so nothing auto-seeds duplicate areas. website/admin/cluster-tools.php: list merges with an Undo button (case c_merge/new c_unmerge, data-confirm, CSRF), notice states the merge and Undo. Test (apply session adds under tools/): merge then undo restores clusters, ZIPs and refs byte for byte; duplicate ingest reuses the area. Tier 4 review recorded before live (0170 hold-release note). Follow-up: a migration for the merge-log table, and the one-time run of the existing duplicates.",
-   "session": "PM task call (690-261211001504)",
-   "returned": "Returned to the queue Dec 10, 22:32 UTC: PM task call (690-261210223003) was silent on it.",
+   "build_brief": "ClusterAdmin::merge,undoMerge,ensureLog,merges: create cluster_merges lazily (as ListingIdentity does identity_merges: id, from_id, into_id, from_row JSON, into_zips_before JSON, refs JSON of repointed ids per table (entities, cluster_overrides, users, user_places, cluster_subgroups rows), merged_at, undone_at); merge snapshots before DELETE and returns the log id; undoMerge re-inserts the row with its original id and restores each ref and the into-cluster ZIPs. ClusterRecluster::apply: step 3 stub deletes go through ClusterAdmin::merge into the redirect target (Undo-able); new plan keys duplicates by same geo-hub and same ZIP-city name (the ten Albuquerque clusters, 1A), keeping the lowest-id curated one as target, no ids hand-listed. CrawlerIngest::resolveMicroClusterId: before the insert (~l.160), join an existing cluster in the geo-hub whose name equals the ZIP city (case-insensitive) and add the ZIP, else seed. staging-tables.php: cluster_merges in FOLLOWS (as identity_merges; answers the draft question: no migration, table made lazily). cluster-tools.php: c_merge keeps its call and shows the log id; new c_unmerge (data-confirm, CSRF) and a Merges list with an Undo button; notice states merge and Undo. Test: apply session adds tools/ test merge-then-undo restores clusters, ZIPs and refs byte for byte; a recluster dedupe test; ingest name-join test. Real area for Albuquerque/1A is decided by that rule from live data, not by id; no Jason question.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 00:17 UTC: PM task call (690-261211001504) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -8645,28 +8645,38 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (815-261211001305)",
-   "returned": "Returned to the queue Dec 11, 00:12 UTC: PM task call (815-261211001109) was silent on it.",
+   "session": "PM task call (815-261211001611)",
+   "returned": "Returned to the queue Dec 11, 00:16 UTC: PM task call (815-261211001305) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Components, brand CSS, 1280 and 390 (cards edge to edge, no sideways scroll), SVG icons, empty/failed/recovered/over-ca…, a new mockup with the changes the Editor (26) asked for: Plain labels and contrast read well. Changes: Totals don't match the rows: spent this month rows sum to 128.70 (shown 1…, ",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Member advocate, a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Components, brand CSS, 1280 and 390 (cards edge to edge, no sideways scroll), SVG icons, empty/failed/recovered/over-cap states all drawn: good. Changes: Totals don't match the rows: spent this month rows sum to 128.70 (shown 129.20; 70% still right), owed now rows sum to 91.00 (shown 91.50), and '4 bills open' should be 3 (Bluehost owes 0, Anthropic is credit). Redraw totals from the rows. Also give the icon-only billing-link and expand buttons visible titles/aria-labels ('Open Railway billing', 'Show entries') in the mockup."
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390 PNGs and HTML: brand colours, SVG icons, 30px round actions, one filter dropdown, edge-to-edge cards at 390, no sideways scroll, empty/failed/recovered states all drawn; totals add up. Change: (1) the promo-credit table at 390 stays a cramped 4-column table; draw it as an edge-to-edge card (R17). (2) Bluehost is red at exactly 100% but the Over cap note names only Google; make red mean over cap only (use amber at 80-100%). (3) The empty state sits inside Modules yet offers 'Open Modules'; replace it with the real next step (a link to the service card)."
     },
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Plain labels and contrast read well. Changes: Totals don't match the rows: spent this month rows sum to 128.70 (shown 129.20; 70% still right), owed now rows sum to 91.00 (shown 91.50), and '4 bills open' should be 3 (Bluehost owes 0, Anthropic is credit). Redraw totals from the rows. Also the 390 Gap line ('ours 608 calls, Google 30 calls') should say what to do or what it means, e.g. 'Our count 608 calls; Google reports 30.'"
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: Desktop table has 10 columns plus two icons per row. Fold sign-in account and plan under the service name as a sub-line (as the 390 cards already do) so the row reads service, cap, spent, %, owed, bills, source. Also avoid three equal primary copper buttons (Read the services again, Read again, Open Modules); keep one per state."
     },
     {
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff get one row per account, over-cap next step, promo apart, source and gap shown: good. Changes: Totals don't match the rows: spent this month rows sum to 128.70 (shown 129.20; 70% still right), owed now rows sum to 91.00 (shown 91.50), and '4 bills open' should be 3 (Bluehost owes 0, Anthropic is credit). Redraw totals from the rows. Staff use this to stop spend, so wrong totals defeat it."
+     "ask": "A new mockup with the Editor (26)'s changes: Reword the jargon: 'Our count · gap' needs a plain meaning (e.g. 'Our own count; the service's figure differs'), via a title or the line beneath; 'Read the services again' -> 'Refresh from the services'; the 'Owed now / Credit left' header is explained only by a hover title, so write the meaning in a visible line under the totals or table. Sample name 'Sample cloud' is fine. Type size and contrast are adequate."
+    },
+    {
+     "role": "advocate-member",
+     "name": "Member advocate",
+     "ask": "Review the mockup (design/mockups/815/815-261211001305-1280.png design/mockups/815/815-261211001305-390.png design/mockups/815/815-261211001305.html) for the page as a member sees it; record it: queue.py design 815 review --role advocate-member --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/815/815-261211001305-1280.png design/mockups/815/815-261211001305-390.png design/mockups/815/815-261211001305.html) for the admin page as staff see it; record it: queue.py design 815 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -12421,14 +12431,20 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (959-261211001502)",
-   "returned": "",
+   "session": "PM task call (959-261211001703)",
+   "returned": "Returned to the queue Dec 11, 00:16 UTC: PM task call (959-261211001502) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\") · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
-   "design_due": [],
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 959 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   },
@@ -14806,8 +14822,38 @@
    }
   ],
   "untyped": {
-   "count": 819,
+   "count": 816,
    "last_day": [
+    {
+     "record": 7937,
+     "ticket": 690,
+     "kind": "incident",
+     "words": "R6: PM task call (690-261211001504) · task #690 · 2026-12-11 00:17 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7934,
+     "ticket": 678,
+     "kind": "incident",
+     "words": "R6: PM task call (678-261211001503) · task #678 · 2026-12-11 00:17 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7927,
+     "ticket": 90,
+     "kind": "incident",
+     "words": "R6: PM task call (90-261211001504) · task #90 · 2026-12-11 00:17 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 7917,
+     "ticket": 959,
+     "kind": "incident",
+     "words": "R6: PM task call (959-261211001502) · task #959 · 2026-12-11 00:16 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 7907,
+     "ticket": 815,
+     "kind": "incident",
+     "words": "R6: PM task call (815-261211001305) · task #815 · 2026-12-11 00:16 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 7884,
      "ticket": 864,
@@ -14897,36 +14943,6 @@
      "ticket": 85,
      "kind": "incident",
      "words": "0182: ticket #85 · task #85 · 2026-12-11 00:05 UTC · A fetched batch answer (Dec 10, 22:51 UTC) not applied: no files o…"
-    },
-    {
-     "record": 7789,
-     "ticket": 690,
-     "kind": "incident",
-     "words": "0182: ticket #690 · task #690 · 2026-12-11 00:05 UTC · A fetched batch answer (Dec 10, 22:51 UTC) not applied: no files…"
-    },
-    {
-     "record": 7775,
-     "ticket": 815,
-     "kind": "incident",
-     "words": "R6: PM task call (815-261211000003) · task #815 · 2026-12-11 00:01 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7770,
-     "ticket": 814,
-     "kind": "incident",
-     "words": "R6: PM task call (814-261211000003) · task #814 · 2026-12-11 00:01 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7764,
-     "ticket": 813,
-     "kind": "incident",
-     "words": "R6: PM task call (813-261211000002) · task #813 · 2026-12-11 00:01 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7743,
-     "ticket": 822,
-     "kind": "incident",
-     "words": "0182: ticket #822 · task #822 · 2026-12-11 00:00 UTC · A fetched batch answer (Dec 10, 23:34 UTC) not applied: no files…"
     }
    ]
   },
@@ -14952,13 +14968,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 3100,
+   "agent": 3125,
    "escalation": 96,
    "substitution": 514,
    "person": 254,
    "governance": 117
   },
-  "agent_share": 0.836,
+  "agent_share": 0.837,
   "days": [
    {
     "day": "2026-11-28",
@@ -15066,7 +15082,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 122,
+    "agent": 147,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15156,7 +15172,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2837,
+    "agent": 2862,
     "escalation": 46,
     "substitution": 355,
     "person": 100,
@@ -15611,7 +15627,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 122,
+    "agent": 147,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
