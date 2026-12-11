@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (740-261211020011)",
-   "id": 740,
-   "record": {
-    "kind": "start",
-    "body": "scope call: gate fields",
-    "role": "PM task call"
-   },
-   "n": 5310,
-   "at": "2026-12-11T02:01:03Z"
-  },
-  {
    "session": "PM task call (735-261211020009)",
    "id": 735,
    "record": {
@@ -4119,7 +4108,15 @@
    },
    "n": 5709,
    "at": "2026-12-11T02:14:02Z"
+  },
+  {
+   "session": "PM task call (811-261211021011)",
+   "id": 811,
+   "scope": "app/lib/ControlLedger.php::counts, app/lib/crawler/OpenLoads.php::batch, website/api/crawl/places.php, website/api/crawl/refresh.php, app/lib/IdentityJobs.php::complete, app/lib/crawler/Refresh.php::complete",
+   "build_brief": "Cause: loads answers {seen,staged,listed,closed,skipped} but counts() reads only staged (review) and skipped (refused), so listed+closed (80 of 100) are never accounted for; places answers only matched/closed (unmatched results uncounted); refresh/identity answer lists (filled, applied) that don't map to one outcome per item received.\n1. ControlLedger::counts: add listed and closed to the 'updated' keys (a listed row's source joins an existing listing; a closure signal updates one); add 'unmatched' to refused; guard so seen is never summed.\n2. OpenLoads::batch: make outcomes disjoint, one per row: a row that resolves to a listing is counted listed only (staged counts the new ones only; listed rows still stage their source, uncounted in staged); rows dropped by ListingIdentity::fold count as skipped (before minus after fold), so seen = staged+listed+closed+skipped. open_loads columns keep their meaning.\n3. places.php: answer adds unmatched (results read but not matched, incl. ids not found and the 50 cap), so matched+unmatched = results received; closed stays a note, not an outcome.\n4. Refresh::complete and refresh.php, IdentityJobs::complete: each call is one item received; return one outcome count (updated=1 when anything filled/applied/staged, else refused=1 with its reason, e.g. nothing found), keeping existing keys.\nTests (apply session adds under tools/): ControlLedger::counts on a loads/places/refresh/identity answer sums to received; OpenLoads::batch seen = staged+listed+closed+skipped on a mixed batch incl. a duplicate pair and a listed row. Follow-up, not here: other endpoints' count warnings; any back-fill of old ledger rows.",
+   "n": 5710,
+   "at": "2026-12-11T02:14:04Z"
   }
  ],
- "last_n": 5709
+ "last_n": 5710
 }
