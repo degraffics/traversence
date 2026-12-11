@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (770-261211023006)",
-   "id": 770,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 770-261211023006: done \u00b7 scope and build brief recorded for #770 (control-console.php, GaugeTasks.php, faq.md) (cost $0.19) (limit five_hour allowed, resets 2026-12-11T05:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48698612328",
-    "role": "PM task call"
-   },
-   "n": 6466,
-   "at": "2026-12-11T02:39:40Z"
-  },
-  {
    "session": "PM task call (979-261211023509)",
    "id": 979,
    "done_when": "Task #751's plan is changed per its Tier 3 review: the goal check's stall time is 12 h (0180 note 2026-12-02; 0182 \u00a71: P1 1 h, P2 4 h, else 12 h), triggered by the event of a goal's ticket sitting or its date nearing, with the daily run only as silence fallback (R38, 0182 Settled), rebuilt on the current mirror; a ticket opens for the goal's owner (CEO if cross-lane) and no duplicates, confirmed by its test file.",
@@ -4312,7 +4301,18 @@
    "build_brief": "Cause (live mirror): booking_remind (15min, logs every run, not QUIET) is the 'joblate:booking_remind' alarm in ControlAlarms::tick: late once now > last start + 15 min + a fixed 5 min; shared-host cron slips past 20 min, raises, clears on next start, reopens the ticket (SystemTickets flapping). Bookings::remind and its script are fine (last runs ok, 0 fails). \nControlAlarms::tick (late block): grace becomes the job's period share instead of fixed 300 s: max(300, period x Thresholds control_late_grace_pct/100), both in the first cand test and the cron-line test; no other alarm changes. Reminder windows are 24 h and 2 h, so a slip under half a period loses nothing.\nThresholds: add control_late_grace_pct (number, default 50, 10-200, %, meaning stated in words) beside control_fix_minutes.\nTest the apply session adds: tools/control-tests/test_job_late_grace.py (15min job started 21 min ago: no alarm; 40 min ago: alarm; 5min job keeps 5 min floor; clears on start).\nFollow-up, not here: if it still flaps after this, move booking_remind off cPanel cron to the Dispatcher routine lane (event-driven, R38).",
    "n": 6865,
    "at": "2026-12-11T02:57:01Z"
+  },
+  {
+   "session": "PM task call (991-261211025503)",
+   "id": 991,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/ControlAlarms.php::tick, app/lib/Thresholds.php",
+    "role": "PM task call"
+   },
+   "n": 6866,
+   "at": "2026-12-11T02:57:02Z"
   }
  ],
- "last_n": 6865
+ "last_n": 6866
 }
