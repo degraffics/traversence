@@ -3,14 +3,6 @@
   {
    "session": "PM task call (750-261211142511)",
    "id": 750,
-   "scope": "app/migrations/2026-12-11_goal_fields.sql, app/lib/GaugeTasks.php, app/lib/ControlGauges.php, app/admin/control-console.php",
-   "build_brief": "Add goal measure and due date to the queue. app/migrations/2026-12-11_goal_fields.sql (new, guarded via information_schema, safe twice): control_gauge_tasks.due_on DATE NULL and goal_measure VARCHAR(400) NULL. app/lib/GaugeTasks.php::edit,gate,goalGaps: edit accepts goal_measure beside due_on; new goalGaps($pdo) lists open tickets with no parent goal or no decision (adrs or none), and goal parents missing owner/measure/due/decision. app/lib/ControlGauges.php::queueGauge: reads goalGaps for the area:goals gauge (zero missing = pass). app/admin/control-console.php::tv_cb_wq_sections,tv_cb_wq_trow: goal parents show owner, measure, due and decision lines; each open ticket shows its goal and decision or No decision applies. Test the apply session adds: tools test for goalGaps (ticket without goal/decision counted; goal with all four not counted) plus a migration-twice check. Follow-up: seeding owners/measures/dates on the existing goal parents is data work via queue.py, not this release.",
-   "n": 7006,
-   "at": "2026-12-11T14:28:36Z"
-  },
-  {
-   "session": "PM task call (750-261211142511)",
-   "id": 750,
    "record": {
     "kind": "files",
     "body": "app/migrations/2026-12-11_goal_fields.sql, app/lib/GaugeTasks.php, app/lib/ControlGauges.php, app/admin/control-console.php",
@@ -4189,7 +4181,18 @@
    },
    "n": 7405,
    "at": "2026-12-11T14:46:41Z"
+  },
+  {
+   "session": "PM task call (1077-261211144535)",
+   "id": 1077,
+   "record": {
+    "kind": "question",
+    "body": "Design: no page changes. #1077's Done when is a privacy and 0066 check recorded on the ticket (tagcard cache key, Cache-Control header, ContentTags::card confirmed on live via Landmarks::visibleSql()); it names no page and adds no UI, so there is nothing to draw. The Project Manager decides (queue.py design 1077 notpage --note \u2026)",
+    "role": "PM task call"
+   },
+   "n": 7406,
+   "at": "2026-12-11T14:46:43Z"
   }
  ],
- "last_n": 7405
+ "last_n": 7406
 }
