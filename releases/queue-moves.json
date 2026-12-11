@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (857-261211142502)",
-   "id": 857,
-   "scope": "app/lib/ControlAlarms.php::tick, app/lib/Dispatcher.php::tick,graceFor,deferNote",
-   "build_brief": "Cause: joblate (ControlAlarms::tick) judges every job late at due+5min, but a routine job (ses_setup_tick) starts on a 15min cron with a 720s budget, so it slips, raises, then clears at next start. 1) ControlAlarms.php::tick: both lateness checks (candidate pass and cron-line pass) use Dispatcher::graceFor(job) instead of the fixed 300s when non-null (routine 900+720, fast 60+50 s; heavy/undispatched keep 300); cron-line wording unchanged; a job never starts earlier. 2) Dispatcher.php: new graceFor(job) (class cycle+budget, null for heavy/undispatched) and deferNote(pdo,job) beside now(); tick() records a budget-deferred job (last_result 'deferred', last_note 'deferred by the routine budget') without touching strikes; ControlAlarms adds that note to the joblate 'means' line. ses_setup_tick.php stays unchanged (still routine, calls AWS/cPanel). Draft question (OLD blocks ending mid-line): every OLD block must be whole lines copied verbatim from the live file, including the long 'means' raise line in ControlAlarms (quote full line, not a prefix). Test: apply session adds tools/ test asserting graceFor values, a routine job 20min past due not raised, one 40min past due raised, and the deferred note. Follow-up: none.",
-   "n": 6937,
-   "at": "2026-12-11T14:26:37Z"
-  },
-  {
    "session": "PM task call (889-261211142506)",
    "id": 889,
    "record": {
@@ -4193,7 +4185,14 @@
    },
    "n": 7336,
    "at": "2026-12-11T14:44:16Z"
+  },
+  {
+   "session": "PM task call (1094-261211144016)",
+   "id": 1094,
+   "goal": "Protects against a live harm: a held name (decisions/0066; CLAUDE.md R33) or a person's private detail (email, phone, test account) shown on a page, API answer or log that task #708 (delivery records read live after each sync, so faq.md releases aren't blocked) touches (source: the Privacy Guards' check of #1079; same goal as #1113)",
+   "n": 7337,
+   "at": "2026-12-11T14:44:17Z"
   }
  ],
- "last_n": 7336
+ "last_n": 7337
 }
