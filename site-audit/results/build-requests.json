@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T02:46:36.790Z",
+ "at": "2026-12-11T02:47:47.072Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -920,6 +920,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T02:30:04Z",
    "at_utc": "2026-12-10T20:45:15Z"
+  },
+  {
+   "id": 963,
+   "what": "Unstick task #728: AI credits and spend caps hold on a database error and under parallel asks",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T02:40:02Z",
+   "at_utc": "2026-12-10T20:45:16Z"
   },
   {
    "id": 970,
@@ -13036,16 +13044,18 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (963-261211024004)",
-   "returned": "Returned to the queue Dec 11, 02:37 UTC: PM task call (963-261211023502) was silent on it.",
+   "build_brief": "AiCredits::count: throw a new AiCreditsUnavailable (or return null) on a DB error instead of 0; pots()/state() catch it and return why='unavailable', next=null (ask refused); state()'s spent query and the pots try/catch stop swallowing errors into 'no pots/0 spent'. funded() on error stays false (the Chameleon read just doesn't run).\nAiClient::monthUsd: on DB error return INF (not 0.0) so overCap() is true and allow() refuses with 'The AI cap can't be checked right now: try again in a few minutes' (R26 way forward); used() likewise fails closed (daily/month at limit). capUsd() unchanged.\nParallel asks: AiClient::reserve(pdo, kind, refId, uid, charged, estMicros) inserts an ai_jobs row status 'working' in a transaction after re-reading the pot's used/left and the month's spend with SELECT ... FOR UPDATE (or GET_LOCK per pot key and 'ai_cap'); refuses when left<=0, free used up, spend+reservations >= cover or cap. finish/record then update that row (done/failed with real cost) instead of inserting a second; count()/monthUsd count status IN ('done','working') so reservations hold the slot. A failed ask releases it (status 'failed', cost 0 unless paid, per paidFailure).\nAiAssist::ask: after state() and allow(), reserve before write(); on throw release; record updates the reservation. ItemWriter::write: same around claudeAsk (can() stays the button's read-only check). Failed ItemWriter rows currently charge 'free': keep, but release the reservation.\nFollow-up (not in scope): other AiClient::allow callers (Topics, guide jobs) get the fail-closed change only via allow(); their per-run reservation is left. Stale 'working' reservations older than ~10 min are ignored by count (no migration needed; ai_jobs already has status/charged_to).\nTests: the apply session adds tools/ai-credits-tests/ai-credits.php: (1) PDO that throws on ai_jobs reads -> AiCredits::state next=null why='unavailable', AiClient::allow false; (2) two reserve() calls on a pot with 1 credit left (and a month cap with room for one) -> second refused; release frees it. Each recorded in the release's records.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:47 UTC: PM task call (963-261211024004) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-11T02:40:02Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -13393,13 +13403,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (975-261211024639)",
    "returned": "Returned to the queue Dec 11, 02:46 UTC: PM task call (975-261211024343) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ui-ux-reviewer",
@@ -15600,13 +15610,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1052-261211024638)",
    "returned": "Returned to the queue Dec 11, 02:46 UTC: PM task call (1052-261211024418) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the Editor (26) asked for: Fix: (1) state 1 shows 6 red bars but says 'Raised 3 times': make the bars match the count or say 'Missed or late runs:…, a new mockup with the changes the Staff Views advocate (A12) asked for: Fix: bars rely on colour alone (red vs green) and carry no times or legend, so staff cannot tell which hours failed. Ad…, design appro",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15638,8 +15648,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1053-261211024529)",
-   "returned": "Returned to the queue Dec 11, 02:43 UTC: PM task call (1053-261211023705) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:47 UTC: PM task call (1053-261211024529) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -15647,29 +15657,14 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1053/1053-261211023705-1280.png design/mockups/1053/1053-261211023705-390.png design/mockups/1053/1053-261211023705.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1053 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390: brand CSS, no sideways scroll, SVG icons, cards edge to edge, all 4 states drawn. Change: state 2 (Still late) drops the edit and more icons that states 1 has (R23: each state line offers its suggested action, edit and more); add them. Make 'Or ask our team' a real link (R26). Add a title or legend to the run bars (green on time, red late) so they don't rely on color alone."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/1053/1053-261211023705-1280.png design/mockups/1053/1053-261211023705-390.png design/mockups/1053/1053-261211023705.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1053 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/1053/1053-261211023705-1280.png design/mockups/1053/1053-261211023705-390.png design/mockups/1053/1053-261211023705.html) for the simplicity veto and the brand's voice; record it: queue.py design 1053 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/1053/1053-261211023705-1280.png design/mockups/1053/1053-261211023705-390.png design/mockups/1053/1053-261211023705.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1053 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/1053/1053-261211023705-1280.png design/mockups/1053/1053-261211023705-390.png design/mockups/1053/1053-261211023705.html) for the admin page as staff see it; record it: queue.py design 1053 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Plain-words changes: replace 'control_fix_tries' in state 3 with 'held quiet for 24 h' (keep the code only in a detail or title); say 'we ask the Project Manager' consistently or 'our team' not both; state 2 sentence is long: split after 'late'. Ticket 'closed' wording should read 'ticket #1053 done' only once the stage moves. Bar-chart needs a text alternative, e.g. 'Late in 6 of the last 11 runs'. Type size 12px pills/meta is acceptable; contrast passes."
     }
    ],
    "offered_utc": "",
@@ -15974,6 +15969,11 @@
   ],
   "checks_refused_last_day": [
    {
+    "ticket": 963,
+    "type": "",
+    "why": "Draft check: questions — It asks 1 question(s): The brief's reserve() writes an ai_jobs row with status 'working' and makes count()/monthUsd treat 'working' as used. Is it right that the claim() queu…"
+   },
+   {
     "ticket": 978,
     "type": "",
     "why": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
@@ -16067,16 +16067,29 @@
     "ticket": 1024,
     "type": "",
     "why": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
-   },
-   {
-    "ticket": 690,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
    }
   ],
   "untyped": {
-   "count": 1126,
+   "count": 1129,
    "last_day": [
+    {
+     "record": 10761,
+     "ticket": 1053,
+     "kind": "incident",
+     "words": "R6: PM task call (1053-261211024529) · task #1053 · 2026-12-11 02:47 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 10757,
+     "ticket": 963,
+     "kind": "incident",
+     "words": "R6: PM task call (963-261211024004) · task #963 · 2026-12-11 02:47 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 10751,
+     "ticket": 963,
+     "kind": "decision",
+     "words": "Draft check: questions — It asks 1 question(s): The brief's reserve() writes an ai_jobs row with status 'working' and m…"
+    },
     {
      "record": 10740,
      "ticket": 1052,
@@ -16178,24 +16191,6 @@
      "ticket": 979,
      "kind": "incident",
      "words": "0182: PM task call (979-261211023509) · task #979 · 2026-12-11 02:43 UTC · its check failed or it gave no verdict: its …"
-    },
-    {
-     "record": 10621,
-     "ticket": 974,
-     "kind": "incident",
-     "words": "0182: PM task call (974-261211023507) · task #974 · 2026-12-11 02:43 UTC · its check failed or it gave no verdict: Done…"
-    },
-    {
-     "record": 10620,
-     "ticket": 974,
-     "kind": "outcome",
-     "words": "Task call 974-261211023507: failed · Done when and decisions 0179,0180 are recorded on #974, but the goal write failed …"
-    },
-    {
-     "record": 10618,
-     "ticket": 933,
-     "kind": "incident",
-     "words": "0182: PM task call (933-261211023324) · task #933 · 2026-12-11 02:43 UTC · its check failed or it gave no verdict: mock…"
     }
    ]
   },
@@ -16221,7 +16216,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4614,
+   "agent": 4630,
    "escalation": 96,
    "substitution": 515,
    "person": 257,
@@ -16335,7 +16330,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 1636,
+    "agent": 1652,
     "escalation": 0,
     "substitution": 1,
     "person": 3,
@@ -16425,7 +16420,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 4345,
+    "agent": 4361,
     "escalation": 46,
     "substitution": 356,
     "person": 103,
@@ -16898,7 +16893,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 1630,
+    "agent": 1646,
     "escalation": 0,
     "substitution": 1,
     "person": 3,
