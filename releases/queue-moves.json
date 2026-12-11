@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (952-261211024004)",
-   "id": 952,
-   "record": {
-    "kind": "end",
-    "body": "plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 6599,
-   "at": "2026-12-11T02:44:09Z"
-  },
-  {
    "session": "PM task call (969-261211024308)",
    "id": 969,
    "record": {
@@ -4312,7 +4300,15 @@
    },
    "n": 6998,
    "at": "2026-12-11T14:28:23Z"
+  },
+  {
+   "session": "PM task call (1115-261211142506)",
+   "id": 1115,
+   "scope": "app/lib/QueueDispatch.php::record,incident, app/lib/Corrections.php::open,audit,ruleCheck",
+   "build_brief": "Files: (1) QueueDispatch::record: an incident record with no etype is typed 'session-rule' at insert, eby = its rule code, so every incident feeds Corrections' tally and the daily audit (REPEAT 2) opens this ticket per rule; QueueDispatch::incident passes the code. (2) Corrections: new const RULE_CHECKS (rule code => live check that stops it: R6 => QueueDispatch::sweep/silent claim return; R4, R2, R20 => none yet) and ruleCheck($code); Corrections::open names, per rule code in $bys, its live check or 'no check yet: add one' in the ticket's why, so Done-when names a check per rule; Corrections::audit reopens on an incident after Done. Follow-up, not in scope: new R4/R20 checks in the session manager's watch, rules.json edits. Apply session adds tools/corrections-tests/test_session_rule.py: incident gets etype session-rule + eby code; two incidents open one ticket; a later one reopens it after Done. No earlier draft exists.",
+   "n": 6999,
+   "at": "2026-12-11T14:28:25Z"
   }
  ],
- "last_n": 6998
+ "last_n": 6999
 }
