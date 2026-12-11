@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (978-261211024006)",
-   "id": 978,
-   "record": {
-    "kind": "result",
-    "body": "scope and brief set via queue.py plan",
-    "role": "PM task call"
-   },
-   "n": 6607,
-   "at": "2026-12-11T02:44:24Z"
-  },
-  {
    "session": "PM task call (1053-261211023705)",
    "id": 1053,
    "record": {
@@ -4301,7 +4290,18 @@
    "build_brief": "Add goal measure and due date to the queue. app/migrations/2026-12-11_goal_fields.sql (new, guarded via information_schema, safe twice): control_gauge_tasks.due_on DATE NULL and goal_measure VARCHAR(400) NULL. app/lib/GaugeTasks.php::edit,gate,goalGaps: edit accepts goal_measure beside due_on; new goalGaps($pdo) lists open tickets with no parent goal or no decision (adrs or none), and goal parents missing owner/measure/due/decision. app/lib/ControlGauges.php::queueGauge: reads goalGaps for the area:goals gauge (zero missing = pass). app/admin/control-console.php::tv_cb_wq_sections,tv_cb_wq_trow: goal parents show owner, measure, due and decision lines; each open ticket shows its goal and decision or No decision applies. Test the apply session adds: tools test for goalGaps (ticket without goal/decision counted; goal with all four not counted) plus a migration-twice check. Follow-up: seeding owners/measures/dates on the existing goal parents is data work via queue.py, not this release.",
    "n": 7006,
    "at": "2026-12-11T14:28:36Z"
+  },
+  {
+   "session": "PM task call (750-261211142511)",
+   "id": 750,
+   "record": {
+    "kind": "files",
+    "body": "app/migrations/2026-12-11_goal_fields.sql, app/lib/GaugeTasks.php, app/lib/ControlGauges.php, app/admin/control-console.php",
+    "role": "PM task call"
+   },
+   "n": 7007,
+   "at": "2026-12-11T14:28:38Z"
   }
  ],
- "last_n": 7006
+ "last_n": 7007
 }
