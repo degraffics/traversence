@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (910-261211015505)",
-   "id": 910,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 910-261211015505: done \u00b7 #910's goal, Done when and decisions (0058, 0180, 0182) are filled; #513 already shipped the badges at 5.18:1, so the PM may close it without a resend. (cost $0.18) (limit five_hour allowed, resets 2026-12-11T05:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48694004256",
-    "role": "PM task call"
-   },
-   "n": 5289,
-   "at": "2026-12-11T01:59:38Z"
-  },
-  {
    "session": "PM task call (895-261211015850)",
    "id": 895,
    "record": {
@@ -4140,7 +4129,15 @@
    },
    "n": 5688,
    "at": "2026-12-11T02:13:24Z"
+  },
+  {
+   "session": "PM task call (864-261211021013)",
+   "id": 864,
+   "scope": "app/lib/Preflight.php::need,ours",
+   "build_brief": "File: app/lib/Preflight.php only (mirror sync-app/lib/Preflight.php; NEEDS 'sources' line 79; need() ~1401, ours() ~1379). Earlier draft r4 found the 'run the crawler once' wording false (crawl_runs has rows, rw:crawler passes on any row), so do NOT claim the crawler never ran.\n1) need(): when $k==='sources' and $state==='bad', replace the generic head 'No source works, so \u2026' with one naming the cause from the stored results already read in need() ($res): which of rw:crawler and svc:commoncrawl is new (not tested yet), wait, na or bad, plus whether source_facts is empty/missing/stale; one action: 'Re-run the <line> test on Pre-flight' for the failing line. No new queries, no guessing beyond stored s values.\n2) need(): same case puts the failing lines' fix links (fixTool #pf-rw-crawler, #pf-svc-commoncrawl) first in $fix; no external URL. Other needs and ok/warn states unchanged (ControlAlarms w3:offregion already self-clears, left out).\n3) ours(): empty-table words become '<table> is empty (nothing read yet)'; ok flag unchanged (empty stays not-ok); the 'loaded' wording is shared by other needs, so check NEEDS users of ours() and keep the old words if any test asserts them.\nDraft question (stored s/said/at of rw:crawler, svc:commoncrawl, nd:sources): not answerable from the mirror; the change reads them live and words the cause from them, so it needs no answer. Test the apply session adds: tools/ preflight need('sources') test, with stored results faked as new/wait/bad/ok combinations, asserting head, fix order and unchanged ok/warn. Follow-up: why the stored lines are red (data fix) is outside this release.",
+   "n": 5689,
+   "at": "2026-12-11T02:13:28Z"
   }
  ],
- "last_n": 5688
+ "last_n": 5689
 }
