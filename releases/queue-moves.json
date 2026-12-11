@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1085-261211144014)",
-   "id": 1085,
-   "record": {
-    "kind": "question",
-    "body": "Goal missing: which Launch Checklist item, live harm, revenue goal or money does the Releases-alarm flap serve (R5)? Its duty is not live harm (ControlRegister::DUTIES page/search/payments/database); no set decision names it. Also the ticket names no release and the queue has no record of task #920's release. Project Manager to name the goal and the release (Tier 3/4 in its lane).",
-    "role": "PM task call"
-   },
-   "n": 7349,
-   "at": "2026-12-11T14:44:39Z"
-  },
-  {
    "session": "PM task call (1058-261211144004)",
    "id": 1058,
    "record": {
@@ -4248,7 +4237,19 @@
    "build_brief": "Cause (both): a staging sign-in request that never reached staging (#369 viewer socket hang up on session.php; #380 ops-staff context destroyed in staffIn), not a real access loss; neither release touched sign-in; fixed by ba-signin-284 (handoffs/ticket-284-staging-signin.md). Resend each as a fixed build with 'replaces' #369/#380: app/migrations/2026-12-02_task_seed_10.sql (#369; safe to run twice, data_reason on any UPDATE/DELETE); app/lib/GaugeTasks.php, app/lib/staging-tables.php, website/api/queue-pull.php (#380; byte-compare each to the live mirror and carry only what differs; if live already holds the same bytes, record superseded by the live release instead). Write both causes on the ticket. Tested by the apply session adding a test under tools/piece3-tests/ and the before-and-after check passing. Follow-up: none.",
    "n": 7748,
    "at": "2026-12-11T15:12:17Z"
+  },
+  {
+   "session": "PM task call (1130-261211151021)",
+   "id": 1130,
+   "record": {
+    "kind": "end",
+    "body": "gate fields filled",
+    "role": "PM task call",
+    "cost_usd": 0.4
+   },
+   "n": 7749,
+   "at": "2026-12-11T15:12:18Z"
   }
  ],
- "last_n": 7748
+ "last_n": 7749
 }
