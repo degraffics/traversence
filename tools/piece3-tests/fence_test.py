@@ -1,6 +1,6 @@
 """The fence's tests (P3-6; decisions/0179's note "agents work on the backend first", Jason, 2026-11-26) on a small mirror
 made here: reach.py's fence both ways (/admin/ only, a public reach, a mixed zip, migrations, new files, the map) and
-send.py's refusal for an agent's brief (nothing sent, the refusal kept for the site, Everywhere not checked).
+send.py for an agent's brief (A7, #1014 move 6005: refused only when the Team holds the ticket; the reach is said, never refused).
 Run: python3 tools/piece3-tests/fence_test.py"""
 import json, os, sys, tempfile, zipfile, io, contextlib
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'page-audit'))
@@ -61,22 +61,16 @@ def send(z, ticket=12):
 reqs()
 r, why = send(zipf({'app/lib/AdminReport.php': 'x'}))
 t('send: a backend build for an agent\'s brief goes on', r == 'passed', why)
+# A7 (Jason's ruling, 2026-12-11, #1014 move 6005): the reach fence no longer refuses; the site reviews the effect on staging
 r, why = send(zipf({'app/lib/AdminReport.php': 'x', 'app/ui/cart.php': 'x'}))
-rf = json.load(open(os.path.join(d, 'releases', 'fence-refusals.json')))
-t('send: a mixed build refused with the reason, nothing sent; the refusal kept for the site (ticket, zip, reason)', r == 'refused' and 'reaches a public page' in why and rf['refusals'][-1]['ticket'] == 12 and 'app/ui/cart.php' in rf['refusals'][-1]['reason'], [why, rf])
-r0, w0 = send(zipf({'app/lib/AdminReport.php': 'x', 'app/ui/cart.php': 'x'}))
-t('… a second zip refused is kept beside it', len(json.load(open(os.path.join(d, 'releases', 'fence-refusals.json')))['refusals']) == 2)
-z1 = zipf({'app/lib/AdminReport.php': 'x', 'app/ui/cart.php': 'x'}); send(z1); send(z1)
-t('… the same zip refused twice is kept once', len(json.load(open(os.path.join(d, 'releases', 'fence-refusals.json')))['refusals']) == 3)
+t('send (A7): a build reaching a public page goes on, its pages said for the record; nothing kept as a refusal', r == 'passed' and 'app/ui/cart.php' in why and 'staging look decides' in why and not os.path.exists(os.path.join(d, 'releases', 'fence-refusals.json')), why)
 r, why = send(zipf({'app/lib/AdminReport.php': 'x'}, ticket=0))
 t('send: release.json must name the ticket (the site holds an agent\'s release by it)', r == 'refused' and '"team_ticket": 12' in why, why)
-reqs(fence='everywhere'); r, why = send(zipf({'app/lib/Orders.php': 'x'}))
-t('send: with Everywhere, not checked', r == 'passed' and 'Everywhere' in why, why)
 reqs(brief_to='founder'); r, why = send(zipf({'app/lib/AdminReport.php': 'x'}))
-t('send: a brief waiting for the Founder isn\'t a build session\'s to send', r == 'refused' and 'waits for the Founder' in why, why)
+t('send: a ticket the Team holds for the Founder isn\'t a build session\'s to send', r == 'refused' and 'held for the Founder' in why, why)
 r, why = send(zipf({'app/lib/AdminReport.php': 'x'}), ticket=99)
 t('send: a ticket not in build-requests.json: refused', r == 'refused' and '#99' in why, why)
 os.remove(os.path.join(d, 'site-audit', 'results', 'build-requests.json')); json.dump({'requests': [{'id': 12, 'build_brief': 'b', 'brief_to': 'build'}]}, open(os.path.join(d, 'site-audit', 'results', 'build-requests.json'), 'w'))
 r, why = send(zipf({'app/lib/Orders.php': 'x'}))
-t('send: no fence named in the request: Backend only (the safe side)', r == 'refused', why)
+t('send (A7): no fence named in the request: it goes on, the site reviews it', r == 'passed', why)
 print('\n%d passed, %d failed' % (ok, bad)); sys.exit(1 if bad else 0)

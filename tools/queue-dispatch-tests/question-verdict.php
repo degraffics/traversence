@@ -139,7 +139,7 @@ $t('… only the apply brief says it', !str_contains(TaskCall::briefFrom(['id' =
 
 // ---- G20: the fence
 $t('fenceWhy: the Founder\'s ticket gets no apply, scope, collect or approve call; a verify of what is live still runs', TaskCall::fenceWhy('apply', 'A build reached a public page', 'build') !== '' && TaskCall::fenceWhy('scope', 'x', '') !== '' && TaskCall::fenceWhy('collect', 'x', '') !== '' && TaskCall::fenceWhy('verify', 'x', '') === '');
-$t('… an apply waits while briefFor says "founder"; other kinds and a "build" brief don\'t', TaskCall::fenceWhy('apply', null, 'founder') !== '' && TaskCall::fenceWhy('scope', null, 'founder') === '' && TaskCall::fenceWhy('apply', null, 'build') === '');
+$t('A7 (#1014 move 6005): with no front: hold, nothing waits at the fence: an apply whatever its reach (briefFor\'s word isn\'t read)', TaskCall::fenceWhy('apply', null, 'founder') === '' && TaskCall::fenceWhy('apply', null) === '' && TaskCall::fenceWhy('scope', null, 'founder') === '');
 $add(220, ['stage' => 'building']); $draft = fn (int $id) => QueueDispatch::record($pdo, $id, $pm, 'result', "Batch msgbatch_$id ended.\nOutput: research/ai-results/site-draft-$id/draft-$id.md.", 'project-manager');
 $pdo->exec("INSERT INTO team_settings (k, v, who, at) VALUES ('front:220', 'A build reached a public page: app/lib/Vectors.php reaches /search', 'the fence', UTC_TIMESTAMP())");
 $sent = [];

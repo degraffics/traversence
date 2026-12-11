@@ -100,10 +100,11 @@ def guard(a, name, plan, z):
 
 
 def fence_check(zpath, mirror, ticket):
-    """The fence (P3-6; decisions/0179's note "agents work on the backend first"): a build for an agent's brief, while the
-    site's Team says Implementation reaches Backend only (build-requests.json's "fence" for the ticket; Backend only when it
-    isn't there), must reach no public page (reach.py on the live mirror). Refused: nothing is sent, the refusal is kept in
-    releases/fence-refusals.json, and gauges.py carries it to the site, which puts the ticket back at its brief for the Founder."""
+    """An agent's release (P3-6; Jason's ruling, 2026-12-11, #1014 move 6005, pipeline A7): it starts from its request in
+    build-requests.json and names its ticket in release.json ("team_ticket"), so the site reviews its effect on staging: a
+    release whose after look changes a visitor-facing page holds for the Design reviewer and its Tier 4 executive
+    (Releases::agentGate). The reach fence no longer refuses it here; only a ticket the Team holds for the Founder
+    (brief_to "founder": its front:<id> setting) is refused. reach.py's pages are printed for the record."""
     try:
         reqs = json.load(open(os.path.join(DOCS, 'site-audit', 'results', 'build-requests.json'))).get('requests', [])
     except Exception:
@@ -112,37 +113,26 @@ def fence_check(zpath, mirror, ticket):
     if req is None:
         sys.exit(f'Ticket #{ticket} isn\'t in build-requests.json: a build for an agent\'s brief starts from its request there.')
     if req.get('brief_to') == 'founder':
-        sys.exit(f'Ticket #{ticket}\'s brief waits for the Founder (front end, behind the fence): it isn\'t a build session\'s to send.')
+        sys.exit(f'Ticket #{ticket} is held for the Founder (the Team\'s front:{ticket} setting): it isn\'t a build session\'s to send.')
     try:
         rj = json.loads(zipfile.ZipFile(zpath).read('release.json'))
     except Exception:
         rj = {}
     if int(rj.get('team_ticket') or 0) != ticket:
-        sys.exit(f'release.json needs "team_ticket": {ticket}: the site reads it to hold an agent\'s release to the advocates\' check and the backend (P3-6).')
-    if (req.get('fence') or 'backend') == 'everywhere':
-        print('The fence: the Team says Implementation reaches Everywhere: not checked.')
-        return
-    sys.path.insert(0, HERE)
-    import reach
-    z = zipfile.ZipFile(zpath)
-    names = [n for n in z.namelist() if not n.endswith('/') and n != 'release.json']
-    out = reach.fence(mirror, names, {n: z.read(n).decode('utf-8', 'replace') for n in names if n.endswith('.sql')})
-    if not out:
-        print(f'The fence: every file stays in the backend (ticket #{ticket}).')
-        return
-    reason = '; '.join(f + ' reaches ' + ', '.join(p[:3]) for f, p in list(out.items())[:4])
-    rf = os.path.join(DOCS, 'releases', 'fence-refusals.json')
+        sys.exit(f'release.json needs "team_ticket": {ticket}: the site reads it to review an agent\'s release on staging (A7).')
     try:
-        d = json.load(open(rf))
-    except Exception:
-        d = {'note': 'Builds refused at the fence (P3-6): send.py --team-ticket writes them; gauges.py carries them to the site, which puts each ticket back at its brief for the Founder.', 'refusals': []}
-    import datetime
-    d['refusals'] = [r for r in d.get('refusals', []) if not (r.get('ticket') == ticket and r.get('zip') == os.path.basename(zpath))]
-    d['refusals'].append({'ticket': ticket, 'zip': os.path.basename(zpath), 'reason': reason[:300], 'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')})
-    json.dump(d, open(rf, 'w'), indent=1)
-    open(rf, 'a').write('\n')
-    sys.exit(f'Refused at the fence: the Team says Implementation reaches Backend only, and this build reaches a public page ({reason[:400]}). '
-             f'Nothing was sent; ticket #{ticket} goes back to its brief for the Founder (releases/fence-refusals.json: commit it, and run gauges.py).')
+        sys.path.insert(0, HERE)
+        import reach
+        z = zipfile.ZipFile(zpath)
+        names = [n for n in z.namelist() if not n.endswith('/') and n != 'release.json']
+        out = reach.fence(mirror, names, {n: z.read(n).decode('utf-8', 'replace') for n in names if n.endswith('.sql')})
+    except Exception as e:
+        out = {'(reach not read)': [str(e)[:120]]}
+    if out:
+        print('An agent\'s release (ticket #%d): it may reach visitor-facing pages (%s); its staging look decides, and a change there holds for its reviews.'
+              % (ticket, '; '.join(f + ' → ' + ', '.join(p[:3]) for f, p in list(out.items())[:4])[:400]))
+    else:
+        print(f'An agent\'s release (ticket #{ticket}): every file stays in the backend.')
 
 
 def main():
@@ -154,7 +144,7 @@ def main():
     ap.add_argument('--session', default='')
     ap.add_argument('--callers-checked', default='')
     ap.add_argument('--allow-pending', default='', help="pending zips (by name) this one is built on, e.g. a release of yours whose files the sync put back")
-    ap.add_argument('--team-ticket', type=int, default=0, help='P3-6: the Work queue ticket whose agent brief this build is; behind the fence (Backend only) a zip that reaches a public page is refused and the ticket goes back to its brief')
+    ap.add_argument('--team-ticket', type=int, default=0, help='P3-6, A7: the Work queue ticket whose agent brief this build is; the site reviews its effect on staging (refused only when the Team holds the ticket for the Founder)')
     a = ap.parse_args()
     name = os.path.basename(a.zip)
     if not name.endswith('.zip') or not all(c.isalnum() or c in '._-' for c in name):
