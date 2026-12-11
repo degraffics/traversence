@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (952-261211142503)",
-   "id": 952,
-   "scope": "app/lib/Corrections.php, app/scripts/team_audit_tick.php, app/lib/GaugeTasks.php, app/lib/Scheduler.php",
-   "build_brief": "Already built and live (#612, corrections-1; mirror has all four). Remaining: confirm on live, change only what a check shows missing. Corrections.php::audit,report: confirm daily tally into correction_tallies and the second-correction 'Make this a check or rule' ticket; team_audit_tick.php: Scheduler::run first, then Corrections::audit on live; GaugeTasks.php::report: corrections gauge by type and role/step into build-requests.json (its 'corrections' is empty in the repo copy: find why); Scheduler.php: JOBS/AUTO entry, not QUIET. Test: apply session runs tools/corrections-tests/ and adds an assertion that report() returns by-type and by-role keys after one audit. Follow-up: none.",
-   "n": 7000,
-   "at": "2026-12-11T14:28:26Z"
-  },
-  {
    "session": "PM task call (917-261211142502)",
    "id": 917,
    "goal": "Get the design calls (UI/UX designer's mockup, specialists' review; help plan G4, #628 release 4, #904) live after release #514 was withdrawn by the before-and-after check for 4.5:1 text contrast (design/css-theme-brand.md; decisions/0180 \u00a78; builder-playbook \u00a73). Without them 63 tickets stay at 'Waiting on design' (handoffs/2026-12-10-design-calls-628.md); an indirect link to the Launch Checklist",
@@ -4184,7 +4176,18 @@
    "done_when": "On each surface listed on the ticket, in its page, its API answer and its page source: no held name (HeldNames, /api/held-hashes.php) is shown, sent, logged or cached, and no email, phone or test account reaches a visitor, member or business page, API answer or log; the Privacy Guards' pass is recorded on the ticket.",
    "n": 7399,
    "at": "2026-12-11T14:46:24Z"
+  },
+  {
+   "session": "PM task call (1096-261211144501)",
+   "id": 1096,
+   "adrs": [
+    "0066",
+    "0180",
+    "0182"
+   ],
+   "n": 7400,
+   "at": "2026-12-11T14:46:26Z"
   }
  ],
- "last_n": 7399
+ "last_n": 7400
 }
