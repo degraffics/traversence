@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1053-261211023705)",
-   "id": 1053,
-   "record": {
-    "kind": "start",
-    "body": "mockup start",
-    "role": "PM task call"
-   },
-   "n": 6548,
-   "at": "2026-12-11T02:42:18Z"
-  },
-  {
    "session": "PM task call (972-261211023506)",
    "id": 972,
    "record": {
@@ -4333,7 +4322,15 @@
    },
    "n": 6947,
    "at": "2026-12-11T14:26:54Z"
+  },
+  {
+   "session": "PM task call (693-261211142508)",
+   "id": 693,
+   "scope": "app/lib/Billing.php::trial,trialPlanWhyNot,chamberGrant,syncTier, app/lib/Promotions.php::create, app/lib/AiCredits.php::pots, app/admin/tools.php, app/ui/promotions-admin.php, website/admin/ecommerce.php, website/api/plans.php, app/lib/Claims.php, app/migrations/2026_12_11_0693_chamber_grants.sql, app/ui/faq.md",
+   "build_brief": "Live mirror has no pilot limit and no grant record: Billing::trial() takes any paid plan (basic..cornerstone); Promotions::create, the promotions-admin plan list, tools.php 'Start a trial', ecommerce.php and Claims.php all offer or start non-Core trials. 0034 says Core only, plus up to 3 chambers at Cornerstone, each with a review date and capped AI credits (0181).\n- Migration (new): table chamber_grants (id, listing_id, sub_id, granted_by, granted_at, review_date, ai_credit_cap, status, note), safe twice, information_schema-guarded; no UPDATE/DELETE.\n- Billing.php: const PILOT_TRIAL_PLAN='core'; trialPlanWhyNot(plan,type) = '' only for core (and personal self-trial, unchanged); trial() refuses any other plan unless called via new chamberGrant(pdo,by,listingId,reviewDate,aiCap) which allows at most 3 open grants (refuses a 4th), starts cornerstone trial, writes the chamber_grants row, and is the only path to cornerstone; syncTier unchanged except it reads the grant so the tier stays cornerstone until review lapses.\n- Promotions.php::create: trial_plan must pass trialPlanWhyNot (Core only). promotions-admin.php + tools.php create-field + ecommerce.php plan select list Core only; tools.php adds 'Give a chamber the Co-Op Master Hub' (min manager, Founder review date required, shows N of 3 used). Claims.php line ~775 and api/plans.php code path call trial() so inherit the guard; Claims offers Core (or Free) only.\n- AiCredits.php::pots: a chamber-grant sub gets min(plan credits, ai_credit_cap) so spend fits E1 (0181); expired review => back to Core.\n- faq.md: trials are Core only during the pilot.\nTests (apply session adds tools/ test): non-core trial refused via trial(), promo create, claim; core trial works; 3 grants ok, 4th refused; grant row has review date and cap; AiCredits pots capped; migration twice. Follow-up (not in scope): Founder review workflow/reminder and revocation UI for grants; resolve how review lapse downgrades (Pulse case).",
+   "n": 6948,
+   "at": "2026-12-11T14:26:55Z"
   }
  ],
- "last_n": 6947
+ "last_n": 6948
 }
