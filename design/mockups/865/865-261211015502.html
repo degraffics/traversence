@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#865 Pre-flight: Library of Congress</title><style>
+*{box-sizing:border-box}body{margin:0;background:#E4DCC5;color:#2A1D14;font:400 14px/1.45 Inter,system-ui,sans-serif}
+.bar{background:#3E2B1F;color:#F6F1E4;height:48px;display:flex;align-items:center;padding:0 1rem;font-weight:600}
+main{max-width:1000px;margin:0 auto;padding:1rem}h1{font:700 1.3rem Merriweather,Georgia,serif;margin:.2rem 0 .6rem}
+.card{background:#F6F1E4;border:1px solid #D9CDAF;border-radius:.8rem;padding:.8rem;margin:0 0 .9rem}
+h3{margin:0 0 .4rem;font-size:.95rem}.note{color:#6b5a48;font-size:.85rem;margin:.2rem 0}
+.mk{position:relative;border:2px dashed #C85A17;border-radius:.6rem;padding:.4rem;margin-top:2.6rem}
+.mk>.lb{position:absolute;top:-2.4rem;right:0;left:0;font:600 .75rem system-ui;color:#C85A17}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.s{display:flex;align-items:center;gap:.5rem;padding:.2rem .5rem;min-height:2rem;border-radius:.4rem;background:#fff;border:1px solid #eadfce}
+.s .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s:after{content:"▴";color:#92400E}
+.t{font-size:.72rem;padding:.05rem .4rem;border-radius:1rem;border:1px solid #d6c7b2;color:#6b5a48;white-space:nowrap}.t.r{border-color:#92400E;color:#92400E}
+.w{font-size:.8rem;color:#6b5a48;white-space:nowrap}
+.b{background:#92400E;color:#F6F1E4;border:0;border-radius:.4rem;padding:.1rem .5rem;font-size:.8rem}.b.o{background:#F6F1E4;color:#92400E;border:1px solid #92400E}
+.m{display:inline-flex;width:1.35rem;height:1.35rem;border-radius:50%;align-items:center;justify-content:center;flex:0 0 auto}.m svg{width:.9rem;height:.9rem}
+.ok{background:#DCFCE7;color:#15803D}.bad{background:#FEE2E2;color:#B91C1C}.new{background:#F1EDE6;color:#8a7a68}
+.sp{border:2px solid #B45309;border-top-color:transparent;background:#F1EDE6}
+.bd{padding:.3rem .6rem .5rem 2.1rem;font-size:.9rem}.bd p{margin:.25rem 0}
+.hold{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}.chip{font-size:.75rem;border-radius:1rem;padding:.05rem .5rem;background:#FEE2E2;color:#B91C1C}.chip.g{background:#DCFCE7;color:#15803D}
+.fx{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.3rem}
+.lab{font:700 .72rem system-ui;text-transform:uppercase;letter-spacing:.04em;color:#6b5a48;margin:.8rem 0 .2rem}
+@media(max-width:767px){main{padding:.5rem 0}.card{border-radius:.5rem;margin:0 3px .9rem}.w,.t{display:none}.bd{padding-left:.6rem}h1{padding:0 .5rem}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="c" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="d" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.5" fill="currentColor"/></symbol></defs></svg>
+<div class="bar">Traversence admin · System Configuration → Pre-flight</div>
+<main><h1>Pre-flight: Services</h1>
+<div class="card"><h3>Pre-flight</h3><p class="note">Mockup of #865: the line "Library of Congress" in each state it has. Everything else on the page is unchanged.</p>
+
+<div class="lab">1 · Failing: red, and it says exactly what it holds</div>
+<div class="mk"><span class="lb">Changed: the red line names only what uses the Library of Congress, and the rest can start</span><ul><li>
+<div class="s"><span class="m bad"><svg><use href="#x"/></svg></span><span class="n">Library of Congress</span><span class="t">Optional</span><span class="w">Dec 11, 1:52 AM UTC</span><button class="b">Test</button></div>
+<div class="bd"><p><b style="color:#B91C1C">Not ready:</b> loc.gov search answered 429 (too many requests); paced reads wait and retry.</p>
+<p class="note"><b>What was tested:</b> one search result from loc.gov (212 ms).</p>
+<p class="hold">It holds only: <span class="chip">W6 Archives and history</span><span class="chip">Stock photos</span> <span class="note">Every other workflow starts.</span></p>
+<p class="note">Optional for launch: a red line here holds only what it's for.</p>
+<p class="fx"><button class="b">Test again</button><a class="b o">Its card on the Service register</a></p></div></li></ul></div>
+
+<div class="lab">2 · Recovery: Test again is running</div>
+<div class="mk"><span class="lb">Changed: the line shows the retest, then the answer</span><ul><li>
+<div class="s"><span class="m sp"></span><span class="n">Library of Congress</span><span class="t">Optional</span><span class="w">testing…</span><button class="b" disabled>Test</button></div></li></ul></div>
+
+<div class="lab">3 · Passing: green, holds nothing, the ticket closes by itself</div>
+<div class="mk"><span class="lb">Changed: green, and "holds nothing" in place of the hold</span><ul><li>
+<div class="s"><span class="m ok"><svg><use href="#c"/></svg></span><span class="n">Library of Congress</span><span class="t">Optional</span><span class="w">Dec 11, 1:58 AM UTC</span><button class="b">Test</button></div>
+<div class="bd"><p><b style="color:#15803D">Ready:</b> loc.gov answered one search result (180 ms).</p>
+<p class="hold">Holds nothing: <span class="chip g">W6 Archives and history</span><span class="chip g">Stock photos</span> <span class="note">both can use it.</span></p></div></li></ul></div>
+
+<div class="lab">4 · Empty: not run yet</div>
+<div class="mk"><span class="lb">Unchanged wording, shown for completeness</span><ul><li>
+<div class="s"><span class="m new"><svg><use href="#d"/></svg></span><span class="n">Library of Congress</span><span class="t">Optional</span><span class="w">not run yet</span><button class="b">Test</button></div>
+<div class="bd"><p class="note">Not run on this page yet: press Test, or Run all.</p></div></li></ul></div>
+</div></main></body></html>
