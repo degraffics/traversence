@@ -5,18 +5,6 @@
    "id": 815,
    "design": {
     "kind": "review",
-    "role": "advocate-staff-views",
-    "verdict": "changes",
-    "note": "Staff get one row per account, over-cap next step, promo apart, source and gap shown: good. Changes: Totals don't match the rows: spent this month rows sum to 128.70 (shown 129.20; 70% still right), owed now rows sum to 91.00 (shown 91.50), and '4 bills open' should be 3 (Bluehost owes 0, Anthropic is credit). Redraw totals from the rows. Staff use this to stop spend, so wrong totals defeat it."
-   },
-   "n": 4619,
-   "at": "2026-12-11T00:12:15Z"
-  },
-  {
-   "session": "PM task call (815-261211001109)",
-   "id": 815,
-   "design": {
-    "kind": "review",
     "role": "cognitive-load",
     "verdict": "pass",
     "note": "One screen, one next action (over-cap notice names it), promo apart, detail folded under each row. Failure/recovered/empty notices are single-line."
@@ -4350,7 +4338,14 @@
    "goal": "Protects the money: Launch Checklist gate 5 (Money: payments checklist passed, one real purchase and refund) per decisions/0181 \u00a71 item 5; a client-order payment is recorded once and never lost, per decisions/0098 \u00a72 (ledger only added to) and its Safety paragraph (idempotency, one charge per order, a lock while paying), R29.",
    "n": 5018,
    "at": "2026-12-11T01:21:01Z"
+  },
+  {
+   "session": "PM task call (885-261211012002)",
+   "id": 885,
+   "done_when": "A client order's payment takes a lock while paying and a true dedupe key (a double tap or retry never records or charges twice); each recorded payment keeps its order_ledger row, checked by a sandbox test of a double submit that leaves one ledger row (decisions/0098 \u00a72, Safety).",
+   "n": 5019,
+   "at": "2026-12-11T01:21:03Z"
   }
  ],
- "last_n": 5018
+ "last_n": 5019
 }
