@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T01:00:20.637Z",
+ "at": "2026-12-11T01:01:38.159Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -5898,13 +5898,13 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (718-261211010024)",
    "returned": "Returned to the queue Dec 11, 00:59 UTC: PM task call (718-261211005749) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
    "design_due": [
     {
      "role": "ui-ux-reviewer",
@@ -10693,7 +10693,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 13 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (2,629 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3823. Opened by the syst",
+   "why": "It keeps flapping: raised 14 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (3,987 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3842. Opened by the syst",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10726,7 +10726,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 18 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,087 ms for 250 records (usual 0.2 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
+   "why": "It keeps flapping: raised 19 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,743 ms for 250 records (usual 0.1 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -14608,6 +14608,39 @@
    ],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 1037,
+   "at_utc": "2026-12-11T01:00:24Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "Privacy and 0066 check for task #1026: Unstick task #871: Privacy and 0066 check for task #685: Release #481 (One organized queue, release 2: the reviewed apply, the Team honours Under revie) withdre",
+   "what": "Privacy and 0066 check for task #1026: Unstick task #871: Privacy and 0066 check for task #685: Release #481 (One organized queue, release 2: the reviewed apply, the Team honours Under revie) withdre",
+   "was": "task",
+   "why": "Check before it ships: No held name (decisions/0066; HeldNames, /api/held-hashes.php) is shown, sent, logged or cached on any surface listed; No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen",
+   "source": "the Privacy Guards (privacy check of task #1026)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1037 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -15120,7 +15153,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 3378,
+   "agent": 3381,
    "escalation": 96,
    "substitution": 514,
    "person": 254,
@@ -15234,7 +15267,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 400,
+    "agent": 403,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15284,7 +15317,7 @@
    },
    {
     "role": "Chief Operating Officer",
-    "agent": 69,
+    "agent": 70,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15324,7 +15357,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 3113,
+    "agent": 3115,
     "escalation": 46,
     "substitution": 355,
     "person": 100,
@@ -15779,7 +15812,7 @@
    {
     "day": "2026-12-11",
     "role": "Chief Operating Officer",
-    "agent": 2,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15788,7 +15821,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 398,
+    "agent": 400,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
