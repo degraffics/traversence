@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 1112,
-   "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "n": 8582,
-   "at": "2026-12-11T17:59:09Z"
-  },
-  {
    "id": 1113,
    "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
@@ -4208,7 +4201,18 @@
    "build_brief": "Tools-only (tools/ in this repo; no site file, no site release). Live repo already has C.2's first repair (8b4ad8465: phone-menu Sign in selectors a.tvpm-sin/a.tvn-in; staffIn never reuses a two-step step, retries on next step), so the draft verifies and closes gaps, not rewrites.\n- paths.mjs::sign-in path (def 'sign-in', SIGN_IN list, firstVisible): confirm selectors match app/ui/header.php now (live mirror sync-app/ui/header.php); fix any drift; guest = signed-out context that opens the menu and reaches /login.php; make the run record (paths data/md output) list guest, member and staff sign-ins each as pass or fail, so Joining reads measured.\n- paths.mjs::context setup (ctx build near line 170-176, calls memberIn/staffIn): record a sign-in failure per who as a problem in the run record, never silently skipped.\n- check-kit.mjs::staffIn,totp,freshStep: keep the one-time step file and retry; check it still matches StaffLogin::totpMatch (last-step rule) in the live mirror; add a clear error text on failure.\n- tools/path-checker-tests/staff-in.mjs: extend to assert three in a row plus one retry after a taken step still pass against fake/, and add a case for the member and guest selectors against a stand-in header if cheap.\nTest: php -S 127.0.0.1:8795 -t tools/path-checker-tests/fake & node tools/path-checker-tests/staff-in.mjs; then a CHECK_ACCOUNTS run whose record shows all three signed in.\nFollow-up (not this release): flip Joining from Not measured in research/launch-plan-jan1-2026-11-26.md once a run record shows it.",
    "n": 8981,
    "at": "2026-12-11T18:53:01Z"
+  },
+  {
+   "session": "PM task call (82-261211185012)",
+   "id": 82,
+   "record": {
+    "kind": "files",
+    "body": "tools/page-audit/paths.mjs, tools/page-audit/check-kit.mjs, tools/path-checker-tests/staff-in.mjs",
+    "role": "PM task call"
+   },
+   "n": 8982,
+   "at": "2026-12-11T18:53:03Z"
   }
  ],
- "last_n": 8981
+ "last_n": 8982
 }
