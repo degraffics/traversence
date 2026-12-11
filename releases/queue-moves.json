@@ -4,17 +4,6 @@
    "session": "PM task call (1125-261211143012)",
    "id": 1125,
    "record": {
-    "kind": "result",
-    "body": "Gate filled. ADR check: 0034 (Core-only grants; chamber exception), 0181 (up to 3 chambers, Co-Op Master Hub by comped grant; 0066 governs nation land), 0179 \u00a782 (privacy guardrails honoured), 0163 (Gemini privacy guards), faq.md Design review/Privacy Guards. No question open.",
-    "role": "PM task call"
-   },
-   "n": 7084,
-   "at": "2026-12-11T14:31:54Z"
-  },
-  {
-   "session": "PM task call (1125-261211143012)",
-   "id": 1125,
-   "record": {
     "kind": "end",
     "body": "gate fields recorded",
     "role": "PM task call",
@@ -4201,7 +4190,18 @@
    "build_brief": "New app/lib/LadderReport.php: build(PDO,week) returns counts only for the last 7 days: visitors = SUM(visits) of PlatformCounts 'land' (distinct visits, no identity); taps per listing = PlatformCounts::top('act'/'view' k 'listing:<id>') as id+count, no names; invites = listing_invites created_at in week; claims = listing_claims created in week (and approved); multipliers partnered = count of chambers/venues/guide influencers marked partnered (no source table exists: read the sales/prospects stage if Claims/MarketBiz carry one, else report 'not tracked yet' rather than invent). file(PDO) stores the week's JSON once per ISO week (idempotent, via AdminTables::make, ladder_reports) and shows ladder targets 4a 10 / 4b 73 / stretch 100 from decisions/0181 against paying count (Billing/Plan). Every query in try/catch, missing table = null. New app/scripts/ladder_report_tick.php (CLI only, Scheduler::run('ladder_report_tick')) files the report on Mondays. Scheduler.php: add the ladder_report_tick entry to JOBS and AUTO (weekly). Open: the PM opens the record from the scheduled-task run history. Test (apply session adds tools/ test): build() on a seeded sqlite/PDO returns only integers, no emails or names, is idempotent per week, and tolerates missing tables. Follow-up: a Pulse/admin view and the multiplier source if none exists.",
    "n": 7483,
    "at": "2026-12-11T14:56:44Z"
+  },
+  {
+   "session": "PM task call (826-261211145514)",
+   "id": 826,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/LadderReport.php (new), app/scripts/ladder_report_tick.php (new), app/lib/Scheduler.php",
+    "role": "PM task call"
+   },
+   "n": 7484,
+   "at": "2026-12-11T14:56:45Z"
   }
  ],
- "last_n": 7483
+ "last_n": 7484
 }
