@@ -1,12 +1,12 @@
 {
- "at": "2026-12-11T23:10:27.529Z",
+ "at": "2026-12-11T23:40:34.414Z",
  "ready_to_run": [
   {
    "id": 10,
    "what": "A load batch the server answers 503 is retried after a pause, never failing the whole task",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T22:35:03Z",
+   "offered_utc": "2026-12-11T23:40:01Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -238,7 +238,7 @@
    "what": "The :17 crowd: spread the hourly jobs over more minutes, and Scheduler::sync moves existing lines",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T22:35:03Z",
+   "offered_utc": "2026-12-11T23:40:01Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -1516,7 +1516,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T22:35:03Z",
+   "offered_utc": "2026-12-11T23:40:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -1607,7 +1607,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T22:35:03Z",
+   "offered_utc": "2026-12-11T23:40:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -3588,7 +3588,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 23:32 UTC: PM task call (139-261210232948) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
    ],
@@ -8041,7 +8041,7 @@
    "tier": 4,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 23:38 UTC: PM task call (747-261210233656) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "marketing-director",
    "ready": false,
@@ -10608,7 +10608,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 23:16 UTC: PM task call (833-261210231501) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -10755,7 +10755,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 23:32 UTC: PM task call (838-261210233023) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 838-261210233023 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
@@ -13530,7 +13530,7 @@
    "tier": null,
    "build_brief": "QueueDispatch.php: record() keeps context_k on any record kind (now only 'end'), so a working session's progress records carry its context. New contextWatch(): for each claimed working session (as silent() selects them), read its newest context_k from control_ticket_sessions; over Thresholds 'session_context_k' (new, default 200, = R6's guide) and no 'handoff-told' note since that figure, record a 'note' (kind handoff-told: 'over 200k: hand off at your next handoff point (R6)', context_k) and tell the session manager via AuditClock::dispatch('gauge-requests','context'). One note per session per crossing; never moves the ticket's stage or takes the claim away. sweep() (runs on each event and in the 5-minute backstop) calls contextWatch() and adds its lines, so the event log shows every checked session. Thresholds.php: add session_context_k (number, 200, 50-1000, 'k tokens'). Test the apply session adds: tools/queue-tests/test_context_watch.php (session at 250k gets one note, 150k none, repeat run adds no second note, ended/unclaimed sessions skipped). Follow-up (out of scope): session manager's own hand-off records in handoffs/ reporting it, and a control-console line.",
    "session": "PM task call (956-261211193002)",
-   "returned": "Returned to the queue Dec 10, 23:21 UTC: PM task call (956-261210232003) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -13592,7 +13592,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 23:18 UTC: PM task call (958-261210231609) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -15113,7 +15113,7 @@
    "tier": null,
    "build_brief": "Live mirror already has the chips (tv_cb_wq_trow ~1835: level, Late, Stalled, Asked-by under the title) and the Priority/Status filters (tv_cb_wq_filters); this release makes the counts equal the rows. control-console.php::tv_cb_wq_filters: Priority levels exclude done/withdrawn but not 'review' rows consistently; give every filter value one shared 'open' test so its count and its list agree; Consolidated (3rd element true) counts from $all['done'], so its rows must be listed from the same set. tv_cb_wq_list: the sec=counts branch counts filters over $open (all non-done sections) while sec rows come per section, so make the toolbar 'N stalled' count use the same $hit/filter test as the rows it lists. tv_cb_wq_trow: chips come only from flags()/level/asked_by, never the status word; check _late/_stalled/_ask/_merged keys feed filters and chips alike. tv_cb_wq_sections: build each _flag once so chip and filter read one value. QueueTruth.php::flags: single source for late/stalled (no second calc in the page). ui/faq.md: update the Work queue entry (chips, filters, counts). Test: apply session adds tools/queue-truth-tests/queue_truth_filter_counts.php (each filter's count == rows listed, Under review/Special request/Consolidated/stalled; chips never in the status word) and re-runs queue_truth_page.php (31/31). Live check at 1280 and 390 after release. Follow-up: none.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 23:21 UTC: PM task call (1012-261210232004) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -15181,7 +15181,7 @@
    "tier": null,
    "build_brief": "Builds #842's named release (alarm: overture_bulk read timeout, run #1290). OpenLoads::batch (+batchKeep): time budget from entry (Thresholds::get('load_batch_budget_secs'), default 80, under the worker's 120 s read); fold/resolve/stage rows in chunks until spent, then stop and return the usual counts plus 'rest' (rows left) and 'secs'; open_loads totals add only what was done; batchKeep stores the result so a resent batch number answers the same. website/api/crawl/loads.php: pass 'rest' and 'secs' through in the reply; error_log a batch over 60 s. Thresholds.php: new GATES entry load_batch_budget_secs (number, 80, 10-110) beside draft_max_files. Test the apply session adds: tools/crawler-tests/test_open_loads_budget.php (budget stops, rest exact, resent batch returns stored result, no budget = old behaviour). Follow-up, out of scope: workers/crawler/crawler.py open_load must resend rows[done:] when rest>0 (a worker file, not a site path; own ticket); geofabrikBatch and other endpoints.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 23:27 UTC: PM task call (1015-261210232502) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": true,
@@ -19080,8 +19080,20 @@
    }
   ],
   "untyped": {
-   "count": 1454,
+   "count": 1422,
    "last_day": [
+    {
+     "record": 15691,
+     "ticket": 10,
+     "kind": "incident",
+     "words": "0182: ticket #10 · task #10 · 2026-12-11 23:20 UTC · A fetched batch answer (Dec 11, 21:51 UTC) not applied: no files o…"
+    },
+    {
+     "record": 15690,
+     "ticket": 280,
+     "kind": "incident",
+     "words": "0182: ticket #280 · task #280 · 2026-12-11 23:15 UTC · No activity for 4.2 hours at Planning (Priority 2: its stall tim…"
+    },
     {
      "record": 15689,
      "ticket": 89,
@@ -19189,18 +19201,6 @@
      "ticket": 1011,
      "kind": "incident",
      "words": "0182: ticket #1011 · task #1011 · 2026-12-11 22:37 UTC · No activity for 24.6 hours at Confirmation (Priority 2: its st…"
-    },
-    {
-     "record": 15639,
-     "ticket": 994,
-     "kind": "incident",
-     "words": "R6: Builder (session_01CXLi5kDAqU1vobMimM3cX6) · task #994 · 2026-12-11 22:37 UTC · claim held with no sign of work sin…"
-    },
-    {
-     "record": 15590,
-     "ticket": 379,
-     "kind": "incident",
-     "words": "0182: ticket #379 · task #379 · 2026-12-11 22:25 UTC · No activity for 4.1 hours at Building (Priority 2: its stall tim…"
     }
    ]
   },
@@ -19227,13 +19227,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7144,
+   "agent": 7146,
    "escalation": 97,
    "substitution": 537,
    "person": 274,
    "governance": 123
   },
-  "agent_share": 0.918,
+  "agent_share": 0.919,
   "days": [
    {
     "day": "2026-11-28",
@@ -19341,7 +19341,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 4166,
+    "agent": 4168,
     "escalation": 1,
     "substitution": 23,
     "person": 20,
@@ -19431,7 +19431,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6781,
+    "agent": 6783,
     "escalation": 46,
     "substitution": 371,
     "person": 115,
@@ -19949,7 +19949,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 4066,
+    "agent": 4068,
     "escalation": 0,
     "substitution": 16,
     "person": 15,
