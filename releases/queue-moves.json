@@ -5,18 +5,6 @@
    "id": 721,
    "design": {
     "kind": "review",
-    "role": "cognitive-load",
-    "verdict": "changes",
-    "note": "A: one number, one code is clear, but four small lines follow (send from listed number, confirm in a minute, another number, STOP/HELP); cut to code plus one line, move STOP/HELP to the text reply only. C: the mismatch note is the answer, so drop the Send a verification request button (it competes; the team already has the text) or make it the only action with no 48-hour promise to restate. D is fine."
-   },
-   "n": 4462,
-   "at": "2026-12-10T23:47:25Z"
-  },
-  {
-   "session": "PM task call (721-261210234609)",
-   "id": 721,
-   "design": {
-    "kind": "review",
     "role": "editorial-director",
     "verdict": "changes",
     "note": "Voice is plain and warm. Fix the contradictory promises: C says our team will contact within 48 hours, D says we check usually the same day, A says a minute; pick one honest wording per path. 'Texting isn't switched on yet.' should say what to do next in the same line. Replace 'Managed by owner' pill on states mid-verification only if the status is true."
@@ -4389,7 +4377,15 @@
    },
    "n": 4861,
    "at": "2026-12-11T00:51:41Z"
+  },
+  {
+   "session": "PM task call (1031-261211005003)",
+   "id": 1031,
+   "scope": "app/lib/QueueDispatch.php::sweep",
+   "build_brief": "QueueDispatch::sweep: in its first query (claims whose last own record is 'end'), add AND t.session NOT LIKE 'PM task call (%' (use TaskCall::AS_PREFIX), so a task call that records its 'end' before its outcome keeps its claim; TaskCall::outcome already clears it. The second (no live sign) query and silent() are unchanged, so a call that never posts an outcome is still returned, and so is a session that ends and keeps its claim. Test (apply session adds, MariaDB): tools/queue-tests/ case with a ticket claimed by 'PM task call (x)' with a last 'end' record: sweep returns none; after TaskCall::outcome the claim is clear; a plain session with a last 'end' is still returned; silent() still returns a stale call claim. No other file changes.",
+   "n": 4862,
+   "at": "2026-12-11T00:51:43Z"
   }
  ],
- "last_n": 4861
+ "last_n": 4862
 }
