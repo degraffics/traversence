@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1082-261211144013)",
-   "id": 1082,
-   "record": {
-    "kind": "start",
-    "body": "scope call start",
-    "role": "PM task call"
-   },
-   "n": 7228,
-   "at": "2026-12-11T14:41:04Z"
-  },
-  {
    "session": "PM task call (1060-261211144005)",
    "id": 1060,
    "record": {
@@ -4169,7 +4158,18 @@
    "build_brief": "website/api/search.php (the ?removed= branch before suggest): staff block only when the request is a POST and the session token matches X-CSRF-Token (hash_equals on $_SESSION['csrf_token']; do not call Response::requireCsrf, it ends the call with 403 and would drop a visitor's \u00d7). Else $staff=null so SuggestionFlags::remove only counts, never who; a GET never blocks. Keep Response::json(['ok'=>true]). website/js/search-panel.js (the \u00d7 handler near line 1175): replace the sendBeacon GET with fetch(API+'?removed=\u2026&rk=\u2026&q=\u2026',{method:'POST',credentials:'include',keepalive:true,headers:{'X-CSRF-Token':savedCsrf||''}}), using the existing savedCsrf (from /user/api/saved-searches.php, fetched on demand as at line 1286 when empty). Visitors without a token still count. SuggestionFlags.php unchanged. Test the apply session adds: a tools test (search-removed-csrf) asserting a GET with ?removed= and a staff session leaves blocked=0 and removed_n+1, a POST with a valid token blocks, a bad token counts only. Follow-up: none.",
    "n": 7627,
    "at": "2026-12-11T15:06:37Z"
+  },
+  {
+   "session": "PM task call (774-261211150503)",
+   "id": 774,
+   "record": {
+    "kind": "question",
+    "body": "Design: no page changes. Done when is an endpoint hardening of website/api/stg-csp.php (415 on non-JSON, 204 on host/Origin mismatch, 30/min cap, inert values) with no response a person sees; the Held panel (stg-bar.js) only escapes output, so a hostile report shows as literal text in the existing row layout. Nothing to draw; the Project Manager decides (queue.py design 774 notpage --note ...)",
+    "role": "PM task call"
+   },
+   "n": 7628,
+   "at": "2026-12-11T15:06:39Z"
   }
  ],
- "last_n": 7627
+ "last_n": 7628
 }
