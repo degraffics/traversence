@@ -1,21 +1,13 @@
 {
- "at": "2026-12-11T22:30:32.279Z",
+ "at": "2026-12-11T22:35:29.543Z",
  "ready_to_run": [
   {
    "id": 10,
    "what": "A load batch the server answers 503 is retried after a pause, never failing the whole task",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T21:30:01Z",
+   "offered_utc": "2026-12-11T22:35:03Z",
    "at_utc": "2026-11-24T12:56:42Z"
-  },
-  {
-   "id": 47,
-   "what": "M3's first fix: the order tests green again",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-11T22:20:02Z",
-   "at_utc": "2026-11-25T01:18:19Z"
   },
   {
    "id": 51,
@@ -48,22 +40,6 @@
    "tier": null,
    "offered_utc": "2026-12-11T20:30:02Z",
    "at_utc": "2026-11-28T15:00:08Z"
-  },
-  {
-   "id": 222,
-   "what": "S02: Email revert does not force a password reset",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-11T21:35:01Z",
-   "at_utc": "2026-12-03T20:00:03Z"
-  },
-  {
-   "id": 224,
-   "what": "S05: Search ?removed= staff block is a GET with no CSRF",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-11T21:35:01Z",
-   "at_utc": "2026-12-03T20:00:03Z"
   },
   {
    "id": 237,
@@ -262,7 +238,7 @@
    "what": "The :17 crowd: spread the hourly jobs over more minutes, and Scheduler::sync moves existing lines",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T21:30:01Z",
+   "offered_utc": "2026-12-11T22:35:03Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -1540,7 +1516,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T21:30:01Z",
+   "offered_utc": "2026-12-11T22:35:03Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -1631,7 +1607,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T21:30:01Z",
+   "offered_utc": "2026-12-11T22:35:03Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -2281,11 +2257,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Tools-only ticket (no site file, no migration). Seeds leak rows from earlier runs into order counts, so the suites fail. rulings-seed.php: CREATE TABLE IF NOT EXISTS for order_files, order_vendor_bills, order_feedback (columns from live INSERTs in VendorBills.php, ClientOrders, ui), plus an information_schema-guarded ALTER helper (R34) for order_files.kind, order_vendor_bills.qb_account and the other live columns, orders.delivery/received_at, order_lines.ship_style; truncate the new tables. m1-seed.php: empty every order table first (each DELETE in try/catch, in the existing foreach). m1b-seed.php: same delete set. m1.php, m1.cjs, m1b.php, m1b.cjs, collect-balance.cjs, complete-owed.cjs: expected counts (15 orders; Needs us 10, Waiting 1, In production 1, Out the door 1; Money owed 5) already match the seeds, so no change unless a run differs; the apply session corrects any count that still differs. README.md: one index line. Tested by running every suite in tools/order-tests against the harness DB; all must pass. Draft's question (counts) answered: no OLD/NEW blocks for those six files. Follow-up: none.",
-   "session": "",
+   "session": "PM task call (47-261211223407)",
    "returned": "Returned to the queue Dec 11, 22:16 UTC: PM task call (47-261211221506) was silent on it.",
    "help": [],
    "lane": "customer-service-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4645,11 +4621,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "website/api/auth/email/revert.php (live still lacks the reset; line 61-84 comment promises it): before Database::transaction compute $locked = Auth::hashPassword(bin2hex(random_bytes(32))) (valid hash of a never-stored secret; bcrypt outside row locks); inside the transaction, after the collision check, set users.password_hash=:hash in the existing users UPDATE (single row, data_reason: owner reported takeover via revert link), keeping Auth::bumpSessionVersion; do not set is_suspended. Update the stale comment and the success message to say to use Forgot password at the restored address. Recovery stays the existing Auth::requestPasswordReset/resetPassword flow (no schema change, option A; B's must_reset flag needs a migration and login changes, a follow-up only if Jason wants it). Keep #227's collision guard intact (build on the live file). app/ui/faq.md: add/update the email-revert entry (visitor view: old password stops working, reset via Forgot password; check faq.php anchors first). Earlier draft: research/ai-results/ready/fix-security-revert-php/f02 (answers its question: choose A, no new setting). Test the apply session adds: tools test email-revert-forced-reset (from the f02 draft) asserting password_hash changes, password_verify of old password fails, session bumped, conflict path leaves hash untouched.",
-   "session": "",
+   "session": "PM task call (222-261211223502)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4676,11 +4652,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "website/api/search.php (the ?removed= branch, ~l.68-71; suggest branch): the staff id reaches SuggestionFlags::remove only when the request is a POST and its token field 'csrf' matches $_SESSION['csrf_token'] by hash_equals; a GET or a bad token still counts the visitor's × (null staff, as now), never blocks. The suggest reply gives can_teach staff the session token as 'csrf' (create it if empty, as ai-assist.php does), and session_write_close stays after it. Response::requireCsrf reads only the header, which sendBeacon can't set, so compare the field inline. website/js/search-panel.js (~l.1175, the sendBeacon of removed=): send a POST with the token (FormData field csrf, kept from the last suggest reply's csrf) instead of a bare URL; a visitor has no token and still counts. Test: the apply session adds tools/search-tests/ a PHP-lint/source check that removed-with-staff needs POST+token and a GET with a staff session passes null staff. Follow-up, not here: other staff GET actions on search.php, if any.",
-   "session": "",
+   "session": "PM task call (224-261211223503)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -6808,7 +6784,7 @@
    "tier": 4,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 22:34 UTC: PM task call (720-261210223236) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -17551,7 +17527,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1170-261211223502)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -18010,7 +17986,7 @@
    }
   ],
   "untyped": {
-   "count": 1495,
+   "count": 1481,
    "last_day": [
     {
      "record": 15590,
@@ -18157,7 +18133,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7087,
+   "agent": 7094,
    "escalation": 97,
    "substitution": 537,
    "person": 273,
@@ -18271,7 +18247,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 4109,
+    "agent": 4116,
     "escalation": 1,
     "substitution": 23,
     "person": 19,
@@ -18361,7 +18337,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6724,
+    "agent": 6731,
     "escalation": 46,
     "substitution": 371,
     "person": 114,
@@ -18879,7 +18855,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 4009,
+    "agent": 4016,
     "escalation": 0,
     "substitution": 16,
     "person": 14,
