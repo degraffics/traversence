@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 955,
-   "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "n": 8437,
-   "at": "2026-12-11T17:59:09Z"
-  },
-  {
    "id": 956,
    "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
@@ -3648,7 +3641,15 @@
    "done_when": "The before-and-after check no longer counts a page absent from the live mirror's manifests (e.g. /admin/config/identity) as a regression against the fallback Control Board; a re-run of #218's release passes its check; the fix (move 700) is live and byte-checked.",
    "n": 8836,
    "at": "2026-12-11T18:48:12Z"
+  },
+  {
+   "session": "PM task call (81-261211184507)",
+   "id": 81,
+   "scope": "app/lib/Notify.php, website/api/message-paths.php",
+   "build_brief": "Part 1 (site): the checker needs each message kind's real link and words from the site. app/lib/Notify.php::promiseKinds (new, beside kinds()): for every KINDS key (email, push, Pulse row, notice via NOTICE_LEVELS) return kind, channels, audience (guest/member/owner), the link the message really carries (the same url build as send()/deliverPush(), absolute against SITE) and the state words it claims, drawn from BODIES/KINDS; a kind with no link is listed as such, never skipped. website/api/message-paths.php (new, modelled on api/guide-paths.php): GET only, locked by the checks' token (HEALTH_TOKEN), no-store, reads promiseKinds plus the latest real sent rows (comms_messages url/title, public fields only, no person data) and answers {ok, at, kinds:[...]}. Tests: apply session adds tools/path-checker-tests/promise-kinds.php (every KINDS key present, every link resolves to a route in site-audit/pages.md, token required, 401 without). Follow-up, next release (tools-only, not in this scope): tools/page-audit/promise.mjs run from paths.mjs as guest, member and owner (link lands on its named thing, words match state via test accounts and staging only), and send.py/zipcheck blocking a release on a failing message like a page drift; the .github workflow edit waits for Tier 4 review.",
+   "n": 8837,
+   "at": "2026-12-11T18:48:13Z"
   }
  ],
- "last_n": 8836
+ "last_n": 8837
 }
