@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 1038,
-   "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "n": 8514,
-   "at": "2026-12-11T17:59:09Z"
-  },
-  {
    "id": 1039,
    "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
@@ -3954,7 +3947,15 @@
    },
    "n": 8913,
    "at": "2026-12-11T18:50:30Z"
+  },
+  {
+   "session": "PM task call (47-261211184618)",
+   "id": 47,
+   "scope": "tools/order-tests/harness-schema.php, tools/order-tests/m1-seed.php, tools/order-tests/m1b-seed.php, tools/order-tests/m2-seed.php, tools/order-tests/m2b-seed.php, tools/order-tests/rulings-seed.php, tools/order-tests/ironclad-seed.php, tools/order-tests/README.md",
+   "build_brief": "Tools-only ticket (Q#5580): no site file, no migration; apply session only. harness-schema.php (new): idempotent, information_schema-guarded; adds to tvh the columns the live tables have and the harness lacks (order_files.kind, order_vendor_bills.qb_account, then every other diff against the live migrations), required first by each seed. m1-seed.php: clears orders and every order_* table incl. vendor bills, files, qb_settings_log, resets AUTO_INCREMENT so the board's tile counts (Deposit Co, Money owed) count only m1's orders. m1b, m2, m2b, rulings, ironclad seeds: call harness-schema.php, delete what other seeds left, state in a header comment what they count. README.md: index line for the schema and run order. Test: rerun every suite in tools/order-tests on a fresh and a reused tvh; all green twice in a row. Follow-up: none.",
+   "n": 8914,
+   "at": "2026-12-11T18:50:32Z"
   }
  ],
- "last_n": 8913
+ "last_n": 8914
 }
