@@ -7,8 +7,10 @@
 $app = rtrim($argv[1] ?? '', '/'); $s = (string) @file_get_contents("$app/lib/StagingSync.php"); $f = 0;
 $t = function (string $n, bool $ok) use (&$f) { echo ($ok ? '  ok  ' : 'FAIL  ') . $n . "\n"; if (!$ok) $f++; };
 foreach ([
-    "CONVERT(b.tbl USING utf8mb4) COLLATE utf8mb4_unicode_ci = CONVERT(' . \$tn . ' USING utf8mb4) COLLATE utf8mb4_unicode_ci",
-    "CONVERT(b.k USING utf8mb4) COLLATE utf8mb4_unicode_ci = CONVERT(' . self::keySql(\$m['pk'], 'l') . ' USING utf8mb4) COLLATE utf8mb4_unicode_ci",
+    "b.tbl = CONVERT(' . \$tn . ' USING utf8mb4) COLLATE utf8mb4_unicode_ci",
+    "b.k = CONVERT(' . self::keySql(\$m['pk'], 'l') . ' USING utf8mb4) COLLATE utf8mb4_unicode_ci",
+    "k VARCHAR(191) COLLATE utf8mb4_unicode_ci NOT NULL, lh CHAR(32)",
+    "COLUMN_NAME = 'k'",
     "CONVERT(b.lh USING utf8mb4) COLLATE utf8mb4_unicode_ci <> CONVERT((' . self::hashSql(\$cols, 'l') . ') USING utf8mb4) COLLATE utf8mb4_unicode_ci",
     "CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci",
 ] as $n) $t(substr($n, 0, 60) . '…', str_contains($s, $n));
@@ -18,13 +20,13 @@ $t('no bare b.k = keySql comparison', !preg_match("/b\\.k = ' \\. self::keySql/"
 if (in_array('--db', $argv, true)) {
     $hash = "MD5(CONCAT_WS('|', IFNULL(HEX(CAST(l.id AS BINARY)),'N'), IFNULL(HEX(CAST(l.name AS BINARY)),'N')))";
     $u = fn (string $x) => 'CONVERT(' . $x . ' USING utf8mb4) COLLATE utf8mb4_unicode_ci';
-    $sql = 'SELECT l.id FROM l LEFT JOIN b ON ' . $u('b.tbl') . ' = ' . $u("'l'") . ' AND ' . $u('b.k') . ' = ' . $u('CAST(l.id AS CHAR)')
+    $sql = 'SELECT l.id FROM l LEFT JOIN b ON ' . 'b.tbl = ' . $u("'l'") . ' AND ' . 'b.k = ' . $u('CAST(l.id AS CHAR)')
          . ' WHERE (b.k IS NULL OR ' . $u('b.lh') . ' <> ' . $u('(' . $hash . ')') . ') ORDER BY l.id';
     $pdo = new PDO('mysql:unix_socket=' . (getenv('MYSQL_SOCKET') ?: '/run/mysqld/mysqld.sock'), getenv('MYSQL_USER') ?: 'root', getenv('MYSQL_PASS') ?: '');
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->exec('CREATE DATABASE IF NOT EXISTS stg_collation_test'); $pdo->exec('USE stg_collation_test');
     $pdo->exec('DROP TABLE IF EXISTS b'); $pdo->exec('DROP TABLE IF EXISTS l');
-    $pdo->exec('CREATE TABLE b (tbl VARCHAR(64), k VARCHAR(191), lh CHAR(32)) DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_general_ci');
+    $pdo->exec('CREATE TABLE b (tbl VARCHAR(64), k VARCHAR(191), lh CHAR(32), PRIMARY KEY (tbl, k)) DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci');
     $pdo->exec('CREATE TABLE l (id INT, name VARCHAR(20)) DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci');
     $pdo->exec("INSERT INTO l VALUES (1,'a'),(2,'b')");
     $pdo->exec("INSERT INTO b SELECT 'l', CAST(l.id AS CHAR), " . $hash . " FROM l WHERE l.id = 1");
