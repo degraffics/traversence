@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T00:41:54.135Z",
+ "at": "2026-12-11T00:43:14.998Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -910,7 +910,7 @@
    "tier": null,
    "build_brief": "OpenLoads::batch: init $touched before the loop; add rows fold() merged go to skipped; listed rows (same/covered) still stage (R11) but count only in listed, so staged=(staged+auto_imported)-listed floored 0; rows sent minus those stage() took (incl. its already_known list) go to skipped, so received = listed+closed+staged+skipped. Reply keys and open_loads insert unchanged. geofabrikBatch: cap kept at seen. ControlLedger::counts: add a loads-receipt branch beside the W0 one when the answer has seen and staged: stored=listed, updated=closed, review=staged, refused=skipped, receipt=true; geofabrik {seen,kept}: stored=kept, refused=seen-kept. website/api/crawl/loads.php relays the answer, no change, so left out of scope. Draft answers: (1) yes, the apply session adds tools/control-board-tests/loads-receipt.php modelled on the W0 receipt test, asserting counts add up for 100 received/80 accounted. Follow-up: the over-2000-rows mismatch stays as is, a later ticket.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 00:42 UTC: PM task call (11-261210004003) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "",
    "ready": true,
@@ -9683,8 +9683,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (848-261211004053)",
-   "returned": "Returned to the queue Dec 11, 00:40 UTC: PM task call (848-261211003754) was silent on it.",
+   "session": "PM task call (848-261211004313)",
+   "returned": "Returned to the queue Dec 11, 00:43 UTC: PM task call (848-261211004053) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -9692,14 +9692,29 @@
    "hold": "Still missing: a new mockup with the changes the Editor (26) asked for: Replace jargon with plain words: 'Trip' (say 'Down'), 'raised'/'flaps' (say 'alerted'/'keeps failing and recovering'), …, a new mockup with the changes the Staff Views advocate (A12) asked for: Staff need to open the ticket: make 'Task #848' a link to it in states 1, 3 and 4. State 4 says 'Held until the cap res…, design appro",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Replace jargon with plain words: 'Trip' (say 'Down'), 'raised'/'flaps' (say 'alerted'/'keeps failing and recovering'), 'Overran its 60 s window' (say 'took longer than its 60-second limit'), 'refused by the Claude cap' (say 'stopped by the monthly AI spending limit'), 'Live harm: none' (say 'Nothing visitors see is affected'). Sparkline needs a one-line legend (red = alarm hour, green = fine, last 24 h) so meaning is not colour alone."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/848/848-261211004053-1280.png design/mockups/848/848-261211004053-390.png design/mockups/848/848-261211004053.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 848 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff need to open the ticket: make 'Task #848' a link to it in states 1, 3 and 4. State 4 says 'Held until the cap resets' yet offers an active 'Check and start again': show it greyed with the reason (R23) or drop it. The ⋯ menu in state 1 is not shown: draw its items or remove it. State 2 has no action: say whether none is needed."
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/848/848-261211004053-1280.png design/mockups/848/848-261211004053-390.png design/mockups/848/848-261211004053.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 848 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/848/848-261211004053-1280.png design/mockups/848/848-261211004053-390.png design/mockups/848/848-261211004053.html) for the simplicity veto and the brand's voice; record it: queue.py design 848 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/848/848-261211004053-1280.png design/mockups/848/848-261211004053-390.png design/mockups/848/848-261211004053.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 848 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/848/848-261211004053-1280.png design/mockups/848/848-261211004053-390.png design/mockups/848/848-261211004053.html) for the admin page as staff see it; record it: queue.py design 848 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -14920,8 +14935,14 @@
    }
   ],
   "untyped": {
-   "count": 822,
+   "count": 818,
    "last_day": [
+    {
+     "record": 8128,
+     "ticket": 848,
+     "kind": "incident",
+     "words": "R6: PM task call (848-261211004053) · task #848 · 2026-12-11 00:43 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 8120,
      "ticket": 717,
@@ -15035,12 +15056,6 @@
      "ticket": 835,
      "kind": "incident",
      "words": "R6: PM task call (835-261211002001) · task #835 · 2026-12-11 00:21 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7972,
-     "ticket": 959,
-     "kind": "incident",
-     "words": "R6: PM task call (959-261211001955) · task #959 · 2026-12-11 00:21 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -15066,7 +15081,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 3244,
+   "agent": 3248,
    "escalation": 96,
    "substitution": 514,
    "person": 254,
@@ -15180,7 +15195,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 266,
+    "agent": 270,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15270,7 +15285,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2979,
+    "agent": 2983,
     "escalation": 46,
     "substitution": 355,
     "person": 100,
@@ -15734,7 +15749,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 264,
+    "agent": 268,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
