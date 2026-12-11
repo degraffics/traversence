@@ -3,13 +3,6 @@
   {
    "session": "PM task call (885-261211012002)",
    "id": 885,
-   "goal": "Protects the money: Launch Checklist gate 5 (Money: payments checklist passed, one real purchase and refund) per decisions/0181 \u00a71 item 5; a client-order payment is recorded once and never lost, per decisions/0098 \u00a72 (ledger only added to) and its Safety paragraph (idempotency, one charge per order, a lock while paying), R29.",
-   "n": 5018,
-   "at": "2026-12-11T01:21:01Z"
-  },
-  {
-   "session": "PM task call (885-261211012002)",
-   "id": 885,
    "done_when": "A client order's payment takes a lock while paying and a true dedupe key (a double tap or retry never records or charges twice); each recorded payment keeps its order_ledger row, checked by a sandbox test of a double submit that leaves one ledger row (decisions/0098 \u00a72, Safety).",
    "n": 5019,
    "at": "2026-12-11T01:21:03Z"
@@ -4208,7 +4201,18 @@
    },
    "n": 5417,
    "at": "2026-12-11T02:04:08Z"
+  },
+  {
+   "session": "PM task call (751-261211020015)",
+   "id": 751,
+   "record": {
+    "kind": "result",
+    "body": "Filled goal, done-when, adr 0180,0181,0182. Searched decisions/, handoffs/, CLAUDE.md, mirror: GoalCheck is built (handoffs/goal-check/, 25/25 tests) but not in the mirror, so not live.",
+    "role": "PM task call"
+   },
+   "n": 5418,
+   "at": "2026-12-11T02:04:10Z"
   }
  ],
- "last_n": 5417
+ "last_n": 5418
 }
