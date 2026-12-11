@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#959 mockup</title>
+<style>
+:root{--page:#E4DCC5;--card:#FFFBF2;--line:#D9CDAF;--line2:#CBB98D;--ink:#3E2B1F;--meta:#8A7355;--btn:#92400E;--sage:#2F5A45;--sagebg:#E3EFE7;--amber:#8f5600;--amberbg:#F8EBCF;--red:#a62b2b;--redbg:#F6DEDB}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif}
+.bar{background:var(--ink);color:#F6F1E4;height:48px;display:flex;align-items:center;padding:0 1rem;font-weight:600}
+main{max-width:980px;margin:0 auto;padding:1rem}
+h1{font:700 1.3rem Merriweather,Georgia,serif;margin:.2rem 0 .3rem}.sub{color:var(--meta);margin:0 0 1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.st{font:700 .75rem system-ui;text-transform:uppercase;letter-spacing:.04em;color:var(--meta);margin:.2rem 0 .3rem}
+.od-card{background:var(--card);border:1px solid var(--line2);border-radius:.9rem;padding:.85rem .95rem;margin:0 0 .5rem}
+.od-h{font:700 1.08rem Merriweather,Georgia,serif;margin:0 0 .4rem}
+.od-b{font:600 .86rem system-ui;border:1px solid var(--line2);border-radius:999px;padding:.35rem .9rem;background:var(--card);color:var(--ink)}
+.od-b.p{background:var(--btn);color:#F6F1E4;border-color:var(--btn)}.od-b[disabled]{opacity:.5}
+.n{border-radius:.6rem;padding:.4rem .7rem;margin:.4rem 0;font-size:.9rem;display:flex;gap:.45rem;align-items:flex-start}.n svg{flex:none;margin-top:2px}
+.n.ok{background:var(--sagebg);color:var(--sage)}.n.w{background:var(--amberbg);color:var(--amber)}.n.x{background:var(--redbg);color:var(--red)}.n.i{background:#EFE7D3;color:var(--meta)}
+.bar2{height:8px;border-radius:99px;background:#E7DDC3;margin:.4rem 0 .2rem;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--sage)}
+.lg{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:.4rem}.lg td{padding:.25rem .3rem;border-top:1px solid var(--line)}.lg td:last-child{text-align:right}
+.chg{outline:2px dashed var(--btn);outline-offset:3px;position:relative;margin-top:1.1rem}
+.chg:before{content:attr(data-l);position:absolute;top:-1.15rem;left:0;font:600 .72rem system-ui;color:var(--btn)}
+label{font-size:.85rem}input{width:6rem;border:1px solid var(--line2);border-radius:.5rem;padding:.3rem .4rem;font:inherit}
+@media(max-width:767px){main{padding:.6rem 0}.grid{grid-template-columns:1fr}h1,.sub,.st{padding:0 .8rem}.od-card{border-radius:.5rem;margin-left:3px;margin-right:3px}.chg{margin-left:6px;margin-right:6px}}
+</style></head><body>
+<div class="bar">Traversence · Order T-4821 (rental) · business view</div>
+<main>
+<h1>The rental's return: deposit hold states</h1><p class="sub">Sample data. Only the "The rental's return" card changes (market/order.php); dashed = new.</p>
+<svg width="0" height="0"><defs>
+<symbol id="ok" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="w" viewBox="0 0 16 16"><path d="M8 2l7 12H1zM8 7v3M8 12v.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="i" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 7v4M8 5v.5" stroke="currentColor" stroke-width="1.6"/></symbol></defs></svg>
+<div class="grid">
+<div>
+<div class="st">1 · Hold placed, day 2 of 6 (normal)</div>
+<div class="od-card chg" data-l="New: hold age and the day it lapses"><h2 class="od-h">The rental's return</h2>
+<div class="n i"><svg width="16" height="16"><use href="#i"/></svg><span><b>Held on the card:</b> $150.00 placed once on Dec 9. Not paid yet; it lapses Dec 15.</span></div>
+<div class="bar2"><i style="width:33%"></i></div><small style="color:var(--meta)">Day 2 of 6</small>
+<p style="margin:.5rem 0 .4rem">When it comes back, mark it returned: the held deposit is released, less any damage you keep (that part is captured).</p>
+<label>Kept for damage ($) <input value="0.00"></label> <button class="od-b p">Mark returned</button>
+<table class="lg"><tr><td>Rental total</td><td>paid $90.00</td></tr><tr><td>Deposit hold</td><td>held, no paid entry</td></tr></table></div>
+
+<div class="st">2 · Last day: lapses tomorrow</div>
+<div class="od-card chg" data-l="New: warning before the hold lapses"><h2 class="od-h">The rental's return</h2>
+<div class="n w"><svg width="16" height="16"><use href="#w"/></svg><span><b>Lapses Dec 15:</b> mark it returned by then, or the card's hold ends and the deposit can't be kept for damage.</span></div>
+<div class="bar2"><i style="width:92%;background:var(--amber)"></i></div>
+<label>Kept for damage ($) <input value="0.00"></label> <button class="od-b p">Mark returned</button></div>
+</div><div>
+<div class="st">3 · Failure: the hold lapsed before return</div>
+<div class="od-card chg" data-l="New: lapsed state; no capture attempted"><h2 class="od-h">The rental's return</h2>
+<div class="n x"><svg width="16" height="16"><use href="#w"/></svg><span><b>The hold lapsed Dec 15.</b> The deposit was released by the card, not captured. Nothing was booked as paid.</span></div>
+<p style="margin:.4rem 0">To keep anything for damage, ask the renter for a new payment.</p>
+<button class="od-b p">Ask the renter to pay</button> <button class="od-b">Mark returned, no deposit kept</button>
+<table class="lg"><tr><td>Deposit hold</td><td>lapsed, no paid entry</td></tr></table></div>
+
+<div class="st">4 · Recovery: Mark returned pressed twice</div>
+<div class="od-card chg" data-l="New: once only, second press does nothing"><h2 class="od-h">The rental's return</h2>
+<div class="n ok"><svg width="16" height="16"><use href="#ok"/></svg><span><b>Returned Dec 12:</b> $20.00 captured for damage, $130.00 released.</span></div>
+<div class="n i"><svg width="16" height="16"><use href="#i"/></svg><span>This was already done once; nothing more was charged.</span></div>
+<button class="od-b" disabled>Mark returned</button>
+<table class="lg"><tr><td>Deposit captured</td><td>paid $20.00</td></tr><tr><td>Deposit released</td><td>$130.00 not charged</td></tr></table></div>
+
+<div class="st">5 · Hold not placed (card declined)</div>
+<div class="od-card chg" data-l="New: no hold, no return button"><h2 class="od-h">The rental's return</h2>
+<div class="n x"><svg width="16" height="16"><use href="#w"/></svg><span><b>No hold on the card.</b> The renter's bank declined it. Try again or contact the renter.</span></div>
+<button class="od-b p">Ask the renter to try again</button></div>
+</div></div></main></body></html>
