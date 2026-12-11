@@ -3,14 +3,6 @@
   {
    "session": "PM task call (690-261211011002)",
    "id": 690,
-   "scope": "app/lib/crawler/ClusterAdmin.php::merge,undoMerge,ensureLog,merges, app/lib/crawler/ClusterRecluster.php::apply,plan, app/lib/CrawlerIngest.php::resolveMicroClusterId, website/admin/cluster-tools.php",
-   "build_brief": "ClusterAdmin::merge,undoMerge,ensureLog,merges: lazy cluster_merges log (id, from_id, into_id, from_row JSON, into_zips_before JSON, refs JSON of repointed ids per table incl. cluster_subgroups rows, merged_at, undone_at); merge snapshots before DELETE and returns the log id; undoMerge re-inserts the row with its id and restores refs and ZIPs. Subgroups::moveCluster is as live (DELETE same-name rows, UPDATE cluster_id): merge logs the from-cluster's cluster_subgroups ids and rows before calling it, so no Subgroups.php change. ClusterRecluster::apply: stub deletes go through ClusterAdmin::merge (Undo-able); plan keys duplicates by same geo-hub and same ZIP-city name (the ten Albuquerque clusters, 1A), lowest-id curated one kept, no ids hand-listed. CrawlerIngest::resolveMicroClusterId: look up an existing cluster by geo-hub and town name before inserting; uq_micro_clusters_geo_hub_slug is the only unique key (slug via the -2,-3 helper). cluster-tools.php: c_merge keeps the log id and adds an Undo button (c_undo) plus a list of recent merges; never deletes. Test (apply session adds tools/ test): merge then undoMerge restores rows, refs, ZIPs; Albuquerque duplicates merge to one; re-ingest of a ZIP makes no duplicate. Follow-up: none.",
-   "n": 4965,
-   "at": "2026-12-11T01:11:09Z"
-  },
-  {
-   "session": "PM task call (690-261211011002)",
-   "id": 690,
    "record": {
     "kind": "files",
     "body": "app/lib/crawler/ClusterAdmin.php, app/lib/crawler/ClusterRecluster.php, app/lib/CrawlerIngest.php, website/admin/cluster-tools.php",
@@ -4210,7 +4202,18 @@
    },
    "n": 5364,
    "at": "2026-12-11T02:02:31Z"
+  },
+  {
+   "session": "PM task call (740-261211020011)",
+   "id": 740,
+   "record": {
+    "kind": "result",
+    "body": "Searched decisions/, handoffs/, faq.md. Goal, done-when, adr 0145,0180,0182 filled; one question recorded.",
+    "role": "PM task call"
+   },
+   "n": 5365,
+   "at": "2026-12-11T02:02:33Z"
   }
  ],
- "last_n": 5364
+ "last_n": 5365
 }
