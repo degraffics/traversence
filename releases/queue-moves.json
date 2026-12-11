@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (815-261211001305)",
-   "id": 815,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 815-261211001305: done \u00b7 Ledger mockup redrawn with totals matching its rows (spent $128.70, owed $91.00, 3 bills open), named billing and entries titles and aria-labels, a plain Gap line; rendered at 1280 and 390 and recorded (cost $0.15) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48679588106",
-    "role": "PM task call"
-   },
-   "n": 4643,
-   "at": "2026-12-11T00:16:02Z"
-  },
-  {
    "session": "PM task call (90-261211001504)",
    "id": 90,
    "record": {
@@ -4325,7 +4314,14 @@
    "goal": "Protect the money on marketplace card payments: every card charge is recorded against exactly one order, never twice and never missed, so the order ledger and its books match what was charged (R5 money protected; decisions/0166 \u00a72: the provider's own id means a delivery twice is never posted twice; decisions/0098 Safety: idempotency, one order token per cart).",
    "n": 5042,
    "at": "2026-12-11T01:26:11Z"
+  },
+  {
+   "session": "PM task call (961-261211012502)",
+   "id": 961,
+   "done_when": "A card charge repeated (retried webhook, double click or a poll and a webhook for the same charge) leaves one order and one ledger charge entry; a charge with no order is flagged for a person rather than dropped; a test through testHere()/guardReal() shows both, with no real money moved.",
+   "n": 5043,
+   "at": "2026-12-11T01:26:13Z"
   }
  ],
- "last_n": 5042
+ "last_n": 5043
 }
