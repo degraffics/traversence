@@ -3,13 +3,6 @@
   {
    "session": "PM task call (961-261211012502)",
    "id": 961,
-   "goal": "Protect the money on marketplace card payments: every card charge is recorded against exactly one order, never twice and never missed, so the order ledger and its books match what was charged (R5 money protected; decisions/0166 \u00a72: the provider's own id means a delivery twice is never posted twice; decisions/0098 Safety: idempotency, one order token per cart).",
-   "n": 5042,
-   "at": "2026-12-11T01:26:11Z"
-  },
-  {
-   "session": "PM task call (961-261211012502)",
-   "id": 961,
    "done_when": "A card charge repeated (retried webhook, double click or a poll and a webhook for the same charge) leaves one order and one ledger charge entry; a charge with no order is flagged for a person rather than dropped; a test through testHere()/guardReal() shows both, with no real money moved.",
    "n": 5043,
    "at": "2026-12-11T01:26:13Z"
@@ -4217,7 +4210,18 @@
    ],
    "n": 5441,
    "at": "2026-12-11T02:05:01Z"
+  },
+  {
+   "session": "PM task call (724-261211020330)",
+   "id": 724,
+   "record": {
+    "kind": "start",
+    "body": "CFO Tier 4 review begun",
+    "role": "PM task call"
+   },
+   "n": 5442,
+   "at": "2026-12-11T02:05:03Z"
   }
  ],
- "last_n": 5441
+ "last_n": 5442
 }
