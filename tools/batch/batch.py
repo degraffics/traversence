@@ -9,7 +9,10 @@ API credit (agents' budget, Jason #1573/#1574), never from the site's own $40 (A
   python3 tools/batch/batch.py fetch <batch_id> --jobs jobs.jsonl --out research/ai-results/<name>/   # answers + real cost
 
 jobs.jsonl: one JSON per line: {"id": "...", "ticket": 123, "model": "claude-haiku-5-5", "max_tokens": 2000,
-"system": "...", "prompt": "...", "files": ["repo/path", ...]}. Files are read from the repo and attached.
+"system": "...", "prompt": "...", "files": ["repo/path", ...], "expect_tokens": 1200, "allow_cut": false}.
+Files are read from the repo and attached. Optional "expect_tokens" is the expected answer length (from a prior
+pass): over max_tokens the whole file is refused before anything is sent, unless the job sets "allow_cut": true
+(then it is only warned). Without expect_tokens a short max_tokens on a many-part prompt only warns (#151: 11 of 12 cut off).
 Every job names its Work-queue ticket ("ticket": its id; tools/page-audit/ticket.py):
 a job without one is refused before anything is sent (Jason, 2026-11-28: "never bypass" the Work queue).
 Rules: public data and repo files only, never members' or owners' private data (decisions/0164); the key comes
@@ -30,6 +33,20 @@ LIST = {"claude-opus-5-5": (4.00, 20.00), "claude-sonnet-5-5": (2.00, 10.00), "c
 PRICE = {m: (i / 2, o / 2) for m, (i, o) in LIST.items()}
 SNIPPET = 600
 DEFER = None   # --defer-records: moves go to this file; the caller commits them (batch.yml, #286)
+# heuristic for long answers on short limits; values from #151's first pass (README, PR #1947), warn only
+HEUR_MAX_TOKENS, HEUR_ITEMS, HEUR_FILES = 1500, 8, 3
+WARNINGS = 0   # warnings raised by the last build()
+
+
+def _warn(msg):
+    global WARNINGS
+    WARNINGS += 1
+    print(f"WARNING: {msg}", file=sys.stderr)
+
+
+def _items(prompt):
+    import re
+    return len(re.findall(r"^\s*(?:\d+[.)]|[-*])\s+\S", prompt, re.M))
 
 
 def key():
@@ -52,6 +69,8 @@ def call(method, url, body=None):
 
 def build(path):
     """-> (requests, estimate usd, jobs) where jobs = [{id, ticket, model, est}] in file order."""
+    global WARNINGS
+    WARNINGS = 0
     reqs, est, jobs = [], 0.0, []
     for n, line in enumerate(pathlib.Path(path).read_text().splitlines(), 1):
         if not line.strip():
@@ -63,6 +82,16 @@ def build(path):
         model = j.get("model", "claude-haiku-5-5")
         if model not in PRICE:
             sys.exit(f"line {n}: unknown model {model}")
+        mt = int(j.get("max_tokens", 2000))
+        if j.get("expect_tokens") is not None:
+            ex = int(j["expect_tokens"])
+            if ex > mt:
+                if j.get("allow_cut"):
+                    _warn(f"line {n} ({j['id']}) expects ~{ex} output tokens but max_tokens is {mt}; allow_cut is set, the answer may be cut")
+                else:
+                    sys.exit(f"Refused (nothing was sent): line {n} ({j['id']}) expects ~{ex} output tokens but max_tokens is {mt}")
+        elif mt < HEUR_MAX_TOKENS and (_items(j["prompt"]) > HEUR_ITEMS or len(j.get("files", [])) > HEUR_FILES):
+            _warn(f"line {n} ({j['id']}) asks for many parts with max_tokens {mt}; the answer may be cut off")
         text = j["prompt"]
         for f in j.get("files", []):
             text += f"\n\n<file path=\"{f}\">\n{pathlib.Path(f).read_text(errors='replace')}\n</file>"
@@ -170,7 +199,7 @@ def main(a):
     if ns.cmd == "submit":
         lim = ns.max_usd
         reqs, est, jobs = build(ns.arg)
-        print(f"{len(reqs)} requests, at most about ${est:.2f} (limit ${lim:.2f})")
+        print(f"{len(reqs)} requests, at most about ${est:.2f} (limit ${lim:.2f}), {WARNINGS} warning(s)")
         if est > lim:
             sys.exit("Refused: the estimate is over the limit. Split the jobs or raise --max-usd with a reason.")
         r = json.loads(call("POST", API, {"requests": reqs}))
