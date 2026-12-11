@@ -3,14 +3,6 @@
   {
    "session": "PM task call (366-261210234003)",
    "id": 366,
-   "scope": "app/lib/DbUpdates.php::all,ranAlready,run, app/lib/DbCopies.php::writesData",
-   "build_brief": "Live mirror already has the fix: DbUpdates::all() marks a file run only if its db_updates_log row is ok with the same sha1, else a fully-present data file is 'notrun' (DbCopies::writesData); ranAlready() returns false for data files with no log entry; the run loop's 'already exists' tolerance (~line 171) is skipped for data files. Draft: verify those three sites against the 5 checks of run #121; change only if a gap shows (e.g. a data file with checks cleared by tables alone, or log() capped at LIMIT 200 losing an older entry so a data file reruns/clears wrongly: query by file instead). DbCopies::writesData (changesData||seedsData) stays; confirm it covers UPDATE/DELETE/INSERT/REPLACE. Test the apply session adds: tools/migration-tests case with a seed file whose tables exist, no log entry -> state notrun, ranAlready false, then runs and logs; a schema-only file stays cleared. Follow-up: none.",
-   "n": 4409,
-   "at": "2026-12-10T23:41:14Z"
-  },
-  {
-   "session": "PM task call (366-261210234003)",
-   "id": 366,
    "record": {
     "kind": "files",
     "body": "app/lib/DbUpdates.php, app/lib/DbCopies.php",
@@ -4372,7 +4364,19 @@
    },
    "n": 4808,
    "at": "2026-12-11T00:46:44Z"
+  },
+  {
+   "session": "PM task call (717-261211004515)",
+   "id": 717,
+   "design": {
+    "kind": "review",
+    "role": "advocate-guest",
+    "verdict": "pass",
+    "note": "Signed out, the guide, the list and the FAQ read fully without an account; no login-only action is offered; empty state has a way forward (other guides, Ask our team)."
+   },
+   "n": 4809,
+   "at": "2026-12-11T00:46:45Z"
   }
  ],
- "last_n": 4808
+ "last_n": 4809
 }
