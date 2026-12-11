@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T01:35:39.999Z",
+ "at": "2026-12-11T01:39:59.600Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -1699,7 +1699,7 @@
    "tier": null,
    "build_brief": "Files & versions (client-order.php ~l.1093-1121, inline CSS ~l.467 block): at max-width 767px stack the add-file form (.co-f grid at l.1103 is an inline 3-col style; move it to a class, 1 column at 390) - it already posts through tv-upload.js to order_file (0127), so only layout changes, no new endpoint. Move the long explanations (the order's documents note, the 'Each item's panel keeps every version' note) behind a ⓘ button using the page's existing TvAsk/peek note pattern. Turn the per-item table (l.1109, Item/Proofs/Other files) into phone cards below 768px (td as stacked rows with data-label, 3px card edge to edge per R17). Shipping (l.1123): make 'Print the master manifest ↗' a 30px round heading icon (aria-label + title) instead of text; stack .co-dest-hd and the .co-lots table (l.1141) as cards at 390; no sideways scroll. Add the matching FAQ lines (app/ui/faq.md; R16). Test (apply session adds): tools/…-tests check that the rules sit in client-order.php (class names, ⓘ, data-label, icon link to /admin/manifest.php?id=) plus a 390 live-read of Order #12 Order details, Files and Shipping (no overflow). Follow-up, left out: Order details items 7-10 beyond these sections, courier booking.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 01:37 UTC: PM task call (48-261210013502) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "",
    "ready": true,
@@ -7487,18 +7487,38 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (770-261211013501)",
-   "returned": "Returned to the queue Dec 10, 20:17 UTC: PM task call (770-261210201501) was silent on it.",
+   "session": "PM task call (770-261211013930)",
+   "returned": "Returned to the queue Dec 11, 01:39 UTC: PM task call (770-261211013703) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 770 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/770/770-261211013703-1280.png design/mockups/770/770-261211013703-390.png design/mockups/770/770-261211013703.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 770 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/770/770-261211013703-1280.png design/mockups/770/770-261211013703-390.png design/mockups/770/770-261211013703.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 770 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/770/770-261211013703-1280.png design/mockups/770/770-261211013703-390.png design/mockups/770/770-261211013703.html) for the simplicity veto and the brand's voice; record it: queue.py design 770 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/770/770-261211013703-1280.png design/mockups/770/770-261211013703-390.png design/mockups/770/770-261211013703.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 770 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/770/770-261211013703-1280.png design/mockups/770/770-261211013703-390.png design/mockups/770/770-261211013703.html) for the admin page as staff see it; record it: queue.py design 770 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -10686,7 +10706,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 21 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,019 ms for 250 records (usual 0.5 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
+   "why": "It keeps flapping: raised 22 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,177 ms for 250 records (usual 0.3 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -15133,8 +15153,20 @@
    }
   ],
   "untyped": {
-   "count": 823,
+   "count": 820,
    "last_day": [
+    {
+     "record": 8562,
+     "ticket": 770,
+     "kind": "incident",
+     "words": "R6: PM task call (770-261211013703) · task #770 · 2026-12-11 01:39 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 8554,
+     "ticket": 770,
+     "kind": "incident",
+     "words": "R6: PM task call (770-261211013501) · task #770 · 2026-12-11 01:37 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 8545,
      "ticket": 618,
@@ -15242,18 +15274,6 @@
      "ticket": 817,
      "kind": "incident",
      "words": "R6: PM task call (817-261211011002) · task #817 · 2026-12-11 01:12 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 8385,
-     "ticket": 690,
-     "kind": "incident",
-     "words": "R6: PM task call (690-261211011002) · task #690 · 2026-12-11 01:12 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 8371,
-     "ticket": 690,
-     "kind": "incident",
-     "words": "0182: ticket #690 · task #690 · 2026-12-11 01:10 UTC · A fetched batch answer (Dec 11, 00:34 UTC) not applied: no files…"
     }
    ]
   },
@@ -15279,7 +15299,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 3517,
+   "agent": 3525,
    "escalation": 96,
    "substitution": 514,
    "person": 256,
@@ -15393,7 +15413,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 539,
+    "agent": 547,
     "escalation": 0,
     "substitution": 0,
     "person": 2,
@@ -15483,7 +15503,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 3250,
+    "agent": 3258,
     "escalation": 46,
     "substitution": 355,
     "person": 102,
@@ -15956,7 +15976,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 535,
+    "agent": 543,
     "escalation": 0,
     "substitution": 0,
     "person": 2,
