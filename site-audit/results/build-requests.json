@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T21:50:28.299Z",
+ "at": "2026-12-11T21:55:25.808Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -8,6 +8,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T21:30:01Z",
    "at_utc": "2026-11-24T12:56:42Z"
+  },
+  {
+   "id": 51,
+   "what": "Audit cron callers of Access::can() (it returns true with no staff session)",
+   "owner": "system · Project Manager",
+   "tier": 2,
+   "offered_utc": "2026-12-11T21:55:02Z",
+   "at_utc": "2026-11-25T17:57:21Z"
   },
   {
    "id": 82,
@@ -2348,17 +2356,19 @@
    "stage": "building",
    "tier": 2,
    "build_brief": "1) app/admin/Access.php::who,can,canAs: with no staff session on the CLI, who() stops reading the Founder; a scheduled job names its level once (new Access::actAs(level,dept) set in the script, cleared after) and can() then runs as canAs for it, never above executive. 2) app/lib/SystemStart.php::can, app/lib/Preflight.php::can, app/lib/ClientOrders.php::canRelease, app/lib/StagingSite.php::canManage: each CLI path gets a named level (executive for config.automation/config.preflight; staff-fin for release_unpaid; staging stays Founder-only so a job is refused). 3) app/lib/Releases.php::can: drop the PHP_SAPI==='cli' => true shortcut; a job passes only its named level, and the four perms stay Founder-only unless Permissions grants. 4) Audit list for the ticket record: every Scheduler::AUTO script (e.g. system_start_tick, preflight_tick, releases_tick, staging_*_tick, work_orders_tick, qb_orders_tick, team_tick) that reaches an Access::can caller, each with its level; Pulse, Operations, Blocks, VendorBills, ControlBoard, RecordFiles are admin-page callers, left as is. 5) Test (apply session adds tools/ one, e.g. access-cron-tests): Access::$cliTest=true with no session gives can()=false; actAs('executive','') passes config.preflight but refuses config.staging; Releases::can refuses with no named level. Follow-up: callers in lib/Pulse.php and admin consoles via cron paths if the audit finds any.",
-   "session": "PM task call (51-261211215001)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 51-261211215001 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T20:45:02Z",
+   "offered_utc": "2026-12-11T21:55:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6478,7 +6488,7 @@
    "tier": 1,
    "build_brief": "app/admin/team-console.php (the panel's words only; all in the one team-console function): (1) Tier 1 and 2 lines: drop 'waits for the Founder's daily batch' — a data_reason change goes to its Tier 4 executive's Prior Ruling Check per 0182 Settled, no daily batch; (2) Tier 3 line: 'The eight middle managers' (0180 V12, 36 roles, no IT Manager lane), PM obtains Tier 3-5 approvals; drop the 'next release (R2)' tense if live; (3) the spending note: replace 'each role may spend $0.00 a month' with the limits-bound wording (spend stays within each role's set limit, $0 until one is set; read TeamRunner::spendLimit per role, not a typed number); (4) 'Always the Founder's': remove 'approving the daily batch' and 'never answer a Tier 3' (PM obtains Tier 3-5 approvals); (5) the 'next step' note under the steps: 'Undo in the daily summary' stays only if the digest exists, else say 'in the digest'. Do NOT edit TeamRunner::STEPS/TERRITORIES/TIER1/TIER5_WORDS or ruleData: STEPS text (e.g. triage 'IT Manager's lane') is fingerprinted, so changing it clears the Founder's approval; list it as a follow-up under a Tier 5 ruling. Test the apply session adds: tools/team-tests/console-words.php renders the panel, asserts none of 'IT Manager', 'daily batch', '$0.00 a month', 'never answer a Tier 3' appear, and asserts TeamRunner::fingerprint() equals the pre-change value.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 21:52 UTC: PM task call (711-261210215002) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 711-261210221708 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -17783,6 +17793,11 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 10,
+    "type": "",
+    "why": "Draft check: questions — It asks 1 question(s): none blocking"
+   },
+   {
     "ticket": 265,
     "type": "",
     "why": "Draft check: questions — It gives no CHANGES, only questions"
@@ -17876,16 +17891,59 @@
     "ticket": 699,
     "type": "",
     "why": "Draft check: redraft — Its PLAN assumes code it was not given: Checkouts::now (app/lib/Checkouts.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draf…"
-   },
-   {
-    "ticket": 700,
-    "type": "",
-    "why": "Draft check: questions — It asks 1 question(s): What staging endpoint (or helper) fires one Notify kind to a test account and returns its held email, Pulse row and notice with each link, words and ta…"
    }
   ],
   "untyped": {
-   "count": 1520,
+   "count": 1526,
    "last_day": [
+    {
+     "record": 15489,
+     "ticket": 792,
+     "kind": "incident",
+     "words": "0182: ticket #792 · task #792 · 2026-12-11 21:55 UTC · A fetched batch answer (Dec 11, 20:34 UTC) not applied: no files…"
+    },
+    {
+     "record": 15488,
+     "ticket": 769,
+     "kind": "incident",
+     "words": "0182: ticket #769 · task #769 · 2026-12-11 21:55 UTC · A fetched batch answer (Dec 11, 20:34 UTC) not applied: no files…"
+    },
+    {
+     "record": 15487,
+     "ticket": 1031,
+     "kind": "incident",
+     "words": "0182: ticket #1031 · task #1031 · 2026-12-11 21:55 UTC · A fetched batch answer (Dec 11, 20:34 UTC) not applied: no fil…"
+    },
+    {
+     "record": 15486,
+     "ticket": 138,
+     "kind": "incident",
+     "words": "0182: ticket #138 · task #138 · 2026-12-11 21:55 UTC · A fetched batch answer (Dec 11, 20:34 UTC) not applied: no files…"
+    },
+    {
+     "record": 15485,
+     "ticket": 41,
+     "kind": "incident",
+     "words": "0182: ticket #41 · task #41 · 2026-12-11 21:55 UTC · A fetched batch answer (Dec 11, 20:34 UTC) not applied: no files o…"
+    },
+    {
+     "record": 15482,
+     "ticket": 51,
+     "kind": "incident",
+     "words": "0182: PM task call (51-261211215001) · task #51 · 2026-12-11 21:54 UTC · its check failed or it gave no verdict: the se…"
+    },
+    {
+     "record": 15480,
+     "ticket": 51,
+     "kind": "outcome",
+     "words": "Task call 51-261211215001: failed · the session said pass but access-cron-51.zip is not in releases/inbox on main (the …"
+    },
+    {
+     "record": 15473,
+     "ticket": 10,
+     "kind": "decision",
+     "words": "Draft check: questions — It asks 1 question(s): none blocking"
+    },
     {
      "record": 15470,
      "ticket": 367,
@@ -17957,54 +18015,6 @@
      "ticket": 950,
      "kind": "incident",
      "words": "0182: PM task call (950-261211200502) · task #950 · 2026-12-11 20:08 UTC · refused the task: held: BLOCK another sessio…"
-    },
-    {
-     "record": 15342,
-     "ticket": 81,
-     "kind": "incident",
-     "words": "0182: PM task call (81-261211200302) · task #81 · 2026-12-11 20:07 UTC · its check failed or it gave no verdict: the re…"
-    },
-    {
-     "record": 15341,
-     "ticket": 81,
-     "kind": "outcome",
-     "words": "Task call 81-261211200302: failed · the register and read endpoint are live, but no path-checker coverage for guest, me…"
-    },
-    {
-     "record": 15340,
-     "ticket": 950,
-     "kind": "incident",
-     "words": "R6: PM task call (950-261211200502) · task #950 · 2026-12-11 20:07 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 15330,
-     "ticket": 259,
-     "kind": "incident",
-     "words": "R6: PM task call (259-261211200505) · task #259 · 2026-12-11 20:07 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 15325,
-     "ticket": 259,
-     "kind": "incident",
-     "words": "0182: Batch (site) · task #259 · 2026-12-11 20:07 UTC · the submit stopped: nothing was sent · Claude is held: Didn't a…"
-    },
-    {
-     "record": 15314,
-     "ticket": 113,
-     "kind": "incident",
-     "words": "R6: PM task call (113-261211200301) · task #113 · 2026-12-11 20:04 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 15300,
-     "ticket": 699,
-     "kind": "incident",
-     "words": "0182: ticket #699 · task #699 · 2026-12-11 20:03 UTC · A fetched batch answer (Dec 11, 19:51 UTC) not applied: no files…"
-    },
-    {
-     "record": 15296,
-     "ticket": 603,
-     "kind": "incident",
-     "words": "0182: ticket #603 · task #603 · 2026-12-11 20:03 UTC · A fetched batch answer (Dec 11, 19:51 UTC) not applied: no files…"
     }
    ]
   },
@@ -18031,7 +18041,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7018,
+   "agent": 7028,
    "escalation": 97,
    "substitution": 536,
    "person": 273,
@@ -18145,7 +18155,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 4040,
+    "agent": 4050,
     "escalation": 1,
     "substitution": 22,
     "person": 19,
@@ -18235,7 +18245,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6655,
+    "agent": 6665,
     "escalation": 46,
     "substitution": 370,
     "person": 114,
@@ -18753,7 +18763,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 3940,
+    "agent": 3950,
     "escalation": 0,
     "substitution": 15,
     "person": 14,
