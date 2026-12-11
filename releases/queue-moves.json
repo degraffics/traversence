@@ -5,18 +5,6 @@
    "id": 865,
    "design": {
     "kind": "review",
-    "role": "editorial-director",
-    "verdict": "changes",
-    "note": "Voice is plain and calm. Change: 'paced reads wait and retry' is jargon, use 'we will try again shortly'; passing line 'Holds nothing: W6... both can use it' reads as contradictory, say 'Nothing is held. W6 Archives and history and Stock photos can use it.'"
-   },
-   "n": 5300,
-   "at": "2026-12-11T02:00:33Z"
-  },
-  {
-   "session": "PM task call (865-261211015926)",
-   "id": 865,
-   "design": {
-    "kind": "review",
     "role": "content-editor",
     "verdict": "changes",
     "note": "Headings and labels clear. Change: tag text .72rem (~10px) and the 'Optional' pill and note text are below comfortable size, raise to at least 12px; reword '429 (too many requests)' and 'paced reads' to plain words; same contradictory 'Holds nothing' chips line as noted."
@@ -4129,7 +4117,18 @@
    "build_brief": "1) app/lib/NightlyBackup.php (new): run() dumps each database group (DataMove::GROUPS) with PHP/PDO (no mysqldump on Bluehost), gzips and encrypts to storage/backups/, keeps 30 days, writes storage/backup-state.json (night, bytes, rows per table, result); drill() restores the newest dump into a scratch schema/prefix on STAGING only (StagingGate), compares row counts, records pass/fail and when. 2) app/scripts/nightly_backup.php (new): Scheduler::run('nightly_backup') calls run(), then drill() once if none has passed yet; a failure is recorded via Scheduler::missed, never retried. 3) app/lib/Scheduler.php::JOBS,AUTO (constants): add nightly_backup, daily, late 1560, and list it in AUTO; plus a pure function onTimeDays(pdo,days=7) added beside lastRuns that reports, per Scheduler::JOBS key, whether each of the last 7 days had an on-time logged run (QUIET/RETIRED excluded). 4) app/admin/module-cards.php::tv_mc_host_backups: beside the Bluehost line show our own last backup night, drill result and 'N of M jobs on time 7 days' from NightlyBackup::state() and Scheduler::onTimeDays(), as a data-tv-status line; a missed night shows as an alarm via the control tick. 5) app/admin/job-line.php: map nightly_backup to config/register in the job-to-page table. 6) app/admin/manifests.php (storage entry) and app/lib/Workspaces.php (backups): change 'coming' wording to live. 7) app/ui/faq.md: update the backups paragraph (R16). Test the apply session adds: tools/ launch-gate4-tests/test_nightly_backup.py, run against a temp SQLite/MySQL copy: dump+restore row counts equal, 30-day prune, missed night flagged, onTimeDays true/false cases. Follow-up (not this release): off-server copy to R2 and Tier 4 review of the encryption key handling.",
    "n": 5699,
    "at": "2026-12-11T02:13:45Z"
+  },
+  {
+   "session": "PM task call (890-261211021013)",
+   "id": 890,
+   "record": {
+    "kind": "start",
+    "body": "Plan step started",
+    "role": "PM task call"
+   },
+   "n": 5700,
+   "at": "2026-12-11T02:13:47Z"
   }
  ],
- "last_n": 5699
+ "last_n": 5700
 }
