@@ -3,14 +3,6 @@
   {
    "session": "PM task call (857-261211023534)",
    "id": 857,
-   "scope": "app/lib/ControlAlarms.php::tick, app/lib/Dispatcher.php::tick",
-   "build_brief": "Cause: ses_setup_tick is a 15min routine-class job started by Dispatcher::tick('routine'), itself on a 15min cron with a 720s budget; the job's start slips past due+5min whenever the routine run is late or defers it, so the joblate alarm (ControlAlarms::tick) raises, then clears at the next start: 10 raises a day. 1) app/lib/ControlAlarms.php::tick: judge a Dispatcher-run job (Dispatcher::CLASS_OF) late only after its due time plus the class's cycle (routine 15 min + budget 720s, fast 5 min) not a fixed 5 min; keep the cron-line wording; a job never starts earlier than before. 2) app/lib/Dispatcher.php::tick: when a due job is deferred by the budget, record it so the alarm says 'deferred by the routine budget' (cause, not just lateness); ses_setup_tick stays routine (it calls AWS and cPanel, too slow for fast's 45s kill). 3) app/scripts/ses_setup_tick.php: unchanged except its early 'Nothing to set up' exit stays after Scheduler::run so every start is logged. Test: apply session adds tools test for the lateness grace (a routine job 8 min past due: no alarm; 25 min past: alarm; a fast job unchanged) and flapping (raise/clear/raise counted once). Follow-up: whether routine's 720s budget is too crowded is a Dispatcher tuning ticket, not this release.",
-   "n": 6516,
-   "at": "2026-12-11T02:41:09Z"
-  },
-  {
-   "session": "PM task call (857-261211023534)",
-   "id": 857,
    "record": {
     "kind": "files",
     "body": "app/lib/ControlAlarms.php, app/lib/Dispatcher.php",
@@ -4348,7 +4340,18 @@
    },
    "n": 6915,
    "at": "2026-12-11T14:25:58Z"
+  },
+  {
+   "session": "PM task call (916-261211142501)",
+   "id": 916,
+   "record": {
+    "kind": "start",
+    "body": "scope call start",
+    "role": "PM task call"
+   },
+   "n": 6916,
+   "at": "2026-12-11T14:26:00Z"
   }
  ],
- "last_n": 6915
+ "last_n": 6916
 }
