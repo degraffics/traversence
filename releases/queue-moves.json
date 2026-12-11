@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (89-261211184609)",
-   "id": 89,
-   "record": {
-    "kind": "end",
-    "body": "plan set",
-    "role": "PM task call",
-    "cost_usd": 0.5
-   },
-   "n": 8852,
-   "at": "2026-12-11T18:48:40Z"
-  },
-  {
    "session": "PM task call (41-261211184629)",
    "id": 41,
    "scope": "website/user/api/notices.php, website/admin/settings.php",
@@ -4409,7 +4397,15 @@
    },
    "n": 9251,
    "at": "2026-12-11T19:06:18Z"
+  },
+  {
+   "session": "PM task call (1165-261211190516)",
+   "id": 1165,
+   "scope": "app/migrations/2026-12-11_ai_batches_collect_603.sql",
+   "build_brief": "Tier 4 review of #603 (CIO with CTO). (1) Switch: no file change; pm_task_calls is in Switches::DEFS (app/lib/Switches.php:22, default off) and TaskCall::on() reads it (TaskCall::SWITCH), so it lists Off on System Configuration -> Switches; reviewer verifies by grep and Switches::all. (2) New app/migrations/2026-12-11_ai_batches_collect_603.sql: data only, safe twice (guards via WHERE on current status), every UPDATE carries data_reason, backs up the touched ai_batches rows first (R11, R34: no DELIMITER, no IF NOT EXISTS in ALTER), Undo restores from the backup, no spend and no outside call (R29). Follow-up: none. Test the apply session adds: a tools/ test that runs the migration twice on a copy and checks rows, data_reason, backup and Undo.",
+   "n": 9252,
+   "at": "2026-12-11T19:06:22Z"
   }
  ],
- "last_n": 9251
+ "last_n": 9252
 }
