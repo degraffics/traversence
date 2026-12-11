@@ -3,13 +3,6 @@
   {
    "session": "PM task call (772-261210234501)",
    "id": 772,
-   "goal": "Live harm (R5): stop a cross-site GET from setting a staff block on search suggestions (api/search.php:68-71 ?removed= calls SuggestionFlags::remove with the staff id and no CSRF token); source handoffs/audits/wave3-live-check-2026-12-03.md s05, decisions/0181 \u00a72 launch gates",
-   "n": 4452,
-   "at": "2026-12-10T23:46:20Z"
-  },
-  {
-   "session": "PM task call (772-261210234501)",
-   "id": 772,
    "done_when": "On live, a ?removed= request carrying a staff session but no valid CSRF token records no staff block (visitor \u00d7 still counted, never who); the staff block is a CSRF-checked POST. Confirmed by a test and a byte-check of api/search.php.",
    "n": 4453,
    "at": "2026-12-10T23:46:22Z"
@@ -4384,7 +4377,18 @@
    },
    "n": 4851,
    "at": "2026-12-11T00:51:23Z"
+  },
+  {
+   "session": "PM task call (1032-261211005003)",
+   "id": 1032,
+   "record": {
+    "kind": "files",
+    "body": "none of the site: change is in tools/pm-task/land.py (--from-call: commit+push an uncommitted releases/inbox zip, open/merge PR), tools/pm-task/outcome.py, .github/workflows/pm-task.yml; live mirror has no reference to land.py",
+    "role": "PM task call"
+   },
+   "n": 4852,
+   "at": "2026-12-11T00:51:24Z"
   }
  ],
- "last_n": 4851
+ "last_n": 4852
 }
