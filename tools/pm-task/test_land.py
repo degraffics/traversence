@@ -140,6 +140,26 @@ class Land(unittest.TestCase):
         ok, line = land.land('v21.zip', gh, self.job)
         self.assertTrue(ok, line); self.assertEqual(gh.opened, ['claude/task-21'])
 
+    def test_actions_may_not_open_prs_so_it_is_pushed_to_main(self):
+        # #1136 r5, call 51-261211215001: "GitHub Actions is not permitted to create or approve pull requests"; main moved meanwhile
+        self.branch(); sh(self.job, 'git', 'push', '-q', 'origin', 'claude/task-21')
+        self.main_moves({'deliveries/other.json': REC % ('other.zip', '2026-12-10 16:40 UTC')})
+        gh = FakeGH(self.origin, ''); gh.pr_for = lambda z: None
+        gh.open_pr = lambda *a: (False, {'message': 'GitHub Actions is not permitted to create or approve pull requests.'})
+        ok, line = land.land('v21.zip', gh, self.job)
+        self.assertTrue(ok, line); self.assertIn('pushed directly', line); self.assertEqual(gh.pings, 1)
+        readme = sh(self.job, 'git', 'show', 'origin/main:deliveries/README.md')
+        self.assertIn('v21.zip', readme); self.assertIn('other.zip', readme)
+
+    def test_no_pr_and_a_real_conflict_is_still_refused(self):
+        self.branch(extra={'notes.md': 'b\n'}); sh(self.job, 'git', 'push', '-q', 'origin', 'claude/task-21')
+        self.main_moves({'notes.md': 'c\n'})
+        gh = FakeGH(self.origin, ''); gh.pr_for = lambda z: None
+        gh.open_pr = lambda *a: (False, {'message': 'GitHub Actions is not permitted to create or approve pull requests.'})
+        ok, line = land.land('v21.zip', gh, self.job)
+        self.assertFalse(ok); self.assertIn('real conflict', line); self.assertIn('could not be opened', line)
+        self.assertEqual(land.on_main('v21.zip', self.job), '')
+
     def test_nothing_anywhere(self):
         ok, line = land.land('v21.zip', FakeGH(self.origin, ''), self.job)
         self.assertFalse(ok); self.assertIn('no open PR', line)
@@ -179,6 +199,13 @@ class ToolsOnly(unittest.TestCase):
         # twice: already in main, nothing opened again
         gh2 = self.gh(); ok, line, _ = land.land_branch(self.CALL, gh2, self.job)
         self.assertTrue(ok); self.assertEqual(gh2.opened, [])
+
+    def test_no_pr_allowed_merges_the_tooling_directly(self):
+        tip = self.work({'tools/pm-task/x.py': 'print(1)\n'})
+        Land.main_moves(self, {'notes.md': 'moved\n'})
+        gh = self.gh(); gh.open_pr = lambda *a: (False, {'message': 'GitHub Actions is not permitted to create or approve pull requests.'})
+        ok, line, found = land.land_branch(self.CALL, gh, self.job)
+        self.assertTrue(ok, line); self.assertIn('merged directly', line); self.assertTrue(land.in_main(tip, self.job))
 
     def test_a_site_or_other_file_is_refused_and_nothing_lands(self):
         tip = self.work({'tools/pm-task/x.py': 'print(1)\n', 'notes.md': 'changed\n', 'app/lib/X.php': '<?php\n'})

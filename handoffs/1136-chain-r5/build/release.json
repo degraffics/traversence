@@ -1,0 +1,32 @@
+{
+ "title": "The pipeline proven end to end: a paused ticket gets no call, Done waits for its verify, a named release moves at once",
+ "why": "Ticket #1136, release 5, ordered by the CEO at Jason's direction (2026-12-11: one end-to-end chain test, every break it finds fixed in one release). Live harm since release #543 (21:40 UTC): calls ran on #218, #614 and #1014 outside the proving set (moves 9666-9696): a zip named at Planning counted as 'a release in flight', which exempted #218 (company-identity.zip) and #614 (fmtick.zip) from the set's pause, and #1014 was never named by the set's moves, so nothing held it. #367 closed as 'Done: … is live and byte-checked' while its verify call 367-261211214505 failed on its Done when: a named release's byte-check alone closed a ticket with no steps. Found by the chain test: naming a release left a Building ticket at Building until the queue's next read (R38).",
+ "ticket": 1136,
+ "proposals": [],
+ "switch": "",
+ "data_reason": "#367 (and any Work ticket like it since 2026-12-10) closed on its byte-check alone while its Done when waited on a verify call that never passed; the migration puts it back at Confirmation, open, with a record on the ticket. Undo: the queue's own move closes it again once its verify passes; by hand, set cleared_at back from the record's time.",
+ "changes": [
+  {
+   "what": "A Work ticket's release is 'in flight' (exempt from a review's pause) only once it is built (Implementation or Confirmation); a zip named at Planning no longer exempts it. While a proving set is in force, an open ticket outside it is held and marked Under review at its next call's start, unless it is a live alarm's, the loop's own ticket for a running parent, or one someone brought back from review. Undo: unreview.",
+   "where": "app/lib/QueueReview.php (exemptRow, held, provingIds, outsideProving)"
+  },
+  {
+   "what": "A ticket with a named release, a Done when and no steps is Done only when its byte-check is recorded and its verify call passed; the Done line says so. A failed verify keeps it at Confirmation with its help request.",
+   "where": "app/lib/GaugeTasks.php (advance)"
+  },
+  {
+   "what": "Naming a ticket's release reads its moves at once: Building → Implementation now, and on to Confirmation with its verify call when that release is already live.",
+   "where": "app/lib/GaugeTasks.php (release)"
+  },
+  {
+   "what": "#367 back at Confirmation (and any ticket closed the same way since 2026-12-10), recorded on the ticket.",
+   "where": "app/migrations/2026-12-11_reopen_unverified_done.sql"
+  }
+ ],
+ "checks": {
+  "e2e": "tools/batch-tests/e2e_chain_test.php (new, on main): 15/15 steps pass on live e39995e (Sync 2026-12-11 21:40 UTC) with this build over it: intake, scope, approve, plan, apply, landed, release named, staging, before-and-after, publish, sync + byte-check, verify, Done, tools-only, paused. On the untouched live copy 5 steps fail: release named, sync + byte-check, verify, Done, paused (#218/#1014's shape got collect calls).",
+  "bench": "MariaDB 10.11: chain_test 18, brief-apply 24, proving-set (its 'never moved' case changed to the new rule), review-leak (its #82 case now refused), review-pause, tools-only, withdrawn, meta-loop, stale-apply 12, gate-calls 34, returns-checks 21, dispatch, queue_review_apply_db, all pass; queue_review_db fails 1 the same before (the mirror has no migrations/ folder). The migration run twice on a bench DB: reopens the closed-without-verify ticket once, leaves a tools-only Done alone.",
+  "php": "php -l clean on PHP 8.3; nothing past PHP 8.0 used."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes. On main with it: tools/pm-task/land.py pushes an apply's release to main directly when GitHub Actions may not open a PR (#51's call 51-261211215001), tools/page-audit/send.py runs the e2e chain test before sending any release that touches the pipeline's files. Confirm on live: #218, #614, #1014 read Under review at their next call's start and get no call; #367 reads open at Confirmation."
+}

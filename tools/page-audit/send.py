@@ -135,6 +135,44 @@ def fence_check(zpath, mirror, ticket):
         print(f'An agent\'s release (ticket #{ticket}): every file stays in the backend.')
 
 
+# #1136 r5 (the CEO at Jason's direction, 2026-12-11): a release that touches the pipeline is sent only once the end-to-end chain test
+# (tools/batch-tests/e2e_chain_test.php: intake → … → Done, the tools-only path, a paused ticket getting no call from any path) passes
+# on the live mirror with the zip's files over it. It needs php and a test MariaDB (DB_HOST, DB_USERNAME, DB_PASSWORD; never a live one).
+PIPELINE = ('app/lib/TaskCall.php', 'app/lib/QueueReview.php', 'app/lib/QueueDispatch.php', 'app/lib/GaugeTasks.php', 'app/lib/DraftCheck.php',
+            'app/lib/TeamRunner.php', 'app/lib/ReleaseWatch.php', 'app/lib/PmCommand.php', 'app/lib/QueueTruth.php', 'app/lib/BatchRun.php',
+            'app/lib/Releases.php', 'app/lib/StagingSync.php', 'app/lib/UsageMeter.php')
+E2E = os.path.join(DOCS, 'tools', 'batch-tests', 'e2e_chain_test.php')
+
+
+def pipeline_check(zpath, mirror):
+    """'' when the zip touches no pipeline file or the chain test passes on mirror + zip; else why it is refused."""
+    import tempfile
+    with zipfile.ZipFile(zpath) as z:
+        names = [n for n in z.namelist() if not n.endswith('/')]
+        if not any(n in PIPELINE for n in names):
+            return ''
+        lib = os.path.join(mirror, 'sync-app', 'lib')
+        if not os.path.isdir(lib):
+            return 'it touches the pipeline and the mirror has no sync-app/lib to run the end-to-end chain test on (' + lib + ')'
+        tmp = tempfile.mkdtemp(prefix='e2e-')
+        try:
+            shutil.copytree(lib, os.path.join(tmp, 'app', 'lib'))
+            for n in names:
+                if n.startswith('app/lib/'):
+                    with open(os.path.join(tmp, n), 'wb') as f:
+                        f.write(z.read(n))
+            env = dict(os.environ); env.setdefault('DB_HOST', '127.0.0.1'); env.setdefault('DB_DATABASE', 'lv_main')
+            p = subprocess.run(['php', E2E, os.path.join(tmp, 'app')], capture_output=True, text=True, env=env)
+            print(p.stdout[-2500:])
+            if p.returncode != 0:
+                return 'it touches the pipeline and the end-to-end chain test failed (php ' + os.path.relpath(E2E, DOCS) + '): ' + (p.stdout.strip().splitlines() or [p.stderr.strip()[:300]])[-1]
+        except OSError as e:
+            return 'it touches the pipeline and the end-to-end chain test could not run: ' + str(e)[:200]
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    return ''
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('zip')
@@ -162,6 +200,9 @@ def main():
         if not plan.get('changes'):   # the review email, Pulse case and site manager list these (Jason, 2026-11-15: legible on a phone)
             print('Warning: release.json has no "changes" list ([{"what": "a few words", "where": "where to look"}]): the review email falls back to "why" split into its numbered parts.')
         guard(a, name, plan, z)
+    why = pipeline_check(a.zip, a.mirror)
+    if why:
+        sys.exit('Refused (nothing was claimed, nothing sent): ' + why + '.')
     take_claims(a, name)
     if a.team_ticket:
         fence_check(a.zip, a.mirror, a.team_ticket)

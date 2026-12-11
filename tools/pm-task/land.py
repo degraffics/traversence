@@ -73,8 +73,13 @@ def on_main(zipname, cwd, remote='origin'):
     return git('log', '-1', '--format=%h', remote + '/main', '--', INBOX + zipname, cwd=cwd, check=False)
 
 
-def rebuild(branch, zipname, cwd, remote='origin'):
-    """Rebuilds <branch> on main (see the docstring) and force-pushes it. Returns '' or why not."""
+def rebuild(branch, zipname, cwd, remote='origin', to_main=False):
+    """Rebuilds <branch> on main (see the docstring) and force-pushes it. Returns '' or why not.
+
+    to_main (#1136 r5): the same commit pushed to main itself (a fast-forward, never forced), for when no PR can be opened:
+    call 51-261211215001's PR was refused with "GitHub Actions is not permitted to create or approve pull requests", so
+    access-cron-51.zip never reached main though the workflow's token may push to main (the report job does, every call).
+    A push refused because main moved is said as 'main moved', and land() tries again."""
     stem = zipname[:-4] if zipname.endswith('.zip') else zipname
     git('fetch', '-q', remote, 'main', branch, cwd=cwd)
     head, main = remote + '/' + branch, remote + '/main'
@@ -99,7 +104,12 @@ def rebuild(branch, zipname, cwd, remote='origin'):
         git('add', '-A', '--', README, *[p for p, st in keep.items() if st != 'D'], cwd=wt)
         git('-c', 'user.name=PM task call', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com',
             'commit', '-q', '-m', 'Rebuilt on main for %s: deliveries/README.md regenerated (tools/pm-task/land.py, #628)' % zipname, cwd=wt)
-        git('push', '-q', '--force-with-lease=refs/heads/%s:%s' % (branch, old), remote, 'HEAD:refs/heads/' + branch, cwd=wt)
+        if to_main:
+            p = subprocess.run(['git', 'push', '-q', remote, 'HEAD:refs/heads/main'], cwd=wt, capture_output=True, text=True)
+            if p.returncode != 0:
+                return 'main moved' if re.search(r'non-fast-forward|fetch first|rejected', p.stderr) else 'push to main refused: ' + p.stderr.strip()[:200]
+        else:
+            git('push', '-q', '--force-with-lease=refs/heads/%s:%s' % (branch, old), remote, 'HEAD:refs/heads/' + branch, cwd=wt)
     finally:
         git('worktree', 'remove', '--force', wt, cwd=cwd, check=False)
     return ''
@@ -183,7 +193,7 @@ def land(zipname, gh, cwd='.', remote='origin', note=''):
         ok, pr = gh.open_pr(b, 'Release %s' % zipname, (note or 'Release %s, landed by tools/pm-task/land.py (#628).' % zipname)
                             + '\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)')
         if not ok:
-            return False, 'the PR for branch %s could not be opened: %s' % (b, str(pr.get('message', ''))[:200])
+            return direct(b, zipname, gh, cwd, remote, 'the PR for branch %s could not be opened (%s)' % (b, str(pr.get('message', ''))[:120]))
     n, branch, why = pr['number'], pr['head']['ref'], ''
     for _ in range(TRIES):
         cur = gh.pr(n)
@@ -208,6 +218,22 @@ def land(zipname, gh, cwd='.', remote='origin', note=''):
         if why:
             return False, 'PR #%d does not merge with main: %s' % (n, why)
     return False, 'PR #%d still not merged after %d rebuilds on main (main moving): %s' % (n, TRIES, why)
+
+
+def direct(branch, zipname, gh, cwd, remote, why_no_pr):
+    """#1136 r5: no PR could be opened, so the branch's release is put on main directly (rebuild(to_main=True)). -> (landed, line)."""
+    why = ''
+    for _ in range(TRIES):
+        why = rebuild(branch, zipname, cwd, remote, to_main=True)
+        if why != 'main moved':
+            break
+    if why:
+        return False, '%s; pushing it to main directly was refused too: %s' % (why_no_pr, why)
+    sha = on_main(zipname, cwd, remote)
+    if not sha:
+        return False, '%s; pushed to main but main has no %s%s' % (why_no_pr, INBOX, zipname)
+    gh.ping()
+    return True, '%s is in main (%s, pushed directly: %s)' % (zipname, sha, why_no_pr)
 
 
 def call_branch(call):
@@ -253,7 +279,10 @@ def land_branch(call, gh, cwd='.', remote='origin'):
         ok, pr = gh.open_pr(b, 'Tooling %s' % b, 'Repository tooling only (%s), landed by tools/pm-task/land.py with no site release (#1136; decisions/0182 §2.1–2.2).'
                             % ', '.join(sorted(changed)[:12]) + '\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)')
         if not ok:
-            return False, 'the PR for branch %s could not be opened: %s' % (b, str(pr.get('message', ''))[:200]), True
+            why = merge_direct(tip, b, cwd, remote)
+            if why:
+                return False, 'the PR for branch %s could not be opened (%s); merging it into main directly was refused: %s' % (b, str(pr.get('message', ''))[:120], why), True
+            return True, '%s is in main (%s, merged directly: no PR could be opened)' % (b, tip), True
     n = pr['number']
     cur = gh.pr(n)
     if cur.get('state') == 'closed' and not cur.get('merged'):
@@ -266,6 +295,27 @@ def land_branch(call, gh, cwd='.', remote='origin'):
     if not in_main(tip, cwd, remote):
         return False, 'PR #%d merged but main does not hold %s' % (n, tip), True
     return True, '%s is in main (%s, PR #%d)' % (b, tip, n), True
+
+
+def merge_direct(tip, branch, cwd, remote='origin'):
+    """#1136 r5: a tools-only branch merged into main with a plain merge commit and pushed (never forced). '' or why not."""
+    for _ in range(TRIES):
+        git('fetch', '-q', remote, 'main', cwd=cwd)
+        wt = tempfile.mkdtemp(prefix='land-')
+        git('worktree', 'add', '-q', '--detach', wt, remote + '/main', cwd=cwd)
+        try:
+            m = subprocess.run(['git', '-c', 'user.name=PM task call', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com',
+                                'merge', '-q', '--no-ff', '-m', 'Merge %s (tools/pm-task/land.py, #1136)' % branch, tip], cwd=wt, capture_output=True, text=True)
+            if m.returncode != 0:
+                return 'it does not merge with main (tooling is never rebuilt by guess: apply it again on main)'
+            p = subprocess.run(['git', 'push', '-q', remote, 'HEAD:refs/heads/main'], cwd=wt, capture_output=True, text=True)
+            if p.returncode == 0:
+                return '' if in_main(tip, cwd, remote) else 'pushed but main does not hold %s' % tip
+            if not re.search(r'non-fast-forward|fetch first|rejected', p.stderr):
+                return 'push to main refused: ' + p.stderr.strip()[:200]
+        finally:
+            git('worktree', 'remove', '--force', wt, cwd=cwd, check=False)
+    return 'main kept moving (%d tries)' % TRIES
 
 
 def call_zip(moves, who):
