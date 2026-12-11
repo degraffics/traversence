@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1081-261211144012)",
-   "id": 1081,
-   "done_when": "The fixed design-calls build is Live with its files byte-identical in Sync, and its before-and-after check shows no text under 4.5:1 on /admin/config/thresholds. The hand-off records #515 (design-calls-904-2.zip) Live 2026-12-10 19:29:49 UTC, byte-identical 19:31 UTC: if the byte-check confirms it, no resend is needed; otherwise send the fixed build.",
-   "n": 7243,
-   "at": "2026-12-11T14:41:33Z"
-  },
-  {
    "session": "PM task call (1071-261211144008)",
    "id": 1071,
    "adrs": [
@@ -4185,7 +4178,18 @@
    "build_brief": "TaskCall::parseOutcome: accept status 'waited' (a verify call's 'RESULT: wait \u2014 until <UTC> \u2014 <event>'). TaskCall::outcome: for kind verify and status waited, record the PM decision 'Verify waits for <event>' (until <UTC>), clear the call's session, open no incident or help request, count nothing toward the 2-fail (failures()/kindFailures see no incident); a second wait on the same Confirmation (a prior 'Verify waits for' since the last resolution/move) is treated as failed. TaskCall::brief: the verify brief gains the line: when Done when needs an event that cannot have happened since Live, end 'RESULT: wait \u2014 until <UTC> \u2014 <event>' (once per Confirmation). TaskCall::resume (or a new TaskCall::onEvent beside it): when a named event is recorded, call the waiting verify again (R38, event not timer). Scheduler::run: after staging_night_tick finishes, call TaskCall::onEvent for tickets whose latest decision is 'Verify waits for' that job. Tests (apply session adds, under tools/): a wait outcome records the decision, no incident, failures()=0, second wait fails, night tick re-calls verify; outcome.py/pm-task.yml must pass 'wait' through as 'waited' (a tools follow-up in the same apply, not a site file). Follow-up: the #367 and #667 display of the wait is the existing decision record in their threads.",
    "n": 7642,
    "at": "2026-12-11T15:07:01Z"
+  },
+  {
+   "session": "PM task call (1069-261211150504)",
+   "id": 1069,
+   "record": {
+    "kind": "result",
+    "body": "Scope and brief set: TaskCall.php, Scheduler.php",
+    "role": "PM task call"
+   },
+   "n": 7643,
+   "at": "2026-12-11T15:07:05Z"
   }
  ],
- "last_n": 7642
+ "last_n": 7643
 }
