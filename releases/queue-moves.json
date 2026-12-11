@@ -4,17 +4,6 @@
    "session": "PM task call (646-261211184826)",
    "id": 646,
    "record": {
-    "kind": "result",
-    "body": "scope and brief set; parts 1-2 already built in #440/#441, #454 turned the switch on",
-    "role": "PM task call"
-   },
-   "n": 8997,
-   "at": "2026-12-11T18:53:36Z"
-  },
-  {
-   "session": "PM task call (646-261211184826)",
-   "id": 646,
-   "record": {
     "kind": "end",
     "body": "plan recorded",
     "role": "PM task call",
@@ -4425,7 +4414,18 @@
    },
    "n": 9396,
    "at": "2026-12-11T19:52:44Z"
+  },
+  {
+   "session": "PM task call (603-261211195139)",
+   "id": 603,
+   "record": {
+    "kind": "result",
+    "body": "FAIL, nothing sent: the draft's UPDATE sets error = NULL but ai_batches.error is VARCHAR(500) NOT NULL DEFAULT '' (2026-12-04_ai_batches.sql), so the migration would fail on live; BatchRun::finish uses ''. Also the backup table ai_batches_bak_603 is not classed in app/lib/staging-tables.php (outside my scope paths). apply_draft.py itself applied cleanly (1 block). Redraft needs: error = '' and the staging-tables classification (or a path in scope).",
+    "role": "PM task call"
+   },
+   "n": 9397,
+   "at": "2026-12-11T19:52:48Z"
   }
  ],
- "last_n": 9396
+ "last_n": 9397
 }
