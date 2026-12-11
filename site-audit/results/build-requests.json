@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T17:40:27.546Z",
+ "at": "2026-12-11T17:45:32.385Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -182,7 +182,7 @@
    "what": "A design review's 'changes' verdict is a done call, not a failure (help plan G31)",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T16:40:01Z",
+   "offered_utc": "2026-12-11T17:45:03Z",
    "at_utc": "2026-12-10T23:24:27Z"
   },
   {
@@ -814,7 +814,7 @@
    "what": "Make this a check or rule: A draft sent back (other)",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T16:40:01Z",
+   "offered_utc": "2026-12-11T17:45:03Z",
    "at_utc": "2026-12-10T13:13:01Z"
   },
   {
@@ -822,7 +822,7 @@
    "what": "Make this a check or rule: A draft misreads a value's shape (a list read as a string, null read as empty)",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T16:40:02Z",
+   "offered_utc": "2026-12-11T17:45:04Z",
    "at_utc": "2026-12-10T13:13:02Z"
   },
   {
@@ -830,7 +830,7 @@
    "what": "Make this a check or rule: A draft guesses an API it couldn't see",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T16:40:02Z",
+   "offered_utc": "2026-12-11T17:45:04Z",
    "at_utc": "2026-12-10T13:13:02Z"
   },
   {
@@ -2503,7 +2503,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 17:42 UTC: PM task call (84-261210174002) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -5088,7 +5088,7 @@
    "tier": null,
    "build_brief": "Audit: scheduled jobs (Scheduler::JOBS/AUTO) reach Access::can() through Releases::can (StagingPublish publish/rollback, staging_publish_tick/releases_tick), StagingSite::canManage (staging_*_tick), ControlBoard/SystemStart::can (ControlAlarms, control_tick/system_start_tick), Blocks/Operations/Preflight::can. Access.php::can,who: with no staff session on the CLI who() is the Founder, so can() is true; add one explicit CLI-only helper (e.g. Access::cron(label)) that returns [true,''] only when PHP_SAPI==='cli' and records the job's name, never from the web, and keep can() refusing with no staff session off the CLI. Releases.php::can: replace the bare PHP_SAPI cli bypass with it (acts on what a person approved). StagingPublish.php and StagingSite.php::canManage: call it for the job path, canAs for any level-based check. ControlAlarms.php: its ControlBoard/SystemStart::can calls get the same job path. Test: apply session adds tools/access-tests/cron.php: lists each JOBS/AUTO caller of can(), checks the web with no staff login is refused and the CLI job passes. Follow-up: Operations/Preflight/Blocks web callers are already staff-gated; left out.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 17:42 UTC: PM task call (379-261210174002) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -5820,7 +5820,7 @@
    "tier": 4,
    "build_brief": "Release #490 (#284) already made all() report a data migration (DbCopies::writesData) whose tables exist as notrun, not run. This ticket closes what's left, so a data migration is logged ok=1 and its file removed only after its statements ran.\nDbUpdates::autoRun: the state==='run' shortcut (REPLACE ... 'already there', unlink) must never fire for a file where DbCopies::writesData($sql) is true; the 'already there' catch is already guarded the same way. Keep the log write after the last statement.\nDbUpdates::all and ranAlready: same guard for a data file with no checks (unknown) or partial; only its own db_updates_log ok=1 row with the same hash counts as run.\nDbUpdates::clear and app/admin/sections.php (Database updates, ~l.985 bulk clear and the sayRun clear): refuse to delete an unrun data file unless its own log row is ok; say why in the notice.\nDbCopies::writesData/seedsData: check INSERT ... SELECT, INSERT IGNORE, REPLACE and ON DUPLICATE KEY are caught, so none slips past as schema-only.\nTest (the apply session adds tools/migration-tests/test_697.php, beside bench_284.php): a data migration whose CREATE TABLE IF NOT EXISTS table exists but whose inserts have not run is run by autoRun, not cleared; clear() leaves it; it is safe run twice.\n#366's Tier 4 review is recorded on the ticket by its executive, not in the draft. Follow-up, out of scope: Releases.php publish path (l.550 ranAlready) is only checked, not changed.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 17:42 UTC: PM task call (697-261210174003) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -9811,7 +9811,7 @@
    "lane": "editorial-director",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10208,7 +10208,7 @@
    "item": "Alarm: Landmark and place photos (job) keeps flapping",
    "what": "Alarm: Landmark and place photos (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Landmark and place photos is late (due Dec 11, 4:17 PM UTC · last started Dec 11, 3:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4007. Opened by ",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Landmark and place photos is late (due Dec 11, 4:17 PM UTC · last started Dec 11, 3:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4007. Opened by ",
    "source": "The system: an alarm (joblate:landmark_photos_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10458,39 +10458,6 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 866 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 868,
-   "at_utc": "2026-12-10T10:30:05Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Suggested journeys (job) keeps flapping",
-   "what": "Alarm: Suggested journeys (job) keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Suggested journeys is late (due Dec 11, 10:17 AM UTC · last started Dec 11, 9:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3928. Opened by the sy",
-   "source": "The system: an alarm (joblate:journeys_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "Returned to the queue Dec 11, 01:57 UTC: PM task call (868-261211015503) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 868 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -10857,7 +10824,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T16:40:01Z",
+   "offered_utc": "2026-12-11T17:45:03Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -10886,7 +10853,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T16:40:02Z",
+   "offered_utc": "2026-12-11T17:45:04Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -10917,7 +10884,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T16:40:02Z",
+   "offered_utc": "2026-12-11T17:45:04Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -14905,7 +14872,7 @@
    "priority": 2,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T16:40:01Z",
+   "offered_utc": "2026-12-11T17:45:03Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -18210,7 +18177,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -18239,7 +18206,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -18738,7 +18705,7 @@
    }
   ],
   "untyped": {
-   "count": 1568,
+   "count": 1560,
    "last_day": [
     {
      "record": 13453,
@@ -18884,7 +18851,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5939,
+   "agent": 5942,
    "escalation": 96,
    "substitution": 525,
    "person": 266,
@@ -18998,7 +18965,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 2961,
+    "agent": 2964,
     "escalation": 0,
     "substitution": 11,
     "person": 12,
@@ -19024,7 +18991,7 @@
    },
    {
     "role": "Chief Financial Officer",
-    "agent": 8,
+    "agent": 9,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19088,7 +19055,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 5647,
+    "agent": 5649,
     "escalation": 46,
     "substitution": 362,
     "person": 108,
@@ -19561,7 +19528,7 @@
    {
     "day": "2026-12-11",
     "role": "Chief Financial Officer",
-    "agent": 2,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19597,7 +19564,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 2932,
+    "agent": 2934,
     "escalation": 0,
     "substitution": 7,
     "person": 8,
