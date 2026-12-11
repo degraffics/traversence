@@ -4,17 +4,6 @@
    "session": "PM task call (1159-261211184507)",
    "id": 1159,
    "record": {
-    "kind": "question",
-    "body": "R5 link unset: which Launch Checklist item, live harm or revenue goal does #1159 tick (nothing in decisions/0181 names sign-up preferences; the idea note says logged, not built, after #142 Twilio)? Also not set: a member's 2FA (0100 covers staff only; faq says business-owner two-step is coming). Decider: the CEO / Tier 4 executive owning sign-up.",
-    "role": "PM task call"
-   },
-   "n": 8791,
-   "at": "2026-12-11T18:46:51Z"
-  },
-  {
-   "session": "PM task call (1159-261211184507)",
-   "id": 1159,
-   "record": {
     "kind": "result",
     "body": "Goal, Done when, ADRs 0014/0070/0100/0108 recorded; R5 checklist link and member 2FA unset (question recorded).",
     "role": "PM task call"
@@ -4368,7 +4357,15 @@
    },
    "n": 9190,
    "at": "2026-12-11T19:01:37Z"
+  },
+  {
+   "session": "PM task call (81-261211190025)",
+   "id": 81,
+   "scope": "app/lib/Notify.php, website/api/message-paths.php",
+   "build_brief": "Answers to the draft's question: DB handle is Database::connection() (not pdo(); handoffs/team-pm-8); the checks' token goes as 'Authorization: Bearer <HEALTH_TOKEN>' (as api/health.php is read in tools/control-board-tests/health-report.php), compare with hash_equals, 503 if HEALTH_TOKEN unset. Model the endpoint on api/guide-paths.php.\nNotify.php::promiseKinds (new, beside kinds()): for every KINDS key (email, push, Pulse row, notice via NOTICE_LEVELS) return kind, channels, audience (guest/member/owner), the link the message really carries (same url build as send()/deliverPush(), absolute against SITE) and the state words it claims from BODIES/KINDS; a kind with no link is listed as link=null, never skipped.\nwebsite/api/message-paths.php (new): GET only, Bearer HEALTH_TOKEN, no-store; answers {ok, at, kinds:[...]} from promiseKinds plus latest comms_messages url/title rows (public fields only, no person data).\nTest (apply session adds, tools only): tools/path-checker-tests/promise-kinds.php runs the endpoint on the bench and asserts every KINDS key appears with its link. Follow-up, not in this scope: tools/page-audit/promise.mjs (the checker visiting each link as guest/member/owner and comparing words) and the release block on a failing message, a separate tools-only ticket.",
+   "n": 9191,
+   "at": "2026-12-11T19:01:39Z"
   }
  ],
- "last_n": 9190
+ "last_n": 9191
 }
