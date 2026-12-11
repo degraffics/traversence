@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T15:50:27.615Z",
+ "at": "2026-12-11T15:55:35.072Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -552,14 +552,6 @@
    "tier": 4,
    "offered_utc": "2026-12-11T15:07:27Z",
    "at_utc": "2026-12-10T08:26:47Z"
-  },
-  {
-   "id": 733,
-   "what": "Releases #369 and #380, stopped on a test account's sign-in: cause recorded, then resent fixed or retired",
-   "owner": "system · System Architect",
-   "tier": 4,
-   "offered_utc": "2026-12-11T15:10:03Z",
-   "at_utc": "2026-12-10T08:26:50Z"
   },
   {
    "id": 735,
@@ -1146,6 +1138,14 @@
    "at_utc": "2026-12-11T05:45:09Z"
   },
   {
+   "id": 1070,
+   "what": "Unstick task #822: An apply call whose send.py is refused only because another session's zip, not live yet, holds the same file is recorded as a failed task call: it counts toward the 2-failure escalation, opens a help",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T15:55:02Z",
+   "at_utc": "2026-12-11T05:45:10Z"
+  },
+  {
    "id": 1074,
    "what": "Unstick task #908: Release #509 (The admin rail's count badges meet 4.5:1 (#903, help plan G14 part 1)) withdrew itself: send its fixed build",
    "owner": "system · Project Manager",
@@ -1158,7 +1158,7 @@
    "what": "Unstick task #910: Release #511 (The admin rail's count badges meet 4.5:1 (#903, help plan G14 part 1)) withdrew itself: send its fixed build",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T14:50:02Z",
+   "offered_utc": "2026-12-11T15:55:02Z",
    "at_utc": "2026-12-11T07:10:14Z"
   },
   {
@@ -1166,7 +1166,7 @@
    "what": "Unstick task #913: Alarm: Moments keeps flapping",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T14:50:02Z",
+   "offered_utc": "2026-12-11T15:55:02Z",
    "at_utc": "2026-12-11T07:15:11Z"
   },
   {
@@ -1182,7 +1182,7 @@
    "what": "Unstick task #754: One daily digest of what went live and what needs Jason replaces the per-release Live emails",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T14:50:02Z",
+   "offered_utc": "2026-12-11T15:55:02Z",
    "at_utc": "2026-12-11T07:40:40Z"
   },
   {
@@ -6929,11 +6929,11 @@
    "stage": "building",
    "tier": 4,
    "build_brief": "Cause (both): a staging sign-in request that never reached staging (#369 viewer socket hang up on session.php; #380 ops-staff context destroyed in staffIn), not a real access loss; neither release touched sign-in; fixed by ba-signin-284 (handoffs/ticket-284-staging-signin.md). Resend each as a fixed build with 'replaces' #369/#380: app/migrations/2026-12-02_task_seed_10.sql (#369; safe to run twice, data_reason on any UPDATE/DELETE); app/lib/GaugeTasks.php, app/lib/staging-tables.php, website/api/queue-pull.php (#380; byte-compare each to the live mirror and carry only what differs; if live already holds the same bytes, record superseded by the live release instead). Write both causes on the ticket. Tested by the apply session adding a test under tools/piece3-tests/ and the before-and-after check passing. Follow-up: none.",
-   "session": "",
+   "session": "PM task call (733-261211155509)",
    "returned": "Returned to the queue Dec 11, 15:13 UTC: PM task call (733-261211151009) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -8576,7 +8576,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -8866,7 +8866,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -9641,7 +9641,7 @@
    "lane": "editorial-director",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: Done when",
+   "hold": "Still missing: Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -9740,7 +9740,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10590,7 +10590,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10969,7 +10969,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 26 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (2,219 ms (usual 0.7 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3997. Opened by the syst",
+   "why": "It keeps flapping: raised 27 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (2,538 ms (usual 0.7 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4000. Opened by the syst",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11002,7 +11002,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 39 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,109 ms for 250 records (usual 0.1 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
+   "why": "It keeps flapping: raised 40 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,024 ms for 250 records (usual 0.3 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11202,7 +11202,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -13629,7 +13629,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: Done when",
+   "hold": "Still missing: Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -13724,7 +13724,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: Done when",
+   "hold": "Still missing: Done when, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16063,15 +16063,17 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Gap: TaskCall::machinery() types 'held by another release/session' and 'send.py refused ... claim/held', but not zipcheck.py:403's words ('another session's zip, not live yet, has the same files'), so that refusal stays untyped and counts toward MAX_FAILS. Also TaskCall::outcome() records the help question (helpWords) even for typed machinery failures. Release #501's answers on #822 are not in the mirror's TaskCall; not covered. 1) TaskCall.php::machinery: add a match for /another session.s zip, not live yet|has the same files|BLOCK another session/i returning 'apply-send-blocked' (already in MACHINERY, so failures()/kindFailures() skip it once Corrections::tag types it). 2) TaskCall.php::outcome: for $type==='apply-send-blocked', record a decision 'Task call <call>: its files are held by another session's zip, not live yet: the machinery's wait, not counted, no help request; the apply starts once it is live' and return $status before the helpWords question, as the site-unreachable branch does (also keep QueueDispatch::incident's note text apart: 'the machinery's wait'). 3) TaskCall.php::held: unchanged. Test: apply session adds tools/pm-task/ test: machinery() returns apply-send-blocked for zipcheck's BLOCK line; an outcome with it adds no failures() count and no help question at 2 such calls. Follow-up: making zipcheck/send.py wording an exported constant shared with the PHP is left out.",
-   "session": "PM task call (1070-261211155002)",
+   "session": "",
    "returned": "Returned to the queue Dec 11, 15:07 UTC: PM task call (1070-261211150504) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 1070-261211155002 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T14:45:03Z",
+   "offered_utc": "2026-12-11T15:55:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -16247,7 +16249,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T14:50:02Z",
+   "offered_utc": "2026-12-11T15:55:02Z",
    "late": false
   },
   {
@@ -16307,7 +16309,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T14:50:02Z",
+   "offered_utc": "2026-12-11T15:55:02Z",
    "late": false
   },
   {
@@ -16365,7 +16367,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16458,7 +16460,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T14:50:02Z",
+   "offered_utc": "2026-12-11T15:55:02Z",
    "late": false
   },
   {
@@ -16512,7 +16514,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16647,7 +16649,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: Done when, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -17503,7 +17505,7 @@
    "owner": "system · System Architect",
    "release": "release-check-cause-1123.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "Task #1123: A resent release is rechecked only for what withdrew it and what its fix changed, and expedited\nWhy: Jason, 2026-12-11: \"should the recheck not just confirm the specific issue has been resolved and if so expedite the release?\" A resend after a self-withdrawal reruns the full cycle (a new before look, every reached page), adding 15-30 minutes to a one-line fix. (source: Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-11 14:09 UTC · Create new ticket, draft #15)\nGoal: A live harm: every agent task call has been paused since about 02:58 UTC on an estimate (the agent pipeline plan of 2026-12-11: agents working correctly)\nIn scope: In scope:\nResend after a self-withdrawal: recheck limited to what withdrew it and what its fix changed; expedited release; skipping the new before look and full every-page rerun for that resend.\n\nNeeds:\nThe ADR check (by the site): open: nothing set covers \"A resent release is rechecked only for what withdrew it and what its fix changed, and expedited\"; anything it adds is a \"Suggest a change to <decision>\" decided by its tier before Building (R3a) (R3).\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: (1) Cause, not page: a release-check finding blocks only when the release's own changed lines cause it (absent on the before look and traceable to its changed files, or new markup or styles from them); anything older or caused elsewhere, even on a reached page, goes to site-audit/results/beforeafter/audit.json and opens one Work-queue ticket in its owner's lane (deduplicated), never a block; access checks and decisions/0066 still block on every page. (2) Resend fast path: a release that replaces a withdrawn one reuses that one's before look when staging hasn't changed since, rechecks the rule that withdrew it plus the pages its changed files reach, and publishes without a new before look. (3) The release check is described and recorded as the release check, not the advocates' look; the advocates' audit runs on its own schedule, raises tickets and never blocks a release (decisions/0180's note, 2026-11-28). Confirmed on real records: the first release after this one shows (1) or (2) in its log.\nDecisions: 0071 Adding a business: live in minutes, verified with one tap; 0162 Migrations at publish, copied first; leftovers after a rollback tracked and removed by release",
    "session": "Session (session_01CXLi5iim2NdcWDyWH87X4i)",
@@ -18169,6 +18171,11 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 970,
+    "type": "",
+    "why": "Draft check: stale — An OLD block of app/lib/GaugeTasks.php no longer matches the live file exactly once."
+   },
+   {
     "ticket": 733,
     "type": "",
     "why": "Draft check: questions — FILES names no file with its fingerprint"
@@ -18262,16 +18269,53 @@
     "ticket": 709,
     "type": "",
     "why": "Draft check: questions — It adds a number in code: CONTEXT_GUIDE_K = 200 (app/lib/QueueDispatch.php), COST_GUIDE_USD_HR = 10 (app/lib/QueueDispatch.php). A limit is a Thresholds setting (decisions/01…"
-   },
-   {
-    "ticket": 714,
-    "type": "",
-    "why": "Draft check: questions — It adds a number in code: MIN_SCORE = 70 (app/lib/LaunchData.php). A limit is a Thresholds setting (decisions/0163, 0171; Jason, 2026-12-10): a key in app/lib/Thresholds.php …"
    }
   ],
   "untyped": {
-   "count": 1583,
+   "count": 1590,
    "last_day": [
+    {
+     "record": 13322,
+     "ticket": 754,
+     "kind": "incident",
+     "words": "0182: ticket #754 · task #754 · 2026-12-11 15:55 UTC · No activity for 12.2 hours at Building (Priority 4: its stall ti…"
+    },
+    {
+     "record": 13321,
+     "ticket": 1014,
+     "kind": "incident",
+     "words": "0182: ticket #1014 · task #1014 · 2026-12-11 15:55 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 13319,
+     "ticket": 767,
+     "kind": "incident",
+     "words": "0182: PM task call (767-261211153915) · task #767 · 2026-12-11 15:53 UTC · its check failed or it gave no verdict: no R…"
+    },
+    {
+     "record": 13318,
+     "ticket": 767,
+     "kind": "outcome",
+     "words": "Task call 767-261211153915: failed · no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-1…"
+    },
+    {
+     "record": 13316,
+     "ticket": 1070,
+     "kind": "incident",
+     "words": "0182: PM task call (1070-261211155002) · task #1070 · 2026-12-11 15:51 UTC · its check failed or it gave no verdict: no…"
+    },
+    {
+     "record": 13315,
+     "ticket": 1070,
+     "kind": "outcome",
+     "words": "Task call 1070-261211155002: failed · no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-…"
+    },
+    {
+     "record": 13314,
+     "ticket": 970,
+     "kind": "decision",
+     "words": "Draft check: stale — An OLD block of app/lib/GaugeTasks.php no longer matches the live file exactly once."
+    },
     {
      "record": 13311,
      "ticket": 970,
@@ -18349,48 +18393,6 @@
      "ticket": 829,
      "kind": "outcome",
      "words": "Task call 829-261211152910: failed · Release #532 is live and byte-checked, and team_audit_tick has run once, but the l…"
-    },
-    {
-     "record": 13262,
-     "ticket": 1137,
-     "kind": "incident",
-     "words": "R6: PM task call (1137-261211153524) · task #1137 · 2026-12-11 15:38 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 13254,
-     "ticket": 1135,
-     "kind": "incident",
-     "words": "R6: PM task call (1135-261211153516) · task #1135 · 2026-12-11 15:37 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 13238,
-     "ticket": 988,
-     "kind": "incident",
-     "words": "0182: ticket #988 · task #988 · 2026-12-11 15:35 UTC · No activity for 13.3 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 13237,
-     "ticket": 987,
-     "kind": "incident",
-     "words": "0182: ticket #987 · task #987 · 2026-12-11 15:35 UTC · No activity for 13.3 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 13236,
-     "ticket": 957,
-     "kind": "incident",
-     "words": "0182: ticket #957 · task #957 · 2026-12-11 15:35 UTC · No activity for 13.3 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 13235,
-     "ticket": 956,
-     "kind": "incident",
-     "words": "0182: ticket #956 · task #956 · 2026-12-11 15:35 UTC · No activity for 13.3 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 13234,
-     "ticket": 797,
-     "kind": "incident",
-     "words": "0182: ticket #797 · task #797 · 2026-12-11 15:35 UTC · No activity for 12.6 hours at Building (Priority 4: its stall ti…"
     }
    ]
   },
@@ -18416,7 +18418,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5872,
+   "agent": 5880,
    "escalation": 96,
    "substitution": 525,
    "person": 265,
@@ -18530,7 +18532,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 2894,
+    "agent": 2902,
     "escalation": 0,
     "substitution": 11,
     "person": 11,
@@ -18620,7 +18622,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 5584,
+    "agent": 5592,
     "escalation": 46,
     "substitution": 362,
     "person": 107,
@@ -19129,7 +19131,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 2869,
+    "agent": 2877,
     "escalation": 0,
     "substitution": 7,
     "person": 7,
