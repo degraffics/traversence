@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (138-261211185005)",
-   "id": 138,
-   "scope": "app/lib/LadderReport.php, app/scripts/ladder_report.php, app/lib/Scheduler.php",
-   "build_brief": "New app/lib/LadderReport.php: ensure() makes ladder_reports (week DATE PK, counts JSON, filed_at) via AdminTables::make like DailyReport::ensure; build() returns ONLY integer counts for the past 7 days: visitors (distinct-session/page-view count from the existing visit/view tables, no ids), taps per listing (outbound data-out tap totals divided by listings tapped, plus total), invites (listing_invites + people_invites created), claims (listing_claims created/approved), multipliers partnered (count of multiplier partners marked partnered); each query wrapped in try/catch returning null if its table is absent; file() inserts one dated row per week, safe twice; tick() files when the week's row is missing. No names, emails or ids stored. New app/scripts/ladder_report.php: CLI-only runner like scripts/daily_report.php, Scheduler::run('ladder_report'), calls LadderReport::tick. Scheduler.php: add 'ladder_report' to JOBS ('weekly') and AUTO. Tests (apply session adds tools/ test): build() returns only ints/null, no string fields; file twice leaves one row; tick files the first report. Follow-ups: admin view of the report and the ladder targets (4a/4b) beside the counts; apply session must confirm real table and column names for visits, outbound taps and multiplier partners with git grep (not all located in this read).",
-   "n": 8974,
-   "at": "2026-12-11T18:52:49Z"
-  },
-  {
    "session": "PM task call (695-261211185007)",
    "id": 695,
    "scope": "tools/page-audit/stray-pages.py, tools/page-audit/test_stray_pages.py, tools/page-audit/README.md",
@@ -4410,7 +4402,18 @@
    },
    "n": 9373,
    "at": "2026-12-11T19:50:30Z"
+  },
+  {
+   "session": "PM task call (107-261211194647)",
+   "id": 107,
+   "record": {
+    "kind": "result",
+    "body": "Part 1 W0 paced in busy hours: shown. Release 539 w0-busy-hours-107.zip Live 2026-12-11T19:46Z, byte-checked 3 files (live-read/ticket.json); the four indexer_busy_* settings show on the Thresholds page (live-read/verify-thresholds-1280.txt lines 348-366) and in traverse-3way-sync/sync-app/lib/Thresholds.php. Part 2 the test of many visitors at once on staging, run and its numbers recorded: not shown. No concurrent-visitor test, tool (tools/page-audit/load-check.mjs is the single-page LOAD probe, 1 s gap, not concurrent) or result found in the mirror, research/ or live-read/; needs a staging load run, no scheduled job for it on the Scheduled tasks page. No sandbox check is written for #107.",
+    "role": "PM task call"
+   },
+   "n": 9374,
+   "at": "2026-12-11T19:50:43Z"
   }
  ],
- "last_n": 9373
+ "last_n": 9374
 }
