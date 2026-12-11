@@ -1,22 +1,6 @@
 {
- "at": "2026-12-11T18:45:44.106Z",
+ "at": "2026-12-11T18:47:33.651Z",
  "ready_to_run": [
-  {
-   "id": 10,
-   "what": "A load batch the server answers 503 is retried after a pause, never failing the whole task",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-11T18:15:03Z",
-   "at_utc": "2026-11-24T12:56:42Z"
-  },
-  {
-   "id": 47,
-   "what": "M3's first fix: the order tests green again",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-11T18:15:03Z",
-   "at_utc": "2026-11-25T01:18:19Z"
-  },
   {
    "id": 51,
    "what": "Audit cron callers of Access::can() (it returns true with no staff session)",
@@ -28,14 +12,6 @@
   {
    "id": 82,
    "what": "Repair the path checker: the sign-in selector and the staff two-step (C.2)",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-11T18:25:02Z",
-   "at_utc": "2026-11-28T15:00:08Z"
-  },
-  {
-   "id": 89,
-   "what": "New paths in paths.mjs: each 1A town, the Shop, plan-buy and Marketplace-buy (C.3)",
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-11T18:25:02Z",
@@ -338,14 +314,6 @@
    "at_utc": "2026-11-28T15:00:08Z"
   },
   {
-   "id": 107,
-   "what": "Capacity: one test of many visitors at once on staging, W0 paced in busy hours (B.6)",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-11T18:15:03Z",
-   "at_utc": "2026-11-28T15:00:08Z"
-  },
-  {
    "id": 138,
    "what": "The weekly ladder report, counts only: visitors, taps per listing, invites, claims, multipliers partnered",
    "owner": "system · System Architect",
@@ -466,12 +434,20 @@
    "at_utc": "2026-12-03T20:05:26Z"
   },
   {
-   "id": 264,
-   "what": "Suggest a change to tools/batch/batch.py: warn or refuse when a job's expected output exceeds its max_tokens",
+   "id": 603,
+   "what": "Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix: ai_batches rows 1–22 (failed 2026-12-04/05 on 'could not look at the batch: Couldn't reach Claude (getaddrinfo() thread failed to start)') back to 'sent', tries 0, next look now, backed up first, wi",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T18:15:03Z",
+   "at_utc": "2026-12-09T13:51:33Z"
+  },
+  {
+   "id": 646,
+   "what": "Unstick task #603: Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix",
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-11T18:25:02Z",
-   "at_utc": "2026-12-03T20:17:37Z"
+   "at_utc": "2026-12-10T01:55:05Z"
   },
   {
    "id": 692,
@@ -488,6 +464,14 @@
    "tier": 3,
    "offered_utc": "2026-12-11T17:50:01Z",
    "at_utc": "2026-12-10T08:26:38Z"
+  },
+  {
+   "id": 699,
+   "what": "decisions/0182 releases 4, 5 and 7: rules.json in each Task Brief, recurring jobs out of sessions, session manager retired",
+   "owner": "system · System Architect",
+   "tier": 3,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T08:26:39Z"
   },
   {
    "id": 709,
@@ -1418,11 +1402,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task\nWhy: W1 run #2148 (2026-11-24): foursquare_bulk failed on one 503 after an hour of loading, loads-reply makes a resent batch harmless (source: scope doc 2026-11-24 · note: Foursquare run #2148 · docs: W1 run #2148: handoffs/control-board-2026-11-24.md, handoffs/loads-reply.md)\nGoal: A batch answered 503 retries after a pause\nIn scope: W1 loads\nDone when: No whole-task failure from one 503",
-   "session": "",
+   "session": "PM task call (10-261211184626)",
    "returned": "Returned to the queue Dec 11, 18:45 UTC: PM task call (10-261211184141) was silent on it.",
    "help": [],
    "lane": "",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -2070,8 +2054,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #41: Your cleanup, visual fixes, purge lists\nWhy: Lists in session-manager.md (source: Jason's scope doc (Work queue: task scopes), 2026-11-24)\nGoal: From Nov 17\nDone when: Every item in the three lists of handoffs/session-manager.md item 6 (For Jason to address, Visual fixes, To purge or remove) is either done and confirmed in its records or live, or has its own Work-queue ticket.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0181 The Jan 1 launch: its gates, its area and the search lock; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (41-261211184142)",
-   "returned": "",
+   "session": "PM task call (41-261211184629)",
+   "returned": "Returned to the queue Dec 11, 18:46 UTC: PM task call (41-261211184142) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -2167,11 +2151,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #47: M3's first fix: the order tests green again\nWhy: m1, collect-balance, complete-owed and m1b's vendor-bill steps fail the same way on the live files (source: handoffs/order-management-m2.md (\"M3's first fix\", Final hand-off))\nGoal: Every suite in tools/order-tests passes on the live files\nIn scope: The harness schema brought to the live tables, each seed clear on what it counts\nDone when: Every order suite green\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line",
-   "session": "",
+   "session": "PM task call (47-261211184618)",
    "returned": "Returned to the queue Dec 11, 18:45 UTC: PM task call (47-261211184142) was silent on it.",
    "help": [],
    "lane": "customer-service-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -2490,14 +2474,14 @@
    "was": "task",
    "why": "Core Web Vitals on the core pages",
    "source": "research/launch-plan-jan1-2026-11-26.md §4 C.5",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (84-261211184144)",
-   "returned": "",
+   "session": "PM task call (84-261211184630)",
+   "returned": "Returned to the queue Dec 11, 18:46 UTC: PM task call (84-261211184144) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -2513,7 +2497,7 @@
     }
    ],
    "offered_utc": "",
-   "late": true
+   "late": false
   },
   {
    "id": 85,
@@ -2626,11 +2610,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #89: New paths in paths.mjs: each 1A town, the Shop, plan-buy and Marketplace-buy (C.3)\nWhy: No test moves real money: sandbox only (source: research/launch-plan-jan1-2026-11-26.md §4 C.3 · tools/path-checker-tests/buy-runners.mjs)\nGoal: Gate 2 of research/launch-plan-jan1-2026-11-26.md §3 (new paths pass: one per 1A town, plus Shop, plan-buy, Marketplace-buy in the sandbox) via §4 C.3; protects launch readiness (decisions/0145 §2, 0181 Launch Checklist) and R29 (no test moves real money)\nDone when: paths.mjs holds a path for each 1A town (eat, stay, see, read its guide), the Shop, plan-buy and Marketplace-buy (sandbox only, never real money); they run on the live site and fail honestly until they pass.\nDecisions: 0145 The Site Audit and Phased Releases; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "",
+   "session": "PM task call (89-261211184609)",
    "returned": "Returned to the queue Dec 11, 18:45 UTC: PM task call (89-261211184145) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -2984,7 +2968,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (106-261211184621)",
    "returned": "Returned to the queue Dec 11, 18:45 UTC: PM task call (106-261211184145) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -3019,11 +3003,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #107: Capacity: one test of many visitors at once on staging, W0 paced in busy hours (B.6)\nWhy: Gap: no capacity target exists. Suggestion, not a decision: 50 at once, median TTFB under 500 ms (source: research/launch-plan-jan1-2026-11-26.md §4 B.6)\nGoal: Protects the Launch Checklist's Safety item (0181 §1 gate 4, as mapped in handoffs/adr-manager/ticket-decisions-after-triage.md row 107) and the launch itself: measures the server under real traffic, unmeasured today, so Brief D's hosting call (#135) rests on numbers (research/launch-plan-jan1-2026-11-26.md §1 Load, §4 B.6, §8)\nDone when: The test run and its numbers recorded\nDecisions: 0163 Operations: one view of outside services, workflows and spend; 0165 Staging is the live site in safe mode; Publish merges it into live; 0181 The Jan 1 launch: its gates, its area and the search lock; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "",
+   "session": "PM task call (107-261211184718)",
    "returned": "Returned to the queue Dec 11, 18:45 UTC: PM task call (107-261211184146) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4131,8 +4115,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (193-261211184147)",
-   "returned": "Returned to the queue Dec 10, 20:37 UTC: PM task call (193-261210203508) was silent on it.",
+   "session": "PM task call (193-261211184719)",
+   "returned": "Returned to the queue Dec 11, 18:46 UTC: PM task call (193-261211184147) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -4226,20 +4210,40 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (199-261211184148)",
-   "returned": "",
+   "session": "PM task call (199-261211184728)",
+   "returned": "Returned to the queue Dec 11, 18:46 UTC: PM task call (199-261211184148) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 199 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/199/199-261211184148-1280.png design/mockups/199/199-261211184148-390.png design/mockups/199/199-261211184148.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 199 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/199/199-261211184148-1280.png design/mockups/199/199-261211184148-390.png design/mockups/199/199-261211184148.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 199 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/199/199-261211184148-1280.png design/mockups/199/199-261211184148-390.png design/mockups/199/199-261211184148.html) for the simplicity veto and the brand's voice; record it: queue.py design 199 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/199/199-261211184148-1280.png design/mockups/199/199-261211184148-390.png design/mockups/199/199-261211184148.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 199 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-guest",
+     "name": "Guest advocate (A1)",
+     "ask": "Review the mockup (design/mockups/199/199-261211184148-1280.png design/mockups/199/199-261211184148-390.png design/mockups/199/199-261211184148.html) for the page as a visitor signed out sees it; record it: queue.py design 199 review --role advocate-guest --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -4438,7 +4442,7 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "session": "PM task call (218-261211184148)",
+   "session": "PM task call (218-261211184619)",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
@@ -4583,7 +4587,7 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #226: S09: Tag cards keep serving hidden or held things from cache\nWhy: Wave 3 live check 2026-12-03 (s09 f09, extract-security.md): PageCache 3600s plus browser max-age=600 and nothing clears tagcard: keys, so a hidden or held thing is served up to ~70 min. Evidence: traverse-3way-sync main sync-storage/api/tag-card.php:15,17. (source: Draft, verify, never apply blind: research/ai-results/ready/fix-security-tag-card-php/f09)\nGoal: Live harm: a hidden or held thing (incl. nations' land held under decisions/0066, R33) is still served by tag cards for up to ~70 min; protects the Launch Checklist's security gate (decisions/0181 §2; handoffs/audits/wave3-live-check-2026-12-03.md s09/f09, queue move 242)\nDone when: Fixed on live, synced and byte-checked; re-check of sync-storage/api/tag-card.php:15,17 finds the defect gone: a hidden or held thing no longer appears in a tag card after the cache window, and no shared cache stores cards\nDecisions: 0066 Public data, the Discovery funnel, and expansion that grows on its own; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0181 The Jan 1 launch: its gates, its area and the search lock; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
+   "build_brief": "website/api/tag-card.php (top-level script, no functions): drop the PageCache::remember(..., 3600) wrapper and the PageCache require; call ContentTags::card($pdo, $ref) directly each request (it already filters held/hidden via Landmarks::visible, so every request re-checks visibility); replace header 'Cache-Control: public, max-age=600' with 'Cache-Control: private, no-store' so no shared cache (CDN/proxy) keeps cards; update the header comment ('Cached an hour') and keep the 404 for null/none. Client js/tv-tagcard.js only keeps a per-page-load memo, so it is left as is. Follow-up (not in scope): stale 'tagcard:*' PageCache rows expire by themselves within an hour; ContentTags::card's other branches (entity/rec/hub) should be audited for hidden-state checks in a separate ticket. Test: the apply session adds a tools/ test asserting tag-card.php has no PageCache/max-age and sends no-store, and that a held landmark returns 404 twice in a row. Add faq.md note only if tag cards are described there.",
    "session": "PM task call (226-261211184508)",
    "returned": "Returned to the queue Dec 10, 20:06 UTC: PM task call (226-261210200502) was silent on it.",
    "help": [],
@@ -4739,7 +4743,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (263-261211184720)",
    "returned": "Returned to the queue Dec 11, 18:45 UTC: PM task call (263-261211184151) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -4768,11 +4772,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #264: Suggest a change to tools/batch/batch.py: warn or refuse when a job's expected output exceeds its max_tokens\nWhy: Evidence: #151's first pass, 11 of 12 answers hit max_tokens and 37 tickets were rerun (#151's README, PR #1947). batch.py estimates cost (--max-usd) but doesn't check expected output against max_tokens. CTO's lane; proposed, not decided (R3). (source: CLAUDE.md R0 (Jason 2026-12-03: the system builds its own knowledge); #151 README, PR #1947)\nGoal: Protects money (indirect, R5): batch API credit capped at $50/month (decisions/0180 note, README tools/batch) was spent twice when #151's first pass hit max_tokens on 11 of 12 answers and 37 tickets were rerun; a pre-send check keeps analysis jobs from being paid for and discarded. Source: #151 README, PR #1947; CLAUDE.md R0, R5.\nDone when: tools/batch/batch.py's submit warns or refuses (with a test in tools/) when a job's expected output exceeds its max_tokens, shown by a test run; the change is live in the mirror and byte-checked.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "",
+   "session": "PM task call (264-261211184628)",
    "returned": "Returned to the queue Dec 11, 18:45 UTC: PM task call (264-261211184151) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4799,7 +4803,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (265-261211184610)",
    "returned": "Returned to the queue Dec 11, 18:45 UTC: PM task call (265-261211184152) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -4834,8 +4838,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #273: Suggest a change to 0180: mark the 32-role appendix superseded by G1 (V12)\nWhy: Incident follow-up (Jason ~20:50 UTC: 'This was a violation in accuracy'; the CEO read 0180's role table as current and missed G1). R0 system-knowledge fix: an inline marker so no reader takes the table as current. Tier 1 wording; no rule changes (G1 is Jason's Tier 5 ruling of 2026-12-02). (source: 0180 G1 note (2026-12-03); CLAUDE.md R0, R20 (Tiers 1-2 publish alone))\nGoal: Stop a live harm: a reader taking 0180's 32-role appendix as current (the CEO did, 2026-12-03) when V12's 36 roles are the roster of record; R0 system-knowledge fix, Tier 1 wording, no rule change (0180 G1 note, 2026-12-03; R5 live harm)\nDone when: decisions/0180.md's appendix heading 'The 32 roles mapped to today's roster' carries an inline note marking it superseded by G1 (V12) and pointing to the V12 roster map (present at line 194); nothing else in 0180 changes.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (273-261211184152)",
-   "returned": "Returned to the queue Dec 10, 22:22 UTC: PM task call (273-261210222003) was silent on it.",
+   "session": "PM task call (273-261211184727)",
+   "returned": "Returned to the queue Dec 11, 18:46 UTC: PM task call (273-261211184152) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -4987,8 +4991,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (280-261211184153)",
-   "returned": "Returned to the queue Dec 10, 19:46 UTC: PM task call (280-261210194505) was silent on it.",
+   "session": "PM task call (280-261211184715)",
+   "returned": "Returned to the queue Dec 11, 18:46 UTC: PM task call (280-261211184153) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -5282,8 +5286,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (456-261211184153)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 18:46 UTC: PM task call (456-261211184153) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -5311,8 +5315,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #603: Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix: ai_batches rows 1–22 (failed 2026-12-04/05 on 'could not look at the batch: Couldn't reach Claude (getaddrinfo() thread failed to start)') back to 'sent', tries 0, next look now, backed up first, wi\nWhy: Jason 2026-12-09: 'Collect the 22 paid answers first' and approved both steps; the answers (about $0.45 paid) wait at Claude until about Jan 2; the switch was never registered, so task calls couldn't be paused while the Team's agents misbehave\nGoal: Protects money already paid: the 22 batch answers (about $0.45) waiting at Claude until about Jan 2 are collected (R5 money it protects; Jason 2026-12-09 'Collect the 22 paid answers first'; decisions/0180 batch note, $50 a month ceiling); and task calls can be paused while the Team's agents misbehave (decisions/0182 §2.4)\nDone when: System Configuration → Switches lists pm_task_calls (TaskCall::SWITCH) set Off, and task calls stop while it is Off; ai_batches rows 1–22 are back to 'sent' (tries 0, next look now, backed up first, with Undo) and the next batch look fetches their answers and records the real cost on the ticket.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (603-261211184154)",
-   "returned": "Returned to the queue Dec 10, 19:22 UTC: PM task call (603-261210192002) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 18:46 UTC: PM task call (603-261211184154) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -5342,7 +5346,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (614-261211184154)",
+   "session": "PM task call (614-261211184725)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -5457,8 +5461,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #646: Unstick task #603: Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix\nWhy: Stalled 12 hours at Planning; it needs a goal, Done when, a decision attached (or \"No decision applies\"). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager. (source: the Project Manager (stall of task #603))\nGoal: Protects the money line: task calls spend only inside the set limits and can be stopped by a switch while the 22 paid batch answers of #603 are collected (R5 money it protects; decisions/0182 Settled 2, Settled 7; decisions/0180 §5 role 8 stall).\nDone when: System Configuration → Switches lists pm_task_calls (TaskCall::SWITCH) set Off, so no task call starts; and #603's 22 paid batch answers are fetched and applied, recorded on #603's timeline.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (646-261211184155)",
-   "returned": "Returned to the queue Dec 10, 18:52 UTC: PM task call (646-261210185002) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 18:46 UTC: PM task call (646-261211184155) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -5579,8 +5583,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (685-261211184156)",
-   "returned": "Returned to the queue Dec 10, 19:34 UTC: PM task call (685-261210193246) was silent on it.",
+   "session": "PM task call (685-261211184721)",
+   "returned": "Returned to the queue Dec 11, 18:46 UTC: PM task call (685-261211184156) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -5639,12 +5643,12 @@
    "was": "task",
    "why": "Check before it ships: No held name (decisions/0066; HeldNames, /api/held-hashes.php) is shown, sent, logged or cached on any surface listed; No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen",
    "source": "the Privacy Guards (privacy check of task #675)",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Task #687: Privacy and 0066 check for task #675: Unstick task #665: Privacy and 0066 check for task #659: Unstick task #647: Privacy and 0066 check for task #639: Unstick task #635: Privacy and 0066 check for\nWhy: Check before it ships: No held name (decisions/0066; HeldNames, /api/held-hashes.php) is shown, sent, logged or cached on any surface listed; No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen (source: the Privacy Guards (privacy check of task #675))\nGoal: Protects against a live harm (R5): a held nation name (decisions/0066) or a personal detail reaching a public page, API answer or log; source: the Privacy Guards check of task #675, decisions/0179 (urgent fixes still honour 0066 and the privacy guardrails)\nDone when: On each surface listed on task #675, the page, its API answer and its page source show no held name (HeldNames, /api/held-hashes.php) and no email, phone number or test account; the check's result is recorded on the ticket.\nDecisions: 0066 Public data, the Discovery funnel, and expansion that grows on its own; 0179 Publish authority and escalation: what the team finishes alone, and what comes to Jason; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "session": "PM task call (687-261211184510)",
    "returned": "Returned to the queue Dec 10, 21:14 UTC: PM task call (687-261210211236) was silent on it.",
    "help": [],
@@ -5656,6 +5660,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-11T18:41:57Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -5674,8 +5680,8 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "",
-   "session": "PM task call (688-261211184157)",
-   "returned": "Returned to the queue Dec 11, 02:52 UTC: PM task call (688-261211025002) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 18:47 UTC: PM task call (688-261211184157) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -5914,12 +5920,12 @@
    "was": "task",
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #356, #468.",
    "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 4,
-   "build_brief": "",
+   "build_brief": "Task #695: Every existing page in its place: one stray-page audit, then each page folded in or retired\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #356, #468. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Indirect link (R5), logged not built until the Launch Checklist is complete: serves #198 (every page in the navigation) and 0181 §1 gate 1 (core paths pass, via 0145's page tree); source: #618 queue review, research/ai-results/618-queue-review/apply.json\nDone when: One audit report lists every orphan, duplicate and stray page, each with a proposed fold or retire; each fold or retire then ships as its own release (ticket's words, #618).\nDecisions: 0145 The Site Audit and Phased Releases; 0181 The Jan 1 launch: its gates, its area and the search lock\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "session": "PM task call (695-261211184158)",
    "returned": "Returned to the queue Dec 11, 02:55 UTC: PM task call (695-261211025317) was silent on it.",
    "help": [],
@@ -5928,9 +5934,11 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -6036,23 +6044,25 @@
    "was": "task",
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #397, #398, #399, #423.",
    "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 3,
-   "build_brief": "",
-   "session": "PM task call (699-261211184158)",
-   "returned": "Returned to the queue Dec 10, 20:32 UTC: PM task call (699-261210203002) was silent on it.",
+   "build_brief": "Task #699: decisions/0182 releases 4, 5 and 7: rules.json in each Task Brief, recurring jobs out of sessions, session manager retired\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #397, #398, #399, #423. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Serves decisions/0182 (the system runs the work): rules, recurring jobs and Tier 4 reviews run by the platform, not sessions (R0, R38), cutting session cost (R6, about $10/hour) and release clashes. Launch Checklist link is indirect; 0182 builds 4, 5, 7 per its Build order.\nDone when: rules.json is generated in the repo from CLAUDE.md and the decisions and read by send.py (and scoped into each Task Brief); delivery verify, release-live and Tier 4 reviews run on events or as batch jobs; the session manager is retired with its open items as tickets (0182 build 4, 5, 7; Settled 6).\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 18:47 UTC: PM task call (699-261211184158) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -6071,8 +6081,8 @@
    "stage": "building",
    "tier": 3,
    "build_brief": "Task #700: The path checker signs in, covers the new launch paths and checks every outbound message\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #431, #432, #433. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Launch gate 1 (#80) and launch gate 2 (#88): the path checker proves the launch paths and the promise check (decisions/0181 §2, 'The promise check, part of gate 1'), so no message or path fails a visitor on Jan 1.\nDone when: The path checker (tools/page-audit/paths.mjs) passes the sign-in selector and the staff two-step (0097); it covers each 1A town, the Shop, plan-buy and Marketplace-buy; each outbound message kind (Notify email, push, Pulse rows, notices) is tested for link landing on its named thing and words matching state, and a failing message blocks its release (0181 promise check).\nDecisions: 0097 Two-step sign-in for staff, and a captcha on sign-in; 0181 The Jan 1 launch: its gates, its area and the search lock; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (700-261211184159)",
-   "returned": "Returned to the queue Dec 10, 22:26 UTC: PM task call (700-261210222502) was silent on it.",
+   "session": "PM task call (700-261211184614)",
+   "returned": "Returned to the queue Dec 11, 18:46 UTC: PM task call (700-261211184159) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -6937,8 +6947,8 @@
    "stage": "building",
    "tier": 4,
    "build_brief": "AiCredits.php: pots() stops swallowing errors (a DB error returns no pots, never full credits); state() has the spent query and Thresholds::get fail closed (on error why='error', next=null, cover=0); count() rethrows (no more return 0) and counts status IN ('done','reserved') so held asks count against credits and free asks. AiClient.php::record,claim: add reserve(kind,uid,charged) that inserts a 'reserved' ai_jobs row and finish/settle it to done or failed with the real cost. AiAssist.php::ask and ItemWriter.php::write,can: reserve inside a GET_LOCK('aicredits:'.uid + pot) section after state(), re-check state counts incl. the held row, call Claude, settle the row; a failed call releases it. Co-owner cover: spent sums the member's own asks only while a shared business pot is counted in cents; the brief counts spend per pot (charged_to) against that pot's cents so co-owners cannot each spend the full cover; CFO to confirm in a question record. Test the apply session adds: a tools/ AiCredits test (DB error gives no next; two parallel asks on one credit allow only one; cover per pot). Follow-up: ai-assist.php and ai/index.php only display state and stay unchanged.",
-   "session": "PM task call (726-261211184159)",
-   "returned": "Returned to the queue Dec 11, 15:22 UTC: PM task call (726-261211152013) was silent on it.",
+   "session": "PM task call (726-261211184729)",
+   "returned": "Returned to the queue Dec 11, 18:46 UTC: PM task call (726-261211184159) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -11370,7 +11380,7 @@
    "tier": null,
    "build_brief": "Task #900: Release #505 (Design calls: the UI/UX designer's mockup and the specialists' review as agent c) withdrew itself: send its fixed build\nWhy: Withdrawn by itself: its checks on staging failed (Before and after (advocates): 2 problems: Design rules (brand, table standard, folds, contrast, type, reading level): Text contrast 4.5:1, large text 3:1 (css-theme-brand.md): 1 more: 4.26:1 #ffffff on #c85a17: 99+; 4.26:1 #ffffff on #c85a17: 1 (exe Its builder sends a fixed build as a new name (-2) with \"replaces\" (builder-playbook §3). Record: h (source: the release watch (#200))\nGoal: A live harm: Release #505 (design calls) is withdrawn by the admin count badge's contrast (white on #C85A17 = 4.26:1; design/css-theme-brand.md requires 4.5:1; builder-playbook §3: send the fix as -2 with replaces); carried by #903 (badge fix) and #904 (resend)\nDone when: The fixed build (-2, with replaces naming the withdrawn zip) is Live and byte-checked, and its Before-and-after check passes with no text-contrast problem (4.5:1 / 3:1).\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 18:47 UTC: PM task call (900-261210184502) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": true,
@@ -17259,8 +17269,8 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "session": "PM task call (1159-261211184507)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 18:47 UTC: PM task call (1159-261211184507) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -17770,8 +17780,104 @@
    }
   ],
   "untyped": {
-   "count": 1498,
+   "count": 1513,
    "last_day": [
+    {
+     "record": 13981,
+     "ticket": 1159,
+     "kind": "incident",
+     "words": "R6: PM task call (1159-261211184507) · task #1159 · 2026-12-11 18:47 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 13949,
+     "ticket": 688,
+     "kind": "incident",
+     "words": "R6: PM task call (688-261211184157) · task #688 · 2026-12-11 18:47 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 13946,
+     "ticket": 699,
+     "kind": "incident",
+     "words": "R6: PM task call (699-261211184158) · task #699 · 2026-12-11 18:47 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 13936,
+     "ticket": 264,
+     "kind": "outcome",
+     "words": "Task call 264-261211184151: done · answered as already set (#628 move 1990 (3) and R5 cover the link, so #264 is built)…"
+    },
+    {
+     "record": 13933,
+     "ticket": 199,
+     "kind": "incident",
+     "words": "R6: PM task call (199-261211184148) · task #199 · 2026-12-11 18:46 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 13928,
+     "ticket": 646,
+     "kind": "incident",
+     "words": "R6: PM task call (646-261211184155) · task #646 · 2026-12-11 18:46 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 13921,
+     "ticket": 726,
+     "kind": "incident",
+     "words": "R6: PM task call (726-261211184159) · task #726 · 2026-12-11 18:46 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 13909,
+     "ticket": 273,
+     "kind": "incident",
+     "words": "R6: PM task call (273-261211184152) · task #273 · 2026-12-11 18:46 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 13896,
+     "ticket": 456,
+     "kind": "incident",
+     "words": "R6: PM task call (456-261211184153) · task #456 · 2026-12-11 18:46 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 13887,
+     "ticket": 700,
+     "kind": "incident",
+     "words": "R6: PM task call (700-261211184159) · task #700 · 2026-12-11 18:46 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 13881,
+     "ticket": 685,
+     "kind": "incident",
+     "words": "R6: PM task call (685-261211184156) · task #685 · 2026-12-11 18:46 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 13869,
+     "ticket": 603,
+     "kind": "incident",
+     "words": "R6: PM task call (603-261211184154) · task #603 · 2026-12-11 18:46 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 13866,
+     "ticket": 280,
+     "kind": "incident",
+     "words": "R6: PM task call (280-261211184153) · task #280 · 2026-12-11 18:46 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 13855,
+     "ticket": 84,
+     "kind": "incident",
+     "words": "R6: PM task call (84-261211184144) · task #84 · 2026-12-11 18:46 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 13852,
+     "ticket": 41,
+     "kind": "incident",
+     "words": "R6: PM task call (41-261211184142) · task #41 · 2026-12-11 18:46 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 13848,
+     "ticket": 193,
+     "kind": "incident",
+     "words": "R6: PM task call (193-261211184147) · task #193 · 2026-12-11 18:46 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 13845,
      "ticket": 263,
@@ -17795,102 +17901,6 @@
      "ticket": 82,
      "kind": "incident",
      "words": "R6: PM task call (82-261211184143) · task #82 · 2026-12-11 18:45 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 13825,
-     "ticket": 106,
-     "kind": "incident",
-     "words": "R6: PM task call (106-261211184145) · task #106 · 2026-12-11 18:45 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 13813,
-     "ticket": 47,
-     "kind": "incident",
-     "words": "R6: PM task call (47-261211184142) · task #47 · 2026-12-11 18:45 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 13805,
-     "ticket": 138,
-     "kind": "incident",
-     "words": "R6: PM task call (138-261211184147) · task #138 · 2026-12-11 18:45 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 13799,
-     "ticket": 10,
-     "kind": "incident",
-     "words": "R6: PM task call (10-261211184141) · task #10 · 2026-12-11 18:45 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 13792,
-     "ticket": 28,
-     "kind": "incident",
-     "words": "R6: PM task call (28-261211184141) · task #28 · 2026-12-11 18:45 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 13789,
-     "ticket": 260,
-     "kind": "incident",
-     "words": "R6: PM task call (260-261211184150) · task #260 · 2026-12-11 18:45 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 13784,
-     "ticket": 265,
-     "kind": "incident",
-     "words": "R6: PM task call (265-261211184152) · task #265 · 2026-12-11 18:45 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 13769,
-     "ticket": 113,
-     "kind": "incident",
-     "words": "R6: PM task call (113-261211184146) · task #113 · 2026-12-11 18:45 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 13760,
-     "ticket": 89,
-     "kind": "incident",
-     "words": "R6: PM task call (89-261211184145) · task #89 · 2026-12-11 18:45 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 13655,
-     "ticket": 85,
-     "kind": "incident",
-     "words": "0182: PM task call (85-261211184001) · task #85 · 2026-12-11 18:42 UTC · its check failed or it gave no verdict: apply_…"
-    },
-    {
-     "record": 13654,
-     "ticket": 85,
-     "kind": "outcome",
-     "words": "Task call 85-261211184001: failed · apply_draft.py refused the draft as stale: app/ui/header.php is now 5c2f113ba8ceef1…"
-    },
-    {
-     "record": 13652,
-     "ticket": 85,
-     "kind": "incident",
-     "words": "R6: PM task call (85-261211184001) · task #85 · 2026-12-11 18:42 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 13541,
-     "ticket": 1157,
-     "kind": "incident",
-     "words": "R6: PM task call (1157-261211183005) · task #1157 · 2026-12-11 18:32 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 13532,
-     "ticket": 754,
-     "kind": "incident",
-     "words": "0182: PM task call (754-261211182502) · task #754 · 2026-12-11 18:26 UTC · its check failed or it gave no verdict: appl…"
-    },
-    {
-     "record": 13531,
-     "ticket": 754,
-     "kind": "outcome",
-     "words": "Task call 754-261211182502: failed · apply_draft refused the draft as stale: the draft names fingerprint 5d96cc06dcf768…"
-    },
-    {
-     "record": 13527,
-     "ticket": 923,
-     "kind": "decision",
-     "words": "Draft check: stale (at apply) — task call 923-261211182503: apply_draft refused the draft as stale: the draft's fingerp…"
     }
    ]
   },
@@ -17917,13 +17927,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 6195,
+   "agent": 6274,
    "escalation": 96,
    "substitution": 528,
    "person": 267,
    "governance": 122
   },
-  "agent_share": 0.908,
+  "agent_share": 0.91,
   "days": [
    {
     "day": "2026-11-28",
@@ -18031,7 +18041,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 3217,
+    "agent": 3296,
     "escalation": 0,
     "substitution": 14,
     "person": 13,
@@ -18121,7 +18131,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 5833,
+    "agent": 5912,
     "escalation": 46,
     "substitution": 365,
     "person": 109,
@@ -18630,7 +18640,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 3118,
+    "agent": 3197,
     "escalation": 0,
     "substitution": 10,
     "person": 9,
