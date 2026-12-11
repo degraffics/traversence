@@ -305,3 +305,34 @@ as fast as it allows.
 3. **Nations' land (0066):** the access and 0066 code check blocks, and the Editor confirms the authorization line (R33).
    It replaces "0066 to its guard (25)" in the ~13:45 note (2); role 25 stays a background auditor (0180's correction).
 The whole table: `handoffs/approval-matrix/matrix-2026-12-03.md` (approved, locked, changed only by a plan).
+
+## Note (Jason, 2026-12-11): the release check blocks on cause, not on the page; a resend takes a fast path; amends the note of 2026-11-28
+
+Jason, 2026-12-11: "should the recheck not just confirm the specific issue has been resolved and if so expedite the
+release?" and "I've asked for the before and after check to change, but it has not changed". His words of 2026-11-28
+stand: "The found issue should be passed to the audit and the specific issue should be addressed in a subsequent work
+queue fix." The case: release #528 was withdrawn at 13:53 UTC for the colour `#3f6212`, which #526 introduced and #528
+only drew for the first time; its resend #529 reran both before looks and the after look (13:55 to 14:21). Built on the
+CEO's order, ticket #1123:
+- **Cause, not page.** A finding blocks only when the release's own changed lines cause it: it is absent on the before
+  looks, on a page its changed files draw, and nothing shows it older. What a finding leaves to trace it by (a colour, an
+  emoji) is looked for in the lines the release adds (`reach.py`'s `diff` against the live mirror); found in the live
+  source already and not in those lines, it is older or caused elsewhere, even on a reached page
+  (`beforeafter.mjs` `causeOf`). Such a finding goes to `site-audit/results/beforeafter/audit.json` with its cause, and
+  the site opens one Work-queue ticket for it in its owner's lane, the same finding on the same page never twice
+  (`BeforeAfter::auditTickets`, key `ba-audit:`). Never a block; the release's log says so.
+- **Never weakened:** access (an account's reach, another account's email, an error on a view that worked), 0066's held
+  names and the ticket's Done-when checks block on every page, whatever the cause.
+- **The resend fast path.** A release that replaces one the release check withdrew (named in its `release.json`'s
+  `replaces`, or carrying the same Work ticket) reuses that release's before look when staging hasn't changed since (no
+  other release staged or published, no fresh copy), the look is under 20 hours old (its artifact is kept a day) and the
+  resend changes no file the withdrawn one didn't (`BeforeAfter::reusable`). No before run: it goes on staging, and the
+  after run rechecks the rule that withdrew the first release and the pages the resend's changed files reach, on the
+  first release's before looks (`beforeafter.yml`'s `reuse`; `fastPath`). What withdrew it must read resolved; a view not
+  looked at again leaves it incomplete, never a pass. Anything else gets the full check.
+- **The release check, not the advocates' look** (0180's note of 2026-11-28): the check is recorded on a release as
+  "Release check (before and after)" (its earlier name is still read on older records), and its lines say "the release
+  check". The advocates' audit runs on its own schedule (the daily site checks, `site-checks.yml`, and `team_audit_tick`),
+  raises tickets and never blocks a release.
+- Tests: `tools/piece3-tests/cause.test.mjs` (18) and `resend-fast.php` (17).
+

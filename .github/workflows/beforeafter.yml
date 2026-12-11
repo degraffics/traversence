@@ -1,4 +1,14 @@
-name: Before and after (the advocates' check)
+name: Release check (before and after)
+# The release check, not the advocates' look (ticket #1123; decisions/0180's note of 2026-11-28: "the advocates are an
+# independent audit, not a release gate"): it reads the release's pages as the test accounts and blocks only on what the
+# release's own changed lines cause (beforeafter.mjs causeOf; access and 0066 block on every page). What is older or caused
+# elsewhere goes to site-audit/results/beforeafter/audit.json, and the site opens one Work-queue ticket for it in its
+# owner's lane. The advocates' audit runs on its own schedule (site-checks.yml, daily, and the site's team_audit_tick),
+# raises tickets and never blocks a release.
+# The resend fast path (client_payload.reuse = the withdrawn release this one replaces; the site sends it only when staging
+# hasn't changed since and this release changes no file the withdrawn one didn't): no before run. The after run takes that
+# release's before looks (its artifact, one day), rechecks the rule that withdrew it and the pages this release's changed
+# files reach, and its verdict says so ("fast").
 # Piece 3 (decisions/0179 rule 2 and its notes "How the Team's capacity grows" §4 and "Piece 3's decisions"; handoffs/
 # piece3-check.md). For one release on staging, in two runs the site asks for in turn (repository_dispatch, as AuditClock
 # asks for the audit's runs):
@@ -17,13 +27,14 @@ name: Before and after (the advocates' check)
 run-name: before-after #${{ github.event.client_payload.release || inputs.release }} ${{ github.event.client_payload.phase || inputs.phase }}
 on:
   repository_dispatch:
-    types: [before-after]   # client_payload: {release, phase: before|after, zip, blob}
+    types: [before-after]   # client_payload: {release, phase: before|after, zip, blob[, reuse]}
   workflow_dispatch:
     inputs:
       release: { description: 'The release number', required: true }
       phase: { description: 'before or after', required: true, type: choice, options: [before, after] }
       zip: { description: "The release zip's name (releases/inbox/…)", required: true }
       blob: { description: "The zip's git blob id (as the site took it)", required: true }
+      reuse: { description: 'Resend fast path: the withdrawn release whose before looks are reused (after only)', required: false }
 
 permissions:
   contents: write
@@ -41,6 +52,7 @@ jobs:
       PHASE: ${{ github.event.client_payload.phase || inputs.phase }}
       ZIP: ${{ github.event.client_payload.zip || inputs.zip }}
       BLOB: ${{ github.event.client_payload.blob || inputs.blob }}
+      REUSE: ${{ github.event.client_payload.reuse || inputs.reuse }}   # the resend fast path (#1123): '' for a full check
       RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}   # the report's link
       # a sign-in that can't reach staging is tried again (#284; check-kit.mjs reaching()): the site sends its Thresholds
       # (ba_signin_tries, ba_signin_wait_s) with the dispatch; empty, check-kit's defaults (the same numbers)
@@ -51,6 +63,7 @@ jobs:
         run: |
           echo "Release #$RELEASE, $PHASE, $ZIP ($BLOB)"
           [[ "$RELEASE" =~ ^[0-9]{1,7}$ && "$PHASE" =~ ^(before|after)$ && "$BLOB" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::A release number, before or after, and a 40-character blob id"; exit 1; }
+          [[ -z "$REUSE" || ( "$REUSE" =~ ^[0-9]{1,7}$ && "$PHASE" == after && "$REUSE" != "$RELEASE" ) ]] || { echo "::error::reuse names an earlier release, on the after run only"; exit 1; }
 
       - uses: actions/checkout@v4
 
@@ -116,13 +129,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          id=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=ba-before-$RELEASE&per_page=1" --jq '.artifacts[0].workflow_run.id // empty')
-          [ -n "$id" ] || { echo "::error::No before look for release #$RELEASE (its before run didn't finish, or its day passed)"; exit 1; }
-          echo "BEFORE_RUN=$id" >> "$GITHUB_ENV"
+          of="${REUSE:-$RELEASE}"   # the resend fast path reuses the withdrawn release's before looks
+          id=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=ba-before-$of&per_page=1" --jq '.artifacts[0].workflow_run.id // empty')
+          [ -n "$id" ] || { echo "::error::No before look for release #$of (its before run didn't finish, or its day passed)"; exit 1; }
+          echo "BEFORE_RUN=$id" >> "$GITHUB_ENV"; echo "BEFORE_OF=$of" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v4
         if: env.PHASE == 'after'
         with:
-          name: ba-before-${{ env.RELEASE }}
+          name: ba-before-${{ env.BEFORE_OF }}
           run-id: ${{ env.BEFORE_RUN }}
           github-token: ${{ github.token }}
           path: before
@@ -132,16 +146,26 @@ jobs:
         env:
           CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
         run: |
-          node tools/page-audit/beforeafter.mjs capture --pages before/ba-pages.json --out ba-after.json --shots ba-shots/after --slow before/ba-before-1.json --expected before/ba-expected.json --before before/ba-before-1.json --before2 before/ba-before-2.json
+          PAGES=before/ba-pages.json; EXP=before/ba-expected.json; FAST=()
+          if [ -n "$REUSE" ]; then
+            # the resend fast path (#1123): this release's own pages and changed lines (reach.py above, from its zip), looked at
+            # where the withdrawn release's before looks went, plus the pages that release was blocked on; the held names fresh
+            python3 -c "import json,os;d='site-audit/results/beforeafter/';old=json.load(open('before/ba-pages.json'));new=json.load(open('ba-pages.json'));v=json.load(open(d+os.environ['REUSE']+'.json'));bl=[x['page'] for x in v.get('blocks') or [] if str(x.get('page','')).startswith('/')];json.dump(list(dict.fromkeys([p for p in new if p in old]+[p for p in bl if p in old])),open('ba-fast-pages.json','w'));json.dump([p for p in new if p not in old],open('ba-uncovered.json','w'))"
+            node tools/page-audit/beforeafter.mjs held --out before/ba-held.json
+            PAGES=ba-fast-pages.json; EXP=ba-expected.json
+            FAST=(--reuse "$REUSE" --old-verdict "site-audit/results/beforeafter/$REUSE.json" --uncovered ba-uncovered.json)
+            echo "Resend fast path: release #$REUSE's before looks reused; $(python3 -c "import json;print(len(json.load(open('ba-fast-pages.json'))))") pages rechecked"
+          fi
+          node tools/page-audit/beforeafter.mjs capture --pages "$PAGES" --out ba-after.json --shots ba-shots/after --slow before/ba-before-1.json --expected "$EXP" --before before/ba-before-1.json --before2 before/ba-before-2.json
           mkdir -p site-audit/results/beforeafter
           node tools/page-audit/beforeafter.mjs compare --before before/ba-before-1.json --before2 before/ba-before-2.json --after ba-after.json \
-            --expected before/ba-expected.json --held before/ba-held.json --release "$RELEASE" --out "site-audit/results/beforeafter/$RELEASE.json" || true
+            --expected "$EXP" --held before/ba-held.json --mirror mirror "${FAST[@]}" --release "$RELEASE" --out "site-audit/results/beforeafter/$RELEASE.json" || true
           python3 -c "import json,os;f='site-audit/results/beforeafter/'+os.environ['RELEASE']+'.json';v=json.load(open(f));v['run']=os.environ['RUN'];v['phase']='after-done';json.dump(v,open(f,'w'),indent=1)"
           # the before-and-after screens at 1280 and 390 for the release's card and its ticket (queue move 25, part d): small
           # JPEGs of the pages it draws, in the tree for the newest releases only, listed in the verdict as "screens"
-          node tools/page-audit/ba-screens.mjs --release "$RELEASE" --expected before/ba-expected.json --before before/ba-shots/before \
+          node tools/page-audit/ba-screens.mjs --release "$RELEASE" --expected "$EXP" --before before/ba-shots/before \
             --after ba-shots/after --verdict "site-audit/results/beforeafter/$RELEASE.json" || echo "::warning::No screens for release #$RELEASE"
-          # what the look found on pages this release doesn't run goes to the daily audit, one line per page and finding
+          # what the check found that this release's changed lines don't cause goes to the audit, one line per page and finding
           # (Jason, 2026-11-28): site-audit/results/beforeafter/audit.json, newest first, the last 200, for the Work queue
           python3 -c "import json,os;d='site-audit/results/beforeafter/';v=json.load(open(d+os.environ['RELEASE']+'.json'));a=json.load(open(d+'audit.json')) if os.path.exists(d+'audit.json') else [];k=lambda x:(x.get('page'),x.get('size'),x.get('who'),x.get('what'));seen={k(x) for x in a};new=[x for x in v.get('audit') or [] if k(x) not in seen];json.dump((new+a)[:200],open(d+'audit.json','w'),indent=1)"
       - name: Keep the after looks with this run (one day, never committed)

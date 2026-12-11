@@ -124,10 +124,12 @@ export function designWorse(b, bb, f) {
   const out = [];
   for (const k of ['emoji', 'tables', 'folds', 'contrast', 'type']) {
     const n0 = B[k] || 0, n1 = F[k] || 0;
-    if (n1 > n0 && (!BB || (BB[k] || 0) === n0)) out.push({ k, what: `${DESIGN_STANDARDS[k]}: ${n1 - n0} more` + (F.eg?.[k] ? ': ' + F.eg[k].slice(0, 2).join('; ') : ''), before: n0, after: n1 });
+    // ev (#1123, cause not page): what the finding leaves to trace it by; an emoji is traced by its own characters
+    const ev = k === 'emoji' ? [...new Set((F.eg?.emoji || []).flatMap(t => t.match(/\p{Extended_Pictographic}/gu) || []))].map(v => ({ k: 'text', v })) : [];
+    if (n1 > n0 && (!BB || (BB[k] || 0) === n0)) out.push({ k, what: `${DESIGN_STANDARDS[k]}: ${n1 - n0} more` + (F.eg?.[k] ? ': ' + F.eg[k].slice(0, 2).join('; ') : ''), before: n0, after: n1, ev });
   }
   const p0 = new Set([...(B.palette || []), ...((BB && BB.palette) || [])]); const pNew = (F.palette || []).filter(c => !p0.has(c));
-  if (pNew.length) out.push({ k: 'palette', what: `${DESIGN_STANDARDS.palette}: new colour${pNew.length > 1 ? 's' : ''} ${pNew.slice(0, 4).join(', ')}`, before: (B.palette || []).length, after: (F.palette || []).length });
+  if (pNew.length) out.push({ k: 'palette', what: `${DESIGN_STANDARDS.palette}: new colour${pNew.length > 1 ? 's' : ''} ${pNew.slice(0, 4).join(', ')}`, before: (B.palette || []).length, after: (F.palette || []).length, ev: pNew.slice(0, 8).map(v => ({ k: 'colour', v })) });
   const g0 = B.grade, g1 = F.grade;
   if (g1 != null && g1 > READING_MAX && (g0 == null || g1 > g0 + 1) && !(BB && BB.grade != null && g0 != null && Math.abs(BB.grade - g0) > 1))
     out.push({ k: 'reading', what: `${DESIGN_STANDARDS.reading}: grade ${g1}` + (g0 != null ? ` (was ${g0})` : ''), before: g0 ?? '', after: g1 });

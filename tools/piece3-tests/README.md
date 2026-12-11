@@ -54,3 +54,13 @@ Piece 3's tests (decisions/0179 rule 2; `handoffs/piece3-check.md`; its README):
   `ruling1.php`): a before look missing a sign-in in both passes is asked again as a before look, off staging,
   `ba_before_looks` in all, each known by its run; the dispatch carries the sign-in tries and wait.
   Run: `node tools/piece3-tests/signin-reach.test.mjs`; `php tools/piece3-tests/before-retake.php <root>/app`.
+- `cause.test.mjs` (ticket #1123; Jason, 2026-11-28 and 2026-12-11): cause, not page, and the resend fast path, `compare()`
+  on its own. #528's case (a colour an earlier release introduced, drawn for the first time) goes to the audit with its
+  cause and never blocks; the same colour in a line the release adds blocks; access and 0066 block whatever the cause;
+  `fastPath()` on the withdrawn release's before looks: resolved passes, still there blocks, not looked at again is
+  incomplete. 18 checks. Run: `node tools/piece3-tests/cause.test.mjs`.
+- `resend-fast.php` (#1123, the site's side, on MariaDB like `ruling1.php`): the resend fast path asks for no before look
+  and sends `reuse` with its after look; a resend that changes another file, a resend of a fast resend, a release withdrawn
+  for something else and one that replaces nothing get the full check; a finding the release didn't cause opens one ticket
+  in its owner's lane, once; the check is recorded as "Release check (before and after)". 17 checks.
+  Run: `php tools/piece3-tests/resend-fast.php <root>/app` (it resets lv_main).
