@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hzaFoQddcEu4779g4)",
-   "id": 1136,
-   "record": {
-    "kind": "decision",
-    "body": "Scope addition from the CEO (2026-12-11 17:59Z, the proving set, moves up to 8618): no agent task call (scope, approve, verify, unstick, design or apply) starts on a ticket under review (#618); any path that skips QueueReview::paused is closed, and nothing reopens reviewed tickets in a loop. Built with the lost-call and questions part (TaskCall).",
-    "role": ""
-   },
-   "n": 8619,
-   "at": "2026-12-11T17:59:27Z"
-  },
-  {
    "session": "PM task call (1155-261211180019)",
    "id": 1155,
    "record": {
@@ -4352,7 +4341,18 @@
    "build_brief": "#686 checks #674, itself a check on an Unstick ticket: a chain. Cause: TeamRunner::privacyFor treats check and unstick tickets' own words as surfaces and opens a check for a check. Change in app/lib/TeamRunner.php::privacyFor: return null when the ticket's source starts with PRIVACY_SOURCE (or PM_SOURCE) or its words begin 'Privacy and 0066 check for' or 'Unstick task'; its parent is the one checked. No page, API or HeldNames change: #674's surfaces show no held name, email, phone or test account. Test the apply session adds: a tools/ test calling privacyFor with a check-ticket row (expects null) and a real nations ticket (still returns areas). Follow-up: the PM withdraws the chained tickets #638..#674.",
    "n": 9018,
    "at": "2026-12-11T18:54:16Z"
+  },
+  {
+   "session": "PM task call (687-261211184858)",
+   "id": 687,
+   "record": {
+    "kind": "result",
+    "body": "Answer recorded: close as check of checks (runaway chain, fixed by metaKind in #1136); no file touched",
+    "role": "PM task call"
+   },
+   "n": 9019,
+   "at": "2026-12-11T18:54:17Z"
   }
  ],
- "last_n": 9018
+ "last_n": 9019
 }
