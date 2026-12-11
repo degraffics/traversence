@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T18:15:33.427Z",
+ "at": "2026-12-11T18:20:29.025Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -96,6 +96,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T18:15:02Z",
    "at_utc": "2026-12-04T16:41:39Z"
+  },
+  {
+   "id": 379,
+   "what": "Unstick task #51: Audit cron callers of Access::can() (it returns true with no staff session)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T18:20:01Z",
+   "at_utc": "2026-12-04T17:00:03Z"
   },
   {
    "id": 637,
@@ -504,6 +512,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T17:20:03Z",
    "at_utc": "2026-12-10T01:55:05Z"
+  },
+  {
+   "id": 692,
+   "what": "R38: our own timed jobs, releases included, fire on their events; outside-service jobs paced within each limit",
+   "owner": "system · System Architect",
+   "tier": 3,
+   "offered_utc": "2026-12-11T18:20:01Z",
+   "at_utc": "2026-12-10T08:26:37Z"
   },
   {
    "id": 696,
@@ -5071,15 +5087,17 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Audit: scheduled jobs (Scheduler::JOBS/AUTO) reach Access::can() through Releases::can (StagingPublish publish/rollback, staging_publish_tick/releases_tick), StagingSite::canManage (staging_*_tick), ControlBoard/SystemStart::can (ControlAlarms, control_tick/system_start_tick), Blocks/Operations/Preflight::can. Access.php::can,who: with no staff session on the CLI who() is the Founder, so can() is true; add one explicit CLI-only helper (e.g. Access::cron(label)) that returns [true,''] only when PHP_SAPI==='cli' and records the job's name, never from the web, and keep can() refusing with no staff session off the CLI. Releases.php::can: replace the bare PHP_SAPI cli bypass with it (acts on what a person approved). StagingPublish.php and StagingSite.php::canManage: call it for the job path, canAs for any level-based check. ControlAlarms.php: its ControlBoard/SystemStart::can calls get the same job path. Test: apply session adds tools/access-tests/cron.php: lists each JOBS/AUTO caller of can(), checks the web with no staff login is refused and the CLI job passes. Follow-up: Operations/Preflight/Blocks web callers are already staff-gated; left out.",
-   "session": "PM task call (379-261211181502)",
-   "returned": "",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 18:17 UTC: PM task call (379-261211181502) was silent on it.",
+   "help": [
+    "Help request: task call 379-261211181502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T17:10:01Z",
+   "offered_utc": "2026-12-11T18:20:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5633,15 +5651,17 @@
    "stage": "building",
    "tier": 3,
    "build_brief": "Files: app/lib/Scheduler.php::JOBS,AUTO (add a KIND map: each job internal or outside, with outside jobs carrying limit and pace text; a function kinds() the Scheduled tasks page and tests read); app/lib/Dispatcher.php::wake,CLASS_OF (wake(releases_tick) callable by events; add a wake for every internal job a ping can reach); app/lib/BeforeAfter.php::advance,tickPace (verdict read from main publishes on pass or withdraws on block now; wakes releases_tick when a verdict is committed); app/lib/Releases.php::tick,checkedByAdvocates (timer stays the fallback only; unchanged outcome); website/api/releases-pull.php (the ping: the 60 s \"too soon\" 429 refuses a verdict ping that follows a build ping, so a verdict is never refused, only a repeat build look; wake the dispatcher); app/scripts/releases_tick.php (comment/early-exit unchanged, runs as fallback). Outside jobs (GitHub, cPanel, QuickBooks, NWS, AZ511, Wikimedia, openrouteservice, Supabase) documented in KIND with their limit and pace; none changed beyond that. Test the apply session adds: tools/piece3-tests/ verdict-on-main test: a pass verdict publishes and a block withdraws within 60 s of the ping even right after a build ping; plus a Scheduler test that every JOBS key has a KIND. Follow-up: moving every internal routine job off its cron timer onto events is left to later tickets, one per job.",
-   "session": "PM task call (692-261211181503)",
-   "returned": "Returned to the queue Dec 11, 14:31 UTC: PM task call (692-261211142509) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 18:17 UTC: PM task call (692-261211181503) was silent on it.",
+   "help": [
+    "Help request: task call 692-261211181503 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T17:10:02Z",
+   "offered_utc": "2026-12-11T18:20:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -17795,8 +17815,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "Session (session_01CXLi5hzaFoQddcEu4779g4)",
-   "returned": "Returned to the queue Dec 11, 15:24 UTC: PM task call (1136-261211152244) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 18:17 UTC: Session (session_01CXLi5hzaFoQddcEu4779g4) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -17952,7 +17972,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -17981,7 +18001,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -18010,7 +18030,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -18380,8 +18400,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1155-261211180019)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 18:19 UTC: PM task call (1155-261211181733) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -18413,13 +18433,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1156-261211180531)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 18:19 UTC: PM task call (1156-261211181734) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -18755,8 +18775,74 @@
    }
   ],
   "untyped": {
-   "count": 1502,
+   "count": 1504,
    "last_day": [
+    {
+     "record": 13509,
+     "ticket": 1155,
+     "kind": "incident",
+     "words": "R6: PM task call (1155-261211181733) · task #1155 · 2026-12-11 18:19 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 13505,
+     "ticket": 1156,
+     "kind": "incident",
+     "words": "R6: PM task call (1156-261211181734) · task #1156 · 2026-12-11 18:19 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 13498,
+     "ticket": 692,
+     "kind": "incident",
+     "words": "0182: PM task call (692-261211181503) · task #692 · 2026-12-11 18:17 UTC · its check failed or it gave no verdict: appl…"
+    },
+    {
+     "record": 13497,
+     "ticket": 692,
+     "kind": "outcome",
+     "words": "Task call 692-261211181503: failed · apply_draft.py refused the draft as stale: app/lib/Scheduler.php is now 7cfaeaa14a…"
+    },
+    {
+     "record": 13495,
+     "ticket": 379,
+     "kind": "incident",
+     "words": "0182: PM task call (379-261211181502) · task #379 · 2026-12-11 18:17 UTC · its check failed or it gave no verdict: draf…"
+    },
+    {
+     "record": 13494,
+     "ticket": 379,
+     "kind": "outcome",
+     "words": "Task call 379-261211181502: failed · draft is stale: `app/lib/Releases.php` fingerprint differs from the live mirror, s…"
+    },
+    {
+     "record": 13493,
+     "ticket": 692,
+     "kind": "incident",
+     "words": "R6: PM task call (692-261211181503) · task #692 · 2026-12-11 18:17 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 13488,
+     "ticket": 379,
+     "kind": "incident",
+     "words": "R6: PM task call (379-261211181502) · task #379 · 2026-12-11 18:17 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 13483,
+     "ticket": 1136,
+     "kind": "incident",
+     "words": "R6: Session (session_01CXLi5hzaFoQddcEu4779g4) · task #1136 · 2026-12-11 18:17 UTC · claim held after the session ended…"
+    },
+    {
+     "record": 13478,
+     "ticket": 1156,
+     "kind": "incident",
+     "words": "R6: PM task call (1156-261211180531) · task #1156 · 2026-12-11 18:17 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 13470,
+     "ticket": 1155,
+     "kind": "incident",
+     "words": "R6: PM task call (1155-261211180019) · task #1155 · 2026-12-11 18:17 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 13453,
      "ticket": 1154,
@@ -18810,72 +18896,6 @@
      "ticket": 1151,
      "kind": "outcome",
      "words": "Task call 1151-261211171006: failed · no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-…"
-    },
-    {
-     "record": 13434,
-     "ticket": 1150,
-     "kind": "incident",
-     "words": "0182: PM task call (1150-261211170505) · task #1150 · 2026-12-11 17:06 UTC · its check failed or it gave no verdict: no…"
-    },
-    {
-     "record": 13433,
-     "ticket": 1150,
-     "kind": "outcome",
-     "words": "Task call 1150-261211170505: failed · no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-…"
-    },
-    {
-     "record": 13431,
-     "ticket": 888,
-     "kind": "incident",
-     "words": "0182: ticket #888 · task #888 · 2026-12-11 17:05 UTC · A fetched batch answer (Dec 11, 15:30 UTC) not applied: no files…"
-    },
-    {
-     "record": 13430,
-     "ticket": 1051,
-     "kind": "incident",
-     "words": "0182: ticket #1051 · task #1051 · 2026-12-11 17:00 UTC · No activity for 12.6 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 13429,
-     "ticket": 708,
-     "kind": "incident",
-     "words": "0182: ticket #708 · task #708 · 2026-12-11 17:00 UTC · A fetched batch answer (Dec 11, 15:28 UTC) not applied: no files…"
-    },
-    {
-     "record": 13428,
-     "ticket": 772,
-     "kind": "incident",
-     "words": "0182: ticket #772 · task #772 · 2026-12-11 16:45 UTC · No activity for 12.3 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 13426,
-     "ticket": 1148,
-     "kind": "incident",
-     "words": "0182: PM task call (1148-261211164015) · task #1148 · 2026-12-11 16:41 UTC · its check failed or it gave no verdict: no…"
-    },
-    {
-     "record": 13425,
-     "ticket": 1148,
-     "kind": "outcome",
-     "words": "Task call 1148-261211164015: failed · no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-…"
-    },
-    {
-     "record": 13423,
-     "ticket": 1149,
-     "kind": "incident",
-     "words": "0182: PM task call (1149-261211164018) · task #1149 · 2026-12-11 16:41 UTC · its check failed or it gave no verdict: no…"
-    },
-    {
-     "record": 13422,
-     "ticket": 1149,
-     "kind": "outcome",
-     "words": "Task call 1149-261211164018: failed · no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-…"
-    },
-    {
-     "record": 13417,
-     "ticket": 1030,
-     "kind": "incident",
-     "words": "0182: PM task call (1030-261211163501) · task #1030 · 2026-12-11 16:37 UTC · its check failed or it gave no verdict: no…"
     }
    ]
   },
@@ -18901,11 +18921,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5947,
+   "agent": 5961,
    "escalation": 96,
-   "substitution": 526,
+   "substitution": 528,
    "person": 266,
-   "governance": 121
+   "governance": 122
   },
   "agent_share": 0.905,
   "days": [
@@ -19015,11 +19035,11 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 2969,
+    "agent": 2983,
     "escalation": 0,
-    "substitution": 12,
+    "substitution": 14,
     "person": 12,
-    "governance": 4
+    "governance": 5
    }
   ],
   "roles": [
@@ -19105,11 +19125,11 @@
    },
    {
     "role": "Project Manager",
-    "agent": 5654,
+    "agent": 5668,
     "escalation": 46,
-    "substitution": 363,
+    "substitution": 365,
     "person": 108,
-    "governance": 61
+    "governance": 62
    },
    {
     "role": "Release & QA Engineering Lead",
@@ -19614,11 +19634,11 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 2939,
+    "agent": 2953,
     "escalation": 0,
-    "substitution": 8,
+    "substitution": 10,
     "person": 8,
-    "governance": 4
+    "governance": 5
    },
    {
     "day": "2026-12-11",
@@ -19631,6 +19651,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1126,
+    "at_utc": "2026-12-11T18:17:34Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 1136,
+    "at_utc": "2026-12-11T18:17:32Z",
+    "who": "Session (session_01CXLi5hzaFoQddcEu4779g4)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1126,
     "at_utc": "2026-12-11T17:55:22Z",
@@ -19790,20 +19824,6 @@
     "at_utc": "2026-12-10T22:01:56Z",
     "who": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
     "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1010,
-    "at_utc": "2026-12-10T21:54:44Z",
-    "who": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1010,
-    "at_utc": "2026-12-10T21:54:43Z",
-    "who": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
-    "step": "move:building",
     "role": "Project Manager"
    }
   ]
