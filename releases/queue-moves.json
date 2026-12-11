@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (603-261211185006)",
-   "id": 603,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 603-261211185006: done \u00b7 scope is one new migration (app/migrations/2026-12-11_ai_batches_collect_603.sql). The pm_task_calls switch is already registered Off in Switches::DEFS, so it needs no change. (cost $0.16) (limit five_hour allowed, resets 2026-12-11T22:50:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48851650342",
-    "role": "PM task call"
-   },
-   "n": 9023,
-   "at": "2026-12-11T18:54:24Z"
-  },
-  {
    "session": "PM task call (10-261211185034)",
    "id": 10,
    "record": {
@@ -4426,7 +4415,18 @@
    },
    "n": 9422,
    "at": "2026-12-11T19:56:10Z"
+  },
+  {
+   "session": "PM task call (646-261211195508)",
+   "id": 646,
+   "record": {
+    "kind": "question",
+    "body": "No site file or tooling file needs a change: Switches.php:22 already registers pm_task_calls off, BatchRun sanitises names and keeps rows collectable (releases #440, #441); two drafts (site-draft-646, -r1) found the same. The Project Manager decides: confirm on live that ai_batches 1-22 are applied and pm_task_calls shows Off on System Configuration -> Switches, record it on #603, and close #646 with no release; or name the file that is still wrong.",
+    "role": "PM task call"
+   },
+   "n": 9423,
+   "at": "2026-12-11T19:56:14Z"
   }
  ],
- "last_n": 9422
+ "last_n": 9423
 }
