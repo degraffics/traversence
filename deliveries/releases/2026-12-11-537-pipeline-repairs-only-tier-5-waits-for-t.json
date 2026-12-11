@@ -1,0 +1,91 @@
+{
+    "id": 537,
+    "title": "Pipeline repairs: only Tier 5 waits for the Founder, lost calls retried, questions answered, the Unstick/Privacy loop stopped, withdrawn releases back to Buildi",
+    "why": "Ticket #1136, approved by the Founder on 2026-12-11 as step 2 of 3 (the CEO's order). Source: handoffs/pipeline-map-2026-12-11.md §3 (S4, S6, S7, S8, S14) and §5 (orders 4, 8, 9, 10, 11, 13). Founder rulings on #1136's thread: move 7899 (Jason, 2026-12-11): \"Tier 5 holds are the only reason something should come to me and all agents and sessions should already be authorized to do their work and process should [not] have to recheck authorization based on some arbitrary reason, especially since I've approved work from a session, otherwise it would have never commenced.\" Move 7967 (Jason, 2026-12-11): \"Sessions must act like agents, so if a role or responsibility over a task is sent to a session it must be the mirror of the system agent. I want the agents to learn from sessions so make sure sessions act accordingly.\" The CEO's scope additions of 2026-12-11 (moves 8040, 8619). Back-end only: no admin or visitor page changes; the board's target line is a later release, held at Ready to publish.",
+    "proposals": "",
+    "zip": "pipeline-repairs-1136.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/migrations/2026-12-11-pipeline-repairs-1136-expedite.sql": {
+            "sha": "8c8250b21d0bed7a394f35553af5ca6a890ca377b4e9a29262c6cda6cb97f59d",
+            "size": 1182,
+            "live_was": null
+        },
+        "app/lib/GaugeTasks.php": {
+            "sha": "982a117a7011e7446988c372ddedead35d4ada1b658b4783e596047329def6cf",
+            "size": 111127,
+            "live_was": "f7ce3d3e6850473fa5e8ddb3209e528e8e7da3ac42c9e2fad907d22a18aa2a18"
+        },
+        "app/lib/DraftCheck.php": {
+            "sha": "f798779e8db731920a66204d8a368f0025a712707e24e5b12026683333d06082",
+            "size": 87539,
+            "live_was": "e582136ef7af536364c82f89a9e9e6e72100baa938c49a2045add89d567b255b"
+        },
+        "app/lib/DesignGate.php": {
+            "sha": "3c708a6144d7ec553b849010456bd4b1107fd6fa59d42d3599b9ec5ebc3cef7a",
+            "size": 30927,
+            "live_was": "a34f00708eea75cb9a84cd173ea1656fbdfbc456ccc8b2205ce995bd56fcca45"
+        },
+        "app/lib/Corrections.php": {
+            "sha": "21479cc74bb539532e27afa738b3f3cfb5c07c9173a29efc91d9197f5b9b2fa6",
+            "size": 24632,
+            "live_was": "a862b51aebf83ed2d6c7183febd0e4b21d72ae7cb8202d79d5cdbef678e1b5c7"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "99404c6a3ae1fd562eb21bd57b31590e77ed8bbdb6300070bd438e4fe67532cf",
+            "size": 270806,
+            "live_was": "cf81835af988424debece6eb0d0217ae908071e5daa6f9783416b9f104d91e7d"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "565f6eb62fc56c372ae6d3f4d4d72d06fa58b35e290b459916836bc13b03bf4e",
+            "size": 153822,
+            "live_was": "2493b5b03a6acee315f51fabbc5119661ae15d7e4da55adb8474cd1e56848bbd"
+        },
+        "app/lib/TicketIntake.php": {
+            "sha": "d2f7be481b5813d0d10b520d2a19383c067a305c910d570ba2d4024e70afbf55",
+            "size": 65912,
+            "live_was": "ce04b2a28ef994fa28aad4dfcf5be599c0fad07ca4dd628a21c4954078942cb6"
+        },
+        "app/lib/QueueTruth.php": {
+            "sha": "b45b01ea4c40d0c47c816dbf2147b90d1e0bdb36cdd6f00b20f2a5c25d8e6fdd",
+            "size": 24013,
+            "live_was": "1c8640368cbf9605b4e04fc27a9da9abcb99ea72b69f054ce9d092c7dcca4c22"
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "63d8b7c9edb594558f9dbadd1cba1f03f5f76cd7789ecf178ec24a3aa889d04c",
+            "size": 51482,
+            "live_was": "95a98fc18dfff976f7dbe071f8d42e59a546571682febadd39fae0c7969dcc3b"
+        },
+        "app/lib/Releases.php": {
+            "sha": "4c51f51688459650efaa1775f93b1bf2ed1720a17233005c914fb761bb24c154",
+            "size": 184394,
+            "live_was": "3573d794878b345cf9d59063bacca9a3804ae41bed91be2489dc3721c1e68047"
+        },
+        "app/lib/QueueReview.php": {
+            "sha": "a57345f04f7e832ccec1ac40ad4931d053d7e270d0a8ba7d81144f720220cadd",
+            "size": 50738,
+            "live_was": "41f6e46f89932ef8064d04a5e76f483efcf6a34862478bd70a0a301e9457a124"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-11-pipeline-repairs-1136-expedite.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-11T18:33:47+00:00",
+            "by": 0,
+            "msg": "Uploaded pipeline-repairs-1136.zip: 12 files."
+        }
+    ]
+}
