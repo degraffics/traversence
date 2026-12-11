@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T15:27:51.175Z",
+ "at": "2026-12-11T15:29:02.893Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -1186,6 +1186,14 @@
    "at_utc": "2026-12-11T10:55:38Z"
   },
   {
+   "id": 1108,
+   "what": "Unstick task #1037: Privacy and 0066 check for task #1026: Unstick task #871: Privacy and 0066 check for task #685: Release #481 (One organized queue, release 2: the reviewed apply, the Team honours Under revie) withdre",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T15:28:31Z",
+   "at_utc": "2026-12-11T13:05:04Z"
+  },
+  {
    "id": 1114,
    "what": "Make this a check or rule: A cause named and fixed before it was verified",
    "owner": "system · System Architect",
@@ -1338,9 +1346,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Ask answered: sections.php is already out of scope (no function of it changes); operations-console.php (114 KB) is carried only as ::tv_ops_ctx plus its first lines. The last draft failed only because it saw manifests.php alone; the shapes are named here. 1) manifests.php: add 'paidledger' => $W('Ledger','chart',[['html','tv_admin_mod_paid_ledger']]) after 'costs' (line 176, config module). 2) operations-console.php::tv_ops_ctx: after the declare line (line 10) add require_once __DIR__.'/paid-ledger-console.php' (sections.php:13 already loads this file); nothing else. 3) lib/PaidLedger.php (new): PaidLedger::rows(PDO) walks Operations::register() (name, price, caps [[label,value,unit,how]], cost, use) and Operations::costs()['services'] (key=>usd, flat plans incl.), each service in its own try; row = name, cap (caps words else use cap), spend (register cost), bills (OutsideServices::COMPANIES[k][3] link labelled Billing), source (provider word, 'Our count only' unless a bill); paid = cost>0, caps, or flat plan; read-only (R29), PHP 8.0 (R37). 4) paid-ledger-console.php (new): tv_admin_mod_paid_ledger(PDO): string draws rows as a table, cards at 390 with tv-bleed, data-out on bill links, empty line with a way forward (R26); copy conventions of tv_admin_mod_costs in operations-console.php. Test the apply session adds: tools/control-board-tests/paid-ledger-test.php (cap, plan-only, throwing service keeps others, free omitted, no writes). Follow-up: faq.md entry (R16) as a short patch in a later part.",
-   "session": "PM task call (6-261211152506)",
-   "returned": "",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 15:28 UTC: PM task call (6-261211152506) was silent on it.",
+   "help": [
+    "Help request: task call 6-261211152506 ended (refused) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 3,
@@ -4449,8 +4459,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "stg-csp.php never calls Staging::guard() or viewer(), so any POST on staging writes the Held ledger (csp). Fix: (1) app/lib/Staging.php: make viewer() public as viewing() (same checks: Apache REMOTE_USER, tv_stg_pass cookie, Basic header vs .htpasswd); keep guard() calling it, unchanged behaviour. (2) website/api/stg-csp.php: after the Staging::here()/POST check, if !Staging::viewing() send 401 with the X-Tv-Stg-Gate: endpoint header and exit before reading the body or StagingGate::record. Browsers send the cached Basic credentials/cookie on same-origin report-uri posts, so real reports still land. No change to StagingGate::csp() or record(). Test the apply session adds: tools/staging-tests/ case (pretend staging; no credentials -> 401 and no csp row in held; valid cookie/htpasswd -> 204 and row written; live -> 404). Follow-up, out of scope: other unauthenticated staging endpoints that skip guard() (audit by scan, separate ticket). Questions: none.",
-   "session": "PM task call (237-261211152503)",
-   "returned": "Returned to the queue Dec 10, 20:09 UTC: PM task call (237-261210200502) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 15:28 UTC: PM task call (237-261211152503) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -13346,7 +13356,9 @@
    "build_brief": "Wording only; lane slugs (it-manager, retired to release-qa-lead per TeamRoster::RETIRED_LANES) stay, since stored tickets use them.\ncontrol-console.php: TV_WQ_LANE_AREA (l.1728) and the role map (l.1708): drop the 'IT Manager' label so the lane reads Release & QA Engineering Lead (Data & Trust Governance Lead where its data/privacy territory applies); keep the l.1741 and l.1988 slug handling.\nTeamRoster.php: label map (l.217) 'it-manager' => 'Release & QA Engineering Lead'; comment l.153 names the V12 roles.\nTeamContent.php (header l.8, out_scope l.81, l.87), AutoImport.php (l.609), HelpFind.php (l.130), Identity.php (l.296): comments and out_scope text say Release & QA Engineering Lead / Data & Trust Governance Lead, not IT Manager.\nLeft out (follow-up): TeamRunner, Releases, Preflight (STALL_OWNER), BeforeAfter, SiteHealth, TaskCall, ItManager.php names and the faq mentions; they are behaviour or data strings, not the roster/lane display the done-when names.\nTest the apply session adds: tools/ test that git-greps the named files for no 'IT Manager' text and checks TeamRoster label and TV_WQ lane label resolve to Release & QA Engineering Lead; run php -l on each file.",
    "session": "PM task call (972-261211152509)",
    "returned": "Returned to the queue Dec 11, 02:45 UTC: PM task call (972-261211024005) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 972-261211152509 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -17149,7 +17161,9 @@
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 11, 15:27 UTC: PM task call (1105-261211152502) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 1105-261211152502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -17237,18 +17251,18 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 11, 15:27 UTC: PM task call (1108-261211152503) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-11T15:28:31Z",
    "late": false
   },
   {
@@ -18287,6 +18301,16 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 708,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Releases::get (app/lib/Releases.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draft-…"
+   },
+   {
+    "ticket": 708,
+    "type": "",
+    "why": "Draft check: stale (at apply) — task call 708-261211152504: apply_draft.py refused the draft as stale: the draft was written against `app/lib/ReleaseWatch.php` fingerprint d875a43992f618c8, but the l…"
+   },
+   {
     "ticket": 726,
     "type": "",
     "why": "Draft check: questions — It asks 1 question(s): CFO: should co-owner cover count per pot (each business's spend charged_to that pot, against that pot's own cents), or per member across all their pots…"
@@ -18375,21 +18399,59 @@
     "ticket": 742,
     "type": "",
     "why": "Draft check: questions — It asks 1 question(s): None blocking. Follow-up outside these files: the data-wq=\"chaintest\" click handler (calls ChainTest::open) and recording the publish/sync steps ('chai…"
-   },
-   {
-    "ticket": 709,
-    "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: GaugeTasks::task (app/lib/GaugeTasks.php). The redraft carries their definitions from the live mirror as references (#628; Corrections d…"
-   },
-   {
-    "ticket": 986,
-    "type": "",
-    "why": "Draft check: questions — It asks 1 question(s): None blocking. Thresholds.php was not given as a changeable file, so the two new keys ('domains_tick_budget_s' and 'domains_call_timeout_s') must be ad…"
    }
   ],
   "untyped": {
-   "count": 1545,
+   "count": 1553,
    "last_day": [
+    {
+     "record": 13173,
+     "ticket": 972,
+     "kind": "incident",
+     "words": "0182: PM task call (972-261211152509) · task #972 · 2026-12-11 15:28 UTC · its check failed or it gave no verdict: the …"
+    },
+    {
+     "record": 13171,
+     "ticket": 972,
+     "kind": "outcome",
+     "words": "Task call 972-261211152509: failed · the session said pass but release-972-v12-roster.zip is not in releases/inbox on m…"
+    },
+    {
+     "record": 13168,
+     "ticket": 6,
+     "kind": "incident",
+     "words": "0182: PM task call (6-261211152506) · task #6 · 2026-12-11 15:28 UTC · refused the task: held: BLOCK another session's …"
+    },
+    {
+     "record": 13164,
+     "ticket": 237,
+     "kind": "incident",
+     "words": "R6: PM task call (237-261211152503) · task #237 · 2026-12-11 15:28 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 13161,
+     "ticket": 1135,
+     "kind": "outcome",
+     "words": "Task call 1135-261211152502: done · scope (search.php, SuggestionRemoveGuard.php, search-panel.js) and brief recorded o…"
+    },
+    {
+     "record": 13156,
+     "ticket": 1105,
+     "kind": "incident",
+     "words": "0182: PM task call (1105-261211152502) · task #1105 · 2026-12-11 15:28 UTC · its check failed or it gave no verdict: it…"
+    },
+    {
+     "record": 13150,
+     "ticket": 708,
+     "kind": "decision",
+     "words": "Draft check: stale (at apply) — task call 708-261211152504: apply_draft.py refused the draft as stale: the draft was wr…"
+    },
+    {
+     "record": 13146,
+     "ticket": 6,
+     "kind": "incident",
+     "words": "R6: PM task call (6-261211152506) · task #6 · 2026-12-11 15:28 UTC · claim held after the session ended · evidence: htt…"
+    },
     {
      "record": 13138,
      "ticket": 1135,
@@ -18461,54 +18523,6 @@
      "ticket": 932,
      "kind": "incident",
      "words": "0182: ticket #932 · task #932 · 2026-12-11 15:25 UTC · No activity for 13.3 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 13080,
-     "ticket": 807,
-     "kind": "incident",
-     "words": "0182: ticket #807 · task #807 · 2026-12-11 15:25 UTC · No activity for 13.2 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 13079,
-     "ticket": 799,
-     "kind": "incident",
-     "words": "0182: ticket #799 · task #799 · 2026-12-11 15:25 UTC · No activity for 13.2 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 13062,
-     "ticket": 1136,
-     "kind": "incident",
-     "words": "R6: PM task call (1136-261211152244) · task #1136 · 2026-12-11 15:24 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 13052,
-     "ticket": 1135,
-     "kind": "incident",
-     "words": "R6: PM task call (1135-261211152023) · task #1135 · 2026-12-11 15:23 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 13047,
-     "ticket": 372,
-     "kind": "incident",
-     "words": "0182: PM task call (372-261211151714) · task #372 · 2026-12-11 15:22 UTC · its check failed or it gave no verdict: rele…"
-    },
-    {
-     "record": 13046,
-     "ticket": 372,
-     "kind": "outcome",
-     "words": "Task call 372-261211151714: failed · release #530 is live, but the nightly pass, EXPLAIN and migration-twice aren't sho…"
-    },
-    {
-     "record": 13045,
-     "ticket": 776,
-     "kind": "incident",
-     "words": "R6: PM task call (776-261211152102) · task #776 · 2026-12-11 15:22 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 13032,
-     "ticket": 726,
-     "kind": "incident",
-     "words": "R6: PM task call (726-261211152013) · task #726 · 2026-12-11 15:22 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -18534,9 +18548,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5780,
+   "agent": 5797,
    "escalation": 96,
-   "substitution": 522,
+   "substitution": 524,
    "person": 261,
    "governance": 121
   },
@@ -18648,9 +18662,9 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 2802,
+    "agent": 2819,
     "escalation": 0,
-    "substitution": 8,
+    "substitution": 10,
     "person": 7,
     "governance": 4
    }
@@ -18738,9 +18752,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 5493,
+    "agent": 5510,
     "escalation": 46,
-    "substitution": 359,
+    "substitution": 361,
     "person": 105,
     "governance": 61
    },
@@ -19238,9 +19252,9 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 2778,
+    "agent": 2795,
     "escalation": 0,
-    "substitution": 4,
+    "substitution": 6,
     "person": 5,
     "governance": 4
    },
@@ -19255,6 +19269,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1136,
+    "at_utc": "2026-12-11T15:28:38Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 1123,
+    "at_utc": "2026-12-11T15:28:31Z",
+    "who": "Session (session_01CXLi5iim2NdcWDyWH87X4i)",
+    "step": "files",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1136,
     "at_utc": "2026-12-11T15:24:38Z",
@@ -19411,20 +19439,6 @@
    },
    {
     "ticket": 998,
-    "at_utc": "2026-12-10T21:54:43Z",
-    "who": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 997,
-    "at_utc": "2026-12-10T21:54:43Z",
-    "who": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 996,
     "at_utc": "2026-12-10T21:54:43Z",
     "who": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
     "step": "result",
