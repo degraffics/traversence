@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (730-261211020006)",
-   "id": 730,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 730-261211020006: asked \u00b7 Which paid accounts does \"each paid account\" mean (the 0163 \u00a77 service register's services only, or also the 0166 bookkeeper and processor accounts), and what is \"#6\" in \"source (#6)\"? Goal, Done when and ADRs 0163, 0166 and 0180 are recorded. (cost $0.20) (limit five_hour allowed, resets 2026-12-11T05:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48694649370",
-    "role": "PM task call"
-   },
-   "n": 5423,
-   "at": "2026-12-11T02:04:20Z"
-  },
-  {
    "session": "PM task call (726-261211020004)",
    "id": 726,
    "record": {
@@ -4178,7 +4167,15 @@
    },
    "n": 5822,
    "at": "2026-12-11T02:17:37Z"
+  },
+  {
+   "session": "PM task call (1018-261211021534)",
+   "id": 1018,
+   "scope": "app/ui/header.php",
+   "build_brief": "Live mirror: the rail badges .ta-b/.ta-mb (app/ui/app-shell.php:149,254) already use --tv-btn-inv (#92400E on #E4DCC5, #513), so they pass. The 4.26:1 offender is the top bar's .tvn-badge (cart/bell count) in app/ui/header.php:313: white on --tv-copper #C85A17. Change: in that one CSS rule, background:var(--tv-btn-inv);color:var(--tv-btn-inv-text) plus border:1px solid var(--tv-copper) so it stays visible on the umber bar (same pair as .tvn-up, header.php:327). No other file: brand.php:50 is a dot with no text. Test the apply session adds: tools/design-tests/test_badge_contrast.py computes the ratio of the badge pair from theme-tokens.php (>=4.5) and asserts no color:#fff on --tv-copper in .tvn-badge/.ta-b/.ta-mb. No questions; no follow-up.",
+   "n": 5823,
+   "at": "2026-12-11T02:17:39Z"
   }
  ],
- "last_n": 5822
+ "last_n": 5823
 }
