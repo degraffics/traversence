@@ -1,12 +1,12 @@
 {
- "at": "2026-12-11T21:00:36.251Z",
+ "at": "2026-12-11T21:30:34.363Z",
  "ready_to_run": [
   {
    "id": 10,
    "what": "A load batch the server answers 503 is retried after a pause, never failing the whole task",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T20:25:02Z",
+   "offered_utc": "2026-12-11T21:30:01Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -254,7 +254,7 @@
    "what": "The :17 crowd: spread the hourly jobs over more minutes, and Scheduler::sync moves existing lines",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T20:25:02Z",
+   "offered_utc": "2026-12-11T21:30:01Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -1526,7 +1526,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T20:25:02Z",
+   "offered_utc": "2026-12-11T21:30:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -1617,7 +1617,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T20:25:02Z",
+   "offered_utc": "2026-12-11T21:30:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -2361,7 +2361,7 @@
    "tier": 2,
    "build_brief": "1) app/admin/Access.php::who,can,canAs: with no staff session on the CLI, who() stops reading the Founder; a scheduled job names its level once (new Access::actAs(level,dept) set in the script, cleared after) and can() then runs as canAs for it, never above executive. 2) app/lib/SystemStart.php::can, app/lib/Preflight.php::can, app/lib/ClientOrders.php::canRelease, app/lib/StagingSite.php::canManage: each CLI path gets a named level (executive for config.automation/config.preflight; staff-fin for release_unpaid; staging stays Founder-only so a job is refused). 3) app/lib/Releases.php::can: drop the PHP_SAPI==='cli' => true shortcut; a job passes only its named level, and the four perms stay Founder-only unless Permissions grants. 4) Audit list for the ticket record: every Scheduler::AUTO script (e.g. system_start_tick, preflight_tick, releases_tick, staging_*_tick, work_orders_tick, qb_orders_tick, team_tick) that reaches an Access::can caller, each with its level; Pulse, Operations, Blocks, VendorBills, ControlBoard, RecordFiles are admin-page callers, left as is. 5) Test (apply session adds tools/ one, e.g. access-cron-tests): Access::$cliTest=true with no session gives can()=false; actAs('executive','') passes config.preflight but refuses config.staging; Releases::can refuses with no named level. Follow-up: callers in lib/Pulse.php and admin consoles via cron paths if the audit finds any.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 21:27 UTC: PM task call (51-261210212502) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -5180,7 +5180,7 @@
    "tier": 1,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 21:02 UTC: PM task call (311-261210210012) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -7070,7 +7070,7 @@
    "tier": 4,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 21:07 UTC: PM task call (727-261210210502) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -8203,7 +8203,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 21:16 UTC: PM task call (765-261210211501) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -8238,7 +8238,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 21:16 UTC: PM task call (766-261210211502) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -9342,7 +9342,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 21:21 UTC: PM task call (805-261210212002) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -10158,7 +10158,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 21:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads is late (due Dec 11, 8:45 PM UTC · last started Dec 11, 8:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4045. Opened",
+   "why": "It keeps flapping: raised 13 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 11, 8:45 PM UTC · last started Dec 11, 8:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4045. Opened by t",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10228,7 +10228,7 @@
    "item": "Alarm: AI worker keeps flapping",
    "what": "Alarm: AI worker keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 21:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: AI worker is late (due Dec 11, 8:41 PM UTC · last started Dec 11, 8:40 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4043. Opened by the system",
+   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: AI worker is late (due Dec 11, 8:41 PM UTC · last started Dec 11, 8:40 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4043. Opened by the system; it ",
    "source": "The system: an alarm (joblate:ai_worker)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10263,7 +10263,7 @@
    "item": "Alarm: Businesses' domains keeps flapping",
    "what": "Alarm: Businesses' domains keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 20:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Businesses' domains is late (due Dec 11, 7:15 PM UTC · last started Dec 11, 7:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4035. Opened by ",
+   "why": "It stays down: open since Dec 11, 21:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Businesses' domains is late (due Dec 11, 9:15 PM UTC · last started Dec 11, 9:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4047. Opened by ",
    "source": "The system: an alarm (joblate:domains_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10298,7 +10298,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 21:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 11, 8:45 PM UTC · last started Dec 11, 8:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4046. Opened by th",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 11, 8:45 PM UTC · last started Dec 11, 8:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4046. Opened by the sys",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10307,7 +10307,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 21:29 UTC: PM task call (837-261210212824) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: design rounds: 4 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
    ],
@@ -10522,7 +10522,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 21:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 11, 8:45 PM UTC · last started Dec 11, 8:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4044. Opene",
+   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 11, 8:45 PM UTC · last started Dec 11, 8:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4044. Opened by ",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10599,7 +10599,7 @@
    "item": "Alarm: Like checks keeps flapping",
    "what": "Alarm: Like checks keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 13:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Like checks is late (due Dec 11, 1:17 PM UTC · last started Dec 11, 12:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3978. Opened by the sys",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Like checks is late (due Dec 11, 1:17 PM UTC · last started Dec 11, 12:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3978. Opened by the system; i",
    "source": "The system: an alarm (joblate:like_watch_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10634,7 +10634,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 20:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 11, 7:15 PM UTC · last started Dec 11, 7:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4038. Opened by ",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 11, 7:15 PM UTC · last started Dec 11, 7:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4038. Opened by the s",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -10657,41 +10657,6 @@
    "offered_utc": "2026-12-11T20:30:02Z",
    "brief_to": "build",
    "fence": "backend",
-   "late": false
-  },
-  {
-   "id": 861,
-   "at_utc": "2026-12-10T09:30:23Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Work order reminders keeps flapping",
-   "what": "Alarm: Work order reminders keeps flapping",
-   "was": "task",
-   "why": "It stays down: open since Dec 11, 10:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Work order reminders is late (due Dec 11, 10:17 AM UTC · last started Dec 11, 9:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3934. Opened b",
-   "source": "The system: an alarm (joblate:work_orders_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "Returned to the queue Dec 10, 22:41 UTC: PM task call (861-261210224002) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 861 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
    "late": false
   },
   {
@@ -11846,7 +11811,7 @@
    "item": "Alarm: Moments keeps flapping",
    "what": "Alarm: Moments keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Moments is late (due Dec 11, 7:17 PM UTC · last started Dec 11, 6:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4036. Opened by the system; it clo",
+   "why": "It stays down: open since Dec 11, 21:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Moments is late (due Dec 11, 9:17 PM UTC · last started Dec 11, 8:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4048. Opened by the system; ",
    "source": "The system: an alarm (joblate:moments_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -15393,7 +15358,7 @@
    "item": "Alarm: Did it arrive? keeps flapping",
    "what": "Alarm: Did it arrive? keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 10:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Did it arrive? is late (due Dec 11, 10:17 AM UTC · last started Dec 11, 9:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3927. Opened by the ",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Did it arrive? is late (due Dec 11, 10:17 AM UTC · last started Dec 11, 9:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3927. Opened by the system",
    "source": "The system: an alarm (joblate:got_it_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -15450,7 +15415,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 10:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 11, 9:32 AM UTC · last started Dec 11, 9:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3931. Opened by th",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 11, 10:17 AM UTC · last started Dec 11, 9:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3931. Opened by the sys",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -15492,7 +15457,7 @@
    "item": "Alarm: Services & usage keeps flapping",
    "what": "Alarm: Services & usage keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 18:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Services & usage is late (due Dec 11, 6:17 PM UTC · last started Dec 11, 5:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4025. Opened by the",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Services & usage is late (due Dec 11, 6:17 PM UTC · last started Dec 11, 5:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4025. Opened by the syste",
    "source": "The system: an alarm (joblate:services_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -17596,7 +17561,7 @@
    "item": "Alarm: Suggested journeys (job) keeps flapping",
    "what": "Alarm: Suggested journeys (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 20:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Suggested journeys is late (due Dec 11, 8:17 PM UTC · last started Dec 11, 7:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4040. Opened by t",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Suggested journeys is late (due Dec 11, 8:17 PM UTC · last started Dec 11, 7:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4040. Opened by the sys",
    "source": "The system: an alarm (joblate:journeys_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -17964,8 +17929,20 @@
    }
   ],
   "untyped": {
-   "count": 1579,
+   "count": 1519,
    "last_day": [
+    {
+     "record": 15443,
+     "ticket": 1165,
+     "kind": "incident",
+     "words": "0182: ticket #1165 · task #1165 · 2026-12-11 21:15 UTC · A fetched batch answer (Dec 11, 19:52 UTC) not applied: no fil…"
+    },
+    {
+     "record": 15442,
+     "ticket": 695,
+     "kind": "incident",
+     "words": "0182: ticket #695 · task #695 · 2026-12-11 21:15 UTC · A fetched batch answer (Dec 11, 19:52 UTC) not applied: no files…"
+    },
     {
      "record": 15440,
      "ticket": 1030,
@@ -18073,18 +18050,6 @@
      "ticket": 1168,
      "kind": "incident",
      "words": "R6: PM task call (1168-261211195636) · task #1168 · 2026-12-11 19:58 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 15251,
-     "ticket": 265,
-     "kind": "incident",
-     "words": "R6: PM task call (265-261211195507) · task #265 · 2026-12-11 19:57 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 15243,
-     "ticket": 265,
-     "kind": "incident",
-     "words": "0182: ticket #265 · task #265 · 2026-12-11 19:57 UTC · A fetched batch answer (Dec 11, 19:51 UTC) not applied: no files…"
     }
    ]
   },
