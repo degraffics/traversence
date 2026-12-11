@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T23:00:29.911Z",
+ "at": "2026-12-11T23:10:27.529Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -1262,7 +1262,7 @@
    "what": "Unstick task #1155: Alarm: Bluehost stays down",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T22:05:02Z",
+   "offered_utc": "2026-12-11T23:10:02Z",
    "at_utc": "2026-12-11T19:00:30Z"
   },
   {
@@ -6604,7 +6604,7 @@
    "tier": 3,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 23:03 UTC: PM task call (704-261210230119) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: the Project Manager (its lane manager)'s Tier 3 review asks changes before Building: Prior Ruling Check: decisions/0182 Settled 6 (line 27: Jason gets only Tier 5 Decision Briefs, live-harm alerts and the daily digest); decisions/0171 §7 note of 2026-12-09 (#743: alarm notices no longer email; live harm = Critical told once via FounderMail::critical); R19 (site's own email), R21 (full link). The goal and the three kinds named (Tier 5 brief = FounderMail::decision, live-harm Critical = ::critical, daily batch = ::batch) fit what is set, and #614's fmtick release (deliveries/fmtick.json) is live. But the live mirror (sync-app/lib/FounderMail.php) sends two more kinds under 'founder.message': (1) ::messages() emails any free-form session-manager message from releases/batch.json (up to 20, subject and 2000-char body, link only to the control board), which can carry anything and is not one of the three kinds; (2) ::tokenExpiry() emails GitHub-token expiry notices (Jason must act, but it is not a Tier 5 brief, live-harm Critical or digest item). Change needed: either restrict FounderMail to the three kinds (route messages and token expiry into the daily digest, or onto Pre-flight/the board, as 0171 §7's note did for alarms), or the Done when must name them and a Founder  Answer here once the plan is changed; the next approve call starts then (decisions/0182 §2.4)."
    ],
@@ -6635,7 +6635,7 @@
    "tier": 5,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 23:02 UTC: PM task call (705-261210230047) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 705-261210230047 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
@@ -11361,7 +11361,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 23:02 UTC: PM task call (880-261210230001) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -18132,7 +18132,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T22:05:02Z",
+   "offered_utc": "2026-12-11T23:10:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -19080,8 +19080,14 @@
    }
   ],
   "untyped": {
-   "count": 1464,
+   "count": 1454,
    "last_day": [
+    {
+     "record": 15689,
+     "ticket": 89,
+     "kind": "incident",
+     "words": "0182: ticket #89 · task #89 · 2026-12-11 23:05 UTC · No activity for 4.1 hours at Building (Priority 2: its stall time …"
+    },
     {
      "record": 15682,
      "ticket": 149,
@@ -19195,12 +19201,6 @@
      "ticket": 379,
      "kind": "incident",
      "words": "0182: ticket #379 · task #379 · 2026-12-11 22:25 UTC · No activity for 4.1 hours at Building (Priority 2: its stall tim…"
-    },
-    {
-     "record": 15587,
-     "ticket": 265,
-     "kind": "incident",
-     "words": "0182: ticket #265 · task #265 · 2026-12-11 22:20 UTC · A fetched batch answer (Dec 11, 20:51 UTC) not applied: no files…"
     }
    ]
   },
