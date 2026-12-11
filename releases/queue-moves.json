@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (280-261211185044)",
-   "id": 280,
-   "record": {
-    "kind": "end",
-    "body": "answered; no files changed",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 9041,
-   "at": "2026-12-11T18:54:56Z"
-  },
-  {
    "session": "PM task call (646-261211184826)",
    "id": 646,
    "record": {
@@ -4419,7 +4407,18 @@
    "build_brief": "Tools-only ticket (no site file, no migration). The live mirror has no app/migrations folder; the order tables' columns come from the live code that writes them: VendorBills.php INSERT (order_vendor_bills: vendor_id, tax_cents, ship_cents, ship_via, why, file_id, qb_bill_id, qb_account, answers...) and the order_files INSERTs in sync-app/ui + ClientOrders (order_id, line_id, kind, file_name, mime, created_by). rulings-seed.php: CREATE TABLE IF NOT EXISTS for order_files/order_vendor_bills/order_feedback with those columns, plus information_schema-guarded ALTER helper (R34) for an older harness DB (order_files.kind, order_vendor_bills.qb_account and the other live columns, orders.delivery/received_at, order_lines.ship_style). m1-seed.php and m1b-seed.php: delete every order table first (orders, lines, ledger, events, proofs, files, vendor bills, work orders, feedback), each in try/catch, with a comment on each tile count. m1.php, m1.cjs, m1b.php, m1b.cjs, collect-balance.cjs, complete-owed.cjs: expected counts follow what the seeds insert after the clean delete (apply session runs them and corrects). README.md: one index line. Test: apply session reruns every suite in tools/order-tests on the harness; all green. Answers to the draft's questions: (1) migrations are not in the mirror, so columns come from the live INSERTs above; (2) m1b.php is now in scope.",
    "n": 9440,
    "at": "2026-12-11T19:56:53Z"
+  },
+  {
+   "session": "PM task call (47-261211195506)",
+   "id": 47,
+   "record": {
+    "kind": "files",
+    "body": "tools/order-tests/{rulings-seed,m1-seed,m1b-seed}.php, m1.php, m1b.php, m1.cjs, m1b.cjs, collect-balance.cjs, complete-owed.cjs, README.md",
+    "role": "PM task call"
+   },
+   "n": 9441,
+   "at": "2026-12-11T19:56:54Z"
   }
  ],
- "last_n": 9440
+ "last_n": 9441
 }
