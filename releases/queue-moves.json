@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (826-261211023533)",
-   "id": 826,
-   "scope": "app/lib/LadderReport.php, app/lib/Scheduler.php, app/lib/PlatformCounts.php",
-   "build_brief": "New app/lib/LadderReport.php: build(PDO,$days=7) returns counts only for the past 7 days: visitors (PlatformCounts::total), taps per listing (listing_actions SUM(n) by action and listings tapped, no names), invites (PlatformCounts join counts by source invite; prospect_log outreach rows), claims (listing_claims by status), multipliers partnered (prospect_log stage rows at the partnered stage). Each query in try/catch returning null when its table is absent, shown 'not measured yet', never 0. tick(): once per ISO week writes one dated counts-only record the PM can open. Scheduler.php: add JOBS ladder_report (weekly preset) and AUTO entry. PlatformCounts.php: helper listingTapTotals(PDO,days) only if top()/total() cannot give taps per listing. Apply session adds tools/ladder-report-tests/test_ladder_report.py (no names in output, null when table missing, once per week). Follow-up: no multiplier-partnered table in the mirror, so that line reads prospect_log stages until the Tier 4 executive names its record; target comparison (4a/4b/stretch) in a later release.",
-   "n": 6546,
-   "at": "2026-12-11T02:42:14Z"
-  },
-  {
    "session": "PM task call (966-261211023503)",
    "id": 966,
    "record": {
@@ -4330,7 +4322,18 @@
    "build_brief": "AiCredits: new AiCreditsUnavailable; count() throws it on a DB error (not 0); pots()/state() let it through and state() returns next=null, why='unavailable' (ask refused); funded() returns false on it. state() stops swallowing the spent query.\nAiClient::monthUsd returns INF on a DB error so overCap()/allow() refuse with 'The AI cap can't be checked right now: try again in a few minutes' (R26); used() fails closed (at every limit).\nAiAssist::ask and ItemWriter::can/write show the same way forward when why='unavailable'.\nParallel asks (answers to the draft's question): claim() is the queue path only; it flips queued->working on rows whose cost is 0 until finish(), and AiCredits::count() already filters kind IN ('topic_assist','item_write'), so counting status IN ('done','working') for those kinds cannot take in queue rows. No migration: reserve() marks its row by kind + charged_to=<pot> + status 'working' + cost_micros=estimate; monthUsd already sums every status so reservations count toward the cap.\nAiClient::reserve(pdo,kind,refId,uid,charged,estMicros) under GET_LOCK('ai_reserve',5): re-reads the pot's used/left (count incl. working rows younger than 15 min) and the month's spend+estimate vs cap, inserts the working row, returns its id or refuses (lock/DB failure refuses too). New AiClient::settle(pdo,id,status,r) updates that row to done/failed with real cost; record() stays for the followup path.\nAiAssist::ask and ItemWriter::write: reserve after state()/allow(), settle on success, settle 'failed' (cost 0) on error so credits are released.\nAiCredits::count: status IN ('done','working') AND (status='done' OR created_at >= now-15min) so stale reservations expire.\nTests: apply session adds tools/ai-credits-tests/ai-credits.php: DB error -> state why='unavailable', monthUsd INF, allow refused; two reserves on a one-credit pot -> second refused; reserves past the cap refused; failed ask releases its reservation; stale working row ignored.\nFollow-up: none; the AiAssist followup path (line ~147) keeps record() and is a later part.",
    "n": 6945,
    "at": "2026-12-11T14:26:51Z"
+  },
+  {
+   "session": "PM task call (963-261211142504)",
+   "id": 963,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/AiCredits.php, AiClient.php, AiAssist.php, ItemWriter.php",
+    "role": "PM task call"
+   },
+   "n": 6946,
+   "at": "2026-12-11T14:26:53Z"
   }
  ],
- "last_n": 6945
+ "last_n": 6946
 }
