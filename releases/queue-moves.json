@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (41-261211184629)",
-   "id": 41,
-   "scope": "website/user/api/notices.php, website/admin/settings.php",
-   "build_brief": "Only two list items touch site files; the rest are Jason's steps (S3 bucket, AWS key, .env, GitHub branches, _moved_* drop needing his OK, Control Board name lists) or need their own tickets. 1) website/user/api/notices.php: delete it through the sync's delete path; git grep on the mirror finds no caller (only itself). 2) website/admin/settings.php: remove the 'Default place' row (line ~164, DEFAULT_GEO_HUB_SLUG) if grep of app/ and website/ shows nothing else reads that env; otherwise keep it and record why. Follow-ups, not in this release: tickets for the _moved_npi_orgs/_moved_irs_orgs drop (migration, Jason's OK, none in code), S3 bucket purge/AWS key narrowing, merged-branch cleanup, unused-names list. Visual fixes list is done (#153,#158,#159). Test the apply session adds: a test under tools/ asserting notices.php is gone and no file references it, and the settings page has no Default place row.",
-   "n": 8853,
-   "at": "2026-12-11T18:48:41Z"
-  },
-  {
    "session": "PM task call (687-261211184510)",
    "id": 687,
    "record": {
@@ -4405,7 +4397,18 @@
    "build_brief": "Tier 4 review of #603 (CIO with CTO). (1) Switch: no file change; pm_task_calls is in Switches::DEFS (app/lib/Switches.php:22, default off) and TaskCall::on() reads it (TaskCall::SWITCH), so it lists Off on System Configuration -> Switches; reviewer verifies by grep and Switches::all. (2) New app/migrations/2026-12-11_ai_batches_collect_603.sql: data only, safe twice (guards via WHERE on current status), every UPDATE carries data_reason, backs up the touched ai_batches rows first (R11, R34: no DELIMITER, no IF NOT EXISTS in ALTER), Undo restores from the backup, no spend and no outside call (R29). Follow-up: none. Test the apply session adds: a tools/ test that runs the migration twice on a copy and checks rows, data_reason, backup and Undo.",
    "n": 9252,
    "at": "2026-12-11T19:06:22Z"
+  },
+  {
+   "session": "PM task call (1165-261211190516)",
+   "id": 1165,
+   "record": {
+    "kind": "files",
+    "body": "app/migrations/2026-12-11_ai_batches_collect_603.sql (new); app/lib/Switches.php read only",
+    "role": "PM task call"
+   },
+   "n": 9253,
+   "at": "2026-12-11T19:06:24Z"
   }
  ],
- "last_n": 9252
+ "last_n": 9253
 }
