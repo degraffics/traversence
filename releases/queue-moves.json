@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (972-261211024005)",
-   "id": 972,
-   "record": {
-    "kind": "end",
-    "body": "done",
-    "role": "PM task call",
-    "cost_usd": 0.5
-   },
-   "n": 6596,
-   "at": "2026-12-11T02:44:04Z"
-  },
-  {
    "session": "PM task call (918-261211024003)",
    "id": 918,
    "record": {
@@ -4314,7 +4302,18 @@
    "build_brief": "QueueDispatch.php: add constants CONTEXT_GUIDE_K=200 and COST_GUIDE_USD_HR=10 (R6 guides, source-commented). record(): an 'end' record with context_k over 200 or cost_usd per hour (x['hours'], else 1h) over $10 logs one R6 incident via incident() (kind 'incident', no recursion; nothing blocked). New overGuide(pdo,id) beside spend() lists such end records (at, session, context_k, cost_usd, who). spend() gains 'over' (count of end records past 200k; the error fallback returns 0).\ncontrol-console.php::tv_cb_wq_page: the spend line is in this function (live lines 1655-1658, after QueueDispatch::spend): append ' \u00b7 N hand-offs past 200k' when over>0. Only this function is carried; the draft answers: the spend line is there, not the Sessions heading elsewhere.\nTest (apply session adds, tools/ queue test): end at 735k makes one R6 incident; 150k makes none; cost 15 over 1h makes one; spend() reports over.\nFollow-up, out of this release: the session manager's own per-event usage check is handoffs/session-manager.md routine, not site code; Thresholds keys for the guides if Tier 4 wants them.",
    "n": 6995,
    "at": "2026-12-11T14:28:18Z"
+  },
+  {
+   "session": "PM task call (46-261211142508)",
+   "id": 46,
+   "record": {
+    "kind": "result",
+    "body": "Scope and brief set; draft's two questions answered (sections.php renders Decisions; staging-tables.php classes the table).",
+    "role": "PM task call"
+   },
+   "n": 6996,
+   "at": "2026-12-11T14:28:20Z"
   }
  ],
- "last_n": 6995
+ "last_n": 6996
 }
