@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T02:57:42.861Z",
+ "at": "2026-12-11T02:58:59.741Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -144,6 +144,14 @@
    "tier": 3,
    "offered_utc": "2026-12-11T02:45:01Z",
    "at_utc": "2026-12-10T08:26:41Z"
+  },
+  {
+   "id": 903,
+   "what": "Admin count badges meet 4.5:1 contrast (help plan G14 part 1)",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T01:55:09Z",
+   "at_utc": "2026-12-10T18:23:29Z"
   },
   {
    "id": 904,
@@ -1034,6 +1042,14 @@
    "at_utc": "2026-12-10T21:30:18Z"
   },
   {
+   "id": 991,
+   "what": "Unstick task #844: Alarm: Booking reminders keeps flapping",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T02:25:17Z",
+   "at_utc": "2026-12-10T21:30:19Z"
+  },
+  {
    "id": 1006,
    "what": "Unstick task #861: Alarm: Work order reminders keeps flapping",
    "owner": "system · Project Manager",
@@ -1096,6 +1112,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T02:35:11Z",
    "at_utc": "2026-12-11T01:15:07Z"
+  },
+  {
+   "id": 1040,
+   "what": "Unstick task #889: Make this a check or rule: A draft guesses an API it couldn't see",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T02:36:05Z",
+   "at_utc": "2026-12-11T01:15:12Z"
   },
   {
    "id": 1049,
@@ -5606,18 +5630,38 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "",
-   "session": "PM task call (694-261211025426)",
-   "returned": "Returned to the queue Dec 11, 02:53 UTC: PM task call (694-261211025006) was silent on it.",
+   "session": "PM task call (694-261211025856)",
+   "returned": "Returned to the queue Dec 11, 02:57 UTC: PM task call (694-261211025426) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 694 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/694/694-261211025426-1280.png design/mockups/694/694-261211025426-390.png design/mockups/694/694-261211025426.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 694 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/694/694-261211025426-1280.png design/mockups/694/694-261211025426-390.png design/mockups/694/694-261211025426.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 694 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/694/694-261211025426-1280.png design/mockups/694/694-261211025426-390.png design/mockups/694/694-261211025426.html) for the simplicity veto and the brand's voice; record it: queue.py design 694 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/694/694-261211025426-1280.png design/mockups/694/694-261211025426-390.png design/mockups/694/694-261211025426.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 694 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-guest",
+     "name": "Guest advocate (A1)",
+     "ask": "Review the mockup (design/mockups/694/694-261211025426-1280.png design/mockups/694/694-261211025426-390.png design/mockups/694/694-261211025426.html) for the page as a visitor signed out sees it; record it: queue.py design 694 review --role advocate-guest --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -11391,13 +11435,13 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Live mirror: the rail badges .ta-b/.ta-mb (app/ui/app-shell.php:149,254) already use --tv-btn-inv (#92400E on #E4DCC5, shipped #513), so they pass. The 4.26:1 offender is the top bar's .tvn-badge (cart/bell count) in app/ui/header.php:313: white on --tv-copper #C85A17. Change: in that one CSS rule, background:var(--tv-btn-inv);color:var(--tv-btn-inv-text) plus border:1px solid var(--tv-copper) so it stays visible on the umber bar (same pair as .tvn-up, header.php:327). No other file: brand.php:50 is a dot with no text. Test the apply session adds: tools/design-tests/test_badge_contrast.py computes the ratio of the badge pair from theme-tokens.php (>=4.5) and asserts no color:#fff on --tv-copper in .tvn-badge/.ta-b/.ta-mb. No questions; no follow-up.",
-   "session": "PM task call (903-261211025532)",
-   "returned": "Returned to the queue Dec 11, 00:52 UTC: PM task call (903-261211005023) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:57 UTC: PM task call (903-261211025532) was silent on it.",
    "help": [
     "Help request: task call 903-261211005023 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "hold": "",
    "design_due": [],
@@ -13939,7 +13983,7 @@
    "returned": "Returned to the queue Dec 11, 02:57 UTC: PM task call (991-261211025503) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -14561,7 +14605,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 02:57 UTC: PM task call (1016-261211025502) was silent on it.",
+   "returned": "Returned to the queue Dec 11, 02:58 UTC: PM task call (1016-261211025750) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -15298,7 +15342,7 @@
    "returned": "Returned to the queue Dec 11, 02:56 UTC: PM task call (1040-261211025506) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -15527,7 +15571,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 02:56 UTC: PM task call (1048-261211025503) was silent on it.",
+   "returned": "Returned to the queue Dec 11, 02:58 UTC: PM task call (1048-261211025742) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -16133,8 +16177,32 @@
    }
   ],
   "untyped": {
-   "count": 1179,
+   "count": 1183,
    "last_day": [
+    {
+     "record": 11094,
+     "ticket": 1016,
+     "kind": "incident",
+     "words": "R6: PM task call (1016-261211025750) · task #1016 · 2026-12-11 02:58 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 11087,
+     "ticket": 1048,
+     "kind": "incident",
+     "words": "R6: PM task call (1048-261211025742) · task #1048 · 2026-12-11 02:58 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 11079,
+     "ticket": 694,
+     "kind": "incident",
+     "words": "R6: PM task call (694-261211025426) · task #694 · 2026-12-11 02:57 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 11070,
+     "ticket": 903,
+     "kind": "incident",
+     "words": "R6: PM task call (903-261211025532) · task #903 · 2026-12-11 02:57 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 11062,
      "ticket": 991,
@@ -16230,30 +16298,6 @@
      "ticket": 695,
      "kind": "incident",
      "words": "R6: PM task call (695-261211025317) · task #695 · 2026-12-11 02:55 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 10953,
-     "ticket": 696,
-     "kind": "incident",
-     "words": "R6: PM task call (696-261211025316) · task #696 · 2026-12-11 02:54 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 10947,
-     "ticket": 1052,
-     "kind": "incident",
-     "words": "R6: PM task call (1052-261211025243) · task #1052 · 2026-12-11 02:54 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 10940,
-     "ticket": 714,
-     "kind": "outcome",
-     "words": "Task call 714-261211025004: done · goal, done-when and adr (0164, 0181) recorded on #714; the start and result records …"
-    },
-    {
-     "record": 10936,
-     "ticket": 694,
-     "kind": "outcome",
-     "words": "Task call 694-261211025006: done · #694's goal (launch gate 4, #104), Done when and decisions 0161, 0180, 0181 and 0182…"
     }
    ]
   },
@@ -16279,7 +16323,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4794,
+   "agent": 4809,
    "escalation": 96,
    "substitution": 515,
    "person": 257,
@@ -16393,7 +16437,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 1816,
+    "agent": 1831,
     "escalation": 0,
     "substitution": 1,
     "person": 3,
@@ -16483,7 +16527,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 4525,
+    "agent": 4540,
     "escalation": 46,
     "substitution": 356,
     "person": 103,
@@ -16956,7 +17000,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 1810,
+    "agent": 1825,
     "escalation": 0,
     "substitution": 1,
     "person": 3,
