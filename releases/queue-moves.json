@@ -3,14 +3,6 @@
   {
    "session": "PM task call (714-261211142507)",
    "id": 714,
-   "scope": "app/lib/LaunchData.php, app/lib/Guides.php::townsOf, app/admin/tools.php, app/lib/UniversalSearch.php",
-   "build_brief": "Gate 3 has no measure on the site yet: Guides::score (0-100) and draft_info kept/auto_published exist, but nothing lists 1A's towns against gate 3. (1) NEW app/lib/LaunchData.php: scorecard(PDO): per 1A town (anchors of cluster 1A via Guides::townsOf; zips from anchors) returns listings count (live listings by town zips), guide status, Guides::score, person's read (published or kept by a person, not auto_published), and 'no listings' note flag (UniversalSearch place note path), green when listings>0, score>=70, read, no note; read-only, PHP 8.0. (2) app/lib/Guides.php::townsOf: add optional 1A filter by cluster code (cluster id of 1A looked up, not hand-listed). (3) app/admin/tools.php: guides 'list' gets a '1A scorecard' filter and a Gate 3 column from LaunchData::scorecard, each red row linking to its guide's edit page. (4) app/lib/UniversalSearch.php: no change unless the scorecard finds a town with listings still giving 'We have no listings in X yet' (line ~1577); then fix the place match there as follow-up. Data work (writing guides, person's read) is out of scope: the Editorial lane. Test the apply session adds: tools/guide-tests/test_launch_data.py (green and each red case from fixtures, no write). Follow-up: gauge/Pulse card for the scorecard.",
-   "n": 6940,
-   "at": "2026-12-11T14:26:43Z"
-  },
-  {
-   "session": "PM task call (714-261211142507)",
-   "id": 714,
    "record": {
     "kind": "files",
     "body": "app/lib/LaunchData.php (new), app/lib/Guides.php, app/admin/tools.php, app/lib/UniversalSearch.php",
@@ -4192,7 +4184,14 @@
    },
    "n": 7339,
    "at": "2026-12-11T14:44:20Z"
+  },
+  {
+   "session": "PM task call (1085-261211144014)",
+   "id": 1085,
+   "done_when": "The Releases alarm (rel:* on the System Control Board) is clear and not raised again control_fix_tries times within a day, so its system ticket closes by itself (SystemTickets, decisions/0171 \u00a77 note 2026-12-10); a release named on the ticket is Live and byte-checked (0182 \u00a72.5).",
+   "n": 7340,
+   "at": "2026-12-11T14:44:22Z"
   }
  ],
- "last_n": 7339
+ "last_n": 7340
 }
