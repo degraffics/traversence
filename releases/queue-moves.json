@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (947-261211022507)",
-   "id": 947,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 947-261211022507: asked \u00b7 Which Launch Checklist item, live harm, revenue goal or money does #694 (moving timed jobs onto their events under R38) serve? R5 bars process work unless it blocks a gate. The Project Manager and CEO decide, and if there is none, #694 is logged, not built. (cost $0.12) (limit five_hour allowed, resets 2026-12-11T05:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48697964585",
-    "role": "PM task call"
-   },
-   "n": 6189,
-   "at": "2026-12-11T02:30:57Z"
-  },
-  {
    "session": "PM task call (1007-261211022512)",
    "id": 1007,
    "record": {
@@ -4160,7 +4149,18 @@
    "build_brief": "Review of #877's fix for #697 (live mirror read; Prior Ruling Check: CLAUDE.md R11, decisions/0162). Live DbUpdates already guards data files: all() gives a data file 'notrun' unless logged ok with same hash; ranAlready() returns false for DbCopies::writesData before any schema check; autoRun's 'already there' catch skips data files. Remaining change, small: DbUpdates::autoRun: in the state==='run' branch, clear a file without running only if it is logged ok with the same hash or !DbCopies::writesData(sql); a data file never gets 'already there'. DbUpdates::ranAlready: no change beyond a comment, kept as the single rule. Releases::runMigrationsFirst: count a migration as ran only if ranAlready or in autoRun's ran; no change expected, confirm. Test (apply session adds, under tools/migration-tests/): data file whose checks all exist and not logged runs once and is logged; failed data file is never logged ok; DDL file already present is cleared; run twice is safe. Follow-up: none; Tier 4 CIO/CTO sign-off recorded on the ticket, not drafted.",
    "n": 6588,
    "at": "2026-12-11T02:43:49Z"
+  },
+  {
+   "session": "PM task call (918-261211024003)",
+   "id": 918,
+   "record": {
+    "kind": "result",
+    "body": "Plan set: scope DbUpdates.php, Releases.php; live runner already mostly guards data migrations.",
+    "role": "PM task call"
+   },
+   "n": 6589,
+   "at": "2026-12-11T02:43:51Z"
   }
  ],
- "last_n": 6588
+ "last_n": 6589
 }
