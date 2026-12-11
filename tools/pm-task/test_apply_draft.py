@@ -69,5 +69,50 @@ class Apply(unittest.TestCase):
         self.assertIn('$after = 0;', got); self.assertIn('return $out ?? [];', got)
 
 
+
+class ToolsOnly(unittest.TestCase):
+    """#1136: a tools-only draft is applied onto this repository, in place; a mixed one is refused."""
+    PY = "KEEP = 400\n\ndef f():\n    return KEEP\n"
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.d, 'repo/tools/pm-task')); os.makedirs(os.path.join(self.d, 'mirror/sync-app/lib'))
+        open(os.path.join(self.d, 'repo/tools/pm-task/land.py'), 'w').write(self.PY)
+        open(os.path.join(self.d, 'mirror/sync-app/lib/S.php'), 'w').write(LIVE)
+
+    def run_it(self, text, args=None):
+        f = os.path.join(self.d, 'draft.md'); open(f, 'w').write(text)
+        repo = os.path.join(self.d, 'repo')
+        return A.main([f] + (args if args is not None else ['--repo', repo, '--out', repo]))
+
+    def test_applied_in_place(self):
+        rc = self.run_it(draft(sha(self.PY), [('    return KEEP', '    return KEEP + 1')], path='tools/pm-task/land.py'))
+        self.assertEqual(rc, 0)
+        self.assertIn('return KEEP + 1', open(os.path.join(self.d, 'repo/tools/pm-task/land.py')).read())
+
+    def test_new_workflow_file(self):
+        rc = self.run_it(draft('new', [('', 'name: x')], path='.github/workflows/x.yml'))
+        self.assertEqual(rc, 0); self.assertEqual(open(os.path.join(self.d, 'repo/.github/workflows/x.yml')).read(), 'name: x')
+
+    def test_stale_fingerprint_refused(self):
+        self.assertEqual(self.run_it(draft('0' * 16, [('    return KEEP', 'x')], path='tools/pm-task/land.py')), 1)
+        self.assertEqual(open(os.path.join(self.d, 'repo/tools/pm-task/land.py')).read(), self.PY)
+
+    def test_needs_repo(self):
+        self.assertEqual(self.run_it(draft(sha(self.PY), [('    return KEEP', 'x')], path='tools/pm-task/land.py'),
+                                     ['--mirror', os.path.join(self.d, 'mirror'), '--out', os.path.join(self.d, 'out')]), 1)
+
+    def test_mixed_refused_nothing_written(self):
+        text = ('PLAN:\n- x\n\nFILES:\ntools/pm-task/land.py @ %s\napp/lib/S.php @ %s\n\nCHANGES:\n=== tools/pm-task/land.py ===\n'
+                '<<<<<<< OLD\n    return KEEP\n=======\n    return 1\n>>>>>>> NEW\n' % (sha(self.PY), sha(LIVE)))
+        rc = self.run_it(text, ['--repo', os.path.join(self.d, 'repo'), '--mirror', os.path.join(self.d, 'mirror'), '--out', os.path.join(self.d, 'repo')])
+        self.assertEqual(rc, 1); self.assertEqual(open(os.path.join(self.d, 'repo/tools/pm-task/land.py')).read(), self.PY)
+
+    def test_path_out_of_tooling_refused(self):
+        self.assertEqual(self.run_it(draft('new', [('', 'x')], path='tools/../CLAUDE.md')), 1)
+        self.assertEqual(self.run_it(draft('new', [('', 'x')], path='decisions/0001.md')), 1)
+        self.assertEqual(A.kind({'tools/a.py': 'new'}), 'tools'); self.assertEqual(A.kind({'app/a.php': 'new'}), 'site')
+        self.assertEqual(A.kind({'tools/a.py': 'new', 'app/a.php': 'new'}), 'mixed'); self.assertEqual(A.kind({'x/a': 'new'}), 'other')
+
 if __name__ == '__main__':
     unittest.main()

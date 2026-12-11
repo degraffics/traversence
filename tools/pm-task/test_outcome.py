@@ -175,5 +175,33 @@ class RateLimit(unittest.TestCase):
         self.assertEqual(o.verdict(msgs), ('done', 'ok (cost $1.23)'))
 
 
+
+class ToolsOnly(unittest.TestCase):
+    """#1136: a tools-only apply is done only when main holds its branch's commit."""
+    SHA = 'a' * 40
+    WHY = 'pm-task-1032-261211160000 is in main (%s, PR #9)' % ('a' * 40)
+
+    def test_commit_only_for_this_calls_branch_and_only_when_main_holds_it(self):
+        self.assertEqual(o.tools_commit('1032-261211160000', self.WHY, lambda s: True), self.SHA)
+        self.assertEqual(o.tools_commit('1032-261211160000', self.WHY, lambda s: False), '')
+        self.assertEqual(o.tools_commit('7-261211160000', self.WHY, lambda s: True), '')
+        self.assertEqual(o.tools_commit('1032-261211160000', 'v.zip is in main (abc)', lambda s: True), '')
+        self.assertEqual(o.tools_commit('1032-261211160000', '', lambda s: True), '')
+
+    def test_truth(self):
+        st, line = o.truth('apply', 'done', 'tests pass', '', '', self.WHY, self.SHA)
+        self.assertEqual(st, 'done'); self.assertTrue(line.endswith('landed on main with no site release (%s)' % self.SHA))
+        st, line = o.truth('apply', 'done', 'tests pass', '', '', 'the branch changes app/x.php, outside tools/ and .github/', '')
+        self.assertEqual(st, 'failed'); self.assertIn('named no zip on the ticket', line)
+        self.assertEqual(o.truth('apply', 'failed', 'x', '', '', self.WHY, self.SHA), ('failed', 'x'))
+        self.assertEqual(o.truth('verify', 'done', 'x', '', '', self.WHY, self.SHA), ('done', 'x'))
+        st, line = o.truth('apply', 'done', 'ok', 'v.zip', 'abc123', '', self.SHA)   # a zip named: the release path, as before
+        self.assertEqual(st, 'done'); self.assertIn('v.zip reached releases/inbox on main', line)
+
+    def test_post_argv(self):
+        env = {'TICKET': '1032', 'KIND': 'apply', 'CALL': '1032-261211160000', 'AS': 'PM task call (1032-261211160000)', 'JOB_RESULT': 'success', 'STATUS': 'done', 'LINE': 'ok', 'LAND_WHY': self.WHY}
+        self.assertIn('Task call 1032-261211160000: done · ok · landed on main with no site release (%s)' % self.SHA, o.post_argv(env, ('', ''), self.SHA)[-1])
+        self.assertIn(': failed · ', o.post_argv(env, ('', ''), '')[-1])
+
 if __name__ == '__main__':
     unittest.main()

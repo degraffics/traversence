@@ -13,6 +13,12 @@ because main moved meanwhile, and nothing reached releases/inbox until the CEO m
 - "Landed" only when main's history has releases/inbox/<zip> (the site deletes the zip from the inbox once it takes it, so
   the history, not the folder, is the proof). Otherwise "Refused: <why>". Exit 0 landed, 1 refused.
 
+A tools-only call (#1136; decisions/0182 §2.1–2.2, note of 2026-12-11) names no zip: its ticket's plan names only this repository's
+tooling, and the session committed its change on the branch pm-task-<call>. --from-call lands that branch the same way (its PR
+opened and merged here), but only when every file it changes is under tools/ or .github/ (anything else reaches the site through
+a release, never this way), and a branch that doesn't merge is refused, never rebuilt. "Landed" only when main holds the branch's
+commit; the line names it ("pm-task-<call> is in main (<commit>)"), and outcome.py and the site each check main again.
+
 Uses git and `gh api` (GH_TOKEN). Tests: test_land.py (a local bare origin; the GitHub calls are a seam).
 """
 import argparse, json, os, re, subprocess, sys, tempfile, time
@@ -22,6 +28,8 @@ INBOX = 'releases/inbox/'
 README = 'deliveries/README.md'
 TRIES = 3          # rebuild-and-merge rounds before refusing (main moving faster than a merge is a refusal with why, not a loop)
 WAIT_S = 40        # how long GitHub may take to compute a PR's mergeability
+TOOLING = ('tools/', '.github/')   # what a tools-only call's branch may change (DraftCheck::TOOLING)
+CALL = re.compile(r'\d{1,9}-\d{12}')
 
 
 def git(*a, cwd=None, check=True):
@@ -137,6 +145,11 @@ class GH:
     def merge(self, n, sha):
         return self.api('pulls/%d/merge' % n, 'PUT', {'sha': sha, 'merge_method': 'merge'})
 
+    def pr_for_branch(self, branch):
+        """The open PR from this repository's branch: its JSON, or None."""
+        ok, prs = self.api('pulls?state=open&head=%s:%s' % (self.repo.split('/')[0], branch))
+        return prs[0] if ok and isinstance(prs, list) and prs else None
+
     def open_pr(self, branch, title, body):
         return self.api('pulls', 'POST', {'head': branch, 'base': 'main', 'title': title, 'body': body})
 
@@ -197,6 +210,64 @@ def land(zipname, gh, cwd='.', remote='origin', note=''):
     return False, 'PR #%d still not merged after %d rebuilds on main (main moving): %s' % (n, TRIES, why)
 
 
+def call_branch(call):
+    """Pure: a tools-only call's branch, or '' when the call id isn't one."""
+    return 'pm-task-' + call if CALL.fullmatch(call or '') else ''
+
+
+def in_main(sha, cwd, remote='origin'):
+    """main holds this commit (R2: git merge-base --is-ancestor)."""
+    git('fetch', '-q', remote, 'main', cwd=cwd)
+    return bool(sha) and subprocess.run(['git', 'merge-base', '--is-ancestor', sha, remote + '/main'], cwd=cwd, capture_output=True).returncode == 0
+
+
+def outside(paths):
+    """Pure: the paths a tools-only branch may not change (anything not under tools/ or .github/)."""
+    return sorted(p for p in paths if not p.startswith(TOOLING))
+
+
+def land_branch(call, gh, cwd='.', remote='origin'):
+    """A tools-only call's branch, landed on main. -> (landed, line, found): found False when the call left no such branch."""
+    b = call_branch(call)
+    if not b:
+        return False, 'no call id (%r)' % call, False
+    local = subprocess.run(['git', 'rev-parse', '-q', '--verify', 'refs/heads/' + b], cwd=cwd, capture_output=True, text=True)
+    tip = local.stdout.strip() if local.returncode == 0 else ''
+    if not tip:
+        git('fetch', '-q', remote, 'refs/heads/%s:refs/remotes/%s/%s' % (b, remote, b), cwd=cwd, check=False)
+        tip = git('rev-parse', '-q', '--verify', 'refs/remotes/%s/%s' % (remote, b), cwd=cwd, check=False)
+        if not tip:
+            return False, 'no branch %s' % b, False
+    if in_main(tip, cwd, remote):
+        return True, '%s is in main (%s)' % (b, tip), True
+    base = git('merge-base', remote + '/main', tip, cwd=cwd)
+    changed = changes(base, tip, cwd)
+    if not changed:
+        return False, 'the branch %s changes nothing' % b, True
+    bad = outside(changed)
+    if bad:
+        return False, 'the branch %s changes %s, outside tools/ and .github/: a site file goes through a release (send.py)' % (b, ', '.join(bad[:5])), True
+    git('push', '-q', remote, '%s:refs/heads/%s' % (tip, b), cwd=cwd)
+    pr = gh.pr_for_branch(b)
+    if pr is None:
+        ok, pr = gh.open_pr(b, 'Tooling %s' % b, 'Repository tooling only (%s), landed by tools/pm-task/land.py with no site release (#1136; decisions/0182 §2.1–2.2).'
+                            % ', '.join(sorted(changed)[:12]) + '\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)')
+        if not ok:
+            return False, 'the PR for branch %s could not be opened: %s' % (b, str(pr.get('message', ''))[:200]), True
+    n = pr['number']
+    cur = gh.pr(n)
+    if cur.get('state') == 'closed' and not cur.get('merged'):
+        return False, 'PR #%d was closed without merging' % n, True
+    if cur.get('mergeable') is False:
+        return False, 'PR #%d does not merge with main (tooling is never rebuilt by guess: apply it again on main)' % n, True
+    ok, res = gh.merge(n, cur.get('head', {}).get('sha', '') or tip)
+    if not (ok and res.get('merged')):
+        return False, 'PR #%d was not merged: %s' % (n, str(res.get('message', res))[:200]), True
+    if not in_main(tip, cwd, remote):
+        return False, 'PR #%d merged but main does not hold %s' % (n, tip), True
+    return True, '%s is in main (%s, PR #%d)' % (b, tip, n), True
+
+
 def call_zip(moves, who):
     """Pure: the zip the call named on its ticket (its last 'release' move in releases/queue-moves.json), or ''."""
     z = ''
@@ -234,9 +305,18 @@ def main(argv=None):
     if a.from_call:
         z = call_zip(main_moves('.'), os.environ.get('AS', ''))
         if not z:
-            print('Nothing to land: this call named no zip on its ticket.')
-            out(zip='', landed='', why='no zip named on the ticket')
-            return 0
+            # #1136: a tools-only call names no zip; its branch pm-task-<call> is landed instead, when there is one
+            try:
+                ok, line, found = land_branch(os.environ.get('CALL', ''), GH(a.repo))
+            except (RuntimeError, subprocess.CalledProcessError) as e:
+                ok, line, found = False, str(e)[:300], True
+            if not found:
+                print('Nothing to land: this call named no zip on its ticket and left no branch %s.' % (call_branch(os.environ.get('CALL', '')) or 'pm-task-<call>'))
+                out(zip='', landed='', why='no zip named on the ticket')
+                return 0
+            print(('Landed: ' if ok else 'Refused: ') + line)
+            out(zip='', landed='yes' if ok else '', why=line)
+            return 0 if ok else 1
     try:
         ok, line = land(z, GH(a.repo))
     except (RuntimeError, subprocess.CalledProcessError) as e:

@@ -42,7 +42,7 @@ ok(str_contains($pa, "Ticket #7: Foo returns 2\nWhy (its words): It stays down")
 ok(!str_contains($p, 'Why (its words):') && !str_contains($p, "\nSource:"), 'G13: … and nothing when the ticket has neither');
 ok(str_contains(DraftCheck::formatWords(), 'PLAN:') && str_contains(DraftCheck::formatWords(), '<<<<<<< OLD'), 'the format is told');
 foreach ([['build_brief', '', 'a Brief'], ['done_when', '  ', 'Done when']] as [$k, $v, $m]) { $e = DraftCheck::collect([$k => $v] + $t, ['app/lib/Foo.php']); ok($e['why'] !== '' && str_contains($e['why'], $m) && !$e['retry'] && !$e['files'], "no draft without $m"); }
-ok(str_contains(DraftCheck::collect($t, [])['why'], 'names no file') && str_contains(DraftCheck::collect($t, ['tools/x.py', 'releases/a.json'])['why'], 'names no file'), 'no draft with no site file in the plan');
+ok(str_contains(DraftCheck::collect($t, [])['why'], 'names no file') && str_contains(DraftCheck::collect($t, ['workers/x.py', 'releases/a.json'])['why'], 'names no file'), 'no draft with no site file (and no repository tooling: #1136) in the plan');
 $room = DraftCheck::room();
 ok($room === 1000000 - 8000 && DraftCheck::DRAFT_MODEL === 'claude-sonnet-5-5', 'a draft\'s room is its model\'s context window (1M tokens, the Models API) less its answer\'s 8000 tokens, counted in bytes (a token is at least a byte)');
 $files['app/admin/mid.php'] = "<?php\n" . str_repeat("// a 400 KB file, larger than the old 160 KB gate ...........................\n", 5000);

@@ -43,9 +43,14 @@ class PlanMoves(unittest.TestCase):
         self.assertNotIn('scope', run('plan', '372', '--brief', 'Only the brief.'))
 
     def test_refusals(self):
-        for argv in (['plan', '372'], ['plan', '372', '--scope', 'tools/x.py'], ['plan', '372', '--brief', '  '], ['plan', '999', '--scope', 'app/lib/A.php']):
+        for argv in (['plan', '372'], ['plan', '372', '--scope', 'workers/x.py'], ['plan', '372', '--brief', '  '], ['plan', '999', '--scope', 'app/lib/A.php']):
             with self.assertRaises(SystemExit, msg=argv):
                 run(*argv)
+
+    def test_tools_only_scope(self):
+        # #1136 (decisions/0182 §2.1–2.2, note of 2026-12-11): a fix to the repository's own tooling names its tools/ or .github/ files
+        m = run('plan', '372', '--scope', 'tools/pm-task/land.py, .github/workflows/pm-task.yml')
+        self.assertEqual(m['scope'], 'tools/pm-task/land.py, .github/workflows/pm-task.yml')
 
 
 if __name__ == '__main__':

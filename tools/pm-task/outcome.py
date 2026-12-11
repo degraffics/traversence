@@ -9,6 +9,9 @@ It never retries: a failure is posted once, and the site turns it into an incide
 #628 (2026-12-10): an apply is "done" only when its zip reached main (releases/inbox/<zip> in main's history; land.py lands it):
 call 21-261210163003 said done with PR #2175 unmerged. An apply that apply_draft.py refused only because the draft's fingerprint
 no longer matches the live file is "stale": the site redrafts it on the live copy (DraftCheck::onStaleApply), no failure counted.
+#1136 (decisions/0182 §2.1–2.2, note of 2026-12-11): a tools-only apply names no zip; it is "done" only when main holds the commit of
+its branch pm-task-<call> (land.py's line, checked here against main again), and its line then ends "landed on main with no site
+release (<commit>)", which the site reads (DraftCheck::LANDED) and checks itself before it counts.
 Help plan G17: a scope or collect call that recorded its one question ends "RESULT: question", posted "asked": its result, neither a
 failure nor a help request (TaskCall::onAsked); the role the question names answers it.
 """
@@ -112,10 +115,23 @@ def note(call, status, line, url):
     return ('Task call %s: %s · %s · run: %s' % (call, status, re.sub(r'\s+', ' ', line).strip(), url))[:4000]
 
 
-def truth(kind, status, line, zipname, sha, why=''):
-    """Pure: an apply is done only when its zip reached main; else failed, with why (#628: call 21-261210163003, PR #2175)."""
+LANDED = re.compile(r'^(pm-task-\d{1,9}-\d{12}) is in main \(([0-9a-f]{40})\b')
+
+
+def tools_commit(call, why, in_main):
+    """The commit a tools-only call landed, from land.py's line, only when it is this call's branch and main holds it (in_main(sha)); else ''."""
+    m = LANDED.match(why or '')
+    if not m or m.group(1) != 'pm-task-' + (call or ''):
+        return ''
+    return m.group(2) if in_main(m.group(2)) else ''
+
+
+def truth(kind, status, line, zipname, sha, why='', commit=''):
+    """Pure: an apply is done only when its zip reached main, or (tools-only, no zip) its commit did; else failed, with why (#628: call 21-261210163003, PR #2175)."""
     if kind != 'apply' or status != 'done':
         return status, line
+    if not zipname and commit:
+        return 'done', '%s · landed on main with no site release (%s)' % (line, commit)
     if not zipname:
         return 'failed', 'the session said pass but named no zip on the ticket (queue.py release): nothing reached releases/inbox · ' + line
     if not sha:
@@ -131,11 +147,11 @@ def unlanded(kind, status, line, zipname, sha, why=''):
     return status, '%s · %s is not in releases/inbox on main (%s)' % (line, zipname, why or 'its PR not merged')
 
 
-def post_argv(env, landed=None):
-    """landed: (zip, sha on main) for an apply, read from main by post; None reads nothing (a test, or not an apply)."""
+def post_argv(env, landed=None, commit=''):
+    """landed: (zip, sha on main) for an apply, read from main by post; None reads nothing (a test, or not an apply). commit: a tools-only call's commit on main."""
     status, line = final(env.get('JOB_RESULT', ''), env.get('STATUS', ''), env.get('LINE', ''))
     if landed is not None:
-        status, line = truth(env.get('KIND', ''), status, line, landed[0], landed[1], env.get('LAND_WHY', ''))
+        status, line = truth(env.get('KIND', ''), status, line, landed[0], landed[1], env.get('LAND_WHY', ''), commit)
         status, line = unlanded(env.get('KIND', ''), status, line, landed[0], landed[1], env.get('LAND_WHY', ''))
     return ['python3', 'tools/page-audit/queue.py', 'record', env['TICKET'], 'outcome', '--as', env['AS'],
             '--note', note(env['CALL'], status, line, env.get('RUN_URL', ''))]
@@ -175,14 +191,17 @@ def main(argv):
         if check(dict(os.environ, KIND='apply', MAX_TURNS='1', MINUTES='1')):
             sys.exit('Refused: no ticket or call to post to.')
         landed = None
+        commit = ''
         if os.environ.get('KIND') == 'apply':
             try:
                 z = land.call_zip(land.main_moves('.'), os.environ.get('AS', ''))
                 landed = (z, land.on_main(z, '.') if z else '')
+                if not z:   # #1136: a tools-only call: land.py's line, and main read again here
+                    commit = tools_commit(os.environ.get('CALL', ''), os.environ.get('LAND_WHY', ''), lambda s: land.in_main(s, '.'))
             except (RuntimeError, OSError) as e:
                 landed = ('', '')
                 os.environ['LAND_WHY'] = 'main unreadable: %s' % e
-        return subprocess.call(post_argv(os.environ, landed))
+        return subprocess.call(post_argv(os.environ, landed, commit))
     sys.exit(__doc__)
 
 
