@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 983,
-   "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "n": 8465,
-   "at": "2026-12-11T17:59:09Z"
-  },
-  {
    "id": 984,
    "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
@@ -3753,7 +3746,18 @@
    },
    "n": 8864,
    "at": "2026-12-11T18:49:02Z"
+  },
+  {
+   "session": "PM task call (10-261211184626)",
+   "id": 10,
+   "record": {
+    "kind": "question",
+    "body": "Split the ticket / widen the scope rule: #10's fix is workers/crawler/crawler.py::load_batch only (wrap site_call's RuntimeError 'said 503' in a wait-and-resend loop like GEOFABRIK_WAITS 30/90/180 s; same batch number so resend is safe; test workers/crawler/tests/test_load_batch_503.py). queue.py plan refuses workers/ paths (accepts only app/, website/, trvgo/, tools/, .github/). Who decides: Project Manager (Tier 2) - allow workers/ in a tools-only scope or apply it by another lane.",
+    "role": "PM task call"
+   },
+   "n": 8865,
+   "at": "2026-12-11T18:49:05Z"
   }
  ],
- "last_n": 8864
+ "last_n": 8865
 }
