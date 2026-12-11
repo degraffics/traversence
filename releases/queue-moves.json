@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (699-261211185008)",
-   "id": 699,
-   "scope": "app/lib/TaskCall.php, app/lib/ReleaseWatch.php, app/data/rules.json",
-   "build_brief": "Part 1 of 0182 builds 4/5 (site side). app/data/rules.json (new): the rules as [id, words, source, kinds] seeded from TaskCall::RULES, plus 'check' (the test that enforces it, or '' = ticket needed). app/lib/TaskCall.php: rules(kind) reads rules.json (falls back to RULES if missing/invalid), scoped by kind; briefFrom uses it for section 3; new ruleGaps() lists rules with no check. app/lib/ReleaseWatch.php::onLive: on the Live event also run the delivery verify and the release-live claim return (what checkout.py release-live does), recorded on the ticket; failure recorded, no retry loop (0182 2.4). Tests (apply session adds): tools/pm-task/test_rules_json.py (rules.json schema, every RULES id present) and a task-call-test.php case for scoped briefs. Follow-ups, own releases: (a) tools-only: tools/page-audit/rules_gen.py generating rules.json from CLAUDE.md+decisions, and send.py reading it; (b) Tier 4 reviews as batch jobs (TeamRunner/BatchRun); (c) build 7: retire session manager, open items to tickets (handoffs/session-manager.md). Q: mirror files checked: TaskCall.php, ReleaseWatch.php, PmCommand.php.",
-   "n": 8988,
-   "at": "2026-12-11T18:53:13Z"
-  },
-  {
    "session": "PM task call (265-261211185014)",
    "id": 265,
    "record": {
@@ -4421,7 +4413,19 @@
    },
    "n": 9387,
    "at": "2026-12-11T19:51:51Z"
+  },
+  {
+   "session": "PM task call (193-261211195001)",
+   "id": 193,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "changes",
+    "note": "Legibility fine (contrast and 13.5px body ok), headings and labels clear. Words: replace hex fingerprint and Building/Planning with plain terms; state 4's 'no \"Jason, date\" line' is a format hint, say 'no recorded ruling by the Founder' and link the note; use 'the Founder' consistently (state 1 says Jason's in its label, Founder in body)."
+   },
+   "n": 9388,
+   "at": "2026-12-11T19:51:53Z"
   }
  ],
- "last_n": 9387
+ "last_n": 9388
 }
