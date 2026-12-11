@@ -3,14 +3,6 @@
   {
    "session": "PM task call (696-261211142509)",
    "id": 696,
-   "scope": "app/lib/TeamRoster.php, app/lib/SiteHealth.php, app/lib/TaskCall.php, app/lib/Releases.php, app/admin/control-console.php",
-   "build_brief": "Lanes match G1/V12: it-manager is read-only (RETIRED_LANES already maps it to release-qa-lead), so no code sets it on a new ticket. TeamRoster.php::lane: audit tickets return release-qa-lead, not it-manager. SiteHealth.php: LANE const and laneFor fallback become release-qa-lead. TaskCall.php (reader-fault ticket, ~l.866): setLane release-qa-lead. Releases.php (before-and-after ticket, ~l.2030): UPDATE lane = 'release-qa-lead'. control-console.php: TV_WQ_LANE_AREA/lane label keep it-manager only to display old tickets; new lanes never offered. Test the apply session adds: tools/team-tests lane test that no new audit, site-health, reader-fault or before-after ticket gets it-manager, and RETIRED_LANES re-lanes old ones. Follow-ups, no site file: incidents #272, #276, #277, #278 closed with corrections recorded; the CEO brief's 0179 cite for in-tier data fixes (not found in app/lib; the Project Manager must locate the brief text or ticket it as a decision/doc change); 0180 appendix already marked superseded.",
-   "n": 7008,
-   "at": "2026-12-11T14:28:39Z"
-  },
-  {
-   "session": "PM task call (696-261211142509)",
-   "id": 696,
    "record": {
     "kind": "result",
     "body": "Scope and brief set (5 site files). CEO brief source not found in live mirror; left as follow-up.",
@@ -4192,7 +4184,18 @@
    },
    "n": 7407,
    "at": "2026-12-11T14:46:45Z"
+  },
+  {
+   "session": "PM task call (1107-261211144502)",
+   "id": 1107,
+   "record": {
+    "kind": "question",
+    "body": "Design: nothing to draw: Done when ('Its alarm clears and is not raised again for a day; the ticket closes by itself') fixes the Vector index job (vectors_tick.php / Scheduler), and changes no page a person sees; /admin/config/control already shows alarms. The Project Manager decides (queue.py design 1107 notpage --note \u2026)",
+    "role": "PM task call"
+   },
+   "n": 7408,
+   "at": "2026-12-11T14:46:48Z"
   }
  ],
- "last_n": 7407
+ "last_n": 7408
 }
