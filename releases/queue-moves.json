@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (933-261211022503)",
-   "id": 933,
-   "goal": "Jan 1 launch standard (R5): the Marketplace's four sections are all named, as Jason ruled 2026-11-27 (decisions/0135 note 'the Marketplace's four sections'; decisions/0181 Marketplace note). Serves the revenue goal: Shops and Aftermarket are where listings and sales happen.",
-   "n": 6108,
-   "at": "2026-12-11T02:28:31Z"
-  },
-  {
    "session": "PM task call (827-261211022508)",
    "id": 827,
    "record": {
@@ -4105,7 +4098,15 @@
    "build_brief": "TeamRunner::applies (privacy step, line ~815): also skip tickets whose source starts with PM_SOURCE (an Unstick ticket gets no privacy check). TeamRunner::stallFor (~1855): also return null for PRIVACY_SOURCE tickets, so a check ticket never gets an Unstick. TeamRunner::accept (~2829): before opening a check ticket, return without one when the ticket's source is PM_SOURCE or PRIVACY_SOURCE (inherits the parent's gate; no new design run). QueueReview::consolidate: when the old ticket is a PM_SOURCE/PRIVACY_SOURCE meta ticket, accept a root-resolving call (walk source '#N)' to the first non-meta ticket) so the PM can fold each chain into its root with Undo (unconsolidate already exists); no new tickets opened for it. The 196-ticket cleanup itself is a PM run of consolidate, not code. Test the apply session adds: tools/queue-review-tests/test_meta_chain.py (a PM-source ticket gets no privacy check, a privacy ticket no stall, chain resolves to root, unconsolidate restores). Follow-up: none.",
    "n": 6507,
    "at": "2026-12-11T02:40:53Z"
+  },
+  {
+   "session": "PM task call (944-261211023538)",
+   "id": 944,
+   "scope": "app/lib/Billing.php::trial,pilotTrialWhyNot,chamberGrant,chamberGrantCount, app/lib/Promotions.php, app/admin/tools.php, app/lib/Claims.php",
+   "build_brief": "Billing::trial: during the pilot refuse any plan above Core (0034 'Core only'), unless it is a chamber grant; new Billing::pilotTrialWhyNot(plan,type,id) returns the reason, one place for the rule. New Billing::chamberGrant(pdo,by,listing,reviewDate,aiCap): Cornerstone comped grant, refuses a 4th chamber in the pilot zone (new chamberGrantCount counts live ones), requires a review date and AI credits capped to E1; recorded on the subscription row (grant source, review date). Promotions.php save: a trial promo may name Core only. tools.php trial action (line ~528): offer Core only; add a chamber-grant action calling chamberGrant (staff, with Undo not needed). Claims.php:775 claim trial: clamp to Core. api/plans.php and admin/ecommerce.php call Billing::trial so are covered by the guard (no edit). Gap: no subscription-grant table found in the mirror (0035 fields not built), so grant source/review date go on subscriptions via a guarded migration (app/migrations, new file, added by the draft if a column is missing). Follow-up: Founder review-date reminder. Test the apply session adds: tools/billing-tests/test_pilot_core_trials.py (non-Core trial refused, 3 chamber cap, review date and AI cap required, no real money: R29).",
+   "n": 6508,
+   "at": "2026-12-11T02:40:55Z"
   }
  ],
- "last_n": 6507
+ "last_n": 6508
 }
