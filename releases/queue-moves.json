@@ -3,14 +3,6 @@
   {
    "session": "PM task call (986-261211142505)",
    "id": 986,
-   "scope": "app/lib/Domains.php::tick,check, app/lib/AccountDomains.php::tick, app/scripts/domains_tick.php, app/lib/Thresholds.php",
-   "build_brief": "Answer to the draft's question: yes, Thresholds.php is in scope; add GATES keys domains_tick_budget_s (number, default 480, 30-900, s) and domains_call_timeout_s (number, default 10, 3-25, s) beside draft_max_files, text 'Tier 4 to confirm'.\nDomains.php::tick: time budget from Thresholds, ORDER BY last_check_at oldest first, skip a domain whose check errored within the hour, expose static $lastRun; one failure never ends the loop.\nDomains.php::check: Fly call timeout from Thresholds (connect 5s); on transient lookup/Fly error keep status and last_ok_at, record last_error and last_check_at only; the 3-day grace stays.\nAccountDomains.php::tick: each part (renewals, expiry, transfer checks, Wallet::tick, email checks) in its own try/catch; no renewal logic change (R29).\ndomains_tick.php: wrap AccountDomains::tick in try/catch; print checked/stopped/carried; a cut-short run ends ok.\nScheduler.php unchanged. Test: apply session adds tools test (e.g. tools/domains-tests/test_domains_tick_budget.py) for budget stop, ordering, error-skip, live domain not flipped on Fly error. Follow-up: time budget for AccountDomains::tick's own parts.",
-   "n": 6949,
-   "at": "2026-12-11T14:26:57Z"
-  },
-  {
-   "session": "PM task call (986-261211142505)",
-   "id": 986,
    "record": {
     "kind": "files",
     "body": "app/lib/Domains.php, app/lib/AccountDomains.php, app/scripts/domains_tick.php, app/lib/Thresholds.php",
@@ -4189,7 +4181,18 @@
    },
    "n": 7348,
    "at": "2026-12-11T14:44:38Z"
+  },
+  {
+   "session": "PM task call (1085-261211144014)",
+   "id": 1085,
+   "record": {
+    "kind": "question",
+    "body": "Goal missing: which Launch Checklist item, live harm, revenue goal or money does the Releases-alarm flap serve (R5)? Its duty is not live harm (ControlRegister::DUTIES page/search/payments/database); no set decision names it. Also the ticket names no release and the queue has no record of task #920's release. Project Manager to name the goal and the release (Tier 3/4 in its lane).",
+    "role": "PM task call"
+   },
+   "n": 7349,
+   "at": "2026-12-11T14:44:39Z"
   }
  ],
- "last_n": 7348
+ "last_n": 7349
 }
