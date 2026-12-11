@@ -4,17 +4,6 @@
    "session": "PM task call (710-261211005502)",
    "id": 710,
    "record": {
-    "kind": "question",
-    "body": "R5 (CLAUDE.md; decisions/0181 note 2026-12-03): until the Launch Checklist is complete a ticket must name a checklist item, a live harm, the revenue goal or money it protects. #710 (New badge, entered time, sort by newest on the Work queue) names none, and its goal 'a Work queue that tells the truth' is not a set checklist item. Which role (CEO / Project Manager, Tier 3-4) decides: does it tick a Launch Checklist item or count as a live harm (Jason, 2026-12-04: 'no way to see when a new work item has been entered'), or is it logged, not built, until the checklist is complete? Set: Work queue page is /admin/config/work-queue per 0182 \u00a72.6 and the Control Board Development page per 0171; 0182 \u00a72.7 says the PM reconciles each ticket's stage.",
-    "role": "PM task call"
-   },
-   "n": 4883,
-   "at": "2026-12-11T00:56:24Z"
-  },
-  {
-   "session": "PM task call (710-261211005502)",
-   "id": 710,
-   "record": {
     "kind": "result",
     "body": "Searched decisions/, faq.md, handoffs/ for New badge/entered time/sort newest on the queue: no decision sets it. Attached 0171, 0182. Goal not mapped to a checklist item: question recorded.",
     "role": "PM task call"
@@ -4232,7 +4221,18 @@
    "build_brief": "Model: the Decisions section (adrs/adrAttach/adrKeep/qadr*). No earlier draft.\nGaugeTasks.php: ensure() adds control_gauge_task_docs (task_id, path, at, who, removed_at, removed_by); new docs(), docAttach(path), docKeep(keep[]) beside the adr ones; only repo .md under handoffs/, research/, design/ (no ..), must exist via DocsRepo::raw, attached once; attach/detach logged 'Task #n document <path> attached/detached' (History).\ncontrol-console.php: task page gets a Documents section beside Decisions (~l.1616): path, link ?wqdoc=<path> data-peek-frame, Attach a document, pen to detach; new tv_cb_wq_doc() beside tv_cb_wq_page, routed from ?wqdoc= (~l.2433), renders DocsRepo::html(DocsRepo::raw(path)) after the same path check.\nwebsite/admin/api.php: qdoc, qdockeep, qdocfind (max 15) added to the qadr action list and handlers, same Access.\nwebsite/js/admin-control.js: docadd/docpick/dockeep handlers copied from the adr ones.\nTest the apply session adds under tools/: attach once, bad path refused, detach in History, 390 layout.\nFollow-up: docs outside those folders.",
    "n": 5282,
    "at": "2026-12-11T01:58:52Z"
+  },
+  {
+   "session": "PM task call (910-261211015505)",
+   "id": 910,
+   "adrs": [
+    "0058",
+    "0180",
+    "0182"
+   ],
+   "n": 5283,
+   "at": "2026-12-11T01:58:56Z"
   }
  ],
- "last_n": 5282
+ "last_n": 5283
 }
