@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 972,
-   "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "n": 8454,
-   "at": "2026-12-11T17:59:09Z"
-  },
-  {
    "id": 973,
    "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
@@ -3706,7 +3699,19 @@
    "build_brief": "Only two list items touch site files; the rest are Jason's steps (S3 bucket, AWS key, .env, GitHub branches, _moved_* drop needing his OK, Control Board name lists) or need their own tickets. 1) website/user/api/notices.php: delete it through the sync's delete path; git grep on the mirror finds no caller (only itself). 2) website/admin/settings.php: remove the 'Default place' row (line ~164, DEFAULT_GEO_HUB_SLUG) if grep of app/ and website/ shows nothing else reads that env; otherwise keep it and record why. Follow-ups, not in this release: tickets for the _moved_npi_orgs/_moved_irs_orgs drop (migration, Jason's OK, none in code), S3 bucket purge/AWS key narrowing, merged-branch cleanup, unused-names list. Visual fixes list is done (#153,#158,#159). Test the apply session adds: a test under tools/ asserting notices.php is gone and no file references it, and the settings page has no Default place row.",
    "n": 8853,
    "at": "2026-12-11T18:48:41Z"
+  },
+  {
+   "session": "PM task call (687-261211184510)",
+   "id": 687,
+   "record": {
+    "kind": "end",
+    "body": "No scope set: words name no file; question recorded",
+    "role": "PM task call",
+    "cost_usd": 0.6
+   },
+   "n": 8854,
+   "at": "2026-12-11T18:48:43Z"
   }
  ],
- "last_n": 8853
+ "last_n": 8854
 }
