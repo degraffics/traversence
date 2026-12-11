@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (699-261211185008)",
-   "id": 699,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 699-261211185008: done \u00b7 scope (TaskCall.php, ReleaseWatch.php, new app/data/rules.json) and build brief recorded via queue.py plan; the files record did not land (cost $0.18) (limit five_hour allowed, resets 2026-12-11T22:50:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48851656937",
-    "role": "PM task call"
-   },
-   "n": 9050,
-   "at": "2026-12-11T18:55:18Z"
-  },
-  {
    "session": "PM task call (1165-261211185302)",
    "id": 1165,
    "goal": "Protects the money already paid for the 22 batch answers (R5: money it protects; Jason 2026-12-10, #628 move 1990 (3)) by confirming task #603's data fix is reviewed at Tier 4 (decisions/0180 \u00a74: data, CIO with CTO) before it goes live; spends nothing (R29).",
@@ -4416,7 +4405,18 @@
    "build_brief": "Tooling-only (no site file); Done-when is site-audit/stray-pages.md; no new check (R5). tools/page-audit/stray-pages.py (--mirror traverse-3way-sync, --docs): import routes-check.py via importlib (hyphenated name) and reuse routes_named() (pages.md addresses), MENUS (app/ui/section-rails.php, admin/manifests.php, header.php, footer.php, routes.php) and REWRITE. main(): flags = missing (pages.md not on mirror), unlisted (on mirror, in neither pages.md nor archive.md), archived-in-menu (archive.md Archived rows whose file or address is named in a MENUS file), removed-but-reachable (archive.md Removed rows whose file still exists under sync-storage/sync-app), dead menu/rail links (hrefs in MENUS files and website nav that match no page file, R26). read_archive(): parses archive.md tables for address, file, status. Writes site-audit/stray-pages.md: header cites 0145 \u00a71a, mirror commit (git -C mirror rev-parse HEAD) and date; one table per flag, rows address + file + flag + suggested settle (live, archive or remove), 'None' when empty. Answers the draft's questions: formats are in routes-check.py (pages.md first-column backticked '/path' cells, status last cell). Test tools/page-audit/test_stray_pages.py (apply session adds): fixture mirror and docs in a temp dir, one row per flag, an empty-flag 'None' case, and archive.md parsing. Follow-up: fixing/archiving the pages found is a later ticket (part 2 of #198).",
    "n": 9449,
    "at": "2026-12-11T19:57:21Z"
+  },
+  {
+   "session": "PM task call (265-261211195507)",
+   "id": 265,
+   "record": {
+    "kind": "files",
+    "body": "tools/page-audit/stray-pages.py, tools/page-audit/test_stray_pages.py",
+    "role": "PM task call"
+   },
+   "n": 9450,
+   "at": "2026-12-11T19:57:25Z"
   }
  ],
- "last_n": 9449
+ "last_n": 9450
 }
