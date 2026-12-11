@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (740-261211020011)",
-   "id": 740,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 740-261211020011: asked \u00b7 Which Launch Checklist item does #740 tick, or is it ruled a live harm? Also, decisions/0145 \u00a75 step 5 runs the full audit before live; scope-only checks with the audit after live exist only as a direction (handoffs/ceo-2026-12-03.md, move 106), not in a decision. Should 0145 change? (cost $0.13) (limit five_hour allowed, resets 2026-12-11T05:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48694660515",
-    "role": "PM task call"
-   },
-   "n": 5432,
-   "at": "2026-12-11T02:04:39Z"
-  },
-  {
    "session": "PM task call (1049-261211020016)",
    "id": 1049,
    "record": {
@@ -4174,7 +4163,18 @@
    "build_brief": "Cause to fix: domains_tick (Scheduler::JOBS, 15min, late after 60) does all work serially in one run: up to 100 DNS+Fly certificate checks (Domains::tick), then renewals, then AccountDomains::tick (verifyTick, Name.com calls, hourly transfer checks, Wallet::tick); one slow outside call overruns the slot and the run goes late or stops, raising the alarm repeatedly.\n- Domains.php::tick: give the run a time budget (stop starting new checks after ~8 min; carry the rest, oldest last_check_at first via ORDER BY); skip a domain whose last check errored within the hour; never let one failure end the loop.\n- Domains.php::check: cap each lookup/certificate call (short timeouts); on a transient lookup or Fly error keep status and last_ok_at, record last_error, never flip a live domain (the 3-day grace stays).\n- AccountDomains.php::tick, verifyTick: wrap each part in its own try/catch so a Name.com failure doesn't stop the later parts; same budget; no real-money change (R29, renewals untouched).\n- scripts/domains_tick.php: print one final line saying checked/stopped/carried over, so the run's note shows true state; a run cut by its budget ends ok, not failed.\nTest the apply session adds: a tools/ test for the budget, ordering and error isolation in tick (mock DNS/Fly throwing and slow). Not settled here: the Scheduler 'late after' value and alarm rules (0171 \u00a77); follow-up if the run is still long after this.",
    "n": 5831,
    "at": "2026-12-11T02:17:53Z"
+  },
+  {
+   "session": "PM task call (1049-261211021535)",
+   "id": 1049,
+   "record": {
+    "kind": "start",
+    "body": "plan step",
+    "role": "PM task call"
+   },
+   "n": 5832,
+   "at": "2026-12-11T02:17:55Z"
   }
  ],
- "last_n": 5831
+ "last_n": 5832
 }
