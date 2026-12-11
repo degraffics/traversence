@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#848 Alarm: Find it and guide drafts (job)</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--el:#334155;--bd:#475569;--tx:#f8fafc;--t2:#94a3b8;--green:#34d399;--gbg:rgba(52,211,153,.15);--amber:#fbbf24;--abg:rgba(251,191,36,.15);--red:#f87171;--rbg:rgba(248,113,113,.15);--blue:#38bdf8;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--tx);font-family:var(--sans);line-height:1.5}
+.top{background:var(--card);border-bottom:1px solid var(--bd);padding:.7rem 1rem;font-weight:600}.top small{color:var(--t2);font-weight:400;margin-left:.5rem}
+main{max-width:1100px;margin:0 auto;padding:1rem;display:grid;gap:1.5rem}
+h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--t2);margin-bottom:.5rem}
+.state{display:grid;gap:.5rem}
+.card{background:var(--card);border:1px solid var(--el);border-radius:.5rem;padding:1rem;display:grid;gap:.6rem}
+.chg{outline:2px dashed var(--blue);outline-offset:4px;position:relative}
+.lbl{display:inline-block;background:var(--blue);color:#0f172a;font-size:.72rem;font-weight:700;padding:.1rem .5rem;border-radius:.25rem;margin-bottom:.4rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.pill{font-size:.72rem;font-weight:700;padding:.1rem .55rem;border-radius:999px}
+.p-a{background:var(--abg);color:var(--amber)}.p-r{background:var(--rbg);color:var(--red)}.p-g{background:var(--gbg);color:var(--green)}
+.name{font-weight:600}.m{color:var(--t2);font-size:.85rem}code{font-family:var(--mono);font-size:.8rem;background:var(--el);padding:0 .3rem;border-radius:.2rem}
+.spark{display:flex;gap:3px;align-items:flex-end;height:28px}.spark i{width:10px;border-radius:2px;background:var(--green)}.spark i.r{background:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:.4rem;background:var(--el);color:var(--tx);border:1px solid var(--bd);border-radius:.4rem;padding:.4rem .8rem;font-size:.85rem}
+.ic{width:30px;height:30px;border-radius:50%;background:var(--el);display:inline-flex;align-items:center;justify-content:center}
+.ic svg,.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.lk{color:var(--blue);text-decoration:underline}.dis{opacity:.45;cursor:not-allowed}.steps{list-style:none;display:grid;gap:.3rem;font-size:.85rem}.steps li:before{content:"✓ ";color:var(--green)}.steps li.n:before{content:"○ ";color:var(--t2)}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+@media(max-width:767px){main{padding:.5rem 0}.cols{grid-template-columns:1fr}.card{border-radius:.5rem;margin:0 3px}h2{padding:0 .75rem}.state{gap:.5rem}.row{padding:0}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ck" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="rf" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></symbol>
+<symbol id="mr" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol></defs></svg>
+<div class="top">System Control Board<small>/admin/config/control · sample data</small></div>
+<main>
+<section class="state"><h2>1 · Keeps failing and recovering: alerted 4 times in the last day</h2>
+<div class="card chg"><span class="lbl">Change: the alarm shows why it keeps failing and its one ticket</span>
+<div class="row"><span class="name">Find it and guide drafts <code>guide_finds_tick</code></span><span class="pill p-a">Warning · keeps failing and recovering</span></div>
+<div class="spark" title="Last 24 hours" role="img" aria-label="Last 24 hours: red bars are alarm hours, green bars are fine"><i style="height:10px"></i><i style="height:10px"></i><i class="r" style="height:28px"></i><i style="height:10px"></i><i class="r" style="height:28px"></i><i style="height:10px"></i><i class="r" style="height:28px"></i><i style="height:10px"></i><i class="r" style="height:28px"></i><i style="height:10px"></i></div>
+<p class="m">Took longer than its 60-second limit 4 times in 24 h and recovered by itself in between (4 or more counts as keeps failing and recovering). Cause on the last run: the draft step waited on Claude after the find step finished.</p>
+<p class="m"><a href="#" class="lk">Task #848</a> is open for its owner; it closes by itself once the alarm has cleared and stays clear for a day.</p>
+<p class="m">Legend: red = alarm hour, green = fine; one bar per hour, last 24 h.</p>
+<div class="row"><span class="m">Next check in 15 min</span><span><span class="ic" title="Check and start again"><svg><use href="#rf"/></svg></span> <span class="ic" title="More: open Task #848 · See the run log · Mute for 1 hour"><svg><use href="#mr"/></svg></span></span></div></div></section>
+
+<section class="state"><h2>2 · Recovery: cleared, counting the quiet day</h2>
+<div class="card chg"><span class="lbl">Change: it is not alerted again for a day</span>
+<div class="row"><span class="name">Find it and guide drafts <code>guide_finds_tick</code></span><span class="pill p-g">Cleared · quiet 9 h of 24 h</span></div>
+<div class="spark"><i style="height:10px"></i><i style="height:10px"></i><i style="height:10px"></i><i style="height:10px"></i><i style="height:10px"></i><i style="height:10px"></i><i style="height:10px"></i><i style="height:10px"></i><i style="height:10px"></i><i style="height:10px"></i></div>
+<ul class="steps"><li>Last run finished in 38 s, inside its window</li><li>Alarm cleared at 2:10 pm</li><li class="n">Quiet for a day: 15 h to go, then #848 closes by itself</li></ul>
+<p class="m">If it is alerted again, the day starts over and <a href="#" class="lk">Task #848</a> stays open. No action is needed from you: the system is only counting.</p></div></section>
+
+<section class="state"><h2>3 · Done: the ticket closed itself</h2>
+<div class="card chg"><span class="lbl">Change: closed with no person's step</span>
+<div class="row"><span class="name">Find it and guide drafts <code>guide_finds_tick</code></span><span class="pill p-g">Running</span></div>
+<p class="m"><a href="#" class="lk">Task #848</a> closed by the system: its alarm cleared and has not been alerted in 24 hours (0 alerts). Logged in the control logbook.</p></div></section>
+
+<section class="state"><h2>4 · Failure: still down</h2>
+<div class="card chg"><span class="lbl">Change: stays down, ticket updated, no Founder email</span>
+<div class="row"><span class="name">Find it and guide drafts <code>guide_finds_tick</code></span><span class="pill p-r">Down · stays down</span></div>
+<p class="m">Last 3 runs stopped by the monthly AI spending limit. The job is held until the limit resets; <a href="#" class="lk">Task #848</a> is updated, not repeated. Nothing visitors see is affected (guide drafts wait).</p>
+<div class="row"><span class="m">Held until the monthly limit resets</span><span class="btn dis" title="Not available: the job is held until the monthly AI spending limit resets"><svg><use href="#rf"/></svg>Check and start again</span></div><p class="m">Greyed: it can be run again once the monthly limit resets.</p></div></section>
+
+<section class="state"><h2>5 · Empty: no alarm</h2>
+<div class="card chg"><span class="lbl">Change: its row leaves the alarm list</span><p class="m">No alarms for Find it and guide drafts. Last run finished 6 min ago.</p></div></section>
+</main></body></html>
