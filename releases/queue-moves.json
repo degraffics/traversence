@@ -4,17 +4,6 @@
    "session": "PM task call (264-261211184628)",
    "id": 264,
    "record": {
-    "kind": "result",
-    "body": "Scope and brief set (tools-only)",
-    "role": "PM task call"
-   },
-   "n": 8888,
-   "at": "2026-12-11T18:49:46Z"
-  },
-  {
-   "session": "PM task call (264-261211184628)",
-   "id": 264,
-   "record": {
     "kind": "end",
     "body": "done",
     "role": "PM task call",
@@ -4412,7 +4401,18 @@
    },
    "n": 9287,
    "at": "2026-12-11T19:25:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5j8iRMYt3RpRmKbpdx)",
+   "id": 1136,
+   "record": {
+    "kind": "decision",
+    "body": "Cause: QueueReview::pause skipped tickets exempt at that moment (#618's draft loop) and kept nothing, so #41, #81, #82, #193, #603 ran on once their exemption ended; new tickets (#1159-#1166) were never marked; TeamRunner::draftBatch never checked the review. Fix: the waiting review's words are kept and take effect at the next start (QueueReview::held), the set's earlier 'not paused' moves read from control_gauge_task_git; TaskCall::underReview refuses when unreadable; GaugeTasks::add -> QueueReview::onNew (alarm, Critical and a running parent's loop ticket exempt). #618's exemptions stand while they hold. Sent review-hold-1136-r2.zip (PR #2246, merged 03de0b6); bench proving-set 26/26, review-pause 13/13.",
+    "role": "builder"
+   },
+   "n": 9288,
+   "at": "2026-12-11T19:25:12Z"
   }
  ],
- "last_n": 9287
+ "last_n": 9288
 }
