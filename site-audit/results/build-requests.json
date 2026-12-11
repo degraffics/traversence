@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T02:47:47.072Z",
+ "at": "2026-12-11T02:48:53.493Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -10319,8 +10319,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (862-261211024604)",
-   "returned": "Returned to the queue Dec 11, 02:45 UTC: PM task call (862-261211024228) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:48 UTC: PM task call (862-261211024604) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -10328,9 +10328,34 @@
    "hold": "Still missing: a new mockup with the changes the Editor (26) asked for: Replace internal codes in staff-facing words with plain names: 'W3', 'W1 to W12', 'the master', 'tv_vectors', and 'row …, design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Replace internal codes in staff-facing words with plain names: 'W3', 'W1 to W12', 'the master', 'tv_vectors', and 'row level security' needs a short plain gloss (e.g. 'a setting that lets only our key read the table'). Cite '0164 §5.2' only as a small link, not in the sentence. Small kicker labels (~11px) on tan should be at least 12px and checked for 4.5:1 contrast."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/862/862-261211024604-1280.png design/mockups/862/862-261211024604-390.png design/mockups/862/862-261211024604.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 862 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/862/862-261211024604-1280.png design/mockups/862/862-261211024604-390.png design/mockups/862/862-261211024604.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 862 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/862/862-261211024604-1280.png design/mockups/862/862-261211024604-390.png design/mockups/862/862-261211024604.html) for the simplicity veto and the brand's voice; record it: queue.py design 862 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/862/862-261211024604-1280.png design/mockups/862/862-261211024604-390.png design/mockups/862/862-261211024604.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 862 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-guest",
+     "name": "Guest advocate (A1)",
+     "ask": "Review the mockup (design/mockups/862/862-261211024604-1280.png design/mockups/862/862-261211024604-390.png design/mockups/862/862-261211024604.html) for the page as a visitor signed out sees it; record it: queue.py design 862 review --role advocate-guest --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/862/862-261211024604-1280.png design/mockups/862/862-261211024604-390.png design/mockups/862/862-261211024604.html) for the admin page as staff see it; record it: queue.py design 862 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -13403,8 +13428,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (975-261211024639)",
-   "returned": "Returned to the queue Dec 11, 02:46 UTC: PM task call (975-261211024343) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:48 UTC: PM task call (975-261211024639) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -13412,29 +13437,19 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/975/975-261211024343-1280.png design/mockups/975/975-261211024343-390.png design/mockups/975/975-261211024343.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 975 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390: brand colours, 0.5rem cards, edge-to-edge at 390, no sideways scroll, SVG icons all good. Change: (1) the page panel is labelled 'folded' but is drawn open; draw the folded state (one 'Ask the PM' bar) and the open state. (2) At 390 the input placeholder is cut off ('give a directi'); shorten it to 'Ask or give a direction'. (3) Ticket panel shows no empty/failure state or chips and is not drawn inside a ticket page; show it in place under the ticket's notices. (4) Source chips are anchors with no target drawn and are under 30px tall; make them 30px-tap links."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/975/975-261211024343-1280.png design/mockups/975/975-261211024343-390.png design/mockups/975/975-261211024343.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 975 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: Voice: remove internal names from the visible line ('QueueDispatch, TeamRunner'); say 'Answers come from the queue's records. Your directions are saved on the ticket.' Replace 'applies it on evidence' with 'The Project Manager will act on it when the checks allow.' Keep 'Nothing was guessed.'"
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/975/975-261211024343-1280.png design/mockups/975/975-261211024343-390.png design/mockups/975/975-261211024343.html) for the simplicity veto and the brand's voice; record it: queue.py design 975 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/975/975-261211024343-1280.png design/mockups/975/975-261211024343-390.png design/mockups/975/975-261211024343.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 975 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/975/975-261211024343-1280.png design/mockups/975/975-261211024343-390.png design/mockups/975/975-261211024343.html) for the admin page as staff see it; record it: queue.py design 975 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Plain words: drop QueueDispatch/TeamRunner and 'on evidence' (jargon). Legibility: source chips and state labels are 12px; raise to 13px minimum. Placeholder truncates at 390. 'Undo' needs a button look and a title saying what it undoes ('Undo this direction'). Headings and contrast (#6b5d49 on cream) are fine."
     }
    ],
    "offered_utc": "",
@@ -15610,8 +15625,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1052-261211024638)",
-   "returned": "Returned to the queue Dec 11, 02:46 UTC: PM task call (1052-261211024418) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:48 UTC: PM task call (1052-261211024638) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -15619,14 +15634,29 @@
    "hold": "Still missing: a new mockup with the changes the Editor (26) asked for: Fix: (1) state 1 shows 6 red bars but says 'Raised 3 times': make the bars match the count or say 'Missed or late runs:…, a new mockup with the changes the Staff Views advocate (A12) asked for: Fix: bars rely on colour alone (red vs green) and carry no times or legend, so staff cannot tell which hours failed. Ad…, design appro",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Fix: (1) state 1 shows 6 red bars but says 'Raised 3 times': make the bars match the count or say 'Missed or late runs: 6; alarm raised 3 times'. (2) Replace jargon: 'Flapping' to 'Keeps failing', 'Raised' to 'Alarm went off'. (3) Add a short legend under the bars: 'Each bar is one hourly run; red = missed or late'. (4) State 2 has an empty gap above the bars; remove it."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/1052/1052-261211024638-1280.png design/mockups/1052/1052-261211024638-390.png design/mockups/1052/1052-261211024638.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1052 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Fix: bars rely on colour alone (red vs green) and carry no times or legend, so staff cannot tell which hours failed. Add a legend and a time label per red bar (e.g. 'missed 03:00'), or a text list of missed hours, and keep the Open the job icon's title as visible text 'Open job' at 1280."
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/1052/1052-261211024638-1280.png design/mockups/1052/1052-261211024638-390.png design/mockups/1052/1052-261211024638.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1052 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/1052/1052-261211024638-1280.png design/mockups/1052/1052-261211024638-390.png design/mockups/1052/1052-261211024638.html) for the simplicity veto and the brand's voice; record it: queue.py design 1052 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/1052/1052-261211024638-1280.png design/mockups/1052/1052-261211024638-390.png design/mockups/1052/1052-261211024638.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1052 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/1052/1052-261211024638-1280.png design/mockups/1052/1052-261211024638-390.png design/mockups/1052/1052-261211024638.html) for the admin page as staff see it; record it: queue.py design 1052 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -15648,13 +15678,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1053-261211024747)",
    "returned": "Returned to the queue Dec 11, 02:47 UTC: PM task call (1053-261211024529) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390: brand CSS, no sideways scroll, SVG icons, cards edge to edge, all 4 states drawn. Change: state 2…, a new mockup with the changes the Editor (26) asked for: Plain-words changes: replace 'control_fix_tries' in state 3 with 'held quiet for 24 h' (keep the code only in a detail …, ",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16070,8 +16100,26 @@
    }
   ],
   "untyped": {
-   "count": 1129,
+   "count": 1132,
    "last_day": [
+    {
+     "record": 10781,
+     "ticket": 1052,
+     "kind": "incident",
+     "words": "R6: PM task call (1052-261211024638) · task #1052 · 2026-12-11 02:48 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 10776,
+     "ticket": 862,
+     "kind": "incident",
+     "words": "R6: PM task call (862-261211024604) · task #862 · 2026-12-11 02:48 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 10771,
+     "ticket": 975,
+     "kind": "incident",
+     "words": "R6: PM task call (975-261211024639) · task #975 · 2026-12-11 02:48 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 10761,
      "ticket": 1053,
@@ -16173,24 +16221,6 @@
      "ticket": 1053,
      "kind": "incident",
      "words": "R6: PM task call (1053-261211023705) · task #1053 · 2026-12-11 02:43 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 10642,
-     "ticket": 966,
-     "kind": "incident",
-     "words": "0182: PM task call (966-261211023503) · task #966 · 2026-12-11 02:43 UTC · its check failed or it gave no verdict: its …"
-    },
-    {
-     "record": 10632,
-     "ticket": 1052,
-     "kind": "incident",
-     "words": "R6: PM task call (1052-261211023707) · task #1052 · 2026-12-11 02:43 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 10624,
-     "ticket": 979,
-     "kind": "incident",
-     "words": "0182: PM task call (979-261211023509) · task #979 · 2026-12-11 02:43 UTC · its check failed or it gave no verdict: its …"
     }
    ]
   },
@@ -16216,13 +16246,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4630,
+   "agent": 4645,
    "escalation": 96,
    "substitution": 515,
    "person": 257,
    "governance": 121
   },
-  "agent_share": 0.883,
+  "agent_share": 0.884,
   "days": [
    {
     "day": "2026-11-28",
@@ -16330,7 +16360,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 1652,
+    "agent": 1667,
     "escalation": 0,
     "substitution": 1,
     "person": 3,
@@ -16420,7 +16450,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 4361,
+    "agent": 4376,
     "escalation": 46,
     "substitution": 356,
     "person": 103,
@@ -16893,7 +16923,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 1646,
+    "agent": 1661,
     "escalation": 0,
     "substitution": 1,
     "person": 3,
