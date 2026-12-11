@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (740-261211020011)",
-   "id": 740,
-   "record": {
-    "kind": "question",
-    "body": "Decision needed from the Tier 4 executive owning release checks: which Launch Checklist item does #740 tick (or is it ruled a live harm)? Also: decisions/0145 \u00a75 step 5 runs the full audit before live with Jason's sign-off; scope-only checks with the audit after live is only a direction (handoffs/ceo-2026-12-03.md, move 106), not in a decision. Suggest a change to decisions/0145: step 5 checks the release's scope only; the full audit runs after live and opens tickets naming the release.",
-    "role": "PM task call"
-   },
-   "n": 5343,
-   "at": "2026-12-11T02:01:57Z"
-  },
-  {
    "session": "PM task call (733-261211020008)",
    "id": 733,
    "record": {
@@ -4154,7 +4143,15 @@
    },
    "n": 5742,
    "at": "2026-12-11T02:15:07Z"
+  },
+  {
+   "session": "PM task call (785-261211021003)",
+   "id": 785,
+   "scope": "app/lib/LaunchChecklist.php, app/admin/control-console.php, app/lib/GaugeTasks.php, app/ui/faq.md",
+   "build_brief": "LaunchChecklist.php (new): the items, each with id, owning executive, measurable live check, cited decisions, due, Tier 5 flag; read from an executive-set store (a launch_checklist table via migration, seeded from 0181 \u00a71's six gates as candidates), functions items(), forItem(id), ticked(). control-console.php: tv_cb_wq_launch names the ticket's item (goal/field match) instead of the provisional regex, else 'After launch'; tv_cb_wq_sections adds a Launch Checklist panel on the Work queue board (item, owner, check, ticket count, ticked on live); tv_cb_wq_page shows the item on the ticket. GaugeTasks.php: new-ticket goal check requires a known checklist item, live harm, revenue or money (R5), without failing existing tickets. faq.md: one entry on the checklist. Test: the apply session adds a tools/queue-tests PHP test (items valid, every item has check+decisions, ticket-to-item mapping, board renders). Follow-up: each executive's item content and tagging all open tickets are their own records, not this release.",
+   "n": 5743,
+   "at": "2026-12-11T02:15:09Z"
   }
  ],
- "last_n": 5742
+ "last_n": 5743
 }
