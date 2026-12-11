@@ -20,7 +20,7 @@ session's.
 import argparse, hashlib, os, re, sys
 
 MIRROR = {'app': 'sync-app', 'website': 'sync-storage', 'trvgo': 'sync-trvgo'}
-TOOLING = ('tools', '.github')   # DraftCheck::TOOLING
+TOOLING = ('tools', '.github', 'workers')   # DraftCheck::TOOLING (#1136 r4: workers/ too)
 
 
 def repo_path(repo, path):

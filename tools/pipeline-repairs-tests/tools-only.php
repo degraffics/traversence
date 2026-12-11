@@ -53,7 +53,8 @@ $SHA = str_repeat('ab12', 10);
 $ok(DraftCheck::repoPath('tools/pm-task/land.py') && DraftCheck::repoPath('.github/workflows/pm-task.yml') && !DraftCheck::repoPath('app/lib/X.php') && !DraftCheck::repoPath('tools/') && !DraftCheck::repoPath('decisions/0182.md') && !DraftCheck::repoPath('toolsx/a.py'), 'repoPath: tools/… and .github/… only');
 $ok(DraftCheck::draftPaths(['tools/pm-task/land.py', '.github/workflows/pm-task.yml']) === ['tools/pm-task/land.py', '.github/workflows/pm-task.yml'], 'draftPaths: a tools-only plan carries its tooling files');
 $ok(DraftCheck::draftPaths(['tools/x-tests/t.php', 'app/lib/X.php', 'website/a.php']) === ['app/lib/X.php', 'website/a.php'], 'draftPaths: a plan that names any site file carries only the site\'s files (as before)');
-$ok(DraftCheck::draftPaths(['workers/crawler/a.py', 'releases/batch.json']) === [], 'draftPaths: workers/ and releases/ are neither');
+$ok(DraftCheck::draftPaths(['releases/batch.json']) === [], 'draftPaths: releases/ is neither');
+$ok(DraftCheck::draftPaths(['workers/crawler/crawler.py', 'releases/batch.json']) === ['workers/crawler/crawler.py'] && DraftCheck::toolsOnly(['workers/crawler/crawler.py']), 'draftPaths: workers/ is this repository\'s own code, a tools-only plan (#1136 r4: #10)');
 $ok(DraftCheck::toolsOnly(['tools/a.py']) && !DraftCheck::toolsOnly(['tools/a.py', 'app/lib/X.php']) && !DraftCheck::toolsOnly([]) && !DraftCheck::toolsOnly(['app/lib/X.php']), 'toolsOnly: tooling named and no site file');
 $ok(DraftCheck::toolingRisk(['tools/a.py', '.github/workflows/pm-task.yml']) !== '' && DraftCheck::toolingRisk(['tools/a.py', '.github/labeler.yml']) === '', 'toolingRisk: a workflow is guarded (secrets and permissions), other tooling is not');
 $ok(preg_match(DraftCheck::LANDED, 'tests pass · landed on main with no site release (' . $SHA . ')', $m) === 1 && $m[1] === $SHA && !preg_match(DraftCheck::LANDED, 'v.zip reached releases/inbox on main (abc1234)'), 'LANDED reads the commit from outcome.py\'s words only');
@@ -77,8 +78,8 @@ $ok($c['why'] === '' && array_keys($c['files']) === ['tools/pm-task/land.py', 't
 $ok(str_contains(DraftCheck::prompt($t, $c), 'TOOLING: this ticket changes the repository\'s own tooling') && str_contains(DraftCheck::prompt($t, $c), '<file path="tools/pm-task/land.py"'), 'the prompt says the files are the repository\'s tooling and carries them');
 $mixed = DraftCheck::collect(['id' => 9, 'what' => 'x', 'build_brief' => 'b', 'done_when' => 'd'], ['app/lib/X.php', 'tools/x-tests/t.php'], null, []);
 $ok($mixed['why'] === '' && array_keys($mixed['files']) === ['app/lib/X.php'] && !str_contains(DraftCheck::prompt(['id' => 9], $mixed), 'TOOLING:'), 'collect: a mixed plan\'s draft carries only the site\'s files (its tests stay the apply session\'s)');
-$none = DraftCheck::collect(['id' => 9, 'what' => 'x', 'build_brief' => 'b', 'done_when' => 'd'], ['workers/crawler/a.py'], null, []);
-$ok(str_contains($none['why'], 'names no file of the site') && str_contains($none['why'], 'tools/ or .github/'), 'collect: a plan naming neither goes back to the Project Manager, naming both kinds');
+$none = DraftCheck::collect(['id' => 9, 'what' => 'x', 'build_brief' => 'b', 'done_when' => 'd'], ['releases/batch.json'], null, []);
+$ok(str_contains($none['why'], 'names no file of the site') && str_contains($none['why'], 'tools/, .github/ or workers/'), 'collect: a plan naming neither goes back to the Project Manager, naming both kinds');
 $dir = DraftCheck::collect(['id' => 9, 'what' => 'x', 'build_brief' => 'b', 'done_when' => 'd'], ['tools/pm-task'], null, []);
 $ok(str_contains($dir['why'], 'is not a file'), 'collect: a tooling folder is refused (name the file)', $dir['why']);
 $down = DraftCheck::collect(['id' => 9, 'what' => 'x', 'build_brief' => 'b', 'done_when' => 'd'], ['tools/a.py'], fn ($p) => [502, null], []);
@@ -119,7 +120,7 @@ $ok(!str_contains($b, '--team-ticket') && !str_contains($b, '--mirror traverse-3
 $b2 = TaskCall::briefFrom(GaugeTasks::task($pdo, $t1), 'apply', ['batch' => 'b1', 'record' => 5, 'files' => []], ['app/lib/X.php', 'tools/x-tests/t.php'], $call, 'PM task call (' . $call . ')');
 $ok(str_contains($b2, '--mirror traverse-3way-sync --out build') && str_contains($b2, '--team-ticket') && str_contains($b2, 'send it with send.py as its plan says') && !str_contains($b2, 'Tools-only:'), 'a site (or mixed) apply\'s brief is as before: the mirror, send.py, its zip named');
 $b3 = TaskCall::briefFrom(GaugeTasks::task($pdo, $t1), 'collect', null, [], $call, 'PM task call (' . $call . ')', 'Draft needs the Project Manager: names no file');
-$ok(str_contains($b3, 'as tools/… or .github/… paths only') && str_contains($b3, 'never name a tools/ file beside a site file'), 'a collect call is told a tools-only ticket names its tooling files, and a site ticket never does');
+$ok(str_contains($b3, 'as tools/…, .github/… or workers/… paths only') && str_contains($b3, 'never name a tools/ file beside a site file'), 'a collect call is told a tools-only ticket names its tooling files, and a site ticket never does');
 
 // ---- 6. the landing: evidence, the stage path, Done
 $land = function (int $id, string $call, string $detail) use ($pdo) {

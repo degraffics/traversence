@@ -260,8 +260,9 @@ def move_of(a):
         if a.scope is not None:
             # #1136 (decisions/0182 §2.1–2.2, note of 2026-12-11): a fix to this repository's own tooling that touches no site file names
             # its tools/… or .github/… files; the site drafts them from this repository and its apply lands on main with no site release
-            if not re.search(r'(?<![\w/])(app|website|trvgo|tools|\.github)/[\w./-]+', a.scope):
-                raise SystemExit('A scope names the site files it touches (app/…, website/… or trvgo/… paths) or, for a tools-only fix, its tools/… or .github/… files.')
+            # (#1136 r4: or its workers/… files, this repository's own workers; #10's fix is workers/crawler/crawler.py)
+            if not re.search(r'(?<![\w/])(app|website|trvgo|tools|\.github|workers)/[\w./-]+', a.scope):
+                raise SystemExit('A scope names the site files it touches (app/…, website/… or trvgo/… paths) or, for a tools-only fix, its tools/…, .github/… or workers/… files.')
             m['scope'] = a.scope.strip()[:4000]
         if a.brief is not None:
             if not a.brief.strip():

@@ -28,7 +28,7 @@ INBOX = 'releases/inbox/'
 README = 'deliveries/README.md'
 TRIES = 3          # rebuild-and-merge rounds before refusing (main moving faster than a merge is a refusal with why, not a loop)
 WAIT_S = 40        # how long GitHub may take to compute a PR's mergeability
-TOOLING = ('tools/', '.github/')   # what a tools-only call's branch may change (DraftCheck::TOOLING)
+TOOLING = ('tools/', '.github/', 'workers/')   # (#1136 r4: workers/ too) what a tools-only call's branch may change (DraftCheck::TOOLING)
 CALL = re.compile(r'\d{1,9}-\d{12}')
 
 
@@ -246,7 +246,7 @@ def land_branch(call, gh, cwd='.', remote='origin'):
         return False, 'the branch %s changes nothing' % b, True
     bad = outside(changed)
     if bad:
-        return False, 'the branch %s changes %s, outside tools/ and .github/: a site file goes through a release (send.py)' % (b, ', '.join(bad[:5])), True
+        return False, 'the branch %s changes %s, outside tools/, .github/ and workers/: a site file goes through a release (send.py)' % (b, ', '.join(bad[:5])), True
     git('push', '-q', remote, '%s:refs/heads/%s' % (tip, b), cwd=cwd)
     pr = gh.pr_for_branch(b)
     if pr is None:

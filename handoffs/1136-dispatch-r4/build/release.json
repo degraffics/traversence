@@ -1,0 +1,30 @@
+{
+ "title": "A planned ticket gets its next call: an apply built from its brief, workers/ as tools-only, and a waiting verify tried again",
+ "why": "Ticket #1136, release 4, ordered by the CEO (2026-12-11). Live harm: from 18:56 UTC the proving tickets #51, #222, #224, #237, #698, #708 and #13 sat at Building, Ready to run, offered by the drain every hour, and no task call started on any: TaskCall::decide refused every apply with no fetched batch answer ('no fetched batch answer to apply'), and the stall step found no call to fit (stallKind), so a ticket whose plan names its files and carries a build brief waited for a draft nothing asked for, silently (offer() recorded no reason). #10's fix is workers/crawler/crawler.py, which no plan could name (the tools-only path took tools/ and .github/ only). #367 at Confirmation got no verify: its refusal of 2026-12-10 ('Verify call not started: waiting on the help request') counted as that Confirmation's verify call for good (verifyCalledSince), so none was tried once the wait ended.",
+ "ticket": 1136,
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "A Ready ticket with no fetched batch answer, whose plan names its files and carries a build brief, gets its apply call at the drain's next offer (or its stall step): the session builds the change its build brief describes from the live mirror (no apply_draft.py), runs its tests and sends it with send.py; the brief's text travels in the call. One call per plan (a failed or lost call gets its retry; a new 'Plan set' is a new brief); a draft out waits for its answer; a fetched answer is applied as before. Undo: switch pm_task_calls off, or put the ticket back to Planning.",
+   "where": "app/lib/TaskCall.php (briefApply, briefState, decide, start, briefFrom, stallKind, forStall)"
+  },
+  {
+   "what": "An apply that doesn't start says why on the ticket, once a day ('Apply call not started: …'), so a Ready ticket never waits silently (R26).",
+   "where": "app/lib/TaskCall.php (onReady, sayOnce)"
+  },
+  {
+   "what": "This repository's workers/ (Railway, Fly.io; never a site file) are tooling for a tools-only plan, as tools/ and .github/ are: drafted or built here, landed on main by the job (land.py), no site release. .github/workflows/ stays high-risk.",
+   "where": "app/lib/DraftCheck.php (TOOLING and its words); tools/page-audit/queue.py, tools/pm-task/land.py, tools/pm-task/apply_draft.py on main"
+  },
+  {
+   "what": "A 'Verify call not started' line stands for a Confirmation's verify call only within the hour it was said: after that the verify is tried again (at most hourly), so a wait that ends (an answered help request) no longer leaves the ticket at Confirmation for good.",
+   "where": "app/lib/TaskCall.php (verifyCalledSince)"
+  }
+ ],
+ "checks": {
+  "bench": "2026-12-11 on MariaDB 10.11, live 5074743 (Sync 2026-12-11 20:30 UTC) with this build over it: brief-apply 24 (new; on the untouched live copy 15 fail, then a fatal: no briefApply), tools-only 53 (its workers/ cases changed to the new rule), lost-call 35, questions 38, session-records 18, proving-set 26, review-pause 13, review-leak 21, withdrawn 25, meta-loop 62, stale-apply 12, stall-route 17, gate-calls 34, task-call-test 48, all passed; pytest tools/pm-task 58 passed; tools/batch-tests/test_queue_plan.py 4 fail, the same on main before this change.",
+  "php": "php -l clean on PHP 8.3; nothing past PHP 8.0 used."
+ },
+ "notes": "No FAQ entry: nothing a visitor or an admin page shows changes. No migration. Confirm on live: within the drain's next hourly offer, an apply call starts on a proving ticket at Building with a brief (#222, #224, #51, #237) or its ticket says why; #10 planned with workers/crawler/crawler.py gets a tools-only apply; #367's verify starts once its help request is answered. Seen on the way (for the session manager): pm-task.yml was disabled from about 20:05 to 21:08 UTC (its state changed at 21:08), and the site's dispatches in that window got 204 with no run: calls on #47, #218, #614, #1166, #1167, #1170 were recorded as called and will come back as lost calls (one retry each)."
+}
