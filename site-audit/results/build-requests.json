@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T00:50:52.214Z",
+ "at": "2026-12-11T00:52:57.722Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -144,6 +144,38 @@
    "tier": 3,
    "offered_utc": "2026-12-11T00:35:03Z",
    "at_utc": "2026-12-10T08:26:41Z"
+  },
+  {
+   "id": 903,
+   "what": "Admin count badges meet 4.5:1 contrast (help plan G14 part 1)",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T18:23:29Z"
+  },
+  {
+   "id": 1031,
+   "what": "QueueDispatch::sweep keeps a task call's claim until its outcome (help plan G32)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T00:27:38Z",
+   "at_utc": "2026-12-10T23:24:27Z"
+  },
+  {
+   "id": 1032,
+   "what": "land.py commits and lands a zip that send.py wrote but nobody pushed (help plan G33)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T00:27:39Z",
+   "at_utc": "2026-12-10T23:24:59Z"
+  },
+  {
+   "id": 1033,
+   "what": "Re-reviews check only what they asked for and what changed (help plan G34)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T00:27:03Z",
+   "at_utc": "2026-12-10T23:24:59Z"
   },
   {
    "id": 3,
@@ -5813,8 +5845,8 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (717-261211004955)",
-   "returned": "Returned to the queue Dec 11, 00:49 UTC: PM task call (717-261211004735) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 00:52 UTC: PM task call (717-261211004955) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -5822,34 +5854,9 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), a design review from the Privacy & 0066 Guards (25), design approval from the Project Manager (8) · Tier 4 review: it touches a high-ri",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/717/717-261211004735-1280.png design/mockups/717/717-261211004735-390.png design/mockups/717/717-261211004735.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 717 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/717/717-261211004735-1280.png design/mockups/717/717-261211004735-390.png design/mockups/717/717-261211004735.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 717 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/717/717-261211004735-1280.png design/mockups/717/717-261211004735-390.png design/mockups/717/717-261211004735.html) for the simplicity veto and the brand's voice; record it: queue.py design 717 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/717/717-261211004735-1280.png design/mockups/717/717-261211004735-390.png design/mockups/717/717-261211004735.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 717 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-guest",
-     "name": "Guest advocate (A1)",
-     "ask": "Review the mockup (design/mockups/717/717-261211004735-1280.png design/mockups/717/717-261211004735-390.png design/mockups/717/717-261211004735.html) for the page as a visitor signed out sees it; record it: queue.py design 717 review --role advocate-guest --verdict pass|changes"
-    },
-    {
-     "role": "privacy-guards",
-     "name": "Privacy & 0066 Guards (25)",
-     "ask": "Review the mockup (design/mockups/717/717-261211004735-1280.png design/mockups/717/717-261211004735-390.png design/mockups/717/717-261211004735.html) for what the page could expose: private data, held names (0066); record it: queue.py design 717 review --role privacy-guards --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: 1) Literal '<region>' in the guide-2 title, list row and FAQ question: use the real label wording shown to buyers (e.g. 'Made in the Four Corners region') not angle-bracket placeholders. 2) 'Not legal advice' notice is --meta grey on #EFE7D3 at .88rem; raise to --ink (or darker) to reach 4.5:1 contrast. 3) Step 1 is a long single sentence with a nested parenthetical; split into two short sentences (who may make the claim; what 'certified artisan' means). 4) Sources line is .85rem grey; use at least .9rem and --ink-level contrast."
     }
    ],
    "offered_utc": "",
@@ -10917,47 +10924,23 @@
    "was": "task",
    "why": "The admin rail's count badges are white on --tv-copper #C85A17 (4.26:1), below css-theme-brand.md's 4.5:1; the before-and-after check withdrew #505 and #507 over it. Fix: the dark bar's button pair --tv-btn-inv #E4DCC5 / --tv-btn-inv-text #92400E (5.18:1; theme-tokens.php, Jason 2026-11-19) in app/ui/app-shell.php .ta-b/.ta-mb.",
    "source": "releases/help-plan.json G14; #628",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (903-261211005023)",
-   "returned": "Returned to the queue Dec 11, 00:49 UTC: PM task call (903-261211004713) was silent on it.",
+   "build_brief": "Task #903: Admin count badges meet 4.5:1 contrast (help plan G14 part 1)\nWhy: The admin rail's count badges are white on --tv-copper #C85A17 (4.26:1), below css-theme-brand.md's 4.5:1; the before-and-after check withdrew #505 and #507 over it. Fix: the dark bar's button pair --tv-btn-inv #E4DCC5 / --tv-btn-inv-text #92400E (5.18:1; theme-tokens.php, Jason 2026-11-19) in app/ui/app-shell.php .ta-b/.ta-mb. (source: releases/help-plan.json G14; #628)\nGoal: Live harm (R5): admin releases are withdrawn by the count badges' contrast, 4.26:1 white on --tv-copper #C85A17 against the 4.5:1 floor in design/css-theme-brand.md (Motion, Accessibility & Mobile Geometry; decisions/0058 §11); source releases/help-plan.json G14, #628\nDone when: On the live site the admin rail's count badges (.ta-b, .ta-mb in app/ui/app-shell.php) measure 4.5:1 or better at 1280 and 390, and the next admin release is not withdrawn by the before-and-after check over them.\nDecisions: 0058 Public Profiles, Journey Management, and Adult Accounts; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 00:52 UTC: PM task call (903-261211005023) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 2,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/903/903-261211004713-1280.png design/mockups/903/903-261211004713-390.png design/mockups/903/903-261211004713.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 903 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/903/903-261211004713-1280.png design/mockups/903/903-261211004713-390.png design/mockups/903/903-261211004713.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 903 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/903/903-261211004713-1280.png design/mockups/903/903-261211004713-390.png design/mockups/903/903-261211004713.html) for the simplicity veto and the brand's voice; record it: queue.py design 903 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/903/903-261211004713-1280.png design/mockups/903/903-261211004713-390.png design/mockups/903/903-261211004713.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 903 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/903/903-261211004713-1280.png design/mockups/903/903-261211004713-390.png design/mockups/903/903-261211004713.html) for the admin page as staff see it; record it: queue.py design 903 review --role advocate-staff-views --verdict pass|changes"
-    }
-   ],
+   "hold": "",
+   "design_due": [],
    "offered_utc": "",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -14427,9 +14410,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1031-261211005003)",
-   "returned": "Returned to the queue Dec 11, 00:27 UTC: PM task call (1031-261211002501) was silent on it.",
+   "build_brief": "QueueDispatch::sweep: in its first query (claims whose last own record is 'end'), add AND t.session NOT LIKE 'PM task call (%' (use TaskCall::AS_PREFIX), so a task call that records its 'end' before its outcome keeps its claim; TaskCall::outcome already clears it. The second (no live sign) query and silent() are unchanged, so a call that never posts an outcome is still returned, and so is a session that ends and keeps its claim. Test (apply session adds, MariaDB): tools/queue-tests/ case with a ticket claimed by 'PM task call (x)' with a last 'end' record: sweep returns none; after TaskCall::outcome the claim is clear; a plain session with a last 'end' is still returned; silent() still returns a stale call claim. No other file changes.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 00:52 UTC: PM task call (1031-261211005003) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -14437,6 +14420,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-11T00:27:38Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -14455,8 +14440,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1032-261211005003)",
-   "returned": "Returned to the queue Dec 11, 00:27 UTC: PM task call (1032-261211002501) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 00:52 UTC: PM task call (1032-261211005003) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -14481,9 +14466,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1033-261211005004)",
-   "returned": "Returned to the queue Dec 11, 00:27 UTC: PM task call (1033-261211002502) was silent on it.",
+   "build_brief": "TaskCall::briefFrom (design-review branch, after the 'Review it as each role' line): add one paragraph for a re-review (a newer mockup after earlier verdicts): each named role checks (1) the changes it asked for earlier, (2) what the new mockup changed from the previous one, (3) a page standard broken (R17, R23, R24, R26) or the Done when unmet. Any other new point is a pass with the note 'for the build', not changes (as the Editorial Director already does). Each role is still asked again, so 0180 §8's note holds. A first review keeps its whole-mockup check. Named-function size: one function; no change to DesignGate, Thresholds or queue.py. Test: the apply session adds a tools/ test that builds a design-review brief for a ticket with a prior 'changes' verdict and asserts the paragraph and its three checks appear (and the first-review brief is unchanged). Follow-up, not in scope: the PM settles #201 and #837 by records (DesignGate help request); #162 stays with G5. Ships with G31's TaskCall release.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 00:52 UTC: PM task call (1033-261211005004) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -14491,6 +14476,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-11T00:27:03Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -14811,6 +14798,11 @@
   ],
   "checks_refused_last_day": [
    {
+    "ticket": 1024,
+    "type": "",
+    "why": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
+   },
+   {
     "ticket": 690,
     "type": "",
     "why": "Draft check: questions — FILES names no file with its fingerprint"
@@ -14904,16 +14896,47 @@
     "ticket": 769,
     "type": "",
     "why": "Draft check: questions — It asks 1 question(s): None blocking. Assumption to verify: `ai_batches.ticket` exists (TeamRunner::draftBatch queries it, so it does) and a release Builder is recognised by …"
-   },
-   {
-    "ticket": 43,
-    "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Services::all (app/lib/Services.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draft-…"
    }
   ],
   "untyped": {
-   "count": 821,
+   "count": 823,
    "last_day": [
+    {
+     "record": 8240,
+     "ticket": 903,
+     "kind": "incident",
+     "words": "R6: PM task call (903-261211005023) · task #903 · 2026-12-11 00:52 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 8236,
+     "ticket": 1033,
+     "kind": "incident",
+     "words": "R6: PM task call (1033-261211005004) · task #1033 · 2026-12-11 00:52 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 8233,
+     "ticket": 1031,
+     "kind": "incident",
+     "words": "R6: PM task call (1031-261211005003) · task #1031 · 2026-12-11 00:52 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 8220,
+     "ticket": 1032,
+     "kind": "incident",
+     "words": "R6: PM task call (1032-261211005003) · task #1032 · 2026-12-11 00:52 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 8215,
+     "ticket": 717,
+     "kind": "incident",
+     "words": "R6: PM task call (717-261211004955) · task #717 · 2026-12-11 00:52 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 8205,
+     "ticket": 1024,
+     "kind": "decision",
+     "words": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
+    },
     {
      "record": 8199,
      "ticket": 848,
@@ -14997,42 +15020,6 @@
      "ticket": 847,
      "kind": "incident",
      "words": "R6: PM task call (847-261211003755) · task #847 · 2026-12-11 00:40 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 8105,
-     "ticket": 848,
-     "kind": "incident",
-     "words": "R6: PM task call (848-261211003754) · task #848 · 2026-12-11 00:40 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 8099,
-     "ticket": 81,
-     "kind": "incident",
-     "words": "0182: ticket #81 · task #81 · 2026-12-11 00:40 UTC · No activity for 4.4 hours at Planning (Priority 2: its stall time …"
-    },
-    {
-     "record": 8098,
-     "ticket": 226,
-     "kind": "incident",
-     "words": "0182: ticket #226 · task #226 · 2026-12-11 00:40 UTC · No activity for 4.6 hours at Planning (Priority 2: its stall tim…"
-    },
-    {
-     "record": 8087,
-     "ticket": 847,
-     "kind": "incident",
-     "words": "R6: PM task call (847-261211003501) · task #847 · 2026-12-11 00:37 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 8082,
-     "ticket": 848,
-     "kind": "incident",
-     "words": "R6: PM task call (848-261211003502) · task #848 · 2026-12-11 00:37 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 8077,
-     "ticket": 849,
-     "kind": "incident",
-     "words": "R6: PM task call (849-261211003502) · task #849 · 2026-12-11 00:37 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -15058,13 +15045,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 3305,
+   "agent": 3334,
    "escalation": 96,
    "substitution": 514,
    "person": 254,
    "governance": 118
   },
-  "agent_share": 0.844,
+  "agent_share": 0.845,
   "days": [
    {
     "day": "2026-11-28",
@@ -15172,7 +15159,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 327,
+    "agent": 356,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15262,7 +15249,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 3040,
+    "agent": 3069,
     "escalation": 46,
     "substitution": 355,
     "person": 100,
@@ -15726,7 +15713,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 325,
+    "agent": 354,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
