@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 1140,
-   "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "n": 8603,
-   "at": "2026-12-11T17:59:09Z"
-  },
-  {
    "id": 1141,
    "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
@@ -4291,7 +4284,18 @@
    "build_brief": "Tooling-only ticket (no site file; its Done-when is a report in site-audit/). New tools/page-audit/stray-pages.py (--mirror traverse-3way-sync, --docs): a report writer, not a new check. main(): runs the existing page-tree run's flags: unlisted/missing from routes-check.py's sets (pages.md/archive.md vs sync-storage), archived-but-in-a-menu and removed-but-reachable from archive.md against website menu/nav files and page files still on the mirror; read_menus(): scans the shared nav/menu/rail includes (sync-app/ui, sync-storage) for hrefs, flags those pointing at no page file (R26 dead ends). Writes site-audit/stray-pages.md: one table per flag, each row address + file + flag + suggested settle (live, archive or remove), with 'None' where a flag is empty; header cites 0145 \u00a71a and the mirror commit. Test the apply session adds: tools/page-audit/test_stray_pages.py (tmp mirror with one unlisted page, one missing, one archived page in a menu, one dead menu link; asserts each row and the empty-flag 'None'). Follow-up: settling each stray page (live/archive/remove) is a later part of #198.",
    "n": 9002,
    "at": "2026-12-11T18:53:46Z"
+  },
+  {
+   "session": "PM task call (265-261211185014)",
+   "id": 265,
+   "record": {
+    "kind": "files",
+    "body": "tools/page-audit/stray-pages.py",
+    "role": "PM task call"
+   },
+   "n": 9003,
+   "at": "2026-12-11T18:53:47Z"
   }
  ],
- "last_n": 9002
+ "last_n": 9003
 }
