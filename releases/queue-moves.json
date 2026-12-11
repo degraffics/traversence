@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (46-261211015513)",
-   "id": 46,
-   "scope": "app/lib/GaugeTasks.php, app/admin/control-console.php, website/admin/api.php, website/js/admin-control.js",
-   "build_brief": "Model: the Decisions section (adrs/adrAttach/adrKeep/qadr*). No earlier draft.\nGaugeTasks.php: ensure() adds control_gauge_task_docs (task_id, path, at, who, removed_at, removed_by); new docs(), docAttach(path), docKeep(keep[]) beside the adr ones; only repo .md under handoffs/, research/, design/ (no ..), must exist via DocsRepo::raw, attached once; attach/detach logged 'Task #n document <path> attached/detached' (History).\ncontrol-console.php: task page gets a Documents section beside Decisions (~l.1616): path, link ?wqdoc=<path> data-peek-frame, Attach a document, pen to detach; new tv_cb_wq_doc() beside tv_cb_wq_page, routed from ?wqdoc= (~l.2433), renders DocsRepo::html(DocsRepo::raw(path)) after the same path check.\nwebsite/admin/api.php: qdoc, qdockeep, qdocfind (max 15) added to the qadr action list and handlers, same Access.\nwebsite/js/admin-control.js: docadd/docpick/dockeep handlers copied from the adr ones.\nTest the apply session adds under tools/: attach once, bad path refused, detach in History, 390 layout.\nFollow-up: docs outside those folders.",
-   "n": 5282,
-   "at": "2026-12-11T01:58:52Z"
-  },
-  {
    "session": "PM task call (910-261211015505)",
    "id": 910,
    "adrs": [
@@ -4133,7 +4125,18 @@
    },
    "n": 5681,
    "at": "2026-12-11T02:13:12Z"
+  },
+  {
+   "session": "PM task call (793-261211020507)",
+   "id": 793,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 793-261211020507: done \u00b7 #793's gate is filled: goal, Done when and decisions 0163 and 0164 are recorded. The cause of the 8-an-hour fill rate is in no record, so the Done when asks the build to find it. (cost $0.16) (limit five_hour allowed, resets 2026-12-11T05:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48695340710",
+    "role": "PM task call"
+   },
+   "n": 5682,
+   "at": "2026-12-11T02:13:14Z"
   }
  ],
- "last_n": 5681
+ "last_n": 5682
 }
