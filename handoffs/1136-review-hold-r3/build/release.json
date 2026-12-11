@@ -1,0 +1,22 @@
+{
+ "title": "The proving set holds: no review move is lost before the site reads it, and a proving set holds the draft loop too",
+ "why": "Ticket #1136, release 3, ordered by the CEO on Jason's approved proving set (2026-12-11). Live harm: after release #538 went live (19:31 UTC) and pm-task.yml came back (19:33), 40 task calls (about $19) started on tickets outside the proving set (#81, #82, #193, #603, #696, #726, #1031 and others). Cause 1: tools/page-audit/queue.py cut releases/queue-moves.json to its newest 400 moves as it wrote, so the CEO's 548-move batch (move 8618, 17:59 UTC) reached the site without its first 148 review moves (every ticket below #701, among them #41, #81, #82, #193, #603, #696); the site applied the rest and nothing said a move was missing. Cause 2: a proving review left a ticket in #618's draft loop running (#726, #769, #920, #1031, #1114), and the loop always has a step, so the exemption never ended. Fixed at both causes; the lost reviews are sent again.",
+ "ticket": 1136,
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "A gap in the queue moves is seen: when the moves file on main starts past the next number the site expects, each missing number is recorded as a lost move (refused: 'lost: trimmed from releases/queue-moves.json before the site read it'), on the Releases log, and said once in the log, so its session sends it again. Nothing is guessed or applied. (queue.py, in the docs repo, now keeps every move of the last 6 hours as well as the newest 400, so the site's 50-a-look reads always find them.)",
+   "where": "app/lib/GaugeTasks.php (fromGit, lostMoves)"
+  },
+  {
+   "what": "A proving set's review (words starting 'Proving set') pauses a ticket in #618's draft loop too (a draft out, a draft waiting for the CEO's review, a plan set with its files): only a release in flight, a Resolution waiting for Jason and Critical stand, as Jason's ruling of 2026-12-11 says agents work only the proving tickets. A ticket the set left running for the loop before this release is held at its next call's start. #618's own review keeps its draft-loop exemption. Undo: unreview.",
+   "where": "app/lib/QueueReview.php (exempt, isProving, held, pause)"
+  }
+ ],
+ "checks": {
+  "bench": "2026-12-11 on MariaDB 10.11, live fdfc21b (Sync 2026-12-11 20:02 UTC) with this build over it: review-leak 21 (new: the 548-move batch written by queue.py's own add() and read by fromGit; on the untouched live copy 5 fail, the leak), proving-set 26 (its draft-loop cases now use #618's review words), review-pause 13, meta-loop 62, withdrawn 25, lost-call 35, questions 38, session-records 18, tools-only 52, question-verdict 35, stall-route 17, queue_review_apply_db all passed; queue_review_db 1 failed, the same on the untouched live copy.",
+  "php": "php -l clean on PHP 8.3; nothing past PHP 8.0 used."
+ },
+ "notes": "No FAQ entry: nothing a visitor or an admin page shows changes. No migration. Confirm on live: no task call starts on a ticket outside the proving set (#10, #13, #47, #51, #222, #224, #237, #367, #698, #708, #1126, #1136) except a live alarm, Critical or a release in flight; #41, #81, #82, #193, #603, #696 show under review once the re-sent review moves are applied."
+}
