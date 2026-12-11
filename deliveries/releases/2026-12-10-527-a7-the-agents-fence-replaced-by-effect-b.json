@@ -1,0 +1,49 @@
+{
+    "id": 527,
+    "title": "A7: the agents' fence replaced by effect-based review (visitor-facing changes held for the Design reviewer and Tier 4 executive)",
+    "why": "Jason's ruling (Tier 5, 2026-12-11, #1014 move 6005; pipeline plan A7): unproven agents must not change live visitor-facing pages unchecked, and Jason isn't pulled into approving them. The Founder fence is replaced by effect-based review. (1) TaskCall::fenced/fenceWhy refuse a call only for the Team's explicit front:<id> hold; TeamRunner::briefFor says 'founder' only for it (its reach map called every shared library front, so no apply started since #510: #767, #1031, #1033 passed their draft checks with brief_to founder). (2) BeforeAfter::verdict carries the look's visitor_changed (public, member, business views whose after look changed; never /admin; a reached view not compared counts), kept per release (visitor:<id>). (3) Releases::agentGate: no visitor-facing change → publishes by itself on its checks; a change (or a look that didn't say) → held on staging, never sent to the Founder, said on the release and its ticket with the exact records: 'Design review of release #N: pass|changes' (the Design reviewer) and 'Tier 4 review of release #N: pass|changes' (the territory's executive, else the executive over the ticket's lane); both pass → it publishes by itself (on the record, TaskCall::onRecord, and the tick); changes → withdrawn, back to the agent. Tier 4/5 territory unchanged (tier4Gate, briefFor). Tests: rule2 35, question-verdict 35, stale-apply 12, stall-route 17, tier4 20, compare-visitor 6 and the compare set; fence_test 16.",
+    "proposals": "",
+    "zip": "a7-effect-review-1014.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TaskCall.php": {
+            "sha": "1b93b5f49098bb5ecfd7093f3de2ae62c7cf3f35dd295f7d3968d76980a53f6d",
+            "size": 94840,
+            "live_was": "b51bf56ff1cd9201c3695d26d2ce85f66fb23ab3c33e0a68850efffd7b83d958"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "02cafc9fd67c05b4a0e22085c9dc4bfb89d378e09e731682c63a82cc8b4855ed",
+            "size": 269339,
+            "live_was": "85e243268234e0c1f0de77baf1d84c891f571d8b17bfb35b15efc97a4d2cb47c"
+        },
+        "app/lib/Releases.php": {
+            "sha": "5f1b030ce7bb2da640759249f05ad6ff5080ef277352c59f17f04059239724c2",
+            "size": 183829,
+            "live_was": "ed4f1075327d5b0f75b55457598f8e33bd876506cb0abeff2613d365d70b60ac"
+        },
+        "app/lib/BeforeAfter.php": {
+            "sha": "bcebd7ef5fb899773f6ce0e11d8083feb3ca57f4878f70855fb853d9bb27eb40",
+            "size": 46329,
+            "live_was": "0297832764bcb0dc02f14794d545d0c0ebcdf5852aeb4a90087184cb067c46ed"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-11T02:57:59+00:00",
+            "by": 0,
+            "msg": "Uploaded a7-effect-review-1014.zip: 4 files."
+        }
+    ]
+}
