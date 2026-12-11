@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T21:35:35.084Z",
+ "at": "2026-12-11T21:50:28.299Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -8,14 +8,6 @@
    "tier": null,
    "offered_utc": "2026-12-11T21:30:01Z",
    "at_utc": "2026-11-24T12:56:42Z"
-  },
-  {
-   "id": 51,
-   "what": "Audit cron callers of Access::can() (it returns true with no staff session)",
-   "owner": "system · Project Manager",
-   "tier": 2,
-   "offered_utc": "2026-12-11T20:45:02Z",
-   "at_utc": "2026-11-25T17:57:21Z"
   },
   {
    "id": 82,
@@ -62,7 +54,7 @@
    "what": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T20:45:02Z",
+   "offered_utc": "2026-12-11T21:50:01Z",
    "at_utc": "2026-12-03T20:00:05Z"
   },
   {
@@ -118,7 +110,7 @@
    "what": "The Control Board shows the gauges from the last good gauges.json, with its age, and names a failed read",
    "owner": "system · System Architect",
    "tier": 2,
-   "offered_utc": "2026-12-11T20:45:02Z",
+   "offered_utc": "2026-12-11T21:50:01Z",
    "at_utc": "2026-12-10T08:26:39Z"
   },
   {
@@ -134,7 +126,7 @@
    "what": "Delivery records read live within minutes of each sync, so faq.md releases aren't blocked",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-11T20:45:02Z",
+   "offered_utc": "2026-12-11T21:50:01Z",
    "at_utc": "2026-12-10T08:26:41Z"
   },
   {
@@ -1516,9 +1508,7 @@
    "build_brief": "Task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task\nWhy: W1 run #2148 (2026-11-24): foursquare_bulk failed on one 503 after an hour of loading, loads-reply makes a resent batch harmless (source: scope doc 2026-11-24 · note: Foursquare run #2148 · docs: W1 run #2148: handoffs/control-board-2026-11-24.md, handoffs/loads-reply.md)\nGoal: A batch answered 503 retries after a pause\nIn scope: W1 loads\nDone when: No whole-task failure from one 503",
    "session": "",
    "returned": "Returned to the queue Dec 11, 19:02 UTC: PM task call (10-261211190019) was silent on it.",
-   "help": [
-    "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its collect step asks again (Thresholds design_rounds_max: 3): \"#10's whole fix is workers/crawler/crawler.py::load_batch (retry HTTPError 502/503/504 after pauses like GEOFABRIK_WAITS; test under workers/crawler/tests/). It touches no app/, website/, trvgo/ file and no tools/ or .github/ file, so queue.py plan refuses any scope. Missing: a rule letting a plan …\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop)."
-   ],
+   "help": [],
    "lane": "",
    "ready": true,
    "priority": 2,
@@ -2269,9 +2259,7 @@
    "build_brief": "Tools-only ticket (no site file, no migration). The live mirror has no app/migrations folder; the order tables' columns come from the live code that writes them: VendorBills.php INSERT (order_vendor_bills: vendor_id, tax_cents, ship_cents, ship_via, why, file_id, qb_bill_id, qb_account, answers...) and the order_files INSERTs in sync-app/ui + ClientOrders (order_id, line_id, kind, file_name, mime, created_by). rulings-seed.php: CREATE TABLE IF NOT EXISTS for order_files/order_vendor_bills/order_feedback with those columns, plus information_schema-guarded ALTER helper (R34) for an older harness DB (order_files.kind, order_vendor_bills.qb_account and the other live columns, orders.delivery/received_at, order_lines.ship_style). m1-seed.php and m1b-seed.php: delete every order table first (orders, lines, ledger, events, proofs, files, vendor bills, work orders, feedback), each in try/catch, with a comment on each tile count. m1.php, m1.cjs, m1b.php, m1b.cjs, collect-balance.cjs, complete-owed.cjs: expected counts follow what the seeds insert after the clean delete (apply session runs them and corrects). README.md: one index line. Test: apply session reruns every suite in tools/order-tests on the harness; all green. Answers to the draft's questions: (1) migrations are not in the mirror, so columns come from the live INSERTs above; (2) m1b.php is now in scope.",
    "session": "PM task call (47-261211205505)",
    "returned": "Returned to the queue Dec 11, 19:57 UTC: PM task call (47-261211195506) was silent on it.",
-   "help": [
-    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
-   ],
+   "help": [],
    "lane": "customer-service-manager",
    "ready": false,
    "priority": 2,
@@ -2360,11 +2348,11 @@
    "stage": "building",
    "tier": 2,
    "build_brief": "1) app/admin/Access.php::who,can,canAs: with no staff session on the CLI, who() stops reading the Founder; a scheduled job names its level once (new Access::actAs(level,dept) set in the script, cleared after) and can() then runs as canAs for it, never above executive. 2) app/lib/SystemStart.php::can, app/lib/Preflight.php::can, app/lib/ClientOrders.php::canRelease, app/lib/StagingSite.php::canManage: each CLI path gets a named level (executive for config.automation/config.preflight; staff-fin for release_unpaid; staging stays Founder-only so a job is refused). 3) app/lib/Releases.php::can: drop the PHP_SAPI==='cli' => true shortcut; a job passes only its named level, and the four perms stay Founder-only unless Permissions grants. 4) Audit list for the ticket record: every Scheduler::AUTO script (e.g. system_start_tick, preflight_tick, releases_tick, staging_*_tick, work_orders_tick, qb_orders_tick, team_tick) that reaches an Access::can caller, each with its level; Pulse, Operations, Blocks, VendorBills, ControlBoard, RecordFiles are admin-page callers, left as is. 5) Test (apply session adds tools/ one, e.g. access-cron-tests): Access::$cliTest=true with no session gives can()=false; actAs('executive','') passes config.preflight but refuses config.staging; Releases::can refuses with no named level. Follow-up: callers in lib/Pulse.php and admin consoles via cron paths if the audit finds any.",
-   "session": "",
+   "session": "PM task call (51-261211215001)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4708,7 +4696,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T20:45:02Z",
+   "offered_utc": "2026-12-11T21:50:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5219,39 +5207,6 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-11T19:40:02Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
-   "id": 367,
-   "at_utc": "2026-12-04T16:21:04Z",
-   "gauge": "area:control-board",
-   "build": "",
-   "item": "Staging's nightly full pass fails 3 nights running: illegal mix of collations at StagingSync.php:608",
-   "what": "Staging's nightly full pass fails 3 nights running: illegal mix of collations at StagingSync.php:608",
-   "was": "task",
-   "why": "Live harm (R5). Control Board alarm 2061, 2026-12-04 09:15 UTC (Jason's screenshot): 'Uncaught PDOException: SQLSTATE[HY000]: General error: 1267 Illegal mix of collations (utf8mb4_general_ci,IMPLICIT) and (utf8mb4_unicode_ci,IMPLICIT) for operation = in app/lib/StagingSync.php:608', 3 failures in a row. Fix at the cause: one collation across the compared columns (migration, safe twice, R34), or a",
-   "source": "",
-   "owner": "system · System Architect",
-   "release": "fix-367-collation.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "StagingSync.php (43 KB) changes in passTable and ensure only.\n1. passTable: the key join already has COLLATE utf8mb4_unicode_ci, but the WHERE 'b.lh <> hashSql(...)' compares stg_base.lh (table collation) with an MD5/CONCAT_WS expression (connection collation): the illegal mix. Write it as b.lh COLLATE utf8mb4_unicode_ci <> (hashSql) COLLATE utf8mb4_unicode_ci. Also COLLATE both sides of 'b.tbl = $tn' in the two queries (the join and the removed-rows query).\n2. ensure: after the CREATE TABLEs, once per realm read information_schema.COLUMNS for string columns of stg_base, stg_changes, stg_conflicts, pub_journal in the staging schema; if any COLLATION_NAME is not utf8mb4_unicode_ci, run ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci (safe twice, no data change); guard with the existing $done flag.\nAnswers to the draft's questions: the existing test is tools/staging-tests/collation.php (a source check, no database); the apply session extends it in place, adding checks for the lh and tbl COLLATE forms and for the ensure guard (information_schema + CONVERT TO), keeping its current checks. No other file; the check covering mixed collations is that test, run on each build. Alarm 2061 clears on the next good nightly run (no site change). Follow-up: other StagingSync comparisons of stg_* columns with live expressions, if any fail, get their own ticket.",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request: task call 367-261210045852 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure goes to the escalation flow."
-   ],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
-   "design_due": [],
-   "offered_utc": "2026-12-10T03:40:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6118,7 +6073,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T20:45:02Z",
+   "offered_utc": "2026-12-11T21:50:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6437,7 +6392,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T20:45:02Z",
+   "offered_utc": "2026-12-11T21:50:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -11332,7 +11287,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 43 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,793 ms for 250 records (usual 0.4 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
+   "why": "It keeps flapping: raised 41 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,793 ms for 250 records (usual 0.4 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -17569,7 +17524,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1170-261211203004)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -17602,11 +17557,11 @@
     "label": "A task call came back with no outcome (the run never started, was cancelled, or its report job failed)",
     "step": "dispatch",
     "role": "release-qa-lead",
-    "total": 30,
-    "new_since_last_audit": 30,
+    "total": 31,
+    "new_since_last_audit": 31,
     "trend": "new",
     "by": {
-     "TaskCall": 30
+     "TaskCall": 31
     },
     "logic": "QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request",
     "ticket": null,
@@ -17813,7 +17768,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 30,
+   "TaskCall": 31,
    "batch draft": 6,
    "draft": 5,
    "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 5,
@@ -17929,8 +17884,26 @@
    }
   ],
   "untyped": {
-   "count": 1517,
+   "count": 1520,
    "last_day": [
+    {
+     "record": 15470,
+     "ticket": 367,
+     "kind": "incident",
+     "words": "0182: PM task call (367-261211214505) · task #367 · 2026-12-11 21:50 UTC · its check failed or it gave no verdict: rele…"
+    },
+    {
+     "record": 15469,
+     "ticket": 367,
+     "kind": "outcome",
+     "words": "Task call 367-261211214505: failed · release #469 is Live and byte-checked, but the 2026-12-11 nightly full pass raised…"
+    },
+    {
+     "record": 15454,
+     "ticket": 47,
+     "kind": "incident",
+     "words": "0182: ticket #47 · task #47 · 2026-12-11 21:45 UTC · A fetched batch answer (Dec 11, 20:51 UTC) not applied: no files o…"
+    },
     {
      "record": 15443,
      "ticket": 1165,
@@ -18032,29 +18005,11 @@
      "ticket": 603,
      "kind": "incident",
      "words": "0182: ticket #603 · task #603 · 2026-12-11 20:03 UTC · A fetched batch answer (Dec 11, 19:51 UTC) not applied: no files…"
-    },
-    {
-     "record": 15279,
-     "ticket": 1168,
-     "kind": "incident",
-     "words": "R6: PM task call (1168-261211195851) · task #1168 · 2026-12-11 20:00 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 15268,
-     "ticket": 260,
-     "kind": "incident",
-     "words": "R6: PM task call (260-261211195739) · task #260 · 2026-12-11 19:58 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 15260,
-     "ticket": 1168,
-     "kind": "incident",
-     "words": "R6: PM task call (1168-261211195636) · task #1168 · 2026-12-11 19:58 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
   "proposals": [
-   "call-lost (30): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · no ticket yet",
+   "call-lost (31): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · no ticket yet",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
    "mirror-unreadable (4): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
@@ -18076,13 +18031,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7005,
-   "escalation": 96,
-   "substitution": 531,
-   "person": 272,
+   "agent": 7018,
+   "escalation": 97,
+   "substitution": 536,
+   "person": 273,
    "governance": 123
   },
-  "agent_share": 0.918,
+  "agent_share": 0.917,
   "days": [
    {
     "day": "2026-11-28",
@@ -18190,10 +18145,10 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 4027,
-    "escalation": 0,
-    "substitution": 17,
-    "person": 18,
+    "agent": 4040,
+    "escalation": 1,
+    "substitution": 22,
+    "person": 19,
     "governance": 6
    }
   ],
@@ -18250,7 +18205,7 @@
     "role": "Customer Service Manager",
     "agent": 0,
     "escalation": 1,
-    "substitution": 5,
+    "substitution": 6,
     "person": 11,
     "governance": 0
    },
@@ -18280,17 +18235,17 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6642,
+    "agent": 6655,
     "escalation": 46,
-    "substitution": 368,
-    "person": 113,
+    "substitution": 370,
+    "person": 114,
     "governance": 63
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 17,
-    "substitution": 53,
+    "substitution": 54,
     "person": 20,
     "governance": 21
    },
@@ -18305,8 +18260,8 @@
    {
     "role": "System Architect",
     "agent": 0,
-    "escalation": 19,
-    "substitution": 29,
+    "escalation": 20,
+    "substitution": 30,
     "person": 9,
     "governance": 8
    },
@@ -18788,11 +18743,20 @@
    },
    {
     "day": "2026-12-11",
-    "role": "Project Manager",
-    "agent": 3927,
+    "role": "Customer Service Manager",
+    "agent": 0,
     "escalation": 0,
-    "substitution": 13,
-    "person": 13,
+    "substitution": 1,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-11",
+    "role": "Project Manager",
+    "agent": 3940,
+    "escalation": 0,
+    "substitution": 15,
+    "person": 14,
     "governance": 6
    },
    {
@@ -18800,8 +18764,17 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 4,
+    "substitution": 5,
     "person": 4,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-11",
+    "role": "System Architect",
+    "agent": 0,
+    "escalation": 1,
+    "substitution": 1,
+    "person": 0,
     "governance": 0
    },
    {
@@ -18815,6 +18788,41 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 47,
+    "at_utc": "2026-12-11T21:45:06Z",
+    "who": "Build session · #1136 r4 (session_01CXLi5kx5GwWNJFGkkXKxsZ)",
+    "step": "result",
+    "role": "Customer Service Manager"
+   },
+   {
+    "ticket": 10,
+    "at_utc": "2026-12-11T21:45:06Z",
+    "who": "Build session · #1136 r4 (session_01CXLi5kx5GwWNJFGkkXKxsZ)",
+    "step": "result",
+    "role": "System Architect"
+   },
+   {
+    "ticket": 367,
+    "at_utc": "2026-12-11T21:45:05Z",
+    "who": "Release & QA Engineering Lead (session_01CXLi5kx5GwWNJFGkkXKxsZ)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 1136,
+    "at_utc": "2026-12-11T21:44:31Z",
+    "who": "Build session · #1136 r4 (session_01CXLi5kx5GwWNJFGkkXKxsZ)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 1136,
+    "at_utc": "2026-12-11T21:44:31Z",
+    "who": "Build session · #1136 r4 (session_01CXLi5kx5GwWNJFGkkXKxsZ)",
+    "step": "release",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1136,
     "at_utc": "2026-12-11T20:27:34Z",
@@ -18951,41 +18959,6 @@
    {
     "ticket": 770,
     "at_utc": "2026-12-10T23:22:22Z",
-    "who": "Session (session_01CXLi5i8AuNyeKBaWHJLqXB)",
-    "step": "answer",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 618,
-    "at_utc": "2026-12-10T23:22:22Z",
-    "who": "Session (session_01CXLi5i8AuNyeKBaWHJLqXB)",
-    "step": "answer",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 862,
-    "at_utc": "2026-12-10T23:22:21Z",
-    "who": "Session (session_01CXLi5i8AuNyeKBaWHJLqXB)",
-    "step": "answer",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 838,
-    "at_utc": "2026-12-10T23:22:20Z",
-    "who": "Session (session_01CXLi5i8AuNyeKBaWHJLqXB)",
-    "step": "answer",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 284,
-    "at_utc": "2026-12-10T23:22:20Z",
-    "who": "Session (session_01CXLi5i8AuNyeKBaWHJLqXB)",
-    "step": "answer",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 139,
-    "at_utc": "2026-12-10T23:22:19Z",
     "who": "Session (session_01CXLi5i8AuNyeKBaWHJLqXB)",
     "step": "answer",
     "role": "Project Manager"
