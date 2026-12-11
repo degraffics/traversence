@@ -3,14 +3,6 @@
   {
    "session": "PM task call (90-261211001504)",
    "id": 90,
-   "scope": "app/lib/Billing.php::PLANS,planPrice,addonPrice,addAddon,renew,current, app/lib/ShortCodes.php::memberPlan,startTrial, app/lib/CartPlans.php::add,groups,pay, website/shop/index.php, website/qr/manage.php, website/api/plans.php",
-   "build_brief": "Billing.php: PLANS gets 'qr_plan' (user, 1495/mo; planPrice yearly = 11940 as an override, not 10x); ADDONS gets 'maps_location' (5000/mo, qty = locations, listing plans Basic and up only); addonPrice unchanged per qty; addAddon charges the 12500 x locations setup as its own line once at first add (key sub<id>-maps-setup-<aid>), renew never repeats it; current() gets an optional plan-kind arg so the QR plan is read apart from personal_plus/pro (a user may hold both; subscriptions has no unique key on owner, current() only takes the newest row, so QR rows are selected by plan key). All charges via QuickBooksPay guardReal (R29). ShortCodes.php: memberPlan keeps reading member_plans; start/renew of a paid QR plan writes member_plans active, end writes canceled; trial path stays. CartPlans.php: add/groups/pay accept QR plan (month/year) and Maps lines (qty=locations, setup as a due-now line), reusing the cart_plans ON DUPLICATE KEY qty stacking. shop/index.php and qr/manage.php: show the QR plan and Maps add-on with price, Buy button, honest state; plans.php: quote/start/addAddon for the two items. Draft questions: location = the add-on qty on the listing's subscription (no separate location table is needed for the sale; per-location setup is qty x 12500); QR plan lives as its own subscriptions row (owner_type user), read by plan key. Which items sell Jan 1 is Brief D's, left out. Follow-up: Maps feature gating by locations. Test the apply session adds: tools/order-tests/test_plans_qr_maps.php (sandbox month, year, Maps setup once, renewal without setup, both plans held, no real money).",
-   "n": 4652,
-   "at": "2026-12-11T00:16:26Z"
-  },
-  {
-   "session": "PM task call (90-261211001504)",
-   "id": 90,
    "record": {
     "kind": "files",
     "body": "Billing.php, ShortCodes.php, CartPlans.php, shop/index.php, qr/manage.php, api/plans.php",
@@ -4327,7 +4319,18 @@
    },
    "n": 5051,
    "at": "2026-12-11T01:26:31Z"
+  },
+  {
+   "session": "PM task call (962-261211012503)",
+   "id": 962,
+   "record": {
+    "kind": "result",
+    "body": "Filled goal, done-when, adr 0133,0160,0180,0182 from research/ai-results/618-queue-review/apply.json and decisions/0133 AI Assist allowance; one open question on M25.",
+    "role": "PM task call"
+   },
+   "n": 5052,
+   "at": "2026-12-11T01:26:33Z"
   }
  ],
- "last_n": 5051
+ "last_n": 5052
 }
