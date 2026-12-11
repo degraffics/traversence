@@ -3,14 +3,6 @@
   {
    "session": "PM task call (742-261211142510)",
    "id": 742,
-   "scope": "app/lib/ChainTest.php, app/lib/TeamRunner.php::log, app/lib/ReleaseWatch.php::onLive,check, app/admin/control-console.php::tv_cb_workqueue, website/admin/api.php, website/js/admin-control.js",
-   "build_brief": "1) app/lib/ChainTest.php (new): open(PDO) creates one flagged test ticket (GaugeTasks::add, source 'the chain test (staging)'), refuses unless Staging::here(); latest(); status(PDO,id) reads 'chain:<step>' decision records for pm_gate, tier4, publish, sync; record(PDO,id,step,role) writes via QueueDispatch::record, never moves a stage. 2) TeamRunner::log: when the ticket is a chain test, also record 'chain:pm_gate' or 'chain:tier4' (role, tier, time) from the step run; real tickets unchanged. 3) ReleaseWatch::onLive,check: when the release's ticket is a chain test, record 'chain:publish' on Live and 'chain:sync' once the byte-check passes (answers the draft's open point on publish/sync). 4) control-console.php::tv_cb_workqueue: top line 'The Team's runner: On/Off' read live via Switches::fresh(team_runner), the four steps with state, and a 'Run the chain test' button (data-wq=chaintest), disabled with the reason on live. 5) website/admin/api.php: new action 'qchaintest' (Tier 5/executive Access check as qadd) calling ChainTest::open; add it to the qX action list. 6) website/js/admin-control.js: handler for act==='chaintest' posting {action:'qchaintest'} then wqReload, as relback does. Draft's question 'None blocking' answered: the click handler is files 5-6, publish/sync recording is file 3. Test the apply session adds: tools/ chain-test test (open refuses on live, status from records, log records only for chain tickets, switch line renders) plus php -l on all files. Follow-up: running the chain on staging itself is a separate staging action.",
-   "n": 6978,
-   "at": "2026-12-11T14:27:48Z"
-  },
-  {
-   "session": "PM task call (742-261211142510)",
-   "id": 742,
    "record": {
     "kind": "files",
     "body": "app/lib/ChainTest.php, app/lib/TeamRunner.php, app/lib/ReleaseWatch.php, app/admin/control-console.php, website/admin/api.php, website/js/admin-control.js",
@@ -4183,7 +4175,18 @@
    },
    "n": 7377,
    "at": "2026-12-11T14:45:34Z"
+  },
+  {
+   "session": "PM task call (1087-261211144015)",
+   "id": 1087,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 1087-261211144015: asked \u00b7 Which Launch Checklist item, live harm, revenue goal or money does #1087 (the decision tree panel's wording matching 0180's V12 roster and 0182) serve under R5? The Project Manager decides it, citing the area:goals gauge (#750). (cost $0.13) (limit five_hour allowed, resets 2026-12-11T17:50:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48804865955",
+    "role": "PM task call"
+   },
+   "n": 7378,
+   "at": "2026-12-11T14:45:35Z"
   }
  ],
- "last_n": 7377
+ "last_n": 7378
 }
