@@ -3,14 +3,6 @@
   {
    "session": "PM task call (1070-261211150504)",
    "id": 1070,
-   "scope": "app/lib/TaskCall.php::machinery,outcome",
-   "build_brief": "Gap: TaskCall::machinery() types 'held by another release/session' and 'send.py refused ... claim/held', but not zipcheck.py:403's words ('another session's zip, not live yet, has the same files'), so that refusal stays untyped and counts toward MAX_FAILS. Also TaskCall::outcome() records the help question (helpWords) even for typed machinery failures. Release #501's answers on #822 are not in the mirror's TaskCall; not covered. 1) TaskCall.php::machinery: add a match for /another session.s zip, not live yet|has the same files|BLOCK another session/i returning 'apply-send-blocked' (already in MACHINERY, so failures()/kindFailures() skip it once Corrections::tag types it). 2) TaskCall.php::outcome: for $type==='apply-send-blocked', record a decision 'Task call <call>: its files are held by another session's zip, not live yet: the machinery's wait, not counted, no help request; the apply starts once it is live' and return $status before the helpWords question, as the site-unreachable branch does (also keep QueueDispatch::incident's note text apart: 'the machinery's wait'). 3) TaskCall.php::held: unchanged. Test: apply session adds tools/pm-task/ test: machinery() returns apply-send-blocked for zipcheck's BLOCK line; an outcome with it adds no failures() count and no help question at 2 such calls. Follow-up: making zipcheck/send.py wording an exported constant shared with the PHP is left out.",
-   "n": 7622,
-   "at": "2026-12-11T15:06:26Z"
-  },
-  {
-   "session": "PM task call (1070-261211150504)",
-   "id": 1070,
    "record": {
     "kind": "files",
     "body": "app/lib/TaskCall.php::machinery,outcome",
@@ -4322,7 +4314,19 @@
    },
    "n": 8021,
    "at": "2026-12-11T15:37:41Z"
+  },
+  {
+   "session": "PM task call (1137-261211153524)",
+   "id": 1137,
+   "record": {
+    "kind": "end",
+    "body": "Goal, Done when, adr recorded.",
+    "role": "PM task call",
+    "cost_usd": 0.4
+   },
+   "n": 8022,
+   "at": "2026-12-11T15:37:43Z"
   }
  ],
- "last_n": 8021
+ "last_n": 8022
 }
