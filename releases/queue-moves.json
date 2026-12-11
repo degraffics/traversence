@@ -3,14 +3,6 @@
   {
    "session": "PM task call (1012-261210232004)",
    "id": 1012,
-   "scope": "app/admin/control-console.php::tv_cb_wq_trow,tv_cb_wq_filters,tv_cb_wq_list,tv_cb_wq_sections, app/lib/QueueTruth.php::flags, app/ui/faq.md",
-   "build_brief": "Live mirror already has the chips (tv_cb_wq_trow ~1835: level, Late, Stalled, Asked-by under the title) and the Priority/Status filters (tv_cb_wq_filters); this release makes the counts equal the rows. control-console.php::tv_cb_wq_filters: Priority levels exclude done/withdrawn but not 'review' rows consistently; give every filter value one shared 'open' test so its count and its list agree; Consolidated (3rd element true) counts from $all['done'], so its rows must be listed from the same set. tv_cb_wq_list: the sec=counts branch counts filters over $open (all non-done sections) while sec rows come per section, so make the toolbar 'N stalled' count use the same $hit/filter test as the rows it lists. tv_cb_wq_trow: chips come only from flags()/level/asked_by, never the status word; check _late/_stalled/_ask/_merged keys feed filters and chips alike. tv_cb_wq_sections: build each _flag once so chip and filter read one value. QueueTruth.php::flags: single source for late/stalled (no second calc in the page). ui/faq.md: update the Work queue entry (chips, filters, counts). Test: apply session adds tools/queue-truth-tests/queue_truth_filter_counts.php (each filter's count == rows listed, Under review/Special request/Consolidated/stalled; chips never in the status word) and re-runs queue_truth_page.php (31/31). Live check at 1280 and 390 after release. Follow-up: none.",
-   "n": 4257,
-   "at": "2026-12-10T23:21:08Z"
-  },
-  {
-   "session": "PM task call (1012-261210232004)",
-   "id": 1012,
    "record": {
     "kind": "files",
     "body": "app/admin/control-console.php, app/lib/QueueTruth.php, app/ui/faq.md",
@@ -4412,7 +4404,15 @@
    },
    "n": 4656,
    "at": "2026-12-11T00:16:32Z"
+  },
+  {
+   "session": "PM task call (678-261211001503)",
+   "id": 678,
+   "scope": "app/lib/TaskCall.php::parseOutcome,outcome,onEvent,briefFrom,decide,failures, app/scripts/staging_night_tick.php",
+   "build_brief": "Q answered: the event name is the job key 'staging_night_tick'; the verify call writes 'RESULT: waiting \u2014 staging_night_tick' (the brief tells it so, naming the key not the 09:13 UTC clock time), and onEvent matches that key.\nTaskCall::parseOutcome: accept a 4th status 'waiting' ('Task call <call>: waiting \u00b7 <event>').\nTaskCall::outcome: verify + waiting frees the ticket, files no incident or help request, records decision 'Verify not yet observable: waits on <event>' (marker NOT_YET); non-verify waiting is a failure as before.\nTaskCall::failures: counts incidents only, so waiting never counts toward the 2-failure escalation (0182 \u00a72.4); comment says so.\nTaskCall::decide: a waiting marker alone never trips 'already had its call' or escalation.\nTaskCall::onEvent(pdo,event) (new, beside onLive): starts one verify call per Live ticket whose latest NOT_YET marker names the event and has no later verify call (R38).\nTaskCall::briefFrom (verify lines): a part needing a named event not yet run ends 'RESULT: waiting \u2014 <event>', not fail.\napp/scripts/staging_night_tick.php: after the night state is stored, call TaskCall::onEvent(pdo,'staging_night_tick') in try/catch.\nTests: apply session adds tools/ test covering parseOutcome, outcome, failures, decide, onEvent. Follow-up (not site files): pm-task.yml and its outcome mapping accept the waiting RESULT line.",
+   "n": 4657,
+   "at": "2026-12-11T00:16:33Z"
   }
  ],
- "last_n": 4656
+ "last_n": 4657
 }
