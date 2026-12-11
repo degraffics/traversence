@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (273-261211184727)",
-   "id": 273,
-   "record": {
-    "kind": "start",
-    "body": "Reading 0180 and earlier drafts",
-    "role": "PM task call"
-   },
-   "n": 8909,
-   "at": "2026-12-11T18:50:23Z"
-  },
-  {
    "session": "PM task call (726-261211184729)",
    "id": 726,
    "scope": "app/lib/AiCredits.php, app/lib/AiClient.php, app/lib/AiAssist.php, app/lib/ItemWriter.php",
@@ -4399,7 +4388,15 @@
    },
    "n": 9308,
    "at": "2026-12-11T19:36:21Z"
+  },
+  {
+   "session": "PM task call (726-261211193509)",
+   "id": 726,
+   "scope": "app/lib/AiCredits.php, app/lib/AiClient.php, app/lib/AiAssist.php, app/lib/ItemWriter.php",
+   "build_brief": "AiCredits.php: pots() stops swallowing errors; state() wraps pots, spent query and Thresholds::get, on a DB error returns no pots, next=null, why='error', cover=0 (never full credits); count() rethrows and counts status IN ('done','working'); funded() false on error; cover counted ONCE per shared business pot, spending summed by ai_jobs.charged_to='listing:<id>' (CFO #13027), a member's own pot and free asks by created_by.\nAiClient.php: add reserve(kind,uid,charged) inserting an ai_jobs row with the existing status 'working' (no new enum value, so no migration; Q answered: status is already written as queued/working/done/failed, and charged_to is cut to 20 chars, so 'listing:<id>' holds for ids up to 11 digits) and settle(id,done|failed,real cost); failed asks settle to cost 0.\nAiAssist.php::ask and ItemWriter.php::can,write: under GET_LOCK('aicredits:'.pot,5) re-run AiCredits::state(), refuse on why='error' or no credit, reserve the row, RELEASE_LOCK; call Claude outside the lock; settle the row, failed on error/exception.\nTest the apply session adds: tools/ai-credits-tests (DB error returns no credits and cover 0; two parallel asks on one credit, second refused; co-owner cover counted once across two owners; failed ask frees its reserve).\nFollow-up: other AiClient callers (Topics, Dossier, CardScan...) keep their path until a later ticket.",
+   "n": 9309,
+   "at": "2026-12-11T19:36:22Z"
   }
  ],
- "last_n": 9308
+ "last_n": 9309
 }
