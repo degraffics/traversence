@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T22:05:36.109Z",
+ "at": "2026-12-11T22:17:15.541Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -8,6 +8,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T21:30:01Z",
    "at_utc": "2026-11-24T12:56:42Z"
+  },
+  {
+   "id": 47,
+   "what": "M3's first fix: the order tests green again",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T20:25:02Z",
+   "at_utc": "2026-11-25T01:18:19Z"
   },
   {
    "id": 51,
@@ -2272,12 +2280,12 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Tools-only ticket (no site file, no migration). The live mirror has no app/migrations folder; the order tables' columns come from the live code that writes them: VendorBills.php INSERT (order_vendor_bills: vendor_id, tax_cents, ship_cents, ship_via, why, file_id, qb_bill_id, qb_account, answers...) and the order_files INSERTs in sync-app/ui + ClientOrders (order_id, line_id, kind, file_name, mime, created_by). rulings-seed.php: CREATE TABLE IF NOT EXISTS for order_files/order_vendor_bills/order_feedback with those columns, plus information_schema-guarded ALTER helper (R34) for an older harness DB (order_files.kind, order_vendor_bills.qb_account and the other live columns, orders.delivery/received_at, order_lines.ship_style). m1-seed.php and m1b-seed.php: delete every order table first (orders, lines, ledger, events, proofs, files, vendor bills, work orders, feedback), each in try/catch, with a comment on each tile count. m1.php, m1.cjs, m1b.php, m1b.cjs, collect-balance.cjs, complete-owed.cjs: expected counts follow what the seeds insert after the clean delete (apply session runs them and corrects). README.md: one index line. Test: apply session reruns every suite in tools/order-tests on the harness; all green. Answers to the draft's questions: (1) migrations are not in the mirror, so columns come from the live INSERTs above; (2) m1b.php is now in scope.",
-   "session": "PM task call (47-261211205505)",
-   "returned": "Returned to the queue Dec 11, 19:57 UTC: PM task call (47-261211195506) was silent on it.",
+   "build_brief": "Tools-only ticket (no site file, no migration). Seeds leak rows from earlier runs into order counts, so the suites fail. rulings-seed.php: CREATE TABLE IF NOT EXISTS for order_files, order_vendor_bills, order_feedback (columns from live INSERTs in VendorBills.php, ClientOrders, ui), plus an information_schema-guarded ALTER helper (R34) for order_files.kind, order_vendor_bills.qb_account and the other live columns, orders.delivery/received_at, order_lines.ship_style; truncate the new tables. m1-seed.php: empty every order table first (each DELETE in try/catch, in the existing foreach). m1b-seed.php: same delete set. m1.php, m1.cjs, m1b.php, m1b.cjs, collect-balance.cjs, complete-owed.cjs: expected counts (15 orders; Needs us 10, Waiting 1, In production 1, Out the door 1; Money owed 5) already match the seeds, so no change unless a run differs; the apply session corrects any count that still differs. README.md: one index line. Tested by running every suite in tools/order-tests against the harness DB; all must pass. Draft's question (counts) answered: no OLD/NEW blocks for those six files. Follow-up: none.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 22:16 UTC: PM task call (47-261211221506) was silent on it.",
    "help": [],
    "lane": "customer-service-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4312,7 +4320,7 @@
    "tier": null,
    "build_brief": "Stage 1 only (standalone, read-only; 0166 §2 'no bookkeeper: an export goes to an accountant'; 0178 §4). Bookkeeper.php: add exportRows(PDO,from,to) beside period(): one row per money event (date, source table, ref, account, debit/credit, USD, tag) from order_ledger/ai_jobs/crawl_costs, plus a balanced-total check; flags() gains an 'unbalanced period' flag from that check; entries() gets a period filter. Console tv_admin_mod_money: a read-only 'Export for your accountant (CSV)' button for the chosen period, nothing posted. faq.md: entry on the export. Test the apply session adds: tools/bookkeeper-tests (export rows sum to period() totals, CSV escaping, no writes, no QuickBooks call). Follow-ups, out of scope: connector adapter/posting (0166 §3, Books.php), double-entry ledger (0166 note), period close, plugging into platform/outside services. No draft questions to answer (no earlier draft).",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 22:07 UTC: PM task call (195-261210220502) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -4561,7 +4569,7 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "session": "PM task call (218-261211205002)",
+   "session": "PM task call (218-261211221503)",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
@@ -4572,24 +4580,29 @@
    "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked the 5 PNGs and README at 1280/390 against the Done when. Components and brand CSS look right; no sideways scrol…, a new mockup with the changes the Simplicity Guardian (15) asked for: Founder screen shows 7 buttons at once (Show full number, Replace it, Put back, Open CP 575, Replace CP 575, ",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked the 5 PNGs and README at 1280/390 against the Done when. Components and brand CSS look right; no sideways scroll; SVG icons. Missing states: (1) EMPTY, no EIN entered yet: this is Jason's first action (enter the EIN once) and it is not drawn; (2) FAILURE: a wrong-length or non-digit EIN, and an upload that is too big or the wrong type; (3) RECOVERY after Replace it / Put back; (4) no CP 575 on record yet. Draw these at 1280 and 390 for the Founder, and the empty state for Finance. The Shown screen (390) must also be drawn at 1280, and in it the time reads 8:31 PM while the other screens read 8:35 PM, and there is a stray space in 'ending 0199 ,'. Fix the inconsistency."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/218/218-261211221503-1280.png design/mockups/218/218-261211221503-390.png design/mockups/218/218-261211221503.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 218 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: Founder screen shows 7 buttons at once (Show full number, Replace it, Put back, Open CP 575, Replace CP 575, Edit in Settings) plus an entry box and two notice bars. With an EIN on record, the one next action is rarely 'replace'. Fold Replace it, Put back the one ending 4321 and Replace the CP 575 into a single 'Change' fold or an overflow, so the visible card is: status, Show full number, Open the CP 575. In the empty state show only the entry box and one button."
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/218/218-261211221503-1280.png design/mockups/218/218-261211221503-390.png design/mockups/218/218-261211221503.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 218 review --role cognitive-load --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editorial Director (12)'s changes: Voice is plain and warm overall, but the 'Until about Dec 17' notice is a 45-word sentence naming three vendors and a two-week rule; cut to: 'Banking and licences work now. E-file, e-pay and the QuickBooks, Stripe and Square number checks start about Dec 17, 2026; a failed check before then isn't a wrong number.' 'Sealed', 'TIN matching' and 'scheduled jobs and agents' are internal words; use 'stored privately' / 'number checks'. Also keep one spelling: 'licences' appears in the Shown screen and 'licenses' in the others."
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/218/218-261211221503-1280.png design/mockups/218/218-261211221503-390.png design/mockups/218/218-261211221503.html) for the simplicity veto and the brand's voice; record it: queue.py design 218 review --role editorial-director --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Plain words: replace 'TIN matching' and 'sealed' with plain terms (see Editorial). Contrast: the greyed Show full number / Open / Replace buttons on the Finance screen have very low contrast (pale text on pale fill); keep the reason line as the readable carrier and raise disabled text contrast to at least 3:1. The small '(not set; the default)' grey notes are about 11px; raise to at least 12px. Headings 'Employer Identification Number (EIN)' and 'The IRS's letter (CP 575)' are clear. Fix 'ending 0199 ,' stray space and the licenses/licences mismatch."
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/218/218-261211221503-1280.png design/mockups/218/218-261211221503-390.png design/mockups/218/218-261211221503.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 218 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/218/218-261211221503-1280.png design/mockups/218/218-261211221503-390.png design/mockups/218/218-261211221503.html) for the admin page as staff see it; record it: queue.py design 218 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -5404,7 +5417,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (614-261211205002)",
+   "session": "PM task call (614-261211221654)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -7951,7 +7964,7 @@
    "tier": 4,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 22:16 UTC: PM task call (756-261210221501) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -8044,7 +8057,7 @@
    "tier": 4,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 22:16 UTC: PM task call (759-261210221502) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -10140,7 +10153,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 22:11 UTC: PM task call (832-261210221002) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -10201,7 +10214,7 @@
    "item": "Alarm: AI worker keeps flapping",
    "what": "Alarm: AI worker keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 22:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: AI worker is late (due Dec 11, 9:41 PM UTC · last started Dec 11, 9:40 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4050. Opened by the system",
+   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: AI worker is late (due Dec 11, 9:41 PM UTC · last started Dec 11, 9:40 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4050. Opened by the system; it ",
    "source": "The system: an alarm (joblate:ai_worker)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10236,7 +10249,7 @@
    "item": "Alarm: Businesses' domains keeps flapping",
    "what": "Alarm: Businesses' domains keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 21:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Businesses' domains is late (due Dec 11, 9:15 PM UTC · last started Dec 11, 9:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4047. Opened by ",
+   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Businesses' domains is late (due Dec 11, 9:15 PM UTC · last started Dec 11, 9:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4047. Opened by the s",
    "source": "The system: an alarm (joblate:domains_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10495,7 +10508,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 22:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 11, 9:45 PM UTC · last started Dec 11, 9:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4051. Opene",
+   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 11, 9:45 PM UTC · last started Dec 11, 9:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4051. Opened by ",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -14507,15 +14520,15 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "Move the Files & versions section (l.1097-1118) and the Shipping & manifests section (l.1119-1180) into app/ui/order-files.php and app/ui/order-shipping.php (pack-form.php's pattern), and their CSS (l.468-472, 523-524) into tv_order_shipping_css() / tv_order_files_css() in app/ui/order-sections-css.php; nothing else changes. Proof: the page reassembled from the partials is the live file byte for byte; a runtime render of both sections old vs new is identical in 4 states; live-read of order #12 at 1280 and 390 before and after.",
-   "session": "G10 build session (cse_01CXLi5i52tVYwM2SErj5Xyh)",
-   "returned": "",
+   "session": "PM task call (1014-261211221559)",
+   "returned": "Returned to the queue Dec 11, 22:10 UTC: G10 build session (cse_01CXLi5i52tVYwM2SErj5Xyh) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches Money, billing, refunds above the threshold, contracts, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches Money, billing, refunds above the threshold, contracts, so an executive reviews it first (decisions/0180 §4)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15388,7 +15401,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 22:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 11, 9:32 PM UTC · last started Dec 11, 9:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4052. Opened by th",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 11, 9:32 PM UTC · last started Dec 11, 9:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4052. Opened by the syst",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -17455,9 +17468,11 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1167-261211205502)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 scope calls in a row on this ticket were lost (no outcome came back: the run never started, was cancelled, or its report job failed), the latest 1167-261211205502. The machinery's (call-lost), not the ticket's failures. By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call starts by itself. Until then the Project Manager calls no more scope sessions on it (decisions/0182 §2.4)."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -17562,6 +17577,41 @@
    ],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 1171,
+   "at_utc": "2026-12-11T22:16:47Z",
+   "gauge": "area:orders",
+   "build": "",
+   "item": "Privacy and 0066 check for task #47: M3's first fix: the order tests green again",
+   "what": "Privacy and 0066 check for task #47: M3's first fix: the order tests green again",
+   "was": "task",
+   "why": "Check before it ships: No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen; Only its words suggest it (no file, page or table named): a person confirms whether it touches the area at all. Surfa",
+   "source": "the Privacy Guards (privacy check of task #47)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "PM task call (1171-261211221648)",
+   "returned": "",
+   "help": [],
+   "lane": "customer-service-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1171 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -17577,11 +17627,11 @@
     "label": "A task call came back with no outcome (the run never started, was cancelled, or its report job failed)",
     "step": "dispatch",
     "role": "release-qa-lead",
-    "total": 32,
-    "new_since_last_audit": 32,
+    "total": 36,
+    "new_since_last_audit": 36,
     "trend": "new",
     "by": {
-     "TaskCall": 32
+     "TaskCall": 36
     },
     "logic": "QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request",
     "ticket": null,
@@ -17788,7 +17838,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 32,
+   "TaskCall": 36,
    "batch draft": 6,
    "draft": 5,
    "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 5,
@@ -17904,8 +17954,20 @@
    }
   ],
   "untyped": {
-   "count": 1526,
+   "count": 1514,
    "last_day": [
+    {
+     "record": 15551,
+     "ticket": 47,
+     "kind": "incident",
+     "words": "R6: PM task call (47-261211221506) · task #47 · 2026-12-11 22:16 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 15503,
+     "ticket": 1014,
+     "kind": "incident",
+     "words": "R6: G10 build session (cse_01CXLi5i52tVYwM2SErj5Xyh) · task #1014 · 2026-12-11 22:10 UTC · claim held with no sign of w…"
+    },
     {
      "record": 15500,
      "ticket": 866,
@@ -18013,23 +18075,11 @@
      "ticket": 695,
      "kind": "incident",
      "words": "0182: ticket #695 · task #695 · 2026-12-11 21:15 UTC · A fetched batch answer (Dec 11, 19:52 UTC) not applied: no files…"
-    },
-    {
-     "record": 15440,
-     "ticket": 1030,
-     "kind": "incident",
-     "words": "0182: ticket #1030 · task #1030 · 2026-12-11 20:55 UTC · No activity for 4.3 hours at Building (Priority 2: its stall t…"
-    },
-    {
-     "record": 15434,
-     "ticket": 265,
-     "kind": "decision",
-     "words": "Draft check: questions — It gives no CHANGES, only questions"
     }
    ]
   },
   "proposals": [
-   "call-lost (32): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · no ticket yet",
+   "call-lost (36): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · no ticket yet",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
    "mirror-unreadable (4): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
@@ -18051,13 +18101,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7031,
+   "agent": 7064,
    "escalation": 97,
    "substitution": 536,
    "person": 273,
    "governance": 123
   },
-  "agent_share": 0.917,
+  "agent_share": 0.918,
   "days": [
    {
     "day": "2026-11-28",
@@ -18165,7 +18215,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 4053,
+    "agent": 4086,
     "escalation": 1,
     "substitution": 22,
     "person": 19,
@@ -18255,7 +18305,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6668,
+    "agent": 6701,
     "escalation": 46,
     "substitution": 370,
     "person": 114,
@@ -18773,7 +18823,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 3953,
+    "agent": 3986,
     "escalation": 0,
     "substitution": 15,
     "person": 14,
