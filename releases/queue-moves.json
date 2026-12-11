@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1063-261211145502)",
-   "id": 1063,
-   "record": {
-    "kind": "start",
-    "body": "scope call: fill gate",
-    "role": "PM task call"
-   },
-   "n": 7463,
-   "at": "2026-12-11T14:56:05Z"
-  },
-  {
    "session": "PM task call (826-261211145514)",
    "id": 826,
    "record": {
@@ -4283,7 +4272,15 @@
    },
    "n": 7862,
    "at": "2026-12-11T15:21:16Z"
+  },
+  {
+   "session": "PM task call (726-261211152013)",
+   "id": 726,
+   "scope": "app/lib/AiCredits.php, app/lib/AiClient.php::record,claim, app/lib/AiAssist.php::ask, app/lib/ItemWriter.php::can,write",
+   "build_brief": "AiCredits.php: pots() stops swallowing errors (a DB error returns no pots, never full credits); state() has the spent query and Thresholds::get fail closed (on error why='error', next=null, cover=0); count() rethrows (no more return 0) and counts status IN ('done','reserved') so held asks count against credits and free asks. AiClient.php::record,claim: add reserve(kind,uid,charged) that inserts a 'reserved' ai_jobs row and finish/settle it to done or failed with the real cost. AiAssist.php::ask and ItemWriter.php::write,can: reserve inside a GET_LOCK('aicredits:'.uid + pot) section after state(), re-check state counts incl. the held row, call Claude, settle the row; a failed call releases it. Co-owner cover: spent sums the member's own asks only while a shared business pot is counted in cents; the brief counts spend per pot (charged_to) against that pot's cents so co-owners cannot each spend the full cover; CFO to confirm in a question record. Test the apply session adds: a tools/ AiCredits test (DB error gives no next; two parallel asks on one credit allow only one; cover per pot). Follow-up: ai-assist.php and ai/index.php only display state and stay unchanged.",
+   "n": 7863,
+   "at": "2026-12-11T15:21:36Z"
   }
  ],
- "last_n": 7862
+ "last_n": 7863
 }
