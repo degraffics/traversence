@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#903 admin count badges</title>
+<style>
+:root{--tv-umber:#3E2B1F;--tv-on-umber:#FFFBF2;--tv-on-umber-meta:#B8863B;--tv-umber-line:#54402f;--tv-copper:#C85A17;--tv-copper-badge:#A94A0F}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#F6F1E4;color:#2b2118;padding:16px}
+h1{font-size:1.15rem;margin:0 0 4px}p.n{font-size:.85rem;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{border:3px dashed #92400E;border-radius:.5rem;padding:10px;background:#fff}
+.lab{font-size:.75rem;font-weight:700;color:#92400E;margin-bottom:8px}
+.rail{background:var(--tv-umber);border-radius:.5rem;padding:6px;color:var(--tv-on-umber)}
+.i{display:flex;align-items:center;gap:.6rem;min-height:44px;padding:0 .6rem;font-size:.88rem;font-weight:600}
+.svg{width:20px;height:20px;border:2px solid var(--tv-on-umber-meta);border-radius:5px;flex:none}
+.b{margin-left:auto;min-width:17px;height:17px;padding:0 4px;border-radius:999px;font-size:10px;font-weight:700;line-height:17px;text-align:center;color:#fff}
+.before .b{background:var(--tv-copper)}.after .b{background:var(--tv-copper-badge)}
+.mb{position:relative}.mb .b{margin:0;position:absolute;top:-6px;left:14px}
+.m{display:flex;gap:10px;align-items:center;background:var(--tv-umber);border-radius:.5rem;padding:10px 14px;color:var(--tv-on-umber)}
+.r{font-size:.78rem;margin-top:8px}.ok{color:#1d6b2f;font-weight:700}.bad{color:#b3261e;font-weight:700}
+</style></head><body>
+<h1>#903 Admin count badges meet 4.5:1</h1>
+<p class="n">Sample counts. Dashed outline = the change: badge fill goes from --tv-copper #C85A17 to a deeper copper #A94A0F (white text unchanged).</p>
+<div class="grid">
+<div class="card before"><div class="lab">Before: .ta-b white on #C85A17 = 4.26:1 (fails)</div>
+<div class="rail"><div class="i"><span class="svg"></span>Inbox<span class="b">7</span></div><div class="i"><span class="svg"></span>Approvals<span class="b">42</span></div><div class="i"><span class="svg"></span>Reports<span class="b">99+</span></div><div class="i"><span class="svg"></span>Settings</div></div><div class="r bad">4.26:1 below 4.5:1</div></div>
+<div class="card after"><div class="lab">After: .ta-b white on #A94A0F = 5.72:1</div>
+<div class="rail"><div class="i"><span class="svg"></span>Inbox<span class="b">7</span></div><div class="i"><span class="svg"></span>Approvals<span class="b">42</span></div><div class="i"><span class="svg"></span>Reports<span class="b">99+</span></div><div class="i"><span class="svg"></span>Settings</div></div><div class="r ok">5.72:1 passes</div></div>
+<div class="card after"><div class="lab">After, phone menu: .ta-mb on the menu button = 5.72:1</div>
+<div class="m"><span class="mb"><span class="svg" style="display:block"></span><span class="b">12</span></span> Menu</div><div class="r ok">Same fill at 390</div></div>
+<div class="card after"><div class="lab">Empty / recovery: no count shows no badge; a count dropping to 0 removes it</div>
+<div class="rail"><div class="i"><span class="svg"></span>Inbox</div><div class="i"><span class="svg"></span>Approvals</div></div><div class="r">No failure state: badges are display only; the check measures the same colours.</div></div>
+</div></body></html>
