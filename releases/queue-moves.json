@@ -4,17 +4,6 @@
    "session": "PM task call (742-261211020446)",
    "id": 742,
    "record": {
-    "kind": "result",
-    "body": "verdict pass recorded; no files touched",
-    "role": "PM task call"
-   },
-   "n": 5456,
-   "at": "2026-12-11T02:05:48Z"
-  },
-  {
-   "session": "PM task call (742-261211020446)",
-   "id": 742,
-   "record": {
     "kind": "end",
     "body": "done",
     "role": "PM task call",
@@ -4186,7 +4175,14 @@
    "build_brief": "Cause: #525's staging check found no 'Claude this week' on /admin/config/thresholds (phone); the block is in sections.php tv_admin_mod_thresholds and the mirror has it, so find why it didn't render on staging (UsageMeter::report throwing or its table/state missing as the migration was taken off staging; or a POST/early path). Changes: sections.php::tv_admin_mod_thresholds wraps the UsageMeter block in try/catch so the section always shows (a plain 'Not measured yet' with the 38% reading seed and the form on error); UsageMeter.php::report/addReading create their search_index_state row on first use (no migration) and seed the 38% reading at 2026-12-10 23:15 UTC if none; the other five files are resent as built (caps removed in Thresholds/TeamRunner/DraftCheck, stop in TaskCall::start, claude_week in health.php). Build as -2: release.json replaces the withdrawn caps-usage-1014.zip. Test the apply session adds: a tools test that renders tv_admin_mod_thresholds with an empty state and with a failing UsageMeter and asserts 'Claude this week', the calibration and the reading field are present, plus pausedWhy at 75%. Follow-up: none.",
    "n": 5855,
    "at": "2026-12-11T02:18:41Z"
+  },
+  {
+   "session": "PM task call (989-261211021502)",
+   "id": 989,
+   "goal": "Live harm: the W2 Keeping listings current alarm is down, so live listings aren't being rechecked (decisions/0164 W2 table; decisions/0181 \u00a72 note, R5: fixes a live harm and keeps the listing-friendly standard)",
+   "n": 5856,
+   "at": "2026-12-11T02:18:43Z"
   }
  ],
- "last_n": 5855
+ "last_n": 5856
 }
