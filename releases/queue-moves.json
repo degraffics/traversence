@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (709-261211142510)",
-   "id": 709,
-   "scope": "app/lib/QueueDispatch.php::record,spend,overGuide,incident, app/admin/control-console.php::tv_cb_wq_page",
-   "build_brief": "QueueDispatch.php: add constants CONTEXT_GUIDE_K=200 and COST_GUIDE_USD_HR=10 (R6 guides, source-commented). record(): an 'end' record with context_k over 200 or cost_usd per hour (x['hours'], else 1h) over $10 logs one R6 incident via incident() (kind 'incident', no recursion; nothing blocked). New overGuide(pdo,id) beside spend() lists such end records (at, session, context_k, cost_usd, who). spend() gains 'over' (count of end records past 200k; the error fallback returns 0).\ncontrol-console.php::tv_cb_wq_page: the spend line is in this function (live lines 1655-1658, after QueueDispatch::spend): append ' \u00b7 N hand-offs past 200k' when over>0. Only this function is carried; the draft answers: the spend line is there, not the Sessions heading elsewhere.\nTest (apply session adds, tools/ queue test): end at 735k makes one R6 incident; 150k makes none; cost 15 over 1h makes one; spend() reports over.\nFollow-up, out of this release: the session manager's own per-event usage check is handoffs/session-manager.md routine, not site code; Thresholds keys for the guides if Tier 4 wants them.",
-   "n": 6995,
-   "at": "2026-12-11T14:28:18Z"
-  },
-  {
    "session": "PM task call (46-261211142508)",
    "id": 46,
    "record": {
@@ -4190,7 +4182,14 @@
    },
    "n": 7394,
    "at": "2026-12-11T14:46:08Z"
+  },
+  {
+   "session": "PM task call (1093-261211144015)",
+   "id": 1093,
+   "done_when": "On the live site, for tag cards (api/tag-card.php, its page and page source) no held name (HeldNames, /api/held-hashes.php) or personal detail (email, phone, test account) is shown, sent, logged or cached; each surface checked in page, API answer and page source, result recorded on the ticket.",
+   "n": 7395,
+   "at": "2026-12-11T14:46:11Z"
   }
  ],
- "last_n": 7394
+ "last_n": 7395
 }
