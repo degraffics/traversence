@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (712-261211142506)",
-   "id": 712,
-   "scope": "website/hub/index.php, app/ui/explore-hero.php, website/js/search-panel.js, app/lib/UniversalSearch.php::search",
-   "build_brief": "Live paths.json (site-audit/results/paths.json) shows the site-side blockers for 712; the paths.mjs runner and the 5-run count are tools, left to the apply session. 1) hub/index.php + ui/explore-hero.php::tv_explore_hero: /hub/ pages shift layout 0.26-0.35 on load (V06, town-guide, search-typo, every 1A:*:guide): reserve the hero/map/thumb space (width/height or aspect-ratio on .gd-thumb and hero) so nothing jumps. 2) UniversalSearch.php (the 'We have no listings in' note, ~line 1577) + search-panel.js (~line 840, s.outside): Winslow, AZ is a 1A town yet gets the outside note above 17 results and no guide link (1a:winslow:stay/see/guide fail): set 'outside' only when the place is truly outside our areas (zip_coordinates/hub membership) and always offer the town guide link for 1A towns. Tests the apply session adds: tools/page-audit test for the no-note-with-results and Winslow guide cases plus a CLS check on /hub/. Follow-up, not in this scope: the staging-only runners for sign-up, claim, edit-listing, market-post, message-business (skipped Mon/Thu in paths-staging.mjs) and the 5-in-a-row live count at 390px.",
-   "n": 6935,
-   "at": "2026-12-11T14:26:34Z"
-  },
-  {
    "session": "PM task call (889-261211142506)",
    "id": 889,
    "record": {
@@ -4195,7 +4187,14 @@
    },
    "n": 7334,
    "at": "2026-12-11T14:44:13Z"
+  },
+  {
+   "session": "PM task call (1069-261211144007)",
+   "id": 1069,
+   "goal": "Live harm: a verify call that can't yet observe its Done when (#367, #667 wait on staging's nightly full pass) is counted as a failed task call toward the 2-fail escalation (decisions/0182 \u00a72.2 step 4); the CEO's 2026-12-10 ruling on #678 (handoffs/2026-12-10-pm-pipeline-628.md) sets a 'wait' verdict instead. Serves the staging nightly pass fix (decisions/0165 \u00a73; handoffs/help-intake-2026-12-10.m",
+   "n": 7335,
+   "at": "2026-12-11T14:44:14Z"
   }
  ],
- "last_n": 7334
+ "last_n": 7335
 }
