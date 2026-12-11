@@ -5,18 +5,6 @@
    "id": 718,
    "design": {
     "kind": "review",
-    "role": "editorial-director",
-    "verdict": "changes",
-    "note": "Voice is plain and calm. Change state 3 'Something went wrong. Try again.' to say what happened to the report, e.g. 'The report couldn't be built just now.' Keep 'Nothing was changed on the live site' pattern on 2-4 where true."
-   },
-   "n": 4922,
-   "at": "2026-12-11T01:01:49Z"
-  },
-  {
-   "session": "PM task call (718-261211010024)",
-   "id": 718,
-   "design": {
-    "kind": "review",
     "role": "content-editor",
     "verdict": "changes",
     "note": "Change state 4 jargon 'CP 575' to 'the IRS letter (CP 575)' or document's plain name, and 'the Executive' to the role's plain wording; raise .why text from .8rem to at least .875rem for legibility. Headings and contrast otherwise pass."
@@ -4245,7 +4233,14 @@
    "goal": "Protects money: double charges and unrecorded charges on Marketplace card payments (R5 'the money it protects'; decisions/0135 'Paid: only when the gateway says so', each event once, daily reconcile; decisions/0178 \u00a7billing item 1 'a duplicate charge'). Replaces #242, #243, #253, #319 (queue review #618).",
    "n": 5321,
    "at": "2026-12-11T02:01:22Z"
+  },
+  {
+   "session": "PM task call (725-261211020003)",
+   "id": 725,
+   "done_when": "Cancelling a pending card order expires its Stripe session, so no later charge lands without a record; a Square retry after a timeout charges once; a late-paid expired order is reconciled by a later tick; re-checks of MarketCheckout.php:518,788 and :804-805,810, market-pay.php:63-70,79, MarketPay.php:290 find the defects gone.",
+   "n": 5322,
+   "at": "2026-12-11T02:01:24Z"
   }
  ],
- "last_n": 5321
+ "last_n": 5322
 }
