@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T17:20:44.196Z",
+ "at": "2026-12-11T17:25:30.237Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -950,7 +950,7 @@
    "what": "Unstick task #710: See new work the moment it's entered: New badge, entered time, sort by newest, a notice",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T16:15:04Z",
+   "offered_utc": "2026-12-11T17:25:01Z",
    "at_utc": "2026-12-10T20:45:09Z"
   },
   {
@@ -1022,7 +1022,7 @@
    "what": "Unstick task #832: Alarm: Guide weather and roads keeps flapping",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T16:15:04Z",
+   "offered_utc": "2026-12-11T17:25:01Z",
    "at_utc": "2026-12-10T21:30:08Z"
   },
   {
@@ -1030,7 +1030,7 @@
    "what": "Unstick task #836: Alarm: Businesses' domains keeps flapping",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T16:20:02Z",
+   "offered_utc": "2026-12-11T17:25:01Z",
    "at_utc": "2026-12-10T21:30:13Z"
   },
   {
@@ -1038,7 +1038,7 @@
    "what": "Unstick task #841: Alarm: W9 Landmarks and places on demand stays down",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T16:20:02Z",
+   "offered_utc": "2026-12-11T17:25:01Z",
    "at_utc": "2026-12-10T21:30:18Z"
   },
   {
@@ -1078,7 +1078,7 @@
    "what": "Unstick task #905: TaskCall: a question is the next step, a stale apply redrafts, an unreachable site retries, a fenced ticket gets no build call (help plan G17, G15, G20)",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T16:20:02Z",
+   "offered_utc": "2026-12-11T17:25:01Z",
    "at_utc": "2026-12-10T22:25:09Z"
   },
   {
@@ -1118,7 +1118,7 @@
    "what": "Unstick task #1010: Task calls: a call on a ticket made a minute ago can record on it before the site's list in git shows it (help plan G30)",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T16:20:02Z",
+   "offered_utc": "2026-12-11T17:25:01Z",
    "at_utc": "2026-12-11T02:00:16Z"
   },
   {
@@ -1246,7 +1246,7 @@
    "what": "Unstick task #918: Tier 4 review of task #877: Unstick task #697: The migration runner never marks a data migration as applied when it hasn't run",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T16:20:02Z",
+   "offered_utc": "2026-12-11T17:25:01Z",
    "at_utc": "2026-12-11T15:10:21Z"
   },
   {
@@ -1254,7 +1254,7 @@
    "what": "Unstick task #1052: Alarm: Did it arrive? keeps flapping",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T16:20:02Z",
+   "offered_utc": "2026-12-11T17:25:01Z",
    "at_utc": "2026-12-11T15:10:26Z"
   },
   {
@@ -5971,7 +5971,7 @@
    "tier": 5,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 17:23 UTC: PM task call (702-261210172002) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -7722,7 +7722,7 @@
    "tier": 5,
    "build_brief": "Cause: the open load's load_batch() (workers/crawler/crawler.py, Railway, not a site file) retries only a timeout/URLError; a 502/503/504 from loads.php raises RuntimeError 'said 503' and fails the whole task. Geofabrik's geofabrik_send() already waits out 502-504 (GEOFABRIK_WAITS) and is the pattern to copy.\nWorker change (apply session, workers/crawler/crawler.py::load_batch, bump WORKER_V 2.17.1): on RuntimeError matching ' said 50[234]: ', wait (30, 90, 180 s, 3 tries) and resend the same payload (same batch number: the site answers a taken batch with what it did, so a resend changes nothing, 0164); other refusals and the 4th failure still raise. 409 handled likewise if the site sends it. Not in scope here: the worker file is outside the site-path scope; apply session edits it with this ticket.\nSite file website/api/crawl/loads.php: its 503 (line 17, OpenLoads::ready false, 'not_configured') is a real not-ready state; add a Retry-After header to that answer so the worker can wait by it, keeping the body unchanged. No other change.\nTest (apply session adds workers/crawler/tests/test_load_batches.py cases): 503 then ok = one resend, same payload and batch number; 503 x4 = raises; 400/406 = no resend; timeout path unchanged; sleeps patched. Confirm in the crawler's task log on the live mirror. Follow-up: Indexer's batch halving on 503 already exists; open_load's per-town RuntimeError handling left as is.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 17:23 UTC: PM task call (760-261210172002) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -12819,7 +12819,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T16:15:04Z",
+   "offered_utc": "2026-12-11T17:25:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -13596,7 +13596,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T16:15:04Z",
+   "offered_utc": "2026-12-11T17:25:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -13718,7 +13718,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T16:20:02Z",
+   "offered_utc": "2026-12-11T17:25:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -13840,7 +13840,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T16:20:02Z",
+   "offered_utc": "2026-12-11T17:25:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -14587,7 +14587,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T16:20:02Z",
+   "offered_utc": "2026-12-11T17:25:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -15404,7 +15404,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T16:20:02Z",
+   "offered_utc": "2026-12-11T17:25:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -17676,7 +17676,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T16:20:02Z",
+   "offered_utc": "2026-12-11T17:25:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -17705,7 +17705,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T16:20:02Z",
+   "offered_utc": "2026-12-11T17:25:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -18088,7 +18088,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -18117,7 +18117,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -18340,6 +18340,39 @@
    "priority": 4,
    "hold": "Still missing: a goal, Done when",
    "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1153,
+   "at_utc": "2026-12-11T17:25:17Z",
+   "gauge": "area:control-board",
+   "build": "",
+   "item": "Privacy and 0066 check for task #1136: Pipeline repairs: agent questions answered by code or the PM, lost task calls retried, a tools-only path, withdrawn releases return to Building, the Unstick/Pri",
+   "what": "Privacy and 0066 check for task #1136: Pipeline repairs: agent questions answered by code or the PM, lost task calls retried, a tools-only path, withdrawn releases return to Building, the Unstick/Pri",
+   "was": "task",
+   "why": "Check before it ships: No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen; Only its words suggest it (no file, page or table named): a person confirms whether it touches the area at all. Surfa",
+   "source": "the Privacy Guards (privacy check of task #1136)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "PM task call (1153-261211172517)",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1153 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   }
@@ -18668,7 +18701,7 @@
    }
   ],
   "untyped": {
-   "count": 1605,
+   "count": 1592,
    "last_day": [
     {
      "record": 13443,
@@ -18814,7 +18847,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5934,
+   "agent": 5936,
    "escalation": 96,
    "substitution": 525,
    "person": 266,
@@ -18928,7 +18961,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 2956,
+    "agent": 2958,
     "escalation": 0,
     "substitution": 11,
     "person": 12,
@@ -18978,7 +19011,7 @@
    },
    {
     "role": "Chief Operating Officer",
-    "agent": 84,
+    "agent": 85,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19018,7 +19051,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 5643,
+    "agent": 5644,
     "escalation": 46,
     "substitution": 362,
     "person": 108,
@@ -19518,7 +19551,7 @@
    {
     "day": "2026-12-11",
     "role": "Chief Operating Officer",
-    "agent": 17,
+    "agent": 18,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19527,7 +19560,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 2928,
+    "agent": 2929,
     "escalation": 0,
     "substitution": 7,
     "person": 8,
