@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (686-261211185006)",
-   "id": 686,
-   "scope": "app/lib/TeamRunner.php",
-   "build_brief": "#686 checks #674, itself a check on an Unstick ticket: a chain. Cause: TeamRunner::privacyFor treats check and unstick tickets' own words as surfaces and opens a check for a check. Change in app/lib/TeamRunner.php::privacyFor: return null when the ticket's source starts with PRIVACY_SOURCE (or PM_SOURCE) or its words begin 'Privacy and 0066 check for' or 'Unstick task'; its parent is the one checked. No page, API or HeldNames change: #674's surfaces show no held name, email, phone or test account. Test the apply session adds: a tools/ test calling privacyFor with a check-ticket row (expects null) and a real nations ticket (still returns areas). Follow-up: the PM withdraws the chained tickets #638..#674.",
-   "n": 9018,
-   "at": "2026-12-11T18:54:16Z"
-  },
-  {
    "session": "PM task call (687-261211184858)",
    "id": 687,
    "record": {
@@ -4423,7 +4415,18 @@
    },
    "n": 9417,
    "at": "2026-12-11T19:55:58Z"
+  },
+  {
+   "session": "PM task call (646-261211195508)",
+   "id": 646,
+   "record": {
+    "kind": "start",
+    "body": "Plan call started",
+    "role": "PM task call"
+   },
+   "n": 9418,
+   "at": "2026-12-11T19:56:02Z"
   }
  ],
- "last_n": 9417
+ "last_n": 9418
 }
