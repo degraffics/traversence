@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (10-261211184141)",
-   "id": 10,
-   "record": {
-    "kind": "decision",
-    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: re-scope #10 as a worker (workers/crawler) ticket, no site change (app/, website/, trvgo/). Checked: workers/crawler/crawler.py load_batch (line 465) retries once on timeout/URLError only and re-raises HTTPError; GEOFABRIK_WAITS (line 3726, 30/90/180 s) is the existing pattern for waiting out 502/503/504; its docstring says a batch number makes a resend safe (site answers a taken batch with what it did), so retry is safe. Fix: add 502/503/504 waits to load_batch like GEOFABRIK_WAITS; test in workers/crawler/tests/test_load_batches.py. Within PM Tier 2 authority (R20); R5 link already set: Jason 2026-12-10, #628 move 1990 (3). Nothing new to rule; R3 build on what's there. The batch msgbatch_019FUgXhUvq1ex6NugEGYBdo draft is not applied by this call.",
-    "role": "PM task call"
-   },
-   "n": 8692,
-   "at": "2026-12-11T18:43:06Z"
-  },
-  {
    "session": "PM task call (260-261211184150)",
    "id": 260,
    "record": {
@@ -4369,7 +4358,18 @@
    },
    "n": 9091,
    "at": "2026-12-11T18:56:54Z"
+  },
+  {
+   "session": "PM task call (1163-261211185538)",
+   "id": 1163,
+   "record": {
+    "kind": "result",
+    "body": "answered: not a page change; PM records notpage",
+    "role": "PM task call"
+   },
+   "n": 9092,
+   "at": "2026-12-11T18:56:55Z"
   }
  ],
- "last_n": 9091
+ "last_n": 9092
 }
