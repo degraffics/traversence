@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "id": 1014,
-   "record": {
-    "kind": "incident",
-    "body": "R7: two tickets were closed as Done without their Done when being confirmed. Live read 01:56 UTC: #21 cleared_at 2026-12-10 21:21:17 and #370 at 21:21:19, both 'Done: <zip> is live and byte-checked', the moment the G21b byte-check backfill reached their releases. But their last verify calls had failed on their own Done when: #21 'not confirmed in the sandbox' (21-261210184132) and #370 'pages at 1280/390 and the sort clicks not shown; groups.php missing' (370-261210195640). Cause: GaugeTasks::advance closes a Confirmation ticket with no open steps once its release is byte-checked, without a passing verify outcome. #42 is the only real completion. Pipeline plan item B9 (new): Done needs the last verify outcome 'done' after the release went live, and #21 and #370 return to Confirmation (data fix, with Undo). Separately, #21's sandbox 401 isn't missing keys: Jason says they're set, so the next cause to check is a refresh token issued to another Intuit app, or Production keys used as Development ones (QuickBooksPay.php:73-80).",
-    "role": "CEO",
-    "etype": "review-unverified-cause",
-    "eby": "GaugeTasks::advance"
-   },
-   "n": 5275,
-   "at": "2026-12-11T01:58:37Z"
-  },
-  {
    "session": "PM task call (899-261211015504)",
    "id": 899,
    "record": {
@@ -4135,7 +4122,18 @@
    },
    "n": 5674,
    "at": "2026-12-11T02:12:49Z"
+  },
+  {
+   "session": "PM task call (796-261211020508)",
+   "id": 796,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 796-261211020508: asked \u00b7 Who decides the suggested change to 0145/0179 (the CTO per ceo-2026-12-03b.md, or tier 5 per the #618 queue review), and does it tick a Launch Checklist item (R5) or is it logged, not built? (cost $0.16) (limit five_hour allowed, resets 2026-12-11T05:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48695346001",
+    "role": "PM task call"
+   },
+   "n": 5675,
+   "at": "2026-12-11T02:12:52Z"
   }
  ],
- "last_n": 5674
+ "last_n": 5675
 }
