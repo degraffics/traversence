@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T20:45:30.337Z",
+ "at": "2026-12-11T21:00:36.251Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -8,14 +8,6 @@
    "tier": null,
    "offered_utc": "2026-12-11T20:25:02Z",
    "at_utc": "2026-11-24T12:56:42Z"
-  },
-  {
-   "id": 47,
-   "what": "M3's first fix: the order tests green again",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-11T20:25:02Z",
-   "at_utc": "2026-11-25T01:18:19Z"
   },
   {
    "id": 51,
@@ -1238,7 +1230,7 @@
    "what": "Agent calls used efficiently: thinking-only steps batched together, tool steps grouped per session, a running cap from the real usage reading",
    "owner": "system · System Architect",
    "tier": 2,
-   "offered_utc": "2026-12-11T19:55:04Z",
+   "offered_utc": "2026-12-11T21:00:02Z",
    "at_utc": "2026-12-11T14:32:49Z"
   },
   {
@@ -2275,11 +2267,13 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Tools-only ticket (no site file, no migration). The live mirror has no app/migrations folder; the order tables' columns come from the live code that writes them: VendorBills.php INSERT (order_vendor_bills: vendor_id, tax_cents, ship_cents, ship_via, why, file_id, qb_bill_id, qb_account, answers...) and the order_files INSERTs in sync-app/ui + ClientOrders (order_id, line_id, kind, file_name, mime, created_by). rulings-seed.php: CREATE TABLE IF NOT EXISTS for order_files/order_vendor_bills/order_feedback with those columns, plus information_schema-guarded ALTER helper (R34) for an older harness DB (order_files.kind, order_vendor_bills.qb_account and the other live columns, orders.delivery/received_at, order_lines.ship_style). m1-seed.php and m1b-seed.php: delete every order table first (orders, lines, ledger, events, proofs, files, vendor bills, work orders, feedback), each in try/catch, with a comment on each tile count. m1.php, m1.cjs, m1b.php, m1b.cjs, collect-balance.cjs, complete-owed.cjs: expected counts follow what the seeds insert after the clean delete (apply session runs them and corrects). README.md: one index line. Test: apply session reruns every suite in tools/order-tests on the harness; all green. Answers to the draft's questions: (1) migrations are not in the mirror, so columns come from the live INSERTs above; (2) m1b.php is now in scope.",
-   "session": "",
+   "session": "PM task call (47-261211205505)",
    "returned": "Returned to the queue Dec 11, 19:57 UTC: PM task call (47-261211195506) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
+   ],
    "lane": "customer-service-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4561,7 +4555,7 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (218-261211205002)",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
@@ -4894,7 +4888,9 @@
    "build_brief": "Tooling-only (no site file); Done-when is site-audit/stray-pages.md; no new check (R5). tools/page-audit/stray-pages.py (--mirror traverse-3way-sync, --docs): import routes-check.py via importlib (hyphenated name) and reuse routes_named() (pages.md addresses), MENUS (app/ui/section-rails.php, admin/manifests.php, header.php, footer.php, routes.php) and REWRITE. main(): flags = missing (pages.md not on mirror), unlisted (on mirror, in neither pages.md nor archive.md), archived-in-menu (archive.md Archived rows whose file or address is named in a MENUS file), removed-but-reachable (archive.md Removed rows whose file still exists under sync-storage/sync-app), dead menu/rail links (hrefs in MENUS files and website nav that match no page file, R26). read_archive(): parses archive.md tables for address, file, status. Writes site-audit/stray-pages.md: header cites 0145 §1a, mirror commit (git -C mirror rev-parse HEAD) and date; one table per flag, rows address + file + flag + suggested settle (live, archive or remove), 'None' when empty. Answers the draft's questions: formats are in routes-check.py (pages.md first-column backticked '/path' cells, status last cell). Test tools/page-audit/test_stray_pages.py (apply session adds): fixture mirror and docs in a temp dir, one row per flag, an empty-flag 'None' case, and archive.md parsing. Follow-up: fixing/archiving the pages found is a later ticket (part 2 of #198).",
    "session": "",
    "returned": "Returned to the queue Dec 11, 19:57 UTC: PM task call (265-261211195507) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
+   ],
    "lane": "project-manager",
    "ready": true,
    "priority": 4,
@@ -5435,7 +5431,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (614-261211205002)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -10162,7 +10158,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 11, 6:45 PM UTC · last started Dec 11, 6:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4030. Opened by t",
+   "why": "It stays down: open since Dec 11, 21:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads is late (due Dec 11, 8:45 PM UTC · last started Dec 11, 8:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4045. Opened",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10232,7 +10228,7 @@
    "item": "Alarm: AI worker keeps flapping",
    "what": "Alarm: AI worker keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: AI worker is late (due Dec 11, 12:41 PM UTC · last started Dec 11, 12:40 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3958. Opened by the system; i",
+   "why": "It stays down: open since Dec 11, 21:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: AI worker is late (due Dec 11, 8:41 PM UTC · last started Dec 11, 8:40 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4043. Opened by the system",
    "source": "The system: an alarm (joblate:ai_worker)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10302,7 +10298,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 11, 6:45 PM UTC · last started Dec 11, 6:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4031. Opened by the sys",
+   "why": "It stays down: open since Dec 11, 21:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 11, 8:45 PM UTC · last started Dec 11, 8:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4046. Opened by th",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10526,7 +10522,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 11, 6:45 PM UTC · last started Dec 11, 6:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4029. Opened by t",
+   "why": "It stays down: open since Dec 11, 21:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 11, 8:45 PM UTC · last started Dec 11, 8:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4044. Opene",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11336,7 +11332,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 27 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (5,677 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4021. Opened by the syst",
+   "why": "It keeps flapping: raised 28 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (2,038 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4042. Opened by the syst",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -15454,7 +15450,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 10:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 11, 10:17 AM UTC · last started Dec 11, 9:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3931. Opened by t",
+   "why": "It stays down: open since Dec 11, 10:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 11, 9:32 AM UTC · last started Dec 11, 9:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3931. Opened by th",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -16352,41 +16348,6 @@
    "late": false
   },
   {
-   "id": 1107,
-   "at_utc": "2026-12-11T12:30:04Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Vector index (job) keeps flapping",
-   "what": "Alarm: Vector index (job) keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Vector index is late (due Dec 11, 12:17 PM UTC · last started Dec 11, 11:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3953. Opened by the system;",
-   "source": "The system: an alarm (joblate:vectors_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "Returned to the queue Dec 11, 14:47 UTC: PM task call (1107-261211144502) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1107 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "late": false
-  },
-  {
    "id": 1109,
    "at_utc": "2026-12-11T13:10:12Z",
    "gauge": "area:records",
@@ -16645,7 +16606,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T19:55:04Z",
+   "offered_utc": "2026-12-11T21:00:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -17554,7 +17515,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1167-261211193227)",
+   "session": "PM task call (1167-261211205502)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -17676,11 +17637,11 @@
     "label": "A task call came back with no outcome (the run never started, was cancelled, or its report job failed)",
     "step": "dispatch",
     "role": "release-qa-lead",
-    "total": 29,
-    "new_since_last_audit": 29,
+    "total": 30,
+    "new_since_last_audit": 30,
     "trend": "new",
     "by": {
-     "TaskCall": 29
+     "TaskCall": 30
     },
     "logic": "QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request",
     "ticket": null,
@@ -17887,7 +17848,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 29,
+   "TaskCall": 30,
    "batch draft": 6,
    "draft": 5,
    "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 5,
@@ -17901,6 +17862,21 @@
   },
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
+   {
+    "ticket": 265,
+    "type": "",
+    "why": "Draft check: questions — It gives no CHANGES, only questions"
+   },
+   {
+    "ticket": 696,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: QueueDispatch::setLane (app/lib/QueueDispatch.php). The redraft carries their definitions from the live mirror as references (#628; Corr…"
+   },
+   {
+    "ticket": 47,
+    "type": "",
+    "why": "Draft check: questions — It asks 1 question(s): None. m1.php, m1.cjs, m1b.php, m1b.cjs, collect-balance.cjs and complete-owed.cjs get no OLD/NEW blocks: their expected counts already match the seeds …"
+   },
    {
     "ticket": 700,
     "type": "",
@@ -17985,26 +17961,29 @@
     "ticket": 700,
     "type": "",
     "why": "Draft check: questions — It asks 1 question(s): What staging endpoint (or helper) fires one Notify kind to a test account and returns its held email, Pulse row and notice with each link, words and ta…"
-   },
-   {
-    "ticket": 686,
-    "type": "",
-    "why": "Draft check: redraft — app/lib/TeamRunner.php changed on the live site since the draft carried it (19e68eb44d1ee5d6 → 2d4e2b16aa117f73)."
-   },
-   {
-    "ticket": 265,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
-   },
-   {
-    "ticket": 792,
-    "type": "",
-    "why": "Draft check: stale (at apply) — task call 792-261211194502: apply_draft refused the draft as stale: it names app/lib/DraftCheck.php fingerprint 26de4312c1964652, but the live file is 0bea8842f3fb071b…"
    }
   ],
   "untyped": {
-   "count": 1590,
+   "count": 1579,
    "last_day": [
+    {
+     "record": 15440,
+     "ticket": 1030,
+     "kind": "incident",
+     "words": "0182: ticket #1030 · task #1030 · 2026-12-11 20:55 UTC · No activity for 4.3 hours at Building (Priority 2: its stall t…"
+    },
+    {
+     "record": 15434,
+     "ticket": 265,
+     "kind": "decision",
+     "words": "Draft check: questions — It gives no CHANGES, only questions"
+    },
+    {
+     "record": 15428,
+     "ticket": 47,
+     "kind": "decision",
+     "words": "Draft check: questions — It asks 1 question(s): None. m1.php, m1.cjs, m1b.php, m1b.cjs, collect-balance.cjs and complet…"
+    },
     {
      "record": 15376,
      "ticket": 920,
@@ -18106,29 +18085,11 @@
      "ticket": 265,
      "kind": "incident",
      "words": "0182: ticket #265 · task #265 · 2026-12-11 19:57 UTC · A fetched batch answer (Dec 11, 19:51 UTC) not applied: no files…"
-    },
-    {
-     "record": 15241,
-     "ticket": 888,
-     "kind": "decision",
-     "words": "Draft check: stale (at apply) — task call 888-261211195503: apply_draft.py refused the draft as stale: the draft names …"
-    },
-    {
-     "record": 15234,
-     "ticket": 696,
-     "kind": "decision",
-     "words": "Draft check: stale (at apply) — task call 696-261211195502: stale draft: TaskCall.php fingerprint mismatch (draft 7cd99…"
-    },
-    {
-     "record": 15232,
-     "ticket": 646,
-     "kind": "incident",
-     "words": "0182: ticket #646 · task #646 · 2026-12-11 19:57 UTC · A fetched batch answer (Dec 11, 19:52 UTC) not applied: no files…"
     }
    ]
   },
   "proposals": [
-   "call-lost (29): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · no ticket yet",
+   "call-lost (30): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · no ticket yet",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
    "mirror-unreadable (4): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
@@ -18150,7 +18111,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 6994,
+   "agent": 7005,
    "escalation": 96,
    "substitution": 531,
    "person": 272,
@@ -18264,7 +18225,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 4016,
+    "agent": 4027,
     "escalation": 0,
     "substitution": 17,
     "person": 18,
@@ -18354,7 +18315,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6631,
+    "agent": 6642,
     "escalation": 46,
     "substitution": 368,
     "person": 113,
@@ -18863,7 +18824,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 3916,
+    "agent": 3927,
     "escalation": 0,
     "substitution": 13,
     "person": 13,
