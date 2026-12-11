@@ -57,7 +57,7 @@ $lines = $pull($d);
 $lost = array_filter([41, 81, 82, 193, 603, 696], fn ($id) => !$marked($id));
 $t('… the site applied what it was given: #82, #81, #41, #193, #603, #696 were never paused (the leak)', count($lost) === 6 && $marked(726) && $marked(1031), array_values($lost));
 [$w, $c] = $sentFor(82);
-$t('… and a call starts on #82 (as at 19:4x UTC)', $w === '' && $c === 1, $w);
+$t('… and no call starts on #82 now (#1136 r5: outside a proving set in force is held; at 19:4x UTC one started)', str_starts_with($w, 'under review (Proving set') && $c === 0, $w);
 $gap = (int) $pdo->query("SELECT COUNT(*) FROM control_gauge_task_git WHERE n BETWEEN 8071 AND 8218 AND result LIKE '%refused: lost: trimmed%'")->fetchColumn();
 $t('… now the site records the gap: moves 8071–8218, each a lost move, said in the log once', $gap === 148
     && (int) $pdo->query("SELECT COUNT(*) FROM control_log WHERE what LIKE 'Queue moves 8071–8218 were lost%'")->fetchColumn() === 1, $gap);

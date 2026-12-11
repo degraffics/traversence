@@ -47,7 +47,7 @@ $add(304, ['stage' => 'planning', 'goal' => '', 'done_when' => '', 'tier' => 2])
 $sent = [];
 $t('a ticket the set left running for its exemption (no draft out now): refused and marked (#41\'s case)', str_starts_with(TaskCall::start($pdo, 302, 'scope'), 'under review (Proving set') && $marked(302) && $whyOf(302) === $PS && $sent === []);
 $t('… one whose move found it already under review (since resumed): runs', TaskCall::start($pdo, 303, 'scope') === '' && !$marked(303));
-$t('… one the set never moved: runs', TaskCall::start($pdo, 304, 'scope') === '' && !$marked(304));
+$t('… one the set never moved: refused and marked (#1136 r5: #1014 was called through the set at 22:11 UTC)', str_starts_with($w304 = TaskCall::start($pdo, 304, 'scope'), 'under review (Proving set') && $marked(304) && !array_filter($sent, fn ($x) => (int) $x['ticket'] === 304), [$w304 ?? null, $sent]);
 $add(305, ['stage' => 'confirmation']); $git(4, 305, 'not paused: a release in flight');
 $sent = [];
 $t('… one whose release is still in flight: its verify starts (#618\'s exemption stands)', TaskCall::start($pdo, 305, 'verify') === '' && !$marked(305));

@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `pipeline-chain-1136-r5.zip` | e39995e Sync: 2026-12-11 21:40 UTC | pending |  | `app/lib/GaugeTasks.php`, `app/lib/QueueReview.php`, `app/migrations/2026-12-11_reopen_unverified_done.sql` (can't be checked from the mirror; live per the release record) | #1136 r5: the pipeline proven end to end (e2e chain test 15/15). Built on Sync: 2026-12-11 21:40 UTC Sent through git (releases/inbox). |
 | `dispatch-next-1136-r4.zip` | 5074743 Sync: 2026-12-11 20:30 UTC | pending |  | `app/lib/DraftCheck.php`, `app/lib/TaskCall.php` | #1136 r4: a planned ticket gets its next call: an apply built from its brief, workers/ as tools-only, a waiting verify tried again; built on Sync: 2026-12-11 20:30 UTC Sent through git (releases/inbox). |
 | `review-hold-1136-r3.zip` | fdfc21b Sync: 2026-12-11 20:02 UTC | live | 5074743 Sync: 2026-12-11 20:30 UTC |  | #1136 release 3: no review move lost before the site reads it (lost moves recorded); a proving set holds the draft loop too. Built on Sync: 2026-12-11 20:02 UTC (fdfc21b) Sent through git (releases/inbox). |
 | `promise-81.zip` | 47963fd Sync: 2026-12-11 19:49 UTC | live | fdfc21b Sync: 2026-12-11 20:02 UTC |  | Built on Sync: 2026-12-11 Sent through git (releases/inbox). |
