@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T01:01:38.159Z",
+ "at": "2026-12-11T01:03:15.411Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -528,6 +528,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T00:55:03Z",
    "at_utc": "2026-12-10T08:30:05Z"
+  },
+  {
+   "id": 780,
+   "what": "Unstick task #372: Staging collation done right: align the compared columns' collation (migration, safe twice) so StagingSync's index is used",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T08:35:02Z"
   },
   {
    "id": 790,
@@ -5898,38 +5906,30 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "",
-   "session": "PM task call (718-261211010024)",
-   "returned": "Returned to the queue Dec 11, 00:59 UTC: PM task call (718-261211005749) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 01:02 UTC: PM task call (718-261211010024) was silent on it.",
+   "help": [
+    "Help request: task call 718-261211010024 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/718/718-261211005749-1280.png design/mockups/718/718-261211005749-390.png design/mockups/718/718-261211005749.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 718 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280/390, all states drawn, no sideways scroll, brand colours. Changes: (1) icons only on state 1 buttons; give Try again/Back/Ask our team the same SVG icons in 2-4. (2) State 5 notice links use browser-default blue; use brand link colour #92400E. (3) Show what Ask our team does (opens form/mail prefilled with the reason) or its sent state."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/718/718-261211005749-1280.png design/mockups/718/718-261211005749-390.png design/mockups/718/718-261211005749.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 718 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: Voice is plain and calm. Change state 3 'Something went wrong. Try again.' to say what happened to the report, e.g. 'The report couldn't be built just now.' Keep 'Nothing was changed on the live site' pattern on 2-4 where true."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/718/718-261211005749-1280.png design/mockups/718/718-261211005749-390.png design/mockups/718/718-261211005749.html) for the simplicity veto and the brand's voice; record it: queue.py design 718 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/718/718-261211005749-1280.png design/mockups/718/718-261211005749-390.png design/mockups/718/718-261211005749.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 718 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/718/718-261211005749-1280.png design/mockups/718/718-261211005749-390.png design/mockups/718/718-261211005749.html) for the admin page as staff see it; record it: queue.py design 718 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Change state 4 jargon 'CP 575' to 'the IRS letter (CP 575)' or document's plain name, and 'the Executive' to the role's plain wording; raise .why text from .8rem to at least .875rem for legibility. Headings and contrast otherwise pass."
     }
    ],
    "offered_utc": "",
@@ -7683,14 +7683,20 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (779-261211010002)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 01:02 UTC: PM task call (779-261211010002) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
-   "design_due": [],
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 779 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   },
@@ -7707,16 +7713,16 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (780-261211010003)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 01:02 UTC: PM task call (780-261211010003) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10726,7 +10732,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 19 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,743 ms for 250 records (usual 0.1 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
+   "why": "It keeps flapping: raised 20 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,143 ms for 250 records (usual 0.2 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -15010,6 +15016,36 @@
    "count": 827,
    "last_day": [
     {
+     "record": 8336,
+     "ticket": 718,
+     "kind": "incident",
+     "words": "0182: PM task call (718-261211010024) · task #718 · 2026-12-11 01:02 UTC · its check failed or it gave no verdict: two …"
+    },
+    {
+     "record": 8335,
+     "ticket": 718,
+     "kind": "outcome",
+     "words": "Task call 718-261211010024: failed · two roles passed (cognitive-load, staff-views advocate); three asked for changes: …"
+    },
+    {
+     "record": 8334,
+     "ticket": 779,
+     "kind": "incident",
+     "words": "R6: PM task call (779-261211010002) · task #779 · 2026-12-11 01:02 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 8326,
+     "ticket": 718,
+     "kind": "incident",
+     "words": "R6: PM task call (718-261211010024) · task #718 · 2026-12-11 01:02 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 8320,
+     "ticket": 780,
+     "kind": "incident",
+     "words": "R6: PM task call (780-261211010003) · task #780 · 2026-12-11 01:02 UTC · claim held after the session ended · evidence:…"
+    },
+    {
      "record": 8310,
      "ticket": 876,
      "kind": "incident",
@@ -15098,36 +15134,6 @@
      "ticket": 717,
      "kind": "incident",
      "words": "R6: PM task call (717-261211004955) · task #717 · 2026-12-11 00:52 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 8205,
-     "ticket": 1024,
-     "kind": "decision",
-     "words": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
-    },
-    {
-     "record": 8199,
-     "ticket": 848,
-     "kind": "incident",
-     "words": "R6: PM task call (848-261211004831) · task #848 · 2026-12-11 00:50 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 8188,
-     "ticket": 162,
-     "kind": "incident",
-     "words": "0182: ticket #162 · task #162 · 2026-12-11 00:50 UTC · No activity for 4.3 hours at Planning (Priority 2: its stall tim…"
-    },
-    {
-     "record": 8184,
-     "ticket": 903,
-     "kind": "incident",
-     "words": "R6: PM task call (903-261211004713) · task #903 · 2026-12-11 00:49 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 8179,
-     "ticket": 717,
-     "kind": "incident",
-     "words": "R6: PM task call (717-261211004735) · task #717 · 2026-12-11 00:49 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -15153,13 +15159,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 3381,
+   "agent": 3395,
    "escalation": 96,
    "substitution": 514,
    "person": 254,
    "governance": 118
   },
-  "agent_share": 0.847,
+  "agent_share": 0.848,
   "days": [
    {
     "day": "2026-11-28",
@@ -15267,7 +15273,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 403,
+    "agent": 417,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15357,7 +15363,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 3115,
+    "agent": 3129,
     "escalation": 46,
     "substitution": 355,
     "person": 100,
@@ -15821,7 +15827,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 400,
+    "agent": 414,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
