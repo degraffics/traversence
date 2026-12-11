@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1069-261211150504)",
-   "id": 1069,
-   "record": {
-    "kind": "start",
-    "body": "plan call started",
-    "role": "PM task call"
-   },
-   "n": 7611,
-   "at": "2026-12-11T15:06:07Z"
-  },
-  {
    "session": "PM task call (1074-261211150505)",
    "id": 1074,
    "record": {
@@ -4325,7 +4314,18 @@
    "build_brief": "Live mirror still has GET ?removed= calling SuggestionFlags::remove with staff id (search.php ~l.67-72). Earlier draft: research/ai-results/ready/fix-security-search-php/f05 (reuse it).\nsearch.php: the removed block: GET ?removed= is visitor-count only (staff arg always null, never a block); a staff block needs POST (form or JSON) with csrf_token/X-CSRF-Token checked via SuggestionRemoveGuard, and canTeach; bad token gives 403 JSON. The suggest reply adds csrf only when can_teach.\nSuggestionRemoveGuard.php (new): str(body,key) reads the POST field; check(token) wraps the Csrf check; no DB.\nsearch-panel.js clicks(): the data-rm tap sends staff (can_teach seen on the suggest reply) a POST with the csrf token via fetch keepalive, visitors keep the sendBeacon GET count; remove the word locally as now.\nTests: apply session adds tools/ test (suggestion-remove-guard-test.php plus search-removed-get-test.php from the draft): GET never blocks, POST without token refused, POST with token blocks, visitor POST counts.\nPrivacy/0066: the flags store only q, shown text, staff id; no member data and no landmark/nation data, so no 0066 impact. FAQ unchanged. Follow-up: other GET staff actions on search.php (e.g. lexicon add) are not in this release.",
    "n": 8010,
    "at": "2026-12-11T15:36:31Z"
+  },
+  {
+   "session": "PM task call (1135-261211153516)",
+   "id": 1135,
+   "record": {
+    "kind": "files",
+    "body": "website/api/search.php, app/lib/SuggestionRemoveGuard.php, website/js/search-panel.js",
+    "role": "PM task call"
+   },
+   "n": 8011,
+   "at": "2026-12-11T15:36:33Z"
   }
  ],
- "last_n": 8010
+ "last_n": 8011
 }
