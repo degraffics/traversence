@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (970-261211023505)",
-   "id": 970,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 970-261211023505: done \u00b7 #970's gate now has its goal, Done when and decisions 0180 and 0182. The start and files records never landed, and the first \"end\" attempt (cost 0.4) didn't land either, though the later \"end\" (cost 0.5) did. (cost $0.14) (limit five_hour allowed, resets 2026-12-11T05:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48699275111",
-    "role": "PM task call"
-   },
-   "n": 6579,
-   "at": "2026-12-11T02:43:33Z"
-  },
-  {
    "session": "PM task call (862-261211024228)",
    "id": 862,
    "record": {
@@ -4317,7 +4306,18 @@
    "build_brief": "1) app/lib/ChainTest.php (new): open(PDO) creates one flagged test ticket (GaugeTasks::add, source 'the chain test (staging)'), refuses unless Staging::here(); latest(); status(PDO,id) reads 'chain:<step>' decision records for pm_gate, tier4, publish, sync; record(PDO,id,step,role) writes via QueueDispatch::record, never moves a stage. 2) TeamRunner::log: when the ticket is a chain test, also record 'chain:pm_gate' or 'chain:tier4' (role, tier, time) from the step run; real tickets unchanged. 3) ReleaseWatch::onLive,check: when the release's ticket is a chain test, record 'chain:publish' on Live and 'chain:sync' once the byte-check passes (answers the draft's open point on publish/sync). 4) control-console.php::tv_cb_workqueue: top line 'The Team's runner: On/Off' read live via Switches::fresh(team_runner), the four steps with state, and a 'Run the chain test' button (data-wq=chaintest), disabled with the reason on live. 5) website/admin/api.php: new action 'qchaintest' (Tier 5/executive Access check as qadd) calling ChainTest::open; add it to the qX action list. 6) website/js/admin-control.js: handler for act==='chaintest' posting {action:'qchaintest'} then wqReload, as relback does. Draft's question 'None blocking' answered: the click handler is files 5-6, publish/sync recording is file 3. Test the apply session adds: tools/ chain-test test (open refuses on live, status from records, log records only for chain tickets, switch line renders) plus php -l on all files. Follow-up: running the chain on staging itself is a separate staging action.",
    "n": 6978,
    "at": "2026-12-11T14:27:48Z"
+  },
+  {
+   "session": "PM task call (742-261211142510)",
+   "id": 742,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/ChainTest.php, app/lib/TeamRunner.php, app/lib/ReleaseWatch.php, app/admin/control-console.php, website/admin/api.php, website/js/admin-control.js",
+    "role": "PM task call"
+   },
+   "n": 6979,
+   "at": "2026-12-11T14:27:50Z"
   }
  ],
- "last_n": 6978
+ "last_n": 6979
 }
