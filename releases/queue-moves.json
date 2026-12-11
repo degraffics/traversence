@@ -3,13 +3,6 @@
   {
    "session": "PM task call (725-261211020003)",
    "id": 725,
-   "goal": "Protects money: double charges and unrecorded charges on Marketplace card payments (R5 'the money it protects'; decisions/0135 'Paid: only when the gateway says so', each event once, daily reconcile; decisions/0178 \u00a7billing item 1 'a duplicate charge'). Replaces #242, #243, #253, #319 (queue review #618).",
-   "n": 5321,
-   "at": "2026-12-11T02:01:22Z"
-  },
-  {
-   "session": "PM task call (725-261211020003)",
-   "id": 725,
    "done_when": "Cancelling a pending card order expires its Stripe session, so no later charge lands without a record; a Square retry after a timeout charges once; a late-paid expired order is reconciled by a later tick; re-checks of MarketCheckout.php:518,788 and :804-805,810, market-pay.php:63-70,79, MarketPay.php:290 find the defects gone.",
    "n": 5322,
    "at": "2026-12-11T02:01:24Z"
@@ -4122,7 +4115,14 @@
    },
    "n": 5720,
    "at": "2026-12-11T02:14:27Z"
+  },
+  {
+   "session": "PM task call (1050-261211021059)",
+   "id": 1050,
+   "goal": "Stop the W0 Indexer alarm (ticket #894) from flapping: the indexer (decisions/0164 \u00a71.4, handoffs/w0-indexer.md) is the always-on worker that gathers what the crawler finds and writes it to the site; 0171 \u00a77's note (2026-12-09, #743) makes a flapping alarm one ticket until it clears. Not live harm by that note's duty rule (not page load, search, payments or database). Launch Checklist item not sta",
+   "n": 5721,
+   "at": "2026-12-11T02:14:29Z"
   }
  ],
- "last_n": 5720
+ "last_n": 5721
 }
