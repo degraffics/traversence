@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T02:18:11.632Z",
+ "at": "2026-12-11T02:19:51.868Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -866,12 +866,28 @@
    "at_utc": "2026-12-10T21:30:08Z"
   },
   {
+   "id": 986,
+   "what": "Unstick task #836: Alarm: Businesses' domains keeps flapping",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T02:15:05Z",
+   "at_utc": "2026-12-10T21:30:13Z"
+  },
+  {
    "id": 990,
    "what": "Unstick task #841: Alarm: W9 Landmarks and places on demand stays down",
    "owner": "system · Project Manager",
    "tier": null,
    "offered_utc": "",
    "at_utc": "2026-12-10T21:30:18Z"
+  },
+  {
+   "id": 991,
+   "what": "Unstick task #844: Alarm: Booking reminders keeps flapping",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T21:30:19Z"
   },
   {
    "id": 1012,
@@ -7798,8 +7814,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (775-261211021716)",
-   "returned": "Returned to the queue Dec 11, 02:16 UTC: PM task call (775-261211021153) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:19 UTC: PM task call (775-261211021716) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -7807,34 +7823,14 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Member advocate, a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/775/775-261211021153-1280.png design/mockups/775/775-261211021153-390.png design/mockups/775/775-261211021153.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 775 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390 PNGs and HTML: no sideways scroll, tokens and buttons match brand, no emoji, no dialogs. Changes: the Done-when names states not drawn: draw 'report not ready' and 'no permission' as their own cards (only listed in a label); show one failure page inside the admin shell so the nav is visible; 'Check again' must say what it does (re-runs the sign-in check)."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/775/775-261211021153-1280.png design/mockups/775/775-261211021153-390.png design/mockups/775/775-261211021153.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 775 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/775/775-261211021153-1280.png design/mockups/775/775-261211021153-390.png design/mockups/775/775-261211021153.html) for the simplicity veto and the brand's voice; record it: queue.py design 775 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/775/775-261211021153-1280.png design/mockups/775/775-261211021153-390.png design/mockups/775/775-261211021153.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 775 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-member",
-     "name": "Member advocate",
-     "ask": "Review the mockup (design/mockups/775/775-261211021153-1280.png design/mockups/775/775-261211021153-390.png design/mockups/775/775-261211021153.html) for the page as a member sees it; record it: queue.py design 775 review --role advocate-member --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/775/775-261211021153-1280.png design/mockups/775/775-261211021153-390.png design/mockups/775/775-261211021153.html) for the admin page as staff see it; record it: queue.py design 775 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Replace 'the code was spent by another run' with plain words (e.g. 'the one-time sign-in code was already used'); explain 'Couldn't judge' in the note's first line (e.g. 'Couldn't check: ...'); 'Release held' in the Before example fine. Contrast and sizes OK."
     }
    ],
    "offered_utc": "",
@@ -13463,9 +13459,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (986-261211021532)",
-   "returned": "Returned to the queue Dec 11, 01:07 UTC: PM task call (986-261211010502) was silent on it.",
+   "build_brief": "Cause to fix: domains_tick (Scheduler::JOBS, 15min, late after 60) does all work serially in one run: up to 100 DNS+Fly certificate checks (Domains::tick), then renewals, then AccountDomains::tick (verifyTick, Name.com calls, hourly transfer checks, Wallet::tick); one slow outside call overruns the slot and the run goes late or stops, raising the alarm repeatedly.\n- Domains.php::tick: give the run a time budget (stop starting new checks after ~8 min; carry the rest, oldest last_check_at first via ORDER BY); skip a domain whose last check errored within the hour; never let one failure end the loop.\n- Domains.php::check: cap each lookup/certificate call (short timeouts); on a transient lookup or Fly error keep status and last_ok_at, record last_error, never flip a live domain (the 3-day grace stays).\n- AccountDomains.php::tick, verifyTick: wrap each part in its own try/catch so a Name.com failure doesn't stop the later parts; same budget; no real-money change (R29, renewals untouched).\n- scripts/domains_tick.php: print one final line saying checked/stopped/carried over, so the run's note shows true state; a run cut by its budget ends ok, not failed.\nTest the apply session adds: a tools/ test for the budget, ordering and error isolation in tick (mock DNS/Fly throwing and slow). Not settled here: the Scheduler 'late after' value and alarm rules (0171 §7); follow-up if the run is still long after this.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:19 UTC: PM task call (986-261211021532) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -13473,6 +13469,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-11T02:15:05Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -13524,8 +13522,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (988-261211021502)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:18 UTC: PM task call (988-261211021502) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -13557,8 +13555,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (989-261211021502)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:19 UTC: PM task call (989-261211021502) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -13611,11 +13609,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (991-261211021503)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:19 UTC: PM task call (991-261211021503) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -13638,8 +13636,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (992-261211021503)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:18 UTC: PM task call (992-261211021503) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -13665,8 +13663,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (993-261211021504)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:18 UTC: PM task call (993-261211021504) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -14262,8 +14260,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Live mirror: the rail badges .ta-b/.ta-mb (app/ui/app-shell.php:149,254) already use --tv-btn-inv (#92400E on #E4DCC5, #513), so they pass. The 4.26:1 offender is the top bar's .tvn-badge (cart/bell count) in app/ui/header.php:313: white on --tv-copper #C85A17. Change: in that one CSS rule, background:var(--tv-btn-inv);color:var(--tv-btn-inv-text) plus border:1px solid var(--tv-copper) so it stays visible on the umber bar (same pair as .tvn-up, header.php:327). No other file: brand.php:50 is a dot with no text. Test the apply session adds: tools/design-tests/test_badge_contrast.py computes the ratio of the badge pair from theme-tokens.php (>=4.5) and asserts no color:#fff on --tv-copper in .tvn-badge/.ta-b/.ta-mb. No questions; no follow-up.",
-   "session": "PM task call (1018-261211021534)",
-   "returned": "Returned to the queue Dec 11, 01:58 UTC: PM task call (1018-261211015506) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:19 UTC: PM task call (1018-261211021534) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -14320,8 +14318,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1020-261211021534)",
-   "returned": "Returned to the queue Dec 11, 01:57 UTC: PM task call (1020-261211015507) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:19 UTC: PM task call (1020-261211021534) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -14469,8 +14467,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1025-261211021504)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:19 UTC: PM task call (1025-261211021504) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -14742,8 +14740,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1034-261211021502)",
-   "returned": "Returned to the queue Dec 11, 02:11 UTC: PM task call (1034-261211020514) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:18 UTC: PM task call (1034-261211021502) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -14802,8 +14800,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1036-261211021503)",
-   "returned": "Returned to the queue Dec 11, 02:12 UTC: PM task call (1036-261211020514) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:19 UTC: PM task call (1036-261211021503) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -15132,9 +15130,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1047-261211021535)",
-   "returned": "Returned to the queue Dec 11, 01:44 UTC: PM task call (1047-261211014308) was silent on it.",
+   "build_brief": "Cause: #525's staging check found no 'Claude this week' on /admin/config/thresholds (phone); the block is in sections.php tv_admin_mod_thresholds and the mirror has it, so find why it didn't render on staging (UsageMeter::report throwing or its table/state missing as the migration was taken off staging; or a POST/early path). Changes: sections.php::tv_admin_mod_thresholds wraps the UsageMeter block in try/catch so the section always shows (a plain 'Not measured yet' with the 38% reading seed and the form on error); UsageMeter.php::report/addReading create their search_index_state row on first use (no migration) and seed the 38% reading at 2026-12-10 23:15 UTC if none; the other five files are resent as built (caps removed in Thresholds/TeamRunner/DraftCheck, stop in TaskCall::start, claude_week in health.php). Build as -2: release.json replaces the withdrawn caps-usage-1014.zip. Test the apply session adds: a tools test that renders tv_admin_mod_thresholds with an empty state and with a failing UsageMeter and asserts 'Claude this week', the calibration and the reading field are present, plus pausedWhy at 75%. Follow-up: none.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:19 UTC: PM task call (1047-261211021535) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -15142,6 +15140,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -15187,8 +15187,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1049-261211021535)",
-   "returned": "Returned to the queue Dec 11, 02:04 UTC: PM task call (1049-261211020016) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:19 UTC: PM task call (1049-261211021535) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -15532,6 +15532,11 @@
   ],
   "checks_refused_last_day": [
    {
+    "ticket": 986,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Scheduler::run (app/lib/Scheduler.php), Thresholds::GATES (app/lib/Thresholds.php). The redraft carries their definitions from the live …"
+   },
+   {
     "ticket": 864,
     "type": "",
     "why": "Draft check: redraft — Its PLAN assumes code it was not given: OutsideServices::COMPANIES (app/lib/OutsideServices.php). The redraft carries their definitions from the live mirror as references (#628…"
@@ -15625,16 +15630,101 @@
     "ticket": 678,
     "type": "",
     "why": "Draft check: redraft — Its PLAN assumes code it was not given: QueueDispatch::record (app/lib/QueueDispatch.php). The redraft carries their definitions from the live mirror as references (#628; Corre…"
-   },
-   {
-    "ticket": 690,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
    }
   ],
   "untyped": {
-   "count": 958,
+   "count": 973,
    "last_day": [
+    {
+     "record": 9643,
+     "ticket": 986,
+     "kind": "incident",
+     "words": "0182: Batch (site) · task #986 · 2026-12-11 02:19 UTC · fast draft fast-986-261211021856: the answer could not be saved…"
+    },
+    {
+     "record": 9641,
+     "ticket": 1018,
+     "kind": "incident",
+     "words": "R6: PM task call (1018-261211021534) · task #1018 · 2026-12-11 02:19 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 9637,
+     "ticket": 775,
+     "kind": "incident",
+     "words": "R6: PM task call (775-261211021716) · task #775 · 2026-12-11 02:19 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 9633,
+     "ticket": 986,
+     "kind": "incident",
+     "words": "R6: PM task call (986-261211021532) · task #986 · 2026-12-11 02:19 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 9628,
+     "ticket": 1047,
+     "kind": "incident",
+     "words": "R6: PM task call (1047-261211021535) · task #1047 · 2026-12-11 02:19 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 9625,
+     "ticket": 1049,
+     "kind": "incident",
+     "words": "R6: PM task call (1049-261211021535) · task #1049 · 2026-12-11 02:19 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 9616,
+     "ticket": 1025,
+     "kind": "incident",
+     "words": "R6: PM task call (1025-261211021504) · task #1025 · 2026-12-11 02:19 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 9612,
+     "ticket": 989,
+     "kind": "incident",
+     "words": "R6: PM task call (989-261211021502) · task #989 · 2026-12-11 02:19 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 9597,
+     "ticket": 1036,
+     "kind": "incident",
+     "words": "R6: PM task call (1036-261211021503) · task #1036 · 2026-12-11 02:19 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 9594,
+     "ticket": 991,
+     "kind": "incident",
+     "words": "R6: PM task call (991-261211021503) · task #991 · 2026-12-11 02:19 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 9591,
+     "ticket": 1020,
+     "kind": "incident",
+     "words": "R6: PM task call (1020-261211021534) · task #1020 · 2026-12-11 02:19 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 9577,
+     "ticket": 1034,
+     "kind": "incident",
+     "words": "R6: PM task call (1034-261211021502) · task #1034 · 2026-12-11 02:18 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 9574,
+     "ticket": 993,
+     "kind": "incident",
+     "words": "R6: PM task call (993-261211021504) · task #993 · 2026-12-11 02:18 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 9571,
+     "ticket": 988,
+     "kind": "incident",
+     "words": "R6: PM task call (988-261211021502) · task #988 · 2026-12-11 02:18 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 9567,
+     "ticket": 992,
+     "kind": "incident",
+     "words": "R6: PM task call (992-261211021503) · task #992 · 2026-12-11 02:18 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 9555,
      "ticket": 1051,
@@ -15664,96 +15754,6 @@
      "ticket": 990,
      "kind": "incident",
      "words": "R6: PM task call (990-261211021502) · task #990 · 2026-12-11 02:17 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 9528,
-     "ticket": 987,
-     "kind": "incident",
-     "words": "R6: PM task call (987-261211021501) · task #987 · 2026-12-11 02:17 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 9511,
-     "ticket": 1051,
-     "kind": "incident",
-     "words": "R6: PM task call (1051-261211021300) · task #1051 · 2026-12-11 02:16 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 9508,
-     "ticket": 857,
-     "kind": "incident",
-     "words": "R6: PM task call (857-261211021012) · task #857 · 2026-12-11 02:16 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 9500,
-     "ticket": 775,
-     "kind": "incident",
-     "words": "R6: PM task call (775-261211021153) · task #775 · 2026-12-11 02:16 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 9488,
-     "ticket": 798,
-     "kind": "incident",
-     "words": "R6: PM task call (798-261211021258) · task #798 · 2026-12-11 02:15 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 9479,
-     "ticket": 785,
-     "kind": "incident",
-     "words": "R6: PM task call (785-261211021003) · task #785 · 2026-12-11 02:15 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 9473,
-     "ticket": 939,
-     "kind": "incident",
-     "words": "R6: PM task call (939-261211021014) · task #939 · 2026-12-11 02:15 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 9438,
-     "ticket": 750,
-     "kind": "outcome",
-     "words": "Task call 750-261211020522: done · #750's goal, Done when and plan fit the set rulings (builder-playbook goals rule, 01…"
-    },
-    {
-     "record": 9437,
-     "ticket": 811,
-     "kind": "incident",
-     "words": "R6: PM task call (811-261211021011) · task #811 · 2026-12-11 02:15 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 9430,
-     "ticket": 1036,
-     "kind": "outcome",
-     "words": "Task call 1036-261211020514: done · mockup for #1036 drawn (four states: flapping, failed check, cleared and quiet for …"
-    },
-    {
-     "record": 9428,
-     "ticket": 1050,
-     "kind": "incident",
-     "words": "R6: PM task call (1050-261211021059) · task #1050 · 2026-12-11 02:15 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 9424,
-     "ticket": 890,
-     "kind": "incident",
-     "words": "R6: PM task call (890-261211021013) · task #890 · 2026-12-11 02:15 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 9416,
-     "ticket": 901,
-     "kind": "incident",
-     "words": "0182: PM task call (901-261211020512) · task #901 · 2026-12-11 02:15 UTC · its check failed or it gave no verdict: its …"
-    },
-    {
-     "record": 9409,
-     "ticket": 812,
-     "kind": "incident",
-     "words": "R6: PM task call (812-261211021012) · task #812 · 2026-12-11 02:15 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 9403,
-     "ticket": 942,
-     "kind": "incident",
-     "words": "R6: PM task call (942-261211021015) · task #942 · 2026-12-11 02:15 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -15779,13 +15779,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4028,
+   "agent": 4064,
    "escalation": 96,
-   "substitution": 514,
+   "substitution": 515,
    "person": 257,
    "governance": 120
   },
-  "agent_share": 0.868,
+  "agent_share": 0.869,
   "days": [
    {
     "day": "2026-11-28",
@@ -15893,9 +15893,9 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 1050,
+    "agent": 1086,
     "escalation": 0,
-    "substitution": 0,
+    "substitution": 1,
     "person": 3,
     "governance": 3
    }
@@ -15983,9 +15983,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 3760,
+    "agent": 3796,
     "escalation": 46,
-    "substitution": 355,
+    "substitution": 356,
     "person": 103,
     "governance": 60
    },
@@ -16456,14 +16456,21 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 1045,
+    "agent": 1081,
     "escalation": 0,
-    "substitution": 0,
+    "substitution": 1,
     "person": 3,
     "governance": 3
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1014,
+    "at_utc": "2026-12-11T02:19:30Z",
+    "who": "A0 builder (session_01CXLi5k8qdud8LZoEiUvsqB)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1014,
     "at_utc": "2026-12-10T23:23:59Z",
@@ -16631,13 +16638,6 @@
     "who": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
     "step": "result",
     "role": "Accounting Manager"
-   },
-   {
-    "ticket": 925,
-    "at_utc": "2026-12-10T21:03:53Z",
-    "who": "Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ)",
-    "step": "release",
-    "role": "Project Manager"
    }
   ]
  }
