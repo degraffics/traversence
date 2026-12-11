@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#193 mockup</title>
+<style>
+:root{--tv-card-a:#F6F1E4;--tv-line:#d8cdb4;--tv-meta:#6b5d49;--tv-sage:#92BEA5;--tv-bad:#a33b2b}
+*{box-sizing:border-box}body{margin:0;background:#EFE8D6;font:15px/1.45 system-ui,sans-serif;color:#2b2418}
+main{max-width:980px;margin:0 auto;padding:12px}
+h1{font:700 20px Georgia,serif;margin:.4rem 0}
+.ak-card{background:var(--tv-card-a);border:1px solid var(--tv-line);border-radius:8px;padding:.8rem;margin:0 0 .8rem}
+.tm-h{font:700 16px Georgia,serif;margin:0 0 .4rem}.tm-h small{font:400 12.5px system-ui;color:var(--tv-meta)}
+.lbl{font-size:12px;font-weight:700;color:var(--tv-meta);text-transform:uppercase;letter-spacing:.04em;margin:.8rem 0 .3rem}
+.chg{outline:2px dashed #b5651d;outline-offset:3px;border-radius:4px;padding:.4rem .5rem;margin:.3rem 0;position:relative}
+.tag{display:block;font-size:12px;color:#b5651d;font-weight:700;margin-bottom:.2rem}
+.st{display:flex;gap:.5rem;align-items:flex-start;font-size:13.5px;margin:0}
+.st svg{flex:none;margin-top:2px}.st.ok b{color:#2f6b4a}.st.info b{color:#8a5a12}.st.bad b{color:var(--tv-bad)}
+.ak-b{font:600 13.5px system-ui;background:#2f6b4a;color:#fff;border:0;border-radius:6px;padding:.5rem .9rem;min-height:40px}
+.ak-b[disabled]{background:#c9c0ab;color:#6b5d49}
+.tm-acts{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}
+.tm-acts small,.note{font-size:12.5px;color:var(--tv-meta)}
+code{background:#e9e0c9;padding:0 .25rem;border-radius:3px;font-size:12.5px}
+@media(max-width:767px){main{padding:6px 0}h1{padding:0 .6rem}.ak-card{border-radius:.5rem;margin:0 3px .8rem}}
+</style></head><body><main>
+<h1>/admin/config/team · #tm-tree <small style="font:400 12px system-ui;color:#6b5d49">(mockup #193; only the status area under the tier table changes)</small></h1>
+
+<section class="ak-card"><h3 class="tm-h">The decision tree <small>what the Team may do alone (decisions/0180)</small></h3>
+<p class="note">Tiers 1–5 and the role table are unchanged and not redrawn.</p>
+
+<div class="lbl">State 1 · Rules change cites Jason's recorded ruling: approval kept (recovery: no press)</div>
+<div class="chg"><span class="tag">CHANGED: new line, approval stays; no button appears</span>
+<p class="st ok"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#2f6b4a" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg><span><b>Approved:</b> By Founder, Dec 3, 14:05 UTC · rules fingerprint 3fa91c20b7de. Kept on Dec 11, 18:40 UTC: release <code>rules-0183</code> changed a rule and cites <code>decisions/0183</code>, which records the Founder's ruling. Agents stay at Building; nothing to press.</span></p></div>
+
+<div class="lbl">State 2 · Rules change with no decision note: approval cleared (holds for his press, as today)</div>
+<div class="chg"><span class="tag">UNCHANGED behaviour; reason line added so the hold is explained</span>
+<div class="tm-acts"><p class="st info" style="flex:1 1 280px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8a5a12" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M8 7v4M8 5v.1"/></svg><span><b>Not approved yet:</b> Agents work up to Planning until it is (rules fingerprint 9c01d4e2a6b1). Release <code>rules-0184</code> changed a rule and cites no decision note recording the Founder's ruling. A wording fix keeps your approval.</span></p>
+<button class="ak-b" type="button">Approve the decision tree</button></div></div>
+
+<div class="lbl">State 3 · Non-Founder viewer of state 2</div>
+<div class="tm-acts"><button class="ak-b" disabled type="button">Approve the decision tree</button><small>Only the Founder, signed in with the Founder's own staff login (decisions/0180 §2)</small></div>
+
+<div class="lbl">State 4 · Failure: release cites a note that doesn't record a ruling (treated as state 2)</div>
+<div class="chg"><span class="tag">CHANGED: the cited note is named and why it didn't count</span>
+<p class="st bad"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a33b2b" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg><span><b>Approval cleared:</b> release <code>rules-0185</code> cites <code>decisions/0190</code>, but that note has no Founder ruling recorded (no "Jason, date" line). It holds for your press.</span></p></div>
+<p class="note">Nothing else on the page changes; the keep or clear is also written to History.</p>
+</section></main></body></html>
