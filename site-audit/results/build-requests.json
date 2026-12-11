@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T03:55:29.692Z",
+ "at": "2026-12-11T04:00:30.051Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -534,7 +534,7 @@
    "what": "One roster and one escalation line: 0180 G1 and 0179 read right in docs, code lanes and the CEO's answers",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-11T02:55:03Z",
+   "offered_utc": "2026-12-11T04:00:02Z",
    "at_utc": "2026-12-10T08:26:38Z"
   },
   {
@@ -5721,7 +5721,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T02:55:03Z",
+   "offered_utc": "2026-12-11T04:00:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -9898,7 +9898,7 @@
    "item": "Alarm: AI worker keeps flapping",
    "what": "Alarm: AI worker keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: AI worker is late (due Dec 11, 2:41 AM UTC · last started Dec 11, 2:40 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3866. Opened by the system; it ",
+   "why": "It stays down: open since Dec 11, 04:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: AI worker is late (due Dec 11, 3:41 AM UTC · last started Dec 11, 3:40 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3881. Opened by the system",
    "source": "The system: an alarm (joblate:ai_worker)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9931,7 +9931,7 @@
    "item": "Alarm: Businesses' domains keeps flapping",
    "what": "Alarm: Businesses' domains keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 02:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Businesses' domains is late (due Dec 11, 2:15 AM UTC · last started Dec 11, 2:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3857. Opened by ",
+   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Businesses' domains is late (due Dec 11, 2:15 AM UTC · last started Dec 11, 2:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3857. Opened by the s",
    "source": "The system: an alarm (joblate:domains_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -13188,7 +13188,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -13568,7 +13568,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15766,7 +15766,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 11, 1:32 AM UTC · last started Dec 11, 1:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3862. Opened by the syst",
+   "why": "It stays down: open since Dec 11, 04:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 11, 3:32 AM UTC · last started Dec 11, 3:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3882. Opened by th",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -16006,6 +16006,39 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1060 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1061,
+   "at_utc": "2026-12-11T04:00:07Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Anthropic (Claude) stays down",
+   "what": "Alarm: Anthropic (Claude) stays down",
+   "was": "task",
+   "why": "It stays down: open since Dec 11, 03:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Anthropic (Claude) at 65%: $26.21 of $40.00 (65%). What to do: Nothing to do yet: raise the cap if the work needs more, or pause it; it climbs to the next level or clears by itself Its alarm: https://traversence.com/admin/config/control#cb-alarm-3869. Opened by th",
+   "source": "The system: an alarm (ops:cap:anthropic)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1061 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -16378,8 +16411,20 @@
    }
   ],
   "untyped": {
-   "count": 1189,
+   "count": 1191,
    "last_day": [
+    {
+     "record": 11169,
+     "ticket": 284,
+     "kind": "incident",
+     "words": "0182: ticket #284 · task #284 · 2026-12-11 04:00 UTC · No activity for 4.5 hours at Planning (Priority 2: its stall tim…"
+    },
+    {
+     "record": 11168,
+     "ticket": 857,
+     "kind": "incident",
+     "words": "0182: ticket #857 · task #857 · 2026-12-11 04:00 UTC · A fetched batch answer (Dec 11, 02:42 UTC) not applied: no files…"
+    },
     {
      "record": 11164,
      "ticket": 51,
@@ -16487,18 +16532,6 @@
      "ticket": 1016,
      "kind": "incident",
      "words": "R6: PM task call (1016-261211025502) · task #1016 · 2026-12-11 02:57 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 11034,
-     "ticket": 1040,
-     "kind": "incident",
-     "words": "R6: PM task call (1040-261211025506) · task #1040 · 2026-12-11 02:56 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 11028,
-     "ticket": 1048,
-     "kind": "incident",
-     "words": "R6: PM task call (1048-261211025503) · task #1048 · 2026-12-11 02:56 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
