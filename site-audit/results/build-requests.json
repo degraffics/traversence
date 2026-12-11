@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T00:44:21.091Z",
+ "at": "2026-12-11T00:45:37.125Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -326,7 +326,7 @@
    "what": "Every find and listing in its real area: duplicate areas merged with Undo (W15, 0170)",
    "owner": "system · System Architect",
    "tier": 4,
-   "offered_utc": "2026-12-10T23:40:03Z",
+   "offered_utc": "2026-12-11T00:45:03Z",
    "at_utc": "2026-12-10T08:26:36Z"
   },
   {
@@ -334,7 +334,7 @@
    "what": "Laws read from their official sources, so Colorado and Utah open on team-reviewed records",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-10T23:45:02Z",
+   "offered_utc": "2026-12-11T00:45:03Z",
    "at_utc": "2026-12-10T08:26:36Z"
   },
   {
@@ -350,7 +350,7 @@
    "what": "The Marketplace's four sections live for Jan 1: Shops and the Aftermarket live, Regional showing what qualifies, Trade \"coming\"",
    "owner": "system · System Architect",
    "tier": 4,
-   "offered_utc": "2026-12-10T23:40:03Z",
+   "offered_utc": "2026-12-11T00:45:03Z",
    "at_utc": "2026-12-10T08:26:43Z"
   },
   {
@@ -662,7 +662,7 @@
    "what": "Tier 4 review of task #690: Every find and listing in its real area: duplicate areas merged with Undo (W15, 0170)",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-10T23:42:24Z",
+   "offered_utc": "2026-12-11T00:45:03Z",
    "at_utc": "2026-12-10T22:32:26Z"
   }
  ],
@@ -5059,7 +5059,7 @@
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T23:40:03Z",
+   "offered_utc": "2026-12-11T00:45:03Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -5088,7 +5088,7 @@
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T23:45:02Z",
+   "offered_utc": "2026-12-11T00:45:03Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -5816,7 +5816,7 @@
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T23:40:03Z",
+   "offered_utc": "2026-12-11T00:45:03Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -5837,18 +5837,43 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (717-261211004150)",
-   "returned": "Returned to the queue Dec 11, 00:41 UTC: PM task call (717-261211004001) was silent on it.",
+   "session": "PM task call (717-261211004515)",
+   "returned": "Returned to the queue Dec 11, 00:45 UTC: PM task call (717-261211004150) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), a design review from the Privacy & 0066 Guards (25), design approval from the Project Manager (8) · Tier 4 review: it touches a high-ri",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 717 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/717/717-261211004150-1280.png design/mockups/717/717-261211004150-390.png design/mockups/717/717-261211004150.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 717 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/717/717-261211004150-1280.png design/mockups/717/717-261211004150-390.png design/mockups/717/717-261211004150.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 717 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/717/717-261211004150-1280.png design/mockups/717/717-261211004150-390.png design/mockups/717/717-261211004150.html) for the simplicity veto and the brand's voice; record it: queue.py design 717 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/717/717-261211004150-1280.png design/mockups/717/717-261211004150-390.png design/mockups/717/717-261211004150.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 717 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-guest",
+     "name": "Guest advocate (A1)",
+     "ask": "Review the mockup (design/mockups/717/717-261211004150-1280.png design/mockups/717/717-261211004150-390.png design/mockups/717/717-261211004150.html) for the page as a visitor signed out sees it; record it: queue.py design 717 review --role advocate-guest --verdict pass|changes"
+    },
+    {
+     "role": "privacy-guards",
+     "name": "Privacy & 0066 Guards (25)",
+     "ask": "Review the mockup (design/mockups/717/717-261211004150-1280.png design/mockups/717/717-261211004150-390.png design/mockups/717/717-261211004150.html) for what the page could expose: private data, held names (0066); record it: queue.py design 717 review --role privacy-guards --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -9261,7 +9286,7 @@
    "item": "Alarm: The batches' look keeps flapping",
    "what": "Alarm: The batches' look keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The batches' look is late (due Dec 10, 10:52 AM UTC · last started Dec 10, 10:51 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3707. Opened by the sy",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The batches' look is late (due Dec 10, 10:52 AM UTC · last started Dec 10, 10:51 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3707. Opened by the sy",
    "source": "The system: an alarm (joblate:batch_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9294,7 +9319,7 @@
    "item": "Alarm: AI worker keeps flapping",
    "what": "Alarm: AI worker keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: AI worker is late (due Dec 10, 11:41 PM UTC · last started Dec 10, 11:40 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3828. Opened by the system; i",
+   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: AI worker is late (due Dec 10, 11:41 PM UTC · last started Dec 10, 11:40 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3828. Opened by the system; i",
    "source": "The system: an alarm (joblate:ai_worker)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9675,7 +9700,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 10, 11:45 PM UTC · last started Dec 10, 11:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3829. Opened by",
+   "why": "It stays down: open since Dec 11, 00:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 11, 12:30 AM UTC · last started Dec 11, 12:15 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3834. Ope",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9683,8 +9708,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (848-261211004313)",
-   "returned": "Returned to the queue Dec 11, 00:43 UTC: PM task call (848-261211004053) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 00:45 UTC: PM task call (848-261211004313) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -9692,29 +9717,24 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/848/848-261211004053-1280.png design/mockups/848/848-261211004053-390.png design/mockups/848/848-261211004053.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 848 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390, all 5 states, R17/R23. Layout, edge-to-edge cards, no sideways scroll, SVG icons, 30px icon actions are fine. Changes: (1) sparkline draws 10 bars but is labelled one bar per hour for 24 h: draw 24 bars. (2) 'Mute for 1 hour' in the more menu is not in the ticket's Done when: remove it (only what the ticket changes). (3) State 4 greyed button has both a tooltip and a caption line saying the same: keep one. (4) State 2 has an empty gap between pill and bars (blank row): remove."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/848/848-261211004053-1280.png design/mockups/848/848-261211004053-390.png design/mockups/848/848-261211004053.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 848 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: State 1 has five text blocks plus legend and next-check line; the next action is unclear. Change: cut to a one-line cause, the bars, and the Task #848 link; drop the legend paragraph (put red/green in the bar's title only) and drop the '(4 or more counts...)' aside. State 4: drop the 'Greyed:' caption and 'Held until...' duplicate line. State 2: keep the three steps, drop the closing paragraph to one sentence."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/848/848-261211004053-1280.png design/mockups/848/848-261211004053-390.png design/mockups/848/848-261211004053.html) for the simplicity veto and the brand's voice; record it: queue.py design 848 review --role editorial-director --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: Voice is plain and calm, and the states match the Done when. Changes: the same ticket sentence repeats in 4 states and 'Nothing visitors see is affected (guide drafts wait)' is fine but long; trim State 1 and 4 copy as the simplicity veto asks. State 3 pill 'Running' sits oddly beside 'closed by the system': keep, but shorten to 'Task #848 closed itself: alarm clear for 24 hours.'"
     },
     {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/848/848-261211004053-1280.png design/mockups/848/848-261211004053-390.png design/mockups/848/848-261211004053.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 848 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/848/848-261211004053-1280.png design/mockups/848/848-261211004053-390.png design/mockups/848/848-261211004053.html) for the admin page as staff see it; record it: queue.py design 848 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Plain words mostly good. Changes: (1) 'Took longer than its 60-second limit 4 times in 24 h' is ok but the parenthetical rule is jargon, remove. (2) Show the job code guide_finds_tick only in the more menu or tooltip, not beside the name. (3) Secondary text is .85rem grey (#94a3b8) on #1e293b: raise to at least 14px for the cause line, which carries the key information. (4) 'Greyed: it can be run again...' is a note about the design, not a visitor/staff message: remove; the reason lives in the line above."
     }
    ],
    "offered_utc": "",
@@ -9781,39 +9801,6 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 850 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 851,
-   "at_utc": "2026-12-10T09:30:18Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Mailboxes in Pulse keeps flapping",
-   "what": "Alarm: Mailboxes in Pulse keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Mailboxes in Pulse is late (due Dec 10, 7:05 AM UTC · last started Dec 10, 7:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3664. Opened by the sys",
-   "source": "The system: an alarm (joblate:mail_sync)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 851 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -10097,7 +10084,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10242,7 +10229,7 @@
    "item": "Alarm: Vault email summaries keeps flapping",
    "what": "Alarm: Vault email summaries keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 10, 23:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Vault email summaries is late (due Dec 10, 11:17 PM UTC · last started Dec 10, 10:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3826. Opened",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Vault email summaries is late (due Dec 10, 11:17 PM UTC · last started Dec 10, 10:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3826. Opened by th",
    "source": "The system: an alarm (joblate:vault_digest_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10769,7 +10756,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10856,7 +10843,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -10966,7 +10953,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (903-261211004502)",
    "returned": "Returned to the queue Dec 10, 22:25 UTC: PM task call (903-261210182329) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -11032,7 +11019,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 2,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -11179,7 +11166,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11212,7 +11199,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11258,7 +11245,7 @@
    "item": "Alarm: Moments keeps flapping",
    "what": "Alarm: Moments keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Moments is late (due Dec 10, 10:17 PM UTC · last started Dec 10, 9:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3817. Opened by the system; it cl",
+   "why": "It stays down: open since Dec 11, 00:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Moments is late (due Dec 11, 12:17 AM UTC · last started Dec 10, 11:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3835. Opened by the system",
    "source": "The system: an alarm (joblate:moments_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -14014,7 +14001,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14041,7 +14028,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14068,7 +14055,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14095,7 +14082,7 @@
    "lane": "editorial-director",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14122,7 +14109,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14149,7 +14136,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14182,7 +14169,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14244,7 +14231,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T23:42:24Z",
+   "offered_utc": "2026-12-11T00:45:03Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -14935,8 +14922,20 @@
    }
   ],
   "untyped": {
-   "count": 818,
+   "count": 820,
    "last_day": [
+    {
+     "record": 8145,
+     "ticket": 848,
+     "kind": "incident",
+     "words": "R6: PM task call (848-261211004313) · task #848 · 2026-12-11 00:45 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 8141,
+     "ticket": 717,
+     "kind": "incident",
+     "words": "R6: PM task call (717-261211004150) · task #717 · 2026-12-11 00:45 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 8128,
      "ticket": 848,
@@ -15044,18 +15043,6 @@
      "ticket": 1033,
      "kind": "incident",
      "words": "R6: PM task call (1033-261211002502) · task #1033 · 2026-12-11 00:27 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 7988,
-     "ticket": 716,
-     "kind": "incident",
-     "words": "R6: PM task call (716-261211002003) · task #716 · 2026-12-11 00:23 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7976,
-     "ticket": 835,
-     "kind": "incident",
-     "words": "R6: PM task call (835-261211002001) · task #835 · 2026-12-11 00:21 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -15081,13 +15068,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 3249,
+   "agent": 3264,
    "escalation": 96,
    "substitution": 514,
    "person": 254,
    "governance": 118
   },
-  "agent_share": 0.842,
+  "agent_share": 0.843,
   "days": [
    {
     "day": "2026-11-28",
@@ -15195,7 +15182,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 271,
+    "agent": 286,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15285,7 +15272,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2984,
+    "agent": 2999,
     "escalation": 46,
     "substitution": 355,
     "person": 100,
@@ -15749,7 +15736,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 269,
+    "agent": 284,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
