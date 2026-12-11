@@ -1,0 +1,46 @@
+{
+    "id": 544,
+    "title": "The pipeline proven end to end: a paused ticket gets no call, Done waits for its verify, a named release moves at once",
+    "why": "Ticket #1136, release 5, ordered by the CEO at Jason's direction (2026-12-11: one end-to-end chain test, every break it finds fixed in one release). Live harm since release #543 (21:40 UTC): calls ran on #218, #614 and #1014 outside the proving set (moves 9666-9696): a zip named at Planning counted as 'a release in flight', which exempted #218 (company-identity.zip) and #614 (fmtick.zip) from the set's pause, and #1014 was never named by the set's moves, so nothing held it. #367 closed as 'Done: … is live and byte-checked' while its verify call 367-261211214505 failed on its Done when: a named release's byte-check alone closed a ticket with no steps. Found by the chain test: naming a release left a Building ticket at Building until the queue's next read (R38).",
+    "proposals": "",
+    "zip": "pipeline-chain-1136-r5.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/migrations/2026-12-11_reopen_unverified_done.sql": {
+            "sha": "6f7ed5cfd646a251db45eb215f8c6333396b07beed331894acec60e22256f17c",
+            "size": 2592,
+            "live_was": null
+        },
+        "app/lib/GaugeTasks.php": {
+            "sha": "36794ae6e2d4f2c137a8ecacb495aa55da99de71b616f24359505fcc2b37147e",
+            "size": 114350,
+            "live_was": "d42ac3cbf797d16021604ad914a3c8352a598459d4955e635ce1a2f214943589"
+        },
+        "app/lib/QueueReview.php": {
+            "sha": "fadfe90461bf8d96e6643e4ef0817d4eaf3e86ed98877fe2a9bd9ae8aad58ba7",
+            "size": 60706,
+            "live_was": "9be8ba16ce8511ae131ff9259bd36b85ef5083a7f7a1568079e381eee8a44a3d"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-11_reopen_unverified_done.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-11T22:30:14+00:00",
+            "by": 0,
+            "msg": "Uploaded pipeline-chain-1136-r5.zip: 3 files."
+        }
+    ]
+}
