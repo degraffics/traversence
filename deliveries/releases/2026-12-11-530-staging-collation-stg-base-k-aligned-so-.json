@@ -1,0 +1,41 @@
+{
+    "id": 530,
+    "title": "Staging collation: stg_base.k aligned so StagingSync's index is used",
+    "why": "1. stg_base.k is created and converted to utf8mb4_unicode_ci. 2. passTable compares b.tbl and b.k bare, converting only live's side, so the primary key is used.",
+    "proposals": "",
+    "zip": "staging-collation-372.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/StagingSync.php": {
+            "sha": "8335df1a7a4f0dc93483db5738c39fc6bd9805b8fb6bb4174c477da3d6a37c63",
+            "size": 45525,
+            "live_was": "4df6f34e98d50cb7de5e603d2ac33dcc535b6a077922f73e2e66f2c66b96ff42"
+        },
+        "app/migrations/2026-12-09_staging_collation.sql": {
+            "sha": "1c78a457830441d739266f52bf4183c49a564e7f535f57bd5458e1c149cce0ba",
+            "size": 657,
+            "live_was": null
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-09_staging_collation.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-11T15:05:20+00:00",
+            "by": 0,
+            "msg": "Uploaded staging-collation-372.zip: 2 files."
+        }
+    ]
+}
