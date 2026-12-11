@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T18:57:07.020Z",
+ "at": "2026-12-11T18:59:38.778Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -490,12 +490,12 @@
    "at_utc": "2026-12-03T17:16:44Z"
   },
   {
-   "id": 264,
-   "what": "Suggest a change to tools/batch/batch.py: warn or refuse when a job's expected output exceeds its max_tokens",
+   "id": 260,
+   "what": "Suggest a change to 0181 §2: park blocked tickets and plan the next 2-3 in parallel",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T18:25:02Z",
-   "at_utc": "2026-12-03T20:17:37Z"
+   "offered_utc": "2026-12-11T18:15:03Z",
+   "at_utc": "2026-12-03T20:05:26Z"
   },
   {
    "id": 264,
@@ -544,14 +544,6 @@
    "tier": null,
    "offered_utc": "2026-12-11T18:41:56Z",
    "at_utc": "2026-12-10T08:25:04Z"
-  },
-  {
-   "id": 687,
-   "what": "Privacy and 0066 check for task #675: Unstick task #665: Privacy and 0066 check for task #659: Unstick task #647: Privacy and 0066 check for task #639: Unstick task #635: Privacy and 0066 check for",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-11T18:41:57Z",
-   "at_utc": "2026-12-10T08:25:05Z"
   },
   {
    "id": 692,
@@ -1530,8 +1522,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task\nWhy: W1 run #2148 (2026-11-24): foursquare_bulk failed on one 503 after an hour of loading, loads-reply makes a resent batch harmless (source: scope doc 2026-11-24 · note: Foursquare run #2148 · docs: W1 run #2148: handoffs/control-board-2026-11-24.md, handoffs/loads-reply.md)\nGoal: A batch answered 503 retries after a pause\nIn scope: W1 loads\nDone when: No whole-task failure from one 503",
-   "session": "PM task call (10-261211185624)",
-   "returned": "Returned to the queue Dec 11, 18:55 UTC: PM task call (10-261211185034) was silent on it.",
+   "session": "PM task call (10-261211185755)",
+   "returned": "Returned to the queue Dec 11, 18:57 UTC: PM task call (10-261211185624) was silent on it.",
    "help": [],
    "lane": "",
    "ready": false,
@@ -2699,7 +2691,7 @@
    "tier": null,
    "build_brief": "Get Local at ~10,000 rows. api/search_listings.php: the page's COUNT(*) and the facet queries (kinds, towns, up to 3 more scans of the same subquery) run once per request; cache the facet block per (q, place, has/open) for a short time and skip the loose-fallback recount when strict total is enough; keep per_page cap 100 and LIMIT/OFFSET; fetch only the page's ids then rows (already so). directory/index.php: Table view column filters (TF/TS, paintTable rows filter+sort) re-run over S.items on every keystroke: debounce the column-menu search (~150ms), build each column's value list/counts once per paint and not per open, and cap rows painted (Show more adds the next) so 10,000 loaded rows never render at once; Refine toggles/Sort refetch with the existing seq guard. New migration app/migrations/2026121001_directory_filter_indexes.php: guarded (information_schema, safe twice, no IF NOT EXISTS in ALTER) indexes for the columns the finder filters and sorts on (category_id, city, is_suppressed) on the listing source table; find its database first (DataMove::GROUPS). Test the apply session adds: a tools/search-tests/ script seeding 10,000 listings and asserting the API answers a filtered page in under 1s and the Table view paints the capped rows. Follow-up (not here): a map-pin query at 10,000 (MAX_PINS).",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 18:57 UTC: PM task call (86-261210185503) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -4892,7 +4884,7 @@
    "returned": "Returned to the queue Dec 11, 18:56 UTC: PM task call (260-261211185348) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4916,18 +4908,18 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "",
-   "returned": "Returned to the queue Dec 11, 18:56 UTC: PM task call (263-261211185214) was silent on it.",
+   "session": "PM task call (263-261211185835)",
+   "returned": "Returned to the queue Dec 11, 18:58 UTC: PM task call (263-261211185712) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -5165,8 +5157,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (280-261211185615)",
-   "returned": "Returned to the queue Dec 11, 18:55 UTC: PM task call (280-261211185044) was silent on it.",
+   "session": "PM task call (280-261211185830)",
+   "returned": "Returned to the queue Dec 11, 18:57 UTC: PM task call (280-261211185615) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -5757,8 +5749,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (685-261211185144)",
-   "returned": "Returned to the queue Dec 11, 18:51 UTC: PM task call (685-261211184721) was silent on it.",
+   "session": "PM task call (685-261211185912)",
+   "returned": "Returned to the queue Dec 11, 18:59 UTC: PM task call (685-261211185756) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -5823,11 +5815,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #687: Privacy and 0066 check for task #675: Unstick task #665: Privacy and 0066 check for task #659: Unstick task #647: Privacy and 0066 check for task #639: Unstick task #635: Privacy and 0066 check for\nWhy: Check before it ships: No held name (decisions/0066; HeldNames, /api/held-hashes.php) is shown, sent, logged or cached on any surface listed; No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen (source: the Privacy Guards (privacy check of task #675))\nGoal: Protects against a live harm (R5): a held nation name (decisions/0066) or a personal detail reaching a public page, API answer or log; source: the Privacy Guards check of task #675, decisions/0179 (urgent fixes still honour 0066 and the privacy guardrails)\nDone when: On each surface listed on task #675, the page, its API answer and its page source show no held name (HeldNames, /api/held-hashes.php) and no email, phone number or test account; the check's result is recorded on the ticket.\nDecisions: 0066 Public data, the Discovery funnel, and expansion that grows on its own; 0179 Publish authority and escalation: what the team finishes alone, and what comes to Jason; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
-   "session": "PM task call (687-261211185616)",
-   "returned": "Returned to the queue Dec 11, 18:54 UTC: PM task call (687-261211184858) was silent on it.",
+   "session": "PM task call (687-261211185753)",
+   "returned": "Returned to the queue Dec 11, 18:57 UTC: PM task call (687-261211185616) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5854,8 +5846,8 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "",
-   "session": "",
-   "returned": "Returned to the queue Dec 11, 18:56 UTC: PM task call (688-261211185155) was silent on it.",
+   "session": "PM task call (688-261211185833)",
+   "returned": "Returned to the queue Dec 11, 18:58 UTC: PM task call (688-261211185716) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -17503,40 +17495,30 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "session": "PM task call (1161-261211185416)",
-   "returned": "Returned to the queue Dec 11, 18:50 UTC: PM task call (1161-261211184512) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 18:59 UTC: PM task call (1161-261211185718) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Still missing in its conversation: What should happen instead of what you see now? The ADR manager's check (asked on ticket #1161): Tier 4, it touches Money, billing, refunds above the threshold, contracts: the ADR manager checks it (the site found \"I'm on the ",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8) · Still missing in its conversation: What should happen instead of what you see now",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1161/1161-261211185416-1280.png design/mockups/1161/1161-261211185416-390.png design/mockups/1161/1161-261211185416.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1161 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390: no sideways scroll, cards edge to edge, SVG icons, all states drawn. Change: the 'Blocked' pill on the existing-page card has no icon, unlike the other two Blocked pills; add the same x icon. Also the mockup uses plain system-ui and ad hoc colours; restyle from design/css-theme-brand.md and the site's pill/card components."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/1161/1161-261211185416-1280.png design/mockups/1161/1161-261211185416-390.png design/mockups/1161/1161-261211185416.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1161 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Plain words: replace 'live manifest' with 'the live site's page list', 'fallback page' with 'a different page', and 'Done-when lines' with 'the ticket's expected content'. 'only a named drop passes' is unclear: say 'passes only if the release names this drop'. Add the reading text sizes: 12px lbl text is small."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/1161/1161-261211185416-1280.png design/mockups/1161/1161-261211185416-390.png design/mockups/1161/1161-261211185416.html) for the simplicity veto and the brand's voice; record it: queue.py design 1161 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/1161/1161-261211185416-1280.png design/mockups/1161/1161-261211185416-390.png design/mockups/1161/1161-261211185416.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1161 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/1161/1161-261211185416-1280.png design/mockups/1161/1161-261211185416-390.png design/mockups/1161/1161-261211185416.html) for the admin page as staff see it; record it: queue.py design 1161 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff need a next action on the failure card (new page not found): add a 'Check again' button there too, since that is the case staff will retry; the existing-page card currently carries the only button. Also use the jargon fixes the Editor names."
     }
    ],
    "offered_utc": "",
@@ -17587,8 +17569,8 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "session": "PM task call (1163-261211185538)",
-   "returned": "Returned to the queue Dec 11, 18:54 UTC: PM task call (1163-261211185137) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 18:59 UTC: PM task call (1163-261211185754) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -18005,8 +17987,74 @@
    }
   ],
   "untyped": {
-   "count": 1565,
+   "count": 1574,
    "last_day": [
+    {
+     "record": 14564,
+     "ticket": 1163,
+     "kind": "incident",
+     "words": "R6: PM task call (1163-261211185754) · task #1163 · 2026-12-11 18:59 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 14557,
+     "ticket": 685,
+     "kind": "incident",
+     "words": "R6: PM task call (685-261211185756) · task #685 · 2026-12-11 18:59 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 14552,
+     "ticket": 1161,
+     "kind": "incident",
+     "words": "R6: PM task call (1161-261211185718) · task #1161 · 2026-12-11 18:59 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 14544,
+     "ticket": 263,
+     "kind": "incident",
+     "words": "R6: PM task call (263-261211185712) · task #263 · 2026-12-11 18:58 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 14535,
+     "ticket": 688,
+     "kind": "incident",
+     "words": "R6: PM task call (688-261211185716) · task #688 · 2026-12-11 18:58 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 14523,
+     "ticket": 280,
+     "kind": "incident",
+     "words": "R6: PM task call (280-261211185615) · task #280 · 2026-12-11 18:57 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 14512,
+     "ticket": 10,
+     "kind": "incident",
+     "words": "R6: PM task call (10-261211185624) · task #10 · 2026-12-11 18:57 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 14505,
+     "ticket": 687,
+     "kind": "incident",
+     "words": "R6: PM task call (687-261211185616) · task #687 · 2026-12-11 18:57 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 14497,
+     "ticket": 685,
+     "kind": "incident",
+     "words": "R6: PM task call (685-261211185144) · task #685 · 2026-12-11 18:57 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 14491,
+     "ticket": 1163,
+     "kind": "incident",
+     "words": "R6: PM task call (1163-261211185538) · task #1163 · 2026-12-11 18:57 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 14480,
+     "ticket": 1161,
+     "kind": "incident",
+     "words": "R6: PM task call (1161-261211185416) · task #1161 · 2026-12-11 18:57 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 14475,
      "ticket": 260,
@@ -18060,72 +18108,6 @@
      "ticket": 10,
      "kind": "incident",
      "words": "R6: PM task call (10-261211185034) · task #10 · 2026-12-11 18:55 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 14405,
-     "ticket": 280,
-     "kind": "incident",
-     "words": "R6: PM task call (280-261211185044) · task #280 · 2026-12-11 18:55 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14397,
-     "ticket": 695,
-     "kind": "incident",
-     "words": "R6: PM task call (695-261211185007) · task #695 · 2026-12-11 18:55 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14391,
-     "ticket": 199,
-     "kind": "incident",
-     "words": "0182: PM task call (199-261211184728) · task #199 · 2026-12-11 18:54 UTC · its check failed or it gave no verdict: UI/U…"
-    },
-    {
-     "record": 14390,
-     "ticket": 199,
-     "kind": "outcome",
-     "words": "Task call 199-261211184728: failed · UI/UX pass not recorded (queue refused it twice); Editor asked for changes (empty …"
-    },
-    {
-     "record": 14388,
-     "ticket": 89,
-     "kind": "incident",
-     "words": "R6: PM task call (89-261211185139) · task #89 · 2026-12-11 18:54 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 14385,
-     "ticket": 686,
-     "kind": "incident",
-     "words": "R6: PM task call (686-261211185006) · task #686 · 2026-12-11 18:54 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14377,
-     "ticket": 687,
-     "kind": "incident",
-     "words": "R6: PM task call (687-261211184858) · task #687 · 2026-12-11 18:54 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14368,
-     "ticket": 1162,
-     "kind": "incident",
-     "words": "R6: PM task call (1162-261211185142) · task #1162 · 2026-12-11 18:54 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 14358,
-     "ticket": 699,
-     "kind": "incident",
-     "words": "R6: PM task call (699-261211185008) · task #699 · 2026-12-11 18:54 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14345,
-     "ticket": 1160,
-     "kind": "incident",
-     "words": "R6: PM task call (1160-261211185046) · task #1160 · 2026-12-11 18:54 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 14342,
-     "ticket": 1163,
-     "kind": "incident",
-     "words": "R6: PM task call (1163-261211185137) · task #1163 · 2026-12-11 18:54 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -18152,7 +18134,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 6515,
+   "agent": 6561,
    "escalation": 96,
    "substitution": 528,
    "person": 267,
@@ -18266,7 +18248,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 3537,
+    "agent": 3583,
     "escalation": 0,
     "substitution": 14,
     "person": 13,
@@ -18356,7 +18338,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6152,
+    "agent": 6198,
     "escalation": 46,
     "substitution": 365,
     "person": 109,
@@ -18865,7 +18847,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 3437,
+    "agent": 3483,
     "escalation": 0,
     "substitution": 10,
     "person": 9,
