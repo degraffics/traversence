@@ -3,14 +3,6 @@
   {
    "session": "PM task call (646-261211184826)",
    "id": 646,
-   "scope": "app/lib/Switches.php, app/lib/BatchRun.php",
-   "build_brief": "Part 1 is already live: app/lib/Switches.php:22 registers pm_task_calls (default off), TaskCall::SWITCH reads it; releases #440/#441 built the data fix (ai_batches 1-22 back to 'sent', safe folder name in BatchRun). Release #454 then turned task calls on by Jason's 2026-12-09 direction, so 'set Off' needs a fresh decision: it is a setting change on System Configuration -> Switches (Tier 1-2, PM), not code. Remaining code change, if any: app/lib/BatchRun.php::late (confirm the 30-look limit leaves rows 1-22 collectable) and app/lib/Switches.php (no change expected; list entry only checked). Test: the apply session adds tools/ test asserting Switches lists pm_task_calls default off and BatchRun's name sanitising. Follow-up: PM confirms on live that ai_batches 1-22 are applied and records it on #603; if already done, close #646 with no release.",
-   "n": 8961,
-   "at": "2026-12-11T18:52:24Z"
-  },
-  {
-   "session": "PM task call (646-261211184826)",
-   "id": 646,
    "record": {
     "kind": "files",
     "body": "app/lib/Switches.php, app/lib/BatchRun.php",
@@ -4402,7 +4394,18 @@
    },
    "n": 9360,
    "at": "2026-12-11T19:46:57Z"
+  },
+  {
+   "session": "PM task call (920-261211194503)",
+   "id": 920,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 920-261211194503: stale \u00b7 apply_draft.py refused the draft as stale. It names fingerprint 6ec4da66068da58e for app/lib/Releases.php, but the live file is 1253e81d54c46507, so the draft needs redrafting on the live copy. Nothing was written or sent. No PR was opened, so nothing reached main. (cost $0.08) (limit five_hour allowed, resets 2026-12-11T22:50:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48861505081",
+    "role": "PM task call"
+   },
+   "n": 9361,
+   "at": "2026-12-11T19:47:04Z"
   }
  ],
- "last_n": 9360
+ "last_n": 9361
 }
