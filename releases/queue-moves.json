@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 1034,
-   "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "n": 8511,
-   "at": "2026-12-11T17:59:09Z"
-  },
-  {
    "id": 1035,
    "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
@@ -3941,7 +3934,18 @@
    "build_brief": "AiCredits.php: pots() stops swallowing errors; state() wraps pots, spent query and Thresholds::get and on a DB error returns no pots, next=null, why='error', cover=0; count() rethrows and counts status IN ('done','reserved'); funded() false on error.\nAiClient.php: add reserve(kind,uid,charged) inserting a 'reserved' ai_jobs row (apply session checks status is not an enum, else adds a migration) and settle(id,done|failed,real cost); failed asks settle to cost 0.\nAiAssist.php::ask and ItemWriter.php::can,write: under GET_LOCK('aicredits:'.uid), re-run state(), reserve the row, release the lock; call Claude outside the lock; settle the row, or settle it failed on error.\nCo-owner cover (CFO answer #13027, decided): count a shared business pot's cover ONCE across all owners, with spending summed by ai_jobs.charged_to ('listing:<id>') against that pot's own cents, not per member; state() spent query is split per pot and the member's own pot keeps created_by.\nDraft's question answered: per pot, not per member across pots.\nTest: the apply session adds a tools/ test (DB error gives no credits; two parallel asks with one credit left, only one reserved; co-owners share one cover). Follow-up: other AI endpoints calling Claude directly are not in this scope.",
    "n": 8910,
    "at": "2026-12-11T18:50:24Z"
+  },
+  {
+   "session": "PM task call (726-261211184729)",
+   "id": 726,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/AiCredits.php, AiClient.php, AiAssist.php, ItemWriter.php",
+    "role": "PM task call"
+   },
+   "n": 8911,
+   "at": "2026-12-11T18:50:26Z"
   }
  ],
- "last_n": 8910
+ "last_n": 8911
 }
