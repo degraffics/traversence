@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T00:38:37.471Z",
+ "at": "2026-12-11T00:40:31.279Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -286,7 +286,7 @@
    "what": "Get Local's filter at around 10,000 rows (C.7)",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-10T23:35:03Z",
+   "offered_utc": "2026-12-11T00:40:02Z",
    "at_utc": "2026-11-28T15:00:08Z"
   },
   {
@@ -342,7 +342,7 @@
    "what": "Decision tree panel's wording matches 0180's V12 roster and 0182",
    "owner": "system · System Architect",
    "tier": 1,
-   "offered_utc": "2026-12-10T23:35:03Z",
+   "offered_utc": "2026-12-11T00:40:02Z",
    "at_utc": "2026-12-10T08:26:42Z"
   },
   {
@@ -358,7 +358,7 @@
    "what": "Sessions, agents and site code touch only Traversence's own folders on the shared Bluehost account",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-10T23:35:03Z",
+   "offered_utc": "2026-12-11T00:40:02Z",
    "at_utc": "2026-12-10T08:26:54Z"
   },
   {
@@ -582,7 +582,7 @@
    "what": "Unstick task #697: The migration runner never marks a data migration as applied when it hasn't run",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-10T23:35:03Z",
+   "offered_utc": "2026-12-11T00:40:02Z",
    "at_utc": "2026-12-10T12:30:30Z"
   },
   {
@@ -1954,7 +1954,7 @@
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T23:35:03Z",
+   "offered_utc": "2026-12-11T00:40:02Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -5679,7 +5679,7 @@
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T23:35:03Z",
+   "offered_utc": "2026-12-11T00:40:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5837,7 +5837,7 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (717-261211004001)",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
@@ -6682,7 +6682,7 @@
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T23:35:03Z",
+   "offered_utc": "2026-12-11T00:40:02Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -9632,38 +9632,30 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (847-261211003755)",
-   "returned": "Returned to the queue Dec 11, 00:37 UTC: PM task call (847-261211003501) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 00:40 UTC: PM task call (847-261211003755) was silent on it.",
+   "help": [
+    "Help request: task call 847-261211003755 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/847/847-261211003501-1280.png design/mockups/847/847-261211003501-390.png design/mockups/847/847-261211003501.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 847 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: State 1 has two buttons (Run it now, Acknowledge) competing; keep one primary action, 'Run it now'. Move Acknowledge into a menu or drop it, since the alarm now clears itself."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/847/847-261211003501-1280.png design/mockups/847/847-261211003501-390.png design/mockups/847/847-261211003501.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 847 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: State 4 subline 'Alarm: Did it arrive? keeps flapping closed itself' is ticket jargon and reads awkwardly; say 'Quiet for a day, so this alarm closed by itself.' Otherwise the voice is plain and calm."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/847/847-261211003501-1280.png design/mockups/847/847-261211003501-390.png design/mockups/847/847-261211003501.html) for the simplicity veto and the brand's voice; record it: queue.py design 847 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/847/847-261211003501-1280.png design/mockups/847/847-261211003501-390.png design/mockups/847/847-261211003501.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 847 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/847/847-261211003501-1280.png design/mockups/847/847-261211003501-390.png design/mockups/847/847-261211003501.html) for the admin page as staff see it; record it: queue.py design 847 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Replace 'Acknowledge' (jargon) with a plain verb or remove it; write '72 h' as '72 hours' and 'Raised 3 times' with the reason it was raised; sublines are about 12px grey, raise to at least 13px. Contrast is otherwise fine."
     }
    ],
    "offered_utc": "",
@@ -9685,8 +9677,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (848-261211003754)",
-   "returned": "Returned to the queue Dec 11, 00:37 UTC: PM task call (848-261211003502) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 00:40 UTC: PM task call (848-261211003754) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -9694,29 +9686,14 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/848/848-261211003502-1280.png design/mockups/848/848-261211003502-390.png design/mockups/848/848-261211003502.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 848 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Replace jargon with plain words: 'Trip' (say 'Down'), 'raised'/'flaps' (say 'alerted'/'keeps failing and recovering'), 'Overran its 60 s window' (say 'took longer than its 60-second limit'), 'refused by the Claude cap' (say 'stopped by the monthly AI spending limit'), 'Live harm: none' (say 'Nothing visitors see is affected'). Sparkline needs a one-line legend (red = alarm hour, green = fine, last 24 h) so meaning is not colour alone."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/848/848-261211003502-1280.png design/mockups/848/848-261211003502-390.png design/mockups/848/848-261211003502.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 848 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/848/848-261211003502-1280.png design/mockups/848/848-261211003502-390.png design/mockups/848/848-261211003502.html) for the simplicity veto and the brand's voice; record it: queue.py design 848 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/848/848-261211003502-1280.png design/mockups/848/848-261211003502-390.png design/mockups/848/848-261211003502.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 848 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/848/848-261211003502-1280.png design/mockups/848/848-261211003502-390.png design/mockups/848/848-261211003502.html) for the admin page as staff see it; record it: queue.py design 848 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff need to open the ticket: make 'Task #848' a link to it in states 1, 3 and 4. State 4 says 'Held until the cap resets' yet offers an active 'Check and start again': show it greyed with the reason (R23) or drop it. The ⋯ menu in state 1 is not shown: draw its items or remove it. State 2 has no action: say whether none is needed."
     }
    ],
    "offered_utc": "",
@@ -10293,7 +10270,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T23:35:03Z",
+   "offered_utc": "2026-12-11T00:40:02Z",
    "brief_to": "founder",
    "fence": "backend",
    "late": false
@@ -14016,7 +13993,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14043,7 +14020,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -14937,8 +14914,44 @@
    }
   ],
   "untyped": {
-   "count": 815,
+   "count": 821,
    "last_day": [
+    {
+     "record": 8111,
+     "ticket": 847,
+     "kind": "incident",
+     "words": "0182: PM task call (847-261211003755) · task #847 · 2026-12-11 00:40 UTC · its check failed or it gave no verdict: 2 of…"
+    },
+    {
+     "record": 8110,
+     "ticket": 847,
+     "kind": "outcome",
+     "words": "Task call 847-261211003755: failed · 2 of 5 roles passed (UI/UX reviewer, Staff Views advocate). Simplicity Guardian, E…"
+    },
+    {
+     "record": 8109,
+     "ticket": 847,
+     "kind": "incident",
+     "words": "R6: PM task call (847-261211003755) · task #847 · 2026-12-11 00:40 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 8105,
+     "ticket": 848,
+     "kind": "incident",
+     "words": "R6: PM task call (848-261211003754) · task #848 · 2026-12-11 00:40 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 8099,
+     "ticket": 81,
+     "kind": "incident",
+     "words": "0182: ticket #81 · task #81 · 2026-12-11 00:40 UTC · No activity for 4.4 hours at Planning (Priority 2: its stall time …"
+    },
+    {
+     "record": 8098,
+     "ticket": 226,
+     "kind": "incident",
+     "words": "0182: ticket #226 · task #226 · 2026-12-11 00:40 UTC · No activity for 4.6 hours at Planning (Priority 2: its stall tim…"
+    },
     {
      "record": 8087,
      "ticket": 847,
@@ -15022,42 +15035,6 @@
      "ticket": 836,
      "kind": "incident",
      "words": "R6: PM task call (836-261211002002) · task #836 · 2026-12-11 00:21 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7960,
-     "ticket": 874,
-     "kind": "incident",
-     "words": "0182: ticket #874 · task #874 · 2026-12-11 00:20 UTC · No activity for 12.6 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 7955,
-     "ticket": 959,
-     "kind": "incident",
-     "words": "R6: PM task call (959-261211001703) · task #959 · 2026-12-11 00:19 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7947,
-     "ticket": 815,
-     "kind": "incident",
-     "words": "R6: PM task call (815-261211001611) · task #815 · 2026-12-11 00:18 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7937,
-     "ticket": 690,
-     "kind": "incident",
-     "words": "R6: PM task call (690-261211001504) · task #690 · 2026-12-11 00:17 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7934,
-     "ticket": 678,
-     "kind": "incident",
-     "words": "R6: PM task call (678-261211001503) · task #678 · 2026-12-11 00:17 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 7927,
-     "ticket": 90,
-     "kind": "incident",
-     "words": "R6: PM task call (90-261211001504) · task #90 · 2026-12-11 00:17 UTC · claim held after the session ended · evidence: h…"
     }
    ]
   },
@@ -15083,7 +15060,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 3221,
+   "agent": 3238,
    "escalation": 96,
    "substitution": 514,
    "person": 254,
@@ -15197,7 +15174,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 243,
+    "agent": 260,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15287,7 +15264,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2956,
+    "agent": 2973,
     "escalation": 46,
     "substitution": 355,
     "person": 100,
@@ -15751,7 +15728,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 241,
+    "agent": 258,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
