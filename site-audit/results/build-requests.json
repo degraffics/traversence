@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T15:31:41.103Z",
+ "at": "2026-12-11T15:35:26.554Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -176,6 +176,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T15:00:24Z",
    "at_utc": "2026-12-10T21:40:40Z"
+  },
+  {
+   "id": 1030,
+   "what": "A design review's 'changes' verdict is a done call, not a failure (help plan G31)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T15:30:02Z",
+   "at_utc": "2026-12-10T23:24:27Z"
   },
   {
    "id": 1031,
@@ -806,7 +814,7 @@
    "what": "Make this a check or rule: A draft sent back (other)",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T14:30:08Z",
+   "offered_utc": "2026-12-11T15:35:01Z",
    "at_utc": "2026-12-10T13:13:01Z"
   },
   {
@@ -814,7 +822,7 @@
    "what": "Make this a check or rule: A draft misreads a value's shape (a list read as a string, null read as empty)",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T14:30:09Z",
+   "offered_utc": "2026-12-11T15:35:01Z",
    "at_utc": "2026-12-10T13:13:02Z"
   },
   {
@@ -822,7 +830,7 @@
    "what": "Make this a check or rule: A draft guesses an API it couldn't see",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T14:30:09Z",
+   "offered_utc": "2026-12-11T15:35:01Z",
    "at_utc": "2026-12-10T13:13:02Z"
   },
   {
@@ -1248,14 +1256,6 @@
    "tier": null,
    "offered_utc": "2026-12-11T15:15:02Z",
    "at_utc": "2026-12-11T15:10:26Z"
-  },
-  {
-   "id": 1135,
-   "what": "Unstick task #1056: Privacy and 0066 check for task #772: Unstick task #224: S05: Search ?removed= staff block is a GET with no CSRF",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-11T15:30:02Z",
-   "at_utc": "2026-12-11T15:20:23Z"
   }
  ],
  "requests": [
@@ -7913,7 +7913,7 @@
    "stage": "implementation",
    "tier": null,
    "build_brief": "Guides.php::draftTick: the auto pick (today busiest first among auto_tiers [4,5], so the zone, tier 3 geo_hub, is never auto-written) becomes ring order: ring 1 = the Ancient Borderlands geo_hub (tier 3), ring 2 = micro-clusters (tier 4), ring 3 = 1A towns (tier 5); a ring opens only when every place in the one before has a guide (draft_status set or sections written) or is skipped (no coordinates, sole-town, under min_listings); inside a ring still busiest first; the zone skips the min_listings test. Gathering and writing keep the guide_draft_auto gate (AiClient::allow), so spend stays under the $40 cap with no new tool. ContentTemplates.php::placeGuide: auto_tiers default [3,4,5] (tier 3 added), note says the ring order. The saved template overrides the code default, so draftTick also forces tier 3 in while it is unwritten. Tested by the apply session adding tools/guide-tests/test_guide_rings.py (zone first, cluster only once the zone has a guide, towns only after clusters, cap-off writes nothing). Out of scope, follow-up: a ring-progress line in the admin and the launch-area limit (200 mi of Four Corners, 0181 section 3) for ring 3; other tiers stay as the cap allows.",
-   "session": "PM task call (767-261211152507)",
+   "session": "",
    "returned": "Returned to the queue Dec 10, 19:21 UTC: PM task call (767-261210192003) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
@@ -10888,7 +10888,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T14:30:08Z",
+   "offered_utc": "2026-12-11T15:35:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -10917,7 +10917,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T14:30:09Z",
+   "offered_utc": "2026-12-11T15:35:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -10948,7 +10948,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T14:30:09Z",
+   "offered_utc": "2026-12-11T15:35:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -14562,35 +14562,6 @@
    "late": false
   },
   {
-   "id": 1018,
-   "at_utc": "2026-12-10T22:25:07Z",
-   "gauge": "area:control-board",
-   "build": "",
-   "item": "Unstick task #903: Admin count badges meet 4.5:1 contrast (help plan G14 part 1)",
-   "what": "Unstick task #903: Admin count badges meet 4.5:1 contrast (help plan G14 part 1)",
-   "was": "task",
-   "why": "Stalled 4 hours at Planning; it needs a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Release & QA Engineering Lead.",
-   "source": "the Project Manager (stall of task #903)",
-   "owner": "system · Project Manager",
-   "release": "tv-1018-badge-contrast.zip",
-   "ticket": "work",
-   "stage": "implementation",
-   "tier": null,
-   "build_brief": "Live mirror: the rail badges .ta-b/.ta-mb (app/ui/app-shell.php:149,254) already use --tv-btn-inv (#92400E on #E4DCC5, #513), so they pass. The 4.26:1 offender is the top bar's .tvn-badge (cart/bell count) in app/ui/header.php:313: white on --tv-copper #C85A17. Change: in that one CSS rule, background:var(--tv-btn-inv);color:var(--tv-btn-inv-text) plus border:1px solid var(--tv-copper) so it stays visible on the umber bar (same pair as .tvn-up, header.php:327). No other file: brand.php:50 is a dot with no text. Test the apply session adds: tools/design-tests/test_badge_contrast.py computes the ratio of the badge pair from theme-tokens.php (>=4.5) and asserts no color:#fff on --tv-copper in .tvn-badge/.ta-b/.ta-mb. No questions; no follow-up.",
-   "session": "",
-   "returned": "Returned to the queue Dec 11, 02:19 UTC: PM task call (1018-261211021534) was silent on it.",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 4,
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-11T14:10:02Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
    "id": 1019,
    "at_utc": "2026-12-10T22:25:08Z",
    "gauge": "area:control-board",
@@ -14950,16 +14921,18 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1030-261211153002)",
-   "returned": "Returned to the queue Dec 11, 15:26 UTC: PM task call (1030-261211152501) was silent on it.",
+   "build_brief": "Cause: a design-review call whose verdict is 'changes' is told 'A failed check is fail' (briefFrom's result line) and ends RESULT: fail; TaskCall::outcome then records an incident and a help request (kindFailures counts it, helpWords raises it). The review itself is recorded and DesignGate::state already sends the next round (a new mockup 'with the changes' via gateKindOf/due).\nTaskCall::briefFrom: for kind design-review add a line: a 'changes' verdict recorded is a done call, end RESULT: pass — <role>: changes asked (fail only when no review could be recorded).\nTaskCall::gateUnmet: unchanged logic, but state in a comment that a recorded 'changes' review satisfies a due review (DesignGate lists it as a new mockup, not 'a design review from the').\nTaskCall::outcome: before the failure path, when kind is design-review, status is failed and this session recorded a review (DesignGate::records, who = session) and gateUnmet is '', treat it as done: no incident, no help request; run the existing done path (dispatch, ControlLog) so the designer's next mockup starts.\nNot touched: DesignGate (already right), tools/pm-task/outcome.py (RESULT parser stays). Follow-up: none.\nTest: the apply session adds a case to tools/pm-task/task-call-test.php: design-review call with a 'changes' review and RESULT fail ends done, no incident or question, and gateKind then returns mockup; a call with no review still fails.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 15:32 UTC: PM task call (1030-261211153002) was silent on it.",
    "help": [],
    "lane": "editorial-director",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-11T15:30:02Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -17263,7 +17236,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -17298,7 +17271,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -17333,7 +17306,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal",
+   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -17608,13 +17581,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1124-261211153001)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 15:32 UTC: PM task call (1124-261211153001) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -17943,11 +17916,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1135-261211153516)",
    "returned": "Returned to the queue Dec 11, 15:27 UTC: PM task call (1135-261211152502) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -17984,6 +17957,33 @@
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1136 mockup --link \"…-1280.png …-390.png\""
     }
    ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1137,
+   "at_utc": "2026-12-11T15:35:24Z",
+   "gauge": "area:control-board",
+   "build": "",
+   "item": "Unstick task #903: Admin count badges meet 4.5:1 contrast (help plan G14 part 1)",
+   "what": "Unstick task #903: Admin count badges meet 4.5:1 contrast (help plan G14 part 1)",
+   "was": "task",
+   "why": "Stalled 14 hours at Building; it needs its release named. Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Release & QA Engineering Lead.",
+   "source": "the Project Manager (stall of task #903)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "PM task call (1137-261211153524)",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "design_due": [],
    "offered_utc": "",
    "late": false
   }
@@ -18312,8 +18312,50 @@
    }
   ],
   "untyped": {
-   "count": 1561,
+   "count": 1568,
    "last_day": [
+    {
+     "record": 13238,
+     "ticket": 988,
+     "kind": "incident",
+     "words": "0182: ticket #988 · task #988 · 2026-12-11 15:35 UTC · No activity for 13.3 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 13237,
+     "ticket": 987,
+     "kind": "incident",
+     "words": "0182: ticket #987 · task #987 · 2026-12-11 15:35 UTC · No activity for 13.3 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 13236,
+     "ticket": 957,
+     "kind": "incident",
+     "words": "0182: ticket #957 · task #957 · 2026-12-11 15:35 UTC · No activity for 13.3 hours at Building (Priority 4: its stall ti…"
+    },
+    {
+     "record": 13235,
+     "ticket": 956,
+     "kind": "incident",
+     "words": "0182: ticket #956 · task #956 · 2026-12-11 15:35 UTC · No activity for 13.3 hours at Building (Priority 4: its stall ti…"
+    },
+    {
+     "record": 13234,
+     "ticket": 797,
+     "kind": "incident",
+     "words": "0182: ticket #797 · task #797 · 2026-12-11 15:35 UTC · No activity for 12.6 hours at Building (Priority 4: its stall ti…"
+    },
+    {
+     "record": 13228,
+     "ticket": 1030,
+     "kind": "incident",
+     "words": "R6: PM task call (1030-261211153002) · task #1030 · 2026-12-11 15:32 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 13218,
+     "ticket": 1124,
+     "kind": "incident",
+     "words": "R6: PM task call (1124-261211153001) · task #1124 · 2026-12-11 15:32 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 13199,
      "ticket": 888,
@@ -18391,48 +18433,6 @@
      "ticket": 1135,
      "kind": "outcome",
      "words": "Task call 1135-261211152502: done · scope (search.php, SuggestionRemoveGuard.php, search-panel.js) and brief recorded o…"
-    },
-    {
-     "record": 13156,
-     "ticket": 1105,
-     "kind": "incident",
-     "words": "0182: PM task call (1105-261211152502) · task #1105 · 2026-12-11 15:28 UTC · its check failed or it gave no verdict: it…"
-    },
-    {
-     "record": 13150,
-     "ticket": 708,
-     "kind": "decision",
-     "words": "Draft check: stale (at apply) — task call 708-261211152504: apply_draft.py refused the draft as stale: the draft was wr…"
-    },
-    {
-     "record": 13146,
-     "ticket": 6,
-     "kind": "incident",
-     "words": "R6: PM task call (6-261211152506) · task #6 · 2026-12-11 15:28 UTC · claim held after the session ended · evidence: htt…"
-    },
-    {
-     "record": 13138,
-     "ticket": 1135,
-     "kind": "incident",
-     "words": "R6: PM task call (1135-261211152502) · task #1135 · 2026-12-11 15:27 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 13134,
-     "ticket": 1108,
-     "kind": "incident",
-     "words": "R6: PM task call (1108-261211152503) · task #1108 · 2026-12-11 15:27 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 13126,
-     "ticket": 1105,
-     "kind": "incident",
-     "words": "R6: PM task call (1105-261211152502) · task #1105 · 2026-12-11 15:27 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 13121,
-     "ticket": 708,
-     "kind": "incident",
-     "words": "R6: PM task call (708-261211152504) · task #708 · 2026-12-11 15:27 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -18458,10 +18458,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5822,
+   "agent": 5838,
    "escalation": 96,
    "substitution": 524,
-   "person": 262,
+   "person": 263,
    "governance": 121
   },
   "agent_share": 0.904,
@@ -18572,10 +18572,10 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 2844,
+    "agent": 2860,
     "escalation": 0,
     "substitution": 10,
-    "person": 8,
+    "person": 9,
     "governance": 4
    }
   ],
@@ -18662,7 +18662,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 5535,
+    "agent": 5551,
     "escalation": 46,
     "substitution": 361,
     "person": 106,
@@ -18673,7 +18673,7 @@
     "agent": 0,
     "escalation": 17,
     "substitution": 53,
-    "person": 18,
+    "person": 19,
     "governance": 21
    },
    {
@@ -19162,7 +19162,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 2820,
+    "agent": 2836,
     "escalation": 0,
     "substitution": 6,
     "person": 6,
@@ -19174,7 +19174,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 4,
-    "person": 2,
+    "person": 3,
     "governance": 0
    }
   ],
