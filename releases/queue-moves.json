@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (977-261211023508)",
-   "id": 977,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 977-261211023508: asked \u00b7 Which Launch Checklist item, live harm or revenue goal does #977/#745 serve? 0181 \u00a71 gate 1 is only an indirect link. #948 asked the same question, and the ticket duplicates #695, #265, #707 and #198, so the Project Manager decides whether to merge them. (cost $0.14) (limit five_hour allowed, resets 2026-12-11T05:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48699281822",
-    "role": "PM task call"
-   },
-   "n": 6550,
-   "at": "2026-12-11T02:42:23Z"
-  },
-  {
    "session": "PM task call (978-261211023508)",
    "id": 978,
    "record": {
@@ -4327,7 +4316,18 @@
    "build_brief": "Answer to the draft's question: yes, Thresholds.php is in scope; add GATES keys domains_tick_budget_s (number, default 480, 30-900, s) and domains_call_timeout_s (number, default 10, 3-25, s) beside draft_max_files, text 'Tier 4 to confirm'.\nDomains.php::tick: time budget from Thresholds, ORDER BY last_check_at oldest first, skip a domain whose check errored within the hour, expose static $lastRun; one failure never ends the loop.\nDomains.php::check: Fly call timeout from Thresholds (connect 5s); on transient lookup/Fly error keep status and last_ok_at, record last_error and last_check_at only; the 3-day grace stays.\nAccountDomains.php::tick: each part (renewals, expiry, transfer checks, Wallet::tick, email checks) in its own try/catch; no renewal logic change (R29).\ndomains_tick.php: wrap AccountDomains::tick in try/catch; print checked/stopped/carried; a cut-short run ends ok.\nScheduler.php unchanged. Test: apply session adds tools test (e.g. tools/domains-tests/test_domains_tick_budget.py) for budget stop, ordering, error-skip, live domain not flipped on Fly error. Follow-up: time budget for AccountDomains::tick's own parts.",
    "n": 6949,
    "at": "2026-12-11T14:26:57Z"
+  },
+  {
+   "session": "PM task call (986-261211142505)",
+   "id": 986,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/Domains.php, app/lib/AccountDomains.php, app/scripts/domains_tick.php, app/lib/Thresholds.php",
+    "role": "PM task call"
+   },
+   "n": 6950,
+   "at": "2026-12-11T14:26:59Z"
   }
  ],
- "last_n": 6949
+ "last_n": 6950
 }
