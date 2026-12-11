@@ -5,16 +5,46 @@
  "proposals": [],
  "switch": "",
  "changes": [
-  {"what": "A ticket a session files is queued and dispatched by its tier: only Tier 5 (a Founder ruling) waits under New tickets. Tiers 3–4, a high-risk territory and recorded conflicts are checked in their lanes (decisions/0180 §1, §4; CLAUDE.md R20), with the conflicts recorded on the ticket. A duplicate still makes no second ticket (#618): its draft is discarded with the reason and Undo. Drafts held under the old rule are settled the same way on the queue's next run; a person's own drafts are never read. The three flow-release drafts #1136 replaces are discarded with that reason, Undo for a day.", "where": "app/lib/TicketIntake.php (fromSession, settle, catchUp, REPLACED, plan); app/lib/QueueDispatch.php (drain)"},
-  {"what": "Expedite: a ticket expedited with the Founder's recorded direction cited is taken next, ahead of the queue's order, in the queue's sort, the Project Manager's drain, the draft batch and the report. A task call can't set it; an empty citation takes it off. queue.py gains `expedite`.", "where": "app/lib/QueueTruth.php, GaugeTasks.php, QueueDispatch.php, TeamRunner.php, staging-tables.php; app/migrations/2026-12-11-pipeline-repairs-1136-expedite.sql (two added columns); tools/page-audit/queue.py"},
-  {"what": "A lost task call (no outcome past its kind's minutes plus the run cadence) gets a machinery outcome, call-lost, not counted against the ticket, and one retry; a second loss in a row is one help request. An apply or a verify can be called again after a lost call; an outcome that arrives late stands. (Map S4, order 11.)", "where": "app/lib/TaskCall.php, QueueDispatch.php (sweep), GaugeTasks.php (advance), Corrections.php"},
-  {"what": "A call's question is answered: by code where the answer is set (a mockup call's 'changes no page' with no page path records notpage as the Project Manager's, undone by `page`; the R5 link question is answered 'already set' from the recorded ruling), else by an approve call in answer mode as the role with authority for the ticket's tier; only a Tier 5 question becomes a Decision Brief. (Map S6, orders 8–9; move 7899.)", "where": "app/lib/TaskCall.php, DesignGate.php"},
-  {"what": "A session's records on a ticket, when its role names a call kind, are read by the same outcome and question code as that kind's task call (move 7967; CLAUDE.md R0). queue.py's records carry the role.", "where": "app/lib/TaskCall.php, GaugeTasks.php; tools/page-audit/queue.py"},
-  {"what": "No task call of any kind starts on a ticket under review (#618): the check sits where every call starts. (The CEO's addition, move 8619.)", "where": "app/lib/TaskCall.php (start)"},
-  {"what": "The Unstick/Privacy loop is stopped: the privacy step and the stall step never make a ticket about an Unstick or privacy-check ticket. The loop's tickets (a ticket about a meta ticket, and an Unstick of a closed ticket) are closed once by consolidating each into its root through the queue review's own consolidate, rows copied first, each History naming its root; Undo: queue.py undo-review 1136 meta-1136. A privacy check of a real ticket and an Unstick of an open ticket stay. (Map S7, order 10.)", "where": "app/lib/TeamRunner.php, QueueReview.php"},
-  {"what": "A ticket whose own named release was withdrawn goes back to Building with the release cleared and the reason on its History, at the withdrawal and on the queue's next read (#149, #169); when a fixed build replaced it, the ticket names that build instead. (Map S8, order 13.)", "where": "app/lib/GaugeTasks.php (advance, relWithdrawn, relGone, onReleaseWithdrawn); app/lib/Releases.php (withdrawAs, one line)"},
-  {"what": "A tools-only ticket has a path to Done: a plan may name tools/ and .github/ files and no site file; its draft is applied in the repository and landed on main with no site release; the site checks main holds the commit, then the ticket goes to Confirmation and its verify call, and is Done on that evidence. A mixed scope still needs a site release; workflow files stay high-risk. (Map S14, order 4; decisions/0182 §2.1–2.2, note of 2026-12-11.)", "where": "app/lib/DraftCheck.php, TaskCall.php, GaugeTasks.php; tools/pm-task/apply_draft.py, land.py, outcome.py"}
+  {
+   "what": "A ticket a session files is queued and dispatched by its tier: only Tier 5 (a Founder ruling) waits under New tickets. Tiers 3–4, a high-risk territory and recorded conflicts are checked in their lanes (decisions/0180 §1, §4; CLAUDE.md R20), with the conflicts recorded on the ticket. A duplicate still makes no second ticket (#618): its draft is discarded with the reason and Undo. Drafts held under the old rule are settled the same way on the queue's next run; a person's own drafts are never read. The three flow-release drafts #1136 replaces are discarded with that reason, Undo for a day.",
+   "where": "app/lib/TicketIntake.php (fromSession, settle, catchUp, REPLACED, plan); app/lib/QueueDispatch.php (drain)"
+  },
+  {
+   "what": "Expedite: a ticket expedited with the Founder's recorded direction cited is taken next, ahead of the queue's order, in the queue's sort, the Project Manager's drain, the draft batch and the report. A task call can't set it; an empty citation takes it off. queue.py gains `expedite`.",
+   "where": "app/lib/QueueTruth.php, GaugeTasks.php, QueueDispatch.php, TeamRunner.php, staging-tables.php; app/migrations/2026-12-11-pipeline-repairs-1136-expedite.sql (two added columns); tools/page-audit/queue.py"
+  },
+  {
+   "what": "A lost task call (no outcome past its kind's minutes plus the run cadence) gets a machinery outcome, call-lost, not counted against the ticket, and one retry; a second loss in a row is one help request. An apply or a verify can be called again after a lost call; an outcome that arrives late stands. (Map S4, order 11.)",
+   "where": "app/lib/TaskCall.php, QueueDispatch.php (sweep), GaugeTasks.php (advance), Corrections.php"
+  },
+  {
+   "what": "A call's question is answered: by code where the answer is set (a mockup call's 'changes no page' with no page path records notpage as the Project Manager's, undone by `page`; the R5 link question is answered 'already set' from the recorded ruling), else by an approve call in answer mode as the role with authority for the ticket's tier; only a Tier 5 question becomes a Decision Brief. (Map S6, orders 8–9; move 7899.)",
+   "where": "app/lib/TaskCall.php, DesignGate.php"
+  },
+  {
+   "what": "A session's records on a ticket, when its role names a call kind, are read by the same outcome and question code as that kind's task call (move 7967; CLAUDE.md R0). queue.py's records carry the role.",
+   "where": "app/lib/TaskCall.php, GaugeTasks.php; tools/page-audit/queue.py"
+  },
+  {
+   "what": "No task call of any kind starts on a ticket under review (#618): the check sits where every call starts. (The CEO's addition, move 8619.)",
+   "where": "app/lib/TaskCall.php (start)"
+  },
+  {
+   "what": "The Unstick/Privacy loop is stopped: the privacy step and the stall step never make a ticket about an Unstick or privacy-check ticket. The loop's tickets (a ticket about a meta ticket, and an Unstick of a closed ticket) are closed once by consolidating each into its root through the queue review's own consolidate, rows copied first, each History naming its root; Undo: queue.py undo-review 1136 meta-1136. A privacy check of a real ticket and an Unstick of an open ticket stay. (Map S7, order 10.)",
+   "where": "app/lib/TeamRunner.php, QueueReview.php"
+  },
+  {
+   "what": "A ticket whose own named release was withdrawn goes back to Building with the release cleared and the reason on its History, at the withdrawal and on the queue's next read (#149, #169); when a fixed build replaced it, the ticket names that build instead. (Map S8, order 13.)",
+   "where": "app/lib/GaugeTasks.php (advance, relWithdrawn, relGone, onReleaseWithdrawn); app/lib/Releases.php (withdrawAs, one line)"
+  },
+  {
+   "what": "A tools-only ticket has a path to Done: a plan may name tools/ and .github/ files and no site file; its draft is applied in the repository and landed on main with no site release; the site checks main holds the commit, then the ticket goes to Confirmation and its verify call, and is Done on that evidence. A mixed scope still needs a site release; workflow files stay high-risk. (Map S14, order 4; decisions/0182 §2.1–2.2, note of 2026-12-11.)",
+   "where": "app/lib/DraftCheck.php, TaskCall.php, GaugeTasks.php; tools/pm-task/apply_draft.py, land.py, outcome.py"
+  }
  ],
- "checks": {"bench": "filled in before sending", "php": "php -l on the twelve files"},
+ "checks": {
+  "bench": "Re-run 2026-12-11 18:20 UTC on MariaDB, live d8052a1 (Sync 2026-12-11 15:55 UTC, still the newest) with this build over it: meta-loop 62, withdrawn 25, tools-only 52, session-records 18, lost-call 35, questions 38, review-pause 13, intake-tier5 57, expedite 50 (queue.py included), all passing; pytest tools/pm-task 58 and tools/page-audit 83 passed. The expedite migration ran twice.",
+  "php": "php -l on the twelve files"
+ },
  "notes": "No FAQ entry: nothing a visitor or an admin page shows changes. Confirm on live (the ticket's Done when): a lost call retried; #149 and #169 back at Building; no new Unstick/Privacy meta ticket for 4 hours and the loop's tickets closed; an expedited ticket taken next; a ticket filed from the Founder's direction queued without his press."
 }

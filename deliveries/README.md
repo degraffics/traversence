@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `pipeline-repairs-1136.zip` | d8052a1 Sync: 2026-12-11 15:55 UTC | pending |  | `app/lib/Corrections.php`, `app/lib/DesignGate.php`, `app/lib/DraftCheck.php`, `app/lib/GaugeTasks.php`, `app/lib/QueueDispatch.php` … | #1136 Pipeline repairs: only Tier 5 waits for the Founder, lost calls retried, questions answered, the Unstick/Privacy loop stopped, withdrawn releases back to Building, a tools-only path, expedite; built on Sync: 2026-12-11 15:55 UTC Sent through git (releases/inbox). |
 | `release-767-rings.zip` | 00c5b9b Sync: 2026-12-11 15:18 UTC | live | d8052a1 Sync: 2026-12-11 15:55 UTC |  | Guides in rings (767), built on Sync: 2026-12-11 Sent through git (releases/inbox). |
 | `release-800.zip` | 00c5b9b Sync: 2026-12-11 15:18 UTC | live | d8052a1 Sync: 2026-12-11 15:55 UTC |  | ADR check cites latest dated note, built on Sync: 2026-12-11 Sent through git (releases/inbox). |
 | `release-check-cause-1123.zip` | 00c5b9b Sync: 2026-12-11 15:18 UTC | live | d8052a1 Sync: 2026-12-11 15:55 UTC |  | Ticket #1123: the release check blocks on cause, the resend fast path, recorded as the release check; built on Sync: 2026-12-11 15:18 UTC Sent through git (releases/inbox). |
