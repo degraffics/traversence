@@ -3,14 +3,6 @@
   {
    "session": "PM task call (678-261211001503)",
    "id": 678,
-   "scope": "app/lib/TaskCall.php::parseOutcome,outcome,onEvent,briefFrom,decide,failures, app/scripts/staging_night_tick.php",
-   "build_brief": "Q answered: the event name is the job key 'staging_night_tick'; the verify call writes 'RESULT: waiting \u2014 staging_night_tick' (the brief tells it so, naming the key not the 09:13 UTC clock time), and onEvent matches that key.\nTaskCall::parseOutcome: accept a 4th status 'waiting' ('Task call <call>: waiting \u00b7 <event>').\nTaskCall::outcome: verify + waiting frees the ticket, files no incident or help request, records decision 'Verify not yet observable: waits on <event>' (marker NOT_YET); non-verify waiting is a failure as before.\nTaskCall::failures: counts incidents only, so waiting never counts toward the 2-failure escalation (0182 \u00a72.4); comment says so.\nTaskCall::decide: a waiting marker alone never trips 'already had its call' or escalation.\nTaskCall::onEvent(pdo,event) (new, beside onLive): starts one verify call per Live ticket whose latest NOT_YET marker names the event and has no later verify call (R38).\nTaskCall::briefFrom (verify lines): a part needing a named event not yet run ends 'RESULT: waiting \u2014 <event>', not fail.\napp/scripts/staging_night_tick.php: after the night state is stored, call TaskCall::onEvent(pdo,'staging_night_tick') in try/catch.\nTests: apply session adds tools/ test covering parseOutcome, outcome, failures, decide, onEvent. Follow-up (not site files): pm-task.yml and its outcome mapping accept the waiting RESULT line.",
-   "n": 4657,
-   "at": "2026-12-11T00:16:33Z"
-  },
-  {
-   "session": "PM task call (678-261211001503)",
-   "id": 678,
    "record": {
     "kind": "files",
     "body": "app/lib/TaskCall.php, app/scripts/staging_night_tick.php",
@@ -4326,7 +4318,14 @@
    "goal": "Live harm and money protected (R5): once an order is refunded, what it delivered is switched off, so refunded tickets stop admitting and refunded downloads stop (decisions/0098 'A refunded or charged-back GO Code becomes inactive'; Orders::settle in the live mirror's app/lib/Orders.php); this unsticks task #724. No refund is made by this ticket (R29, decisions/0178).",
    "n": 5056,
    "at": "2026-12-11T01:26:58Z"
+  },
+  {
+   "session": "PM task call (960-261211012502)",
+   "id": 960,
+   "done_when": "On a test-account order whose ledger nets to refunded (Orders status 'refunded'), the order's issued tickets are refused at event check-in and its downloads answer 'This code isn't active' (404); a partial refund switches off only the lines picked; its order history shows it; no real money moved (R29).",
+   "n": 5057,
+   "at": "2026-12-11T01:27:00Z"
   }
  ],
- "last_n": 5056
+ "last_n": 5057
 }
