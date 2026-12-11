@@ -3,14 +3,6 @@
   {
    "session": "PM task call (1069-261211150504)",
    "id": 1069,
-   "scope": "app/lib/TaskCall.php, app/lib/Scheduler.php",
-   "build_brief": "TaskCall::parseOutcome: accept status 'waited' (a verify call's 'RESULT: wait \u2014 until <UTC> \u2014 <event>'). TaskCall::outcome: for kind verify and status waited, record the PM decision 'Verify waits for <event>' (until <UTC>), clear the call's session, open no incident or help request, count nothing toward the 2-fail (failures()/kindFailures see no incident); a second wait on the same Confirmation (a prior 'Verify waits for' since the last resolution/move) is treated as failed. TaskCall::brief: the verify brief gains the line: when Done when needs an event that cannot have happened since Live, end 'RESULT: wait \u2014 until <UTC> \u2014 <event>' (once per Confirmation). TaskCall::resume (or a new TaskCall::onEvent beside it): when a named event is recorded, call the waiting verify again (R38, event not timer). Scheduler::run: after staging_night_tick finishes, call TaskCall::onEvent for tickets whose latest decision is 'Verify waits for' that job. Tests (apply session adds, under tools/): a wait outcome records the decision, no incident, failures()=0, second wait fails, night tick re-calls verify; outcome.py/pm-task.yml must pass 'wait' through as 'waited' (a tools follow-up in the same apply, not a site file). Follow-up: the #367 and #667 display of the wait is the existing decision record in their threads.",
-   "n": 7642,
-   "at": "2026-12-11T15:07:01Z"
-  },
-  {
-   "session": "PM task call (1069-261211150504)",
-   "id": 1069,
    "record": {
     "kind": "result",
     "body": "Scope and brief set: TaskCall.php, Scheduler.php",
@@ -4328,7 +4320,18 @@
    },
    "n": 8041,
    "at": "2026-12-11T15:51:33Z"
+  },
+  {
+   "session": "PM task call (767-261211153915)",
+   "id": 767,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 767-261211153915: failed \u00b7 no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-12-11T17:50:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48816000159",
+    "role": "PM task call"
+   },
+   "n": 8042,
+   "at": "2026-12-11T15:53:19Z"
   }
  ],
- "last_n": 8041
+ "last_n": 8042
 }
