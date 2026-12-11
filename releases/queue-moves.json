@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 1098,
-   "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "n": 8568,
-   "at": "2026-12-11T17:59:09Z"
-  },
-  {
    "id": 1099,
    "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
@@ -4162,7 +4155,15 @@
    },
    "n": 8967,
    "at": "2026-12-11T18:52:38Z"
+  },
+  {
+   "session": "PM task call (603-261211185006)",
+   "id": 603,
+   "scope": "app/migrations/2026-12-11_ai_batches_collect_603.sql",
+   "build_brief": "#603 build brief. (1) Switch: no file change. pm_task_calls is already in Switches::DEFS (app/lib/Switches.php:22, default off) and TaskCall::on() reads it, so it lists Off on System Configuration \u2192 Switches; the apply session only verifies that (grep + Switches::all). (2) New app/migrations/2026-12-11_ai_batches_collect_603.sql, data only, safe twice, with \"data_reason\": first CREATE TABLE IF NOT EXISTS ai_batches_bak_603 AS SELECT * FROM ai_batches WHERE id BETWEEN 1 AND 22 (the backup and the Undo source; guarded so a second run does not overwrite it); then UPDATE ai_batches SET status='sent', tries=0, next_at=UTC_TIMESTAMP(), error='' , done_at=NULL WHERE id BETWEEN 1 AND 22 AND status='failed' AND error LIKE '%getaddrinfo() thread failed to start%' AND batch_id<>'' (cost_micros reset to NULL so BatchRun::tick's finish() records the real cost; check the ledger's column defaults in 2026-12-04_ai_batches.sql). BatchRun::tick (lib/BatchRun.php:285) then looks at rows status='sent' AND next_at<=now and fetches answers; no code change. Test the apply session adds: tools/ test that runs the migration twice on a scratch ai_batches (rows 1-22 failed, row 23 other) and asserts rows 1-22 sent/tries 0, the backup holds the originals, other rows untouched, and a second run changes nothing. Follow-up (out of scope): a Switches/Undo entry for the data fix if the Migrations page has none; the real cost on the ticket is recorded by BatchRun::finish after the next look.",
+   "n": 8968,
+   "at": "2026-12-11T18:52:40Z"
   }
  ],
- "last_n": 8967
+ "last_n": 8968
 }
