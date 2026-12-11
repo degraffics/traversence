@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T23:40:34.414Z",
+ "at": "2026-12-11T23:55:27.787Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -46,7 +46,7 @@
    "what": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T22:50:02Z",
+   "offered_utc": "2026-12-11T23:55:02Z",
    "at_utc": "2026-12-03T20:00:05Z"
   },
   {
@@ -102,7 +102,7 @@
    "what": "The Control Board shows the gauges from the last good gauges.json, with its age, and names a failed read",
    "owner": "system · System Architect",
    "tier": 2,
-   "offered_utc": "2026-12-11T22:50:02Z",
+   "offered_utc": "2026-12-11T23:55:02Z",
    "at_utc": "2026-12-10T08:26:39Z"
   },
   {
@@ -118,7 +118,7 @@
    "what": "Delivery records read live within minutes of each sync, so faq.md releases aren't blocked",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-11T22:50:02Z",
+   "offered_utc": "2026-12-11T23:55:02Z",
    "at_utc": "2026-12-10T08:26:41Z"
   },
   {
@@ -1872,7 +1872,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "Release 1 of phase 2: the Thread section, no AI (Ask Claude, Start the build, Gemini read are follow-ups; faq.md entry in a small follow-up ticket, R16). TaskThread.php (new): ensure() creates control_gauge_task_posts, safe twice; post() refuses an empty body; posts()/thread() merge staff posts with GaugeTasks::history(), oldest first; render() returns the section (data-spell box, TvAsk, data-tv-time). GaugeTasks::history gives each row a kind; report adds a thread count. control-console.php::tv_cb_wq_page: Thread section last, after tv_cb_wq_runs, via TaskThread::render. api.php: new action qpost in the existing qhistory in_array list, and qhistory returns the merged thread. admin-control.js: post button via the wqpSend/wqpLoad pattern, redraw the section. Answers: permission key: no new key, reuse the control tool's ControlBoard::can() check already above those actions (no config.workq.thread). The api.php anchors (qhistory list line 239, qhistory block line 256) occur once each in the live mirror. The apply session adds tools/control-board-tests/thread.php (the folder's plain-php style, README line): ensure twice, post/posts order, history merge, empty body refused. No migration file: ensure() creates the table.",
-   "session": "PM task call (22-261211223724)",
+   "session": "PM task call (22-261211235502)",
    "returned": "",
    "help": [
     "Help request (the Project Manager, from run #2546, for a session): Project Manager (role 8, decisions/0180 §5; reports to the COO). Code couldn't settle this; answer lean (0180 §6).\nTask #22: Work queue phase 2\nStage: Confirmation, idle 4 hours. Priority 2. Lane: Project Manager.\nIts gate still needs: every step is confirmed (it moves by itself).\nIts Unstick ticket, task #761, is idle too.\nDecisions attached: 0179, 0180.\nAnswer in three lines: (1) the next action; (2) the lane or role that does it; (3) the decision and section it rests on, or \"none applies\".\nIf it needs a rule, ADR or fence change, or two lanes' valid priorities conflict, say \"Tier 5\" or \"deadlock: the CEO\" and why. Nothing else. (no task call: escalated: 2 task calls failed on it (decisions/0182 §2.4))"
@@ -4891,7 +4891,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T22:50:02Z",
+   "offered_utc": "2026-12-11T23:55:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5392,7 +5392,7 @@
    "tier": null,
    "build_brief": "Live mirror already has the fix: DbUpdates::all() marks a file run only if its db_updates_log row is ok with the same sha1, else a fully-present data file is 'notrun' (DbCopies::writesData); ranAlready() returns false for data files with no log entry; the run loop's 'already exists' tolerance (~line 171) is skipped for data files. Draft: verify those three sites against the 5 checks of run #121; change only if a gap shows (e.g. a data file with checks cleared by tables alone, or log() capped at LIMIT 200 losing an older entry so a data file reruns/clears wrongly: query by file instead). DbCopies::writesData (changesData||seedsData) stays; confirm it covers UPDATE/DELETE/INSERT/REPLACE. Test the apply session adds: tools/migration-tests case with a seed file whose tables exist, no log entry -> state notrun, ranAlready false, then runs and logs; a schema-only file stays cleared. Follow-up: none.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 23:42 UTC: PM task call (366-261210234003) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -5680,7 +5680,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (612-261211223725)",
+   "session": "PM task call (612-261211235502)",
    "returned": "Returned to the queue Dec 11, 09:05 UTC: Builder (session_01CXLi5iChmAwVeBRMwMXrdm) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -6427,7 +6427,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T22:50:02Z",
+   "offered_utc": "2026-12-11T23:55:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6702,7 +6702,7 @@
    "tier": 4,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 23:51 UTC: PM task call (707-261210235001) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -6746,7 +6746,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T22:50:02Z",
+   "offered_utc": "2026-12-11T23:55:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -7168,7 +7168,7 @@
    "tier": 4,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 23:53 UTC: PM task call (721-261210235142) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
    ],
@@ -10564,7 +10564,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads is late (due Dec 11, 10:45 PM UTC · last started Dec 11, 10:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4063. Open",
+   "why": "It keeps flapping: raised 13 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 11, 10:45 PM UTC · last started Dec 11, 10:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4063. Opened by",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10669,7 +10669,7 @@
    "item": "Alarm: Businesses' domains keeps flapping",
    "what": "Alarm: Businesses' domains keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 22:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Businesses' domains is late (due Dec 11, 10:15 PM UTC · last started Dec 11, 10:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4053. Opened b",
+   "why": "It stays down: open since Dec 11, 22:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Businesses' domains is late (due Dec 11, 11:15 PM UTC · last started Dec 11, 11:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4053. Opened b",
    "source": "The system: an alarm (joblate:domains_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10704,7 +10704,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 11, 10:45 PM UTC · last started Dec 11, 10:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4064. Opened by ",
+   "why": "It stays down: open since Dec 11, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 11, 11:30 PM UTC · last started Dec 11, 11:15 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4064. Opened by ",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10746,7 +10746,7 @@
    "item": "Alarm: Pre-flight keeps flapping",
    "what": "Alarm: Pre-flight keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pre-flight is late (due Dec 11, 10:15 PM UTC · last started Dec 11, 10:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4058. Opened by the system; i",
+   "why": "It stays down: open since Dec 11, 23:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight is late (due Dec 11, 11:30 PM UTC · last started Dec 11, 11:15 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4066. Opened by the sys",
    "source": "The system: an alarm (joblate:preflight_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11040,7 +11040,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 22:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 11, 10:15 PM UTC · last started Dec 11, 10:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4061. Opened b",
+   "why": "It stays down: open since Dec 11, 22:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 11, 11:15 PM UTC · last started Dec 11, 11:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4061. Opened b",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -11703,7 +11703,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 28 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (2,038 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4042. Opened by the syst",
+   "why": "It keeps flapping: raised 27 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (2,038 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4042. Opened by the syst",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11738,7 +11738,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 41 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,793 ms for 250 records (usual 0.4 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
+   "why": "It keeps flapping: raised 40 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,793 ms for 250 records (usual 0.4 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12398,7 +12398,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (921-261211223726)",
+   "session": "PM task call (921-261211235503)",
    "returned": "Returned to the queue Dec 11, 22:37 UTC: Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -12489,7 +12489,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (924-261211223726)",
+   "session": "PM task call (924-261211235503)",
    "returned": "Returned to the queue Dec 11, 22:37 UTC: Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -12518,7 +12518,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (925-261211223727)",
+   "session": "PM task call (925-261211235504)",
    "returned": "Returned to the queue Dec 11, 22:37 UTC: Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -14713,7 +14713,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (994-261211223727)",
+   "session": "PM task call (994-261211235504)",
    "returned": "Returned to the queue Dec 11, 22:37 UTC: Builder (session_01CXLi5kDAqU1vobMimM3cX6) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -14742,7 +14742,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (995-261211223728)",
+   "session": "PM task call (995-261211235504)",
    "returned": "Returned to the queue Dec 11, 22:37 UTC: Builder (session_01CXLi5kDAqU1vobMimM3cX6) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -14771,7 +14771,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (996-261211223728)",
+   "session": "PM task call (996-261211235505)",
    "returned": "Returned to the queue Dec 11, 22:37 UTC: Builder (session_01CXLi5kDAqU1vobMimM3cX6) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -15083,7 +15083,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1011-261211223729)",
+   "session": "PM task call (1011-261211235505)",
    "returned": "Returned to the queue Dec 11, 22:37 UTC: Builder (session_01CXLi5kDAqU1vobMimM3cX6) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -16132,7 +16132,7 @@
    "item": "Alarm: Lead scores keeps flapping",
    "what": "Alarm: Lead scores keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 22:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Lead scores is late (due Dec 11, 10:17 PM UTC · last started Dec 11, 9:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4059. Opened by the sys",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Lead scores is late (due Dec 11, 10:17 PM UTC · last started Dec 11, 9:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4059. Opened by the system; i",
    "source": "The system: an alarm (joblate:sales_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -18236,7 +18236,7 @@
    "item": "Alarm: Suggested journeys (job) keeps flapping",
    "what": "Alarm: Suggested journeys (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Suggested journeys is late (due Dec 11, 8:17 PM UTC · last started Dec 11, 7:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4040. Opened by the sys",
+   "why": "It stays down: open since Dec 11, 23:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Suggested journeys is late (due Dec 11, 11:17 PM UTC · last started Dec 11, 10:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4065. Opened by",
    "source": "The system: an alarm (joblate:journeys_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -18279,7 +18279,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1171-261211221906)",
+   "session": "PM task call (1171-261211234502)",
    "returned": "Returned to the queue Dec 11, 22:18 UTC: PM task call (1171-261211221648) was silent on it.",
    "help": [],
    "lane": "customer-service-manager",
@@ -18314,7 +18314,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1172-261211223004)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -18753,11 +18753,11 @@
     "label": "A task call came back with no outcome (the run never started, was cancelled, or its report job failed)",
     "step": "dispatch",
     "role": "release-qa-lead",
-    "total": 40,
-    "new_since_last_audit": 40,
+    "total": 51,
+    "new_since_last_audit": 51,
     "trend": "new",
     "by": {
-     "TaskCall": 40
+     "TaskCall": 51
     },
     "logic": "QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request",
     "ticket": null,
@@ -18964,7 +18964,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 40,
+   "TaskCall": 51,
    "batch draft": 6,
    "draft": 5,
    "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 5,
@@ -19080,8 +19080,56 @@
    }
   ],
   "untyped": {
-   "count": 1422,
+   "count": 1410,
    "last_day": [
+    {
+     "record": 15732,
+     "ticket": 1011,
+     "kind": "incident",
+     "words": "0182: ticket #1011 · task #1011 · 2026-12-11 23:55 UTC · No activity for 25.9 hours at Confirmation (Priority 2: its st…"
+    },
+    {
+     "record": 15727,
+     "ticket": 996,
+     "kind": "incident",
+     "words": "0182: ticket #996 · task #996 · 2026-12-11 23:55 UTC · No activity for 26 hours at Confirmation (Priority 2: its stall …"
+    },
+    {
+     "record": 15723,
+     "ticket": 995,
+     "kind": "incident",
+     "words": "0182: ticket #995 · task #995 · 2026-12-11 23:55 UTC · No activity for 26 hours at Confirmation (Priority 2: its stall …"
+    },
+    {
+     "record": 15719,
+     "ticket": 994,
+     "kind": "incident",
+     "words": "0182: ticket #994 · task #994 · 2026-12-11 23:55 UTC · No activity for 26 hours at Confirmation (Priority 2: its stall …"
+    },
+    {
+     "record": 15715,
+     "ticket": 925,
+     "kind": "incident",
+     "words": "0182: ticket #925 · task #925 · 2026-12-11 23:55 UTC · No activity for 26.2 hours at Confirmation (Priority 2: its stal…"
+    },
+    {
+     "record": 15711,
+     "ticket": 924,
+     "kind": "incident",
+     "words": "0182: ticket #924 · task #924 · 2026-12-11 23:55 UTC · No activity for 26.2 hours at Confirmation (Priority 2: its stal…"
+    },
+    {
+     "record": 15707,
+     "ticket": 921,
+     "kind": "incident",
+     "words": "0182: ticket #921 · task #921 · 2026-12-11 23:55 UTC · No activity for 26.2 hours at Confirmation (Priority 2: its stal…"
+    },
+    {
+     "record": 15701,
+     "ticket": 22,
+     "kind": "incident",
+     "words": "0182: ticket #22 · task #22 · 2026-12-11 23:55 UTC · No activity for 27.2 hours at Confirmation (Priority 2: its stall …"
+    },
     {
      "record": 15691,
      "ticket": 10,
@@ -19153,59 +19201,11 @@
      "ticket": 924,
      "kind": "incident",
      "words": "0182: ticket #924 · task #924 · 2026-12-11 22:37 UTC · No activity for 24.9 hours at Confirmation (Priority 2: its stal…"
-    },
-    {
-     "record": 15650,
-     "ticket": 925,
-     "kind": "incident",
-     "words": "R6: Builder (session_01CXLi5kWLxGcQ1Qj2yXz5SQ) · task #925 · 2026-12-11 22:37 UTC · claim held with no sign of work sin…"
-    },
-    {
-     "record": 15649,
-     "ticket": 925,
-     "kind": "incident",
-     "words": "0182: ticket #925 · task #925 · 2026-12-11 22:37 UTC · No activity for 24.9 hours at Confirmation (Priority 2: its stal…"
-    },
-    {
-     "record": 15648,
-     "ticket": 995,
-     "kind": "incident",
-     "words": "R6: Builder (session_01CXLi5kDAqU1vobMimM3cX6) · task #995 · 2026-12-11 22:37 UTC · claim held with no sign of work sin…"
-    },
-    {
-     "record": 15647,
-     "ticket": 995,
-     "kind": "incident",
-     "words": "0182: ticket #995 · task #995 · 2026-12-11 22:37 UTC · No activity for 24.7 hours at Confirmation (Priority 2: its stal…"
-    },
-    {
-     "record": 15646,
-     "ticket": 996,
-     "kind": "incident",
-     "words": "R6: Builder (session_01CXLi5kDAqU1vobMimM3cX6) · task #996 · 2026-12-11 22:37 UTC · claim held with no sign of work sin…"
-    },
-    {
-     "record": 15645,
-     "ticket": 996,
-     "kind": "incident",
-     "words": "0182: ticket #996 · task #996 · 2026-12-11 22:37 UTC · No activity for 24.7 hours at Confirmation (Priority 2: its stal…"
-    },
-    {
-     "record": 15644,
-     "ticket": 1011,
-     "kind": "incident",
-     "words": "R6: Builder (session_01CXLi5kDAqU1vobMimM3cX6) · task #1011 · 2026-12-11 22:37 UTC · claim held with no sign of work si…"
-    },
-    {
-     "record": 15643,
-     "ticket": 1011,
-     "kind": "incident",
-     "words": "0182: ticket #1011 · task #1011 · 2026-12-11 22:37 UTC · No activity for 24.6 hours at Confirmation (Priority 2: its st…"
     }
    ]
   },
   "proposals": [
-   "call-lost (40): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · no ticket yet",
+   "call-lost (51): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · no ticket yet",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
    "mirror-unreadable (4): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
@@ -19227,7 +19227,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7146,
+   "agent": 7168,
    "escalation": 97,
    "substitution": 537,
    "person": 274,
@@ -19341,7 +19341,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 4168,
+    "agent": 4190,
     "escalation": 1,
     "substitution": 23,
     "person": 20,
@@ -19431,7 +19431,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6783,
+    "agent": 6805,
     "escalation": 46,
     "substitution": 371,
     "person": 115,
@@ -19949,7 +19949,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 4068,
+    "agent": 4090,
     "escalation": 0,
     "substitution": 16,
     "person": 15,
