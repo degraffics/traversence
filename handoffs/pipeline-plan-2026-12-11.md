@@ -71,6 +71,8 @@ Built by lean sessions, one at a time. These block the agents, so agents can't b
 | A4 | G33: land.py commits and lands a zip nobody pushed | fix 5 (#1032) | 2 |
 | A5 | Lost task calls: no outcome past the kind's time → machinery "call-lost", not counted, one retry. Claude Max limits and action errors become machinery too | S4, S15, fix 11 | 2 |
 | A6 | Stop the meta-ticket loop: privacy and stall steps skip each other's tickets; an Unstick or check ticket inherits its parent's gate. Then consolidate the 196 meta tickets into their roots (with Undo) | S7, fix 10 | code 2; the clean-up 3 (PM, with Undo) |
+| A7 | Effect-based review replaces the agents' fence (Jason's ruling, #1014 move 6005): an apply is stopped only by the Team's front:<id> hold; an agent release whose after look changes no visitor-facing page publishes on its checks; one that does holds on staging for the Design reviewer's and its Tier 4 executive's records, then publishes, or is withdrawn on "changes"; never to the Founder (Tier 5 territory by tier). Release #527 (a7-effect-review-1014.zip), PR #2230. **Done when live**: see handoffs/2026-12-11-a7-effect-review-1014.md | cause: #767, #1031, #1033 fenced since #510 | 5 (ruled) |
+| A7b | The hold starts its reviews: an agent release held for its visitor-facing reviews starts the design-review call and the Tier 4 executive's approve call on its ticket by itself (today it names the records and waits) | A7's follow-on | 2 |
 
 **Exit check for Phase A:** fast drafts flow again (records hourly); an apply call lands a release live with no session;
 no new meta tickets for 24 hours; open tickets back under ~300.
