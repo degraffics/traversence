@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 963,
-   "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "n": 8445,
-   "at": "2026-12-11T17:59:09Z"
-  },
-  {
    "id": 964,
    "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
@@ -3679,7 +3672,15 @@
    },
    "n": 8844,
    "at": "2026-12-11T18:48:28Z"
+  },
+  {
+   "session": "PM task call (89-261211184609)",
+   "id": 89,
+   "scope": "tools/path-checker-tests/buy-runners.mjs",
+   "build_brief": "Tools-only; no site file. paths.mjs already holds the 1A town paths (LAUNCH_TOWNS, ~442-451) and plan-buy, shop-buy, market-buy (~491-495, run:null, runners in paths-staging.mjs 325/348/369, sandbox on staging, R29). Gap: buy-runners.mjs's harness default IDS is 'shop-buy,plan-buy', so market-buy is never exercised. Change: default IDS to 'plan-buy,shop-buy,market-buy' (plan-buy first per paths.mjs comment) and update the header comment; keep the non-staging guard (0 taps) and add a market-buy guard line. Test: run the file on the design harness (QB_ENV=mock) and expect goal true for each id plus guard taps 0; honest failures on live stay as failures. No decision needed.",
+   "n": 8845,
+   "at": "2026-12-11T18:48:29Z"
   }
  ],
- "last_n": 8844
+ "last_n": 8845
 }
