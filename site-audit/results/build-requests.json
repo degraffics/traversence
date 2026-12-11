@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T14:53:32.526Z",
+ "at": "2026-12-11T14:57:58.497Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -1144,6 +1144,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T14:10:02Z",
    "at_utc": "2026-12-11T02:00:16Z"
+  },
+  {
+   "id": 1063,
+   "what": "Tier 4 review of task #772: Unstick task #224: S05: Search ?removed= staff block is a GET with no CSRF",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-11T04:25:04Z"
   },
   {
    "id": 1069,
@@ -9742,9 +9750,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #826: Unstick task #138: The weekly ladder report, counts only: visitors, taps per listing, invites, claims, multipliers partnered\nWhy: Stalled 11 days at Planning; it needs a goal, someone to have it (Take it). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager. (source: the Project Manager (stall of task #138))\nGoal: Serve the revenue goal: report the pilot's success ladder weekly (decisions/0181, the pilot's success ladder note: 4a 10 Core trials converting by ~Apr 2027, 4b ~73 paying by ~Oct 2027, stretch 100 by Dec 31 2027), counts only, so the ladder is read against its targets.\nDone when: The first weekly ladder report is filed (a record the Project Manager can open) and shows counts only, never names or private data, for visitors, taps per listing, invites, claims and multipliers partnered.\nDecisions: 0181 The Jan 1 launch: its gates, its area and the search lock",
+   "build_brief": "New app/lib/LadderReport.php: build(PDO,week) returns counts only for the last 7 days: visitors = SUM(visits) of PlatformCounts 'land' (distinct visits, no identity); taps per listing = PlatformCounts::top('act'/'view' k 'listing:<id>') as id+count, no names; invites = listing_invites created_at in week; claims = listing_claims created in week (and approved); multipliers partnered = count of chambers/venues/guide influencers marked partnered (no source table exists: read the sales/prospects stage if Claims/MarketBiz carry one, else report 'not tracked yet' rather than invent). file(PDO) stores the week's JSON once per ISO week (idempotent, via AdminTables::make, ladder_reports) and shows ladder targets 4a 10 / 4b 73 / stretch 100 from decisions/0181 against paying count (Billing/Plan). Every query in try/catch, missing table = null. New app/scripts/ladder_report_tick.php (CLI only, Scheduler::run('ladder_report_tick')) files the report on Mondays. Scheduler.php: add the ladder_report_tick entry to JOBS and AUTO (weekly). Open: the PM opens the record from the scheduled-task run history. Test (apply session adds tools/ test): build() on a seeded sqlite/PDO returns only integers, no emails or names, is idempotent per week, and tolerates missing tables. Follow-up: a Pulse/admin view and the multiplier source if none exists.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:29 UTC: PM task call (826-261211142502) was silent on it.",
+   "returned": "Returned to the queue Dec 11, 14:57 UTC: PM task call (826-261211145514) was silent on it.",
    "help": [
     "Help request: task call 826-261211142502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -15788,12 +15796,12 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "",
+   "returned": "Returned to the queue Dec 11, 14:57 UTC: PM task call (1056-261211145501) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16013,16 +16021,16 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "",
+   "returned": "Returned to the queue Dec 11, 14:57 UTC: PM task call (1063-261211145502) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16044,12 +16052,12 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "",
+   "returned": "Returned to the queue Dec 11, 14:57 UTC: PM task call (1064-261211145502) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -17129,13 +17137,19 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "",
+   "returned": "Returned to the queue Dec 11, 14:57 UTC: PM task call (1104-261211145503) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
-   "design_due": [],
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1104 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   },
@@ -17783,8 +17797,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1127-261211145140)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:55 UTC: PM task call (1127-261211145357) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -18024,6 +18038,16 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 826,
+    "type": "",
+    "why": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
+   },
+   {
+    "ticket": 888,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Thresholds::GATES (app/lib/Thresholds.php). The redraft carries their definitions from the live mirror as references (#628; Corrections …"
+   },
+   {
     "ticket": 742,
     "type": "",
     "why": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
@@ -18112,21 +18136,119 @@
     "ticket": 923,
     "type": "",
     "why": "Draft check: redraft — Its PLAN assumes code it was not given: GaugeTasks::task (app/lib/GaugeTasks.php). The redraft carries their definitions from the live mirror as references (#628; Corrections d…"
-   },
-   {
-    "ticket": 986,
-    "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Thresholds::get (app/lib/Thresholds.php). The redraft carries their definitions from the live mirror as references (#628; Corrections dr…"
-   },
-   {
-    "ticket": 785,
-    "type": "",
-    "why": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
    }
   ],
   "untyped": {
-   "count": 1412,
+   "count": 1430,
    "last_day": [
+    {
+     "record": 12439,
+     "ticket": 1063,
+     "kind": "incident",
+     "words": "R6: PM task call (1063-261211145502) · task #1063 · 2026-12-11 14:57 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 12436,
+     "ticket": 1064,
+     "kind": "incident",
+     "words": "R6: PM task call (1064-261211145502) · task #1064 · 2026-12-11 14:57 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 12432,
+     "ticket": 826,
+     "kind": "incident",
+     "words": "R6: PM task call (826-261211145514) · task #826 · 2026-12-11 14:57 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 12426,
+     "ticket": 826,
+     "kind": "decision",
+     "words": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
+    },
+    {
+     "record": 12421,
+     "ticket": 1056,
+     "kind": "incident",
+     "words": "R6: PM task call (1056-261211145501) · task #1056 · 2026-12-11 14:57 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 12415,
+     "ticket": 1104,
+     "kind": "incident",
+     "words": "R6: PM task call (1104-261211145503) · task #1104 · 2026-12-11 14:57 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 12403,
+     "ticket": 1127,
+     "kind": "incident",
+     "words": "R6: PM task call (1127-261211145357) · task #1127 · 2026-12-11 14:55 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 12393,
+     "ticket": 964,
+     "kind": "incident",
+     "words": "0182: ticket #964 · task #964 · 2026-12-11 14:55 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 12392,
+     "ticket": 933,
+     "kind": "incident",
+     "words": "0182: ticket #933 · task #933 · 2026-12-11 14:55 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 12391,
+     "ticket": 927,
+     "kind": "incident",
+     "words": "0182: ticket #927 · task #927 · 2026-12-11 14:55 UTC · No activity for 12.2 hours at Building (Priority 4: its stall ti…"
+    },
+    {
+     "record": 12390,
+     "ticket": 923,
+     "kind": "incident",
+     "words": "0182: ticket #923 · task #923 · 2026-12-11 14:55 UTC · No activity for 12.2 hours at Building (Priority 4: its stall ti…"
+    },
+    {
+     "record": 12389,
+     "ticket": 785,
+     "kind": "incident",
+     "words": "0182: ticket #785 · task #785 · 2026-12-11 14:55 UTC · No activity for 12.2 hours at Building (Priority 4: its stall ti…"
+    },
+    {
+     "record": 12385,
+     "ticket": 715,
+     "kind": "incident",
+     "words": "0182: ticket #715 · task #715 · 2026-12-11 14:55 UTC · No activity for 12 hours at Planning (Priority 3: its stall time…"
+    },
+    {
+     "record": 12384,
+     "ticket": 689,
+     "kind": "incident",
+     "words": "0182: ticket #689 · task #689 · 2026-12-11 14:55 UTC · No activity for 12 hours at Planning (Priority 3: its stall time…"
+    },
+    {
+     "record": 12382,
+     "ticket": 748,
+     "kind": "incident",
+     "words": "0182: ticket #748 · task #748 · 2026-12-11 14:55 UTC · No activity for 12 hours at Planning (Priority 3: its stall time…"
+    },
+    {
+     "record": 12381,
+     "ticket": 719,
+     "kind": "incident",
+     "words": "0182: ticket #719 · task #719 · 2026-12-11 14:55 UTC · No activity for 12 hours at Planning (Priority 3: its stall time…"
+    },
+    {
+     "record": 12380,
+     "ticket": 688,
+     "kind": "incident",
+     "words": "0182: ticket #688 · task #688 · 2026-12-11 14:55 UTC · No activity for 12 hours at Planning (Priority 3: its stall time…"
+    },
+    {
+     "record": 12377,
+     "ticket": 1127,
+     "kind": "incident",
+     "words": "R6: PM task call (1127-261211145140) · task #1127 · 2026-12-11 14:53 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 12364,
      "ticket": 1120,
@@ -18138,114 +18260,6 @@
      "ticket": 1094,
      "kind": "incident",
      "words": "R6: PM task call (1094-261211145009) · task #1094 · 2026-12-11 14:51 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 12355,
-     "ticket": 709,
-     "kind": "incident",
-     "words": "R6: PM task call (709-261211145002) · task #709 · 2026-12-11 14:51 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 12349,
-     "ticket": 1119,
-     "kind": "incident",
-     "words": "R6: PM task call (1119-261211145001) · task #1119 · 2026-12-11 14:51 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 12335,
-     "ticket": 742,
-     "kind": "decision",
-     "words": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
-    },
-    {
-     "record": 12327,
-     "ticket": 1000,
-     "kind": "incident",
-     "words": "0182: ticket #1000 · task #1000 · 2026-12-11 14:50 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 12326,
-     "ticket": 999,
-     "kind": "incident",
-     "words": "0182: ticket #999 · task #999 · 2026-12-11 14:50 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 12325,
-     "ticket": 953,
-     "kind": "incident",
-     "words": "0182: ticket #953 · task #953 · 2026-12-11 14:50 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 12324,
-     "ticket": 951,
-     "kind": "incident",
-     "words": "0182: ticket #951 · task #951 · 2026-12-11 14:50 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 12323,
-     "ticket": 949,
-     "kind": "incident",
-     "words": "0182: ticket #949 · task #949 · 2026-12-11 14:50 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 12317,
-     "ticket": 1062,
-     "kind": "incident",
-     "words": "R6: PM task call (1062-261211144737) · task #1062 · 2026-12-11 14:49 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 12312,
-     "ticket": 1096,
-     "kind": "incident",
-     "words": "R6: PM task call (1096-261211144739) · task #1096 · 2026-12-11 14:48 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 12299,
-     "ticket": 1077,
-     "kind": "incident",
-     "words": "R6: PM task call (1077-261211144535) · task #1077 · 2026-12-11 14:47 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 12293,
-     "ticket": 1093,
-     "kind": "incident",
-     "words": "0182: PM task call (1093-261211144015) · task #1093 · 2026-12-11 14:47 UTC · its check failed or it gave no verdict: it…"
-    },
-    {
-     "record": 12291,
-     "ticket": 1072,
-     "kind": "incident",
-     "words": "R6: PM task call (1072-261211144538) · task #1072 · 2026-12-11 14:47 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 12285,
-     "ticket": 1058,
-     "kind": "incident",
-     "words": "0182: PM task call (1058-261211144004) · task #1058 · 2026-12-11 14:47 UTC · its check failed or it gave no verdict: mo…"
-    },
-    {
-     "record": 12284,
-     "ticket": 1058,
-     "kind": "outcome",
-     "words": "Task call 1058-261211144004: failed · mockup drawn and rendered at 1280 and 390 but not on main: `git push` was rejecte…"
-    },
-    {
-     "record": 12283,
-     "ticket": 1107,
-     "kind": "incident",
-     "words": "R6: PM task call (1107-261211144502) · task #1107 · 2026-12-11 14:47 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 12278,
-     "ticket": 1086,
-     "kind": "incident",
-     "words": "0182: PM task call (1086-261211144014) · task #1086 · 2026-12-11 14:47 UTC · its check failed or it gave no verdict: it…"
-    },
-    {
-     "record": 12277,
-     "ticket": 1086,
-     "kind": "outcome",
-     "words": "Task call 1086-261211144014: done · goal, Done when and decisions 0066, 0179 and 0182 recorded on #1086. The first atte…"
     }
    ]
   },
@@ -18271,7 +18285,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5362,
+   "agent": 5389,
    "escalation": 96,
    "substitution": 521,
    "person": 259,
@@ -18385,7 +18399,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 2384,
+    "agent": 2411,
     "escalation": 0,
     "substitution": 7,
     "person": 5,
@@ -18475,7 +18489,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 5079,
+    "agent": 5106,
     "escalation": 46,
     "substitution": 358,
     "person": 104,
@@ -18975,7 +18989,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 2364,
+    "agent": 2391,
     "escalation": 0,
     "substitution": 3,
     "person": 4,
