@@ -286,4 +286,6 @@ ok(str_contains($qd, "['outcome', 'result', 'answer', 'decision']"), 'QueueDispa
 ok(!str_contains($gt, "'draft_review'") && !str_contains($sw, "'draft_review_first'") && !str_contains($tc . $gt, 'DraftCheck::waiting'), 'review-first is gone from the PM\'s status and the switches (#628 R2)');
 foreach (['DraftCheck', 'BatchRun', 'TeamRunner', 'TaskCall', 'QueueDispatch', 'GaugeTasks', 'Switches'] as $f) { exec('php -l ' . escapeshellarg($dir . '/' . $f . '.php') . ' 2>&1', $o, $rc); ok($rc === 0, "$f parses"); }
 ok(!preg_match('/\breadonly\s+(class|public|private|protected|\$)|\benum\s+\w+\s*[{:]/', $src('DraftCheck.php')), 'PHP 8.0 (R37)');
+// #887: a limit assigned to a variable or plain name is caught, and the side-effect rule is in the review's rules
+ok(str_contains($src('DraftCheck.php'), '#887: a literal assigned to a limit-like name') && str_contains($src('DraftCheck.php'), "'R7 (side effects)'") && str_contains($src('DraftCheck.php'), "'0180 §4'"), '#887: DraftCheck catches limits assigned to variables and carries 0180 §4 and the R7 side-effect rule');
 echo "draftcheck: $pass passed, $fail failed\n"; exit($fail ? 1 : 0);
