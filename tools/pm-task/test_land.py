@@ -185,7 +185,7 @@ class ToolsOnly(unittest.TestCase):
         gh = self.gh()
         ok, line, found = land.land_branch(self.CALL, gh, self.job)
         self.assertFalse(ok); self.assertTrue(found)
-        self.assertIn('outside tools/ and .github/', line); self.assertIn('app/lib/X.php', line); self.assertIn('notes.md', line)
+        self.assertIn('outside tools/, .github/ and workers/', line); self.assertIn('app/lib/X.php', line); self.assertIn('notes.md', line)
         self.assertEqual(gh.opened, []); self.assertFalse(land.in_main(tip, self.job))
 
     def test_no_branch_is_not_found(self):
