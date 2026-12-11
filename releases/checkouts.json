@@ -141,7 +141,7 @@
    "session": "session_01CXLi5hG876L92keG63AQ52",
    "why": "#1136 \u00b7 #1136 Pipeline repairs",
    "since": "2026-12-11T18:32:23Z",
-   "expires": "2026-12-11T22:32:23Z",
+   "expires": "2026-12-11T22:32:59Z",
    "release": "pipeline-repairs-1136.zip",
    "callers": {}
   },
@@ -152,9 +152,23 @@
    "session": "session_01CXLi5hG876L92keG63AQ52",
    "why": "#1136 \u00b7 #1136 Pipeline repairs",
    "since": "2026-12-11T18:32:23Z",
-   "expires": "2026-12-11T22:32:23Z",
+   "expires": "2026-12-11T22:32:59Z",
    "release": "pipeline-repairs-1136.zip",
-   "callers": {}
+   "callers": {
+    "setPlan": [
+     "app/lib/GaugeTasks.php"
+    ],
+    "collect": [
+     "app/lib/TeamRunner.php"
+    ],
+    "mayDraft": [
+     "app/lib/TeamRunner.php",
+     "app/lib/Thresholds.php"
+    ],
+    "mirrorRead": [
+     "app/lib/TeamRunner.php"
+    ]
+   }
   },
   {
    "path": "app/lib/GaugeTasks.php",
@@ -163,9 +177,13 @@
    "session": "session_01CXLi5hG876L92keG63AQ52",
    "why": "#1136 \u00b7 #1136 Pipeline repairs",
    "since": "2026-12-11T18:32:23Z",
-   "expires": "2026-12-11T22:32:23Z",
+   "expires": "2026-12-11T22:32:59Z",
    "release": "pipeline-repairs-1136.zip",
-   "callers": {}
+   "callers": {
+    "report": [
+     "app/lib/StepLedger.php"
+    ]
+   }
   },
   {
    "path": "app/lib/QueueDispatch.php",
@@ -174,7 +192,7 @@
    "session": "session_01CXLi5hG876L92keG63AQ52",
    "why": "#1136 \u00b7 #1136 Pipeline repairs",
    "since": "2026-12-11T18:32:23Z",
-   "expires": "2026-12-11T22:32:23Z",
+   "expires": "2026-12-11T22:32:59Z",
    "release": "pipeline-repairs-1136.zip",
    "callers": {}
   },
@@ -185,7 +203,7 @@
    "session": "session_01CXLi5hG876L92keG63AQ52",
    "why": "#1136 \u00b7 #1136 Pipeline repairs",
    "since": "2026-12-11T18:32:23Z",
-   "expires": "2026-12-11T22:32:23Z",
+   "expires": "2026-12-11T22:32:59Z",
    "release": "pipeline-repairs-1136.zip",
    "callers": {}
   },
@@ -196,9 +214,13 @@
    "session": "session_01CXLi5hG876L92keG63AQ52",
    "why": "#1136 \u00b7 #1136 Pipeline repairs",
    "since": "2026-12-11T18:32:23Z",
-   "expires": "2026-12-11T22:32:23Z",
+   "expires": "2026-12-11T22:32:59Z",
    "release": "pipeline-repairs-1136.zip",
-   "callers": {}
+   "callers": {
+    "ensure": [
+     "app/lib/GaugeTasks.php"
+    ]
+   }
   },
   {
    "path": "app/lib/Releases.php",
@@ -218,9 +240,20 @@
    "session": "session_01CXLi5hG876L92keG63AQ52",
    "why": "#1136 \u00b7 #1136 Pipeline repairs",
    "since": "2026-12-11T18:32:23Z",
-   "expires": "2026-12-11T22:32:23Z",
+   "expires": "2026-12-11T22:32:59Z",
    "release": "pipeline-repairs-1136.zip",
-   "callers": {}
+   "callers": {
+    "start": [
+     "app/lib/Corrections.php",
+     "app/lib/DraftCheck.php"
+    ],
+    "forStall": [
+     "app/lib/TeamRunner.php"
+    ],
+    "onHeld": [
+     "app/lib/QueueDispatch.php"
+    ]
+   }
   },
   {
    "path": "app/lib/TeamRunner.php",
@@ -229,9 +262,16 @@
    "session": "session_01CXLi5hG876L92keG63AQ52",
    "why": "#1136 \u00b7 #1136 Pipeline repairs",
    "since": "2026-12-11T18:32:23Z",
-   "expires": "2026-12-11T22:32:23Z",
+   "expires": "2026-12-11T22:32:59Z",
    "release": "pipeline-repairs-1136.zip",
-   "callers": {}
+   "callers": {
+    "draftBatch": [
+     "app/lib/Thresholds.php"
+    ],
+    "applies": [
+     "app/lib/TeamVet.php"
+    ]
+   }
   },
   {
    "path": "app/lib/TicketIntake.php",
@@ -240,9 +280,13 @@
    "session": "session_01CXLi5hG876L92keG63AQ52",
    "why": "#1136 \u00b7 #1136 Pipeline repairs",
    "since": "2026-12-11T18:32:23Z",
-   "expires": "2026-12-11T22:32:23Z",
+   "expires": "2026-12-11T22:32:59Z",
    "release": "pipeline-repairs-1136.zip",
-   "callers": {}
+   "callers": {
+    "fromSession": [
+     "app/lib/GaugeTasks.php"
+    ]
+   }
   },
   {
    "path": "app/migrations/2026-12-11-pipeline-repairs-1136-expedite.sql",
@@ -251,7 +295,29 @@
    "session": "session_01CXLi5hG876L92keG63AQ52",
    "why": "#1136 \u00b7 #1136 Pipeline repairs",
    "since": "2026-12-11T18:32:26Z",
-   "expires": "2026-12-11T22:32:26Z",
+   "expires": "2026-12-11T22:32:59Z",
+   "release": "pipeline-repairs-1136.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Corrections.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5hG876L92keG63AQ52",
+   "why": "release pipeline-repairs-1136.zip",
+   "since": "2026-12-11T18:32:59Z",
+   "expires": "2026-12-11T22:32:59Z",
+   "release": "pipeline-repairs-1136.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Releases.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5hG876L92keG63AQ52",
+   "why": "release pipeline-repairs-1136.zip",
+   "since": "2026-12-11T18:32:59Z",
+   "expires": "2026-12-11T22:32:59Z",
    "release": "pipeline-repairs-1136.zip",
    "callers": {}
   }
