@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1033-261211005004)",
-   "id": 1033,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1033-261211005004: done \u00b7 scope app/lib/TaskCall.php::briefFrom and a one-paragraph brief recorded on #1033 (a re-review checks only what it asked, what changed and a standard broken) (cost $0.18) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48685035256",
-    "role": "PM task call"
-   },
-   "n": 4875,
-   "at": "2026-12-11T00:52:23Z"
-  },
-  {
    "session": "PM task call (1031-261211005003)",
    "id": 1031,
    "record": {
@@ -4231,7 +4220,20 @@
    },
    "n": 5274,
    "at": "2026-12-11T01:58:35Z"
+  },
+  {
+   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
+   "id": 1014,
+   "record": {
+    "kind": "incident",
+    "body": "R7: two tickets were closed as Done without their Done when being confirmed. Live read 01:56 UTC: #21 cleared_at 2026-12-10 21:21:17 and #370 at 21:21:19, both 'Done: <zip> is live and byte-checked', the moment the G21b byte-check backfill reached their releases. But their last verify calls had failed on their own Done when: #21 'not confirmed in the sandbox' (21-261210184132) and #370 'pages at 1280/390 and the sort clicks not shown; groups.php missing' (370-261210195640). Cause: GaugeTasks::advance closes a Confirmation ticket with no open steps once its release is byte-checked, without a passing verify outcome. #42 is the only real completion. Pipeline plan item B9 (new): Done needs the last verify outcome 'done' after the release went live, and #21 and #370 return to Confirmation (data fix, with Undo). Separately, #21's sandbox 401 isn't missing keys: Jason says they're set, so the next cause to check is a refresh token issued to another Intuit app, or Production keys used as Development ones (QuickBooksPay.php:73-80).",
+    "role": "CEO",
+    "etype": "review-unverified-cause",
+    "eby": "GaugeTasks::advance"
+   },
+   "n": 5275,
+   "at": "2026-12-11T01:58:37Z"
   }
  ],
- "last_n": 5274
+ "last_n": 5275
 }
