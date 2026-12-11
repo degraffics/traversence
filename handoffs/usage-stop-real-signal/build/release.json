@@ -1,0 +1,43 @@
+{
+ "ticket": 1117,
+ "title": "The weekly Claude stop acts only on a real signal; the estimate is shown and stops nothing",
+ "why": "Jason's ruling, 2026-12-11 (Tier 5, his words, through the CEO; ticket #1117): \"current usage is at 45% so an arbitrary pause on something that was not actual got it fired\". His real reading at 13:05 UTC: this week 48%, resets Tuesday 6:00 PM (Phoenix). Release #526's UsageMeter estimated the week from task-call and session costs at dollars a percent seeded from one reading, read it past 75%, and TaskCall::start started nothing from about 02:58 UTC. Already set and kept (#526, #1014 move 5014): the stop at Thresholds claude_week_stop_pct (75), the week's reset (Wednesday 01:00 UTC), the readings field, the rate-limit status outcome.py records, health.php's claude_week, and every cap #526 removed or kept. Changed, each on the CEO's order from Jason's ruling: (1) the stop acts only on a real signal: a Claude call's own weekly rate-limit status (seven_day rejected, or allowed_warning at or past the stop), or Jason's entered reading at or over the stop, entered within the last 24 hours; (2) the estimate stays shown, labelled an estimate, and never stops anything; (3) his 48% at 13:05 UTC is recorded.",
+ "changes": [
+  {
+   "what": "UsageMeter::report pauses only on (a) the latest seven-day rate-limit status in a call's outcome while it holds (rejected, or allowed_warning at or past the stop; until the reset it names), or (b) the newest reading at or past the stop, entered within the last 24 hours and inside the week in progress. A newer reading under the stop lifts it at once. The estimate (pct, pct_is) is reported and never read for the stop. TaskCall::start is unchanged apart from its comment.",
+   "where": "https://traversence.com/admin/config/thresholds#claude-week"
+  },
+  {
+   "what": "Thresholds & gates → Claude this week: the number and the bar are your newest reading of this week; the note says Agent work runs, or why it's paused and what lifts it; the estimate has its own line, 'An estimate only: it never stops anything'. claude_week_stop_pct's note says the same.",
+   "where": "https://traversence.com/admin/config/thresholds#claude-week"
+  },
+  {
+   "what": "Data: Jason's reading, 48% at 2026-12-11 13:05 UTC, added to the readings (search_index_state, claude_week_readings).",
+   "where": "https://traversence.com/admin/config/thresholds#claude-week"
+  },
+  {
+   "what": "FAQ: When does agent work pause for the week's Claude usage?",
+   "where": "https://traversence.com/faq.php"
+  }
+ ],
+ "proposals": [],
+ "switch": "",
+ "data_reason": "Jason's own reading of the week's Claude usage (48% at 2026-12-11 13:05 UTC, Tier 5, through the CEO, #1117) is added to the one row search_index_state k = 'claude_week_readings' (inserted with the seed where no readings are stored; appended once where they are). Nothing is deleted; safe twice (added only where no reading of that moment is there). The runner copies the table first (decisions/0162). Undo, written in the file: one UPDATE that takes out this reading only and keeps any entered since.",
+ "done_when": [
+  {
+   "page": "/admin/config/thresholds",
+   "shows": "An estimate only: it never stops anything",
+   "what": "The estimate alone never stops a call: it is shown as an estimate, labelled so",
+   "size": "both",
+   "who": "executive"
+  },
+  {
+   "page": "/admin/config/thresholds",
+   "shows": "It pauses only on a real signal",
+   "what": "At 48% a task call starts: Agent work runs, and only a reading of 75% or more within 24 hours or a call's rate-limit status pauses it",
+   "size": "both",
+   "who": "executive"
+  }
+ ],
+ "notes": "Admin's test: (1) Agent work runs: he sees his reading (48%), 'Agent work runs' and what would pause it; nothing to press. (2) Paused by his reading: he sees which reading, the reset, and 'save your new reading below and agent work starts again at once'; he presses Save the reading. (3) Paused by Claude's own rate limit: he sees the call's status and the reset; nothing to press, it lifts at the reset. Tests (MariaDB 10.11, the live lib with this build over it): tools/queue-tests/usage-meter.php 48/48 (the estimate alone never stops, even past 100%; a reading of 75% stops and TaskCall::start starts nothing; 48% runs; 24 hours; a newer lower reading lifts; a reading from before the reset doesn't count; a rejected seven-day limit stops and lifts at its reset; a warning stops only at or past the stop; five_hour and allowed stop nothing; the migration alone, twice, onto stored readings, onto a bad value, and its Undo). Unchanged against the live code: gate-calls 34/34, design-calls 34/34, step-ledger, task-call-test 48/48. Rendered with sample state (runs, paused by a reading, paused by a rejected limit) at 1280 and 390: no sideways scroll; Save the reading not pressed in the render (the form and its handler are #526's, unchanged). Way back: Roll back (the previous copy of each file); the reading's Undo is in the migration file."
+}
