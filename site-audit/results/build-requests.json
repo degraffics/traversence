@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T14:43:28.839Z",
+ "at": "2026-12-11T14:45:48.755Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -934,7 +934,7 @@
    "what": "Unstick task #696: One roster and one escalation line: 0180 G1 and 0179 read right in docs, code lanes and the CEO's answers",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "",
+   "offered_utc": "2026-12-11T14:45:03Z",
    "at_utc": "2026-12-10T20:40:23Z"
   },
   {
@@ -1142,16 +1142,40 @@
    "what": "Unstick task #822: An apply call whose send.py is refused only because another session's zip, not live yet, holds the same file is recorded as a failed task call: it counts toward the 2-failure escalation, opens a help",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "",
+   "offered_utc": "2026-12-11T14:45:03Z",
    "at_utc": "2026-12-11T05:45:10Z"
+  },
+  {
+   "id": 1076,
+   "what": "Unstick task #910: Release #511 (The admin rail's count badges meet 4.5:1 (#903, help plan G14 part 1)) withdrew itself: send its fixed build",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-11T07:10:14Z"
+  },
+  {
+   "id": 1078,
+   "what": "Unstick task #913: Alarm: Moments keeps flapping",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-11T07:15:11Z"
   },
   {
    "id": 1082,
    "what": "Tier 4 review of task #1056: Privacy and 0066 check for task #772: Unstick task #224: S05: Search ?removed= staff block is a GET with no CSRF",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "",
+   "offered_utc": "2026-12-11T14:45:03Z",
    "at_utc": "2026-12-11T07:35:05Z"
+  },
+  {
+   "id": 1083,
+   "what": "Unstick task #754: One daily digest of what went live and what needs Jason replaces the per-release Live emails",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-11T07:40:40Z"
   },
   {
    "id": 1099,
@@ -2073,9 +2097,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Q1 answered: tv_admin_mod_decisions in app/admin/sections.php renders the page (reads ?d=); tools.php only lists, so it is dropped. Q2: control_gauge_task_docs is added to the control_gauge_task_adrs lists in app/lib/staging-tables.php (line 43 class list, line 126 task_id parent map). GaugeTasks.php::ensure,docs,docAttach,docKeep,docFind: new table (task_id,path,at,who,removed_at,removed_by; safe twice); path = .md under handoffs/ research/ design/ decisions/, no .., DocsRepo::raw non-null; once only; History 'Task #n document <path> attached/detached'; docFind max 15 from known paths plus typed exact path. sections.php::tv_admin_mod_decisions: ?f=<path> (same allowlist) shows the md read-only through DocsRepo::html, beside the ?d= view. control-console.php: Documents section beside Decisions on the task page, links data-peek-frame to /admin/config/decisions?f=<path>, find box, pen icon to detach, none when closed. api.php: qdoc,qdockeep,qdocfind join the qadr list. admin-control.js: docadd/docpick/docedit mirror adradd/adrpick/adredit. Test: apply session adds tools/ test for attach, once-only, bad path refused, detach row kept, History lines. Follow-up: Thresholds setting for the 15 limit.",
-   "session": "PM task call (46-261211144013)",
-   "returned": "Returned to the queue Dec 11, 14:31 UTC: PM task call (46-261211142508) was silent on it.",
+   "build_brief": "Q1 (staging-tables.php OLD blocks from a long line): add control_gauge_task_docs beside control_gauge_task_adrs in the class list (~line 43) and the task_id parent map (~line 126); draft each OLD block as the short unique substring 'control_gauge_task_adrs' with its neighbours, not the whole line. Q2 (other four files not carried): name their functions so the draft carries them. GaugeTasks::ensure,docs,docAttach,docKeep,docFind: new table control_gauge_task_docs (task_id,path,at,who,removed_at,removed_by; safe twice); path = .md under handoffs/ research/ design/ decisions/, no .., DocsRepo::raw non-null; once only; History 'Task #n document <path> attached/detached'; docFind max 15. api.php: qdoc,qdockeep,qdocfind join the qadr actions. admin-control.js: docadd/docpick/docedit mirror the adr ones. control-console.php: Documents section beside Decisions with data-peek-frame links to ?f=; not part of the Planning gate. sections.php::tv_admin_mod_decisions: ?f=<path> read-only via DocsRepo::html, same allowlist, before ?d=. Apply session adds tools test for attach/once/detach/History/bad path, and faq.md entry. Follow-up: Thresholds setting for the 15 limit.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:45 UTC: PM task call (46-261211144013) was silent on it.",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
@@ -11064,7 +11088,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 24 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (3,530 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3990. Opened by the syst",
+   "why": "It keeps flapping: raised 25 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (2,904 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3994. Opened by the syst",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11097,7 +11121,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 36 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,118 ms for 250 records (usual 0.5 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
+   "why": "It keeps flapping: raised 38 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,580 ms for 250 records (usual 1.8 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12672,7 +12696,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-11T14:45:03Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -15778,7 +15802,9 @@
    "build_brief": "",
    "session": "PM task call (1057-261211144003)",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 1057-261211144003 ended (refused) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "editorial-director",
    "ready": false,
    "priority": 4,
@@ -15836,13 +15862,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1059-261211144005)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:45 UTC: PM task call (1059-261211144005) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -15865,7 +15891,9 @@
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 11, 14:42 UTC: PM task call (1060-261211144005) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 1060-261211144005 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -15896,9 +15924,11 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1061-261211144006)",
-   "returned": "",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:45 UTC: PM task call (1061-261211144006) was silent on it.",
+   "help": [
+    "Help request: task call 1061-261211144006 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -15935,7 +15965,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16103,8 +16133,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1068-261211144007)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:45 UTC: PM task call (1068-261211144007) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -16142,7 +16172,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16171,7 +16201,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-11T14:45:03Z",
    "late": false
   },
   {
@@ -16190,8 +16220,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1071-261211144008)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:45 UTC: PM task call (1071-261211144008) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -16217,13 +16247,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1072-261211144009)",
-   "returned": "",
+   "session": "PM task call (1072-261211144538)",
+   "returned": "Returned to the queue Dec 11, 14:45 UTC: PM task call (1072-261211144009) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16328,16 +16358,16 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1076-261211144009)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:45 UTC: PM task call (1076-261211144009) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16358,8 +16388,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1077-261211144010)",
-   "returned": "",
+   "session": "PM task call (1077-261211144535)",
+   "returned": "Returned to the queue Dec 11, 14:45 UTC: PM task call (1077-261211144010) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -16388,16 +16418,16 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1078-261211144010)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:45 UTC: PM task call (1078-261211144010) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16418,14 +16448,20 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1079-261211144011)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:45 UTC: PM task call (1079-261211144011) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
-   "design_due": [],
+   "hold": "Still missing: a goal",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1079 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   },
@@ -16445,13 +16481,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1080-261211144011)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:45 UTC: PM task call (1080-261211144011) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16474,7 +16510,9 @@
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 11, 14:42 UTC: PM task call (1081-261211144012) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 1081-261211144012 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
@@ -16513,7 +16551,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-11T14:45:03Z",
    "late": false
   },
   {
@@ -16529,16 +16567,16 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1083-261211144013)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:45 UTC: PM task call (1083-261211144013) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16559,13 +16597,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1085-261211144014)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:45 UTC: PM task call (1085-261211144014) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16619,13 +16657,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1087-261211144015)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:45 UTC: PM task call (1087-261211144015) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16654,11 +16692,6 @@
    "priority": 4,
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
-    {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1090/1090-261211143728-1280.png design/mockups/1090/1090-261211143728-390.png design/mockups/1090/1090-261211143728.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1090 review --role ui-ux-reviewer --verdict pass|changes"
-    },
     {
      "role": "cognitive-load",
      "name": "Simplicity Guardian (15)",
@@ -16732,7 +16765,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16759,13 +16792,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1094-261211144016)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:45 UTC: PM task call (1094-261211144016) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16798,7 +16831,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16825,7 +16858,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1096-261211144501)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -17156,7 +17189,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1107-261211144502)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -18033,127 +18066,127 @@
    }
   ],
   "untyped": {
-   "count": 1354,
+   "count": 1380,
    "last_day": [
     {
-     "record": 12118,
+     "record": 12222,
+     "ticket": 1094,
+     "kind": "incident",
+     "words": "R6: PM task call (1094-261211144016) · task #1094 · 2026-12-11 14:45 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 12218,
+     "ticket": 1061,
+     "kind": "incident",
+     "words": "0182: PM task call (1061-261211144006) · task #1061 · 2026-12-11 14:45 UTC · its check failed or it gave no verdict: no…"
+    },
+    {
+     "record": 12214,
+     "ticket": 1083,
+     "kind": "incident",
+     "words": "R6: PM task call (1083-261211144013) · task #1083 · 2026-12-11 14:45 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 12209,
+     "ticket": 1085,
+     "kind": "incident",
+     "words": "R6: PM task call (1085-261211144014) · task #1085 · 2026-12-11 14:45 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 12204,
      "ticket": 1081,
      "kind": "incident",
-     "words": "R6: PM task call (1081-261211144012) · task #1081 · 2026-12-11 14:42 UTC · claim held after the session ended · evidenc…"
+     "words": "0182: PM task call (1081-261211144012) · task #1081 · 2026-12-11 14:45 UTC · its check failed or it gave no verdict: it…"
     },
     {
-     "record": 12113,
-     "ticket": 1082,
+     "record": 12198,
+     "ticket": 1057,
      "kind": "incident",
-     "words": "R6: PM task call (1082-261211144013) · task #1082 · 2026-12-11 14:42 UTC · claim held after the session ended · evidenc…"
+     "words": "0182: PM task call (1057-261211144003) · task #1057 · 2026-12-11 14:45 UTC · refused the task: queue.py writes failed (…"
     },
     {
-     "record": 12110,
+     "record": 12197,
+     "ticket": 1057,
+     "kind": "outcome",
+     "words": "Task call 1057-261211144003: refused · queue.py writes failed (\"Main kept moving: the claim didn't land after 5 tries\")…"
+    },
+    {
+     "record": 12194,
      "ticket": 1060,
      "kind": "incident",
-     "words": "R6: PM task call (1060-261211144005) · task #1060 · 2026-12-11 14:42 UTC · claim held after the session ended · evidenc…"
+     "words": "0182: PM task call (1060-261211144005) · task #1060 · 2026-12-11 14:45 UTC · its check failed or it gave no verdict: it…"
     },
     {
-     "record": 12106,
-     "ticket": 1055,
+     "record": 12192,
+     "ticket": 1087,
      "kind": "incident",
-     "words": "R6: PM task call (1055-261211144003) · task #1055 · 2026-12-11 14:42 UTC · claim held after the session ended · evidenc…"
+     "words": "R6: PM task call (1087-261211144015) · task #1087 · 2026-12-11 14:45 UTC · claim held after the session ended · evidenc…"
     },
     {
-     "record": 12101,
-     "ticket": 1070,
-     "kind": "incident",
-     "words": "R6: PM task call (1070-261211144008) · task #1070 · 2026-12-11 14:42 UTC · claim held after the session ended · evidenc…"
+     "record": 12189,
+     "ticket": 46,
+     "kind": "outcome",
+     "words": "Task call 46-261211144013: done · scope (6 files) and build brief set on #46 via queue.py plan; both draft questions an…"
     },
     {
-     "record": 12075,
-     "ticket": 930,
+     "record": 12177,
+     "ticket": 1068,
      "kind": "incident",
-     "words": "0182: ticket #930 · task #930 · 2026-12-11 14:40 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
+     "words": "R6: PM task call (1068-261211144007) · task #1068 · 2026-12-11 14:45 UTC · claim held after the session ended · evidenc…"
     },
     {
-     "record": 12074,
-     "ticket": 929,
+     "record": 12172,
+     "ticket": 1072,
      "kind": "incident",
-     "words": "0182: ticket #929 · task #929 · 2026-12-11 14:40 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
+     "words": "R6: PM task call (1072-261211144009) · task #1072 · 2026-12-11 14:45 UTC · claim held after the session ended · evidenc…"
     },
     {
-     "record": 12073,
-     "ticket": 928,
+     "record": 12168,
+     "ticket": 1076,
      "kind": "incident",
-     "words": "0182: ticket #928 · task #928 · 2026-12-11 14:40 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall ti…"
+     "words": "R6: PM task call (1076-261211144009) · task #1076 · 2026-12-11 14:45 UTC · claim held after the session ended · evidenc…"
     },
     {
-     "record": 12072,
-     "ticket": 811,
+     "record": 12165,
+     "ticket": 1071,
      "kind": "incident",
-     "words": "0182: ticket #811 · task #811 · 2026-12-11 14:40 UTC · No activity for 12.1 hours at Building (Priority 4: its stall ti…"
+     "words": "R6: PM task call (1071-261211144008) · task #1071 · 2026-12-11 14:45 UTC · claim held after the session ended · evidenc…"
     },
     {
-     "record": 12071,
-     "ticket": 950,
+     "record": 12162,
+     "ticket": 1078,
      "kind": "incident",
-     "words": "R6: PM task call (950-261211023002) · task #950 · 2026-12-11 14:40 UTC · silent on its claimed ticket since Dec 11, 02:…"
+     "words": "R6: PM task call (1078-261211144010) · task #1078 · 2026-12-11 14:45 UTC · claim held after the session ended · evidenc…"
     },
     {
-     "record": 12070,
-     "ticket": 950,
+     "record": 12156,
+     "ticket": 1080,
      "kind": "incident",
-     "words": "0182: ticket #950 · task #950 · 2026-12-11 14:40 UTC · No activity for 12.1 hours at Building (Priority 4: its stall ti…"
+     "words": "R6: PM task call (1080-261211144011) · task #1080 · 2026-12-11 14:45 UTC · claim held after the session ended · evidenc…"
     },
     {
-     "record": 12060,
-     "ticket": 1106,
+     "record": 12151,
+     "ticket": 1077,
      "kind": "incident",
-     "words": "R6: PM task call (1106-261211143835) · task #1106 · 2026-12-11 14:40 UTC · claim held after the session ended · evidenc…"
+     "words": "R6: PM task call (1077-261211144010) · task #1077 · 2026-12-11 14:45 UTC · claim held after the session ended · evidenc…"
     },
     {
-     "record": 12055,
-     "ticket": 1090,
+     "record": 12148,
+     "ticket": 1061,
      "kind": "incident",
-     "words": "R6: PM task call (1090-261211143728) · task #1090 · 2026-12-11 14:40 UTC · claim held after the session ended · evidenc…"
+     "words": "R6: PM task call (1061-261211144006) · task #1061 · 2026-12-11 14:45 UTC · claim held after the session ended · evidenc…"
     },
     {
-     "record": 12019,
-     "ticket": 1106,
+     "record": 12142,
+     "ticket": 1079,
      "kind": "incident",
-     "words": "R6: PM task call (1106-261211143503) · task #1106 · 2026-12-11 14:38 UTC · claim held after the session ended · evidenc…"
+     "words": "R6: PM task call (1079-261211144011) · task #1079 · 2026-12-11 14:45 UTC · claim held after the session ended · evidenc…"
     },
     {
-     "record": 12015,
-     "ticket": 1102,
+     "record": 12139,
+     "ticket": 1059,
      "kind": "incident",
-     "words": "0182: PM task call (1102-261211143502) · task #1102 · 2026-12-11 14:38 UTC · its check failed or it gave no verdict: it…"
-    },
-    {
-     "record": 12011,
-     "ticket": 1103,
-     "kind": "incident",
-     "words": "R6: PM task call (1103-261211143503) · task #1103 · 2026-12-11 14:37 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 12001,
-     "ticket": 1102,
-     "kind": "incident",
-     "words": "R6: PM task call (1102-261211143502) · task #1102 · 2026-12-11 14:37 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 11997,
-     "ticket": 713,
-     "kind": "incident",
-     "words": "R6: PM task call (713-261211143501) · task #713 · 2026-12-11 14:37 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 11994,
-     "ticket": 714,
-     "kind": "incident",
-     "words": "R6: PM task call (714-261211143503) · task #714 · 2026-12-11 14:37 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 11989,
-     "ticket": 1090,
-     "kind": "incident",
-     "words": "R6: PM task call (1090-261211143449) · task #1090 · 2026-12-11 14:37 UTC · claim held after the session ended · evidenc…"
+     "words": "R6: PM task call (1059-261211144005) · task #1059 · 2026-12-11 14:45 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -18179,13 +18212,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5260,
+   "agent": 5303,
    "escalation": 96,
    "substitution": 521,
    "person": 259,
    "governance": 121
   },
-  "agent_share": 0.895,
+  "agent_share": 0.896,
   "days": [
    {
     "day": "2026-11-28",
@@ -18293,7 +18326,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 2282,
+    "agent": 2325,
     "escalation": 0,
     "substitution": 7,
     "person": 5,
@@ -18383,7 +18416,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 4977,
+    "agent": 5020,
     "escalation": 46,
     "substitution": 358,
     "person": 104,
@@ -18883,7 +18916,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 2262,
+    "agent": 2305,
     "escalation": 0,
     "substitution": 3,
     "person": 4,
