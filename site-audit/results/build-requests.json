@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T15:17:43.194Z",
+ "at": "2026-12-11T15:19:03.455Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -5716,11 +5716,13 @@
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 11, 15:17 UTC: PM task call (694-261211151523) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390, all 4 states, brand tokens, 30px SVG icons, cards edge to edge at 390, no sideways scroll: good. …, a new mockup with the changes the Simplicity Guardian (15) asked for: One screen, clear states, banner only when needed: good. Change: a failure is said three times (banner, State",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7242,38 +7244,25 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "Item 5 (Jason 2026-12-09, extended to alarms): a red pre-flight line opens/updates one ticket, closed when it passes; Pulse keeps only a person's step linked from the ticket; an alarm that recovers by itself is logged and counted in the daily report; one that stays down (tries out, or open control_fix_minutes) or keeps flapping (control_fix_tries times in a day) opens/updates one ticket for its owning role, closed when it clears; live harm (page, search, payments, database) staying down makes it Critical (FounderMail::critical tells Jason once); no alarm emails or pushes Jason; the daily report lists open and unhandled alarm tickets. Notes on 0163 §10 and 0171 §7.",
-   "session": "PM task call (743-261211151631)",
+   "session": "",
    "returned": "Returned to the queue Dec 11, 08:45 UTC: Builder (session_01CXLi5iaSU7x1KxfTfvcKLb) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 743-261211151631 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/743/743-261211151328-1280.png design/mockups/743/743-261211151328-390.png design/mockups/743/743-261211151328.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 743 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390, all six states drawn, brand colours, SVG icons, no breadcrumbs, one button per task. Changes: (1) at 390 the cards sit inside .7rem padding, so they are not edge to edge (3px, .5rem corners, tv-bleed per R17): drop the pad padding below 768px. (2) Ticket 901 reads Tier 4 Infrastructure in the queue but its step is Tier 5 CEO: show both as 'ticket lane' and 'step routed to', or make them match. (3) Thread times mix '09:16' and 'Today 09:16' with no dates: give every entry a full date and UTC label (R27)."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/743/743-261211151328-1280.png design/mockups/743/743-261211151328-390.png design/mockups/743/743-261211151328.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 743 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/743/743-261211151328-1280.png design/mockups/743/743-261211151328-390.png design/mockups/743/743-261211151328.html) for the simplicity veto and the brand's voice; record it: queue.py design 743 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/743/743-261211151328-1280.png design/mockups/743/743-261211151328-390.png design/mockups/743/743-261211151328.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 743 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/743/743-261211151328-1280.png design/mockups/743/743-261211151328-390.png design/mockups/743/743-261211151328.html) for the admin page as staff see it; record it: queue.py design 743 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Words checked. Changes: (1) the failure notice shows 'ticket_open_failed' as a code: keep the ref, drop the snake_case, or say 'ticket not saved'. (2) Thread dates are inconsistent: '09:16' vs 'Today 09:16' vs 'first seen Dec 10' vs ISO dates elsewhere: use one date format. (3) 'Passed · closed' and 'Closed itself ... line passed' say the same twice: keep one. Contrast and type sizes are fine."
     }
    ],
    "offered_utc": "",
@@ -8225,13 +8214,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (776-261211151818)",
    "returned": "Returned to the queue Dec 11, 15:17 UTC: PM task call (776-261211151558) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 01",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 PNGs and HTML: tokens, edge-to-edge cards at 390, SVG icons, no sideways scroll all fine; empty/fa…, a new mockup with the changes the Simplicity Guardian (15) asked for: Remove 'Tell me if one opens': a notify-me feature is outside the Done when (lock, re-check, write order) and",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14676,9 +14665,9 @@
    "why": "Stalled 4 hours at Planning; it needs a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Release & QA Engineering Lead.",
    "source": "the Project Manager (stall of task #903)",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "tv-1018-badge-contrast.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Live mirror: the rail badges .ta-b/.ta-mb (app/ui/app-shell.php:149,254) already use --tv-btn-inv (#92400E on #E4DCC5, #513), so they pass. The 4.26:1 offender is the top bar's .tvn-badge (cart/bell count) in app/ui/header.php:313: white on --tv-copper #C85A17. Change: in that one CSS rule, background:var(--tv-btn-inv);color:var(--tv-btn-inv-text) plus border:1px solid var(--tv-copper) so it stays visible on the umber bar (same pair as .tvn-up, header.php:327). No other file: brand.php:50 is a dot with no text. Test the apply session adds: tools/design-tests/test_badge_contrast.py computes the ratio of the badge pair from theme-tokens.php (>=4.5) and asserts no color:#fff on --tv-copper in .tvn-badge/.ta-b/.ta-mb. No questions; no follow-up.",
    "session": "PM task call (1018-261211151502)",
@@ -18385,8 +18374,20 @@
    }
   ],
   "untyped": {
-   "count": 1515,
+   "count": 1517,
    "last_day": [
+    {
+     "record": 12990,
+     "ticket": 743,
+     "kind": "incident",
+     "words": "0182: PM task call (743-261211151631) · task #743 · 2026-12-11 15:18 UTC · its check failed or it gave no verdict: desi…"
+    },
+    {
+     "record": 12989,
+     "ticket": 743,
+     "kind": "outcome",
+     "words": "Task call 743-261211151631: failed · design review recorded for all five roles: UI/UX reviewer and Editor asked for cha…"
+    },
     {
      "record": 12977,
      "ticket": 776,
@@ -18494,18 +18495,6 @@
      "ticket": 733,
      "kind": "incident",
      "words": "R6: PM task call (733-261211151009) · task #733 · 2026-12-11 15:13 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 12887,
-     "ticket": 1133,
-     "kind": "incident",
-     "words": "R6: PM task call (1133-261211151032) · task #1133 · 2026-12-11 15:13 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 12881,
-     "ticket": 1131,
-     "kind": "incident",
-     "words": "R6: PM task call (1131-261211151026) · task #1131 · 2026-12-11 15:13 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -18531,7 +18520,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5689,
+   "agent": 5703,
    "escalation": 96,
    "substitution": 521,
    "person": 260,
@@ -18645,7 +18634,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 2711,
+    "agent": 2725,
     "escalation": 0,
     "substitution": 7,
     "person": 6,
@@ -18735,7 +18724,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 5404,
+    "agent": 5418,
     "escalation": 46,
     "substitution": 358,
     "person": 105,
@@ -19235,7 +19224,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 2689,
+    "agent": 2703,
     "escalation": 0,
     "substitution": 3,
     "person": 5,
