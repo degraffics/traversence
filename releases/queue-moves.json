@@ -4,17 +4,6 @@
    "session": "PM task call (220-261211150026)",
    "id": 220,
    "record": {
-    "kind": "release",
-    "body": "vector-behind-220.zip",
-    "role": "PM task call"
-   },
-   "n": 7601,
-   "at": "2026-12-11T15:04:50Z"
-  },
-  {
-   "session": "PM task call (220-261211150026)",
-   "id": 220,
-   "record": {
     "kind": "result",
     "body": "apply_draft applied 9 blocks in 3 files; php -l clean; no existing tool test asserted the old behaviour. Cause of ~8/h fill (from draft): Vectors::embed returns null on the first Gemini::room refusal and tick breaks; room() lets background calls reach only max(20, bg*dayfraction+20), shared with other Gemini background work. Now stored as vectors:stop. No pace change; raising gemini_daily/reserve is a Suggest a change to decisions/0163 \u00a711.",
     "role": "PM task call"
@@ -4331,7 +4320,15 @@
    },
    "n": 8000,
    "at": "2026-12-11T15:31:27Z"
+  },
+  {
+   "session": "PM task call (1030-261211153002)",
+   "id": 1030,
+   "scope": "app/lib/TaskCall.php::outcome,briefFrom,gateUnmet",
+   "build_brief": "Cause: a design-review call whose verdict is 'changes' is told 'A failed check is fail' (briefFrom's result line) and ends RESULT: fail; TaskCall::outcome then records an incident and a help request (kindFailures counts it, helpWords raises it). The review itself is recorded and DesignGate::state already sends the next round (a new mockup 'with the changes' via gateKindOf/due).\nTaskCall::briefFrom: for kind design-review add a line: a 'changes' verdict recorded is a done call, end RESULT: pass \u2014 <role>: changes asked (fail only when no review could be recorded).\nTaskCall::gateUnmet: unchanged logic, but state in a comment that a recorded 'changes' review satisfies a due review (DesignGate lists it as a new mockup, not 'a design review from the').\nTaskCall::outcome: before the failure path, when kind is design-review, status is failed and this session recorded a review (DesignGate::records, who = session) and gateUnmet is '', treat it as done: no incident, no help request; run the existing done path (dispatch, ControlLog) so the designer's next mockup starts.\nNot touched: DesignGate (already right), tools/pm-task/outcome.py (RESULT parser stays). Follow-up: none.\nTest: the apply session adds a case to tools/pm-task/task-call-test.php: design-review call with a 'changes' review and RESULT fail ends done, no incident or question, and gateKind then returns mockup; a call with no review still fails.",
+   "n": 8001,
+   "at": "2026-12-11T15:31:32Z"
   }
  ],
- "last_n": 8000
+ "last_n": 8001
 }
