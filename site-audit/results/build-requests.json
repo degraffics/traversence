@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T15:30:16.226Z",
+ "at": "2026-12-11T15:31:41.103Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -7908,9 +7908,9 @@
    "why": "Stalled 11 days at Planning; it needs a goal, someone to have it (Take it). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Accounting Manager.",
    "source": "the Project Manager (stall of task #99)",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "release-767-rings.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Guides.php::draftTick: the auto pick (today busiest first among auto_tiers [4,5], so the zone, tier 3 geo_hub, is never auto-written) becomes ring order: ring 1 = the Ancient Borderlands geo_hub (tier 3), ring 2 = micro-clusters (tier 4), ring 3 = 1A towns (tier 5); a ring opens only when every place in the one before has a guide (draft_status set or sections written) or is skipped (no coordinates, sole-town, under min_listings); inside a ring still busiest first; the zone skips the min_listings test. Gathering and writing keep the guide_draft_auto gate (AiClient::allow), so spend stays under the $40 cap with no new tool. ContentTemplates.php::placeGuide: auto_tiers default [3,4,5] (tier 3 added), note says the ring order. The saved template overrides the code default, so draftTick also forces tier 3 in while it is unwritten. Tested by the apply session adding tools/guide-tests/test_guide_rings.py (zone first, cluster only once the zone has a guide, towns only after clusters, cap-off writes nothing). Out of scope, follow-up: a ring-progress line in the admin and the launch-area limit (200 mi of Four Corners, 0181 section 3) for ring 3; other tiers stay as the cap allows.",
    "session": "PM task call (767-261211152507)",
@@ -8191,11 +8191,13 @@
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 11, 15:29 UTC: PM task call (776-261211152735) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
+   ],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 01",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390, brand CSS, components, six states: happy, taken, checking, recovery, rental overlap, open dates. …, a new mockup with the changes the Guest advocate (A1) asked for: A signed-out visitor hitting a sold-out item with no other dates has no drawn way forward (dead end, R26). Draw th",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -8906,7 +8908,7 @@
    "stage": "implementation",
    "tier": null,
    "build_brief": "Lesson: read a decision's dated notes to the end before stating a role/rule/status, and cite the line. Today AdrCheck::body() hands run()/askAi() only the first 1500 chars of a decision, so a later '> **Note (YYYY-MM-DD…' (e.g. 0180's V12 roster note) is never seen. One file, app/lib/AdrCheck.php: (1) new private static notes(string $body): array, beside body(): returns each '> **Note (date…' block with its date, newest first. (2) run(): for each named or strong decision, keep the newest note in the candidate (new 'note' key, up to 400 chars, not cut at 1500) and append '; latest note <date>: <line>' to the 'already set:' line, so every answer cites the dated note. (3) askAi(): add the notes to the prompt and say 'a later note overrides the body; cite it'. (4) A ticket whose words say standby/retired/active/roster of a role gets that note cited in its line. Settled: 0180 line 122 note already says the IT Manager (11) is retired under V12, not on standby; no decision edit needed, so no decisions/ file in scope. Apply session adds tools/adr-check-tests/ test: a fixture decision with a body past 1500 chars and a later dated note; the check's line must cite the note's date; old fixtures still pass. Follow-up: a pre-send check on CEO/session statements to Jason is out of scope (needs its own ticket).",
-   "session": "PM task call (800-261211152508)",
+   "session": "",
    "returned": "Returned to the queue Dec 10, 17:23 UTC: PM task call (800-261210172003) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -9791,35 +9793,6 @@
    "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 829,
-   "at_utc": "2026-12-10T08:55:06Z",
-   "gauge": "area:records",
-   "build": "",
-   "item": "Unstick task #612: The system learns from corrections (item 9): typed corrections, a daily tally by the Team's audit (team_audit_tick has never run: find why and fix it), the second of a type opens a 'make this a check",
-   "what": "Unstick task #612: The system learns from corrections (item 9): typed corrections, a daily tally by the Team's audit (team_audit_tick has never run: find why and fix it), the second of a type opens a 'make this a check",
-   "was": "task",
-   "why": "Stalled 17 hours at Planning; it needs a goal, Done when, a decision attached (or \"No decision applies\"). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
-   "source": "the Project Manager (stall of task #612)",
-   "owner": "system · System Architect",
-   "release": "release-829.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Mirror already carries #612's build (Corrections.php, team_audit_tick.php records its run first, not QUIET); the job still has no job_runs row, so the cause is the start, not the script. app/lib/Scheduler.php::sync,mark: the job's cron line is added only if no job_setup row exists (line 'if (isset($known[$job])) continue'), so a team_audit_tick marked 'removed' (it never ran, so health may have set it) is never re-added: re-add an AUTO job with state removed that has no job_runs row ever (and none in the dispatcher's dispatch_state), and mark it added. app/lib/Dispatcher.php::dueAt,tick: Heavy runs only 1-5 am Arizona from dispatch_heavy; in measure mode the job's own cron line must run it, so check the heavy line exists and that a heavy job with no run in 26h is flagged. app/scripts/team_audit_tick.php: on failure of Corrections::audit write the error to the run note so a run is never silent. Test (apply session adds tools/corrections-tests/scheduler_resync.php): job_setup removed + no runs -> sync re-adds; with runs -> left removed; dueAt for team_audit_tick inside the window; existing corrections_db.php and audit.php still pass. Follow-up, not in scope: live byte-check and 2 consecutive days of job_runs rows are the Live confirmation.",
-   "session": "PM task call (829-261211152910)",
-   "returned": "Returned to the queue Dec 11, 02:42 UTC: PM task call (829-261211023533) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-11T14:05:04Z",
-   "brief_to": "build",
-   "fence": "backend",
    "late": false
   },
   {
@@ -17641,7 +17614,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -18485,10 +18458,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5814,
+   "agent": 5822,
    "escalation": 96,
    "substitution": 524,
-   "person": 261,
+   "person": 262,
    "governance": 121
   },
   "agent_share": 0.904,
@@ -18599,10 +18572,10 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 2836,
+    "agent": 2844,
     "escalation": 0,
     "substitution": 10,
-    "person": 7,
+    "person": 8,
     "governance": 4
    }
   ],
@@ -18689,10 +18662,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 5527,
+    "agent": 5535,
     "escalation": 46,
     "substitution": 361,
-    "person": 105,
+    "person": 106,
     "governance": 61
    },
    {
@@ -19189,10 +19162,10 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 2812,
+    "agent": 2820,
     "escalation": 0,
     "substitution": 6,
-    "person": 5,
+    "person": 6,
     "governance": 4
    },
    {
