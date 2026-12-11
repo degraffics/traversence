@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (106-261211184621)",
-   "id": 106,
-   "record": {
-    "kind": "result",
-    "body": "Push of design/mockups/106/ to main was rejected 3 times (cannot lock ref: main moving under queue commits); commit is local only",
-    "role": "PM task call"
-   },
-   "n": 8905,
-   "at": "2026-12-11T18:50:16Z"
-  },
-  {
    "session": "PM task call (614-261211184725)",
    "id": 614,
    "record": {
@@ -4403,7 +4392,15 @@
    },
    "n": 9304,
    "at": "2026-12-11T19:36:13Z"
+  },
+  {
+   "session": "PM task call (695-261211193506)",
+   "id": 695,
+   "scope": "tools/page-audit/stray-pages.py, tools/page-audit/test_stray_pages.py, tools/page-audit/README.md",
+   "build_brief": "Tools-only: no site file, no site release; the report is a repository file. Answers to the draft's questions: the mirror root is the --mirror argument (a traverse-3way-sync checkout), as routes-check.py takes it; reach.index(mirror) returns (texts, used_by) keyed by 'website/\u2026' and 'app/\u2026' paths and its site_files() already includes app/admin/manifests.php, so manifests count as links with no extra path; reach.page_url(path) gives a page's address or None for endpoints. Registers: pages.md and archive.md are read as text the way routes-check.py's routes_named() and its 'url in archive' test do (import them, do not re-parse); page-tree.md rows are '| `/addr` | `file` | Session | Bar | Listed | Decisions |'.\ntools/page-audit/stray-pages.py (new, beside routes-check.py): main() takes --mirror and --docs, calls reach.index, writes site-audit/stray-pages.md (one table: page, kind, evidence, proposal; header says generated, do not edit) and site-audit/results/stray-pages.json. orphans(texts,used_by): a page_url() page whose used_by holds no other page or manifests.php and not a router-reached admin/portal page (routes-check's rewrite list). duplicates(texts): pages with equal <title>/h1 or one address from two files (foo.php and foo/index.php). strays(): pages in neither pages.md nor archive.md (routes-check evidence). propose(row): 'fold into <page>' (a duplicate's twin, or the page that links most to it) or 'retire' (orphan with no archive entry, or forwarding only), always with the evidence; nothing applied. Read only.\ntools/page-audit/test_stray_pages.py (the apply session adds it): a fixture mirror with one orphan, one duplicate, one stray, one linked page and one manifest-linked page; asserts each lands in the right kind with a proposal and the linked ones are absent; and a second run gives identical output.\ntools/page-audit/README.md: one index line for stray-pages.py. Follow-up, not this release: each fold or retire ships as its own ticketed release from the report (R3 prior ruling check and archive.md first).",
+   "n": 9305,
+   "at": "2026-12-11T19:36:15Z"
   }
  ],
- "last_n": 9304
+ "last_n": 9305
 }
