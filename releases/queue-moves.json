@@ -3,13 +3,6 @@
   {
    "session": "PM task call (1077-261211144010)",
    "id": 1077,
-   "goal": "Live harm (R5; CLAUDE.md R33, decisions/0066): the tag card (sync-storage/api/tag-card.php, cached 3600s plus max-age=600; handoffs/audits/wave3-live-check-2026-12-03.md s09) can keep serving a hidden or held landmark or name up to ~70 min; this ticket checks every surface that could expose held names for task #226's fix.",
-   "n": 7249,
-   "at": "2026-12-11T14:41:42Z"
-  },
-  {
-   "session": "PM task call (1077-261211144010)",
-   "id": 1077,
    "done_when": "The privacy and 0066 check is recorded on the ticket: each surface that could expose a held or hidden name through the tag card (the tagcard: cache key, the browser Cache-Control header, ContentTags::card) is listed and confirmed on live (via Landmarks::visibleSql()) as no longer serving a hidden or held thing.",
    "n": 7250,
    "at": "2026-12-11T14:41:43Z"
@@ -4199,7 +4192,15 @@
    },
    "n": 7648,
    "at": "2026-12-11T15:07:23Z"
+  },
+  {
+   "session": "PM task call (950-261211150524)",
+   "id": 950,
+   "scope": "app/lib/TeamRoster.php::lane,laneOf,areaLane",
+   "build_brief": "0180 line 194 already marks the 32-role appendix superseded by G1 (V12): confirmed, no change. Only site file: app/lib/TeamRoster.php. lane(): the audit fallback and laneOf() can still return 'it-manager' (a retired, read-only lane); map the result through RETIRED_LANES so no ticket lands in it (release-qa-lead holds it; data/address/nations/privacy territories go to the Data & Trust Governance Lead, slug data-trust-lead as in ApprovalMatrix::MANAGERS; add it to LANES if absent). areaLane() keeps its guard. Test the apply session adds: tools test that an 'audit' ticket and one touching /admin/releases get release-qa-lead, never it-manager. Follow-ups, not in this release (ticket records, no site file): close incidents #272, #276, #277, #278 with corrections via queue.py; CEO brief citing 0179 for in-tier data fixes: no CEO-brief text found in app/lib, so a question to the CEO/PM lane if it lives elsewhere.",
+   "n": 7649,
+   "at": "2026-12-11T15:07:28Z"
   }
  ],
- "last_n": 7648
+ "last_n": 7649
 }
