@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T19:06:26.026Z",
+ "at": "2026-12-11T19:10:27.734Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -1190,7 +1190,7 @@
    "what": "Unstick task #822: An apply call whose send.py is refused only because another session's zip, not live yet, holds the same file is recorded as a failed task call: it counts toward the 2-failure escalation, opens a help",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T18:05:02Z",
+   "offered_utc": "2026-12-11T19:10:01Z",
    "at_utc": "2026-12-11T05:45:10Z"
   },
   {
@@ -1304,6 +1304,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T17:50:01Z",
    "at_utc": "2026-12-11T15:35:24Z"
+  },
+  {
+   "id": 1165,
+   "what": "Tier 4 review of task #603: Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T19:00:02Z",
+   "at_utc": "2026-12-11T18:53:02Z"
   }
  ],
  "requests": [
@@ -8370,7 +8378,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 19:07 UTC: PM task call (768-261210190502) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -15958,7 +15966,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T18:05:02Z",
+   "offered_utc": "2026-12-11T19:10:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -17517,8 +17525,8 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "session": "PM task call (1161-261211190517)",
-   "returned": "Returned to the queue Dec 11, 19:04 UTC: PM task call (1161-261211190300) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 19:07 UTC: PM task call (1161-261211190517) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -17644,9 +17652,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1165-261211190516)",
-   "returned": "Returned to the queue Dec 11, 19:04 UTC: PM task call (1165-261211190256) was silent on it.",
+   "build_brief": "Tier 4 review of #603 (CIO with CTO). (1) Switch: no file change; pm_task_calls is in Switches::DEFS (app/lib/Switches.php:22, default off) and TaskCall::on() reads it (TaskCall::SWITCH), so it lists Off on System Configuration -> Switches; reviewer verifies by grep and Switches::all. (2) New app/migrations/2026-12-11_ai_batches_collect_603.sql: data only, safe twice (guards via WHERE on current status), every UPDATE carries data_reason, backs up the touched ai_batches rows first (R11, R34: no DELIMITER, no IF NOT EXISTS in ALTER), Undo restores from the backup, no spend and no outside call (R29). Follow-up: none. Test the apply session adds: a tools/ test that runs the migration twice on a copy and checks rows, data_reason, backup and Undo.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 19:07 UTC: PM task call (1165-261211190516) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -17656,6 +17664,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-11T19:00:02Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -17674,11 +17684,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1166-261211190528)",
-   "returned": "Returned to the queue Dec 11, 19:02 UTC: PM task call (1166-261211190030) was silent on it.",
+   "session": "PM task call (1166-261211190935)",
+   "returned": "Returned to the queue Dec 11, 19:09 UTC: PM task call (1166-261211190750) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -18028,8 +18038,38 @@
    }
   ],
   "untyped": {
-   "count": 1596,
+   "count": 1598,
    "last_day": [
+    {
+     "record": 14798,
+     "ticket": 1166,
+     "kind": "incident",
+     "words": "R6: PM task call (1166-261211190750) · task #1166 · 2026-12-11 19:09 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 14785,
+     "ticket": 1161,
+     "kind": "incident",
+     "words": "R6: PM task call (1161-261211190517) · task #1161 · 2026-12-11 19:07 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 14781,
+     "ticket": 1166,
+     "kind": "incident",
+     "words": "R6: PM task call (1166-261211190528) · task #1166 · 2026-12-11 19:07 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 14776,
+     "ticket": 1165,
+     "kind": "incident",
+     "words": "R6: PM task call (1165-261211190516) · task #1165 · 2026-12-11 19:07 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 14771,
+     "ticket": 1165,
+     "kind": "incident",
+     "words": "0182: Batch (site) · task #1165 · 2026-12-11 19:07 UTC · the submit stopped: nothing was sent · Claude is held: Didn't …"
+    },
     {
      "record": 14757,
      "ticket": 687,
@@ -18119,36 +18159,6 @@
      "ticket": 1165,
      "kind": "incident",
      "words": "R6: PM task call (1165-261211190018) · task #1165 · 2026-12-11 19:02 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 14656,
-     "ticket": 687,
-     "kind": "incident",
-     "words": "R6: PM task call (687-261211190007) · task #687 · 2026-12-11 19:01 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14649,
-     "ticket": 41,
-     "kind": "incident",
-     "words": "0182: Batch (site) · task #41 · 2026-12-11 19:01 UTC · the submit stopped: nothing was sent · Claude is held: Didn't an…"
-    },
-    {
-     "record": 14645,
-     "ticket": 685,
-     "kind": "incident",
-     "words": "R6: PM task call (685-261211185912) · task #685 · 2026-12-11 19:01 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14635,
-     "ticket": 1163,
-     "kind": "incident",
-     "words": "R6: PM task call (1163-261211185951) · task #1163 · 2026-12-11 19:01 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 14626,
-     "ticket": 688,
-     "kind": "incident",
-     "words": "R6: PM task call (688-261211185833) · task #688 · 2026-12-11 19:00 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -18175,7 +18185,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 6665,
+   "agent": 6682,
    "escalation": 96,
    "substitution": 529,
    "person": 267,
@@ -18289,7 +18299,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 3687,
+    "agent": 3704,
     "escalation": 0,
     "substitution": 15,
     "person": 13,
@@ -18379,7 +18389,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6302,
+    "agent": 6319,
     "escalation": 46,
     "substitution": 366,
     "person": 109,
@@ -18888,7 +18898,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 3587,
+    "agent": 3604,
     "escalation": 0,
     "substitution": 11,
     "person": 9,
