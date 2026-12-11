@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T22:18:51.840Z",
+ "at": "2026-12-11T22:20:12.218Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -14,7 +14,7 @@
    "what": "M3's first fix: the order tests green again",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T20:25:02Z",
+   "offered_utc": "2026-12-11T22:20:02Z",
    "at_utc": "2026-11-25T01:18:19Z"
   },
   {
@@ -2291,7 +2291,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T20:25:02Z",
+   "offered_utc": "2026-12-11T22:20:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -4580,29 +4580,19 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/218/218-261211221503-1280.png design/mockups/218/218-261211221503-390.png design/mockups/218/218-261211221503.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 218 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Components, brand CSS, 1280/390 and the empty/failure/recovery states are drawn and keep R17/R23/R24 (SVG icons, edge-to-edge cards, no sideways scroll, no dialogs). Change: the RECOVERY card says 'Replaced: now ending 4321' but its status line and masked number still read 'ending 0199'; they must show 4321 after the Replace. Also draw the Finance disabled reason as visible text, not only a title tooltip (none on a phone)."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/218/218-261211221503-1280.png design/mockups/218/218-261211221503-390.png design/mockups/218/218-261211221503.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 218 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: Remove the blue info note 'Banking and licences work now... start about Dec 17' from the Founder EMPTY state: it crowds the one entry box and one button, and states a date. Remove the disabled 'Save the EIN' in the Finance empty state: a greyed button the role cannot use is a dead end; the one text line is enough. The rest has one clear next action per state."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/218/218-261211221503-1280.png design/mockups/218/218-261211221503-390.png design/mockups/218/218-261211221503.html) for the simplicity veto and the brand's voice; record it: queue.py design 218 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/218/218-261211221503-1280.png design/mockups/218/218-261211221503-390.png design/mockups/218/218-261211221503.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 218 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/218/218-261211221503-1280.png design/mockups/218/218-261211221503-390.png design/mockups/218/218-261211221503.html) for the admin page as staff see it; record it: queue.py design 218 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: As staff see it: (1) the SHOWN state never tells the viewer the full view is logged for the CFO role (only the mock label does); add a line like 'This view is logged.' next to the number. (2) The Finance disabled 'Show full number' needs its reason as visible text ('Only the Founder or the CFO can see it'), since a title does not show on a phone. (3) Draw the Finance state with no CP 575 yet."
     }
    ],
    "offered_utc": "",
@@ -5417,7 +5407,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (614-261211221654)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -17594,7 +17584,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1171-261211221906)",
    "returned": "Returned to the queue Dec 11, 22:18 UTC: PM task call (1171-261211221648) was silent on it.",
    "help": [],
    "lane": "customer-service-manager",
@@ -17954,8 +17944,20 @@
    }
   ],
   "untyped": {
-   "count": 1515,
+   "count": 1516,
    "last_day": [
+    {
+     "record": 15587,
+     "ticket": 265,
+     "kind": "incident",
+     "words": "0182: ticket #265 · task #265 · 2026-12-11 22:20 UTC · A fetched batch answer (Dec 11, 20:51 UTC) not applied: no files…"
+    },
+    {
+     "record": 15586,
+     "ticket": 696,
+     "kind": "incident",
+     "words": "0182: ticket #696 · task #696 · 2026-12-11 22:20 UTC · A fetched batch answer (Dec 11, 20:51 UTC) not applied: no files…"
+    },
     {
      "record": 15574,
      "ticket": 1171,
@@ -18063,18 +18065,6 @@
      "ticket": 367,
      "kind": "outcome",
      "words": "Task call 367-261211214505: failed · release #469 is Live and byte-checked, but the 2026-12-11 nightly full pass raised…"
-    },
-    {
-     "record": 15454,
-     "ticket": 47,
-     "kind": "incident",
-     "words": "0182: ticket #47 · task #47 · 2026-12-11 21:45 UTC · A fetched batch answer (Dec 11, 20:51 UTC) not applied: no files o…"
-    },
-    {
-     "record": 15443,
-     "ticket": 1165,
-     "kind": "incident",
-     "words": "0182: ticket #1165 · task #1165 · 2026-12-11 21:15 UTC · A fetched batch answer (Dec 11, 19:52 UTC) not applied: no fil…"
     }
    ]
   },
@@ -18101,7 +18091,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7075,
+   "agent": 7085,
    "escalation": 97,
    "substitution": 536,
    "person": 273,
@@ -18215,7 +18205,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 4097,
+    "agent": 4107,
     "escalation": 1,
     "substitution": 22,
     "person": 19,
@@ -18305,7 +18295,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6712,
+    "agent": 6722,
     "escalation": 46,
     "substitution": 370,
     "person": 114,
@@ -18823,7 +18813,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 3997,
+    "agent": 4007,
     "escalation": 0,
     "substitution": 15,
     "person": 14,
