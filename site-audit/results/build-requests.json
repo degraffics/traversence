@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T15:16:27.642Z",
+ "at": "2026-12-11T15:17:43.194Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -2803,7 +2803,9 @@
    "build_brief": "Guides.php: new ringOrder($pdo) returns places as [key,ring,listings], busiest first per ring: ring0 zone (tiers 2-3), ring1 busiest tier-4 clusters (up to applies ring1_max, default 13), ring2 tier-5 towns under ring-1 clusters, ring3 the rest. draftTick auto branch walks ringOrder, takes the first unwritten place of the earliest ring, never a later ring; min_listings floor skipped for rings 0-1; stops when aiOn(guide_draft_auto) says the month's cap is reached (no new money number in code, R36). publishesItself: unchanged unless guide_publish setting isn't the 70 score; check, don't assume. ContentTemplates.php placeGuide applies gets rings [[2,3],[4],[5]], auto_tiers [2,3,4,5], ring1_max 13; Guides::template merges code defaults, so no migration. Q (which towns are 1A): the mirror has no 1A marker, so ring 2 is all towns under ring-1 clusters (superset, stops at the cap); narrowing to 1A via regions.md is a follow-up. Test: apply session adds tools/guide-tests/test_guide_rings.py (ring order, no later ring early, zone/cluster floor exempt, stop at cap).",
    "session": "",
    "returned": "Returned to the queue Dec 11, 15:15 UTC: PM task call (99-261211151002) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 99-261211151002 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "accounting-manager",
    "ready": true,
    "priority": 2,
@@ -4365,35 +4367,6 @@
    "late": false
   },
   {
-   "id": 220,
-   "at_utc": "2026-12-03T19:38:28Z",
-   "gauge": "area:data-content",
-   "build": "",
-   "item": "Vector index: alarm says 'Behind', not 'Down'; find why it fills at 8 an hour",
-   "what": "Vector index: alarm says 'Behind', not 'Down'; find why it fills at 8 an hour",
-   "was": "task",
-   "why": "Live read 2026-12-03 (run 47186567225): 3,365 vectors for 15,695 listings, 13,270 waiting, about 8 an hour (about 74 days); Jason got 'SYSTEM ALARM: The vector index. Down: nothing could be held' at 18:15 UTC. ADR check (19:37): (1) Live harm, fix set: 0164 §5.2's note of 2026-11-17 says everything works without the index (keyword fallback), so an incomplete index is behind, not down. Fix ControlE",
-   "source": "decisions/0164 §5.2; decisions/0163 line 517 and §7; ControlEngine.php:500; Vectors.php:64,114; Scheduler.php:53; Thresholds.php:64",
-   "owner": "system · Project Manager",
-   "release": "vector-behind-220.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Preflight.php::supabase: when Supabase answers and the table is locked but the index is incomplete, return a new 'behind' line (not 'bad'): 'Behind: N to go, about X days' from the measured rate, using the existing $behind/$rate/eta; stay 'bad' only when Supabase is down, unlocked, task off after Start, or stalled 24 h (nothing shrinks). ControlAlarms.php::actionOf: show 'Behind: N to go' for a pf: trip whose line is behind, never 'Down: the system is still trying'; and no SYSTEM ALARM push for it. Vectors.php::tick: record the cause of ~8 an hour: embed() breaks on the first Gemini::room refusal, and room() lets background calls reach only max(20, bg*dayfraction+20) by now, shared with all other Gemini background work (W5 etc.), so the hourly 50-batch is cut short; tick stores the stop reason in SearchIndex state 'vectors:stop' and the line quotes it. Gemini.php::room stays unchanged; any pace change (gemini_daily/reserve) stays within the 1,000/day free tier and AI cap, and is a 'Suggest a change to decisions/0163 §11' for its tier, not applied here. Test the apply session adds: tools test for Preflight::supabase behind vs down vs stall states and actionOf wording. Follow-up: raising the pace is a separate decision.",
-   "session": "PM task call (220-261211151556)",
-   "returned": "Returned to the queue Dec 10, 17:55 UTC: PM task call (220-261210175210) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-11T14:00:02Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
    "id": 222,
    "at_utc": "2026-12-03T20:00:03Z",
    "gauge": "area:gate-security",
@@ -5029,10 +5002,10 @@
    "owner": "system · System Architect",
    "release": "staging-collation-372.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "StagingSync::ensure: create stg_base with k VARCHAR(191) COLLATE utf8mb4_unicode_ci; for an existing table read k's COLLATION_NAME from information_schema.COLUMNS (each realm's staging DB) and run ALTER ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci only when it differs (safe twice; no IF NOT EXISTS in ALTER, no DELIMITER, R34). Extend the existing table-loop ALTER at ~l.74 in place; do not drop it.\nStagingSync::passTable (~l.613, 621): the live code wraps b.k in CONVERT(b.k USING utf8mb4) COLLATE ..., which blocks the (tbl,k) PK; use the bare indexed b.k (and b.tbl) on one side and put the single CONVERT/COLLATE utf8mb4_unicode_ci on the keySql() expression side only (keeps error 1253 safe per the l.608 comment). Draft r3's OLD text no longer matches live: re-read the mirror first.\nMigration 2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE on DATABASE(); skips if stg_base absent or k already unicode_ci. ensure() is the authority per realm DB (answers draft Q2).\nTest: apply session extends tools/staging-tests/collation.php: run migration twice (second a no-op), EXPLAIN of both passTable queries shows key PRIMARY. The EXPLAIN needs a staging DB, so it runs there; the draft only asserts the SQL text has no COLLATE/CONVERT on b.k. Follow-up: none.",
-   "session": "",
+   "session": "PM task call (372-261211151714)",
    "returned": "Returned to the queue Dec 10, 18:07 UTC: PM task call (372-261210180613) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -5741,8 +5714,8 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "",
-   "session": "PM task call (694-261211151523)",
-   "returned": "Returned to the queue Dec 11, 15:14 UTC: PM task call (694-261211151140) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 15:17 UTC: PM task call (694-261211151523) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -5750,29 +5723,24 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/694/694-261211151140-1280.png design/mockups/694/694-261211151140-390.png design/mockups/694/694-261211151140.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 694 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390, all 4 states, brand tokens, 30px SVG icons, cards edge to edge at 390, no sideways scroll: good. Change: (1) at 1280 in states 2-3 the State column is squeezed and the 'On time' pills wrap to two lines; give State a min-width/nowrap. (2) Landmark photos in 'Waiting on the photo service' still shows an active Run now; grey it with the reason (R23/R14), since the limit blocks it. (3) Times such as 3:00 pm and 2:58 pm need the viewer's zone label (R27, data-tv-time)."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/694/694-261211151140-1280.png design/mockups/694/694-261211151140-390.png design/mockups/694/694-261211151140.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 694 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: One screen, clear states, banner only when needed: good. Change: a failure is said three times (banner, State pill plus sub-line, Last run text). Keep the pill plus one row sentence and drop the banner in states 2-3, or keep only the banner with a single line. Also six identical Run now buttons on healthy rows crowd the next action; show Run now only on late/failed rows (grey with reason elsewhere)."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/694/694-261211151140-1280.png design/mockups/694/694-261211151140-390.png design/mockups/694/694-261211151140.html) for the simplicity veto and the brand's voice; record it: queue.py design 694 review --role editorial-director --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: Voice mostly plain and calm. Change: 'nothing is hammered' and 'Backing off, retrying less often' are insider/engineer voice; use 'It will try again later, at the service's pace.' 'Service refused' with 'Needs the service key checked' should say who acts and where (R26: a way forward, e.g. a link to the settings where the key lives)."
     },
     {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/694/694-261211151140-1280.png design/mockups/694/694-261211151140-390.png design/mockups/694/694-261211151140.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 694 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-guest",
-     "name": "Guest advocate (A1)",
-     "ask": "Review the mockup (design/mockups/694/694-261211151140-1280.png design/mockups/694/694-261211151140-390.png design/mockups/694/694-261211151140.html) for the page as a visitor signed out sees it; record it: queue.py design 694 review --role advocate-guest --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Contrast and type size look adequate (.86rem body, .8rem sub-lines). Change: column header 'Runs' is ambiguous, use 'Starts'; 'records locked' is jargon, say 'the records were busy'; 'Tried 12 s after the last sync' use 'Tried 12 seconds after'; abbreviations 's', 'min', 'h' spelled out; state-3 banner says 'could not reach' but one job was refused, not unreachable: reword 'had trouble with their services'."
     }
    ],
    "offered_utc": "",
@@ -7274,13 +7242,13 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "Item 5 (Jason 2026-12-09, extended to alarms): a red pre-flight line opens/updates one ticket, closed when it passes; Pulse keeps only a person's step linked from the ticket; an alarm that recovers by itself is logged and counted in the daily report; one that stays down (tries out, or open control_fix_minutes) or keeps flapping (control_fix_tries times in a day) opens/updates one ticket for its owning role, closed when it clears; live harm (page, search, payments, database) staying down makes it Critical (FounderMail::critical tells Jason once); no alarm emails or pushes Jason; the daily report lists open and unhandled alarm tickets. Notes on 0163 §10 and 0171 §7.",
-   "session": "PM task call (743-261211151328)",
+   "session": "PM task call (743-261211151631)",
    "returned": "Returned to the queue Dec 11, 08:45 UTC: Builder (session_01CXLi5iaSU7x1KxfTfvcKLb) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390, all six states drawn, brand colours, strip, SVG icons, no breadcrumbs: good. Change: (1) at 390 t…, a new mockup with the changes the Simplicity Guardian (15) asked for: Too many ways to the same step: state 2 offers a thread link 'Pulse case', a button 'Open the step' and 'Add ",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8) · Tier 3: its lane manager triages it first (decisions/0180 §1)",
    "design_due": [
     {
      "role": "ui-ux-reviewer",
@@ -8257,8 +8225,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (776-261211151558)",
-   "returned": "Returned to the queue Dec 11, 15:14 UTC: PM task call (776-261211151002) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 15:17 UTC: PM task call (776-261211151558) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -8266,29 +8234,24 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 01",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/776/776-261211151002-1280.png design/mockups/776/776-261211151002-390.png design/mockups/776/776-261211151002.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 776 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390 PNGs and HTML: tokens, edge-to-edge cards at 390, SVG icons, no sideways scroll all fine; empty/failure/recovery drawn. Changes: (1) states 2 and 3 drop the Total row and Pay button, so show what the buyer does after the notice; (2) the date chips look like buttons but have no stated action, and duplicate 'Choose another date': make the chips the choice (selecting one re-runs the check) and drop the extra button, or make them plain text; (3) state 3 recovery 'Dates kept for you while you pay' draws a hold the ticket does not build."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/776/776-261211151002-1280.png design/mockups/776/776-261211151002-390.png design/mockups/776/776-261211151002.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 776 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: Remove 'Tell me if one opens': a notify-me feature is outside the Done when (lock, re-check, write order) and gives state 2 two competing actions plus chips. One next action per failure state: state 2 = pick another date (chips or one button), state 3 = See open dates."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/776/776-261211151002-1280.png design/mockups/776/776-261211151002-390.png design/mockups/776/776-261211151002.html) for the simplicity veto and the brand's voice; record it: queue.py design 776 review --role editorial-director --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Words: headings and warnings are short and legible, contrast of warn/ok boxes adequate, type >=14px. Change: 'Dates kept for you while you pay' is an untrue/unbuilt claim (no hold is made); reword to 'Open: 23-25 Mar.' or 'These dates are open now; we re-check when you pay.' Also label the chips ('Other dates:') so they read as choices."
     },
     {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/776/776-261211151002-1280.png design/mockups/776/776-261211151002-390.png design/mockups/776/776-261211151002.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 776 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-guest",
-     "name": "Guest advocate (A1)",
-     "ask": "Review the mockup (design/mockups/776/776-261211151002-1280.png design/mockups/776/776-261211151002-390.png design/mockups/776/776-261211151002.html) for the page as a visitor signed out sees it; record it: queue.py design 776 review --role advocate-guest --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Guest advocate (A1)'s changes: As a signed-out visitor: failure copy is clear and gives a way forward without an account. 'Tell me if one opens' would need an email/contact capture and sign-in that is not drawn: remove it (or draw the guest email step). Chips need an obvious tap action for a first-time guest."
     }
    ],
    "offered_utc": "",
@@ -9889,10 +9852,10 @@
    "owner": "system · System Architect",
    "release": "release-829.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Mirror already carries #612's build (Corrections.php, team_audit_tick.php records its run first, not QUIET); the job still has no job_runs row, so the cause is the start, not the script. app/lib/Scheduler.php::sync,mark: the job's cron line is added only if no job_setup row exists (line 'if (isset($known[$job])) continue'), so a team_audit_tick marked 'removed' (it never ran, so health may have set it) is never re-added: re-add an AUTO job with state removed that has no job_runs row ever (and none in the dispatcher's dispatch_state), and mark it added. app/lib/Dispatcher.php::dueAt,tick: Heavy runs only 1-5 am Arizona from dispatch_heavy; in measure mode the job's own cron line must run it, so check the heavy line exists and that a heavy job with no run in 26h is flagged. app/scripts/team_audit_tick.php: on failure of Corrections::audit write the error to the run note so a run is never silent. Test (apply session adds tools/corrections-tests/scheduler_resync.php): job_setup removed + no runs -> sync re-adds; with runs -> left removed; dueAt for team_audit_tick inside the window; existing corrections_db.php and audit.php still pass. Follow-up, not in scope: live byte-check and 2 consecutive days of job_runs rows are the Live confirmation.",
-   "session": "PM task call (829-261211151004)",
+   "session": "",
    "returned": "Returned to the queue Dec 11, 02:42 UTC: PM task call (829-261211023533) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -18422,8 +18385,32 @@
    }
   ],
   "untyped": {
-   "count": 1511,
+   "count": 1515,
    "last_day": [
+    {
+     "record": 12977,
+     "ticket": 776,
+     "kind": "incident",
+     "words": "R6: PM task call (776-261211151558) · task #776 · 2026-12-11 15:17 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 12969,
+     "ticket": 694,
+     "kind": "incident",
+     "words": "R6: PM task call (694-261211151523) · task #694 · 2026-12-11 15:17 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 12959,
+     "ticket": 99,
+     "kind": "incident",
+     "words": "0182: PM task call (99-261211151002) · task #99 · 2026-12-11 15:16 UTC · its check failed or it gave no verdict: send.p…"
+    },
+    {
+     "record": 12958,
+     "ticket": 99,
+     "kind": "outcome",
+     "words": "Task call 99-261211151002: failed · send.py blocked at check-out; the claims on placeGuide and Guides::children never l…"
+    },
     {
      "record": 12951,
      "ticket": 811,
@@ -18519,30 +18506,6 @@
      "ticket": 1131,
      "kind": "incident",
      "words": "R6: PM task call (1131-261211151026) · task #1131 · 2026-12-11 15:13 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 12876,
-     "ticket": 1132,
-     "kind": "incident",
-     "words": "R6: PM task call (1132-261211151029) · task #1132 · 2026-12-11 15:13 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 12873,
-     "ticket": 1134,
-     "kind": "incident",
-     "words": "R6: PM task call (1134-261211151035) · task #1134 · 2026-12-11 15:13 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 12866,
-     "ticket": 1130,
-     "kind": "incident",
-     "words": "R6: PM task call (1130-261211151021) · task #1130 · 2026-12-11 15:13 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 12863,
-     "ticket": 733,
-     "kind": "incident",
-     "words": "0182: Batch (site) · task #733 · 2026-12-11 15:13 UTC · fast draft fast-733-261211151309: the answer could not be saved…"
     }
    ]
   },
@@ -18568,10 +18531,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5668,
+   "agent": 5689,
    "escalation": 96,
    "substitution": 521,
-   "person": 259,
+   "person": 260,
    "governance": 121
   },
   "agent_share": 0.902,
@@ -18682,10 +18645,10 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 2690,
+    "agent": 2711,
     "escalation": 0,
     "substitution": 7,
-    "person": 5,
+    "person": 6,
     "governance": 4
    }
   ],
@@ -18772,10 +18735,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 5383,
+    "agent": 5404,
     "escalation": 46,
     "substitution": 358,
-    "person": 104,
+    "person": 105,
     "governance": 61
    },
    {
@@ -19272,10 +19235,10 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 2668,
+    "agent": 2689,
     "escalation": 0,
     "substitution": 3,
-    "person": 4,
+    "person": 5,
     "governance": 4
    },
    {
