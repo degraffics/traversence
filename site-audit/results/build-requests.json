@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T17:45:32.385Z",
+ "at": "2026-12-11T17:50:29.654Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -526,7 +526,7 @@
    "what": "One roster and one escalation line: 0180 G1 and 0179 read right in docs, code lanes and the CEO's answers",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-11T16:45:03Z",
+   "offered_utc": "2026-12-11T17:50:01Z",
    "at_utc": "2026-12-10T08:26:38Z"
   },
   {
@@ -1198,7 +1198,7 @@
    "what": "Unstick task #1021: Privacy and 0066 check for task #922: Unstick task #686: Privacy and 0066 check for task #674: Unstick task #666: Privacy and 0066 check for task #658: Unstick task #648: Privacy and 0066 check for",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T16:45:03Z",
+   "offered_utc": "2026-12-11T17:50:01Z",
    "at_utc": "2026-12-11T10:55:36Z"
   },
   {
@@ -1206,7 +1206,7 @@
    "what": "Unstick task #1022: Privacy and 0066 check for task #923: Unstick task #687: Privacy and 0066 check for task #675: Unstick task #665: Privacy and 0066 check for task #659: Unstick task #647: Privacy and 0066 check for",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T16:45:03Z",
+   "offered_utc": "2026-12-11T17:50:01Z",
    "at_utc": "2026-12-11T10:55:38Z"
   },
   {
@@ -1238,7 +1238,7 @@
    "what": "Agent calls used efficiently: thinking-only steps batched together, tool steps grouped per session, a running cap from the real usage reading",
    "owner": "system · System Architect",
    "tier": 2,
-   "offered_utc": "2026-12-11T16:45:03Z",
+   "offered_utc": "2026-12-11T17:50:01Z",
    "at_utc": "2026-12-11T14:32:49Z"
   },
   {
@@ -1270,7 +1270,7 @@
    "what": "Unstick task #903: Admin count badges meet 4.5:1 contrast (help plan G14 part 1)",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T16:45:03Z",
+   "offered_utc": "2026-12-11T17:50:01Z",
    "at_utc": "2026-12-11T15:35:24Z"
   }
  ],
@@ -4234,7 +4234,7 @@
    "tier": null,
    "build_brief": "New app/lib/OperatingExpenses.php: own table operating_expenses (ensure() like Bookkeeper::ensure; vendor, paid_on, amount_micros, category, receipt ref, paid_by 'Jason (personal)', source note, uid/who/at/tz, status logged|void) plus its log; add(), void() (Undo), list(), totalsByCategory($months), toLog() = known-expense checklist seeded from commercial.md §5 (Claude Max, Railway, Name.com, Fly.io, Bluehost) minus those logged; validation reuses Bookkeeper's dollars/month rules; ledger entries only, no QuickBooks call, no money moves (R29). app/migrations/2026-12-10_operating_expenses.sql: same CREATE IF NOT EXISTS, safe twice (R11,R34). app/lib/Bookkeeper.php::spendByMonth,flags: add the register's category totals per month as an expenses block (read only) so the expense schedule is fed. app/admin/bookkeeper-console.php::tv_admin_mod_money: new fold 'Operating expenses paid personally' with the add form (data-confirm, Access REVIEW gate), the 'left to log' list, category totals, Void with reason; reuses form()/table() helpers. website/api/upload-targets: skip; receipt is a text ref now (follow-up: attach file via Uploads R31, QuickBooks Purchase posting through guards, recurring cadence). faq.md entry shipped as app/ui/faq.md. Tests (apply session adds tools/bookkeeper-tests/test_operating_expenses.py): validation, add/void, totals, to-log list, no QuickBooksPay call.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 17:47 UTC: PM task call (214-261210174502) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "accounting-manager",
    "ready": true,
@@ -5798,7 +5798,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T16:45:03Z",
+   "offered_utc": "2026-12-11T17:50:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5849,7 +5849,7 @@
    "tier": 2,
    "build_brief": "Live mirror already keeps gauges:last (a month) and shows 'made <time>' plus '(the last good copy: <error>)' in tv_cb_deliver; the gap is the no-copy case: runtime()/development() give _none rows whose score is setupPct of all-false = 0, so every dial draws 0%.\nControlGauges::runtime,development: for _none rows (no config read, no last good copy) set score=null, k='none', stage kept neutral, so nothing computes a 0%.\nControlGauges::source: also return age_s (now - read_at, and at-based age of the file) for the kept copy.\nControlGauges::config: keep the failure's cause in 'error' on both paths (curl missing, GitHub didn't answer, file unreadable, too big); no behaviour change otherwise.\ncontrol-console.php::tv_cb_deliver: failed read with a kept copy -> data-tv-status=warn 'Showing the last good gauges, made <age> ago: <cause>'; failed read, no copy -> data-tv-status=bad 'Gauges not read: <cause>', and cards say 'no reading' (not 0%); healthy keeps today's line plus its age.\ncontrol-console.php::tv_cb_gauge_card: score null renders the empty grey dial with 'not read', never '0 percent'.\nSame for the development view's source line if it uses tv_cb_deliver's pattern (check in the draft; leave out if separate: follow-up).\nTests (apply session adds tools/control-board-tests/gauges-last-good.php): (1) good read then failed read -> board html has the last good values, its age and the cause; (2) failed read with no copy -> warning naming the cause, no '0 percent' in any card. Then byte-check the live board after release.\nFollow-up: Work-queue/Pulse gauges that read gauges.json (GaugeTasks) are out of scope.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 17:47 UTC: PM task call (698-261210174502) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -16809,7 +16809,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T16:45:03Z",
+   "offered_utc": "2026-12-11T17:50:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -16838,7 +16838,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T16:45:03Z",
+   "offered_utc": "2026-12-11T17:50:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -17515,7 +17515,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T16:45:03Z",
+   "offered_utc": "2026-12-11T17:50:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -17852,7 +17852,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T16:45:03Z",
+   "offered_utc": "2026-12-11T17:50:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -18177,7 +18177,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -18206,7 +18206,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -18705,7 +18705,7 @@
    }
   ],
   "untyped": {
-   "count": 1560,
+   "count": 1557,
    "last_day": [
     {
      "record": 13453,
