@@ -1,6 +1,94 @@
 {
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
- "claims": [],
+ "claims": [
+  {
+   "path": "app/lib/TaskCall.php",
+   "functions": [
+    "brief",
+    "fenceWhy",
+    "fenced",
+    "onHeld",
+    "onRecord"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jMQuLXmLpv6xvapmF",
+   "why": "#1014 \u00b7 A7: the agents' fence replaced by effect-based review",
+   "since": "2026-12-11T02:49:25Z",
+   "expires": "2026-12-11T06:49:25Z",
+   "release": "a7-effect-review-1014.zip",
+   "callers": {
+    "onHeld": [
+     "app/lib/QueueDispatch.php"
+    ],
+    "onRecord": [
+     "app/lib/QueueDispatch.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/TeamRunner.php",
+   "functions": [
+    "briefFor",
+    "route",
+    "run"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jMQuLXmLpv6xvapmF",
+   "why": "#1014 \u00b7 A7: the agents' fence replaced by effect-based review",
+   "since": "2026-12-11T02:49:25Z",
+   "expires": "2026-12-11T06:49:25Z",
+   "release": "a7-effect-review-1014.zip",
+   "callers": {
+    "briefFor": [
+     "app/admin/control-console.php",
+     "app/lib/GaugeTasks.php",
+     "app/lib/TaskCall.php"
+    ],
+    "route": [
+     "app/lib/TaskCall.php"
+    ],
+    "run": [
+     "app/lib/TeamVet.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/Releases.php",
+   "functions": [
+    "agentGate",
+    "autoPublish",
+    "checkedByAdvocates",
+    "tick"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jMQuLXmLpv6xvapmF",
+   "why": "#1014 \u00b7 A7: the agents' fence replaced by effect-based review",
+   "since": "2026-12-11T02:49:25Z",
+   "expires": "2026-12-11T06:49:25Z",
+   "release": "a7-effect-review-1014.zip",
+   "callers": {
+    "tick": [
+     "app/scripts/releases_tick.php"
+    ],
+    "checkedByAdvocates": [
+     "app/lib/BeforeAfter.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/BeforeAfter.php",
+   "functions": [
+    "verdict"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5jMQuLXmLpv6xvapmF",
+   "why": "#1014 \u00b7 A7: the agents' fence replaced by effect-based review",
+   "since": "2026-12-11T02:49:25Z",
+   "expires": "2026-12-11T06:49:25Z",
+   "release": "a7-effect-review-1014.zip",
+   "callers": {}
+  }
+ ],
  "lapsed": [
   {
    "path": "app/admin/team-console.php",
