@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T16:35:31.059Z",
+ "at": "2026-12-11T16:40:32.547Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -176,6 +176,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T16:05:02Z",
    "at_utc": "2026-12-10T21:40:40Z"
+  },
+  {
+   "id": 1030,
+   "what": "A design review's 'changes' verdict is a done call, not a failure (help plan G31)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T16:40:01Z",
+   "at_utc": "2026-12-10T23:24:27Z"
   },
   {
    "id": 1031,
@@ -806,7 +814,7 @@
    "what": "Make this a check or rule: A draft sent back (other)",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T15:35:01Z",
+   "offered_utc": "2026-12-11T16:40:01Z",
    "at_utc": "2026-12-10T13:13:01Z"
   },
   {
@@ -814,7 +822,7 @@
    "what": "Make this a check or rule: A draft misreads a value's shape (a list read as a string, null read as empty)",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T15:35:01Z",
+   "offered_utc": "2026-12-11T16:40:02Z",
    "at_utc": "2026-12-10T13:13:02Z"
   },
   {
@@ -822,7 +830,7 @@
    "what": "Make this a check or rule: A draft guesses an API it couldn't see",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T15:35:01Z",
+   "offered_utc": "2026-12-11T16:40:02Z",
    "at_utc": "2026-12-10T13:13:02Z"
   },
   {
@@ -1260,7 +1268,7 @@
   {
    "id": 1137,
    "what": "Unstick task #903: Admin count badges meet 4.5:1 contrast (help plan G14 part 1)",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-11T15:40:03Z",
    "at_utc": "2026-12-11T15:35:24Z"
@@ -10849,7 +10857,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T15:35:01Z",
+   "offered_utc": "2026-12-11T16:40:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -10878,7 +10886,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T15:35:01Z",
+   "offered_utc": "2026-12-11T16:40:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -10909,7 +10917,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T15:35:01Z",
+   "offered_utc": "2026-12-11T16:40:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -14887,15 +14895,17 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Cause: a design-review call whose verdict is 'changes' is told 'A failed check is fail' (briefFrom's result line) and ends RESULT: fail; TaskCall::outcome then records an incident and a help request (kindFailures counts it, helpWords raises it). The review itself is recorded and DesignGate::state already sends the next round (a new mockup 'with the changes' via gateKindOf/due).\nTaskCall::briefFrom: for kind design-review add a line: a 'changes' verdict recorded is a done call, end RESULT: pass — <role>: changes asked (fail only when no review could be recorded).\nTaskCall::gateUnmet: unchanged logic, but state in a comment that a recorded 'changes' review satisfies a due review (DesignGate lists it as a new mockup, not 'a design review from the').\nTaskCall::outcome: before the failure path, when kind is design-review, status is failed and this session recorded a review (DesignGate::records, who = session) and gateUnmet is '', treat it as done: no incident, no help request; run the existing done path (dispatch, ControlLog) so the designer's next mockup starts.\nNot touched: DesignGate (already right), tools/pm-task/outcome.py (RESULT parser stays). Follow-up: none.\nTest: the apply session adds a case to tools/pm-task/task-call-test.php: design-review call with a 'changes' review and RESULT fail ends done, no incident or question, and gateKind then returns mockup; a call with no review still fails.",
-   "session": "PM task call (1030-261211163501)",
+   "session": "",
    "returned": "Returned to the queue Dec 11, 15:32 UTC: PM task call (1030-261211153002) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 1030-261211163501 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "editorial-director",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T15:30:02Z",
+   "offered_utc": "2026-12-11T16:40:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -17894,12 +17904,12 @@
    "was": "task",
    "why": "Stalled 14 hours at Building; it needs its release named. Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Release & QA Engineering Lead.",
    "source": "the Project Manager (stall of task #903)",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Task #1137: Unstick task #903: Admin count badges meet 4.5:1 contrast (help plan G14 part 1)\nWhy: Stalled 14 hours at Building; it needs its release named. Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Release & QA Engineering Lead. (source: the Project Manager (stall of task #903))\nGoal: Live harm (R5): the admin rail count badges were white on #C85A17 at 4.26:1, under the 4.5:1 floor of design/css-theme-brand.md and site-audit/rules.md V15 (decisions/0145 §1); it also withdrew releases #505, #507, #514 (releases/help-plan.json G14). Related checklist item: Contrast and focus (C.6), ticket #85.\nDone when: Live admin shell badges (.ta-b, .ta-mb in app/ui/app-shell.php, js/header-nav.js) use --tv-btn-inv on --tv-btn-inv-text at 5.18:1 or better, byte-identical on the live mirror (release #513 records this), and the before-and-after check no longer withdraws a release for them.\nDecisions: 0145 The Site Audit and Phased Releases; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "",
    "returned": "Returned to the queue Dec 11, 15:42 UTC: PM task call (1137-261211154003) was silent on it.",
    "help": [],
@@ -17909,6 +17919,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-11T15:40:03Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -18202,6 +18214,66 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1147 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1148,
+   "at_utc": "2026-12-11T16:40:15Z",
+   "gauge": "area:ladder",
+   "build": "",
+   "item": "Tier 4 review of task #693: Pilot trials are Core only, with up to 3 chambers given the Co-Op Master Hub by a comped grant",
+   "what": "Tier 4 review of task #693: Pilot trials are Core only, with up to 3 chambers given the Co-Op Master Hub by a comped grant",
+   "was": "task",
+   "why": "Tier 4 review (decisions/0180 §4) of task #693: data, by the Chief Information Officer with the Chief Technology Officer. Its 5 checks are in the logbook under this ticket's number (run #3490).",
+   "source": "the CIO (Tier 4 review of task #693)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "PM task call (1148-261211164015)",
+   "returned": "",
+   "help": [],
+   "lane": "accounting-manager",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1149,
+   "at_utc": "2026-12-11T16:40:18Z",
+   "gauge": "area:corrections",
+   "build": "",
+   "item": "Privacy and 0066 check for task #1114: Make this a check or rule: A cause named and fixed before it was verified",
+   "what": "Privacy and 0066 check for task #1114: Make this a check or rule: A cause named and fixed before it was verified",
+   "was": "task",
+   "why": "Check before it ships: No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen; Only its words suggest it (no file, page or table named): a person confirms whether it touches the area at all. Surfa",
+   "source": "the Privacy Guards (privacy check of task #1114)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "PM task call (1149-261211164018)",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1149 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -18535,6 +18607,18 @@
    "count": 1626,
    "last_day": [
     {
+     "record": 13417,
+     "ticket": 1030,
+     "kind": "incident",
+     "words": "0182: PM task call (1030-261211163501) · task #1030 · 2026-12-11 16:37 UTC · its check failed or it gave no verdict: no…"
+    },
+    {
+     "record": 13416,
+     "ticket": 1030,
+     "kind": "outcome",
+     "words": "Task call 1030-261211163501: failed · no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-…"
+    },
+    {
      "record": 13413,
      "ticket": 1069,
      "kind": "incident",
@@ -18641,18 +18725,6 @@
      "ticket": 891,
      "kind": "incident",
      "words": "0182: PM task call (891-261211161503) · task #891 · 2026-12-11 16:16 UTC · its check failed or it gave no verdict: no R…"
-    },
-    {
-     "record": 13383,
-     "ticket": 891,
-     "kind": "outcome",
-     "words": "Task call 891-261211161503: failed · no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-1…"
-    },
-    {
-     "record": 13379,
-     "ticket": 750,
-     "kind": "incident",
-     "words": "0182: ticket #750 · task #750 · 2026-12-11 16:15 UTC · A fetched batch answer (Dec 11, 14:50 UTC) not applied: no files…"
     }
    ]
   },
@@ -18678,7 +18750,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5921,
+   "agent": 5925,
    "escalation": 96,
    "substitution": 525,
    "person": 266,
@@ -18792,7 +18864,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 2943,
+    "agent": 2947,
     "escalation": 0,
     "substitution": 11,
     "person": 12,
@@ -18826,7 +18898,7 @@
    },
    {
     "role": "Chief Information Officer",
-    "agent": 8,
+    "agent": 9,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -18882,7 +18954,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 5632,
+    "agent": 5635,
     "escalation": 46,
     "substitution": 362,
     "person": 108,
@@ -19364,7 +19436,7 @@
    {
     "day": "2026-12-11",
     "role": "Chief Information Officer",
-    "agent": 4,
+    "agent": 5,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19391,7 +19463,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 2917,
+    "agent": 2920,
     "escalation": 0,
     "substitution": 7,
     "person": 8,
