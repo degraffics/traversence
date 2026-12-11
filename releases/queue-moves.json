@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1114-261211142505)",
-   "id": 1114,
-   "scope": "app/lib/QueueDispatch.php::record, app/lib/DraftCheck.php::check, app/lib/Corrections.php",
-   "build_brief": "1) QueueDispatch::record: a 'result', 'decision' or 'incident' note that names a cause as found or fixed (words: root cause, the cause was/is, caused by, cause fixed) must also cite the record that proves it (a record id 'record #N', a ticket-session id, a link or a test name) else it is refused with 'name the record that proves the cause (R7)'; a new private helper beside record holds the pattern. 2) DraftCheck::RULES gets an R7 line (a fix names the record that proves its cause) and DraftCheck::check returns a draft whose PLAN/CHANGES state a cause with no cited record (Assumes unverified), same shape as the existing rule refusals. 3) Corrections::TYPES 'review-unverified-cause': its 'fixed in' text names QueueDispatch::record and DraftCheck::check as the check; no other change. Test: the apply session adds tools/corrections-tests/test_unverified_cause.py (cause note without record refused, with record or link accepted, draft check refuses/accepts, TYPES text names the check). Follow-up (not here): queue.py's local pre-check mirroring the refusal, and the incident step's template in handoffs.",
-   "n": 6932,
-   "at": "2026-12-11T14:26:27Z"
-  },
-  {
    "session": "PM task call (919-261211142502)",
    "id": 919,
    "goal": "Unstick the stalled chain so task #8 (Request a fix's follow-through, decisions/0176; faq.md 'Request a fix') gets past Planning: its mockup at 1280 and 390 from the UI/UX designer (27) and the Project Manager's design approval (decisions/0180 note 2026-12-03, design before build), with the 0066 privacy check (decisions/0066, 0179) on its pages. Serves task #8's goal; no Launch Checklist item is n",
@@ -4189,7 +4181,17 @@
    ],
    "n": 7331,
    "at": "2026-12-11T14:44:09Z"
+  },
+  {
+   "session": "PM task call (1087-261211144015)",
+   "id": 1087,
+   "adrs": [
+    "0180",
+    "0182"
+   ],
+   "n": 7332,
+   "at": "2026-12-11T14:44:10Z"
   }
  ],
- "last_n": 7331
+ "last_n": 7332
 }
