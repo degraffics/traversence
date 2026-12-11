@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T08:40:28.968Z",
+ "at": "2026-12-11T08:45:33.165Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -7150,8 +7150,8 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "Item 5 (Jason 2026-12-09, extended to alarms): a red pre-flight line opens/updates one ticket, closed when it passes; Pulse keeps only a person's step linked from the ticket; an alarm that recovers by itself is logged and counted in the daily report; one that stays down (tries out, or open control_fix_minutes) or keeps flapping (control_fix_tries times in a day) opens/updates one ticket for its owning role, closed when it clears; live harm (page, search, payments, database) staying down makes it Critical (FounderMail::critical tells Jason once); no alarm emails or pushes Jason; the daily report lists open and unhandled alarm tickets. Notes on 0163 §10 and 0171 §7.",
-   "session": "Builder (session_01CXLi5iaSU7x1KxfTfvcKLb)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 08:45 UTC: Builder (session_01CXLi5iaSU7x1KxfTfvcKLb) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -9801,7 +9801,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is slow (244 s (usual 68)). What to do: Open its job (beside this) for its runs and times; a large backlog or a slow query is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3750. Opened by the system; it closes b",
+   "why": "It keeps flapping: raised 13 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 11, 7:45 AM UTC · last started Dec 11, 7:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-3905. Opened by t",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10349,7 +10349,7 @@
    "item": "Pre-flight: The vector index is not ready",
    "what": "Pre-flight: The vector index is not ready",
    "was": "task",
-   "why": "The pre-flight line \"The vector index\" is not ready: Supabase: Not ready. Google AI Studio (Gemini): Ready. Vector index: cPanel unread. Its workflow W3: On a backup (it comes on after its workflow) Its line: https://traversence.com/admin/config/preflight#pf-t-vectors. A person's step stays in Pulse: The pre-flight's Supabase line: #pf-svc-supabase. Opened by the system; it closes by itself when t",
+   "why": "The pre-flight line \"The vector index\" is not ready: Supabase: Not ready. Google AI Studio (Gemini): Ready. Vector index: its cron line is there. Its workflow W3: On a backup (it comes on after its workflow) Its line: https://traversence.com/admin/config/preflight#pf-t-vectors. A person's step stays in Pulse: The pre-flight's Supabase line: #pf-svc-supabase. Opened by the system; it closes by itse",
    "source": "The system: a red pre-flight line (pf:t:vectors)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12735,8 +12735,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (954-261210204505)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 08:45 UTC: PM task call (954-261210204505) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -15911,7 +15911,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16085,7 +16085,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16199,7 +16199,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16481,7 +16481,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16508,7 +16508,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16980,8 +16980,38 @@
    }
   ],
   "untyped": {
-   "count": 1183,
+   "count": 1188,
    "last_day": [
+    {
+     "record": 11330,
+     "ticket": 4,
+     "kind": "incident",
+     "words": "0182: ticket #4 · task #4 · 2026-12-11 08:45 UTC · No activity for 12.8 hours at Building (Priority 3: its stall time i…"
+    },
+    {
+     "record": 11329,
+     "ticket": 954,
+     "kind": "incident",
+     "words": "R6: PM task call (954-261210204505) · task #954 · 2026-12-11 08:45 UTC · silent on its claimed ticket since Dec 10, 20:…"
+    },
+    {
+     "record": 11328,
+     "ticket": 954,
+     "kind": "incident",
+     "words": "0182: ticket #954 · task #954 · 2026-12-11 08:45 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
+    },
+    {
+     "record": 11323,
+     "ticket": 743,
+     "kind": "incident",
+     "words": "R6: Builder (session_01CXLi5iaSU7x1KxfTfvcKLb) · task #743 · 2026-12-11 08:45 UTC · claim held with no sign of work sin…"
+    },
+    {
+     "record": 11322,
+     "ticket": 743,
+     "kind": "incident",
+     "words": "0182: ticket #743 · task #743 · 2026-12-11 08:45 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
+    },
     {
      "record": 11313,
      "ticket": 41,
@@ -17071,36 +17101,6 @@
      "ticket": 220,
      "kind": "incident",
      "words": "0182: ticket #220 · task #220 · 2026-12-11 08:20 UTC · No activity for 12.6 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 11246,
-     "ticket": 113,
-     "kind": "incident",
-     "words": "0182: ticket #113 · task #113 · 2026-12-11 08:15 UTC · No activity for 12.2 hours at Planning (Priority 3: its stall ti…"
-    },
-    {
-     "record": 11245,
-     "ticket": 800,
-     "kind": "incident",
-     "words": "0182: ticket #800 · task #800 · 2026-12-11 08:15 UTC · No activity for 12.4 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 11244,
-     "ticket": 790,
-     "kind": "incident",
-     "words": "0182: ticket #790 · task #790 · 2026-12-11 08:15 UTC · No activity for 12.8 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 11242,
-     "ticket": 686,
-     "kind": "incident",
-     "words": "0182: ticket #686 · task #686 · 2026-12-11 08:10 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 11241,
-     "ticket": 456,
-     "kind": "incident",
-     "words": "0182: ticket #456 · task #456 · 2026-12-11 08:10 UTC · No activity for 12.2 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -17126,7 +17126,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4897,
+   "agent": 4910,
    "escalation": 96,
    "substitution": 516,
    "person": 258,
@@ -17240,7 +17240,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 1919,
+    "agent": 1932,
     "escalation": 0,
     "substitution": 2,
     "person": 4,
@@ -17330,7 +17330,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 4620,
+    "agent": 4633,
     "escalation": 46,
     "substitution": 357,
     "person": 104,
@@ -17821,7 +17821,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 1905,
+    "agent": 1918,
     "escalation": 0,
     "substitution": 2,
     "person": 4,
