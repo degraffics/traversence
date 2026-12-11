@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (700-261211184614)",
-   "id": 700,
-   "record": {
-    "kind": "end",
-    "body": "answered",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 8901,
-   "at": "2026-12-11T18:50:09Z"
-  },
-  {
    "session": "PM task call (726-261211184729)",
    "id": 726,
    "record": {
@@ -4407,7 +4395,15 @@
    "release": "tag-card-no-cache-226.zip",
    "n": 9300,
    "at": "2026-12-11T19:36:07Z"
+  },
+  {
+   "session": "PM task call (646-261211193505)",
+   "id": 646,
+   "scope": "app/lib/Switches.php, app/lib/BatchRun.php",
+   "build_brief": "Checked on the live mirror: Part 1 is already built. app/lib/Switches.php:22 registers pm_task_calls default 'off'; TaskCall::SWITCH (app/lib/TaskCall.php:83) reads it. No code change expected in Switches.php (DEFS entry only checked). app/lib/BatchRun.php: MIN_TRIES=30 and KEEP_DAYS=28, late() ends no row early, and the answer folder name is sanitised with [^A-Za-z0-9._-] to '-' (line 234 and 372), so rows 1-22 stay collectable; no change expected. Test: the apply session adds a tools/ test asserting Switches DEFS['pm_task_calls'][2]==='off' and BatchRun's name sanitising ('site:draft-603' -> 'site-draft-603'). Follow-up (not code, not this release): the PM confirms on live that ai_batches 1-22 are applied and records it on #603; setting pm_task_calls Off now is a Settings change on System Configuration -> Switches (Tier 1-2, PM; release #454 turned it on by Jason's 2026-12-09 direction), so it needs a PM decision, not a release. If both are already done, close #646 with no release.",
+   "n": 9301,
+   "at": "2026-12-11T19:36:08Z"
   }
  ],
- "last_n": 9300
+ "last_n": 9301
 }
