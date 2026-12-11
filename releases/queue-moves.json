@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (614-261211184154)",
-   "id": 614,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 614-261211184154: done \u00b7 answered as the Project Manager that #614 changes no page, so the design step is closed as \"notpage\" and the build proceeds. (cost $0.10) (limit five_hour allowed, resets 2026-12-11T22:50:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48850145984",
-    "role": "PM task call"
-   },
-   "n": 8795,
-   "at": "2026-12-11T18:46:57Z"
-  },
-  {
    "session": "PM task call (1163-261211184516)",
    "id": 1163,
    "record": {
@@ -4374,7 +4363,18 @@
    },
    "n": 9194,
    "at": "2026-12-11T19:01:46Z"
+  },
+  {
+   "session": "PM task call (10-261211190019)",
+   "id": 10,
+   "record": {
+    "kind": "question",
+    "body": "#10's whole fix is workers/crawler/crawler.py::load_batch (retry HTTPError 502/503/504 after pauses like GEOFABRIK_WAITS; test under workers/crawler/tests/). It touches no app/, website/, trvgo/ file and no tools/ or .github/ file, so queue.py plan refuses any scope. Missing: a rule letting a plan scope name workers/ paths (0182 \u00a72.1-2.2 note names only tools/ and .github/). Decided by the Project Manager (Tier 2) or the ADR manager: widen the plan's accepted paths to workers/, or record the fix as a direct main commit outside a draft.",
+    "role": "PM task call"
+   },
+   "n": 9195,
+   "at": "2026-12-11T19:01:48Z"
   }
  ],
- "last_n": 9194
+ "last_n": 9195
 }
