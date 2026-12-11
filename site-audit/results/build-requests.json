@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T19:53:15.342Z",
+ "at": "2026-12-11T19:54:43.683Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -512,6 +512,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T19:20:01Z",
    "at_utc": "2026-12-03T20:50:17Z"
+  },
+  {
+   "id": 603,
+   "what": "Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix: ai_batches rows 1–22 (failed 2026-12-04/05 on 'could not look at the batch: Couldn't reach Claude (getaddrinfo() thread failed to start)') back to 'sent', tries 0, next look now, backed up first, wi",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T19:20:01Z",
+   "at_utc": "2026-12-09T13:51:33Z"
   },
   {
    "id": 646,
@@ -2519,9 +2527,9 @@
    "why": "Jason, 2026-11-27: \"if we dont make our communication align with delivery… we fail to be the choice\". Notify's email, push, Pulse rows and notices, followed by the advocates as guest, member and business owner",
    "source": "decisions/0181 gate 1 note (#1579) · 0172 and 0176 notes · CLAUDE.md \"Never a dead end\"",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "promise-81.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Answers to the draft's question: DB handle is Database::connection() (not pdo(); handoffs/team-pm-8); the checks' token goes as 'Authorization: Bearer <HEALTH_TOKEN>' (as api/health.php is read in tools/control-board-tests/health-report.php), compare with hash_equals, 503 if HEALTH_TOKEN unset. Model the endpoint on api/guide-paths.php.\nNotify.php::promiseKinds (new, beside kinds()): for every KINDS key (email, push, Pulse row, notice via NOTICE_LEVELS) return kind, channels, audience (guest/member/owner), the link the message really carries (same url build as send()/deliverPush(), absolute against SITE) and the state words it claims from BODIES/KINDS; a kind with no link is listed as link=null, never skipped.\nwebsite/api/message-paths.php (new): GET only, Bearer HEALTH_TOKEN, no-store; answers {ok, at, kinds:[...]} from promiseKinds plus latest comms_messages url/title rows (public fields only, no person data).\nTest (apply session adds, tools only): tools/path-checker-tests/promise-kinds.php runs the endpoint on the bench and asserts every KINDS key appears with its link. Follow-up, not in this scope: tools/page-audit/promise.mjs (the checker visiting each link as guest/member/owner and comparing words) and the release block on a failing message, a separate tools-only ticket.",
    "session": "PM task call (81-261211195208)",
@@ -4240,7 +4248,9 @@
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 11, 19:52 UTC: PM task call (193-261211195001) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 193-261211195001 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
@@ -5409,11 +5419,13 @@
    "stage": "building",
    "tier": null,
    "build_brief": "#603 build brief. (1) Switch: no file change. pm_task_calls is already in Switches::DEFS (app/lib/Switches.php:22, default off) and TaskCall::on() reads it, so it lists Off on System Configuration → Switches; the apply session only verifies that (grep + Switches::all). (2) New app/migrations/2026-12-11_ai_batches_collect_603.sql, data only, safe twice, with \"data_reason\": first CREATE TABLE IF NOT EXISTS ai_batches_bak_603 AS SELECT * FROM ai_batches WHERE id BETWEEN 1 AND 22 (the backup and the Undo source; guarded so a second run does not overwrite it); then UPDATE ai_batches SET status='sent', tries=0, next_at=UTC_TIMESTAMP(), error='' , done_at=NULL WHERE id BETWEEN 1 AND 22 AND status='failed' AND error LIKE '%getaddrinfo() thread failed to start%' AND batch_id<>'' (cost_micros reset to NULL so BatchRun::tick's finish() records the real cost; check the ledger's column defaults in 2026-12-04_ai_batches.sql). BatchRun::tick (lib/BatchRun.php:285) then looks at rows status='sent' AND next_at<=now and fetches answers; no code change. Test the apply session adds: tools/ test that runs the migration twice on a scratch ai_batches (rows 1-22 failed, row 23 other) and asserts rows 1-22 sent/tries 0, the backup holds the originals, other rows untouched, and a second run changes nothing. Follow-up (out of scope): a Switches/Undo entry for the data fix if the Migrations page has none; the real cost on the ticket is recorded by BatchRun::finish after the next look.",
-   "session": "PM task call (603-261211195139)",
-   "returned": "Returned to the queue Dec 11, 18:53 UTC: PM task call (603-261211185006) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 19:53 UTC: PM task call (603-261211195139) was silent on it.",
+   "help": [
+    "Help request: task call 603-261211195139 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -17650,8 +17662,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1168-261211195244)",
-   "returned": "Returned to the queue Dec 11, 19:52 UTC: PM task call (1168-261211195017) was silent on it.",
+   "session": "PM task call (1168-261211195434)",
+   "returned": "Returned to the queue Dec 11, 19:54 UTC: PM task call (1168-261211195244) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -17903,6 +17915,11 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 1114,
+    "type": "",
+    "why": "Draft check: stale (at apply) — task call 1114-261211195002: apply_draft.py refused the draft as stale. The draft names fingerprint 12000edc62b474ab for app/lib/QueueDispatch.php, but the live file i…"
+   },
+   {
     "ticket": 1165,
     "type": "",
     "why": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
@@ -17996,16 +18013,53 @@
     "ticket": 726,
     "type": "",
     "why": "Draft check: questions — FILES names no file with its fingerprint"
-   },
-   {
-    "ticket": 41,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
    }
   ],
   "untyped": {
-   "count": 1621,
+   "count": 1628,
    "last_day": [
+    {
+     "record": 15150,
+     "ticket": 1168,
+     "kind": "incident",
+     "words": "R6: PM task call (1168-261211195244) · task #1168 · 2026-12-11 19:54 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 15142,
+     "ticket": 193,
+     "kind": "incident",
+     "words": "0182: PM task call (193-261211195001) · task #193 · 2026-12-11 19:53 UTC · its check failed or it gave no verdict: 4 of…"
+    },
+    {
+     "record": 15141,
+     "ticket": 193,
+     "kind": "outcome",
+     "words": "Task call 193-261211195001: failed · 4 of 5 verdicts recorded as changes; the cognitive-load verdict did not land after…"
+    },
+    {
+     "record": 15138,
+     "ticket": 603,
+     "kind": "incident",
+     "words": "0182: PM task call (603-261211195139) · task #603 · 2026-12-11 19:53 UTC · its check failed or it gave no verdict: draf…"
+    },
+    {
+     "record": 15137,
+     "ticket": 603,
+     "kind": "outcome",
+     "words": "Task call 603-261211195139: failed · draft sets error=NULL on a NOT NULL column (ai_batches.error) and leaves the backu…"
+    },
+    {
+     "record": 15136,
+     "ticket": 603,
+     "kind": "incident",
+     "words": "R6: PM task call (603-261211195139) · task #603 · 2026-12-11 19:53 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 15129,
+     "ticket": 1114,
+     "kind": "decision",
+     "words": "Draft check: stale (at apply) — task call 1114-261211195002: apply_draft.py refused the draft as stale. The draft names…"
+    },
     {
      "record": 15122,
      "ticket": 193,
@@ -18083,48 +18137,6 @@
      "ticket": 265,
      "kind": "decision",
      "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 15056,
-     "ticket": 708,
-     "kind": "incident",
-     "words": "0182: ticket #708 · task #708 · 2026-12-11 19:50 UTC · No activity for 4.4 hours at Building (Priority 2: its stall tim…"
-    },
-    {
-     "record": 15055,
-     "ticket": 237,
-     "kind": "incident",
-     "words": "0182: ticket #237 · task #237 · 2026-12-11 19:50 UTC · No activity for 4.3 hours at Building (Priority 2: its stall tim…"
-    },
-    {
-     "record": 15046,
-     "ticket": 1168,
-     "kind": "incident",
-     "words": "R6: PM task call (1168-261211194806) · task #1168 · 2026-12-11 19:49 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 15034,
-     "ticket": 792,
-     "kind": "decision",
-     "words": "Draft check: stale (at apply) — task call 792-261211194502: apply_draft refused the draft as stale: it names app/lib/Dr…"
-    },
-    {
-     "record": 15031,
-     "ticket": 82,
-     "kind": "incident",
-     "words": "0182: ticket #82 · task #82 · 2026-12-11 19:47 UTC · A fetched batch answer (Dec 11, 19:34 UTC) not applied: no files o…"
-    },
-    {
-     "record": 15030,
-     "ticket": 82,
-     "kind": "incident",
-     "words": "0182: PM task call (82-261211193456) · task #82 · 2026-12-11 19:47 UTC · its check failed or it gave no verdict: no RES…"
-    },
-    {
-     "record": 15029,
-     "ticket": 82,
-     "kind": "outcome",
-     "words": "Task call 82-261211193456: failed · no RESULT line in its answer (cost $0.26) (limit five_hour allowed, resets 2026-12-…"
     }
    ]
   },
@@ -18151,7 +18163,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 6852,
+   "agent": 6866,
    "escalation": 96,
    "substitution": 530,
    "person": 270,
@@ -18265,7 +18277,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 3874,
+    "agent": 3888,
     "escalation": 0,
     "substitution": 16,
     "person": 16,
@@ -18355,7 +18367,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6489,
+    "agent": 6503,
     "escalation": 46,
     "substitution": 367,
     "person": 111,
@@ -18864,7 +18876,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 3774,
+    "agent": 3788,
     "escalation": 0,
     "substitution": 12,
     "person": 11,
