@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (923-261211023534)",
-   "id": 923,
-   "scope": "app/lib/TeamRunner.php::applies,stallFor,accept, app/lib/QueueReview.php::consolidate",
-   "build_brief": "TeamRunner::applies (privacy step, line ~815): also skip tickets whose source starts with PM_SOURCE (an Unstick ticket gets no privacy check). TeamRunner::stallFor (~1855): also return null for PRIVACY_SOURCE tickets, so a check ticket never gets an Unstick. TeamRunner::accept (~2829): before opening a check ticket, return without one when the ticket's source is PM_SOURCE or PRIVACY_SOURCE (inherits the parent's gate; no new design run). QueueReview::consolidate: when the old ticket is a PM_SOURCE/PRIVACY_SOURCE meta ticket, accept a root-resolving call (walk source '#N)' to the first non-meta ticket) so the PM can fold each chain into its root with Undo (unconsolidate already exists); no new tickets opened for it. The 196-ticket cleanup itself is a PM run of consolidate, not code. Test the apply session adds: tools/queue-review-tests/test_meta_chain.py (a PM-source ticket gets no privacy check, a privacy ticket no stall, chain resolves to root, unconsolidate restores). Follow-up: none.",
-   "n": 6507,
-   "at": "2026-12-11T02:40:53Z"
-  },
-  {
    "session": "PM task call (944-261211023538)",
    "id": 944,
    "scope": "app/lib/Billing.php::trial,pilotTrialWhyNot,chamberGrant,chamberGrantCount, app/lib/Promotions.php, app/admin/tools.php, app/lib/Claims.php",
@@ -4345,7 +4337,15 @@
    "build_brief": "Already set (cited): #526/UsageMeter (#1014 move 5014) keeps the 75% stop, the week's reset, the readings field and the rate-limit signal. Changed on Jason's ruling of 2026-12-11: UsageMeter::report pauses only on a seven_day rate-limit status (rejected, or allowed_warning at or past the stop) or the newest reading at or past the stop within 24 hours; the estimate is labelled and stops nothing. One release: usage-stop-real-signal.zip.",
    "n": 6906,
    "at": "2026-12-11T13:27:19Z"
+  },
+  {
+   "session": "Usage-stop builder (session_01CXLi5i2SNMaqvbEBioeuNP)",
+   "id": 1117,
+   "stage": "building",
+   "note": "Plan is the CEO's order on Jason's ruling; building",
+   "n": 6907,
+   "at": "2026-12-11T13:27:21Z"
   }
  ],
- "last_n": 6906
+ "last_n": 6907
 }
