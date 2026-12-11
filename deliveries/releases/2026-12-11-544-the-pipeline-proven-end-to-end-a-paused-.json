@@ -6,15 +6,15 @@
     "zip": "pipeline-chain-1136-r5.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-11 22:33:55",
     "staged_at": "2026-12-11 22:33:56",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-11 22:36:00",
+    "live_at": "2026-12-11 22:36:01",
     "files": {
         "app/migrations/2026-12-11_reopen_unverified_done.sql": {
             "sha": "6f7ed5cfd646a251db45eb215f8c6333396b07beed331894acec60e22256f17c",
@@ -24,12 +24,16 @@
         "app/lib/GaugeTasks.php": {
             "sha": "36794ae6e2d4f2c137a8ecacb495aa55da99de71b616f24359505fcc2b37147e",
             "size": 114350,
-            "live_was": "d42ac3cbf797d16021604ad914a3c8352a598459d4955e635ce1a2f214943589"
+            "live_was": "d42ac3cbf797d16021604ad914a3c8352a598459d4955e635ce1a2f214943589",
+            "existed": true,
+            "old_sha": "d42ac3cbf797d16021604ad914a3c8352a598459d4955e635ce1a2f214943589"
         },
         "app/lib/QueueReview.php": {
             "sha": "fadfe90461bf8d96e6643e4ef0817d4eaf3e86ed98877fe2a9bd9ae8aad58ba7",
             "size": 60706,
-            "live_was": "9be8ba16ce8511ae131ff9259bd36b85ef5083a7f7a1568079e381eee8a44a3d"
+            "live_was": "9be8ba16ce8511ae131ff9259bd36b85ef5083a7f7a1568079e381eee8a44a3d",
+            "existed": true,
+            "old_sha": "9be8ba16ce8511ae131ff9259bd36b85ef5083a7f7a1568079e381eee8a44a3d"
         }
     },
     "migrations": [
@@ -37,8 +41,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-11T22:33:57+00:00",
+        "where": "live",
+        "at": "2026-12-11T22:36:04+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,24 +50,9 @@
                 "2 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Data changes have a reason",
-                true,
-                "2026-12-11_reopen_unverified_done.sql change rows: #367 (and any Work ticket like it since 2026-12-10) closed on its byte-check alone while its Done when waited on a verify call that never passed; the migration puts it back at Confirmation, open, with a record on the ticket. Undo: the queue's own move closes it again once its verify passes; by hand, (a copy of every table they touch is kept first)"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-11_reopen_unverified_done.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -103,6 +92,36 @@
             "at": "2026-12-11T22:33:57+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-11T22:33:59+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-11T22:35:03+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 22:34 UTC: https://github.com/degraffics/traversence/actions/runs/48890174379."
+        },
+        {
+            "at": "2026-12-11T22:36:00+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (45 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-11T22:36:00+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-11T22:36:01+00:00",
+            "by": 0,
+            "msg": "Published: 2 files, after its 1 migration ran first (2026-12-11_reopen_unverified_done.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-11T22:36:03+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
