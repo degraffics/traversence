@@ -3,14 +3,6 @@
   {
    "session": "PM task call (770-261211023006)",
    "id": 770,
-   "scope": "app/admin/control-console.php::tv_cb_wq_trow,tv_cb_wq_list, app/lib/GaugeTasks.php::sendBrief,auditOpen, app/ui/faq.md",
-   "build_brief": "Live since #406: the Needs Founder fold takes only Resolution tickets in Waiting, one row ('1 of N waiting'), Decide button; this release closes what #201's review left open.\ncontrol-console.php::tv_cb_wq_trow: a Resolution in Brief goes to Backlog (draft) and its row says which brief parts are missing; Needs Founder holds a row only when all brief fields are filled (re-check at read, not only at send).\ncontrol-console.php::tv_cb_wq_list: keep the oldest-only cut after sort; the count in the fold header still shows all waiting; Decide opens the brief.\nGaugeTasks.php::sendBrief: refuse with the named missing fields (four parts, A and B) before the move; no empty brief reaches FounderMail.\nGaugeTasks.php::auditOpen: a Site health finding with no owning area opens its ticket in the Release & QA Engineering Lead's lane (it-manager).\napp/ui/faq.md: update the Needs Founder entry (one at a time, only complete briefs).\nTest: the apply session extends tools/needs-founder-tests/needs.php and test_queue_brief.py (incomplete brief stays out of Needs Founder, 3 waiting shows 1 of 3, Site health finding lands in the Release & QA lane).\nFollow-up: #201's design review itself is the UI/UX reviewer's, not this release.",
-   "n": 6316,
-   "at": "2026-12-11T02:34:53Z"
-  },
-  {
-   "session": "PM task call (770-261211023006)",
-   "id": 770,
    "record": {
     "kind": "start",
     "body": "plan step: files named from the live mirror",
@@ -4271,7 +4263,14 @@
    "goal": "Serves R38 (Jason, 2026-12-03: instant over waiting) and decisions/0182 Settled 1 (every step runs on its event; 5-minute backstop only for what no event reached): our own timed jobs, releases included, fire on events; outside-service jobs stay within each service's limit (CLAUDE.md R38).",
    "n": 6715,
    "at": "2026-12-11T02:51:22Z"
+  },
+  {
+   "session": "PM task call (713-261211025003)",
+   "id": 713,
+   "goal": "Launch gate 2 (decisions/0181 \u00a71 item 2): the new paths pass; protects money on the three buying paths (Shop, plan-buy, Marketplace-buy), sandbox only (0181 \u00a71, 0180 \u00a74.1, R29)",
+   "n": 6716,
+   "at": "2026-12-11T02:51:24Z"
   }
  ],
- "last_n": 6715
+ "last_n": 6716
 }
