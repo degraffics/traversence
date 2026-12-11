@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1082-261211144013)",
-   "id": 1082,
-   "goal": "Protect the live site from a cross-site GET that makes staff block search suggestions (a live harm, not a checklist item): the Tier 4 privacy review (CIO with CTO, decisions/0180 \u00a74) of task #1056, the fix for search.php's ?removed= block with no CSRF (handoffs/audits/wave3-live-check-2026-12-03.md s05; decisions/0063 \u00a73; 0096's CSRF rule: Response::requireCsrf)",
-   "n": 7241,
-   "at": "2026-12-11T14:41:30Z"
-  },
-  {
    "session": "PM task call (1081-261211144012)",
    "id": 1081,
    "goal": "Unstick #917: get the design calls (UI/UX designer's mockup, specialists' review; help plan G4, #628 release 4) live, so the 63 tickets at 'Waiting on design' can move (handoffs/2026-12-10-design-calls-628.md; decisions/0180 \u00a78, DesignGate; R7). An indirect link to the Launch Checklist (R5)",
@@ -4180,7 +4173,18 @@
    },
    "n": 7640,
    "at": "2026-12-11T15:06:58Z"
+  },
+  {
+   "session": "PM task call (733-261211150502)",
+   "id": 733,
+   "record": {
+    "kind": "decision",
+    "body": "the executive over the Release & QA Engineering Lead's lane Tier 4 review: pass \u2014 Prior Ruling Check: R10/R7 (CLAUDE.md; a failed before-and-after check withdraws a release, a fixed build resends with 'replaces'); handoffs/ticket-284-staging-signin.md 'Cause' table records both stops as staging-reach failures (#369 viewer 'socket hang up' on /api/auth/session.php; #380 ops-staff 'Execution context was destroyed'), not access loss; the fix is #284 (signin-reach.test.mjs, tools/piece3-tests/README.md) and handoffs/queue-truth-609/README.md notes 3 unrelated withdrawals; deliveries/releases/2026-12-02-369-* and -380-* show #369 changed only task_seed_10.sql and #380 only GaugeTasks/staging-tables/queue-pull, none touching sign-in. Goal and Done when fit what is set; no new rule or money. Notes for the build: #369 (gate 1 task seed) was never resent (handoffs/design/uiux-manager-handoff-2026-12-03-r4.md:16) so it must be resent with a real change in the zip (queue-truth-609 'resend with identical bytes is never run'); #380's GaugeTasks.php is overlapped by live #494 (r628-queue-advance.zip), so it is likely retired as superseded only after a byte comparison names the live release, else resent from the newest live copy.",
+    "role": "PM task call"
+   },
+   "n": 7641,
+   "at": "2026-12-11T15:07:00Z"
   }
  ],
- "last_n": 7640
+ "last_n": 7641
 }
