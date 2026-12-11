@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (138-261211184147)",
-   "id": 138,
-   "record": {
-    "kind": "end",
-    "body": "answered where and who",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 8703,
-   "at": "2026-12-11T18:43:24Z"
-  },
-  {
    "session": "PM task call (84-261211184144)",
    "id": 84,
    "record": {
@@ -4369,7 +4357,18 @@
    },
    "n": 9102,
    "at": "2026-12-11T18:57:22Z"
+  },
+  {
+   "session": "PM task call (10-261211185624)",
+   "id": 10,
+   "record": {
+    "kind": "question",
+    "body": "The fix is only workers/crawler/crawler.py::load_batch,site_call (site_call turns a 503 into RuntimeError; load_batch re-raises only HTTPError and never sees it; wait 30/90/180 s like GEOFABRIK_WAITS, resend same batch number) with a test under workers/crawler/tests/. It touches no site file (app/, website/, trvgo/) and no tools/ or .github/ file, so queue.py plan refuses any scope. Who decides: the PM/Tier 4 executive to either allow workers/crawler/ as a plan scope (decisions/0182 \u00a72.1-2.2 amendment) or run it as a tools-lane ticket; nothing else is missing.",
+    "role": "PM task call"
+   },
+   "n": 9103,
+   "at": "2026-12-11T18:57:28Z"
   }
  ],
- "last_n": 9102
+ "last_n": 9103
 }
