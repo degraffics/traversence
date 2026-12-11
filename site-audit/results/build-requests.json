@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T16:05:36.074Z",
+ "at": "2026-12-11T16:10:29.547Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -86,7 +86,7 @@
    "what": "Queue truth (#434): its 3 Tier 4 conditions: Undo for approve, R3a never extends a Tier 5 ruling, data_reason exemption stated",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T15:05:03Z",
+   "offered_utc": "2026-12-11T16:10:01Z",
    "at_utc": "2026-12-04T16:41:39Z"
   },
   {
@@ -110,7 +110,7 @@
    "what": "Tier 4 review of task #373: Queue truth (#434): its 3 Tier 4 conditions: Undo for approve, R3a never extends a Tier 5 ruling, data_reason exemption stated",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T15:05:03Z",
+   "offered_utc": "2026-12-11T16:10:01Z",
    "at_utc": "2026-12-09T23:07:14Z"
   },
   {
@@ -222,7 +222,7 @@
    "what": "Diagnose: a step-by-step process in Diagnostics, from one item's dependencies, from the outside in",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T15:05:03Z",
+   "offered_utc": "2026-12-11T16:10:01Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -296,6 +296,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T15:10:03Z",
    "at_utc": "2026-11-24T13:54:18Z"
+  },
+  {
+   "id": 43,
+   "what": "Gemini on the paid tier",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T16:10:01Z",
+   "at_utc": "2026-11-25T01:18:19Z"
   },
   {
    "id": 46,
@@ -426,6 +434,14 @@
    "at_utc": "2026-12-10T08:26:54Z"
   },
   {
+   "id": 822,
+   "what": "An apply call whose send.py is refused only because another session's zip, not live yet, holds the same file is recorded as a failed task call: it counts toward the 2-failure escalation, opens a help request, and nothing retries it when the blocking release goes live.",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T16:10:01Z",
+   "at_utc": "2026-12-10T08:53:12Z"
+  },
+  {
    "id": 191,
    "what": "Launch Checklist: each executive sets its launch items from its role, the board shows the checklist, and every ticket names the item it ticks",
    "owner": "system · Project Manager",
@@ -534,7 +550,7 @@
    "what": "AI credits fail closed and can't be overrun: DB errors, parallel asks and co-owner cover",
    "owner": "system · System Architect",
    "tier": 4,
-   "offered_utc": "2026-12-11T15:07:27Z",
+   "offered_utc": "2026-12-11T16:10:01Z",
    "at_utc": "2026-12-10T08:26:47Z"
   },
   {
@@ -1110,7 +1126,7 @@
    "what": "Tier 4 review of task #772: Unstick task #224: S05: Search ?removed= staff block is a GET with no CSRF",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T15:05:03Z",
+   "offered_utc": "2026-12-11T16:10:01Z",
    "at_utc": "2026-12-11T04:25:04Z"
   },
   {
@@ -1118,7 +1134,7 @@
    "what": "Unstick task #1033: Re-reviews check only what they asked for and what changed (help plan G34)",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T15:05:03Z",
+   "offered_utc": "2026-12-11T16:10:01Z",
    "at_utc": "2026-12-11T04:30:05Z"
   },
   {
@@ -1142,7 +1158,7 @@
    "what": "Unstick task #908: Release #509 (The admin rail's count badges meet 4.5:1 (#903, help plan G14 part 1)) withdrew itself: send its fixed build",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T15:05:03Z",
+   "offered_utc": "2026-12-11T16:10:01Z",
    "at_utc": "2026-12-11T06:45:07Z"
   },
   {
@@ -1314,7 +1330,7 @@
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T15:05:03Z",
+   "offered_utc": "2026-12-11T16:10:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -2113,15 +2129,17 @@
    "stage": "building",
    "tier": null,
    "build_brief": "service-defs.php + OutsideServices.php: gemini card says Paid tier (prepaid balance), drops 'Not called yet'; caps add gemini_balance_usd; keep quota_reset (daily request limits still renew midnight Pacific).\nThresholds.php: new gemini_balance_usd (dollars, default 10, Tier 4 confirms); gemini_daily/per_minute labels drop 'free tier', described as pace limits.\nOperations.php: CAPS['gemini'] gains the balance; usage() adds 'Paid tier: balance used' (money true, unit dollars) from Gemini::monthUsd vs cap, shown on the Ledger.\nGemini.php: MODELS labels/header say paid tier; limits() adds the balance; room() refuses once balance spent (R36); read() records micros from usageMetadata x price constants (verify at ai.google.dev/pricing); new monthUsd(). safe()/refused() logic unchanged (0164 §0.8).\nAiClient.php: provider label 'Gemini (Google AI Studio, paid tier)'; its monthUsd already sums ai_jobs micros.\nTest: apply session adds tools/ test checking register/cap text, balance refusal and micros recording. No prior questions open; real top-ups stay a person's check (R29).",
-   "session": "PM task call (43-261211160503)",
+   "session": "",
    "returned": "Returned to the queue Dec 10, 19:17 UTC: PM task call (43-261210191503) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 43-261211160503 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "accounting-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T15:00:25Z",
+   "offered_utc": "2026-12-11T16:10:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5019,7 +5037,7 @@
    "priority": 2,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T15:05:03Z",
+   "offered_utc": "2026-12-11T16:10:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5242,7 +5260,7 @@
    "priority": 2,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T15:05:03Z",
+   "offered_utc": "2026-12-11T16:10:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6712,7 +6730,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T15:07:27Z",
+   "offered_utc": "2026-12-11T16:10:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -9545,15 +9563,17 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Q answered: QueueDispatch::record's last param ($x) takes ['etype'=>…] (checked by Corrections::check; apply-send-blocked is a TYPE), so the draft's call is valid. TaskCall::blockedZip (new, beside machinery): reads the release zip name from 'held by release <zip>' in a refusal detail, '' if none. TaskCall::outcome: a failed|refused apply/verify call with machinery()==='apply-send-blocked' and a zip files no incident and no help request: it records a 'Task call <call>: waiting on release <zip>' outcome via QueueDispatch::record with ['etype'=>'apply-send-blocked'] and returns 'waiting'; mirror-unreadable and real failures keep their path (failures() skips the typed row, so it never counts toward 2). TaskCall::onReleaseLive (new, beside onLive): for each ticket whose latest outcome says 'waiting on release <zip>' naming the release now Live, calls start(apply) at once (R38); start()'s held() re-check makes a still-held file wait again. ReleaseWatch::onLive: after the Live event, call it in try/catch with error_log, as GaugeTasks:677 does for onLive. Test the apply session adds: tools/pm-task/task-call-test.php cases (blocked outcome: waiting row, failures()==0, no incident or help request; second blocked still not escalated; Live starts apply; a real failure still escalates at 2). Follow-up: the drain's held() path stays as backstop.",
-   "session": "PM task call (822-261211160502)",
+   "session": "",
    "returned": "Returned to the queue Dec 10, 18:57 UTC: PM task call (822-261210185502) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 822-261211160502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T15:00:24Z",
+   "offered_utc": "2026-12-11T16:10:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -15857,7 +15877,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T15:05:03Z",
+   "offered_utc": "2026-12-11T16:10:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -15913,13 +15933,15 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1065-261211160502)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 1065-261211160502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -15946,7 +15968,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -15975,7 +15997,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T15:05:03Z",
+   "offered_utc": "2026-12-11T16:10:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -16157,7 +16179,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16192,7 +16214,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T15:05:03Z",
+   "offered_utc": "2026-12-11T16:10:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -16788,7 +16810,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16821,7 +16843,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -18422,8 +18444,44 @@
    }
   ],
   "untyped": {
-   "count": 1608,
+   "count": 1614,
    "last_day": [
+    {
+     "record": 13373,
+     "ticket": 43,
+     "kind": "incident",
+     "words": "0182: PM task call (43-261211160503) · task #43 · 2026-12-11 16:06 UTC · its check failed or it gave no verdict: no RES…"
+    },
+    {
+     "record": 13372,
+     "ticket": 43,
+     "kind": "outcome",
+     "words": "Task call 43-261211160503: failed · no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-12…"
+    },
+    {
+     "record": 13370,
+     "ticket": 822,
+     "kind": "incident",
+     "words": "0182: PM task call (822-261211160502) · task #822 · 2026-12-11 16:06 UTC · its check failed or it gave no verdict: no R…"
+    },
+    {
+     "record": 13369,
+     "ticket": 822,
+     "kind": "outcome",
+     "words": "Task call 822-261211160502: failed · no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-1…"
+    },
+    {
+     "record": 13367,
+     "ticket": 1065,
+     "kind": "incident",
+     "words": "0182: PM task call (1065-261211160502) · task #1065 · 2026-12-11 16:06 UTC · its check failed or it gave no verdict: no…"
+    },
+    {
+     "record": 13366,
+     "ticket": 1065,
+     "kind": "outcome",
+     "words": "Task call 1065-261211160502: failed · no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-…"
+    },
     {
      "record": 13365,
      "ticket": 862,
@@ -18507,42 +18565,6 @@
      "ticket": 1138,
      "kind": "incident",
      "words": "0182: PM task call (1138-261211155536) · task #1138 · 2026-12-11 15:57 UTC · its check failed or it gave no verdict: no…"
-    },
-    {
-     "record": 13336,
-     "ticket": 1138,
-     "kind": "outcome",
-     "words": "Task call 1138-261211155536: failed · no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-…"
-    },
-    {
-     "record": 13334,
-     "ticket": 733,
-     "kind": "incident",
-     "words": "0182: ticket #733 · task #733 · 2026-12-11 15:56 UTC · A fetched batch answer (Dec 11, 15:50 UTC) not applied: no files…"
-    },
-    {
-     "record": 13333,
-     "ticket": 733,
-     "kind": "incident",
-     "words": "0182: PM task call (733-261211155509) · task #733 · 2026-12-11 15:56 UTC · its check failed or it gave no verdict: no R…"
-    },
-    {
-     "record": 13332,
-     "ticket": 733,
-     "kind": "outcome",
-     "words": "Task call 733-261211155509: failed · no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-1…"
-    },
-    {
-     "record": 13322,
-     "ticket": 754,
-     "kind": "incident",
-     "words": "0182: ticket #754 · task #754 · 2026-12-11 15:55 UTC · No activity for 12.2 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 13321,
-     "ticket": 1014,
-     "kind": "incident",
-     "words": "0182: ticket #1014 · task #1014 · 2026-12-11 15:55 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
     }
    ]
   },
@@ -18568,7 +18590,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5900,
+   "agent": 5903,
    "escalation": 96,
    "substitution": 525,
    "person": 266,
@@ -18682,7 +18704,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 2922,
+    "agent": 2925,
     "escalation": 0,
     "substitution": 11,
     "person": 12,
@@ -18772,7 +18794,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 5612,
+    "agent": 5615,
     "escalation": 46,
     "substitution": 362,
     "person": 108,
@@ -19281,7 +19303,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 2897,
+    "agent": 2900,
     "escalation": 0,
     "substitution": 7,
     "person": 8,
