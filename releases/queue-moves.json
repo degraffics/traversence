@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 1007,
-   "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "n": 8486,
-   "at": "2026-12-11T17:59:09Z"
-  },
-  {
    "id": 1008,
    "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
@@ -3841,7 +3834,15 @@
    },
    "n": 8885,
    "at": "2026-12-11T18:49:40Z"
+  },
+  {
+   "session": "PM task call (686-261211184509)",
+   "id": 686,
+   "scope": "app/lib/TeamRunner.php",
+   "build_brief": "#686 is a Privacy check on #674, itself a check on an Unstick ticket: a chain. Cause: TeamRunner::privacyFor matches the check/unstick tickets' own words and opens a check for a check. Change: TeamRunner::privacyFor returns null when the ticket's source starts with PRIVACY_SOURCE or its words begin 'Privacy and 0066 check for' or 'Unstick task' (a check ticket needs no check; its parent is checked). No page, API or HeldNames change: #674's surfaces show no held name, email, phone or test account. Test the apply session adds: a tools/ test calling privacyFor with a check-ticket row (expects null) and a real nations ticket (still returns areas). Follow-up: the PM withdraws the chained tickets #638..#674.",
+   "n": 8886,
+   "at": "2026-12-11T18:49:41Z"
   }
  ],
- "last_n": 8885
+ "last_n": 8886
 }
