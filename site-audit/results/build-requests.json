@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T14:11:31.770Z",
+ "at": "2026-12-11T14:15:28.744Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -703,6 +703,14 @@
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-11T14:05:04Z",
+   "at_utc": "2026-12-10T08:40:03Z"
+  },
+  {
+   "id": 797,
+   "what": "Unstick task #264: Suggest a change to tools/batch/batch.py: warn or refuse when a job's expected output exceeds its max_tokens",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "",
    "at_utc": "2026-12-10T08:40:03Z"
   },
   {
@@ -8752,11 +8760,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #797: Unstick task #264: Suggest a change to tools/batch/batch.py: warn or refuse when a job's expected output exceeds its max_tokens\nWhy: Stalled 6 days at Planning; it needs a goal, Done when. Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Release & QA Engineering Lead. (source: the Project Manager (stall of task #264))\nGoal: Protect the batch API credit ($50 a month, decisions/0182 Batch line, 0181 line 323): jobs cut off at max_tokens are paid for and wasted (wave 1: 10 cut off, see tools/batch/batch.py thinking-cap comment). Indirect link per R5; no Launch Checklist item is named by its words.\nDone when: tools/batch/batch.py warns or refuses at submit when a job's expected output exceeds its max_tokens (a test in tools/batch/ shows both cases), and the change is Live and synced.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0181 The Jan 1 launch: its gates, its area and the search lock; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (797-261211020509)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:15 UTC: PM task call (797-261211020509) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -11039,7 +11047,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 39 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,277 ms for 250 records (usual 1.7 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
+   "why": "It keeps flapping: raised 40 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,538 ms for 250 records (usual 1.7 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -16992,7 +17000,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -17085,7 +17093,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -17529,6 +17537,39 @@
    ],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 1124,
+   "at_utc": "2026-12-11T14:15:06Z",
+   "gauge": "area:gate-security",
+   "build": "",
+   "item": "Unstick task #1051: Privacy and 0066 check for task #773: Unstick task #226: S09: Tag cards keep serving hidden or held things from cache",
+   "what": "Unstick task #1051: Privacy and 0066 check for task #773: Unstick task #226: S09: Tag cards keep serving hidden or held things from cache",
+   "was": "task",
+   "why": "Stalled 12 hours at Planning; it needs a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
+   "source": "the Project Manager (stall of task #1051)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1124 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -17855,8 +17896,56 @@
    }
   ],
   "untyped": {
-   "count": 1246,
+   "count": 1254,
    "last_day": [
+    {
+     "record": 11539,
+     "ticket": 894,
+     "kind": "incident",
+     "words": "0182: ticket #894 · task #894 · 2026-12-11 14:15 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
+    },
+    {
+     "record": 11537,
+     "ticket": 751,
+     "kind": "incident",
+     "words": "0182: ticket #751 · task #751 · 2026-12-11 14:15 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
+    },
+    {
+     "record": 11535,
+     "ticket": 876,
+     "kind": "incident",
+     "words": "0182: ticket #876 · task #876 · 2026-12-11 14:15 UTC · No activity for 12.3 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 11534,
+     "ticket": 962,
+     "kind": "incident",
+     "words": "0182: ticket #962 · task #962 · 2026-12-11 14:15 UTC · No activity for 12.8 hours at Building (Priority 4: its stall ti…"
+    },
+    {
+     "record": 11533,
+     "ticket": 871,
+     "kind": "incident",
+     "words": "0182: ticket #871 · task #871 · 2026-12-11 14:15 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
+    },
+    {
+     "record": 11532,
+     "ticket": 868,
+     "kind": "incident",
+     "words": "0182: ticket #868 · task #868 · 2026-12-11 14:15 UTC · No activity for 12.3 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 11531,
+     "ticket": 864,
+     "kind": "incident",
+     "words": "0182: ticket #864 · task #864 · 2026-12-11 14:15 UTC · No activity for 12 hours at Building (Priority 4: its stall time…"
+    },
+    {
+     "record": 11530,
+     "ticket": 797,
+     "kind": "incident",
+     "words": "R6: PM task call (797-261211020509) · task #797 · 2026-12-11 14:15 UTC · silent on its claimed ticket since Dec 11, 02:…"
+    },
     {
      "record": 11526,
      "ticket": 779,
@@ -17928,54 +18017,6 @@
      "ticket": 819,
      "kind": "incident",
      "words": "0182: ticket #819 · task #819 · 2026-12-11 14:00 UTC · No activity for 12.8 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 11512,
-     "ticket": 913,
-     "kind": "incident",
-     "words": "R6: PM task call (913-261211015506) · task #913 · 2026-12-11 14:00 UTC · silent on its claimed ticket since Dec 11, 01:…"
-    },
-    {
-     "record": 11511,
-     "ticket": 913,
-     "kind": "incident",
-     "words": "0182: ticket #913 · task #913 · 2026-12-11 14:00 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
-    },
-    {
-     "record": 11508,
-     "ticket": 780,
-     "kind": "incident",
-     "words": "0182: ticket #780 · task #780 · 2026-12-11 13:55 UTC · No activity for 12.9 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 11507,
-     "ticket": 1035,
-     "kind": "incident",
-     "words": "0182: ticket #1035 · task #1035 · 2026-12-11 13:35 UTC · No activity for 13 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 11506,
-     "ticket": 1117,
-     "kind": "incident",
-     "words": "0182: ticket #1117 · task #1117 · 2026-12-11 13:34 UTC · A fetched batch answer (Dec 11, 13:28 UTC) not applied: no fil…"
-    },
-    {
-     "record": 11494,
-     "ticket": 1015,
-     "kind": "incident",
-     "words": "0182: ticket #1015 · task #1015 · 2026-12-11 13:25 UTC · No activity for 12.8 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 11487,
-     "ticket": 716,
-     "kind": "incident",
-     "words": "0182: ticket #716 · task #716 · 2026-12-11 13:15 UTC · No activity for 12.9 hours at Building (Priority 3: its stall ti…"
-    },
-    {
-     "record": 11486,
-     "ticket": 959,
-     "kind": "incident",
-     "words": "0182: ticket #959 · task #959 · 2026-12-11 13:10 UTC · No activity for 12.8 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -18001,7 +18042,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4975,
+   "agent": 4977,
    "escalation": 96,
    "substitution": 520,
    "person": 258,
@@ -18115,7 +18156,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 1997,
+    "agent": 1999,
     "escalation": 0,
     "substitution": 6,
     "person": 4,
@@ -18205,7 +18246,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 4693,
+    "agent": 4695,
     "escalation": 46,
     "substitution": 357,
     "person": 104,
@@ -18705,7 +18746,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 1978,
+    "agent": 1980,
     "escalation": 0,
     "substitution": 2,
     "person": 4,
