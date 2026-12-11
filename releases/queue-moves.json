@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1092-261211150015)",
-   "id": 1092,
-   "record": {
-    "kind": "end",
-    "body": "scope call ended with question",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 7553,
-   "at": "2026-12-11T15:02:31Z"
-  },
-  {
    "session": "PM task call (1075-261211150015)",
    "id": 1075,
    "record": {
@@ -4319,7 +4307,18 @@
    "build_brief": "Prior draft: research/ai-results/ready/fix-security-search-php/f05. Live mirror still has GET ?removed= passing Auth::currentUserId() (api/search.php:68-70).\nwebsite/api/search.php: GET ?removed= always null user id (count only); staff block is POST only (removed/q/rk) with CSRF via SuggestionRemoveGuard, 403 csrf on bad token, still needs canTeach.\napp/lib/SuggestionRemoveGuard.php (new): hash_equals(SESSION csrf_token, X-CSRF-Token header or csrf_token field) as api/blocks.php:35; refuse Sec-Fetch-Site cross-site; DB-free.\nwebsite/js/search-panel.js (suggestion x handler ~1175): sendBeacon GET becomes fetch POST keepalive with token from /api/auth/session.php csrf_token.\nDraft questions: session key csrf_token confirmed; client JS is search-panel.js; null id = visitor count.\nFollow-up: visitor GET count forgeable. Tests (apply session, tools/search-tests/): suggestion-remove-guard-test.php, search-removed-get-test.php. Privacy/0066: no personal or landmark data touched.",
    "n": 7952,
    "at": "2026-12-11T15:27:29Z"
+  },
+  {
+   "session": "PM task call (1030-261211152501)",
+   "id": 1030,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 1030-261211152501: done \u00b7 decisions 0180,0182 attached to #1030; goal and Done when were already written and left unchanged (cost $0.11) (limit five_hour allowed, resets 2026-12-11T17:50:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48813277011",
+    "role": "PM task call"
+   },
+   "n": 7953,
+   "at": "2026-12-11T15:27:32Z"
   }
  ],
- "last_n": 7952
+ "last_n": 7953
 }
