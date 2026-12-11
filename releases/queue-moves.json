@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (81-261211184507)",
-   "id": 81,
-   "scope": "app/lib/Notify.php, website/api/message-paths.php",
-   "build_brief": "Part 1 (site): the checker needs each message kind's real link and words from the site. app/lib/Notify.php::promiseKinds (new, beside kinds()): for every KINDS key (email, push, Pulse row, notice via NOTICE_LEVELS) return kind, channels, audience (guest/member/owner), the link the message really carries (the same url build as send()/deliverPush(), absolute against SITE) and the state words it claims, drawn from BODIES/KINDS; a kind with no link is listed as such, never skipped. website/api/message-paths.php (new, modelled on api/guide-paths.php): GET only, locked by the checks' token (HEALTH_TOKEN), no-store, reads promiseKinds plus the latest real sent rows (comms_messages url/title, public fields only, no person data) and answers {ok, at, kinds:[...]}. Tests: apply session adds tools/path-checker-tests/promise-kinds.php (every KINDS key present, every link resolves to a route in site-audit/pages.md, token required, 401 without). Follow-up, next release (tools-only, not in this scope): tools/page-audit/promise.mjs run from paths.mjs as guest, member and owner (link lands on its named thing, words match state via test accounts and staging only), and send.py/zipcheck blocking a release on a failing message like a page drift; the .github workflow edit waits for Tier 4 review.",
-   "n": 8837,
-   "at": "2026-12-11T18:48:13Z"
-  },
-  {
    "session": "PM task call (47-261211184618)",
    "id": 47,
    "record": {
@@ -4400,7 +4392,19 @@
    },
    "n": 9236,
    "at": "2026-12-11T19:04:18Z"
+  },
+  {
+   "session": "PM task call (1161-261211190300)",
+   "id": 1161,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "Short plain sentences, clear labels, contrast good for dark text on cream and pills, 15-16px type. Minor wording only: 'page list' is understandable to staff."
+   },
+   "n": 9237,
+   "at": "2026-12-11T19:04:20Z"
   }
  ],
- "last_n": 9236
+ "last_n": 9237
 }
