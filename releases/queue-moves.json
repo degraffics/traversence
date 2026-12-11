@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (980-261211023509)",
-   "id": 980,
-   "record": {
-    "kind": "start",
-    "body": "scope call",
-    "role": "PM task call"
-   },
-   "n": 6465,
-   "at": "2026-12-11T02:39:38Z"
-  },
-  {
    "session": "PM task call (770-261211023006)",
    "id": 770,
    "record": {
@@ -4315,7 +4304,15 @@
    },
    "n": 6864,
    "at": "2026-12-11T02:56:59Z"
+  },
+  {
+   "session": "PM task call (991-261211025503)",
+   "id": 991,
+   "scope": "app/lib/ControlAlarms.php::tick, app/lib/Thresholds.php",
+   "build_brief": "Cause (live mirror): booking_remind (15min, logs every run, not QUIET) is the 'joblate:booking_remind' alarm in ControlAlarms::tick: late once now > last start + 15 min + a fixed 5 min; shared-host cron slips past 20 min, raises, clears on next start, reopens the ticket (SystemTickets flapping). Bookings::remind and its script are fine (last runs ok, 0 fails). \nControlAlarms::tick (late block): grace becomes the job's period share instead of fixed 300 s: max(300, period x Thresholds control_late_grace_pct/100), both in the first cand test and the cron-line test; no other alarm changes. Reminder windows are 24 h and 2 h, so a slip under half a period loses nothing.\nThresholds: add control_late_grace_pct (number, default 50, 10-200, %, meaning stated in words) beside control_fix_minutes.\nTest the apply session adds: tools/control-tests/test_job_late_grace.py (15min job started 21 min ago: no alarm; 40 min ago: alarm; 5min job keeps 5 min floor; clears on start).\nFollow-up, not here: if it still flaps after this, move booking_remind off cPanel cron to the Dispatcher routine lane (event-driven, R38).",
+   "n": 6865,
+   "at": "2026-12-11T02:57:01Z"
   }
  ],
- "last_n": 6864
+ "last_n": 6865
 }
