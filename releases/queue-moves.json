@@ -4,17 +4,6 @@
    "session": "PM task call (724-261211020330)",
    "id": 724,
    "record": {
-    "kind": "result",
-    "body": "Tier 4 CFO verdict: pass",
-    "role": "PM task call"
-   },
-   "n": 5452,
-   "at": "2026-12-11T02:05:28Z"
-  },
-  {
-   "session": "PM task call (724-261211020330)",
-   "id": 724,
-   "record": {
     "kind": "end",
     "body": "verdict recorded: pass",
     "role": "PM task call",
@@ -4189,7 +4178,18 @@
    },
    "n": 5851,
    "at": "2026-12-11T02:18:30Z"
+  },
+  {
+   "session": "A0 builder (session_01CXLi5k8qdud8LZoEiUvsqB)",
+   "id": 1014,
+   "record": {
+    "kind": "result",
+    "body": "A0 live as release #526 (caps-usage-1014-2.zip; #525 withdrawn by its before-and-after: Done-when read by non-admin advocates), live 01:52 UTC, Sync 01:54 byte-matched (7 files). (1) Removed, pace only: collect_per_day, collect_per_run, collect_running_max, gate_calls_running_max, draft_collects (retired at 0 in Thresholds; nothing reads them) and draftBatch's one draft a run. Kept: AI cap and 10% reserve (R36), batch credit ceiling, AiClient features' runs a day (each spends the AI cap), outside services' rate limits, draft_wait_min (mirror back-off), draft_max and design_rounds_max (0182 \u00a72.4), draft size limits (context window), task-call turns/minutes (runaway bound), Founder fence, tiers, 0066. Flagged: gate calls once a day per kind (a repeat guard; Suggest a change to 0182: once per change of the ticket's records). (2) UsageMeter: task-call outcome costs + session hand-off costs since the week's start \u00f7 $/% from Jason's 38% reading (2026-12-10 23:15 UTC); second signal: a run's rate-limit status (outcome.py). Stop at Thresholds claude_week_stop_pct 75: TaskCall::start starts nothing until the reset; running calls finish. Week resets Wed 01:00 UTC (Jason's Tue 6 pm Phoenix), a setting. Gauge: Thresholds & gates \u2192 Claude this week, with the reading field; health.php claude_week. Handoff: handoffs/2026-12-11-a0-caps-usage-1014.md.",
+    "role": "A0 builder"
+   },
+   "n": 5852,
+   "at": "2026-12-11T02:18:33Z"
   }
  ],
- "last_n": 5851
+ "last_n": 5852
 }
