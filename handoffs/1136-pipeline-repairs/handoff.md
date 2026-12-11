@@ -3,7 +3,17 @@
 State: **built and tested, nothing sent, nothing live, nothing in `main`.** Everything is on the branch
 `claude/pipeline-repairs-1136`.
 
-## What blocks the send
+## Outcome (2026-12-11, 18:41 UTC)
+
+**Live and byte-checked.** The CEO released #735's and #887's claims on Jason's order at 18:31; the mirror was still
+d8052a1, so nothing needed rebuilding. The bench was re-run green (the nine #1136 tests; pytest 141), then
+`pipeline-repairs-1136.zip` was sent (PR #2244). It went live at 18:40 UTC (release #537: staging checks and the
+before-and-after check passed, and its migration ran first). All 11 lib files in Sync 18:41 UTC (`be5f376`) byte-match the
+zip; migrations aren't mirrored. The claims are returned and #1136 is at Confirmation. Next: confirm the Done when on live
+(step 4 above). #735's and #887's zips are now stale against these files: they must be rebuilt on the live copy before
+they're sent (the zip check blocks them as they are).
+
+## What blocked the send (resolved)
 
 `zipcheck.py` blocks the zip on two other zips that are on branches and not live:
 
@@ -74,3 +84,8 @@ migration ran twice.
 - A data-changing migration still waits for the Founder in code though R5 says it goes live on its checks.
 - The account's 5-hour usage limit stopped three drafting agents for two hours; drafting in parallel sessions spends
   that window fast.
+- `expedite.php` needs the governance repo passed as a second build folder (it runs `queue.py` from there); with only
+  `build/` it reports one failure, "not run".
+- A delivery record left pending on an unmerged branch didn't block the zip check here once the claims were released.
+  The claim was what blocked it, so releasing a dead call's claims clears the way (G33).
+
