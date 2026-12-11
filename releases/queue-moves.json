@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (726-261211020004)",
-   "id": 726,
-   "adrs": [
-    "0133",
-    "0154",
-    "0180"
-   ],
-   "n": 5405,
-   "at": "2026-12-11T02:03:47Z"
-  },
-  {
    "session": "PM task call (735-261211020009)",
    "id": 735,
    "record": {
@@ -4175,7 +4164,15 @@
    "done_when": "The Find it and guide drafts job (guide_finds_tick, every 15 min, Scheduler::JOBS) starts on schedule; its alarm (admin/config/control#cb-alarm-3855) clears and is not raised again for a day, so it closes by itself (0171 \u00a77 note); the daily report's Alarms shows it recovered.",
    "n": 5804,
    "at": "2026-12-11T02:17:10Z"
+  },
+  {
+   "session": "PM task call (957-261211021532)",
+   "id": 957,
+   "scope": "app/admin/control-console.php::tv_cb_wq_trow,tv_cb_wq_list, website/js/admin-control.js::wqtRow,wqtLoad,wqtInit, app/ui/faq.md",
+   "build_brief": "control-console.php::tv_cb_wq_trow,tv_cb_wq_list: the row already carries at (created, ISO) and sort.age (created epoch); add row isNew (at within 24h, server side) and let tv_cb_wq_list take sort key entered as an alias of age (newest = dir desc; add to the allowed list at its sortKey check). admin-control.js::wqtRow,wqtLoad,wqtInit: WQ_COLS gains sortable Entered (key entered) painted by wqAge/TvTime.fmt in the viewer's zone (R27); wqtRow adds a New badge beside the title when r.isNew; wqtLoad (reloaded within a minute by the existing refresh) compares ids with localStorage tv-wq-seen and TvAsk.say 'N new tickets entered' with a Sort by newest action; first visit only records the ids, no notice. Phone 390: card shows 'Entered <time>' in .wq-cm plus the badge, no sideways scroll. app/ui/faq.md: entry on the New badge, Entered time and Sort by newest. Test (apply session adds, under tools/): a PHP test that sort=entered orders newest first and isNew flips at 24h, plus a 1280/390 browser check. No follow-up: one endpoint, one release.",
+   "n": 5805,
+   "at": "2026-12-11T02:17:12Z"
   }
  ],
- "last_n": 5804
+ "last_n": 5805
 }
