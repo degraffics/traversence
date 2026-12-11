@@ -1,14 +1,6 @@
 {
- "at": "2026-12-11T18:59:38.778Z",
+ "at": "2026-12-11T19:01:02.607Z",
  "ready_to_run": [
-  {
-   "id": 47,
-   "what": "M3's first fix: the order tests green again",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-11T18:15:03Z",
-   "at_utc": "2026-11-25T01:18:19Z"
-  },
   {
    "id": 51,
    "what": "Audit cron callers of Access::can() (it returns true with no staff session)",
@@ -16,14 +8,6 @@
    "tier": 2,
    "offered_utc": "2026-12-11T18:40:01Z",
    "at_utc": "2026-11-25T17:57:21Z"
-  },
-  {
-   "id": 81,
-   "what": "The promise check: every outbound message kind tested in the path checker, its link landing on exactly what it names and its words matching the real state, a failing message blocks its release",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-11T18:41:43Z",
-   "at_utc": "2026-11-28T15:00:08Z"
   },
   {
    "id": 82,
@@ -142,7 +126,7 @@
    "what": "The path checker signs in, covers the new launch paths and checks every outbound message",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "",
+   "offered_utc": "2026-12-11T19:00:02Z",
    "at_utc": "2026-12-10T08:26:39Z"
   },
   {
@@ -304,14 +288,6 @@
    "tier": null,
    "offered_utc": "2026-12-11T18:15:03Z",
    "at_utc": "2026-11-24T12:56:42Z"
-  },
-  {
-   "id": 41,
-   "what": "Your cleanup, visual fixes, purge lists",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-11T18:25:02Z",
-   "at_utc": "2026-11-24T13:54:18Z"
   },
   {
    "id": 43,
@@ -512,14 +488,6 @@
    "tier": null,
    "offered_utc": "2026-12-11T18:48:33Z",
    "at_utc": "2026-12-03T20:25:20Z"
-  },
-  {
-   "id": 273,
-   "what": "Suggest a change to 0180: mark the 32-role appendix superseded by G1 (V12)",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-11T18:15:03Z",
-   "at_utc": "2026-12-03T20:50:17Z"
   },
   {
    "id": 603,
@@ -950,7 +918,7 @@
    "what": "Unstick task #696: One roster and one escalation line: 0180 G1 and 0179 read right in docs, code lanes and the CEO's answers",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T17:55:02Z",
+   "offered_utc": "2026-12-11T19:00:02Z",
    "at_utc": "2026-12-10T20:40:23Z"
   },
   {
@@ -1280,14 +1248,6 @@
    "tier": null,
    "offered_utc": "2026-12-11T17:50:01Z",
    "at_utc": "2026-12-11T15:35:24Z"
-  },
-  {
-   "id": 1165,
-   "what": "Tier 4 review of task #603: Collect the 22 paid batch answers with task calls held: (1) register the pm_task_calls switch (TaskCall::SWITCH) on System Configuration → Switches, set Off, so task calls can be stopped; (2) data fix",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "",
-   "at_utc": "2026-12-11T18:53:02Z"
   }
  ],
  "requests": [
@@ -1522,8 +1482,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task\nWhy: W1 run #2148 (2026-11-24): foursquare_bulk failed on one 503 after an hour of loading, loads-reply makes a resent batch harmless (source: scope doc 2026-11-24 · note: Foursquare run #2148 · docs: W1 run #2148: handoffs/control-board-2026-11-24.md, handoffs/loads-reply.md)\nGoal: A batch answered 503 retries after a pause\nIn scope: W1 loads\nDone when: No whole-task failure from one 503",
-   "session": "PM task call (10-261211185755)",
-   "returned": "Returned to the queue Dec 11, 18:57 UTC: PM task call (10-261211185624) was silent on it.",
+   "session": "PM task call (10-261211190019)",
+   "returned": "Returned to the queue Dec 11, 18:59 UTC: PM task call (10-261211185755) was silent on it.",
    "help": [],
    "lane": "",
    "ready": false,
@@ -2174,11 +2134,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Only two list items touch site files; the rest are Jason's steps (S3 bucket, AWS key, .env, GitHub branches, _moved_* drop needing his OK, Control Board name lists) or need their own tickets. 1) website/user/api/notices.php: delete it through the sync's delete path; git grep on the mirror finds no caller (only itself). 2) website/admin/settings.php: remove the 'Default place' row (line ~164, DEFAULT_GEO_HUB_SLUG) if grep of app/ and website/ shows nothing else reads that env; otherwise keep it and record why. Follow-ups, not in this release: tickets for the _moved_npi_orgs/_moved_irs_orgs drop (migration, Jason's OK, none in code), S3 bucket purge/AWS key narrowing, merged-branch cleanup, unused-names list. Visual fixes list is done (#153,#158,#159). Test the apply session adds: a test under tools/ asserting notices.php is gone and no file references it, and the settings page has no Default place row.",
-   "session": "",
+   "session": "PM task call (41-261211190006)",
    "returned": "Returned to the queue Dec 11, 18:50 UTC: PM task call (41-261211184629) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -2271,11 +2231,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #47: M3's first fix: the order tests green again\nWhy: m1, collect-balance, complete-owed and m1b's vendor-bill steps fail the same way on the live files (source: handoffs/order-management-m2.md (\"M3's first fix\", Final hand-off))\nGoal: Every suite in tools/order-tests passes on the live files\nIn scope: The harness schema brought to the live tables, each seed clear on what it counts\nDone when: Every order suite green\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line",
-   "session": "",
+   "session": "PM task call (47-261211190019)",
    "returned": "Returned to the queue Dec 11, 18:50 UTC: PM task call (47-261211184618) was silent on it.",
    "help": [],
    "lane": "customer-service-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -2538,11 +2498,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Part 1 (site): the checker needs each message kind's real link and words from the site. app/lib/Notify.php::promiseKinds (new, beside kinds()): for every KINDS key (email, push, Pulse row, notice via NOTICE_LEVELS) return kind, channels, audience (guest/member/owner), the link the message really carries (the same url build as send()/deliverPush(), absolute against SITE) and the state words it claims, drawn from BODIES/KINDS; a kind with no link is listed as such, never skipped. website/api/message-paths.php (new, modelled on api/guide-paths.php): GET only, locked by the checks' token (HEALTH_TOKEN), no-store, reads promiseKinds plus the latest real sent rows (comms_messages url/title, public fields only, no person data) and answers {ok, at, kinds:[...]}. Tests: apply session adds tools/path-checker-tests/promise-kinds.php (every KINDS key present, every link resolves to a route in site-audit/pages.md, token required, 401 without). Follow-up, next release (tools-only, not in this scope): tools/page-audit/promise.mjs run from paths.mjs as guest, member and owner (link lands on its named thing, words match state via test accounts and staging only), and send.py/zipcheck blocking a release on a failing message like a page drift; the .github workflow edit waits for Tier 4 review.",
-   "session": "",
+   "session": "PM task call (81-261211190025)",
    "returned": "Returned to the queue Dec 11, 18:48 UTC: PM task call (81-261211184507) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4911,8 +4871,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (263-261211185835)",
-   "returned": "Returned to the queue Dec 11, 18:58 UTC: PM task call (263-261211185712) was silent on it.",
+   "session": "PM task call (263-261211190058)",
+   "returned": "Returned to the queue Dec 11, 19:00 UTC: PM task call (263-261211185835) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -5002,13 +4962,13 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #273: Suggest a change to 0180: mark the 32-role appendix superseded by G1 (V12)\nWhy: Incident follow-up (Jason ~20:50 UTC: 'This was a violation in accuracy'; the CEO read 0180's role table as current and missed G1). R0 system-knowledge fix: an inline marker so no reader takes the table as current. Tier 1 wording; no rule changes (G1 is Jason's Tier 5 ruling of 2026-12-02). (source: 0180 G1 note (2026-12-03); CLAUDE.md R0, R20 (Tiers 1-2 publish alone))\nGoal: Stop a live harm: a reader taking 0180's 32-role appendix as current (the CEO did, 2026-12-03) when V12's 36 roles are the roster of record; R0 system-knowledge fix, Tier 1 wording, no rule change (0180 G1 note, 2026-12-03; R5 live harm)\nDone when: decisions/0180.md's appendix heading 'The 32 roles mapped to today's roster' carries an inline note marking it superseded by G1 (V12) and pointing to the V12 roster map (present at line 194); nothing else in 0180 changes.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "",
+   "session": "PM task call (273-261211190006)",
    "returned": "Returned to the queue Dec 11, 18:51 UTC: PM task call (273-261211184727) was silent on it.",
    "help": [
     "Help request: task call 273-261211184727 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5157,8 +5117,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (280-261211185830)",
-   "returned": "Returned to the queue Dec 11, 18:57 UTC: PM task call (280-261211185615) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 18:59 UTC: PM task call (280-261211185830) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -5815,8 +5775,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #687: Privacy and 0066 check for task #675: Unstick task #665: Privacy and 0066 check for task #659: Unstick task #647: Privacy and 0066 check for task #639: Unstick task #635: Privacy and 0066 check for\nWhy: Check before it ships: No held name (decisions/0066; HeldNames, /api/held-hashes.php) is shown, sent, logged or cached on any surface listed; No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen (source: the Privacy Guards (privacy check of task #675))\nGoal: Protects against a live harm (R5): a held nation name (decisions/0066) or a personal detail reaching a public page, API answer or log; source: the Privacy Guards check of task #675, decisions/0179 (urgent fixes still honour 0066 and the privacy guardrails)\nDone when: On each surface listed on task #675, the page, its API answer and its page source show no held name (HeldNames, /api/held-hashes.php) and no email, phone number or test account; the check's result is recorded on the ticket.\nDecisions: 0066 Public data, the Discovery funnel, and expansion that grows on its own; 0179 Publish authority and escalation: what the team finishes alone, and what comes to Jason; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
-   "session": "PM task call (687-261211185753)",
-   "returned": "Returned to the queue Dec 11, 18:57 UTC: PM task call (687-261211185616) was silent on it.",
+   "session": "PM task call (687-261211190007)",
+   "returned": "Returned to the queue Dec 11, 18:59 UTC: PM task call (687-261211185753) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -5846,8 +5806,8 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "",
-   "session": "PM task call (688-261211185833)",
-   "returned": "Returned to the queue Dec 11, 18:58 UTC: PM task call (688-261211185716) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 19:00 UTC: PM task call (688-261211185833) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -6257,7 +6217,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-11T19:00:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -10233,7 +10193,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 11, 5:15 PM UTC · last started Dec 11, 5:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4012. Opened by t",
+   "why": "It stays down: open since Dec 11, 19:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads is late (due Dec 11, 6:45 PM UTC · last started Dec 11, 6:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4030. Opened",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10338,7 +10298,7 @@
    "item": "Alarm: Businesses' domains keeps flapping",
    "what": "Alarm: Businesses' domains keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 18:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Businesses' domains is late (due Dec 11, 6:15 PM UTC · last started Dec 11, 6:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4022. Opened by ",
+   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Businesses' domains is late (due Dec 11, 6:15 PM UTC · last started Dec 11, 6:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4022. Opened by the s",
    "source": "The system: an alarm (joblate:domains_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10373,7 +10333,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 11, 5:15 PM UTC · last started Dec 11, 5:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4013. Opened by the sys",
+   "why": "It stays down: open since Dec 11, 19:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 11, 6:45 PM UTC · last started Dec 11, 6:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4031. Opened by th",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10597,7 +10557,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 11, 5:15 PM UTC · last started Dec 11, 5:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4011. Opened by t",
+   "why": "It stays down: open since Dec 11, 19:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 11, 6:45 PM UTC · last started Dec 11, 6:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4029. Opene",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10709,7 +10669,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 18:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 11, 6:15 PM UTC · last started Dec 11, 6:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4026. Opened by ",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 11, 6:15 PM UTC · last started Dec 11, 6:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4026. Opened by the s",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -11407,7 +11367,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 29 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (5,677 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4021. Opened by the syst",
+   "why": "It keeps flapping: raised 28 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (5,677 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4021. Opened by the syst",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12979,7 +12939,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T17:55:02Z",
+   "offered_utc": "2026-12-11T19:00:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -17328,7 +17288,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 18:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (1 outside call(s) failed in the last hour (timeout 1); 1 of them the host running out of threads; 0 overlapping job run…). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher)",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Bluehost: the account hit a resource limit (1 outside call(s) failed in the last hour (timeout 1); 1 of them the host running out of threads; 0 overlapping job run…). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -17495,7 +17455,7 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1161-261211185947)",
    "returned": "Returned to the queue Dec 11, 18:59 UTC: PM task call (1161-261211185718) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -17503,7 +17463,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8) · Still missing in its conversation: What should happen instead of what you see now",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390: no sideways scroll, cards edge to edge, SVG icons, all states drawn. Change: the 'Blocked' pill o…, a new mockup with the changes the Editor (26) asked for: Plain words: replace 'live manifest' with 'the live site's page list', 'fallback page' with 'a different page', and 'Do…, ",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -17570,7 +17530,7 @@
    "tier": 2,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 18:59 UTC: PM task call (1163-261211185754) was silent on it.",
+   "returned": "Returned to the queue Dec 11, 19:01 UTC: PM task call (1163-261211185951) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -17633,15 +17593,44 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1165-261211190018)",
    "returned": "Returned to the queue Dec 11, 18:55 UTC: PM task call (1165-261211185302) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
+   "design_due": [],
+   "offered_utc": "2026-12-11T19:00:02Z",
+   "late": false
+  },
+  {
+   "id": 1166,
+   "at_utc": "2026-12-11T19:00:30Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Unstick task #1155: Alarm: Bluehost stays down",
+   "what": "Unstick task #1155: Alarm: Bluehost stays down",
+   "was": "task",
+   "why": "Stalled 1 hour at Planning; it needs a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
+   "source": "the Project Manager (stall of task #1155)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "PM task call (1166-261211190030)",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -17987,8 +17976,56 @@
    }
   ],
   "untyped": {
-   "count": 1574,
+   "count": 1582,
    "last_day": [
+    {
+     "record": 14635,
+     "ticket": 1163,
+     "kind": "incident",
+     "words": "R6: PM task call (1163-261211185951) · task #1163 · 2026-12-11 19:01 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 14626,
+     "ticket": 688,
+     "kind": "incident",
+     "words": "R6: PM task call (688-261211185833) · task #688 · 2026-12-11 19:00 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 14621,
+     "ticket": 81,
+     "kind": "incident",
+     "words": "0182: ticket #81 · task #81 · 2026-12-11 19:00 UTC · A fetched batch answer (Dec 11, 18:51 UTC) not applied: no files o…"
+    },
+    {
+     "record": 14614,
+     "ticket": 263,
+     "kind": "incident",
+     "words": "R6: PM task call (263-261211185835) · task #263 · 2026-12-11 19:00 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 14601,
+     "ticket": 41,
+     "kind": "incident",
+     "words": "0182: ticket #41 · task #41 · 2026-12-11 19:00 UTC · A fetched batch answer (Dec 11, 18:51 UTC) not applied: no files o…"
+    },
+    {
+     "record": 14596,
+     "ticket": 280,
+     "kind": "incident",
+     "words": "R6: PM task call (280-261211185830) · task #280 · 2026-12-11 18:59 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 14584,
+     "ticket": 10,
+     "kind": "incident",
+     "words": "R6: PM task call (10-261211185755) · task #10 · 2026-12-11 18:59 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 14576,
+     "ticket": 687,
+     "kind": "incident",
+     "words": "R6: PM task call (687-261211185753) · task #687 · 2026-12-11 18:59 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 14564,
      "ticket": 1163,
@@ -18060,54 +18097,6 @@
      "ticket": 260,
      "kind": "incident",
      "words": "R6: PM task call (260-261211185348) · task #260 · 2026-12-11 18:56 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14470,
-     "ticket": 688,
-     "kind": "incident",
-     "words": "R6: PM task call (688-261211185155) · task #688 · 2026-12-11 18:56 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14466,
-     "ticket": 89,
-     "kind": "incident",
-     "words": "0182: PM task call (89-261211185139) · task #89 · 2026-12-11 18:56 UTC · its check failed or it gave no verdict: the se…"
-    },
-    {
-     "record": 14464,
-     "ticket": 89,
-     "kind": "outcome",
-     "words": "Task call 89-261211185139: failed · the session said pass but named no zip on the ticket (queue.py release): nothing re…"
-    },
-    {
-     "record": 14459,
-     "ticket": 1159,
-     "kind": "incident",
-     "words": "R6: PM task call (1159-261211185438) · task #1159 · 2026-12-11 18:56 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 14449,
-     "ticket": 700,
-     "kind": "incident",
-     "words": "R6: PM task call (700-261211185328) · task #700 · 2026-12-11 18:56 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14438,
-     "ticket": 263,
-     "kind": "incident",
-     "words": "R6: PM task call (263-261211185214) · task #263 · 2026-12-11 18:56 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14424,
-     "ticket": 1165,
-     "kind": "incident",
-     "words": "R6: PM task call (1165-261211185302) · task #1165 · 2026-12-11 18:55 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 14411,
-     "ticket": 10,
-     "kind": "incident",
-     "words": "R6: PM task call (10-261211185034) · task #10 · 2026-12-11 18:55 UTC · claim held after the session ended · evidence: h…"
     }
    ]
   },
@@ -18134,13 +18123,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 6561,
+   "agent": 6601,
    "escalation": 96,
    "substitution": 528,
    "person": 267,
    "governance": 122
   },
-  "agent_share": 0.913,
+  "agent_share": 0.914,
   "days": [
    {
     "day": "2026-11-28",
@@ -18248,7 +18237,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 3583,
+    "agent": 3623,
     "escalation": 0,
     "substitution": 14,
     "person": 13,
@@ -18338,7 +18327,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6198,
+    "agent": 6238,
     "escalation": 46,
     "substitution": 365,
     "person": 109,
@@ -18847,7 +18836,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 3483,
+    "agent": 3523,
     "escalation": 0,
     "substitution": 10,
     "person": 9,
