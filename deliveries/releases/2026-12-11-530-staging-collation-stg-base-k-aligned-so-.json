@@ -6,20 +6,22 @@
     "zip": "staging-collation-372.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-11 15:13:50",
     "staged_at": "2026-12-11 15:13:52",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-11 15:17:06",
+    "live_at": "2026-12-11 15:17:06",
     "files": {
         "app/lib/StagingSync.php": {
             "sha": "8335df1a7a4f0dc93483db5738c39fc6bd9805b8fb6bb4174c477da3d6a37c63",
             "size": 45525,
-            "live_was": "4df6f34e98d50cb7de5e603d2ac33dcc535b6a077922f73e2e66f2c66b96ff42"
+            "live_was": "4df6f34e98d50cb7de5e603d2ac33dcc535b6a077922f73e2e66f2c66b96ff42",
+            "existed": true,
+            "old_sha": "4df6f34e98d50cb7de5e603d2ac33dcc535b6a077922f73e2e66f2c66b96ff42"
         },
         "app/migrations/2026-12-09_staging_collation.sql": {
             "sha": "1c78a457830441d739266f52bf4183c49a564e7f535f57bd5458e1c149cce0ba",
@@ -32,8 +34,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-11T15:13:52+00:00",
+        "where": "live",
+        "at": "2026-12-11T15:17:10+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,19 +43,9 @@
                 "1 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-09_staging_collation.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -93,6 +85,36 @@
             "at": "2026-12-11T15:13:52+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-11T15:13:54+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the advocates look again now (the before-and-after check)."
+        },
+        {
+            "at": "2026-12-11T15:16:02+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 15:13 UTC: https://github.com/degraffics/traversence/actions/runs/48811166499."
+        },
+        {
+            "at": "2026-12-11T15:17:06+00:00",
+            "by": 0,
+            "msg": "The before-and-after check: passed."
+        },
+        {
+            "at": "2026-12-11T15:17:06+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-11T15:17:06+00:00",
+            "by": 0,
+            "msg": "Published: 1 files, after its 1 migration ran first (2026-12-09_staging_collation.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-11T15:17:09+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
