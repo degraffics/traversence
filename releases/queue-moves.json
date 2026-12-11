@@ -3,14 +3,6 @@
   {
    "session": "PM task call (735-261211023005)",
    "id": 735,
-   "scope": "app/lib/GaugeTasks.php, app/lib/PmCommand.php, app/lib/QueueDispatch.php, app/admin/control-console.php",
-   "build_brief": "GaugeTasks.php::queue: 'working' only for a live session claim, or a named person whose last event (QueueTruth::lastActivity) is inside PmCommand::stallMinutes (P1 1h, P2 4h, else 12h); a stale claim shows Open/Stalled, never Working. QueueDispatch.php::sweep,scope: when a gap is filled (goal/Done when/ADR/owner) re-run scope and rewrite or clear the stored hold 'Still missing' text (holdOf reads the old move's why). PmCommand.php::reconcile: one open stall flag per ticket per stall period; before INSERT, skip if a stall flag was raised since last activity; collapse older repeats by setting cleared_at on duplicate open rows (no new incident). control-console.php: Active now fold and Working count read the same state (the _state/counts around lines 1806, 2039). Test (apply session adds, under tools/): one test per Done-when clause: worker-less ticket not Working; filled gap clears hold text; repeated reconcile leaves one stall flag. Follow-up: none; #609 already did the Working rule's first part, so the change is narrowing it.",
-   "n": 6300,
-   "at": "2026-12-11T02:34:28Z"
-  },
-  {
-   "session": "PM task call (735-261211023005)",
-   "id": 735,
    "record": {
     "kind": "files",
     "body": "app/lib/GaugeTasks.php, app/lib/PmCommand.php, app/lib/QueueDispatch.php, app/admin/control-console.php",
@@ -4275,7 +4267,19 @@
    },
    "n": 6699,
    "at": "2026-12-11T02:50:50Z"
+  },
+  {
+   "session": "PM task call (1052-261211024904)",
+   "id": 1052,
+   "design": {
+    "kind": "review",
+    "role": "cognitive-load",
+    "verdict": "changes",
+    "note": "Failure card has four things saying the same: red bars, legend, six missed-hour pills, and a note. Drop the pill list (the bar titles carry the hours) or keep only the pills and drop the chart; keep one clear action (Check and clear)."
+   },
+   "n": 6700,
+   "at": "2026-12-11T02:50:53Z"
   }
  ],
- "last_n": 6699
+ "last_n": 6700
 }
