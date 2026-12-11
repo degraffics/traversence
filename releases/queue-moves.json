@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1029-261211023510)",
-   "id": 1029,
-   "record": {
-    "kind": "question",
-    "body": "Which Launch Checklist item does #138 (the weekly ladder report) tick, and who confirms whether the report touches the privacy area at all? Not set in decisions/0181; the Project Manager decides.",
-    "role": "PM task call"
-   },
-   "n": 6501,
-   "at": "2026-12-11T02:40:43Z"
-  },
-  {
    "session": "PM task call (857-261211023534)",
    "id": 857,
    "record": {
@@ -4347,7 +4336,24 @@
    },
    "n": 6900,
    "at": "2026-12-11T03:50:11Z"
+  },
+  {
+   "session": "Usage-stop builder (session_01CXLi5i2SNMaqvbEBioeuNP)",
+   "new": {
+    "gauge": "area:records",
+    "what": "The weekly Claude stop acts only on a real signal: a call's rate-limit status or Jason's own reading, never the estimate",
+    "why": "Jason, 2026-12-11 (Tier 5): \"current usage is at 45% so an arbitrary pause on something that was not actual got it fired\". His real reading at 13:05 UTC: this week 48%, resets Tuesday 6:00 PM (Phoenix). #526's UsageMeter estimated the week past 75% and TaskCall::start has started nothing since about 02:58 UTC.",
+    "source": "The CEO's order on Jason's ruling of 2026-12-11; release #526 (UsageMeter), #1014",
+    "goal": "A live harm: every agent task call has been paused since about 02:58 UTC on an estimate (the agent pipeline plan of 2026-12-11: agents working correctly)",
+    "goal_words": "A live harm: every agent task call has been paused since about 02:58 UTC on an estimate (the agent pipeline plan of 2026-12-11: agents working correctly)",
+    "level": "critical",
+    "asked_by": "Jason",
+    "done_when": "The estimate alone never stops a call; Jason's reading of 75% or more entered within 24 hours stops; a call's rejected rate limit (or allowed_warning past the stop) stops; at 48% a task call starts; queue-moves shows a new Task call started after the release is Live"
+   },
+   "take": true,
+   "n": 6901,
+   "at": "2026-12-11T13:23:08Z"
   }
  ],
- "last_n": 6900
+ "last_n": 6901
 }
