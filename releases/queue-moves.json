@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (815-261211001305)",
-   "id": 815,
-   "record": {
-    "kind": "end",
-    "body": "mockup recorded",
-    "role": "PM task call",
-    "cost_usd": 0.6
-   },
-   "n": 4639,
-   "at": "2026-12-11T00:15:23Z"
-  },
-  {
    "session": "PM task call (959-261211001502)",
    "id": 959,
    "record": {
@@ -4330,7 +4318,18 @@
    },
    "n": 5038,
    "at": "2026-12-11T01:22:14Z"
+  },
+  {
+   "session": "Diagnostic builder",
+   "id": 1014,
+   "record": {
+    "kind": "decision",
+    "body": "Cause (verified on live records): AiClient pm_draft's default of 20 runs a day (counted on the server's date, UTC-7). Its 20th run was fast-864 at 13:40 UTC on 2026-12-10 (ai_jobs ids 5957-6039). After that, AiClient::allow refused the fast lane and TeamRunner::draftBatch silently sent every draft to the Batch API (ai_batches 127-153). Drafting went on, but slowly, with no 'Fast draft' records. The GitHub 504 failed only that one save and left no hold. Fix: release #524 (fastlane-1014.zip), live and byte-identical in Sync 2026-12-11 01:07 UTC. pm_draft has no runs-a-day default (the AI cap and its reserve bound it), and a batch fallback now records 'Drafted by batch, not the fast lane: <why>' on the ticket. Tests: fastlane_test 24/24 (the 2 new cases fail before the fix). Handoff: handoffs/2026-12-11-fastlane-1014.md",
+    "role": "Diagnostic builder"
+   },
+   "n": 5039,
+   "at": "2026-12-11T01:23:03Z"
   }
  ],
- "last_n": 5038
+ "last_n": 5039
 }
