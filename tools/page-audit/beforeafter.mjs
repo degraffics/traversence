@@ -377,6 +377,10 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
   // made the dashboard Inbox's new Visitor row drift on /admin/). With no pages named, a drawer still turns them on everywhere
   const stateDrawn = !Array.isArray(exp.files) || (exp.files.some(f => STATE_DRAWERS.test(f)) && !(exp.pages || []).length);
   const held = new Set(exp.held?.hashes || []); const heldUnread = !!exp.held?.error;
+  // A7 (Jason's ruling, 2026-12-11, #1014 move 6005): the visitor-facing views (public, member, business; never /admin) its after look
+  // changed; a view the release reaches that couldn't be compared counts too (unknown is never "none"). An agent's release with any holds
+  // on staging for the Design reviewer and its Tier 4 executive (Releases::agentGate); none publishes on its checks.
+  const visitor = new Set(), visCompared = new Set(); const seeVis = f => { if (kindOf(f.url) !== 'admin') visitor.add(key(f)); };
   const blocks = [], notes = [], far = [], tickets = [];   // tickets: a page skipped 3 releases in a row (the CTO's Tier 4)   // far: the slow pages reached only through a shared file, for the release's card
   if (heldUnread) notes.push('0066 not checked: the held names couldn\'t be read (' + String(exp.held.error).slice(0, 120) + ')');
   else if (!exp.held) notes.push('0066: no held names given to this run (held.json)');
@@ -465,8 +469,10 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
     const own = f.who.toLowerCase(); const was = new Set(b.ba?.canaries || []);
     for (const c of f.ba?.canaries || []) if (c !== own && !was.has(c)) block('access', f, `Another account's email shows (check+${c}@)`, '', 'check+' + c + '@');
     if (held.size) { const was0 = heldIn(b.ba?.words ?? b.ba?.text ?? '', held, heldKey); for (const h of heldIn(f.ba?.words ?? f.ba?.text ?? '', held, heldKey)) if (!was0.has(h)) block('access', f, '0066: a name the site holds back shows (held ' + h.slice(0, 8) + ')', '', 'held ' + h.slice(0, 8)); }
+    if (refused(f) !== refused(b)) seeVis(f);   // A7: a page that stopped opening, or opens now, changed for its visitors
     if (refused(f)) continue;
     if (partial) {
+      seeVis(f);   // A7: not compared in full: counted as changed
       const n = 1 + ((exp.skips || {})[key(f)] || 0);
       notes.push(`${key(f)}: its before looks timed out (part of the page drawn) and it opened in full after, on a page this release doesn't reach: access, 0066 and errors read; drift and layout not compared (${n} in a row${n >= 3 ? ': a ticket for the IT Manager\'s (11) lane' : ''}; staging is slow there)`);
       if (n >= 3) tickets.push({ lane: 'IT Manager (11)', what: `${f.url} (${f.who}, ${f.size}): its before look timed out ${n} releases in a row, so drift and layout there go unchecked`, why: 'the CTO\'s Tier 4, 2026-11-27: no page unchecked forever', release: String(release) });
@@ -493,7 +499,7 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
         }
         else block('layout', f, STANDARDS[k], 'met', 'missed');
       }
-    if (isNew) { notes.push(`${key(f)}: new in this release (no before page): its standards were checked; drop, data and drift rules not compared with the page it fell back to`); continue; }
+    if (isNew) { seeVis(f); notes.push(`${key(f)}: new in this release (no before page): its standards were checked; drop, data and drift rules not compared with the page it fell back to`); continue; }
     // 2b. the design rules (queue move 25, part b): what the release made worse, never what was there before
     for (const w of designWorse(b, bb, f)) block('design', f, w.what, w.before, w.after);
     const more = (k, what) => { const n0 = (b.ba?.[k] || []).length, n1 = (f.ba?.[k] || []).length; if (n1 > n0 && !moving(x => (x.ba?.[k] || []).length)) block('layout', f, what + ': ' + (f.ba[k] || []).slice(0, 2).join('; '), n0, n1); };
@@ -523,6 +529,7 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
     // is the queue filling, not a part of the page gone: a region that held no records, with the page holding more records after
     const filled = r => !(b.ba.regions[r]?.n) && (f.ba?.recs ?? 0) > (b.ba?.recs ?? 0);
     const regionsGone = Object.keys(b.ba?.regions || {}).filter(r => (b.ba.regions[r]?.t || '') && !(f.ba?.regions || {})[r] && (bb?.ba?.regions || b.ba.regions)[r] && !filled(r));
+    visCompared.add(key(f)); if (regionsGone.length || goneL.length || newL.length || ctlChanged) seeVis(f);   // A7: what visitors see changed
     if (f.relook && !regionsGone.length) notes.push(`${key(f)}: flaky on staging, noted: ${f.relook.slice(0, 2).join(', ')} was gone after, then back when looked at again (in both before looks; a page this release doesn't reach)`);
     else if (f.relook) notes.push(`${key(f)}: looked at again: ${regionsGone.slice(0, 2).join(', ')} still gone${f.relook_error ? ' (the re-look didn\'t open: ' + f.relook_error + ')' : ''}: it blocks`);
     if (!expected.has(f.url)) {
@@ -577,7 +584,7 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
   return { release: String(release), at: new Date().toISOString(), verdict: uniq.length ? 'block' : (incomplete ? 'incomplete' : 'pass'),
     first: uniq[0] ? `${uniq[0].rule_name}: ${uniq[0].what} (${uniq[0].who}, ${uniq[0].page}, ${uniq[0].size})` : '',
     blocks: uniq.slice(0, 50), blocks_total: uniq.length,
-    done_when: dw.map((c, i) => ({ what: c.what, page: c.page, ok: doneRead[i] ? doneOk[i] : null })), notes: notes.slice(0, 30), named: named.slice(0, 20), far: far.slice(0, 10), tickets: tickets.slice(0, 10), audit: audit.slice(0, 50), views: a.results.length, seconds: (b1.seconds || 0) + (b2.seconds || 0) + (a.seconds || 0) };
+    done_when: dw.map((c, i) => ({ what: c.what, page: c.page, ok: doneRead[i] ? doneOk[i] : null })), notes: notes.slice(0, 30), named: named.slice(0, 20), far: far.slice(0, 10), tickets: tickets.slice(0, 10), audit: audit.slice(0, 50), visitor_changed: [...visitor, ...a.results.filter(f => kindOf(f.url) !== 'admin' && expected.has(f.url) && !visCompared.has(key(f)) && !visitor.has(key(f))).map(f => key(f) + ' (not compared)')].slice(0, 20), views: a.results.length, seconds: (b1.seconds || 0) + (b2.seconds || 0) + (a.seconds || 0) };
 }
 
 // ---- command line ----------------------------------------------------------------------------------------------------
