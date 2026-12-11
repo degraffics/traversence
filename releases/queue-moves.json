@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 1087,
-   "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "n": 8561,
-   "at": "2026-12-11T17:59:09Z"
-  },
-  {
    "id": 1092,
    "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
@@ -4137,7 +4130,15 @@
    },
    "n": 8960,
    "at": "2026-12-11T18:52:21Z"
+  },
+  {
+   "session": "PM task call (646-261211184826)",
+   "id": 646,
+   "scope": "app/lib/Switches.php, app/lib/BatchRun.php",
+   "build_brief": "Part 1 is already live: app/lib/Switches.php:22 registers pm_task_calls (default off), TaskCall::SWITCH reads it; releases #440/#441 built the data fix (ai_batches 1-22 back to 'sent', safe folder name in BatchRun). Release #454 then turned task calls on by Jason's 2026-12-09 direction, so 'set Off' needs a fresh decision: it is a setting change on System Configuration -> Switches (Tier 1-2, PM), not code. Remaining code change, if any: app/lib/BatchRun.php::late (confirm the 30-look limit leaves rows 1-22 collectable) and app/lib/Switches.php (no change expected; list entry only checked). Test: the apply session adds tools/ test asserting Switches lists pm_task_calls default off and BatchRun's name sanitising. Follow-up: PM confirms on live that ai_batches 1-22 are applied and records it on #603; if already done, close #646 with no release.",
+   "n": 8961,
+   "at": "2026-12-11T18:52:24Z"
   }
  ],
- "last_n": 8960
+ "last_n": 8961
 }
