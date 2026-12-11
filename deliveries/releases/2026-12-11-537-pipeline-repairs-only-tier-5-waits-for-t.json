@@ -6,13 +6,13 @@
     "zip": "pipeline-repairs-1136.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-11 18:37:50",
-    "staged_at": null,
+    "staged_at": "2026-12-11 18:37:51",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -80,7 +80,39 @@
     "migrations": [
         "app/migrations/2026-12-11-pipeline-repairs-1136-expedite.sql"
     ],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2026-12-11T18:37:53+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "11 checked"
+            ],
+            [
+                "Migrations only add",
+                true,
+                "1 checked"
+            ],
+            [
+                "Migrations ran on staging",
+                true,
+                "Ran 2026-12-11-pipeline-repairs-1136-expedite.sql"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2026-12-11T18:33:47+00:00",
@@ -106,6 +138,11 @@
             "at": "2026-12-11T18:37:50+00:00",
             "by": 0,
             "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-11T18:37:53+00:00",
+            "by": 0,
+            "msg": "Put on staging (12 files); its checks passed."
         }
     ]
 }
