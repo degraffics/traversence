@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1063-261211150503)",
-   "id": 1063,
-   "scope": "website/api/search.php, website/js/search-panel.js",
-   "build_brief": "search.php: the ?removed= block takes POST only (a GET answers 405 and changes nothing) and calls Response::requireCsrf() before SuggestionFlags::remove, reading q, removed and rk from the POST body; a new read-only ?csrf=1 branch next to it returns {ok, csrf} from $_SESSION[csrf_token] (made if empty), as pin.php does. search-panel.js clicks(): the [data-rm] handler drops navigator.sendBeacon and fetches ?csrf=1 once (cached in a variable), then POSTs with X-CSRF-Token, keepalive:true, credentials:include; the row still removes at once. Test the apply session adds: tools/search-tests/removed_csrf_test.php (GET refused and no row written; POST without token 403; POST with token counts; staff user id kept) plus a cjs check that no sendBeacon ?removed= remains. Also on the ticket: the CIO records the Tier 4 review of #772 (5 checks, run #3157) with its Prior Ruling Check citing decisions/0063 \u00a73. Follow-up, out of scope: the other state-changing sendBeacon GETs (?count, ?outcome, ?opened) count only anonymous readings and are not CSRF-sensitive.",
-   "n": 7630,
-   "at": "2026-12-11T15:06:42Z"
-  },
-  {
    "session": "PM task call (774-261211150503)",
    "id": 774,
    "record": {
@@ -4328,7 +4320,18 @@
    },
    "n": 8029,
    "at": "2026-12-11T15:41:12Z"
+  },
+  {
+   "session": "PM task call (1137-261211154003)",
+   "id": 1137,
+   "record": {
+    "kind": "files",
+    "body": "none: app/ui/app-shell.php (.ta-b line 149, .ta-mb line 254) already uses --tv-btn-inv on --tv-btn-inv-text (#E4DCC5/#92400E, theme-tokens.php:66) on the live mirror; js/header-nav.js has no badge styling",
+    "role": "PM task call"
+   },
+   "n": 8030,
+   "at": "2026-12-11T15:41:26Z"
   }
  ],
- "last_n": 8029
+ "last_n": 8030
 }
