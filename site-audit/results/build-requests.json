@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T14:37:04.180Z",
+ "at": "2026-12-11T14:38:18.353Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -406,6 +406,14 @@
    "what": "Every core path passes on live as guest and member at 390px, 5 runs in a row",
    "owner": "system · System Architect",
    "tier": 3,
+   "offered_utc": "2026-12-11T14:00:02Z",
+   "at_utc": "2026-12-10T08:26:42Z"
+  },
+  {
+   "id": 714,
+   "what": "1A's towns built, each with listings and a guide that passed 0164's checks and a person's read",
+   "owner": "system · System Architect",
+   "tier": 4,
    "offered_utc": "2026-12-11T14:00:02Z",
    "at_utc": "2026-12-10T08:26:42Z"
   },
@@ -6263,8 +6271,8 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (713-261211143501)",
-   "returned": "Returned to the queue Dec 11, 02:52 UTC: PM task call (713-261211025003) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:37 UTC: PM task call (713-261211143501) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -6296,8 +6304,8 @@
    "stage": "building",
    "tier": 4,
    "build_brief": "Gate 3 (0181 §1) has no measure yet. (1) NEW app/lib/LaunchData.php::scorecard(PDO): per 1A town (cluster code 1A looked up, not hand-listed; towns via Guides::townsOf): live listings by the town's zips, guide status, Guides::score, a person's read (published or kept by a person, not auto_published), the 'no listings' note flag (UniversalSearch place-note path); green when listings>0, score>=Thresholds::get('launch_guide_score'), read, no note. Read-only, PHP 8.0. (2) app/lib/Thresholds.php GATES: add key launch_guide_score (number, default 70, min 50, max 100, step 1, 'score'; reason: gate 3's 70 per 0181's note; default ruled by Tier 4, 0163/0171); replaces the MIN_SCORE constant. (3) Guides::townsOf: optional filter by cluster code. (4) app/admin/tools.php explore/place_guides list: '1A scorecard' filter and Gate 3 column (green/red with reason) from LaunchData::scorecard; red rows open the guide. (5) UniversalSearch: only the note flag read; change only if a town with listings shows the note. Assumes micro_clusters has a code column holding 1A: apply session verifies the column name first. Test: apply session adds tools/guide-tests/test_launch_data.py (green/red per rule, threshold read from Thresholds). Follow-up: Gate 3's live fixes for any red town (listings, guides) are separate tickets.",
-   "session": "PM task call (714-261211143503)",
-   "returned": "Returned to the queue Dec 11, 14:29 UTC: PM task call (714-261211142507) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:37 UTC: PM task call (714-261211143503) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -10894,9 +10902,9 @@
    "why": "Corrected 2 times (on #842, #864; made by draft 2). Points to: DraftCheck::RULES and the collect brief. The fix goes into code or rules (a check, a gate, a mapping fix, a charter line, a rule in rules.json; a rule change follows its tier and the rules fingerprint), never only a note (item 9 (4)).",
    "source": "The system: the daily audit's corrections tally (item 9, #612): bad-draft",
    "owner": "system · Project Manager",
-   "release": "draftcheck-limit-names-887.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "building",
    "tier": null,
    "build_brief": "Cause: 2 'bad-draft' returns by the CEO's draft review: #864 (code did the opposite of its plan: set 'wait' where the plan said red) and #842 (BUDGET_SECS = 80 as a new numeric limit in code, and a hidden dependency on the worker's resend of 'rest'). Both are caught by a person today; DraftCheck has no rule for either.\nDraftCheck.php (RULES const, carried with the file's first lines): add 2 rules: ['0180 §4','A new numeric limit is a Thresholds setting (suggested default and reason, listed in LIMITS), never a constant in code'] and ['R7','The code does what the plan says; when the change alters a reply another component reads (the worker, a page), the draft names that side and ships it first or in the same release'].\ncheck(): after the scope loop, scan each change's NEW block for a newly added numeric constant (const NAME = <number>, or a literal assigned to a name matching /(BUDGET|LIMIT|MAX|SECS|TIMEOUT|CAP)/) absent from its OLD block; return ['questions','<file> adds the limit <NAME> in code: make it a Thresholds setting (decisions/0180 §4)']. Pure, no new setting, so no Tier 4 ruling.\nsystem(): its text carries the new rules via RULES (no extra change expected; check the prompt names RULES' two new lines).\nTested by the apply session adding a tools/ test (DraftCheck::check with a NEW block that adds const BUDGET_SECS = 80 → 'questions'; the same change reading the value from Thresholds → 'pass'; an unchanged existing constant → 'pass').\nFollow-up (not this release): the plan-vs-code contradiction (#864) can't be tested mechanically; the rule line is its only guard until the CEO's review reports a pattern.",
    "session": "",
@@ -11073,7 +11081,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 40 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,538 ms for 250 records (usual 1.7 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
+   "why": "It stays down: open since Dec 11, 14:38 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/index is slow (1,067 ms for 250 records (usual 0.3 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-a",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -16616,13 +16624,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1090-261211143449)",
-   "returned": "Returned to the queue Dec 11, 14:34 UTC: PM task call (1090-261211143003) was silent on it.",
+   "session": "PM task call (1090-261211143728)",
+   "returned": "Returned to the queue Dec 11, 14:37 UTC: PM task call (1090-261211143449) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280/390, brand colours, 30px round icon, no edge overflow, all states drawn: good. Change: each failure card s…, a new mockup with the changes the Simplicity Guardian (15) asked for: One screen, clear states. Change: remove the duplicate refresh icon/button pair so each card has one next act",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16643,11 +16651,6 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "A new mockup with the Editor (26)'s changes: Legible, contrast and size fine. Change wording: 'our own back-off after repeated errors (Service health)' is jargon; say 'We paused checking after repeated errors (see Service health); it tries again by itself at 14:30.' Also 'error 503, or something that is not recall data' -> 'SaferProducts.gov answered with an error (503) or with something other than recall data.'"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/1090/1090-261211143003-1280.png design/mockups/1090/1090-261211143003-390.png design/mockups/1090/1090-261211143003.html) for the admin page as staff see it; record it: queue.py design 1090 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -16971,13 +16974,15 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1102-261211143502)",
-   "returned": "",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:37 UTC: PM task call (1102-261211143502) was silent on it.",
+   "help": [
+    "Help request: task call 1102-261211143502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -17004,14 +17009,20 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1103-261211143503)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:37 UTC: PM task call (1103-261211143503) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
-   "design_due": [],
+   "hold": "Still missing: a goal",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1103 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   },
@@ -17085,13 +17096,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1106-261211143503)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:38 UTC: PM task call (1106-261211143503) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -17734,7 +17745,7 @@
     "logic": "DraftCheck::RULES and the collect brief",
     "ticket": {
      "id": 887,
-     "state": "implementation",
+     "state": "building",
      "url": "https://traversence.com/admin/config/control?tab=development#wq-887"
     },
     "reopened": 0
@@ -17894,6 +17905,11 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 714,
+    "type": "",
+    "why": "Draft check: high-risk — It touches a Tier 4 ticket's territory: an executive's Tier 4 review comes first (decisions/0180 §4)."
+   },
+   {
     "ticket": 46,
     "type": "",
     "why": "Draft check: questions — It asks 2 question(s): The OLD blocks for ticket-queue lines in staging-tables.php were copied from a long line; I can't confirm the exact text, so the apply session may need…"
@@ -17987,16 +18003,59 @@
     "ticket": 46,
     "type": "",
     "why": "Draft check: questions — FILES names no file with its fingerprint"
-   },
-   {
-    "ticket": 811,
-    "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: IntakeStager::stage (app/lib/crawler/IntakeStager.php). The redraft carries their definitions from the live mirror as references (#628; …"
    }
   ],
   "untyped": {
-   "count": 1333,
+   "count": 1341,
    "last_day": [
+    {
+     "record": 12019,
+     "ticket": 1106,
+     "kind": "incident",
+     "words": "R6: PM task call (1106-261211143503) · task #1106 · 2026-12-11 14:38 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 12015,
+     "ticket": 1102,
+     "kind": "incident",
+     "words": "0182: PM task call (1102-261211143502) · task #1102 · 2026-12-11 14:38 UTC · its check failed or it gave no verdict: it…"
+    },
+    {
+     "record": 12011,
+     "ticket": 1103,
+     "kind": "incident",
+     "words": "R6: PM task call (1103-261211143503) · task #1103 · 2026-12-11 14:37 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 12001,
+     "ticket": 1102,
+     "kind": "incident",
+     "words": "R6: PM task call (1102-261211143502) · task #1102 · 2026-12-11 14:37 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 11997,
+     "ticket": 713,
+     "kind": "incident",
+     "words": "R6: PM task call (713-261211143501) · task #713 · 2026-12-11 14:37 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 11994,
+     "ticket": 714,
+     "kind": "incident",
+     "words": "R6: PM task call (714-261211143503) · task #714 · 2026-12-11 14:37 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 11989,
+     "ticket": 1090,
+     "kind": "incident",
+     "words": "R6: PM task call (1090-261211143449) · task #1090 · 2026-12-11 14:37 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 11984,
+     "ticket": 714,
+     "kind": "decision",
+     "words": "Draft check: high-risk — It touches a Tier 4 ticket's territory: an executive's Tier 4 review comes first (decisions/01…"
+    },
     {
      "record": 11979,
      "ticket": 1113,
@@ -18068,61 +18127,13 @@
      "ticket": 714,
      "kind": "incident",
      "words": "0182: ticket #714 · task #714 · 2026-12-11 14:35 UTC · A fetched batch answer (Dec 11, 14:29 UTC) not applied: no files…"
-    },
-    {
-     "record": 11920,
-     "ticket": 1126,
-     "kind": "incident",
-     "words": "R6: PM task call (1126-261211143249) · task #1126 · 2026-12-11 14:34 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 11904,
-     "ticket": 1111,
-     "kind": "incident",
-     "words": "0182: PM task call (1111-261211143006) · task #1111 · 2026-12-11 14:34 UTC · its check failed or it gave no verdict: it…"
-    },
-    {
-     "record": 11903,
-     "ticket": 1111,
-     "kind": "outcome",
-     "words": "Task call 1111-261211143006: done · gate filled (goal, Done when, decisions 0066, 0070, 0179, 0180); the `start` record…"
-    },
-    {
-     "record": 11902,
-     "ticket": 1109,
-     "kind": "incident",
-     "words": "R6: PM task call (1109-261211143302) · task #1109 · 2026-12-11 14:34 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 11894,
-     "ticket": 1101,
-     "kind": "incident",
-     "words": "0182: PM task call (1101-261211143004) · task #1101 · 2026-12-11 14:34 UTC · its check failed or it gave no verdict: it…"
-    },
-    {
-     "record": 11892,
-     "ticket": 1090,
-     "kind": "incident",
-     "words": "R6: PM task call (1090-261211143003) · task #1090 · 2026-12-11 14:34 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 11885,
-     "ticket": 917,
-     "kind": "incident",
-     "words": "R6: PM task call (917-261211143121) · task #917 · 2026-12-11 14:33 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 11878,
-     "ticket": 1112,
-     "kind": "incident",
-     "words": "0182: PM task call (1112-261211143007) · task #1112 · 2026-12-11 14:33 UTC · its check failed or it gave no verdict: it…"
     }
    ]
   },
   "proposals": [
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
    "mirror-unreadable (4): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
-   "bad-draft (3): DraftCheck::RULES and the collect brief · #887 implementation",
+   "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
    "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 building",
    "draft-guessed-api (3): DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference · #889 building",
    "session-rule (3): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
@@ -18141,7 +18152,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5190,
+   "agent": 5209,
    "escalation": 96,
    "substitution": 521,
    "person": 259,
@@ -18255,7 +18266,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 2212,
+    "agent": 2231,
     "escalation": 0,
     "substitution": 7,
     "person": 5,
@@ -18345,7 +18356,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 4907,
+    "agent": 4926,
     "escalation": 46,
     "substitution": 358,
     "person": 104,
@@ -18845,7 +18856,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 2192,
+    "agent": 2211,
     "escalation": 0,
     "substitution": 3,
     "person": 4,
