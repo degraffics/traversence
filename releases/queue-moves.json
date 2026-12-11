@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (964-261211023502)",
-   "id": 964,
-   "goal": "Stops a live harm and protects order money: a refunded order must stop giving access, as decisions/0178's note (CFO, 2026-11-27) and 0098 \u00a74 set (refunded: tickets void, GO Code off); today 'refunded' is only displayed (market/order.php:34).",
-   "n": 6386,
-   "at": "2026-12-11T02:37:29Z"
-  },
-  {
    "session": "PM task call (971-261211023505)",
    "id": 971,
    "record": {
@@ -4249,7 +4242,19 @@
    "build_brief": "Most is already live (sweep returns silent or ended claims; GaugeTasks::queue shows Working only for a claim or a named person's recent activity; regate rewrites a held Planning hold). Left: (1) TeamRunner::stallFor,openProposal: one Unstick proposal per ticket per stall period, closed ones in the same period still block a new one. (2) PmCommand::mismatches,reconcile: stall flag and incident raised once per period, cleared only when real activity follows. (3) GaugeTasks::regate: clear the hold when scope returns no reasons, and when the ticket has left Planning. (4) QueueDispatch::sweep: PM/queue-authored records (chase, incident) don't count as a live sign, so stale claims show Open/Stalled. Test the apply session adds: tools/queue-dispatch-tests/stall-period.php (stale claim returned; filled gap clears hold; second stall pass in one period raises no second flag or Unstick). Follow-up: wording in admin/control-console.php unchanged.",
    "n": 6785,
    "at": "2026-12-11T02:53:22Z"
+  },
+  {
+   "session": "PM task call (714-261211025004)",
+   "id": 714,
+   "record": {
+    "kind": "end",
+    "body": "gate fields filled",
+    "role": "PM task call",
+    "cost_usd": 0.4
+   },
+   "n": 6786,
+   "at": "2026-12-11T02:53:25Z"
   }
  ],
- "last_n": 6785
+ "last_n": 6786
 }
