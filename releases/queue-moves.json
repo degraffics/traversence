@@ -3,17 +3,6 @@
   {
    "session": "PM task call (956-261210232003)",
    "id": 956,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/QueueDispatch.php::sweep,record,contextWatch; app/lib/Thresholds.php; app/admin/control-console.php",
-    "role": "PM task call"
-   },
-   "n": 4261,
-   "at": "2026-12-10T23:21:21Z"
-  },
-  {
-   "session": "PM task call (956-261210232003)",
-   "id": 956,
    "scope": "app/lib/QueueDispatch.php, app/lib/Thresholds.php",
    "build_brief": "QueueDispatch.php: record() keeps context_k on any record kind (now only 'end'), so a working session's progress records carry its context. New contextWatch(): for each claimed working session (as silent() selects them), read its newest context_k from control_ticket_sessions; over Thresholds 'session_context_k' (new, default 200, = R6's guide) and no 'handoff-told' note since that figure, record a 'note' (kind handoff-told: 'over 200k: hand off at your next handoff point (R6)', context_k) and tell the session manager via AuditClock::dispatch('gauge-requests','context'). One note per session per crossing; never moves the ticket's stage or takes the claim away. sweep() (runs on each event and in the 5-minute backstop) calls contextWatch() and adds its lines, so the event log shows every checked session. Thresholds.php: add session_context_k (number, 200, 50-1000, 'k tokens'). Test the apply session adds: tools/queue-tests/test_context_watch.php (session at 250k gets one note, 150k none, repeat run adds no second note, ended/unclaimed sessions skipped). Follow-up (out of scope): session manager's own hand-off records in handoffs/ reporting it, and a control-console line.",
    "n": 4262,
@@ -4412,7 +4401,19 @@
    },
    "n": 4660,
    "at": "2026-12-11T00:16:39Z"
+  },
+  {
+   "session": "PM task call (690-261211001504)",
+   "id": 690,
+   "record": {
+    "kind": "end",
+    "body": "done",
+    "role": "PM task call",
+    "cost_usd": 0.6
+   },
+   "n": 4661,
+   "at": "2026-12-11T00:16:46Z"
   }
  ],
- "last_n": 4660
+ "last_n": 4661
 }
