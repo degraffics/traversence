@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T16:20:36.315Z",
+ "at": "2026-12-11T16:25:26.656Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -1040,6 +1040,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T16:20:02Z",
    "at_utc": "2026-12-10T21:30:18Z"
+  },
+  {
+   "id": 991,
+   "what": "Unstick task #844: Alarm: Booking reminders keeps flapping",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T16:25:01Z",
+   "at_utc": "2026-12-10T21:30:19Z"
   },
   {
    "id": 1006,
@@ -13853,15 +13861,17 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Cause (live mirror): booking_remind (15min, logs every run, not QUIET) is the 'joblate:booking_remind' alarm in ControlAlarms::tick: late once now > last start + 15 min + a fixed 5 min; shared-host cron slips past 20 min, raises, clears on next start, reopens the ticket (SystemTickets flapping). Bookings::remind and its script are fine (last runs ok, 0 fails). \nControlAlarms::tick (late block): grace becomes the job's period share instead of fixed 300 s: max(300, period x Thresholds control_late_grace_pct/100), both in the first cand test and the cron-line test; no other alarm changes. Reminder windows are 24 h and 2 h, so a slip under half a period loses nothing.\nThresholds: add control_late_grace_pct (number, default 50, 10-200, %, meaning stated in words) beside control_fix_minutes.\nTest the apply session adds: tools/control-tests/test_job_late_grace.py (15min job started 21 min ago: no alarm; 40 min ago: alarm; 5min job keeps 5 min floor; clears on start).\nFollow-up, not here: if it still flaps after this, move booking_remind off cPanel cron to the Dispatcher routine lane (event-driven, R38).",
-   "session": "PM task call (991-261211162002)",
+   "session": "",
    "returned": "Returned to the queue Dec 11, 02:57 UTC: PM task call (991-261211025503) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 991-261211162002 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T15:15:02Z",
+   "offered_utc": "2026-12-11T16:25:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -17809,7 +17819,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: Done when, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -18140,6 +18150,66 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 1146,
+   "at_utc": "2026-12-11T16:25:17Z",
+   "gauge": "area:ladder",
+   "build": "",
+   "item": "Unstick task #1064: Privacy and 0066 check for task #826: Unstick task #138: The weekly ladder report, counts only: visitors, taps per listing, invites, claims, multipliers partnered",
+   "what": "Unstick task #1064: Privacy and 0066 check for task #826: Unstick task #138: The weekly ladder report, counts only: visitors, taps per listing, invites, claims, multipliers partnered",
+   "was": "task",
+   "why": "Stalled 12 hours at Planning; it needs a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
+   "source": "the Project Manager (stall of task #1064)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "PM task call (1146-261211162517)",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1147,
+   "at_utc": "2026-12-11T16:25:23Z",
+   "gauge": "area:gate-security",
+   "build": "",
+   "item": "Privacy and 0066 check for task #1124: Unstick task #1051: Privacy and 0066 check for task #773: Unstick task #226: S09: Tag cards keep serving hidden or held things from cache",
+   "what": "Privacy and 0066 check for task #1124: Unstick task #1051: Privacy and 0066 check for task #773: Unstick task #226: S09: Tag cards keep serving hidden or held things from cache",
+   "was": "task",
+   "why": "Check before it ships: No held name (decisions/0066; HeldNames, /api/held-hashes.php) is shown, sent, logged or cached on any surface listed; No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen",
+   "source": "the Privacy Guards (privacy check of task #1124)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "PM task call (1147-261211162524)",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1147 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -18466,8 +18536,20 @@
    }
   ],
   "untyped": {
-   "count": 1627,
+   "count": 1629,
    "last_day": [
+    {
+     "record": 13401,
+     "ticket": 991,
+     "kind": "incident",
+     "words": "0182: PM task call (991-261211162002) · task #991 · 2026-12-11 16:21 UTC · its check failed or it gave no verdict: no R…"
+    },
+    {
+     "record": 13400,
+     "ticket": 991,
+     "kind": "outcome",
+     "words": "Task call 991-261211162002: failed · no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-1…"
+    },
     {
      "record": 13399,
      "ticket": 944,
@@ -18575,18 +18657,6 @@
      "ticket": 1065,
      "kind": "incident",
      "words": "0182: PM task call (1065-261211160502) · task #1065 · 2026-12-11 16:06 UTC · its check failed or it gave no verdict: no…"
-    },
-    {
-     "record": 13366,
-     "ticket": 1065,
-     "kind": "outcome",
-     "words": "Task call 1065-261211160502: failed · no RESULT line in its answer (cost $0.00) (limit five_hour rejected, resets 2026-…"
-    },
-    {
-     "record": 13365,
-     "ticket": 862,
-     "kind": "incident",
-     "words": "0182: ticket #862 · task #862 · 2026-12-11 16:05 UTC · No activity for 13.2 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -18612,7 +18682,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5915,
+   "agent": 5918,
    "escalation": 96,
    "substitution": 525,
    "person": 266,
@@ -18726,7 +18796,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 2937,
+    "agent": 2940,
     "escalation": 0,
     "substitution": 11,
     "person": 12,
@@ -18816,7 +18886,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 5626,
+    "agent": 5629,
     "escalation": 46,
     "substitution": 362,
     "person": 108,
@@ -19325,7 +19395,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 2911,
+    "agent": 2914,
     "escalation": 0,
     "substitution": 7,
     "person": 8,
