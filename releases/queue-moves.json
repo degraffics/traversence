@@ -4,17 +4,6 @@
    "session": "PM task call (700-261211185328)",
    "id": 700,
    "record": {
-    "kind": "files",
-    "body": "tools/page-audit/paths.mjs, tools/page-audit/promise-check.mjs (new), tools/path-checker-tests/promise.mjs (new)",
-    "role": "PM task call"
-   },
-   "n": 9067,
-   "at": "2026-12-11T18:55:51Z"
-  },
-  {
-   "session": "PM task call (700-261211185328)",
-   "id": 700,
-   "record": {
     "kind": "result",
     "body": "Plan and scope recorded; sign-in, 1A, buy paths exist, the promise check is the new work",
     "role": "PM task call"
@@ -4426,7 +4415,18 @@
    "build_brief": "Record-only check of #87 (Play CDN script swapped for one built stylesheet); no behaviour or data change, so the scope lists the files #87 touches and the check reads them, it doesn't edit them for #1168. Live mirror grep: the CDN <script> is in app/ui/page-shell.php (line 56, plus the inline tailwind.config), app/ui/auth-nav.php::tv_nav_head, website/index.php, website/directory/classic.php, website/listing/confirm-referral.php and website/user/dashboard.php; app/ui/csp.php lists cdn.tailwindcss.com in its script-src and goes with it. Not in this scope, for #87 to handle: app/lib/OutsideServices.php, Preflight.php, StagingGate.php and service-defs.php ('tailwind' service entries, reach check, CSP host). Check per file: the swap adds only a <link> to a static built CSS file, with no email, phone, test account or nations'-land (0066) content; page source after the swap shows none of them; no API answer changes. The built CSS holds class rules only (no page text), so no personal or nation data can enter it. Result to record: the change touches no data surface, stylesheet only, so R33/0179 line 82 are met. Test the apply session adds: a tools/ privacy-scan test that greps the built CSS and the changed pages' source for emails, phone patterns, test-account names and held nation names, and finds none. Follow-up: Play CDN entries in OutsideServices/Preflight/service-defs belong to #87's own release.",
    "n": 9466,
    "at": "2026-12-11T20:00:03Z"
+  },
+  {
+   "session": "PM task call (1168-261211195851)",
+   "id": 1168,
+   "record": {
+    "kind": "files",
+    "body": "app/ui/page-shell.php, auth-nav.php, csp.php, website/index.php, directory/classic.php, listing/confirm-referral.php, user/dashboard.php",
+    "role": "PM task call"
+   },
+   "n": 9467,
+   "at": "2026-12-11T20:00:05Z"
   }
  ],
- "last_n": 9466
+ "last_n": 9467
 }
