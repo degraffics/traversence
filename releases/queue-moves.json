@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (688-261211184157)",
-   "id": 688,
-   "record": {
-    "kind": "decision",
-    "body": "the Project Manager (its lane manager) Tier 3 answer: (1) Link: already set: Jason's ruling 2026-12-10, #628 move 1990 (3), agents process any ticket under their role; R5 allows the stated indirect link (provisional per #56), so gate 4's wording is no blocker. (2) Value: open, not set. ADR check found no admin page-load setting or number in decisions/ (0045, 0046, 0133, 0145, 0159, 0181, 0182), faq.md or traverse-3way-sync/sync-app/lib/Thresholds.php; the nearest existing settings are pf_slow_ms (5000 ms, pre-flight checks, Thresholds.php:89) and the ba_* before-and-after settings (tries/waits, :130-132), neither is a page-load limit. Choosing a value is a Tier 4 setting in Thresholds & gates (decisions/0180 s1, R3a): it is not mine to set, and it is not a Founder ruling, so not tier 5. Suggest a change to decisions/0133 Thresholds & gates: add a setting 'Admin page load on staging (ba_admin_load_ms)' for the Tier 4 executive to set, with pf_slow_ms's 5000 ms as the reference starting point; the before-and-after check then reads it. The ticket stays held on that value, the #618 review and the missing mockup/design approval; I move nothing (R0).",
-    "role": "PM task call"
-   },
-   "n": 8766,
-   "at": "2026-12-11T18:45:38Z"
-  },
-  {
    "session": "PM task call (646-261211184155)",
    "id": 646,
    "record": {
@@ -4363,7 +4352,18 @@
    },
    "n": 9165,
    "at": "2026-12-11T19:00:47Z"
+  },
+  {
+   "session": "PM task call (1163-261211185951)",
+   "id": 1163,
+   "record": {
+    "kind": "decision",
+    "body": "the executive over the Release & QA Engineering Lead's lane Tier 4 answer: already set: decisions/0179-publish-authority-and-escalation.md, CEO order 2 'Look only where it matters' (a release that changes no page skips the browser looks and goes on its code tests; only touched pages get a look). #1163 fixes the before-and-after check's comparison (backend), changes no page a person sees, so no mockup is owed: the designer's reading is right, nothing to draw. The Project Manager closes the design step with queue.py design 1163 notpage. Its code tests and zipcheck.py plus the check passing on live (R10) are its evidence; R5 link already set by Jason 2026-12-10, #628 move 1990 (3).",
+    "role": "PM task call"
+   },
+   "n": 9166,
+   "at": "2026-12-11T19:00:51Z"
   }
  ],
- "last_n": 9165
+ "last_n": 9166
 }
