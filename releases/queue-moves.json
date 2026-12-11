@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (978-261211024006)",
-   "id": 978,
-   "record": {
-    "kind": "start",
-    "body": "plan step",
-    "role": "PM task call"
-   },
-   "n": 6586,
-   "at": "2026-12-11T02:43:45Z"
-  },
-  {
    "session": "PM task call (918-261211024003)",
    "id": 918,
    "record": {
@@ -4314,7 +4303,15 @@
    ],
    "n": 6985,
    "at": "2026-12-11T14:28:00Z"
+  },
+  {
+   "session": "PM task call (692-261211142509)",
+   "id": 692,
+   "scope": "app/lib/Scheduler.php, app/lib/Dispatcher.php, app/lib/BeforeAfter.php, app/lib/Releases.php, website/api/releases-pull.php, app/scripts/releases_tick.php",
+   "build_brief": "Files: app/lib/Scheduler.php::JOBS,AUTO (add a KIND map: each job internal or outside, with outside jobs carrying limit and pace text; a function kinds() the Scheduled tasks page and tests read); app/lib/Dispatcher.php::wake,CLASS_OF (wake(releases_tick) callable by events; add a wake for every internal job a ping can reach); app/lib/BeforeAfter.php::advance,tickPace (verdict read from main publishes on pass or withdraws on block now; wakes releases_tick when a verdict is committed); app/lib/Releases.php::tick,checkedByAdvocates (timer stays the fallback only; unchanged outcome); website/api/releases-pull.php (the ping: the 60 s \"too soon\" 429 refuses a verdict ping that follows a build ping, so a verdict is never refused, only a repeat build look; wake the dispatcher); app/scripts/releases_tick.php (comment/early-exit unchanged, runs as fallback). Outside jobs (GitHub, cPanel, QuickBooks, NWS, AZ511, Wikimedia, openrouteservice, Supabase) documented in KIND with their limit and pace; none changed beyond that. Test the apply session adds: tools/piece3-tests/ verdict-on-main test: a pass verdict publishes and a block withdraws within 60 s of the ping even right after a build ping; plus a Scheduler test that every JOBS key has a KIND. Follow-up: moving every internal routine job off its cron timer onto events is left to later tickets, one per job.",
+   "n": 6986,
+   "at": "2026-12-11T14:28:02Z"
   }
  ],
- "last_n": 6985
+ "last_n": 6986
 }
