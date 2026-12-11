@@ -3,14 +3,6 @@
   {
    "session": "PM task call (709-261211145002)",
    "id": 709,
-   "scope": "app/lib/QueueDispatch.php::record,spend,overGuide,incident, app/lib/Thresholds.php, app/admin/control-console.php::tv_cb_wq_page",
-   "build_brief": "Thresholds.php: add GATES keys 'session_context_guide_k' (number, default 200, 50-2000, 'k tokens'; R6's 200k guide; Tier 4 confirms) and 'session_cost_guide_usd_hr' (default 10, 1-100, 'USD an hour'; R6's ~$10/h guide), each with a reason line beside draft_max_files.\nQueueDispatch.php: record(): an 'end' record whose context_k exceeds Thresholds::get(session_context_guide_k) or whose cost_usd per hour (x['hours'], else 1h) exceeds session_cost_guide_usd_hr logs one R6 incident via incident() (no recursion; nothing blocked; fall back to 200/10 if Thresholds fails). New overGuide(pdo,id) beside spend() lists such end records (at, session, context_k, cost_usd, who). spend() gains 'over' (count past the context guide; error fallback 0). No constants in code.\ncontrol-console.php::tv_cb_wq_page: the spend line (after QueueDispatch::spend) appends ' \u00b7 N hand-offs past 200k' (the guide read from Thresholds) when over>0.\nAnswers: limits are Thresholds keys, not constants (0163, 0171). Only tv_cb_wq_page is carried; the Sessions heading elsewhere is out of scope.\nTest (apply session adds under tools/): a queue test records end records at 150k/$5, 320k and $30/1h; checks one incident each for the two breaches, none for the first, spend()['over']==1, overGuide lists it, spend line text. Follow-up: the session manager's own per-event usage check lives in its handoff routine, not this ticket.",
-   "n": 7435,
-   "at": "2026-12-11T14:51:03Z"
-  },
-  {
-   "session": "PM task call (709-261211145002)",
-   "id": 709,
    "record": {
     "kind": "files",
     "body": "app/lib/QueueDispatch.php, app/lib/Thresholds.php, app/admin/control-console.php",
@@ -4271,7 +4263,19 @@
    },
    "n": 7834,
    "at": "2026-12-11T15:17:31Z"
+  },
+  {
+   "session": "PM task call (776-261211151558)",
+   "id": 776,
+   "record": {
+    "kind": "end",
+    "body": "design review done",
+    "role": "PM task call",
+    "cost_usd": 0.4
+   },
+   "n": 7835,
+   "at": "2026-12-11T15:17:33Z"
   }
  ],
- "last_n": 7834
+ "last_n": 7835
 }
