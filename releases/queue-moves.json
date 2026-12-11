@@ -3,17 +3,6 @@
   {
    "session": "PM task call (820-261211022002)",
    "id": 820,
-   "adrs": [
-    "0169",
-    "0180",
-    "0182"
-   ],
-   "n": 5900,
-   "at": "2026-12-11T02:21:17Z"
-  },
-  {
-   "session": "PM task call (820-261211022002)",
-   "id": 820,
    "record": {
     "kind": "question",
     "body": "Gate needs a goal and Done when for #820 'App store apps' (decisions/0169 \u00a73-\u00a75 and its Build order 2 set the apps, their lifecycle and 'paid apps charged first', R36 already met; #27 is the App store itself). Not set anywhere I searched (decisions/0169, 0181 Launch Checklist note, handoffs/adr-manager/ticket-decisions-after-triage.md, releases/help-plan.json G2/G3 note): which Launch Checklist item, live harm or revenue goal (R5) it ticks, and WHICH apps (of 0169's list: QuickBooks Bookkeeper, QuickBooks Payments, Stripe Payments, Facebook Personal/Business, Storefront) must be live for it to be done. Decides: its lane's executive (Accounting Manager/CFO, Tier 4, decisions/0178) names the checklist item and the apps; if neither ties to a checklist item, R5 says log it, not build it.",
@@ -4088,7 +4077,15 @@
    },
    "n": 6299,
    "at": "2026-12-11T02:34:26Z"
+  },
+  {
+   "session": "PM task call (735-261211023005)",
+   "id": 735,
+   "scope": "app/lib/GaugeTasks.php, app/lib/PmCommand.php, app/lib/QueueDispatch.php, app/admin/control-console.php",
+   "build_brief": "GaugeTasks.php::queue: 'working' only for a live session claim, or a named person whose last event (QueueTruth::lastActivity) is inside PmCommand::stallMinutes (P1 1h, P2 4h, else 12h); a stale claim shows Open/Stalled, never Working. QueueDispatch.php::sweep,scope: when a gap is filled (goal/Done when/ADR/owner) re-run scope and rewrite or clear the stored hold 'Still missing' text (holdOf reads the old move's why). PmCommand.php::reconcile: one open stall flag per ticket per stall period; before INSERT, skip if a stall flag was raised since last activity; collapse older repeats by setting cleared_at on duplicate open rows (no new incident). control-console.php: Active now fold and Working count read the same state (the _state/counts around lines 1806, 2039). Test (apply session adds, under tools/): one test per Done-when clause: worker-less ticket not Working; filled gap clears hold text; repeated reconcile leaves one stall flag. Follow-up: none; #609 already did the Working rule's first part, so the change is narrowing it.",
+   "n": 6300,
+   "at": "2026-12-11T02:34:28Z"
   }
  ],
- "last_n": 6299
+ "last_n": 6300
 }
