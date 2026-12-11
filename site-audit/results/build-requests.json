@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T13:25:30.475Z",
+ "at": "2026-12-11T13:35:49.877Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -534,7 +534,7 @@
    "what": "One roster and one escalation line: 0180 G1 and 0179 read right in docs, code lanes and the CEO's answers",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-11T12:30:02Z",
+   "offered_utc": "2026-12-11T13:35:01Z",
    "at_utc": "2026-12-10T08:26:38Z"
   },
   {
@@ -5737,7 +5737,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T12:30:02Z",
+   "offered_utc": "2026-12-11T13:35:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -10139,7 +10139,7 @@
    "tier": null,
    "build_brief": "Changes: (1) app/lib/StagingSync.php::passTable: wrap each of the two key queries (live-vs-base, base-vs-live) in try/catch; on a throw error_log table and message, add 'error_sql' (int count) to the returned counts, and carry on with the keys found, so one table's SQL failure never stops the pass. (2) app/scripts/staging_night_tick.php: wrap each passTable call and each followTables call in try/catch (log table and message, continue); keep failed tables and messages in the 'night' state (errors list) and echo them; exit non-zero only when every table failed, so a partly good night is marked ran and the alarm clears. Answers: no open questions. Test: the apply session adds tools/staging-tests/night_isolation.php (one table's query throws, the rest still pass, state holds the errors, exit 0; all tables fail, exit 1). Follow-up: none.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 13:30 UTC: PM task call (843-261210132838) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -11006,7 +11006,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 24 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (2,428 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3970. Opened by the syst",
+   "why": "It keeps flapping: raised 24 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (1,880 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3971. Opened by the syst",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -14827,7 +14827,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14893,7 +14893,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16905,7 +16905,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -16938,7 +16938,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -17019,7 +17019,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -17353,20 +17353,22 @@
    "why": "Jason, 2026-12-11 (Tier 5): \"current usage is at 45% so an arbitrary pause on something that was not actual got it fired\". His real reading at 13:05 UTC: this week 48%, resets Tuesday 6:00 PM (Phoenix). #526's UsageMeter estimated the week past 75% and TaskCall::start has started nothing since about 02:58 UTC.",
    "source": "The CEO's order on Jason's ruling of 2026-12-11; release #526 (UsageMeter), #1014",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "usage-stop-real-signal.zip",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "implementation",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Already set (cited): #526/UsageMeter (#1014 move 5014) keeps the 75% stop, the week's reset, the readings field and the rate-limit signal. Changed on Jason's ruling of 2026-12-11: UsageMeter::report pauses only on a seven_day rate-limit status (rejected, or allowed_warning at or past the stop) or the newest reading at or past the stop within 24 hours; the estimate is labelled and stops nothing. One release: usage-stop-real-signal.zip.",
    "session": "Usage-stop builder (session_01CXLi5i2SNMaqvbEBioeuNP)",
    "returned": "",
    "help": [],
-   "lane": "project-manager",
+   "lane": "release-qa-lead",
    "ready": false,
    "priority": 1,
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   }
  ],
@@ -17590,18 +17592,7 @@
    "GaugeTasks::advance": 1,
    "builder session (release #476, #609)": 1
   },
-  "drafts_returned_last_day": [
-   {
-    "ticket": 842,
-    "type": "bad-draft",
-    "why": "Draft review: returned — closer, still two faults. (1) Thresholds::get returns null for a key not in Thresholds::GATES (Thresholds.php 143-153), and the draft doesn't touch Thresholds.php, so load_ba…"
-   },
-   {
-    "ticket": 864,
-    "type": "draft-guessed-api",
-    "why": "Draft review: returned — the new words say 'Nothing has been read yet: run the crawler once so its line passes'. Live crawl_runs has 6806 rows, the latest status ok (live read 13:24 UTC), and the rw:…"
-   }
-  ],
+  "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
     "ticket": 709,
@@ -17705,8 +17696,20 @@
    }
   ],
   "untyped": {
-   "count": 1244,
+   "count": 1237,
    "last_day": [
+    {
+     "record": 11507,
+     "ticket": 1035,
+     "kind": "incident",
+     "words": "0182: ticket #1035 · task #1035 · 2026-12-11 13:35 UTC · No activity for 13 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 11506,
+     "ticket": 1117,
+     "kind": "incident",
+     "words": "0182: ticket #1117 · task #1117 · 2026-12-11 13:34 UTC · A fetched batch answer (Dec 11, 13:28 UTC) not applied: no fil…"
+    },
     {
      "record": 11494,
      "ticket": 1015,
@@ -17814,18 +17817,6 @@
      "ticket": 813,
      "kind": "incident",
      "words": "0182: ticket #813 · task #813 · 2026-12-11 12:35 UTC · No activity for 12.6 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 11465,
-     "ticket": 822,
-     "kind": "incident",
-     "words": "0182: ticket #822 · task #822 · 2026-12-11 12:30 UTC · No activity for 12.9 hours at Building (Priority 3: its stall ti…"
-    },
-    {
-     "record": 11464,
-     "ticket": 881,
-     "kind": "incident",
-     "words": "0182: ticket #881 · task #881 · 2026-12-11 12:20 UTC · No activity for 12.2 hours at Building (Priority 4: its stall ti…"
     }
    ]
   },
@@ -17851,9 +17842,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4967,
+   "agent": 4972,
    "escalation": 96,
-   "substitution": 516,
+   "substitution": 519,
    "person": 258,
    "governance": 121
   },
@@ -17965,9 +17956,9 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 1989,
+    "agent": 1994,
     "escalation": 0,
-    "substitution": 2,
+    "substitution": 5,
     "person": 4,
     "governance": 4
    }
@@ -18055,7 +18046,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 4686,
+    "agent": 4691,
     "escalation": 46,
     "substitution": 357,
     "person": 104,
@@ -18065,7 +18056,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 17,
-    "substitution": 49,
+    "substitution": 52,
     "person": 16,
     "governance": 21
    },
@@ -18546,14 +18537,44 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 1971,
+    "agent": 1976,
     "escalation": 0,
     "substitution": 2,
     "person": 4,
     "governance": 4
+   },
+   {
+    "day": "2026-12-11",
+    "role": "Release & QA Engineering Lead",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 3,
+    "person": 0,
+    "governance": 0
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1117,
+    "at_utc": "2026-12-11T13:34:10Z",
+    "who": "Usage-stop builder (session_01CXLi5i2SNMaqvbEBioeuNP)",
+    "step": "move:implementation",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 1117,
+    "at_utc": "2026-12-11T13:27:52Z",
+    "who": "Usage-stop builder (session_01CXLi5i2SNMaqvbEBioeuNP)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 1117,
+    "at_utc": "2026-12-11T13:27:19Z",
+    "who": "Usage-stop builder (session_01CXLi5i2SNMaqvbEBioeuNP)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 1014,
     "at_utc": "2026-12-11T03:50:22Z",
@@ -18706,27 +18727,6 @@
     "at_utc": "2026-12-10T21:46:13Z",
     "who": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
     "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 925,
-    "at_utc": "2026-12-10T21:40:08Z",
-    "who": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
-    "step": "move:building",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 924,
-    "at_utc": "2026-12-10T21:40:08Z",
-    "who": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
-    "step": "move:building",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 921,
-    "at_utc": "2026-12-10T21:40:08Z",
-    "who": "Builder (session_01CXLi5kDAqU1vobMimM3cX6)",
-    "step": "move:building",
     "role": "Project Manager"
    }
   ]
