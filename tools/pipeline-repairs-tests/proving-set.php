@@ -8,6 +8,7 @@
 require __DIR__ . '/_bench.php';
 require_once $app . '/lib/QueueReview.php'; QueueReview::ensure($pdo);
 $PS = 'Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47); this ticket waits. Undo: unreview.';
+$QR = 'the queue review, #618';   // #618's own review: its draft-loop exemption stands (a proving set's doesn't: review-leak.php, release 3)
 $row = fn (int $id) => GaugeTasks::task($pdo, $id);
 $marked = fn (int $id) => $pdo->query("SELECT review_at FROM control_gauge_tasks WHERE id = $id")->fetchColumn() !== null;
 $whyOf = fn (int $id) => (string) $pdo->query("SELECT review_why FROM control_gauge_tasks WHERE id = $id")->fetchColumn();
@@ -24,9 +25,9 @@ $t('… a new ticket is born running', !$marked($n0));
 // ---- the proving pause: #300 paused; #301 in the draft loop (a draft out) is left running, its words kept
 $add(300, ['stage' => 'planning', 'goal' => '', 'done_when' => '', 'tier' => 2]);
 $add(301, ['stage' => 'building']); $batch(301, 'sent');
-$p = QueueReview::pause($pdo, [300, 301], $PS, 'Session (s)');
-$t('the pause marks #300 and leaves #301 running for its exemption (#618\'s stays)', $p['paused'] === [300] && str_starts_with((string) ($p['exempt'][301] ?? ''), 'in the draft loop'), $p);
-$t('… #301 keeps the review\'s words with no review_at (a waiting review)', !$marked(301) && $whyOf(301) === $PS);
+$p = QueueReview::pause($pdo, [300], $PS, 'Session (s)') ; $p1 = QueueReview::pause($pdo, [301], $QR, 'Session (s)');
+$t('the pause marks #300 and #618\'s review leaves #301 running for its exemption (#618\'s stays)', $p['paused'] === [300] && str_starts_with((string) ($p1['exempt'][301] ?? ''), 'in the draft loop'), [$p, $p1]);
+$t('… #301 keeps the review\'s words with no review_at (a waiting review)', !$marked(301) && $whyOf(301) === $QR);
 $t('a proving set is in force', QueueReview::provingWhy($pdo) === $PS);
 $sent = [];
 $t('TaskCall::start refuses #300 (under review), any kind', str_starts_with(TaskCall::start($pdo, 300, 'scope'), 'under review (Proving set') && $sent === []);
@@ -36,7 +37,7 @@ $t('#301 while its draft is out: held() lets it run, unmarked', QueueReview::hel
 // its draft comes back: the exemption ends, the waiting review takes effect at the next call's start
 $pdo->exec("UPDATE ai_batches SET status = 'ended' WHERE ticket = 301"); $draft(301); $sent = [];
 $w = TaskCall::start($pdo, 301, 'apply');
-$t('#301 once its draft is back: the call is refused under review, and it is marked now', str_starts_with($w, 'under review (Proving set') && $marked(301) && $sent === [] && $sess(301) === '', $w);
+$t('#301 once its draft is back: the call is refused under review, and it is marked now', str_starts_with($w, 'under review (the queue review') && $marked(301) && $sent === [] && $sess(301) === '', $w);
 $t('… said in the log', (int) $pdo->query("SELECT COUNT(*) FROM control_log WHERE what LIKE 'Task #301 under review now its exemption has ended%'")->fetchColumn() === 1);
 
 // ---- the set's earlier moves that left a ticket running before pause() kept its words (control_gauge_task_git "not paused: …")
@@ -73,8 +74,8 @@ $w = TeamRunner::draftBatch($pdo, 406, $q, $read);
 $t('TeamRunner::draftBatch skips a ticket under review: no collect, no draft, no batch', $w === '' && (int) $pdo->query('SELECT COUNT(*) FROM ai_batches WHERE ticket = 406')->fetchColumn() === 0, $w);
 
 // ---- Undo: unreview clears a waiting review too
-$add(407, ['stage' => 'building']); $batch(407, 'sent'); QueueReview::pause($pdo, [407], $PS, 'Session (s)');
-$t('a waiting review (#407, draft out) …', !$marked(407) && $whyOf(407) === $PS);
+$add(407, ['stage' => 'building']); $batch(407, 'sent'); QueueReview::pause($pdo, [407], $QR, 'Session (s)');
+$t('a waiting review (#407, draft out) …', !$marked(407) && $whyOf(407) === $QR);
 $r = QueueReview::resume($pdo, 407, 'Session (s)', 'in the set after all');
 $t('… is withdrawn by unreview', $r === 'Its waiting review withdrawn.' && $whyOf(407) === '' && !$marked(407), $r);
 $pdo->exec("UPDATE ai_batches SET status = 'ended' WHERE ticket = 407");

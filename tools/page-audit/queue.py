@@ -84,7 +84,12 @@ ANY_STAGE = ('record', 'correct', 'ask', 'brief', 'hold', 'unhold', 'plan')   # 
 ETYPES = ('wrong-role', 'empty-brief', 'no-done-when', 'no-priority', 'stale-claim', 'wrong-stage', 'bad-draft', 'draft-data-shape',
           'draft-guessed-api', 'draft-dead-code', 'draft-staging-tables', 'draft-folder-scope', 'apply-send-blocked', 'mirror-unreadable',
           'review-sql-unrun', 'session-rule', 'review-unverified-cause')
-KEEP = 400   # moves kept in the file (the site has applied the older ones; it remembers each number it applied)
+KEEP = 400   # at least this many moves kept in the file (the site remembers each number it applied)
+# Every move of the last KEEP_HOURS stays too, however many (#1136 release 3): the site takes 50 moves a look, on each push and
+# every 10 minutes, so a move trimmed sooner may never have been read. The CEO's 548-move proving batch (move 8618, 2026-12-11
+# 17:59 UTC) was cut to its last 400 as it was written: the reviews of #41, #81, #82, #193, #603 and every ticket below #701 never
+# reached the site, and their calls ran on. The site now also records a gap in the numbers it reads (GaugeTasks::fromGit).
+KEEP_HOURS = 6
 
 
 def who(a):
@@ -320,10 +325,22 @@ def add(d, m):
     m = dict(m, n=max([int(x.get('n', 0)) for x in d['moves']] + [int(d.get('last_n', 0))]) + 1,
              at=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
     d['moves'].append(m)
-    if len(d['moves']) > KEEP:
-        d['last_n'] = max(int(x['n']) for x in d['moves'])
-        d['moves'] = d['moves'][-KEEP:]
+    trim(d)
     return m
+
+
+def trim(d, now=None):
+    """Keep the newest KEEP moves and every move of the last KEEP_HOURS (never a move the site may not have read yet)."""
+    if len(d['moves']) <= KEEP:
+        return
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    since = (now - datetime.timedelta(hours=KEEP_HOURS)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    cut = len(d['moves']) - KEEP
+    while cut > 0 and str(d['moves'][cut - 1].get('at') or '') >= since:
+        cut -= 1
+    if cut > 0:
+        d['last_n'] = max([int(x['n']) for x in d['moves']] + [int(d.get('last_n', 0))])
+        d['moves'] = d['moves'][cut:]
 
 
 def commit(apply, msg, local):
