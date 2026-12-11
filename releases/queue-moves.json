@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (603-261211184154)",
-   "id": 603,
-   "record": {
-    "kind": "decision",
-    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: (1) holds: pm_task_calls is in Switches::DEFS (traverse-3way-sync/sync-app/lib/Switches.php:22, default off) and TaskCall::on() reads it, so it lists on System Configuration \u2192 Switches, Off. (2) NOT verifiable from here: a task call has no read of the live ai_batches table, and releases/queue-moves.json holds no record naming rows 1-22 collected (help-plan.json and handoffs/help-intake-2026-12-10.md only say 'likely done, unverified'). Per the question's own rule, do not close on a guess: reopen #603 for the one data-fix migration, as a release (not a draft), UPDATE ai_batches SET status='sent', tries=0, next_at=UTC_TIMESTAMP() WHERE id<=22 AND status='failed', with data_reason, backup first (R11), Undo from the backup. It is safe twice and a no-op if the rows were already fetched (none left 'failed'), so it cannot double-pay (R29: it spends nothing; batches are already paid, 0180 batch note). Already set: R5 link per Jason 2026-12-10, #628 move 1990 (3).",
-    "role": "PM task call"
-   },
-   "n": 8729,
-   "at": "2026-12-11T18:44:13Z"
-  },
-  {
    "session": "PM task call (280-261211184153)",
    "id": 280,
    "record": {
@@ -4363,7 +4352,19 @@
    },
    "n": 9128,
    "at": "2026-12-11T18:58:38Z"
+  },
+  {
+   "session": "PM task call (1161-261211185718)",
+   "id": 1161,
+   "record": {
+    "kind": "end",
+    "body": "five verdicts recorded",
+    "role": "PM task call",
+    "cost_usd": 0.4
+   },
+   "n": 9129,
+   "at": "2026-12-11T18:58:39Z"
   }
  ],
- "last_n": 9128
+ "last_n": 9129
 }
