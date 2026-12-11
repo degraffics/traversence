@@ -1,7 +1,8 @@
 // The buying paths' runners (decisions/0181 §1 gate 2; tools/page-audit/paths-staging.mjs) on the design harness
 // (handoffs/design-harness: the mirror with QB_ENV=mock in .env, member 2 signed in by test/login-member.php), at 390.
-// Run: IDS=plan-buy,shop-buy node tools/path-checker-tests/buy-runners.mjs   (TW_INJECT: a script standing in for
-// Tailwind's CDN, optional). Expect each goal true; then the guard: on a site that isn't staging, 0 taps.
+// Run: IDS=plan-buy,shop-buy,market-buy node tools/path-checker-tests/buy-runners.mjs   (the default runs all three;
+// TW_INJECT: a script standing in for Tailwind's CDN, optional). Expect each goal true; then the guard: on a site
+// that isn't staging, 0 taps for shop-buy and market-buy.
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
 import { readFileSync } from 'node:fs';
 import { stagingRunners } from '../page-audit/paths-staging.mjs';
@@ -15,7 +16,7 @@ class W { constructor(page) { this.page = page; this.site = SITE; this.taps = 0;
   async type(sel, text) { const el = this.page.locator(sel).first(); if (!(await el.isVisible().catch(() => false))) { this.stuck = 'no box ' + sel; return false; } await el.fill(''); await el.type(text, { delay: 10 }); return true; }
   add(k, r, p, what) { this.problems.push({ k, p, what }); } note(n) { this.notes.push(n); } async shot(t) { await this.page.screenshot({ path: 'buy-' + t + '.png' }); } }
 const b = await chromium.launch();
-for (const id of (process.env.IDS || 'shop-buy,plan-buy').split(',')) {
+for (const id of (process.env.IDS || 'plan-buy,shop-buy,market-buy').split(',')) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 Chrome/130' });
   await ctx.route(/cdn\.tailwindcss\.com/, r => r.fulfill({ contentType: 'application/javascript', body: TW }));
   const p0 = await ctx.newPage(); await p0.goto(SITE + '/test/login-member.php'); await p0.close();
@@ -27,5 +28,6 @@ for (const id of (process.env.IDS || 'shop-buy,plan-buy').split(',')) {
 }
 // the guard: not the staging site → refuses before anything
 { const ctx = await b.newContext(); const page = await ctx.newPage(); const SR = stagingRunners({ as: null, ACC: { staging: { site: 'https://staging.example' } }, firstVisible, textOf, guides: () => [], FULL: false });
-  const w = new W(page); await SR['shop-buy'](w, page); console.log('guard on a non-staging site:', w.stuck, '| taps', w.taps); await ctx.close(); }
+  for (const gid of ['shop-buy', 'market-buy']) { const w = new W(page); await SR[gid](w, page); console.log('guard on a non-staging site (' + gid + '):', w.stuck, '| taps', w.taps); }
+  await ctx.close(); }
 await b.close();
