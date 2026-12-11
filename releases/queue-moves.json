@@ -3,14 +3,6 @@
   {
    "session": "PM task call (826-261211145514)",
    "id": 826,
-   "scope": "app/lib/LadderReport.php, app/scripts/ladder_report_tick.php, app/lib/Scheduler.php",
-   "build_brief": "New app/lib/LadderReport.php: build(PDO,week) returns counts only for the last 7 days: visitors = SUM(visits) of PlatformCounts 'land' (distinct visits, no identity); taps per listing = PlatformCounts::top('act'/'view' k 'listing:<id>') as id+count, no names; invites = listing_invites created_at in week; claims = listing_claims created in week (and approved); multipliers partnered = count of chambers/venues/guide influencers marked partnered (no source table exists: read the sales/prospects stage if Claims/MarketBiz carry one, else report 'not tracked yet' rather than invent). file(PDO) stores the week's JSON once per ISO week (idempotent, via AdminTables::make, ladder_reports) and shows ladder targets 4a 10 / 4b 73 / stretch 100 from decisions/0181 against paying count (Billing/Plan). Every query in try/catch, missing table = null. New app/scripts/ladder_report_tick.php (CLI only, Scheduler::run('ladder_report_tick')) files the report on Mondays. Scheduler.php: add the ladder_report_tick entry to JOBS and AUTO (weekly). Open: the PM opens the record from the scheduled-task run history. Test (apply session adds tools/ test): build() on a seeded sqlite/PDO returns only integers, no emails or names, is idempotent per week, and tolerates missing tables. Follow-up: a Pulse/admin view and the multiplier source if none exists.",
-   "n": 7483,
-   "at": "2026-12-11T14:56:44Z"
-  },
-  {
-   "session": "PM task call (826-261211145514)",
-   "id": 826,
    "record": {
     "kind": "files",
     "body": "app/lib/LadderReport.php (new), app/scripts/ladder_report_tick.php (new), app/lib/Scheduler.php",
@@ -4321,7 +4313,18 @@
    },
    "n": 7882,
    "at": "2026-12-11T15:22:45Z"
+  },
+  {
+   "session": "PM task call (372-261211151714)",
+   "id": 372,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 372-261211151714: failed \u00b7 release #530 is live, but the nightly pass, EXPLAIN and migration-twice aren't shown; they need the 2:13 am run and a mirror refreshed after the 15:18 sync. (cost $0.14) (limit five_hour allowed, resets 2026-12-11T17:50:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48811806153",
+    "role": "PM task call"
+   },
+   "n": 7883,
+   "at": "2026-12-11T15:22:48Z"
   }
  ],
- "last_n": 7882
+ "last_n": 7883
 }
