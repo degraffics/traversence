@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T19:45:32.716Z",
+ "at": "2026-12-11T19:48:10.323Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -31,6 +31,14 @@
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-11T19:45:01Z",
+   "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
+   "id": 82,
+   "what": "Repair the path checker: the sign-in selector and the staff two-step (C.2)",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T19:30:01Z",
    "at_utc": "2026-11-28T15:00:08Z"
   },
   {
@@ -2531,11 +2539,13 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Tools-only (tools/ in this repo; no site file, no site release). Live repo already has C.2's first repair (8b4ad8465: phone-menu Sign in selectors a.tvpm-sin/a.tvn-in; staffIn never reuses a two-step step, retries on next step), so the draft verifies and closes gaps, not rewrites.\n- paths.mjs::sign-in path (def 'sign-in', SIGN_IN list, firstVisible): confirm selectors match app/ui/header.php now (live mirror sync-app/ui/header.php); fix any drift; guest = signed-out context that opens the menu and reaches /login.php; make the run record (paths data/md output) list guest, member and staff sign-ins each as pass or fail, so Joining reads measured.\n- paths.mjs::context setup (ctx build near line 170-176, calls memberIn/staffIn): record a sign-in failure per who as a problem in the run record, never silently skipped.\n- check-kit.mjs::staffIn,totp,freshStep: keep the one-time step file and retry; check it still matches StaffLogin::totpMatch (last-step rule) in the live mirror; add a clear error text on failure.\n- tools/path-checker-tests/staff-in.mjs: extend to assert three in a row plus one retry after a taken step still pass against fake/, and add a case for the member and guest selectors against a stand-in header if cheap.\nTest: php -S 127.0.0.1:8795 -t tools/path-checker-tests/fake & node tools/path-checker-tests/staff-in.mjs; then a CHECK_ACCOUNTS run whose record shows all three signed in.\nFollow-up (not this release): flip Joining from Not measured in research/launch-plan-jan1-2026-11-26.md once a run record shows it.",
-   "session": "PM task call (82-261211193456)",
+   "session": "",
    "returned": "Returned to the queue Dec 11, 18:53 UTC: PM task call (82-261211185012) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 82-261211193456 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -3128,10 +3138,10 @@
    "owner": "system · System Architect",
    "release": "w0-busy-hours-107.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Part 1 (this release): W0 paced in busy hours. Thresholds::: add indexer_busy_from, indexer_busy_to (site-time hours, defaults to be set from visitor traffic) and indexer_busy_gap_x (gap multiplier, default 3) beside indexer_gap_s. Frontier::settings: when now is inside the busy window, return gap_s x busy_gap_x and a smaller found/page batch, with a 'busy' flag; outside it, unchanged. website/api/crawl/index.php: the check-in already returns settings, so only pass the busy flag through (no new endpoint); the worker already obeys the gap it is sent. Test (apply session adds tools/ test): busy hour gives the multiplied gap, off-hours the plain gap, window across midnight, 0 multiplier = off. Follow-up, not in this scope (tools-only ticket): the many-visitors test on staging itself, an extension of tools/page-audit/load-check.mjs (concurrent GETs of the key public pages, 50 at once, median TTFB, result in site-audit/results/load.json) plus a workflow-dispatch run; its target (50 at once, median TTFB under 500 ms) is still a suggestion until the Tier 4 executive sets it (ADR check #6183: open). Staging note: Frontier::off sleeps W0 on staging, so the test measures only visitor pages.",
-   "session": "",
+   "session": "PM task call (107-261211194647)",
    "returned": "Returned to the queue Dec 11, 18:51 UTC: PM task call (107-261211184718) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -4698,37 +4708,6 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-11T19:30:01Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
-   "id": 226,
-   "at_utc": "2026-12-03T20:00:03Z",
-   "gauge": "area:gate-security",
-   "build": "",
-   "item": "S09: Tag cards keep serving hidden or held things from cache",
-   "what": "S09: Tag cards keep serving hidden or held things from cache",
-   "was": "task",
-   "why": "Wave 3 live check 2026-12-03 (s09 f09, extract-security.md): PageCache 3600s plus browser max-age=600 and nothing clears tagcard: keys, so a hidden or held thing is served up to ~70 min. Evidence: traverse-3way-sync main sync-storage/api/tag-card.php:15,17.",
-   "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-tag-card-php/f09",
-   "owner": "system · System Architect",
-   "release": "tag-card-no-cache-226.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "website/api/tag-card.php (top-level script, no functions): drop the PageCache::remember(..., 3600) wrapper and the PageCache require; call ContentTags::card($pdo, $ref) directly each request (it already filters held/hidden via Landmarks::visible, so every request re-checks visibility); replace header 'Cache-Control: public, max-age=600' with 'Cache-Control: private, no-store' so no shared cache (CDN/proxy) keeps cards; update the header comment ('Cached an hour') and keep the 404 for null/none. Client js/tv-tagcard.js only keeps a per-page-load memo, so it is left as is. Follow-up (not in scope): stale 'tagcard:*' PageCache rows expire by themselves within an hour; ContentTags::card's other branches (entity/rec/hub) should be audited for hidden-state checks in a separate ticket. Test: the apply session adds a tools/ test asserting tag-card.php has no PageCache/max-age and sends no-store, and that a held landmark returns 404 twice in a row. Add faq.md note only if tag cards are described there.",
-   "session": "PM task call (226-261211194523)",
-   "returned": "Returned to the queue Dec 11, 18:49 UTC: PM task call (226-261211184508) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-11T18:41:49Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -8344,8 +8323,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Answer to the draft's question: yes, ai_batches.ticket exists; a release Builder is a claim whose ticket has a non-empty rel (control_gauge_tasks.rel), as QueueDispatch.php line 84 already tests. 1) TaskCall::isSession stays the one who-test (hand-started session only); add isHandStarted(who) beside it for sweep. 2) TeamRunner::route: add const ROUTINE_TASKS (check, route, draft, review); route() maps them to 'code' if code settles else 'batch', never 'session'; SESSION_TASKS unchanged. 3) QueueDispatch::sweep: for a claim held by a hand-started session on a ticket with empty rel, record one R6 incident 'standing session on routine work' (once per session and ticket, via incident()); task calls and release Builders get none. 4) sweep also writes one 'result' record per ticket 'Routing (0182 §3): ...' naming how each routine step ran (code, batch or task call), rewritten only when its text changes. Apply session adds tools/team-tests test: route() never gives 'session' for routine steps; sweep() incident for hand-started claim, none for task call or release Builder. Follow-up, not in scope: Work queue page's spend and incident-per-rule view (0182 §5); session-manager.md usage-guard text.",
-   "session": "PM task call (769-261211194502)",
-   "returned": "Returned to the queue Dec 10, 21:23 UTC: PM task call (769-261210212002) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 19:46 UTC: PM task call (769-261211194502) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -9031,8 +9010,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Plan step is live (releases #456-458); #370/#372 already passed it (apply moves 2551-2638); #373/#374 show no new 'names no file' return. Change is a guard only. DraftCheck::collect: when in_scope is set, take paths only from it (as planText does) so a Brief's folder never empties the file list. DraftCheck::setPlan: refuse a scope whose every path is a folder, naming the folder. DraftCheck::askCollect/collectDue: no second collect for an ask a plan move already closed. TaskCall::scopeOf/scopeFns: keep a trailing path::fn list intact. Apply session adds tools/batch-tests/planstep_test.php cases: Brief naming a folder plus scope of files collects; folder-only scope refused. No other endpoint touched; the #370/#372 failures (collation.php, live read) are separate tickets, left out.",
-   "session": "PM task call (792-261211194502)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 19:46 UTC: PM task call (792-261211194502) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -12070,8 +12049,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Alarm 'Releases keeps flapping' is rel:job:quiet (ControlAlarms::tick, ~l.1319): raised when git_seen_job (Releases::lastLooked) is >30 min old, cleared when it looks again; flaps >= control_fix_tries/day (SystemTickets, 0171 §7 note).\nCause in code: fromGit returns at the tv_rel_git lock ('Another check is taking builds') before fromGitLocked writes any look, so a job run that loses the lock to the ping or Check for builds records nothing; and the watch reads only the 'job' look, ignoring the ping's and hand's looks that did reach git.\nReleases.php::fromGit,fromGitLocked: when the lock is busy, count it as a look (the holder is looking right now): write git_seen_job with at=now and why='another check held the lock'; keep the -1 GitHub-didn't-answer case as is.\nReleases.php::lastLooked: unchanged output shape; add a helper/field so the watch can take the newest successful look from any source (found >= 0).\nControlAlarms::tick: raise rel:job:quiet only when the newest successful look of ANY source is >30 min old; clear when any looks; words still name the job's last look.\nNot changed: thresholds, SystemTickets close rule (closes itself after a day without a raise).\nTest (apply session adds tools/release-watch-tests/test_job_quiet_flap.py): lock-busy run stamps a look; a recent ping look keeps rel:job:quiet cleared; a 31-min-stale look of all sources raises once; look again clears; no new raise in 24 h so the ticket closes.\nFollow-up: if the real cause is the releases_tick cron line being stopped (Scheduler), the live read of its log decides; not settled here.",
-   "session": "PM task call (920-261211194503)",
-   "returned": "Returned to the queue Dec 10, 21:21 UTC: PM task call (920-261210212003) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 19:46 UTC: PM task call (920-261211194503) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -13807,9 +13786,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "control-console.php::tv_cb_workqueue: add a status line at the top of the Work queue, 'The Team's runner: On/Off', read live from Switches::on($pdo,'team_runner') (try/catch: 'couldn't be read' on failure), with the Switches link. TeamRunner.php::blocked,tick: expose the same state as one pure helper (switchState) so the line and the runner agree. Staging.php: ON_AFTER_COPY already sets team_runner On after a staging copy; no change expected, only checked. The chain itself (PM gate, Tier 4 verdict, publish, sync) already exists in TeamRunner steps and Releases; this release adds no step, it adds the switch line, and the one test ticket is run on staging by the apply session, whose four steps are read from the ticket's timeline. Test: the apply session adds tools/ test for the switch line (On, Off, unreadable) plus a staging run of the test ticket recorded on #976. Follow-up: any step that fails to record on the timeline is its own ticket.",
-   "session": "PM task call (976-261211194504)",
-   "returned": "Returned to the queue Dec 11, 02:45 UTC: PM task call (976-261211024006) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 19:46 UTC: PM task call (976-261211194504) was silent on it.",
+   "help": [
+    "Help request: task call 976-261211194504 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -17682,15 +17663,15 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1168-261211194531)",
-   "returned": "",
+   "session": "PM task call (1168-261211194806)",
+   "returned": "Returned to the queue Dec 11, 19:47 UTC: PM task call (1168-261211194531) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -17941,6 +17922,21 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 792,
+    "type": "",
+    "why": "Draft check: stale (at apply) — task call 792-261211194502: apply_draft refused the draft as stale: it names app/lib/DraftCheck.php fingerprint 26de4312c1964652, but the live file is 0bea8842f3fb071b…"
+   },
+   {
+    "ticket": 920,
+    "type": "",
+    "why": "Draft check: stale (at apply) — task call 920-261211194503: apply_draft.py refused the draft as stale. It names fingerprint 6ec4da66068da58e for app/lib/Releases.php, but the live file is 1253e81d54c…"
+   },
+   {
+    "ticket": 769,
+    "type": "",
+    "why": "Draft check: stale (at apply) — task call 769-261211194502: apply_draft.py refused the draft as stale. The draft's fingerprint for app/lib/TaskCall.php is 103fe34e96064974, but the live file is 9e95a…"
+   },
+   {
     "ticket": 1031,
     "type": "",
     "why": "Draft check: stale (at apply) — task call 1031-261211194002: apply_draft refused the draft as stale: it was drafted against `app/lib/QueueDispatch.php` fingerprint 12000edc62b474ab, but the live file…"
@@ -18024,26 +18020,89 @@
     "ticket": 708,
     "type": "",
     "why": "Draft check: stale (at apply) — task call 708-261211152504: apply_draft.py refused the draft as stale: the draft was written against `app/lib/ReleaseWatch.php` fingerprint d875a43992f618c8, but the l…"
-   },
-   {
-    "ticket": 726,
-    "type": "",
-    "why": "Draft check: questions — It asks 1 question(s): CFO: should co-owner cover count per pot (each business's spend charged_to that pot, against that pot's own cents), or per member across all their pots…"
-   },
-   {
-    "ticket": 950,
-    "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: TeamRunner::touches (app/lib/TeamRunner.php). The redraft carries their definitions from the live mirror as references (#628; Correction…"
-   },
-   {
-    "ticket": 950,
-    "type": "",
-    "why": "Draft check: questions — It asks 1 question(s): None blocking."
    }
   ],
   "untyped": {
-   "count": 1596,
+   "count": 1606,
    "last_day": [
+    {
+     "record": 15034,
+     "ticket": 792,
+     "kind": "decision",
+     "words": "Draft check: stale (at apply) — task call 792-261211194502: apply_draft refused the draft as stale: it names app/lib/Dr…"
+    },
+    {
+     "record": 15031,
+     "ticket": 82,
+     "kind": "incident",
+     "words": "0182: ticket #82 · task #82 · 2026-12-11 19:47 UTC · A fetched batch answer (Dec 11, 19:34 UTC) not applied: no files o…"
+    },
+    {
+     "record": 15030,
+     "ticket": 82,
+     "kind": "incident",
+     "words": "0182: PM task call (82-261211193456) · task #82 · 2026-12-11 19:47 UTC · its check failed or it gave no verdict: no RES…"
+    },
+    {
+     "record": 15029,
+     "ticket": 82,
+     "kind": "outcome",
+     "words": "Task call 82-261211193456: failed · no RESULT line in its answer (cost $0.26) (limit five_hour allowed, resets 2026-12-…"
+    },
+    {
+     "record": 15025,
+     "ticket": 920,
+     "kind": "decision",
+     "words": "Draft check: stale (at apply) — task call 920-261211194503: apply_draft.py refused the draft as stale. It names fingerp…"
+    },
+    {
+     "record": 15023,
+     "ticket": 1168,
+     "kind": "incident",
+     "words": "R6: PM task call (1168-261211194531) · task #1168 · 2026-12-11 19:47 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 15015,
+     "ticket": 769,
+     "kind": "decision",
+     "words": "Draft check: stale (at apply) — task call 769-261211194502: apply_draft.py refused the draft as stale. The draft's fing…"
+    },
+    {
+     "record": 15012,
+     "ticket": 976,
+     "kind": "incident",
+     "words": "0182: PM task call (976-261211194504) · task #976 · 2026-12-11 19:46 UTC · its check failed or it gave no verdict: appl…"
+    },
+    {
+     "record": 15011,
+     "ticket": 976,
+     "kind": "outcome",
+     "words": "Task call 976-261211194504: failed · apply_draft refused the draft as stale: app/lib/TeamRunner.php's live fingerprint …"
+    },
+    {
+     "record": 15009,
+     "ticket": 920,
+     "kind": "incident",
+     "words": "R6: PM task call (920-261211194503) · task #920 · 2026-12-11 19:46 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 15005,
+     "ticket": 792,
+     "kind": "incident",
+     "words": "R6: PM task call (792-261211194502) · task #792 · 2026-12-11 19:46 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 14999,
+     "ticket": 976,
+     "kind": "incident",
+     "words": "R6: PM task call (976-261211194504) · task #976 · 2026-12-11 19:46 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 14995,
+     "ticket": 769,
+     "kind": "incident",
+     "words": "R6: PM task call (769-261211194502) · task #769 · 2026-12-11 19:46 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 14978,
      "ticket": 1031,
@@ -18085,84 +18144,6 @@
      "ticket": 1155,
      "kind": "incident",
      "words": "0182: ticket #1155 · task #1155 · 2026-12-11 19:40 UTC · No activity for 1.3 hours at Planning (Priority 1: its stall t…"
-    },
-    {
-     "record": 14942,
-     "ticket": 923,
-     "kind": "incident",
-     "words": "0182: PM task call (923-261211193502) · task #923 · 2026-12-11 19:37 UTC · its check failed or it gave no verdict: appl…"
-    },
-    {
-     "record": 14941,
-     "ticket": 923,
-     "kind": "outcome",
-     "words": "Task call 923-261211193502: failed · apply_draft.py refused the draft as stale: app/lib/TeamRunner.php has fingerprint …"
-    },
-    {
-     "record": 14937,
-     "ticket": 646,
-     "kind": "incident",
-     "words": "R6: PM task call (646-261211193505) · task #646 · 2026-12-11 19:37 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14932,
-     "ticket": 726,
-     "kind": "incident",
-     "words": "R6: PM task call (726-261211193509) · task #726 · 2026-12-11 19:37 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14925,
-     "ticket": 923,
-     "kind": "incident",
-     "words": "R6: PM task call (923-261211193502) · task #923 · 2026-12-11 19:37 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14918,
-     "ticket": 695,
-     "kind": "incident",
-     "words": "R6: PM task call (695-261211193506) · task #695 · 2026-12-11 19:36 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14898,
-     "ticket": 264,
-     "kind": "incident",
-     "words": "R6: PM task call (264-261211193406) · task #264 · 2026-12-11 19:36 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14878,
-     "ticket": 923,
-     "kind": "incident",
-     "words": "0182: ticket #923 · task #923 · 2026-12-11 19:35 UTC · A fetched batch answer (Dec 11, 18:34 UTC) not applied: no files…"
-    },
-    {
-     "record": 14870,
-     "ticket": 695,
-     "kind": "decision",
-     "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 14867,
-     "ticket": 138,
-     "kind": "decision",
-     "words": "Draft check: questions — It asks 1 question(s): None blocking: the real table and column names (visits, outbound taps, …"
-    },
-    {
-     "record": 14859,
-     "ticket": 646,
-     "kind": "decision",
-     "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 14849,
-     "ticket": 726,
-     "kind": "decision",
-     "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 14841,
-     "ticket": 373,
-     "kind": "incident",
-     "words": "0182: ticket #373 · task #373 · 2026-12-11 19:30 UTC · No activity for 4.4 hours at Building (Priority 2: its stall tim…"
     }
    ]
   },
@@ -18189,10 +18170,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 6783,
+   "agent": 6803,
    "escalation": 96,
    "substitution": 530,
-   "person": 268,
+   "person": 269,
    "governance": 123
   },
   "agent_share": 0.916,
@@ -18303,10 +18284,10 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 3805,
+    "agent": 3825,
     "escalation": 0,
     "substitution": 16,
-    "person": 14,
+    "person": 15,
     "governance": 6
    }
   ],
@@ -18393,10 +18374,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6420,
+    "agent": 6440,
     "escalation": 46,
     "substitution": 367,
-    "person": 110,
+    "person": 111,
     "governance": 63
    },
    {
@@ -18902,10 +18883,10 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 3705,
+    "agent": 3725,
     "escalation": 0,
     "substitution": 12,
-    "person": 10,
+    "person": 11,
     "governance": 6
    },
    {
