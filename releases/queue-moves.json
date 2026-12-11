@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1165-261211185302)",
-   "id": 1165,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1165-261211185302: done \u00b7 #1165's gate now has its goal, Done when and decisions 0180 and 0182 attached, all recorded on the ticket. (cost $0.11) (limit five_hour allowed, resets 2026-12-11T22:50:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48852183064",
-    "role": "PM task call"
-   },
-   "n": 9077,
-   "at": "2026-12-11T18:56:14Z"
-  },
-  {
    "session": "PM task call (260-261211185348)",
    "id": 260,
    "record": {
@@ -4426,7 +4415,15 @@
    },
    "n": 9476,
    "at": "2026-12-11T20:05:53Z"
+  },
+  {
+   "session": "PM task call (259-261211200505)",
+   "id": 259,
+   "scope": "tools/batch/batch.py, tools/batch/test_batch_rules.py",
+   "build_brief": "Tools-only (no site file). Rules are SUGGESTED until the CTO tier accepts each (record on ticket, citing the 0180 line changed or none); the 0180 batch-section wording is a decision note by the CTO, not part of this draft. If accepted: batch.py::build refuses a job whose max_tokens exceeds a per-job-kind budget, warns when model is not claude-haiku-5-5 without a stated reason (Haiku first), and refuses a code-writing job kind (analysis not code). batch.py::submit_moves records a 48h apply-or-discard deadline on the ticket. batch.py::fetch_moves flags results older than 48h as discard. One pass: refuse a second submit for the same ticket+job id. Just-in-time is not enforceable in code; noted in the docstring. New tools/batch/test_batch_rules.py covers each refusal, the Haiku default, and the 48h flag, beside test_batch_ticket.py/test_batch_spend.py.",
+   "n": 9477,
+   "at": "2026-12-11T20:06:02Z"
   }
  ],
- "last_n": 9476
+ "last_n": 9477
 }
