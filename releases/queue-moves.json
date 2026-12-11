@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1006-261211022512)",
-   "id": 1006,
-   "record": {
-    "kind": "end",
-    "body": "done",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 6146,
-   "at": "2026-12-11T02:29:41Z"
-  },
-  {
    "session": "PM task call (1007-261211022512)",
    "id": 1007,
    "done_when": "Task #862 has the UI/UX designer's (27) new mockup at 1280 and 390 with the Editor's (26) five changes, and the Project Manager's (8) design approval is recorded on #862, so #862 leaves its Planning hold (its Planning gate then passes); the pre-flight line at https://traversence.com/admin/config/preflight#pf-svc-supabase stays truthful.",
@@ -4143,7 +4131,15 @@
    },
    "n": 6545,
    "at": "2026-12-11T02:42:10Z"
+  },
+  {
+   "session": "PM task call (826-261211023533)",
+   "id": 826,
+   "scope": "app/lib/LadderReport.php, app/lib/Scheduler.php, app/lib/PlatformCounts.php",
+   "build_brief": "New app/lib/LadderReport.php: build(PDO,$days=7) returns counts only for the past 7 days: visitors (PlatformCounts::total), taps per listing (listing_actions SUM(n) by action and listings tapped, no names), invites (PlatformCounts join counts by source invite; prospect_log outreach rows), claims (listing_claims by status), multipliers partnered (prospect_log stage rows at the partnered stage). Each query in try/catch returning null when its table is absent, shown 'not measured yet', never 0. tick(): once per ISO week writes one dated counts-only record the PM can open. Scheduler.php: add JOBS ladder_report (weekly preset) and AUTO entry. PlatformCounts.php: helper listingTapTotals(PDO,days) only if top()/total() cannot give taps per listing. Apply session adds tools/ladder-report-tests/test_ladder_report.py (no names in output, null when table missing, once per week). Follow-up: no multiplier-partnered table in the mirror, so that line reads prospect_log stages until the Tier 4 executive names its record; target comparison (4a/4b/stretch) in a later release.",
+   "n": 6546,
+   "at": "2026-12-11T02:42:14Z"
   }
  ],
- "last_n": 6545
+ "last_n": 6546
 }
