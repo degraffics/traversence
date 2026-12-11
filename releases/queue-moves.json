@@ -3,14 +3,6 @@
   {
    "session": "PM task call (976-261211024006)",
    "id": 976,
-   "scope": "app/admin/control-console.php, app/lib/TeamRunner.php, app/lib/Staging.php",
-   "build_brief": "control-console.php::tv_cb_workqueue: add a status line at the top of the Work queue, 'The Team's runner: On/Off', read live from Switches::on($pdo,'team_runner') (try/catch: 'couldn't be read' on failure), with the Switches link. TeamRunner.php::blocked,tick: expose the same state as one pure helper (switchState) so the line and the runner agree. Staging.php: ON_AFTER_COPY already sets team_runner On after a staging copy; no change expected, only checked. The chain itself (PM gate, Tier 4 verdict, publish, sync) already exists in TeamRunner steps and Releases; this release adds no step, it adds the switch line, and the one test ticket is run on staging by the apply session, whose four steps are read from the ticket's timeline. Test: the apply session adds tools/ test for the switch line (On, Off, unreadable) plus a staging run of the test ticket recorded on #976. Follow-up: any step that fails to record on the timeline is its own ticket.",
-   "n": 6622,
-   "at": "2026-12-11T02:45:03Z"
-  },
-  {
-   "session": "PM task call (976-261211024006)",
-   "id": 976,
    "record": {
     "kind": "files",
     "body": "app/admin/control-console.php, app/lib/TeamRunner.php, app/lib/Staging.php",
@@ -4295,7 +4287,18 @@
    },
    "n": 7021,
    "at": "2026-12-11T14:29:06Z"
+  },
+  {
+   "session": "PM task call (714-261211142507)",
+   "id": 714,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 714-261211142507: done \u00b7 scope (LaunchData.php new, Guides.php::townsOf, admin/tools.php, UniversalSearch.php) and build brief recorded on #714 via queue.py plan. (cost $0.21) (limit five_hour allowed, resets 2026-12-11T17:50:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48802124633",
+    "role": "PM task call"
+   },
+   "n": 7022,
+   "at": "2026-12-11T14:29:09Z"
   }
  ],
- "last_n": 7021
+ "last_n": 7022
 }
