@@ -3,14 +3,6 @@
   {
    "session": "PM task call (956-261210232003)",
    "id": 956,
-   "scope": "app/lib/QueueDispatch.php, app/lib/Thresholds.php",
-   "build_brief": "QueueDispatch.php: record() keeps context_k on any record kind (now only 'end'), so a working session's progress records carry its context. New contextWatch(): for each claimed working session (as silent() selects them), read its newest context_k from control_ticket_sessions; over Thresholds 'session_context_k' (new, default 200, = R6's guide) and no 'handoff-told' note since that figure, record a 'note' (kind handoff-told: 'over 200k: hand off at your next handoff point (R6)', context_k) and tell the session manager via AuditClock::dispatch('gauge-requests','context'). One note per session per crossing; never moves the ticket's stage or takes the claim away. sweep() (runs on each event and in the 5-minute backstop) calls contextWatch() and adds its lines, so the event log shows every checked session. Thresholds.php: add session_context_k (number, 200, 50-1000, 'k tokens'). Test the apply session adds: tools/queue-tests/test_context_watch.php (session at 250k gets one note, 150k none, repeat run adds no second note, ended/unclaimed sessions skipped). Follow-up (out of scope): session manager's own hand-off records in handoffs/ reporting it, and a control-console line.",
-   "n": 4262,
-   "at": "2026-12-10T23:21:23Z"
-  },
-  {
-   "session": "PM task call (956-261210232003)",
-   "id": 956,
    "record": {
     "kind": "result",
     "body": "scope and brief set via queue.py plan; no site code names this today (only context_k on end records)",
@@ -4413,7 +4405,18 @@
    },
    "n": 4661,
    "at": "2026-12-11T00:16:46Z"
+  },
+  {
+   "session": "PM task call (959-261211001502)",
+   "id": 959,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 959-261211001502: done \u00b7 Filled #959's goal, Done when and decisions (0141, 0166, 0178). The live mirror was empty in this checkout, so I didn't read the code. The mockup at 1280 and 390 and the design approval are still open for roles 27 and 8. (cost $0.13) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48679875568",
+    "role": "PM task call"
+   },
+   "n": 4662,
+   "at": "2026-12-11T00:16:49Z"
   }
  ],
- "last_n": 4661
+ "last_n": 4662
 }
