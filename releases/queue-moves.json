@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (826-261211145514)",
-   "id": 826,
-   "record": {
-    "kind": "start",
-    "body": "Plan step started",
-    "role": "PM task call"
-   },
-   "n": 7464,
-   "at": "2026-12-11T14:56:07Z"
-  },
-  {
    "session": "PM task call (1064-261211145502)",
    "id": 1064,
    "goal": "Keeps the weekly ladder report (task #138, decisions/0181 success ladder note: 'Reported weekly (counts only)') free of personal detail, protecting the revenue goal it measures (4a: 10 Core trials convert by ~Apr 2027; 4b: ~73 paying) and owner/user privacy (decisions/0066 \u00a73)",
@@ -4280,7 +4269,18 @@
    "build_brief": "AiCredits.php: pots() stops swallowing errors (a DB error returns no pots, never full credits); state() has the spent query and Thresholds::get fail closed (on error why='error', next=null, cover=0); count() rethrows (no more return 0) and counts status IN ('done','reserved') so held asks count against credits and free asks. AiClient.php::record,claim: add reserve(kind,uid,charged) that inserts a 'reserved' ai_jobs row and finish/settle it to done or failed with the real cost. AiAssist.php::ask and ItemWriter.php::write,can: reserve inside a GET_LOCK('aicredits:'.uid + pot) section after state(), re-check state counts incl. the held row, call Claude, settle the row; a failed call releases it. Co-owner cover: spent sums the member's own asks only while a shared business pot is counted in cents; the brief counts spend per pot (charged_to) against that pot's cents so co-owners cannot each spend the full cover; CFO to confirm in a question record. Test the apply session adds: a tools/ AiCredits test (DB error gives no next; two parallel asks on one credit allow only one; cover per pot). Follow-up: ai-assist.php and ai/index.php only display state and stay unchanged.",
    "n": 7863,
    "at": "2026-12-11T15:21:36Z"
+  },
+  {
+   "session": "PM task call (726-261211152013)",
+   "id": 726,
+   "record": {
+    "kind": "question",
+    "body": "CFO to confirm: should a co-owned business pot's cover (half its monthly price) be counted once across all owners (spend by charged_to) or per owner as now? The brief builds per-pot; reverse if the CFO says per owner.",
+    "role": "PM task call"
+   },
+   "n": 7864,
+   "at": "2026-12-11T15:21:38Z"
   }
  ],
- "last_n": 7863
+ "last_n": 7864
 }
