@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T01:42:33.233Z",
+ "at": "2026-12-11T01:44:25.693Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -7487,8 +7487,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (770-261211014144)",
-   "returned": "Returned to the queue Dec 11, 01:41 UTC: PM task call (770-261211013930) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 01:44 UTC: PM task call (770-261211014144) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -7496,24 +7496,29 @@
    "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390, all 5 states. Change: (1) state 5 says count 2 but the row still reads '1 of 3 waiting'; it must …, a new mockup with the changes the Simplicity Guardian (15) asked for: Next action is clear (one Decide), but the count is said three times: the explainer line above the table, the",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390, all 5 states. Change: (1) state 5 says count 2 but the row still reads '1 of 3 waiting'; it must read '1 of 2'. (2) Site health header is collapsed (▸) yet its row is drawn; show it open or hide the row. (3) ✓ and ! in notices and ☰ are text glyphs; use brand flat SVG icons (R17). (4) At 390 the dashed annotation labels overlay and hide the Backlog header; move labels outside the cards. Cards edge to edge, no sideways scroll, Decide a single button: ok."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/770/770-261211014144-1280.png design/mockups/770/770-261211014144-390.png design/mockups/770/770-261211014144.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 770 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: Next action is clear (one Decide), but the count is said three times: the explainer line above the table, the row sub-line '1 of 3 waiting' and the footer. Keep one (the footer or the sub-line) and drop the explainer note from the product. Show the Decide brief as its own view, not under the table at the same time."
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/770/770-261211014144-1280.png design/mockups/770/770-261211014144-390.png design/mockups/770/770-261211014144.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 770 review --role cognitive-load --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: (1) Row sub-line is truncated by ellipsis on desktop ('…the next shows once you dec…') and in Backlog ('…option b, b: …'); let it wrap, as at 390. (2) 'b: pros, b: cons' is field jargon; write 'Option B's pros and cons'. (3) 'Tier 5 rulings' and status 'Brief' mean little to readers; use 'Founder rulings' and 'Brief being written'. (4) Small uppercase labels at .7rem (about 11px) in the brief are under a comfortable size; raise to 12px or more. Contrast of meta text on cream is fine."
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/770/770-261211014144-1280.png design/mockups/770/770-261211014144-390.png design/mockups/770/770-261211014144.html) for the simplicity veto and the brand's voice; record it: queue.py design 770 review --role editorial-director --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff read the Backlog row, but it says 'Not shown to you', which addresses the Founder. Reword to 'Not sent to the Founder yet: missing option B, its pros, its cons, impact if delayed'. Missing states: Site health with no findings; a finding whose ticket failed to open (way forward for staff). Show what staff see when the lane is the Release & QA lead's and they lack access."
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/770/770-261211014144-1280.png design/mockups/770/770-261211014144-390.png design/mockups/770/770-261211014144.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 770 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/770/770-261211014144-1280.png design/mockups/770/770-261211014144-390.png design/mockups/770/770-261211014144.html) for the admin page as staff see it; record it: queue.py design 770 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -14799,8 +14804,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1045-261211014216)",
-   "returned": "Returned to the queue Dec 11, 01:41 UTC: PM task call (1045-261211014005) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 01:43 UTC: PM task call (1045-261211014216) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -14813,6 +14818,60 @@
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1045 mockup --link \"…-1280.png …-390.png\""
     }
    ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1046,
+   "at_utc": "2026-12-11T01:43:08Z",
+   "gauge": "area:audit",
+   "build": "",
+   "item": "Release #525 was stopped by the before-and-after check: Done when: what the ticket asked for: Thresholds & gates shows the measured share of the week, its calibration from Jason's 38% reading, and a field for his next reading: \"Claude this week\" isn't on ",
+   "what": "Release #525 was stopped by the before-and-after check: Done when: what the ticket asked for: Thresholds & gates shows the measured share of the week, its calibration from Jason's 38% reading, and a field for his next reading: \"Claude this week\" isn't on t",
+   "was": "task",
+   "why": "An advocate's view was worse after it (decisions/0179 rule 2's four rules): Done when: what the ticket asked for: Thresholds & gates shows the measured share of the week, its calibration from Jason's 38% reading, and a field for his next reading: \"Claude this week\" isn't on the page (new, /admin/config/thresholds, phone). It withdrew itself; nothing on the live site changed. Fix it and send it aga",
+   "source": "the daily audit (ba:525)",
+   "owner": "system · before-and-after check",
+   "release": "",
+   "ticket": "audit",
+   "stage": "found",
+   "tier": 2,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "",
+   "ready": false,
+   "priority": 4,
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1047,
+   "at_utc": "2026-12-11T01:43:08Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "Release #525 (A0: arbitrary pace caps removed; the week's Claude usage measured, and agent wor) withdrew itself: send its fixed build",
+   "what": "Release #525 (A0: arbitrary pace caps removed; the week's Claude usage measured, and agent wor) withdrew itself: send its fixed build",
+   "was": "task",
+   "why": "Withdrawn by itself: its checks on staging failed (Before and after (advocates): 22 problems: Done when: what the ticket asked for: Thresholds & gates shows the measured share of the week, its calibration from Jason's 38% reading, and a field for his next reading: \"Claude this week\" isn't on the pag Its builder sends a fixed build as a new name (-2) with \"replaces\" (builder-playbook §3). Record: h",
+   "source": "the release watch (#200)",
+   "owner": "a staff member",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "PM task call (1047-261211014308)",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
    "offered_utc": "",
    "late": false
   }
@@ -15181,8 +15240,20 @@
    }
   ],
   "untyped": {
-   "count": 821,
+   "count": 823,
    "last_day": [
+    {
+     "record": 8601,
+     "ticket": 770,
+     "kind": "incident",
+     "words": "R6: PM task call (770-261211014144) · task #770 · 2026-12-11 01:44 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 8596,
+     "ticket": 1045,
+     "kind": "incident",
+     "words": "R6: PM task call (1045-261211014216) · task #1045 · 2026-12-11 01:43 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 8585,
      "ticket": 1045,
@@ -15290,18 +15361,6 @@
      "ticket": 884,
      "kind": "incident",
      "words": "R6: PM task call (884-261211012002) · task #884 · 2026-12-11 01:22 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 8428,
-     "ticket": 940,
-     "kind": "incident",
-     "words": "R6: PM task call (940-261211011501) · task #940 · 2026-12-11 01:17 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 8423,
-     "ticket": 942,
-     "kind": "incident",
-     "words": "R6: PM task call (942-261211011502) · task #942 · 2026-12-11 01:17 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -15327,7 +15386,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 3541,
+   "agent": 3547,
    "escalation": 96,
    "substitution": 514,
    "person": 256,
@@ -15441,7 +15500,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 563,
+    "agent": 569,
     "escalation": 0,
     "substitution": 0,
     "person": 2,
@@ -15531,7 +15590,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 3274,
+    "agent": 3280,
     "escalation": 46,
     "substitution": 355,
     "person": 102,
@@ -16004,7 +16063,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 559,
+    "agent": 565,
     "escalation": 0,
     "substitution": 0,
     "person": 2,
