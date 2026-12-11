@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup #815: the Ledger tab in Modules</title>
+<style>
+:root{--page:#E4DCC5;--sec:#EDE6D5;--card:#F6F1E4;--ink:#2A1D14;--mut:#6b5a4a;--edge:#cdbf9f;--umber:#3E2B1F;--copper:#C85A17;--sage:#92BEA5;--sageD:#2f6b4f;--red:#a62b2b;--amber:#8f5600;--link:#9c4410}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;padding-bottom:3rem}
+h1,h2{font-family:Merriweather,Georgia,serif}
+.bar{background:var(--umber);color:#f3e9d4;padding:.7rem 1.2rem;display:flex;gap:1rem;align-items:center;font-size:.9rem}
+.bar b{font-family:Georgia,serif}
+.wrap{max-width:1240px;margin:0 auto;padding:1rem}
+h1{font-size:1.4rem;margin:.2rem 0 .8rem}
+.tabs{display:flex;gap:.25rem;overflow-x:auto;border-bottom:1px solid var(--edge);margin-bottom:1rem}
+.tabs a{padding:.5rem .8rem;white-space:nowrap;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent}
+.tabs a.on{color:var(--ink);border-color:var(--copper);font-weight:600}
+.new{outline:2px dashed var(--copper);outline-offset:3px;position:relative;margin-top:1.4rem}
+.new::before{content:attr(data-label);position:absolute;top:-1.4rem;left:0;font-size:.8rem;color:var(--copper);font-weight:600}
+.tot{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem}
+.t{background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:.6rem .8rem}
+.t small{display:block;color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.t b{display:block;font-size:1.3rem;margin:.1rem 0 .15rem}.t span{display:block;font-size:.8rem;color:var(--mut)}
+.tool{display:flex;gap:.6rem;align-items:center;margin:1rem 0 .6rem;flex-wrap:wrap}
+select,.btn{font:inherit;background:var(--card);border:1px solid var(--edge);border-radius:6px;padding:.4rem .6rem;color:var(--ink)}
+.btn.p{background:var(--copper);border-color:var(--copper);color:#fff}
+.grow{flex:1}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--edge);border-radius:8px;overflow:hidden;font-size:.85rem}
+th{background:var(--sec);text-align:left;padding:.5rem .5rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+td{padding:.55rem .5rem;border-top:1px solid var(--edge);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.sub{display:block;color:var(--mut);font-size:.8rem}
+.bar2{height:6px;background:var(--edge);border-radius:3px;margin-top:3px;width:70px;margin-left:auto}.bar2 i{display:block;height:100%;border-radius:3px;background:var(--sageD)}
+.pill{display:inline-block;border-radius:10px;padding:.05rem .5rem;font-size:.8rem;border:1px solid}
+.ok{color:var(--sageD);border-color:var(--sage)}.gap{color:var(--amber);border-color:var(--amber)}.bad{color:var(--red);border-color:var(--red)}
+.ic{display:inline-flex;width:30px;height:30px;border-radius:50%;border:1px solid var(--edge);background:var(--card);align-items:center;justify-content:center;color:var(--ink);text-decoration:none}
+.ic svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+tr.open td{background:var(--sec)}
+.entries td{font-size:.8rem;color:var(--mut)}
+.note{background:var(--card);border:1px solid var(--edge);border-left:4px solid var(--amber);border-radius:6px;padding:.6rem .8rem;margin:.6rem 0;font-size:.85rem}
+.note.r{border-left-color:var(--red)}.note.g{border-left-color:var(--sageD)}
+h2{font-size:1.05rem;margin:1.6rem 0 .4rem}
+.states h3{font-size:.8rem;color:var(--mut);margin:1.2rem 0 .3rem;text-transform:uppercase;letter-spacing:.05em}
+.cards{display:none}
+@media(max-width:767px){
+.wrap{padding:.6rem 0}.wrap>*:not(.tabs):not(table){margin-left:0}
+h1,.tool,.note,h2,.states h3,.tot{margin-left:.6rem;margin-right:.6rem}
+.tot{grid-template-columns:1fr 1fr}.tot .t:last-child{grid-column:1/-1}
+table.d{display:none}.cards{display:block}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:.5rem;margin:3px;padding:.7rem .8rem}
+.card .h{display:flex;justify-content:space-between;gap:.5rem;align-items:flex-start}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem .8rem;margin-top:.5rem;font-size:.8rem}
+.card dt{color:var(--mut)}.card dd{text-align:right}
+.card .acts{display:flex;gap:.4rem;margin-top:.6rem;justify-content:flex-end}
+.new{margin-left:.9rem;margin-right:.9rem}
+}
+
+a{color:var(--link)}
+.bar2 i.am{background:var(--amber)}.bar2 i.rd{background:var(--red)}
+.pct-am{color:var(--amber)}.pct-rd{color:var(--red);font-weight:700}
+tr.over td{background:#f6e3df}.card.over{border-color:var(--red);background:#f6e3df}
+.entries td{background:var(--sec)}
+.btn{cursor:pointer}
+.ents{margin-top:.6rem;padding-top:.5rem;border-top:1px solid var(--edge);font-size:.8rem;color:var(--mut)}.ents div{display:flex;justify-content:space-between;padding:.15rem 0}
+.empty{background:var(--card);border:1px dashed var(--edge);border-radius:8px;padding:1rem;text-align:center;margin:.6rem 0}
+@media(max-width:767px){.wrap{padding:.6rem 0}.tabs{margin-left:.6rem;margin-right:.6rem}.wrap>.tabs{padding:0}.empty{margin:.6rem}.new{margin-left:.9rem;margin-right:.9rem}.card .acts .btn{margin-right:auto}}
+@media(max-width:767px){.wrap.wrap.wrap>h1,.wrap.wrap.wrap>.tool,.wrap.wrap.wrap>.note,.wrap.wrap.wrap>.states>*,.wrap.wrap.wrap>.tabs{margin-left:.6rem;margin-right:.6rem}.wrap.wrap.wrap>.new{margin-left:.9rem;margin-right:.9rem}.wrap>.new .card{margin:3px}.wrap>.new>.tot{margin:0}}</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="rf" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 5.3M20 4v7h-7"/></symbol></defs></svg>
+<div class="bar"><b>Traversence</b><span>Admin · Modules · System Configuration</span></div>
+<div class="wrap">
+<h1>System Configuration</h1>
+<nav class="tabs"><a href="#">Alarms</a><a href="#">Logbook</a><a class="on" href="#">Ledger</a><a href="#">Upkeep</a><a href="#">Reports</a><a href="#">Scheduled tasks</a></nav>
+<div class="new" data-label="NEW: totals at the top (promo credits shown apart)">
+<div class="tot">
+<div class="t"><small>Total of caps</small><b>$185.00</b><span>5 paid accounts</span></div>
+<div class="t"><small>Spent this month</small><b>$129.20</b><span>70% of caps · 11 Dec</span></div>
+<div class="t"><small>Owed now</small><b>$91.50</b><span>4 bills open</span></div>
+<div class="t"><small>Next bill</small><b>15 Dec</b><span>Railway</span></div>
+<div class="t"><small>Promo credits (apart)</small><b>$150.00</b><span>not counted against caps</span></div>
+</div></div>
+<div class="tool"><select aria-label="Filter"><option>All accounts</option><option>Over 80% of cap</option><option>Source has a gap</option><option>Bill owed</option></select>
+<span class="grow"></span><span class="sub">Updated 11 Dec 14:02 CST</span><button class="btn p" type="button">Read the services again</button></div>
+<div class="new" data-label="NEW: one row per paid account (over cap in red), opens to its entries">
+<table class="d"><thead><tr><th>Service</th><th>Sign-in account</th><th>Plan</th><th class="n">Cap</th><th class="n">Spent</th><th class="n">% of cap</th><th class="n" title="Owed = billed or unbilled charges not yet paid. Credit left = prepaid balance still to use.">Owed now / Credit left</th><th>Last · next bill</th><th>Source</th><th></th></tr></thead><tbody><tr class="open"><td><b>Railway</b></td><td>billing@sample.example</td><td>Pro</td><td class="n">$60.00</td><td class="n">$31.20</td><td class="n">52%<div class="bar2"><i style="width:52%"></i></div></td><td class="n">$31.20 owed</td><td>1 Dec $58.10<span class="sub">next 15 Dec</span></td><td><span class="pill ok">Live API</span></td><td><a class="ic" title="Billing page (opens in browser)" href="#"><svg><use href="#ext"/></svg></a> <a class="ic" title="Hide entries" href="#"><svg><use href="#chev"/></svg></a></td></tr><tr class="entries"><td colspan="10">Entries: 10 Dec compute $4.10 · 9 Dec compute $3.90 · 8 Dec volume $0.60 · <a href="#">all 31 entries</a></td></tr><tr class="over"><td><b>Google Maps Platform</b></td><td>maps@sample.example</td><td>Pay as you go</td><td class="n">$40.00</td><td class="n">$41.60</td><td class="n pct-rd">104%<div class="bar2"><i class="rd" style="width:100%"></i></div></td><td class="n">$41.60 owed</td><td>1 Dec $22.00<span class="sub">next 1 Jan</span></td><td><span class="pill gap">Our count · gap</span><span class="sub">ours 608 calls, Google 30 calls</span></td><td><a class="ic" title="Billing page (opens in browser)" href="#"><svg><use href="#ext"/></svg></a> <a class="ic" title="Show entries" href="#"><svg><use href="#chev"/></svg></a></td></tr><tr class=""><td><b>Twilio</b></td><td>sms@sample.example</td><td>Pay as you go</td><td class="n">$20.00</td><td class="n">$18.20</td><td class="n pct-am">91%<div class="bar2"><i class="am" style="width:91%"></i></div></td><td class="n">$18.20 owed</td><td>1 Dec $9.40<span class="sub">next 1 Jan</span></td><td><span class="pill ok">Live API</span></td><td><a class="ic" title="Billing page (opens in browser)" href="#"><svg><use href="#ext"/></svg></a> <a class="ic" title="Show entries" href="#"><svg><use href="#chev"/></svg></a></td></tr><tr class=""><td><b>Anthropic API</b></td><td>ai@sample.example</td><td>Prepaid</td><td class="n">$40.00</td><td class="n">$12.70</td><td class="n ">32%<div class="bar2"><i class="" style="width:32%"></i></div></td><td class="n">$27.30 credit left</td><td>3 Dec top-up $40<span class="sub">no next bill</span></td><td><span class="pill ok">Live API</span></td><td><a class="ic" title="Billing page (opens in browser)" href="#"><svg><use href="#ext"/></svg></a> <a class="ic" title="Show entries" href="#"><svg><use href="#chev"/></svg></a></td></tr><tr class=""><td><b>Bluehost</b></td><td>host@sample.example</td><td>Choice Plus</td><td class="n">$25.00</td><td class="n">$25.00</td><td class="n pct-rd">100%<div class="bar2"><i class="rd" style="width:100%"></i></div></td><td class="n">$0.00 owed</td><td>3 Nov $25.00<span class="sub">next 3 Jan</span></td><td><span class="pill gap">Our count</span><span class="sub">no API</span></td><td><a class="ic" title="Billing page (opens in browser)" href="#"><svg><use href="#ext"/></svg></a> <a class="ic" title="Show entries" href="#"><svg><use href="#chev"/></svg></a></td></tr></tbody></table>
+<div class="cards"><div class="card "><div class="h"><div><b>Railway</b><span class="sub">billing@sample.example · Pro</span></div><span class="pill ok">Live API</span></div><dl><dt>Cap</dt><dd>$60.00</dd><dt>Spent</dt><dd class="">$31.20 · 52%</dd><dt>Owed now</dt><dd>$31.20</dd><dt>Last bill</dt><dd>1 Dec $58.10</dd><dt>Next bill</dt><dd>15 Dec</dd></dl><div class="bar2" style="width:100%;margin-top:.5rem"><i class="" style="width:52%"></i></div><div class="ents"><div><span>10 Dec compute</span><span>$4.10</span></div><div><span>9 Dec compute</span><span>$3.90</span></div><div><span>8 Dec volume</span><span>$0.60</span></div><a href="#">All 31 entries</a></div><div class="acts"><a class="ic" title="Billing page (opens in browser)" href="#"><svg><use href="#ext"/></svg></a><a class="ic" title="Hide entries" href="#"><svg><use href="#chev"/></svg></a></div></div><div class="card over"><div class="h"><div><b>Google Maps Platform</b><span class="sub">maps@sample.example · Pay as you go</span></div><span class="pill gap">Our count · gap</span></div><dl><dt>Cap</dt><dd>$40.00</dd><dt>Spent</dt><dd class="pct-rd">$41.60 · 104%</dd><dt>Owed now</dt><dd>$41.60</dd><dt>Last bill</dt><dd>1 Dec $22.00</dd><dt>Next bill</dt><dd>1 Jan</dd><dt>Gap</dt><dd>ours 608 calls, Google 30 calls</dd></dl><div class="bar2" style="width:100%;margin-top:.5rem"><i class="rd" style="width:100%"></i></div><div class="acts"><a class="ic" title="Billing page (opens in browser)" href="#"><svg><use href="#ext"/></svg></a><a class="ic" title="Show entries" href="#"><svg><use href="#chev"/></svg></a></div></div><div class="card "><div class="h"><div><b>Twilio</b><span class="sub">sms@sample.example · Pay as you go</span></div><span class="pill ok">Live API</span></div><dl><dt>Cap</dt><dd>$20.00</dd><dt>Spent</dt><dd class="pct-am">$18.20 · 91%</dd><dt>Owed now</dt><dd>$18.20</dd><dt>Last bill</dt><dd>1 Dec $9.40</dd><dt>Next bill</dt><dd>1 Jan</dd></dl><div class="bar2" style="width:100%;margin-top:.5rem"><i class="am" style="width:91%"></i></div><div class="acts"><a class="ic" title="Billing page (opens in browser)" href="#"><svg><use href="#ext"/></svg></a><a class="ic" title="Show entries" href="#"><svg><use href="#chev"/></svg></a></div></div><div class="card "><div class="h"><div><b>Anthropic API</b><span class="sub">ai@sample.example · Prepaid</span></div><span class="pill ok">Live API</span></div><dl><dt>Cap</dt><dd>$40.00</dd><dt>Spent</dt><dd class="">$12.70 · 32%</dd><dt>Credit left</dt><dd>$27.30</dd><dt>Last bill</dt><dd>3 Dec top-up $40</dd><dt>Next bill</dt><dd>none</dd></dl><div class="bar2" style="width:100%;margin-top:.5rem"><i class="" style="width:32%"></i></div><div class="acts"><a class="ic" title="Billing page (opens in browser)" href="#"><svg><use href="#ext"/></svg></a><a class="ic" title="Show entries" href="#"><svg><use href="#chev"/></svg></a></div></div><div class="card "><div class="h"><div><b>Bluehost</b><span class="sub">host@sample.example · Choice Plus</span></div><span class="pill gap">Our count</span></div><dl><dt>Cap</dt><dd>$25.00</dd><dt>Spent</dt><dd class="pct-rd">$25.00 · 100%</dd><dt>Owed now</dt><dd>$0.00</dd><dt>Last bill</dt><dd>3 Nov $25.00</dd><dt>Next bill</dt><dd>3 Jan</dd><dt>Gap</dt><dd>no API</dd></dl><div class="bar2" style="width:100%;margin-top:.5rem"><i class="rd" style="width:100%"></i></div><div class="acts"><a class="ic" title="Billing page (opens in browser)" href="#"><svg><use href="#ext"/></svg></a><a class="ic" title="Show entries" href="#"><svg><use href="#chev"/></svg></a></div></div></div></div>
+<div class="note r" style="margin-top:1rem"><b>Over cap.</b> Google Maps Platform is at 104% of its $40.00 cap. Next: <a href="#">pause its key on its billing page</a>, then raise the cap or wait for 1 Jan.</div>
+<div class="new" data-label="NEW: promo credits apart, never counted against a cap" style="margin-top:2rem">
+<table><thead><tr><th>Promo credit</th><th>Service</th><th class="n">Left</th><th>Expires</th></tr></thead><tbody>
+<tr><td>Startup credit</td><td>Sample cloud</td><td class="n">$150.00</td><td>30 Jun 2027</td></tr></tbody></table></div>
+<div class="states"><h3>Failed, recovered and empty (same at 390)</h3>
+<div class="note"><b>Source failed.</b> Railway's live read failed (timeout, 2 tries). Its row shows our own count, marked "Our count · gap"; the next read is in 1 hour. <button class="btn p" type="button">Read again</button></div>
+<div class="note g"><b>Recovered.</b> Railway's live read is back; its row shows Live API again and the gap note is cleared.</div>
+<div class="empty"><b>No paid accounts yet.</b><span class="sub" style="margin:.3rem 0 .6rem">Add a service's account on its card in Modules and its row appears here.</span><button class="btn p" type="button">Open Modules</button></div>
+</div></div></body></html>
