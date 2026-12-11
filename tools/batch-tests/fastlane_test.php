@@ -127,5 +127,19 @@ $r = $row(712);
 $t('a failed call: the ledger row failed, an incident on the ticket, no batch this run', count($calls) === 1 && $batch === [] && ($r['status'] ?? '') === 'failed' && $rec(712, '%fast draft fast-712-%busy%') === 1 && str_contains($out, 'fast draft failed'), [$out, $r]);
 $t('… it waits before it is collected again (the same as a refused batch)', TeamRunner::draftBatch($pdo, 712, $q([712])) === '' && count($calls) === 1);
 
+// 6. #1014 (2026-12-10 13:40 UTC): pm_draft's default of 20 runs a day sent every draft after the 20th to the batch, silently
+$pdo->exec("DELETE FROM ai_features"); $rf->setValue(null, null); $reply = function (array $b) use ($answer) { preg_match('/Ticket #(\d+)/', (string) $b['messages'][0]['content'], $m); return ['content' => [['type' => 'text', 'text' => $answer((int) $m[1])]], 'usage' => ['input_tokens' => 3000, 'output_tokens' => 800], 'stop_reason' => 'end_turn']; };
+for ($i = 0; $i < 25; $i++) $pdo->exec("INSERT INTO ai_jobs (kind, provider, status, cost_micros, created_at) VALUES ('pm_draft', 'claude', 'done', 1000, NOW())");
+$add(720, 2);
+$calls = []; $batch = [];
+$out = TeamRunner::draftBatch($pdo, 720, $q([720]));
+$t('#1014: 25 fast drafts today and no limit set: still the fast lane (the AI cap bounds it)', count($calls) === 1 && $batch === [] && ($row(720)['status'] ?? '') === 'done', $out);
+$pdo->exec("INSERT INTO ai_features (feature, enabled, model, per_day) VALUES ('pm_draft', 1, 'claude-sonnet-5-5', 6)"); $rf->setValue(null, null);
+$add(721, 2);
+$calls = []; $batch = [];
+$out = TeamRunner::draftBatch($pdo, 721, $q([721]));
+$t('#1014: a runs-a-day limit set and reached: the batch, and the ticket says why', $calls === [] && count($batch) === 1 && $rec(721, 'Drafted by batch, not the fast lane: %6 runs today%') === 1, [$out, $rec(721, 'Drafted by batch%')]);
+$pdo->exec("DELETE FROM ai_features"); $rf->setValue(null, null); $pdo->exec("DELETE FROM ai_jobs WHERE kind = 'pm_draft'");
+
 echo "\nfastlane: $pass passed, $fail failed\n";
 exit($fail ? 1 : 0);
