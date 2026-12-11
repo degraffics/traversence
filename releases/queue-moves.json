@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (260-261211185348)",
-   "id": 260,
-   "record": {
-    "kind": "start",
-    "body": "ADR check on parking blocked tickets / planning next 2-3 in parallel",
-    "role": "PM task call"
-   },
-   "n": 9078,
-   "at": "2026-12-11T18:56:16Z"
-  },
-  {
    "session": "PM task call (89-261211185139)",
    "id": 89,
    "record": {
@@ -4423,7 +4412,18 @@
    "build_brief": "Tools-only (no site file). Rules are SUGGESTED until the CTO tier accepts each (record on ticket, citing the 0180 line changed or none); the 0180 batch-section wording is a decision note by the CTO, not part of this draft. If accepted: batch.py::build refuses a job whose max_tokens exceeds a per-job-kind budget, warns when model is not claude-haiku-5-5 without a stated reason (Haiku first), and refuses a code-writing job kind (analysis not code). batch.py::submit_moves records a 48h apply-or-discard deadline on the ticket. batch.py::fetch_moves flags results older than 48h as discard. One pass: refuse a second submit for the same ticket+job id. Just-in-time is not enforceable in code; noted in the docstring. New tools/batch/test_batch_rules.py covers each refusal, the Haiku default, and the 48h flag, beside test_batch_ticket.py/test_batch_spend.py.",
    "n": 9477,
    "at": "2026-12-11T20:06:02Z"
+  },
+  {
+   "session": "PM task call (259-261211200505)",
+   "id": 259,
+   "record": {
+    "kind": "files",
+    "body": "tools/batch/batch.py, tools/batch/test_batch_rules.py",
+    "role": "PM task call"
+   },
+   "n": 9478,
+   "at": "2026-12-11T20:06:04Z"
   }
  ],
- "last_n": 9477
+ "last_n": 9478
 }
