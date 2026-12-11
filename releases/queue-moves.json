@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (972-261211023506)",
-   "id": 972,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 972-261211023506: done \u00b7 #972 gate filled: goal, Done when, and decisions 0180 and 0182 attached. 0180 is already marked superseded by V12, and a few stray \"IT Manager\" comments remain in the code. (cost $0.13) (limit five_hour allowed, resets 2026-12-11T05:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48699277485",
-    "role": "PM task call"
-   },
-   "n": 6549,
-   "at": "2026-12-11T02:42:21Z"
-  },
-  {
    "session": "PM task call (977-261211023508)",
    "id": 977,
    "record": {
@@ -4330,7 +4319,15 @@
    "build_brief": "Live mirror has no pilot limit and no grant record: Billing::trial() takes any paid plan (basic..cornerstone); Promotions::create, the promotions-admin plan list, tools.php 'Start a trial', ecommerce.php and Claims.php all offer or start non-Core trials. 0034 says Core only, plus up to 3 chambers at Cornerstone, each with a review date and capped AI credits (0181).\n- Migration (new): table chamber_grants (id, listing_id, sub_id, granted_by, granted_at, review_date, ai_credit_cap, status, note), safe twice, information_schema-guarded; no UPDATE/DELETE.\n- Billing.php: const PILOT_TRIAL_PLAN='core'; trialPlanWhyNot(plan,type) = '' only for core (and personal self-trial, unchanged); trial() refuses any other plan unless called via new chamberGrant(pdo,by,listingId,reviewDate,aiCap) which allows at most 3 open grants (refuses a 4th), starts cornerstone trial, writes the chamber_grants row, and is the only path to cornerstone; syncTier unchanged except it reads the grant so the tier stays cornerstone until review lapses.\n- Promotions.php::create: trial_plan must pass trialPlanWhyNot (Core only). promotions-admin.php + tools.php create-field + ecommerce.php plan select list Core only; tools.php adds 'Give a chamber the Co-Op Master Hub' (min manager, Founder review date required, shows N of 3 used). Claims.php line ~775 and api/plans.php code path call trial() so inherit the guard; Claims offers Core (or Free) only.\n- AiCredits.php::pots: a chamber-grant sub gets min(plan credits, ai_credit_cap) so spend fits E1 (0181); expired review => back to Core.\n- faq.md: trials are Core only during the pilot.\nTests (apply session adds tools/ test): non-core trial refused via trial(), promo create, claim; core trial works; 3 grants ok, 4th refused; grant row has review date and cap; AiCredits pots capped; migration twice. Follow-up (not in scope): Founder review workflow/reminder and revocation UI for grants; resolve how review lapse downgrades (Pulse case).",
    "n": 6948,
    "at": "2026-12-11T14:26:55Z"
+  },
+  {
+   "session": "PM task call (986-261211142505)",
+   "id": 986,
+   "scope": "app/lib/Domains.php::tick,check, app/lib/AccountDomains.php::tick, app/scripts/domains_tick.php, app/lib/Thresholds.php",
+   "build_brief": "Answer to the draft's question: yes, Thresholds.php is in scope; add GATES keys domains_tick_budget_s (number, default 480, 30-900, s) and domains_call_timeout_s (number, default 10, 3-25, s) beside draft_max_files, text 'Tier 4 to confirm'.\nDomains.php::tick: time budget from Thresholds, ORDER BY last_check_at oldest first, skip a domain whose check errored within the hour, expose static $lastRun; one failure never ends the loop.\nDomains.php::check: Fly call timeout from Thresholds (connect 5s); on transient lookup/Fly error keep status and last_ok_at, record last_error and last_check_at only; the 3-day grace stays.\nAccountDomains.php::tick: each part (renewals, expiry, transfer checks, Wallet::tick, email checks) in its own try/catch; no renewal logic change (R29).\ndomains_tick.php: wrap AccountDomains::tick in try/catch; print checked/stopped/carried; a cut-short run ends ok.\nScheduler.php unchanged. Test: apply session adds tools test (e.g. tools/domains-tests/test_domains_tick_budget.py) for budget stop, ordering, error-skip, live domain not flipped on Fly error. Follow-up: time budget for AccountDomains::tick's own parts.",
+   "n": 6949,
+   "at": "2026-12-11T14:26:57Z"
   }
  ],
- "last_n": 6948
+ "last_n": 6949
 }
