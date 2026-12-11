@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T00:22:14.061Z",
+ "at": "2026-12-11T00:23:41.448Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -320,6 +320,14 @@
    "tier": 1,
    "offered_utc": "2026-12-10T23:35:03Z",
    "at_utc": "2026-12-10T08:26:42Z"
+  },
+  {
+   "id": 716,
+   "what": "The Marketplace's four sections live for Jan 1: Shops and the Aftermarket live, Regional showing what qualifies, Trade \"coming\"",
+   "owner": "system · System Architect",
+   "tier": 4,
+   "offered_utc": "2026-12-10T23:40:03Z",
+   "at_utc": "2026-12-10T08:26:43Z"
   },
   {
    "id": 746,
@@ -5773,12 +5781,12 @@
    "ticket": "work",
    "stage": "building",
    "tier": 4,
-   "build_brief": "Task #716: The Marketplace's four sections live for Jan 1: Shops and the Aftermarket live, Regional showing what qualifies, Trade \"coming\"\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #119, #427. (source: research/ai-results/618-queue-review/apply.json)\nGoal: The Jan 1 launch (#118) and the money it protects: Shops and the Aftermarket selling on Jan 1 (decisions/0135 note 2026-11-27, 'For Jan 1'; 0181 §2 launch plan)\nDone when: On live: Shops and the Aftermarket are open, Regional (Experiences & Regional Goods) shows what qualifies (event tickets, bookings, harvest/perishables, made to order, by geo_hub_id), Trade says 'coming'; the Tier 4 review is recorded on the ticket before release (decisions/0135 note 2026-11-27, 'How it's built for Jan 1').\nDecisions: 0135 The Marketplace and Storefronts (the one record); 0141 Market 360° Architecture: Four Levels, Six Modules, Nine Item Kinds; 0181 The Jan 1 launch: its gates, its area and the search lock; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (716-261211002003)",
-   "returned": "Returned to the queue Dec 10, 23:39 UTC: PM task call (716-261210233731) was silent on it.",
+   "build_brief": "market/index.php: read ?section= (shops|regional|aftermarket|trade); a section strip above the search; shops = from=business (all kinds), aftermarket = from=people, regional = business items of kinds ticket, booking, harvest, madetoorder with geo_hub_id set, labelled 'made in <geo hub name>' (0135 'How it's built for Jan 1'); trade = a 'coming' panel (data-tv-status), no grid; chips and paging keep section. MarketBiz.php::browseWhere,count: new f['section']='regional' filter (i.kind IN those four + legacy aliases from ItemKinds::LEGACY, i.geo_hub_id IS NOT NULL); guided services excluded and physical goods left to Shops until Q1 (0135 points 1,5). section-rails.php market case: rail entries Shops, Experiences & Regional Goods, Aftermarket, Trade (coming) linking /market/?section=. market-ui.php: strip CSS in tv_market_css, 390px no sideways scroll (R17). faq.md: entries for the four sections, Native-made statements as the seller's own (0135 point 4; R16). Jan 1 uses geo_hub_id until the Single Home Rule is in code. Tests: the apply session adds tools/ test for the regional filter (kinds, geo_hub_id, trade empty) and a 390 check. Follow-up, not in scope: Tier 4 review recorded on the ticket before release; Trade's build and the guided flag in Q1.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 00:23 UTC: PM task call (716-261211002003) was silent on it.",
    "help": [],
    "lane": "sales-director",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "hold": "",
    "design_due": [],
@@ -12450,7 +12458,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 01",
+   "hold": "Still missing: design approval from the Project Manager (8) · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
    "design_due": [
     {
      "role": "project-manager",
@@ -14351,7 +14359,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "Session (session_01CXLi5j3SRht3xSCVzopdZM)",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
@@ -14838,6 +14846,12 @@
    "count": 822,
    "last_day": [
     {
+     "record": 7988,
+     "ticket": 716,
+     "kind": "incident",
+     "words": "R6: PM task call (716-261211002003) · task #716 · 2026-12-11 00:23 UTC · claim held after the session ended · evidence:…"
+    },
+    {
      "record": 7976,
      "ticket": 835,
      "kind": "incident",
@@ -14950,12 +14964,6 @@
      "ticket": 280,
      "kind": "incident",
      "words": "0182: ticket #280 · task #280 · 2026-12-11 00:10 UTC · No activity for 4.4 hours at Planning (Priority 2: its stall tim…"
-    },
-    {
-     "record": 7826,
-     "ticket": 201,
-     "kind": "incident",
-     "words": "0182: ticket #201 · task #201 · 2026-12-11 00:10 UTC · No activity for 4.4 hours at Planning (Priority 2: its stall tim…"
     }
    ]
   },
@@ -14981,11 +14989,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 3145,
+   "agent": 3152,
    "escalation": 96,
    "substitution": 514,
    "person": 254,
-   "governance": 117
+   "governance": 118
   },
   "agent_share": 0.838,
   "days": [
@@ -15095,11 +15103,11 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 167,
+    "agent": 174,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
-    "governance": 0
+    "governance": 1
    }
   ],
   "roles": [
@@ -15185,11 +15193,11 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2882,
+    "agent": 2889,
     "escalation": 46,
     "substitution": 355,
     "person": 100,
-    "governance": 57
+    "governance": 58
    },
    {
     "role": "Release & QA Engineering Lead",
@@ -15640,11 +15648,11 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 167,
+    "agent": 174,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
-    "governance": 0
+    "governance": 1
    }
   ],
   "substitutions": [
