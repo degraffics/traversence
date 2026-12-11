@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1047-261211021535)",
-   "id": 1047,
-   "scope": "app/admin/sections.php::tv_admin_mod_thresholds, app/lib/UsageMeter.php, app/lib/TaskCall.php, app/lib/Thresholds.php, app/lib/TeamRunner.php, app/lib/DraftCheck.php, website/api/health.php",
-   "build_brief": "Cause: #525's staging check found no 'Claude this week' on /admin/config/thresholds (phone); the block is in sections.php tv_admin_mod_thresholds and the mirror has it, so find why it didn't render on staging (UsageMeter::report throwing or its table/state missing as the migration was taken off staging; or a POST/early path). Changes: sections.php::tv_admin_mod_thresholds wraps the UsageMeter block in try/catch so the section always shows (a plain 'Not measured yet' with the 38% reading seed and the form on error); UsageMeter.php::report/addReading create their search_index_state row on first use (no migration) and seed the 38% reading at 2026-12-10 23:15 UTC if none; the other five files are resent as built (caps removed in Thresholds/TeamRunner/DraftCheck, stop in TaskCall::start, claude_week in health.php). Build as -2: release.json replaces the withdrawn caps-usage-1014.zip. Test the apply session adds: a tools test that renders tv_admin_mod_thresholds with an empty state and with a failing UsageMeter and asserts 'Claude this week', the calibration and the reading field are present, plus pausedWhy at 75%. Follow-up: none.",
-   "n": 5855,
-   "at": "2026-12-11T02:18:41Z"
-  },
-  {
    "session": "PM task call (989-261211021502)",
    "id": 989,
    "goal": "Live harm: the W2 Keeping listings current alarm is down, so live listings aren't being rechecked (decisions/0164 W2 table; decisions/0181 \u00a72 note, R5: fixes a live harm and keeps the listing-friendly standard)",
@@ -4124,7 +4116,18 @@
    },
    "n": 6254,
    "at": "2026-12-11T02:33:16Z"
+  },
+  {
+   "session": "PM task call (1052-261211023004)",
+   "id": 1052,
+   "record": {
+    "kind": "start",
+    "body": "scope call",
+    "role": "PM task call"
+   },
+   "n": 6255,
+   "at": "2026-12-11T02:33:17Z"
   }
  ],
- "last_n": 6254
+ "last_n": 6255
 }
