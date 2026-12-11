@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (107-261211184718)",
-   "id": 107,
-   "scope": "app/lib/crawler/Frontier.php, app/lib/Thresholds.php, website/api/crawl/index.php",
-   "build_brief": "Part 1 (this release): W0 paced in busy hours. Thresholds::: add indexer_busy_from, indexer_busy_to (site-time hours, defaults to be set from visitor traffic) and indexer_busy_gap_x (gap multiplier, default 3) beside indexer_gap_s. Frontier::settings: when now is inside the busy window, return gap_s x busy_gap_x and a smaller found/page batch, with a 'busy' flag; outside it, unchanged. website/api/crawl/index.php: the check-in already returns settings, so only pass the busy flag through (no new endpoint); the worker already obeys the gap it is sent. Test (apply session adds tools/ test): busy hour gives the multiplied gap, off-hours the plain gap, window across midnight, 0 multiplier = off. Follow-up, not in this scope (tools-only ticket): the many-visitors test on staging itself, an extension of tools/page-audit/load-check.mjs (concurrent GETs of the key public pages, 50 at once, median TTFB, result in site-audit/results/load.json) plus a workflow-dispatch run; its target (50 at once, median TTFB under 500 ms) is still a suggestion until the Tier 4 executive sets it (ADR check #6183: open). Staging note: Frontier::off sleeps W0 on staging, so the test measures only visitor pages.",
-   "n": 8920,
-   "at": "2026-12-11T18:50:43Z"
-  },
-  {
    "session": "PM task call (1163-261211184516)",
    "id": 1163,
    "record": {
@@ -4398,7 +4390,18 @@
    },
    "n": 9319,
    "at": "2026-12-11T19:36:43Z"
+  },
+  {
+   "session": "PM task call (226-261211193417)",
+   "id": 226,
+   "record": {
+    "kind": "result",
+    "body": "apply_draft ok (3 blocks, 1 file); php -l clean; no existing test asserts tag-card; send.py clean, in inbox",
+    "role": "PM task call"
+   },
+   "n": 9320,
+   "at": "2026-12-11T19:36:47Z"
   }
  ],
- "last_n": 9319
+ "last_n": 9320
 }
