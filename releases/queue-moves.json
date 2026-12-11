@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "id": 1104,
-   "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "n": 8574,
-   "at": "2026-12-11T17:59:09Z"
-  },
-  {
    "id": 1105,
    "review": "Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.",
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
@@ -4183,7 +4176,15 @@
    },
    "n": 8973,
    "at": "2026-12-11T18:52:47Z"
+  },
+  {
+   "session": "PM task call (138-261211185005)",
+   "id": 138,
+   "scope": "app/lib/LadderReport.php, app/scripts/ladder_report.php, app/lib/Scheduler.php",
+   "build_brief": "New app/lib/LadderReport.php: ensure() makes ladder_reports (week DATE PK, counts JSON, filed_at) via AdminTables::make like DailyReport::ensure; build() returns ONLY integer counts for the past 7 days: visitors (distinct-session/page-view count from the existing visit/view tables, no ids), taps per listing (outbound data-out tap totals divided by listings tapped, plus total), invites (listing_invites + people_invites created), claims (listing_claims created/approved), multipliers partnered (count of multiplier partners marked partnered); each query wrapped in try/catch returning null if its table is absent; file() inserts one dated row per week, safe twice; tick() files when the week's row is missing. No names, emails or ids stored. New app/scripts/ladder_report.php: CLI-only runner like scripts/daily_report.php, Scheduler::run('ladder_report'), calls LadderReport::tick. Scheduler.php: add 'ladder_report' to JOBS ('weekly') and AUTO. Tests (apply session adds tools/ test): build() returns only ints/null, no string fields; file twice leaves one row; tick files the first report. Follow-ups: admin view of the report and the ladder targets (4a/4b) beside the counts; apply session must confirm real table and column names for visits, outbound taps and multiplier partners with git grep (not all located in this read).",
+   "n": 8974,
+   "at": "2026-12-11T18:52:49Z"
   }
  ],
- "last_n": 8973
+ "last_n": 8974
 }
