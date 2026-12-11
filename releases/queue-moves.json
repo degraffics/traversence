@@ -5,18 +5,6 @@
    "id": 865,
    "design": {
     "kind": "review",
-    "role": "ui-ux-reviewer",
-    "verdict": "changes",
-    "note": "Checked components, brand CSS, 1280 and 390, four states drawn, SVG icons, no sideways scroll, 3px edge cards: all good. Change: the failing state shows two buttons for one task (row Test plus Test again): R23 one button per task; keep only the row Test (relabel Test again while failed) and drop the second. Also at 390 the Optional tag and time are hidden, so staff cannot see it is optional; show Optional as a smaller second line or keep the tag."
-   },
-   "n": 5298,
-   "at": "2026-12-11T02:00:29Z"
-  },
-  {
-   "session": "PM task call (865-261211015926)",
-   "id": 865,
-   "design": {
-    "kind": "review",
     "role": "cognitive-load",
     "verdict": "changes",
     "note": "One screen, clear next action mostly. Change: remove duplicate Test/Test again, and drop the line 'Optional for launch: a red line here holds only what it's for' (repeats the 'It holds only' line). Passing state: replace 'Holds nothing: [chips]' with one sentence, 'Nothing is held.'; chips there add noise."
@@ -4134,7 +4122,18 @@
    "build_brief": "website/api/search_listings.php: (1) open=now/day block reads EVERY listing's 'hours' row from entity_metadata on each request and builds a giant 'x.id IN (...)' list: at ~10,000 rows this is the timeout. Change it to read hours only for the candidate ids (join to the filtered inner set, or batch by id chunks of 1000), and cache the parsed open-ids per (day,minute-bucket) in a short-lived file/APCu keyed by the minute; keep 'unreadable never open' and the 'closed' exclusion. (2) has=phone/website: replace the per-row EXISTS(entity_metadata) with one join on (entity_id,meta_key) so the count, page and facets share it. (3) facets block (category and city counts) re-runs the whole inner query: skip it unless wantFacets, and compute both counts from one pass. (4) Count query: skip the second (loose) COUNT when there are no typed words (already guarded; keep). app/ui/faq.md: update the Get Local filter entry (Open now, Has a phone, Has a website) to say it stays quick at full directory size; check faq.php# anchors first (R16). Tests (apply session adds tools/page-audit/getlocal-10k-test.py): seed or read 10,000 listings, call search_listings.php with open=now, has=phone,website at 390 UA, assert <~1s, no 5xx, same results as before on a 200-row sample; live probe against the directory after release. Follow-up, not in scope: an index on entity_metadata(entity_id,meta_key) via a migration (R34 information_schema guard; migrations are not in the mirror so not drafted here) and the Table view's client-side filtering in website/directory/index.php, which only works on the rows shown.",
    "n": 5697,
    "at": "2026-12-11T02:13:42Z"
+  },
+  {
+   "session": "PM task call (812-261211021012)",
+   "id": 812,
+   "record": {
+    "kind": "files",
+    "body": "website/api/search_listings.php, app/ui/faq.md",
+    "role": "PM task call"
+   },
+   "n": 5698,
+   "at": "2026-12-11T02:13:44Z"
   }
  ],
- "last_n": 5697
+ "last_n": 5698
 }
