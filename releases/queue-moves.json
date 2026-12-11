@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (830-261211022006)",
-   "id": 830,
-   "adrs": [
-    "0165",
-    "0180",
-    "0182"
-   ],
-   "n": 5916,
-   "at": "2026-12-11T02:21:46Z"
-  },
-  {
    "session": "PM task call (927-261211022009)",
    "id": 927,
    "goal": "Protect the other sites on the shared Bluehost account (m2servcore.com and the other website_* folders) from any Traversence session, agent or site code touching them: a live harm avoided (R5; R35; decisions/0069 Note of 2026-12-09, ticket #746)",
@@ -4096,7 +4085,15 @@
    },
    "n": 6315,
    "at": "2026-12-11T02:34:50Z"
+  },
+  {
+   "session": "PM task call (770-261211023006)",
+   "id": 770,
+   "scope": "app/admin/control-console.php::tv_cb_wq_trow,tv_cb_wq_list, app/lib/GaugeTasks.php::sendBrief,auditOpen, app/ui/faq.md",
+   "build_brief": "Live since #406: the Needs Founder fold takes only Resolution tickets in Waiting, one row ('1 of N waiting'), Decide button; this release closes what #201's review left open.\ncontrol-console.php::tv_cb_wq_trow: a Resolution in Brief goes to Backlog (draft) and its row says which brief parts are missing; Needs Founder holds a row only when all brief fields are filled (re-check at read, not only at send).\ncontrol-console.php::tv_cb_wq_list: keep the oldest-only cut after sort; the count in the fold header still shows all waiting; Decide opens the brief.\nGaugeTasks.php::sendBrief: refuse with the named missing fields (four parts, A and B) before the move; no empty brief reaches FounderMail.\nGaugeTasks.php::auditOpen: a Site health finding with no owning area opens its ticket in the Release & QA Engineering Lead's lane (it-manager).\napp/ui/faq.md: update the Needs Founder entry (one at a time, only complete briefs).\nTest: the apply session extends tools/needs-founder-tests/needs.php and test_queue_brief.py (incomplete brief stays out of Needs Founder, 3 waiting shows 1 of 3, Site health finding lands in the Release & QA lane).\nFollow-up: #201's design review itself is the UI/UX reviewer's, not this release.",
+   "n": 6316,
+   "at": "2026-12-11T02:34:53Z"
   }
  ],
- "last_n": 6315
+ "last_n": 6316
 }
