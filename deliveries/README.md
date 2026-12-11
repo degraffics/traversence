@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `release-767-rings.zip` | 00c5b9b Sync: 2026-12-11 15:18 UTC | pending |  | `app/lib/ContentTemplates.php`, `app/lib/Guides.php` | Guides in rings (767), built on Sync: 2026-12-11 Sent through git (releases/inbox). |
 | `release-800.zip` | 00c5b9b Sync: 2026-12-11 15:18 UTC | pending |  | `app/lib/AdrCheck.php` | ADR check cites latest dated note, built on Sync: 2026-12-11 Sent through git (releases/inbox). |
 | `release-check-cause-1123.zip` | 00c5b9b Sync: 2026-12-11 15:18 UTC | pending |  | `app/lib/BeforeAfter.php`, `app/lib/ItManager.php`, `app/lib/Releases.php`, `app/lib/Switches.php`, `app/lib/TeamRunner.php` … | Ticket #1123: the release check blocks on cause, the resend fast path, recorded as the release check; built on Sync: 2026-12-11 15:18 UTC Sent through git (releases/inbox). |
 | `tv-1018-badge-contrast.zip` | 98adb70 Sync: 2026-12-11 15:17 UTC | pending |  | `app/ui/header.php` | Header badge contrast 5.18:1, built on Sync: 2026-12-11 Sent through git (releases/inbox). |
