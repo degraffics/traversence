@@ -4,17 +4,6 @@
    "session": "PM task call (1157-261211183005)",
    "id": 1157,
    "record": {
-    "kind": "result",
-    "body": "Done when and ADRs 0146,0171,0175 recorded; goal left as a question (no checklist item found).",
-    "role": "PM task call"
-   },
-   "n": 8666,
-   "at": "2026-12-11T18:31:18Z"
-  },
-  {
-   "session": "PM task call (1157-261211183005)",
-   "id": 1157,
-   "record": {
     "kind": "end",
     "body": "question raised",
     "role": "PM task call",
@@ -4369,7 +4358,15 @@
    },
    "n": 9065,
    "at": "2026-12-11T18:55:48Z"
+  },
+  {
+   "session": "PM task call (700-261211185328)",
+   "id": 700,
+   "scope": "tools/page-audit/paths.mjs, tools/page-audit/promise-check.mjs, tools/path-checker-tests/promise.mjs",
+   "build_brief": "Tools-only ticket (no site file). Already live in paths.mjs: staff sign-in with two-step (check-kit.mjs staffIn, staff-in.mjs test), 1A town paths (LAUNCH), plan-buy/shop-buy/market-buy runners (paths-staging.mjs). Missing: the promise check (0181 \u00a72).\n1) NEW tools/page-audit/promise-check.mjs: exports promiseCheck({ACC,...}); reads Notify::KINDS (app/lib/Notify.php) for each kind, sends nothing real: on staging, fires each kind to a test account, then reads the held email (staging's held mail), the Pulse row (MemberPulse feed) and the notice; for each takes its link and opens it as a guest, member and owner (tv-ask/notices too), asserting it lands on the named thing (not 404, not dashboard fallback, URL matches kind's target) and that its words match the state (status words vs page state). Returns findings {kind, channel, link, problem}.\n2) paths.mjs: import it, run it in the LAUNCH block after the buy paths (staging only, own time share), add each finding as a path problem (dead_end J01 / accuracy J02), write a 'Promise check' section to paths.md and paths.json, and set the run's failing status so a failing message blocks its release like a page drift.\n3) Sign-in selector: assert in the sign-in path that the selector (member vs staff two-step) shows and passes; no change if it already does.\nTest (apply session adds tools/path-checker-tests/promise.mjs): stand-in server with fixtures: a message whose link 404s, one landing on the wrong thing, one whose words contradict state, one good; expect 3 findings and the good one passing; add to tools/path-checker-tests/README.md index. Follow-up outside this release: the per-message link field in Notify::send (queued, 0181), site files.",
+   "n": 9066,
+   "at": "2026-12-11T18:55:49Z"
   }
  ],
- "last_n": 9065
+ "last_n": 9066
 }
