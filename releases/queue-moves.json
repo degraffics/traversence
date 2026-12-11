@@ -4,17 +4,6 @@
    "session": "PM task call (809-261210235501)",
    "id": 809,
    "record": {
-    "kind": "question",
-    "body": "Open: 'Suggest a change to 0142 \u00a71' (legal entity = TRVGO LLC, DBA Traversence; plan-ein-identity.md) is undecided by its tier (Tier 4 CIO, CFO consulted); the legal name and entity facts can't be set until decided. Who decides: the CIO (6).",
-    "role": "PM task call"
-   },
-   "n": 4513,
-   "at": "2026-12-10T23:56:15Z"
-  },
-  {
-   "session": "PM task call (809-261210235501)",
-   "id": 809,
-   "record": {
     "kind": "result",
     "body": "Gate filled: goal, done-when, adr 0142,0180,0123,0182 from plan-ein-identity.md and handoff-ein-identity.md; one question recorded (0142 \u00a71 entity facts). Design reviews not written by this call.",
     "role": "PM task call"
@@ -4373,7 +4362,14 @@
    "goal": "Keeps staging's nightly full pass (decisions/0165, safe mode) running: the live harm is alarm 2061, the nightly job staging_night_tick failing on mixed collations at StagingSync.php (piece2-build-2026-11-27.md item 9; help-intake-2026-12-10.md group G3). Fix #473 is Live; this ticket's remaining question is whether an aligning migration is still needed.",
    "n": 4912,
    "at": "2026-12-11T01:01:14Z"
+  },
+  {
+   "session": "PM task call (780-261211010003)",
+   "id": 780,
+   "done_when": "Either (a) job_runs for staging_night_tick shows ok=1 after the 2026-12-11 09:13 UTC run with alarm 2061 cleared and the compared columns' collation aligned by a migration safe to run twice, or (b) the ticket is consolidated into #843 with its History kept because #473 already settles it (help-intake-2026-12-10.md, G3 Fix).",
+   "n": 4913,
+   "at": "2026-12-11T01:01:16Z"
   }
  ],
- "last_n": 4912
+ "last_n": 4913
 }
