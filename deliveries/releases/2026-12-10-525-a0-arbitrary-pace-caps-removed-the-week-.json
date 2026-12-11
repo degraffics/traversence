@@ -1,0 +1,64 @@
+{
+    "id": 525,
+    "title": "A0: arbitrary pace caps removed; the week's Claude usage measured, and agent work paused at 75% of it",
+    "why": "Jason's ruling (Tier 5, 2026-12-11, #1014 move 5014). (1) Removed, pace limits only: collect_per_day, collect_per_run, collect_running_max, gate_calls_running_max, draft_collects (retired in the Thresholds register at 0, nothing reads them) and TeamRunner::draftBatch's one draft a run. Kept, harm-preventing: the AI cap and its reserve (R36), draft_wait_min (backs off the mirror), draft_max and design_rounds_max (the escalation rule, 0182 §2.4), draft size limits (the model's context window), outside services' rate limits, AiClient's per-feature daily runs (each spends the AI cap), task-call turns and minutes. (2) UsageMeter: each task call's outcome '(cost $x)' and each session's hand-off cost, from the week's start, divided by dollars a percent from Jason's reading (seed: 38% at 2026-12-10 23:15 UTC); a call's rate-limit status as a second signal. At Thresholds claude_week_stop_pct (75) TaskCall::start starts nothing until the weekly reset; calls already running finish. Shown as 'Claude this week' on Thresholds & gates, with a field for Jason's reading and the reset day and hour (not set yet); health.php's claude_week for sessions.",
+    "proposals": "",
+    "zip": "caps-usage-1014.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/sections.php": {
+            "sha": "3865929f6ec5201ac7cafbe0b43569a495ffaf20d1fe03fe6e8dd78a1ffc9894",
+            "size": 270045,
+            "live_was": "1bb281f717b61bad3c2fa1afe05b2da6667d28936b07133b79b9e2b2f81c07f8"
+        },
+        "app/lib/DraftCheck.php": {
+            "sha": "e582136ef7af536364c82f89a9e9e6e72100baa938c49a2045add89d567b255b",
+            "size": 79275,
+            "live_was": "db49cd7732e42b35a382a44970ed60f8ae19a844025461ba99d039db434f7911"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "85e243268234e0c1f0de77baf1d84c891f571d8b17bfb35b15efc97a4d2cb47c",
+            "size": 269266,
+            "live_was": "2680b897d8f13692eaad06a0da67fe56b85e7d7a5160d0907e037a8b5fe85f1a"
+        },
+        "app/lib/Thresholds.php": {
+            "sha": "fabfa292d6ab17255d3999f71928285bf1a4c7a1effeeee29b1014112609a9c4",
+            "size": 39737,
+            "live_was": "b3ab7fa83ae8658642a33156d4d43efa575407ac98bf7b34bbd8961874e97d7c"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "b51bf56ff1cd9201c3695d26d2ce85f66fb23ab3c33e0a68850efffd7b83d958",
+            "size": 94454,
+            "live_was": "3b6a98688399b4eb7deb6a1a0491603bc3e1165443ce558c8f5f62eb68bcdf7c"
+        },
+        "app/lib/UsageMeter.php": {
+            "sha": "fa1402158e505badf484843ce48cb9a14336cf2e6fd7b3a2bc6e0002b1c8f487",
+            "size": 11060,
+            "live_was": null
+        },
+        "website/api/health.php": {
+            "sha": "b536659bfeefd51e9c1e3240e6d566903f489d538b28594c71b3adf16cdbfc52",
+            "size": 29173,
+            "live_was": "62f0a3f983a4bbd3ab699612b0c3769a90e4cc8e18eaa9f212356fab10851110"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-11T01:32:47+00:00",
+            "by": 0,
+            "msg": "Uploaded caps-usage-1014.zip: 7 files."
+        }
+    ]
+}
