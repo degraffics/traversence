@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T19:51:57.270Z",
+ "at": "2026-12-11T19:53:15.342Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -24,14 +24,6 @@
    "tier": 2,
    "offered_utc": "2026-12-11T19:40:03Z",
    "at_utc": "2026-11-25T17:57:21Z"
-  },
-  {
-   "id": 81,
-   "what": "The promise check: every outbound message kind tested in the path checker, its link landing on exactly what it names and its words matching the real state, a failing message blocks its release",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-11T19:45:01Z",
-   "at_utc": "2026-11-28T15:00:08Z"
   },
   {
    "id": 82,
@@ -215,6 +207,14 @@
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-11T17:35:02Z",
+   "at_utc": "2026-12-10T23:24:59Z"
+  },
+  {
+   "id": 1033,
+   "what": "Re-reviews check only what they asked for and what changed (help plan G34)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T18:45:02Z",
    "at_utc": "2026-12-10T23:24:59Z"
   },
   {
@@ -1208,6 +1208,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T17:50:01Z",
    "at_utc": "2026-12-11T10:55:38Z"
+  },
+  {
+   "id": 1114,
+   "what": "Make this a check or rule: A cause named and fixed before it was verified",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T18:45:02Z",
+   "at_utc": "2026-12-11T13:13:01Z"
   },
   {
    "id": 1115,
@@ -2516,11 +2524,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Answers to the draft's question: DB handle is Database::connection() (not pdo(); handoffs/team-pm-8); the checks' token goes as 'Authorization: Bearer <HEALTH_TOKEN>' (as api/health.php is read in tools/control-board-tests/health-report.php), compare with hash_equals, 503 if HEALTH_TOKEN unset. Model the endpoint on api/guide-paths.php.\nNotify.php::promiseKinds (new, beside kinds()): for every KINDS key (email, push, Pulse row, notice via NOTICE_LEVELS) return kind, channels, audience (guest/member/owner), the link the message really carries (same url build as send()/deliverPush(), absolute against SITE) and the state words it claims from BODIES/KINDS; a kind with no link is listed as link=null, never skipped.\nwebsite/api/message-paths.php (new): GET only, Bearer HEALTH_TOKEN, no-store; answers {ok, at, kinds:[...]} from promiseKinds plus latest comms_messages url/title rows (public fields only, no person data).\nTest (apply session adds, tools only): tools/path-checker-tests/promise-kinds.php runs the endpoint on the bench and asserts every KINDS key appears with its link. Follow-up, not in this scope: tools/page-audit/promise.mjs (the checker visiting each link as guest/member/owner and comparing words) and the release block on a failing message, a separate tools-only ticket.",
-   "session": "",
+   "session": "PM task call (81-261211195208)",
    "returned": "Returned to the queue Dec 11, 19:02 UTC: PM task call (81-261211190025) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4230,8 +4238,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (193-261211195001)",
-   "returned": "Returned to the queue Dec 11, 18:51 UTC: PM task call (193-261211184719) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 19:52 UTC: PM task call (193-261211195001) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -4251,19 +4259,19 @@
      "ask": "Review the mockup (design/mockups/193/193-261211184719-1280.png design/mockups/193/193-261211184719-390.png design/mockups/193/193-261211184719.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 193 review --role cognitive-load --verdict pass|changes"
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/193/193-261211184719-1280.png design/mockups/193/193-261211184719-390.png design/mockups/193/193-261211184719.html) for the simplicity veto and the brand's voice; record it: queue.py design 193 review --role editorial-director --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: Voice: drop internal jargon in staff-facing lines: 'rules fingerprint 3fa91c20b7de', 'Agents stay at Building', 'work up to Planning'. Say what it means: 'Agents keep building.' / 'Agents can plan but not build until you approve.' Keep the plain, calm tone otherwise; state 2's 'A wording fix keeps your approval' is good."
     },
     {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/193/193-261211184719-1280.png design/mockups/193/193-261211184719-390.png design/mockups/193/193-261211184719.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 193 review --role content-editor --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Legibility fine (contrast and 13.5px body ok), headings and labels clear. Words: replace hex fingerprint and Building/Planning with plain terms; state 4's 'no \"Jason, date\" line' is a format hint, say 'no recorded ruling by the Founder' and link the note; use 'the Founder' consistently (state 1 says Jason's in its label, Founder in body)."
     },
     {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/193/193-261211184719-1280.png design/mockups/193/193-261211184719-390.png design/mockups/193/193-261211184719.html) for the admin page as staff see it; record it: queue.py design 193 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: As staff see it: states 1-3 are clear and the non-Founder reason is shown. Gaps: state 4 lacks the Approve button (Founder) and its disabled form (others), leaving no way forward (R26); cited release and decision note should be links so staff can verify the ruling. Also show the empty state (no rules change yet: just the plain Approved line)."
     }
    ],
    "offered_utc": "",
@@ -5549,7 +5557,9 @@
    "build_brief": "Checked on the live mirror: Part 1 is already built. app/lib/Switches.php:22 registers pm_task_calls default 'off'; TaskCall::SWITCH (app/lib/TaskCall.php:83) reads it. No code change expected in Switches.php (DEFS entry only checked). app/lib/BatchRun.php: MIN_TRIES=30 and KEEP_DAYS=28, late() ends no row early, and the answer folder name is sanitised with [^A-Za-z0-9._-] to '-' (line 234 and 372), so rows 1-22 stay collectable; no change expected. Test: the apply session adds a tools/ test asserting Switches DEFS['pm_task_calls'][2]==='off' and BatchRun's name sanitising ('site:draft-603' -> 'site-draft-603'). Follow-up (not code, not this release): the PM confirms on live that ai_batches 1-22 are applied and records it on #603; setting pm_task_calls Off now is a Settings change on System Configuration -> Switches (Tier 1-2, PM; release #454 turned it on by Jason's 2026-12-09 direction), so it needs a PM decision, not a release. If both are already done, close #646 with no release.",
    "session": "",
    "returned": "Returned to the queue Dec 11, 19:37 UTC: PM task call (646-261211193505) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
+   ],
    "lane": "project-manager",
    "ready": true,
    "priority": 4,
@@ -15026,7 +15036,7 @@
    "returned": "Returned to the queue Dec 11, 19:51 UTC: PM task call (1033-261211195002) was silent on it.",
    "help": [],
    "lane": "editorial-director",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -16496,11 +16506,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "1) QueueDispatch::record: a 'result', 'decision' or 'incident' note that names a cause as found or fixed (words: root cause, the cause was/is, caused by, cause fixed) must also cite the record that proves it (a record id 'record #N', a ticket-session id, a link or a test name) else it is refused with 'name the record that proves the cause (R7)'; a new private helper beside record holds the pattern. 2) DraftCheck::RULES gets an R7 line (a fix names the record that proves its cause) and DraftCheck::check returns a draft whose PLAN/CHANGES state a cause with no cited record (Assumes unverified), same shape as the existing rule refusals. 3) Corrections::TYPES 'review-unverified-cause': its 'fixed in' text names QueueDispatch::record and DraftCheck::check as the check; no other change. Test: the apply session adds tools/corrections-tests/test_unverified_cause.py (cause note without record refused, with record or link accepted, draft check refuses/accepts, TYPES text names the check). Follow-up (not here): queue.py's local pre-check mirroring the refusal, and the incident step's template in handoffs.",
-   "session": "PM task call (1114-261211195002)",
-   "returned": "Returned to the queue Dec 11, 14:29 UTC: PM task call (1114-261211142505) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 19:52 UTC: PM task call (1114-261211195002) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -17640,8 +17650,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1168-261211195017)",
-   "returned": "Returned to the queue Dec 11, 19:49 UTC: PM task call (1168-261211194806) was silent on it.",
+   "session": "PM task call (1168-261211195244)",
+   "returned": "Returned to the queue Dec 11, 19:52 UTC: PM task call (1168-261211195017) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -17893,6 +17903,31 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 1165,
+    "type": "",
+    "why": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
+   },
+   {
+    "ticket": 695,
+    "type": "",
+    "why": "Draft check: high-risk — It touches a Tier 4 ticket's territory: an executive's Tier 4 review comes first (decisions/0180 §4)."
+   },
+   {
+    "ticket": 646,
+    "type": "",
+    "why": "Draft check: questions — FILES names no file with its fingerprint"
+   },
+   {
+    "ticket": 1033,
+    "type": "",
+    "why": "Draft check: stale (at apply) — task call 1033-261211195002: apply_draft refused the draft as stale: it names fingerprint 4cef968eebc3d335 for app/lib/TaskCall.php, but the live file is 9e95a168f9a3c…"
+   },
+   {
+    "ticket": 47,
+    "type": "",
+    "why": "Draft check: questions — It asks 2 question(s): The harness is the same DB for every suite, but I could not see app/migrations. Please give the `order_files` and `order_vendor_bills` CREATE or ALTER …"
+   },
+   {
     "ticket": 699,
     "type": "",
     "why": "Draft check: redraft — Its PLAN assumes code it was not given: Checkouts::now (app/lib/Checkouts.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draf…"
@@ -17966,36 +18001,59 @@
     "ticket": 41,
     "type": "",
     "why": "Draft check: questions — FILES names no file with its fingerprint"
-   },
-   {
-    "ticket": 81,
-    "type": "",
-    "why": "Draft check: questions — It asks 1 question(s): What are the exact bootstrap for the DB handle and the header the checks send their token in? I assumed `Database::pdo()` and `X-Health-Token`; I was n…"
-   },
-   {
-    "ticket": 226,
-    "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Guides::place (app/lib/Guides.php), Response::error (app/lib/Response.php), Response::json (app/lib/Response.php). The redraft carries t…"
-   },
-   {
-    "ticket": 923,
-    "type": "",
-    "why": "Draft check: stale (at apply) — task call 923-261211182503: apply_draft refused the draft as stale: the draft's fingerprint for app/lib/TeamRunner.php is 4fd126e3d182cee1 but the live file is 4a0ca03…"
-   },
-   {
-    "ticket": 970,
-    "type": "",
-    "why": "Draft check: redraft — app/lib/TeamRunner.php changed on the live site since the draft carried it (887db702cced130f → 4a0ca03219702d44)."
-   },
-   {
-    "ticket": 970,
-    "type": "",
-    "why": "Draft check: stale — An OLD block of app/lib/GaugeTasks.php no longer matches the live file exactly once."
    }
   ],
   "untyped": {
-   "count": 1614,
+   "count": 1621,
    "last_day": [
+    {
+     "record": 15122,
+     "ticket": 193,
+     "kind": "incident",
+     "words": "R6: PM task call (193-261211195001) · task #193 · 2026-12-11 19:52 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 15117,
+     "ticket": 1165,
+     "kind": "decision",
+     "words": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
+    },
+    {
+     "record": 15114,
+     "ticket": 695,
+     "kind": "decision",
+     "words": "Draft check: high-risk — It touches a Tier 4 ticket's territory: an executive's Tier 4 review comes first (decisions/01…"
+    },
+    {
+     "record": 15110,
+     "ticket": 646,
+     "kind": "decision",
+     "words": "Draft check: questions — FILES names no file with its fingerprint"
+    },
+    {
+     "record": 15108,
+     "ticket": 1033,
+     "kind": "decision",
+     "words": "Draft check: stale (at apply) — task call 1033-261211195002: apply_draft refused the draft as stale: it names fingerpri…"
+    },
+    {
+     "record": 15105,
+     "ticket": 1114,
+     "kind": "incident",
+     "words": "R6: PM task call (1114-261211195002) · task #1114 · 2026-12-11 19:52 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 15102,
+     "ticket": 1168,
+     "kind": "incident",
+     "words": "R6: PM task call (1168-261211195017) · task #1168 · 2026-12-11 19:52 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 15093,
+     "ticket": 47,
+     "kind": "decision",
+     "words": "Draft check: questions — It asks 2 question(s): The harness is the same DB for every suite, but I could not see app/mig…"
+    },
     {
      "record": 15082,
      "ticket": 107,
@@ -18067,54 +18125,6 @@
      "ticket": 82,
      "kind": "outcome",
      "words": "Task call 82-261211193456: failed · no RESULT line in its answer (cost $0.26) (limit five_hour allowed, resets 2026-12-…"
-    },
-    {
-     "record": 15025,
-     "ticket": 920,
-     "kind": "decision",
-     "words": "Draft check: stale (at apply) — task call 920-261211194503: apply_draft.py refused the draft as stale. It names fingerp…"
-    },
-    {
-     "record": 15023,
-     "ticket": 1168,
-     "kind": "incident",
-     "words": "R6: PM task call (1168-261211194531) · task #1168 · 2026-12-11 19:47 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 15015,
-     "ticket": 769,
-     "kind": "decision",
-     "words": "Draft check: stale (at apply) — task call 769-261211194502: apply_draft.py refused the draft as stale. The draft's fing…"
-    },
-    {
-     "record": 15012,
-     "ticket": 976,
-     "kind": "incident",
-     "words": "0182: PM task call (976-261211194504) · task #976 · 2026-12-11 19:46 UTC · its check failed or it gave no verdict: appl…"
-    },
-    {
-     "record": 15011,
-     "ticket": 976,
-     "kind": "outcome",
-     "words": "Task call 976-261211194504: failed · apply_draft refused the draft as stale: app/lib/TeamRunner.php's live fingerprint …"
-    },
-    {
-     "record": 15009,
-     "ticket": 920,
-     "kind": "incident",
-     "words": "R6: PM task call (920-261211194503) · task #920 · 2026-12-11 19:46 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 15005,
-     "ticket": 792,
-     "kind": "incident",
-     "words": "R6: PM task call (792-261211194502) · task #792 · 2026-12-11 19:46 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 14999,
-     "ticket": 976,
-     "kind": "incident",
-     "words": "R6: PM task call (976-261211194504) · task #976 · 2026-12-11 19:46 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -18141,7 +18151,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 6830,
+   "agent": 6852,
    "escalation": 96,
    "substitution": 530,
    "person": 270,
@@ -18255,7 +18265,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 3852,
+    "agent": 3874,
     "escalation": 0,
     "substitution": 16,
     "person": 16,
@@ -18345,7 +18355,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6467,
+    "agent": 6489,
     "escalation": 46,
     "substitution": 367,
     "person": 111,
@@ -18854,7 +18864,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 3752,
+    "agent": 3774,
     "escalation": 0,
     "substitution": 12,
     "person": 11,
