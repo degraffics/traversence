@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T02:56:10.097Z",
+ "at": "2026-12-11T02:57:42.861Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -512,6 +512,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T02:20:10Z",
    "at_utc": "2026-12-10T01:55:05Z"
+  },
+  {
+   "id": 692,
+   "what": "R38: our own timed jobs, releases included, fire on their events; outside-service jobs paced within each limit",
+   "owner": "system · System Architect",
+   "tier": 3,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T08:26:37Z"
   },
   {
    "id": 696,
@@ -5536,21 +5544,23 @@
    "was": "task",
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #192, #267, #268, #269, #299.",
    "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 3,
-   "build_brief": "",
-   "session": "PM task call (692-261211025502)",
-   "returned": "Returned to the queue Dec 11, 02:53 UTC: PM task call (692-261211025005) was silent on it.",
+   "build_brief": "Task #692: R38: our own timed jobs, releases included, fire on their events; outside-service jobs paced within each limit\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #192, #267, #268, #269, #299. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Serves R38 (Jason, 2026-12-03: instant over waiting) and decisions/0182 Settled 1 (every step runs on its event; 5-minute backstop only for what no event reached): our own timed jobs, releases included, fire on events; outside-service jobs stay within each service's limit (CLAUDE.md R38).\nDone when: Scheduler::JOBS is listed with each job marked internal or outside; every internal job fires on its event within seconds, the timer only as fallback; a release with a verdict on main publishes or withdraws within 1 minute (tested); outside jobs are documented with their limit and pacing, none hammering a service.\nDecisions: 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:57 UTC: PM task call (692-261211025502) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
-   "hold": "Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -11380,7 +11390,7 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #903: Admin count badges meet 4.5:1 contrast (help plan G14 part 1)\nWhy: The admin rail's count badges are white on --tv-copper #C85A17 (4.26:1), below css-theme-brand.md's 4.5:1; the before-and-after check withdrew #505 and #507 over it. Fix: the dark bar's button pair --tv-btn-inv #E4DCC5 / --tv-btn-inv-text #92400E (5.18:1; theme-tokens.php, Jason 2026-11-19) in app/ui/app-shell.php .ta-b/.ta-mb. (source: releases/help-plan.json G14; #628)\nGoal: Live harm (R5): admin releases are withdrawn by the count badges' contrast, 4.26:1 white on --tv-copper #C85A17 against the 4.5:1 floor in design/css-theme-brand.md (Motion, Accessibility & Mobile Geometry; decisions/0058 §11); source releases/help-plan.json G14, #628\nDone when: On the live site the admin rail's count badges (.ta-b, .ta-mb in app/ui/app-shell.php) measure 4.5:1 or better at 1280 and 390, and the next admin release is not withdrawn by the before-and-after check over them.\nDecisions: 0058 Public Profiles, Journey Management, and Adult Accounts; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
+   "build_brief": "Live mirror: the rail badges .ta-b/.ta-mb (app/ui/app-shell.php:149,254) already use --tv-btn-inv (#92400E on #E4DCC5, shipped #513), so they pass. The 4.26:1 offender is the top bar's .tvn-badge (cart/bell count) in app/ui/header.php:313: white on --tv-copper #C85A17. Change: in that one CSS rule, background:var(--tv-btn-inv);color:var(--tv-btn-inv-text) plus border:1px solid var(--tv-copper) so it stays visible on the umber bar (same pair as .tvn-up, header.php:327). No other file: brand.php:50 is a dot with no text. Test the apply session adds: tools/design-tests/test_badge_contrast.py computes the ratio of the badge pair from theme-tokens.php (>=4.5) and asserts no color:#fff on --tv-copper in .tvn-badge/.ta-b/.ta-mb. No questions; no follow-up.",
    "session": "PM task call (903-261211025532)",
    "returned": "Returned to the queue Dec 11, 00:52 UTC: PM task call (903-261211005023) was silent on it.",
    "help": [
@@ -13924,9 +13934,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (991-261211025503)",
-   "returned": "Returned to the queue Dec 11, 02:23 UTC: PM task call (991-261211022003) was silent on it.",
+   "build_brief": "Cause (live mirror): booking_remind (15min, logs every run, not QUIET) is the 'joblate:booking_remind' alarm in ControlAlarms::tick: late once now > last start + 15 min + a fixed 5 min; shared-host cron slips past 20 min, raises, clears on next start, reopens the ticket (SystemTickets flapping). Bookings::remind and its script are fine (last runs ok, 0 fails). \nControlAlarms::tick (late block): grace becomes the job's period share instead of fixed 300 s: max(300, period x Thresholds control_late_grace_pct/100), both in the first cand test and the cron-line test; no other alarm changes. Reminder windows are 24 h and 2 h, so a slip under half a period loses nothing.\nThresholds: add control_late_grace_pct (number, default 50, 10-200, %, meaning stated in words) beside control_fix_minutes.\nTest the apply session adds: tools/control-tests/test_job_late_grace.py (15min job started 21 min ago: no alarm; 40 min ago: alarm; 5min job keeps 5 min floor; clears on start).\nFollow-up, not here: if it still flaps after this, move booking_remind off cPanel cron to the Dispatcher routine lane (event-driven, R38).",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:57 UTC: PM task call (991-261211025503) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -13934,6 +13944,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-11T02:25:17Z",
+   "brief_to": "founder",
+   "fence": "backend",
    "late": false
   },
   {
@@ -14548,14 +14560,20 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1016-261211025502)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:57 UTC: PM task call (1016-261211025502) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
-   "design_due": [],
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1016 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   },
@@ -14575,13 +14593,13 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1017-261211025502)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:56 UTC: PM task call (1017-261211025502) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -15276,8 +15294,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1040-261211025506)",
-   "returned": "Returned to the queue Dec 11, 02:33 UTC: PM task call (1040-261211022516) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:56 UTC: PM task call (1040-261211025506) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -15508,14 +15526,20 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1048-261211025503)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 02:56 UTC: PM task call (1048-261211025503) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
-   "design_due": [],
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1048 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   },
@@ -16109,8 +16133,44 @@
    }
   ],
   "untyped": {
-   "count": 1173,
+   "count": 1179,
    "last_day": [
+    {
+     "record": 11062,
+     "ticket": 991,
+     "kind": "incident",
+     "words": "R6: PM task call (991-261211025503) · task #991 · 2026-12-11 02:57 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 11046,
+     "ticket": 692,
+     "kind": "incident",
+     "words": "R6: PM task call (692-261211025502) · task #692 · 2026-12-11 02:57 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 11043,
+     "ticket": 1016,
+     "kind": "incident",
+     "words": "R6: PM task call (1016-261211025502) · task #1016 · 2026-12-11 02:57 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 11034,
+     "ticket": 1040,
+     "kind": "incident",
+     "words": "R6: PM task call (1040-261211025506) · task #1040 · 2026-12-11 02:56 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 11028,
+     "ticket": 1048,
+     "kind": "incident",
+     "words": "R6: PM task call (1048-261211025503) · task #1048 · 2026-12-11 02:56 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 11023,
+     "ticket": 1017,
+     "kind": "incident",
+     "words": "R6: PM task call (1017-261211025502) · task #1017 · 2026-12-11 02:56 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 11012,
      "ticket": 714,
@@ -16194,42 +16254,6 @@
      "ticket": 694,
      "kind": "outcome",
      "words": "Task call 694-261211025006: done · #694's goal (launch gate 4, #104), Done when and decisions 0161, 0180, 0181 and 0182…"
-    },
-    {
-     "record": 10934,
-     "ticket": 689,
-     "kind": "incident",
-     "words": "0182: PM task call (689-261211025004) · task #689 · 2026-12-11 02:54 UTC · its check failed or it gave no verdict: its …"
-    },
-    {
-     "record": 10932,
-     "ticket": 970,
-     "kind": "outcome",
-     "words": "Task call 970-261211025002: done · scope (4 site files) and build brief for #970 recorded via queue.py plan; the first …"
-    },
-    {
-     "record": 10931,
-     "ticket": 719,
-     "kind": "incident",
-     "words": "R6: PM task call (719-261211025001) · task #719 · 2026-12-11 02:53 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 10928,
-     "ticket": 692,
-     "kind": "incident",
-     "words": "R6: PM task call (692-261211025005) · task #692 · 2026-12-11 02:53 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 10923,
-     "ticket": 1053,
-     "kind": "incident",
-     "words": "0182: PM task call (1053-261211025007) · task #1053 · 2026-12-11 02:53 UTC · its check failed or it gave no verdict: it…"
-    },
-    {
-     "record": 10922,
-     "ticket": 1053,
-     "kind": "outcome",
-     "words": "Task call 1053-261211025007: done · all five roles passed the #1053 mockup, with small build nits: a busy state on the …"
     }
    ]
   },
@@ -16255,13 +16279,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4772,
+   "agent": 4794,
    "escalation": 96,
    "substitution": 515,
    "person": 257,
    "governance": 121
   },
-  "agent_share": 0.886,
+  "agent_share": 0.887,
   "days": [
    {
     "day": "2026-11-28",
@@ -16369,7 +16393,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 1794,
+    "agent": 1816,
     "escalation": 0,
     "substitution": 1,
     "person": 3,
@@ -16459,7 +16483,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 4503,
+    "agent": 4525,
     "escalation": 46,
     "substitution": 356,
     "person": 103,
@@ -16932,7 +16956,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 1788,
+    "agent": 1810,
     "escalation": 0,
     "substitution": 1,
     "person": 3,
