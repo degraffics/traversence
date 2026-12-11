@@ -4,17 +4,6 @@
    "session": "PM task call (46-261211022540)",
    "id": 46,
    "record": {
-    "kind": "files",
-    "body": "app/lib/GaugeTasks.php, app/admin/control-console.php, website/admin/api.php, website/js/admin-control.js, app/admin/tools.php",
-    "role": "PM task call"
-   },
-   "n": 6223,
-   "at": "2026-12-11T02:32:01Z"
-  },
-  {
-   "session": "PM task call (46-261211022540)",
-   "id": 46,
-   "record": {
     "kind": "result",
     "body": "Scope and brief set via queue.py plan; no file changed",
     "role": "PM task call"
@@ -4176,7 +4165,18 @@
    "build_brief": "control-console.php::tv_cb_workqueue: add a status line at the top of the Work queue, 'The Team's runner: On/Off', read live from Switches::on($pdo,'team_runner') (try/catch: 'couldn't be read' on failure), with the Switches link. TeamRunner.php::blocked,tick: expose the same state as one pure helper (switchState) so the line and the runner agree. Staging.php: ON_AFTER_COPY already sets team_runner On after a staging copy; no change expected, only checked. The chain itself (PM gate, Tier 4 verdict, publish, sync) already exists in TeamRunner steps and Releases; this release adds no step, it adds the switch line, and the one test ticket is run on staging by the apply session, whose four steps are read from the ticket's timeline. Test: the apply session adds tools/ test for the switch line (On, Off, unreadable) plus a staging run of the test ticket recorded on #976. Follow-up: any step that fails to record on the timeline is its own ticket.",
    "n": 6622,
    "at": "2026-12-11T02:45:03Z"
+  },
+  {
+   "session": "PM task call (976-261211024006)",
+   "id": 976,
+   "record": {
+    "kind": "files",
+    "body": "app/admin/control-console.php, app/lib/TeamRunner.php, app/lib/Staging.php",
+    "role": "PM task call"
+   },
+   "n": 6623,
+   "at": "2026-12-11T02:45:05Z"
   }
  ],
- "last_n": 6622
+ "last_n": 6623
 }
