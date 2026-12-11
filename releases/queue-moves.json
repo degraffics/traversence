@@ -5,18 +5,6 @@
    "id": 1090,
    "design": {
     "kind": "review",
-    "role": "editorial-director",
-    "verdict": "pass",
-    "note": "Plain, honest voice; says nothing to set on our side for a free public service; empty is expected, not red. Keep the 'Meanwhile a listing... goes to our team' sentence only if the build really does that."
-   },
-   "n": 7380,
-   "at": "2026-12-11T14:45:39Z"
-  },
-  {
-   "session": "PM task call (1090-261211144016)",
-   "id": 1090,
-   "design": {
-    "kind": "review",
     "role": "content-editor",
     "verdict": "changes",
     "note": "Raise the 12px Holds only/Goes ahead text and the 12px card labels to 13-14px (it carries the key meaning). Replace 'timed out after 10 s' with 'did not answer in time'. Drop the designer labels (e.g. 'our host held it') from the live page. Confirm the 'goes to our team for a look' claim is true in the build."
@@ -4261,7 +4249,18 @@
    "build_brief": "AiCredits.php::count,state,pots: count() and the month-spend read must not swallow DB errors into 0; on Throwable state() returns next=null, why='error' (fail closed). AiCredits::reserve(pdo,uid,want) new beside state: under a per-member GET_LOCK it re-counts done+pending jobs and inserts a pending ai_jobs row with charged_to, returning the pot or null, so parallel asks can't pass the credits left. AiAssist.php::ask and ItemWriter.php::write,can: call reserve() instead of state()->next then record(); mark the reservation failed on error (frees the credit). Co-owner cover: cover compares the pot's charged_to spend by all owners against the pot's plan cents (owners share credits, decisions/0133), not per created_by; the reading goes in the header comment for the CFO to confirm. Follow-up: /ai/ and api/ai-assist.php only show the new why='error' wording. Test: the apply session adds a tools/ test for DB-error fail-closed, two parallel asks with one credit left, and co-owner cover.",
    "n": 7779,
    "at": "2026-12-11T15:13:25Z"
+  },
+  {
+   "session": "PM task call (726-261211151009)",
+   "id": 726,
+   "record": {
+    "kind": "result",
+    "body": "Scope (3 files) and build brief set from the live mirror",
+    "role": "PM task call"
+   },
+   "n": 7780,
+   "at": "2026-12-11T15:13:27Z"
   }
  ],
- "last_n": 7779
+ "last_n": 7780
 }
