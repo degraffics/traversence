@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (714-261211143503)",
-   "id": 714,
-   "scope": "app/lib/LaunchData.php, app/lib/Thresholds.php, app/lib/Guides.php::townsOf, app/admin/tools.php, app/lib/UniversalSearch.php",
-   "build_brief": "Gate 3 (0181 \u00a71) has no measure yet. (1) NEW app/lib/LaunchData.php::scorecard(PDO): per 1A town (cluster code 1A looked up, not hand-listed; towns via Guides::townsOf): live listings by the town's zips, guide status, Guides::score, a person's read (published or kept by a person, not auto_published), the 'no listings' note flag (UniversalSearch place-note path); green when listings>0, score>=Thresholds::get('launch_guide_score'), read, no note. Read-only, PHP 8.0. (2) app/lib/Thresholds.php GATES: add key launch_guide_score (number, default 70, min 50, max 100, step 1, 'score'; reason: gate 3's 70 per 0181's note; default ruled by Tier 4, 0163/0171); replaces the MIN_SCORE constant. (3) Guides::townsOf: optional filter by cluster code. (4) app/admin/tools.php explore/place_guides list: '1A scorecard' filter and Gate 3 column (green/red with reason) from LaunchData::scorecard; red rows open the guide. (5) UniversalSearch: only the note flag read; change only if a town with listings shows the note. Assumes micro_clusters has a code column holding 1A: apply session verifies the column name first. Test: apply session adds tools/guide-tests/test_launch_data.py (green/red per rule, threshold read from Thresholds). Follow-up: Gate 3's live fixes for any red town (listings, guides) are separate tickets.",
-   "n": 7184,
-   "at": "2026-12-11T14:36:19Z"
-  },
-  {
    "session": "PM task call (1090-261211143449)",
    "id": 1090,
    "design": {
@@ -4183,7 +4175,14 @@
    },
    "n": 7583,
    "at": "2026-12-11T15:03:43Z"
+  },
+  {
+   "session": "PM task call (1097-261211150016)",
+   "id": 1097,
+   "goal": "Unsticks the chain of stalled tickets (#1013, #919, #683, #671, #644) behind task #8, Request a fix's follow-through, so a gauge's Request a fix is followed to a passing check (faq.md Request a fix; indirect link to the Launch gauges, R5). Stall step: decisions/0180 \u00a75 (12 hours, role 8); design gate: decisions/0180 design-before-build note (mockup by UI/UX 27, approved by the PM 8).",
+   "n": 7584,
+   "at": "2026-12-11T15:03:47Z"
   }
  ],
- "last_n": 7583
+ "last_n": 7584
 }
