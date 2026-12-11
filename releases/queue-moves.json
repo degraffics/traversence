@@ -3,14 +3,6 @@
   {
    "session": "PM task call (963-261211142504)",
    "id": 963,
-   "scope": "app/lib/AiCredits.php, app/lib/AiClient.php, app/lib/AiAssist.php, app/lib/ItemWriter.php",
-   "build_brief": "AiCredits: new AiCreditsUnavailable; count() throws it on a DB error (not 0); pots()/state() let it through and state() returns next=null, why='unavailable' (ask refused); funded() returns false on it. state() stops swallowing the spent query.\nAiClient::monthUsd returns INF on a DB error so overCap()/allow() refuse with 'The AI cap can't be checked right now: try again in a few minutes' (R26); used() fails closed (at every limit).\nAiAssist::ask and ItemWriter::can/write show the same way forward when why='unavailable'.\nParallel asks (answers to the draft's question): claim() is the queue path only; it flips queued->working on rows whose cost is 0 until finish(), and AiCredits::count() already filters kind IN ('topic_assist','item_write'), so counting status IN ('done','working') for those kinds cannot take in queue rows. No migration: reserve() marks its row by kind + charged_to=<pot> + status 'working' + cost_micros=estimate; monthUsd already sums every status so reservations count toward the cap.\nAiClient::reserve(pdo,kind,refId,uid,charged,estMicros) under GET_LOCK('ai_reserve',5): re-reads the pot's used/left (count incl. working rows younger than 15 min) and the month's spend+estimate vs cap, inserts the working row, returns its id or refuses (lock/DB failure refuses too). New AiClient::settle(pdo,id,status,r) updates that row to done/failed with real cost; record() stays for the followup path.\nAiAssist::ask and ItemWriter::write: reserve after state()/allow(), settle on success, settle 'failed' (cost 0) on error so credits are released.\nAiCredits::count: status IN ('done','working') AND (status='done' OR created_at >= now-15min) so stale reservations expire.\nTests: apply session adds tools/ai-credits-tests/ai-credits.php: DB error -> state why='unavailable', monthUsd INF, allow refused; two reserves on a one-credit pot -> second refused; reserves past the cap refused; failed ask releases its reservation; stale working row ignored.\nFollow-up: none; the AiAssist followup path (line ~147) keeps record() and is a later part.",
-   "n": 6945,
-   "at": "2026-12-11T14:26:51Z"
-  },
-  {
-   "session": "PM task call (963-261211142504)",
-   "id": 963,
    "record": {
     "kind": "files",
     "body": "app/lib/AiCredits.php, AiClient.php, AiAssist.php, ItemWriter.php",
@@ -4185,7 +4177,17 @@
    },
    "n": 7344,
    "at": "2026-12-11T14:44:29Z"
+  },
+  {
+   "session": "PM task call (1085-261211144014)",
+   "id": 1085,
+   "adrs": [
+    "0171",
+    "0182"
+   ],
+   "n": 7345,
+   "at": "2026-12-11T14:44:30Z"
   }
  ],
- "last_n": 7344
+ "last_n": 7345
 }
