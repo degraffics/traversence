@@ -4,21 +4,6 @@
    "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
    "new": {
     "gauge": "area:control-board",
-    "what": "A design review's 'changes' verdict is a done call, not a failure (help plan G31)",
-    "why": "TaskCall::outcome counts a design review that ends 'changes' as failed, raising an incident and a help request (5 tickets in intake r4: #139, #284, #838, #862 and one more). Fix in app/lib/TaskCall.php::outcome/parseOutcome; carries out the G17 pattern.",
-    "source": "releases/help-plan.json G31; handoffs/help-intake-2026-12-10-r4.md",
-    "goal": "Agents complete their own tickets without false failures (Jason's ruling 3 and direction of 2026-12-10, moves 1990, 4235)",
-    "goal_words": "Agents complete their own tickets without false failures (Jason's ruling 3 and direction of 2026-12-10, moves 1990, 4235)",
-    "level": "urgent",
-    "done_when": "A design review ending 'changes' raises no incident or help request, and the next design round starts"
-   },
-   "n": 4296,
-   "at": "2026-12-10T23:24:17Z"
-  },
-  {
-   "session": "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)",
-   "new": {
-    "gauge": "area:control-board",
     "what": "QueueDispatch::sweep keeps a task call's claim until its outcome (help plan G32)",
     "why": "The sweep frees a running task call's claim before its outcome posts (#618, #770 in intake r4), so a second call or a session can start on the same ticket. Fix in app/lib/QueueDispatch.php::sweep.",
     "source": "releases/help-plan.json G32; handoffs/help-intake-2026-12-10-r4.md",
@@ -4430,7 +4415,18 @@
    },
    "n": 4695,
    "at": "2026-12-11T00:21:25Z"
+  },
+  {
+   "session": "PM task call (836-261211002002)",
+   "id": 836,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 836-261211002002: asked \u00b7 Design: the Done when (alarm clears, not raised again for a day, ticket closes by itself) changes no page a person sees; /admin/config/control already shows alarms and no new state or control is asked for; the Project Manager decides (queue.py design 836 notpage --note \u2026) (cost $0.08) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48680624807",
+    "role": "PM task call"
+   },
+   "n": 4696,
+   "at": "2026-12-11T00:21:34Z"
   }
  ],
- "last_n": 4695
+ "last_n": 4696
 }
