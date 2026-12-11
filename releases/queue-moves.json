@@ -4,17 +4,6 @@
    "session": "PM task call (1163-261211184516)",
    "id": 1163,
    "record": {
-    "kind": "result",
-    "body": "Gate filled: goal, done-when, adr 0179,0182. Searched decisions/, handoffs/. No decision names a rule for new pages absent from live manifests; the fix is move 700's.",
-    "role": "PM task call"
-   },
-   "n": 8830,
-   "at": "2026-12-11T18:48:00Z"
-  },
-  {
-   "session": "PM task call (1163-261211184516)",
-   "id": 1163,
-   "record": {
     "kind": "end",
     "body": "pass",
     "role": "PM task call",
@@ -4395,7 +4384,18 @@
    },
    "n": 9229,
    "at": "2026-12-11T19:04:00Z"
+  },
+  {
+   "session": "PM task call (1165-261211190256)",
+   "id": 1165,
+   "record": {
+    "kind": "decision",
+    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: Do not close it as already released: its Done when is a Tier 4 review (decisions/0180 \u00a74: data, CIO with CTO), which this call may not give or skip; the CIO with the CTO record it. Checked for them: (1) traverse-3way-sync/sync-app/lib/Switches.php line 22 lists pm_task_calls default 'off' (release #440, deliveries/releases/2026-12-09-440*.json, decisions/0182). (2) The data fix shipped as app/migrations/2026-12-09_ai_batches_collect_22.sql (sha c936a3cd\u2026, 1157 bytes) in #440, plus a second migration in #441 (rows 1-22 failed on 'answers could not be saved to main' back to sent); the 2026-12-11 ..._603 name in the Done when matches no delivery record and should be corrected to those names. The mirror does not hold migrations, so data_reason, backup and Undo must be read from the zips/Releases record (14-day touched-file copy per #454 History), not asserted here; spend: it only resets ai_batches status to sent, but the later batch_tick fetch uses the already-paid batch answers (R29, no charge). Note: #454 (2026-12-09) turned task calls ON by migration 2026-12-09_pm_task_calls_on.sql on Jason's direction, so the 'held Off' state no longer holds live; the review should judge #440 as released, not current state. Money: the CFO's check stays. Source: R5 already set by Jason 2026-12-10 #628 move 1990 (3).",
+    "role": "PM task call"
+   },
+   "n": 9230,
+   "at": "2026-12-11T19:04:02Z"
   }
  ],
- "last_n": 9229
+ "last_n": 9230
 }
