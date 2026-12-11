@@ -1,0 +1,64 @@
+<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><style>
+:root{--tv-copper:#C85A17;--tv-btn:#92400E;--tv-btn-text:#E4DCC5;--tv-canvas:#EFE3C8;--ink:#3E2B1F;--ok:#1F6B3A;--bad:#A12A1E;--warn:#8A5A00}
+*{box-sizing:border-box}body{margin:0;background:var(--tv-canvas);color:var(--ink);font:14px Inter,system-ui,sans-serif;padding:16px}
+h1{font-size:18px;margin:0 0 4px}h2{font-size:15px;margin:20px 0 8px}p.s{margin:0 0 12px;opacity:.8}
+.card{background:#fff8ea;border:1px solid #d8c9a6;border-radius:8px;padding:12px;margin:0 0 10px}
+.chg{outline:2px dashed var(--tv-copper);outline-offset:3px}
+.lbl{display:block;font-size:11px;color:var(--tv-btn);font-weight:700;margin:0 0 6px}
+.r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.n{font-weight:700;display:flex;gap:8px;align-items:center}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.dot{width:10px;height:10px;border-radius:50%;background:currentColor;display:inline-block}
+.btn{background:var(--tv-btn);color:var(--tv-btn-text);border:0;border-radius:6px;padding:7px 12px;font:inherit;font-weight:600}
+.ic{width:30px;height:30px;border-radius:50%;border:1px solid #c9b88f;background:#fff;display:inline-flex;align-items:center;justify-content:center}
+.ic svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:2}
+.msg{margin:6px 0;font-size:13px}.holds{font-size:12px;margin-top:6px;padding:6px 8px;background:#f1e6c9;border-radius:6px}
+.holds b{font-weight:700}.why{font-size:12px;opacity:.75;margin-top:4px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:768px){body{padding:8px 0}h1,h2,p.s{padding:0 12px}.card{border-radius:.5rem;margin:0 3px 8px}.grid{grid-template-columns:1fr}.chg{outline-offset:-2px}}
+</style>
+<svg width=0 height=0><defs><symbol id=rf viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6M20 4v4h-4"/></symbol></defs></svg>
+<h1>Pre-flight: Supabase (/admin/config/preflight)</h1><p class=s>Sample data. Dashed = what #862 changes: the line passes before Start the system, and a red Supabase line holds only what uses it.</p>
+
+<h2>A. Before Start the system (empty index): passes</h2>
+<div class=grid>
+<div class="card chg"><span class=lbl>Passes: awake, locked, empty index is expected, not red</span>
+<div class=r><span class="n ok"><i class=dot></i>Supabase</span><span class=ic title="Check again"><svg><use href="#rf"/></svg></span></div>
+<div class=msg>Awake, 212 ms. The index holds 0 vectors for 1,240 public listings; 1,240 wait for its task: expected, the vector index task fills it once Start the system switches it on. Without our key it refuses (locked down).</div>
+<div class=why>Read only: row count, listings changed, a call without our key.</div></div>
+<div class="card chg"><span class=lbl>After Start: catching up, still passes</span>
+<div class=r><span class="n ok"><i class=dot></i>Supabase</span><span class=ic title="Check again"><svg><use href="#rf"/></svg></span></div>
+<div class=msg>Awake, 198 ms. 410 vectors for 1,240 listings; catching up, 410 done in 2.0 h (about 205 an hour, done in about 4 h).</div></div>
+</div>
+
+<h2>B. Not ready: holds only what uses Supabase</h2>
+<div class=grid>
+<div class="card chg"><span class=lbl>Failure: not connected</span>
+<div class=r><span class="n bad"><i class=dot></i>Supabase</span><span class=ic title="Check again"><svg><use href="#rf"/></svg></span></div>
+<div class=msg>Supabase isn't connected: SUPABASE_URL and SUPABASE_SERVICE_KEY in .env.</div>
+<div class=holds><b>Holds only:</b> Semantic search (W3) and the vector index task. <b>Goes ahead:</b> the master, W1 to W12, the other tasks. Search keeps to keyword search meanwhile (0164 §5.2).</div>
+<div style="margin-top:8px"><button class=btn>Set the keys</button></div></div>
+<div class="card chg"><span class=lbl>Failure: free project paused</span>
+<div class=r><span class="n bad"><i class=dot></i>Supabase</span><span class=ic title="Check again"><svg><use href="#rf"/></svg></span></div>
+<div class=msg>Supabase gave no answer (error 540): the free project may be paused. Restore it; search keeps to keyword search meanwhile.</div>
+<div class=holds><b>Holds only:</b> Semantic search (W3) and the vector index task.</div>
+<div style="margin-top:8px"><button class=btn>Restore the project ↗</button></div></div>
+<div class="card chg"><span class=lbl>Failure: table missing / not locked down</span>
+<div class=r><span class="n bad"><i class=dot></i>Supabase</span><span class=ic title="Check again"><svg><use href="#rf"/></svg></span></div>
+<div class=msg>It answers WITHOUT our key: turn on row level security (so only our key can read it) for tv_vectors.</div>
+<div class=holds><b>Holds only:</b> the vector index task (nothing is sent until it's locked).</div>
+<div style="margin-top:8px"><button class=btn>Open the table editor ↗</button></div></div>
+<div class="card chg"><span class=lbl>Failure: after Start, its task is off</span>
+<div class=r><span class="n bad"><i class=dot></i>Supabase</span><span class=ic title="Check again"><svg><use href="#rf"/></svg></span></div>
+<div class=msg>1,240 wait: its task is off, so nothing fills it.</div>
+<div class=holds><b>Holds only:</b> the vector index task (it fills the index) and Semantic search (W3). Search keeps to keyword search meanwhile (0164 §5.2).</div>
+<div style="margin-top:8px"><button class=btn>Switch its task on</button></div></div>
+</div>
+
+<h2>C. Recovery and busy</h2>
+<div class=grid>
+<div class="card chg"><span class=lbl>Busy: checking</span>
+<div class=r><span class="n warn"><i class=dot></i>Supabase</span><span class=ic aria-busy=true title="Checking…"><svg><use href="#rf"/></svg></span></div>
+<div class=msg>Checking Supabase… the line waits for a real answer.</div></div>
+<div class="card chg"><span class=lbl>Recovered: the line passes and the ticket closes by itself</span>
+<div class=r><span class="n ok"><i class=dot></i>Supabase</span></div>
+<div class=msg>Awake, 205 ms. Locked down. Restored from red; the held items (W3, the vector index task) are released.</div></div>
+</div>
