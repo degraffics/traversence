@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (973-261211023506)",
-   "id": 973,
-   "goal": "Get the 0181 2026-12-03 ~19:55 note's Intake rule (every new ticket gets its band, due date and Launch Checklist item at creation, from the PM after the ADR check) decided by its tier, so nothing waits unranked; serves 0181 \u00a72's order to give every ticket a real due date and R5's every-ticket-names-its-item rule (decisions/0181 note, line 321).",
-   "n": 6385,
-   "at": "2026-12-11T02:37:28Z"
-  },
-  {
    "session": "PM task call (964-261211023502)",
    "id": 964,
    "goal": "Stops a live harm and protects order money: a refunded order must stop giving access, as decisions/0178's note (CFO, 2026-11-27) and 0098 \u00a74 set (refunded: tickets void, GO Code off); today 'refunded' is only displayed (market/order.php:34).",
@@ -4248,7 +4241,15 @@
    "done_when": "Code finds the Order #12 mismatch; Finance (19) and the CFO name the cause; the correcting entry is a request Jason authorizes in one Decide; a person posts it to the order and QuickBooks (guardReal); the Bookkeeper shows it read-only; a check finds invoice and lines match; History kept; a test per step",
    "n": 6784,
    "at": "2026-12-11T02:53:21Z"
+  },
+  {
+   "session": "PM task call (970-261211025002)",
+   "id": 970,
+   "scope": "app/lib/TeamRunner.php::stallFor,openProposal, app/lib/PmCommand.php::mismatches,reconcile, app/lib/GaugeTasks.php::regate, app/lib/QueueDispatch.php::sweep,scope",
+   "build_brief": "Most is already live (sweep returns silent or ended claims; GaugeTasks::queue shows Working only for a claim or a named person's recent activity; regate rewrites a held Planning hold). Left: (1) TeamRunner::stallFor,openProposal: one Unstick proposal per ticket per stall period, closed ones in the same period still block a new one. (2) PmCommand::mismatches,reconcile: stall flag and incident raised once per period, cleared only when real activity follows. (3) GaugeTasks::regate: clear the hold when scope returns no reasons, and when the ticket has left Planning. (4) QueueDispatch::sweep: PM/queue-authored records (chase, incident) don't count as a live sign, so stale claims show Open/Stalled. Test the apply session adds: tools/queue-dispatch-tests/stall-period.php (stale claim returned; filled gap clears hold; second stall pass in one period raises no second flag or Unstick). Follow-up: wording in admin/control-console.php unchanged.",
+   "n": 6785,
+   "at": "2026-12-11T02:53:22Z"
   }
  ],
- "last_n": 6784
+ "last_n": 6785
 }
