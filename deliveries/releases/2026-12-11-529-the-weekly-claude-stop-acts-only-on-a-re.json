@@ -1,0 +1,61 @@
+{
+    "id": 529,
+    "title": "The weekly Claude stop acts only on a real signal; the estimate is shown and stops nothing",
+    "why": "Jason's ruling, 2026-12-11 (Tier 5, his words, through the CEO; ticket #1117): \"current usage is at 45% so an arbitrary pause on something that was not actual got it fired\". His real reading at 13:05 UTC: this week 48%, resets Tuesday 6:00 PM (Phoenix). Release #526's UsageMeter estimated the week from task-call and session costs at dollars a percent seeded from one reading, read it past 75%, and TaskCall::start started nothing from about 02:58 UTC. Already set and kept (#526, #1014 move 5014): the stop at Thresholds claude_week_stop_pct (75), the week's reset (Wednesday 01:00 UTC), the readings field, the rate-limit status outcome.py records, health.php's claude_week, and every cap #526 removed or kept. Changed, each on the CEO's order from Jason's ruling: (1) the stop acts only on a real signal: a Claude call's own weekly rate-limit status (seven_day rejected, or allowed_warning at or past the stop), or Jason's entered reading at or over the stop, entered within the last 24 hours; (2) the estimate stays shown, labelled an estimate, and never stops anything; (3) his 48% at 13:05 UTC is recorded.",
+    "proposals": "",
+    "zip": "usage-stop-real-signal-2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/sections.php": {
+            "sha": "1e53469d7bb114610d200622ccb86888cb88b04a4c033dbc1f68237053dfc1bb",
+            "size": 271034,
+            "live_was": "3865929f6ec5201ac7cafbe0b43569a495ffaf20d1fe03fe6e8dd78a1ffc9894"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "2493b5b03a6acee315f51fabbc5119661ae15d7e4da55adb8474cd1e56848bbd",
+            "size": 94974,
+            "live_was": "1b93b5f49098bb5ecfd7093f3de2ae62c7cf3f35dd295f7d3968d76980a53f6d"
+        },
+        "app/lib/Thresholds.php": {
+            "sha": "9aa40d14a5fd99fbc8e4786863031972174295c8e4a8690bea916bdc5e768e5d",
+            "size": 40158,
+            "live_was": "cef949e29644a8b97a87df8b89e744cc7ee2e5030de739ba3d1b5112ebf87da7"
+        },
+        "app/lib/UsageMeter.php": {
+            "sha": "8f52ea3f0a3e98007e5b748c0aacbb5bda7decde5d7eadb23799eaa8fde37a09",
+            "size": 13804,
+            "live_was": "fa1402158e505badf484843ce48cb9a14336cf2e6fd7b3a2bc6e0002b1c8f487"
+        },
+        "app/migrations/2026-12-11_usage_reading_1117.sql": {
+            "sha": "969045d2e46d316067216154de00fd8b2456b5e21d5beff1322c769f5be86eff",
+            "size": 2000,
+            "live_was": null
+        },
+        "app/ui/faq.md": {
+            "sha": "4f81de42142da0031be402b1aec08b2a8beb23635f86a12364490cf3de8066a4",
+            "size": 532840,
+            "live_was": "360cb23e231d8f4b5167d3fe6eaca9c9d182dc6630a6b63c55e2a5871471afe8"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-11_usage_reading_1117.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-11T13:55:26+00:00",
+            "by": 0,
+            "msg": "Uploaded usage-stop-real-signal-2.zip: 6 files."
+        }
+    ]
+}
