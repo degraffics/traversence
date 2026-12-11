@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (226-261211184508)",
-   "id": 226,
-   "scope": "website/api/tag-card.php",
-   "build_brief": "website/api/tag-card.php (top-level script, no functions): drop the PageCache::remember(..., 3600) wrapper and the PageCache require; call ContentTags::card($pdo, $ref) directly each request (it already filters held/hidden via Landmarks::visible, so every request re-checks visibility); replace header 'Cache-Control: public, max-age=600' with 'Cache-Control: private, no-store' so no shared cache (CDN/proxy) keeps cards; update the header comment ('Cached an hour') and keep the 404 for null/none. Client js/tv-tagcard.js only keeps a per-page-load memo, so it is left as is. Follow-up (not in scope): stale 'tagcard:*' PageCache rows expire by themselves within an hour; ContentTags::card's other branches (entity/rec/hub) should be audited for hidden-state checks in a separate ticket. Test: the apply session adds a tools/ test asserting tag-card.php has no PageCache/max-age and sends no-store, and that a held landmark returns 404 twice in a row. Add faq.md note only if tag cards are described there.",
-   "n": 8802,
-   "at": "2026-12-11T18:47:08Z"
-  },
-  {
    "session": "PM task call (1160-261211184510)",
    "id": 1160,
    "record": {
@@ -4368,7 +4360,14 @@
    },
    "n": 9201,
    "at": "2026-12-11T19:02:01Z"
+  },
+  {
+   "session": "PM task call (1166-261211190030)",
+   "id": 1166,
+   "done_when": "The Bluehost alarm is clear: its Control Board light is green again, traversence.com loads, and the alarm's ticket (#1155) closes by itself (decisions/0171 \u00a77 note).",
+   "n": 9202,
+   "at": "2026-12-11T19:02:04Z"
   }
  ],
- "last_n": 9201
+ "last_n": 9202
 }
