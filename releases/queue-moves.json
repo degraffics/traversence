@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (970-261211025002)",
-   "id": 970,
-   "scope": "app/lib/TeamRunner.php::stallFor,openProposal, app/lib/PmCommand.php::mismatches,reconcile, app/lib/GaugeTasks.php::regate, app/lib/QueueDispatch.php::sweep,scope",
-   "build_brief": "Most is already live (sweep returns silent or ended claims; GaugeTasks::queue shows Working only for a claim or a named person's recent activity; regate rewrites a held Planning hold). Left: (1) TeamRunner::stallFor,openProposal: one Unstick proposal per ticket per stall period, closed ones in the same period still block a new one. (2) PmCommand::mismatches,reconcile: stall flag and incident raised once per period, cleared only when real activity follows. (3) GaugeTasks::regate: clear the hold when scope returns no reasons, and when the ticket has left Planning. (4) QueueDispatch::sweep: PM/queue-authored records (chase, incident) don't count as a live sign, so stale claims show Open/Stalled. Test the apply session adds: tools/queue-dispatch-tests/stall-period.php (stale claim returned; filled gap clears hold; second stall pass in one period raises no second flag or Unstick). Follow-up: wording in admin/control-console.php unchanged.",
-   "n": 6785,
-   "at": "2026-12-11T02:53:22Z"
-  },
-  {
    "session": "PM task call (714-261211025004)",
    "id": 714,
    "record": {
@@ -4264,7 +4256,19 @@
    "build_brief": "Gate 3 (0181 \u00a71) has no measure yet. (1) NEW app/lib/LaunchData.php::scorecard(PDO): per 1A town (cluster code 1A looked up, not hand-listed; towns via Guides::townsOf): live listings by the town's zips, guide status, Guides::score, a person's read (published or kept by a person, not auto_published), the 'no listings' note flag (UniversalSearch place-note path); green when listings>0, score>=Thresholds::get('launch_guide_score'), read, no note. Read-only, PHP 8.0. (2) app/lib/Thresholds.php GATES: add key launch_guide_score (number, default 70, min 50, max 100, step 1, 'score'; reason: gate 3's 70 per 0181's note; default ruled by Tier 4, 0163/0171); replaces the MIN_SCORE constant. (3) Guides::townsOf: optional filter by cluster code. (4) app/admin/tools.php explore/place_guides list: '1A scorecard' filter and Gate 3 column (green/red with reason) from LaunchData::scorecard; red rows open the guide. (5) UniversalSearch: only the note flag read; change only if a town with listings shows the note. Assumes micro_clusters has a code column holding 1A: apply session verifies the column name first. Test: apply session adds tools/guide-tests/test_launch_data.py (green/red per rule, threshold read from Thresholds). Follow-up: Gate 3's live fixes for any red town (listings, guides) are separate tickets.",
    "n": 7184,
    "at": "2026-12-11T14:36:19Z"
+  },
+  {
+   "session": "PM task call (1090-261211143449)",
+   "id": 1090,
+   "design": {
+    "kind": "review",
+    "role": "advocate-staff-views",
+    "verdict": "pass",
+    "note": "Staff see what is held, what continues, when retry happens, and a link out; the empty-recalls state correctly reads as not red. Only the duplicate-button and wording changes above."
+   },
+   "n": 7185,
+   "at": "2026-12-11T14:36:21Z"
   }
  ],
- "last_n": 7184
+ "last_n": 7185
 }
