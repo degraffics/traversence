@@ -3,14 +3,6 @@
   {
    "session": "PM task call (754-261211023006)",
    "id": 754,
-   "scope": "app/lib/Releases.php, app/lib/DailyReport.php, app/lib/FounderMail.php",
-   "build_brief": "Live mirror checked: FounderMail::messages (one 'founder.message' per releases/batch.json message) is the only per-release Live email; DailyReport::build/html/text/box already make the one daily email. Releases.php: new static digestStats(PDO,from,to) reads site_releases only: releases live in the UTC window (id,title,live_at), count, per_day, median minutes created_at to live_at (TIMESTAMPDIFF); stores nothing. DailyReport.php::build adds 'live' (yesterday AZ converted to UTC), 'N live' in the subject, and a day with releases is not 'all clear'; html() adds a 'Went live' box via box() (each release, releases per day, median inbox to Live); text() the same lines; 'what needs Jason' stays the existing 'now'/Founder rulings. FounderMail.php::messages skips messages whose id starts 'live:' or whose subject reads 'is live'/': Live', so no per-release Live email; decision, critical, batch, tokenExpiry and alarms untouched and still go at once. Test (apply session adds a tools/ test): digestStats median/odd/even/empty, build subject and text show Went live with the median, messages skips a Live message but sends an alarm. Follow-up (not this release): the session manager stops writing Live messages into batch.json. Draft's question: none.",
-   "n": 6310,
-   "at": "2026-12-11T02:34:43Z"
-  },
-  {
-   "session": "PM task call (754-261211023006)",
-   "id": 754,
    "record": {
     "kind": "files",
     "body": "app/lib/Releases.php, app/lib/DailyReport.php, app/lib/FounderMail.php",
@@ -4282,7 +4274,18 @@
    },
    "n": 6709,
    "at": "2026-12-11T02:51:11Z"
+  },
+  {
+   "session": "PM task call (696-261211025007)",
+   "id": 696,
+   "record": {
+    "kind": "start",
+    "body": "scope: gate fields",
+    "role": "PM task call"
+   },
+   "n": 6710,
+   "at": "2026-12-11T02:51:13Z"
   }
  ],
- "last_n": 6709
+ "last_n": 6710
 }
