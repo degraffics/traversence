@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T15:19:03.455Z",
+ "at": "2026-12-11T15:20:44.667Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -46,7 +46,7 @@
    "what": "Guides in rings: the zone, the ~13 cluster guides, then 1A's towns, inside the $40 cap (E.1)",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T14:05:04Z",
+   "offered_utc": "2026-12-11T15:20:01Z",
    "at_utc": "2026-11-28T15:00:08Z"
   },
   {
@@ -538,14 +538,6 @@
    "at_utc": "2026-12-10T08:26:42Z"
   },
   {
-   "id": 726,
-   "what": "AI credits fail closed and can't be overrun: DB errors, parallel asks and co-owner cover",
-   "owner": "system · System Architect",
-   "tier": 4,
-   "offered_utc": "2026-12-11T15:07:27Z",
-   "at_utc": "2026-12-10T08:26:47Z"
-  },
-  {
    "id": 733,
    "what": "Releases #369 and #380, stopped on a test account's sign-in: cause recorded, then resent fixed or retired",
    "owner": "system · System Architect",
@@ -734,7 +726,7 @@
    "what": "Unstick task #11: The ledger's receipt counts: \"/api/crawl/loads: received 100, accounted for 80\" and W2's places, refresh and identity warnings",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T14:05:04Z",
+   "offered_utc": "2026-12-11T15:20:01Z",
    "at_utc": "2026-12-10T08:50:23Z"
   },
   {
@@ -1240,14 +1232,6 @@
    "tier": 2,
    "offered_utc": "2026-12-11T14:35:04Z",
    "at_utc": "2026-12-11T14:32:49Z"
-  },
-  {
-   "id": 1130,
-   "what": "Unstick task #918: Tier 4 review of task #877: Unstick task #697: The migration runner never marks a data migration as applied when it hasn't run",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-11T15:15:02Z",
-   "at_utc": "2026-12-11T15:10:21Z"
   },
   {
    "id": 1131,
@@ -2811,7 +2795,7 @@
    "priority": 2,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T14:05:04Z",
+   "offered_utc": "2026-12-11T15:20:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -4990,35 +4974,6 @@
    "late": false
   },
   {
-   "id": 372,
-   "at_utc": "2026-12-04T16:41:39Z",
-   "gauge": "area:control-board",
-   "build": "",
-   "item": "Staging collation done right: align the compared columns' collation (migration, safe twice) so StagingSync's index is used",
-   "what": "Staging collation done right: align the compared columns' collation (migration, safe twice) so StagingSync's index is used",
-   "was": "task",
-   "why": "#367's Tier 4 (Release & QA bootstrap batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J): FAIL, because #433's partial COLLATE fixes the error but defeats the index. #433 stays live since the old code failed nightly. Fix: one collation on both sides (utf8mb4_unicode_ci) by a migration safe to run twice, guarded through information_schema (R34), then drop the per-query COLLATE.",
-   "source": "",
-   "owner": "system · System Architect",
-   "release": "staging-collation-372.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": 2,
-   "build_brief": "StagingSync::ensure: create stg_base with k VARCHAR(191) COLLATE utf8mb4_unicode_ci; for an existing table read k's COLLATION_NAME from information_schema.COLUMNS (each realm's staging DB) and run ALTER ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci only when it differs (safe twice; no IF NOT EXISTS in ALTER, no DELIMITER, R34). Extend the existing table-loop ALTER at ~l.74 in place; do not drop it.\nStagingSync::passTable (~l.613, 621): the live code wraps b.k in CONVERT(b.k USING utf8mb4) COLLATE ..., which blocks the (tbl,k) PK; use the bare indexed b.k (and b.tbl) on one side and put the single CONVERT/COLLATE utf8mb4_unicode_ci on the keySql() expression side only (keeps error 1253 safe per the l.608 comment). Draft r3's OLD text no longer matches live: re-read the mirror first.\nMigration 2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE on DATABASE(); skips if stg_base absent or k already unicode_ci. ensure() is the authority per realm DB (answers draft Q2).\nTest: apply session extends tools/staging-tests/collation.php: run migration twice (second a no-op), EXPLAIN of both passTable queries shows key PRIMARY. The EXPLAIN needs a staging DB, so it runs there; the draft only asserts the SQL text has no COLLATE/CONVERT on b.k. Follow-up: none.",
-   "session": "PM task call (372-261211151714)",
-   "returned": "Returned to the queue Dec 10, 18:07 UTC: PM task call (372-261210180613) was silent on it.",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 2,
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-11T14:00:02Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
    "id": 373,
    "at_utc": "2026-12-04T16:41:39Z",
    "gauge": "area:control-board",
@@ -6729,11 +6684,11 @@
    "stage": "building",
    "tier": 4,
    "build_brief": "Task #726: AI credits fail closed and can't be overrun: DB errors, parallel asks and co-owner cover\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #244, #245, #246, #255. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Money it protects: AI spend past what plans pay for (R5, Launch: protects money); rule set in decisions/0133 'AI Assist allowance' (AiCredits: credits from a paid plan, backstop COVER = half of what plans pay a month, owners share a business's credits).\nDone when: A DB error never shows full credits or lets the spend backstop pass; parallel asks can't spend past the credits left; co-owner cover is counted as the CFO confirms it is meant; re-checks of AiCredits.php:88, :56-57,63, :87 and :7,42,55,57,59 find the defects gone\nDecisions: 0133 The Intelligence & Publishing Engine (the crawler's one rule book); 0154 Free, Creator and Business: Who Pays for What, and How Upgrades Are Offered; 0180 The organization and five-tier governance: who decides what, and the hard money line",
-   "session": "",
+   "session": "PM task call (726-261211152013)",
    "returned": "Returned to the queue Dec 11, 15:13 UTC: PM task call (726-261211151009) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -8214,8 +8169,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (776-261211151818)",
-   "returned": "Returned to the queue Dec 11, 15:17 UTC: PM task call (776-261211151558) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 15:20 UTC: PM task call (776-261211151818) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -8223,24 +8178,29 @@
    "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390 PNGs and HTML: tokens, edge-to-edge cards at 390, SVG icons, no sideways scroll all fine; empty/fa…, a new mockup with the changes the Simplicity Guardian (15) asked for: Remove 'Tell me if one opens': a notify-me feature is outside the Done when (lock, re-check, write order) and",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390 PNGs and HTML: tokens, edge-to-edge cards at 390, SVG icons, no sideways scroll all fine; empty/failure/recovery drawn. Changes: (1) states 2 and 3 drop the Total row and Pay button, so show what the buyer does after the notice; (2) the date chips look like buttons but have no stated action, and duplicate 'Choose another date': make the chips the choice (selecting one re-runs the check) and drop the extra button, or make them plain text; (3) state 3 recovery 'Dates kept for you while you pay' draws a hold the ticket does not build."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/776/776-261211151818-1280.png design/mockups/776/776-261211151818-390.png design/mockups/776/776-261211151818.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 776 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: Remove 'Tell me if one opens': a notify-me feature is outside the Done when (lock, re-check, write order) and gives state 2 two competing actions plus chips. One next action per failure state: state 2 = pick another date (chips or one button), state 3 = See open dates."
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/776/776-261211151818-1280.png design/mockups/776/776-261211151818-390.png design/mockups/776/776-261211151818.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 776 review --role cognitive-load --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Words: headings and warnings are short and legible, contrast of warn/ok boxes adequate, type >=14px. Change: 'Dates kept for you while you pay' is an untrue/unbuilt claim (no hold is made); reword to 'Open: 23-25 Mar.' or 'These dates are open now; we re-check when you pay.' Also label the chips ('Other dates:') so they read as choices."
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/776/776-261211151818-1280.png design/mockups/776/776-261211151818-390.png design/mockups/776/776-261211151818.html) for the simplicity veto and the brand's voice; record it: queue.py design 776 review --role editorial-director --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Guest advocate (A1)'s changes: As a signed-out visitor: failure copy is clear and gives a way forward without an account. 'Tell me if one opens' would need an email/contact capture and sign-in that is not drawn: remove it (or draw the guest email step). Chips need an obvious tap action for a first-time guest."
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/776/776-261211151818-1280.png design/mockups/776/776-261211151818-390.png design/mockups/776/776-261211151818.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 776 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-guest",
+     "name": "Guest advocate (A1)",
+     "ask": "Review the mockup (design/mockups/776/776-261211151818-1280.png design/mockups/776/776-261211151818-390.png design/mockups/776/776-261211151818.html) for the page as a visitor signed out sees it; record it: queue.py design 776 review --role advocate-guest --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -9307,7 +9267,7 @@
    "priority": 4,
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T14:05:04Z",
+   "offered_utc": "2026-12-11T15:20:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -14670,7 +14630,7 @@
    "stage": "implementation",
    "tier": null,
    "build_brief": "Live mirror: the rail badges .ta-b/.ta-mb (app/ui/app-shell.php:149,254) already use --tv-btn-inv (#92400E on #E4DCC5, #513), so they pass. The 4.26:1 offender is the top bar's .tvn-badge (cart/bell count) in app/ui/header.php:313: white on --tv-copper #C85A17. Change: in that one CSS rule, background:var(--tv-btn-inv);color:var(--tv-btn-inv-text) plus border:1px solid var(--tv-copper) so it stays visible on the umber bar (same pair as .tvn-up, header.php:327). No other file: brand.php:50 is a dot with no text. Test the apply session adds: tools/design-tests/test_badge_contrast.py computes the ratio of the badge pair from theme-tokens.php (>=4.5) and asserts no color:#fff on --tv-copper in .tvn-badge/.ta-b/.ta-mb. No questions; no follow-up.",
-   "session": "PM task call (1018-261211151502)",
+   "session": "",
    "returned": "Returned to the queue Dec 11, 02:19 UTC: PM task call (1018-261211021534) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -17697,12 +17657,12 @@
    "was": "task",
    "why": "Jason, 2026-12-11: \"should the recheck not just confirm the specific issue has been resolved and if so expedite the release?\" A resend after a self-withdrawal reruns the full cycle (a new before look, every reached page), adding 15-30 minutes to a one-line fix.",
    "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-11 14:09 UTC · Create new ticket, draft #15",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": 2,
-   "build_brief": "",
+   "build_brief": "Task #1123: A resent release is rechecked only for what withdrew it and what its fix changed, and expedited\nWhy: Jason, 2026-12-11: \"should the recheck not just confirm the specific issue has been resolved and if so expedite the release?\" A resend after a self-withdrawal reruns the full cycle (a new before look, every reached page), adding 15-30 minutes to a one-line fix. (source: Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-11 14:09 UTC · Create new ticket, draft #15)\nGoal: A live harm: every agent task call has been paused since about 02:58 UTC on an estimate (the agent pipeline plan of 2026-12-11: agents working correctly)\nIn scope: In scope:\nResend after a self-withdrawal: recheck limited to what withdrew it and what its fix changed; expedited release; skipping the new before look and full every-page rerun for that resend.\n\nNeeds:\nThe ADR check (by the site): open: nothing set covers \"A resent release is rechecked only for what withdrew it and what its fix changed, and expedited\"; anything it adds is a \"Suggest a change to <decision>\" decided by its tier before Building (R3a) (R3).\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: (1) Cause, not page: a release-check finding blocks only when the release's own changed lines cause it (absent on the before look and traceable to its changed files, or new markup or styles from them); anything older or caused elsewhere, even on a reached page, goes to site-audit/results/beforeafter/audit.json and opens one Work-queue ticket in its owner's lane (deduplicated), never a block; access checks and decisions/0066 still block on every page. (2) Resend fast path: a release that replaces a withdrawn one reuses that one's before look when staging hasn't changed since, rechecks the rule that withdrew it plus the pages its changed files reach, and publishes without a new before look. (3) The release check is described and recorded as the release check, not the advocates' look; the advocates' audit runs on its own schedule, raises tickets and never blocks a release (decisions/0180's note, 2026-11-28). Confirmed on real records: the first release after this one shows (1) or (2) in its log.\nDecisions: 0071 Adding a business: live in minutes, verified with one tap; 0162 Migrations at publish, copied first; leftovers after a rollback tracked and removed by release",
    "session": "Session (session_01CXLi5iim2NdcWDyWH87X4i)",
    "returned": "",
    "help": [],
@@ -17712,6 +17672,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -17922,11 +17884,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1130-261211152002)",
    "returned": "Returned to the queue Dec 11, 15:13 UTC: PM task call (1130-261211151021) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -18046,6 +18008,33 @@
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1134 mockup --link \"…-1280.png …-390.png\""
     }
    ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1135,
+   "at_utc": "2026-12-11T15:20:23Z",
+   "gauge": "area:gate-security",
+   "build": "",
+   "item": "Unstick task #1056: Privacy and 0066 check for task #772: Unstick task #224: S05: Search ?removed= staff block is a GET with no CSRF",
+   "what": "Unstick task #1056: Privacy and 0066 check for task #772: Unstick task #224: S05: Search ?removed= staff block is a GET with no CSRF",
+   "was": "task",
+   "why": "Stalled 12 hours at Planning; it needs a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
+   "source": "the Project Manager (stall of task #1056)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "PM task call (1135-261211152023)",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "design_due": [],
    "offered_utc": "",
    "late": false
   }
@@ -18374,8 +18363,44 @@
    }
   ],
   "untyped": {
-   "count": 1517,
+   "count": 1523,
    "last_day": [
+    {
+     "record": 13011,
+     "ticket": 776,
+     "kind": "incident",
+     "words": "R6: PM task call (776-261211151818) · task #776 · 2026-12-11 15:20 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 12997,
+     "ticket": 789,
+     "kind": "incident",
+     "words": "0182: ticket #789 · task #789 · 2026-12-11 15:20 UTC · No activity for 13.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 12996,
+     "ticket": 788,
+     "kind": "incident",
+     "words": "0182: ticket #788 · task #788 · 2026-12-11 15:20 UTC · No activity for 13.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 12995,
+     "ticket": 783,
+     "kind": "incident",
+     "words": "0182: ticket #783 · task #783 · 2026-12-11 15:20 UTC · No activity for 13.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 12994,
+     "ticket": 782,
+     "kind": "incident",
+     "words": "0182: ticket #782 · task #782 · 2026-12-11 15:20 UTC · No activity for 13.1 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 12993,
+     "ticket": 781,
+     "kind": "incident",
+     "words": "0182: ticket #781 · task #781 · 2026-12-11 15:20 UTC · No activity for 13.1 hours at Planning (Priority 4: its stall ti…"
+    },
     {
      "record": 12990,
      "ticket": 743,
@@ -18459,42 +18484,6 @@
      "ticket": 767,
      "kind": "incident",
      "words": "0182: ticket #767 · task #767 · 2026-12-11 15:15 UTC · No activity for 13.2 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 12925,
-     "ticket": 1134,
-     "kind": "incident",
-     "words": "0182: PM task call (1134-261211151035) · task #1134 · 2026-12-11 15:14 UTC · its check failed or it gave no verdict: it…"
-    },
-    {
-     "record": 12923,
-     "ticket": 776,
-     "kind": "incident",
-     "words": "R6: PM task call (776-261211151002) · task #776 · 2026-12-11 15:14 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 12912,
-     "ticket": 694,
-     "kind": "incident",
-     "words": "R6: PM task call (694-261211151140) · task #694 · 2026-12-11 15:14 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 12903,
-     "ticket": 726,
-     "kind": "incident",
-     "words": "R6: PM task call (726-261211151009) · task #726 · 2026-12-11 15:13 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 12897,
-     "ticket": 950,
-     "kind": "incident",
-     "words": "R6: PM task call (950-261211151010) · task #950 · 2026-12-11 15:13 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 12891,
-     "ticket": 733,
-     "kind": "incident",
-     "words": "R6: PM task call (733-261211151009) · task #733 · 2026-12-11 15:13 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -18520,13 +18509,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5703,
+   "agent": 5713,
    "escalation": 96,
    "substitution": 521,
-   "person": 260,
+   "person": 261,
    "governance": 121
   },
-  "agent_share": 0.902,
+  "agent_share": 0.903,
   "days": [
    {
     "day": "2026-11-28",
@@ -18634,10 +18623,10 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 2725,
+    "agent": 2735,
     "escalation": 0,
     "substitution": 7,
-    "person": 6,
+    "person": 7,
     "governance": 4
    }
   ],
@@ -18684,7 +18673,7 @@
    },
    {
     "role": "Chief Operating Officer",
-    "agent": 81,
+    "agent": 83,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -18724,7 +18713,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 5418,
+    "agent": 5426,
     "escalation": 46,
     "substitution": 358,
     "person": 105,
@@ -18735,7 +18724,7 @@
     "agent": 0,
     "escalation": 17,
     "substitution": 53,
-    "person": 17,
+    "person": 18,
     "governance": 21
    },
    {
@@ -19215,7 +19204,7 @@
    {
     "day": "2026-12-11",
     "role": "Chief Operating Officer",
-    "agent": 14,
+    "agent": 16,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19224,7 +19213,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 2703,
+    "agent": 2711,
     "escalation": 0,
     "substitution": 3,
     "person": 5,
@@ -19236,7 +19225,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 4,
-    "person": 1,
+    "person": 2,
     "governance": 0
    }
   ],
