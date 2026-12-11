@@ -1,0 +1,9 @@
+PLAN:
+- I can't safely build this from the files given: the ticket needs a hook where staging_night_tick finishes, and that hook lives in the dispatcher or the script, which I wasn't given. Scheduler::run only records a run and registers a shutdown handler. It does not know a job's outcome or end. The ticket says to edit Scheduler::run so that, after staging_night_tick ends, TaskCall::onEvent is called. It could be done in the shutdown closure, but that closure only holds the PDO and the run id, not the job name. The decision on how to carry the job name belongs in a design pass.
+- Assumes: Scheduler::run's shutdown closure is the right and only place to call TaskCall::onEvent after staging_night_tick finishes (the Dispatcher, as ticket #608, may also run jobs under dispatch_heavy without calling Scheduler::run per job). This is a fact I can't see.
+- Assumes: Dispatcher::run (ticket #608) is the code that runs staging_night_tick under dispatch_heavy, while the job's own cron line calls Scheduler::run in its script. I was given neither Dispatcher nor staging_night_tick.php.
+- Assumes: control_ticket_sessions stores a decision's text in `body` and the call/day in `at`. I can see this in the carried code.
+- Not changing anything yet: part of the work is safe, but a half-change that records a wait without a reliable re-call would leave #367 and #667 waiting forever. That is worse than today's failure.
+
+QUESTIONS:
+- Where does staging_night_tick's end occur: in Scheduler::run's shutdown closure (the job's own cron script), or in the Dispatcher (#608, dispatch_heavy)? When dispatch_heavy runs it, it may not call Scheduler::run per job, so a hook in Scheduler::run alone would never fire. Please name the file or class that finishes the job (Dispatcher::?) so the onEvent call goes in the right place, or confirm Scheduler::run is the only path.
