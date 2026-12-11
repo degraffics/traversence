@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T13:47:07.848Z",
+ "at": "2026-12-11T13:53:39.045Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -10110,7 +10110,7 @@
    "tier": null,
    "build_brief": "OpenLoads::batch: time budget from entry (Thresholds::get('load_batch_budget_secs'), default 80, under the worker's 120 s read); the fold/resolve/stage work runs over rows in chunks until spent, then stops and returns the usual counts plus 'rest' (rows left from the first unread, from the 2000-row slice) and 'secs'; the open_loads totals add only what was done. batchKeep stores that result, so a resent batch number answers the same without redoing it. Rows never dropped silently: 'rest' says what was left. loads.php: pass 'rest' and 'secs' through in the reply; error_log a batch over 60 s (dataset, key, batch, rows, secs). Thresholds.php: new GATES entry load_batch_budget_secs (number, 80, 10-110, seconds), beside draft_max_files; answers the earlier draft's question (file supplied). crawler.py open_load: replace the enumerate loop with a loop that, when a reply carries rest>0, sends the unread rows again as the next batch number (rows[i+done:]), so no row is lost; load_batch unchanged (already retries once). Tests: the apply session adds tools/crawler-tests/test_open_loads_budget.php (budget stops, rest is exact, a resent batch answers the stored result, no budget behaves as before) and a worker test for the resend of rest. Follow-up: geofabrikBatch and other endpoints are out of scope.",
    "session": "",
-   "returned": "Returned to the queue Dec 10, 13:47 UTC: PM task call (842-261210134503) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": true,
@@ -14763,7 +14763,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15675,7 +15675,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15894,7 +15894,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -15921,7 +15921,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -15954,7 +15954,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -15981,7 +15981,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16008,7 +16008,7 @@
    "lane": "editorial-director",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16182,7 +16182,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16209,7 +16209,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16236,7 +16236,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16605,7 +16605,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16764,7 +16764,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16791,7 +16791,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16965,7 +16965,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -17436,6 +17436,66 @@
    ],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 1121,
+   "at_utc": "2026-12-11T13:53:14Z",
+   "gauge": "area:audit",
+   "build": "",
+   "item": "Release #528 was stopped by the before-and-after check: Design rules (brand, table standard, folds, contrast, type, reading level): Colours from the brand palette (css-theme-brand.md): new colour #3f6212 (executive, /admin/config/thresholds, desktop)",
+   "what": "Release #528 was stopped by the before-and-after check: Design rules (brand, table standard, folds, contrast, type, reading level): Colours from the brand palette (css-theme-brand.md): new colour #3f6212 (executive, /admin/config/thresholds, desktop)",
+   "was": "task",
+   "why": "An advocate's view was worse after it (decisions/0179 rule 2's four rules): Design rules (brand, table standard, folds, contrast, type, reading level): Colours from the brand palette (css-theme-brand.md): new colour #3f6212 (executive, /admin/config/thresholds, desktop). It withdrew itself; nothing on the live site changed. Fix it and send it again. The report: https://github.com/degraffics/traver",
+   "source": "the daily audit (ba:528)",
+   "owner": "system · before-and-after check",
+   "release": "",
+   "ticket": "audit",
+   "stage": "found",
+   "tier": 2,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "",
+   "ready": false,
+   "priority": 4,
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1122,
+   "at_utc": "2026-12-11T13:53:15Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "Release #528 (The weekly Claude stop acts only on a real signal; the estimate is shown and sto) withdrew itself: send its fixed build",
+   "what": "Release #528 (The weekly Claude stop acts only on a real signal; the estimate is shown and sto) withdrew itself: send its fixed build",
+   "was": "task",
+   "why": "Withdrawn by itself: its checks on staging failed (Before and after (advocates): 2 problems: Design rules (brand, table standard, folds, contrast, type, reading level): Colours from the brand palette (css-theme-brand.md): new colour #3f6212 (executive, /admin/config/thresholds, desktop) · https://gi Its builder sends a fixed build as a new name (-2) with \"replaces\" (builder-playbook §3). Record: h",
+   "source": "the release watch (#200)",
+   "owner": "a staff member",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1122 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -17762,7 +17822,7 @@
    }
   ],
   "untyped": {
-   "count": 1233,
+   "count": 1232,
    "last_day": [
     {
      "record": 11507,
