@@ -29,7 +29,7 @@ $index = "| Num | Title | Status | Replaced by | Notes |\n|---|---|---|---|---|\
     . "| 0183 | [0183: Gallery photo captions](0183-captions.md) | Accepted |  | 0 |\n"
     . "| 0184 | [0184: Gallery photo captions for members](0184-captions-members.md) | Accepted |  | 0 |\n";
 $bodies = ['0127-uploads.md' => "# 0127\nEvery upload goes through tv-upload.js to upload.php and Uploads.php; every file input opens the Gallery.",
-    '0179-batch.md' => "# 0179\nWork queue tickets are batched for the Founder's OK; rule 2 lets a proved low-risk release go alone."];
+    '0179-batch.md' => "# 0179\nWork queue tickets are batched for the Founder's OK; rule 2 lets a proved low-risk release go alone.\n\n> **Note (2026-12-03):** The IT Manager (11) is retired under V12, the roster of record; not on standby.\n> Read it to the end.\n\n> **Note (2026-11-01):** An older note."];
 $reads = 0;
 DocsRepo::$fake = function ($m, $url, $json) use ($index, $bodies, &$reads) {
     if ($m === 'GET' && str_ends_with($url, '/releases/checkouts.json')) return [200, '{"claims":[]}'];
@@ -50,6 +50,7 @@ $check = fn (string $what, string $words, int $tier = 2, string $area = '', arra
 // 1. the code index's answers
 $c = $check('Batch rule for low-risk releases', 'Follow decisions/0179 for the batch.');
 $t('it names a standing decision: "already set: 0179 (…), decisions/0179-batch.md", by the code index', $c['answer'] === 'set' && str_starts_with($c['line'], 'already set: 0179 (Work queue tickets and the release batch), decisions/0179-batch.md') && $c['by'] === 'code');
+$t('a decision\'s newest dated note is cited in the answer (R20: read notes to the end)', str_contains($c['line'], 'latest note 2026-12-03: Note (2026-12-03): The IT Manager (11) is retired under V12'));
 $c = $check('Quokka xylophone zebra telescope', 'Something nobody has thought of.');
 $t('nothing set covers it: "open: nothing set covers …", a Suggest a change decided by its tier (R3a)', $c['answer'] === 'open' && str_starts_with($c['line'], 'open: nothing set covers "Quokka xylophone zebra telescope"') && str_contains($c['line'], 'R3a'));
 $faq = AdrCheck::faq("$S/app/ui/faq.md"); $q = null; foreach ($faq as $x) if ($x['q'] === 'I\'m on the Traversence team. Why is a ticket that changes a page held for its design review?') $q = $x;
