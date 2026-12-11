@@ -4,17 +4,6 @@
    "session": "PM task call (704-261210230119)",
    "id": 704,
    "record": {
-    "kind": "decision",
-    "body": "the Project Manager (its lane manager) Tier 3 review: changes \u2014 Prior Ruling Check: decisions/0182 Settled 6 (line 27: Jason gets only Tier 5 Decision Briefs, live-harm alerts and the daily digest); decisions/0171 \u00a77 note of 2026-12-09 (#743: alarm notices no longer email; live harm = Critical told once via FounderMail::critical); R19 (site's own email), R21 (full link). The goal and the three kinds named (Tier 5 brief = FounderMail::decision, live-harm Critical = ::critical, daily batch = ::batch) fit what is set, and #614's fmtick release (deliveries/fmtick.json) is live. But the live mirror (sync-app/lib/FounderMail.php) sends two more kinds under 'founder.message': (1) ::messages() emails any free-form session-manager message from releases/batch.json (up to 20, subject and 2000-char body, link only to the control board), which can carry anything and is not one of the three kinds; (2) ::tokenExpiry() emails GitHub-token expiry notices (Jason must act, but it is not a Tier 5 brief, live-harm Critical or digest item). Change needed: either restrict FounderMail to the three kinds (route messages and token expiry into the daily digest, or onto Pre-flight/the board, as 0171 \u00a77's note did for alarms), or the Done when must name them and a Founder ruling (Tier 5, a Suggest a change to 0182 Settled 6) must allow them. Also state how the 'one message sent' proof is read (the FounderMail log, ticket #614).",
-    "role": "PM task call"
-   },
-   "n": 4201,
-   "at": "2026-12-10T23:02:45Z"
-  },
-  {
-   "session": "PM task call (704-261210230119)",
-   "id": 704,
-   "record": {
     "kind": "result",
     "body": "verdict: changes (see decision)",
     "role": "PM task call"
@@ -4416,7 +4405,18 @@
    },
    "n": 4600,
    "at": "2026-12-11T00:10:52Z"
+  },
+  {
+   "session": "PM task call (815-261211000759)",
+   "id": 815,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 815-261211000759: done \u00b7 Ledger tab mockup redrawn at 1280 and 390 with all reviewer changes, pushed to main and recorded on #815 (cost $0.27) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48678818368",
+    "role": "PM task call"
+   },
+   "n": 4601,
+   "at": "2026-12-11T00:10:55Z"
   }
  ],
- "last_n": 4600
+ "last_n": 4601
 }
