@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T14:35:36.662Z",
+ "at": "2026-12-11T14:37:04.180Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -816,6 +816,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T14:05:04Z",
    "at_utc": "2026-12-10T12:35:20Z"
+  },
+  {
+   "id": 887,
+   "what": "Make this a check or rule: A draft sent back (other)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T14:30:08Z",
+   "at_utc": "2026-12-10T13:13:01Z"
   },
   {
    "id": 888,
@@ -6287,12 +6295,12 @@
    "ticket": "work",
    "stage": "building",
    "tier": 4,
-   "build_brief": "Gate 3 has no measure on the site yet: Guides::score (0-100) and draft_info kept/auto_published exist, but nothing lists 1A's towns against gate 3. (1) NEW app/lib/LaunchData.php: scorecard(PDO): per 1A town (anchors of cluster 1A via Guides::townsOf; zips from anchors) returns listings count (live listings by town zips), guide status, Guides::score, person's read (published or kept by a person, not auto_published), and 'no listings' note flag (UniversalSearch place note path), green when listings>0, score>=70, read, no note; read-only, PHP 8.0. (2) app/lib/Guides.php::townsOf: add optional 1A filter by cluster code (cluster id of 1A looked up, not hand-listed). (3) app/admin/tools.php: guides 'list' gets a '1A scorecard' filter and a Gate 3 column from LaunchData::scorecard, each red row linking to its guide's edit page. (4) app/lib/UniversalSearch.php: no change unless the scorecard finds a town with listings still giving 'We have no listings in X yet' (line ~1577); then fix the place match there as follow-up. Data work (writing guides, person's read) is out of scope: the Editorial lane. Test the apply session adds: tools/guide-tests/test_launch_data.py (green and each red case from fixtures, no write). Follow-up: gauge/Pulse card for the scorecard.",
+   "build_brief": "Gate 3 (0181 §1) has no measure yet. (1) NEW app/lib/LaunchData.php::scorecard(PDO): per 1A town (cluster code 1A looked up, not hand-listed; towns via Guides::townsOf): live listings by the town's zips, guide status, Guides::score, a person's read (published or kept by a person, not auto_published), the 'no listings' note flag (UniversalSearch place-note path); green when listings>0, score>=Thresholds::get('launch_guide_score'), read, no note. Read-only, PHP 8.0. (2) app/lib/Thresholds.php GATES: add key launch_guide_score (number, default 70, min 50, max 100, step 1, 'score'; reason: gate 3's 70 per 0181's note; default ruled by Tier 4, 0163/0171); replaces the MIN_SCORE constant. (3) Guides::townsOf: optional filter by cluster code. (4) app/admin/tools.php explore/place_guides list: '1A scorecard' filter and Gate 3 column (green/red with reason) from LaunchData::scorecard; red rows open the guide. (5) UniversalSearch: only the note flag read; change only if a town with listings shows the note. Assumes micro_clusters has a code column holding 1A: apply session verifies the column name first. Test: apply session adds tools/guide-tests/test_launch_data.py (green/red per rule, threshold read from Thresholds). Follow-up: Gate 3's live fixes for any red town (listings, guides) are separate tickets.",
    "session": "PM task call (714-261211143503)",
    "returned": "Returned to the queue Dec 11, 14:29 UTC: PM task call (714-261211142507) was silent on it.",
    "help": [],
    "lane": "editorial-director",
-   "ready": true,
+   "ready": false,
    "priority": 3,
    "hold": "",
    "design_due": [],
@@ -10891,11 +10899,13 @@
    "stage": "implementation",
    "tier": null,
    "build_brief": "Cause: 2 'bad-draft' returns by the CEO's draft review: #864 (code did the opposite of its plan: set 'wait' where the plan said red) and #842 (BUDGET_SECS = 80 as a new numeric limit in code, and a hidden dependency on the worker's resend of 'rest'). Both are caught by a person today; DraftCheck has no rule for either.\nDraftCheck.php (RULES const, carried with the file's first lines): add 2 rules: ['0180 §4','A new numeric limit is a Thresholds setting (suggested default and reason, listed in LIMITS), never a constant in code'] and ['R7','The code does what the plan says; when the change alters a reply another component reads (the worker, a page), the draft names that side and ships it first or in the same release'].\ncheck(): after the scope loop, scan each change's NEW block for a newly added numeric constant (const NAME = <number>, or a literal assigned to a name matching /(BUDGET|LIMIT|MAX|SECS|TIMEOUT|CAP)/) absent from its OLD block; return ['questions','<file> adds the limit <NAME> in code: make it a Thresholds setting (decisions/0180 §4)']. Pure, no new setting, so no Tier 4 ruling.\nsystem(): its text carries the new rules via RULES (no extra change expected; check the prompt names RULES' two new lines).\nTested by the apply session adding a tools/ test (DraftCheck::check with a NEW block that adds const BUDGET_SECS = 80 → 'questions'; the same change reading the value from Thresholds → 'pass'; an unchanged existing constant → 'pass').\nFollow-up (not this release): the plan-vs-code contradiction (#864) can't be tested mechanically; the rule line is its only guard until the CEO's review reports a pattern.",
-   "session": "PM task call (887-261211143119)",
+   "session": "",
    "returned": "Returned to the queue Dec 11, 14:28 UTC: PM task call (887-261211142504) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 887-261211143119 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "hold": "",
    "design_due": [],
@@ -13097,7 +13107,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -13132,7 +13142,7 @@
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\") · Real money: a charge, refund or payout keeps its person's check (decisions/0180 §4.1, 0178)",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13372,7 +13382,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -13479,7 +13489,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -14228,7 +14238,7 @@
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -16615,24 +16625,24 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1090/1090-261211143003-1280.png design/mockups/1090/1090-261211143003-390.png design/mockups/1090/1090-261211143003.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1090 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280/390, brand colours, 30px round icon, no edge overflow, all states drawn: good. Change: each failure card shows both a refresh icon and a 'Check again' button for the same task (R23 one button per task). Keep one: drop the icon on cards that carry the button. Also the 503 card's only button is 'Open SaferProducts.gov' with no retry except the icon; make retry consistent across the three failure cards."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/1090/1090-261211143003-1280.png design/mockups/1090/1090-261211143003-390.png design/mockups/1090/1090-261211143003.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1090 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: One screen, clear states. Change: remove the duplicate refresh icon/button pair so each card has one next action; the 'Holds only / Goes ahead' box is fine."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/1090/1090-261211143003-1280.png design/mockups/1090/1090-261211143003-390.png design/mockups/1090/1090-261211143003.html) for the simplicity veto and the brand's voice; record it: queue.py design 1090 review --role editorial-director --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: Voice is plain and calm. Change: the 'Goes ahead' sentence differs between failures (timeout: recall check skipped and logged; 503/held: listing goes to our team). Use one true statement for what happens meanwhile."
     },
     {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/1090/1090-261211143003-1280.png design/mockups/1090/1090-261211143003-390.png design/mockups/1090/1090-261211143003.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1090 review --role content-editor --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Legible, contrast and size fine. Change wording: 'our own back-off after repeated errors (Service health)' is jargon; say 'We paused checking after repeated errors (see Service health); it tries again by itself at 14:30.' Also 'error 503, or something that is not recall data' -> 'SaferProducts.gov answered with an error (503) or with something other than recall data.'"
     },
     {
      "role": "advocate-staff-views",
@@ -16872,7 +16882,7 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1099-261211143003)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -16967,7 +16977,7 @@
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 4,
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: Done when, a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -17304,8 +17314,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1113-261211143414)",
-   "returned": "Returned to the queue Dec 11, 14:32 UTC: PM task call (1113-261211143007) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 11, 14:36 UTC: PM task call (1113-261211143414) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -17368,7 +17378,9 @@
    "build_brief": "Files: (1) QueueDispatch::record: an incident record with no etype is typed 'session-rule' at insert, eby = its rule code, so every incident feeds Corrections' tally and the daily audit (REPEAT 2) opens this ticket per rule; QueueDispatch::incident passes the code. (2) Corrections: new const RULE_CHECKS (rule code => live check that stops it: R6 => QueueDispatch::sweep/silent claim return; R4, R2, R20 => none yet) and ruleCheck($code); Corrections::open names, per rule code in $bys, its live check or 'no check yet: add one' in the ticket's why, so Done-when names a check per rule; Corrections::audit reopens on an incident after Done. Follow-up, not in scope: new R4/R20 checks in the session manager's watch, rules.json edits. Apply session adds tools/corrections-tests/test_session_rule.py: incident gets etype session-rule + eby code; two incidents open one ticket; a later one reopens it after Done. No earlier draft exists.",
    "session": "",
    "returned": "Returned to the queue Dec 11, 14:35 UTC: PM task call (1115-261211143139) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 1115-261211143139 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": true,
    "priority": 4,
@@ -17983,8 +17995,38 @@
    }
   ],
   "untyped": {
-   "count": 1328,
+   "count": 1333,
    "last_day": [
+    {
+     "record": 11979,
+     "ticket": 1113,
+     "kind": "incident",
+     "words": "R6: PM task call (1113-261211143414) · task #1113 · 2026-12-11 14:36 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 11964,
+     "ticket": 1115,
+     "kind": "incident",
+     "words": "0182: PM task call (1115-261211143139) · task #1115 · 2026-12-11 14:35 UTC · its check failed or it gave no verdict: dr…"
+    },
+    {
+     "record": 11963,
+     "ticket": 1115,
+     "kind": "outcome",
+     "words": "Task call 1115-261211143139: failed · draft applied and its 5 new tests pass, but send.py's check-out BLOCK stopped the…"
+    },
+    {
+     "record": 11961,
+     "ticket": 887,
+     "kind": "incident",
+     "words": "0182: PM task call (887-261211143119) · task #887 · 2026-12-11 14:35 UTC · its check failed or it gave no verdict: the …"
+    },
+    {
+     "record": 11959,
+     "ticket": 887,
+     "kind": "outcome",
+     "words": "Task call 887-261211143119: failed · the session said pass but draftcheck-limit-names-887.zip is not in releases/inbox …"
+    },
     {
      "record": 11954,
      "ticket": 46,
@@ -18074,36 +18116,6 @@
      "ticket": 1112,
      "kind": "incident",
      "words": "0182: PM task call (1112-261211143007) · task #1112 · 2026-12-11 14:33 UTC · its check failed or it gave no verdict: it…"
-    },
-    {
-     "record": 11873,
-     "ticket": 1111,
-     "kind": "incident",
-     "words": "R6: PM task call (1111-261211143006) · task #1111 · 2026-12-11 14:33 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 11869,
-     "ticket": 1116,
-     "kind": "incident",
-     "words": "R6: PM task call (1116-261211143008) · task #1116 · 2026-12-11 14:33 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 11863,
-     "ticket": 1101,
-     "kind": "incident",
-     "words": "R6: PM task call (1101-261211143004) · task #1101 · 2026-12-11 14:33 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 11856,
-     "ticket": 1113,
-     "kind": "incident",
-     "words": "R6: PM task call (1113-261211143007) · task #1113 · 2026-12-11 14:32 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 11853,
-     "ticket": 1112,
-     "kind": "incident",
-     "words": "R6: PM task call (1112-261211143007) · task #1112 · 2026-12-11 14:32 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -18129,13 +18141,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5176,
+   "agent": 5190,
    "escalation": 96,
    "substitution": 521,
    "person": 259,
    "governance": 121
   },
-  "agent_share": 0.893,
+  "agent_share": 0.894,
   "days": [
    {
     "day": "2026-11-28",
@@ -18243,7 +18255,7 @@
    },
    {
     "day": "2026-12-11",
-    "agent": 2198,
+    "agent": 2212,
     "escalation": 0,
     "substitution": 7,
     "person": 5,
@@ -18333,7 +18345,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 4893,
+    "agent": 4907,
     "escalation": 46,
     "substitution": 358,
     "person": 104,
@@ -18833,7 +18845,7 @@
    {
     "day": "2026-12-11",
     "role": "Project Manager",
-    "agent": 2178,
+    "agent": 2192,
     "escalation": 0,
     "substitution": 3,
     "person": 4,
