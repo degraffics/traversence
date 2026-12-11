@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (264-261211184628)",
-   "id": 264,
-   "scope": "tools/batch/batch.py, tools/batch/test_batch_maxtokens.py",
-   "build_brief": "Tools-only ticket: no site file; batch.py is this repo's own tooling (mirror has no copy).\ntools/batch/batch.py::build: read optional job field \"expect_tokens\" (expected answer length, set by the submitter, e.g. from a prior pass); compare with max_tokens. Over it: refuse the whole file before anything is sent (sys.exit 'Refused (nothing was sent): line N (id) expects ~X output tokens but max_tokens is Y'), like the existing ticket refusal. Job with \"allow_cut\": true is warned only (stderr WARNING), not refused.\nNo expect_tokens given: a cheap heuristic warns (never refuses) when max_tokens < 1500 and the prompt asks for many parts (e.g. >8 numbered/listed items or >3 files), since #151's cut-offs came from short limits on long answers.\nAlso print per-job warning count in submit's summary line. Update the module docstring's jobs.jsonl line to document expect_tokens/allow_cut.\ntools/batch/test_batch_maxtokens.py (new, same style as test_batch_blank.py, no network, ticket check stubbed as in test_batch_ticket.py): (1) expect 3000 vs max 2000 -> SystemExit, (2) expect 1000 vs 2000 -> passes, (3) allow_cut -> passes with warning, (4) heuristic warns not refuses. Shown by running python3 tools/batch/test_batch_maxtokens.py plus the existing batch tests.\nFollow-up: auto-measuring expected length from past cost.json answers is left out.",
-   "n": 8881,
-   "at": "2026-12-11T18:49:33Z"
-  },
-  {
    "session": "PM task call (106-261211184621)",
    "id": 106,
    "design": {
@@ -4405,7 +4397,18 @@
    },
    "n": 9280,
    "at": "2026-12-11T19:15:05Z"
+  },
+  {
+   "session": "PM task call (1166-261211191514)",
+   "id": 1166,
+   "record": {
+    "kind": "start",
+    "body": "ADR check then answer",
+    "role": "PM task call"
+   },
+   "n": 9281,
+   "at": "2026-12-11T19:16:08Z"
   }
  ],
- "last_n": 9280
+ "last_n": 9281
 }
