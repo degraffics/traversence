@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (986-261211021532)",
-   "id": 986,
-   "scope": "app/lib/Domains.php::tick,check, app/lib/AccountDomains.php::tick,verifyTick, app/scripts/domains_tick.php",
-   "build_brief": "Cause to fix: domains_tick (Scheduler::JOBS, 15min, late after 60) does all work serially in one run: up to 100 DNS+Fly certificate checks (Domains::tick), then renewals, then AccountDomains::tick (verifyTick, Name.com calls, hourly transfer checks, Wallet::tick); one slow outside call overruns the slot and the run goes late or stops, raising the alarm repeatedly.\n- Domains.php::tick: give the run a time budget (stop starting new checks after ~8 min; carry the rest, oldest last_check_at first via ORDER BY); skip a domain whose last check errored within the hour; never let one failure end the loop.\n- Domains.php::check: cap each lookup/certificate call (short timeouts); on a transient lookup or Fly error keep status and last_ok_at, record last_error, never flip a live domain (the 3-day grace stays).\n- AccountDomains.php::tick, verifyTick: wrap each part in its own try/catch so a Name.com failure doesn't stop the later parts; same budget; no real-money change (R29, renewals untouched).\n- scripts/domains_tick.php: print one final line saying checked/stopped/carried over, so the run's note shows true state; a run cut by its budget ends ok, not failed.\nTest the apply session adds: a tools/ test for the budget, ordering and error isolation in tick (mock DNS/Fly throwing and slow). Not settled here: the Scheduler 'late after' value and alarm rules (0171 \u00a77); follow-up if the run is still long after this.",
-   "n": 5831,
-   "at": "2026-12-11T02:17:53Z"
-  },
-  {
    "session": "PM task call (1049-261211021535)",
    "id": 1049,
    "record": {
@@ -4138,7 +4130,19 @@
    },
    "n": 6230,
    "at": "2026-12-11T02:32:13Z"
+  },
+  {
+   "session": "PM task call (1040-261211022516)",
+   "id": 1040,
+   "record": {
+    "kind": "end",
+    "body": "gate fields filled",
+    "role": "PM task call",
+    "cost_usd": 0.6
+   },
+   "n": 6231,
+   "at": "2026-12-11T02:32:15Z"
   }
  ],
- "last_n": 6230
+ "last_n": 6231
 }
