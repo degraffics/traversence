@@ -1,0 +1,44 @@
+{
+    "id": 590,
+    "title": "Guard-rail pauses are re-measured when a call would start, on a release's Live event and on the queue's drain, not only after a call ends",
+    "why": "Ticket #1126, release 8, under the Founder's Tier 5 Yes (move 10574: \"lets the guard's sweep lift the pauses that no longer exceed it\"), r8 asked by the CEO. Live harm: release #589 (r7) went live and byte-checked at 18:32 UTC, but a live read at 18:42 (live-read run 49011561767) still showed guard:t:1200, 1216, 1126, 379, 372, 370, 367, 237, 13 and 10, and no PM task call had started since 17:52. FlowGuard::sweep runs only on a PM task call's outcome (TaskCall::onRecord), and TaskCall::start refuses the paused tickets through FlowGuard::pausedWhy, which lifts only on a closed cause: the calls that would sweep were held by the pauses the sweep lifts. No admin page or endpoint calls sweep.",
+    "proposals": "",
+    "zip": "guard-sweep-1126.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/ReleaseWatch.php": {
+            "sha": "e258ad5fca81941705389c8fbece8547ad689f616649d1f70f00fc35419a1e31",
+            "size": 37909,
+            "live_was": "248990da06026ddfdf00af03d2105684aa18017e6d14d83cd48040484ca2a49a"
+        },
+        "app/lib/FlowGuard.php": {
+            "sha": "200d813ffbba1753a23ca6b2a0593d5d26debdb3c0978cfaaaf974bb25f127dc",
+            "size": 28623,
+            "live_was": "a2be580f48c932c73a59bf9764a540808fde438fb28753e3d92f914dde207d47"
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "7021c4d7b03d3b4735a646ce93071938cd9527a431c46325c373f479d5008688",
+            "size": 57618,
+            "live_was": "bf5fb7f313b2fed9995555e2cfdb1970983350d21288aca46a735514b2d6ac98"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T19:00:43+00:00",
+            "by": 0,
+            "msg": "Uploaded guard-sweep-1126.zip: 3 files."
+        }
+    ]
+}
