@@ -130,17 +130,25 @@ QueueDispatch::record($pdo, $id, 'system · ReleaseWatch', 'outcome', 'Release #
 GaugeTasks::advanceOne($pdo, $id);
 $t('sync + byte-check', 'the byte-check is on the ticket; it is not Done before its verify call says so', PmCommand::byteChecked($pdo, $id) && $row($id)['cleared_at'] === null, $row($id)['done_how'] ?? null);
 
+$sent = [];
 if ($ver) $end($id, $ver[0], 'failed', 'release #901 is Live and byte-checked, but the nightly full pass raised a trip');
 GaugeTasks::advanceOne($pdo, $id);
-$t('verify', 'a failed verify keeps it open in Confirmation (#367 closed on its byte-check alone)', $row($id)['cleared_at'] === null && (string) $row($id)['stage'] === 'confirmation', $row($id)['done_how'] ?? null);
-
-$t('verify', '… with a help request for the Project Manager, and no new verify call until it is answered', TaskCall::start($pdo, $id, 'verify') !== '');
-$sent = []; QueueDispatch::record($pdo, $id, 'Release & QA Engineering Lead (session_x)', 'result', 'Escalation done: the nightly pass ran clean; the evidence is in live-read', 'verify');
+// #1136 r11 (the CEO, 2026-12-12): a failed verify starts the rework, an apply call with what it found as its brief; before this it raised
+// a help request that only a session's answer moved (#367, #370, #372 at 03:27-03:30 UTC: no call followed)
+$rw = $callOf($id, 'apply'); $rwb = (string) ($rw[0]['brief'] ?? '');
+$t('verify', 'a failed verify keeps it open (#367 closed on its byte-check alone) and starts its rework: back to Building, an apply call whose brief is what the verify found', $row($id)['cleared_at'] === null && (string) $row($id)['stage'] === 'building' && count($rw) === 1 && str_contains($rwb, 'nightly full pass raised a trip') && str_contains($rwb, 'failed verify'), [$row($id)['stage'], $kinds()]);
+$t('verify', '… and no new verify call while the rework is built', TaskCall::start($pdo, $id, 'verify') !== '');
+$zip2 = 'e2e-' . $id . '-rework.zip';
+if ($rw) $end($id, $rw[0], 'done', $zip2 . ' sent; ' . $zip2 . ' is in main (abc1235)');
+$mv(['session' => 'PM task call (apply)', 'id' => $id, 'release' => $zip2]);
+$sent = [];
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, at) VALUES (?, 'live', UTC_TIMESTAMP())")->execute([$zip2]); GaugeTasks::advanceOne($pdo, $id);
+QueueDispatch::record($pdo, $id, 'system · ReleaseWatch', 'outcome', 'Release #902 synced and byte-checked by the site (https://github.com/degraffics/traverse-3way-sync/commit/abd): this task can close.', 'release');
 $why = ''; $ver2 = $callOf($id, 'verify');
 if ($ver2) $end($id, $ver2[0], 'done', 'Foo::A is 2 on live');
 GaugeTasks::advanceOne($pdo, $id);
 $r = $row($id);
-$t('Done', 'a passing verify call → Done, on its byte-check and its verify', count($ver2) === 1 && $r['cleared_at'] !== null && str_contains((string) $r['done_how'], 'verify call passed'), [$why, $r['done_how'] ?? null]);
+$t('Done', 'a passing verify call → Done, on its byte-check and its verify', count($ver2) === 1 && $r['cleared_at'] !== null && str_contains((string) $r['done_how'], 'verify call passed'), [$why, $r['stage'], $r['done_how'] ?? null, $kinds()]);
 // #224 (2026-12-12): Done on live at 02:40 UTC, still Implementation in main's export (build-requests.json) at 02:48: the export was asked
 // for hourly and on a ticket's offer only, never on a stage move or Done (R38)
 $t('export r10', 'each stage move and the Done ask main\'s export of the queue at once (build-requests.json, gauge-requests.yml)', in_array($id . ':done', $exports, true) && in_array($id . ':moved to confirmation', $exports, true), $exports);
@@ -295,6 +303,65 @@ $kept = $has('Releases', 'asSystem') ? (Releases::asSystem(fn () => Releases::ca
 $setGrant(null);
 $t('publish r8b', 'a review recorded in a request with no staff session publishes as the system (releases.publish), and the grant it found is put back', $inside === true && $after === [] && $kept, [$inside, $after]);
 $t('publish r8b', 'Releases::agentReviewed decides and publishes inside asSystem', (bool) preg_match('/function agentReviewed\(.*?return self::asSystem\(function \(\).*?self::autoPublish\(\$pdo, \$rid, 0, false\).*?\}\);/s', $src));
+// ---------------------------------------------------------------- chain r11: the live stall of 02:40-04:14 UTC, 2026-12-12 (#1136 r11)
+// Read on live (live-read rows, 04:18-04:30 UTC): the ten proving tickets at Building got no call. #373, #374 and #379 were still paused
+// by the proving set's review of 2026-12-11 (its words name 10 tickets) though releases/proving-set.json names them; #10, #13, #698 and
+// #708 were refused "the draft's check was questions/redraft, not a pass" though each carries a build brief; #51's brief "already had
+// its apply call" (its release #548 was withdrawn and it came back to Building). Failed verifies raised a help request and no rework;
+// #546's Design "changes" was never read (its after look changed no visitor view, so agentGate said "publish alone").
+$mk = function (string $what, string $stage = 'building') use ($pdo, $pm) {
+    $x = GaugeTasks::add($pdo, 'area:records', $what, 'w', 's', $pm, 1);
+    $pdo->prepare("UPDATE control_gauge_tasks SET session = '', owner = 'system · System Architect', goal = 'g', done_when = 'Foo::A is 2 on live', in_scope = 'app/lib/Foo.php', build_brief = 'Set Foo::A to 2 in app/lib/Foo.php.', stage = ?, review_at = NULL, review_why = '' WHERE id = ?")->execute([$stage, $x]);
+    QueueDispatch::record($pdo, $x, $pm, 'decision', DraftCheck::PLAN . 'app/lib/Foo.php', 'project-manager');
+    return $x;
+};
+$pw = 'Proving set (Jason, 2026-12-11): agents work only the 10 proving tickets (#10, #47, #51, #222, #224, #237, #367, #698, #708, #13) until they reach Done on live; this ticket waits. Undo: unreview.';
+// (a) #373: in the file, still under the set's review
+$a1 = $mk('E2E r11 #373: a proving ticket the set\'s old review still pauses');
+$a2 = $mk('E2E r11 #10: a draft its check sent back, and a build brief');
+$a3 = $mk('E2E r11 #51: its release withdrawn, back to Building');
+$a4 = $mk('E2E r11 #367: a failed verify waits on its help request');
+$setFile([$a1, $a2, $a3, $a4]);
+$pdo->prepare('UPDATE control_gauge_tasks SET review_at = UTC_TIMESTAMP() - INTERVAL 8 HOUR, review_why = ?, offered_at = UTC_TIMESTAMP() - INTERVAL 8 HOUR WHERE id = ?')->execute([$pw, $a1]);
+// (b) #10: a site draft whose check was questions
+QueueDispatch::record($pdo, $a2, 'Batch (site)', 'result', 'Batch msgbatch_r11 ended: research/ai-results/site-draft-' . $a2 . '.md (1 answer)', 'batch');
+QueueDispatch::record($pdo, $a2, $pm, 'decision', DraftCheck::PREFIX . 'questions — It asks 1 question(s): which file holds A?', 'project-manager');
+// (c) #51: one brief apply done (its release sent, then withdrawn), and the ticket back at Building after it
+QueueDispatch::record($pdo, $a3, $pm, 'decision', 'Called a task session (apply, call ' . $a3 . '-261212005325): repository_dispatch pm-task; limits 40 turns, 30 minutes, $2.00 (decisions/0182 §2).', 'project-manager');
+QueueDispatch::record($pdo, $a3, TaskCall::AS_PREFIX . $a3 . '-261212005325)', 'outcome', 'Task call ' . $a3 . '-261212005325: done · access-cron-51.zip sent', 'PM task call');
+$pdo->prepare("UPDATE control_ticket_sessions SET at = UTC_TIMESTAMP() - INTERVAL 3 HOUR WHERE task_id = ?")->execute([$a3]);
+$pdo->prepare("UPDATE control_gauge_tasks SET stage_at = UTC_TIMESTAMP() - INTERVAL 2 HOUR WHERE id = ?")->execute([$a3]);
+// (d) #367: at Confirmation, its verify failed (not the machinery's), its help request open and unanswered
+$pdo->prepare("UPDATE control_gauge_tasks SET stage = 'confirmation', stage_at = UTC_TIMESTAMP(), rel = 'fix-367-collation.zip' WHERE id = ?")->execute([$a4]);
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, at) VALUES ('fix-367-collation.zip', 'live', UTC_TIMESTAMP())")->execute();
+$vc = $a4 . '-261212032226'; $vas = TaskCall::AS_PREFIX . $vc . ')';
+QueueDispatch::record($pdo, $a4, $pm, 'decision', 'Called a task session (verify, call ' . $vc . '): repository_dispatch pm-task; limits 30 turns, 20 minutes, $1.00 (decisions/0182 §2).', 'project-manager');
+QueueDispatch::record($pdo, $a4, 'system · ReleaseWatch', 'outcome', 'Release #469 synced and byte-checked by the site (https://github.com/degraffics/traverse-3way-sync/commit/abe): this task can close.', 'release');
+QueueDispatch::incident($pdo, $a4, TaskCall::RULE, $vas, 'its check failed or it gave no verdict: release 469 is live, but the Dec 11 nightly pass still tripped', '', 'not retried; the Project Manager\'s help request raised');
+$pdo->prepare("INSERT INTO control_ticket_sessions (task_id, session, kind, body, role, at) VALUES (?, ?, 'outcome', ?, 'PM task call', UTC_TIMESTAMP())")->execute([$a4, $vas, 'Task call ' . $vc . ': failed · release 469 is live, but the Dec 11 nightly pass still tripped "run never finished" and alarm 2061 hasn\'t cleared. (cost $0.13)']);
+$pdo->prepare("INSERT INTO control_ticket_sessions (task_id, session, kind, body, role, at) VALUES (?, ?, 'question', ?, 'project-manager', UTC_TIMESTAMP())")->execute([$a4, $pm, TaskCall::helpWords(1, $vc, 'failed')]);
+$sent = []; $dr = QueueDispatch::drain($pdo);
+$c1 = $callOf($a1, 'apply'); $c2 = $callOf($a2, 'apply'); $c3 = $callOf($a3, 'apply'); $c4 = $callOf($a4, 'apply');
+$t('chain r11', '#373: a ticket releases/proving-set.json names is out of the set\'s old review, and the drain starts its apply', count($c1) === 1 && $row($a1)['review_at'] === null, [$dr, $kinds(), TaskCall::start($pdo, $a1, 'apply')]);
+$t('chain r11', '#10: a draft its check sent back (questions) is set aside for the build brief: the apply starts from the brief', count($c2) === 1 && str_contains((string) ($c2[0]['brief'] ?? ''), 'Set Foo::A to 2') && !str_contains((string) ($c2[0]['brief'] ?? ''), 'apply_draft.py'), [$dr, TaskCall::start($pdo, $a2, 'apply')]);
+$t('chain r11', '#51: back at Building after its release was withdrawn, its brief gets a new apply call', count($c3) === 1, [$dr, TaskCall::start($pdo, $a3, 'apply')]);
+$b4 = (string) ($c4[0]['brief'] ?? '');
+$t('chain r11', '#367: a failed verify waiting on its help request becomes its rework: back to Building, an apply call with what the verify found', count($c4) === 1 && (string) $row($a4)['stage'] === 'building' && str_contains($b4, 'alarm 2061') && str_contains($b4, 'failed verify'), [$dr, $row($a4)['stage'], $kinds()]);
+$t('chain r11', '… its help request is answered by the rework, and the drain seen again starts no second call', (function () use ($pdo, $a4, &$sent, $callOf) { $sent = []; QueueDispatch::drain($pdo); $st = $pdo->prepare("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = ? AND kind = 'question' AND answered_at IS NULL AND body LIKE 'Help request:%'"); $st->execute([$a4]); return (int) $st->fetchColumn() === 0 && $callOf($a4, 'apply') === []; })());
+// (e) #546 (#222): its Design reviewer asked for changes; its after look changed no visitor view; the tick looks at it (no hold of its own)
+$a5 = $mk('E2E r11 #222: an agent release whose Design review asked for changes');
+$setFile([$a5]);
+$z5 = 'email-revert-' . $a5 . '.zip';
+$pdo->prepare("UPDATE control_gauge_tasks SET stage = 'implementation', rel = ? WHERE id = ?")->execute([$z5, $a5]);
+$pdo->exec('RENAME TABLE site_releases TO site_releases_e2e'); Closure::bind(function () { self::$made = false; }, null, Releases::class)(); Releases::ensure($pdo);   // the site's own table (Releases::ensure)
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at) VALUES (?, 'staged', UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$z5]); $rid5 = (int) $pdo->lastInsertId();
+$chk = json_encode(['ok' => true, 'where' => 'staging', 'items' => [['PHP files parse', true, '1 checked'], ['Release check (before and after)', true, '57 views']]]);
+$pdo->prepare("UPDATE site_releases SET checks = ?, checks_ok = 1, files = ? WHERE id = ?")->execute([$chk, json_encode(['app/lib/Foo.php' => ['hash' => 'x', 'size' => 1]]), $rid5]);
+$pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?), (?, ?), (?, ?)')->execute(['ticket:' . $rid5, (string) $a5, 'wqticket:' . $rid5, (string) $a5, 'visitor:' . $rid5, '[]']);
+$mv(['session' => 'Session (session_01CXLi5i9BvotZMgLbweXvpN)', 'id' => $a5, 'record' => ['kind' => 'decision', 'role' => 'design-reviewer', 'body' => 'Design review of release #' . $rid5 . ': changes — the new FAQ entry names a \'This wasn\'t me\' button that does not exist; say only \'a new password\'.']]);
+$sent = []; $tk5 = []; try { $tk5 = Releases::tick($pdo); } catch (Throwable $x) { $tk5 = ['tick: ' . $x->getMessage()]; }
+$r5 = Releases::get($pdo, $rid5); $c5 = $callOf($a5, 'apply'); $b5 = (string) ($c5[0]['brief'] ?? '');
+$t('chain r11', '#546: the Design reviewer\'s "changes" sends it back though its after look changed no visitor view: withdrawn, and #222\'s rework apply starts with the changes as its brief', (string) ($r5['state'] ?? '') === 'withdrawn' && count($c5) === 1 && str_contains($b5, 'This wasn\'t me') && (string) $row($a5)['stage'] === 'building', [$r5['state'] ?? null, $row($a5)['stage'], $kinds(), array_slice($tk5, 0, 4)]);
 $setFile([]);
 
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
