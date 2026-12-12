@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T20:04:44.217Z",
+ "at": "2026-12-12T20:05:58.887Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -1080,14 +1080,6 @@
    "tier": null,
    "offered_utc": "2026-12-12T19:43:07Z",
    "at_utc": "2026-12-12T17:42:02Z"
-  },
-  {
-   "id": 1226,
-   "what": "Guard rail: #10's calls cost past the norm",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-12T19:43:59Z",
-   "at_utc": "2026-12-12T17:51:58Z"
   },
   {
    "id": 1227,
@@ -3020,7 +3012,7 @@
    "tier": 5,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 20:04 UTC: PM task call (113-261211200301) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -8320,7 +8312,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 19:50 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads is late (due Dec 12, 7:43 PM UTC · last started Dec 12, 7:28 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4211. Opened by the system; it",
+   "why": "It keeps flapping: raised 15 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 12, 7:43 PM UTC · last started Dec 12, 7:28 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4211. Opened by the system; it clos",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11251,7 +11243,7 @@
    "owner": "system · System Architect",
    "release": "scoped-pass-372.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "Left in 0183 under r5 (r1-r4 live); grouping thinking-only calls and a group counter stay out (running caps removed, #1014; follow-up 'Suggest a change to 0183').\nReleases::fromUpload,checks: PRE-STAGE re-reads each file's newest live copy and refuses a zip file whose base differs, naming the file; checks scope against the ticket's scope. (Draft Q2: it lives in fromUpload, the site side of send; the base is the file's fingerprint in the zip's release.json, as 0183 l.120 'PRE-STAGE re-reads the newest live copy'.)\nBeforeAfter::begin,advance: BEFORE saves expectations in a site_release_settings key 'baexp:<id>' (no new table, as 'wqticket:<id>' does); AFTER on live compares to it and only that pass lets Done be set.\nUsageMeter::capacityWhy: uses its $kind: code-only steps (byte check, tools-only apply, no Claude call) return '' when plan usage is out; TaskCall::start passes the kind and only Delays kinds in TaskCall::KINDS (all Claude calls). (Q1: code-only = steps not in KINDS, per 0183 §8 'Work never stops for usage'.)\nTaskCall::held + Checkouts::now: match claims by section (path::function from the claim's 'functions') as well as by path, so two sessions in one file's different functions don't block each other. (Q4: format is the existing claims' 'functions' list in releases/checkouts.json, written by checkout.py.)\nReleaseWatch::check: on the byte-check pass, return the release's claims (check-in) and re-claim for a rework.\nTests: apply session adds the chain-test cases 'flow r5' in e2e_chain_test.php (fail on old code, pass on build) plus a stale-base case; follow-up: checkout.py section keys and send.py side if the tools need change.",
    "session": "",
@@ -12289,37 +12281,6 @@
    "late": false
   },
   {
-   "id": 1200,
-   "at_utc": "2026-12-12T11:43:32Z",
-   "gauge": "area:operations",
-   "build": "",
-   "item": "One scheduler call: the cron jobs consolidated into a single sequential call that runs each due job in turn and records each run, replacing the separate cPanel cron lines",
-   "what": "One scheduler call: the cron jobs consolidated into a single sequential call that runs each due job in turn and records each run, replacing the separate cPanel cron lines",
-   "was": "task",
-   "why": "Jason, 2026-12-12: 'cron jobs were supposed to be consolidated into a sequential single call'. Live Scheduler::AUTO has 48 separate cron lines; no decision records the consolidation (ADR check 2026-12-12), so his stated direction is the ruling (R20)",
-   "source": "",
-   "owner": "system · Project Manager",
-   "release": "one-scheduler-call-1200-r2.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Live mirror: Dispatcher (measure mode, 3 classes fast/routine/heavy, CLASS_OF) and Scheduler (JOBS, AUTO, sync(), cron lines via CPanel) exist; #744 left toDispatcher/fromDispatcher/run-mode switch-over undone. sales_tick (Lead scores, #13) is in Scheduler::JOBS but NOT in AUTO or Dispatcher::CLASS_OF, so no dispatcher would ever run it: must be added.\n- app/scripts/scheduler_call.php (new): the one cron line (every minute, Scheduler::run('scheduler_call')): calls Dispatcher::tick for fast, then routine, then heavy in turn (heavy returns at once outside the 1-5 am window); each job's job_runs row comes from Dispatcher::start/spawn.\n- Dispatcher.php::tick,dueAt,check: add a combined sequential entry (e.g. callAll) honouring one total budget and the per-class locks; classify sales_tick as routine hourly in CLASS_OF so it runs every hour; check() also flags any JOBS job with no class.\n- Scheduler.php::toDispatcher,fromDispatcher,sync,cronLines: toDispatcher sets mode run and removes the 48 per-job lines via CPanel while saving each line's preset in job_setup for Undo; fromDispatcher restores them from that record; sync() in run mode adds only scheduler_call, never the per-job lines; add scheduler_call and sales_tick to JOBS/AUTO.\n- admin/sections.php (Scheduled tasks section near line 579): a Switch to one scheduler call button (ready only when check() shows every job ready) and its Undo, one confirmed notice.\n- app/ui/faq.md: entry (visitor view: scheduled work runs on time, no change to use).\nKill timers: jobs not ready per check() (staging_carry_tick avg 147s vs Fast 45s kill) stay off the switch or move to a longer class; decide in apply from check()'s live row.\nTests: the apply session adds tools/dispatch-tests/r3.php (sequence, sales_tick hourly, switch/undo round trip with a stub CPanel, no miss over a simulated 24 h, no per-job lines after sync). Follow-up: Preflight site:sched check, left out of this release.",
-   "session": "PM task call (1200-261212195923)",
-   "returned": "Returned to the queue Dec 12, 12:32 UTC: PM task call (1200-261212123006) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 1,
-   "expedited_utc": "2026-12-12T11:48:30Z",
-   "expedited_why": "Jason, 2026-12-12 ~12:05 UTC: 'this is the work I want us to use to input a ticket and have the system process it from start to finish as a critical ticket and to be done now. this is my test'",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
    "id": 1201,
    "at_utc": "2026-12-12T12:42:03Z",
    "gauge": "area:alarms",
@@ -12700,7 +12661,8 @@
    "session": "",
    "returned": "Returned to the queue Dec 12, 20:04 UTC: PM task call (1215-261212200232) was silent on it.",
    "help": [
-    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
+    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2).",
+    "Help request: task call 1215-261212200232 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "project-manager",
    "ready": true,
@@ -12722,7 +12684,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 384 overlapping job run(s), 7 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the w",
+   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 392 overlapping job run(s), 8 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the w",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · System Architect",
    "release": "",
@@ -13046,13 +13008,13 @@
    "stage": "building",
    "tier": null,
    "build_brief": "app/lib/FlowGuard.php (live mirror lines 201-241): read-only, the fix is already live. Cause: #10's $1.68 was judged against the flat $0.20 done-ticket norm; #1126 r7/r8 replaced it with per-kind norms (costNorm, ticketOver = 2x the sum of the calls' kind norms, seeded from TaskCall::KINDS). Check: remeasureOne() lifts guard:t:10 when ticketOver is no longer over (same cause as #367, #372). Change: none unless #10's pause why is the other rule ('a <kind> call cost more than 2x its kind norm'), which remeasureOne leaves alone; then fix costNorm for that kind. Apply session: read #10's History, confirm the pause is lifted, record 'Escalation done: ...' (0183 s7-8). Test: tools/guard-tests/test_kind_norms.php already covers remeasureOne; the apply session adds a case only if a change is made. Follow-up: none.",
-   "session": "",
+   "session": "PM task call (1226-261212200509)",
    "returned": "Returned to the queue Dec 12, 20:01 UTC: PM task call (1226-261212195913) was silent on it.",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -13845,8 +13807,20 @@
    }
   ],
   "untyped": {
-   "count": 508,
+   "count": 509,
    "last_day": [
+    {
+     "record": 18339,
+     "ticket": 1215,
+     "kind": "incident",
+     "words": "0182: PM task call (1215-261212200232) · task #1215 · 2026-12-12 20:05 UTC · its check failed or it gave no verdict: th…"
+    },
+    {
+     "record": 18337,
+     "ticket": 1215,
+     "kind": "outcome",
+     "words": "Task call 1215-261212200232: failed · the session said pass but named no zip on the ticket (queue.py release): nothing …"
+    },
     {
      "record": 18335,
      "ticket": 1215,
@@ -13954,18 +13928,6 @@
      "ticket": 1226,
      "kind": "incident",
      "words": "R6: PM task call (1226-261212195013) · task #1226 · 2026-12-12 19:52 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18165,
-     "ticket": 1211,
-     "kind": "incident",
-     "words": "R6: PM task call (1211-261212195010) · task #1211 · 2026-12-12 19:52 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18158,
-     "ticket": 1215,
-     "kind": "incident",
-     "words": "R6: PM task call (1215-261212195011) · task #1215 · 2026-12-12 19:52 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -13995,7 +13957,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8567,
+   "agent": 8571,
    "escalation": 103,
    "substitution": 628,
    "person": 320,
@@ -14109,7 +14071,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1396,
+    "agent": 1400,
     "escalation": 6,
     "substitution": 91,
     "person": 46,
@@ -14207,7 +14169,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7989,
+    "agent": 7993,
     "escalation": 48,
     "substitution": 443,
     "person": 157,
@@ -14779,7 +14741,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 1181,
+    "agent": 1185,
     "escalation": 2,
     "substitution": 72,
     "person": 42,
