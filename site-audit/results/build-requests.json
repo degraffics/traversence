@@ -1,14 +1,6 @@
 {
- "at": "2026-12-12T12:50:27.657Z",
+ "at": "2026-12-12T12:55:18.268Z",
  "ready_to_run": [
-  {
-   "id": 1200,
-   "what": "One scheduler call: the cron jobs consolidated into a single sequential call that runs each due job in turn and records each run, replacing the separate cPanel cron lines",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-12T12:30:02Z",
-   "at_utc": "2026-12-12T11:43:32Z"
-  },
   {
    "id": 47,
    "what": "M3's first fix: the order tests green again",
@@ -11210,37 +11202,6 @@
    "late": false
   },
   {
-   "id": 1117,
-   "at_utc": "2026-12-11T13:23:16Z",
-   "gauge": "area:records",
-   "build": "",
-   "item": "The weekly Claude stop acts only on a real signal: a call's rate-limit status or Jason's own reading, never the estimate",
-   "what": "The weekly Claude stop acts only on a real signal: a call's rate-limit status or Jason's own reading, never the estimate",
-   "was": "task",
-   "why": "Jason, 2026-12-11 (Tier 5): \"current usage is at 45% so an arbitrary pause on something that was not actual got it fired\". His real reading at 13:05 UTC: this week 48%, resets Tuesday 6:00 PM (Phoenix). #526's UsageMeter estimated the week past 75% and TaskCall::start has started nothing since about 02:58 UTC.",
-   "source": "The CEO's order on Jason's ruling of 2026-12-11; release #526 (UsageMeter), #1014",
-   "owner": "system · Project Manager",
-   "release": "usage-stop-real-signal-2.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": 5,
-   "build_brief": "Already set (cited): #526/UsageMeter (#1014 move 5014) keeps the 75% stop, the week's reset, the readings field and the rate-limit signal. Changed on Jason's ruling of 2026-12-11: UsageMeter::report pauses only on a seven_day rate-limit status (rejected, or allowed_warning at or past the stop) or the newest reading at or past the stop within 24 hours; the estimate is labelled and stops nothing. One release: usage-stop-real-signal.zip.",
-   "session": "PM task call (1117-261212125003)",
-   "returned": "Returned to the queue Dec 12, 12:50 UTC: Usage-stop builder (session_01CXLi5i2SNMaqvbEBioeuNP) was silent on it.",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 1,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
    "id": 1121,
    "at_utc": "2026-12-11T13:53:14Z",
    "gauge": "area:audit",
@@ -12398,17 +12359,17 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Live mirror: Dispatcher (measure mode, 3 classes fast/routine/heavy, CLASS_OF) and Scheduler (JOBS, AUTO, sync(), cron lines via CPanel) exist; #744 left toDispatcher/fromDispatcher/run-mode switch-over undone. sales_tick (Lead scores, #13) is in Scheduler::JOBS but NOT in AUTO or Dispatcher::CLASS_OF, so no dispatcher would ever run it: must be added.\n- app/scripts/scheduler_call.php (new): the one cron line (every minute, Scheduler::run('scheduler_call')): calls Dispatcher::tick for fast, then routine, then heavy in turn (heavy returns at once outside the 1-5 am window); each job's job_runs row comes from Dispatcher::start/spawn.\n- Dispatcher.php::tick,dueAt,check: add a combined sequential entry (e.g. callAll) honouring one total budget and the per-class locks; classify sales_tick as routine hourly in CLASS_OF so it runs every hour; check() also flags any JOBS job with no class.\n- Scheduler.php::toDispatcher,fromDispatcher,sync,cronLines: toDispatcher sets mode run and removes the 48 per-job lines via CPanel while saving each line's preset in job_setup for Undo; fromDispatcher restores them from that record; sync() in run mode adds only scheduler_call, never the per-job lines; add scheduler_call and sales_tick to JOBS/AUTO.\n- admin/sections.php (Scheduled tasks section near line 579): a Switch to one scheduler call button (ready only when check() shows every job ready) and its Undo, one confirmed notice.\n- app/ui/faq.md: entry (visitor view: scheduled work runs on time, no change to use).\nKill timers: jobs not ready per check() (staging_carry_tick avg 147s vs Fast 45s kill) stay off the switch or move to a longer class; decide in apply from check()'s live row.\nTests: the apply session adds tools/dispatch-tests/r3.php (sequence, sales_tick hourly, switch/undo round trip with a stub CPanel, no miss over a simulated 24 h, no per-job lines after sync). Follow-up: Preflight site:sched check, left out of this release.",
-   "session": "",
+   "session": "PM task call (1200-261212125405)",
    "returned": "Returned to the queue Dec 12, 12:32 UTC: PM task call (1200-261212123006) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 1,
    "expedited_utc": "2026-12-12T11:48:30Z",
    "expedited_why": "Jason, 2026-12-12 ~12:05 UTC: 'this is the work I want us to use to input a ticket and have the system process it from start to finish as a critical ticket and to be done now. this is my test'",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T12:30:02Z",
+   "offered_utc": "",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -12861,8 +12822,14 @@
    }
   ],
   "untyped": {
-   "count": 1081,
+   "count": 1079,
    "last_day": [
+    {
+     "record": 17455,
+     "ticket": 1185,
+     "kind": "incident",
+     "words": "0182: ticket #1185 · task #1185 · 2026-12-12 12:55 UTC · No activity for 12.6 hours at Building (Priority 4: its stall …"
+    },
     {
      "record": 17445,
      "ticket": 612,
@@ -12976,12 +12943,6 @@
      "ticket": 1180,
      "kind": "incident",
      "words": "0182: ticket #1180 · task #1180 · 2026-12-12 10:42 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 17135,
-     "ticket": 1014,
-     "kind": "incident",
-     "words": "R6: PM task call (1014-261211221823) · task #1014 · 2026-12-12 10:20 UTC · claim held with no sign of work since Dec 11…"
     }
    ]
   },
@@ -13011,7 +12972,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8045,
+   "agent": 8050,
    "escalation": 102,
    "substitution": 605,
    "person": 303,
@@ -13125,7 +13086,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 874,
+    "agent": 879,
     "escalation": 5,
     "substitution": 68,
     "person": 29,
@@ -13223,7 +13184,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7514,
+    "agent": 7519,
     "escalation": 47,
     "substitution": 425,
     "person": 141,
@@ -13795,7 +13756,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 706,
+    "agent": 711,
     "escalation": 1,
     "substitution": 54,
     "person": 26,
