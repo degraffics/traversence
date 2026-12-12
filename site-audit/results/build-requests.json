@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T06:09:26.438Z",
+ "at": "2026-12-12T06:14:54.306Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -6690,37 +6690,6 @@
     }
    ],
    "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 708,
-   "at_utc": "2026-12-10T08:26:41Z",
-   "gauge": "area:control-board",
-   "build": "",
-   "item": "Delivery records read live within minutes of each sync, so faq.md releases aren't blocked",
-   "what": "Delivery records read live within minutes of each sync, so faq.md releases aren't blocked",
-   "was": "task",
-   "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #270.",
-   "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · System Architect",
-   "release": "delivery-live-708.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": 3,
-   "build_brief": "Answer to the draft's question: the record is deliveries/<zip stem>.json (zip name WITHOUT '.zip', e.g. deliveries/0175-paused.json); top-level keys zip, built_on, recorded, note, status (pending|partial|live), live_in (string), files = map path -> {sha256, live:bool} (a map, never a list; see deliveries.py lines 39, 98-106). Strip a trailing '.zip' from zip_name before building the path; a missing record is a no-op.\nDocsRepo::saveDelivery (new, beside saveRecord): accepts only deliveries/<stem>.json (flat, no '..'), reuses putFile.\nReleaseWatch::check: in the no-mismatch branch (all files compared, none skipped/unread, not staging) call new private markDelivery after the 'checked' state is saved.\nReleaseWatch::markDelivery (new, beside check): read the record fresh via DocsRepo::now; if status is not 'live', set every files[path].live=true, status 'live', live_in 'Release #<id> (byte-checked by the site, sync <sha7>)'; save via saveDelivery. Best effort: errors are error_log'd and noted, never block the check; deliveries.py verify stays the backstop and must accept a record already live (it skips status live).\nOnly files whose sha256 matches the byte-checked file may be marked live; a record listing a file the check did not compare stays unchanged.\nTest (apply session adds, under tools/): a PHP/py test with a fake record in the shape above: all-ok marks live; skipped/unread/staging/missing record/already-live leave it unchanged; saveDelivery rejects subfolders and '..'. faq.md: no visitor-facing change. Follow-up: none.",
-   "session": "PM task call (708-261212060859)",
-   "returned": "Returned to the queue Dec 12, 06:08 UTC: PM task call (708-261212060627) was silent on it.",
-   "help": [],
-   "lane": "release-qa-lead",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-12T05:20:03Z",
-   "brief_to": "build",
-   "fence": "backend",
    "late": false
   },
   {
@@ -19454,7 +19423,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7686,
+   "agent": 7688,
    "escalation": 97,
    "substitution": 573,
    "person": 288,
@@ -19568,7 +19537,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 515,
+    "agent": 517,
     "escalation": 0,
     "substitution": 36,
     "person": 14,
@@ -19658,7 +19627,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7323,
+    "agent": 7325,
     "escalation": 46,
     "substitution": 398,
     "person": 127,
@@ -20212,7 +20181,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 515,
+    "agent": 517,
     "escalation": 0,
     "substitution": 27,
     "person": 12,
