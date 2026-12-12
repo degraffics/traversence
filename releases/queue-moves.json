@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (708-261212060627)",
-   "id": 708,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 708-261212060627: done \u00b7 evidence: mark.php (11/11) and record_vs_mirror.py show #708's delivery record live and its two files byte-matching the live mirror. (cost $0.16) (limit seven_day allowed_warning 77%, resets 2026-12-16T01:00:00Z) \u00b7 landed on main with no site release (f432c26e8f326116dde35b581650c7b22dae2f34) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48939778330",
-    "role": "PM task call"
-   },
-   "n": 10191,
-   "at": "2026-12-12T06:08:49Z"
-  },
-  {
    "session": "PM task call (708-261212060859)",
    "id": 708,
    "record": {
@@ -4364,7 +4353,15 @@
    },
    "n": 10590,
    "at": "2026-12-12T19:11:39Z"
+  },
+  {
+   "session": "PM task call (1216-261212191011)",
+   "id": 1216,
+   "scope": "app/lib/Scheduler.php",
+   "build_brief": "Cause: HostUsage::tick counts a job_runs row as overlapping when the same job starts again before its earlier run finished; 93 such runs plus 2 never finished keep the limit:bluehost alarm up. Scheduler::run has no guard against a job starting on top of itself.\napp/lib/Scheduler.php::run \u2014 after recording the start and before the work, look for an earlier run of the same job with finished_at NULL started within the last 30 min (its row id lower than this one). If one exists, mark this run finished (ok=1, note 'Skipped: the last run is still going') and exit(0), so no two runs of one job overlap. A run unfinished over 30 min is treated as dead and does not block (so a crashed run can't block the job forever). Reuse the Automation 'Paused:' note pattern so HostUsage's overlap count (which excludes only 'Paused:%') is not inflated: use the note prefix 'Paused: still running' or add the guard so the skipped run is not counted.\nNot changed (follow-up): HostUsage thresholds and the 2 never-finished runs, which age out of the 1-day window by themselves; the alarm clears on the next good reading and the ticket closes by itself.\nTest: the apply session adds a tools/ test that runs Scheduler::run twice for one job against a test database: second call skips while the first is open, runs after 30 min, and a skipped run is not counted by HostUsage's overlap query.",
+   "n": 10591,
+   "at": "2026-12-12T19:11:42Z"
   }
  ],
- "last_n": 10590
+ "last_n": 10591
 }
