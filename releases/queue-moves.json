@@ -4,17 +4,6 @@
    "session": "PM task call (708-261212054110)",
    "id": 708,
    "record": {
-    "kind": "result",
-    "body": "FAIL. Release #558 is Live 2026-12-12 05:41:02Z, byte-check line says 2 files match sync commit 2baf676 (live-read/ticket.json). But the mirror's sync-app/lib/ReleaseWatch.php and DocsRepo.php (traverse-3way-sync, 81a5555) still hash to the old live_was shas (1249b2a3..., 53da90ac...), not the release's (248990da..., 7ed38aea...), and deliveries/delivery-live-708.json on main still reads status pending, live:false for both files. So the record did not read live after its own sync, and no faq.md release following it is shown unblocked. Not shown: a sync of commit 2baf676 into the mirror.",
-    "role": "PM task call"
-   },
-   "n": 10169,
-   "at": "2026-12-12T05:45:24Z"
-  },
-  {
-   "session": "PM task call (708-261212054110)",
-   "id": 708,
-   "record": {
     "kind": "end",
     "body": "verify: fail, nothing changed",
     "role": "PM task call",
@@ -4367,7 +4356,18 @@
    },
    "n": 10568,
    "at": "2026-12-12T17:55:12Z"
+  },
+  {
+   "session": "PM task call (10-261212175157)",
+   "id": 10,
+   "record": {
+    "kind": "result",
+    "body": "test_load_retry.py all passed (7 checks): retry on 502/503/504 plus new evidence: WORKER_V bumped 2.17.0->2.17.1 (the retry commits had not bumped it, so the site's crawler check 'Its last run (worker \u2026)' from crawl_runs.worker_v could not tell the build); each run's start also sends commit=RAILWAY_GIT_COMMIT_SHA. Once Railway deploys main, a live run reporting worker 2.17.1 shows the retry is running. Storing/showing 'commit' on the site is a site change outside this scope (service.php ignores it harmlessly). Other crawler tests pass; test_cc_columnar needs duckdb (absent here, pre-existing). The Railway deploy itself is not something a test here can show.",
+    "role": "PM task call"
+   },
+   "n": 10569,
+   "at": "2026-12-12T17:55:14Z"
   }
  ],
- "last_n": 10568
+ "last_n": 10569
 }
