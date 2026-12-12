@@ -1,0 +1,39 @@
+{
+    "id": 569,
+    "title": "An email revert now stops the old password working",
+    "why": "Ticket #222 (S02). The revert link restores the old email and signs everyone out, but the attacker's password still worked, so the takeover could repeat. The revert now replaces the password with a hash of a random secret that is never stored, in the same transaction; the owner sets a new password with Forgot password at the restored address.",
+    "proposals": "",
+    "zip": "fix-222-revert-reset.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "website/api/auth/email/revert.php": {
+            "sha": "3e0b715c5a89b50009a03372c714103224b6490a34a3ae3fd5c0c60b5a0672ab",
+            "size": 5864,
+            "live_was": "772d2adb8463ceb3361d8498d6d127a9ee0cd5e2779d16d45dc01f27a78b6deb"
+        },
+        "app/ui/faq.md": {
+            "sha": "e49f7a52a587c6678244c05a691b7ef3506fe7a4749ceb885d2853abfc22ffee",
+            "size": 534570,
+            "live_was": "c631b5af2a241d36d989213f8671ec0d1b94e2aa95ddfc30b10da2c2e88d7f3d"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T09:07:54+00:00",
+            "by": 0,
+            "msg": "Uploaded fix-222-revert-reset.zip: 2 files."
+        }
+    ]
+}
