@@ -919,6 +919,15 @@ $w2 = QueueReview::outsideSet($g2); $w3 = QueueReview::outsideSet($g3);
 $t('flow r4', 'lesson: a ticket added to releases/proving-set.json is never refused on a kept copy of the file (main\'s copy is read before any refusal)', str_starts_with($w1, 'outside the proving set') && $w2 === '' && str_starts_with($w3, 'outside the proving set'), [$w1, $w2, $w3]);
 DocsRepo::$fake = null; DocsRepo::forget(QueueReview::SET_PATH); $setFile([]);
 
+// the CEO's stall of 12:52 UTC: #1200, Critical, sat Ready to run at Building from 12:32 with no call after its collect call ended done
+$fc = $mk('E2E flow r4: a Critical ticket whose collect call just set its plan'); $setFile([]);
+$pdo->prepare("UPDATE control_gauge_tasks SET priority = 1, level = 'critical', in_scope = 'app/lib/Foo.php', build_brief = 'Set Foo::A to 3 in app/lib/Foo.php.' WHERE id = ?")->execute([$fc]);
+QueueDispatch::record($pdo, $fc, $pm, 'decision', DraftCheck::PLAN . 'app/lib/Foo.php', 'project-manager');
+$called($fc, 'collect', $fc . '-c1'); $pdo->prepare("UPDATE control_gauge_tasks SET session = ? WHERE id = ?")->execute([TaskCall::AS_PREFIX . $fc . '-c1)', $fc]);
+$sent = []; QueueDispatch::record($pdo, $fc, TaskCall::AS_PREFIX . $fc . '-c1)', 'outcome', 'Task call ' . $fc . '-c1: done · scope (1 site file) and build brief recorded', 'PM task call');
+$t('flow r4', 'a collect call that ends done (its plan set) starts the apply on that event, never waiting for an hourly offer (#1200 sat Ready to run 20 minutes)', count($callOf($fc, 'apply')) === 1, [$kinds(), $row($fc)['session'] ?? null, QueueDispatch::ready($row($fc)), TaskCall::callKind($pdo, $fc, $fc . '-c1'), TaskCall::start($pdo, $fc, 'apply')]);
+foreach ($callOf($fc, 'apply') as $p) $end($fc, $p, 'done', 'built');
+
 // (d) prompt caching: the fixed prefix (the system) gets one breakpoint; its reads are recorded and billed at the cache rate
 $pdo->exec('DROP TABLE IF EXISTS ai_jobs');
 $pdo->exec("CREATE TABLE ai_jobs (id INT AUTO_INCREMENT PRIMARY KEY, kind VARCHAR(40) NOT NULL DEFAULT '', ref_id INT NULL, provider VARCHAR(20) NOT NULL DEFAULT '', model VARCHAR(60) NOT NULL DEFAULT '', status VARCHAR(20) NOT NULL DEFAULT '',
