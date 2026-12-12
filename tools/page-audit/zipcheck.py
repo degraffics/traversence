@@ -211,7 +211,8 @@ def lost_lines(docs, zpath, mirror, base=''):
                 out.append((n, base, gone, syncs))
     return out
 
-RECENT_DAYS = 2   # a branch pushed within this long may hold a release that's in flight
+RECENT_DAYS = 0.25   # a branch pushed within this long may hold a release that's in flight (#1136 r12: 6 hours, not 2 days; #698's
+                    # call 698-261212051503 was blocked by claude/972-v12-roster, a branch never opened as a PR since 15:27 the day before)
 
 def _git(docs, *args):
     r = subprocess.run(['git', '-C', docs, *args], capture_output=True, text=True)

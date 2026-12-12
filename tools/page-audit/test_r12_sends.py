@@ -6,6 +6,8 @@
 - #367 (call 367-261212044505): the site moved it to Building and started its apply; main's list still said Confirmation, so the
   ticket rule refused the send.
 - #13 (call 13-261212045502): the session edited the live mirror in place, so the zip matched the mirror and the send changed nothing.
+- #708 (call 708-261212051504): the pipeline gate refused it for chain r11 checks that failed on the live copy alone too.
+- #698 (call 698-261212051503): blocked by release-972-v12-roster, a delivery record on a branch never opened as a PR (15:27 the day before).
 Run: python3 -m pytest -q tools/page-audit/test_r12_sends.py  (e2e_chain_test.php's step 'chain r12' runs it)
 """
 import json, os, shutil, subprocess, sys, tempfile, unittest, zipfile
@@ -104,6 +106,38 @@ class InPlace13(unittest.TestCase):
         self.assertEqual(send.mirror_in_place(self.mirror, self.zip), ['app/lib/Scheduler.php'])
         self.assertEqual(open(os.path.join(self.mirror, 'sync-app', 'lib', 'Scheduler.php')).read(), '<?php // live\n')
         self.assertEqual(open(os.path.join(self.mirror, 'sync-app', 'lib', 'Other.php')).read(), '<?php // not in the zip\n', 'only the zip\'s files are put back')
+
+
+class Gate708(unittest.TestCase):
+    def setUp(self):
+        self.t = tempfile.mkdtemp()
+        self.mirror = os.path.join(self.t, 'm')
+        os.makedirs(os.path.join(self.mirror, 'sync-app', 'lib'))
+        open(os.path.join(self.mirror, 'sync-app', 'lib', 'ReleaseWatch.php'), 'w').write('<?php // live')
+        self.e2e = os.path.join(self.t, 'e2e.php')   # fails one check on any copy (the live copy is behind main), another only on "bad"
+        open(self.e2e, 'w').write('<?php echo "FAIL  [chain r11] #373 lifted — [x]\n"; if (str_contains(file_get_contents($argv[1] . "/lib/ReleaseWatch.php"), "bad")) echo "FAIL  [verify] broken — [y]\n"; exit(1);')
+        self.old = send.E2E; send.E2E = self.e2e
+
+    def tearDown(self):
+        send.E2E = self.old
+        shutil.rmtree(self.t, ignore_errors=True)
+
+    def zip(self, body):
+        zp = os.path.join(self.t, 'mark-708.zip')
+        with zipfile.ZipFile(zp, 'w') as z:
+            z.writestr('release.json', '{"ticket": 708}'); z.writestr('app/lib/ReleaseWatch.php', body)
+        return zp
+
+    def test_a_check_failing_on_the_live_copy_too_is_not_the_zips(self):
+        self.assertEqual(send.pipeline_check(self.zip('<?php // fixed'), self.mirror), '')
+
+    def test_a_check_the_zip_breaks_still_refuses(self):
+        self.assertIn('new with this zip: [verify] broken', send.pipeline_check(self.zip('<?php // bad'), self.mirror))
+
+
+class Branch698(unittest.TestCase):
+    def test_an_old_branch_is_not_in_flight(self):
+        self.assertLessEqual(zipcheck.RECENT_DAYS, 0.25, 'a branch from the day before, never a PR, held #698')
 
 
 if __name__ == '__main__':

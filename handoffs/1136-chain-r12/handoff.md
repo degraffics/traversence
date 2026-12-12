@@ -22,3 +22,10 @@ Built from the live copy (Sync 2026-12-12 05:16 UTC, `4d8ebec`, r11b live as rel
 - A once-only rework start (reworkOf) loses the rework's words for the next call: what a ticket is being reworked for stays with it
   until it leaves Building.
 - Anything read from main's export lags the site's own move by minutes: a call the site itself started is its own evidence.
+
+## r12b (tools only, 05:30 UTC): two refusals seen while r12 was on staging
+- #708 (708-261212051504): send.py's pipeline gate refused it for chain r11 checks that failed on the live copy alone (r11b not live
+  yet). The chain test on main runs ahead of the site, so `pipeline_check` now runs it on the live copy too and refuses only checks
+  the zip adds.
+- #698 (698-261212051503): blocked by `release-972-v12-roster`, a delivery record on `claude/972-v12-roster`, pushed 14 hours before and
+  never opened as a PR. zipcheck counts a branch as in flight for 6 hours, not 2 days.

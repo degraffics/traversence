@@ -401,7 +401,7 @@ $sent = []; $end($a6, $c6b[0] ?? [], 'done', 'evidence: tools/queue-table-tests/
 DraftCheck::$onMain = $om; $r6 = $row($a6); $v6 = $callOf($a6, 'verify'); $vb6 = (string) ($v6[0]['brief'] ?? '');
 $t('chain r12', '… a landed test is the live release\'s evidence: back to Confirmation on its release, and a verify call that runs the test', (string) $r6['stage'] === 'confirmation' && (string) $r6['rel'] === $z6 && count($v6) === 1 && str_contains($vb6, 'git show --stat ' . $sha6), [$r6['stage'], $r6['rel'], $kinds()]);
 exec('cd ' . escapeshellarg(dirname(__DIR__) . '/page-audit') . ' && python3 -m pytest -q test_r12_sends.py 2>&1', $o12, $rc12);
-$t('chain r12', '#222, #367, #13: send.py takes the rework past a withdrawn release and its own earlier call, a lagging stage, a mirror edited in place', $rc12 === 0, implode("\n", array_slice($o12, -4)));
+$t('chain r12', '#222, #367, #13, #708, #698: send.py takes the rework past a withdrawn release and its own earlier call, a lagging stage, a mirror edited in place, a chain check failing on the live copy too, an abandoned branch', $rc12 === 0, implode("\n", array_slice($o12, -4)));
 $setFile([]);
 
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
