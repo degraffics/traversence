@@ -4,18 +4,6 @@
    "session": "PM task call (373-261212052002)",
    "id": 373,
    "record": {
-    "kind": "end",
-    "body": "refused by send.py's e2e gate (chain r12, pre-existing)",
-    "role": "PM task call",
-    "cost_usd": 1.5
-   },
-   "n": 10126,
-   "at": "2026-12-12T05:22:13Z"
-  },
-  {
-   "session": "PM task call (373-261212052002)",
-   "id": 373,
-   "record": {
     "kind": "outcome",
     "body": "Task call 373-261212052002: refused \u00b7 held: send.py refused the release: \"it touches the pipeline and the end-to-end chain test failed (php tools/batch-tests/e2e_chain_test.php): e2e chain: 21/22 steps pass, 4 checks failed.\" The failing step is \"chain r12\". The live copy already fails it until #1136 r12's `chain-r12-1136.zip` is live. (cost $0.23) (limit seven_day allowed_warning 76%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48935631355",
     "role": "PM task call"
@@ -4352,7 +4340,18 @@
    },
    "n": 10525,
    "at": "2026-12-12T16:54:25Z"
+  },
+  {
+   "session": "Escalation (session_01CXLi5iE9KnWRcvQ4xPT71E)",
+   "id": 1200,
+   "record": {
+    "kind": "decision",
+    "body": "Cause found: #1200's verify waits in TaskCall::jobWait for scheduler_call and sales_tick runs after Live; both ran, but job_runs.started_at is the host's Arizona clock (NOW()) and was compared with UTC, so no run counted until ~22:40 UTC. Not the proving set (#1200 is in it; Critical passes) nor the PM cadence. No code-free re-dispatch exists: every verify start (onLive, the drain's waitSweep) passes the same wait. Fixed at the cause on #1126 (r5's jobWait is its code): release one-call-verify-clock-1200.zip, on main dc8d84244 (PR #2318). Once live and byte-checked, the drain's next waitSweep starts #1200's verify.",
+    "role": "Escalation"
+   },
+   "n": 10526,
+   "at": "2026-12-12T16:56:19Z"
   }
  ],
- "last_n": 10525
+ "last_n": 10526
 }
