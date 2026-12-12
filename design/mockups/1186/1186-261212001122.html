@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#1186 mockup: Dispatcher switch to run mode (Scheduled tasks)</title>
+<style>
+:root{--tv-canvas:#E4DCC5;--tv-sec:#EDE6D5;--tv-umber:#3E2B1F;--tv-card-a:#F6F1E4;--tv-ink:#2A1D14;--tv-meta:color-mix(in srgb,#2A1D14 35%,#7A6A52);--tv-line:color-mix(in srgb,#3E2B1F 20%,#E4DCC5);--tv-line-strong:color-mix(in srgb,#3E2B1F 58%,#E4DCC5);--tv-on-umber:#EFE3C8;--tv-on-umber-meta:color-mix(in srgb,#EFE3C8 70%,#7A6A52);--tv-btn:#92400E;--tv-btn-hover:#78350F;--tv-btn-text:#E4DCC5;--tv-link:#92400E;--tv-sage:#92BEA5;--tv-moss:#6B7F62;--tv-fail:#a62b2b;--tv-hold:#8f5600;--tv-fail-bg:color-mix(in srgb,#a62b2b 10%,#EFE3C8);--tv-hold-bg:color-mix(in srgb,#8f5600 12%,#EFE3C8);--tv-font-head:"Merriweather","Playfair Display",ui-serif,Georgia,serif;--tv-font-ui:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--tv-r:.75rem;--tv-shadow:0 1px 2px rgba(62,43,31,.08),0 6px 16px -10px rgba(62,43,31,.3)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tv-canvas);color:var(--tv-ink);font:15px/1.45 var(--tv-font-ui)}
+.ak-cmd{background:var(--tv-umber);color:var(--tv-on-umber);display:flex;align-items:center;gap:.7rem;padding:.55rem 1rem;flex-wrap:wrap}
+.ak-cmd .ak-mod{font:700 1.02rem var(--tv-font-head);white-space:nowrap}.ak-cmd small{color:var(--tv-on-umber-meta)}
+.ak-back{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:999px;border:1px solid var(--tv-on-umber-meta);color:var(--tv-on-umber);flex:none}
+main{max-width:980px;margin:0 auto;padding:1rem}
+.ak-h{font:700 1.1rem var(--tv-font-head);margin:1.4rem 0 .5rem}
+.lbl{font:700 .72rem var(--tv-font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--tv-meta);margin:1.6rem 0 .3rem}
+.ak-note{font-size:.9rem;color:var(--tv-meta);margin:.4rem 0}
+.ak-card,.ak-fold{background:var(--tv-card-a);border:1px solid var(--tv-line);border-radius:var(--tv-r);box-shadow:var(--tv-shadow);padding:.75rem .9rem;margin:0 0 .4rem}
+.ak-fold{padding:0}.ak-foldh{display:flex;align-items:flex-start;gap:.5rem;padding:.55rem .6rem .55rem .6rem}
+.ak-foldt{flex:1;min-width:0}.ak-foldt b{display:block}.ak-foldt small{display:block;font-size:.85rem;color:var(--tv-meta)}
+.ak-foldt small.ok{color:color-mix(in srgb,var(--tv-moss) 50%,var(--tv-ink));font-weight:600}.ak-foldt small.bad{color:var(--tv-fail);font-weight:700}.ak-foldt small.hold{color:var(--tv-hold);font-weight:700}
+.ak-folda{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;max-width:55%}
+.ak-foldb{padding:0 .8rem .7rem .8rem}
+.ak-b{display:inline-flex;align-items:center;gap:.35rem;font:700 .9rem var(--tv-font-ui);border-radius:.6rem;padding:.4rem .8rem;border:1px solid var(--tv-line-strong);background:var(--tv-card-a);color:var(--tv-ink);white-space:nowrap}
+.ak-b.go{background:var(--tv-btn);border-color:var(--tv-btn);color:var(--tv-btn-text)}
+.ak-b.dis{opacity:.45;white-space:normal;text-align:left}
+.ak-why{font-size:.8rem;color:var(--tv-meta);max-width:20rem;text-align:right}
+.ak-flash{border-radius:.6rem;padding:.5rem .8rem;font-weight:600;margin:.4rem 0;background:color-mix(in srgb,var(--tv-moss) 18%,var(--tv-canvas));color:color-mix(in srgb,var(--tv-moss) 50%,var(--tv-ink))}
+.ak-flash.bad{background:var(--tv-fail-bg);color:var(--tv-fail)}.ak-flash.hold{background:var(--tv-hold-bg);color:var(--tv-hold)}
+.ak-res{display:flex;flex-wrap:wrap;gap:.5rem;padding:.35rem 0;border-top:1px solid var(--tv-line);font-size:.92rem}.ak-res:first-child{border-top:0}.ak-res>span{flex:1 1 12rem;min-width:0;overflow-wrap:anywhere}
+.ak-res small{display:block;color:var(--tv-meta);font-size:.85rem}
+.ic{flex:none;width:1.1rem;height:1.1rem;margin-top:.1rem}.ic.ok{color:var(--tv-moss)}.ic.bad{color:var(--tv-fail)}.ic.hold{color:var(--tv-hold)}.ic.m{color:var(--tv-meta)}
+.ak-code{display:block;white-space:pre-wrap;word-break:break-all;font-size:.78rem;background:var(--tv-card-a);border:1px solid var(--tv-line);border-radius:.4rem;padding:.25rem .4rem;margin-top:.2rem}
+.chg{outline:2px dashed var(--tv-btn);outline-offset:3px;position:relative;margin-top:1.4rem}
+.chg::before{content:attr(data-label);position:absolute;top:-1.35rem;left:0;font:700 .72rem var(--tv-font-ui);color:var(--tv-btn);background:var(--tv-canvas);padding:0 .3rem;max-width:100%}
+.cls{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.5rem 0}
+.cls>div{border:1px solid var(--tv-line);border-radius:.6rem;padding:.4rem .6rem;background:var(--tv-sec)}.cls b{display:block}.cls small{color:var(--tv-meta)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:left;padding:.3rem .4rem;border-top:1px solid var(--tv-line)}th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--tv-meta);border-top:0}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:.05rem .5rem;background:var(--tv-sec);border:1px solid var(--tv-line)}
+.tag.hold{color:var(--tv-hold);background:var(--tv-hold-bg)}.tag.ok{color:color-mix(in srgb,var(--tv-moss) 50%,var(--tv-ink))}
+.gate{border:1px solid var(--tv-line-strong);border-radius:var(--tv-r);background:var(--tv-card-a);padding:.7rem .9rem;margin:.5rem 0;box-shadow:var(--tv-shadow)}
+.gate .acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+@media (max-width:767px){.ak-foldt{flex:1 1 100%}.ak-folda{align-items:flex-start;width:100%}main{padding:.5rem 0}.lbl,.ak-h,main>.ak-note{padding:0 .6rem}.ak-card,.ak-fold,.gate{border-radius:.5rem;margin-bottom:3px}.ak-folda{max-width:100%}.ak-foldh{flex-wrap:wrap}.cls{grid-template-columns:1fr}.chg{outline-offset:1px;margin-left:3px;margin-right:3px}.ak-why{text-align:left}.tw{overflow-wrap:anywhere}th:nth-child(n+4),td:nth-child(n+4){display:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ok" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 10.3l2.8 2.8L14 7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="bad" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 7l6 6M13 7l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="hold" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="chev" viewBox="0 0 20 20"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="back" viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<header class="ak-cmd"><a class="ak-back"><svg width="16" height="16"><use href="#back"/></svg></a><span class="ak-mod">Scheduled tasks</span><small>System Configuration</small></header>
+<main>
+<p class="ak-note">Sample data only. Dashed outlines mark what #1186 changes on the page: the Dispatcher card that already measures becomes the switch from cron lines to run mode, with its way back. Every other card on the page is unchanged. Five states follow, top to bottom.</p>
+
+<div class="lbl">State 1 · Measuring, not every job ready (the switch is greyed with its reason)</div>
+<div class="chg" data-label="Changed: Dispatcher card, switch greyed until every job is ready">
+<div class="ak-fold"><div class="ak-foldh"><div class="ak-foldt"><b>Dispatcher (one scheduler for every job)</b><small class="hold">Measuring · ready 46 of 49 · 3 jobs stay on their cron lines</small></div>
+<div class="ak-folda"><span class="ak-b go dis">Switch to run mode</span><span class="ak-why">3 jobs are not ready: staging_carry_tick runs longer than its kill timer.</span></div></div>
+<div class="ak-foldb">
+<div class="cls"><div><b>Fast</b><small>12 jobs · kill 45 s</small></div><div><b>Routine</b><small>31 jobs · kill 300 s</small></div><div><b>Heavy</b><small>6 jobs · kill 1800 s</small></div></div>
+<table><tr><th>Job</th><th>Class</th><th>Longest run</th><th>Kill timer</th><th>Verdict</th></tr>
+<tr><td>staging_carry_tick</td><td>Fast</td><td>147 s</td><td>45 s</td><td><span class="tag hold">Longer than its kill timer</span></td></tr>
+<tr><td>mail_keep</td><td>Heavy</td><td>none yet</td><td>1800 s</td><td><span class="tag hold">Not measured</span></td></tr>
+<tr><td>pay_wait_tick</td><td>Routine</td><td>6 s</td><td>300 s</td><td><span class="tag ok">Ready</span></td></tr></table>
+<p class="ak-note">Jobs that are not ready stay on their own cron lines at the switch. Change a kill timer in Thresholds to make one ready.</p></div></div></div>
+
+<div class="lbl">State 2 · Every job ready: one button, then a confirmation in the page's own panel (no browser dialog)</div>
+<div class="chg" data-label="Changed: Switch to run mode, with its confirmation">
+<div class="ak-fold"><div class="ak-foldh"><div class="ak-foldt"><b>Dispatcher (one scheduler for every job)</b><small class="ok">Measuring · ready 49 of 49 · it can take over now</small></div>
+<div class="ak-folda"><button class="ak-b go">Switch to run mode</button></div></div>
+<div class="ak-foldb"><div class="gate"><b>Switch the dispatcher to run mode?</b>
+<p class="ak-note" style="margin:.3rem 0">The three dispatcher lines (every minute, every 10 minutes, nightly) run the jobs. The 15 old cron lines are removed from cPanel after the first dispatcher run starts a job. Undo puts the old lines back.</p>
+<div class="acts"><button class="ak-b go">Switch</button><button class="ak-b">Cancel</button></div></div></div></div></div>
+
+<div class="lbl">State 3 · Run mode live: old cron lines gone, Undo is its way back</div>
+<div class="chg" data-label="Changed: run-mode status, line count, Undo (Scheduler::fromDispatcher)">
+<div class="ak-fold"><div class="ak-foldh"><div class="ak-foldt"><b>Dispatcher (one scheduler for every job)</b><small class="ok">Running · switched Dec 12, 9:40 am · 0 old cron lines left</small></div>
+<div class="ak-folda"><button class="ak-b">Undo: back to the cron lines</button></div></div>
+<div class="ak-foldb">
+<p class="ak-flash"><span style="display:inline-flex;gap:.4rem"><svg class="ic ok" width="18" height="18"><use href="#ok"/></svg>Switched. The first fast run started 3 jobs on time; pay_wait_tick, moments_tick and listing_messages_tick started on their :17.</span></p>
+<div class="ak-res"><svg class="ic ok"><use href="#ok"/></svg><span>Fast · last run 9:41 am<small>4 started, 0 deferred, lock released</small></span></div>
+<div class="ak-res"><svg class="ic ok"><use href="#ok"/></svg><span>Routine · last run 9:40 am<small>9 started, 2 deferred to the next run</small></span></div>
+<div class="ak-res"><svg class="ic m"><use href="#hold"/></svg><span>Heavy · next run 1:00 am<small>6 jobs in tonight's window</small></span></div>
+<div class="ak-res"><svg class="ic m"><use href="#chev"/></svg><span>Cron lines in cPanel<small><code class="ak-code">* * * * * php dispatch_fast.php · */10 * * * * php dispatch_routine.php · 0 1 * * * php dispatch_heavy.php</code></small></span></div>
+</div></div></div>
+
+<div class="lbl">State 4 · Failure: the switch stopped part-way (nothing is left without a runner)</div>
+<div class="chg" data-label="Changed: failure notice with a way forward">
+<div class="ak-fold"><div class="ak-foldh"><div class="ak-foldt"><b>Dispatcher (one scheduler for every job)</b><small class="bad">Switch failed · still on the cron lines</small></div>
+<div class="ak-folda"><button class="ak-b go">Try the switch again</button></div></div>
+<div class="ak-foldb"><p class="ak-flash bad"><span style="display:inline-flex;gap:.4rem"><svg class="ic bad" width="18" height="18"><use href="#bad"/></svg>cPanel did not accept the dispatcher line. No old line was removed, so every job still runs on its own cron line.</span></p>
+<p class="ak-note">If it fails again, ask our team: the Project Manager is told on #744.</p></div></div></div>
+
+<div class="lbl">State 5 · Circuit breaker: a job set aside, and recovery after Undo</div>
+<div class="chg" data-label="Changed: set-aside jobs list, and the after-Undo state">
+<div class="ak-fold"><div class="ak-foldh"><div class="ak-foldt"><b>Dispatcher (one scheduler for every job)</b><small class="hold">Running · 1 job set aside after 2 failures</small></div>
+<div class="ak-folda"><button class="ak-b">Undo: back to the cron lines</button></div></div>
+<div class="ak-foldb">
+<div class="ak-res"><svg class="ic hold"><use href="#hold"/></svg><span>mail_sync set aside until 10:20 am<small>It failed twice in a row. It tries again by itself, waiting longer each time (10 minutes up to 6 hours); the others are not held up.</small></span></div></div></div>
+<div class="ak-fold"><div class="ak-foldh"><div class="ak-foldt"><b>Dispatcher (one scheduler for every job)</b><small class="ok">Measuring again · the 15 cron lines are back</small></div>
+<div class="ak-folda"><button class="ak-b go">Switch to run mode</button></div></div>
+<div class="ak-foldb"><p class="ak-flash"><span style="display:inline-flex;gap:.4rem"><svg class="ic ok" width="18" height="18"><use href="#ok"/></svg>Undone. The cron lines run every job again; the dispatcher only measures.</span></p></div></div></div>
+</main></body></html>
