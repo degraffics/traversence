@@ -8378,6 +8378,14 @@
    },
    "n": 9914,
    "at": "2026-12-12T00:11:53Z"
+  },
+  {
+   "session": "PM task call (1183-261212001007)",
+   "id": 1183,
+   "scope": "website/api/releases-pull.php, app/lib/ReleaseWatch.php",
+   "build_brief": "G27's ping and watch call are already live (release-watch-g26-g27-628); the gap is the 60 s gate: releases-pull.php answers 429 'too_soon' (git_seen_ping, set by any ping incl. release-ping/beforeafter) BEFORE the watch runs, so a sync ping within a minute of another ping skips the byte check until sync.yml's 65 s retry or releases_tick. Changes: releases-pull.php: run ReleaseWatch::tick (its own GET_LOCK keeps one caller) even when the gate answers too_soon, i.e. move the watch ahead of / outside the 429 return and answer 429 only for the build look; keep POST, no-secret and staging 404. ReleaseWatch.php::tick: accept a 'ping' caller that runs the check under Releases::asPing (as BeforeAfter::advance is) so PmCommand::byteChecked and the record 'Live, byte-checked' write without a staff session; check(): when the newest Sync commit is not yet visible on GitHub (propagation), return quietly and leave state for the next tick rather than counting a mismatch. No other file; the sync.yml ping (traverse-3way-sync repo) already retries and is out of scope. Test: apply session adds tools/ test (ReleaseWatch fake GitHub + TV_TEST) showing a second ping inside 60 s still byte-checks a live release and records 'Live, byte-checked', plus staging 404. Follow-up: confirming #522/e1cb96b's cause (log of that ping) is the PM's after live.",
+   "n": 9915,
+   "at": "2026-12-12T00:11:55Z"
   }
  ],
  "last_n": 9490
