@@ -6,13 +6,13 @@
     "zip": "flow-r4-1126.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-12 13:01:56",
-    "staged_at": null,
+    "staged_at": "2026-12-12 13:01:58",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -60,7 +60,39 @@
     "migrations": [
         "app/migrations/2026-12-12_ai_jobs_cache_tokens_1126.sql"
     ],
-    "checks": [],
+    "checks": {
+        "ok": false,
+        "where": "staging",
+        "at": "2026-12-12T13:01:59+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "7 checked"
+            ],
+            [
+                "Migrations only add",
+                true,
+                "1 checked"
+            ],
+            [
+                "Migrations ran on staging",
+                false,
+                "2026-12-12_ai_jobs_cache_tokens_1126.sql: Base table or view not found: 1146 Table 'degraff1_stg.ai_jobs' doesn't exist"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": "Migrations ran on staging: 2026-12-12_ai_jobs_cache_tokens_1126.sql: Base table or view not found: 1146 Table 'degraff1_stg.ai_jobs' doesn't exist"
+    },
     "log": [
         {
             "at": "2026-12-12T12:58:21+00:00",
@@ -86,6 +118,11 @@
             "at": "2026-12-12T13:01:56+00:00",
             "by": 0,
             "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-12T13:01:59+00:00",
+            "by": 0,
+            "msg": "Put on staging (8 files); its checks found a problem: Migrations ran on staging: 2026-12-12_ai_jobs_cache_tokens_1126.sql: Base table or view not found: 1146 Table 'degraff1_stg.ai_jobs' doesn't exist."
         }
     ]
 }
