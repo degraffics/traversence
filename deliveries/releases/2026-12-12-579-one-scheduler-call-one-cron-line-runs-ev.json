@@ -1,0 +1,54 @@
+{
+    "id": 579,
+    "title": "One scheduler call: one cron line runs every due job in turn and records each run, with a switch on Scheduled tasks and its Undo",
+    "why": "Ticket #1200 (decisions/0183 §9, One scheduler call; Jason 2026-12-12, moves 10370, 10372); finishes #744's switch-over. Live harm: scheduled jobs miss runs (Lead scores at :17, #13) and some 48 separate cron lines crowd the shared host's process limit (#1155).",
+    "proposals": "",
+    "zip": "one-scheduler-call-1200.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Dispatcher.php": {
+            "sha": "bf991d2cc7ae303db144a2822ae9f08a2b0c1b29fe510fdcb96d8b18ee730757",
+            "size": 36334,
+            "live_was": "d3d645032f88ec3d7bdf190fa4e5394ce6b69c9fbee5c43318b77929eb4c0b8e"
+        },
+        "app/lib/Scheduler.php": {
+            "sha": "e7cbddc0f9dd97a2c05f6391ab36d9211fcb1582a98539ce26d5cf599f709405",
+            "size": 52318,
+            "live_was": "753985f900c7648f1226c66ff0e99c75d872243e04f5dc636bf2a99c61e78ec8"
+        },
+        "app/scripts/scheduler_call.php": {
+            "sha": "40edb4bea69f93df93ffcda2f752eaf515880fae6822a97522bdf63703d94230",
+            "size": 993,
+            "live_was": null
+        },
+        "app/admin/sections.php": {
+            "sha": "3e8f67ab6fc80b8cf4c5a99f1a0f7982a79e44c4901d9b4fefc41cbb74ab4331",
+            "size": 280671,
+            "live_was": "6254e663978fff79a6619ab38e8872e15c8a12c4d7acafa78ce5dc817c6aa204"
+        },
+        "app/ui/faq.md": {
+            "sha": "69a00c11943c230abb1159e6c34c7e02cf13bc087b07224ec62c716ab5c0baa0",
+            "size": 535276,
+            "live_was": "e49f7a52a587c6678244c05a691b7ef3506fe7a4749ceb885d2853abfc22ffee"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T13:06:39+00:00",
+            "by": 0,
+            "msg": "Uploaded one-scheduler-call-1200.zip: 5 files."
+        }
+    ]
+}
