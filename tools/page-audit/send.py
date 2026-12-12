@@ -190,7 +190,13 @@ def pipeline_check(zpath, mirror):
             tmp = tempfile.mkdtemp(prefix='e2e-')
             try:
                 shutil.copytree(lib, os.path.join(tmp, 'app', 'lib'))
+                # #1126 (2026-12-12): lib requires app/admin (Releases::can → Access::cron since #379's release #573), so the chain
+                # test's copy carries the live admin folder too; without it every send touching the pipeline failed on a missing Access.php
+                adm = os.path.join(mirror, 'sync-app', 'admin')
+                if os.path.isdir(adm):
+                    shutil.copytree(adm, os.path.join(tmp, 'app', 'admin'))
                 for n in over:
+                    os.makedirs(os.path.dirname(os.path.join(tmp, n)), exist_ok=True)
                     with open(os.path.join(tmp, n), 'wb') as f:
                         f.write(z.read(n))
                 env = dict(os.environ); env.setdefault('DB_HOST', '127.0.0.1'); env.setdefault('DB_DATABASE', 'lv_main')
