@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `flow-r4-1126.zip` | a7a70bb Sync: 2026-12-12 12:34 UTC | pending |  | `app/admin/operations-console.php`, `app/lib/AiClient.php`, `app/lib/BatchRun.php`, `app/lib/FlowGuard.php`, `app/lib/FlowMeasures.php` … | #1126 r4: a collect's done outcome starts the apply at once (#1200), cost per Done, prompt caching, the API balance, trends and the flow on Operations; built on Sync: 2026-12-12 12:34 UTC Sent through git (releases/inbox). |
 | `flow-r3-1126.zip` | 5b7e92f Sync: 2026-12-12 12:24 UTC | live | a7a70bb Sync: 2026-12-12 12:34 UTC |  | #1126 r3: the API balance, the floor, earmarks, FlowGuard; built on Sync: 2026-12-12 12:24 UTC (5b7e92f) Sent through git (releases/inbox). |
 | `critical-now-b-1126.zip` | 205e07a Sync: 2026-12-12 12:07 UTC | live | Release #576 (byte-checked by the site, sync 5b7e92f) |  | #1126: a task call's dispatch fits GitHub's 10 properties (#1200's critical call was refused at 12); built on Sync: 2026-12-12 12:07 UTC Sent through git (releases/inbox). |
 | `critical-now-1126.zip` | a41d069 Sync: 2026-12-12 11:55 UTC | live | Release #575 (byte-checked by the site, sync 205e07a) |  | #1126: a ticket entering Critical is taken by the PM and its first call starts at once; built on Sync: 2026-12-12 11:55 UTC Sent through git (releases/inbox). |
