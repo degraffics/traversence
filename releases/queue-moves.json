@@ -8181,6 +8181,17 @@
    "build_brief": "Live mirror already carries every Done-when clause; the draft is a verification pass, no behaviour change expected.\napp/lib/UsageMeter.php: LIMIT regex, limitSignal() (seven_day rejected / allowed_warning at or past claude_week_stop_pct), report() reading branch (READING_HOLDS 86400, in-week), pausedWhy(); estimate never stops.\napp/lib/TaskCall.php (line ~412): pausedWhy() gate only; confirm the cost estimate is not consulted elsewhere.\napp/admin/sections.php (~1329): Thresholds & gates keeps 'An estimate only: it never stops anything'.\nTest: the apply session adds a test under tools/ for UsageMeter::pausedWhy (estimate over the stop and no signal means no pause; rejected, warning past stop, and fresh in-week reading past stop each pause; stale or out-of-week reading does not). Follow-up: none.",
    "n": 9896,
    "at": "2026-12-12T00:11:11Z"
+  },
+  {
+   "session": "PM task call (1174-261212001008)",
+   "id": 1174,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/UsageMeter.php, app/lib/TaskCall.php, app/admin/sections.php",
+    "role": "PM task call"
+   },
+   "n": 9897,
+   "at": "2026-12-12T00:11:13Z"
   }
  ],
  "last_n": 9490
