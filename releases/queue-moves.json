@@ -3,14 +3,6 @@
   {
    "session": "PM task call (1185-261212001506)",
    "id": 1185,
-   "scope": "app/lib/VendorDefaultAccount.php",
-   "build_brief": "Code half is live (deliveries/vendor-default-category-21.json: VendorBills::toQuickBooks calls VendorDefaultAccount::vendorAccount first, then the 'Vendor bills post to' setting; createBill gets the chosen account). Left: the sandbox confirmation.\napp/lib/VendorDefaultAccount.php::vendorAccount \u2014 keep the read; once the sandbox Vendor read shows which field exists (Vendor has no documented default-expense field in the QBO API; ExpenseAccountRef/DefaultExpenseAccountRef are guesses), cut FIELDS to the confirmed one, or if none exists return null always and say so in the docblock.\nAdd beside it a new function fieldsSeen(PDO,string): lists the top-level keys of the sandbox Vendor read (names only, no vendor data), so the confirmation is a real read, run only under QuickBooksPay::withEnv sandbox; no money moves (R29).\nFollow-up, not in scope: recording the answer in handoffs/order-management-m1b.md 'Open items after M1b' and the delivery record (repo docs, written by the apply/PM session, not the site zip).\nTests: the apply session adds a tools/ test (mock env returns the mock account; unknown or inactive vendor returns null; FIELDS holds only the confirmed field; fieldsSeen returns key names only) and runs the existing vendor-default-category-21 tests.",
-   "n": 9970,
-   "at": "2026-12-12T00:16:18Z"
-  },
-  {
-   "session": "PM task call (1185-261212001506)",
-   "id": 1185,
    "record": {
     "kind": "files",
     "body": "app/lib/VendorDefaultAccount.php",
@@ -4398,7 +4390,22 @@
    },
    "n": 10369,
    "at": "2026-12-12T11:41:17Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:operations",
+    "what": "One scheduler call: the cron jobs consolidated into a single sequential call that runs each due job in turn and records each run, replacing the separate cPanel cron lines",
+    "why": "Jason, 2026-12-12: 'cron jobs were supposed to be consolidated into a sequential single call'. Live Scheduler::AUTO has 48 separate cron lines; no decision records the consolidation (ADR check 2026-12-12), so his stated direction is the ruling (R20)",
+    "source": "",
+    "goal": "A live harm: scheduled jobs miss runs (Lead scores at :17, #13) and crowd the shared host's process limit (#1155)",
+    "goal_words": "A live harm: scheduled jobs miss runs (Lead scores at :17, #13) and crowd the shared host's process limit (#1155)",
+    "level": "urgent",
+    "done_when": "One cPanel cron line calls the scheduler, which runs every due job in sequence and records each in job_runs; the 48 separate lines are removed with Undo; no job misses a due run over 24 h on live, and #13's Lead scores runs every hour"
+   },
+   "n": 10370,
+   "at": "2026-12-12T11:43:23Z"
   }
  ],
- "last_n": 10369
+ "last_n": 10370
 }
