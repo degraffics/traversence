@@ -4,17 +4,6 @@
    "session": "PM task call (373-261212052002)",
    "id": 373,
    "record": {
-    "kind": "start",
-    "body": "apply batch draft-373 r7",
-    "role": "PM task call"
-   },
-   "n": 10123,
-   "at": "2026-12-12T05:21:29Z"
-  },
-  {
-   "session": "PM task call (373-261212052002)",
-   "id": 373,
-   "record": {
     "kind": "files",
     "body": "app/lib/PmCommand.php, app/lib/ReleaseKind.php, app/lib/ApprovalMatrix.php, tools/pm-command/pm_command_test.php, tools/approval-matrix-tests/matrix.php",
     "role": "PM task call"
@@ -4351,7 +4340,18 @@
    },
    "n": 10522,
    "at": "2026-12-12T16:53:32Z"
+  },
+  {
+   "session": "PM task call (1200-261212164500)",
+   "id": 1200,
+   "record": {
+    "kind": "result",
+    "body": "PASS on what the live read shows. ticket.json: release #584 live 15:41:58Z, byte-checked 4 files vs sync 6f092f6; #579 live 13:15Z. verify-scheduler-1280.txt: switch 'One scheduler call: on' (dispatch run), 'Ready 44 of 47', 'Every job runs from one cron line'; jobs show 'Run by the one scheduler call' with fresh last-run times (fast 2 min, routine 6-45 min, heavy 4 h) so job_runs records them; Lead scores (sales_tick) 'Run by the one scheduler call (routine), last ran 35 minutes ago'. Kept on own lines (not ready/no class): AI worker, Notices of action, Listings pipeline, Plans and renewals, Identity recheck etc. as the Done when allows. NOT SHOWN: the cPanel crontab itself (single scheduler_call line) and removed per-job lines with Undo are only inferred from 'Undo: a line per job'; the 24h no-miss watch moves to live audit. No sandbox check written for #1200. Not shown: staging_carry_tick (1151s vs 300s kill) flagged longer than kill timer; Data cleanup never ran/not set up.",
+    "role": "PM task call"
+   },
+   "n": 10523,
+   "at": "2026-12-12T16:53:48Z"
   }
  ],
- "last_n": 10522
+ "last_n": 10523
 }
