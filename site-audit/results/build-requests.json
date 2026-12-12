@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T00:14:21.360Z",
+ "at": "2026-12-12T00:15:40.210Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -1262,7 +1262,7 @@
    "what": "Unstick task #1155: Alarm: Bluehost stays down",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T23:10:02Z",
+   "offered_utc": "2026-12-12T00:15:01Z",
    "at_utc": "2026-12-11T19:00:30Z"
   },
   {
@@ -10605,7 +10605,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 00:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads is late (due Dec 11, 11:45 PM UTC · last started Dec 11, 11:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4068. Open",
+   "why": "It keeps flapping: raised 13 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 11, 11:45 PM UTC · last started Dec 11, 11:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4068. Opened by",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10675,7 +10675,7 @@
    "item": "Alarm: AI worker keeps flapping",
    "what": "Alarm: AI worker keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 00:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: AI worker is late (due Dec 11, 11:41 PM UTC · last started Dec 11, 11:40 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4067. Opened by the syst",
+   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: AI worker is late (due Dec 11, 11:41 PM UTC · last started Dec 11, 11:40 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4067. Opened by the system; i",
    "source": "The system: an alarm (joblate:ai_worker)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10745,7 +10745,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 11, 11:30 PM UTC · last started Dec 11, 11:15 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4064. Opened by ",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 11, 11:30 PM UTC · last started Dec 11, 11:15 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4064. Opened by the s",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11462,7 +11462,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 00:14 UTC: PM task call (882-261211001215) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -11497,7 +11497,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 00:14 UTC: PM task call (883-261211001244) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -15059,35 +15059,6 @@
    "late": false
   },
   {
-   "id": 1011,
-   "at_utc": "2026-12-10T21:43:05Z",
-   "gauge": "area:records",
-   "build": "",
-   "item": "Drafts: the drafter sees the ticket's why and source, so an alarm ticket's draft knows its alarm (help plan G13)",
-   "what": "Drafts: the drafter sees the ticket's why and source, so an alarm ticket's draft knows its alarm (help plan G13)",
-   "was": "task",
-   "why": "#864 'Alarm: W3 Sources and the place store stays down' carries its alarm key (source 'The system: an alarm (w3:offregion)') and the alarm's state in its why, but DraftCheck::prompt gives the drafter only the title, goal, Done when, scope and brief, so its drafts guessed between pf:nd:sources and w3:offregion and were returned (site-draft-864-r3).",
-   "source": "releases/help-plan.json G13; #628; #864",
-   "owner": "system · Project Manager",
-   "release": "draftcheck-g13-628.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1011-261212000559)",
-   "returned": "Returned to the queue Dec 11, 22:37 UTC: Builder (session_01CXLi5kDAqU1vobMimM3cX6) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "late": false
-  },
-  {
    "id": 1012,
    "at_utc": "2026-12-10T22:05:06Z",
    "gauge": "area:records",
@@ -16015,7 +15986,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 22:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 11, 9:32 PM UTC · last started Dec 11, 9:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4057. Opened by th",
+   "why": "It stays down: open since Dec 11, 22:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 11, 10:17 PM UTC · last started Dec 11, 9:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4057. Opened by t",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -18123,7 +18094,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T23:10:02Z",
+   "offered_utc": "2026-12-12T00:15:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -18402,8 +18373,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1175-261212001244)",
-   "returned": "Returned to the queue Dec 12, 00:11 UTC: PM task call (1175-261212001009) was silent on it.",
+   "session": "PM task call (1175-261212001509)",
+   "returned": "Returned to the queue Dec 12, 00:14 UTC: PM task call (1175-261212001244) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -18590,8 +18561,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1181-261212001243)",
-   "returned": "Returned to the queue Dec 12, 00:11 UTC: PM task call (1181-261212001006) was silent on it.",
+   "session": "PM task call (1181-261212001509)",
+   "returned": "Returned to the queue Dec 12, 00:14 UTC: PM task call (1181-261212001243) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -18710,8 +18681,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1185-261212001248)",
-   "returned": "Returned to the queue Dec 12, 00:12 UTC: PM task call (1185-261212001008) was silent on it.",
+   "session": "PM task call (1185-261212001506)",
+   "returned": "Returned to the queue Dec 12, 00:14 UTC: PM task call (1185-261212001248) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -18739,7 +18710,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1186-261212001434)",
    "returned": "Returned to the queue Dec 12, 00:13 UTC: PM task call (1186-261212001122) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -18747,7 +18718,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8)",
    "design_due": [
     {
      "role": "ui-ux-reviewer",
@@ -19137,6 +19108,24 @@
    "count": 1439,
    "last_day": [
     {
+     "record": 16157,
+     "ticket": 1175,
+     "kind": "incident",
+     "words": "R6: PM task call (1175-261212001244) · task #1175 · 2026-12-12 00:14 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 16151,
+     "ticket": 1181,
+     "kind": "incident",
+     "words": "R6: PM task call (1181-261212001243) · task #1181 · 2026-12-12 00:14 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 16145,
+     "ticket": 1185,
+     "kind": "incident",
+     "words": "R6: PM task call (1185-261212001248) · task #1185 · 2026-12-12 00:14 UTC · claim held after the session ended · evidenc…"
+    },
+    {
      "record": 16138,
      "ticket": 1186,
      "kind": "incident",
@@ -19237,24 +19226,6 @@
      "ticket": 924,
      "kind": "outcome",
      "words": "Task call 924-261212000223: failed · the machinery: the live site could not be read by the job's live read (3 tries ove…"
-    },
-    {
-     "record": 16015,
-     "ticket": 1179,
-     "kind": "incident",
-     "words": "0182: PM task call (1179-261212000508) · task #1179 · 2026-12-12 00:09 UTC · its check failed or it gave no verdict: qu…"
-    },
-    {
-     "record": 16014,
-     "ticket": 1179,
-     "kind": "outcome",
-     "words": "Task call 1179-261212000508: failed · queue.py plan for #1179 was refused three times (\"Main kept moving: the claim did…"
-    },
-    {
-     "record": 16011,
-     "ticket": 994,
-     "kind": "outcome",
-     "words": "Task call 994-261212000146: failed · the machinery: the live site could not be read by the job's live read (3 tries ove…"
     }
    ]
   },
@@ -19282,7 +19253,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7375,
+   "agent": 7396,
    "escalation": 97,
    "substitution": 537,
    "person": 274,
@@ -19396,7 +19367,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 204,
+    "agent": 225,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19486,7 +19457,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7012,
+    "agent": 7033,
     "escalation": 46,
     "substitution": 371,
     "person": 115,
@@ -20040,7 +20011,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 204,
+    "agent": 225,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
