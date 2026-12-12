@@ -542,7 +542,10 @@ export function compare(b1, b2, a, exp = {}, release = '', heldKey = STAGING?.to
     for (const c of f.ba?.canaries || []) if (c !== own && !was.has(c)) block('access', f, `Another account's email shows (check+${c}@)`, '', 'check+' + c + '@');
     if (held.size) { const was0 = heldIn(b.ba?.words ?? b.ba?.text ?? '', held, heldKey); for (const h of heldIn(f.ba?.words ?? f.ba?.text ?? '', held, heldKey)) if (!was0.has(h)) block('access', f, '0066: a name the site holds back shows (held ' + h.slice(0, 8) + ')', '', 'held ' + h.slice(0, 8)); }
     if (refused(f) !== refused(b)) seeVis(f);   // A7: a page that stopped opening, or opens now, changed for its visitors
-    if (refused(f)) continue;
+    // #571 (2026-12-12): refused before and after alike (the same status, the sign-in page both times) is a compared view: its visitor
+    // sees the same refusal, so nothing changed for them; refused differently (a 404 become a 500) changed. Left out of visCompared, it
+    // was listed "(not compared)" and held an admin-only agent release on staging for visitor reviews (Releases::agentGate, A7)
+    if (refused(f)) { if (refused(b)) { visCompared.add(key(f)); if ((b.status || 0) !== (f.status || 0) || !!b.ba?.landed_signin !== !!f.ba?.landed_signin || !!b.error !== !!f.error) seeVis(f); } continue; }
     if (partial) {
       seeVis(f);   // A7: not compared in full: counted as changed
       const n = 1 + ((exp.skips || {})[key(f)] || 0);
