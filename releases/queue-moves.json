@@ -4729,6 +4729,17 @@
    "build_brief": "Tools-only; no site file (TaskCall::held() on the site is right). Cause: call 1126-261212192742 built r5 ($1.92) then send.py refused it: the claim was held by session '#1126 r9', same ticket but not call-named, so checkout.call_ticket (CALL matches only '<id>-<12 digits>') read it as another's.\ncheckout.py::call_ticket: also read a session named '#<id> ...' (e.g. '#1126 r9') as that ticket's id, matching TaskCall::held()'s '#<id> ' prefix reading; CALL stays as is.\ncheckout.py::clashes needs no change: it already skips a claim whose call_ticket equals the caller's. zipcheck.same_ticket calls checkout.call_ticket, so it agrees with no edit (zipcheck.py leaves the scope).\nTest: test_checkout.py adds a case: clashes for a '1126-...' caller vs a '#1126 r9' claim is none; vs '#1127 r1' it clashes; call_ticket('#1126 r9')=='1126', call_ticket('#12x')==''. The applying session writes it. Answer to the draft's question: none blocking.",
    "n": 10907,
    "at": "2026-12-12T20:51:48Z"
+  },
+  {
+   "session": "PM task call (1233-261212205028)",
+   "id": 1233,
+   "record": {
+    "kind": "files",
+    "body": "tools/page-audit/checkout.py, tools/page-audit/test_checkout.py",
+    "role": "PM task call"
+   },
+   "n": 10908,
+   "at": "2026-12-12T20:51:50Z"
   }
  ],
  "last_n": 10885
