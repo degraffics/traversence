@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5kF4gz6wHg9gir7cmf)",
    "id": 1126,
    "record": {
-    "kind": "start",
-    "body": "r2 session (session_01CXLi5kF4gz6wHg9gir7cmf, apply): following r1 (flow-r1-1126.zip, release 572, Planned at 10:39 UTC) to Live, then building r2 (a)-(g) from handoffs/1126-flow-r1/handoff.md and moves 10329/10332.",
-    "role": ""
-   },
-   "n": 10352,
-   "at": "2026-12-12T10:41:10Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kF4gz6wHg9gir7cmf)",
-   "id": 1126,
-   "record": {
     "kind": "question",
     "body": "(a) The real API balance can't be read by the site: Anthropic has no balance endpoint. The Admin API's cost data (/v1/organizations/analytics/cost) gives spend before credits, needs an admin key (sk-ant-admin, read:analytics) the site doesn't hold, and never the promotional or purchased credit left. Needed for (a): 1) the console's figures, entered on Thresholds & gates as a dated reading (promotional credit left and its expiry, purchased credit left, auto-reload on or off), the site then subtracting its own logged spend (ai_call_log, ai_batches) since the reading, as UsageMeter does for the plan; 2) optionally ANTHROPIC_ADMIN_KEY in .env so the spend side is Anthropic's own figure; 3) the reserve floor in dollars and the earmarks (which amounts are set aside for what: the batch's $50 a month, the site's own AI cap $40?). Until then (b)-(g) are built; the floor/earmark trip reads the reading once it exists.",
     "role": ""
@@ -4291,7 +4280,18 @@
    },
    "n": 10751,
    "at": "2026-12-12T19:49:59Z"
+  },
+  {
+   "session": "PM task call (1215-261212194805)",
+   "id": 1215,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 1215-261212194805: done \u00b7 answered \"already set\": #1126 r7 per-kind norms, checked by test_kind_norms.php, with guard:t:367 lifted at move 10574. (cost $0.09) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018336950",
+    "role": "PM task call"
+   },
+   "n": 10752,
+   "at": "2026-12-12T19:50:02Z"
   }
  ],
- "last_n": 10751
+ "last_n": 10752
 }
