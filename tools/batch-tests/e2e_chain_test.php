@@ -323,6 +323,12 @@ $a3 = $mk('E2E r11 #51: its release withdrawn, back to Building');
 $a4 = $mk('E2E r11 #367: a failed verify waits on its help request');
 $setFile([$a1, $a2, $a3, $a4]);
 $pdo->prepare('UPDATE control_gauge_tasks SET review_at = UTC_TIMESTAMP() - INTERVAL 8 HOUR, review_why = ?, offered_at = UTC_TIMESTAMP() - INTERVAL 8 HOUR WHERE id = ?')->execute([$pw, $a1]);
+// the set's own review move of 2026-12-11 left #373 running for its exemption ("not paused: …"): deferredByProving read it and paused it
+// again 4 seconds after r11 lifted it (05:05:02 → 05:05:06 UTC, 2026-12-12)
+$pdo->exec("CREATE TABLE IF NOT EXISTS control_gauge_task_git (n INT UNSIGNED NOT NULL PRIMARY KEY, at DATETIME NOT NULL, task_id INT UNSIGNED NULL, session VARCHAR(80) NOT NULL DEFAULT '', result VARCHAR(400) NOT NULL DEFAULT '') ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+$pdo->prepare("INSERT INTO control_gauge_task_git (n, at, task_id, session, result) VALUES (?, UTC_TIMESTAMP(), ?, 'CEO (session_x)', 'not paused: a release in flight')")->execute([900000 + $a1, $a1]);
+$a0 = $mk('E2E r11: a ticket outside the set, still paused by its review (the set stays in force)');
+$pdo->prepare('UPDATE control_gauge_tasks SET review_at = UTC_TIMESTAMP() - INTERVAL 8 HOUR, review_why = ? WHERE id = ?')->execute([$pw, $a0]);
 // (b) #10: a site draft whose check was questions
 QueueDispatch::record($pdo, $a2, 'Batch (site)', 'result', 'Batch msgbatch_r11 ended: research/ai-results/site-draft-' . $a2 . '.md (1 answer)', 'batch');
 QueueDispatch::record($pdo, $a2, $pm, 'decision', DraftCheck::PREFIX . 'questions — It asks 1 question(s): which file holds A?', 'project-manager');
@@ -343,6 +349,7 @@ $pdo->prepare("INSERT INTO control_ticket_sessions (task_id, session, kind, body
 $sent = []; $dr = QueueDispatch::drain($pdo);
 $c1 = $callOf($a1, 'apply'); $c2 = $callOf($a2, 'apply'); $c3 = $callOf($a3, 'apply'); $c4 = $callOf($a4, 'apply');
 $t('chain r11', '#373: a ticket releases/proving-set.json names is out of the set\'s old review, and the drain starts its apply', count($c1) === 1 && $row($a1)['review_at'] === null, [$dr, $kinds(), TaskCall::start($pdo, $a1, 'apply')]);
+$t('chain r11', '… and is never paused again by the set\'s deferred review (a "not paused: …" move of the set): #373 re-paused 4 seconds after its lift', QueueReview::held($pdo, $row($a1)) === '' && $row($a1)['review_at'] === null, $row($a1)['review_why'] ?? null);
 $t('chain r11', '#10: a draft its check sent back (questions) is set aside for the build brief: the apply starts from the brief', count($c2) === 1 && str_contains((string) ($c2[0]['brief'] ?? ''), 'Set Foo::A to 2') && !str_contains((string) ($c2[0]['brief'] ?? ''), 'apply_draft.py'), [$dr, TaskCall::start($pdo, $a2, 'apply')]);
 $t('chain r11', '#51: back at Building after its release was withdrawn, its brief gets a new apply call', count($c3) === 1, [$dr, TaskCall::start($pdo, $a3, 'apply')]);
 $b4 = (string) ($c4[0]['brief'] ?? '');
