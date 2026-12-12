@@ -84,6 +84,36 @@ NOT_ADD_ONLY = re.compile(r'\b(DROP\s+(TABLE|COLUMN|INDEX|KEY|DATABASE|VIEW|TRIG
                           r'|CREATE\s+(DEFINER\S*\s+)?PROCEDURE|MODIFY\s+(COLUMN\s+)?\w+|CHANGE\s+(COLUMN\s+)?\w+)\b', re.I)
 
 
+MIG_TABLE = re.compile(r'\b(?:ALTER\s+TABLE|CREATE\s+TABLE(?:\s+IF\s+NOT\s+EXISTS)?|INSERT\s+(?:IGNORE\s+)?INTO|REPLACE\s+INTO|UPDATE|DELETE\s+FROM|CREATE\s+(?:UNIQUE\s+)?INDEX\s+\S+\s+ON)\s+`?(\w+)`?(?!\s*\.)', re.I)
+
+
+def moved_tables(mirror):
+    """#1126 r5 (R34): the tables DataMove::GROUPS moves out of the main database (less STAY_MAIN), read from the live mirror's
+    sync-app/admin/DataMove.php; they are reached through Database::t, never by a migration (which runs on the main database)."""
+    src = os.path.join(mirror, 'sync-app', 'admin', 'DataMove.php')
+    if not os.path.exists(src):
+        return set()
+    text = open(src, encoding='utf-8', errors='replace').read()
+    g = re.search(r'const\s+GROUPS\s*=\s*\[(.*?)\n\s*\];', text, re.S)
+    stay = re.search(r'const\s+STAY_MAIN\s*=\s*\[(.*?)\];', text, re.S)
+    body = re.sub(r'/\*.*?\*/', ' ', g.group(1), flags=re.S) if g else ''
+    out = set()
+    for grp in re.findall(r"=>\s*\[\s*'[^']*'\s*,\s*\[(.*?)\]", body, re.S):
+        out |= set(re.findall(r"'(\w+)'", grp))
+    return out - (set(re.findall(r"'(\w+)'", stay.group(1))) if stay else set())
+
+
+def migration_db_problem(sql, moved):
+    """'' or why a migration is refused at PRE-STAGE: it names a table that lives in its group's own database (#1126 r5: release #578's
+    ALTER TABLE ai_jobs ran on the main database, found no ai_jobs and withdrew the release on staging)."""
+    for m in MIG_TABLE.finditer(sql):
+        if m.group(1) in moved:
+            return ('names ' + m.group(1) + ', which lives in its own database (DataMove::GROUPS, Database::t), not the main one a '
+                    'migration runs on (R34). Add it in code, in that table\'s database (as AiClient::hasCached adds ai_jobs.tokens_cached), '
+                    'or find the table\'s database first')
+    return ''
+
+
 def guard(a, name, plan, z):
     stem = name[:-4]
     if os.path.exists(os.path.join(DOCS, 'deliveries', stem + '.json')):
@@ -113,10 +143,14 @@ def guard(a, name, plan, z):
         print('Note: this release draws pages and its release.json names no "done_when" checks: its look checks only that '
               'nothing got worse, not that it does what the ticket asked (queue move 25, part c).')
     removes = plan.get('removes') or []
+    moved = moved_tables(a.mirror) if any(p.startswith('app/migrations/') for p in z.namelist()) else set()
     for p in z.namelist():
         if not (p.startswith('app/migrations/') and p.endswith('.sql')):
             continue
         sql = re.sub(r'--[^\n]*|/\*.*?\*/', ' ', z.read(p).decode('utf-8', 'replace'), flags=re.S)
+        why = migration_db_problem(sql, moved)
+        if why:
+            sys.exit('Refused at PRE-STAGE (nothing was claimed, nothing sent): ' + p + ' ' + why + '.')
         m = NOT_ADD_ONLY.search(sql)
         if m and not removes:
             sys.exit(p + ' isn\'t add-only ("' + m.group(0) + '"): the site\'s "Migrations only add" check fails it. Add a new '
