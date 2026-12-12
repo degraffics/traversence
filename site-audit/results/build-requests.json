@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T12:56:39.383Z",
+ "at": "2026-12-12T13:07:48.420Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -12323,14 +12323,16 @@
    "why": "Jason, 2026-12-12: 'cron jobs were supposed to be consolidated into a sequential single call'. Live Scheduler::AUTO has 48 separate cron lines; no decision records the consolidation (ADR check 2026-12-12), so his stated direction is the ruling (R20)",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "one-scheduler-call-1200.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Live mirror: Dispatcher (measure mode, 3 classes fast/routine/heavy, CLASS_OF) and Scheduler (JOBS, AUTO, sync(), cron lines via CPanel) exist; #744 left toDispatcher/fromDispatcher/run-mode switch-over undone. sales_tick (Lead scores, #13) is in Scheduler::JOBS but NOT in AUTO or Dispatcher::CLASS_OF, so no dispatcher would ever run it: must be added.\n- app/scripts/scheduler_call.php (new): the one cron line (every minute, Scheduler::run('scheduler_call')): calls Dispatcher::tick for fast, then routine, then heavy in turn (heavy returns at once outside the 1-5 am window); each job's job_runs row comes from Dispatcher::start/spawn.\n- Dispatcher.php::tick,dueAt,check: add a combined sequential entry (e.g. callAll) honouring one total budget and the per-class locks; classify sales_tick as routine hourly in CLASS_OF so it runs every hour; check() also flags any JOBS job with no class.\n- Scheduler.php::toDispatcher,fromDispatcher,sync,cronLines: toDispatcher sets mode run and removes the 48 per-job lines via CPanel while saving each line's preset in job_setup for Undo; fromDispatcher restores them from that record; sync() in run mode adds only scheduler_call, never the per-job lines; add scheduler_call and sales_tick to JOBS/AUTO.\n- admin/sections.php (Scheduled tasks section near line 579): a Switch to one scheduler call button (ready only when check() shows every job ready) and its Undo, one confirmed notice.\n- app/ui/faq.md: entry (visitor view: scheduled work runs on time, no change to use).\nKill timers: jobs not ready per check() (staging_carry_tick avg 147s vs Fast 45s kill) stay off the switch or move to a longer class; decide in apply from check()'s live row.\nTests: the apply session adds tools/dispatch-tests/r3.php (sequence, sales_tick hourly, switch/undo round trip with a stub CPanel, no miss over a simulated 24 h, no per-job lines after sync). Follow-up: Preflight site:sched check, left out of this release.",
-   "session": "PM task call (1200-261212125405)",
+   "session": "",
    "returned": "Returned to the queue Dec 12, 12:32 UTC: PM task call (1200-261212123006) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 1200-261212125405 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 1,
@@ -12411,6 +12413,64 @@
    "was": "task",
    "why": "Tripped on #379: its calls together cost $0.89, more than 2× the norm of $0.19 a done ticket. Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
    "source": "The system: a guard rail (guard:t:379, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1204,
+   "at_utc": "2026-12-12T13:02:02Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "Release #578 (Cost and flow: cost per Done by kind and model, prompt caching, the API balance ) withdrew itself: send its fixed build",
+   "what": "Release #578 (Cost and flow: cost per Done by kind and model, prompt caching, the API balance ) withdrew itself: send its fixed build",
+   "was": "task",
+   "why": "Withdrawn by itself: its checks on staging failed (Migrations ran on staging: 2026-12-12_ai_jobs_cache_tokens_1126.sql: Base table or view not found: 1146 Table 'degraff1_stg.ai_jobs' doesn't exist). Nothing on the live site changed; the session that built it sends a fixed build (6 files back to liv Its builder sends a fixed build as a new name (-2) with \"replaces\" (builder-playbook §3). Record: h",
+   "source": "the release watch (#200)",
+   "owner": "a staff member",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1205,
+   "at_utc": "2026-12-12T13:07:22Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a apply call on #1200 cost past its norm",
+   "what": "Guard rail: a apply call on #1200 cost past its norm",
+   "was": "task",
+   "why": "Tripped on #1200: a apply call cost $2.90, more than 2× its kind's norm of $0.26 a done call (call 1200-261212125405). Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
+   "source": "The system: a guard rail (guard:t:1200, decisions/0183 §5)",
    "owner": "",
    "release": "",
    "ticket": "work",
@@ -12820,8 +12880,20 @@
    }
   ],
   "untyped": {
-   "count": 1079,
+   "count": 1075,
    "last_day": [
+    {
+     "record": 17464,
+     "ticket": 1200,
+     "kind": "incident",
+     "words": "0182: PM task call (1200-261212125405) · task #1200 · 2026-12-12 13:07 UTC · its check failed or it gave no verdict: st…"
+    },
+    {
+     "record": 17463,
+     "ticket": 1200,
+     "kind": "outcome",
+     "words": "Task call 1200-261212125405: failed · stopped at its max turns with no RESULT line (cost $2.90) (limit seven_day allowe…"
+    },
     {
      "record": 17455,
      "ticket": 1185,
@@ -12929,18 +13001,6 @@
      "ticket": 218,
      "kind": "incident",
      "words": "0182: ticket #218 · task #218 · 2026-12-12 10:42 UTC · No activity for 12.4 hours at Planning (Priority 3: its stall ti…"
-    },
-    {
-     "record": 17164,
-     "ticket": 1180,
-     "kind": "incident",
-     "words": "R6: PM task call (1180-261211224033) · task #1180 · 2026-12-12 10:42 UTC · silent on its claimed ticket since Dec 11, 2…"
-    },
-    {
-     "record": 17163,
-     "ticket": 1180,
-     "kind": "incident",
-     "words": "0182: ticket #1180 · task #1180 · 2026-12-12 10:42 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -12970,9 +13030,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8052,
+   "agent": 8058,
    "escalation": 102,
-   "substitution": 605,
+   "substitution": 606,
    "person": 303,
    "governance": 143
   },
@@ -13084,9 +13144,9 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 881,
+    "agent": 887,
     "escalation": 5,
-    "substitution": 68,
+    "substitution": 69,
     "person": 29,
     "governance": 20
    }
@@ -13158,7 +13218,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 2,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13182,9 +13242,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7520,
+    "agent": 7525,
     "escalation": 47,
-    "substitution": 425,
+    "substitution": 426,
     "person": 141,
     "governance": 83
    },
@@ -13745,7 +13805,7 @@
    {
     "day": "2026-12-12",
     "role": "Guard rails",
-    "agent": 2,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13754,9 +13814,9 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 712,
+    "agent": 717,
     "escalation": 1,
-    "substitution": 54,
+    "substitution": 55,
     "person": 26,
     "governance": 20
    },
@@ -13789,6 +13849,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1126,
+    "at_utc": "2026-12-12T12:58:34Z",
+    "who": "Builder (session_01CXLi5gjoxjsiyXjcniFLww)",
+    "step": "release",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1126,
     "at_utc": "2026-12-12T12:42:28Z",
@@ -13956,13 +14023,6 @@
     "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
     "step": "result",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 370,
-    "at_utc": "2026-12-12T07:07:21Z",
-    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
-    "step": "result",
-    "role": "System Architect"
    }
   ]
  }
