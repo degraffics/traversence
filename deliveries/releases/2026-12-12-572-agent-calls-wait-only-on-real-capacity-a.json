@@ -1,0 +1,59 @@
+{
+    "id": 572,
+    "title": "Agent calls wait only on real capacity: a call Claude's usage limit stops leaves its ticket Delayed, never failed, and every Delayed call starts by itself in pr",
+    "why": "Ticket #1126, release 1. Jason's ruling of 2026-12-12 ~10:35 UTC (move 10332) replaces part 1: \"I dont want arbitrary numbers holding back work. Work should flow as cheap and as fast as possible always\", so there is no cap on calls running at once and no spend-per-hour limit. His direction of ~10:00 UTC still stands for the rest ( \"there must be a cap on calls running at once and on spend per hour … agents use usage only where needed … a call with no usage available halts that ticket's request and delays it until work can resume, never breaking the system; a delayed ticket never causes other failed tickets, tasks or states\"). Before this release, a call Claude's usage limit stopped mid-call was read as the ticket's failure: it got an incident, a help request nobody answers, and for a verify a rework. Every call ran on one model. The new correction type would also have been refused by Corrections::check, so its tag silently failed and the stop was counted.",
+    "proposals": "",
+    "zip": "flow-r1-1126.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Corrections.php": {
+            "sha": "0c9a39b4d0575b997c8447f970b38e04da3b88de45e8a50f2677b9f00e8d2f53",
+            "size": 25260,
+            "live_was": "6d65e74e4d62fb5f309eba7f5bf21346c0e29df755468f6d5fc73bad3f089295"
+        },
+        "app/lib/TeamRunner.php": {
+            "sha": "03c0d2bafcc9c6e6699e703466d8b6ea903d6294d53f842a7c2d82961150de06",
+            "size": 272326,
+            "live_was": "000b433e4c50cf65fb1f52dad27b3e62829dcc35a97fcec1e7989b8cff7dde39"
+        },
+        "app/lib/Thresholds.php": {
+            "sha": "b45546d2d9aa640303d02e97a27c03a828c0e9830d060a405ac58302654280c0",
+            "size": 44323,
+            "live_was": "45defe4d8c3b642e2cc2ed5743ff591b8a58d7c8de4a450d243d5966dc0e125f"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "d1e663f802d3c32e28f56eee2e222d314fe3d741d6a770ee81ab5c03aeb69b18",
+            "size": 231335,
+            "live_was": "c6aa91e47459df1bed1e0a1e1f7d2bc74cfb9d983b739ab4822df08483a60b7a"
+        },
+        "app/lib/UsageMeter.php": {
+            "sha": "1fe326d0ea4326316235b3833a857e3d00f41476a5a190c77f7992d20898bf5d",
+            "size": 17822,
+            "live_was": "8f52ea3f0a3e98007e5b748c0aacbb5bda7decde5d7eadb23799eaa8fde37a09"
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "b37866571c3682f6e144aa86e4814c31d52d05a1183bee54bcaaaa546b041759",
+            "size": 54216,
+            "live_was": "b86213ee1c21d59bbb2b5aba6142fd4e6a61a8e7d49ce10691a10ec1aeed4828"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T10:39:03+00:00",
+            "by": 0,
+            "msg": "Uploaded flow-r1-1126.zip: 6 files."
+        }
+    ]
+}
