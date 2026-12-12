@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5irjk5qQxPxg2i72dH)",
    "id": 1136,
    "record": {
-    "kind": "start",
-    "body": "#1136 r11 start: the live stall 02:40-04:14 UTC. Causes read live (live-read rows, 04:18-04:30): #373/#374/#379 still under the 2026-12-11 proving review (its words list 10 tickets; the file added them, but held() and the drain read only review_at); #10/#13/#698/#708 refused 'the draft's check was questions/redraft, not a pass' though each has a build brief; failed verifies raise a help request and no rework; #546 passed its CIO review and, with no visitor-facing change, agentGate says publish but the tick only acts on hold/back, so it sits staged and the Design 'changes' is never read.",
-    "role": "build session"
-   },
-   "n": 10079,
-   "at": "2026-12-12T04:24:07Z"
-  },
-  {
-   "session": "Session (session_01CXLi5irjk5qQxPxg2i72dH)",
-   "id": 1136,
-   "record": {
     "kind": "release",
     "body": "chain-r11-1136.zip in main (PR #2272): proving tickets out of the set's old review, a refused draft set aside for the brief, a withdrawn release's ticket gets its next apply, a failed verify starts its rework, a review's 'changes' sends an agent release back (#546). e2e chain live 17/21, build 21/21. Handoff: handoffs/1136-chain-r11/handoff.md",
     "role": "build session"
@@ -4354,7 +4343,18 @@
    "release": "one-scheduler-call-1200-r2.zip",
    "n": 10478,
    "at": "2026-12-12T15:32:50Z"
+  },
+  {
+   "session": "PM task call (1200-261212152524)",
+   "id": 1200,
+   "record": {
+    "kind": "result",
+    "body": "Verify short: the switch stayed off because toDispatcher waited for every job to read ready. r2: Scheduler::autoSwitch() (hourly from sync()) switches on once a job reads ready; jobs not ready keep their own line (job_setup _own:) and the one call skips them until ready, then they move over; a person's Undo stands. r3.php 43/43 (10 new r2 checks; 'refused until every job ready' updated to 'refused while no job ready'), r1 48/48, r2 26/26, hourly_spread 9/9; zip check clean. Not shown by a test: 24 h on live with no missed run (needs the live day after it switches on).",
+    "role": "PM task call"
+   },
+   "n": 10479,
+   "at": "2026-12-12T15:32:52Z"
   }
  ],
- "last_n": 10478
+ "last_n": 10479
 }
