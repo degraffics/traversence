@@ -6,15 +6,15 @@
     "zip": "publish-grant-1136-r9.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-12 02:30:15",
     "staged_at": "2026-12-12 02:30:17",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-12 02:32:22",
+    "live_at": "2026-12-12 02:32:23",
     "files": {
         "app/migrations/2026-12-12_rehold_545.sql": {
             "sha": "cbbede723ae73ebceecd3b779e854474b7707bb88f2769606e87c09d61653998",
@@ -24,7 +24,9 @@
         "app/lib/Releases.php": {
             "sha": "e1bdac50babaf0c2863625795114ddf0698c2bd0a35cf99dd07c5b032d72cdaf",
             "size": 197492,
-            "live_was": "9bcd9aa437f2e2ca12a607ed3f75ed7a2d442b151b94b114f1f67e98931d49a9"
+            "live_was": "9bcd9aa437f2e2ca12a607ed3f75ed7a2d442b151b94b114f1f67e98931d49a9",
+            "existed": true,
+            "old_sha": "9bcd9aa437f2e2ca12a607ed3f75ed7a2d442b151b94b114f1f67e98931d49a9"
         }
     },
     "migrations": [
@@ -32,8 +34,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-12T02:30:18+00:00",
+        "where": "live",
+        "at": "2026-12-12T02:32:26+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,19 +43,9 @@
                 "1 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-12_rehold_545.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -93,6 +85,31 @@
             "at": "2026-12-12T02:30:18+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-12T02:30:20+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-12T02:32:22+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (45 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-12T02:32:22+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-12T02:32:23+00:00",
+            "by": 0,
+            "msg": "Published: 1 files, after its 1 migration ran first (2026-12-12_rehold_545.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-12T02:32:25+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
