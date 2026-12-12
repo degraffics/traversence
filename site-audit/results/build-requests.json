@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T10:20:27.535Z",
+ "at": "2026-12-12T10:38:35.459Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -64,14 +64,6 @@
    "tier": null,
    "offered_utc": "2026-12-12T10:10:01Z",
    "at_utc": "2026-12-04T16:26:07Z"
-  },
-  {
-   "id": 379,
-   "what": "Unstick task #51: Audit cron callers of Access::can() (it returns true with no staff session)",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-12T09:40:02Z",
-   "at_utc": "2026-12-04T17:00:03Z"
   },
   {
    "id": 637,
@@ -5454,16 +5446,16 @@
    "why": "Stalled 8 days at Planning; it needs a goal, Done when, a decision attached (or \"No decision applies\"), someone to have it (Take it). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
    "source": "the Project Manager (stall of task #51)",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "access-cron-379.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Audit: scheduled jobs (Scheduler::JOBS/AUTO) reach Access::can() through Releases::can (StagingPublish publish/rollback, staging_publish_tick/releases_tick), StagingSite::canManage (staging_*_tick), ControlBoard/SystemStart::can (ControlAlarms, control_tick/system_start_tick), Blocks/Operations/Preflight::can. Access.php::can,who: with no staff session on the CLI who() is the Founder, so can() is true; add one explicit CLI-only helper (e.g. Access::cron(label)) that returns [true,''] only when PHP_SAPI==='cli' and records the job's name, never from the web, and keep can() refusing with no staff session off the CLI. Releases.php::can: replace the bare PHP_SAPI cli bypass with it (acts on what a person approved). StagingPublish.php and StagingSite.php::canManage: call it for the job path, canAs for any level-based check. ControlAlarms.php: its ControlBoard/SystemStart::can calls get the same job path. Test: apply session adds tools/access-tests/cron.php: lists each JOBS/AUTO caller of can(), checks the web with no staff login is refused and the CLI job passes. Follow-up: Operations/Preflight/Blocks web callers are already staff-gated; left out.",
    "session": "",
    "returned": "Returned to the queue Dec 12, 09:37 UTC: PM task call (379-261212093502) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -19248,11 +19240,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7830,
+   "agent": 7838,
    "escalation": 97,
-   "substitution": 593,
+   "substitution": 594,
    "person": 297,
-   "governance": 127
+   "governance": 128
   },
   "agent_share": 0.919,
   "days": [
@@ -19362,11 +19354,11 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 659,
+    "agent": 667,
     "escalation": 0,
-    "substitution": 56,
+    "substitution": 57,
     "person": 23,
-    "governance": 4
+    "governance": 5
    }
   ],
   "roles": [
@@ -19452,11 +19444,11 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7467,
+    "agent": 7475,
     "escalation": 46,
-    "substitution": 414,
+    "substitution": 415,
     "person": 135,
-    "governance": 67
+    "governance": 68
    },
    {
     "role": "Release & QA Engineering Lead",
@@ -20006,11 +19998,11 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 659,
+    "agent": 667,
     "escalation": 0,
-    "substitution": 43,
+    "substitution": 44,
     "person": 20,
-    "governance": 4
+    "governance": 5
    },
    {
     "day": "2026-12-12",
@@ -20032,6 +20024,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1126,
+    "at_utc": "2026-12-12T10:24:36Z",
+    "who": "Session (session_01CXLi5iU1GACwTe7ntmZARS)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1136,
     "at_utc": "2026-12-12T09:44:46Z",
@@ -20198,13 +20197,6 @@
     "at_utc": "2026-12-12T06:00:05Z",
     "who": "Session (session_01CXLi5kaD8hEXNPrx1SoMvG)",
     "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1136,
-    "at_utc": "2026-12-12T06:00:05Z",
-    "who": "Session (session_01CXLi5kaD8hEXNPrx1SoMvG)",
-    "step": "release",
     "role": "Project Manager"
    }
   ]
