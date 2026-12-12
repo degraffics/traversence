@@ -1,29 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (51-261212003344)",
-   "id": 51,
-   "record": {
-    "kind": "end",
-    "body": "refused: held by environment e2e failure, see result",
-    "role": "PM task call",
-    "cost_usd": 3.5
-   },
-   "n": 10017,
-   "at": "2026-12-12T00:38:00Z"
-  },
-  {
-   "session": "PM task call (51-261212003344)",
-   "id": 51,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 51-261212003344: refused \u00b7 held: I built the change and its test passes (`tools/access-cron-tests/cron.php`, 11 of 11), but `send.py` refused to send it. Its end-to-end chain test passes 14 of 15 steps. The one failure is `landed`, a `git rev-parse` error inside `test_land.py` in this sandbox. It fails the same way on the unc (cost $0.54) (limit five_hour allowed, resets 2026-12-12T04:20:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48906665015",
-    "role": "PM task call"
-   },
-   "n": 10018,
-   "at": "2026-12-12T00:38:36Z"
-  },
-  {
    "session": "PM task call (1178-261212004007)",
    "id": 1178,
    "record": {
@@ -4379,7 +4356,28 @@
    },
    "n": 10416,
    "at": "2026-12-12T12:39:36Z"
+  },
+  {
+   "id": 1126,
+   "record": {
+    "kind": "incident",
+    "body": "R3a: #1126 was moved to Confirmation when r3 (release #577) went live, but it is a multi-release ticket: r4 (cost) and r5 (gates) of decisions/0183 are not built, so it isn't Done and isn't at Confirmation. Back to Building for r4 (the CEO's brief: reopen with an incident record). Cause: a named release going live moves its ticket on, with no notion of a ticket's later releases (move 10402 named r3's zip). The builder names no release on #1126 until r5.",
+    "role": "Builder",
+    "etype": "wrong-stage",
+    "eby": "Releases live \u2192 stage (r3)"
+   },
+   "session": "Builder (session_01CXLi5gjoxjsiyXjcniFLww)",
+   "n": 10417,
+   "at": "2026-12-12T12:39:49Z"
+  },
+  {
+   "id": 1126,
+   "stage": "building",
+   "note": "r4 build (cost, caching, stage timing) and r5 (gates) still to come; 0183's Building items are not all live",
+   "session": "Builder (session_01CXLi5gjoxjsiyXjcniFLww)",
+   "n": 10418,
+   "at": "2026-12-12T12:39:49Z"
   }
  ],
- "last_n": 10416
+ "last_n": 10418
 }
