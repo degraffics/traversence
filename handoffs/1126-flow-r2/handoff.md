@@ -97,3 +97,51 @@ moves 10329 and 10332 on #1126; this session's start record is move 10352.
   4. A gate failure leads only to rework or to "Escalation done: …".
 
   Add a chain case for each.
+
+## The send (session_01CXLi5mHNdXy2b8WTkhwETY, 2026-12-12 11:12–12:10 UTC)
+- **Why #571 (access-cron-379.zip, #379) sat on staging.** Its before-and-after look passed at 10:53 UTC, but the verdict listed 17
+  visitor views as "(not compared)". Each had been refused before and after alike (the sign-in page, a 404). `compare()` skipped
+  them before marking them compared. `Releases::agentGate` (A7) then held an admin-only change (Access.php, Releases.php::can) for
+  a Design review and a COO review, and no call for them ever started.
+- **Fixed at the cause.** `tools/page-audit/beforeafter.mjs` counts an identical refusal as compared; a different refusal is listed
+  as changed (PR #2296; `tools/piece3-tests/compare-visitor.test.mjs` cases 7–8).
+- **#379's zip resent unchanged** as `access-cron-379-b.zip`, replacing #571 (PR #2298). It became release #573, Live 11:45 UTC,
+  with `visitor_changed: []`, synced 11:46 UTC (`47ad8f3`). A zip named under "replaces" no longer holds its resend at check-out
+  or at the zip check (`checkout.replaced_names`; `test_r14_claims.py::test_replaced_release_claim_never_clashes`).
+- **r2 live.** Release #574 went Live at 11:54 UTC, synced 11:55 UTC (`a41d069`) and was byte-checked; its claims were returned.
+  The backlog's clean ran at 12:00 UTC: open 534 → 352. Unstick went 213 → 43, privacy 19 → 7, and real stayed 302 → 302. 164 tickets
+  were consolidated, 18 retired and 40 kept (a release or draft in flight), in 66 like kinds. Undo:
+  `queue.py undo-review 1126 backlog-1126`.
+- **r2 rebuilt** on #573's `Releases.php::can` and sent (PR #2301). send.py's chain test now copies `sync-app/admin`: lib requires
+  `Access.php` since #573, and without it every pipeline send failed. e2e: 27/27.
+- The chain test needs MariaDB in the container: `apt-get install -y mariadb-server`, `mysqld_safe &`, a user, then
+  `CREATE DATABASE lv_main`; send.py with `DB_HOST=127.0.0.1 DB_DATABASE=lv_main DB_USERNAME=… DB_PASSWORD=…`.
+
+## r3 onward (the CEO's brief to this session, step 2; each a fresh session sized under 200k, R6)
+All of it is already set in **decisions/0183** (the operating model, merged 11:25 UTC): cite its sections, don't re-decide.
+- **r3: money (0183 §4.2–4.4, §5).**
+  - (a) The balance: a migration records Jason's reading (promotional $24.63, expiring 2026-12-27 14:12 UTC; purchased $12.92;
+    auto-reload off; read ~10:15 UTC), with `data_reason` and an Undo. Logged spend since then (`ai_call_log`, `ai_batches`) is
+    subtracted, promotional first. A reading field lets Jason enter a new one in seconds. The floor is a Thresholds setting,
+    default $2. Earmarks are read from each service's allocation (`ai_month_usd`, BatchRun's cap, the Operations/0163 budgets).
+    When they add up to more than the balance, a ticket goes to the CFO lane.
+  - (b) `FlowGuard` (planned in the r2 hand-off above): runaway loop, repeated failure, a call or ticket costing more than 2× its
+    kind's norm, the floor or an earmark reached. A trip pauses only the offender.
+- **r4: cost (0183 §4.6, §9).**
+  - (c) Cost per Done by kind and model step, and the cheapest step that passes.
+  - (d) Prompt caching in `AiClient::post` and `BatchRun`, with a `cache_read_input_tokens` column.
+  - (e) Spend by kind against the allocations, and the daily trend measures (move 10358), on Operations.
+- **r5: gates (0183 §2, §1, §7).**
+  - (f) PRE-STAGE at send: in-scope files only, the Done-when tests pass on live, the chain test and zip check pass. A failure
+    goes back to the same call.
+  - (g) BEFORE stores its expectations with the release; AFTER on live is audited against them.
+  - (h) Terms lock at Plan; only code moves a stage; set, build, review and verify are separate calls; a gate failure leads only
+    to rework or "Escalation done: …".
+
+  Chain cases are needed for each, including an out-of-scope file and a failing Done-when caught pre-stage.
+
+## What the system learned (this send)
+- A refusal the same before and after is a compared view. "Unknown is never none" must not turn a known, unchanged refusal into a
+  change (`compare-visitor.test.mjs`).
+- A resend's replaced release holds nothing against it (`test_r14_claims.py`).
+- The chain test's copy of the site must hold every folder lib requires (`send.py`, `app/admin`).
