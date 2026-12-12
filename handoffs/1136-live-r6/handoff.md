@@ -32,3 +32,23 @@ and the four files. Evidence: live read run 48905334072 (00:29 UTC, `queue-revie
 - A call's silence has two lengths: no start (the run never happened, minutes) and no outcome (the run is slow, its limit). Reading
   only the outcome held tickets for 105 minutes after a switch-off.
 - "Its parent runs" is not "its parent is wanted": exemptions (a release in flight) leak through to children. Name the set, not the state.
+
+## After release 6 (00:47-00:58 UTC)
+
+- #51's call was refused twice more by send.py's e2e chain test, for the environment, not its change: (1) git 2.56.1 on the runner
+  refuses `rev-parse` inside a bare repo found from its folder (safe.bareRepository=explicit): test_land.py now reads it with
+  `--git-dir` (7/17 failed under that setting before, 17/17 after); (2) an apply job had no test database or pytest: pm-task.yml now
+  gives apply calls the MariaDB service and pytest. Its next call, 51-261212005325, ended done (cron.php 15/15, e2e 16/16, zip on main).
+- Done calls on proving tickets: #224 (224-261212002003), #222 (222-261212002002), #51 (51-261212005325).
+- **Open: no proving ticket can reach Done yet.** An agent's release that changes what visitors see waits on staging for the Design
+  reviewer's and its Tier 4 executive's reviews (Jason's ruling, #1014 move 6005; Releases::agentGate). No call kind or agent writes
+  those reviews: #545 (#224) and #546 (#222, the CIO for privacy) have waited since 00:33 UTC. Suggest a change to decisions/0182 §2:
+  a `release-review` task call, started when a release is held for its reviews, acting as the Design reviewer and the named Tier 4
+  executive, recording "Design review of release #N: pass|changes — …" and "Tier 4 review of release #N: pass|changes — …".
+
+## What the system learned (more)
+
+- The pre-send gate (the e2e chain test) must run where the calls run: a check that needs a database and pytest refuses every
+  pipeline-touching apply in a job that has neither. Test the gate in the call's own environment, not only on a builder's bench.
+- Runner tools move under the tests (git 2.56's bare-repo default): a test should state its git context (`--git-dir`), never rely on discovery.
+- The agents' chain ends where no agent acts: a held release's reviews have roles (Design reviewer, Tier 4 executive) but no call.
