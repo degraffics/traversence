@@ -1,0 +1,34 @@
+{
+    "id": 568,
+    "title": "The help-request sweep reads every open request, so #222's, #51's and #379's are answered and their calls start",
+    "why": "Ticket #1136, release 15b. r15 went live at 08:33 UTC (release #567, byte-checked), but no call started by 08:51. The sweep read only the 20 oldest open help requests. Older ones on other tickets (real failures, still open) filled those 20, so the proving tickets' requests never came up. #222 also has a second open request, from its 07:10 call ('send.py's check-out refused because call 222-261212044305 still holds the claim'), and those words weren't read as a held file.",
+    "proposals": "",
+    "zip": "chain-r15b-1136.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TaskCall.php": {
+            "sha": "c6aa91e47459df1bed1e0a1e1f7d2bc74cfb9d983b739ab4822df08483a60b7a",
+            "size": 221237,
+            "live_was": "910717eb1f7f22c65b74b5863570439a6b748a7846af5b3b208c8d4f3d9a44af"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T08:58:14+00:00",
+            "by": 0,
+            "msg": "Uploaded chain-r15b-1136.zip: 1 files."
+        }
+    ]
+}
