@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T04:25:24.773Z",
+ "at": "2026-12-12T04:43:29.577Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -4877,12 +4877,12 @@
    "why": "Wave 3 live check 2026-12-03 (s02 f02, extract-security.md): The revert transaction restores the email and bumps the session version; the forced password reset its comment states is not implemented. Evidence: traverse-3way-sync main sync-storage/api/auth/email/revert.php:61-84.",
    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-revert-php/f02",
    "owner": "system · Project Manager",
-   "release": "email-revert-forced-reset-222.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "building",
    "tier": null,
    "build_brief": "website/api/auth/email/revert.php (live still lacks the reset; line 61-84 comment promises it): before Database::transaction compute $locked = Auth::hashPassword(bin2hex(random_bytes(32))) (valid hash of a never-stored secret; bcrypt outside row locks); inside the transaction, after the collision check, set users.password_hash=:hash in the existing users UPDATE (single row, data_reason: owner reported takeover via revert link), keeping Auth::bumpSessionVersion; do not set is_suspended. Update the stale comment and the success message to say to use Forgot password at the restored address. Recovery stays the existing Auth::requestPasswordReset/resetPassword flow (no schema change, option A; B's must_reset flag needs a migration and login changes, a follow-up only if Jason wants it). Keep #227's collision guard intact (build on the live file). app/ui/faq.md: add/update the email-revert entry (visitor view: old password stops working, reset via Forgot password; check faq.php anchors first). Earlier draft: research/ai-results/ready/fix-security-revert-php/f02 (answers its question: choose A, no new setting). Test the apply session adds: tools test email-revert-forced-reset (from the f02 draft) asserting password_hash changes, password_verify of old password fails, session bumped, conflict path leaves hash untouched.",
-   "session": "",
+   "session": "PM task call (222-261212044305)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -10596,7 +10596,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 12, 3:00 AM UTC · last started Dec 12, 2:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4089. Opened by t",
+   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 12, 3:00 AM UTC · last started Dec 12, 2:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4089. Opened by t",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10701,7 +10701,7 @@
    "item": "Alarm: Businesses' domains keeps flapping",
    "what": "Alarm: Businesses' domains keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Businesses' domains is late (due Dec 12, 2:15 AM UTC · last started Dec 12, 2:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4079. Opened by the s",
+   "why": "It stays down: open since Dec 12, 04:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Businesses' domains is late (due Dec 12, 4:15 AM UTC · last started Dec 12, 4:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4091. Opened by ",
    "source": "The system: an alarm (joblate:domains_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10736,7 +10736,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 13 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 12, 3:45 AM UTC · last started Dec 12, 3:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4090. Opened by the sys",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 12, 3:45 AM UTC · last started Dec 12, 3:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4090. Opened by the sys",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10960,7 +10960,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 12, 3:00 AM UTC · last started Dec 12, 2:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4088. Opened by t",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 12, 3:00 AM UTC · last started Dec 12, 2:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4088. Opened by t",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11072,7 +11072,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 12, 2:15 AM UTC · last started Dec 12, 2:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4082. Opened by the s",
+   "why": "It stays down: open since Dec 12, 04:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 12, 4:15 AM UTC · last started Dec 12, 4:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4094. Opened by ",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -16085,7 +16085,7 @@
    "item": "Alarm: Lead scores keeps flapping",
    "what": "Alarm: Lead scores keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Lead scores is late (due Dec 11, 10:17 PM UTC · last started Dec 11, 9:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4059. Opened by the system; i",
+   "why": "It stays down: open since Dec 12, 04:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Lead scores is late (due Dec 12, 4:17 AM UTC · last started Dec 12, 3:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4093. Opened by the syst",
    "source": "The system: an alarm (joblate:sales_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -18189,7 +18189,7 @@
    "item": "Alarm: Suggested journeys (job) keeps flapping",
    "what": "Alarm: Suggested journeys (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Suggested journeys is late (due Dec 11, 11:17 PM UTC · last started Dec 11, 10:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4065. Opened by the s",
+   "why": "It stays down: open since Dec 12, 04:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Suggested journeys is late (due Dec 12, 4:17 AM UTC · last started Dec 12, 3:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4092. Opened by t",
    "source": "The system: an alarm (joblate:journeys_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -19244,8 +19244,68 @@
    }
   ],
   "untyped": {
-   "count": 1056,
+   "count": 1066,
    "last_day": [
+    {
+     "record": 16506,
+     "ticket": 1132,
+     "kind": "incident",
+     "words": "0182: ticket #1132 · task #1132 · 2026-12-12 04:40 UTC · No activity for 13.4 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 16505,
+     "ticket": 1128,
+     "kind": "incident",
+     "words": "0182: ticket #1128 · task #1128 · 2026-12-12 04:40 UTC · No activity for 13.5 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 16504,
+     "ticket": 6,
+     "kind": "incident",
+     "words": "0182: ticket #6 · task #6 · 2026-12-12 04:40 UTC · No activity for 13.2 hours at Building (Priority 3: its stall time i…"
+    },
+    {
+     "record": 16503,
+     "ticket": 1110,
+     "kind": "incident",
+     "words": "0182: ticket #1110 · task #1110 · 2026-12-12 04:40 UTC · No activity for 13.5 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 16502,
+     "ticket": 1109,
+     "kind": "incident",
+     "words": "0182: ticket #1109 · task #1109 · 2026-12-12 04:40 UTC · No activity for 13.5 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 16498,
+     "ticket": 1076,
+     "kind": "incident",
+     "words": "0182: ticket #1076 · task #1076 · 2026-12-12 04:30 UTC · No activity for 13.4 hours at Building (Priority 4: its stall …"
+    },
+    {
+     "record": 16497,
+     "ticket": 1074,
+     "kind": "incident",
+     "words": "0182: ticket #1074 · task #1074 · 2026-12-12 04:30 UTC · No activity for 13.4 hours at Building (Priority 4: its stall …"
+    },
+    {
+     "record": 16496,
+     "ticket": 1069,
+     "kind": "incident",
+     "words": "0182: ticket #1069 · task #1069 · 2026-12-12 04:30 UTC · No activity for 13.4 hours at Building (Priority 4: its stall …"
+    },
+    {
+     "record": 16495,
+     "ticket": 1067,
+     "kind": "incident",
+     "words": "0182: ticket #1067 · task #1067 · 2026-12-12 04:30 UTC · No activity for 13.4 hours at Building (Priority 4: its stall …"
+    },
+    {
+     "record": 16494,
+     "ticket": 1066,
+     "kind": "incident",
+     "words": "0182: ticket #1066 · task #1066 · 2026-12-12 04:30 UTC · No activity for 13.4 hours at Planning (Priority 4: its stall …"
+    },
     {
      "record": 16493,
      "ticket": 774,
@@ -19305,66 +19365,6 @@
      "ticket": 1087,
      "kind": "incident",
      "words": "0182: ticket #1087 · task #1087 · 2026-12-12 04:10 UTC · No activity for 13.4 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16481,
-     "ticket": 1143,
-     "kind": "incident",
-     "words": "0182: ticket #1143 · task #1143 · 2026-12-12 04:10 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16480,
-     "ticket": 1085,
-     "kind": "incident",
-     "words": "0182: ticket #1085 · task #1085 · 2026-12-12 04:10 UTC · No activity for 13.4 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16479,
-     "ticket": 1081,
-     "kind": "incident",
-     "words": "0182: ticket #1081 · task #1081 · 2026-12-12 04:10 UTC · No activity for 13.4 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16478,
-     "ticket": 1072,
-     "kind": "incident",
-     "words": "0182: ticket #1072 · task #1072 · 2026-12-12 04:10 UTC · No activity for 13.4 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16477,
-     "ticket": 1061,
-     "kind": "incident",
-     "words": "0182: ticket #1061 · task #1061 · 2026-12-12 04:05 UTC · No activity for 13.3 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16476,
-     "ticket": 1059,
-     "kind": "incident",
-     "words": "0182: ticket #1059 · task #1059 · 2026-12-12 04:05 UTC · No activity for 13.3 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16475,
-     "ticket": 1058,
-     "kind": "incident",
-     "words": "0182: ticket #1058 · task #1058 · 2026-12-12 04:05 UTC · No activity for 13.3 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16474,
-     "ticket": 1057,
-     "kind": "incident",
-     "words": "0182: ticket #1057 · task #1057 · 2026-12-12 04:05 UTC · No activity for 13.3 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16473,
-     "ticket": 46,
-     "kind": "incident",
-     "words": "0182: ticket #46 · task #46 · 2026-12-12 04:00 UTC · No activity for 13.2 hours at Building (Priority 3: its stall time…"
-    },
-    {
-     "record": 16472,
-     "ticket": 47,
-     "kind": "incident",
-     "words": "0182: ticket #47 · task #47 · 2026-12-12 04:00 UTC · No activity for 5.4 hours at Building (Priority 2: its stall time …"
     }
    ]
   },
@@ -19392,9 +19392,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7527,
+   "agent": 7531,
    "escalation": 97,
-   "substitution": 557,
+   "substitution": 558,
    "person": 281,
    "governance": 126
   },
@@ -19506,9 +19506,9 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 356,
+    "agent": 360,
     "escalation": 0,
-    "substitution": 20,
+    "substitution": 21,
     "person": 7,
     "governance": 3
    }
@@ -19596,9 +19596,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7164,
+    "agent": 7168,
     "escalation": 46,
-    "substitution": 388,
+    "substitution": 389,
     "person": 122,
     "governance": 66
    },
@@ -20150,9 +20150,9 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 356,
+    "agent": 360,
     "escalation": 0,
-    "substitution": 17,
+    "substitution": 18,
     "person": 7,
     "governance": 3
    },
@@ -20176,6 +20176,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1136,
+    "at_utc": "2026-12-12T04:35:29Z",
+    "who": "Session (session_01CXLi5irjk5qQxPxg2i72dH)",
+    "step": "release",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1136,
     "at_utc": "2026-12-12T03:22:59Z",
@@ -20343,13 +20350,6 @@
     "who": "Release & QA Engineering Lead (session_01CXLi5kx5GwWNJFGkkXKxsZ)",
     "step": "result",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 1136,
-    "at_utc": "2026-12-11T21:44:31Z",
-    "who": "Build session · #1136 r4 (session_01CXLi5kx5GwWNJFGkkXKxsZ)",
-    "step": "decision",
-    "role": "Project Manager"
    }
   ]
  }
