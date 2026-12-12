@@ -51,9 +51,15 @@
    "session": "session_01CXLi5mAMD7Z36kpu4dXUiA",
    "why": "#1126 \u00b7 #1126: a ticket entering Critical is taken by the PM and its first call starts at once",
    "since": "2026-12-12T11:52:53Z",
-   "expires": "2026-12-12T15:52:53Z",
+   "expires": "2026-12-12T15:59:03Z",
    "release": "critical-now-1126.zip",
-   "callers": {}
+   "callers": {
+    "set": [
+     "app/lib/GaugeTasks.php",
+     "app/lib/QueueReview.php",
+     "app/lib/SystemTickets.php"
+    ]
+   }
   },
   {
    "path": "app/lib/TaskCall.php",
@@ -62,7 +68,22 @@
    "session": "session_01CXLi5mAMD7Z36kpu4dXUiA",
    "why": "#1126 \u00b7 #1126: a ticket entering Critical is taken by the PM and its first call starts at once",
    "since": "2026-12-12T11:52:53Z",
-   "expires": "2026-12-12T15:52:53Z",
+   "expires": "2026-12-12T15:59:03Z",
+   "release": "critical-now-1126.zip",
+   "callers": {
+    "forStall": [
+     "app/lib/TeamRunner.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/QueueDispatch.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5mAMD7Z36kpu4dXUiA",
+   "why": "release critical-now-1126.zip",
+   "since": "2026-12-12T11:59:03Z",
+   "expires": "2026-12-12T15:59:03Z",
    "release": "critical-now-1126.zip",
    "callers": {}
   }
