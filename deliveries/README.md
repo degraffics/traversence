@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `scoped-pass-372.zip` | 3336a54 Sync: 2026-12-12 19:37 UTC | pending |  | `app/lib/Dispatcher.php`, `app/lib/Scheduler.php`, `app/lib/TaskCall.php`, `app/scripts/staging_scope_tick.php` | #372's rework on #1126: the heavy nightly pass's scoped stand-in, run at once for Confirm (0183 §6); built on Sync: 2026-12-12T19:37:09+00:00 Sent through git (releases/inbox). |
 | `escalation-runs-1126.zip` | eaaa994 Sync: 2026-12-12 19:08 UTC | pending |  | `app/lib/QueueReview.php`, `app/lib/TaskCall.php` | #1126 r9: a guard's cause ticket on a proving ticket is never held by the proving-set review (move 10599); built on Sync: 2026-12-12 19:08 UTC Sent through git (releases/inbox). |
 | `guard-sweep-1126.zip` | 8af5219 Sync: 2026-12-12 18:33 UTC | live | Release #590 (byte-checked by the site, sync eaaa994) |  | #1126 r8: guard pauses re-measured at the start, on a release's Live event and on the drain; built on Sync: 2026-12-12 18:33 UTC Sent through git (releases/inbox). |
 | `kind-norms-1126.zip` | 6ed2b07 Sync: 2026-12-12 18:17 UTC | live | Release #589 (byte-checked by the site, sync 8af5219) |  | #1126 r7: the ticket-cost guard measures each call against its kind's norm (seeded from TaskCall::KINDS) and the sweep lifts pauses no longer over; built on Sync: 2026-12-12 18:17 UTC (6ed2b07) Sent through git (releases/inbox). |
