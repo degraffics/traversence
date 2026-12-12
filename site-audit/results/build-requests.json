@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T20:15:23.461Z",
+ "at": "2026-12-12T20:16:36.183Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -5117,7 +5117,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "StagingSync.php (43 KB) changes in passTable and ensure only.\n1. passTable: the key join already has COLLATE utf8mb4_unicode_ci, but the WHERE 'b.lh <> hashSql(...)' compares stg_base.lh (table collation) with an MD5/CONCAT_WS expression (connection collation): the illegal mix. Write it as b.lh COLLATE utf8mb4_unicode_ci <> (hashSql) COLLATE utf8mb4_unicode_ci. Also COLLATE both sides of 'b.tbl = $tn' in the two queries (the join and the removed-rows query).\n2. ensure: after the CREATE TABLEs, once per realm read information_schema.COLUMNS for string columns of stg_base, stg_changes, stg_conflicts, pub_journal in the staging schema; if any COLLATION_NAME is not utf8mb4_unicode_ci, run ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci (safe twice, no data change); guard with the existing $done flag.\nAnswers to the draft's questions: the existing test is tools/staging-tests/collation.php (a source check, no database); the apply session extends it in place, adding checks for the lh and tbl COLLATE forms and for the ensure guard (information_schema + CONVERT TO), keeping its current checks. No other file; the check covering mixed collations is that test, run on each build. Alarm 2061 clears on the next good nightly run (no site change). Follow-up: other StagingSync comparisons of stg_* columns with live expressions, if any fail, get their own ticket.",
-   "session": "PM task call (367-261212201012)",
+   "session": "PM task call (367-261212201614)",
    "returned": "Returned to the queue Dec 12, 04:48 UTC: PM task call (367-261212044505) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -13781,8 +13781,14 @@
    }
   ],
   "untyped": {
-   "count": 509,
+   "count": 510,
    "last_day": [
+    {
+     "record": 18372,
+     "ticket": 367,
+     "kind": "outcome",
+     "words": "Task call 367-261212201012: failed · Alarm \"Staging: the nightly full pass: its run never finished\" is still open on li…"
+    },
     {
      "record": 18370,
      "ticket": 1136,
@@ -13896,12 +13902,6 @@
      "ticket": 1211,
      "kind": "incident",
      "words": "R6: PM task call (1211-261212195509) · task #1211 · 2026-12-12 19:57 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18226,
-     "ticket": 1226,
-     "kind": "incident",
-     "words": "R6: PM task call (1226-261212195510) · task #1226 · 2026-12-12 19:57 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -13931,7 +13931,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8586,
+   "agent": 8589,
    "escalation": 105,
    "substitution": 628,
    "person": 320,
@@ -14045,7 +14045,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1415,
+    "agent": 1418,
     "escalation": 8,
     "substitution": 91,
     "person": 46,
@@ -14143,7 +14143,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 8008,
+    "agent": 8011,
     "escalation": 50,
     "substitution": 443,
     "person": 157,
@@ -14715,7 +14715,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 1200,
+    "agent": 1203,
     "escalation": 4,
     "substitution": 72,
     "person": 42,
