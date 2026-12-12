@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "ADR manager (session_01CXLi5jybmEpNVFzRx9Dw9L)",
-   "id": 1126,
-   "record": {
-    "kind": "end",
-    "body": "Done: decisions/0183 (the operating model) is in main (PR #2297, 9497405). Marked 'Replaced by 0183 \u00a7x (2026-12-12)' in their own files: 0182's gate_calls_running_max note, Settled 2's $10 an hour, \u00a72.5 Confirm; 0180's one release slot a day; 0181's batch $5 a submit / $15 a day; 0179 rule 2's before-and-after (closing note); the A0 hand-off's 75% stop. CLAUDE.md R3a/R6/R20 and README point to 0183. Open: faq.md in this repo has no 75% line (the shipped app/ui/faq.md entry and UsageMeter's 75 comment and fallback go with #1126's code); #1136 move 9285's text wasn't found in main's queue history, cited as given; decisions/index.md waits for its generator.",
-    "role": "ADR manager"
-   },
-   "n": 10362,
-   "at": "2026-12-12T11:25:38Z"
-  },
-  {
-   "session": "ADR manager (session_01CXLi5jybmEpNVFzRx9Dw9L)",
    "what": "Decision 0183, the operating model: the system map, the four stage gates, flow and money, guard rails, claims, escalation, learning and measures, written from Jason's rulings; and the ADR sweep marking every conflicting older rule 'Replaced by 0183'",
    "take": true,
    "n": 10363,
@@ -4284,7 +4273,18 @@
    "release": "guard-cost-norm-1201.zip",
    "n": 10761,
    "at": "2026-12-12T19:51:26Z"
+  },
+  {
+   "session": "PM task call (1201-261212194802)",
+   "id": 1201,
+   "record": {
+    "kind": "result",
+    "body": "Cause: #1126's $0.47 trip was the ticket-cost guard judging calls against a cheap measured median ($0.21, below the kind's TaskCall::KINDS seed), with each call's own record inside its norm, and every call in NORM_DAYS counted even after a lifted pause; onOutcome's single-call check measured differently. Fix: costNorm floored by the seed; normWithout (own record left out, seed floor) used by ticketOver and onOutcome; ticketOver counts only calls since the last 'Guard rail lifted'; ticketWhy names the dearest call and its norm. Tests: tools/guard-tests/test_kind_norms.php all passed (new #1201 cases: $0.47 vs $0.21 measured is within 2x$7.50; a $16 outlier still trips; old calls before a lift don't count; updated the collect $0.60 case to the $3.50 seed floor); test_guard_sweep_r8.php all passed; test_escalation_runs_r9.php needs MariaDB, not run. Live check of #1126's records left to the verify call.",
+    "role": "PM task call"
+   },
+   "n": 10762,
+   "at": "2026-12-12T19:51:28Z"
   }
  ],
- "last_n": 10761
+ "last_n": 10762
 }
