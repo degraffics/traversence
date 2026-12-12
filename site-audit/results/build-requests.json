@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T17:43:36.303Z",
+ "at": "2026-12-12T17:48:14.110Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -1280,11 +1280,9 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "Task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task\nWhy: W1 run #2148 (2026-11-24): foursquare_bulk failed on one 503 after an hour of loading, loads-reply makes a resent batch harmless (source: scope doc 2026-11-24 · note: Foursquare run #2148 · docs: W1 run #2148: handoffs/control-board-2026-11-24.md, handoffs/loads-reply.md)\nGoal: A batch answered 503 retries after a pause\nIn scope: W1 loads\nDone when: No whole-task failure from one 503",
-   "session": "",
+   "session": "PM task call (10-261212174635)",
    "returned": "Returned to the queue Dec 12, 07:14 UTC: PM task call (10-261212071225) was silent on it.",
-   "help": [
-    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 10-261212071225 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
-   ],
+   "help": [],
    "lane": "",
    "ready": false,
    "priority": 2,
@@ -1373,11 +1371,9 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "app/lib/Scheduler.php (whole file fits): JOBS: move 13 of 16 'hourly' (:17) jobs; sales_tick, work_orders_tick, got_it_tick stay hourly; daily_report stays hourly2 (:02). qb_orders, services, heritage -> hourly3 (:07); listing_messages, journeys, page_read -> hourly4 (:27); vectors, landmark_photos, like_watch -> hourly5 (:37); moments, vault_digest, audit_clock -> hourly6 (:47); frontier -> hourly7 (:52). No preset over 3 jobs.\nPRESETS: add hourly3..hourly7 beside hourly and hourly2.\nPACED: add moved jobs that have cPanel lines (not page_read_tick, vectors_tick) so keepPace() re-times existing :17 lines; a person's changed/removed line still stands; sync() PACED loop and offsetStaging unchanged.\nAnswers: (1) 13 moved is right (16-3). (2) The test is a tools/ file, not in scope: the apply session adds tools/ test (PHP 8.0-safe text read of JOBS/PRESETS/PACED): every job's preset exists, no preset holds over 3 jobs, PACED jobs are in JOBS, the three stayers are hourly.\nFollow-up: none.",
-   "session": "",
+   "session": "PM task call (13-261212174745)",
    "returned": "Returned to the queue Dec 12, 04:57 UTC: PM task call (13-261212045502) was silent on it.",
-   "help": [
-    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 13-261212071002 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
-   ],
+   "help": [],
    "lane": "",
    "ready": false,
    "priority": 3,
@@ -5128,13 +5124,13 @@
    "why": "Jason, 2026-12-04 ~16:35 UTC: 'queue needs a way to move completed work out and show each phase by group, plus the tables should be sortable like how I've asked all tables to function.' Done tickets (Confirmed/Live) move to a Done view, out of the working list. The list is grouped by phase (Planning, Building, Implementation, Confirmation, plus Waiting on approval and Stuck), each group folding wi",
    "source": "",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "t370-queue-groups.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Two files; live list already is per-group folds (config/wq 'list' in tools.php passes the query through to tv_cb_wq_list, so no third file). control-console.php: replace const TV_WQ_SECTIONS (just above tv_cb_wq_v12, a constant: replace it in place with tv_cb_wq_sections' edit) with groups needs, planning, building, implementation, confirmation, stuck, done (done last, no '7 days' wording; same [name,say,open,ageCol] tuples). tv_cb_wq_trow: section = closed->done, hold/stale->stuck, Tier 5 waiting->needs, else the stage group by position in GaugeTasks::STAGES (work/audit/resolution map by index; GaugeTasks::HOLD='hold'); rows gain raw sort values (id,title,stage index,role,area,age,due). tv_cb_wq_sections: array_fill_keys follows the new keys; done sorts by close time; others by existing rank. tv_cb_wq_list: whitelisted sort and dir (asc/desc) applied by stable usort after the filter, before paging; sec=counts keeps counting per group, done included, all groups return a count. tv_cb_wq_tables: each fold summary shows its count. admin-control.js: wqtQ sends sort/dir from sec._wqt; wqtRow/wqtInit header cells become buttons with aria-sort that toggle and reload that group; a sort select on cards at 390; wqtLoad/WQ_EMPTY gain the new keys; wqtCounts fills each group's count. Test the apply session adds: tools/queue-table-tests/groups.php (groups, done leaves working list, count per group, every column sorts asc/desc, bad sort key ignored); check at 1280 and 390. Draft questions: HOLD='hold' confirmed (lib/GaugeTasks.php:482,505); GaugeTasks::stageName exists and trow calls it; tools.php passes q unchanged (confirmed). Answer to the whole-function question: yes, whole-function replacement of the four PHP functions as named. Follow-up, not this release: sorting across groups at once.",
-   "session": "PM task call (370-261212174238)",
-   "returned": "Returned to the queue Dec 12, 07:10 UTC: PM task call (370-261212070721) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 17:46 UTC: PM task call (370-261212174238) was silent on it.",
    "help": [],
    "lane": "",
    "ready": false,
@@ -13464,8 +13460,14 @@
    }
   ],
   "untyped": {
-   "count": 673,
+   "count": 674,
    "last_day": [
+    {
+     "record": 17688,
+     "ticket": 370,
+     "kind": "incident",
+     "words": "R6: PM task call (370-261212174238) · task #370 · 2026-12-12 17:46 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 17678,
      "ticket": 370,
@@ -13579,12 +13581,6 @@
      "ticket": 367,
      "kind": "incident",
      "words": "0182: ticket #367 · task #367 · 2026-12-12 15:15 UTC · No activity for 4.6 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 17529,
-     "ticket": 10,
-     "kind": "incident",
-     "words": "0182: ticket #10 · task #10 · 2026-12-12 15:15 UTC · No activity for 4.6 hours at Confirmation (Priority 2: its stall t…"
     }
    ]
   },
@@ -13614,9 +13610,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8178,
+   "agent": 8187,
    "escalation": 102,
-   "substitution": 621,
+   "substitution": 623,
    "person": 310,
    "governance": 144
   },
@@ -13728,9 +13724,9 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1007,
+    "agent": 1016,
     "escalation": 5,
-    "substitution": 84,
+    "substitution": 86,
     "person": 36,
     "governance": 21
    }
@@ -13826,7 +13822,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7636,
+    "agent": 7645,
     "escalation": 47,
     "substitution": 440,
     "person": 148,
@@ -13852,7 +13848,7 @@
     "role": "System Architect",
     "agent": 0,
     "escalation": 23,
-    "substitution": 36,
+    "substitution": 38,
     "person": 10,
     "governance": 8
    },
@@ -14398,7 +14394,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 828,
+    "agent": 837,
     "escalation": 1,
     "substitution": 69,
     "person": 33,
@@ -14418,7 +14414,7 @@
     "role": "System Architect",
     "agent": 0,
     "escalation": 3,
-    "substitution": 6,
+    "substitution": 8,
     "person": 1,
     "governance": 0
    },
@@ -14433,6 +14429,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 13,
+    "at_utc": "2026-12-12T17:47:45Z",
+    "who": "Escalation (session_01CXLi5hY4ZaFVmBgS7HfqDe)",
+    "step": "result",
+    "role": "System Architect"
+   },
+   {
+    "ticket": 10,
+    "at_utc": "2026-12-12T17:46:35Z",
+    "who": "Escalation (session_01CXLi5hY4ZaFVmBgS7HfqDe)",
+    "step": "result",
+    "role": "System Architect"
+   },
    {
     "ticket": 237,
     "at_utc": "2026-12-12T17:37:57Z",
@@ -14592,20 +14602,6 @@
     "at_utc": "2026-12-12T12:01:05Z",
     "who": "Session (session_01CXLi5mAMD7Z36kpu4dXUiA)",
     "step": "release",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 379,
-    "at_utc": "2026-12-12T11:30:43Z",
-    "who": "Session (session_01CXLi5mHNdXy2b8WTkhwETY)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1126,
-    "at_utc": "2026-12-12T11:30:43Z",
-    "who": "Session (session_01CXLi5mHNdXy2b8WTkhwETY)",
-    "step": "decision",
     "role": "Project Manager"
    }
   ]
