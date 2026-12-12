@@ -1,12 +1,12 @@
 {
- "at": "2026-12-12T18:05:31.541Z",
+ "at": "2026-12-12T18:45:25.761Z",
  "ready_to_run": [
   {
    "id": 1216,
    "what": "Alarm: Bluehost stays down",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T17:40:07Z",
+   "offered_utc": "2026-12-12T18:45:02Z",
    "at_utc": "2026-12-12T16:35:02Z"
   },
   {
@@ -974,7 +974,7 @@
    "what": "Agent calls used efficiently: thinking-only steps batched together, tool steps grouped per session, a running cap from the real usage reading",
    "owner": "system · System Architect",
    "tier": 2,
-   "offered_utc": "2026-12-12T17:40:07Z",
+   "offered_utc": "2026-12-12T18:45:02Z",
    "at_utc": "2026-12-11T14:32:49Z"
   },
   {
@@ -1650,7 +1650,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 18:45 UTC: PM task call (28-261211184141) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -2427,7 +2427,7 @@
    "tier": null,
    "build_brief": "location-scope.js (style string l.248-255): .tv-pbox:focus-within gets outline:2px solid var(--tv-focus,#C85A17) offset 1px (input keeps outline:none, pill carries the ring); placeholder #8A7355 -> var(--tv-meta,#6B5A43); l.518 text-[#8A7355] -> text-[#6B5A43]. theme-tokens.php (tv_theme_tokens): --tv-meta/--tv-link/--tv-focus and a light :focus-visible exist; add one rule mapping leftover [class*='text-[#8A7355]'] to var(--tv-meta) and a :focus-visible ring in --tv-focus-dark on umber surfaces. header.php (.tvs-go,.tvs-peekb,.tvs-more,.tvs-gmap span,.tvs-link,.tvs-call): text uses of #B45309 -> var(--tv-link,#92400E) (5.6:1); icon colours stay. gallery-ui.php (4 uses), location-modal.php (2), hub/build.php (3): #8A7355 text -> var(--tv-meta). Answer to draft: the '›' is the #B45309 text glyph in header .tvs-* rules; the modal's &rsaquo; inherits cream on umber, no change. Apply session adds tools/page-audit test checking no #8A7355 text colour and a focus rule on .tv-pbox in these files. Follow-up (not this release): ~177 text-[#8A7355] uses in admin pages and other js/ files (the theme-tokens rule covers them meanwhile).",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 18:42 UTC: PM task call (85-261211184001) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 85-261211184001 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -5720,7 +5720,7 @@
    "tier": 3,
    "build_brief": "Files: app/lib/Scheduler.php::JOBS,AUTO (add a KIND map: each job internal or outside, with outside jobs carrying limit and pace text; a function kinds() the Scheduled tasks page and tests read); app/lib/Dispatcher.php::wake,CLASS_OF (wake(releases_tick) callable by events; add a wake for every internal job a ping can reach); app/lib/BeforeAfter.php::advance,tickPace (verdict read from main publishes on pass or withdraws on block now; wakes releases_tick when a verdict is committed); app/lib/Releases.php::tick,checkedByAdvocates (timer stays the fallback only; unchanged outcome); website/api/releases-pull.php (the ping: the 60 s \"too soon\" 429 refuses a verdict ping that follows a build ping, so a verdict is never refused, only a repeat build look; wake the dispatcher); app/scripts/releases_tick.php (comment/early-exit unchanged, runs as fallback). Outside jobs (GitHub, cPanel, QuickBooks, NWS, AZ511, Wikimedia, openrouteservice, Supabase) documented in KIND with their limit and pace; none changed beyond that. Test the apply session adds: tools/piece3-tests/ verdict-on-main test: a pass verdict publishes and a block withdraws within 60 s of the ping even right after a build ping; plus a Scheduler test that every JOBS key has a KIND. Follow-up: moving every internal routine job off its cron timer onto events is left to later tickets, one per job.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 18:17 UTC: PM task call (692-261211181503) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 692-261211181503 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -7705,7 +7705,7 @@
    "tier": 3,
    "build_brief": "Live mirror checked: FounderMail::messages (one 'founder.message' per releases/batch.json message) is the only per-release Live email; DailyReport::build/html/text/box already make the one daily email. Releases.php: new static digestStats(PDO,from,to) reads site_releases only: releases live in the UTC window (id,title,live_at), count, per_day, median minutes created_at to live_at (TIMESTAMPDIFF); stores nothing. DailyReport.php::build adds 'live' (yesterday AZ converted to UTC), 'N live' in the subject, and a day with releases is not 'all clear'; html() adds a 'Went live' box via box() (each release, releases per day, median inbox to Live); text() the same lines; 'what needs Jason' stays the existing 'now'/Founder rulings. FounderMail.php::messages skips messages whose id starts 'live:' or whose subject reads 'is live'/': Live', so no per-release Live email; decision, critical, batch, tokenExpiry and alarms untouched and still go at once. Test (apply session adds a tools/ test): digestStats median/odd/even/empty, build subject and text show Went live with the median, messages skips a Live message but sends an alarm. Follow-up (not this release): the session manager stops writing Live messages into batch.json. Draft's question: none.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 18:26 UTC: PM task call (754-261211182502) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 754-261211182502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -8299,7 +8299,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 13 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 12, 2:45 PM UTC · last started Dec 12, 2:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4158. Opened by t",
+   "why": "It stays down: open since Dec 12, 18:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads is late (due Dec 12, 6:32 PM UTC · last started Dec 12, 6:17 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4183. Opened by the system; it",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8334,7 +8334,7 @@
    "item": "Alarm: Guides on demand (job) keeps flapping",
    "what": "Alarm: Guides on demand (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guides on demand is late (due Dec 12, 5:05 PM UTC · last started Dec 12, 5:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4174. Opened by the system; it closes by it",
+   "why": "It stays down: open since Dec 12, 18:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guides on demand is late (due Dec 12, 6:30 PM UTC · last started Dec 12, 6:25 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4184. Opened by the system; it closes",
    "source": "The system: an alarm (joblate:guide_ondemand_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8404,7 +8404,7 @@
    "item": "Alarm: Businesses' domains keeps flapping",
    "what": "Alarm: Businesses' domains keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Businesses' domains is late (due Dec 12, 3:15 PM UTC · last started Dec 12, 3:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4157. Opened by the s",
+   "why": "It stays down: open since Dec 12, 18:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Businesses' domains is late (due Dec 12, 6:31 PM UTC · last started Dec 12, 6:16 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4180. Opened by the system; it clo",
    "source": "The system: an alarm (joblate:domains_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8481,7 +8481,7 @@
    "item": "Alarm: Pre-flight keeps flapping",
    "what": "Alarm: Pre-flight keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pre-flight is late (due Dec 12, 3:15 PM UTC · last started Dec 12, 3:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4162. Opened by the system; it",
+   "why": "It stays down: open since Dec 12, 18:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight is late (due Dec 12, 6:31 PM UTC · last started Dec 12, 6:16 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4186. Opened by the system; it closes by it",
    "source": "The system: an alarm (joblate:preflight_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8663,7 +8663,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 12, 3:45 PM UTC · last started Dec 12, 3:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4163. Opened by ",
+   "why": "It stays down: open since Dec 12, 18:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 12, 6:31 PM UTC · last started Dec 12, 6:16 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4182. Opened by the system; i",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8705,7 +8705,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 12, 3:15 PM UTC · last started Dec 12, 3:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4160. Opened by the s",
+   "why": "It stays down: open since Dec 12, 18:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 12, 6:31 PM UTC · last started Dec 12, 6:16 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4188. Opened by the system; it clo",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -10661,7 +10661,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 12, 3:32 PM UTC · last started Dec 12, 3:17 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4167. Opened by the system; it closes by i",
+   "why": "It stays down: open since Dec 12, 18:40 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 12, 6:31 PM UTC · last started Dec 12, 6:16 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4185. Opened by the system; it close",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11243,7 +11243,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T17:40:07Z",
+   "offered_utc": "2026-12-12T18:45:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -11622,7 +11622,7 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "late": false
+   "late": true
   },
   {
    "id": 1165,
@@ -11723,7 +11723,7 @@
    "item": "Alarm: Suggested journeys (job) keeps flapping",
    "what": "Alarm: Suggested journeys (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Suggested journeys is late (due Dec 12, 4:17 AM UTC · last started Dec 12, 3:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4092. Opened by the sys",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Suggested journeys is late (due Dec 12, 4:17 AM UTC · last started Dec 12, 3:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4092. Opened by the sys",
    "source": "The system: an alarm (joblate:journeys_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12686,7 +12686,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 127 overlapping job run(s), 3 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the w",
+   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 158 overlapping job run(s), 3 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the w",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · System Architect",
    "release": "",
@@ -12704,7 +12704,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T17:40:07Z",
+   "offered_utc": "2026-12-12T18:45:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -13452,7 +13452,7 @@
    }
   ],
   "untyped": {
-   "count": 678,
+   "count": 653,
    "last_day": [
     {
      "record": 17721,
@@ -13602,11 +13602,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8205,
+   "agent": 8207,
    "escalation": 102,
-   "substitution": 624,
-   "person": 311,
-   "governance": 144
+   "substitution": 625,
+   "person": 314,
+   "governance": 145
   },
   "agent_share": 0.919,
   "days": [
@@ -13716,11 +13716,11 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1034,
+    "agent": 1036,
     "escalation": 5,
-    "substitution": 87,
-    "person": 37,
-    "governance": 21
+    "substitution": 88,
+    "person": 40,
+    "governance": 22
    }
   ],
   "roles": [
@@ -13814,11 +13814,11 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7661,
+    "agent": 7663,
     "escalation": 47,
-    "substitution": 440,
-    "person": 149,
-    "governance": 84
+    "substitution": 441,
+    "person": 152,
+    "governance": 85
    },
    {
     "role": "Release & QA Engineering Lead",
@@ -14386,11 +14386,11 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 853,
+    "agent": 855,
     "escalation": 1,
-    "substitution": 69,
-    "person": 34,
-    "governance": 21
+    "substitution": 70,
+    "person": 37,
+    "governance": 22
    },
    {
     "day": "2026-12-12",
@@ -14421,6 +14421,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1200,
+    "at_utc": "2026-12-12T18:11:44Z",
+    "who": "Escalation (session_01CXLi5i5SCdkTbfkSuhmoGE)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 372,
     "at_utc": "2026-12-12T18:04:02Z",
@@ -14587,13 +14594,6 @@
     "at_utc": "2026-12-12T12:16:40Z",
     "who": "Session (session_01CXLi5mAMD7Z36kpu4dXUiA)",
     "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1126,
-    "at_utc": "2026-12-12T12:07:51Z",
-    "who": "Session (session_01CXLi5mHNdXy2b8WTkhwETY)",
-    "step": "result",
     "role": "Project Manager"
    }
   ]
