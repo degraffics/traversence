@@ -1,0 +1,34 @@
+{
+    "id": 596,
+    "title": "A call's cost guard scales its norm by the files its ticket's scope names, and lifts a per-call pause now within it (#1222)",
+    "why": "Ticket #1222 (guard rail: an apply call on #237 cost past its norm): protects money and flow (R5, R36). Cause: onOutcome measured an apply call's cost against the flat median of done apply calls ($0.26), but an apply's cost grows with the files its ticket's scope names, so a large ticket (#237) tripped at $0.59 with no misfire; and the re-measure sweep lifted only ticket-cost pauses, never a per-call one.",
+    "proposals": "",
+    "zip": "guard-scope-norm-1222.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/FlowGuard.php": {
+            "sha": "785416085acccd4c87e34dd6067b8d87220f035e97d51f4a3d626a9979fc2254",
+            "size": 41136,
+            "live_was": "a9b368d111915f9a16db4d852bd06627dca1b36b851c3ed44f6332247d3be119"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T20:49:37+00:00",
+            "by": 0,
+            "msg": "Uploaded guard-scope-norm-1222.zip: 1 files."
+        }
+    ]
+}
