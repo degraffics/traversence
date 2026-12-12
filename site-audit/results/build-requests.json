@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T12:26:45.899Z",
+ "at": "2026-12-12T12:28:06.695Z",
  "ready_to_run": [
   {
    "id": 1200,
@@ -952,14 +952,6 @@
    "tier": null,
    "offered_utc": "2026-12-11T19:50:03Z",
    "at_utc": "2026-12-11T13:13:03Z"
-  },
-  {
-   "id": 1126,
-   "what": "Agent calls used efficiently: thinking-only steps batched together, tool steps grouped per session, a running cap from the real usage reading",
-   "owner": "system · System Architect",
-   "tier": 2,
-   "offered_utc": "2026-12-12T12:25:01Z",
-   "at_utc": "2026-12-11T14:32:49Z"
   },
   {
    "id": 1135,
@@ -11354,16 +11346,16 @@
    "why": "Jason, 2026-12-11: \"asking for 19 task calls at once, shouldnt there be a way to collect calls and send as one request?\" and \"System, Agents, Claude Sessions, Batch are all used with the utmost efficiency\"",
    "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-11 14:32 UTC · Create new ticket, draft #17",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "flow-r3-1126.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 2,
    "build_brief": "Task #1126: Agent calls used efficiently: thinking-only steps batched together, tool steps grouped per session, a running cap from the real usage reading\nWhy: Jason, 2026-12-11: \"asking for 19 task calls at once, shouldnt there be a way to collect calls and send as one request?\" and \"System, Agents, Claude Sessions, Batch are all used with the utmost efficiency\" (source: Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-11 14:32 UTC · Create new ticket, draft #17)\nGoal: Protects the money and usage the system spends on agents (R5 indirect: money it protects; R36; 0182 §2 'spends only inside the set limits'; Jason 2026-12-11: 'asking for 19 task calls at once, shouldnt there be a way to collect calls and send as one request?')\nIn scope: In scope:\nAgent task calls from the System, Agents, Claude Sessions and Batch areas, where 19 separate calls are sent at once; thinking-only step batching; tool step grouping per session; the running cap at claude_week_stop_pct from the newest usage reading in the last 24 hours.\n\nNeeds:\nThe ADR check (by the site's AI): open: Batching thinking-only steps and grouping tool steps per session are not decided by any source; the running cap from the real usage reading is already set in [3] (stop at 75%, claude_week_stop_pct, from the newest reading in the last 24 hours).; it is a \"Suggest a change to <decision>\" decided by its tier before Building (R3a) (R3).\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: When several task calls are due at once, the PM sends them as one grouped request (thinking-only steps batched, tool steps grouped per session), and the ticket records show the call count and cost against a running cap read from real usage.\nDecisions: 0029 Admin Auth Uses Shared Session, Not a Separate Login System; 0089 No session files for machines; empty sessions go after a day; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "",
    "returned": "Returned to the queue Dec 11, 14:34 UTC: PM task call (1126-261211143249) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12672,6 +12664,21 @@
     "logic": "the review and apply steps: a draft that changes SQL runs against a test MariaDB before approval and before send",
     "ticket": null,
     "reopened": 0
+   },
+   {
+    "type": "wrong-stage",
+    "label": "A ticket at the wrong stage",
+    "step": "routing",
+    "role": "project-manager",
+    "total": 1,
+    "new_since_last_audit": 1,
+    "trend": "new",
+    "by": {
+     "Builder (r3)": 1
+    },
+    "logic": "GaugeTasks::move and PmCommand::reconcile",
+    "ticket": null,
+    "reopened": 0
    }
   ],
   "by_role_or_step": {
@@ -12685,7 +12692,8 @@
    "collect (DraftCheck::scopeFor)": 1,
    "builder session": 1,
    "GaugeTasks::advance": 1,
-   "builder session (release #476, #609)": 1
+   "builder session (release #476, #609)": 1,
+   "Builder (r3)": 1
   },
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
@@ -12940,9 +12948,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8026,
+   "agent": 8027,
    "escalation": 102,
-   "substitution": 601,
+   "substitution": 602,
    "person": 302,
    "governance": 143
   },
@@ -13054,9 +13062,9 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 855,
+    "agent": 856,
     "escalation": 5,
-    "substitution": 64,
+    "substitution": 65,
     "person": 28,
     "governance": 20
    }
@@ -13144,9 +13152,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7496,
+    "agent": 7497,
     "escalation": 47,
-    "substitution": 421,
+    "substitution": 422,
     "person": 140,
     "governance": 83
    },
@@ -13707,9 +13715,9 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 688,
+    "agent": 689,
     "escalation": 1,
-    "substitution": 50,
+    "substitution": 51,
     "person": 25,
     "governance": 20
    },
@@ -13742,6 +13750,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1126,
+    "at_utc": "2026-12-12T12:27:13Z",
+    "who": "Builder (session_01CXLi5ia5PWB3298BSYRCDB)",
+    "step": "release",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1126,
     "at_utc": "2026-12-12T12:16:40Z",
@@ -13909,13 +13924,6 @@
     "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
     "step": "result",
     "role": "System Architect"
-   },
-   {
-    "ticket": 1136,
-    "at_utc": "2026-12-12T07:01:11Z",
-    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
-    "step": "result",
-    "role": "Project Manager"
    }
   ]
  }
