@@ -188,4 +188,3 @@ decision may be stale, or the file moved.
 | 0180 | [0180: The organization and five-tier governance: who decides what, and the hard money line](0180-organization-and-five-tier-governance.md) | accepted | 2026 | 15 | 0 |  |
 | 0181 | [0181: The Jan 1 launch: its gates, its area and the search lock](0181-the-jan-1-launch-gates-area-and-search-lock.md) | accepted |  | 4 | 0 |  |
 | 0182 | [0182: The system runs the work; the PM is in full command and calls sessions for tasks](0182-the-system-runs-the-work-pm-in-full-command.md) | accepted |  | 4 | 0 |  |
-| 0183 | [0183: The operating model: four code-checked stages, flow on real capacity, guard rails on harm](0183-the-operating-model.md) | accepted | 2026 | 0 | 0 |  |
