@@ -36,6 +36,8 @@
 //                live; send.py in a PM task job knows its call's name, so its ticket's earlier call's claim never blocks it (#222).
 //   Chain r12:   a failed verify the live release already met is answered by a test landed on main (#370, #372); send.py takes a rework
 //                past a withdrawn release (#222), a stage main's list hasn't caught up with (#367) and a mirror edited in place (#13).
+//   Critical now: a ticket entering Critical, whoever sets it, is taken by the PM and its first call starts on that move, within a minute,
+//                even outside the proving set (#1200, the Founder's ruling on #1126 move 10376).
 //   Publish r8b: a passing review recorded in a web request with no staff session (TaskCall::onRecord) publishes as the system, the
 //                grant asPing gives a verdict's ping (#545's publish was refused "Sign in with your staff login first" at 01:42 UTC).
 // Staging, before-and-after and publish are the site's Releases page (files, zips, Piece 3's look); here their effect on the ticket
@@ -768,6 +770,44 @@ $t('flow r2', 'it opens again after an Undo; Jason\'s front-off lifts only the f
 $pdo->prepare("UPDATE control_gauge_tasks SET session = 'PM task call (call-other) ', review_at = NULL WHERE id = ?")->execute([$out2]);
 $lx = ''; try { $lx = $mv(['session' => 'PM task call (1-1)', 'id' => 1126, 'flow_switch' => 'open']); } catch (Throwable $x) { $lx = $x->getMessage(); }
 $t('flow r2', 'a task call never flips the switch', !$so(), $lx);
+$setFile([]);
+
+// ---------------------------------------------------------------- critical now: a ticket entering Critical is taken and called at once (#1126)
+// The Founder's ruling (#1126 move 10376): "the moment we discuss work and I authorize it as critical I dont want any stalls or waiting around
+// actions. The PM should immediately accept a critical ticket and start its processing"; the CEO's correction: the trigger is the Critical state
+// itself, whoever or whatever sets it. On live, #1200 was set Critical at 11:48:24 UTC (move 10373): its scope call was refused by a proving-set
+// read 10 seconds stale, nothing was said, and the drain would have checked it again only after an hour. Here, on the move itself: the PM has it,
+// its scope call (decisions, scope, expectations) is sent, even outside the proving set, and pm-task.yml lets a Critical call through.
+$sent = []; $hasCrit = method_exists('QueueDispatch', 'onCritical');
+$c1 = GaugeTasks::add($pdo, 'area:records', 'E2E critical now: a ticket set Critical', 'the chain test', 's', $pm, 1);
+$pdo->prepare("UPDATE control_gauge_tasks SET owner = '', session = '', review_at = NULL, review_why = '', goal = '', done_when = '', hold = 'Still missing: a goal', hold_at = UTC_TIMESTAMP() WHERE id = ?")->execute([$c1]);
+$sent = []; $setFile([999999]);   // a proving set in force that doesn't name it (the stale read #1200 met)
+$t0 = microtime(true); $lc = $mv(['session' => 'Session (CEO E2E)', 'id' => $c1, 'level' => 'critical']); $secs = microtime(true) - $t0;
+$rc = $row($c1); $sc1 = $callOf($c1, 'scope');
+$t('critical now', 'the move that sets it Critical is the event: the Project Manager has it and its scope call is sent within a minute (no drain, no timer)', $hasCrit && $secs < 60
+    && str_starts_with((string) $rc['owner'], 'system · ') && count($sc1) === 1 && str_starts_with((string) $rc['session'], TaskCall::AS_PREFIX), [$lc, $rc['owner'] ?? null, $rc['session'] ?? null, $kinds()]);
+$t('critical now', '… even while a proving set that doesn\'t name it is in force: the call carries critical, and pm-task.yml\'s gate runs it', !empty($sc1[0]['critical'])
+    && str_contains((string) @file_get_contents(dirname(__DIR__, 2) . '/.github/workflows/pm-task.yml'), "crit or not ids"), $sc1[0] ?? null);
+$rec = (string) $pdo->query("SELECT body FROM control_ticket_sessions WHERE task_id = " . $c1 . " AND kind = 'decision' AND body LIKE 'Critical: %' ORDER BY id DESC LIMIT 1")->fetchColumn();
+$t('critical now', 'what happened is recorded on the ticket: taken at once, its call running', str_contains($rec, 'taken at once by system · ') && str_contains($rec, 'Its call is running now: ' . TaskCall::AS_PREFIX), $rec);
+if ($sc1) $end($c1, $sc1[0], 'done', 'scope filled');
+// #1200's state on live: Critical since 11:48 UTC, nobody has it, no call (the old path's refusal). Set Critical again: the event again, its call starts now
+$c5 = GaugeTasks::add($pdo, 'area:records', 'E2E critical now: Critical, never called (#1200)', 'the chain test', 's', $pm, 1);
+$pdo->prepare("UPDATE control_gauge_tasks SET owner = '', session = '', review_at = NULL, review_why = '', goal = '', level = 'critical', priority = 1, hold = 'Still missing: a goal', hold_at = UTC_TIMESTAMP() WHERE id = ?")->execute([$c5]);
+$sent = []; $lc2 = $mv(['session' => 'Session (CEO E2E)', 'id' => $c5, 'level' => 'critical']);
+$t('critical now', 'a ticket already Critical with nothing running (#1200), set Critical again: taken and its call started at once', count($callOf($c5, 'scope')) === 1 && str_contains($lc2, 'Critical already') && str_starts_with((string) $row($c5)['owner'], 'system · '), [$lc2, $kinds()]);
+$rn = $row($c1); $pdo->prepare("UPDATE control_gauge_tasks SET session = 'Session (someone)' WHERE id = ?")->execute([$c1]); $sent = []; $lc6 = $mv(['session' => 'Session (CEO E2E)', 'id' => $c1, 'level' => 'critical']);
+$t('critical now', '… one with a call or session on it is left to it (no second call)', $sent === [] && str_contains($lc6, 'Critical already'), [$lc6, $kinds()]);
+// the code sets it (a live alarm, SystemTickets): the same event, whoever sets it; not tied to the expedite flag
+$c3 = GaugeTasks::add($pdo, 'area:records', 'E2E critical now: the code sets it Critical', 'the chain test', 's', $pm, 1);
+$pdo->prepare("UPDATE control_gauge_tasks SET owner = '', session = '', review_at = NULL, review_why = '', goal = '', expedited_at = NULL WHERE id = ?")->execute([$c3]);
+$sent = []; $lc3 = QueueTruth::set($pdo, $c3, 'critical', 'system · the alarms (E2E)', 'live harm that stays down');
+$t('critical now', 'the code setting it Critical (a live alarm), not expedited: the same, its first call starts at once', count($callOf($c3, 'scope')) === 1 && str_starts_with((string) $row($c3)['owner'], 'system · '), [$lc3, $kinds()]);
+// not Critical: the proving set still holds a ticket it doesn't name (nothing else widened)
+$c4 = GaugeTasks::add($pdo, 'area:records', 'E2E critical now: an urgent ticket outside the set', 'the chain test', 's', $pm, 1);
+$pdo->prepare("UPDATE control_gauge_tasks SET owner = '', session = '', review_at = NULL, review_why = '', goal = '' WHERE id = ?")->execute([$c4]);
+$sent = []; $mv(['session' => 'Session (CEO E2E)', 'id' => $c4, 'level' => 'urgent']); $w4 = TaskCall::start($pdo, $c4, 'scope');
+$t('critical now', 'an Urgent ticket outside the proving set still gets no call (only Critical passes it)', $callOf($c4, 'scope') === [] && (str_starts_with($w4, 'outside the proving set') || str_starts_with($w4, 'under review (Proving set')), [$w4, $kinds()]);
 $setFile([]);
 
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";

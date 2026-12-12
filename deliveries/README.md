@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `critical-now-1126.zip` | a41d069 Sync: 2026-12-12 11:55 UTC | pending |  | `app/lib/QueueDispatch.php`, `app/lib/QueueTruth.php`, `app/lib/TaskCall.php` | #1126: a ticket entering Critical is taken by the PM and its first call starts at once; built on Sync: 2026-12-12 11:55 UTC Sent through git (releases/inbox). |
 | `flow-r2-1126.zip` | 47ad8f3 Sync: 2026-12-12 11:46 UTC | pending |  | `app/lib/GaugeTasks.php`, `app/lib/QueueReview.php`, `app/lib/Releases.php`, `app/lib/TeamRunner.php` | #1126 r2: the backlog clean, the stall said on its ticket, the switch; rebuilt on #379's Releases.php::can (release #573); built on Sync: 2026-12-12 11:46 UTC Sent through git (releases/inbox). |
 | `access-cron-379-b.zip` | 11d354b Sync: 2026-12-12 10:46 UTC | live | Release #573 (byte-checked by the site, sync 47ad8f3) |  | #379's access-cron-379.zip resent unchanged to replace release #571, held by the before-and-after check's '(not compared)' refusals (fixed at the cause, PR #2296); flow-r2-1126 (not sent) rebuilds on it; built on Sync: 2026-12-12 10:46 UTC Sent through git (releases/inbox). |
 | `flow-r1-1126.zip` | f0eb28b Sync: 2026-12-12 09:28 UTC | live | Release #572 (byte-checked by the site, sync 11d354b) |  | #1126 r1: real capacity only, Delayed and resume, a model per call kind; built on Sync: 2026-12-12 09:28 UTC Sent through git (releases/inbox). |

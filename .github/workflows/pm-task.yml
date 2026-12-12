@@ -11,6 +11,7 @@ jobs:
   gate:
     # The proving set (Jason, 2026-12-11; #1136): while releases/proving-set.json lists tickets, a call runs only for one of them.
     # No Claude session starts otherwise. An empty list or no file lets every call through. Undo: empty the list.
+    # A Critical ticket's call always runs (#1126; the Founder's ruling, move 10376): the site sends client_payload.critical.
     runs-on: ubuntu-latest
     outputs:
       ok: ${{ steps.g.outputs.ok }}
@@ -22,13 +23,15 @@ jobs:
       - id: g
         env:
           TICKET: ${{ github.event.client_payload.ticket }}
+          CRITICAL: ${{ github.event.client_payload.critical }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
           try: ids = [int(i) for i in json.load(open('releases/proving-set.json')).get('tickets', [])]
           except Exception: ids = []
           t = os.environ.get('TICKET', '').strip().lstrip('#')
-          print('ok=' + ('true' if not ids or (t.isdigit() and int(t) in ids) else 'false'))
+          crit = os.environ.get('CRITICAL', '').strip().lower() == 'true'   # #1126: a Critical ticket's call always runs (move 10376)
+          print('ok=' + ('true' if crit or not ids or (t.isdigit() and int(t) in ids) else 'false'))
           PY
   task:
     needs: gate
