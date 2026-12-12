@@ -4,18 +4,6 @@
    "session": "PM task call (222-261212002002)",
    "id": 222,
    "record": {
-    "kind": "end",
-    "body": "sent email-revert-forced-reset-222.zip",
-    "role": "PM task call",
-    "cost_usd": 1.5
-   },
-   "n": 10004,
-   "at": "2026-12-12T00:23:36Z"
-  },
-  {
-   "session": "PM task call (222-261212002002)",
-   "id": 222,
-   "record": {
     "kind": "outcome",
     "body": "Task call 222-261212002002: done \u00b7 email revert now locks password_hash in the same transaction (11/11 tests pass); sent email-revert-forced-reset-222.zip; PR #2257 open, not yet merged (cost $0.41) (limit five_hour allowed, resets 2026-12-12T04:20:00Z) \u00b7 email-revert-forced-reset-222.zip reached releases/inbox on main (278c2bc3f) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48904953227",
     "role": "PM task call"
@@ -4380,7 +4368,15 @@
    },
    "n": 10403,
    "at": "2026-12-12T12:31:07Z"
+  },
+  {
+   "session": "PM task call (1200-261212123006)",
+   "id": 1200,
+   "scope": "app/lib/Dispatcher.php, app/lib/Scheduler.php, app/scripts/scheduler_call.php, app/admin/sections.php, app/ui/faq.md",
+   "build_brief": "Live mirror: Dispatcher (measure mode, 3 classes fast/routine/heavy, CLASS_OF) and Scheduler (JOBS, AUTO, sync(), cron lines via CPanel) exist; #744 left toDispatcher/fromDispatcher/run-mode switch-over undone. sales_tick (Lead scores, #13) is in Scheduler::JOBS but NOT in AUTO or Dispatcher::CLASS_OF, so no dispatcher would ever run it: must be added.\n- app/scripts/scheduler_call.php (new): the one cron line (every minute, Scheduler::run('scheduler_call')): calls Dispatcher::tick for fast, then routine, then heavy in turn (heavy returns at once outside the 1-5 am window); each job's job_runs row comes from Dispatcher::start/spawn.\n- Dispatcher.php::tick,dueAt,check: add a combined sequential entry (e.g. callAll) honouring one total budget and the per-class locks; classify sales_tick as routine hourly in CLASS_OF so it runs every hour; check() also flags any JOBS job with no class.\n- Scheduler.php::toDispatcher,fromDispatcher,sync,cronLines: toDispatcher sets mode run and removes the 48 per-job lines via CPanel while saving each line's preset in job_setup for Undo; fromDispatcher restores them from that record; sync() in run mode adds only scheduler_call, never the per-job lines; add scheduler_call and sales_tick to JOBS/AUTO.\n- admin/sections.php (Scheduled tasks section near line 579): a Switch to one scheduler call button (ready only when check() shows every job ready) and its Undo, one confirmed notice.\n- app/ui/faq.md: entry (visitor view: scheduled work runs on time, no change to use).\nKill timers: jobs not ready per check() (staging_carry_tick avg 147s vs Fast 45s kill) stay off the switch or move to a longer class; decide in apply from check()'s live row.\nTests: the apply session adds tools/dispatch-tests/r3.php (sequence, sales_tick hourly, switch/undo round trip with a stub CPanel, no miss over a simulated 24 h, no per-job lines after sync). Follow-up: Preflight site:sched check, left out of this release.",
+   "n": 10404,
+   "at": "2026-12-12T12:31:31Z"
   }
  ],
- "last_n": 10403
+ "last_n": 10404
 }
