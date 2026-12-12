@@ -2,39 +2,6 @@
  "moves": [
   {
    "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-   "id": 367,
-   "record": {
-    "kind": "answer",
-    "body": "Jason, 2026-12-12: \"Fix p1\" (now in the proving set, PR #2271). Call 367-261211214505 failed on the open nightly trip IR-0075 (\"its run never finished\") and the Dec 2 \"job failed\" trip; the collation source check passed 9/9 but its --db part didn't run. Start one fresh call: fix what stops the nightly full pass finishing (with #372's one-collation migration), then verify with the --db part run.",
-    "role": "Session manager"
-   },
-   "n": 10060,
-   "at": "2026-12-12T03:22:20Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-   "id": 370,
-   "record": {
-    "kind": "answer",
-    "body": "Jason, 2026-12-12: \"Fix p1\" (now in the proving set, PR #2271). Call 370-261210195640 failed only on evidence: release #506 is live with the groups, Done section and sorting, but no 1280/390 views of the queue page or sort clicks were shown, and the scope named a test groups.php that doesn't exist. Start one fresh call: verify from the live-read text of the queue page and correct the scope's test name.",
-    "role": "Session manager"
-   },
-   "n": 10061,
-   "at": "2026-12-12T03:22:22Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-   "id": 372,
-   "record": {
-    "kind": "answer",
-    "body": "Jason, 2026-12-12: \"Fix p1\" (now in the proving set, PR #2271). Call 372-261211151714 ended failed. Start one fresh call: build the one-collation fix (utf8mb4_unicode_ci on both sides, migration safe twice, guarded through information_schema per R34), then drop the per-query COLLATE.",
-    "role": "Session manager"
-   },
-   "n": 10062,
-   "at": "2026-12-12T03:22:25Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
    "id": 373,
    "record": {
     "kind": "answer",
@@ -4368,7 +4335,36 @@
    },
    "n": 10459,
    "at": "2026-12-12T13:50:37Z"
+  },
+  {
+   "id": 1200,
+   "record": {
+    "kind": "start",
+    "body": "Build and escalation session (session_01CXLi5iLnRYHc89CRznVmZt), started by the CEO: #1200's four steps (move 10459): (1) its verify fails for the true reason and code sends it back to Building; (2) the plan owner's Done when applies at Building; (3) the rework release: a migration setting _dispatch=run and Scheduler::sync placing the one line and removing the per-job lines, fromDispatcher its Undo, through pre-stage, staging and the before check; (4) a chain case: the plan gate refuses a Done when that names no job key. Then #1126 r6.",
+    "role": "Escalation"
+   },
+   "session": "Escalation (session_01CXLi5iLnRYHc89CRznVmZt)",
+   "n": 10460,
+   "at": "2026-12-12T13:54:07Z"
+  },
+  {
+   "id": 1205,
+   "record": {
+    "kind": "result",
+    "body": "Escalation done: cause found. Apply call 1200-261212125405 cost $2.90 because it built and landed the whole release (9 files: Dispatcher callAll, Scheduler's switch and Undo, scheduler_call.php, the admin button, FAQ, three test suites, 33+48+26 checks) and then ran out of turns before its RESULT line (move 10442); release #579 went live at 13:15 UTC and was byte-checked. No loop and no repeated failure: the cost follows the build's size, against a norm ($0.26) drawn from small done calls of mixed size. Nothing to rework on the call; #1200's next step is its verify. Lesson for the system: a cost norm per kind and build size (in #1126's r6 list).",
+    "role": "Escalation"
+   },
+   "session": "Escalation (session_01CXLi5iLnRYHc89CRznVmZt)",
+   "n": 10461,
+   "at": "2026-12-12T13:54:07Z"
+  },
+  {
+   "id": 1205,
+   "withdraw": "Resolved (Escalation done, cause found): #1200's apply cost followed its build's size, not harm; the guard on #1200 lifts with this ticket's closing (decisions/0183 \u00a75).",
+   "session": "Escalation (session_01CXLi5iLnRYHc89CRznVmZt)",
+   "n": 10462,
+   "at": "2026-12-12T13:54:07Z"
   }
  ],
- "last_n": 10459
+ "last_n": 10462
 }
