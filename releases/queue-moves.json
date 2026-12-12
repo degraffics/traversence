@@ -4,17 +4,6 @@
    "session": "PM task call (708-261212054110)",
    "id": 708,
    "record": {
-    "kind": "start",
-    "body": "verify: reading live-read and mirror",
-    "role": "PM task call"
-   },
-   "n": 10168,
-   "at": "2026-12-12T05:45:07Z"
-  },
-  {
-   "session": "PM task call (708-261212054110)",
-   "id": 708,
-   "record": {
     "kind": "result",
     "body": "FAIL. Release #558 is Live 2026-12-12 05:41:02Z, byte-check line says 2 files match sync commit 2baf676 (live-read/ticket.json). But the mirror's sync-app/lib/ReleaseWatch.php and DocsRepo.php (traverse-3way-sync, 81a5555) still hash to the old live_was shas (1249b2a3..., 53da90ac...), not the release's (248990da..., 7ed38aea...), and deliveries/delivery-live-708.json on main still reads status pending, live:false for both files. So the record did not read live after its own sync, and no faq.md release following it is shown unblocked. Not shown: a sync of commit 2baf676 into the mirror.",
     "role": "PM task call"
@@ -4367,7 +4356,18 @@
    },
    "n": 10567,
    "at": "2026-12-12T17:53:09Z"
+  },
+  {
+   "session": "PM task call (10-261212175157)",
+   "id": 10,
+   "record": {
+    "kind": "files",
+    "body": "workers/crawler/crawler.py, workers/crawler/tests/test_load_retry.py",
+    "role": "PM task call"
+   },
+   "n": 10568,
+   "at": "2026-12-12T17:55:12Z"
   }
  ],
- "last_n": 10567
+ "last_n": 10568
 }
