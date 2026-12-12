@@ -93,7 +93,7 @@ final class Releases
         if (!isset(self::PERMS[$perm])) return [false, 'Not a release permission.'];
         if (self::$grant !== null) return in_array($perm, self::$grant, true) ? [true, ''] : [false, 'Your role can\'t do this (System Configuration → Permissions).'];
         require_once __DIR__ . '/../admin/Access.php';
-        if (PHP_SAPI === 'cli' && Access::staff() === null && Access::acting() === null) {   // a scheduled job: executive, named here, never the Founder (ticket #51); Permissions can still narrow or widen it
+        if (Access::staff() === null && Access::acting() === null && Access::cron('releases.' . $perm)[0]) {   // a scheduled job on the CLI, named: executive, never the Founder (ticket #51, #379); Permissions can still narrow or widen it
             [$ok, $why] = Access::canAs($perm, 'executive', '', ['min' => 'executive', 'depts' => []]);
             return [$ok, $ok ? '' : (($why ?: 'Your role can\'t do this') . '. It\'s given in System Configuration → Permissions.')];
         }
