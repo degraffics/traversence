@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T09:23:51.895Z",
+ "at": "2026-12-12T09:27:49.557Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -2448,7 +2448,7 @@
    "owner": "system · Project Manager",
    "release": "ac.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "1) app/admin/Access.php::who,can,canAs: with no staff session on the CLI, who() stops reading the Founder; a scheduled job names its level once (new Access::actAs(level,dept) set in the script, cleared after) and can() then runs as canAs for it, never above executive. 2) app/lib/SystemStart.php::can, app/lib/Preflight.php::can, app/lib/ClientOrders.php::canRelease, app/lib/StagingSite.php::canManage: each CLI path gets a named level (executive for config.automation/config.preflight; staff-fin for release_unpaid; staging stays Founder-only so a job is refused). 3) app/lib/Releases.php::can: drop the PHP_SAPI==='cli' => true shortcut; a job passes only its named level, and the four perms stay Founder-only unless Permissions grants. 4) Audit list for the ticket record: every Scheduler::AUTO script (e.g. system_start_tick, preflight_tick, releases_tick, staging_*_tick, work_orders_tick, qb_orders_tick, team_tick) that reaches an Access::can caller, each with its level; Pulse, Operations, Blocks, VendorBills, ControlBoard, RecordFiles are admin-page callers, left as is. 5) Test (apply session adds tools/ one, e.g. access-cron-tests): Access::$cliTest=true with no session gives can()=false; actAs('executive','') passes config.preflight but refuses config.staging; Releases::can refuses with no named level. Follow-up: callers in lib/Pulse.php and admin consoles via cron paths if the audit finds any.",
    "session": "",
@@ -19130,8 +19130,14 @@
    }
   ],
   "untyped": {
-   "count": 1121,
+   "count": 1119,
    "last_day": [
+    {
+     "record": 17093,
+     "ticket": 107,
+     "kind": "incident",
+     "words": "0182: ticket #107 · task #107 · 2026-12-12 09:25 UTC · No activity for 13.6 hours at Confirmation (Priority 3: its stal…"
+    },
     {
      "record": 17064,
      "ticket": 696,
@@ -19245,12 +19251,6 @@
      "ticket": 1168,
      "kind": "incident",
      "words": "0182: ticket #1168 · task #1168 · 2026-12-12 08:20 UTC · No activity for 12.3 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 16995,
-     "ticket": 259,
-     "kind": "incident",
-     "words": "0182: ticket #259 · task #259 · 2026-12-12 08:15 UTC · No activity for 12.1 hours at Building (Priority 4: its stall ti…"
     }
    ]
   },
@@ -19279,7 +19279,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7808,
+   "agent": 7816,
    "escalation": 97,
    "substitution": 592,
    "person": 296,
@@ -19393,7 +19393,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 637,
+    "agent": 645,
     "escalation": 0,
     "substitution": 55,
     "person": 22,
@@ -19483,7 +19483,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7445,
+    "agent": 7453,
     "escalation": 46,
     "substitution": 413,
     "person": 134,
@@ -20037,7 +20037,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 637,
+    "agent": 645,
     "escalation": 0,
     "substitution": 42,
     "person": 19,
