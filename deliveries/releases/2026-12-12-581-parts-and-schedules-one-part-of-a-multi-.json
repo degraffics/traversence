@@ -1,0 +1,44 @@
+{
+    "id": 581,
+    "title": "Parts and schedules: one part of a multi-release ticket going live keeps it at Building, and Confirm runs the job its Done when names at once",
+    "why": "Ticket #1126, release 5 (decisions/0183 §2, §8 and its note of 2026-12-12 (afternoon), item 6). The lessons of r3 and r4 first (§8): when r3 (release #577) and r4b (#580) of #1126 went live, the site moved the ticket to Confirmation, where its verify judged the parts still to come (moves 10414, 10417), because a release going live had no notion of a ticket's later releases. Jason, 2026-12-12 (move 10369): \"everything is action-triggered\": on live a verify whose Done when names a scheduled job waits its whole period after Live (70 minutes for an hourly job, #13) instead of having that job run at once.",
+    "proposals": "",
+    "zip": "flow-r5-1126.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/GaugeTasks.php": {
+            "sha": "8760a46d9f80dd99690b5a2a97d93068c01a94924daa5b43523cbc3bac53de27",
+            "size": 121085,
+            "live_was": "1e5418f5d7979a82d04e87520cbbecde61865fb9d163378e9410ad4a7bbe8d8e"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "0ea4a2eb0dc8b839ec107783e0901be63b9c866fd23a96fb1136de5114f5e821",
+            "size": 238404,
+            "live_was": "2769a1df0364a6414f26a031d38e9dbd6c8c07253ac8c0190e2594dbd18c938c"
+        },
+        "app/lib/Releases.php": {
+            "sha": "a2bf659b29ffaff049aa0b8541280847ec2c3d47a109ef71e326ede749dafb01",
+            "size": 203595,
+            "live_was": "69602d669f392efe3fe03b810f85cbb80199d9a16b85248e902791bcfdacdedd"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T13:41:40+00:00",
+            "by": 0,
+            "msg": "Uploaded flow-r5-1126.zip: 3 files."
+        }
+    ]
+}
