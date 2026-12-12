@@ -3,15 +3,6 @@
   {
    "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
    "id": 367,
-   "adrs": [
-    "0110"
-   ],
-   "n": 10059,
-   "at": "2026-12-12T03:22:18Z"
-  },
-  {
-   "session": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-   "id": 367,
    "record": {
     "kind": "answer",
     "body": "Jason, 2026-12-12: \"Fix p1\" (now in the proving set, PR #2271). Call 367-261211214505 failed on the open nightly trip IR-0075 (\"its run never finished\") and the Dec 2 \"job failed\" trip; the collation source check passed 9/9 but its --db part didn't run. Start one fresh call: fix what stops the nightly full pass finishing (with #372's one-collation migration), then verify with the --db part run.",
@@ -4366,7 +4357,18 @@
    },
    "n": 10458,
    "at": "2026-12-12T13:50:18Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 1200,
+   "record": {
+    "kind": "decision",
+    "body": "Plan owner change (CEO, 13:52 UTC), with reason: the earlier Done when tied Done to a 24-hour watch and to a switch nobody was assigned to flip. Under 0183 the release completes the work: flipping to run mode, and removing the 48 lines with Undo, is part of #1200's build, authorized by the Founder's 'done now' (move 10372). The 24-hour watch moves to the live audit after Done. Next: an apply (rework) ships the switch as a release (a migration setting _dispatch=run, plus Scheduler::sync placing the one line and removing the 48, with fromDispatcher as its Undo); then the after check triggers the call and verifies.",
+    "role": "CEO"
+   },
+   "n": 10459,
+   "at": "2026-12-12T13:50:37Z"
   }
  ],
- "last_n": 10458
+ "last_n": 10459
 }
