@@ -110,6 +110,17 @@ class Claims(Base):
         self.assertIn('taken', r)
         self.assertEqual(d['claims'][0]['functions'], ['match', 'other'])
 
+    def test_hash_session_is_its_tickets_own(self):
+        # #1233: call 1126-261212192742 was refused by the claim of session '#1126 r9', its own ticket's
+        self.assertEqual(checkout.call_ticket('#1126 r9'), '1126')
+        self.assertEqual(checkout.call_ticket('PM task call (1126-261212192742)'), '1126')
+        self.assertEqual(checkout.call_ticket('#1126'), '')
+        self.assertEqual(checkout.call_ticket('session 1126 r9'), '')
+        d = checkout.empty()
+        checkout.take(d, '#1126 r9', [('app/lib/TaskCall.php', ['held'], 'change')], 'r9')
+        self.assertIn('taken', checkout.take(d, 'PM task call (1126-261212192742)', [('app/lib/TaskCall.php', ['held'], 'change')], 'r5'))
+        self.assertIn('refused', checkout.take(d, 'PM task call (1127-261212192742)', [('app/lib/TaskCall.php', ['held'], 'change')], 'x'))
+
     def test_shared_never_claimed(self):
         d = checkout.empty()
         r = checkout.take(d, 'A', [('app/ui/faq.md', [], 'change')], 'faq')

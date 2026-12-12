@@ -184,11 +184,13 @@ def overlap(a_fns, b_fns):
     return sorted(set(a_fns) & set(b_fns))
 
 CALL = re.compile(r'^(?:PM task call \()?(\d{1,9})-\d{12}\)?$')
+HASH_SESSION = re.compile(r'^#(\d{1,9})\s')   # a session named '#<id> <rest>' (e.g. '#1126 r9'): TaskCall::held() reads the same '#<id> ' prefix
 
 
 def call_ticket(session):
     """Pure: the ticket a PM task call's session name belongs to ("PM task call (698-261212052648)" or "698-261212052648"), else ''."""
-    m = CALL.match((session or '').strip())
+    s = (session or '').strip()
+    m = CALL.match(s) or HASH_SESSION.match(s)
     return m.group(1) if m else ''
 
 
