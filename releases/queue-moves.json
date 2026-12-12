@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1186-261212001434)",
-   "id": 1186,
-   "record": {
-    "kind": "result",
-    "body": "design review: 4 roles changes (390 hides verdict columns; flash vs row count mismatch; greyed-vs-stays-on-cron contradiction; jargon/cron strings), guest advocate pass",
-    "role": "PM task call"
-   },
-   "n": 9966,
-   "at": "2026-12-12T00:16:08Z"
-  },
-  {
    "session": "PM task call (1175-261212001509)",
    "id": 1175,
    "record": {
@@ -4399,7 +4388,18 @@
    },
    "n": 10365,
    "at": "2026-12-12T11:26:25Z"
+  },
+  {
+   "session": "Session (session_01CXLi5mHNdXy2b8WTkhwETY)",
+   "id": 1126,
+   "record": {
+    "kind": "decision",
+    "body": "Why #571 hadn't published: its before-and-after look passed at 10:53 UTC, but the verdict listed 17 visitor views as '(not compared)'; each was refused before and after alike (the sign-in page, a 404), skipped in compare() before it was marked compared, so Releases::agentGate held an admin-only change (Access.php, Releases.php::can) for a Design and a COO review that never started. Fixed at the cause: tools/page-audit/beforeafter.mjs counts an identical refusal as compared (PR #2296; compare-visitor.test.mjs cases 7-8). #379's zip resent unchanged as access-cron-379-b.zip, replacing #571, so the fixed check judges it (PR #2298); a zip named under 'replaces' no longer holds its resend at check-out or the zip check (test_r14_claims.py). r2 rebuilds on it once it is live and synced.",
+    "role": "Session"
+   },
+   "n": 10366,
+   "at": "2026-12-12T11:30:35Z"
   }
  ],
- "last_n": 10365
+ "last_n": 10366
 }
