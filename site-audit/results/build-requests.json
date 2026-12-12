@@ -1,6 +1,14 @@
 {
- "at": "2026-12-12T19:10:28.032Z",
+ "at": "2026-12-12T19:12:50.702Z",
  "ready_to_run": [
+  {
+   "id": 1216,
+   "what": "Alarm: Bluehost stays down",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-12T18:45:02Z",
+   "at_utc": "2026-12-12T16:35:02Z"
+  },
   {
    "id": 47,
    "what": "M3's first fix: the order tests green again",
@@ -962,6 +970,14 @@
    "at_utc": "2026-12-11T13:13:03Z"
   },
   {
+   "id": 1126,
+   "what": "Agent calls used efficiently: thinking-only steps batched together, tool steps grouped per session, a running cap from the real usage reading",
+   "owner": "system · System Architect",
+   "tier": 2,
+   "offered_utc": "2026-12-12T18:45:02Z",
+   "at_utc": "2026-12-11T14:32:49Z"
+  },
+  {
    "id": 1135,
    "what": "Unstick task #1056: Privacy and 0066 check for task #772: Unstick task #224: S05: Search ?removed= staff block is a GET with no CSRF",
    "owner": "system · Project Manager",
@@ -1264,9 +1280,11 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "Task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task\nWhy: W1 run #2148 (2026-11-24): foursquare_bulk failed on one 503 after an hour of loading, loads-reply makes a resent batch harmless (source: scope doc 2026-11-24 · note: Foursquare run #2148 · docs: W1 run #2148: handoffs/control-board-2026-11-24.md, handoffs/loads-reply.md)\nGoal: A batch answered 503 retries after a pause\nIn scope: W1 loads\nDone when: No whole-task failure from one 503",
-   "session": "PM task call (10-261212190637)",
-   "returned": "Returned to the queue Dec 12, 17:56 UTC: PM task call (10-261212175157) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:11 UTC: PM task call (10-261212190637) was silent on it.",
+   "help": [
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 10-261212190637 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+   ],
    "lane": "",
    "ready": false,
    "priority": 2,
@@ -5062,37 +5080,6 @@
    "hold": "Still missing: a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "2026-12-12T07:00:02Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
-   "id": 370,
-   "at_utc": "2026-12-04T16:26:07Z",
-   "gauge": "area:control-board",
-   "build": "",
-   "item": "Work queue: completed work moves out, each phase shown as its own group, every table sortable",
-   "what": "Work queue: completed work moves out, each phase shown as its own group, every table sortable",
-   "was": "task",
-   "why": "Jason, 2026-12-04 ~16:35 UTC: 'queue needs a way to move completed work out and show each phase by group, plus the tables should be sortable like how I've asked all tables to function.' Done tickets (Confirmed/Live) move to a Done view, out of the working list. The list is grouped by phase (Planning, Building, Implementation, Confirmation, plus Waiting on approval and Stuck), each group folding wi",
-   "source": "",
-   "owner": "system · System Architect",
-   "release": "t370-queue-groups.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Two files; live list already is per-group folds (config/wq 'list' in tools.php passes the query through to tv_cb_wq_list, so no third file). control-console.php: replace const TV_WQ_SECTIONS (just above tv_cb_wq_v12, a constant: replace it in place with tv_cb_wq_sections' edit) with groups needs, planning, building, implementation, confirmation, stuck, done (done last, no '7 days' wording; same [name,say,open,ageCol] tuples). tv_cb_wq_trow: section = closed->done, hold/stale->stuck, Tier 5 waiting->needs, else the stage group by position in GaugeTasks::STAGES (work/audit/resolution map by index; GaugeTasks::HOLD='hold'); rows gain raw sort values (id,title,stage index,role,area,age,due). tv_cb_wq_sections: array_fill_keys follows the new keys; done sorts by close time; others by existing rank. tv_cb_wq_list: whitelisted sort and dir (asc/desc) applied by stable usort after the filter, before paging; sec=counts keeps counting per group, done included, all groups return a count. tv_cb_wq_tables: each fold summary shows its count. admin-control.js: wqtQ sends sort/dir from sec._wqt; wqtRow/wqtInit header cells become buttons with aria-sort that toggle and reload that group; a sort select on cards at 390; wqtLoad/WQ_EMPTY gain the new keys; wqtCounts fills each group's count. Test the apply session adds: tools/queue-table-tests/groups.php (groups, done leaves working list, count per group, every column sorts asc/desc, bad sort key ignored); check at 1280 and 390. Draft questions: HOLD='hold' confirmed (lib/GaugeTasks.php:482,505); GaugeTasks::stageName exists and trow calls it; tools.php passes q unchanged (confirmed). Answer to the whole-function question: yes, whole-function replacement of the four PHP functions as named. Follow-up, not this release: sorting across groups at once.",
-   "session": "PM task call (370-261212190638)",
-   "returned": "Returned to the queue Dec 12, 17:46 UTC: PM task call (370-261212174238) was silent on it.",
-   "help": [],
-   "lane": "",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-12T10:10:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -11216,12 +11203,12 @@
    "ticket": "work",
    "stage": "building",
    "tier": 2,
-   "build_brief": "Task #1126: Agent calls used efficiently: thinking-only steps batched together, tool steps grouped per session, a running cap from the real usage reading\nWhy: Jason, 2026-12-11: \"asking for 19 task calls at once, shouldnt there be a way to collect calls and send as one request?\" and \"System, Agents, Claude Sessions, Batch are all used with the utmost efficiency\" (source: Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-11 14:32 UTC · Create new ticket, draft #17)\nGoal: Protects the money and usage the system spends on agents (R5 indirect: money it protects; R36; 0182 §2 'spends only inside the set limits'; Jason 2026-12-11: 'asking for 19 task calls at once, shouldnt there be a way to collect calls and send as one request?')\nIn scope: In scope:\nAgent task calls from the System, Agents, Claude Sessions and Batch areas, where 19 separate calls are sent at once; thinking-only step batching; tool step grouping per session; the running cap at claude_week_stop_pct from the newest usage reading in the last 24 hours.\n\nNeeds:\nThe ADR check (by the site's AI): open: Batching thinking-only steps and grouping tool steps per session are not decided by any source; the running cap from the real usage reading is already set in [3] (stop at 75%, claude_week_stop_pct, from the newest reading in the last 24 hours).; it is a \"Suggest a change to <decision>\" decided by its tier before Building (R3a) (R3).\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: When several task calls are due at once, the PM sends them as one grouped request (thinking-only steps batched, tool steps grouped per session), and the ticket records show the call count and cost against a running cap read from real usage.\nDecisions: 0029 Admin Auth Uses Shared Session, Not a Separate Login System; 0089 No session files for machines; empty sessions go after a day; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (1126-261212191012)",
-   "returned": "Returned to the queue Dec 12, 13:12 UTC: Builder (session_01CXLi5gjoxjsiyXjcniFLww) was silent on it.",
+   "build_brief": "TaskCall::start: after the capacity check, calls that only think (collect/plan/draft kinds) wait in one group per ticket-area and go out as one BatchRun request (BatchRun::submitDraft, half price) instead of N sends; tool-step kinds (apply/verify) are grouped per session so one session serves a ticket's steps in turn. onReady/gateRunning/gateMax: count a group as one call for the running read; no new pace cap (the removed caps stay removed, #1014). UsageMeter::capacityWhy,held,hold,running: the running cap stays claude_week_stop_pct from the newest real reading within 24h (already set in 0183 r1/r3); a held group is Delayed with its reason and resumes at reset; code-only steps continue when plan usage is out. BatchRun::tick: fetch a group's answers and split them back onto each ticket with its cost (cache_read_input_tokens recorded). QueueDispatch/Thresholds/sections.php: a group-size and wait setting (Thresholds, a request count not a cap on work) and Operations shows grouped vs single calls and cost per Done. Follow-up: batching thinking-only steps is not decided by any ADR: it is a Suggest a change to decisions/0183 (R3a) for its tier before Building. Test (apply session adds it): extend e2e_chain_test.php step 'flow r4' with 19 collect calls becoming one request, failing on old code.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:12 UTC: PM task call (1126-261212191012) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12677,12 +12664,12 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #1216: Alarm: Bluehost stays down\nWhy: It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 93 overlapping job run(s), 2 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the wa (source: The system: an alarm (limit:bluehost))\nGoal: Live harm: Bluehost (the site's page load) works again.\nDone when: Its alarm clears and is not raised again for a day; the ticket closes by itself.\nDecisions: 0163 Operations: one view of outside services, workflows and spend; 0171 The System Control Board: start-to-finish management and control of the whole system",
-   "session": "PM task call (1216-261212191011)",
-   "returned": "Returned to the queue Dec 12, 16:48 UTC: PM task call (1216-261212164635) was silent on it.",
+   "build_brief": "Cause: HostUsage::tick counts a job_runs row as overlapping when the same job starts again before its earlier run finished; 93 such runs plus 2 never finished keep the limit:bluehost alarm up. Scheduler::run has no guard against a job starting on top of itself.\napp/lib/Scheduler.php::run — after recording the start and before the work, look for an earlier run of the same job with finished_at NULL started within the last 30 min (its row id lower than this one). If one exists, mark this run finished (ok=1, note 'Skipped: the last run is still going') and exit(0), so no two runs of one job overlap. A run unfinished over 30 min is treated as dead and does not block (so a crashed run can't block the job forever). Reuse the Automation 'Paused:' note pattern so HostUsage's overlap count (which excludes only 'Paused:%') is not inflated: use the note prefix 'Paused: still running' or add the guard so the skipped run is not counted.\nNot changed (follow-up): HostUsage thresholds and the 2 never-finished runs, which age out of the 1-day window by themselves; the alarm clears on the next good reading and the ticket closes by itself.\nTest: the apply session adds a tools/ test that runs Scheduler::run twice for one job against a test database: second call skips while the first is open, runs after 30 min, and a skipped run is not counted by HostUsage's overlap query.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:12 UTC: PM task call (1216-261212191011) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 1,
    "expedited_utc": "",
    "expedited_why": "",
@@ -13436,8 +13423,38 @@
    }
   ],
   "untyped": {
-   "count": 524,
+   "count": 528,
    "last_day": [
+    {
+     "record": 17798,
+     "ticket": 1216,
+     "kind": "incident",
+     "words": "R6: PM task call (1216-261212191011) · task #1216 · 2026-12-12 19:12 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 17789,
+     "ticket": 1126,
+     "kind": "incident",
+     "words": "R6: PM task call (1126-261212191012) · task #1126 · 2026-12-12 19:12 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 17775,
+     "ticket": 10,
+     "kind": "incident",
+     "words": "0182: PM task call (10-261212190637) · task #10 · 2026-12-12 19:11 UTC · its check failed or it gave no verdict: The re…"
+    },
+    {
+     "record": 17774,
+     "ticket": 10,
+     "kind": "outcome",
+     "words": "Task call 10-261212190637: failed · The retry test is on main and passes here. The live read doesn't show Railway's cra…"
+    },
+    {
+     "record": 17771,
+     "ticket": 10,
+     "kind": "incident",
+     "words": "R6: PM task call (10-261212190637) · task #10 · 2026-12-12 19:11 UTC · claim held after the session ended · evidence: h…"
+    },
     {
      "record": 17721,
      "ticket": 10,
@@ -13527,36 +13544,6 @@
      "ticket": 367,
      "kind": "outcome",
      "words": "Task call 367-261212160508: failed · Both fixes are live and the collation check passes, but no nightly full pass has r…"
-    },
-    {
-     "record": 17569,
-     "ticket": 372,
-     "kind": "incident",
-     "words": "R6: PM task call (372-261212153524) · task #372 · 2026-12-12 15:41 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 17560,
-     "ticket": 372,
-     "kind": "incident",
-     "words": "0182: PM task call (372-261212153002) · task #372 · 2026-12-12 15:35 UTC · its check failed or it gave no verdict: the …"
-    },
-    {
-     "record": 17559,
-     "ticket": 372,
-     "kind": "outcome",
-     "words": "Task call 372-261212153002: failed · the nightly full pass still trips \"its run never finished\" on Dec 12 after Live, a…"
-    },
-    {
-     "record": 17542,
-     "ticket": 1200,
-     "kind": "incident",
-     "words": "0182: PM task call (1200-261212152001) · task #1200 · 2026-12-12 15:25 UTC · its check failed or it gave no verdict: Re…"
-    },
-    {
-     "record": 17541,
-     "ticket": 1200,
-     "kind": "outcome",
-     "words": "Task call 1200-261212152001: failed · Release #579 is live and byte-checked, but the one-scheduler-call switch is still…"
     }
    ]
   },
@@ -13586,7 +13573,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8239,
+   "agent": 8254,
    "escalation": 102,
    "substitution": 626,
    "person": 315,
@@ -13700,7 +13687,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1068,
+    "agent": 1083,
     "escalation": 5,
     "substitution": 89,
     "person": 41,
@@ -13798,7 +13785,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7669,
+    "agent": 7684,
     "escalation": 47,
     "substitution": 442,
     "person": 153,
@@ -14370,7 +14357,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 861,
+    "agent": 876,
     "escalation": 1,
     "substitution": 71,
     "person": 38,
