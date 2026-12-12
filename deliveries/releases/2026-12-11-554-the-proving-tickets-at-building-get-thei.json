@@ -1,0 +1,49 @@
+{
+    "id": 554,
+    "title": "The proving tickets at Building get their apply calls, a failed verify starts its rework, and a review's \"changes\" sends an agent release back whatever else it ",
+    "why": "Ticket #1136, release 11 (the CEO, 2026-12-12: every proving ticket reaches Done on live, by agents). From 02:40 to 04:14 UTC only 3 agent calls started (verifies on #367, #372, #370, all failed) and none on the ten proving tickets at Building. Read on live (live-read rows, 04:18-04:30 UTC): #373, #374 and #379 were still paused by the proving set's review of 2026-12-11, whose words name 10 tickets, though releases/proving-set.json names them (PR #2271), so the drain never offered them and the session manager's answers at 03:22 were refused 'under review'; #10, #13, #698 and #708 were refused 'the draft's check was questions/redraft, not a pass' though each carries a build brief; #51's brief 'already had its apply call' (its release #548 was withdrawn at 01:11 and it came back to Building). A failed verify raised a help request and no call. #546 (#222): the CIO passed it and its after look changed no visitor view (visitor:546 = []), so agentGate said 'publish alone' and never read the Design reviewer's 'changes' (01:05 UTC); the tick acts only on a hold or a send-back, so it sat on staging.",
+    "proposals": "",
+    "zip": "chain-r11-1136.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TaskCall.php": {
+            "sha": "3395c865d4070c9e9ff69ac0a34d4fdb23694f5e41d02a85dac2b91e96d4e459",
+            "size": 187200,
+            "live_was": "6ebac40ba52dd750e57f64fe3f2997f3449feb699c53a4353844314705e604e8"
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "e8d2194fbd998b0332ab276f321751b10ee92b35966afe9f4fbc96e6cc5b3591",
+            "size": 53438,
+            "live_was": "25e70781e7fb0c21df2e3721dc7e0dbe35afcb356bc8b23a10547833d6b82bd4"
+        },
+        "app/lib/Releases.php": {
+            "sha": "c05e2678b914504649c67767eee34a034ab4fda468398e5e2d0e9053479e5b7a",
+            "size": 198118,
+            "live_was": "e1bdac50babaf0c2863625795114ddf0698c2bd0a35cf99dd07c5b032d72cdaf"
+        },
+        "app/lib/QueueReview.php": {
+            "sha": "373b0041862b240e073ca36dc6a947b675fa6236e04e6dddec6351f0bc50e51e",
+            "size": 66829,
+            "live_was": "c27e644a8865773e2e3ab3b60c6400764d8143b7761776d9c965544cfcdeb389"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T04:35:23+00:00",
+            "by": 0,
+            "msg": "Uploaded chain-r11-1136.zip: 4 files."
+        }
+    ]
+}
