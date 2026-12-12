@@ -1,0 +1,39 @@
+{
+    "id": 571,
+    "title": "A scheduled job names itself to Access::cron; Access::can stays closed off the command line",
+    "why": "Ticket #379 (from #51): Releases::can read a bare PHP_SAPI === 'cli' as a scheduled job. Access::cron(label) now answers only on the command line with no staff session and a name, and records the name, so the cron callers of Access::can() are listed and none is reachable from the web.",
+    "proposals": "",
+    "zip": "access-cron-379.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/Access.php": {
+            "sha": "af3ba9add78745554b730bf71d029a30d188379b99c4a0b77030a6d656c2be33",
+            "size": 11981,
+            "live_was": "9b698f0d94d098fd1408a15d7d7428f4a5a67b8a2b1de82e44297805c3157c6c"
+        },
+        "app/lib/Releases.php": {
+            "sha": "759d0860179fe2bda28c491dd7401aa2462950b0aee45b481adf3d6816cf8a21",
+            "size": 200717,
+            "live_was": "95b4cdab5057c44de67ab7abea3dbe1a738c555af40b8ecad1429eefd6438bb6"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T10:37:14+00:00",
+            "by": 0,
+            "msg": "Uploaded access-cron-379.zip: 2 files."
+        }
+    ]
+}
