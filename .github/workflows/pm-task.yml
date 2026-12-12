@@ -8,7 +8,31 @@ concurrency:
   cancel-in-progress: false
 permissions: {}
 jobs:
+  gate:
+    # The proving set (Jason, 2026-12-11; #1136): while releases/proving-set.json lists tickets, a call runs only for one of them.
+    # No Claude session starts otherwise. An empty list or no file lets every call through. Undo: empty the list.
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.g.outputs.ok }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: releases/proving-set.json
+          sparse-checkout-cone-mode: false
+      - id: g
+        env:
+          TICKET: ${{ github.event.client_payload.ticket }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          try: ids = [int(i) for i in json.load(open('releases/proving-set.json')).get('tickets', [])]
+          except Exception: ids = []
+          t = os.environ.get('TICKET', '').strip().lstrip('#')
+          print('ok=' + ('true' if not ids or (t.isdigit() and int(t) in ids) else 'false'))
+          PY
   task:
+    needs: gate
+    if: needs.gate.outputs.ok == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: ${{ github.event.client_payload.minutes || 30 }}
     permissions:
