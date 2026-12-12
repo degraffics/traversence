@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T07:21:40.530Z",
+ "at": "2026-12-12T07:22:58.115Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -48,6 +48,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T20:30:02Z",
    "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
+   "id": 222,
+   "what": "S02: Email revert does not force a password reset",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T06:55:01Z",
+   "at_utc": "2026-12-03T20:00:03Z"
   },
   {
    "id": 237,
@@ -4856,11 +4864,13 @@
    "stage": "building",
    "tier": null,
    "build_brief": "website/api/auth/email/revert.php (live still lacks the reset; line 61-84 comment promises it): before Database::transaction compute $locked = Auth::hashPassword(bin2hex(random_bytes(32))) (valid hash of a never-stored secret; bcrypt outside row locks); inside the transaction, after the collision check, set users.password_hash=:hash in the existing users UPDATE (single row, data_reason: owner reported takeover via revert link), keeping Auth::bumpSessionVersion; do not set is_suspended. Update the stale comment and the success message to say to use Forgot password at the restored address. Recovery stays the existing Auth::requestPasswordReset/resetPassword flow (no schema change, option A; B's must_reset flag needs a migration and login changes, a follow-up only if Jason wants it). Keep #227's collision guard intact (build on the live file). app/ui/faq.md: add/update the email-revert entry (visitor view: old password stops working, reset via Forgot password; check faq.php anchors first). Earlier draft: research/ai-results/ready/fix-security-revert-php/f02 (answers its question: choose A, no new setting). Test the apply session adds: tools test email-revert-forced-reset (from the f02 draft) asserting password_hash changes, password_verify of old password fails, session bumped, conflict path leaves hash untouched.",
-   "session": "PM task call (222-261212071849)",
-   "returned": "Returned to the queue Dec 12, 07:09 UTC: PM task call (222-261212070718) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 07:21 UTC: PM task call (222-261212071849) was silent on it.",
+   "help": [
+    "Help request: task call 222-261212071849 ended (refused) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5427,7 +5437,7 @@
    "owner": "system · System Architect",
    "release": "fix-367-scan.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "StagingSync.php (43 KB) changes in passTable and ensure only.\n1. passTable: the key join already has COLLATE utf8mb4_unicode_ci, but the WHERE 'b.lh <> hashSql(...)' compares stg_base.lh (table collation) with an MD5/CONCAT_WS expression (connection collation): the illegal mix. Write it as b.lh COLLATE utf8mb4_unicode_ci <> (hashSql) COLLATE utf8mb4_unicode_ci. Also COLLATE both sides of 'b.tbl = $tn' in the two queries (the join and the removed-rows query).\n2. ensure: after the CREATE TABLEs, once per realm read information_schema.COLUMNS for string columns of stg_base, stg_changes, stg_conflicts, pub_journal in the staging schema; if any COLLATION_NAME is not utf8mb4_unicode_ci, run ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci (safe twice, no data change); guard with the existing $done flag.\nAnswers to the draft's questions: the existing test is tools/staging-tests/collation.php (a source check, no database); the apply session extends it in place, adding checks for the lh and tbl COLLATE forms and for the ensure guard (information_schema + CONVERT TO), keeping its current checks. No other file; the check covering mixed collations is that test, run on each build. Alarm 2061 clears on the next good nightly run (no site change). Follow-up: other StagingSync comparisons of stg_* columns with live expressions, if any fail, get their own ticket.",
    "session": "",
@@ -5525,7 +5535,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "app/lib/Releases.php only, by function. (1) New public static ticketTier(pdo,r) placed directly above tier4Review (which has no docblock, so no anchor clash with agentGate's docblock): reads wqticket:<rid> from site_release_settings, then the task's tier from control_gauge_tasks; 0 when none/unreadable. (2) rule2 and agentGate: when $t3 is '' and ticketTier>=3, set $t3 to a 'ticket-tier' area so tier4Gate holds until the verdict is recorded. (3) tier4Review: verdict regex also accepts fail. (4) tier4Gate: Q1 numeric/ticket-tier area: resolve the executive inside tier4Gate via TeamRoster::laneName(pdo, TeamRoster::lane(pdo, task row)) (lane(pdo,array t), laneName(pdo,string)), falling back to 'its Tier 4 executive'; TIER4_EXEC stays keyed by area names. Q2: a fail verdict withdraws once (flag tier4withdrawn:<rid> in site_release_settings, then withdrawAs(pdo,r,0,reason)) and returns the words. Q3: pass, hold, ruling paths unchanged. Test the apply session adds: tools/money-review-tests/tier4.php cases: Tier 3-4 ticket, no territory, no verdict = held; pass = published; fail = withdrawn once; wrong role does not count. Follow-up: none.",
-   "session": "",
+   "session": "PM task call (374-261212072213)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -19182,8 +19192,26 @@
    }
   ],
   "untyped": {
-   "count": 1135,
+   "count": 1138,
    "last_day": [
+    {
+     "record": 16947,
+     "ticket": 374,
+     "kind": "incident",
+     "words": "0182: ticket #374 · task #374 · 2026-12-12 07:22 UTC · A fetched batch answer (Dec 12, 07:17 UTC) not applied: no files…"
+    },
+    {
+     "record": 16942,
+     "ticket": 222,
+     "kind": "incident",
+     "words": "0182: PM task call (222-261212071849) · task #222 · 2026-12-12 07:21 UTC · refused the task: held: send.py blocked the …"
+    },
+    {
+     "record": 16940,
+     "ticket": 222,
+     "kind": "incident",
+     "words": "R6: PM task call (222-261212071849) · task #222 · 2026-12-12 07:21 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 16926,
      "ticket": 374,
@@ -19285,24 +19313,6 @@
      "ticket": 222,
      "kind": "incident",
      "words": "0182: PM task call (222-261212070718) · task #222 · 2026-12-12 07:10 UTC · refused the task: held: send.py's check-out …"
-    },
-    {
-     "record": 16857,
-     "ticket": 698,
-     "kind": "incident",
-     "words": "R6: PM task call (698-261212070720) · task #698 · 2026-12-12 07:10 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 16849,
-     "ticket": 693,
-     "kind": "incident",
-     "words": "0182: ticket #693 · task #693 · 2026-12-12 07:10 UTC · No activity for 13.4 hours at Building (Priority 3: its stall ti…"
-    },
-    {
-     "record": 16848,
-     "ticket": 1161,
-     "kind": "incident",
-     "words": "0182: ticket #1161 · task #1161 · 2026-12-12 07:10 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -19330,10 +19340,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7755,
+   "agent": 7760,
    "escalation": 97,
    "substitution": 589,
-   "person": 290,
+   "person": 291,
    "governance": 126
   },
   "agent_share": 0.919,
@@ -19444,10 +19454,10 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 584,
+    "agent": 589,
     "escalation": 0,
     "substitution": 52,
-    "person": 16,
+    "person": 17,
     "governance": 3
    }
   ],
@@ -19534,10 +19544,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7392,
+    "agent": 7397,
     "escalation": 46,
     "substitution": 410,
-    "person": 129,
+    "person": 130,
     "governance": 66
    },
    {
@@ -20088,10 +20098,10 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 584,
+    "agent": 589,
     "escalation": 0,
     "substitution": 39,
-    "person": 14,
+    "person": 15,
     "governance": 3
    },
    {
