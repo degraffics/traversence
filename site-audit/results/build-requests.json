@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T15:42:16.123Z",
+ "at": "2026-12-12T15:43:44.618Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -12345,7 +12345,7 @@
    "owner": "system · Project Manager",
    "release": "one-scheduler-call-1200-r2.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Live mirror: Dispatcher (measure mode, 3 classes fast/routine/heavy, CLASS_OF) and Scheduler (JOBS, AUTO, sync(), cron lines via CPanel) exist; #744 left toDispatcher/fromDispatcher/run-mode switch-over undone. sales_tick (Lead scores, #13) is in Scheduler::JOBS but NOT in AUTO or Dispatcher::CLASS_OF, so no dispatcher would ever run it: must be added.\n- app/scripts/scheduler_call.php (new): the one cron line (every minute, Scheduler::run('scheduler_call')): calls Dispatcher::tick for fast, then routine, then heavy in turn (heavy returns at once outside the 1-5 am window); each job's job_runs row comes from Dispatcher::start/spawn.\n- Dispatcher.php::tick,dueAt,check: add a combined sequential entry (e.g. callAll) honouring one total budget and the per-class locks; classify sales_tick as routine hourly in CLASS_OF so it runs every hour; check() also flags any JOBS job with no class.\n- Scheduler.php::toDispatcher,fromDispatcher,sync,cronLines: toDispatcher sets mode run and removes the 48 per-job lines via CPanel while saving each line's preset in job_setup for Undo; fromDispatcher restores them from that record; sync() in run mode adds only scheduler_call, never the per-job lines; add scheduler_call and sales_tick to JOBS/AUTO.\n- admin/sections.php (Scheduled tasks section near line 579): a Switch to one scheduler call button (ready only when check() shows every job ready) and its Undo, one confirmed notice.\n- app/ui/faq.md: entry (visitor view: scheduled work runs on time, no change to use).\nKill timers: jobs not ready per check() (staging_carry_tick avg 147s vs Fast 45s kill) stay off the switch or move to a longer class; decide in apply from check()'s live row.\nTests: the apply session adds tools/dispatch-tests/r3.php (sequence, sales_tick hourly, switch/undo round trip with a stub CPanel, no miss over a simulated 24 h, no per-job lines after sync). Follow-up: Preflight site:sched check, left out of this release.",
    "session": "",
@@ -13094,7 +13094,7 @@
    }
   ],
   "untyped": {
-   "count": 742,
+   "count": 741,
    "last_day": [
     {
      "record": 17569,
@@ -13244,10 +13244,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8116,
+   "agent": 8118,
    "escalation": 102,
    "substitution": 616,
-   "person": 308,
+   "person": 309,
    "governance": 144
   },
   "agent_share": 0.919,
@@ -13358,10 +13358,10 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 945,
+    "agent": 947,
     "escalation": 5,
     "substitution": 79,
-    "person": 34,
+    "person": 35,
     "governance": 21
    }
   ],
@@ -13456,10 +13456,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7580,
+    "agent": 7582,
     "escalation": 47,
     "substitution": 436,
-    "person": 146,
+    "person": 147,
     "governance": 84
    },
    {
@@ -14028,10 +14028,10 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 772,
+    "agent": 774,
     "escalation": 1,
     "substitution": 65,
-    "person": 31,
+    "person": 32,
     "governance": 21
    },
    {
