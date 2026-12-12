@@ -1,0 +1,24 @@
+{
+ "title": "The ticket-cost guard measures each call against its own kind's norm, not one flat $0.20, and lifts the pauses that no longer exceed it",
+ "why": "Ticket #1126, release 7. Founder approval (Tier 5): Jason, 2026-12-12 ~18:16 UTC, answered \"Yes\" to the CEO's question \"Do you approve a release on #1126 that replaces the flat $0.20 cost norm with per-call-type norms and lets the guard's sweep lift the pauses that no longer exceed it?\" (recorded by the CEO, move 10574). Live harm: FlowGuard's ticket-cost guard compared a ticket's total call cost with 2x one flat done-ticket norm ($0.20) and paused nearly every proving-set ticket (guard:t: 10, 13, 237, 367, 370, 372, 379, 1126, 1200, 1216); #1200 tripped at $3.32 (cause #1211). No ruling set $0.20; it contradicts Jason on #1126 move 10332 (\"I dont want arbitrary numbers holding back work… guard rails to keep overspending or out of bounds processes… from causing our system/platform harm\"), move 10368 and decisions/0183's note of 2026-12-12 (expectations are seeds, replaced by measured norms).",
+ "ticket": 1126,
+ "more": "",
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "FlowGuard: a ticket trips on cost only above guard_cost_x (2x) the sum of its calls' kind norms. A kind's norm is its measured median cost per done call once it has NORM_MIN (5), else its seed: TaskCall::KINDS' own dollars (apply $7.50, verify $2.50, collect/scope/approve $3.50 …). FlowGuard::costNorm, ticketCost (pure), ticketOver, ticketWhy; ticketNorm (the median of done tickets' totals) stays as a measure, no trip compares with it.",
+   "source": "Jason's Tier 5 Yes (move 10574); moves 10332, 10368; decisions/0183 §5 and its note of 2026-12-12"
+  },
+  {
+   "what": "FlowGuard::sweep re-measures every ticket-cost pause (guard:t:*, \"its calls together cost …\") under the new rule first (remeasure): one no longer over is lifted, its why recorded on the ticket, on its cause ticket and on #1211, and its next call offered at once (TaskCall::onReady). Per-call cost trips, loop trips, kind trips and money guards are untouched; lift() and its records are unchanged.",
+   "source": "the same approval; R38 (events, not timers)"
+  }
+ ],
+ "data_reason": "",
+ "checks": {
+  "unit": "tools/guard-tests/test_kind_norms.php <app>: 18/18 on the build (seeds, measured median, the 2x line, #1200's $3.32 within $20, the sweep lifting #1200 and #379 and keeping a still-over, a per-call and a loop pause, records on #1211 and the causes, next calls offered, a second sweep idempotent). Against live's FlowGuard it fails (costNorm missing).",
+  "unchanged": "pausedWhy, lift, trip, money, loop and the per-call check read as before."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes (the Work queue's guard rails). Way back: Roll back (the previous copy of FlowGuard.php); a pause the sweep lifted is re-tripped by the old code on the ticket's next call outcome if still over the flat norm. Report only (changes nothing): guard:m:over is the CFO-lane ticket ApiBalance opens when this month's allocations exceed the balance less its floor; it pauses nothing (sweep skips guard:m:*, pausedWhy reads only guard:t/guard:k) and TaskCall's Max-plan calls never consult ApiBalance, so it does not block them; only the floor's stop halts AiClient/BatchRun API sends (0183 §4)."
+}
