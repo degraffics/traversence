@@ -1,0 +1,24 @@
+{
+ "title": "A guard rail's cause ticket on a proving ticket is never held by the proving set's review, and its calls pass pm-task.yml's gate",
+ "why": "Ticket #1126, release 9, on the Founder's direction (Tier 5), Jason in the CEO session 2026-12-12 ~19:18 UTC, recorded as move 10599: 'The process chain for escalation should apply to proving set like everything else' (option A: escalation work on a proving-set ticket is never held by the proving-set pause). Live harm: after r8 (release #590), guard:t:1200 and guard:t:237 stayed, because their cause tickets #1211 and #1222 (like every guard cause ticket, #1201-#1227) were born 'Under review: Paused for Proving set', so no agent could close them and the pauses they hold could never lift (queue live read 19:12 UTC). #1200 (Critical) has had no verify call since 17:52.",
+ "ticket": 1126,
+ "more": "",
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "QueueReview::escalationRuns (pure) and escalation(): a guard rail's cause ticket (source 'The system: a guard rail (guard:t:N …' with N in the proving set, or guard:k: …) is escalation work. onNew never bears it under review; outsideProving never holds it; held() and the drain's liftSet lift one already under review (liftEscalation, said once on it, offered again). A cause ticket for a ticket outside the set, and every other ticket, are held as before.",
+   "source": "move 10599; decisions/0183 §5 (the cause ticket in the COO's lane finds the cause; its closing lifts the pause)"
+  },
+  {
+   "what": "TaskCall::start: such a ticket passes the proving set's file gate the way a Critical ticket does, and its call carries client_payload.critical, pm-task.yml's only pass for a ticket its file doesn't list (no workflow change).",
+   "source": "move 10599; move 10376 (the Critical pass this reuses)"
+  }
+ ],
+ "data_reason": "",
+ "checks": {
+  "unit": "tools/guard-tests/test_escalation_runs_r9.php <app> on a test MariaDB: 19/19 on the build; it fails on live's copies (no QueueReview::escalationRuns).",
+  "e2e": "tools/batch-tests/e2e_chain_test.php on a local MariaDB: 33/34 steps, the same as live's own copies (flow r3, pre-existing)."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes (the Work queue's proving set and guard rails). Way back: Roll back (the previous copies of QueueReview.php and TaskCall.php); a cause ticket lifted from review stays lifted until reviewed again (queue.py review). On live the drain's next run (5 min) lifts #1211, #1222 and the other guard cause tickets of proving tickets, and their calls start."
+}
