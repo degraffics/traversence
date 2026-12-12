@@ -1,0 +1,34 @@
+{
+    "id": 553,
+    "title": "A ticket's stage move or Done asks main's export of the Work queue to be written at once",
+    "why": "Ticket #1136, release 10 (the CEO, 2026-12-12). #224 went Done on live at 02:40:43 UTC (release #545 live and byte-checked, verify call 224-261212023427 passed), but main's export of the queue (site-audit/results/build-requests.json) still read Implementation at 02:48, last written 02:17. The export (gauge-requests.yml) is asked for only by the hourly clock (AuditClock) and when a ticket is newly offered (QueueDispatch), never when a ticket moves stage or goes Done (R38: on the event, not a timer).",
+    "proposals": "",
+    "zip": "export-on-move-1136-r10.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/GaugeTasks.php": {
+            "sha": "837291640addbc36ca68356a46c2d84d69cfd8d931936e25e60b3f240a403133",
+            "size": 115883,
+            "live_was": "36794ae6e2d4f2c137a8ecacb495aa55da99de71b616f24359505fcc2b37147e"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T02:52:32+00:00",
+            "by": 0,
+            "msg": "Uploaded export-on-move-1136-r10.zip: 1 files."
+        }
+    ]
+}
