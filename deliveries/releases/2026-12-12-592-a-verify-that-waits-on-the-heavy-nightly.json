@@ -1,0 +1,49 @@
+{
+    "id": 592,
+    "title": "A verify that waits on the heavy nightly pass runs its scoped stand-in at once (#372)",
+    "why": "Ticket #1126, #372's rework, on the Founder's redirect via the CEO (2026-12-12 ~19:20 UTC): #372 must not wait for tonight; the heavy window is a dispatcher design choice (#608/#744), not a ruling, and decisions/0183 §6 (move 10369) says Confirm runs the job at once unless evidence shows it can't run safely. Live harm: #372 (In staging-collation-372.zip) sits at Confirmation with no verify since its evidence landed at 15:41; TaskCall::jobWait holds a heavy job's verify to the 1–5 am window and Dispatcher::wake never wakes a heavy job, so its Done when ('The nightly full pass runs clean and uses its index (EXPLAIN shows it)') could not be confirmed until 09:13 UTC tomorrow.",
+    "proposals": "",
+    "zip": "scoped-pass-372.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Dispatcher.php": {
+            "sha": "9a2e1d99b520f25535ed315952e2756d2b27ad1e40b5b1bb068868f02ec88089",
+            "size": 40020,
+            "live_was": "4e072ad96e33ce4eafd54c72898bda098e13fe8a6537058188ebfce6f8c04c77"
+        },
+        "app/lib/Scheduler.php": {
+            "sha": "b4afb760f98516625bc0d2e6a861f3119bcd20e8275e9df582102230dc321933",
+            "size": 57228,
+            "live_was": "7459f7bd3a455488758c52c2c7e201f23f7fa9026fc20e4e6ea9207f06ca79f9"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "12b2d6e94576ec137b805e19b1bd93ce05ac23efa92322b677c77d428420e501",
+            "size": 244384,
+            "live_was": "5885f498ca4be7b5648c727fe6c8842a79d9d5cbcbdb84d6b67cbb5060dbb242"
+        },
+        "app/scripts/staging_scope_tick.php": {
+            "sha": "47fe441f266d48d9d04073ebba2ef66ab402f6ca245b2efa98a557943e11e65b",
+            "size": 3029,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T19:40:03+00:00",
+            "by": 0,
+            "msg": "Uploaded scoped-pass-372.zip: 4 files."
+        }
+    ]
+}
