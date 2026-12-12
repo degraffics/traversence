@@ -1,19 +1,6 @@
 {
  "moves": [
   {
-   "session": "Builder (session_01CXLi5ia5PWB3298BSYRCDB)",
-   "id": 1126,
-   "record": {
-    "kind": "incident",
-    "body": "R3a: move 10400 (queue.py release 1126 flow-r3-1126.zip) named r3's zip as #1126's release; r1 and r2 named none. #1126 has r4 and r5 to come, so its release going live must not mark it Done. If the site moves it to Done on r3's live, the CEO reopens it. The builder names no release on a multi-release ticket from here on.",
-    "role": "Builder",
-    "etype": "wrong-stage",
-    "eby": "Builder (r3)"
-   },
-   "n": 10402,
-   "at": "2026-12-12T12:27:23Z"
-  },
-  {
    "session": "PM task call (1200-261212123006)",
    "id": 1200,
    "record": {
@@ -4307,7 +4294,15 @@
    "build_brief": "The kind-norm comparison (ticketOver/ticketCost, #1126 r7) is already live; what is left is lifting guard:t:1200. FlowGuard::remeasureOne lifts only pauses whose why starts 'its calls together cost'; the pause #1200 got under the old flat $0.20 norm may carry older wording, so it is never re-measured. Change remeasureOne: also treat a guard:t: pause whose why mentions a flat done-ticket norm (older 'a ticket's calls together cost' / 'norm of a done ticket' wording) as a ticket-cost pause, via one small helper isTicketCostWhy(why) used there. sweep: unchanged except it already calls TaskCall::onReady for each lifted key, so #1200's verify call starts. Record the cause as a check: the lift note already names #1211. Test (apply session adds tools/ test): a guard:t:1200 with the old-wording why and calls under 2x the kind norms is lifted by sweep and onReady is offered; one still over stays paused; a loop or single-call-cost pause is untouched. Follow-up: if the old wording differs from both, the apply session reads guard:t:1200's why on the live site (read-only) first.",
    "n": 10801,
    "at": "2026-12-12T19:56:33Z"
+  },
+  {
+   "session": "PM task call (1215-261212195509)",
+   "id": 1215,
+   "scope": "app/lib/FlowGuard.php",
+   "build_brief": "Cause already fixed: #1126 r7 replaced the flat $0.20 done-ticket norm with per-kind norms (FlowGuard::costNorm, ticketCost, ticketOver); tools/guard-tests/test_kind_norms.php fails on the old code (0183 s8); guard:t:367 lifted (move 10574, 0183 s5). Only app/lib/FlowGuard.php is in play: ticketOver is the one function to confirm on the live mirror against handoffs/1126-flow-r8; change nothing further. The apply session adds no test; the existing test_kind_norms.php is the check. Follow-up: none; the PM closes on the existing evidence.",
+   "n": 10802,
+   "at": "2026-12-12T19:56:35Z"
   }
  ],
- "last_n": 10801
+ "last_n": 10802
 }
