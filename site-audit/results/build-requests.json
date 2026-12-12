@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T12:34:49.113Z",
+ "at": "2026-12-12T12:40:11.085Z",
  "ready_to_run": [
   {
    "id": 1200,
@@ -11346,12 +11346,12 @@
    "why": "Jason, 2026-12-11: \"asking for 19 task calls at once, shouldnt there be a way to collect calls and send as one request?\" and \"System, Agents, Claude Sessions, Batch are all used with the utmost efficiency\"",
    "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-11 14:32 UTC · Create new ticket, draft #17",
    "owner": "system · System Architect",
-   "release": "flow-r3-1126.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": 2,
    "build_brief": "Task #1126: Agent calls used efficiently: thinking-only steps batched together, tool steps grouped per session, a running cap from the real usage reading\nWhy: Jason, 2026-12-11: \"asking for 19 task calls at once, shouldnt there be a way to collect calls and send as one request?\" and \"System, Agents, Claude Sessions, Batch are all used with the utmost efficiency\" (source: Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-11 14:32 UTC · Create new ticket, draft #17)\nGoal: Protects the money and usage the system spends on agents (R5 indirect: money it protects; R36; 0182 §2 'spends only inside the set limits'; Jason 2026-12-11: 'asking for 19 task calls at once, shouldnt there be a way to collect calls and send as one request?')\nIn scope: In scope:\nAgent task calls from the System, Agents, Claude Sessions and Batch areas, where 19 separate calls are sent at once; thinking-only step batching; tool step grouping per session; the running cap at claude_week_stop_pct from the newest usage reading in the last 24 hours.\n\nNeeds:\nThe ADR check (by the site's AI): open: Batching thinking-only steps and grouping tool steps per session are not decided by any source; the running cap from the real usage reading is already set in [3] (stop at 75%, claude_week_stop_pct, from the newest reading in the last 24 hours).; it is a \"Suggest a change to <decision>\" decided by its tier before Building (R3a) (R3).\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: When several task calls are due at once, the PM sends them as one grouped request (thinking-only steps batched, tool steps grouped per session), and the ticket records show the call count and cost against a running cap read from real usage.\nDecisions: 0029 Admin Auth Uses Shared Session, Not a Separate Login System; 0089 No session files for machines; empty sessions go after a day; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (1126-261212123427)",
+   "session": "PM task call (1126-261212123946)",
    "returned": "Returned to the queue Dec 11, 14:34 UTC: PM task call (1126-261211143249) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -12801,8 +12801,20 @@
    }
   ],
   "untyped": {
-   "count": 1080,
+   "count": 1079,
    "last_day": [
+    {
+     "record": 17421,
+     "ticket": 1126,
+     "kind": "incident",
+     "words": "0182: PM task call (1126-261212123427) · task #1126 · 2026-12-12 12:39 UTC · its check failed or it gave no verdict: re…"
+    },
+    {
+     "record": 17420,
+     "ticket": 1126,
+     "kind": "outcome",
+     "words": "Task call 1126-261212123427: failed · release #577 is Live, but no grouped task-call request or per-ticket call count a…"
+    },
     {
      "record": 17409,
      "ticket": 1200,
@@ -12910,18 +12922,6 @@
      "ticket": 379,
      "kind": "incident",
      "words": "0182: ticket #379 · task #379 · 2026-12-12 09:35 UTC · A fetched batch answer (Dec 12, 09:17 UTC) not applied: no files…"
-    },
-    {
-     "record": 17093,
-     "ticket": 107,
-     "kind": "incident",
-     "words": "0182: ticket #107 · task #107 · 2026-12-12 09:25 UTC · No activity for 13.6 hours at Confirmation (Priority 3: its stal…"
-    },
-    {
-     "record": 17064,
-     "ticket": 696,
-     "kind": "incident",
-     "words": "0182: ticket #696 · task #696 · 2026-12-12 09:05 UTC · No activity for 12.2 hours at Building (Priority 4: its stall ti…"
     }
    ]
   },
@@ -12950,9 +12950,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8035,
+   "agent": 8040,
    "escalation": 102,
-   "substitution": 602,
+   "substitution": 604,
    "person": 303,
    "governance": 143
   },
@@ -13064,9 +13064,9 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 864,
+    "agent": 869,
     "escalation": 5,
-    "substitution": 65,
+    "substitution": 67,
     "person": 29,
     "governance": 20
    }
@@ -13154,9 +13154,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7505,
+    "agent": 7510,
     "escalation": 47,
-    "substitution": 422,
+    "substitution": 424,
     "person": 141,
     "governance": 83
    },
@@ -13717,9 +13717,9 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 697,
+    "agent": 702,
     "escalation": 1,
-    "substitution": 51,
+    "substitution": 53,
     "person": 26,
     "governance": 20
    },
@@ -13752,6 +13752,20 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1126,
+    "at_utc": "2026-12-12T12:36:59Z",
+    "who": "Builder (session_01CXLi5gjoxjsiyXjcniFLww)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 1126,
+    "at_utc": "2026-12-12T12:34:53Z",
+    "who": "Builder (session_01CXLi5ia5PWB3298BSYRCDB)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1126,
     "at_utc": "2026-12-12T12:27:13Z",
@@ -13912,20 +13926,6 @@
     "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
     "step": "result",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 222,
-    "at_utc": "2026-12-12T07:07:18Z",
-    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 10,
-    "at_utc": "2026-12-12T07:07:16Z",
-    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
-    "step": "result",
-    "role": "System Architect"
    }
   ]
  }
