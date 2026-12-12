@@ -34,6 +34,8 @@ $t('… and check() flags them: counted in its note, named in its result', str_c
 
 // ---- the one call: Fast, then Routine, then Heavy, in turn
 Dispatcher::setMode($pdo, 'run');
+// #1200's rework: in run mode the dispatcher runs only the jobs whose line was handed to it (Scheduler::handed): every one, here
+$hand = $pdo->prepare('REPLACE INTO job_setup (job, state, at) VALUES (?, ?, NOW())'); foreach (Dispatcher::CLASS_OF as $j => $c) $hand->execute(['_cron:' . $j, Scheduler::JOBS[$j][2]]);
 $order = [];
 Dispatcher::$runner = function ($job, $kill) use (&$order) { $order[] = [$job, Dispatcher::CLASS_OF[$job], $kill]; return ['ok', '']; };
 Dispatcher::$now = $az('2026-12-14 01:00');
@@ -102,6 +104,7 @@ $t('… the heavy jobs once, inside the night window', Dispatcher::windowOpen($h
 
 // ---- the switch and its Undo, with a stand-in cPanel
 Dispatcher::$now = null; Dispatcher::$runner = null; $reset(); Dispatcher::setMode($pdo, 'measure');
+$pdo->exec("DELETE FROM job_setup WHERE job LIKE '\\_cron:%'");   // the run-mode sections' hand-over, undone
 $cron = [];
 $cp = function (string $fn, array $a) use (&$cron) {
     if ($fn === 'listcron') { $o = []; foreach (array_values($cron) as $i => $l) $o[] = $l + ['line' => $i + 1, 'linekey' => md5($l['command'])]; $o[] = ['count' => count($o)]; return $o; }

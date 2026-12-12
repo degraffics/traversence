@@ -1,0 +1,27 @@
+{
+ "title": "One scheduler call switched on: the release sets run mode, and sync hands each ready job's cron line to the one call",
+ "why": "Ticket #1200's rework (the Founder's critical test, move 10372: \"done now\"; the CEO's plan change, move 10459). Release #579 built the one scheduler call but left it in measure mode with the 48 per-job cron lines in cPanel and no one assigned to switch it; its verify found the dispatcher not running and the lines still there. Under decisions/0183 the release completes the work: this one switches it on, through its gates, never by hand.",
+ "ticket": 1200,
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "A migration sets the dispatcher running (job_setup '_dispatch' = 'run') and clears the hourly sync mark, so the next job's start (within the minute) syncs. Safe twice; job_setup is in the main database (DataMove::GROUPS doesn't move it, R34).",
+   "source": "#1200 move 10459 (the CEO's plan change); move 10372 (the Founder's authority); decisions/0183 §9"
+  },
+  {
+   "what": "In run mode Scheduler::sync() hands each job over (Scheduler::handOver): the one scheduler call's line placed (every minute), then each ready job's cron line, and the three class lines, removed after its preset is saved (job_setup '_cron:<job>', Undo's record). A job Dispatcher::check() doesn't read ready (longer than its class's kill timer, or not measured) keeps its own line until a later sync finds it ready. The logbook says what was handed and what was kept. Scheduled tasks' button (toDispatcher) uses the same hand-over.",
+   "source": "#1200 move 10459; the CEO's brief of 2026-12-12 (keep long-running jobs on their own lines while the check says they're not ready)"
+  },
+  {
+   "what": "In run mode the dispatcher runs only the jobs whose line was handed to it (Scheduler::handed), so between the switch and the hand-over, or for a job kept on its own line, no job runs twice. Undo: Scheduled tasks → One scheduler call → Undo: a line per job (Scheduler::fromDispatcher): measure mode, every handed line back at its saved preset, the one call's line removed.",
+   "source": "decisions/0183 §9; R7 (every state transition and side effect mapped)"
+  }
+ ],
+ "data_reason": "The Founder's \"done now\" for #1200 (move 10372): switching to the one scheduler call is the ticket's own deliverable, shipped as its gated release. Two rows of job_setup: '_dispatch' set to 'run', '_sync' cleared. The runner copies job_setup first (decisions/0162).",
+ "checks": {
+  "tests": "tools/dispatch-tests/r4.php (new, 21 checks on MariaDB): the migration (main database, safe twice), run mode before the hand-over runs nothing still on its own line, staging (no cPanel) touches nothing, sync's hand-over (the one line, ready jobs handed with presets saved, a long and an unmeasured job kept, the logbook), the one call runs only handed jobs, a kept job handed once ready, Undo round trip. Live mirror (Sync 2026-12-12 13:48 UTC, d48c417): 1 check fails, then a fatal (no Scheduler::handed). Build: 21/21. r1 48/48, r2 26/26, r3 33/33 on the build (r1 and r3 hand every job before their run-mode sections).",
+  "unchanged": "Measure mode behaves as before; the jobs with no class, staging's copies and other sites' lines are never touched."
+ },
+ "notes": "FAQ: 'Do the site's scheduled jobs run on time?' updated (on since 2026-12-12; a long job keeps its own line until ready). After Live: the next job's start syncs and hands the lines over within about a minute; Scheduled tasks shows One scheduler call: on. Way back: Undo: a line per job on Scheduled tasks (fromDispatcher), and Roll back for the files."
+}
