@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T20:51:54.238Z",
+ "at": "2026-12-12T21:01:16.364Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -4508,37 +4508,6 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-11T14:00:02Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
-   "id": 237,
-   "at_utc": "2026-12-03T20:00:05Z",
-   "gauge": "area:gate-security",
-   "build": "",
-   "item": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
-   "what": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
-   "was": "task",
-   "why": "Wave 3 live check 2026-12-03 (s25 f25, extract-security.md): No auth or token on writes to the Held ledger (relies on staging .htaccess; verify it covers /api/). Stored-XSS part obsolete: both renderers escape via tv_w_e. Evidence: traverse-3way-sync main sync-storage/api/stg-csp.php:8-16; sync-app/admin/sections.php:1585,1756.",
-   "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-stg-csp-php/f25",
-   "owner": "system · System Architect",
-   "release": "stg-csp-gate-237.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "stg-csp.php never calls Staging::guard() or viewer(), so any POST on staging writes the Held ledger (csp). Fix: (1) app/lib/Staging.php: make viewer() public as viewing() (same checks: Apache REMOTE_USER, tv_stg_pass cookie, Basic header vs .htpasswd); keep guard() calling it, unchanged behaviour. (2) website/api/stg-csp.php: after the Staging::here()/POST check, if !Staging::viewing() send 401 with the X-Tv-Stg-Gate: endpoint header and exit before reading the body or StagingGate::record. Browsers send the cached Basic credentials/cookie on same-origin report-uri posts, so real reports still land. No change to StagingGate::csp() or record(). Test the apply session adds: tools/staging-tests/ case (pretend staging; no credentials -> 401 and no csp row in held; valid cookie/htpasswd -> 204 and row written; live -> 404). Follow-up, out of scope: other unauthenticated staging endpoints that skip guard() (audit by scan, separate ticket). Questions: none.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-12T17:05:03Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -12574,37 +12543,6 @@
    "late": false
   },
   {
-   "id": 1222,
-   "at_utc": "2026-12-12T17:42:02Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: a apply call on #237 cost past its norm",
-   "what": "Guard rail: a apply call on #237 cost past its norm",
-   "was": "task",
-   "why": "Tripped on #237: a apply call cost $0.59, more than 2× its kind's norm of $0.26 a done call (call 237-261212173757). Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
-   "source": "The system: a guard rail (guard:t:237, decisions/0183 §5)",
-   "owner": "system · Project Manager",
-   "release": "guard-scope-norm-1222.zip",
-   "ticket": "work",
-   "stage": "implementation",
-   "tier": null,
-   "build_brief": "Cause: onOutcome() measures an apply call's cost against the flat median of done apply calls ($0.26), but an apply's cost grows with the files its ticket's scope names, so a large ticket (#237) trips at $0.59 with no misfire. Change in app/lib/FlowGuard.php only: (1) onOutcome: compute the call's norm as the median cost per scope file of done calls of its kind times this ticket's scope-file count (min 1), falling back to the flat median when the scope is empty or fewer than NORM_MIN calls have a file count; the trip text names files and per-file norm. (2) costNorm/ticketCost: same per-file scaling so ticketOver agrees. (3) Add a lift in the existing re-measure sweep: a guard:t:* call-cost pause is lifted when its call is within 2x the scaled norm, recording 'Guard rail lifted on #N: ...' on the ticket (this lifts #237 and records 'Escalation done: ...' on #1222, 0183 s7-8). guard_cost_x stays 2.0 (0183 s5; no Thresholds change). Test: the apply session adds a case to tools/guard-tests/test_kind_norms.php (a 4-file apply at $0.59 passes, a 1-file apply at $0.59 still trips). Follow-up: the same scaling for draft/collect kinds.",
-   "session": "",
-   "returned": "Returned to the queue Dec 12, 19:47 UTC: PM task call (1222-261212194513) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-12T19:43:07Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
    "id": 1228,
    "at_utc": "2026-12-12T19:15:02Z",
    "gauge": "area:alarms",
@@ -12666,66 +12604,6 @@
    "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 1232,
-   "at_utc": "2026-12-12T19:31:06Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: a apply call on #1216 cost past its norm",
-   "what": "Guard rail: a apply call on #1216 cost past its norm",
-   "was": "task",
-   "why": "Tripped on #1216: a apply call cost $0.70, more than 2× its kind's norm of $0.28 a done call (call 1216-261212192725). Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
-   "source": "The system: a guard rail (guard:t:1216, decisions/0183 §5)",
-   "owner": "",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
-   "design_due": [],
-   "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 1233,
-   "at_utc": "2026-12-12T19:35:10Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: a apply call on #1126 cost past its norm",
-   "what": "Guard rail: a apply call on #1126 cost past its norm",
-   "was": "task",
-   "why": "Tripped on #1126: a apply call cost $1.92, more than 2× its kind's norm of $0.28 a done call (call 1126-261212192742). Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
-   "source": "The system: a guard rail (guard:t:1126, decisions/0183 §5)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "building",
-   "tier": null,
-   "build_brief": "Cause: call 1126-261212192742 built r5 (.92), then send.py refused it: the claim on its files was held by session '#1126 r9', which is the same ticket but not named like a call, so checkout.clashes/zipcheck (call_ticket matches only '<id>-<12 digits>') read it as another's; TaskCall::held() already treats a claim whose why starts '#<id> ' as own at start, so the two checks disagree. Tools-only fix, no site file (the site's held() is right).\ncheckout.py::call_ticket: also read a session named '#<id> …' (e.g. '#1126 r9') as that ticket's.\ncheckout.py::clashes: a claim whose 'why' starts '#<id> ' of the caller's ticket is the ticket's own, as held() does.\nzipcheck.py (line ~267 same-ticket compare): use the same reading so the zip check and check-out agree.\nTest: test_checkout.py adds a case: call '1126-261212192742' vs a claim by session '#1126 r9' on the same path is no clash; a '#1127 r1' claim still clashes; run test_checkout.py and test_checkout_hooks.py. Follow-up: the cost is already machinery's (r15 not counted); FlowGuard counting a send-blocked call's cost toward guard:t is left out, recorded as a check (0183 §8) once this lands.",
-   "session": "PM task call (1233-261212205028)",
-   "returned": "Returned to the queue Dec 12, 20:47 UTC: PM task call (1233-261212204511) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-12T20:42:58Z",
-   "brief_to": "build",
-   "fence": "backend",
    "late": false
   },
   {
@@ -12858,35 +12736,6 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "Still missing: a decision attached (or \"No decision applies\")",
-   "design_due": [],
-   "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 1238,
-   "at_utc": "2026-12-12T19:53:48Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: a apply call on #1201 cost past its norm",
-   "what": "Guard rail: a apply call on #1201 cost past its norm",
-   "was": "task",
-   "why": "Tripped on #1201: a apply call cost $0.95, more than 2× its kind's norm of $0.28 a done call (call 1201-261212194802). Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
-   "source": "The system: a guard rail (guard:t:1201, decisions/0183 §5)",
-   "owner": "",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13392,8 +13241,14 @@
    }
   ],
   "untyped": {
-   "count": 514,
+   "count": 512,
    "last_day": [
+    {
+     "record": 18509,
+     "ticket": 1233,
+     "kind": "incident",
+     "words": "R6: PM task call (1233-261212205028) · task #1233 · 2026-12-12 20:52 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 18491,
      "ticket": 1233,
@@ -13507,12 +13362,6 @@
      "ticket": 1215,
      "kind": "incident",
      "words": "R6: PM task call (1215-261212200011) · task #1215 · 2026-12-12 20:02 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18304,
-     "ticket": 1226,
-     "kind": "incident",
-     "words": "R6: PM task call (1226-261212195913) · task #1226 · 2026-12-12 20:01 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -13542,10 +13391,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8653,
+   "agent": 8684,
    "escalation": 108,
    "substitution": 628,
-   "person": 322,
+   "person": 323,
    "governance": 146
   },
   "agent_share": 0.922,
@@ -13656,10 +13505,10 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1482,
+    "agent": 1513,
     "escalation": 11,
     "substitution": 91,
-    "person": 48,
+    "person": 49,
     "governance": 23
    }
   ],
@@ -13730,7 +13579,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 63,
+    "agent": 76,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13754,10 +13603,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 8059,
+    "agent": 8077,
     "escalation": 51,
     "substitution": 443,
-    "person": 158,
+    "person": 159,
     "governance": 86
    },
    {
@@ -14326,7 +14175,7 @@
    {
     "day": "2026-12-12",
     "role": "Guard rails",
-    "agent": 63,
+    "agent": 76,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14335,10 +14184,10 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 1251,
+    "agent": 1269,
     "escalation": 5,
     "substitution": 72,
-    "person": 43,
+    "person": 44,
     "governance": 23
    },
    {
