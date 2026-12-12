@@ -6,7 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `review-role-1136-r8.zip` | face925 Sync: 2026-12-12 01:41 UTC | pending |  | `app/lib/Releases.php` | built on Sync 2026-12-12 01:41 UTC (face925), on r7 Sent through git (releases/inbox). |
+| `publish-grant-1136-r9.zip` | 5704c24 Sync: 2026-12-12 01:51 UTC | pending |  | `app/lib/Releases.php`, `app/migrations/2026-12-12_rehold_545.sql` (can't be checked from the mirror; live per the release record) | built on the live copy with r8 Sent through git (releases/inbox). |
+| `review-role-1136-r8.zip` | face925 Sync: 2026-12-12 01:41 UTC | live | 5704c24 Sync: 2026-12-12 01:51 UTC |  | built on Sync 2026-12-12 01:41 UTC (face925), on r7 Sent through git (releases/inbox). |
 | `review-calls-1136-r7.zip` | fc39f48 Sync: 2026-12-12 01:31 UTC | live | face925 Sync: 2026-12-12 01:41 UTC |  | #1136 r7: release-review task calls, the rework, Tier 5-only Founder asks (access-cron-51 is release #548, withdrawn 01:11 UTC: it never goes live); built on Sync: 2026-12-12 01:31 UTC Sent through git (releases/inbox). |
 | `week-stop-85-1136.zip` | 50afe73 Sync: 2026-12-12 00:50 UTC | live | face925 Sync: 2026-12-12 01:41 UTC |  | Thresholds claude_week_stop_pct 75 -> 85 (Jason's ruling 2026-12-12, #1136), built on Sync: 2026-12-12 00:50 UTC Sent through git (releases/inbox). |
 | `access-cron-51.zip` | 50afe73 Sync: 2026-12-12 00:50 UTC | withdrawn | withdrawn as Release #548 (per the release record, derived by verify) | `app/admin/Access.php`, `app/lib/ClientOrders.php`, `app/lib/Preflight.php`, `app/lib/Releases.php`, `app/lib/StagingSite.php` … | Ticket #51: scheduled jobs no longer read as the Founder; built on Sync: 2026-12-12 00:50 UTC Sent through git (releases/inbox). |

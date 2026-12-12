@@ -1,0 +1,24 @@
+{
+ "title": "A passing review recorded on an agent's release publishes it as the system, and #545 (held, refused for want of a staff session) is looked at again",
+ "why": "Ticket #1136, release 9 (the CEO, 2026-12-12: proving tickets reach Done on live by agents). With r8 live, #545 (ticket #224) had both reviews (moves 10039, 10049), and Releases::agentReviewed ran at 01:42:16 UTC from TaskCall::onRecord, the review record's event (R38). It cleared the hold and called autoPublish, but that runs in the web request that applied the queue move, with no staff session, so publish() refused it: 'Sign in with your staff login first.' The release went back to On staging with its hold gone, and nothing looks at it again.",
+ "ticket": 1136,
+ "proposals": [],
+ "switch": "",
+ "data_reason": "#1136: release #545 passed its release check and both reviews, but its publish was refused for want of a staff session and its hold row was cleared. Inserts one row, site_release_settings 'agenthold:545', only while #545 is on staging and has none, so the next releases_tick reads its two passes and publishes it. Nothing is updated or deleted. Undo: nothing to undo once #545 is live (the row is deleted then); before that, withdraw #545 at https://traversence.com/admin/config/releases.",
+ "changes": [
+  {
+   "what": "A recorded review is the approval, as a verdict's ping is: what follows it (withdrawn when a review asks for changes, or published when both pass) acts as the system with releases.publish, the grant asPing gives the ping, whoever's request carried the record. The grant the call found is put back afterwards, so a staging-bar call's own grant is never widened or cleared.",
+   "where": "app/lib/Releases.php (agentReviewed, asSystem)"
+  },
+  {
+   "what": "#545's hold is put back, once and only while it waits on staging, so the next tick publishes it. #224 then moves on to its verify call.",
+   "where": "app/migrations/2026-12-12_rehold_545.sql"
+  }
+ ],
+ "checks": {
+  "e2e": "tools/batch-tests/e2e_chain_test.php, new step 'publish r8b' (with no staff session the review event publishes as the system, and the grant it found is put back; agentReviewed decides inside asSystem). Live copy (Sync with r8): 18/19, 'publish r8b' fails 2 checks; this build: 19/19.",
+  "sql": "MariaDB 10.11: run twice while #545 is staged gives one row; with #545 live, or the row there already, it inserts nothing. No DELIMITER, no procedures (R34).",
+  "php": "php -l clean; nothing past PHP 8.0."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes. Confirm on live: #545 is Live after the next releases_tick, and #224's record shows its verify call."
+}

@@ -22,6 +22,8 @@
 //                only for what was asked (#534's fast path); a "tier 5" is held for the Founder, never decided by the call.
 //   Review r8:   the executive's review counts under the role it is recorded as: its name, slug or initials (#545's COO pass, role "coo",
 //                read against "Chief Operating Officer" only, kept #545 held on staging; #1136 r8).
+//   Publish r8b: a passing review recorded in a web request with no staff session (TaskCall::onRecord) publishes as the system, the
+//                grant asPing gives a verdict's ping (#545's publish was refused "Sign in with your staff login first" at 01:42 UTC).
 // Staging, before-and-after and publish are the site's Releases page (files, zips, Piece 3's look); here their effect on the ticket
 // is what is driven: site_releases' state, as GaugeTasks::advanceOne reads it. Sync + byte-check is ReleaseWatch::check's own line.
 // Run: php tools/batch-tests/e2e_chain_test.php <root>/app   (resets lv_main; MariaDB; DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD)
@@ -274,6 +276,19 @@ $mv(['session' => $sess, 'id' => $rv, 'record' => ['kind' => 'decision', 'role' 
 $mv(['session' => $sess, 'id' => $rv, 'record' => ['kind' => 'decision', 'role' => 'accounting-manager', 'body' => 'Tier 4 review of release #' . $rid9 . ': pass — Prior Ruling Check: decisions/0178 kept']]);
 $ar10 = Releases::agentReviews($pdo, $rid9, $rv, 'bookkeeper', ['app/lib/Foo.php']);
 $t('review r8', '#545\'s case: both reviews recorded, the executive\'s under its slug ("accounting-manager" for the Accounting Manager): nothing holds it', $ar10['design'] === true && $ar10['exec'] === true && $ar10['changes'] === '', $ar10);
+// ---------------------------------------------------------------- publish r8b: the review event publishes as the system (#1136 r8b)
+// #545: both reviews in, agentReviewed ran from TaskCall::onRecord in a web request with no staff session, and publish() refused it at
+// 01:42 UTC ("Sign in with your staff login first"), clearing its hold. A web request with no session is a grant of nothing here.
+$setGrant = Closure::bind(function ($g) { self::$grant = $g; }, null, Releases::class);
+$getGrant = Closure::bind(function () { return self::$grant; }, null, Releases::class);
+$setGrant([]);   // a web request with no staff session: no release permission
+$inside = $has('Releases', 'asSystem') ? Releases::asSystem(fn () => Releases::can('releases.publish')[0]) : Releases::can('releases.publish')[0];
+$after = $getGrant();
+$setGrant(['releases.schedule']);   // a staging-bar call's own grant is kept, not cleared or widened after
+$kept = $has('Releases', 'asSystem') ? (Releases::asSystem(fn () => Releases::can('releases.publish')[0]) && $getGrant() === ['releases.schedule']) : false;
+$setGrant(null);
+$t('publish r8b', 'a review recorded in a request with no staff session publishes as the system (releases.publish), and the grant it found is put back', $inside === true && $after === [] && $kept, [$inside, $after]);
+$t('publish r8b', 'Releases::agentReviewed decides and publishes inside asSystem', (bool) preg_match('/function agentReviewed\(.*?return self::asSystem\(function \(\).*?self::autoPublish\(\$pdo, \$rid, 0, false\).*?\}\);/s', $src));
 $setFile([]);
 
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
