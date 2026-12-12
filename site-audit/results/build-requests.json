@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T01:00:27.676Z",
+ "at": "2026-12-12T01:15:29.704Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -16,6 +16,14 @@
    "tier": null,
    "offered_utc": "2026-12-12T00:55:01Z",
    "at_utc": "2026-11-25T01:18:19Z"
+  },
+  {
+   "id": 51,
+   "what": "Audit cron callers of Access::can() (it returns true with no staff session)",
+   "owner": "system · Project Manager",
+   "tier": 2,
+   "offered_utc": "2026-12-12T01:15:01Z",
+   "at_utc": "2026-11-25T17:57:21Z"
   },
   {
    "id": 82,
@@ -2468,22 +2476,22 @@
    "why": "Access::who() is the Founder when there is no staff session, so Access::can() allows everything in a scheduled job. Find every job or script that calls it and give each a named level (Access::canAs) or a real check.",
    "source": "handoffs/piece2-team.md §1 finding 2 (Piece 2, 2026-11-25)",
    "owner": "system · Project Manager",
-   "release": "access-cron-51.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "building",
    "tier": 2,
    "build_brief": "1) app/admin/Access.php::who,can,canAs: with no staff session on the CLI, who() stops reading the Founder; a scheduled job names its level once (new Access::actAs(level,dept) set in the script, cleared after) and can() then runs as canAs for it, never above executive. 2) app/lib/SystemStart.php::can, app/lib/Preflight.php::can, app/lib/ClientOrders.php::canRelease, app/lib/StagingSite.php::canManage: each CLI path gets a named level (executive for config.automation/config.preflight; staff-fin for release_unpaid; staging stays Founder-only so a job is refused). 3) app/lib/Releases.php::can: drop the PHP_SAPI==='cli' => true shortcut; a job passes only its named level, and the four perms stay Founder-only unless Permissions grants. 4) Audit list for the ticket record: every Scheduler::AUTO script (e.g. system_start_tick, preflight_tick, releases_tick, staging_*_tick, work_orders_tick, qb_orders_tick, team_tick) that reaches an Access::can caller, each with its level; Pulse, Operations, Blocks, VendorBills, ControlBoard, RecordFiles are admin-page callers, left as is. 5) Test (apply session adds tools/ one, e.g. access-cron-tests): Access::$cliTest=true with no session gives can()=false; actAs('executive','') passes config.preflight but refuses config.staging; Releases::can refuses with no named level. Follow-up: callers in lib/Pulse.php and admin consoles via cron paths if the audit finds any.",
    "session": "",
    "returned": "Returned to the queue Dec 12, 00:51 UTC: PM task call (51-261212004711) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T00:05:01Z",
+   "offered_utc": "2026-12-12T01:15:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6204,7 +6212,7 @@
    "tier": 4,
    "build_brief": "ClusterAdmin::merge,undoMerge,ensureLog,merges: lazy cluster_merges log (id, from_id, into_id, from_row JSON, into_zips_before JSON, refs JSON of repointed ids per table incl. cluster_subgroups rows, merged_at, undone_at); merge snapshots before DELETE and returns the log id; undoMerge re-inserts the row with its id and restores refs and ZIPs. Subgroups::moveCluster is as live (DELETE same-name rows, UPDATE cluster_id): merge logs the from-cluster's cluster_subgroups ids and rows before calling it, so no Subgroups.php change. ClusterRecluster::apply: stub deletes go through ClusterAdmin::merge (Undo-able); plan keys duplicates by same geo-hub and same ZIP-city name (the ten Albuquerque clusters, 1A), lowest-id curated one kept, no ids hand-listed. CrawlerIngest::resolveMicroClusterId: look up an existing cluster by geo-hub and town name before inserting; uq_micro_clusters_geo_hub_slug is the only unique key (slug via the -2,-3 helper). cluster-tools.php: c_merge keeps the log id and adds an Undo button (c_undo) plus a list of recent merges; never deletes. Test (apply session adds tools/ test): merge then undoMerge restores rows, refs, ZIPs; Albuquerque duplicates merge to one; re-ingest of a ZIP makes no duplicate. Follow-up: none.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 01:12 UTC: PM task call (690-261211011002) was silent on it.",
+   "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
@@ -7120,7 +7128,7 @@
    "tier": 3,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 01:02 UTC: PM task call (718-261211010024) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 718-261211010024 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -10159,7 +10167,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 01:12 UTC: PM task call (816-261211011001) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -10188,7 +10196,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 01:12 UTC: PM task call (817-261211011002) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -10623,7 +10631,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 11, 11:45 PM UTC · last started Dec 11, 11:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4068. Opened by",
+   "why": "It stays down: open since Dec 12, 01:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads is late (due Dec 12, 1:00 AM UTC · last started Dec 12, 12:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4074. Opene",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10728,7 +10736,7 @@
    "item": "Alarm: Businesses' domains keeps flapping",
    "what": "Alarm: Businesses' domains keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 01:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Businesses' domains is late (due Dec 12, 12:15 AM UTC · last started Dec 12, 12:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4070. Opened b",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Businesses' domains is late (due Dec 12, 12:15 AM UTC · last started Dec 12, 12:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4070. Opened by the",
    "source": "The system: an alarm (joblate:domains_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10763,7 +10771,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 01:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 12, 12:45 AM UTC · last started Dec 12, 12:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4071. Opened by ",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 12, 12:45 AM UTC · last started Dec 12, 12:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4071. Opened by the s",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10805,7 +10813,7 @@
    "item": "Alarm: Pre-flight keeps flapping",
    "what": "Alarm: Pre-flight keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 01:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight is late (due Dec 12, 12:15 AM UTC · last started Dec 12, 12:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4072. Opened by the sys",
+   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pre-flight is late (due Dec 12, 12:15 AM UTC · last started Dec 12, 12:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4072. Opened by the system; i",
    "source": "The system: an alarm (joblate:preflight_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11762,7 +11770,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 27 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (2,038 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4042. Opened by the syst",
+   "why": "It keeps flapping: raised 26 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (2,038 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4042. Opened by the syst",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11797,7 +11805,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 40 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,793 ms for 250 records (usual 0.4 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
+   "why": "It keeps flapping: raised 37 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,793 ms for 250 records (usual 0.4 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -18761,7 +18769,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390, five states. At 390 the table hides columns 4+ (th/td:nth-child(n+4)), so Kill timer and Verdict …, a new mockup with the changes the Simplicity Guardian (15) asked for: One next action per state is good. Crowding: State 3 stacks flash, three class rows and a raw cron-line row; ",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -18817,6 +18825,70 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1187 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1188,
+   "at_utc": "2026-12-12T01:11:09Z",
+   "gauge": "area:audit",
+   "build": "",
+   "item": "Release #548 was stopped by the before-and-after check: Design rules (brand, table standard, folds, contrast, type, reading level): Colours from the brand palette (css-theme-brand.md): new colours #0078a8, #333333, #dddddd (guest, /directory/, desktop)",
+   "what": "Release #548 was stopped by the before-and-after check: Design rules (brand, table standard, folds, contrast, type, reading level): Colours from the brand palette (css-theme-brand.md): new colours #0078a8, #333333, #dddddd (guest, /directory/, desktop)",
+   "was": "task",
+   "why": "A view was worse after it, caused by its own changed lines (decisions/0179 rule 2's four rules): Design rules (brand, table standard, folds, contrast, type, reading level): Colours from the brand palette (css-theme-brand.md): new colours #0078a8, #333333, #dddddd (guest, /directory/, desktop). It withdrew itself; nothing on the live site changed. Fix it and send it again. The report: https://githu",
+   "source": "the daily audit (ba:548)",
+   "owner": "system · before-and-after check",
+   "release": "",
+   "ticket": "audit",
+   "stage": "found",
+   "tier": 2,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1189,
+   "at_utc": "2026-12-12T01:11:09Z",
+   "gauge": "area:releases",
+   "build": "",
+   "item": "Release #548 (Scheduled jobs are no longer the Founder: no staff session on the command line i) withdrew itself: send its fixed build",
+   "what": "Release #548 (Scheduled jobs are no longer the Founder: no staff session on the command line i) withdrew itself: send its fixed build",
+   "was": "task",
+   "why": "Withdrawn by itself: its checks on staging failed (Release check (before and after): 1 problem: Design rules (brand, table standard, folds, contrast, type, reading level): Colours from the brand palette (css-theme-brand.md): new colours #0078a8, #333333, #dddddd (guest, /directory/, desktop) · https Its builder sends a fixed build as a new name (-2) with \"replaces\" (builder-playbook §3). Record: h",
+   "source": "the release watch (#200)",
+   "owner": "a staff member",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1189 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -19178,7 +19250,7 @@
    }
   ],
   "untyped": {
-   "count": 1433,
+   "count": 1420,
    "last_day": [
     {
      "record": 16376,
@@ -19326,13 +19398,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7502,
+   "agent": 7504,
    "escalation": 97,
-   "substitution": 541,
+   "substitution": 545,
    "person": 275,
    "governance": 124
   },
-  "agent_share": 0.922,
+  "agent_share": 0.921,
   "days": [
    {
     "day": "2026-11-29",
@@ -19440,9 +19512,9 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 331,
+    "agent": 333,
     "escalation": 0,
-    "substitution": 4,
+    "substitution": 8,
     "person": 1,
     "governance": 1
    }
@@ -19530,9 +19602,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7139,
+    "agent": 7141,
     "escalation": 46,
-    "substitution": 375,
+    "substitution": 379,
     "person": 116,
     "governance": 64
    },
@@ -20084,14 +20156,42 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 331,
+    "agent": 333,
     "escalation": 0,
-    "substitution": 4,
+    "substitution": 8,
     "person": 1,
     "governance": 1
    }
   ],
   "substitutions": [
+   {
+    "ticket": 222,
+    "at_utc": "2026-12-12T01:05:48Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 222,
+    "at_utc": "2026-12-12T01:05:48Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 224,
+    "at_utc": "2026-12-12T01:05:48Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 224,
+    "at_utc": "2026-12-12T01:05:47Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
    {
     "ticket": 51,
     "at_utc": "2026-12-12T00:53:25Z",
@@ -20238,34 +20338,6 @@
     "who": "Session (session_01CXLi5iim2NdcWDyWH87X4i)",
     "step": "decision",
     "role": "Project Manager"
-   },
-   {
-    "ticket": 1117,
-    "at_utc": "2026-12-11T13:55:38Z",
-    "who": "Usage-stop builder (session_01CXLi5i2SNMaqvbEBioeuNP)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 1117,
-    "at_utc": "2026-12-11T13:34:10Z",
-    "who": "Usage-stop builder (session_01CXLi5i2SNMaqvbEBioeuNP)",
-    "step": "move:implementation",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 1117,
-    "at_utc": "2026-12-11T13:27:52Z",
-    "who": "Usage-stop builder (session_01CXLi5i2SNMaqvbEBioeuNP)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 1117,
-    "at_utc": "2026-12-11T13:27:19Z",
-    "who": "Usage-stop builder (session_01CXLi5i2SNMaqvbEBioeuNP)",
-    "step": "decision",
-    "role": "Release & QA Engineering Lead"
    }
   ]
  }
