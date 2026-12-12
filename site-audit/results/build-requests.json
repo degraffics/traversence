@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T07:34:29.243Z",
+ "at": "2026-12-12T07:40:03.690Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -22,7 +22,7 @@
    "what": "Audit cron callers of Access::can() (it returns true with no staff session)",
    "owner": "system · Project Manager",
    "tier": 2,
-   "offered_utc": "2026-12-12T06:35:01Z",
+   "offered_utc": "2026-12-12T07:40:01Z",
    "at_utc": "2026-11-25T17:57:21Z"
   },
   {
@@ -2481,7 +2481,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T06:35:01Z",
+   "offered_utc": "2026-12-12T07:40:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6357,37 +6357,6 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-11T19:40:02Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
-   "id": 698,
-   "at_utc": "2026-12-10T08:26:39Z",
-   "gauge": "area:control-board",
-   "build": "",
-   "item": "The Control Board shows the gauges from the last good gauges.json, with its age, and names a failed read",
-   "what": "The Control Board shows the gauges from the last good gauges.json, with its age, and names a failed read",
-   "was": "task",
-   "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #376, #384.",
-   "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · System Architect",
-   "release": "gauges-last-good-698b.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": 2,
-   "build_brief": "Live mirror already keeps gauges:last (a month) and shows 'made <time>' plus '(the last good copy: <error>)' in tv_cb_deliver; the gap is the no-copy case: runtime()/development() give _none rows whose score is setupPct of all-false = 0, so every dial draws 0%.\nControlGauges::runtime,development: for _none rows (no config read, no last good copy) set score=null, k='none', stage kept neutral, so nothing computes a 0%.\nControlGauges::source: also return age_s (now - read_at, and at-based age of the file) for the kept copy.\nControlGauges::config: keep the failure's cause in 'error' on both paths (curl missing, GitHub didn't answer, file unreadable, too big); no behaviour change otherwise.\ncontrol-console.php::tv_cb_deliver: failed read with a kept copy -> data-tv-status=warn 'Showing the last good gauges, made <age> ago: <cause>'; failed read, no copy -> data-tv-status=bad 'Gauges not read: <cause>', and cards say 'no reading' (not 0%); healthy keeps today's line plus its age.\ncontrol-console.php::tv_cb_gauge_card: score null renders the empty grey dial with 'not read', never '0 percent'.\nSame for the development view's source line if it uses tv_cb_deliver's pattern (check in the draft; leave out if separate: follow-up).\nTests (apply session adds tools/control-board-tests/gauges-last-good.php): (1) good read then failed read -> board html has the last good values, its age and the cause; (2) failed read with no copy -> warning naming the cause, no '0 percent' in any card. Then byte-check the live board after release.\nFollow-up: Work-queue/Pulse gauges that read gauges.json (GaugeTasks) are out of scope.",
-   "session": "PM task call (698-261212073404)",
-   "returned": "Returned to the queue Dec 12, 07:10 UTC: PM task call (698-261212070720) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-12T06:30:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -19169,8 +19138,38 @@
    }
   ],
   "untyped": {
-   "count": 1137,
+   "count": 1141,
    "last_day": [
+    {
+     "record": 16972,
+     "ticket": 923,
+     "kind": "incident",
+     "words": "0182: ticket #923 · task #923 · 2026-12-12 07:40 UTC · No activity for 12 hours at Building (Priority 4: its stall time…"
+    },
+    {
+     "record": 16971,
+     "ticket": 726,
+     "kind": "incident",
+     "words": "0182: ticket #726 · task #726 · 2026-12-12 07:40 UTC · No activity for 12 hours at Building (Priority 4: its stall time…"
+    },
+    {
+     "record": 16970,
+     "ticket": 264,
+     "kind": "incident",
+     "words": "0182: ticket #264 · task #264 · 2026-12-12 07:40 UTC · No activity for 12.1 hours at Building (Priority 4: its stall ti…"
+    },
+    {
+     "record": 16969,
+     "ticket": 698,
+     "kind": "outcome",
+     "words": "Task call 698-261212073404: done · #566 is live and byte-checked, the test passes 8/8, and the live board shows the gau…"
+    },
+    {
+     "record": 16965,
+     "ticket": 1167,
+     "kind": "incident",
+     "words": "0182: ticket #1167 · task #1167 · 2026-12-12 07:35 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
+    },
     {
      "record": 16962,
      "ticket": 956,
@@ -19260,36 +19259,6 @@
      "ticket": 10,
      "kind": "outcome",
      "words": "Task call 10-261212070717: failed · retry code and tests pass, but no live release or live load run shows it; not confi…"
-    },
-    {
-     "record": 16884,
-     "ticket": 370,
-     "kind": "incident",
-     "words": "0182: PM task call (370-261212070721) · task #370 · 2026-12-12 07:11 UTC · its check failed or it gave no verdict: the …"
-    },
-    {
-     "record": 16882,
-     "ticket": 370,
-     "kind": "outcome",
-     "words": "Task call 370-261212070721: failed · the session said pass but named no zip on the ticket (queue.py release): nothing r…"
-    },
-    {
-     "record": 16878,
-     "ticket": 10,
-     "kind": "incident",
-     "words": "R6: PM task call (10-261212070717) · task #10 · 2026-12-12 07:11 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 16873,
-     "ticket": 372,
-     "kind": "incident",
-     "words": "R6: PM task call (372-261212070722) · task #372 · 2026-12-12 07:11 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 16867,
-     "ticket": 698,
-     "kind": "incident",
-     "words": "0182: PM task call (698-261212070720) · task #698 · 2026-12-12 07:10 UTC · refused the task: held: send.py blocked by 6…"
     }
    ]
   },
@@ -19317,7 +19286,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7771,
+   "agent": 7773,
    "escalation": 97,
    "substitution": 589,
    "person": 293,
@@ -19431,7 +19400,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 600,
+    "agent": 602,
     "escalation": 0,
     "substitution": 52,
     "person": 19,
@@ -19521,7 +19490,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7408,
+    "agent": 7410,
     "escalation": 46,
     "substitution": 410,
     "person": 131,
@@ -20075,7 +20044,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 600,
+    "agent": 602,
     "escalation": 0,
     "substitution": 39,
     "person": 16,
