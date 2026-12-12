@@ -106,6 +106,15 @@ ok(TaskCall::jobWait($pdo, $t) !== null, 'a run still going doesn\'t count: stil
 $pdo->exec("UPDATE $jr SET finished_at = NOW(), ok = 1, note = 'Scoped pass: 3 tables in 0.9 s, stg_base read by index PRIMARY: staging was in step; main.entity_metadata, main.users, main.entities.' WHERE job = 'staging_scope_tick' AND finished_at IS NULL");
 ok(TaskCall::jobWait($pdo, $t) === null, 'the stand-in\'s finished pass is the event: the verify may start (no night run needed)');
 ok($pdo->query("SELECT COUNT(*) FROM site_release_settings WHERE k = 'verifyjob:999372'")->fetchColumn() == 0, '… and its wait is cleared');
+// r2: the verify's brief cites that run (TaskCall::standInRuns), and a night alarm from before this Confirmation isn't this Confirmation's
+if (method_exists('TaskCall', 'standInRuns')) {
+    $sr = TaskCall::standInRuns($pdo, $t);
+    ok(str_contains($sr, 'staging_scope_tick') && str_contains($sr, 'stg_base read by index PRIMARY') && str_contains($sr, 'is not this Confirmation\'s') && str_contains($sr, 'stands for staging_night_tick'), 'r2: the verify\'s brief cites the stand-in\'s run, its note, and that a night run or alarm from before this Confirmation doesn\'t count', $sr);
+    $brief = TaskCall::briefFrom($t + ['title' => '#372', 'stage' => 'confirmation', 'stand_in_runs' => $sr], 'verify', null, [], '372-test', 'PM task call (372-test)');
+    ok(str_contains($brief, '- Scoped run (#372'), '… the line is in the verify call\'s brief', mb_substr($brief, 0, 200));
+    ok(TaskCall::standInRuns($pdo, ['id' => 999374, 'rel' => '', 'stage_at' => gmdate('Y-m-d H:i:s', time() + 3600), 'done_when' => $w372]) === '', '… none when no stand-in run since Confirmation');
+    ok(TaskCall::standInRuns($pdo, $other ?? ['id' => 999373, 'rel' => '', 'stage_at' => gmdate('Y-m-d H:i:s'), 'done_when' => 'The nightly team_audit_tick runs clean']) === '', '… none for a heavy job with no stand-in');
+}
 $pdo->exec("DELETE FROM site_release_settings WHERE k = 'scopedpass'");
 $other = ['id' => 999373, 'rel' => '', 'stage_at' => gmdate('Y-m-d H:i:s', time() - 60), 'done_when' => 'The nightly team_audit_tick runs clean'];
 $wo = TaskCall::jobWait($pdo, $other);
