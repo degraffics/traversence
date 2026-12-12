@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T20:00:31.708Z",
+ "at": "2026-12-12T20:03:31.817Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -1072,6 +1072,14 @@
    "tier": null,
    "offered_utc": "2026-12-12T19:43:07Z",
    "at_utc": "2026-12-12T17:42:02Z"
+  },
+  {
+   "id": 1226,
+   "what": "Guard rail: #10's calls cost past the norm",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T19:43:59Z",
+   "at_utc": "2026-12-12T17:51:58Z"
   },
   {
    "id": 1227,
@@ -11235,7 +11243,7 @@
    "owner": "system · System Architect",
    "release": "scoped-pass-372.zip",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": 2,
    "build_brief": "Left in 0183 under r5 (r1-r4 live); grouping thinking-only calls and a group counter stay out (running caps removed, #1014; follow-up 'Suggest a change to 0183').\nReleases::fromUpload,checks: PRE-STAGE re-reads each file's newest live copy and refuses a zip file whose base differs, naming the file; checks scope against the ticket's scope. (Draft Q2: it lives in fromUpload, the site side of send; the base is the file's fingerprint in the zip's release.json, as 0183 l.120 'PRE-STAGE re-reads the newest live copy'.)\nBeforeAfter::begin,advance: BEFORE saves expectations in a site_release_settings key 'baexp:<id>' (no new table, as 'wqticket:<id>' does); AFTER on live compares to it and only that pass lets Done be set.\nUsageMeter::capacityWhy: uses its $kind: code-only steps (byte check, tools-only apply, no Claude call) return '' when plan usage is out; TaskCall::start passes the kind and only Delays kinds in TaskCall::KINDS (all Claude calls). (Q1: code-only = steps not in KINDS, per 0183 §8 'Work never stops for usage'.)\nTaskCall::held + Checkouts::now: match claims by section (path::function from the claim's 'functions') as well as by path, so two sessions in one file's different functions don't block each other. (Q4: format is the existing claims' 'functions' list in releases/checkouts.json, written by checkout.py.)\nReleaseWatch::check: on the byte-check pass, return the release's claims (check-in) and re-claim for a rework.\nTests: apply session adds the chain-test cases 'flow r5' in e2e_chain_test.php (fail on old code, pass on build) plus a stale-base case; follow-up: checkout.py section keys and send.py side if the tools need change.",
    "session": "",
@@ -11680,7 +11688,7 @@
    "tier": null,
    "build_brief": "Record-only check of #87 (Play CDN script swapped for one built stylesheet); no behaviour or data change, so the scope lists the files #87 touches and the check reads them, it doesn't edit them for #1168. Live mirror grep: the CDN <script> is in app/ui/page-shell.php (line 56, plus the inline tailwind.config), app/ui/auth-nav.php::tv_nav_head, website/index.php, website/directory/classic.php, website/listing/confirm-referral.php and website/user/dashboard.php; app/ui/csp.php lists cdn.tailwindcss.com in its script-src and goes with it. Not in this scope, for #87 to handle: app/lib/OutsideServices.php, Preflight.php, StagingGate.php and service-defs.php ('tailwind' service entries, reach check, CSP host). Check per file: the swap adds only a <link> to a static built CSS file, with no email, phone, test account or nations'-land (0066) content; page source after the swap shows none of them; no API answer changes. The built CSS holds class rules only (no page text), so no personal or nation data can enter it. Result to record: the change touches no data surface, stylesheet only, so R33/0179 line 82 are met. Test the apply session adds: a tools/ privacy-scan test that greps the built CSS and the changed pages' source for emails, phone patterns, test-account names and held nation names, and finds none. Follow-up: Play CDN entries in OutsideServices/Preflight/service-defs belong to #87's own release.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 20:00 UTC: PM task call (1168-261211195851) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -12680,9 +12688,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Cause already fixed: #1126 r7 replaced the flat $0.20 done-ticket norm with per-kind norms (FlowGuard::costNorm, ticketCost, ticketOver); tools/guard-tests/test_kind_norms.php fails on the old code (0183 s8); guard:t:367 lifted (move 10574, 0183 s5). Only app/lib/FlowGuard.php is in play: ticketOver is the one function to confirm on the live mirror against handoffs/1126-flow-r8; change nothing further. The apply session adds no test; the existing test_kind_norms.php is the check. Follow-up: none; the PM closes on the existing evidence.",
-   "session": "PM task call (1215-261212200011)",
-   "returned": "Returned to the queue Dec 12, 19:57 UTC: PM task call (1215-261212195509) was silent on it.",
+   "build_brief": "Cause already fixed: #1126 r7 replaced the flat $0.20 done-ticket norm with per-kind norms; live mirror confirms FlowGuard::costNorm, ticketCost, ticketOver are in app/lib/FlowGuard.php. FlowGuard::ticketOver is the one function to confirm; change nothing else. Test: the existing tools/guard-tests/test_kind_norms.php (fails on the old flat norm, 0183 s8); the apply session adds no new test. guard:t:367 lifted (move 10574, 0183 s5). Follow-up: none; the PM closes on the existing evidence.",
+   "session": "PM task call (1215-261212200232)",
+   "returned": "Returned to the queue Dec 12, 20:02 UTC: PM task call (1215-261212200011) was silent on it.",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
@@ -13029,12 +13037,14 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Read only: app/lib/FlowGuard.php (remeasure, remeasureOne, ticketOver, costNorm, onOutcome), app/lib/TaskCall.php (KINDS). No file to change. Cause: #10's $1.68 was measured against the flat $0.20 done-ticket norm; #1126 r7 replaced it with per-kind norms (ticketOver compares with 2x the sum of the calls' kind norms) and the sweep's remeasureOne lifts guard:t:10 when within that line. Check = FlowGuard::remeasureOne, tested by tools/guard-tests/test_kind_norms.php; same cause as #367 and #372. The apply session reads #10's History, confirms the pause is lifted (or names the kind whose norm is wrong), and records 'Escalation done: ...' (0183 s7-8). Follow-up: none.",
-   "session": "PM task call (1226-261212195913)",
-   "returned": "Returned to the queue Dec 12, 19:59 UTC: PM task call (1226-261212195720) was silent on it.",
-   "help": [],
+   "build_brief": "app/lib/FlowGuard.php (live mirror lines 201-241): read-only, the fix is already live. Cause: #10's $1.68 was judged against the flat $0.20 done-ticket norm; #1126 r7/r8 replaced it with per-kind norms (costNorm, ticketOver = 2x the sum of the calls' kind norms, seeded from TaskCall::KINDS). Check: remeasureOne() lifts guard:t:10 when ticketOver is no longer over (same cause as #367, #372). Change: none unless #10's pause why is the other rule ('a <kind> call cost more than 2x its kind norm'), which remeasureOne leaves alone; then fix costNorm for that kind. Apply session: read #10's History, confirm the pause is lifted, record 'Escalation done: ...' (0183 s7-8). Test: tools/guard-tests/test_kind_norms.php already covers remeasureOne; the apply session adds a case only if a change is made. Follow-up: none.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 20:01 UTC: PM task call (1226-261212195913) was silent on it.",
+   "help": [
+    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -13726,6 +13736,16 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 1226,
+    "type": "",
+    "why": "Draft check: questions — FILES names no file with its fingerprint"
+   },
+   {
+    "ticket": 1227,
+    "type": "",
+    "why": "Draft check: redraft — app/lib/FlowGuard.php changed on the live site since the draft carried it (ad09ab8b9fe6c6d9 → 7af0d15cbb7c07bc)."
+   },
+   {
     "ticket": 1215,
     "type": "",
     "why": "Draft check: questions — FILES names no file with its fingerprint"
@@ -13814,21 +13834,29 @@
     "ticket": 13,
     "type": "",
     "why": "Draft check: stale — The ticket is no longer open at Building (stage implementation)."
-   },
-   {
-    "ticket": 708,
-    "type": "",
-    "why": "Draft check: stale — The ticket is no longer open at Building (stage implementation)."
-   },
-   {
-    "ticket": 1183,
-    "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Releases::$grant (app/lib/Releases.php), Response::error (app/lib/Response.php). The redraft carries their definitions from the live mir…"
    }
   ],
   "untyped": {
    "count": 506,
    "last_day": [
+    {
+     "record": 18319,
+     "ticket": 1226,
+     "kind": "decision",
+     "words": "Draft check: questions — FILES names no file with its fingerprint"
+    },
+    {
+     "record": 18313,
+     "ticket": 1215,
+     "kind": "incident",
+     "words": "R6: PM task call (1215-261212200011) · task #1215 · 2026-12-12 20:02 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 18304,
+     "ticket": 1226,
+     "kind": "incident",
+     "words": "R6: PM task call (1226-261212195913) · task #1226 · 2026-12-12 20:01 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 18290,
      "ticket": 1226,
@@ -13930,24 +13958,6 @@
      "ticket": 1213,
      "kind": "incident",
      "words": "R6: PM task call (1213-261212194803) · task #1213 · 2026-12-12 19:52 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18112,
-     "ticket": 1226,
-     "kind": "incident",
-     "words": "R6: PM task call (1226-261212194842) · task #1226 · 2026-12-12 19:50 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18100,
-     "ticket": 1215,
-     "kind": "incident",
-     "words": "R6: PM task call (1215-261212194805) · task #1215 · 2026-12-12 19:50 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18086,
-     "ticket": 1222,
-     "kind": "decision",
-     "words": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
     }
    ]
   },
@@ -13977,10 +13987,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8539,
+   "agent": 8556,
    "escalation": 103,
    "substitution": 628,
-   "person": 317,
+   "person": 319,
    "governance": 146
   },
   "agent_share": 0.921,
@@ -14091,10 +14101,10 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1368,
+    "agent": 1385,
     "escalation": 6,
     "substitution": 91,
-    "person": 43,
+    "person": 45,
     "governance": 23
    }
   ],
@@ -14189,10 +14199,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7961,
+    "agent": 7978,
     "escalation": 48,
     "substitution": 443,
-    "person": 155,
+    "person": 157,
     "governance": 86
    },
    {
@@ -14761,10 +14771,10 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 1153,
+    "agent": 1170,
     "escalation": 2,
     "substitution": 72,
-    "person": 40,
+    "person": 42,
     "governance": 23
    },
    {
