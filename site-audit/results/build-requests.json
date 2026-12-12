@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T05:44:47.953Z",
+ "at": "2026-12-12T05:46:36.697Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -6734,12 +6734,12 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #270.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · System Architect",
-   "release": "delivery-live-708.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": 3,
    "build_brief": "Answer to the draft's question: the record is deliveries/<zip stem>.json (zip name WITHOUT '.zip', e.g. deliveries/0175-paused.json); top-level keys zip, built_on, recorded, note, status (pending|partial|live), live_in (string), files = map path -> {sha256, live:bool} (a map, never a list; see deliveries.py lines 39, 98-106). Strip a trailing '.zip' from zip_name before building the path; a missing record is a no-op.\nDocsRepo::saveDelivery (new, beside saveRecord): accepts only deliveries/<stem>.json (flat, no '..'), reuses putFile.\nReleaseWatch::check: in the no-mismatch branch (all files compared, none skipped/unread, not staging) call new private markDelivery after the 'checked' state is saved.\nReleaseWatch::markDelivery (new, beside check): read the record fresh via DocsRepo::now; if status is not 'live', set every files[path].live=true, status 'live', live_in 'Release #<id> (byte-checked by the site, sync <sha7>)'; save via saveDelivery. Best effort: errors are error_log'd and noted, never block the check; deliveries.py verify stays the backstop and must accept a record already live (it skips status live).\nOnly files whose sha256 matches the byte-checked file may be marked live; a record listing a file the check did not compare stays unchanged.\nTest (apply session adds, under tools/): a PHP/py test with a fake record in the shape above: all-ok marks live; skipped/unread/staging/missing record/already-live leave it unchanged; saveDelivery rejects subfolders and '..'. faq.md: no visitor-facing change. Follow-up: none.",
-   "session": "PM task call (708-261212054110)",
+   "session": "PM task call (708-261212054613)",
    "returned": "Returned to the queue Dec 12, 05:18 UTC: PM task call (708-261212051504) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -19337,8 +19337,20 @@
    }
   ],
   "untyped": {
-   "count": 1111,
+   "count": 1112,
    "last_day": [
+    {
+     "record": 16745,
+     "ticket": 708,
+     "kind": "incident",
+     "words": "0182: PM task call (708-261212054110) · task #708 · 2026-12-12 05:46 UTC · its check failed or it gave no verdict: #558…"
+    },
+    {
+     "record": 16744,
+     "ticket": 708,
+     "kind": "outcome",
+     "words": "Task call 708-261212054110: failed · #558 is Live and byte-checked, but the mirror lacks its files and deliveries/deliv…"
+    },
     {
      "record": 16736,
      "ticket": 13,
@@ -19446,18 +19458,6 @@
      "ticket": 373,
      "kind": "incident",
      "words": "R6: PM task call (373-261212052002) · task #373 · 2026-12-12 05:23 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 16657,
-     "ticket": 698,
-     "kind": "incident",
-     "words": "0182: PM task call (698-261212051503) · task #698 · 2026-12-12 05:20 UTC · refused the task: held: send.py blocked by r…"
-    },
-    {
-     "record": 16655,
-     "ticket": 698,
-     "kind": "incident",
-     "words": "R6: PM task call (698-261212051503) · task #698 · 2026-12-12 05:20 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -19485,7 +19485,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7667,
+   "agent": 7672,
    "escalation": 97,
    "substitution": 568,
    "person": 287,
@@ -19599,7 +19599,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 496,
+    "agent": 501,
     "escalation": 0,
     "substitution": 31,
     "person": 13,
@@ -19689,7 +19689,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7304,
+    "agent": 7309,
     "escalation": 46,
     "substitution": 394,
     "person": 126,
@@ -20243,7 +20243,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 496,
+    "agent": 501,
     "escalation": 0,
     "substitution": 23,
     "person": 11,
