@@ -5,17 +5,6 @@
    "id": 1126,
    "record": {
     "kind": "decision",
-    "body": "Founder direction (Jason, 2026-12-12 ~11:00 UTC): the BEFORE check (the release check on staging) also checks that the release meets its ticket. (1) Scope: the release changes only files in the ticket's in_scope; anything else is refused or needs the scope widened first. (2) Goal: the ticket's Done-when checks that can run on staging pass there before publish; checks that can only be observed on live are named and carried to the AFTER check. (3) Harm, as now. The AFTER check on live confirms the rest and triggers the audit.",
-    "role": "CEO"
-   },
-   "n": 10355,
-   "at": "2026-12-12T10:52:19Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 1126,
-   "record": {
-    "kind": "decision",
     "body": "Founder approval (Jason, 2026-12-12 ~11:10 UTC): add the PRE-STAGE check, and refine the four stages (R3a) on the pre-check concept, with each stage's exit gate checked by code. PLAN: the ADR check; scope (in_scope files) set; goal, Done when and decisions set; each Done-when item written as a check, marked pre-stage, staging or live; the ticket placed in its kind group (scope, area, release type). Exit: all set, else it holds with the reason. BUILD: an agent builds for the whole group where it can. Exit = PRE-STAGE: only in-scope files, the named tests pass on the newest live copy, the chain test and zip check pass; a failure reworks in the same call. IMPLEMENT: staging BEFORE check records what was and what should be (the saved expectations); harm checks; staging Done-when items; agent reviews by tier; publish by itself on a pass. CONFIRM: live AFTER audit at once against the saved expectations, plus the live-only items on their named events; pass means Done; fail means rollback or rework with the reason; each failure cause becomes a check (learning).",
     "role": "CEO"
    },
@@ -4292,7 +4281,18 @@
    },
    "n": 10754,
    "at": "2026-12-12T19:50:49Z"
+  },
+  {
+   "session": "PM task call (1211-261212195010)",
+   "id": 1211,
+   "record": {
+    "kind": "start",
+    "body": "plan step",
+    "role": "PM task call"
+   },
+   "n": 10755,
+   "at": "2026-12-12T19:51:09Z"
   }
  ],
- "last_n": 10754
+ "last_n": 10755
 }
