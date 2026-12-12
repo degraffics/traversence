@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T17:52:18.755Z",
+ "at": "2026-12-12T17:53:30.265Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -1354,37 +1354,6 @@
    "design_due": [],
    "offered_utc": "",
    "late": true
-  },
-  {
-   "id": 13,
-   "at_utc": "2026-11-24T12:56:42Z",
-   "gauge": "area:control-board",
-   "build": "",
-   "item": "The :17 crowd: spread the hourly jobs over more minutes, and Scheduler::sync moves existing lines",
-   "what": "The :17 crowd: spread the hourly jobs over more minutes, and Scheduler::sync moves existing lines",
-   "was": "task",
-   "why": "Lead scores and Work order reminders miss most hourly starts (jobs.json, 2026-11-24), to follow Jason's :02 test",
-   "source": "Jason's scope doc (Work queue: task scopes), 2026-11-24 · note: After your :02 test",
-   "owner": "system · System Architect",
-   "release": "spread-hourly-13.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "app/lib/Scheduler.php (whole file fits): JOBS: move 13 of 16 'hourly' (:17) jobs; sales_tick, work_orders_tick, got_it_tick stay hourly; daily_report stays hourly2 (:02). qb_orders, services, heritage -> hourly3 (:07); listing_messages, journeys, page_read -> hourly4 (:27); vectors, landmark_photos, like_watch -> hourly5 (:37); moments, vault_digest, audit_clock -> hourly6 (:47); frontier -> hourly7 (:52). No preset over 3 jobs.\nPRESETS: add hourly3..hourly7 beside hourly and hourly2.\nPACED: add moved jobs that have cPanel lines (not page_read_tick, vectors_tick) so keepPace() re-times existing :17 lines; a person's changed/removed line still stands; sync() PACED loop and offsetStaging unchanged.\nAnswers: (1) 13 moved is right (16-3). (2) The test is a tools/ file, not in scope: the apply session adds tools/ test (PHP 8.0-safe text read of JOBS/PRESETS/PACED): every job's preset exists, no preset holds over 3 jobs, PACED jobs are in JOBS, the three stayers are hourly.\nFollow-up: none.",
-   "session": "PM task call (13-261212174745)",
-   "returned": "Returned to the queue Dec 12, 04:57 UTC: PM task call (13-261212045502) was silent on it.",
-   "help": [],
-   "lane": "",
-   "ready": false,
-   "priority": 3,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-12T05:00:04Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
   },
   {
    "id": 14,
@@ -13082,6 +13051,35 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 1227,
+   "at_utc": "2026-12-12T17:52:44Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: #13's calls cost past the norm",
+   "what": "Guard rail: #13's calls cost past the norm",
+   "was": "task",
+   "why": "Tripped on #13: its calls together cost $1.45, more than 2× the norm of $0.20 a done ticket. Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
+   "source": "The system: a guard rail (guard:t:13, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -13639,7 +13637,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8196,
+   "agent": 8199,
    "escalation": 102,
    "substitution": 623,
    "person": 311,
@@ -13753,7 +13751,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1025,
+    "agent": 1028,
     "escalation": 5,
     "substitution": 86,
     "person": 37,
@@ -13827,7 +13825,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 13,
+    "agent": 14,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13851,7 +13849,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7653,
+    "agent": 7655,
     "escalation": 47,
     "substitution": 440,
     "person": 149,
@@ -14414,7 +14412,7 @@
    {
     "day": "2026-12-12",
     "role": "Guard rails",
-    "agent": 13,
+    "agent": 14,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14423,7 +14421,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 845,
+    "agent": 847,
     "escalation": 1,
     "substitution": 69,
     "person": 34,
