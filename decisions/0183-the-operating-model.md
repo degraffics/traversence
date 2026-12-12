@@ -144,6 +144,8 @@ failure causes (zero); escalations (rising, then falling); first-time-right; rol
 Done per day stops rising, cost per Done stops falling, a cause repeats or escalations keep rising, the system is
 **spinning**: spend on that area pauses, the cause is found, and the CEO tells the Founder in one line (Jason: growing pains
 are expected only while we are growing, "never spinning expensive wheels with no results"). *Building (#1126).*
+*"The CEO tells the Founder in one line" is replaced by the note of 2026-12-12 (afternoon), item 7 (move 10368): spinning
+goes to its lane, Operations and the digest, never to the Founder.*
 
 ### 10. Sessions vs agents
 
@@ -172,6 +174,94 @@ Visitor-facing releases wait at **Ready to publish** (`Releases::agentGate`'s ho
 rollbacks; then a first front-end batch goes. Only the Founder lifts the hold. *Building (#1126: the switch, flipped by the
 CEO; the hold stays until Jason lifts it).*
 
+## Note of 2026-12-12 (afternoon): the map of priority, stage and condition
+
+Written by the ADR manager under ticket #1199, on the CEO's call (Jason, 2026-12-12: "document all of this"). Sources: the
+CEO's and the Founder's records on #1126, moves 10359 to 10384, and on #1200 (moves 10372 to 10381). Each item is marked
+**Live** (with what carries it) or **Being built (#1126)**; the nearest live behaviour holds until then (§1.4).
+
+**1. Three separate fields on every ticket** (move 10384: "Priority … stage … and condition … are separate fields").
+- **Priority.** **Critical:** live harm now, or a Founder test. **Urgent:** blocks a Launch Checklist item or other
+  tickets. **Due:** has a date, and rises to Urgent as the date nears. **Routine:** everything else. Code raises a priority
+  on evidence (a live alarm makes its ticket Critical; a near due date makes it Urgent) and lowers it when the harm is gone.
+  *Live: the four levels (`queue.py priority`, #609). Being built (#1126): the definitions as checks, raised and lowered by
+  code.*
+- **Stage:** Plan, Build, Implement, Confirm, Done (§2); moved by code only. *Live (§2).*
+- **Condition:** **Moving**; **Delayed**, with its reason (capacity, a claim, or a named event); **Escalated** (§7).
+  *Live: Delayed on capacity (§4.5, release #572). Being built (#1126): condition as its own field, with the claim and
+  named-event reasons and Escalated.*
+
+**2. What each priority may take in each stage** (move 10384, from the CEO's proposal of 12:08 UTC). Minutes, Critical /
+Urgent / Due / Routine:
+
+| Step | Critical | Urgent | Due | Routine |
+|---|---|---|---|---|
+| Accept (the PM takes it) | under 1, on the state event | 15 | (queue order, §3) | (queue order, §3) |
+| Plan | 5 | 15 | 60 | 240 |
+| Build, to PRE-STAGE | 15 | 30 | 120 | 480 |
+| Implement | 15 | 30 | 120 | 480 |
+| Confirm | 5 | 15 | 60 | 240 |
+| Start to Done | about 45 | about 2 h | before its date | within 1 day |
+
+These are seeds, replaced by measured norms as they come in. They are the **most time allowed, never a hold on ready
+work**: a step goes the moment its check passes (§1.3, R38). *Being built (#1126).*
+
+**3. The conditions** (move 10384: "each condition has its entry trigger, its exit event and an expected duration").
+
+| Condition | Enters on | Leaves on | Expected time |
+|---|---|---|---|
+| Moving | a stage's call starts | its exit gate passes (next stage) or another condition starts | the stage's time in table 2 |
+| Delayed: capacity | §4's real capacity is short (§4.5) | the event that frees it | measured norm (no seed) |
+| Delayed: claim | another release holds an in-scope file or part (§6) | the holder checks in (live and byte-checked) | the holder's claim-to-live norm (§6) |
+| Delayed: named event | a step that only a named event can verify (a live-only Done-when item) | that event | measured norm (no seed) |
+| Escalated | §7's triggers | "Escalation done: …" recorded | Critical 30 min; Urgent 2 h; Due and Routine 1 day |
+
+Time in a condition is measured apart from the stage's time, with its own guard rail (§5) to its lane. *Being built
+(#1126).*
+
+**4. The Critical state starts the work** (moves 10376 and 10377). Jason, ~11:51 UTC: "the moment we discuss work and I
+authorize it as critical I dont want any stalls or waiting around actions. The PM should immediately accept a critical
+ticket and start its processing"; ~11:53 UTC: the trigger is the Critical state itself. Any ticket entering Critical,
+whoever sets it, is taken by the PM on that event and its first call starts at once: no drain tick, backstop or timer
+between. *Live: release #575 (critical-now-1126.zip, live 12:06 UTC; `QueueDispatch`, `QueueTruth`, `TaskCall`; move 10380).*
+
+**5. Per-stage timing** (move 10379). From acceptance to live and Done, every ticket's timing is recorded per stage
+(accepted; each call's start and end; PRE-STAGE; staging; reviews; publish; live; the AFTER audit; Done) and shown on
+Operations per ticket and per stage against its norm (tables 2 and 3). A stage past its norm trips the guard rail (§5) to
+its lane. #1200 is the first measured run. *Being built (#1126).*
+
+**6. Confirm never waits on a schedule** (move 10369: "everything is action-triggered"). The AFTER audit triggers the
+scheduled job a Done-when depends on to run at once (the Scheduler's own run path, safe twice) and verifies its result as
+the event. Only a job that can't safely run on demand holds the ticket, Delayed on a named event with its reason. *Being
+built (#1126).*
+
+**7. No operational reports to the Founder** (move 10368: reporting operational events to him "folds him back into the
+system"). Spinning (§9), escalations and guard-rail trips are handled and recorded by their tier (the COO's lane for flow,
+the CFO's for money, the CTO's for releases) and shown on Operations and in the daily digest; only a Tier 5 ruling reaches
+him (§1.1). Replaces §9's "the CEO tells the Founder in one line". *Live as the rule from move 10368; the Operations and
+digest view, being built (#1126).*
+
+**8. Work never stops for usage.** Only steps that make a Claude call wait on capacity (Delayed, §4.5); code-only steps
+(checks, staging, publish, the sync, the byte check, the AFTER audit's code checks) carry on. The API balance (§4.2–4.4) and
+the plan's usage (§4.1) are separate pools: one running short delays only the calls that draw on it. (Set in the CEO's
+brief for this note; no separate queue move.) *Live: Delayed on capacity (§4.5). Being built (#1126): code-only steps
+continuing past a capacity wait, and the two pools read apart.*
+
+**9. One scheduler call.** The cron jobs run as one sequential dispatcher call that runs each due job in turn and records
+each run, in place of the separate cPanel cron lines (Jason, 2026-12-12: "cron jobs were supposed to be consolidated into a
+sequential single call"; move 10370). #744 built the `Dispatcher` and it is live in measure mode (release #450); #1200, the
+Founder's Critical test (move 10372: "this is the work I want us to use to input a ticket and have the system process it
+from start to finish as a critical ticket and to be done now"), finishes the switch-over
+(`handoffs/2026-12-10-sched-dispatch-744.md`, "Next"). *Live: measure mode (#744). Being built (#1200): the switch-over.*
+
+**10. PRE-STAGE, BEFORE and AFTER** (moves 10355 and 10356; §2). PRE-STAGE closes Build. The BEFORE check on staging
+records what was and what should be, and saves those expectations; the AFTER audit runs on live against them. *Being
+built (#1126; §2's Building list).*
+
+**11. Claims, refined** (§6): `faq.md` claimed by section; check-in at live plus the byte check; a failed Confirm's rework
+re-claims first; a stale base is refused at PRE-STAGE. *Live: file claims and check-in by `release-live`. Being built
+(#1126): section claims, check-in on the byte check, the rework's re-claim, the stale-base refusal.*
+
 ## What this replaces (each marked in its own file)
 
 | Older rule | Where | Replaced by |
@@ -182,6 +272,7 @@ CEO; the hold stays until Jason lifts it).*
 | A session over about $10 in an hour is stopped | CLAUDE.md R6; playbook §R6 | §5 (2× its kind's norm, a runaway loop) |
 | The weekly stop at 75% | handoffs/2026-12-11-a0-caps-usage-1014.md; `UsageMeter` (code: #1126) | §4.1 (85%) |
 | Batch at most $5 a submit and $15 a day (suggestion) | 0181, note of 2026-12-03 | §4.4 (the $50 a month earmark) |
+| §9's "the CEO tells the Founder in one line" when the system is spinning | this decision, §9 (marked) | Note of 2026-12-12 (afternoon), item 7 |
 | The before-and-after check on staging as the release's only look | 0179 rule 2 and its notes; 0182 §2.5; CLAUDE.md R20 | §2 (BEFORE on staging, AFTER on live) |
 
 The $5-a-submit and $25-a-week batch figures were already withdrawn by 0180's note of 2026-12-03 ($50 a month).
