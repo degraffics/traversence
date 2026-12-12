@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T17:42:23.654Z",
+ "at": "2026-12-12T17:43:36.303Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -5128,12 +5128,12 @@
    "why": "Jason, 2026-12-04 ~16:35 UTC: 'queue needs a way to move completed work out and show each phase by group, plus the tables should be sortable like how I've asked all tables to function.' Done tickets (Confirmed/Live) move to a Done view, out of the working list. The list is grouped by phase (Planning, Building, Implementation, Confirmation, plus Waiting on approval and Stuck), each group folding wi",
    "source": "",
    "owner": "system · System Architect",
-   "release": "t370-queue-groups.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": null,
    "build_brief": "Two files; live list already is per-group folds (config/wq 'list' in tools.php passes the query through to tv_cb_wq_list, so no third file). control-console.php: replace const TV_WQ_SECTIONS (just above tv_cb_wq_v12, a constant: replace it in place with tv_cb_wq_sections' edit) with groups needs, planning, building, implementation, confirmation, stuck, done (done last, no '7 days' wording; same [name,say,open,ageCol] tuples). tv_cb_wq_trow: section = closed->done, hold/stale->stuck, Tier 5 waiting->needs, else the stage group by position in GaugeTasks::STAGES (work/audit/resolution map by index; GaugeTasks::HOLD='hold'); rows gain raw sort values (id,title,stage index,role,area,age,due). tv_cb_wq_sections: array_fill_keys follows the new keys; done sorts by close time; others by existing rank. tv_cb_wq_list: whitelisted sort and dir (asc/desc) applied by stable usort after the filter, before paging; sec=counts keeps counting per group, done included, all groups return a count. tv_cb_wq_tables: each fold summary shows its count. admin-control.js: wqtQ sends sort/dir from sec._wqt; wqtRow/wqtInit header cells become buttons with aria-sort that toggle and reload that group; a sort select on cards at 390; wqtLoad/WQ_EMPTY gain the new keys; wqtCounts fills each group's count. Test the apply session adds: tools/queue-table-tests/groups.php (groups, done leaves working list, count per group, every column sorts asc/desc, bad sort key ignored); check at 1280 and 390. Draft questions: HOLD='hold' confirmed (lib/GaugeTasks.php:482,505); GaugeTasks::stageName exists and trow calls it; tools.php passes q unchanged (confirmed). Answer to the whole-function question: yes, whole-function replacement of the four PHP functions as named. Follow-up, not this release: sorting across groups at once.",
-   "session": "PM task call (370-261212173756)",
+   "session": "PM task call (370-261212174238)",
    "returned": "Returned to the queue Dec 12, 07:10 UTC: PM task call (370-261212070721) was silent on it.",
    "help": [],
    "lane": "",
@@ -13028,6 +13028,35 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 1225,
+   "at_utc": "2026-12-12T17:42:38Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: #370's calls cost past the norm",
+   "what": "Guard rail: #370's calls cost past the norm",
+   "was": "task",
+   "why": "Tripped on #370: its calls together cost $2.83, more than 2× the norm of $0.20 a done ticket. Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
+   "source": "The system: a guard rail (guard:t:370, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -13435,8 +13464,20 @@
    }
   ],
   "untyped": {
-   "count": 671,
+   "count": 673,
    "last_day": [
+    {
+     "record": 17678,
+     "ticket": 370,
+     "kind": "incident",
+     "words": "0182: PM task call (370-261212173756) · task #370 · 2026-12-12 17:42 UTC · its check failed or it gave no verdict: the …"
+    },
+    {
+     "record": 17677,
+     "ticket": 370,
+     "kind": "outcome",
+     "words": "Task call 370-261212173756: failed · the code is shown by the passing test (20 of 20), but the live groups, counts and …"
+    },
     {
      "record": 17663,
      "ticket": 1191,
@@ -13544,18 +13585,6 @@
      "ticket": 10,
      "kind": "incident",
      "words": "0182: ticket #10 · task #10 · 2026-12-12 15:15 UTC · No activity for 4.6 hours at Confirmation (Priority 2: its stall t…"
-    },
-    {
-     "record": 17501,
-     "ticket": 1210,
-     "kind": "incident",
-     "words": "R6: PM task call (1210-261212133504) · task #1210 · 2026-12-12 13:37 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 17493,
-     "ticket": 1189,
-     "kind": "incident",
-     "words": "0182: ticket #1189 · task #1189 · 2026-12-12 13:35 UTC · No activity for 12.4 hours at Planning (Priority 4: its stall …"
     }
    ]
   },
@@ -13585,7 +13614,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8173,
+   "agent": 8178,
    "escalation": 102,
    "substitution": 621,
    "person": 310,
@@ -13699,7 +13728,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1002,
+    "agent": 1007,
     "escalation": 5,
     "substitution": 84,
     "person": 36,
@@ -13773,7 +13802,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 11,
+    "agent": 12,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13797,7 +13826,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7632,
+    "agent": 7636,
     "escalation": 47,
     "substitution": 440,
     "person": 148,
@@ -14360,7 +14389,7 @@
    {
     "day": "2026-12-12",
     "role": "Guard rails",
-    "agent": 11,
+    "agent": 12,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14369,7 +14398,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 824,
+    "agent": 828,
     "escalation": 1,
     "substitution": 69,
     "person": 33,
