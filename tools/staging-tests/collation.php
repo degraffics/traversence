@@ -17,6 +17,8 @@ foreach ([
 $t('no COLLATE straight on the MD5 hash', !preg_match("/hashSql\\(\\\$cols, 'l'\\) \\. '\\) COLLATE/", $s));
 $t('no bare b.tbl = table-name comparison', !preg_match("/b\\.tbl = ' \\. \\\$tn/", $s));
 $t('no bare b.k = keySql comparison', !preg_match("/b\\.k = ' \\. self::keySql/", $s));
+$t('removed-rows query no longer joins live on keySql(l) (a scan of live per base row: the night never finished, #367)', !preg_match("/LEFT JOIN ' \\. self::q\\(\\\$l, \\\$t\\) \\. ' l ON b\\.k/", $s));
+$t('removed-rows check reads the base a chunk at a time and looks live up by its own key', str_contains($s, 'ORDER BY b.k LIMIT') && str_contains($s, "IN (' . implode(',', \$ids)"));
 if (in_array('--db', $argv, true)) {
     $hash = "MD5(CONCAT_WS('|', IFNULL(HEX(CAST(l.id AS BINARY)),'N'), IFNULL(HEX(CAST(l.name AS BINARY)),'N')))";
     $u = fn (string $x) => 'CONVERT(' . $x . ' USING utf8mb4) COLLATE utf8mb4_unicode_ci';
