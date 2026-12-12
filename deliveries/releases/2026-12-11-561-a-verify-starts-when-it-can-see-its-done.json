@@ -1,0 +1,34 @@
+{
+    "id": 561,
+    "title": "A verify starts when it can see its Done when; a release its staging checks withdrew starts its rework",
+    "why": "Ticket #1136, release 13 (the CEO, 2026-12-12: every proving ticket reaches Done on live, by agents). 1. #708: release #558 went Live at 05:41 UTC and its verify call started at once, read the mirror before the sync that carried it, and failed, so a rework began on a release that was right. A verify call now waits for its release's byte check (R20: live means synced and byte-checked), and the byte check's record starts it. 2. #13: its verify read 'every hourly job runs each hour' five minutes after Live and failed. A Done when that names a recurring run waits until that run is due after Live (the drain starts it then). A verify that ran before either event is not a failure: no rework, nothing counted, and a new verify follows. 3. #698: release #559 withdrew itself on its staging checks at 05:38 UTC and nothing started #698's rework. Its withdrawal record now starts the agent's rework at once, with what the checks found as its brief, and a ticket already back at Building on such a withdrawal gets that rework on its next apply.",
+    "proposals": "",
+    "zip": "chain-r13-1136.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TaskCall.php": {
+            "sha": "5757001e806e19bd8a71857bca50a0654776cb486a52a53ff520b6876c3e7dea",
+            "size": 204940,
+            "live_was": "53de41334af9012e72c29a57b713cda7ff80438355061e56dc4b57c601e5945d"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T05:59:52+00:00",
+            "by": 0,
+            "msg": "Uploaded chain-r13-1136.zip: 1 files."
+        }
+    ]
+}
