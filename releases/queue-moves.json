@@ -4,17 +4,6 @@
    "session": "PM task call (373-261212054252)",
    "id": 373,
    "record": {
-    "kind": "start",
-    "body": "verify: checking 3 Tier 4 conditions in mirror + live-read",
-    "role": "PM task call"
-   },
-   "n": 10172,
-   "at": "2026-12-12T05:46:54Z"
-  },
-  {
-   "session": "PM task call (373-261212054252)",
-   "id": 373,
-   "record": {
     "kind": "files",
     "body": "none changed; read origin/main of traverse-3way-sync (sync 1022749): app/lib/PmCommand.php, ReleaseKind.php, ApprovalMatrix.php",
     "role": "PM task call"
@@ -4367,7 +4356,18 @@
    },
    "n": 10571,
    "at": "2026-12-12T17:56:16Z"
+  },
+  {
+   "session": "Escalation (session_01CXLi5iu2QavVDjsUTFn69H)",
+   "id": 372,
+   "record": {
+    "kind": "result",
+    "body": "Escalation finding: #372 is not stuck. The landing counted (15:41:34 'Landed on main: 5934dddc\u2026'), #372 went back to Confirmation on staging-collation-372.zip, and TaskCall::verifyWait held its verify: 'Verify call waits for the next run \u2026 starts at 2026-12-13 15:51 UTC' (Done when names the nightly run; recurringWait 24h+10m). The hold is right in kind: verify 372-261212153002 failed on the Dec 12 nightly ('its run never finished'), and the evidence-only rework changed no site file, so a verify now would read that same failed nightly again. Only the next nightly can confirm it. Suspected defect, not fixed here (the pipeline owner's): the due time came from the re-Confirmation (15:41 Dec 12), not from #530's live_at (2026-12-11 15:17:06). TaskCall::liveAt fell back to stage_at, so the verify starts about 14 h after tonight's nightly instead of on its run event. Fix: key a rework's wait to the named job's next run after the latest Confirmation. No change made; outcome 10492 was received, so nothing was re-posted.",
+    "role": "Escalation"
+   },
+   "n": 10572,
+   "at": "2026-12-12T18:03:54Z"
   }
  ],
- "last_n": 10571
+ "last_n": 10572
 }
