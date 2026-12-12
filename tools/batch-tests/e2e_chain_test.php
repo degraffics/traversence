@@ -896,6 +896,104 @@ $t('flow r3', 'mockup calls failing on three tickets in a row: that kind alone i
     && ($hasGuard && str_starts_with(FlowGuard::pausedWhy($pdo, $g2, 'mockup'), 'paused: guard rail')) && ($hasGuard && FlowGuard::pausedWhy($pdo, $g2, 'apply') === ''), [$gk, $ck['lane'] ?? null]);
 $pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'guard:%'"); if ($hasBal) ApiBalance::$now = null; $setFile([]);
 
+// ---------------------------------------------------------------- flow r4: cost, caching, priority × stage × condition (#1126 r4)
+// decisions/0183 §4.6, §9 and its note of 2026-12-12 (afternoon), items 1-3, 5, 7; and two lessons of the day first (the CEO's brief):
+// GitHub's 10-property limit on a dispatch (r1's fix silently blocked every agent call from 10:44 to 12:23 UTC) and the proving set
+// never read stale (#1200's Critical call refused at 11:48:24 by a copy ten seconds old, move 10378).
+$hasFm = is_file($app . '/lib/FlowMeasures.php'); if ($hasFm) require_once $app . '/lib/FlowMeasures.php';
+require_once $app . '/lib/AiClient.php'; require_once $app . '/lib/DocsRepo.php';
+// lesson 1: every kind's dispatch, Critical, with its model and effort, within GitHub's 10 client_payload properties
+$big = []; $was = TaskCall::$sender; TaskCall::$sender = function (string $ev, array $p) use (&$big) { $big[] = $p; return ''; };
+foreach (array_keys(TaskCall::KINDS) as $k) TaskCall::send(1, $k, '1-x', TaskCall::AS_PREFIX . '1-x)', 'brief', ['claude-opus-5-5', 'xhigh'], true);
+TaskCall::$sender = $was; $over = array_values(array_filter($big, fn ($p) => count($p) > 10));
+$t('flow r4', 'lesson: every kind of call\'s dispatch, Critical and carrying its model and effort, has at most 10 properties (GitHub refuses more; r1\'s fix blocked every agent call 10:44-12:23 UTC)', count($big) === count(TaskCall::KINDS) && $over === []
+    && !array_filter($big, fn ($p) => ($p['kind'] ?? '') === 'verify' && ($p['read'] ?? 'verify') !== 'verify'), array_map(fn ($p) => ($p['kind'] ?? '?') . ':' . count($p), $over));
+// lesson 2: the proving set read fresh before any refusal: the file on main changes; a copy kept from a moment before never refuses the new ticket
+$ps = [$g1]; $fetches = 0;
+DocsRepo::$fake = function (string $m, string $url, $json) use (&$ps, &$fetches) { $fetches++; $body = json_encode(['tickets' => $ps]);
+    return str_contains($url, 'api.github.com') ? [200, json_encode(['encoding' => 'base64', 'content' => base64_encode($body)])] : [200, $body]; };
+QueueReview::$setIds = null; DocsRepo::forget(QueueReview::SET_PATH);
+$w1 = QueueReview::outsideSet($g2);   // read and kept: [$g1]
+$ps = [$g1, $g2];                        // #1200's case: added to the file seconds after
+$w2 = QueueReview::outsideSet($g2); $w3 = QueueReview::outsideSet($g3);
+$t('flow r4', 'lesson: a ticket added to releases/proving-set.json is never refused on a kept copy of the file (main\'s copy is read before any refusal)', str_starts_with($w1, 'outside the proving set') && $w2 === '' && str_starts_with($w3, 'outside the proving set'), [$w1, $w2, $w3]);
+DocsRepo::$fake = null; DocsRepo::forget(QueueReview::SET_PATH); $setFile([]);
+
+// (d) prompt caching: the fixed prefix (the system) gets one breakpoint; its reads are recorded and billed at the cache rate
+$pdo->exec('DROP TABLE IF EXISTS ai_jobs');
+$pdo->exec("CREATE TABLE ai_jobs (id INT AUTO_INCREMENT PRIMARY KEY, kind VARCHAR(40) NOT NULL DEFAULT '', ref_id INT NULL, provider VARCHAR(20) NOT NULL DEFAULT '', model VARCHAR(60) NOT NULL DEFAULT '', status VARCHAR(20) NOT NULL DEFAULT '',
+    attempts INT NOT NULL DEFAULT 0, result MEDIUMTEXT NULL, error VARCHAR(500) NOT NULL DEFAULT '', tokens_in INT NOT NULL DEFAULT 0, tokens_out INT NOT NULL DEFAULT 0, cost_micros BIGINT NOT NULL DEFAULT 0,
+    charged_to VARCHAR(20) NOT NULL DEFAULT '', created_by INT NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, started_at DATETIME NULL, done_at DATETIME NULL)");
+$cm = $app . '/migrations/2026-12-12_ai_jobs_cache_tokens_1126.sql'; $cRan = $runSql($cm) && $runSql($cm);
+$bodies = []; AiClient::$post = function (array $b) use (&$bodies) { $bodies[] = $b; return ['content' => [['type' => 'text', 'text' => 'ok']], 'stop_reason' => 'end_turn', 'usage' => ['input_tokens' => 100, 'output_tokens' => 50, 'cache_read_input_tokens' => 10000, 'cache_creation_input_tokens' => 0]]; };
+$am = null; $aerr = ''; try { $am = AiClient::claudeMessage($pdo, 'pm_draft', ['model' => 'claude-opus-5-5', 'max_tokens' => 100, 'system' => 'The fixed rules.', 'messages' => [['role' => 'user', 'content' => 'one question']]]); } catch (Throwable $x) { $aerr = $x->getMessage(); }
+$sys = $bodies[0]['system'] ?? null; $last = is_array($sys) ? end($sys) : null;
+$want = (int) ceil(100 * 4.00 + 10000 * 4.00 * 0.05 + 50 * 20.00);   // $0.0034: 100 uncached, 10,000 read at 0.05×, 50 out
+$job = $pdo->query("SELECT * FROM ai_jobs ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC) ?: [];
+$t('flow r4', '(d) a call\'s fixed prefix (its system) carries one cache breakpoint, never the automatic one after the question (no write premium on bytes never read back)', is_array($last) && ($last['cache_control']['type'] ?? '') === 'ephemeral' && !isset($bodies[0]['cache_control'])
+    && !str_contains((string) json_encode($bodies[0]['messages'] ?? []), 'cache_control'), [$aerr, $bodies[0] ?? null]);
+$t('flow r4', '… its cache_read_input_tokens are recorded on the call (ai_jobs.tokens_cached) and billed at the cache rate, not left out', $cRan && $am && (int) $am['micros'] === $want && (int) ($job['tokens_cached'] ?? -1) === 10000 && (int) ($job['cost_micros'] ?? 0) === $want, [$aerr, $am['micros'] ?? null, $want, $job['tokens_cached'] ?? null]);
+$bodies = []; try { AiClient::claudeMessage($pdo, 'pm_draft', ['model' => 'claude-opus-5-5', 'max_tokens' => 100, 'messages' => [['role' => 'user', 'content' => 'no fixed prefix']]]); } catch (Throwable $x) {}
+[$breqs] = BatchRun::build(json_encode(['id' => 'b1', 'model' => 'claude-opus-5-5', 'system' => 'The batch\'s shared rules.', 'prompt' => 'one job', 'ticket' => 1]), 1, fn ($f) => null);
+$bsys = $breqs[0]['params']['system'] ?? null;
+$t('flow r4', '… a call with no fixed prefix is sent as it was; a batch\'s shared system is cached, and its reads cost the cache rate', !str_contains((string) json_encode($bodies[0] ?? []), 'cache_control')
+    && is_array($bsys) && (end($bsys)['cache_control']['type'] ?? '') === 'ephemeral' && abs(BatchRun::cost('claude-opus-5-5', 0, 0, 1000000, 0) - 0.05 * (BatchRun::cost('claude-opus-5-5', 1000000, 0))) < 1e-9, [$bodies[0] ?? null, $breqs[0]['params'] ?? null]);
+AiClient::$post = null;
+
+// (c) cost per Done by kind and model, from the calls' own records (r3's verify calls: five at $1.00 and one at $3.00, model opus)
+$cpd = $hasFm ? FlowMeasures::costPerDone($pdo) : null; $vo = $cpd['by']['verify|opus'] ?? null;
+$t('flow r4', '(c) cost per Done by call kind and model, from the task calls\' records: the verify calls on opus, their count, cost and cost a done call', $vo && $vo['done'] >= 6 && $vo['usd'] >= 8.0 - 1e-9 && abs($vo['per_done'] - $vo['usd'] / $vo['done']) < 1e-3 && isset($cpd['per_done']), $cpd['by'] ?? null);
+
+// the three separate fields and the conditions' ledger (note items 1, 3); stage time with Delayed and Escalated counted apart (item 5)
+$T0 = time() - 7200; if ($hasFm) { FlowMeasures::$now = $T0 + 70 * 60; FlowMeasures::forget(); }
+$pdo->prepare("REPLACE INTO site_release_settings (k, v) VALUES ('flow:watch_from', ?)")->execute([(string) ($T0 - 4 * 3600)]);
+$fw = $mk('E2E flow r4: a Critical build, delayed half an hour', 'planning'); $fe = $mk('E2E flow r4: an Urgent ticket escalated', 'building'); $fo = $mk('E2E flow r4: an old Critical ticket, open before the watch', 'building');
+$pdo->prepare("UPDATE control_gauge_tasks SET at = ?, priority = 1 WHERE id = ?")->execute([gmdate('Y-m-d H:i:s', $T0), $fw]);
+$pdo->prepare("INSERT INTO control_gauge_task_moves (task_id, at, tz, from_stage, to_stage, who, why) VALUES (?, ?, '', 'planning', 'building', 'system', 'e2e')")->execute([$fw, gmdate('Y-m-d H:i:s', $T0 + 600)]);
+$pdo->prepare("UPDATE control_gauge_tasks SET stage = 'building' WHERE id = ?")->execute([$fw]);
+$pdo->prepare("UPDATE control_gauge_tasks SET at = ?, priority = 1 WHERE id = ?")->execute([gmdate('Y-m-d H:i:s', $T0 - 5 * 3600), $fo]);
+$pdo->prepare("UPDATE control_gauge_tasks SET at = ?, priority = 2 WHERE id = ?")->execute([gmdate('Y-m-d H:i:s', $T0), $fe]);
+TaskCall::delay($pdo, $fw, 'apply', 0, 'paused: Claude usage limit stopped the last call');
+$pdo->prepare("UPDATE site_release_settings SET v = JSON_SET(v, '$.at', ?) WHERE k = ?")->execute([gmdate('Y-m-d H:i:s', $T0 + 1200), TaskCall::DELAYED . $fw]);
+QueueDispatch::record($pdo, $fe, $pm, 'question', 'Help request: two apply calls failed in Building (e2e)', 'project-manager');
+$pdo->prepare("UPDATE control_ticket_sessions SET at = ? WHERE task_id = ? AND body LIKE 'Help request: two apply%'")->execute([gmdate('Y-m-d H:i:s', $T0 + 70 * 60 - 3 * 3600), $fe]);
+$cn = $hasFm ? FlowMeasures::conditions($pdo, [$fw, $fe, $fo]) : [];
+$t('flow r4', 'condition is its own field: a capacity wait is Delayed (its reason), an open help request Escalated, the rest Moving', ($cn[$fw]['cond'] ?? '') === 'delayed:capacity' && ($cn[$fe]['cond'] ?? '') === 'escalated' && ($cn[$fo]['cond'] ?? '') === 'moving', $cn);
+$sy = $hasFm ? FlowMeasures::sync($pdo, [['id' => $fw], ['id' => $fe], ['id' => $fo]]) : [];
+TaskCall::undelay($pdo, $fw); if ($hasFm) FlowMeasures::$now = $T0 + 50 * 60;   // its wait ended at +50 min: 30 min Delayed
+$sy2 = $hasFm ? FlowMeasures::sync($pdo, [['id' => $fw], ['id' => $fe], ['id' => $fo]]) : [];
+$led = $hasFm ? $pdo->query("SELECT cond, start_at, end_at FROM control_ticket_conditions WHERE task_id = " . $fw)->fetchAll(PDO::FETCH_ASSOC) : [];
+$t('flow r4', '… each condition\'s time is kept apart from the stage\'s: entered when it began, closed on its exit event', in_array('+' . $fw . ':delayed:capacity', $sy, true) && in_array('-' . $fw . ':delayed:capacity', $sy2, true)
+    && count($led) === 1 && $led[0]['start_at'] === gmdate('Y-m-d H:i:s', $T0 + 1200) && $led[0]['end_at'] === gmdate('Y-m-d H:i:s', $T0 + 3000), [$sy, $sy2, $led]);
+if ($hasFm) { FlowMeasures::$now = $T0 + 70 * 60; FlowMeasures::forget(); }
+$bd = $hasFm ? FlowMeasures::board($pdo) : []; $bw = array_values(array_filter($bd, fn ($b) => $b['id'] === $fw))[0] ?? null;
+$t('flow r4', 'stage time is work time: Critical at Build for 60 min, 30 of them Delayed, counts 30 against its expected 15 (the seed from 0183\'s table 2), past it', $bw && abs($bw['min'] - 30.0) < 0.01 && (int) $bw['expected'] === 15 && $bw['from'] === 'seed' && $bw['over'] === 'stage', $bw);
+$trip0 = $hasFm ? FlowMeasures::watch($pdo) : [];
+$gs = $hasGuard ? FlowGuard::get($pdo, 'guard:s:' . $fw . ':building') : null; $cs = $gs ? $row((int) $gs['cause']) : null;
+$ge = $hasGuard ? FlowGuard::get($pdo, 'guard:s:' . $fe . ':escalated') : null;
+$t('flow r4', '… past its time trips the guard rail to the COO\'s lane, said on the ticket, and pauses nothing (its next call still starts)', $gs && $cs && (string) $cs['lane'] === 'project-manager' && str_contains((string) $gs['why'], 'past its expected 15 min')
+    && (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = " . $fw . " AND body LIKE 'Guard rail tripped: Critical at Build%'")->fetchColumn() === 1 && FlowGuard::pausedWhy($pdo, $fw, 'apply') === '', [$trip0, $gs]);
+$t('flow r4', 'Escalated past its expected time (Urgent: 2 h) trips to the COO\'s lane too; a ticket open before the watch began is shown, never tripped', $ge && str_contains((string) $ge['why'], 'Escalated for 180 min, past its expected 120')
+    && !array_filter(array_keys(FlowGuard::all($pdo)), fn ($k) => str_starts_with($k, 'guard:s:' . $fo . ':')), [$trip0, $ge]);
+$trip1 = $hasFm ? FlowMeasures::watch($pdo) : ['x'];
+$pdo->prepare("INSERT INTO control_gauge_task_moves (task_id, at, tz, from_stage, to_stage, who, why) VALUES (?, ?, '', 'building', 'implementation', 'system', 'e2e')")->execute([$fw, gmdate('Y-m-d H:i:s', $T0 + 70 * 60)]);
+$pdo->prepare("UPDATE control_gauge_tasks SET stage = 'implementation' WHERE id = ?")->execute([$fw]); if ($hasFm) FlowMeasures::watch($pdo);
+$t('flow r4', '… once per ticket and stage (watched again, no second ticket); moved on to Implement, the key is free for its next stage', !in_array('guard:s:' . $fw . ':building', $trip1, true) && $hasGuard && FlowGuard::get($pdo, 'guard:s:' . $fw . ':building') === null
+    && (int) $pdo->query("SELECT COUNT(*) FROM control_gauge_tasks WHERE what = 'Guard rail: #" . $fw . " past its Build time'")->fetchColumn() === 1, $trip1);
+// the seed gives way to the measured norm: five Critical Plan stages of 8 minutes each finished
+for ($k = 0; $k < 5; $k++) { $x = $mk('E2E flow r4: a Critical plan ' . $k, 'planning'); $pdo->prepare("UPDATE control_gauge_tasks SET at = ?, priority = 1 WHERE id = ?")->execute([gmdate('Y-m-d H:i:s', $T0), $x]);
+    $pdo->prepare("INSERT INTO control_gauge_task_moves (task_id, at, tz, from_stage, to_stage, who, why) VALUES (?, ?, '', 'planning', 'building', 'system', 'e2e')")->execute([$x, gmdate('Y-m-d H:i:s', $T0 + 480)]); }
+if ($hasFm) FlowMeasures::forget(); $ex = $hasFm ? FlowMeasures::expected($pdo, 1, 'planning') : null; $ex2 = $hasFm ? FlowMeasures::expected($pdo, 4, 'planning') : null;
+$t('flow r4', 'each priority × stage\'s expected time starts from its seed and is replaced by the measured norm once five stages finish (Critical Plan: 8 min measured; Routine Plan still its 240 seed)', $ex && $ex['from'] === 'measured' && abs($ex['min'] - 8.0) < 0.01 && $ex2 && $ex2['from'] === 'seed' && (int) $ex2['min'] === 240, [$ex, $ex2]);
+// §9: spinning, read by trend, to the COO's lane
+$days = function (array $d, array $u) { $o = []; foreach ($d as $i => $n) $o[] = ['day' => 'd' . $i, 'done' => $n, 'usd' => $u[$i], 'repeat' => 0]; return $o; };
+$s1 = $hasFm ? FlowMeasures::spinning($days([4, 4, 4, 3, 3, 3], [4, 4, 4, 6, 6, 6])) : ''; $s2 = $hasFm ? FlowMeasures::spinning($days([2, 2, 2, 4, 4, 4], [4, 4, 4, 4, 4, 4])) : 'x';
+$tr = $hasFm ? FlowMeasures::trends($pdo, 7) : []; $today = end($tr) ?: [];
+$gsp = $hasGuard ? FlowGuard::get($pdo, 'guard:s:spin') : null; $csp = $gsp ? $row((int) $gsp['cause']) : null;
+$t('flow r4', '(e) spinning by trend: Done not rising while cost per Done isn\'t falling, or a repeat failure cause (r3\'s mockup trip today), trips to the COO\'s lane, never the Founder', str_contains($s1, 'not rising') && $s2 === '' && ($today['repeat'] ?? 0) >= 1
+    && $csp && (string) $csp['lane'] === 'project-manager' && (string) ($csp['level'] ?? '') !== 'critical', [$s1, $s2, $today, $gsp]);
+$pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'guard:%' OR k LIKE 'delayed:%' OR k = 'flow:watch_from'"); if ($hasFm) FlowMeasures::$now = null;
+
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
 echo "\ne2e chain: " . count(array_filter($steps)) . '/' . count($steps) . " steps pass, $fail check" . ($fail === 1 ? '' : 's') . " failed\n";
 exit($fail ? 1 : 0);
