@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `kind-norms-1126.zip` | 6ed2b07 Sync: 2026-12-12 18:17 UTC | pending |  | `app/lib/FlowGuard.php` | #1126 r7: the ticket-cost guard measures each call against its kind's norm (seeded from TaskCall::KINDS) and the sweep lifts pauses no longer over; built on Sync: 2026-12-12 18:17 UTC (6ed2b07) Sent through git (releases/inbox). |
 | `rework-wait-372-r2.zip` | 6ed2b07 Sync: 2026-12-12 18:17 UTC | pending |  | `app/lib/TaskCall.php` | r2: a verify's wait knows a job by its title (#372, ticket #1126); built on Sync: 2026-12-12 18:17 UTC Sent through git (releases/inbox). |
 | `rework-wait-372.zip` | 34ecad6 Sync: 2026-12-12 17:49 UTC | live | Release #587 (byte-checked by the site, sync 6ed2b07) |  | A rework's verify waits for the next run after its latest Confirmation (#372, ticket #1126); built on Sync: 2026-12-12T17:49:48+00:00 Sent through git (releases/inbox). |
 | `stg-csp-gate-237.zip` | 61dc4ba Sync: 2026-12-12 17:03 UTC | live | Release #586 (byte-checked by the site, sync 34ecad6) |  | #237: stg-csp.php writes Held only behind staging's viewing password; built on Sync: 2026-12-12T17:03:33Z Sent through git (releases/inbox). |
