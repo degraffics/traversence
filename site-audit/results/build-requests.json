@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T13:07:48.420Z",
+ "at": "2026-12-12T13:16:55.640Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -944,6 +944,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T19:50:03Z",
    "at_utc": "2026-12-11T13:13:03Z"
+  },
+  {
+   "id": 1126,
+   "what": "Agent calls used efficiently: thinking-only steps batched together, tool steps grouped per session, a running cap from the real usage reading",
+   "owner": "system · System Architect",
+   "tier": 2,
+   "offered_utc": "2026-12-12T12:25:01Z",
+   "at_utc": "2026-12-11T14:32:49Z"
   },
   {
    "id": 1135,
@@ -11281,11 +11289,11 @@
    "stage": "building",
    "tier": 2,
    "build_brief": "Task #1126: Agent calls used efficiently: thinking-only steps batched together, tool steps grouped per session, a running cap from the real usage reading\nWhy: Jason, 2026-12-11: \"asking for 19 task calls at once, shouldnt there be a way to collect calls and send as one request?\" and \"System, Agents, Claude Sessions, Batch are all used with the utmost efficiency\" (source: Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-11 14:32 UTC · Create new ticket, draft #17)\nGoal: Protects the money and usage the system spends on agents (R5 indirect: money it protects; R36; 0182 §2 'spends only inside the set limits'; Jason 2026-12-11: 'asking for 19 task calls at once, shouldnt there be a way to collect calls and send as one request?')\nIn scope: In scope:\nAgent task calls from the System, Agents, Claude Sessions and Batch areas, where 19 separate calls are sent at once; thinking-only step batching; tool step grouping per session; the running cap at claude_week_stop_pct from the newest usage reading in the last 24 hours.\n\nNeeds:\nThe ADR check (by the site's AI): open: Batching thinking-only steps and grouping tool steps per session are not decided by any source; the running cap from the real usage reading is already set in [3] (stop at 75%, claude_week_stop_pct, from the newest reading in the last 24 hours).; it is a \"Suggest a change to <decision>\" decided by its tier before Building (R3a) (R3).\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: When several task calls are due at once, the PM sends them as one grouped request (thinking-only steps batched, tool steps grouped per session), and the ticket records show the call count and cost against a running cap read from real usage.\nDecisions: 0029 Admin Auth Uses Shared Session, Not a Separate Login System; 0089 No session files for machines; empty sessions go after a day; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "Builder (session_01CXLi5gjoxjsiyXjcniFLww)",
-   "returned": "Returned to the queue Dec 12, 12:42 UTC: PM task call (1126-261212123946) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 13:12 UTC: Builder (session_01CXLi5gjoxjsiyXjcniFLww) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12325,7 +12333,7 @@
    "owner": "system · Project Manager",
    "release": "one-scheduler-call-1200.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Live mirror: Dispatcher (measure mode, 3 classes fast/routine/heavy, CLASS_OF) and Scheduler (JOBS, AUTO, sync(), cron lines via CPanel) exist; #744 left toDispatcher/fromDispatcher/run-mode switch-over undone. sales_tick (Lead scores, #13) is in Scheduler::JOBS but NOT in AUTO or Dispatcher::CLASS_OF, so no dispatcher would ever run it: must be added.\n- app/scripts/scheduler_call.php (new): the one cron line (every minute, Scheduler::run('scheduler_call')): calls Dispatcher::tick for fast, then routine, then heavy in turn (heavy returns at once outside the 1-5 am window); each job's job_runs row comes from Dispatcher::start/spawn.\n- Dispatcher.php::tick,dueAt,check: add a combined sequential entry (e.g. callAll) honouring one total budget and the per-class locks; classify sales_tick as routine hourly in CLASS_OF so it runs every hour; check() also flags any JOBS job with no class.\n- Scheduler.php::toDispatcher,fromDispatcher,sync,cronLines: toDispatcher sets mode run and removes the 48 per-job lines via CPanel while saving each line's preset in job_setup for Undo; fromDispatcher restores them from that record; sync() in run mode adds only scheduler_call, never the per-job lines; add scheduler_call and sales_tick to JOBS/AUTO.\n- admin/sections.php (Scheduled tasks section near line 579): a Switch to one scheduler call button (ready only when check() shows every job ready) and its Undo, one confirmed notice.\n- app/ui/faq.md: entry (visitor view: scheduled work runs on time, no change to use).\nKill timers: jobs not ready per check() (staging_carry_tick avg 147s vs Fast 45s kill) stay off the switch or move to a longer class; decide in apply from check()'s live row.\nTests: the apply session adds tools/dispatch-tests/r3.php (sequence, sales_tick hourly, switch/undo round trip with a stub CPanel, no miss over a simulated 24 h, no per-job lines after sync). Follow-up: Preflight site:sched check, left out of this release.",
    "session": "",
@@ -12489,13 +12497,129 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 1206,
+   "at_utc": "2026-12-12T13:13:02Z",
+   "gauge": "area:corrections",
+   "build": "",
+   "item": "Make this a check or rule: An apply blocked at send (its files held by another release)",
+   "what": "Make this a check or rule: An apply blocked at send (its files held by another release)",
+   "was": "task",
+   "why": "Corrected 6 times (on #6, #22, #51, #222, #637, #950; made by apply call 1, TaskCall 5). Points to: TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts. The fix goes into code or rules (a check, a gate, a mapping fix, a charter line, a rule in rules.json; a rule change follows its tier and the rules fingerprint), never only a note (item 9 (4)).",
+   "source": "The system: the daily audit's corrections tally (item 9, #612): apply-send-blocked",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1207,
+   "at_utc": "2026-12-12T13:13:02Z",
+   "gauge": "area:corrections",
+   "build": "",
+   "item": "Make this a check or rule: A task call came back with no outcome (the run never started, was cancelled, or its report job failed)",
+   "what": "Make this a check or rule: A task call came back with no outcome (the run never started, was cancelled, or its report job failed)",
+   "was": "task",
+   "why": "Corrected 70 times (on #22, #47, #82, #107, #113, #138, #193, #218, #222, #224, #259, #264, #603, #612, #614, #685, #686, #699, #726, #733, #811, #864, #921, #924, #925, #942, #944, #950, #963, #976, #994, #995, #996, #1011, #1033, #1063, #1082, #1114, #1158, #1166, #1167, #1170, #1171, #1172, #1174, #1175, #1176, #1177, #1178, #1179, #1181, #1183, #1184, #1185, #1186; made by TaskCall 70). Points",
+   "source": "The system: the daily audit's corrections tally (item 9, #612): call-lost",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1208,
+   "at_utc": "2026-12-12T13:13:02Z",
+   "gauge": "area:corrections",
+   "build": "",
+   "item": "Make this a check or rule: A verify call's live read couldn't reach the site",
+   "what": "Make this a check or rule: A verify call's live read couldn't reach the site",
+   "was": "task",
+   "why": "Corrected 12 times (on #22, #612, #921, #924, #994, #996, #1011; made by TaskCall 12). Points to: pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15). The fix goes into code or rules (a check, a gate, a mapping fix, a charter line, a rule in rules.json; a rule change follow",
+   "source": "The system: the daily audit's corrections tally (item 9, #612): site-unreachable",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "release-qa-lead",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1209,
+   "at_utc": "2026-12-12T13:13:02Z",
+   "gauge": "area:corrections",
+   "build": "",
+   "item": "Make this a check or rule: A ticket at the wrong stage",
+   "what": "Make this a check or rule: A ticket at the wrong stage",
+   "was": "task",
+   "why": "Corrected 2 times (on #1126; made by Builder (r3) 1, Releases live → stage (r3) 1). Points to: GaugeTasks::move and PmCommand::reconcile. The fix goes into code or rules (a check, a gate, a mapping fix, a charter line, a rule in rules.json; a rule change follows its tier and the rules fingerprint), never only a note (item 9 (4)).",
+   "source": "The system: the daily audit's corrections tally (item 9, #612): wrong-stage",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
-  "audit_last_run": "2026-12-11 06:13:01",
+  "audit_last_run": "2026-12-12 06:13:02",
   "audit_days": [
-   "2026-12-11",
-   "2026-12-10"
+   "2026-12-12",
+   "2026-12-11"
   ],
   "repeat_opens_ticket": 2,
   "types": [
@@ -12511,7 +12635,11 @@
      "TaskCall": 70
     },
     "logic": "QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request",
-    "ticket": null,
+    "ticket": {
+     "id": 1207,
+     "state": "planning",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-1207"
+    },
     "reopened": 0
    },
    {
@@ -12526,7 +12654,11 @@
      "TaskCall": 12
     },
     "logic": "pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15)",
-    "ticket": null,
+    "ticket": {
+     "id": 1208,
+     "state": "planning",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-1208"
+    },
     "reopened": 0
    },
    {
@@ -12535,14 +12667,18 @@
     "step": "apply",
     "role": "release-qa-lead",
     "total": 6,
-    "new_since_last_audit": 0,
-    "trend": "same",
+    "new_since_last_audit": 5,
+    "trend": "up",
     "by": {
      "apply call": 1,
      "TaskCall": 5
     },
     "logic": "TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts",
-    "ticket": null,
+    "ticket": {
+     "id": 1206,
+     "state": "planning",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-1206"
+    },
     "reopened": 0
    },
    {
@@ -12551,8 +12687,8 @@
     "step": "review",
     "role": "project-manager",
     "total": 5,
-    "new_since_last_audit": 4,
-    "trend": "up",
+    "new_since_last_audit": 0,
+    "trend": "same",
     "by": {
      "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 3,
      "CEO review": 1,
@@ -12592,8 +12728,8 @@
     "step": "draft",
     "role": "project-manager",
     "total": 3,
-    "new_since_last_audit": 1,
-    "trend": "up",
+    "new_since_last_audit": 0,
+    "trend": "same",
     "by": {
      "draft": 3
     },
@@ -12630,8 +12766,8 @@
     "step": "draft",
     "role": "project-manager",
     "total": 3,
-    "new_since_last_audit": 1,
-    "trend": "up",
+    "new_since_last_audit": 0,
+    "trend": "same",
     "by": {
      "batch draft": 1,
      "draft": 2
@@ -12650,8 +12786,8 @@
     "step": "session",
     "role": "project-manager",
     "total": 3,
-    "new_since_last_audit": 2,
-    "trend": "up",
+    "new_since_last_audit": 0,
+    "trend": "same",
     "by": {
      "builder session (release #476, #609)": 1,
      "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 2
@@ -12697,7 +12833,11 @@
      "Releases live → stage (r3)": 1
     },
     "logic": "GaugeTasks::move and PmCommand::reconcile",
-    "ticket": null,
+    "ticket": {
+     "id": 1209,
+     "state": "planning",
+     "url": "https://traversence.com/admin/config/control?tab=development#wq-1209"
+    },
     "reopened": 0
    },
    {
@@ -12880,8 +13020,38 @@
    }
   ],
   "untyped": {
-   "count": 1075,
+   "count": 1078,
    "last_day": [
+    {
+     "record": 17473,
+     "ticket": 1178,
+     "kind": "incident",
+     "words": "0182: ticket #1178 · task #1178 · 2026-12-12 13:15 UTC · No activity for 12.6 hours at Building (Priority 4: its stall …"
+    },
+    {
+     "record": 17472,
+     "ticket": 1177,
+     "kind": "incident",
+     "words": "0182: ticket #1177 · task #1177 · 2026-12-12 13:15 UTC · No activity for 12.6 hours at Building (Priority 4: its stall …"
+    },
+    {
+     "record": 17471,
+     "ticket": 1126,
+     "kind": "incident",
+     "words": "R6: Builder (session_01CXLi5gjoxjsiyXjcniFLww) · task #1126 · 2026-12-12 13:12 UTC · claim held after the session ended…"
+    },
+    {
+     "record": 17468,
+     "ticket": 1174,
+     "kind": "incident",
+     "words": "0182: ticket #1174 · task #1174 · 2026-12-12 13:10 UTC · No activity for 12.5 hours at Building (Priority 4: its stall …"
+    },
+    {
+     "record": 17467,
+     "ticket": 1179,
+     "kind": "incident",
+     "words": "0182: ticket #1179 · task #1179 · 2026-12-12 13:10 UTC · No activity for 12.6 hours at Building (Priority 4: its stall …"
+    },
     {
      "record": 17464,
      "ticket": 1200,
@@ -12971,43 +13141,13 @@
      "ticket": 1136,
      "kind": "incident",
      "words": "R6: Session (session_01CXLi5hG876L92keG63AQ52) · task #1136 · 2026-12-12 11:35 UTC · claim held with no sign of work si…"
-    },
-    {
-     "record": 17184,
-     "ticket": 1199,
-     "kind": "incident",
-     "words": "R6: ADR manager (session_01CXLi5jybmEpNVFzRx9Dw9L) · task #1199 · 2026-12-12 11:26 UTC · claim held after the session e…"
-    },
-    {
-     "record": 17177,
-     "ticket": 1182,
-     "kind": "incident",
-     "words": "R6: PM task call (1182-261211224507) · task #1182 · 2026-12-12 11:20 UTC · silent on its claimed ticket since Dec 11, 2…"
-    },
-    {
-     "record": 17176,
-     "ticket": 1182,
-     "kind": "incident",
-     "words": "0182: ticket #1182 · task #1182 · 2026-12-12 11:20 UTC · No activity for 12.6 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 17166,
-     "ticket": 614,
-     "kind": "incident",
-     "words": "0182: ticket #614 · task #614 · 2026-12-12 10:42 UTC · No activity for 12.4 hours at Planning (Priority 3: its stall ti…"
-    },
-    {
-     "record": 17165,
-     "ticket": 218,
-     "kind": "incident",
-     "words": "0182: ticket #218 · task #218 · 2026-12-12 10:42 UTC · No activity for 12.4 hours at Planning (Priority 3: its stall ti…"
     }
    ]
   },
   "proposals": [
-   "call-lost (70): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · no ticket yet",
-   "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · no ticket yet",
-   "apply-send-blocked (6): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · no ticket yet",
+   "call-lost (70): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 planning",
+   "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 planning",
+   "apply-send-blocked (6): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 planning",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
    "mirror-unreadable (4): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
@@ -13015,7 +13155,7 @@
    "draft-guessed-api (3): DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference · #889 building",
    "session-rule (3): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
    "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 building",
-   "wrong-stage (2): GaugeTasks::move and PmCommand::reconcile · no ticket yet"
+   "wrong-stage (2): GaugeTasks::move and PmCommand::reconcile · #1209 planning"
   ]
  },
  "steps": {
@@ -13030,10 +13170,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8058,
+   "agent": 8060,
    "escalation": 102,
    "substitution": 606,
-   "person": 303,
+   "person": 304,
    "governance": 143
   },
   "agent_share": 0.919,
@@ -13144,10 +13284,10 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 887,
+    "agent": 889,
     "escalation": 5,
     "substitution": 69,
-    "person": 29,
+    "person": 30,
     "governance": 20
    }
   ],
@@ -13242,10 +13382,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7525,
+    "agent": 7527,
     "escalation": 47,
     "substitution": 426,
-    "person": 141,
+    "person": 142,
     "governance": 83
    },
    {
@@ -13814,10 +13954,10 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 717,
+    "agent": 719,
     "escalation": 1,
     "substitution": 55,
-    "person": 26,
+    "person": 27,
     "governance": 20
    },
    {
