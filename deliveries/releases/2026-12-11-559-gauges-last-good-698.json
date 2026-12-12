@@ -6,7 +6,7 @@
     "zip": "gauges-last-good-698.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -29,9 +29,9 @@
     },
     "migrations": [],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-12T05:36:16+00:00",
+        "at": "2026-12-12T05:38:55+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -47,9 +47,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
+            ],
+            [
+                "Release check (before and after)",
+                false,
+                "13 problems: Done when: what the ticket asked for: The Control Board shows the gauges with their age: \"Each gauge\" isn't on the page (new, /admin/control, phone) · https://github.com/degraffics/traversence/actions/runs/48937098641"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Release check (before and after): 13 problems: Done when: what the ticket asked for: The Control Board shows the gauges with their age: \"Each gauge\" isn't on the page (new, /admin/control, phone) · https://github.com/degraffics/traversence/actions/runs/48937098641"
     },
     "log": [
         {
@@ -76,6 +81,21 @@
             "at": "2026-12-12T05:36:16+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-12T05:36:19+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-12T05:38:55+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): blocked it: Done when: what the ticket asked for: The Control Board shows the gauges with their age: \"Each gauge\" isn't on the page (new, /admin/control, phone)"
+        },
+        {
+            "at": "2026-12-12T05:38:55+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Release check (before and after): 13 problems: Done when: what the ticket asked for: The Control Board shows the gauges with their age: \"Each gauge\" isn't on the page (new, /admin/control, phone) · https://github.com/degraffics/traversence/actions/runs/48937098641). Nothing on the live site changed; the session that built it sends a fixed build (2 files back to live's copy on staging)."
         }
     ]
 }
