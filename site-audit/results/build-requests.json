@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T14:30:27.207Z",
+ "at": "2026-12-12T14:35:26.882Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -966,7 +966,7 @@
    "what": "Agent calls used efficiently: thinking-only steps batched together, tool steps grouped per session, a running cap from the real usage reading",
    "owner": "system · System Architect",
    "tier": 2,
-   "offered_utc": "2026-12-12T13:30:03Z",
+   "offered_utc": "2026-12-12T14:35:02Z",
    "at_utc": "2026-12-11T14:32:49Z"
   },
   {
@@ -6347,7 +6347,7 @@
    "tier": 3,
    "build_brief": "Live paths.json (site-audit/results/paths.json) shows the site-side blockers for 712; the paths.mjs runner and the 5-run count are tools, left to the apply session. 1) hub/index.php + ui/explore-hero.php::tv_explore_hero: /hub/ pages shift layout 0.26-0.35 on load (V06, town-guide, search-typo, every 1A:*:guide): reserve the hero/map/thumb space (width/height or aspect-ratio on .gd-thumb and hero) so nothing jumps. 2) UniversalSearch.php (the 'We have no listings in' note, ~line 1577) + search-panel.js (~line 840, s.outside): Winslow, AZ is a 1A town yet gets the outside note above 17 results and no guide link (1a:winslow:stay/see/guide fail): set 'outside' only when the place is truly outside our areas (zip_coordinates/hub membership) and always offer the town guide link for 1A towns. Tests the apply session adds: tools/page-audit test for the no-note-with-results and Winslow guide cases plus a CLS check on /hub/. Follow-up, not in this scope: the staging-only runners for sign-up, claim, edit-listing, market-post, message-business (skipped Mon/Thu in paths-staging.mjs) and the 5-in-a-row live count at 390px.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:31 UTC: PM task call (712-261211142506) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": true,
@@ -7349,7 +7349,7 @@
    "tier": 3,
    "build_brief": "1) app/lib/ChainTest.php (new): open(PDO) creates one flagged test ticket (GaugeTasks::add, source 'the chain test (staging)'), refuses unless Staging::here(); latest(); status(PDO,id) reads 'chain:<step>' decision records for pm_gate, tier4, publish, sync; record(PDO,id,step,role) writes via QueueDispatch::record, never moves a stage. 2) TeamRunner::log: when the ticket is a chain test, also record 'chain:pm_gate' or 'chain:tier4' (role, tier, time) from the step run; real tickets unchanged. 3) ReleaseWatch::onLive,check: when the release's ticket is a chain test, record 'chain:publish' on Live and 'chain:sync' once the byte-check passes (answers the draft's open point on publish/sync). 4) control-console.php::tv_cb_workqueue: top line 'The Team's runner: On/Off' read live via Switches::fresh(team_runner), the four steps with state, and a 'Run the chain test' button (data-wq=chaintest), disabled with the reason on live. 5) website/admin/api.php: new action 'qchaintest' (Tier 5/executive Access check as qadd) calling ChainTest::open; add it to the qX action list. 6) website/js/admin-control.js: handler for act==='chaintest' posting {action:'qchaintest'} then wqReload, as relback does. Draft's question 'None blocking' answered: the click handler is files 5-6, publish/sync recording is file 3. Test the apply session adds: tools/ chain-test test (open refuses on live, status from records, log records only for chain tickets, switch line renders) plus php -l on all files. Follow-up: running the chain on staging itself is a separate staging action.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:31 UTC: PM task call (742-261211142510) was silent on it.",
+   "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
@@ -7616,7 +7616,7 @@
    "tier": 3,
    "build_brief": "Add goal measure and due date to the queue. app/migrations/2026-12-11_goal_fields.sql (new, guarded via information_schema, safe twice): control_gauge_tasks.due_on DATE NULL and goal_measure VARCHAR(400) NULL. app/lib/GaugeTasks.php::edit,gate,goalGaps: edit accepts goal_measure beside due_on; new goalGaps($pdo) lists open tickets with no parent goal or no decision (adrs or none), and goal parents missing owner/measure/due/decision. app/lib/ControlGauges.php::queueGauge: reads goalGaps for the area:goals gauge (zero missing = pass). app/admin/control-console.php::tv_cb_wq_sections,tv_cb_wq_trow: goal parents show owner, measure, due and decision lines; each open ticket shows its goal and decision or No decision applies. Test the apply session adds: tools test for goalGaps (ticket without goal/decision counted; goal with all four not counted) plus a migration-twice check. Follow-up: seeding owners/measures/dates on the existing goal parents is data work via queue.py, not this release.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:31 UTC: PM task call (750-261211142511) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 750-261211023006 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -9596,7 +9596,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:33 UTC: PM task call (917-261211143121) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -11042,7 +11042,7 @@
    "tier": null,
    "build_brief": "Task #1100: Unstick task #1022: Privacy and 0066 check for task #923: Unstick task #687: Privacy and 0066 check for task #675: Unstick task #665: Privacy and 0066 check for task #659: Unstick task #647: Privacy and 0066 check for\nWhy: Stalled 12 hours at Planning; it needs a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager. (source: the Project Manager (stall of task #1022))\nGoal: Stops a live harm: the runaway Unstick / Privacy-and-0066-check chain (196 of 472 open tickets, nested up to 7 deep) that competes for gate-call capacity (handoffs/pipeline-map-2026-12-11.md §3 S7, fix list item 10; research/ai-results/618-queue-review/proposals.md G1; R5 live harm). Unstick per decisions/0180 §5 (12-hour stall).\nDone when: This ticket is consolidated into its root ticket (with Undo) and no mockup, design approval or privacy check runs on it; no new chain ticket opens from it once the loop fix (pipeline map item 10) is live. Check: its record in the Work queue shows the consolidation, and no child Unstick/privacy ticket is open under it.\nDecisions: 0066 Public data, the Discovery funnel, and expansion that grows on its own; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:31 UTC: PM task call (1100-261211143004) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -11073,7 +11073,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:34 UTC: PM task call (1109-261211143302) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -11108,7 +11108,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:31 UTC: PM task call (1110-261211143006) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -11174,7 +11174,7 @@
    "tier": null,
    "build_brief": "Files: (1) QueueDispatch::record: an incident record with no etype is typed 'session-rule' at insert, eby = its rule code, so every incident feeds Corrections' tally and the daily audit (REPEAT 2) opens this ticket per rule; QueueDispatch::incident passes the code. (2) Corrections: new const RULE_CHECKS (rule code => live check that stops it: R6 => QueueDispatch::sweep/silent claim return; R4, R2, R20 => none yet) and ruleCheck($code); Corrections::open names, per rule code in $bys, its live check or 'no check yet: add one' in the ticket's why, so Done-when names a check per rule; Corrections::audit reopens on an incident after Done. Follow-up, not in scope: new R4/R20 checks in the session manager's watch, rules.json edits. Apply session adds tools/corrections-tests/test_session_rule.py: incident gets etype session-rule + eby code; two incidents open one ticket; a later one reopens it after Done. No earlier draft exists.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:35 UTC: PM task call (1115-261211143139) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 1115-261211143139 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -11311,7 +11311,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T13:30:03Z",
+   "offered_utc": "2026-12-12T14:35:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -13001,7 +13001,7 @@
    }
   ],
   "untyped": {
-   "count": 1028,
+   "count": 982,
    "last_day": [
     {
      "record": 17501,
@@ -13153,7 +13153,7 @@
   "totals": {
    "agent": 8087,
    "escalation": 102,
-   "substitution": 613,
+   "substitution": 614,
    "person": 307,
    "governance": 144
   },
@@ -13267,7 +13267,7 @@
     "day": "2026-12-12",
     "agent": 916,
     "escalation": 5,
-    "substitution": 76,
+    "substitution": 77,
     "person": 33,
     "governance": 21
    }
@@ -13365,7 +13365,7 @@
     "role": "Project Manager",
     "agent": 7553,
     "escalation": 47,
-    "substitution": 433,
+    "substitution": 434,
     "person": 145,
     "governance": 84
    },
@@ -13937,7 +13937,7 @@
     "role": "Project Manager",
     "agent": 745,
     "escalation": 1,
-    "substitution": 62,
+    "substitution": 63,
     "person": 30,
     "governance": 21
    },
@@ -13970,6 +13970,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1200,
+    "at_utc": "2026-12-12T14:34:08Z",
+    "who": "Escalation (session_01CXLi5iLnRYHc89CRznVmZt)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1126,
     "at_utc": "2026-12-12T14:13:57Z",
@@ -14136,13 +14143,6 @@
     "at_utc": "2026-12-12T08:27:20Z",
     "who": "Session (session_01CXLi5iRQV1dp6REECsZrDb)",
     "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1136,
-    "at_utc": "2026-12-12T07:18:52Z",
-    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
-    "step": "result",
     "role": "Project Manager"
    }
   ]
