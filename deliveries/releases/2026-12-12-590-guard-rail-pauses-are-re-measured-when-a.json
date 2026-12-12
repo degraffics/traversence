@@ -6,37 +6,43 @@
     "zip": "guard-sweep-1126.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-12 19:04:23",
     "staged_at": "2026-12-12 19:04:25",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-12 19:06:37",
+    "live_at": "2026-12-12 19:06:37",
     "files": {
         "app/lib/ReleaseWatch.php": {
             "sha": "e258ad5fca81941705389c8fbece8547ad689f616649d1f70f00fc35419a1e31",
             "size": 37909,
-            "live_was": "248990da06026ddfdf00af03d2105684aa18017e6d14d83cd48040484ca2a49a"
+            "live_was": "248990da06026ddfdf00af03d2105684aa18017e6d14d83cd48040484ca2a49a",
+            "existed": true,
+            "old_sha": "248990da06026ddfdf00af03d2105684aa18017e6d14d83cd48040484ca2a49a"
         },
         "app/lib/FlowGuard.php": {
             "sha": "200d813ffbba1753a23ca6b2a0593d5d26debdb3c0978cfaaaf974bb25f127dc",
             "size": 28623,
-            "live_was": "a2be580f48c932c73a59bf9764a540808fde438fb28753e3d92f914dde207d47"
+            "live_was": "a2be580f48c932c73a59bf9764a540808fde438fb28753e3d92f914dde207d47",
+            "existed": true,
+            "old_sha": "a2be580f48c932c73a59bf9764a540808fde438fb28753e3d92f914dde207d47"
         },
         "app/lib/QueueDispatch.php": {
             "sha": "7021c4d7b03d3b4735a646ce93071938cd9527a431c46325c373f479d5008688",
             "size": 57618,
-            "live_was": "bf5fb7f313b2fed9995555e2cfdb1970983350d21288aca46a735514b2d6ac98"
+            "live_was": "bf5fb7f313b2fed9995555e2cfdb1970983350d21288aca46a735514b2d6ac98",
+            "existed": true,
+            "old_sha": "bf5fb7f313b2fed9995555e2cfdb1970983350d21288aca46a735514b2d6ac98"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-12T19:04:25+00:00",
+        "where": "live",
+        "at": "2026-12-12T19:06:52+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,7 +52,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -86,6 +92,31 @@
             "at": "2026-12-12T19:04:25+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2026-12-12T19:04:27+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-12T19:06:37+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (45 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-12T19:06:37+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-12T19:06:37+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-12T19:06:52+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
