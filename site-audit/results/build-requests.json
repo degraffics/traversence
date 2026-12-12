@@ -1,14 +1,6 @@
 {
- "at": "2026-12-12T10:38:35.459Z",
+ "at": "2026-12-12T10:40:29.271Z",
  "ready_to_run": [
-  {
-   "id": 10,
-   "what": "A load batch the server answers 503 is retried after a pause, never failing the whole task",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-12T10:20:01Z",
-   "at_utc": "2026-11-24T12:56:42Z"
-  },
   {
    "id": 47,
    "what": "M3's first fix: the order tests green again",
@@ -56,14 +48,6 @@
    "tier": null,
    "offered_utc": "2026-12-11T19:40:02Z",
    "at_utc": "2026-12-04T15:24:02Z"
-  },
-  {
-   "id": 370,
-   "what": "Work queue: completed work moves out, each phase shown as its own group, every table sortable",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-12T10:10:01Z",
-   "at_utc": "2026-12-04T16:26:07Z"
   },
   {
    "id": 637,
@@ -1525,7 +1509,7 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task\nWhy: W1 run #2148 (2026-11-24): foursquare_bulk failed on one 503 after an hour of loading, loads-reply makes a resent batch harmless (source: scope doc 2026-11-24 · note: Foursquare run #2148 · docs: W1 run #2148: handoffs/control-board-2026-11-24.md, handoffs/loads-reply.md)\nGoal: A batch answered 503 retries after a pause\nIn scope: W1 loads\nDone when: No whole-task failure from one 503",
    "session": "",
@@ -1534,7 +1518,7 @@
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 10-261212071225 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
    "lane": "",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5382,9 +5366,9 @@
    "why": "Jason, 2026-12-04 ~16:35 UTC: 'queue needs a way to move completed work out and show each phase by group, plus the tables should be sortable like how I've asked all tables to function.' Done tickets (Confirmed/Live) move to a Done view, out of the working list. The list is grouped by phase (Planning, Building, Implementation, Confirmation, plus Waiting on approval and Stuck), each group folding wi",
    "source": "",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "t370-queue-groups.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Two files; live list already is per-group folds (config/wq 'list' in tools.php passes the query through to tv_cb_wq_list, so no third file). control-console.php: replace const TV_WQ_SECTIONS (just above tv_cb_wq_v12, a constant: replace it in place with tv_cb_wq_sections' edit) with groups needs, planning, building, implementation, confirmation, stuck, done (done last, no '7 days' wording; same [name,say,open,ageCol] tuples). tv_cb_wq_trow: section = closed->done, hold/stale->stuck, Tier 5 waiting->needs, else the stage group by position in GaugeTasks::STAGES (work/audit/resolution map by index; GaugeTasks::HOLD='hold'); rows gain raw sort values (id,title,stage index,role,area,age,due). tv_cb_wq_sections: array_fill_keys follows the new keys; done sorts by close time; others by existing rank. tv_cb_wq_list: whitelisted sort and dir (asc/desc) applied by stable usort after the filter, before paging; sec=counts keeps counting per group, done included, all groups return a count. tv_cb_wq_tables: each fold summary shows its count. admin-control.js: wqtQ sends sort/dir from sec._wqt; wqtRow/wqtInit header cells become buttons with aria-sort that toggle and reload that group; a sort select on cards at 390; wqtLoad/WQ_EMPTY gain the new keys; wqtCounts fills each group's count. Test the apply session adds: tools/queue-table-tests/groups.php (groups, done leaves working list, count per group, every column sorts asc/desc, bad sort key ignored); check at 1280 and 390. Draft questions: HOLD='hold' confirmed (lib/GaugeTasks.php:482,505); GaugeTasks::stageName exists and trow calls it; tools.php passes q unchanged (confirmed). Answer to the whole-function question: yes, whole-function replacement of the four PHP functions as named. Follow-up, not this release: sorting across groups at once.",
    "session": "",
@@ -5393,7 +5377,7 @@
     "Help request: task call 370-261212070721 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -19240,13 +19224,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7838,
-   "escalation": 97,
-   "substitution": 594,
+   "agent": 7847,
+   "escalation": 102,
+   "substitution": 596,
    "person": 297,
    "governance": 128
   },
-  "agent_share": 0.919,
+  "agent_share": 0.918,
   "days": [
    {
     "day": "2026-11-29",
@@ -19354,9 +19338,9 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 667,
-    "escalation": 0,
-    "substitution": 57,
+    "agent": 676,
+    "escalation": 5,
+    "substitution": 59,
     "person": 23,
     "governance": 5
    }
@@ -19413,7 +19397,7 @@
    {
     "role": "Customer Service Manager",
     "agent": 0,
-    "escalation": 1,
+    "escalation": 2,
     "substitution": 6,
     "person": 11,
     "governance": 0
@@ -19444,9 +19428,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7475,
-    "escalation": 46,
-    "substitution": 415,
+    "agent": 7484,
+    "escalation": 47,
+    "substitution": 416,
     "person": 135,
     "governance": 68
    },
@@ -19454,7 +19438,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 17,
-    "substitution": 62,
+    "substitution": 63,
     "person": 22,
     "governance": 21
    },
@@ -19469,7 +19453,7 @@
    {
     "role": "System Architect",
     "agent": 0,
-    "escalation": 20,
+    "escalation": 23,
     "substitution": 35,
     "person": 10,
     "governance": 8
@@ -19997,10 +19981,19 @@
    },
    {
     "day": "2026-12-12",
+    "role": "Customer Service Manager",
+    "agent": 0,
+    "escalation": 1,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 667,
-    "escalation": 0,
-    "substitution": 44,
+    "agent": 676,
+    "escalation": 1,
+    "substitution": 45,
     "person": 20,
     "governance": 5
    },
@@ -20009,7 +20002,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 8,
+    "substitution": 9,
     "person": 2,
     "governance": 0
    },
@@ -20017,13 +20010,34 @@
     "day": "2026-12-12",
     "role": "System Architect",
     "agent": 0,
-    "escalation": 0,
+    "escalation": 3,
     "substitution": 5,
     "person": 1,
     "governance": 0
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1126,
+    "at_utc": "2026-12-12T10:24:36Z",
+    "who": "Session (session_01CXLi5iU1GACwTe7ntmZARS)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 1136,
+    "at_utc": "2026-12-12T10:39:50Z",
+    "who": "COO (session_01CXLi5m8zbVSPWLPmW1MHCT)",
+    "step": "decision",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 367,
+    "at_utc": "2026-12-12T10:39:16Z",
+    "who": "COO (session_01CXLi5m8zbVSPWLPmW1MHCT)",
+    "step": "decision",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 1126,
     "at_utc": "2026-12-12T10:24:36Z",
@@ -20181,20 +20195,6 @@
    {
     "ticket": 698,
     "at_utc": "2026-12-12T06:06:28Z",
-    "who": "Session (session_01CXLi5kaD8hEXNPrx1SoMvG)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 708,
-    "at_utc": "2026-12-12T06:06:26Z",
-    "who": "Session (session_01CXLi5kaD8hEXNPrx1SoMvG)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 1136,
-    "at_utc": "2026-12-12T06:00:05Z",
     "who": "Session (session_01CXLi5kaD8hEXNPrx1SoMvG)",
     "step": "result",
     "role": "Project Manager"
