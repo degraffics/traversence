@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T17:11:33.476Z",
+ "at": "2026-12-12T17:25:36.593Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -8381,7 +8381,7 @@
    "item": "Alarm: Guides on demand (job) keeps flapping",
    "what": "Alarm: Guides on demand (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guides on demand is late (due Dec 12, 4:35 PM UTC · last started Dec 12, 4:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4171. Opened by the system; it closes by it",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guides on demand is late (due Dec 12, 5:05 PM UTC · last started Dec 12, 5:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4174. Opened by the system; it closes by it",
    "source": "The system: an alarm (joblate:guide_ondemand_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9153,7 +9153,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,376 ms for 125 records (usual 0.1 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,376 ms for 125 records (usual 0.1 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12768,7 +12768,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 32 overlapping job run(s), 1 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the wa",
+   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 60 overlapping job run(s), 2 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the wa",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12826,7 +12826,7 @@
    "item": "Alarm: Staging: live's changes pushed stays down",
    "what": "Alarm: Staging: live's changes pushed stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 16:09 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Staging: live's changes pushed set aside by the scheduler (4 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-4168. Opened by the system; i",
+   "why": "It stays down: open since Dec 12, 16:09 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Staging: live's changes pushed set aside by the scheduler (5 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-4168. Opened by the system; i",
    "source": "The system: an alarm (dispatch:staging_push_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12883,6 +12883,70 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1219 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1220,
+   "at_utc": "2026-12-12T17:18:02Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Fix the scheduled job guide_ondemand_tick: Guides on demand keeps running past its time limit",
+   "what": "Fix the scheduled job guide_ondemand_tick: Guides on demand keeps running past its time limit",
+   "was": "task",
+   "why": "The scheduler set it aside after 2 in a row (ticket #608's dispatcher). Last: ran past its 49 s limit, stopped by the dispatcher",
+   "source": "the scheduler (#608)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1221,
+   "at_utc": "2026-12-12T17:25:02Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: The scheduler: Routine stays down",
+   "what": "Alarm: The scheduler: Routine stays down",
+   "was": "task",
+   "why": "It stays down: open since Dec 12, 16:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The scheduler: Routine is late (due Dec 12, 4:15 PM UTC · last started Dec 12, 4:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4169. Opened by the system; it ",
+   "source": "The system: an alarm (joblate:dispatch_routine)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1221 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
@@ -13294,7 +13358,7 @@
    }
   ],
   "untyped": {
-   "count": 679,
+   "count": 675,
    "last_day": [
     {
      "record": 17647,
