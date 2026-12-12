@@ -4,17 +4,6 @@
    "session": "PM task call (373-261212054252)",
    "id": 373,
    "record": {
-    "kind": "files",
-    "body": "none changed; read origin/main of traverse-3way-sync (sync 1022749): app/lib/PmCommand.php, ReleaseKind.php, ApprovalMatrix.php",
-    "role": "PM task call"
-   },
-   "n": 10173,
-   "at": "2026-12-12T05:47:19Z"
-  },
-  {
-   "session": "PM task call (373-261212054252)",
-   "id": 373,
-   "record": {
     "kind": "result",
     "body": "PASS. Release #560 live 2026-12-12 05:42:43Z, byte-checked vs sync 1022749 (live-read/ticket.json). The checked-out mirror dir was at the older 2baf676 sync; read origin/main (1022749) instead. Code: PmCommand::unapprove (Undo for approve), R3a chain approval never covers Tier 5, ApprovalMatrix ticket.plan states both, ReleaseKind ROW_CHANGING_VERBS states data_reason exemption. Tests against those files in the test env: matrix.php 181 passed 0 failed; pm_command_test.php all passed (unapprove refusals/clear, parent approval covers Tier 3 child, never Tier 5). Sandbox: no check written for #373. Release & QA recheck record: not shown in live-read; the PM records it.",
     "role": "PM task call"
@@ -4367,7 +4356,18 @@
    },
    "n": 10572,
    "at": "2026-12-12T18:03:54Z"
+  },
+  {
+   "session": "Escalation (session_01CXLi5i5SCdkTbfkSuhmoGE)",
+   "id": 1200,
+   "record": {
+    "kind": "decision",
+    "body": "Cause found (live reads 49007275657, 49008084181, 49008241639): #1200's verify doesn't start because a guard rail pauses the ticket. guard:t:1200 is set in site_release_settings, tripped 15:25:26 UTC (record 17545: its calls together cost $3.32, more than 2x the $0.20 norm a done ticket; cause #1211 in the COO's lane). TaskCall::start refuses every call while it stands (FlowGuard::pausedWhy), and onLive says that only once a day, so the wait is silent. The missing verifyjob:1200 row is expected: jobWait deleted it once scheduler_call and sales_tick had run after Live (#585's clock fix works). Call 1200-261212164500 was dispatched by hand, so the site has no call record for it and it doesn't count. The site's own path: #1211 closes -> FlowGuard::sweep lifts guard:t:1200 -> 'Guard rail lifted ... its calls start again' -> the next advance or the drain calls onLive and the verify starts. Same pause is on #10, #13, #237, #367, #370, #372, #379, #1126 and #1216 (guard:t:*); guard:m:over is set too.",
+    "role": "Escalation"
+   },
+   "n": 10573,
+   "at": "2026-12-12T18:11:37Z"
   }
  ],
- "last_n": 10572
+ "last_n": 10573
 }
