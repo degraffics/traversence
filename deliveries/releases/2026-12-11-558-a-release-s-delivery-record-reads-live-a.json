@@ -1,0 +1,39 @@
+{
+    "id": 558,
+    "title": "A release's delivery record reads live as soon as its sync is byte-checked",
+    "why": "Ticket #708: deliveries.py verify ran only in site-audit.yml (twice a day), so a byte-live release stayed pending and zipcheck's others_pending blocked every faq.md release (R16). The site's own byte check now marks the record live.",
+    "proposals": "",
+    "zip": "delivery-live-708.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/ReleaseWatch.php": {
+            "sha": "248990da06026ddfdf00af03d2105684aa18017e6d14d83cd48040484ca2a49a",
+            "size": 37448,
+            "live_was": "1249b2a3c2e277a8fdd09d3939003b375aaeb1debe910139740454b4198e2a78"
+        },
+        "app/lib/DocsRepo.php": {
+            "sha": "7ed38aea3a8d54b46fadcf656d5bb388779387c8a4bfc9c6a0dcf065bdd3664f",
+            "size": 23250,
+            "live_was": "53da90ace7659be74bb2355353135dfd5f4bbe65fff1eacf040ae8dc782e7cf5"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T05:31:02+00:00",
+            "by": 0,
+            "msg": "Uploaded delivery-live-708.zip: 2 files."
+        }
+    ]
+}
