@@ -1,0 +1,23 @@
+{
+ "title": "A verify's job wait reads job runs in the database's own clock (unblocks #1200's verify)",
+ "why": "Ticket #1126 (its r5 job wait, TaskCall::jobWait), found on #1200: release #584 went Live 15:42 UTC and no verify call started. On live, #1200's verify waits for scheduler_call and sales_tick to run after Live (moves 17574, 17580); both ran (scheduler_call every minute from ~16:08 UTC, sales_tick 16:17 UTC), but job_runs.started_at is written with NOW(), the host's Arizona clock (job_runs 74572: 09:43:01 = 16:43 UTC), and jobWait compared it with a UTC time, so no run counted until ~22:40 UTC. Confirm never waits on a schedule (decisions/0183's note item 6, move 10369).",
+ "ticket": 1126,
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "TaskCall::jobWait counts a named job's run after Live in the database's own clock (UNIX_TIMESTAMP(started_at) against Live's Unix time, as Dispatcher::measure reads job_runs), so a run recorded after Live starts the verify on the drain's next read.",
+   "source": "decisions/0183's note item 6 (move 10369); #1126 r5"
+  },
+  {
+   "what": "The scheduler's own job (Dispatcher::SELF: scheduler_call) is never said heavy nor woken: the wait says it runs by itself every minute once the one call is on; with the one call off no run is coming, so the verify isn't held for it and judges the Done when as it is (R26: no wait without an end).",
+   "source": "#1200's move 17580 on live ('scheduler_call is heavy'); R26"
+  }
+ ],
+ "data_reason": "",
+ "checks": {
+  "e2e": "tools/batch-tests/e2e_chain_test.php, new step 'flow 1200' (3 checks, the database's clock at -07:00 as on the host). Live (Sync 2026-12-12 15:43 UTC, 6f092f6): 31/33 steps, flow 1200 fails 3/3. Build: 32/33, flow 1200 passes. flow r3 fails the same on both (its migration reading, pre-existing, unrelated).",
+  "unchanged": "Every other step of the chain test passes the same on live and build."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes (the Work queue's own verify timing). Way back: Roll back (the previous copy of the file). Once live and byte-checked, #1200's waiting verify starts on the drain's next read (scheduler_call and sales_tick have run since its Live)."
+}

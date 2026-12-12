@@ -1042,6 +1042,32 @@ $ws = TaskCall::waitSweep($pdo);
 $t('flow r5', '… its run recorded after Live is the event: the verify call starts on the drain\'s next read, not at the hour', count($callOf($jv, 'verify')) === 1 && $row($jv)['cleared_at'] === null, [$ws, $kinds()]);
 $pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'verifyjob:%' OR k LIKE 'verifyat:%'");
 
+// ---------------------------------------------------------------- flow 1200: the job's run counted in the database's own clock (#1200)
+// Live, 2026-12-12: #1200's release #584 went Live 15:42 UTC; scheduler_call ran every minute from ~16:08 UTC and sales_tick at 16:17 UTC,
+// yet no verify started. job_runs.started_at is written with NOW(), the host's Arizona clock (job_runs 74572: 09:43:01 = 16:43 UTC), and
+// jobWait compared it with a UTC time, so no run counted until ~22:40 UTC; scheduler_call (no class) was also said "heavy". Here the
+// database's clock is Arizona's (-07:00), as on the host.
+$pdo->exec("SET time_zone = '-07:00'"); Dispatcher::setMode($pdo, 'run');
+$sent = []; $jz = $mk('E2E flow 1200: a Done when naming scheduler_call and sales_tick', 'implementation'); $zz = 'e2e-onecall-' . $jz . '.zip';
+$pdo->prepare("UPDATE control_gauge_tasks SET done_when = 'scheduler_call runs and every due job runs from it and records in job_runs, sales_tick (Lead scores) included', rel = ? WHERE id = ?")->execute([$zz, $jz]);
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at) VALUES (?, 'live', UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$zz]);
+GaugeTasks::advanceOne($pdo, $jz);
+QueueDispatch::record($pdo, $jz, 'system · ReleaseWatch', 'outcome', 'Release #903 synced and byte-checked by the site (https://github.com/degraffics/traverse-3way-sync/commit/abd): this task can close.', 'release');
+GaugeTasks::advanceOne($pdo, $jz); $wz = TaskCall::onLive($pdo, $jz);
+$t('flow 1200', 'a Done when naming scheduler_call waits for its run after Live, and scheduler_call (the scheduler\'s own job) is never said heavy', $callOf($jz, 'verify') === [] && str_contains($wz, 'scheduler_call runs by itself') && !str_contains($wz, 'scheduler_call is heavy'), [$wz, $kinds()]);
+foreach (['scheduler_call', 'sales_tick'] as $jn) $pdo->prepare('INSERT INTO ' . Database::t('job_runs') . " (job, started_at, finished_at, ok, note) VALUES (?, NOW(), NOW(), 1, 'e2e Arizona clock')")->execute([$jn]);
+$wsz = TaskCall::waitSweep($pdo);
+$t('flow 1200', '… their runs, written in the database\'s Arizona clock (NOW()), count as after Live: the verify call starts on the drain\'s next read', count($callOf($jz, 'verify')) === 1, [$wsz, $kinds()]);
+Dispatcher::setMode($pdo, 'measure'); $pdo->exec("SET time_zone = '+00:00'"); $pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'verifyjob:%' OR k LIKE 'verifyat:%'");
+$sent = []; $jo = $mk('E2E flow 1200: scheduler_call named while the one call is off', 'implementation'); $zo = 'e2e-onecall-off-' . $jo . '.zip';
+$pdo->prepare("UPDATE control_gauge_tasks SET done_when = 'scheduler_call runs every minute on live', rel = ? WHERE id = ?")->execute([$zo, $jo]);
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at) VALUES (?, 'live', UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$zo]);
+GaugeTasks::advanceOne($pdo, $jo);
+QueueDispatch::record($pdo, $jo, 'system · ReleaseWatch', 'outcome', 'Release #904 synced and byte-checked by the site (https://github.com/degraffics/traverse-3way-sync/commit/abe): this task can close.', 'release');
+GaugeTasks::advanceOne($pdo, $jo); $wo = TaskCall::onLive($pdo, $jo);
+$t('flow 1200', '… with the one call off no scheduler_call run is coming, so its verify starts and judges the Done when as it is (never a wait with no end)', count($callOf($jo, 'verify')) === 1, [$wo, $kinds()]);
+$pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'verifyjob:%' OR k LIKE 'verifyat:%'");
+
 // ---------------------------------------------------------------- flow r6: the plan gate names the job (#1126 r6; #1200's step 4)
 // #1200's Done when ("… and #13's Lead scores runs every hour") named no job key, so run-at-once (r5) couldn't apply and its verify
 // waited 70 minutes after Live. The plan gate now refuses a Done when that names a recurring run without its job's key: held at
