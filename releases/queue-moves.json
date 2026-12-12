@@ -1,48 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1186-261212001434)",
-   "id": 1186,
-   "record": {
-    "kind": "end",
-    "body": "reviews recorded",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 9968,
-   "at": "2026-12-12T00:16:13Z"
-  },
-  {
-   "session": "PM task call (1181-261212001509)",
-   "id": 1181,
-   "record": {
-    "kind": "start",
-    "body": "plan step",
-    "role": "PM task call"
-   },
-   "n": 9969,
-   "at": "2026-12-12T00:16:17Z"
-  },
-  {
-   "session": "PM task call (1185-261212001506)",
-   "id": 1185,
-   "scope": "app/lib/VendorDefaultAccount.php",
-   "build_brief": "Code half is live (deliveries/vendor-default-category-21.json: VendorBills::toQuickBooks calls VendorDefaultAccount::vendorAccount first, then the 'Vendor bills post to' setting; createBill gets the chosen account). Left: the sandbox confirmation.\napp/lib/VendorDefaultAccount.php::vendorAccount \u2014 keep the read; once the sandbox Vendor read shows which field exists (Vendor has no documented default-expense field in the QBO API; ExpenseAccountRef/DefaultExpenseAccountRef are guesses), cut FIELDS to the confirmed one, or if none exists return null always and say so in the docblock.\nAdd beside it a new function fieldsSeen(PDO,string): lists the top-level keys of the sandbox Vendor read (names only, no vendor data), so the confirmation is a real read, run only under QuickBooksPay::withEnv sandbox; no money moves (R29).\nFollow-up, not in scope: recording the answer in handoffs/order-management-m1b.md 'Open items after M1b' and the delivery record (repo docs, written by the apply/PM session, not the site zip).\nTests: the apply session adds a tools/ test (mock env returns the mock account; unknown or inactive vendor returns null; FIELDS holds only the confirmed field; fieldsSeen returns key names only) and runs the existing vendor-default-category-21 tests.",
-   "n": 9970,
-   "at": "2026-12-12T00:16:18Z"
-  },
-  {
-   "session": "PM task call (1185-261212001506)",
-   "id": 1185,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/VendorDefaultAccount.php",
-    "role": "PM task call"
-   },
-   "n": 9971,
-   "at": "2026-12-12T00:16:20Z"
-  },
-  {
    "session": "PM task call (1185-261212001506)",
    "id": 1185,
    "record": {
@@ -4399,7 +4357,55 @@
    },
    "n": 10367,
    "at": "2026-12-12T11:30:37Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 1126,
+   "record": {
+    "kind": "decision",
+    "body": "Founder correction (Jason, 2026-12-12 ~11:50 UTC): reporting operational events to the Founder folds him back into the system. Correct 0183 \u00a79 and every place it applies: spinning, escalations and guard-rail trips are handled and recorded by their tier (the COO's lane for flow, the CFO's for money, the CTO's for releases) and shown on Operations and in the daily digest; nothing goes to the Founder unless it is a Tier 5 ruling. No one-line reports to him for operational events.",
+    "role": "CEO"
+   },
+   "n": 10368,
+   "at": "2026-12-12T11:38:57Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 1126,
+   "record": {
+    "kind": "decision",
+    "body": "Founder direction (Jason, 2026-12-12 ~11:45 UTC): everything is action-triggered. Confirm never waits on an hourly or nightly schedule: the after check triggers the scheduled job a Done-when depends on to run at once (Scheduler's own run path, safe twice) and verifies its result as the event; only a job that cannot safely run on demand holds the ticket, on a named event with its reason.",
+    "role": "CEO"
+   },
+   "n": 10369,
+   "at": "2026-12-12T11:41:17Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "new": {
+    "gauge": "area:operations",
+    "what": "One scheduler call: the cron jobs consolidated into a single sequential call that runs each due job in turn and records each run, replacing the separate cPanel cron lines",
+    "why": "Jason, 2026-12-12: 'cron jobs were supposed to be consolidated into a sequential single call'. Live Scheduler::AUTO has 48 separate cron lines; no decision records the consolidation (ADR check 2026-12-12), so his stated direction is the ruling (R20)",
+    "source": "",
+    "goal": "A live harm: scheduled jobs miss runs (Lead scores at :17, #13) and crowd the shared host's process limit (#1155)",
+    "goal_words": "A live harm: scheduled jobs miss runs (Lead scores at :17, #13) and crowd the shared host's process limit (#1155)",
+    "level": "urgent",
+    "done_when": "One cPanel cron line calls the scheduler, which runs every due job in sequence and records each in job_runs; the 48 separate lines are removed with Undo; no job misses a due run over 24 h on live, and #13's Lead scores runs every hour"
+   },
+   "n": 10370,
+   "at": "2026-12-12T11:43:23Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 744,
+   "record": {
+    "kind": "decision",
+    "body": "CEO (2026-12-12 ~12:00 UTC): Jason: 'cron jobs were supposed to be consolidated into a sequential single call' and 'it was supposed to have been built already'. Found: Dispatcher (#608, release #450, PR #2093) is live in MEASURE mode only; the switch-over (handoffs/2026-12-10-sched-dispatch-744.md 'Next') was never done; live still runs 48 separate cron lines, and Lead scores (:17) misses runs (#13). #744 must not sit at Confirmation: its Done when is the switch to run mode with the separate lines removed (Undo) and no missed runs over 24 h. Move 10370's new ticket duplicates this one and is to be consolidated into #744.",
+    "role": "CEO"
+   },
+   "n": 10371,
+   "at": "2026-12-12T11:44:31Z"
   }
  ],
- "last_n": 10367
+ "last_n": 10371
 }

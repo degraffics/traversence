@@ -6,34 +6,110 @@
     "zip": "access-cron-379-b.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "planned",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
-    "plan_at": null,
-    "staged_at": null,
-    "vetted_at": null,
-    "live_at": null,
+    "plan_at": "2026-12-12 11:39:23",
+    "staged_at": "2026-12-12 11:39:25",
+    "vetted_at": "2026-12-12 11:44:57",
+    "live_at": "2026-12-12 11:44:57",
     "files": {
         "app/admin/Access.php": {
             "sha": "af3ba9add78745554b730bf71d029a30d188379b99c4a0b77030a6d656c2be33",
             "size": 11981,
-            "live_was": "9b698f0d94d098fd1408a15d7d7428f4a5a67b8a2b1de82e44297805c3157c6c"
+            "live_was": "9b698f0d94d098fd1408a15d7d7428f4a5a67b8a2b1de82e44297805c3157c6c",
+            "existed": true,
+            "old_sha": "9b698f0d94d098fd1408a15d7d7428f4a5a67b8a2b1de82e44297805c3157c6c"
         },
         "app/lib/Releases.php": {
             "sha": "759d0860179fe2bda28c491dd7401aa2462950b0aee45b481adf3d6816cf8a21",
             "size": 200717,
-            "live_was": "95b4cdab5057c44de67ab7abea3dbe1a738c555af40b8ecad1429eefd6438bb6"
+            "live_was": "95b4cdab5057c44de67ab7abea3dbe1a738c555af40b8ecad1429eefd6438bb6",
+            "existed": true,
+            "old_sha": "95b4cdab5057c44de67ab7abea3dbe1a738c555af40b8ecad1429eefd6438bb6"
         }
     },
     "migrations": [],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2026-12-12T11:44:59+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "2 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2026-12-12T11:30:27+00:00",
             "by": 0,
             "msg": "Uploaded access-cron-379-b.zip: 2 files."
+        },
+        {
+            "at": "2026-12-12T11:30:29+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/access-cron-379-b.zip (git e08e8009be)."
+        },
+        {
+            "at": "2026-12-12T11:30:32+00:00",
+            "by": 0,
+            "msg": "Waiting for its before look: the release check looks at staging as it is, then it goes on staging (before and after)."
+        },
+        {
+            "at": "2026-12-12T11:31:02+00:00",
+            "by": 0,
+            "msg": "Its before look is running on GitHub, since 11:30 UTC: https://github.com/degraffics/traversence/actions/runs/48968964811."
+        },
+        {
+            "at": "2026-12-12T11:39:23+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-12T11:39:25+00:00",
+            "by": 0,
+            "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-12T11:39:27+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-12T11:44:57+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (151 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-12T11:44:57+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-12T11:44:57+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-12T11:44:59+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
