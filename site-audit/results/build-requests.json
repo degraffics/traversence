@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T19:41:26.314Z",
+ "at": "2026-12-12T19:43:32.990Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -1040,6 +1040,46 @@
    "tier": null,
    "offered_utc": "2026-12-12T00:08:41Z",
    "at_utc": "2026-12-11T22:45:26Z"
+  },
+  {
+   "id": 1201,
+   "what": "Guard rail: #1126's calls cost past the norm",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T19:43:17Z",
+   "at_utc": "2026-12-12T12:42:03Z"
+  },
+  {
+   "id": 1203,
+   "what": "Guard rail: #379's calls cost past the norm",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T19:43:19Z",
+   "at_utc": "2026-12-12T12:55:37Z"
+  },
+  {
+   "id": 1211,
+   "what": "Guard rail: #1200's calls cost past the norm",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T19:43:21Z",
+   "at_utc": "2026-12-12T15:25:25Z"
+  },
+  {
+   "id": 1215,
+   "what": "Guard rail: #367's calls cost past the norm",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T19:43:23Z",
+   "at_utc": "2026-12-12T16:10:34Z"
+  },
+  {
+   "id": 1222,
+   "what": "Guard rail: a apply call on #237 cost past its norm",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T19:43:07Z",
+   "at_utc": "2026-12-12T17:42:02Z"
   }
  ],
  "requests": [
@@ -3260,7 +3300,7 @@
    "tier": null,
    "build_brief": "New app/lib/LadderReport.php: ensure() makes ladder_reports (week DATE PK, counts JSON, filed_at) like DailyReport::ensure; build() returns only ints/null for the past 7 days. Sources (real, git grep confirmed): visitors = SUM(visits) of platform_counts metric 'land' (PlatformCounts::total, no ids; day-level, no identity); taps per listing = platform_counts metric 'act' keys that are data-out taps (apply session confirms the exact key prefix in ListingActions 'out' + PlatformCounts::add callers), total and total/listings tapped; invites = COUNT of listing_invites + people_invites rows created in window (listing_invites is in lib/Clients.php/Team.php); claims = COUNT listing_claims created in window (status column; table checked via Claims::ready-style SELECT 1); multipliers partnered: no table named multiplier exists in the mirror, so count it from whatever Clients/Team marks as a partner (apply session git greps; if none exists, store null and say 'not yet tracked'). Each query in try/catch returning null. file() INSERT IGNORE one row per week (Monday, Arizona), safe twice; tick() files when the week's row is missing. New app/scripts/ladder_report.php: CLI-only like scripts/daily_report.php (Scheduler::run then LadderReport::tick). Scheduler.php::JOBS,AUTO: add 'ladder_report' hourly2-style job and AUTO entry. staging-tables.php: add 'ladder_reports' to the records list (R14 class). Apply session adds tools/ test: build() returns only ints/null, file twice leaves one row, tick files the first report; also files the first dated report. Follow-up: admin view with 4a/4b targets beside counts; answer to draft Q: table names resolved as above, the multiplier source is the one open assumption.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 19:42 UTC: PM task call (138-261211194013) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -10480,7 +10520,7 @@
    "tier": null,
    "build_brief": "QueueDispatch::sweep: in its first query (claims whose last own record is 'end'), add AND t.session NOT LIKE 'PM task call (%' (use TaskCall::AS_PREFIX), so a task call that records its 'end' before its outcome keeps its claim; TaskCall::outcome already clears it. The second (no live sign) query and silent() are unchanged, so a call that never posts an outcome is still returned, and so is a session that ends and keeps its claim. Test (apply session adds, MariaDB): tools/queue-tests/ case with a ticket claimed by 'PM task call (x)' with a last 'end' record: sweep returns none; after TaskCall::outcome the claim is clear; a plain session with a last 'end' is still returned; silent() still returns a stale call claim. No other file changes.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 19:42 UTC: PM task call (1031-261211194002) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -12271,23 +12311,23 @@
    "was": "task",
    "why": "Tripped on #1126: its calls together cost $0.47, more than 2× the norm of $0.21 a done ticket. Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
    "source": "The system: a guard rail (guard:t:1126, decisions/0183 §5)",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1201-261212194017)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:43 UTC: PM task call (1201-261212194017) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-12T19:43:17Z",
    "late": false
   },
   {
@@ -12329,23 +12369,23 @@
    "was": "task",
    "why": "Tripped on #379: its calls together cost $0.89, more than 2× the norm of $0.19 a done ticket. Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
    "source": "The system: a guard rail (guard:t:379, decisions/0183 §5)",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1203-261212194017)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:43 UTC: PM task call (1203-261212194017) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-12T19:43:19Z",
    "late": false
   },
   {
@@ -12503,23 +12543,23 @@
    "was": "task",
    "why": "Tripped on #1200: its calls together cost $3.32, more than 2× the norm of $0.20 a done ticket. Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
    "source": "The system: a guard rail (guard:t:1200, decisions/0183 §5)",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1211-261212194018)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:43 UTC: PM task call (1211-261212194018) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-12T19:43:21Z",
    "late": false
   },
   {
@@ -12573,15 +12613,15 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1213-261212194019)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:43 UTC: PM task call (1213-261212194019) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -12625,23 +12665,23 @@
    "was": "task",
    "why": "Tripped on #367: its calls together cost $1.83, more than 2× the norm of $0.20 a done ticket. Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
    "source": "The system: a guard rail (guard:t:367, decisions/0183 §5)",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1215-261212194020)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:43 UTC: PM task call (1215-261212194020) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-12T19:43:23Z",
    "late": false
   },
   {
@@ -12850,23 +12890,23 @@
    "was": "task",
    "why": "Tripped on #237: a apply call cost $0.59, more than 2× its kind's norm of $0.26 a done call (call 237-261212173757). Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
    "source": "The system: a guard rail (guard:t:237, decisions/0183 §5)",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1222-261212194020)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:42 UTC: PM task call (1222-261212194020) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-12T19:43:07Z",
    "late": false
   },
   {
@@ -12943,15 +12983,15 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1225-261212194021)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:43 UTC: PM task call (1225-261212194021) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -12972,15 +13012,15 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1226-261212194022)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:43 UTC: PM task call (1226-261212194022) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13001,15 +13041,15 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1227-261212194023)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:43 UTC: PM task call (1227-261212194023) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13705,8 +13745,62 @@
    }
   ],
   "untyped": {
-   "count": 523,
+   "count": 528,
    "last_day": [
+    {
+     "record": 17968,
+     "ticket": 1226,
+     "kind": "incident",
+     "words": "R6: PM task call (1226-261212194022) · task #1226 · 2026-12-12 19:43 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 17959,
+     "ticket": 1213,
+     "kind": "incident",
+     "words": "R6: PM task call (1213-261212194019) · task #1213 · 2026-12-12 19:43 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 17956,
+     "ticket": 1227,
+     "kind": "incident",
+     "words": "R6: PM task call (1227-261212194023) · task #1227 · 2026-12-12 19:43 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 17949,
+     "ticket": 1215,
+     "kind": "incident",
+     "words": "R6: PM task call (1215-261212194020) · task #1215 · 2026-12-12 19:43 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 17944,
+     "ticket": 1201,
+     "kind": "incident",
+     "words": "R6: PM task call (1201-261212194017) · task #1201 · 2026-12-12 19:43 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 17941,
+     "ticket": 1225,
+     "kind": "incident",
+     "words": "R6: PM task call (1225-261212194021) · task #1225 · 2026-12-12 19:43 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 17937,
+     "ticket": 1211,
+     "kind": "incident",
+     "words": "R6: PM task call (1211-261212194018) · task #1211 · 2026-12-12 19:43 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 17933,
+     "ticket": 1203,
+     "kind": "incident",
+     "words": "R6: PM task call (1203-261212194017) · task #1203 · 2026-12-12 19:43 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 17928,
+     "ticket": 1222,
+     "kind": "incident",
+     "words": "R6: PM task call (1222-261212194020) · task #1222 · 2026-12-12 19:42 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 17894,
      "ticket": 1216,
@@ -13772,60 +13866,6 @@
      "ticket": 1216,
      "kind": "decision",
      "words": "Draft check: questions — It adds a number in code: STILL_RUNNING_MIN = 30 (app/lib/Scheduler.php). A limit is a Thresho…"
-    },
-    {
-     "record": 17833,
-     "ticket": 1126,
-     "kind": "incident",
-     "words": "R6: PM task call (1126-261212192020) · task #1126 · 2026-12-12 19:23 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 17824,
-     "ticket": 1126,
-     "kind": "incident",
-     "words": "0182: ticket #1126 · task #1126 · 2026-12-12 19:23 UTC · A fetched batch answer (Dec 12, 19:16 UTC) not applied: no fil…"
-    },
-    {
-     "record": 17821,
-     "ticket": 81,
-     "kind": "incident",
-     "words": "0182: ticket #81 · task #81 · 2026-12-12 19:20 UTC · No activity for 4.8 hours at Building (Priority 2: its stall time …"
-    },
-    {
-     "record": 17807,
-     "ticket": 1126,
-     "kind": "decision",
-     "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 17798,
-     "ticket": 1216,
-     "kind": "incident",
-     "words": "R6: PM task call (1216-261212191011) · task #1216 · 2026-12-12 19:12 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 17789,
-     "ticket": 1126,
-     "kind": "incident",
-     "words": "R6: PM task call (1126-261212191012) · task #1126 · 2026-12-12 19:12 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 17775,
-     "ticket": 10,
-     "kind": "incident",
-     "words": "0182: PM task call (10-261212190637) · task #10 · 2026-12-12 19:11 UTC · its check failed or it gave no verdict: The re…"
-    },
-    {
-     "record": 17774,
-     "ticket": 10,
-     "kind": "outcome",
-     "words": "Task call 10-261212190637: failed · The retry test is on main and passes here. The live read doesn't show Railway's cra…"
-    },
-    {
-     "record": 17771,
-     "ticket": 10,
-     "kind": "incident",
-     "words": "R6: PM task call (10-261212190637) · task #10 · 2026-12-12 19:11 UTC · claim held after the session ended · evidence: h…"
     }
    ]
   },
@@ -13855,13 +13895,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8325,
+   "agent": 8351,
    "escalation": 102,
    "substitution": 628,
    "person": 316,
    "governance": 146
   },
-  "agent_share": 0.919,
+  "agent_share": 0.92,
   "days": [
    {
     "day": "2026-11-29",
@@ -13969,7 +14009,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1154,
+    "agent": 1180,
     "escalation": 5,
     "substitution": 91,
     "person": 42,
@@ -14067,7 +14107,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7751,
+    "agent": 7777,
     "escalation": 47,
     "substitution": 443,
     "person": 154,
@@ -14639,7 +14679,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 943,
+    "agent": 969,
     "escalation": 1,
     "substitution": 72,
     "person": 39,
