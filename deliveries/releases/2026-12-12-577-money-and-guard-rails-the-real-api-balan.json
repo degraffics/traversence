@@ -6,20 +6,22 @@
     "zip": "flow-r3-1126.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-12 12:30:31",
     "staged_at": "2026-12-12 12:30:33",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-12 12:33:08",
+    "live_at": "2026-12-12 12:33:08",
     "files": {
         "app/admin/sections.php": {
             "sha": "6254e663978fff79a6619ab38e8872e15c8a12c4d7acafa78ce5dc817c6aa204",
             "size": 275825,
-            "live_was": "1e53469d7bb114610d200622ccb86888cb88b04a4c033dbc1f68237053dfc1bb"
+            "live_was": "1e53469d7bb114610d200622ccb86888cb88b04a4c033dbc1f68237053dfc1bb",
+            "existed": true,
+            "old_sha": "1e53469d7bb114610d200622ccb86888cb88b04a4c033dbc1f68237053dfc1bb"
         },
         "app/migrations/2026-12-12_api_balance_reading_1126.sql": {
             "sha": "2a38f42ec868a884058beb6a1fdb4e2f11d6c11e57e4e06b49520c6957e03428",
@@ -29,32 +31,42 @@
         "app/lib/FlowGuard.php": {
             "sha": "515af048c23e003ebf1f286e82a8237f06506eab196dadc9a1e23900a26f1812",
             "size": 22214,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/Thresholds.php": {
             "sha": "dcea53dc26bef1fff0607d7c973e971e3d58eb392721eaa52a4db49b385e1684",
             "size": 46425,
-            "live_was": "b45546d2d9aa640303d02e97a27c03a828c0e9830d060a405ac58302654280c0"
+            "live_was": "b45546d2d9aa640303d02e97a27c03a828c0e9830d060a405ac58302654280c0",
+            "existed": true,
+            "old_sha": "b45546d2d9aa640303d02e97a27c03a828c0e9830d060a405ac58302654280c0"
         },
         "app/lib/BatchRun.php": {
             "sha": "3d79b12c8010d97365cf1f289b0d75eefd0d2fb1aefca8e1cbeb5f7bd7e5e8d1",
             "size": 37157,
-            "live_was": "07c400a7d06ed331889ae79b493e8235920f4f5a86acd4f4efc003bd63f76b72"
+            "live_was": "07c400a7d06ed331889ae79b493e8235920f4f5a86acd4f4efc003bd63f76b72",
+            "existed": true,
+            "old_sha": "07c400a7d06ed331889ae79b493e8235920f4f5a86acd4f4efc003bd63f76b72"
         },
         "app/lib/TaskCall.php": {
             "sha": "49b80062f5573924d5d542b0bd086743eb6f015b7d8a7a3ae47ba0c5df61c748",
             "size": 233363,
-            "live_was": "94496c0d0d4155d498259f9c9a99ed6f8d11302ed0d8548b366c7e2b3902ca12"
+            "live_was": "94496c0d0d4155d498259f9c9a99ed6f8d11302ed0d8548b366c7e2b3902ca12",
+            "existed": true,
+            "old_sha": "94496c0d0d4155d498259f9c9a99ed6f8d11302ed0d8548b366c7e2b3902ca12"
         },
         "app/lib/ApiBalance.php": {
             "sha": "a2ad59d733e5542c54c728d172ffe72962768eed9ee836c7a8478339e80b3cce",
             "size": 10469,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/AiClient.php": {
             "sha": "e4a8a29f6e63ad7c3f1dd71690ade2092a1f7d10e3500da24df8c469e3b34b2e",
             "size": 42914,
-            "live_was": "5ac117e5530c1238853dce837a253a299513932c611ce2ae3c13cf2b116c37be"
+            "live_was": "5ac117e5530c1238853dce837a253a299513932c611ce2ae3c13cf2b116c37be",
+            "existed": true,
+            "old_sha": "5ac117e5530c1238853dce837a253a299513932c611ce2ae3c13cf2b116c37be"
         }
     },
     "migrations": [
@@ -62,8 +74,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-12T12:30:34+00:00",
+        "where": "live",
+        "at": "2026-12-12T12:33:11+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -71,24 +83,9 @@
                 "7 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Data changes have a reason",
-                true,
-                "2026-12-12_api_balance_reading_1126.sql change rows: Jason's console reading of the Claude API balance (~10:15 UTC 2026-12-12, Tier 5, through the CEO, #1126) is added to the one row search_index_state k = 'api_balance_readings' (inserted where none is stored; appended once where readings are). Nothing is deleted; safe twice (added only where no readi (a copy of every table they touch is kept first)"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-12_api_balance_reading_1126.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -128,6 +125,31 @@
             "at": "2026-12-12T12:30:34+00:00",
             "by": 0,
             "msg": "Put on staging (8 files); its checks passed."
+        },
+        {
+            "at": "2026-12-12T12:30:36+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-12T12:33:08+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (45 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-12T12:33:08+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-12T12:33:08+00:00",
+            "by": 0,
+            "msg": "Published: 7 files, after its 1 migration ran first (2026-12-12_api_balance_reading_1126.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-12T12:33:11+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
