@@ -4,17 +4,6 @@
    "session": "PM task call (1175-261212001244)",
    "id": 1175,
    "record": {
-    "kind": "result",
-    "body": "answered A; no files changed",
-    "role": "PM task call"
-   },
-   "n": 9946,
-   "at": "2026-12-12T00:14:13Z"
-  },
-  {
-   "session": "PM task call (1175-261212001244)",
-   "id": 1175,
-   "record": {
     "kind": "end",
     "body": "answer recorded",
     "role": "PM task call",
@@ -4407,7 +4396,18 @@
    },
    "n": 10345,
    "at": "2026-12-12T10:39:09Z"
+  },
+  {
+   "session": "COO (session_01CXLi5m8zbVSPWLPmW1MHCT)",
+   "id": 10,
+   "record": {
+    "kind": "decision",
+    "body": "Escalation done: call 10-261212071225's work was finished but land.py lost three pushes to main in a row to queue moves ('main kept moving (3 tries)'), so its outcome read 'named no zip'. Fixed in the machinery: land.py now retries a lost race 8 times with a growing pause (PR #2294, tools/pm-task/test_land.py). Its branch is in main (258ceb1, PR #2294) and its outcome re-posted as done with that commit. The verify's 'not shown live' is answered: the Done when now names what shows it (test_load_retry.py on main; Railway's crawler deploys: cdf2f643 SUCCESS 04:56 UTC from 4975ef3 = the 503 retry; 4ea15b71 building 10:37 UTC from b0698b9 = the done marker too). The next verify starts by itself.",
+    "role": "coo"
+   },
+   "n": 10346,
+   "at": "2026-12-12T10:39:17Z"
   }
  ],
- "last_n": 10345
+ "last_n": 10346
 }
