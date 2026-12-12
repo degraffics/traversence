@@ -66,6 +66,8 @@ $t = function (string $step, string $n, bool $ok, $got = null) use (&$steps, &$f
 };
 $sw = function (string $k, string $state) use ($pdo) { $pdo->prepare("REPLACE INTO feature_switches (switch_key, state, killed, updated_at) VALUES (?, ?, 0, UTC_TIMESTAMP())")->execute([$k, $state]); Switches::fresh($pdo, $k); };
 $sw('pm_task_calls', 'on'); $sw('team_runner', 'on');
+$pdo->exec('CREATE TABLE IF NOT EXISTS search_index_state (k VARCHAR(190) PRIMARY KEY, v VARCHAR(200), v_long MEDIUMTEXT NULL)');   // #1126: the usage hold (UsageMeter::hold)
+
 $setFile = function (array $ids) { if (property_exists('QueueReview', 'setIds')) QueueReview::$setIds = $ids; };   // releases/proving-set.json as the test says (never the real file's)
 $setFile([]);
 $sent = []; TaskCall::$sender = function (string $ev, array $p) use (&$sent) { $sent[] = $p; return ''; };
@@ -637,6 +639,73 @@ TaskCall::$claims = $cl; $setFile([]);
 // (e) send.py in the PM task job: the call's own name (QUEUE_AS, as pm-task.yml sets it) is its session, so its ticket's earlier call's claim never blocks it
 exec('cd ' . escapeshellarg(dirname(__DIR__) . '/page-audit') . ' && python3 -m pytest -q test_r15_sends.py 2>&1', $o15, $rc15);
 $t('chain r15', '#222: send.py in a PM task job knows the call\'s name (QUEUE_AS), so the earlier call\'s claim on its own ticket never blocks its send', $rc15 === 0, implode("\n", array_slice($o15, -4)));
+
+// ---------------------------------------------------------------- flow r1: real capacity only, and Delayed tickets (#1126 r1; Jason's ruling of 2026-12-12 ~10:35 UTC)
+// "I dont want arbitrary numbers holding back work. Work should flow as cheap and as fast as possible always." No cap on calls running at once and
+// no spend-per-hour limit: a call waits only on a real signal (the week's stop, or Claude's own refusal of a call). Before r1 a call Claude's usage
+// limit stopped mid-call was the ticket's failure (an incident counted, a help request nobody answers, a verify's rework), and every call ran on one
+// model. Here: a usage stop mid-call, mid-release and mid-verify keeps the ticket's stage, state and release, counts nothing, holds new calls until
+// the reset it named (Delayed, never failed, no Unstick ticket), and the Delayed calls start by themselves when it passes, the highest priority first.
+$setFile([999999]); TaskCall::$claims = fn () => null; require_once $app . '/lib/UsageMeter.php';   // no earlier step's ticket starts a call while these are made
+UsageMeter::forget();
+$hasFlow = method_exists('TaskCall', 'delayed') && method_exists('UsageMeter', 'capacityWhy');
+$dl = fn (int $x) => $hasFlow ? TaskCall::delayed($pdo, $x) : null;
+$prio = fn (int $x, int $p) => $pdo->prepare('UPDATE control_gauge_tasks SET priority = ? WHERE id = ?')->execute([$p, $x]);
+$incOther = function (array $ids) use ($pdo) { $st = $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE kind = 'incident' AND COALESCE(etype, '') NOT IN ('usage-stopped') AND task_id IN (" . implode(',', array_map('intval', $ids)) . ')'); return (int) $st->fetchColumn(); };
+$clearHold = function () use ($pdo) { $pdo->exec("DELETE FROM search_index_state WHERE k = 'claude_usage_hold'"); UsageMeter::$now = null; UsageMeter::forget(); };
+$b4 = $mk('E2E flow r1: a P3 ticket waiting longest'); $prio($b4, 3);
+$b1 = $mk('E2E flow r1: the first apply'); $b2 = $mk('E2E flow r1: the second apply'); $prio($b2, 2);
+$b3 = $mk('E2E flow r1: a P1 ticket'); $prio($b3, 1);
+$b5 = $mk('E2E flow r1: stopped mid-release', 'implementation'); $b6 = $mk('E2E flow r1: stopped mid-verify', 'implementation');
+$bx = []; for ($k = 0; $k < 6; $k++) $bx[] = $mk('E2E flow r1: one of six at once ' . $k);
+$setFile(array_merge([$b1, $b2, $b3, $b4, $b5, $b6], $bx));   // the proving set in force names them (an earlier step's set would hold them under review)
+$pdo->exec("UPDATE control_gauge_tasks SET session = '' WHERE session LIKE 'PM task call (%'");   // the earlier steps' calls have ended
+// (a) no fixed cap: six calls start at once; each carries its kind's model and effort (Thresholds task_tier_<kind>)
+$sent = []; foreach ($bx as $x) TaskCall::onReady($pdo, $row($x));
+$t('flow r1', 'no fixed cap on calls running at once: six apply calls start together (Jason\'s ruling, 2026-12-12)', count($sent) === 6, $kinds());
+[$w1, $c1] = $runApply($b1); [$w2, $c2] = $runApply($b2);
+$t('flow r1', 'an apply call carries its model and effort (task_tier_apply 4: Opus, medium)', count($c1) === 1 && count($c2) === 1 && ($c1[0]['model'] ?? '') === 'opus' && ($c1[0]['effort'] ?? '') === 'medium', [$w1, $w2, $c1[0]['model'] ?? null]);
+$t('flow r1', '… and pm-task.yml passes a known model alias on to Claude Code (--model)', str_contains((string) @file_get_contents(dirname(__DIR__, 2) . '/.github/workflows/pm-task.yml'), "format(' --model {0}', github.event.client_payload.model)"));
+// (b) mid-call: Claude's usage limit stops #b2's apply. Its ticket keeps Building, nothing counted, no help request; the running call is untouched
+$reset = time() + 3600; $sent = [];
+$end($b2, $c2[0] ?? [], 'failed', 'the machinery: usage-stopped (Claude\'s usage or rate limit stopped the session before its verdict) (cost $0.20) (limit five_hour rejected, resets ' . gmdate('Y-m-d\TH:i:s\Z', $reset) . ')');
+$t('flow r1', 'mid-call: a call Claude\'s usage limit stopped leaves its ticket Delayed at Building: not counted, no help request, nothing started', (string) $row($b2)['stage'] === 'building' && $helpOpen($b2) === 0 && TaskCall::failures($pdo, $b2) === 0
+    && ($dl($b2)['kind'] ?? '') === 'apply' && $sent === [] && str_starts_with((string) $row($b1)['session'], TaskCall::AS_PREFIX) && $incOther([$b1, $b2, $b3, $b4]) === 0, [$row($b2)['stage'], $helpOpen($b2), $dl($b2), $kinds(), $incOther([$b1, $b2, $b3, $b4])]);
+// (c) while the hold stands, new calls wait Delayed at their stage: nothing counted, no help request, no Unstick ticket for the wait
+[$w3, $c3] = $runApply($b3); [$w4, $c4] = $runApply($b4);
+$pdo->prepare("UPDATE control_gauge_tasks SET stage_at = UTC_TIMESTAMP() - INTERVAL 3 DAY WHERE id IN (?, ?)")->execute([$b3, $b4]);
+$st3 = TeamRunner::stallFor($pdo, $row($b3));
+$t('flow r1', 'until the reset it named, a new call is not sent: the ticket is Delayed at its stage, nothing counted, no help request, no Unstick ticket', $c3 === [] && $c4 === [] && str_starts_with($w3, 'paused: Claude usage limit stopped') && $dl($b3) !== null && $dl($b4) !== null
+    && (string) $row($b3)['stage'] === 'building' && $helpOpen($b3) === 0 && TaskCall::failures($pdo, $b3) === 0 && $st3 === null, [$w3, $w4, $dl($b3), $st3]);
+// (d) the reset passes: the drain starts every Delayed call, the highest priority first (P1, then P2, then the older P3)
+UsageMeter::$now = $reset + 60; UsageMeter::forget(); $sent = []; $drF = QueueDispatch::drain($pdo);
+$ord = array_values(array_filter(array_map(fn ($p) => (int) ($p['ticket'] ?? 0), $sent), fn ($x) => in_array($x, [$b2, $b3, $b4], true)));
+$t('flow r1', '… when the reset passes, the Delayed calls start by themselves in priority order: P1, the stopped P2, then the older P3', $ord === [$b3, $b2, $b4] && $dl($b2) === null && $dl($b4) === null, [$drF, $kinds()]);
+$clearHold(); $pdo->exec("UPDATE control_gauge_tasks SET session = '' WHERE session LIKE 'PM task call (%'");
+// (e) mid-release: an apply whose release is on staging (the ticket at Implementation) is stopped. Its release and stage stay; nothing is rebuilt
+$z5 = 'flow-' . $b5 . '.zip'; $ac5 = $b5 . '-' . gmdate('ymdHis', time() - 600);
+$pdo->prepare('UPDATE control_gauge_tasks SET rel = ?, session = ? WHERE id = ?')->execute([$z5, TaskCall::AS_PREFIX . $ac5 . ')', $b5]);
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at) VALUES (?, 'staging', UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$z5]);
+QueueDispatch::record($pdo, $b5, $pm, 'decision', 'Called a task session (apply, call ' . $ac5 . '): repository_dispatch pm-task; limits 40 turns, 45 minutes, $7.50 (decisions/0182 §2).', 'project-manager');
+$sent = []; $end($b5, ['call' => $ac5], 'failed', 'Claude AI usage limit reached (cost $1.10)');
+$r5 = $row($b5); $rs5 = $pdo->query("SELECT state FROM site_releases WHERE zip_name = " . $pdo->quote($z5))->fetchColumn();
+$t('flow r1', 'mid-release: an apply stopped after its release reached staging keeps Implementation and its release; nothing counted, no help request, no rebuild', (string) $r5['stage'] === 'implementation' && (string) $r5['rel'] === $z5 && $rs5 === 'staging'
+    && $helpOpen($b5) === 0 && TaskCall::failures($pdo, $b5) === 0 && $callOf($b5, 'apply') === [] && $dl($b5) !== null, [$r5['stage'], $r5['rel'], $rs5, $helpOpen($b5), $kinds()]);
+$clearHold(); $sent = []; $drR = QueueDispatch::drain($pdo);
+$t('flow r1', '… once capacity returns its wait ends without a rebuild: the release goes on through its own checks', $dl($b5) === null && $callOf($b5, 'apply') === [] && (string) $row($b5)['stage'] === 'implementation', [$drR, $kinds()]);
+// (f) mid-verify: a Live, byte-checked ticket's verify is stopped. It stays at Confirmation: no rework, no help request; its verify starts again
+$z6 = 'flowv-' . $b6 . '.zip';
+$pdo->prepare('UPDATE control_gauge_tasks SET rel = ? WHERE id = ?')->execute([$z6, $b6]);
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at, live_at) VALUES (?, 'live', UTC_TIMESTAMP(), UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$z6]);
+$sent = []; GaugeTasks::advanceOne($pdo, $b6); $byte($b6, 990); $v6 = $callOf($b6, 'verify');
+$sent = []; $end($b6, $v6[0] ?? [], 'failed', 'no RESULT line in its answer (cost $0.15) (limit five_hour rejected, resets ' . gmdate('Y-m-d\TH:i:s\Z', time() + 1800) . ')');
+$t('flow r1', 'mid-verify: a verify stopped by the usage limit keeps Confirmation: no rework apply, no help request, nothing counted, its verify Delayed', count($v6) === 1 && (string) $row($b6)['stage'] === 'confirmation' && $callOf($b6, 'apply') === []
+    && $helpOpen($b6) === 0 && TaskCall::failures($pdo, $b6) === 0 && ($dl($b6)['kind'] ?? '') === 'verify', [count($v6), $row($b6)['stage'], $kinds(), $helpOpen($b6), $dl($b6)]);
+$clearHold(); $sent = []; $drV = QueueDispatch::drain($pdo);
+$t('flow r1', '… once capacity returns its verify call starts by itself', count($callOf($b6, 'verify')) === 1 && $dl($b6) === null, [$drV, $kinds()]);
+// (g) outcome.py names a usage stop as the machinery's, so the site reads it so (tools/pm-task/test_outcome.py's UsageStop)
+exec('cd ' . escapeshellarg(dirname(__DIR__) . '/pm-task') . ' && python3 -m pytest -q test_outcome.py -k UsageStop 2>&1', $oF, $rcF);
+$t('flow r1', 'outcome.py reads Claude\'s usage limit (its words, or a rejected rate-limit status) as the machinery\'s "usage-stopped"', $rcF === 0 && !preg_grep('/no tests ran/', array_slice($oF, -1)), implode("\n", array_slice($oF, -3)));
 
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
 echo "\ne2e chain: " . count(array_filter($steps)) . '/' . count($steps) . " steps pass, $fail check" . ($fail === 1 ? '' : 's') . " failed\n";
