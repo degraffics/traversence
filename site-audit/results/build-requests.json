@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T09:15:28.555Z",
+ "at": "2026-12-12T09:17:31.051Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -4849,10 +4849,10 @@
    "owner": "system · Project Manager",
    "release": "fix-222-revert-reset.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "website/api/auth/email/revert.php (live still lacks the reset; line 61-84 comment promises it): before Database::transaction compute $locked = Auth::hashPassword(bin2hex(random_bytes(32))) (valid hash of a never-stored secret; bcrypt outside row locks); inside the transaction, after the collision check, set users.password_hash=:hash in the existing users UPDATE (single row, data_reason: owner reported takeover via revert link), keeping Auth::bumpSessionVersion; do not set is_suspended. Update the stale comment and the success message to say to use Forgot password at the restored address. Recovery stays the existing Auth::requestPasswordReset/resetPassword flow (no schema change, option A; B's must_reset flag needs a migration and login changes, a follow-up only if Jason wants it). Keep #227's collision guard intact (build on the live file). app/ui/faq.md: add/update the email-revert entry (visitor view: old password stops working, reset via Forgot password; check faq.php anchors first). Earlier draft: research/ai-results/ready/fix-security-revert-php/f02 (answers its question: choose A, no new setting). Test the apply session adds: tools test email-revert-forced-reset (from the f02 draft) asserting password_hash changes, password_verify of old password fails, session bumped, conflict path leaves hash untouched.",
-   "session": "",
+   "session": "PM task call (222-261212091728)",
    "returned": "Returned to the queue Dec 12, 07:21 UTC: PM task call (222-261212071849) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -19310,10 +19310,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7799,
+   "agent": 7806,
    "escalation": 97,
    "substitution": 592,
-   "person": 295,
+   "person": 296,
    "governance": 126
   },
   "agent_share": 0.919,
@@ -19424,10 +19424,10 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 628,
+    "agent": 635,
     "escalation": 0,
     "substitution": 55,
-    "person": 21,
+    "person": 22,
     "governance": 3
    }
   ],
@@ -19514,10 +19514,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7436,
+    "agent": 7443,
     "escalation": 46,
     "substitution": 413,
-    "person": 133,
+    "person": 134,
     "governance": 66
    },
    {
@@ -20068,10 +20068,10 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 628,
+    "agent": 635,
     "escalation": 0,
     "substitution": 42,
-    "person": 18,
+    "person": 19,
     "governance": 3
    },
    {
