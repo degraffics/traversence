@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T17:49:33.216Z",
+ "at": "2026-12-12T17:52:18.755Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -1277,11 +1277,11 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": null,
    "build_brief": "Task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task\nWhy: W1 run #2148 (2026-11-24): foursquare_bulk failed on one 503 after an hour of loading, loads-reply makes a resent batch harmless (source: scope doc 2026-11-24 · note: Foursquare run #2148 · docs: W1 run #2148: handoffs/control-board-2026-11-24.md, handoffs/loads-reply.md)\nGoal: A batch answered 503 retries after a pause\nIn scope: W1 loads\nDone when: No whole-task failure from one 503",
-   "session": "PM task call (10-261212174635)",
-   "returned": "Returned to the queue Dec 12, 07:14 UTC: PM task call (10-261212071225) was silent on it.",
+   "session": "PM task call (10-261212175157)",
+   "returned": "Returned to the queue Dec 12, 17:51 UTC: PM task call (10-261212174635) was silent on it.",
    "help": [],
    "lane": "",
    "ready": false,
@@ -13053,6 +13053,35 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 1226,
+   "at_utc": "2026-12-12T17:51:58Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: #10's calls cost past the norm",
+   "what": "Guard rail: #10's calls cost past the norm",
+   "was": "task",
+   "why": "Tripped on #10: its calls together cost $1.68, more than 2× the norm of $0.20 a done ticket. Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
+   "source": "The system: a guard rail (guard:t:10, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -13460,8 +13489,26 @@
    }
   ],
   "untyped": {
-   "count": 674,
+   "count": 677,
    "last_day": [
+    {
+     "record": 17707,
+     "ticket": 10,
+     "kind": "incident",
+     "words": "0182: PM task call (10-261212174635) · task #10 · 2026-12-12 17:51 UTC · its check failed or it gave no verdict: the te…"
+    },
+    {
+     "record": 17706,
+     "ticket": 10,
+     "kind": "outcome",
+     "words": "Task call 10-261212174635: failed · the test is on main and passes, but no live-read page shows which commit Railway's …"
+    },
+    {
+     "record": 17705,
+     "ticket": 10,
+     "kind": "incident",
+     "words": "R6: PM task call (10-261212174635) · task #10 · 2026-12-12 17:51 UTC · claim held after the session ended · evidence: h…"
+    },
     {
      "record": 17688,
      "ticket": 370,
@@ -13563,24 +13610,6 @@
      "ticket": 370,
      "kind": "incident",
      "words": "0182: ticket #370 · task #370 · 2026-12-12 15:15 UTC · No activity for 4.6 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 17532,
-     "ticket": 237,
-     "kind": "incident",
-     "words": "0182: ticket #237 · task #237 · 2026-12-12 15:15 UTC · No activity for 4.6 hours at Building (Priority 2: its stall tim…"
-    },
-    {
-     "record": 17531,
-     "ticket": 47,
-     "kind": "incident",
-     "words": "0182: ticket #47 · task #47 · 2026-12-12 15:15 UTC · No activity for 4.6 hours at Building (Priority 2: its stall time …"
-    },
-    {
-     "record": 17530,
-     "ticket": 367,
-     "kind": "incident",
-     "words": "0182: ticket #367 · task #367 · 2026-12-12 15:15 UTC · No activity for 4.6 hours at Confirmation (Priority 2: its stall…"
     }
    ]
   },
@@ -13610,10 +13639,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8189,
+   "agent": 8196,
    "escalation": 102,
    "substitution": 623,
-   "person": 310,
+   "person": 311,
    "governance": 144
   },
   "agent_share": 0.919,
@@ -13724,10 +13753,10 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1018,
+    "agent": 1025,
     "escalation": 5,
     "substitution": 86,
-    "person": 36,
+    "person": 37,
     "governance": 21
    }
   ],
@@ -13798,7 +13827,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 12,
+    "agent": 13,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13822,10 +13851,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7647,
+    "agent": 7653,
     "escalation": 47,
     "substitution": 440,
-    "person": 148,
+    "person": 149,
     "governance": 84
    },
    {
@@ -14385,7 +14414,7 @@
    {
     "day": "2026-12-12",
     "role": "Guard rails",
-    "agent": 12,
+    "agent": 13,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14394,10 +14423,10 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 839,
+    "agent": 845,
     "escalation": 1,
     "substitution": 69,
-    "person": 33,
+    "person": 34,
     "governance": 21
    },
    {
