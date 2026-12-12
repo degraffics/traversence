@@ -1,0 +1,49 @@
+{
+    "id": 567,
+    "title": "Agent calls start again on their own: a help request left by a held send or a stale draft is answered by code, and such a call is never counted as the ticket's ",
+    "why": "Ticket #1136, release 15 (the CEO, 2026-12-12 08:04 UTC: only 4 agent calls after 07:20 and none after 07:39; #222's rework refused by send.py again). The live records show why. Every Building proving ticket's last call ended on a help request ('An answer here lets the Project Manager start one fresh call'), and no role answers one, so each start said 'waiting on the Project Manager's help request' (#370 08:05, #379 07:25, #237). Three were the machinery's, read as the ticket's failure: #222's call 222-261212071849 ('send.py blocked the send. … is checked out by an earlier call on this ticket'), #51's 51-261212070725 ('send.py BLOCK \"another session's zip, not live yet, has the same files\"': r374, now live) and #379's 379-261212070728 ('draft is stale: … live fingerprint d788… ≠ draft's 6ec4…'). TaskCall::machinery and DraftCheck::staleAtApply didn't know send.py's or the stale call's words. #222's send was refused because send.py in the PM task job knew no session name, so its own earlier call's claim read as another session's (fixed in tools on main with this release).",
+    "proposals": "",
+    "zip": "chain-r15-1136.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/DraftCheck.php": {
+            "sha": "bd7ce68d987fb834e71deea5bcca94e65ded2a81e7854ec45fc74f2fc8bcc996",
+            "size": 88031,
+            "live_was": "5819288566fa2cb0249c54ce7c91ac14c0795b59e7ecb2242455734262dd7478"
+        },
+        "app/lib/Corrections.php": {
+            "sha": "6d65e74e4d62fb5f309eba7f5bf21346c0e29df755468f6d5fc73bad3f089295",
+            "size": 24877,
+            "live_was": "21479cc74bb539532e27afa738b3f3cfb5c07c9173a29efc91d9197f5b9b2fa6"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "910717eb1f7f22c65b74b5863570439a6b748a7846af5b3b208c8d4f3d9a44af",
+            "size": 220791,
+            "live_was": "9faf018af644543434024512d48442aaa32b0ae3d7dc4778a38115d14179f95a"
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "b86213ee1c21d59bbb2b5aba6142fd4e6a61a8e7d49ce10691a10ec1aeed4828",
+            "size": 53792,
+            "live_was": "e8d2194fbd998b0332ab276f321751b10ee92b35966afe9f4fbc96e6cc5b3591"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T08:27:02+00:00",
+            "by": 0,
+            "msg": "Uploaded chain-r15-1136.zip: 4 files."
+        }
+    ]
+}
