@@ -4,17 +4,6 @@
    "session": "PM task call (51-261212005325)",
    "id": 51,
    "record": {
-    "kind": "files",
-    "body": "app/admin/Access.php, app/lib/SystemStart.php, Preflight.php, ClientOrders.php, StagingSite.php, Releases.php; tools/access-cron-tests/cron.php (new); tools/access-tests/who.php (updated: CLI with no named level is now nobody)",
-    "role": "PM task call"
-   },
-   "n": 10032,
-   "at": "2026-12-12T00:56:19Z"
-  },
-  {
-   "session": "PM task call (51-261212005325)",
-   "id": 51,
-   "record": {
     "kind": "release",
     "body": "access-cron-51.zip",
     "role": "PM task call"
@@ -4370,7 +4359,18 @@
    },
    "n": 10431,
    "at": "2026-12-12T12:54:04Z"
+  },
+  {
+   "session": "PM task call (379-261212125002)",
+   "id": 379,
+   "record": {
+    "kind": "result",
+    "body": "Release 573 (access-cron-379-b.zip) Live 2026-12-12 11:44:57Z, byte-checked vs sync 47ad8f3 (live-read/ticket.json). tools/access-tests/cron.php against live mirror sync-app: 8 passed, 0 failed (web refuses cron() and can() with no staff; CLI named job passes; empty name, failed lookup, staff session refused). Mirror: the only Access::cron caller is lib/Releases.php:96 (releases.<perm>, executive via canAs, never Founder; run by releases_tick). Access::can with no staff on CLI returns refuse unless a job named its level (admin/Access.php:116-125); StagingSite.php:129 is a founder-only web check. No sandbox check written for #379.",
+    "role": "PM task call"
+   },
+   "n": 10432,
+   "at": "2026-12-12T12:54:17Z"
   }
  ],
- "last_n": 10431
+ "last_n": 10432
 }
