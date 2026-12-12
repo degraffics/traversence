@@ -3,14 +3,6 @@
   {
    "session": "PM task call (1177-261212000507)",
    "id": 1177,
-   "scope": "app/lib/StagingSync.php, app/migrations/2026-12-09_staging_collation.sql",
-   "build_brief": "Most of this shipped in release 530 (staging-collation-372.zip, live 2026-12-11): stg_base.k is created and converted to utf8mb4_unicode_ci, and passTable joins convert only live's side. Remaining: verify and close gaps. 1) app/lib/StagingSync.php::passTable,ensure: confirm no COLLATE or CONVERT wraps the indexed b.tbl/b.k side (lines ~619-627 wrap only live's keySql and literals); drop any leftover wrap on b.*; keep ensure's information_schema check converting stg_base when k's collation differs (safe twice). 2) app/migrations/2026-12-09_staging_collation.sql is not in the mirror (cannot be checked): restate it as a guarded ALTER (information_schema check on stg_base.k, no IF NOT EXISTS inside ALTER, R34), safe twice, per staging database (DataMove::GROUPS). The apply session adds a tools/ test: passTable SQL has no COLLATE on b.k/b.tbl, and the migration runs twice without error. Confirmation: the nightly pass records show no error 1253/1267. If the 530 files already meet this, the ticket needs only that confirmation.",
-   "n": 9842,
-   "at": "2026-12-12T00:07:02Z"
-  },
-  {
-   "session": "PM task call (1177-261212000507)",
-   "id": 1177,
    "record": {
     "kind": "result",
     "body": "Scope and brief set; 530 shipped most of the fix, brief is verify-and-close-gap.",
@@ -4393,7 +4385,18 @@
    },
    "n": 10241,
    "at": "2026-12-12T07:11:29Z"
+  },
+  {
+   "session": "PM task call (367-261212070724)",
+   "id": 367,
+   "record": {
+    "kind": "result",
+    "body": "Cause of 'run never finished': removed-rows query joined base to live on keySql(l), scanning live per base row. Now chunked by key with indexed lookups. collation.php 11/11 (2 new checks, existing kept); collation was already fixed in the mirror. The nightly itself can't be shown by a test.",
+    "role": "PM task call"
+   },
+   "n": 10242,
+   "at": "2026-12-12T07:11:30Z"
   }
  ],
- "last_n": 10241
+ "last_n": 10242
 }
