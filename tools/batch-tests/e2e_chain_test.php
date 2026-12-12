@@ -24,6 +24,8 @@
 //                read against "Chief Operating Officer" only, kept #545 held on staging; #1136 r8).
 //   Export r10:  a ticket's stage move and its Done ask main's export (build-requests.json) to be written at once (#224 read
 //                Implementation on main 8 minutes after it was Done on live; the export was asked for hourly).
+//   Chain r12:   a failed verify the live release already met is answered by a test landed on main (#370, #372); send.py takes a rework
+//                past a withdrawn release (#222), a stage main's list hasn't caught up with (#367) and a mirror edited in place (#13).
 //   Publish r8b: a passing review recorded in a web request with no staff session (TaskCall::onRecord) publishes as the system, the
 //                grant asPing gives a verdict's ping (#545's publish was refused "Sign in with your staff login first" at 01:42 UTC).
 // Staging, before-and-after and publish are the site's Releases page (files, zips, Piece 3's look); here their effect on the ticket
@@ -369,6 +371,37 @@ $mv(['session' => 'Session (session_01CXLi5i9BvotZMgLbweXvpN)', 'id' => $a5, 're
 $sent = []; $tk5 = []; try { $tk5 = Releases::tick($pdo); } catch (Throwable $x) { $tk5 = ['tick: ' . $x->getMessage()]; }
 $r5 = Releases::get($pdo, $rid5); $c5 = $callOf($a5, 'apply'); $b5 = (string) ($c5[0]['brief'] ?? '');
 $t('chain r11', '#546: the Design reviewer\'s "changes" sends it back though its after look changed no visitor view: withdrawn, and #222\'s rework apply starts with the changes as its brief', (string) ($r5['state'] ?? '') === 'withdrawn' && count($c5) === 1 && str_contains($b5, 'This wasn\'t me') && (string) $row($a5)['stage'] === 'building', [$r5['state'] ?? null, $row($a5)['stage'], $kinds(), array_slice($tk5, 0, 4)]);
+$setFile([]);
+
+// ---------------------------------------------------------------- chain r12: the failed calls after r11 (#1136 r12, 2026-12-12 04:43-04:57 UTC)
+// #370 and #372: their verify found parts "not shown" while the live release was already right; the rework apply had no way to answer with
+// evidence (no zip, a test only), so it failed. Now: the brief says how, every apply of that rework carries it, and a landed test sends
+// the ticket back to Confirmation on its live release with a verify call that runs it. #13: the brief says never to edit the mirror in place.
+// #222, #367 and #13's send.py refusals are tools/page-audit/test_r12_sends.py (run here).
+$a6 = $mk('E2E r12 #370: a failed verify on evidence it could not see, the live release already right');
+$setFile([$a6]); $z6 = 't370-queue-groups-' . $a6 . '.zip';
+$pdo->prepare("UPDATE control_gauge_tasks SET stage = 'confirmation', stage_at = UTC_TIMESTAMP() - INTERVAL 1 HOUR, rel = ? WHERE id = ?")->execute([$z6, $a6]);
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at) VALUES (?, 'live', UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$z6]);
+QueueDispatch::record($pdo, $a6, 'system · ReleaseWatch', 'outcome', 'Release #506 synced and byte-checked by the site (https://github.com/degraffics/traverse-3way-sync/commit/abe): this task can close.', 'release');
+$vc6 = $a6 . '-261212032510';
+QueueDispatch::record($pdo, $a6, $pm, 'decision', 'Called a task session (verify, call ' . $vc6 . '): repository_dispatch pm-task; limits 30 turns, 20 minutes, $1.00 (decisions/0182 §2).', 'project-manager');
+$pdo->prepare('UPDATE control_gauge_tasks SET session = ? WHERE id = ?')->execute([TaskCall::AS_PREFIX . $vc6 . ')', $a6]);
+$sent = []; $end($a6, ['call' => $vc6], 'failed', 'release #506 is Live and byte-checked; the Done group and phase counts on the live page are not shown by this read. (cost $0.14)');
+$c6 = $callOf($a6, 'apply'); $b6 = (string) ($c6[0]['brief'] ?? ''); $ac6 = (string) ($c6[0]['call'] ?? '');
+$t('chain r12', '#370: the rework brief says how to answer a verify the live release already meets: a test on the call\'s own branch, no zip', count($c6) === 1 && str_contains($b6, 'evidence: <the test') && str_contains($b6, 'git checkout -b pm-task-' . $ac6), [$kinds(), mb_substr($b6, 0, 200)]);
+$t('chain r12', '#13: an apply brief says never to edit the live mirror in place', str_contains($b6, 'Never edit a file in traverse-3way-sync/'));
+// the call fails (as 370-261212044503 did): a second apply on the same rework still carries what the verify found
+$end($a6, $c6[0] ?? [], 'failed', 'the live mirror already holds the code, so no zip was sent');
+$sent = []; $mv(['session' => 'Session (session_r12)', 'id' => $a6, 'record' => ['kind' => 'result', 'role' => 'session', 'body' => TaskCall::DONE . ': the evidence path is in the brief (#1136 r12)']]);
+$why6 = $callOf($a6, 'apply') ? '' : TaskCall::onReady($pdo, $row($a6)); $c6b = $callOf($a6, 'apply'); $b6b = (string) ($c6b[0]['brief'] ?? '');
+$t('chain r12', '#372: the next apply of the same rework is still the rework (what the verify found, and the evidence path)', count($c6b) === 1 && str_contains($b6b, 'phase counts on the live page') && str_contains($b6b, 'evidence: <the test'), [$why6, $kinds()]);
+// it lands its test on main (land.py --from-call, outcome.py: "landed on main with no site release (<sha>)")
+$sha6 = str_repeat('ab12', 10); $om = DraftCheck::$onMain; DraftCheck::$onMain = fn (string $s) => $s === $sha6;
+$sent = []; $end($a6, $c6b[0] ?? [], 'done', 'evidence: tools/queue-table-tests/groups.php · landed on main with no site release (' . $sha6 . ')');
+DraftCheck::$onMain = $om; $r6 = $row($a6); $v6 = $callOf($a6, 'verify'); $vb6 = (string) ($v6[0]['brief'] ?? '');
+$t('chain r12', '… a landed test is the live release\'s evidence: back to Confirmation on its release, and a verify call that runs the test', (string) $r6['stage'] === 'confirmation' && (string) $r6['rel'] === $z6 && count($v6) === 1 && str_contains($vb6, 'git show --stat ' . $sha6), [$r6['stage'], $r6['rel'], $kinds()]);
+exec('cd ' . escapeshellarg(dirname(__DIR__) . '/page-audit') . ' && python3 -m pytest -q test_r12_sends.py 2>&1', $o12, $rc12);
+$t('chain r12', '#222, #367, #13: send.py takes the rework past a withdrawn release and its own earlier call, a lagging stage, a mirror edited in place', $rc12 === 0, implode("\n", array_slice($o12, -4)));
 $setFile([]);
 
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";

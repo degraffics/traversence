@@ -24,6 +24,32 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.normpath(os.path.join(HERE, '..', '..'))
 
 
+SITE_DIRS = {'sync-app/': 'app/', 'sync-storage/': 'website/', 'sync-trvgo/': 'trvgo/'}
+
+
+def mirror_in_place(mirror, zpath):
+    """#1136 r12 (#13's call 13-261212045502): the live mirror is the live copy, never a workspace. A file the zip carries that was
+    edited in the mirror itself is put back from the mirror's own commit (the zip holds the change), so the checks compare the zip
+    with what is live and the send isn't logged as no change. Returns the site paths put back."""
+    r = subprocess.run(['git', '-C', mirror, 'status', '--porcelain', '--'] + list(SITE_DIRS), capture_output=True, text=True)
+    if r.returncode != 0:
+        return []
+    with zipfile.ZipFile(zpath) as z:
+        mine = set(z.namelist())
+    back = []
+    for line in r.stdout.splitlines():
+        st, path = line[:2], line[3:].strip().strip('"')
+        site = next((v + path[len(k):] for k, v in SITE_DIRS.items() if path.startswith(k)), '')
+        if not site or site not in mine:
+            continue
+        if st.strip() == '??':   # a new file the session wrote into the mirror: the zip carries it, the mirror never had it
+            os.remove(os.path.join(mirror, path))
+        else:
+            subprocess.run(['git', '-C', mirror, 'checkout', '-q', 'HEAD', '--', path], check=True)
+        back.append(site)
+    return back
+
+
 def take_claims(a, name):
     """Claim the zip's files for this session and this release (decisions/0161 §8). A clash stops the send; a claim that
     can't be written (offline, a refused push) is said and the zip check still checks the clashes."""
@@ -200,6 +226,9 @@ def main():
         if not plan.get('changes'):   # the review email, Pulse case and site manager list these (Jason, 2026-11-15: legible on a phone)
             print('Warning: release.json has no "changes" list ([{"what": "a few words", "where": "where to look"}]): the review email falls back to "why" split into its numbered parts.')
         guard(a, name, plan, z)
+    back = mirror_in_place(a.mirror, a.zip)
+    if back:
+        print('The mirror had been edited in place: put back from its own commit (the zip carries the change): ' + ', '.join(back))
     why = pipeline_check(a.zip, a.mirror)
     if why:
         sys.exit('Refused (nothing was claimed, nothing sent): ' + why + '.')
