@@ -6,15 +6,15 @@
     "zip": "week-stop-95-1136.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-12 15:15:42",
     "staged_at": "2026-12-12 15:15:43",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-12 15:17:38",
+    "live_at": "2026-12-12 15:17:38",
     "files": {
         "app/migrations/2026-12-12_claude_week_stop_95.sql": {
             "sha": "366ee06b93d6a88f52f4bf44133caf8fdc939850bab22ab971accb67967607a9",
@@ -27,8 +27,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-12T15:15:44+00:00",
+        "where": "live",
+        "at": "2026-12-12T15:17:42+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -36,24 +36,9 @@
                 "0 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Data changes have a reason",
-                true,
-                "2026-12-12_claude_week_stop_95.sql change rows: Jason, 2026-12-12 (#1136 move 10078): authorized raising the weekly stop to 95% to complete the proving work. Sets one row only: search_index_state 'gate:claude_week_stop_pct' to 95, inserting it when none was stored. The publish copies the table first (DbCopies). Undo: https://traversence.com/admin (a copy of every table they touch is kept first)"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-12_claude_week_stop_95.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -93,6 +78,31 @@
             "at": "2026-12-12T15:15:44+00:00",
             "by": 0,
             "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2026-12-12T15:15:46+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-12T15:17:38+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (45 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-12T15:17:38+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-12T15:17:38+00:00",
+            "by": 0,
+            "msg": "Published: 0 files, after its 1 migration ran first (2026-12-12_claude_week_stop_95.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-12T15:17:41+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
