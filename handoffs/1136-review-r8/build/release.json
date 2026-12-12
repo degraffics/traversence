@@ -1,0 +1,19 @@
+{
+ "title": "An agent release's Tier 4 review counts under the role it is recorded as (its name, slug or initials), so a held release with both reviews in publishes",
+ "why": "Ticket #1136, release 8 (the CEO, 2026-12-12: proving tickets reach Done on live by agents). Release #545 (ticket #224) passed its release check (run 48906060820) and the site took that verdict at 00:33:03 UTC: 'Held for its reviews' (Releases::agentGate, Jason's ruling #1014 move 6005). Both reviews were recorded on #224 at 01:05 UTC (moves 10039, 10040), but Releases::agentReviews counted the Tier 4 record only when its session or role contained the executive's roster name ('Chief Operating Officer', PmCommand::approverFor), and move 10040's role is 'coo'. So #545 stayed held on staging and never published.",
+ "ticket": 1136,
+ "replaces": [],
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "The Tier 4 executive's own review is matched by its name, its slug or its initials ('coo', 'chief-operating-officer', 'Chief Operating Officer', 'COO'), never another role's ('cto' is not the COO). The same match reads a resend's carried pass. Once live, the tick's look at held agent releases (agenthold) finds #545's two passes and publishes it by itself (autoPublish), and #224 moves on to its verify call.",
+   "where": "app/lib/Releases.php (reviewerIs, agentReviews)"
+  }
+ ],
+ "checks": {
+  "e2e": "tools/batch-tests/e2e_chain_test.php, new step 'review r8' (#545's case: the executive's pass under its slug counts; another role's never does). Live copy (Sync fc39f48): 16/18, 'review r8' fails 2 checks; live + r7 (review-calls-1136-r7): 17/18, 'review r8' fails 2; this build (on r7): 18/18.",
+  "php": "php -l clean; nothing past PHP 8.0."
+ },
+ "notes": "Built on review-calls-1136-r7.zip's Releases.php (release #550). No FAQ entry: nothing a visitor sees changes. Confirm on live: #545 publishes on the next tick, and #224's record shows its verify call."
+}

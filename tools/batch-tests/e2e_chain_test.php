@@ -20,6 +20,8 @@
 //                its records are exactly the lines agentGate reads (Releases::agentReviews); a "changes" verdict starts the agent's rework (an
 //                apply call with the changes as its brief) when the review call ends; the resend carries the passed review and is reviewed
 //                only for what was asked (#534's fast path); a "tier 5" is held for the Founder, never decided by the call.
+//   Review r8:   the executive's review counts under the role it is recorded as: its name, slug or initials (#545's COO pass, role "coo",
+//                read against "Chief Operating Officer" only, kept #545 held on staging; #1136 r8).
 // Staging, before-and-after and publish are the site's Releases page (files, zips, Piece 3's look); here their effect on the ticket
 // is what is driven: site_releases' state, as GaugeTasks::advanceOne reads it. Sync + byte-check is ReleaseWatch::check's own line.
 // Run: php tools/batch-tests/e2e_chain_test.php <root>/app   (resets lv_main; MariaDB; DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD)
@@ -259,6 +261,19 @@ $asks = fn (string $w) => $has('Releases', 'agentWaitAsksFounder') ? Releases::a
 $t4w = 'task #' . $rv . '\'s build: Held: it touches privacy, so it waits for the CIO\'s Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #' . $rv;
 $t5w = 'task #' . $rv . '\'s build: the CIO\'s Tier 4 review found it needs a Founder ruling (Tier 5): a Decision Brief in the Work queue.';
 $t('review r7', 'a Design or Tier 4 hold notifies no one (#546 emailed Jason at 00:34 UTC for a CIO review); only a Tier 5 hold goes to the Founder', !$asks($t4w) && !$asks(Releases::AGENT_HOLD . ' ' . $t4w) && !$asks('task #1\'s build hasn\'t been passed by the release check') && $asks($t5w) && str_contains($src, 'if (!self::agentWaitAsksFounder($why))'));
+// ---------------------------------------------------------------- review r8: the executive's record counts under its slug (#1136 r8)
+// #545 (#224): its Design and Tier 4 reviews were recorded at 01:05 UTC on 2026-12-12 (moves 10039, 10040), the COO's with role "coo",
+// but agentReviews matched the role against "Chief Operating Officer" (the roster's name) only, so #545 sat held on staging.
+$is = fn (string $w, string $s, string $r) => $has('Releases', 'reviewerIs') ? Releases::reviewerIs($w, $s, $r) : stripos($s . ' ' . $r, $w) !== false;   // live: the name only
+$t('review r8', 'the named executive\'s record counts under its name, slug or initials ("coo" for the Chief Operating Officer), never another role\'s', $is('Chief Operating Officer', 'Session (session_01CXLi5i9BvotZMgLbweXvpN)', 'coo') && $is('CTO', 's', 'chief-technology-officer') && $is('CIO', 's', 'CIO') && !$is('COO', 's', 'cto') && !$is('Chief Operating Officer', 's', 'design-reviewer'));
+$zip9 = 'r8-' . $rv . '.zip';
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, at) VALUES (?, 'staging', UTC_TIMESTAMP())")->execute([$zip9]); $rid9 = (int) $pdo->lastInsertId();
+$pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?), (?, ?)')->execute(['ticket:' . $rid9, (string) $rv, 'wqticket:' . $rid9, (string) $rv]);
+$sess = 'Session (session_01CXLi5i9BvotZMgLbweXvpN)';
+$mv(['session' => $sess, 'id' => $rv, 'record' => ['kind' => 'decision', 'role' => 'design-reviewer', 'body' => 'Design review of release #' . $rid9 . ': pass — no visitor-facing change beyond the staff block\'s POST form']]);
+$mv(['session' => $sess, 'id' => $rv, 'record' => ['kind' => 'decision', 'role' => 'accounting-manager', 'body' => 'Tier 4 review of release #' . $rid9 . ': pass — Prior Ruling Check: decisions/0178 kept']]);
+$ar10 = Releases::agentReviews($pdo, $rid9, $rv, 'bookkeeper', ['app/lib/Foo.php']);
+$t('review r8', '#545\'s case: both reviews recorded, the executive\'s under its slug ("accounting-manager" for the Accounting Manager): nothing holds it', $ar10['design'] === true && $ar10['exec'] === true && $ar10['changes'] === '', $ar10);
 $setFile([]);
 
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
