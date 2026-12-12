@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (379-261212125002)",
-   "id": 379,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 379-261212125002: done \u00b7 Release 573 is Live and byte-checked. The only cron caller of `Access::can()` is now named through `Access::cron` in `lib/Releases.php`. `tools/access-tests/cron.php` passes 8 of 8 against the live mirror. The check found no way to reach it from the web without a staff login. (cost $0.14) (limit seven_day allowed_warning 84%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48976260409",
-    "role": "PM task call"
-   },
-   "n": 10435,
-   "at": "2026-12-12T12:55:04Z"
-  },
-  {
    "session": "PM task call (1200-261212125405)",
    "id": 1200,
    "record": {
@@ -4312,7 +4301,15 @@
    },
    "n": 10834,
    "at": "2026-12-12T20:02:53Z"
+  },
+  {
+   "session": "ceo",
+   "id": 1126,
+   "stage": "building",
+   "note": "r9b rework: r9 freed guard cause tickets whose pauses had already lifted (r8, 19:06); nothing closes them, so they loop (#1226 x6 since 19:41). Fix: FlowGuard::lift closes its cause ticket; sweep closes stale cause tickets with Undo. Back to Confirmation once r9b is live. CEO, session_01CXLi5hpqNJZse4MQtAsD3b.",
+   "n": 10835,
+   "at": "2026-12-12T20:02:59Z"
   }
  ],
- "last_n": 10834
+ "last_n": 10835
 }
