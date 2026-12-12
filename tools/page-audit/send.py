@@ -170,6 +170,11 @@ PIPELINE = ('app/lib/TaskCall.php', 'app/lib/QueueReview.php', 'app/lib/QueueDis
 E2E = os.path.join(DOCS, 'tools', 'batch-tests', 'e2e_chain_test.php')
 
 
+def failed_checks(out):
+    """Pure: the chain test's failed checks, by step and name ("[step] name"), without what each got."""
+    return [l[6:].split(' — ')[0].strip() for l in (out or '').splitlines() if l.startswith('FAIL  [')]
+
+
 def pipeline_check(zpath, mirror):
     """'' when the zip touches no pipeline file or the chain test passes on mirror + zip; else why it is refused."""
     import tempfile
@@ -180,22 +185,35 @@ def pipeline_check(zpath, mirror):
         lib = os.path.join(mirror, 'sync-app', 'lib')
         if not os.path.isdir(lib):
             return 'it touches the pipeline and the mirror has no sync-app/lib to run the end-to-end chain test on (' + lib + ')'
-        tmp = tempfile.mkdtemp(prefix='e2e-')
-        try:
-            shutil.copytree(lib, os.path.join(tmp, 'app', 'lib'))
-            for n in names:
-                if n.startswith('app/lib/'):
+        def run(over):
+            """The chain test on the live mirror's lib, with `over`'s files on top: (returncode, its failed checks, stdout)."""
+            tmp = tempfile.mkdtemp(prefix='e2e-')
+            try:
+                shutil.copytree(lib, os.path.join(tmp, 'app', 'lib'))
+                for n in over:
                     with open(os.path.join(tmp, n), 'wb') as f:
                         f.write(z.read(n))
-            env = dict(os.environ); env.setdefault('DB_HOST', '127.0.0.1'); env.setdefault('DB_DATABASE', 'lv_main')
-            p = subprocess.run(['php', E2E, os.path.join(tmp, 'app')], capture_output=True, text=True, env=env)
-            print(p.stdout[-2500:])
-            if p.returncode != 0:
-                return 'it touches the pipeline and the end-to-end chain test failed (php ' + os.path.relpath(E2E, DOCS) + '): ' + (p.stdout.strip().splitlines() or [p.stderr.strip()[:300]])[-1]
+                env = dict(os.environ); env.setdefault('DB_HOST', '127.0.0.1'); env.setdefault('DB_DATABASE', 'lv_main')
+                p = subprocess.run(['php', E2E, os.path.join(tmp, 'app')], capture_output=True, text=True, env=env)
+                return p.returncode, failed_checks(p.stdout), p.stdout or p.stderr
+            finally:
+                shutil.rmtree(tmp, ignore_errors=True)
+        try:
+            rc, fails, out = run([n for n in names if n.startswith('app/lib/')])
+            print(out[-2500:])
+            if rc == 0:
+                return ''
+            # #1136 r12 (#708's call 708-261212051504): a check that fails on the live copy alone too isn't this zip's: the chain test on
+            # main runs ahead of the site (a release's own e2e case is on main before its release is live), so only new failures refuse
+            brc, base, _ = run([])
+            new = [f for f in fails if f not in base]
+            if base and not new and fails:
+                print('The chain test fails the same %d check(s) on the live copy without this zip (not this zip\'s): %s' % (len(base), '; '.join(base)[:400]))
+                return ''
+            return 'it touches the pipeline and the end-to-end chain test failed (php ' + os.path.relpath(E2E, DOCS) + '): ' + (out.strip().splitlines() or ['?'])[-1] \
+                + ('; new with this zip: ' + '; '.join(new)[:400] if new and base else '')
         except OSError as e:
             return 'it touches the pipeline and the end-to-end chain test could not run: ' + str(e)[:200]
-        finally:
-            shutil.rmtree(tmp, ignore_errors=True)
     return ''
 
 
