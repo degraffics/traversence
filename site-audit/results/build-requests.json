@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T00:05:56.748Z",
+ "at": "2026-12-12T00:07:12.192Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -1272,6 +1272,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T19:49:48Z",
    "at_utc": "2026-12-11T19:45:30Z"
+  },
+  {
+   "id": 1181,
+   "what": "Unstick task #994: Task calls: the apply session updates an existing test that asserts what the draft replaces, instead of redrafting (help plan G23)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T00:06:35Z",
+   "at_utc": "2026-12-11T22:40:37Z"
   }
  ],
  "requests": [
@@ -15025,7 +15033,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1011-261212000559)",
    "returned": "Returned to the queue Dec 11, 22:37 UTC: Builder (session_01CXLi5kDAqU1vobMimM3cX6) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -18186,7 +18194,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1170-261212000601)",
    "returned": "Returned to the queue Dec 12, 00:05 UTC: PM task call (1170-261212000404) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -18324,7 +18332,7 @@
    "returned": "Returned to the queue Dec 12, 00:02 UTC: PM task call (1174-261212000010) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -18441,7 +18449,7 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Release #516 is live; fix already in app/lib/ReleaseWatch.php (check, tickets recording 'synced and byte-checked by the site' via ticketsOf/recordOn; tickNow reads unchecked releases only). No code change expected: this is a confirm ticket. ReleaseWatch.php::check,tickNow: re-verify mirror sha equals release 516 record (011df762...) and that each live release's tickets carry the outcome. PmCommand.php::byteChecked: only if its BYTE_CHECK regex misses ReleaseWatch's wording, widen it. Apply session adds a test in tools/ asserting a live release's ticket gets the outcome matching BYTE_CHECK. Follow-up: backfill older live releases' tickets by the watch's own runs.",
    "session": "PM task call (1178-261212000507)",
    "returned": "Returned to the queue Dec 12, 00:03 UTC: PM task call (1178-261212000139) was silent on it.",
    "help": [],
@@ -18453,6 +18461,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-12T00:04:39Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -18526,26 +18536,20 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1181-261212000405)",
-   "returned": "Returned to the queue Dec 12, 00:03 UTC: PM task call (1181-261212000142) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 00:06 UTC: PM task call (1181-261212000405) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1181 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "2026-12-12T00:06:35Z",
    "late": false
   },
   {
@@ -18593,15 +18597,15 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1183-261212000513)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 00:06 UTC: PM task call (1183-261212000513) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -18651,7 +18655,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1185-261211224526)",
+   "session": "PM task call (1185-261212000556)",
    "returned": "",
    "help": [],
    "lane": "accounting-manager",
@@ -18680,7 +18684,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1186-261211224531)",
+   "session": "PM task call (1186-261212000558)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -18707,11 +18711,11 @@
     "label": "A task call came back with no outcome (the run never started, was cancelled, or its report job failed)",
     "step": "dispatch",
     "role": "release-qa-lead",
-    "total": 62,
-    "new_since_last_audit": 62,
+    "total": 63,
+    "new_since_last_audit": 63,
     "trend": "new",
     "by": {
-     "TaskCall": 62
+     "TaskCall": 63
     },
     "logic": "QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request",
     "ticket": null,
@@ -18722,11 +18726,11 @@
     "label": "A verify call's live read couldn't reach the site",
     "step": "verify",
     "role": "release-qa-lead",
-    "total": 6,
-    "new_since_last_audit": 6,
+    "total": 7,
+    "new_since_last_audit": 7,
     "trend": "new",
     "by": {
-     "TaskCall": 6
+     "TaskCall": 7
     },
     "logic": "pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15)",
     "ticket": null,
@@ -18933,7 +18937,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 68,
+   "TaskCall": 70,
    "batch draft": 6,
    "draft": 5,
    "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 5,
@@ -19049,13 +19053,19 @@
    }
   ],
   "untyped": {
-   "count": 1414,
+   "count": 1415,
    "last_day": [
     {
-     "record": 15896,
-     "ticket": 1011,
+     "record": 15934,
+     "ticket": 1183,
      "kind": "incident",
-     "words": "0182: PM task call (1011-261211235505) · task #1011 · 2026-12-12 00:05 UTC · its check failed or it gave no verdict: th…"
+     "words": "R6: PM task call (1183-261212000513) · task #1183 · 2026-12-12 00:06 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 15909,
+     "ticket": 1181,
+     "kind": "incident",
+     "words": "R6: PM task call (1181-261212000405) · task #1181 · 2026-12-12 00:06 UTC · claim held after the session ended · evidenc…"
     },
     {
      "record": 15895,
@@ -19164,18 +19174,12 @@
      "ticket": 1170,
      "kind": "incident",
      "words": "R6: PM task call (1170-261212000003) · task #1170 · 2026-12-12 00:01 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 15752,
-     "ticket": 47,
-     "kind": "incident",
-     "words": "0182: ticket #47 · task #47 · 2026-12-12 00:00 UTC · A fetched batch answer (Dec 11, 22:34 UTC) not applied: no files o…"
     }
    ]
   },
   "proposals": [
-   "call-lost (62): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · no ticket yet",
-   "site-unreachable (6): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · no ticket yet",
+   "call-lost (63): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · no ticket yet",
+   "site-unreachable (7): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · no ticket yet",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
    "mirror-unreadable (4): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
@@ -19197,7 +19201,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7261,
+   "agent": 7280,
    "escalation": 97,
    "substitution": 537,
    "person": 274,
@@ -19311,7 +19315,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 90,
+    "agent": 109,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19401,7 +19405,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 6898,
+    "agent": 6917,
     "escalation": 46,
     "substitution": 371,
     "person": 115,
@@ -19955,7 +19959,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 90,
+    "agent": 109,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
