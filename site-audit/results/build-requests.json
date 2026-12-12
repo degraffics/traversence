@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T19:56:04.865Z",
+ "at": "2026-12-12T20:00:31.708Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -1048,6 +1048,14 @@
    "tier": null,
    "offered_utc": "2026-12-12T19:43:19Z",
    "at_utc": "2026-12-12T12:55:37Z"
+  },
+  {
+   "id": 1211,
+   "what": "Guard rail: #1200's calls cost past the norm",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T19:43:21Z",
+   "at_utc": "2026-12-12T15:25:25Z"
   },
   {
    "id": 1213,
@@ -4644,7 +4652,7 @@
    "tier": null,
    "build_brief": "Task #260: Suggest a change to 0181 §2: park blocked tickets and plan the next 2-3 in parallel\nWhy: CEO's order 19:40 (session-manager.md:733-735). Set: the queue moves on its own events (Jason 19:40; R38); only 0179 order 1 (parallel releases) is decided. PM (8) Tier 3 plus the COO's Tier 4. (source: Proposed in decisions/0181 note lines 315-323 (marked NOT in force by #1941, Jason ~20:20 UTC: suggest, not invent); ADR manager's check 2026-12-03 ~20:05)\nGoal: Keep the launch-gate lane from idling when one ticket is blocked, by getting its tier's ruling on parking blocked tickets and planning the next 2-3 in parallel (indirect link to the Launch Checklist, R5; source: Jason's 19:40 UTC 2026-12-03 order, handoffs/session-manager.md:733-735; proposal in decisions/0181 note on the priority rule, marked NOT in force)\nDone when: decisions/0181 §2 carries a dated note, ruled by the Project Manager (8) at Tier 3 and the COO at Tier 4, that adopts or declines parking blocked tickets and planning the next 2-3 in parallel; the ruling is recorded on this ticket.\nDecisions: 0179 Publish authority and escalation: what the team finishes alone, and what comes to Jason; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0181 The Jan 1 launch: its gates, its area and the search lock",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 19:58 UTC: PM task call (260-261211195739) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its collect step asks again (Thresholds design_rounds_max: 3): \"#260 touches no site file (app/, website/, trvgo/) and none of this repository's tooling (tools/, .github/). Its one deliverable is a dated note in decisions/0181 §2 (a decision document), ruled by the Project Manager (Tier 3) and the COO (Tier 4). A plan scope can't name it. Who decides: the Proje…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop)."
    ],
@@ -4741,7 +4749,7 @@
    "tier": null,
    "build_brief": "Tooling-only (no site file); Done-when is site-audit/stray-pages.md; no new check (R5). tools/page-audit/stray-pages.py (--mirror traverse-3way-sync, --docs): import routes-check.py via importlib (hyphenated name) and reuse routes_named() (pages.md addresses), MENUS (app/ui/section-rails.php, admin/manifests.php, header.php, footer.php, routes.php) and REWRITE. main(): flags = missing (pages.md not on mirror), unlisted (on mirror, in neither pages.md nor archive.md), archived-in-menu (archive.md Archived rows whose file or address is named in a MENUS file), removed-but-reachable (archive.md Removed rows whose file still exists under sync-storage/sync-app), dead menu/rail links (hrefs in MENUS files and website nav that match no page file, R26). read_archive(): parses archive.md tables for address, file, status. Writes site-audit/stray-pages.md: header cites 0145 §1a, mirror commit (git -C mirror rev-parse HEAD) and date; one table per flag, rows address + file + flag + suggested settle (live, archive or remove), 'None' when empty. Answers the draft's questions: formats are in routes-check.py (pages.md first-column backticked '/path' cells, status last cell). Test tools/page-audit/test_stray_pages.py (apply session adds): fixture mirror and docs in a temp dir, one row per flag, an empty-flag 'None' case, and archive.md parsing. Follow-up: fixing/archiving the pages found is a later ticket (part 2 of #198).",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 19:57 UTC: PM task call (265-261211195507) was silent on it.",
+   "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
@@ -5093,7 +5101,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "StagingSync.php (43 KB) changes in passTable and ensure only.\n1. passTable: the key join already has COLLATE utf8mb4_unicode_ci, but the WHERE 'b.lh <> hashSql(...)' compares stg_base.lh (table collation) with an MD5/CONCAT_WS expression (connection collation): the illegal mix. Write it as b.lh COLLATE utf8mb4_unicode_ci <> (hashSql) COLLATE utf8mb4_unicode_ci. Also COLLATE both sides of 'b.tbl = $tn' in the two queries (the join and the removed-rows query).\n2. ensure: after the CREATE TABLEs, once per realm read information_schema.COLUMNS for string columns of stg_base, stg_changes, stg_conflicts, pub_journal in the staging schema; if any COLLATION_NAME is not utf8mb4_unicode_ci, run ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci (safe twice, no data change); guard with the existing $done flag.\nAnswers to the draft's questions: the existing test is tools/staging-tests/collation.php (a source check, no database); the apply session extends it in place, adding checks for the lh and tbl COLLATE forms and for the ensure guard (information_schema + CONVERT TO), keeping its current checks. No other file; the check covering mixed collations is that test, run on each build. Alarm 2061 clears on the next good nightly run (no site change). Follow-up: other StagingSync comparisons of stg_* columns with live expressions, if any fail, get their own ticket.",
-   "session": "PM task call (367-261212195346)",
+   "session": "PM task call (367-261212195912)",
    "returned": "Returned to the queue Dec 12, 04:48 UTC: PM task call (367-261212044505) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -5364,7 +5372,7 @@
    "tier": null,
    "build_brief": "Checked on the live mirror: Part 1 is already built. app/lib/Switches.php:22 registers pm_task_calls default 'off'; TaskCall::SWITCH (app/lib/TaskCall.php:83) reads it. No code change expected in Switches.php (DEFS entry only checked). app/lib/BatchRun.php: MIN_TRIES=30 and KEEP_DAYS=28, late() ends no row early, and the answer folder name is sanitised with [^A-Za-z0-9._-] to '-' (line 234 and 372), so rows 1-22 stay collectable; no change expected. Test: the apply session adds a tools/ test asserting Switches DEFS['pm_task_calls'][2]==='off' and BatchRun's name sanitising ('site:draft-603' -> 'site-draft-603'). Follow-up (not code, not this release): the PM confirms on live that ai_batches 1-22 are applied and records it on #603; setting pm_task_calls Off now is a Settings change on System Configuration -> Switches (Tier 1-2, PM; release #454 turned it on by Jason's 2026-12-09 direction), so it needs a PM decision, not a release. If both are already done, close #646 with no release.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 19:56 UTC: PM task call (646-261211195508) was silent on it.",
+   "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
@@ -5864,7 +5872,7 @@
    "tier": 3,
    "build_brief": "Lanes match G1/V12: it-manager is read-only (RETIRED_LANES already maps it to release-qa-lead), so no code sets it on a new ticket. TeamRoster.php::lane: audit tickets return release-qa-lead, not it-manager. SiteHealth.php: LANE const and laneFor fallback become release-qa-lead. TaskCall.php (reader-fault ticket, ~l.866): setLane release-qa-lead. Releases.php (before-and-after ticket, ~l.2030): UPDATE lane = 'release-qa-lead'. control-console.php: TV_WQ_LANE_AREA/lane label keep it-manager only to display old tickets; new lanes never offered. Test the apply session adds: tools/team-tests lane test that no new audit, site-health, reader-fault or before-after ticket gets it-manager, and RETIRED_LANES re-lanes old ones. Follow-ups, no site file: incidents #272, #276, #277, #278 closed with corrections recorded; the CEO brief's 0179 cite for in-tier data fixes (not found in app/lib; the Project Manager must locate the brief text or ticket it as a decision/doc change); 0180 appendix already marked superseded.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 19:56 UTC: PM task call (696-261211195502) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -5957,7 +5965,7 @@
    "tier": 3,
    "build_brief": "Tools-only (no site file; app/lib/Notify.php is read, not changed). Already live: staff sign-in+two-step (check-kit staffIn, staff-in.mjs), 1A towns (LAUNCH), plan/shop/market-buy runners. Missing: sign-in selector assertion and the promise check (0181 §2).\n1) NEW promise-check.mjs::promiseCheck({ACC,STAGING,hooks,...}): reads Notify.php KINDS keys as text (regex; notice.<kind> from Notices::KINDS), calls hooks.fire(kind) -> [{channel email|push|pulse|notice, link, words, state, target}], opens each link as guest/member/owner; fails on >=400, dashboard fallback, URL not under target, or page lacking state words. Returns [{kind,channel,link,problem}].\n2) paths.mjs::LAUNCH section: assert the sign-in selector; call promiseCheck on staging only with its own time share; findings become path problems (J01 bad link, J02 words vs state), write a 'Promise check' section to paths.md/paths.json, exit non-zero on any finding so the release is blocked. Never runs on live.\n3) Answer to draft question (staging endpoint to fire a kind): none exists today (no api/staging-promise.php; Notify::send(pdo,kind,to,about,words) and comms_route hold the data). Decided: hooks is injected; with no hooks the check reports 'waits for the staging fire endpoint', not a pass. Follow-up ticket (site, own release): a staff-only staging-only endpoint that calls Notify::send to a test account and returns the held email, Pulse row and notice with link/words/target. Not in this scope.\nTest: path-checker-tests/promise.mjs with fake hooks (good link, 404, dashboard fallback, wrong words, no hooks=waits) + README line.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 19:57 UTC: PM task call (700-261211195506) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": true,
@@ -8949,7 +8957,7 @@
    "tier": null,
    "build_brief": "Type draft-data-shape (Corrections::TYPES names the logic: DraftCheck's collect carries called signatures; a check uses them as typed).\n1. DraftCheck.php: new const SHAPE_RULE and one more RULES entry ['R7 shape', 'A value is used as its signature types it: a function returning an array or ?type is never read as a string, and null is never read as empty (check null, and use count/foreach for lists)', 'decisions/0182 §2.1, Corrections draft-data-shape'].\n2. collect: new helper calledSignatures(text, read) next to collect finds each Class::method( call in the carried files, reads app/lib/Class.php through the mirror, and stores that method's declaration line and its @return docblock line in ctx['sigs'] (capped by draft_excerpt_lines; a class that can't be read is listed as unread, not guessed).\n3. prompt: adds a SIGNATURES CALLED section (class::method, params, return type) before the files; formatWords tells the drafter to use them as typed and to put any unseen signature under PLAN as Assumes.\n4. check: new helper shapeMisuse(changes, sigs) flags NEW text that casts (string), implodes-as-scalar, trim()s or concatenates a call whose signature returns array, or tests empty() on a call that returns ?type, and returns ['questions', 'file: Class::method returns array/null, read as a string/empty'] so the draft goes back with the reason.\nTest (added by the apply session, tools/draft-tests/): shapeMisuse flags (string)Class::list() on an array return and empty() on a nullable return, passes the typed use; collect's ctx carries the signature; prompt shows it. Done-when: named on #888 with that test.\nFollow-up (not here): other task-call steps (review, apply) reading signatures.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 19:57 UTC: PM task call (888-261211195503) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -11484,7 +11492,7 @@
    "tier": 5,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 19:57 UTC: PM task call (1160-261211195502) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -11713,7 +11721,7 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
-   "late": false
+   "late": true
   },
   {
    "id": 1170,
@@ -12280,7 +12288,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "Live mirror: Dispatcher (measure mode, 3 classes fast/routine/heavy, CLASS_OF) and Scheduler (JOBS, AUTO, sync(), cron lines via CPanel) exist; #744 left toDispatcher/fromDispatcher/run-mode switch-over undone. sales_tick (Lead scores, #13) is in Scheduler::JOBS but NOT in AUTO or Dispatcher::CLASS_OF, so no dispatcher would ever run it: must be added.\n- app/scripts/scheduler_call.php (new): the one cron line (every minute, Scheduler::run('scheduler_call')): calls Dispatcher::tick for fast, then routine, then heavy in turn (heavy returns at once outside the 1-5 am window); each job's job_runs row comes from Dispatcher::start/spawn.\n- Dispatcher.php::tick,dueAt,check: add a combined sequential entry (e.g. callAll) honouring one total budget and the per-class locks; classify sales_tick as routine hourly in CLASS_OF so it runs every hour; check() also flags any JOBS job with no class.\n- Scheduler.php::toDispatcher,fromDispatcher,sync,cronLines: toDispatcher sets mode run and removes the 48 per-job lines via CPanel while saving each line's preset in job_setup for Undo; fromDispatcher restores them from that record; sync() in run mode adds only scheduler_call, never the per-job lines; add scheduler_call and sales_tick to JOBS/AUTO.\n- admin/sections.php (Scheduled tasks section near line 579): a Switch to one scheduler call button (ready only when check() shows every job ready) and its Undo, one confirmed notice.\n- app/ui/faq.md: entry (visitor view: scheduled work runs on time, no change to use).\nKill timers: jobs not ready per check() (staging_carry_tick avg 147s vs Fast 45s kill) stay off the switch or move to a longer class; decide in apply from check()'s live row.\nTests: the apply session adds tools/dispatch-tests/r3.php (sequence, sales_tick hourly, switch/undo round trip with a stub CPanel, no miss over a simulated 24 h, no per-job lines after sync). Follow-up: Preflight site:sched check, left out of this release.",
-   "session": "",
+   "session": "PM task call (1200-261212195923)",
    "returned": "Returned to the queue Dec 12, 12:32 UTC: PM task call (1200-261212123006) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -12308,7 +12316,7 @@
    "owner": "system · Project Manager",
    "release": "guard-cost-norm-1201.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "app/lib/FlowGuard.php::ticketOver,onOutcome,costNorm. Cause to confirm first from #1126's outcome records: the $0.47 trip is the ticket-cost guard (title 'calls cost past the norm') summing a multi-release ticket's calls over NORM_DAYS against 2x the kind norms; norms exclude nothing of the call itself (onOutcome's single-call path leaves its own record out of the median, ticketOver/costNorm does not), and a norm of $0.21 comes from cheap measured medians (plan/collect), so the one dear call (a $0.25 batch-sized draft, research/ai-results/site-draft-1126-r1/cost.json) is judged against the cheap kind.\n- ticketOver: measure each call against its own kind's norm computed without that call (as onOutcome does), and count only calls since the ticket's last lifted pause so a lifted guard is not re-tripped by old calls.\n- costNorm: keep the seed (TaskCall::KINDS) as the floor of a measured norm, never below it, so a cheap median cannot make a normal call look 2x over.\n- onOutcome: use the same measure for the single-call and ticket checks; ticketWhy names the call and norm used so the record shows the cause.\nTest (apply session adds, a tools test beside the others): ticketCost/ticketOver with a cheap measured norm ($0.21) and a $0.47 call stays within limit; a true outlier still trips. Follow-up: the live data check of #1126's records needs the live DB, left to the verify call.",
    "session": "",
@@ -12546,18 +12554,20 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1211-261212195509)",
-   "returned": "Returned to the queue Dec 12, 19:52 UTC: PM task call (1211-261212195010) was silent on it.",
+   "build_brief": "The kind-norm comparison (ticketOver/ticketCost, #1126 r7) is already live; what is left is lifting guard:t:1200. FlowGuard::remeasureOne lifts only pauses whose why starts 'its calls together cost'; the pause #1200 got under the old flat $0.20 norm may carry older wording, so it is never re-measured. Change remeasureOne: also treat a guard:t: pause whose why mentions a flat done-ticket norm (older 'a ticket's calls together cost' / 'norm of a done ticket' wording) as a ticket-cost pause, via one small helper isTicketCostWhy(why) used there. sweep: unchanged except it already calls TaskCall::onReady for each lifted key, so #1200's verify call starts. Record the cause as a check: the lift note already names #1211. Test (apply session adds tools/ test): a guard:t:1200 with the old-wording why and calls under 2x the kind norms is lifted by sweep and onReady is offered; one still over stays paused; a loop or single-call-cost pause is untouched. Follow-up: if the old wording differs from both, the apply session reads guard:t:1200's why on the live site (read-only) first.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:57 UTC: PM task call (1211-261212195509) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-12T19:43:21Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -12670,10 +12680,12 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Cause already fixed and recorded: #1126 r7 (f65d91a32) replaced the flat $0.20 done-ticket norm with per-kind norms (FlowGuard::costNorm, ticketCost, ticketOver); tools/guard-tests/test_kind_norms.php fails on the old code (0183 s8); guard:t:367 lifted (move 10574, 0183 s5). app/lib/FlowGuard.php::ticketOver is the only file in play: confirm it on the live mirror matches handoffs/1126-flow-r8 and change nothing further. No new code; the apply session adds no test. Follow-up: none; the PM closes on the existing evidence.",
-   "session": "PM task call (1215-261212195509)",
-   "returned": "Returned to the queue Dec 12, 19:52 UTC: PM task call (1215-261212195011) was silent on it.",
-   "help": [],
+   "build_brief": "Cause already fixed: #1126 r7 replaced the flat $0.20 done-ticket norm with per-kind norms (FlowGuard::costNorm, ticketCost, ticketOver); tools/guard-tests/test_kind_norms.php fails on the old code (0183 s8); guard:t:367 lifted (move 10574, 0183 s5). Only app/lib/FlowGuard.php is in play: ticketOver is the one function to confirm on the live mirror against handoffs/1126-flow-r8; change nothing further. The apply session adds no test; the existing test_kind_norms.php is the check. Follow-up: none; the PM closes on the existing evidence.",
+   "session": "PM task call (1215-261212200011)",
+   "returned": "Returned to the queue Dec 12, 19:57 UTC: PM task call (1215-261212195509) was silent on it.",
+   "help": [
+    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -13018,8 +13030,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Read only: app/lib/FlowGuard.php (remeasure, remeasureOne, ticketOver, costNorm, onOutcome), app/lib/TaskCall.php (KINDS). No file to change. Cause: #10's $1.68 was measured against the flat $0.20 done-ticket norm; #1126 r7 replaced it with per-kind norms (ticketOver compares with 2x the sum of the calls' kind norms) and the sweep's remeasureOne lifts guard:t:10 when within that line. Check = FlowGuard::remeasureOne, tested by tools/guard-tests/test_kind_norms.php; same cause as #367 and #372. The apply session reads #10's History, confirms the pause is lifted (or names the kind whose norm is wrong), and records 'Escalation done: ...' (0183 s7-8). Follow-up: none.",
-   "session": "PM task call (1226-261212195510)",
-   "returned": "Returned to the queue Dec 12, 19:52 UTC: PM task call (1226-261212195013) was silent on it.",
+   "session": "PM task call (1226-261212195913)",
+   "returned": "Returned to the queue Dec 12, 19:59 UTC: PM task call (1226-261212195720) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -13714,6 +13726,16 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 1215,
+    "type": "",
+    "why": "Draft check: questions — FILES names no file with its fingerprint"
+   },
+   {
+    "ticket": 1227,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: QueueDispatch::record (app/lib/QueueDispatch.php). The redraft carries their definitions from the live mirror as references (#628; Corre…"
+   },
+   {
     "ticket": 1226,
     "type": "",
     "why": "Draft check: questions — FILES names no file with its fingerprint"
@@ -13802,21 +13824,53 @@
     "ticket": 1183,
     "type": "",
     "why": "Draft check: redraft — Its PLAN assumes code it was not given: Releases::$grant (app/lib/Releases.php), Response::error (app/lib/Response.php). The redraft carries their definitions from the live mir…"
-   },
-   {
-    "ticket": 1177,
-    "type": "",
-    "why": "Draft check: questions — It asks 1 question(s): None. The join and the \"base has, live lacks\" query already keep `b.tbl`/`b.k` bare and wrap only live's side, matching the brief's target. The one vis…"
-   },
-   {
-    "ticket": 1179,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
    }
   ],
   "untyped": {
-   "count": 515,
+   "count": 506,
    "last_day": [
+    {
+     "record": 18290,
+     "ticket": 1226,
+     "kind": "incident",
+     "words": "0182: ticket #1226 · task #1226 · 2026-12-12 20:00 UTC · A fetched batch answer (Dec 12, 19:54 UTC) not applied: no fil…"
+    },
+    {
+     "record": 18283,
+     "ticket": 1215,
+     "kind": "decision",
+     "words": "Draft check: questions — FILES names no file with its fingerprint"
+    },
+    {
+     "record": 18266,
+     "ticket": 367,
+     "kind": "outcome",
+     "words": "Task call 367-261212195346: failed · nightly pass and alarm clearing not yet shown (no run since release 564 went Live;…"
+    },
+    {
+     "record": 18265,
+     "ticket": 1226,
+     "kind": "incident",
+     "words": "R6: PM task call (1226-261212195720) · task #1226 · 2026-12-12 19:59 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 18245,
+     "ticket": 1215,
+     "kind": "incident",
+     "words": "R6: PM task call (1215-261212195509) · task #1215 · 2026-12-12 19:57 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 18240,
+     "ticket": 1211,
+     "kind": "incident",
+     "words": "R6: PM task call (1211-261212195509) · task #1211 · 2026-12-12 19:57 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 18226,
+     "ticket": 1226,
+     "kind": "incident",
+     "words": "R6: PM task call (1226-261212195510) · task #1226 · 2026-12-12 19:57 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 18216,
      "ticket": 1226,
@@ -13894,48 +13948,6 @@
      "ticket": 1222,
      "kind": "decision",
      "words": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
-    },
-    {
-     "record": 18077,
-     "ticket": 1227,
-     "kind": "incident",
-     "words": "0182: PM task call (1227-261212194514) · task #1227 · 2026-12-12 19:48 UTC · its check failed or it gave no verdict: it…"
-    },
-    {
-     "record": 18075,
-     "ticket": 1211,
-     "kind": "incident",
-     "words": "R6: PM task call (1211-261212194511) · task #1211 · 2026-12-12 19:48 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18060,
-     "ticket": 1227,
-     "kind": "incident",
-     "words": "R6: PM task call (1227-261212194514) · task #1227 · 2026-12-12 19:48 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18053,
-     "ticket": 1226,
-     "kind": "incident",
-     "words": "R6: PM task call (1226-261212194514) · task #1226 · 2026-12-12 19:47 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18047,
-     "ticket": 1203,
-     "kind": "incident",
-     "words": "R6: PM task call (1203-261212194511) · task #1203 · 2026-12-12 19:47 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18046,
-     "ticket": 1215,
-     "kind": "incident",
-     "words": "R6: PM task call (1215-261212194512) · task #1215 · 2026-12-12 19:47 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18042,
-     "ticket": 1201,
-     "kind": "incident",
-     "words": "R6: PM task call (1201-261212194510) · task #1201 · 2026-12-12 19:47 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -13965,8 +13977,8 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8497,
-   "escalation": 102,
+   "agent": 8539,
+   "escalation": 103,
    "substitution": 628,
    "person": 317,
    "governance": 146
@@ -14079,8 +14091,8 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1326,
-    "escalation": 5,
+    "agent": 1368,
+    "escalation": 6,
     "substitution": 91,
     "person": 43,
     "governance": 23
@@ -14153,7 +14165,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 46,
+    "agent": 48,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14177,8 +14189,8 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7921,
-    "escalation": 47,
+    "agent": 7961,
+    "escalation": 48,
     "substitution": 443,
     "person": 155,
     "governance": 86
@@ -14740,7 +14752,7 @@
    {
     "day": "2026-12-12",
     "role": "Guard rails",
-    "agent": 46,
+    "agent": 48,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14749,8 +14761,8 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 1113,
-    "escalation": 1,
+    "agent": 1153,
+    "escalation": 2,
     "substitution": 72,
     "person": 40,
     "governance": 23
