@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T04:48:30.402Z",
+ "at": "2026-12-12T04:50:28.168Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -54,7 +54,7 @@
    "what": "S02: Email revert does not force a password reset",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-11T21:35:01Z",
+   "offered_utc": "2026-12-12T04:50:01Z",
    "at_utc": "2026-12-03T20:00:03Z"
   },
   {
@@ -78,7 +78,7 @@
    "what": "Staging's nightly full pass fails 3 nights running: illegal mix of collations at StagingSync.php:608",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-10T03:40:02Z",
+   "offered_utc": "2026-12-12T04:50:02Z",
    "at_utc": "2026-12-04T16:21:04Z"
   },
   {
@@ -86,7 +86,7 @@
    "what": "Work queue: completed work moves out, each phase shown as its own group, every table sortable",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-10T17:40:03Z",
+   "offered_utc": "2026-12-12T04:50:02Z",
    "at_utc": "2026-12-04T16:26:07Z"
   },
   {
@@ -94,7 +94,7 @@
    "what": "Staging collation done right: align the compared columns' collation (migration, safe twice) so StagingSync's index is used",
    "owner": "system · System Architect",
    "tier": 2,
-   "offered_utc": "2026-12-11T14:00:02Z",
+   "offered_utc": "2026-12-12T04:50:02Z",
    "at_utc": "2026-12-04T16:41:39Z"
   },
   {
@@ -102,7 +102,7 @@
    "what": "Queue truth (#434): its 3 Tier 4 conditions: Undo for approve, R3a never extends a Tier 5 ruling, data_reason exemption stated",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T04:45:06Z",
+   "offered_utc": "2026-12-12T04:50:02Z",
    "at_utc": "2026-12-04T16:41:39Z"
   },
   {
@@ -110,7 +110,7 @@
    "what": "A release never publishes before its Tier 4 review is recorded",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T04:45:06Z",
+   "offered_utc": "2026-12-12T04:50:02Z",
    "at_utc": "2026-12-04T16:41:39Z"
   },
   {
@@ -118,7 +118,7 @@
    "what": "Unstick task #51: Audit cron callers of Access::can() (it returns true with no staff session)",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-12T04:45:06Z",
+   "offered_utc": "2026-12-12T04:50:02Z",
    "at_utc": "2026-12-04T17:00:03Z"
   },
   {
@@ -4926,7 +4926,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T21:35:01Z",
+   "offered_utc": "2026-12-12T04:50:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5502,7 +5502,7 @@
    "expedited_why": "",
    "hold": "Still missing: a decision attached (or \"No decision applies\")",
    "design_due": [],
-   "offered_utc": "2026-12-10T03:40:02Z",
+   "offered_utc": "2026-12-12T04:50:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5535,7 +5535,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-10T17:40:03Z",
+   "offered_utc": "2026-12-12T04:50:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5558,7 +5558,9 @@
    "build_brief": "StagingSync::ensure: create stg_base with k VARCHAR(191) COLLATE utf8mb4_unicode_ci; for an existing table read k's COLLATION_NAME from information_schema.COLUMNS (each realm's staging DB) and run ALTER ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci only when it differs (safe twice; no IF NOT EXISTS in ALTER, no DELIMITER, R34). Extend the existing table-loop ALTER at ~l.74 in place; do not drop it.\nStagingSync::passTable (~l.613, 621): the live code wraps b.k in CONVERT(b.k USING utf8mb4) COLLATE ..., which blocks the (tbl,k) PK; use the bare indexed b.k (and b.tbl) on one side and put the single CONVERT/COLLATE utf8mb4_unicode_ci on the keySql() expression side only (keeps error 1253 safe per the l.608 comment). Draft r3's OLD text no longer matches live: re-read the mirror first.\nMigration 2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE on DATABASE(); skips if stg_base absent or k already unicode_ci. ensure() is the authority per realm DB (answers draft Q2).\nTest: apply session extends tools/staging-tests/collation.php: run migration twice (second a no-op), EXPLAIN of both passTable queries shows key PRIMARY. The EXPLAIN needs a staging DB, so it runs there; the draft only asserts the SQL text has no COLLATE/CONVERT on b.k. Follow-up: none.",
    "session": "",
    "returned": "Returned to the queue Dec 12, 04:48 UTC: PM task call (372-261212044504) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 372-261212044504 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+   ],
    "lane": "release-qa-lead",
    "ready": true,
    "priority": 2,
@@ -5566,7 +5568,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T14:00:02Z",
+   "offered_utc": "2026-12-12T04:50:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5597,7 +5599,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T04:45:06Z",
+   "offered_utc": "2026-12-12T04:50:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5628,7 +5630,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T04:45:06Z",
+   "offered_utc": "2026-12-12T04:50:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5659,7 +5661,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T04:45:06Z",
+   "offered_utc": "2026-12-12T04:50:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -18979,7 +18981,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -19340,8 +19342,44 @@
    }
   ],
   "untyped": {
-   "count": 1078,
+   "count": 1084,
    "last_day": [
+    {
+     "record": 16579,
+     "ticket": 829,
+     "kind": "incident",
+     "words": "0182: ticket #829 · task #829 · 2026-12-12 04:50 UTC · No activity for 13.2 hours at Confirmation (Priority 4: its stal…"
+    },
+    {
+     "record": 16578,
+     "ticket": 996,
+     "kind": "incident",
+     "words": "0182: ticket #996 · task #996 · 2026-12-12 04:50 UTC · No activity for 4.6 hours at Confirmation (Priority 2: its stall…"
+    },
+    {
+     "record": 16577,
+     "ticket": 921,
+     "kind": "incident",
+     "words": "0182: ticket #921 · task #921 · 2026-12-12 04:50 UTC · No activity for 4.6 hours at Confirmation (Priority 2: its stall…"
+    },
+    {
+     "record": 16576,
+     "ticket": 22,
+     "kind": "incident",
+     "words": "0182: ticket #22 · task #22 · 2026-12-12 04:50 UTC · No activity for 4.6 hours at Confirmation (Priority 2: its stall t…"
+    },
+    {
+     "record": 16567,
+     "ticket": 372,
+     "kind": "incident",
+     "words": "0182: PM task call (372-261212044504) · task #372 · 2026-12-12 04:48 UTC · its check failed or it gave no verdict: the …"
+    },
+    {
+     "record": 16565,
+     "ticket": 372,
+     "kind": "outcome",
+     "words": "Task call 372-261212044504: failed · the session said pass but named no zip on the ticket (queue.py release): nothing r…"
+    },
     {
      "record": 16563,
      "ticket": 367,
@@ -19425,42 +19463,6 @@
      "ticket": 1132,
      "kind": "incident",
      "words": "0182: ticket #1132 · task #1132 · 2026-12-12 04:40 UTC · No activity for 13.4 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16505,
-     "ticket": 1128,
-     "kind": "incident",
-     "words": "0182: ticket #1128 · task #1128 · 2026-12-12 04:40 UTC · No activity for 13.5 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16504,
-     "ticket": 6,
-     "kind": "incident",
-     "words": "0182: ticket #6 · task #6 · 2026-12-12 04:40 UTC · No activity for 13.2 hours at Building (Priority 3: its stall time i…"
-    },
-    {
-     "record": 16503,
-     "ticket": 1110,
-     "kind": "incident",
-     "words": "0182: ticket #1110 · task #1110 · 2026-12-12 04:40 UTC · No activity for 13.5 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16502,
-     "ticket": 1109,
-     "kind": "incident",
-     "words": "0182: ticket #1109 · task #1109 · 2026-12-12 04:40 UTC · No activity for 13.5 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16498,
-     "ticket": 1076,
-     "kind": "incident",
-     "words": "0182: ticket #1076 · task #1076 · 2026-12-12 04:30 UTC · No activity for 13.4 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 16497,
-     "ticket": 1074,
-     "kind": "incident",
-     "words": "0182: ticket #1074 · task #1074 · 2026-12-12 04:30 UTC · No activity for 13.4 hours at Building (Priority 4: its stall …"
     }
    ]
   },
@@ -19488,7 +19490,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7562,
+   "agent": 7574,
    "escalation": 97,
    "substitution": 558,
    "person": 282,
@@ -19602,7 +19604,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 391,
+    "agent": 403,
     "escalation": 0,
     "substitution": 21,
     "person": 8,
@@ -19692,7 +19694,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7199,
+    "agent": 7211,
     "escalation": 46,
     "substitution": 389,
     "person": 123,
@@ -20246,7 +20248,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 391,
+    "agent": 403,
     "escalation": 0,
     "substitution": 18,
     "person": 8,
