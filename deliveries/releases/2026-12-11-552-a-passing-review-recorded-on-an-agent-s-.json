@@ -1,0 +1,41 @@
+{
+    "id": 552,
+    "title": "A passing review recorded on an agent's release publishes it as the system, and #545 (held, refused for want of a staff session) is looked at again",
+    "why": "Ticket #1136, release 9 (the CEO, 2026-12-12: proving tickets reach Done on live by agents). With r8 live, #545 (ticket #224) had both reviews (moves 10039, 10049), and Releases::agentReviewed ran at 01:42:16 UTC from TaskCall::onRecord, the review record's event (R38). It cleared the hold and called autoPublish, but that runs in the web request that applied the queue move, with no staff session, so publish() refused it: 'Sign in with your staff login first.' The release went back to On staging with its hold gone, and nothing looks at it again.",
+    "proposals": "",
+    "zip": "publish-grant-1136-r9.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/migrations/2026-12-12_rehold_545.sql": {
+            "sha": "cbbede723ae73ebceecd3b779e854474b7707bb88f2769606e87c09d61653998",
+            "size": 1059,
+            "live_was": null
+        },
+        "app/lib/Releases.php": {
+            "sha": "e1bdac50babaf0c2863625795114ddf0698c2bd0a35cf99dd07c5b032d72cdaf",
+            "size": 197492,
+            "live_was": "9bcd9aa437f2e2ca12a607ed3f75ed7a2d442b151b94b114f1f67e98931d49a9"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-12_rehold_545.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T02:26:32+00:00",
+            "by": 0,
+            "msg": "Uploaded publish-grant-1136-r9.zip: 2 files."
+        }
+    ]
+}
