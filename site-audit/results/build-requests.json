@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T05:15:29.868Z",
+ "at": "2026-12-12T05:20:27.343Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -98,19 +98,11 @@
    "at_utc": "2026-12-04T16:41:39Z"
   },
   {
-   "id": 373,
-   "what": "Queue truth (#434): its 3 Tier 4 conditions: Undo for approve, R3a never extends a Tier 5 ruling, data_reason exemption stated",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-12T05:15:02Z",
-   "at_utc": "2026-12-04T16:41:39Z"
-  },
-  {
    "id": 374,
    "what": "A release never publishes before its Tier 4 review is recorded",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T05:15:02Z",
+   "offered_utc": "2026-12-12T05:20:03Z",
    "at_utc": "2026-12-04T16:41:39Z"
   },
   {
@@ -118,7 +110,7 @@
    "what": "Unstick task #51: Audit cron callers of Access::can() (it returns true with no staff session)",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-12T05:15:02Z",
+   "offered_utc": "2026-12-12T05:20:03Z",
    "at_utc": "2026-12-04T17:00:03Z"
   },
   {
@@ -138,12 +130,28 @@
    "at_utc": "2026-12-10T08:26:38Z"
   },
   {
+   "id": 698,
+   "what": "The Control Board shows the gauges from the last good gauges.json, with its age, and names a failed read",
+   "owner": "system · System Architect",
+   "tier": 2,
+   "offered_utc": "2026-12-12T04:10:01Z",
+   "at_utc": "2026-12-10T08:26:39Z"
+  },
+  {
    "id": 700,
    "what": "The path checker signs in, covers the new launch paths and checks every outbound message",
    "owner": "system · System Architect",
    "tier": 3,
    "offered_utc": "2026-12-11T20:05:01Z",
    "at_utc": "2026-12-10T08:26:39Z"
+  },
+  {
+   "id": 708,
+   "what": "Delivery records read live within minutes of each sync, so faq.md releases aren't blocked",
+   "owner": "system · System Architect",
+   "tier": 3,
+   "offered_utc": "2026-12-12T05:20:03Z",
+   "at_utc": "2026-12-10T08:26:41Z"
   },
   {
    "id": 903,
@@ -5575,17 +5583,17 @@
    "stage": "building",
    "tier": null,
    "build_brief": "PmCommand::approve: record line says approval covers only the named plan and chain, never a Tier 5 ruling or later new setting (R3a). New PmCommand::unapprove beside approve: refused at Tier 5, past Planning, or once acted_at is set; else approved_at NULL, approved_by '', record 'Approval undone by <who>' via QueueDispatch::record, then onEvent. PmCommand::approved: parent's approval never satisfies a ticket with tierOf>=5; only its own Founder-answered Brief row. ApprovalMatrix ticket.plan row: record column notes approve is undoable until Building and R3a never extends Tier 5; no no_undo flag. ReleaseKind: new const ROW_CHANGING_VERBS=['UPDATE','DELETE'] placed beside writes (leave the KINDS line 20 untouched; it occurs once, so no OLD block needs it), used by changesRows; docblock states INSERT/REPLACE are exempt from data_reason. Draft's question answered: TeamRunner territories data sql includes UPDATE/DELETE, so writes() returns them and changesRows behaviour is unchanged. Apply session adds tests: tools/pm-command/pm_command_test.php (unapprove cases, Tier 5 parent refusal) and tools/approval-matrix-tests/matrix.php (plan row note). Follow-up: Release & QA recheck is the PM's.",
-   "session": "",
+   "session": "PM task call (373-261212052002)",
    "returned": "Returned to the queue Dec 11, 15:03 UTC: PM task call (373-261211150018) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T05:15:02Z",
+   "offered_utc": "",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5616,7 +5624,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T05:15:02Z",
+   "offered_utc": "2026-12-12T05:20:03Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5647,7 +5655,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T05:15:02Z",
+   "offered_utc": "2026-12-12T05:20:03Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6469,11 +6477,11 @@
    "stage": "building",
    "tier": 2,
    "build_brief": "Live mirror already keeps gauges:last (a month) and shows 'made <time>' plus '(the last good copy: <error>)' in tv_cb_deliver; the gap is the no-copy case: runtime()/development() give _none rows whose score is setupPct of all-false = 0, so every dial draws 0%.\nControlGauges::runtime,development: for _none rows (no config read, no last good copy) set score=null, k='none', stage kept neutral, so nothing computes a 0%.\nControlGauges::source: also return age_s (now - read_at, and at-based age of the file) for the kept copy.\nControlGauges::config: keep the failure's cause in 'error' on both paths (curl missing, GitHub didn't answer, file unreadable, too big); no behaviour change otherwise.\ncontrol-console.php::tv_cb_deliver: failed read with a kept copy -> data-tv-status=warn 'Showing the last good gauges, made <age> ago: <cause>'; failed read, no copy -> data-tv-status=bad 'Gauges not read: <cause>', and cards say 'no reading' (not 0%); healthy keeps today's line plus its age.\ncontrol-console.php::tv_cb_gauge_card: score null renders the empty grey dial with 'not read', never '0 percent'.\nSame for the development view's source line if it uses tv_cb_deliver's pattern (check in the draft; leave out if separate: follow-up).\nTests (apply session adds tools/control-board-tests/gauges-last-good.php): (1) good read then failed read -> board html has the last good values, its age and the cause; (2) failed read with no copy -> warning naming the cause, no '0 percent' in any card. Then byte-check the live board after release.\nFollow-up: Work-queue/Pulse gauges that read gauges.json (GaugeTasks) are out of scope.",
-   "session": "PM task call (698-261212051503)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 05:20 UTC: PM task call (698-261212051503) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -6788,17 +6796,19 @@
    "stage": "building",
    "tier": 3,
    "build_brief": "Answer to the draft's question: the record is deliveries/<zip stem>.json (zip name WITHOUT '.zip', e.g. deliveries/0175-paused.json); top-level keys zip, built_on, recorded, note, status (pending|partial|live), live_in (string), files = map path -> {sha256, live:bool} (a map, never a list; see deliveries.py lines 39, 98-106). Strip a trailing '.zip' from zip_name before building the path; a missing record is a no-op.\nDocsRepo::saveDelivery (new, beside saveRecord): accepts only deliveries/<stem>.json (flat, no '..'), reuses putFile.\nReleaseWatch::check: in the no-mismatch branch (all files compared, none skipped/unread, not staging) call new private markDelivery after the 'checked' state is saved.\nReleaseWatch::markDelivery (new, beside check): read the record fresh via DocsRepo::now; if status is not 'live', set every files[path].live=true, status 'live', live_in 'Release #<id> (byte-checked by the site, sync <sha7>)'; save via saveDelivery. Best effort: errors are error_log'd and noted, never block the check; deliveries.py verify stays the backstop and must accept a record already live (it skips status live).\nOnly files whose sha256 matches the byte-checked file may be marked live; a record listing a file the check did not compare stays unchanged.\nTest (apply session adds, under tools/): a PHP/py test with a fake record in the shape above: all-ok marks live; skipped/unread/staging/missing record/already-live leave it unchanged; saveDelivery rejects subfolders and '..'. faq.md: no visitor-facing change. Follow-up: none.",
-   "session": "PM task call (708-261212051504)",
-   "returned": "Returned to the queue Dec 11, 15:27 UTC: PM task call (708-261211152504) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 05:18 UTC: PM task call (708-261212051504) was silent on it.",
+   "help": [
+    "Help request: task call 708-261212051504 ended (refused) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T04:10:01Z",
+   "offered_utc": "2026-12-12T05:20:03Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -19328,8 +19338,32 @@
    }
   ],
   "untyped": {
-   "count": 1088,
+   "count": 1092,
    "last_day": [
+    {
+     "record": 16655,
+     "ticket": 698,
+     "kind": "incident",
+     "words": "R6: PM task call (698-261212051503) · task #698 · 2026-12-12 05:20 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 16644,
+     "ticket": 708,
+     "kind": "incident",
+     "words": "0182: PM task call (708-261212051504) · task #708 · 2026-12-12 05:18 UTC · refused the task: held: \"it touches the pipe…"
+    },
+    {
+     "record": 16643,
+     "ticket": 708,
+     "kind": "outcome",
+     "words": "Task call 708-261212051504: refused · held: \"it touches the pipeline and the end-to-end chain test failed (php tools/ba…"
+    },
+    {
+     "record": 16642,
+     "ticket": 708,
+     "kind": "incident",
+     "words": "R6: PM task call (708-261212051504) · task #708 · 2026-12-12 05:18 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 16626,
      "ticket": 1135,
@@ -19425,30 +19459,6 @@
      "ticket": 372,
      "kind": "outcome",
      "words": "Task call 372-261212044504: failed · the session said pass but named no zip on the ticket (queue.py release): nothing r…"
-    },
-    {
-     "record": 16563,
-     "ticket": 367,
-     "kind": "incident",
-     "words": "0182: PM task call (367-261212044505) · task #367 · 2026-12-12 04:48 UTC · refused the task: held: send.py refused the …"
-    },
-    {
-     "record": 16560,
-     "ticket": 370,
-     "kind": "incident",
-     "words": "0182: PM task call (370-261212044503) · task #370 · 2026-12-12 04:48 UTC · its check failed or it gave no verdict: the …"
-    },
-    {
-     "record": 16559,
-     "ticket": 370,
-     "kind": "outcome",
-     "words": "Task call 370-261212044503: failed · the live mirror already holds the Done, groups and sorting code, so no zip was sen…"
-    },
-    {
-     "record": 16558,
-     "ticket": 372,
-     "kind": "incident",
-     "words": "R6: PM task call (372-261212044504) · task #372 · 2026-12-12 04:48 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -19476,10 +19486,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7609,
+   "agent": 7618,
    "escalation": 97,
-   "substitution": 559,
-   "person": 282,
+   "substitution": 560,
+   "person": 283,
    "governance": 126
   },
   "agent_share": 0.921,
@@ -19590,10 +19600,10 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 438,
+    "agent": 447,
     "escalation": 0,
-    "substitution": 22,
-    "person": 8,
+    "substitution": 23,
+    "person": 9,
     "governance": 3
    }
   ],
@@ -19680,10 +19690,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7246,
+    "agent": 7255,
     "escalation": 46,
-    "substitution": 390,
-    "person": 123,
+    "substitution": 391,
+    "person": 124,
     "governance": 66
    },
    {
@@ -20234,10 +20244,10 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 438,
+    "agent": 447,
     "escalation": 0,
-    "substitution": 19,
-    "person": 8,
+    "substitution": 20,
+    "person": 9,
     "governance": 3
    },
    {
@@ -20260,6 +20270,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1136,
+    "at_utc": "2026-12-12T05:20:14Z",
+    "who": "Session (session_01CXLi5hmsGv1VRFUid26ED4)",
+    "step": "release",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1136,
     "at_utc": "2026-12-12T05:09:40Z",
@@ -20427,13 +20444,6 @@
     "who": "Build session · #1136 r4 (session_01CXLi5kx5GwWNJFGkkXKxsZ)",
     "step": "result",
     "role": "Customer Service Manager"
-   },
-   {
-    "ticket": 10,
-    "at_utc": "2026-12-11T21:45:06Z",
-    "who": "Build session · #1136 r4 (session_01CXLi5kx5GwWNJFGkkXKxsZ)",
-    "step": "result",
-    "role": "System Architect"
    }
   ]
  }
