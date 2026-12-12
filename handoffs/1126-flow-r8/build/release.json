@@ -1,0 +1,25 @@
+{
+ "title": "Guard-rail pauses are re-measured when a call would start, on a release's Live event and on the queue's drain, not only after a call ends",
+ "why": "Ticket #1126, release 8, under the Founder's Tier 5 Yes (move 10574: \"lets the guard's sweep lift the pauses that no longer exceed it\"), r8 asked by the CEO. Live harm: release #589 (r7) went live and byte-checked at 18:32 UTC, but a live read at 18:42 (live-read run 49011561767) still showed guard:t:1200, 1216, 1126, 379, 372, 370, 367, 237, 13 and 10, and no PM task call had started since 17:52. FlowGuard::sweep runs only on a PM task call's outcome (TaskCall::onRecord), and TaskCall::start refuses the paused tickets through FlowGuard::pausedWhy, which lifts only on a closed cause: the calls that would sweep were held by the pauses the sweep lifts. No admin page or endpoint calls sweep.",
+ "ticket": 1126,
+ "more": "",
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "FlowGuard::pausedWhy re-measures a ticket-cost pause (guard:t:*, \"its calls together cost …\") before it refuses a start: one no longer over 2x its calls' kind norms is lifted there, recorded on the ticket, its cause and #1211, and the start goes on. The per-key re-measure is FlowGuard::remeasureOne, which remeasure (sweep) now uses too; its words and records are r7's.",
+   "source": "move 10574; #1126 r7 (release #589); R38"
+  },
+  {
+   "what": "ReleaseWatch::onLive (a release's Live event, live only, before its once-per-release check) runs FlowGuard::sweep($pdo, false); QueueDispatch::drain (queue_drain_tick, the backstop) runs it first and lists what it lifted. Each inside try, never breaking its caller. sweep's new $measures (default true) keeps FlowMeasures::watch on a call's outcome only, so the Live event and the drain lift guards and never re-time the stage and condition measures (the e2e chain's flow r4 caught that).",
+   "source": "the CEO's r8 brief on #1126; R38 (the event, the drain only as the fallback)"
+  }
+ ],
+ "data_reason": "",
+ "checks": {
+  "unit": "tools/guard-tests/test_guard_sweep_r8.php <app>: 17/17 on the build (the pause lifts #1200 at its start and records it once on #1211, offers no call itself; a still-over, a per-call and a loop pause still refuse; a closed cause still lifts; sweep(false) leaves FlowMeasures alone, sweep() still watches; onLive sweeps on live only before its once-per-release return, inside a try; the drain sweeps before the Delayed resume; TaskCall's outcome sweep stays). 12 fail against live's copies. tools/guard-tests/test_kind_norms.php: all pass.",
+  "unchanged": "lift, trip, loop, money, onOutcome and the per-call check; TaskCall.php is not in this release.",
+  "e2e": "tools/batch-tests/e2e_chain_test.php on a local MariaDB: 33/34 steps on the build, the same as on live's own copies (flow r3's ApiBalance console-reading checks fail on both: pre-existing, not this release)."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes (the Work queue's guard rails). Way back: Roll back (the previous copies of the three files); a lifted pause is re-tripped by onOutcome on the ticket's next call if it is over again. This release's own Live event runs the new sweep, so the ten pauses are re-measured within seconds of it going live."
+}
