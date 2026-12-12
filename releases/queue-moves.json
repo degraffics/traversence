@@ -4,17 +4,6 @@
    "session": "PM task call (51-261212092504)",
    "id": 51,
    "record": {
-    "kind": "result",
-    "body": "Both reviews recorded: pass (design-reviewer, CFO)",
-    "role": "PM task call"
-   },
-   "n": 10316,
-   "at": "2026-12-12T09:26:28Z"
-  },
-  {
-   "session": "PM task call (51-261212092504)",
-   "id": 51,
-   "record": {
     "kind": "end",
     "body": "Release #570 reviewed as Design reviewer and CFO: both pass",
     "role": "PM task call",
@@ -4287,7 +4276,15 @@
    },
    "n": 10715,
    "at": "2026-12-12T19:46:44Z"
+  },
+  {
+   "session": "PM task call (1213-261212194512)",
+   "id": 1213,
+   "scope": "app/lib/FlowGuard.php::remeasureOne,ticketOver,ticketCost,onOutcome",
+   "build_brief": "Cause: #372's pause (guard:t:372, 'its calls together cost $2.13, more than 2\u00d7 the $0.20 norm') is the flat done-ticket norm that #1126 r7 replaced with per-kind norms (FlowGuard::costNorm: measured median per done call, else TaskCall::KINDS seed). Live mirror shows remeasureOne() lifts such a pause only when ticketOver() is no longer over; #372's heavy verify/apply calls (7.50/2.50 seeds) may still exceed 2\u00d7 the summed kind norms, so the pause stays. Change, all in FlowGuard.php: ticketOver counts only calls since the pause's last lift or the ticket's current stage (as loop() does with 'Guard rail lifted'), so earlier-stage spend already ruled on isn't recounted; remeasureOne lifts the pause with a 'Guard rail lifted' decision record and returns true when the re-measured total is within limit, and its 'Escalation done: \u2026' note goes on #372 and #1213 (0183 \u00a77); onOutcome's per-call test keeps its own-call-excluded median. ticketCost stays pure (calls, norms, x). Test (apply session adds, tools/guard-tests): a case with #372-shaped outcomes ($2.13 over 6 calls of mixed verify/apply kinds, flat $0.20) that fails on the old code (still over) and passes on the fix (lifted); plus a case where a real runaway still trips. Follow-up: staging_scope_tick/jobWait cost for #372 is its own ticket.",
+   "n": 10716,
+   "at": "2026-12-12T19:46:46Z"
   }
  ],
- "last_n": 10715
+ "last_n": 10716
 }
