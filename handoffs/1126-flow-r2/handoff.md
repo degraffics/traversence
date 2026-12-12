@@ -67,3 +67,33 @@ moves 10329 and 10332 on #1126; this session's start record is move 10352.
 - Removing a function nothing calls any more is still a drop to the zip check (R3). Keep it, or record its Prior Ruling Check first.
 - A release that changes `Releases.php` waits for any other in-flight release on that file (#379's `access-cron-379.zip`) to go live
   and sync, then rebuilds on it.
+
+## The CEO's directions received 10:41–11:06 UTC (for r3 and after; each recorded on #1126)
+- **(a) unblocked (10:41).** Record Jason's console reading of about 10:15 UTC by migration, with `data_reason` and an Undo:
+  - promotional credit $24.63 of $100, expiring 2026-12-27 14:12 UTC;
+  - purchased credit $12.92;
+  - auto-reload off.
+
+  Subtract the logged spend since that reading. Add a reading field so Jason can enter a new one in seconds. No admin key. The floor is
+  a setting with a default of $2. No earmarks until Jason names one.
+- **Earmarks (10:44).** Earmarks are the allocations the system already knows: `ai_month_usd`, BatchRun's cap, and the per-service
+  budgets under 0163. Show them against the real balance on Operations. If together they exceed the balance, a guard-rail ticket goes to
+  the CFO lane, and the balance is spent by priority. Kind groups also use scope (`in_scope` and the plan); `groupKey` already does.
+  No ticket starts without its scope, goal, Done when and decisions.
+- **The checks (10:44–10:59).** These are the four stages:
+  - **Pre-stage, at send.** The zip holds only `in_scope` files, the Done-when tests pass on live, and the chain test and zip check
+    pass. A failure goes back to the same apply call.
+  - **BEFORE, on staging.** It records "what was" and "what should be" (scope, the Done-when expectations, no harm), stored with the
+    release.
+  - **Live.**
+  - **AFTER, on live confirmation.** It runs at once against exactly the BEFORE's stored expectations and feeds site-audit. The
+    staging look is never counted as the AFTER.
+
+  Chain cases are needed for an out-of-scope file and for a failing Done-when, both caught pre-stage.
+- **The governing principle (11:06).** Ticket, agent and gate are independent layers:
+  1. A ticket's terms lock at its Plan gate; only the plan's owner changes them.
+  2. Only code moves a stage, and only on a passed gate; a queue move can't set a stage.
+  3. Set, build, review and verify are always different calls.
+  4. A gate failure leads only to rework or to "Escalation done: …".
+
+  Add a chain case for each.
