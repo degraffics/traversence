@@ -257,6 +257,31 @@ def _records(docs, fetch=True):
                 pass
     return out
 
+TASK_CALL = re.compile(r'^PM task call \((\d+)-\d{12}\)$')
+
+
+def same_ticket(theirs, mine):
+    """Pure (#1136 r12): two task calls on the same ticket are one chain of work, so an earlier call's claims never block the next
+    call's resend (#222's call 222-261212044305 kept its claims on revert.php until 08:45 after it ended)."""
+    a, b = TASK_CALL.match(theirs or ''), TASK_CALL.match(mine or '')
+    return bool(a and b and a.group(1) == b.group(1))
+
+
+def _withdrawn(docs, zipname):
+    """The release record (docs/deliveries/releases/) says this zip was withdrawn and no later record of it went live (as
+    deliveries.released_withdrawn reads them; move 668)."""
+    import glob
+    seen = []
+    for p in glob.glob(os.path.join(docs, 'deliveries', 'releases', '*.json')):
+        try:
+            r = json.load(open(p))
+            if isinstance(r, dict) and r.get('zip') == zipname and r.get('state') in ('live', 'withdrawn'):
+                seen.append((int(r.get('id') or -1), r['state']))
+        except (OSError, ValueError, TypeError):
+            continue
+    return bool(seen) and max(seen)[1] == 'withdrawn'
+
+
 def others_pending(docs, zpath, allowed, session=None, claims=None, fetch=True):
     """Other releases, not live yet, that carry a file this zip carries: [(name, files, where)].
 
@@ -269,6 +294,9 @@ def others_pending(docs, zpath, allowed, session=None, claims=None, fetch=True):
     me = os.path.splitext(os.path.basename(zpath))[0]
     recs = _records(docs, fetch)
     done = {n for n, d, w in recs if d.get('status') in ('live', 'replaced', 'withdrawn') and w in ('this copy', 'origin/main')}
+    # #1136 r12 (#222's rework, call 222-261212044305): a release its record says was withdrawn is never in flight again (move 668,
+    # 0161 §6), even while its delivery record still says pending because deliveries.py verify hasn't run since
+    done |= {n for n, d, w in recs if d.get('status') == 'pending' and _withdrawn(docs, d.get('zip') or n + '.zip')}
     found = {}
     for name, d, where in recs:
         if name == me or name in allowed or name in done or d.get('status') != 'pending':
@@ -286,7 +314,7 @@ def others_pending(docs, zpath, allowed, session=None, claims=None, fetch=True):
     session = session or checkout.my_session()
     for c in checkout.active(claims):
         rel = os.path.splitext(c.get('release') or '')[0]
-        if not rel or rel == me or rel in allowed or rel in done or c.get('session') == session or c['path'] not in mine:
+        if not rel or rel == me or rel in allowed or rel in done or c.get('session') == session or same_ticket(c.get('session'), session) or c['path'] not in mine:
             continue
         f = found.setdefault(rel, [set(), []]); f[0].add(c['path'])
         w = 'claimed by ' + c['session']

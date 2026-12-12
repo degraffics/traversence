@@ -88,6 +88,15 @@ def seeded(docs=DOCS):
     return out
 
 
+def site_apply(i, env=None):
+    """#1136 r12 (#367's rework, call 367-261212044505): this process is the site's own apply call on ticket i (pm-task.yml sets
+    KIND and TICKET from the site's dispatch). The site starts an apply only at Building, so a stage main's list still shows
+    from before (its export is asked on the move and lands a minute or two later) never refuses it."""
+    env = os.environ if env is None else env
+    t = str(env.get('TICKET') or '').strip().lstrip('#')
+    return env.get('KIND') == 'apply' and env.get('GITHUB_ACTIONS') == 'true' and t.isdigit() and int(t) == i
+
+
 def resolve(v, docs=DOCS, ids_only=False):
     """(id or None, pending title or '', why refused or ''). An id must be listed and open; a title resolves to its listed id,
     or passes as pending (queue.py new, not listed yet) unless ids_only."""
@@ -103,7 +112,7 @@ def resolve(v, docs=DOCS, ids_only=False):
             return None, '', 'the site\'s list of tickets (%s) isn\'t in this checkout: fetch main and try again.' % LIST
         if i not in lst:
             return None, '', 'ticket #%d isn\'t open on the Work queue. %s' % (i, NO)
-        if lst[i]['stage'] not in OPEN and not (lst[i]['stage'] == '' and lst[i]['ticket'] == 'work'):
+        if lst[i]['stage'] not in OPEN and not (lst[i]['stage'] == '' and lst[i]['ticket'] == 'work') and not site_apply(i):
             return None, '', 'ticket #%d is at %s: work goes on a ticket at Planning, Building or Implementation. %s' % (i, lst[i]['stage'] or 'no stage', NO)
         return i, '', ''
     if ids_only:

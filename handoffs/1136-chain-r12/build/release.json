@@ -1,0 +1,27 @@
+{
+ "title": "A failed verify the live release already meets is answered by a test landed on main, and every apply of a rework carries what the verify found",
+ "why": "Ticket #1136, release 12 (the CEO, 2026-12-12: every proving ticket reaches Done on live, by agents). After r11, the rework calls on #370 (370-261212044503) and #372 (372-261212044504) found their live releases (#506, #530) already right: the verify had failed only on parts it could not see. The brief gave them no way to answer with evidence, so #370 left a test on a branch and #372 said pass with no zip, and both failed. A later apply on the same ticket would have lost the rework's words (reworkOf is once only). #13's call 13-261212045502 edited the live mirror in place, so its send saw no change. #222's and #367's refusals were send.py's (fixed in tools/ on main, same PR).",
+ "ticket": 1136,
+ "replaces": [],
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "The rework brief of a failed verify says how to answer when the live release already makes the Done when true: no site change and no zip, a test under tools/ committed on the call's own branch (pm-task-<call>), RESULT: pass — evidence. Every apply call while the ticket stays at Building on that rework carries the verify's words (verifyRework), not only the first.",
+   "where": "app/lib/TaskCall.php (verifyRework, start, briefFrom)"
+  },
+  {
+   "what": "When that test lands on main (land.py --from-call; outcome.py's 'landed on main with no site release'), it is the live release's evidence: recorded as 'Landed on main: <commit> — evidence for its live release <zip>', the release named again, the ticket back to Confirmation, and a verify call whose brief runs the test (evidenceOf).",
+   "where": "app/lib/TaskCall.php (landed, evidenceOf, start, briefFrom)"
+  },
+  {
+   "what": "An apply or verify brief says never to edit the live mirror in place: copy the file to build/<its site path> and change the copy.",
+   "where": "app/lib/TaskCall.php (briefFrom)"
+  }
+ ],
+ "checks": {
+  "e2e": "tools/batch-tests/e2e_chain_test.php, new step 'chain r12' (#370's rework brief and evidence path, #13's mirror line, #372's second apply still the rework, a landed test back to Confirmation with a verify that runs it, and send.py's #222/#367/#13 cases in tools/page-audit/test_r12_sends.py). Live copy (Sync 2026-12-12 05:16 UTC, 4d8ebec): 21/22, 4 checks fail (every chain r12 PHP case). This build: 22/22.",
+  "php": "php -l clean; nothing past PHP 8.0."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes. Once live, the session records 'Escalation done' on #370, #372, #367, #222 and #13 (their obstacles cleared), so each next call starts by itself."
+}
