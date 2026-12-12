@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5mAMD7Z36kpu4dXUiA)",
-   "id": 1200,
-   "level": "critical",
-   "n": 10381,
-   "at": "2026-12-12T12:06:58Z"
-  },
-  {
    "session": "Session (session_01CXLi5mHNdXy2b8WTkhwETY)",
    "id": 1126,
    "record": {
@@ -4285,7 +4278,18 @@
    "build_brief": "Already live (#1126 r7/r8, #589): ticketOver/ticketCost judge a ticket's calls against 2x the sum of its kinds' norms; remeasureOne lifts only pauses whose why starts 'its calls together cost'. Gap: a guard:t:1200 pause from onOutcome's single-call branch ('a X call cost $.., more than 2x its kind's norm') is never re-measured, so sweep never lifts it and #1200's verify call stays paused.\napp/lib/FlowGuard.php::remeasureOne \u2014 also accept single-call whys: parse '(call <id>)', find it in outcomes(), compare its cost to x * median of the kind's OTHER done calls (costNorm fallback); lift via the same lift/record/onReady path when no longer over.\napp/lib/FlowGuard.php::onOutcome \u2014 extract the single-call comparison into a pure helper callOver, used by onOutcome and remeasureOne so trip and lift agree.\napp/lib/FlowGuard.php::remeasure \u2014 contract unchanged; sweep already calls it and offers the next call.\nFollow-up (out of scope): a recorded check that a flat norm never judges a multi-release ticket (0183 \u00a78).\nTests: the apply session adds cases to tools/guard-tests/test_guard_sweep_r8.php (single-call pause lifted when norm moved; stays when still over; ticket-total pause unchanged). Live: FlowGuard::sweep lifts guard:t:1200 and #1200's verify call starts.",
    "n": 10780,
    "at": "2026-12-12T19:52:14Z"
+  },
+  {
+   "session": "PM task call (1227-261212195013)",
+   "id": 1227,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 1227-261212195013: done \u00b7 scope app/lib/FlowGuard.php and a build brief are recorded on #1227 (cost floor in ticketCost, ticketOver counting only calls since the last lifted pause, remeasure lifting #13's pause, clearer ticketWhy) (cost $0.19) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018556335",
+    "role": "PM task call"
+   },
+   "n": 10781,
+   "at": "2026-12-12T19:52:16Z"
   }
  ],
- "last_n": 10780
+ "last_n": 10781
 }
