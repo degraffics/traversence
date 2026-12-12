@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5mAMD7Z36kpu4dXUiA)",
-   "id": 1126,
-   "record": {
-    "kind": "start",
-    "body": "Builder (session_01CXLi5mAMD7Z36kpu4dXUiA, on the CEO's call, Founder ruling move 10376 and the CEO's correction ~11:53 UTC): a ticket entering Critical, whoever sets it, is taken by the PM and its first call starts at once. Cause found for #1200: the critical move at 11:48:24 dispatched, but its scope call was refused by TaskCall::start's proving-set check (#1200 was added to releases/proving-set.json at 11:48:34, ten seconds later, and the site reads the file through a 10-minute cache); the refusal wasn't written anywhere and the drain re-checks a held Planning ticket only after 60 minutes. Build: critical-now-1126.zip (QueueDispatch, QueueTruth, TaskCall) and pm-task.yml's gate.",
-    "role": ""
-   },
-   "n": 10378,
-   "at": "2026-12-12T11:53:04Z"
-  },
-  {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 1126,
    "record": {
@@ -4291,7 +4280,15 @@
    },
    "n": 10777,
    "at": "2026-12-12T19:52:05Z"
+  },
+  {
+   "session": "PM task call (1226-261212195013)",
+   "id": 1226,
+   "scope": "app/lib/FlowGuard.php",
+   "build_brief": "Read only: app/lib/FlowGuard.php (remeasure, remeasureOne, ticketOver, costNorm, onOutcome), app/lib/TaskCall.php (KINDS). No file to change. Cause: #10's $1.68 was measured against the flat $0.20 done-ticket norm; #1126 r7 replaced it with per-kind norms (ticketOver compares with 2x the sum of the calls' kind norms) and the sweep's remeasureOne lifts guard:t:10 when within that line. Check = FlowGuard::remeasureOne, tested by tools/guard-tests/test_kind_norms.php; same cause as #367 and #372. The apply session reads #10's History, confirms the pause is lifted (or names the kind whose norm is wrong), and records 'Escalation done: ...' (0183 s7-8). Follow-up: none.",
+   "n": 10778,
+   "at": "2026-12-12T19:52:08Z"
   }
  ],
- "last_n": 10777
+ "last_n": 10778
 }
