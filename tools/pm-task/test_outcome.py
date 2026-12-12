@@ -193,6 +193,12 @@ class ToolsOnly(unittest.TestCase):
         self.assertEqual(st, 'done'); self.assertTrue(line.endswith('landed on main with no site release (%s)' % self.SHA))
         st, line = o.truth('apply', 'done', 'tests pass', '', '', 'the branch changes app/x.php, outside tools/ and .github/', '')
         self.assertEqual(st, 'failed'); self.assertIn('named no zip on the ticket', line)
+        # call 10-261212071225: a branch that lost the race to main says why, still read as not on main (TaskCall::NOT_ON_MAIN)
+        race = 'the PR for branch pm-task-10-261212071225 could not be opened (x); merging it into main directly was refused: main kept moving (8 tries)'
+        st, line = o.truth('apply', 'done', 'tests pass', '', '', race, '')
+        self.assertEqual(st, 'failed'); self.assertIn('named no zip on the ticket and its branch did not land on main: ' + race, line)
+        st, line = o.truth('apply', 'done', 'tests pass', '', '', 'no zip named on the ticket', '')
+        self.assertNotIn('did not land', line)
         self.assertEqual(o.truth('apply', 'failed', 'x', '', '', self.WHY, self.SHA), ('failed', 'x'))
         self.assertEqual(o.truth('verify', 'done', 'x', '', '', self.WHY, self.SHA), ('done', 'x'))
         st, line = o.truth('apply', 'done', 'ok', 'v.zip', 'abc123', '', self.SHA)   # a zip named: the release path, as before

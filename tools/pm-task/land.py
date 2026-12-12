@@ -27,6 +27,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 INBOX = 'releases/inbox/'
 README = 'deliveries/README.md'
 TRIES = 3          # rebuild-and-merge rounds before refusing (main moving faster than a merge is a refusal with why, not a loop)
+# A direct push to main that lost the race to another push (main moved between fetch and push) is tried again after a short,
+# growing, jittered pause: main takes a queue move every minute or so, and three tries back to back all lost it (call
+# 10-261212071225, 07:14 UTC: "main kept moving (3 tries)"; #370's 370-261212070721 the same), failing finished work (R38: backed off).
+RACE_TRIES = 8
+pause = time.sleep  # tests replace it
+
+
+def backoff(i):
+    """Pure: seconds to wait after the i-th lost race (0-based): 2, 4, 8, 15, 15… plus up to 1 s of jitter."""
+    return min(2 ** (i + 1), 15) + (os.getpid() % 10) / 10.0
 WAIT_S = 40        # how long GitHub may take to compute a PR's mergeability
 TOOLING = ('tools/', '.github/', 'workers/')   # (#1136 r4: workers/ too) what a tools-only call's branch may change (DraftCheck::TOOLING)
 CALL = re.compile(r'\d{1,9}-\d{12}')
@@ -223,10 +233,11 @@ def land(zipname, gh, cwd='.', remote='origin', note=''):
 def direct(branch, zipname, gh, cwd, remote, why_no_pr):
     """#1136 r5: no PR could be opened, so the branch's release is put on main directly (rebuild(to_main=True)). -> (landed, line)."""
     why = ''
-    for _ in range(TRIES):
+    for i in range(RACE_TRIES):
         why = rebuild(branch, zipname, cwd, remote, to_main=True)
         if why != 'main moved':
             break
+        pause(backoff(i))
     if why:
         return False, '%s; pushing it to main directly was refused too: %s' % (why_no_pr, why)
     sha = on_main(zipname, cwd, remote)
@@ -299,7 +310,9 @@ def land_branch(call, gh, cwd='.', remote='origin'):
 
 def merge_direct(tip, branch, cwd, remote='origin'):
     """#1136 r5: a tools-only branch merged into main with a plain merge commit and pushed (never forced). '' or why not."""
-    for _ in range(TRIES):
+    for i in range(RACE_TRIES):
+        if i:
+            pause(backoff(i - 1))
         git('fetch', '-q', remote, 'main', cwd=cwd)
         wt = tempfile.mkdtemp(prefix='land-')
         git('worktree', 'add', '-q', '--detach', wt, remote + '/main', cwd=cwd)
@@ -315,7 +328,7 @@ def merge_direct(tip, branch, cwd, remote='origin'):
                 return 'push to main refused: ' + p.stderr.strip()[:200]
         finally:
             git('worktree', 'remove', '--force', wt, cwd=cwd, check=False)
-    return 'main kept moving (%d tries)' % TRIES
+    return 'main kept moving (%d tries over about two minutes)' % RACE_TRIES
 
 
 def call_zip(moves, who):

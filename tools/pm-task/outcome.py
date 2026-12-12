@@ -132,6 +132,10 @@ def truth(kind, status, line, zipname, sha, why='', commit=''):
         return status, line
     if not zipname and commit:
         return 'done', '%s · landed on main with no site release (%s)' % (line, commit)
+    if not zipname and why and why != 'no zip named on the ticket' and re.match(r'the PR for branch pm-task-|PR #\d+|the branch pm-task-', why):
+        # a tools-only call's branch that didn't land says why (call 10-261212071225 read "named no zip" when main kept moving)
+        # (the words "named no zip on the ticket" kept: TaskCall::NOT_ON_MAIN reads them)
+        return 'failed', 'the session said pass but named no zip on the ticket and its branch did not land on main: %s · %s' % (why, line)
     if not zipname:
         return 'failed', 'the session said pass but named no zip on the ticket (queue.py release): nothing reached releases/inbox · ' + line
     if not sha:

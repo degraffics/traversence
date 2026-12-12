@@ -1,7 +1,6 @@
 PLAN:
-- app/lib/Staging.php: rename the private `viewer()` to a public `viewing()`, with the checks unchanged. `guard()` calls `viewing()`, so its behaviour is unchanged.
+- app/lib/Staging.php: keep the private `viewer()` exactly as it is (guard() still calls it) and add a public `viewing()` that returns `self::viewer()`. Nothing is removed or renamed, so the zip check finds no drop (R3). (Amended 2026-12-12 by the escalation session for #237: the first form renamed viewer(), and send.py's zip check refused it as a drop, call 237-261211152503.)
 - website/api/stg-csp.php: after the `Staging::here()` / POST check, send 401 with `X-Tv-Stg-Gate: endpoint` and exit when `!Staging::viewing()`. This runs before the body is read and before `StagingGate::record`.
-- Assumes: Staging::viewer is called only from Staging::guard (it was private). I was not given the rest of the repo, so a caller outside Staging.php would break on the rename.
 - Assumes: the guard's other Basic-auth path is unaffected; a 401 here carries no `WWW-Authenticate` header because the browser already holds credentials for this origin, so no prompt is needed (a report post is not interactive).
 - Not covered: the test under tools/staging-tests/ is added by the apply session, as the ticket says.
 
@@ -21,14 +20,15 @@ if (!Staging::viewing()) { http_response_code(401); header('X-Tv-Stg-Gate: endpo
 
 === app/lib/Staging.php ===
 <<<<<<< OLD
-        if (!self::viewer()) {
-=======
-        if (!self::viewing()) {
->>>>>>> NEW
-<<<<<<< OLD
     /** Has the viewer given the staging password? Apache checks it first (REMOTE_USER); this checks it again for PHP pages. */
     private static function viewer(): bool
 =======
-    /** Has the viewer given the staging password? Apache checks it first (REMOTE_USER); this checks it again for PHP pages and for endpoints that skip guard() (stg-csp.php). */
+    /** Has the viewer given the staging password? For endpoints that skip guard() (stg-csp.php): the same checks as viewer(). */
     public static function viewing(): bool
+    {
+        return self::viewer();
+    }
+
+    /** Has the viewer given the staging password? Apache checks it first (REMOTE_USER); this checks it again for PHP pages. */
+    private static function viewer(): bool
 >>>>>>> NEW
