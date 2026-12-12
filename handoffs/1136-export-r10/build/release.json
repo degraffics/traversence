@@ -1,0 +1,18 @@
+{
+ "title": "A ticket's stage move or Done asks main's export of the Work queue to be written at once",
+ "why": "Ticket #1136, release 10 (the CEO, 2026-12-12). #224 went Done on live at 02:40:43 UTC (release #545 live and byte-checked, verify call 224-261212023427 passed), but main's export of the queue (site-audit/results/build-requests.json) still read Implementation at 02:48, last written 02:17. The export (gauge-requests.yml) is asked for only by the hourly clock (AuditClock) and when a ticket is newly offered (QueueDispatch), never when a ticket moves stage or goes Done (R38: on the event, not a timer).",
+ "ticket": 1136,
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "Every stage move (setStage) and every Done (advance) asks GitHub for the export run (AuditClock::dispatch 'gauge-requests', by 'move'). A run reads the site when it starts, and GitHub keeps one waiting run, so the newest state always lands on main. Asks from one request within 5 seconds count as one. A failed ask is logged and never stops the move.",
+   "where": "app/lib/GaugeTasks.php (exportNow, $exportFn, setStage, advance)"
+  }
+ ],
+ "checks": {
+  "e2e": "tools/batch-tests/e2e_chain_test.php, new step 'export r10' (the Work path's Confirmation move and its Done each ask for the export). Live copy (Sync with r9): 19/20, 'export r10' fails; this build: 20/20.",
+  "php": "php -l clean; nothing past PHP 8.0."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes. Confirm: the next stage move or Done is followed within minutes by a 'Gauge requests' commit on main; #224 reads Done in build-requests.json."
+}

@@ -22,6 +22,8 @@
 //                only for what was asked (#534's fast path); a "tier 5" is held for the Founder, never decided by the call.
 //   Review r8:   the executive's review counts under the role it is recorded as: its name, slug or initials (#545's COO pass, role "coo",
 //                read against "Chief Operating Officer" only, kept #545 held on staging; #1136 r8).
+//   Export r10:  a ticket's stage move and its Done ask main's export (build-requests.json) to be written at once (#224 read
+//                Implementation on main 8 minutes after it was Done on live; the export was asked for hourly).
 //   Publish r8b: a passing review recorded in a web request with no staff session (TaskCall::onRecord) publishes as the system, the
 //                grant asPing gives a verdict's ping (#545's publish was refused "Sign in with your staff login first" at 01:42 UTC).
 // Staging, before-and-after and publish are the site's Releases page (files, zips, Piece 3's look); here their effect on the ticket
@@ -68,6 +70,7 @@ $end = function (int $id, array $p, string $status, string $line) use ($pdo) {  
     $pdo->prepare('UPDATE control_gauge_tasks SET session = \'\' WHERE id = ? AND session = ?')->execute([$id, $as]);
 };
 $pm = 'system · Project Manager';
+$exports = []; if (property_exists('GaugeTasks', 'exportFn')) GaugeTasks::$exportFn = function (int $id, string $why) use (&$exports) { $exports[] = $id . ':' . $why; };   // #1136 r10: main's export asked on each move
 
 // ---------------------------------------------------------------- the Work path
 $sent = [];
@@ -138,6 +141,9 @@ if ($ver2) $end($id, $ver2[0], 'done', 'Foo::A is 2 on live');
 GaugeTasks::advanceOne($pdo, $id);
 $r = $row($id);
 $t('Done', 'a passing verify call → Done, on its byte-check and its verify', count($ver2) === 1 && $r['cleared_at'] !== null && str_contains((string) $r['done_how'], 'verify call passed'), [$why, $r['done_how'] ?? null]);
+// #224 (2026-12-12): Done on live at 02:40 UTC, still Implementation in main's export (build-requests.json) at 02:48: the export was asked
+// for hourly and on a ticket's offer only, never on a stage move or Done (R38)
+$t('export r10', 'each stage move and the Done ask main\'s export of the queue at once (build-requests.json, gauge-requests.yml)', in_array($id . ':done', $exports, true) && in_array($id . ':moved to confirmation', $exports, true), $exports);
 
 // ---------------------------------------------------------------- the tools-only path
 $tid = GaugeTasks::add($pdo, 'area:records', 'E2E tools-only ticket', 'the chain test', 'tools/batch-tests/e2e_chain_test.php', $pm, 1);
