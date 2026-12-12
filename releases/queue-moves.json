@@ -1,59 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (138-261211194013)",
-   "id": 138,
-   "scope": "app/lib/LadderReport.php, app/scripts/ladder_report.php, app/lib/Scheduler.php, app/lib/staging-tables.php",
-   "build_brief": "New app/lib/LadderReport.php: ensure() makes ladder_reports (week DATE PK, counts JSON, filed_at) like DailyReport::ensure; build() returns only ints/null for the past 7 days. Sources (real, git grep confirmed): visitors = SUM(visits) of platform_counts metric 'land' (PlatformCounts::total, no ids; day-level, no identity); taps per listing = platform_counts metric 'act' keys that are data-out taps (apply session confirms the exact key prefix in ListingActions 'out' + PlatformCounts::add callers), total and total/listings tapped; invites = COUNT of listing_invites + people_invites rows created in window (listing_invites is in lib/Clients.php/Team.php); claims = COUNT listing_claims created in window (status column; table checked via Claims::ready-style SELECT 1); multipliers partnered: no table named multiplier exists in the mirror, so count it from whatever Clients/Team marks as a partner (apply session git greps; if none exists, store null and say 'not yet tracked'). Each query in try/catch returning null. file() INSERT IGNORE one row per week (Monday, Arizona), safe twice; tick() files when the week's row is missing. New app/scripts/ladder_report.php: CLI-only like scripts/daily_report.php (Scheduler::run then LadderReport::tick). Scheduler.php::JOBS,AUTO: add 'ladder_report' hourly2-style job and AUTO entry. staging-tables.php: add 'ladder_reports' to the records list (R14 class). Apply session adds tools/ test: build() returns only ints/null, file twice leaves one row, tick files the first report; also files the first dated report. Follow-up: admin view with 4a/4b targets beside counts; answer to draft Q: table names resolved as above, the multiplier source is the one open assumption.",
-   "n": 9332,
-   "at": "2026-12-11T19:41:36Z"
-  },
-  {
-   "session": "PM task call (138-261211194013)",
-   "id": 138,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/LadderReport.php, app/scripts/ladder_report.php, app/lib/Scheduler.php, app/lib/staging-tables.php",
-    "role": "PM task call"
-   },
-   "n": 9333,
-   "at": "2026-12-11T19:41:38Z"
-  },
-  {
-   "session": "PM task call (138-261211194013)",
-   "id": 138,
-   "record": {
-    "kind": "result",
-    "body": "Scope and build brief set via queue.py plan; draft's table-name assumptions replaced by platform_counts, listing_invites, people_invites, listing_claims; staging-tables.php added; multiplier source left to apply session.",
-    "role": "PM task call"
-   },
-   "n": 9334,
-   "at": "2026-12-11T19:41:40Z"
-  },
-  {
-   "session": "PM task call (138-261211194013)",
-   "id": 138,
-   "record": {
-    "kind": "end",
-    "body": "Plan recorded",
-    "role": "PM task call",
-    "cost_usd": 1.0
-   },
-   "n": 9335,
-   "at": "2026-12-11T19:41:42Z"
-  },
-  {
-   "session": "PM task call (1031-261211194002)",
-   "id": 1031,
-   "record": {
-    "kind": "start",
-    "body": "apply draft-1031",
-    "role": "PM task call"
-   },
-   "n": 9336,
-   "at": "2026-12-11T19:42:07Z"
-  },
-  {
    "session": "PM task call (1031-261211194002)",
    "id": 1031,
    "record": {
@@ -7217,7 +7164,18 @@
    },
    "n": 10050,
    "at": "2026-12-12T01:41:32Z"
+  },
+  {
+   "session": "PM task call (224-261212014002)",
+   "id": 224,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 224-261212014002: done \u00b7 Release #545 keeps decisions/0063 \u00a73: staff \u00d7 blocks only on a POST with the session's CSRF token, and a bare GET now only counts the visitor \u00d7. (cost $0.16) (limit five_hour allowed, resets 2026-12-12T04:20:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48914294993",
+    "role": "PM task call"
+   },
+   "n": 10051,
+   "at": "2026-12-12T01:42:08Z"
   }
  ],
- "last_n": 10047
+ "last_n": 10051
 }
