@@ -331,6 +331,7 @@ Nothing above raises a stage ceiling or the reach fence. Those stay the Founder'
     the role back on standby" no longer applies.
 - **Launch work first, until the Jan 1 gates pass** (Jason, 2026-11-27, Brief A2; decisions/0181 §2): R2–R5 get at
   most one release slot a day until 0181's launch gates pass. This qualifies "R1–R5 ship as each passes" above.
+  **Replaced by 0183 §3 (2026-12-12)** (already lifted by 0181's note of 2026-11-28: releases go live on passing checks).
 
 **Note (Jason, 2026-11-27): a project's budget, from its cost projection** ("we should have a way to use cost projections
 when contracting a project so allocation becomes a budget approve, and this should be something a CFO or accountant would

@@ -6,7 +6,8 @@ Status: **accepted** (Jason, 2026-11-25, in chat, after a review with Gemini; wr
 replaced: a release goes live the moment its checks pass (notes of 2026-11-28), data fixes and high-risk areas included,
 each with its Tier 4 executive's review where it needs one; real money moving needs a real person by 0178's rules (0178's note of 2026-12-03: Jason authorizes every refund and credit). Rule 2's check looks only at pages that run the changed code and blocks
 only on what got worse; the advocates are an audit outside the release path; the access and 0066 check blocks on every
-page it looks at (notes of 2026-11-28). Rule 3's tiers are 0180's five (Tier 5, Founder ruling). Questions reach Jason
+page it looks at (notes of 2026-11-28); **since 2026-12-12 rule 2's check is 0183 §2's BEFORE check on staging and AFTER
+audit on live** (note at the end). Rule 3's tiers are 0180's five (Tier 5, Founder ruling). Questions reach Jason
 through the session manager and the CEO (note of 2026-11-27). Open: the 2026-12-02 note's orders 1–8.
 
 Builds on:
@@ -59,7 +60,8 @@ written down.
     - work Jason asks for directly ("push anything outstanding into the task queue");
     - urgent fixes for live harm (0165's urgent path, with a reason, and checked straight after).
 - **Rule 2 switches on** only when piece 3's before-and-after check exists: the advocates' views (the test accounts)
-  check every page a change touches, before and after, on staging, and stop anything that makes a page worse. The
+  check every page a change touches, before and after, on staging, and stop anything that makes a page worse
+  **[Replaced by 0183 §2 (2026-12-12): the BEFORE check on staging saves the expectations; the AFTER audit runs on live]**. The
   low-risk list may grow only by Jason's word, recorded here.
 - **"Safe additive"** means it adds a file, column, table, setting or entry and removes or changes nothing a live caller
   uses, as the zip check (R-rules and `--drops`) already proves.
@@ -336,3 +338,12 @@ CEO's order, ticket #1123:
   raises tickets and never blocks a release.
 - Tests: `tools/piece3-tests/cause.test.mjs` (18) and `resend-fast.php` (17).
 
+## Note (the ADR manager, 2026-12-12, on Jason's "yes" of that day, #1126): rule 2's check is replaced by 0183 §2
+
+**Replaced by 0183 §2 (2026-12-12):** rule 2's before-and-after check, as amended by the notes of 2026-11-26 and 2026-11-28
+above, becomes two checks with a code-checked gate each (Jason, #1126 moves 10354–10356). The **BEFORE check** on staging
+records what was and what should be, saves the expectations, checks the release against its ticket (in-scope files only;
+the staging Done-when checks) and runs the harm checks; a pass publishes. The **AFTER audit** runs on live at once against
+the saved expectations, with the live-only checks on their events; it triggers the daily audit, and only its pass sets
+Done. Kept from this decision: publish on pass, look only where the release's code runs, the access rule and 0066's held
+names blocking on every page, the advocates outside the release path. The notes above stay as the history.
