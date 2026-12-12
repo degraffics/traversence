@@ -9,7 +9,8 @@ Jason saw it.
 code freeze and the Dec 31 go/no-go stand; §3's area and §4's search lock stand. §2's one slot a day is replaced:
 releases go live on passing checks (note of 2026-11-28). The Consequences' three build sessions are replaced by the five
 focused sessions and the Work queue plan (§2's note of 2026-12-02); releases go one at a time until 0179's 2026-12-02
-order 1 (parallel releases) is live.
+order 1 (parallel releases) is live. **0183 (2026-12-12)** replaces the one slot a day for good (§3) and the note of
+2026-12-03's batch figures (§4.4); §1's gates, §3 and §4 stand.
 
 Builds on:
 - **0145:** the paths and the page audit; "ready" is measured by them.
@@ -320,4 +321,5 @@ purchase and refund). The whole table: `handoffs/approval-matrix/matrix-2026-12-
 - **Within a band:** earliest due first, then whatever unblocks the most, then the smallest. Jason's own rulings take the place he gives them.
 - **Intake:** every new ticket gets its band, due date and Checklist item at creation, from the PM after the ADR check. Nothing waits unranked.
 - **R0 follow-up (P2, after #200 r2):** the site computes the rank from band, due date and blocks, so ranking stops being agent work.
-- **Batch:** non-urgent analysis (ADR checks and plan drafts for upcoming tickets, brief drafts, FAQ entries, test-case lists, design-review prep, ranking) goes through `tools/batch/batch.py`, with every job naming its ticket. Haiku by default, Sonnet only where Haiku's answer fails review. At most $5 per submit and $15 a day; the real cost is recorded on the ticket. Sessions only apply and verify the answers.
+- **Batch:** non-urgent analysis (ADR checks and plan drafts for upcoming tickets, brief drafts, FAQ entries, test-case lists, design-review prep, ranking) goes through `tools/batch/batch.py`, with every job naming its ticket. Haiku by default, Sonnet only where Haiku's answer fails review. At most $5 per submit and $15 a day **[Replaced by 0183 §4.4 (2026-12-12): batch spends inside its earmark, the $50 a month
+of 0180's note of 2026-12-03]**; the real cost is recorded on the ticket. Sessions only apply and verify the answers.

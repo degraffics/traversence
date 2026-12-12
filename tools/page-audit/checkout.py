@@ -203,7 +203,19 @@ def withdrawn_release(name, docs=DOCS):
         return False
 
 
-def clashes(d, session, path, fns, at=None, docs=DOCS):
+def replaced_names(zpath):
+    """Pure: the zip names a build's release.json names under "replaces" (each with .zip), the in-flight releases it withdraws on
+    the site before it is staged (Releases::replaceEarlier). Release numbers aren't names: they never match a claim."""
+    try:
+        import zipfile
+        with zipfile.ZipFile(zpath) as z:
+            plan = json.loads(z.read('release.json').decode('utf-8'))
+    except Exception:
+        return set()
+    return {(n if n.endswith('.zip') else n + '.zip') for n in (str(x).strip() for x in (plan.get('replaces') or [])) if n and not n.lstrip('#').isdigit()}
+
+
+def clashes(d, session, path, fns, at=None, docs=DOCS, replaces=()):
     """Other sessions' change claims that this change claim on (path, fns) would collide with. #1136 r14b: a claim an earlier call
     of the same ticket took (send.py, as "PM task call (<id>-…)" or "<id>-…") is the ticket's own, and a claim whose release was
     withdrawn holds nothing: #222's call 222-261212070718 and #698's 698-261212070720 were refused at 07:09 UTC on exactly those."""
@@ -213,6 +225,11 @@ def clashes(d, session, path, fns, at=None, docs=DOCS):
         if c['session'] == session or c['path'] != path or c['kind'] != 'change':
             continue
         if (mine and call_ticket(c['session']) == mine) or withdrawn_release(c.get('release') or '', docs):
+            continue
+        # #1126 (2026-12-12): a build that replaces an in-flight release (its "replaces" names that zip) withdraws it on the site before
+        # it is staged, so that release's claim holds nothing against it: #379's access-cron-379.zip, resent to replace release #571
+        # (held by the before-and-after check's "(not compared)" refusals), was refused by #571's own claim on Releases.php::can
+        if c.get('release') and (c['release'] if c['release'].endswith('.zip') else c['release'] + '.zip') in set(replaces):
             continue
         hit = overlap(fns, c['functions'])
         if hit:
@@ -235,7 +252,7 @@ def describe(c):
     return '%s (%s) by %s, for "%s", since %s, until %s%s' % (
         what, c['kind'], c['session'], c['why'], c['since'], c['expires'], ', release ' + c['release'] if c.get('release') else '')
 
-def take(d, session, items, why, release='', mirror=None, at=None):
+def take(d, session, items, why, release='', mirror=None, at=None, replaces=()):
     """Take every (path, fns, kind) together, or none. Returns {'refused': [...]} or {'taken': [...], 'skipped': [...], 'notes': [...]}."""
     at = at or now()
     lapse(d, at)
@@ -250,7 +267,7 @@ def take(d, session, items, why, release='', mirror=None, at=None):
                 refused.append(path + ' is a hotspot file: name the entries you change (%s::<entry>); adding to it needs no '
                                'change claim (--add).' % path)
                 continue
-            for c, hit in clashes(d, session, path, fns, at):
+            for c, hit in clashes(d, session, path, fns, at, replaces=replaces):
                 refused.append('%s: %s is being changed by %s, for "%s", since %s (until %s). Build new beside old (an add), '
                                'work on something else, wait, or ask that session to fold your change in.' % (
                                    path, ', '.join(hit), c['session'], c['why'], c['since'], c['expires']))
@@ -604,7 +621,7 @@ def zip_review(zpath, mirror, session, docs=DOCS, d=None, at=None):
         if path in SHARED:
             continue
         if kind == 'change':
-            for c, hit in clashes(d, session, path, names, at):
+            for c, hit in clashes(d, session, path, names, at, replaces=replaced_names(zpath)):
                 if hit == ['(the whole file)'] and not c['functions']:
                     hit = names
                 blocks_.append('%s: %s is checked out for change by %s, for "%s", since %s. Build new beside old, or wait for '

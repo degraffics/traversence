@@ -28,4 +28,14 @@ ok(v.visitor_changed.includes('visitor|/user/|phone'), 'a member page that stopp
 // 6. a page it reaches with no usable before look: "(not compared)"
 v = compare(shot([view('/business/', ['Biz'], { status: 0, error: 'Timeout 30000ms' })]), shot([view('/business/', ['Biz'], { status: 0, error: 'Timeout 30000ms' })]), shot([view('/business/', ['Biz'])]), { pages: ['/business/'], held }, '905');
 ok(v.visitor_changed.some(x => x.startsWith('visitor|/business/|phone')), 'a business page it reaches that couldn\'t be compared: listed (' + JSON.stringify(v.visitor_changed) + ')');
+// 7. #571 (2026-12-12): a view the release reaches that refused this visitor before and after alike (the sign-in page, a 404) is
+// compared: the visitor sees the same refusal, nothing changed. It sat as "(not compared)" and held an admin-only release (Access.php,
+// Releases.php) on staging for a Design and a Tier 4 review of /gallery/, /pages/view.php, /stg-enter.php and /wo.php
+const sign = { status: 200, ba: { ...view('/x', []).ba, landed_signin: true } };
+v = compare(shot([view('/wo.php', ['Sign in'], sign), view('/gallery/', [], { status: 404 })]), shot([view('/wo.php', ['Sign in'], sign), view('/gallery/', [], { status: 404 })]),
+  shot([view('/wo.php', ['Sign in'], sign), view('/gallery/', [], { status: 404 })]), { pages: ['/wo.php', '/gallery/'], held }, '906');
+ok(v.visitor_changed.length === 0, 'a reached page refused before and after alike: compared, not listed (' + JSON.stringify(v.visitor_changed) + ')');
+// 8. refused before, refused differently after (a 404 becomes a 500): listed
+v = compare(shot([view('/gallery/', [], { status: 404 })]), shot([view('/gallery/', [], { status: 404 })]), shot([view('/gallery/', [], { status: 500 })]), { pages: ['/gallery/'], held }, '907');
+ok(v.visitor_changed.includes('visitor|/gallery/|phone'), 'a reached page refused differently after: listed (' + JSON.stringify(v.visitor_changed) + ')');
 console.log('\n' + (n - fails) + ' passed, ' + fails + ' failed'); process.exit(fails ? 1 : 0);
