@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 1200,
-   "record": {
-    "kind": "start",
-    "body": "Build and escalation session (session_01CXLi5iLnRYHc89CRznVmZt), started by the CEO: #1200's four steps (move 10459): (1) its verify fails for the true reason and code sends it back to Building; (2) the plan owner's Done when applies at Building; (3) the rework release: a migration setting _dispatch=run and Scheduler::sync placing the one line and removing the per-job lines, fromDispatcher its Undo, through pre-stage, staging and the before check; (4) a chain case: the plan gate refuses a Done when that names no job key. Then #1126 r6.",
-    "role": "Escalation"
-   },
-   "session": "Escalation (session_01CXLi5iLnRYHc89CRznVmZt)",
-   "n": 10460,
-   "at": "2026-12-12T13:54:07Z"
-  },
-  {
    "id": 1205,
    "record": {
     "kind": "result",
@@ -4308,7 +4297,18 @@
    },
    "n": 10859,
    "at": "2026-12-12T20:09:09Z"
+  },
+  {
+   "session": "PM task call (367-261212200424)",
+   "id": 367,
+   "record": {
+    "kind": "result",
+    "body": "Part 1 (nightly pass clean): NOT SHOWN. Releases 469 (collation, Live 12-10 04:11) and 564 (scan fix, Live 12-12 07:22) are Live and byte-checked (live-read/ticket.json). Scheduler shows the full pass 'last ran 11 hours ago' (verify-scheduler-1280.txt) but not whether clean; alarms page still has open trip 'Staging: the nightly full pass: its run never finished' raised Dec 12 (verify-alarms-1280.txt line 73), so no clean run after 564 is shown; next nightly run needed. Part 2 (alarm clears): not shown, same event; alarm id 2061 not visible, the Dec 12 'never finished' trip is still open. Part 3 (check covers mixed collations): shown: tools/staging-tests/collation.php on mirror sync-app passes all 11 source checks; no sandbox check written for #367.",
+    "role": "PM task call"
+   },
+   "n": 10860,
+   "at": "2026-12-12T20:09:22Z"
   }
  ],
- "last_n": 10859
+ "last_n": 10860
 }
