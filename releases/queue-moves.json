@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "COO (session_01CXLi5m8zbVSPWLPmW1MHCT)",
-   "id": 13,
-   "record": {
-    "kind": "decision",
-    "body": "Escalation not done yet (the obstacle is the work, and its cause needs live data this session can't read): the spread is live (release #557), but Lead scores (sales_tick, still at :17 with Work order reminders and Did it arrive?) missed the 06:17 UTC start. The misses predate the spread and leave no trace: jobs.json (health.php, 2026-12-09 to 12-11) shows :17 jobs a run behind on most days with jobs_missed empty (no start the database refused), so the cron start itself didn't happen or died before Scheduler::run recorded it; sales_tick isn't in Scheduler::AUTO (a hand-made cPanel line). What clears it: the job_runs history for sales_tick and the other :17 jobs since 05:37 UTC plus the host's process limits at :17 (health.php's jobs and db_connections, the next search-probe read at about 10:22 UTC), then the next fix (sales_tick to its own minute through AUTO and PACED) as Building work. Asked of the CEO.",
-    "role": "coo"
-   },
-   "n": 10350,
-   "at": "2026-12-12T10:39:34Z"
-  },
-  {
-   "session": "COO (session_01CXLi5m8zbVSPWLPmW1MHCT)",
    "id": 1136,
    "record": {
     "kind": "decision",
@@ -4291,7 +4280,18 @@
    },
    "n": 10749,
    "at": "2026-12-12T19:49:44Z"
+  },
+  {
+   "session": "PM task call (1226-261212194842)",
+   "id": 1226,
+   "record": {
+    "kind": "decision",
+    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: already set: decisions/0183 \u00a75 (a trip pauses only the offender; guard:t:10 lifts by itself when resolved) and \u00a78 (the cause becomes a check). Escalation done: cause = #10's $1.68 was measured against the flat $0.20 done-ticket norm; #1126 r7 (f65d91a32) replaced it with per-kind norms (FlowGuard::costNorm/ticketOver, seed from TaskCall::KINDS); check = FlowGuard::remeasureOne (sweep lifts a ticket-cost pause once its calls are within 2x the kind-norm sum), tested by tools/guard-tests/test_kind_norms.php, same cause and lift as #367 (move 10574) and #372. No kind's norm is named wrong. No file changes. The lift is the sweep's, not this call's: I could not read live from this repo, so the Project Manager confirms guard:t:10 is cleared in #10's History when the sweep records it; if #10 is still over, the sweep's own note names the kind.",
+    "role": "PM task call"
+   },
+   "n": 10750,
+   "at": "2026-12-12T19:49:57Z"
   }
  ],
- "last_n": 10749
+ "last_n": 10750
 }
