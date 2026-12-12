@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T05:48:39.152Z",
+ "at": "2026-12-12T05:50:26.282Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -54,7 +54,7 @@
    "what": "S02: Email revert does not force a password reset",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-12T04:50:01Z",
+   "offered_utc": "2026-12-12T05:50:02Z",
    "at_utc": "2026-12-03T20:00:03Z"
   },
   {
@@ -1238,7 +1238,7 @@
    "what": "Agent calls used efficiently: thinking-only steps batched together, tool steps grouped per session, a running cap from the real usage reading",
    "owner": "system · System Architect",
    "tier": 2,
-   "offered_utc": "2026-12-12T04:45:06Z",
+   "offered_utc": "2026-12-12T05:50:02Z",
    "at_utc": "2026-12-11T14:32:49Z"
   },
   {
@@ -4877,7 +4877,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T04:50:01Z",
+   "offered_utc": "2026-12-12T05:50:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6718,7 +6718,9 @@
    "build_brief": "Answer to the draft's question: the record is deliveries/<zip stem>.json (zip name WITHOUT '.zip', e.g. deliveries/0175-paused.json); top-level keys zip, built_on, recorded, note, status (pending|partial|live), live_in (string), files = map path -> {sha256, live:bool} (a map, never a list; see deliveries.py lines 39, 98-106). Strip a trailing '.zip' from zip_name before building the path; a missing record is a no-op.\nDocsRepo::saveDelivery (new, beside saveRecord): accepts only deliveries/<stem>.json (flat, no '..'), reuses putFile.\nReleaseWatch::check: in the no-mismatch branch (all files compared, none skipped/unread, not staging) call new private markDelivery after the 'checked' state is saved.\nReleaseWatch::markDelivery (new, beside check): read the record fresh via DocsRepo::now; if status is not 'live', set every files[path].live=true, status 'live', live_in 'Release #<id> (byte-checked by the site, sync <sha7>)'; save via saveDelivery. Best effort: errors are error_log'd and noted, never block the check; deliveries.py verify stays the backstop and must accept a record already live (it skips status live).\nOnly files whose sha256 matches the byte-checked file may be marked live; a record listing a file the check did not compare stays unchanged.\nTest (apply session adds, under tools/): a PHP/py test with a fake record in the shape above: all-ok marks live; skipped/unread/staging/missing record/already-live leave it unchanged; saveDelivery rejects subfolders and '..'. faq.md: no visitor-facing change. Follow-up: none.",
    "session": "",
    "returned": "Returned to the queue Dec 12, 05:48 UTC: PM task call (708-261212054613) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 708-261212054613 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+   ],
    "lane": "release-qa-lead",
    "ready": true,
    "priority": 2,
@@ -17143,7 +17145,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T04:45:06Z",
+   "offered_utc": "2026-12-12T05:50:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -18895,7 +18897,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -19314,8 +19316,32 @@
    }
   ],
   "untyped": {
-   "count": 1113,
+   "count": 1116,
    "last_day": [
+    {
+     "record": 16763,
+     "ticket": 891,
+     "kind": "incident",
+     "words": "0182: ticket #891 · task #891 · 2026-12-12 05:50 UTC · No activity for 13.6 hours at Building (Priority 4: its stall ti…"
+    },
+    {
+     "record": 16762,
+     "ticket": 843,
+     "kind": "incident",
+     "words": "0182: ticket #843 · task #843 · 2026-12-12 05:50 UTC · No activity for 13.6 hours at Building (Priority 4: its stall ti…"
+    },
+    {
+     "record": 16760,
+     "ticket": 708,
+     "kind": "incident",
+     "words": "0182: PM task call (708-261212054613) · task #708 · 2026-12-12 05:48 UTC · its check failed or it gave no verdict: the …"
+    },
+    {
+     "record": 16758,
+     "ticket": 708,
+     "kind": "outcome",
+     "words": "Task call 708-261212054613: failed · the session said pass but named no zip on the ticket (queue.py release): nothing r…"
+    },
     {
      "record": 16756,
      "ticket": 708,
@@ -19411,30 +19437,6 @@
      "ticket": 1138,
      "kind": "incident",
      "words": "0182: ticket #1138 · task #1138 · 2026-12-12 05:25 UTC · No activity for 13.5 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16669,
-     "ticket": 970,
-     "kind": "incident",
-     "words": "0182: ticket #970 · task #970 · 2026-12-12 05:25 UTC · No activity for 13.5 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 16668,
-     "ticket": 1070,
-     "kind": "incident",
-     "words": "0182: ticket #1070 · task #1070 · 2026-12-12 05:25 UTC · No activity for 13.6 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 16666,
-     "ticket": 373,
-     "kind": "incident",
-     "words": "0182: PM task call (373-261212052002) · task #373 · 2026-12-12 05:23 UTC · refused the task: held: send.py refused the …"
-    },
-    {
-     "record": 16665,
-     "ticket": 373,
-     "kind": "outcome",
-     "words": "Task call 373-261212052002: refused · held: send.py refused the release: \"it touches the pipeline and the end-to-end ch…"
     }
    ]
   },
@@ -19462,7 +19464,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7676,
+   "agent": 7678,
    "escalation": 97,
    "substitution": 568,
    "person": 287,
@@ -19576,7 +19578,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 505,
+    "agent": 507,
     "escalation": 0,
     "substitution": 31,
     "person": 13,
@@ -19666,7 +19668,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7313,
+    "agent": 7315,
     "escalation": 46,
     "substitution": 394,
     "person": 126,
@@ -20220,7 +20222,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 505,
+    "agent": 507,
     "escalation": 0,
     "substitution": 23,
     "person": 11,
