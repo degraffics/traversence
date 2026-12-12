@@ -6,42 +6,50 @@
     "zip": "pipeline-live-1136-r6.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-12 00:47:25",
     "staged_at": "2026-12-12 00:47:27",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-12 00:49:33",
+    "live_at": "2026-12-12 00:49:33",
     "files": {
         "app/lib/TeamRunner.php": {
             "sha": "95b3fe48a7cbab8f51973bf6d6025cc9c7243aea454ac8384bb6ffc2fc6fbd4d",
             "size": 271915,
-            "live_was": "cedb58b5c93405558de8271664d559887e3324caa5858343e01cda39f63fd2b0"
+            "live_was": "cedb58b5c93405558de8271664d559887e3324caa5858343e01cda39f63fd2b0",
+            "existed": true,
+            "old_sha": "cedb58b5c93405558de8271664d559887e3324caa5858343e01cda39f63fd2b0"
         },
         "app/lib/TaskCall.php": {
             "sha": "1759e2cc7186cd527814689e49c4c1f062d299a7ee7606543b2105c2afac7dd4",
             "size": 161005,
-            "live_was": "b5d84a0bc23326893b29c4bd52f8df7e172dbcc0bbd607f6c59352591a4e433b"
+            "live_was": "b5d84a0bc23326893b29c4bd52f8df7e172dbcc0bbd607f6c59352591a4e433b",
+            "existed": true,
+            "old_sha": "b5d84a0bc23326893b29c4bd52f8df7e172dbcc0bbd607f6c59352591a4e433b"
         },
         "app/lib/QueueDispatch.php": {
             "sha": "25e70781e7fb0c21df2e3721dc7e0dbe35afcb356bc8b23a10547833d6b82bd4",
             "size": 52520,
-            "live_was": "63d8b7c9edb594558f9dbadd1cba1f03f5f76cd7789ecf178ec24a3aa889d04c"
+            "live_was": "63d8b7c9edb594558f9dbadd1cba1f03f5f76cd7789ecf178ec24a3aa889d04c",
+            "existed": true,
+            "old_sha": "63d8b7c9edb594558f9dbadd1cba1f03f5f76cd7789ecf178ec24a3aa889d04c"
         },
         "app/lib/QueueReview.php": {
             "sha": "c27e644a8865773e2e3ab3b60c6400764d8143b7761776d9c965544cfcdeb389",
             "size": 64211,
-            "live_was": "fadfe90461bf8d96e6643e4ef0817d4eaf3e86ed98877fe2a9bd9ae8aad58ba7"
+            "live_was": "fadfe90461bf8d96e6643e4ef0817d4eaf3e86ed98877fe2a9bd9ae8aad58ba7",
+            "existed": true,
+            "old_sha": "fadfe90461bf8d96e6643e4ef0817d4eaf3e86ed98877fe2a9bd9ae8aad58ba7"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-12T00:47:27+00:00",
+        "where": "live",
+        "at": "2026-12-12T00:49:37+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,7 +59,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -91,6 +99,31 @@
             "at": "2026-12-12T00:47:27+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2026-12-12T00:47:29+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-12T00:49:33+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (45 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-12T00:49:33+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-12T00:49:33+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-12T00:49:36+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
