@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T07:22:58.115Z",
+ "at": "2026-12-12T07:24:37.535Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -6395,12 +6395,12 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #376, #384.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "gauges-last-good-698b.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 2,
    "build_brief": "Live mirror already keeps gauges:last (a month) and shows 'made <time>' plus '(the last good copy: <error>)' in tv_cb_deliver; the gap is the no-copy case: runtime()/development() give _none rows whose score is setupPct of all-false = 0, so every dial draws 0%.\nControlGauges::runtime,development: for _none rows (no config read, no last good copy) set score=null, k='none', stage kept neutral, so nothing computes a 0%.\nControlGauges::source: also return age_s (now - read_at, and at-based age of the file) for the kept copy.\nControlGauges::config: keep the failure's cause in 'error' on both paths (curl missing, GitHub didn't answer, file unreadable, too big); no behaviour change otherwise.\ncontrol-console.php::tv_cb_deliver: failed read with a kept copy -> data-tv-status=warn 'Showing the last good gauges, made <age> ago: <cause>'; failed read, no copy -> data-tv-status=bad 'Gauges not read: <cause>', and cards say 'no reading' (not 0%); healthy keeps today's line plus its age.\ncontrol-console.php::tv_cb_gauge_card: score null renders the empty grey dial with 'not read', never '0 percent'.\nSame for the development view's source line if it uses tv_cb_deliver's pattern (check in the draft; leave out if separate: follow-up).\nTests (apply session adds tools/control-board-tests/gauges-last-good.php): (1) good read then failed read -> board html has the last good values, its age and the cause; (2) failed read with no copy -> warning naming the cause, no '0 percent' in any card. Then byte-check the live board after release.\nFollow-up: Work-queue/Pulse gauges that read gauges.json (GaugeTasks) are out of scope.",
-   "session": "PM task call (698-261212071851)",
+   "session": "",
    "returned": "Returned to the queue Dec 12, 07:10 UTC: PM task call (698-261212070720) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -19340,10 +19340,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7760,
+   "agent": 7766,
    "escalation": 97,
    "substitution": 589,
-   "person": 291,
+   "person": 292,
    "governance": 126
   },
   "agent_share": 0.919,
@@ -19454,10 +19454,10 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 589,
+    "agent": 595,
     "escalation": 0,
     "substitution": 52,
-    "person": 17,
+    "person": 18,
     "governance": 3
    }
   ],
@@ -19544,7 +19544,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7397,
+    "agent": 7403,
     "escalation": 46,
     "substitution": 410,
     "person": 130,
@@ -19555,7 +19555,7 @@
     "agent": 0,
     "escalation": 17,
     "substitution": 62,
-    "person": 21,
+    "person": 22,
     "governance": 21
    },
    {
@@ -20098,7 +20098,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 589,
+    "agent": 595,
     "escalation": 0,
     "substitution": 39,
     "person": 15,
@@ -20110,7 +20110,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 8,
-    "person": 1,
+    "person": 2,
     "governance": 0
    },
    {
