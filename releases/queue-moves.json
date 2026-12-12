@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (367-261212044505)",
-   "id": 367,
-   "record": {
-    "kind": "end",
-    "body": "refused: held at confirmation",
-    "role": "PM task call",
-    "cost_usd": 1.5
-   },
-   "n": 10094,
-   "at": "2026-12-12T04:47:19Z"
-  },
-  {
    "session": "PM task call (372-261212044504)",
    "id": 372,
    "record": {
@@ -4351,7 +4339,18 @@
    },
    "n": 10493,
    "at": "2026-12-12T16:09:29Z"
+  },
+  {
+   "session": "PM task call (367-261212160508)",
+   "id": 367,
+   "record": {
+    "kind": "result",
+    "body": "Not yet passed. Collation fix (#469, live 2026-12-10) and scan fix (#564, live 2026-12-12 07:22 UTC, byte-checked) are live (live-read/ticket.json); tools/staging-tests/collation.php passes against the mirror. But live-read/verify-alarms-1280.txt line 73 still shows the open alarm 'Staging: the nightly full pass: its run never finished' (Dec 12), and line 75 the job-failed alarm (Dec 2); the Scheduled tasks page shows the job last ran 7 hours ago, i.e. before #564 went live, so no post-fix nightly run exists yet. Clean run and alarm clearing: not shown, need the next nightly full pass after 07:22 UTC Dec 12. Mixed-collations check: shown (collation.php, passes).",
+    "role": "PM task call"
+   },
+   "n": 10494,
+   "at": "2026-12-12T16:09:41Z"
   }
  ],
- "last_n": 10493
+ "last_n": 10494
 }
