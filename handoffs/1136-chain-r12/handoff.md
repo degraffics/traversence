@@ -29,3 +29,15 @@ Built from the live copy (Sync 2026-12-12 05:16 UTC, `4d8ebec`, r11b live as rel
   the zip adds.
 - #698 (698-261212051503): blocked by `release-972-v12-roster`, a delivery record on `claude/972-v12-roster`, pushed 14 hours before and
   never opened as a PR. zipcheck counts a branch as in flight for 6 hours, not 2 days.
+
+## State at hand-off (05:45 UTC, near 200k context)
+- r12 live as release #556 (05:26); r12b (tools) in main (PR #2276). "Escalation done" recorded on #370, #372, #367, #222, #13, #708,
+  #698 (moves to 10134) and #373 (10138).
+- After r12/r12b the agents sent four releases: #557 spread-hourly-13 (Live, #13 at Confirmation), #558 delivery-live-708 (#708 at
+  Confirmation), #559 gauges-last-good-698 (Withdrawn on staging: #698 back at Building, its review's rework flow), #560 queue-truth-373
+  (#373 at Confirmation). No proving ticket is Done yet.
+- #13's verify 13-261212053858 failed: "every hourly job runs each hour" can't be shown minutes after Live (last runs 8-12 h old). Not fixed:
+  a verify whose Done when needs a scheduled event should wait until that event is due after Live, not fail and start a rework. Suggest a
+  change to decisions/0182: a verify call for a Done when that names a recurring run starts after that run's next due time past Live.
+- Next session: watch #373, #708 verifies; fix the timing case above at its cause (TaskCall::onLive / onVerifyFailed); then #370, #372,
+  #367, #222 reworks should run by themselves on r12's paths.
