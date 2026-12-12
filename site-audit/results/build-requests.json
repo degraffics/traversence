@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T09:36:11.656Z",
+ "at": "2026-12-12T09:40:25.024Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -64,6 +64,14 @@
    "tier": null,
    "offered_utc": "2026-12-12T09:05:04Z",
    "at_utc": "2026-12-04T16:26:07Z"
+  },
+  {
+   "id": 379,
+   "what": "Unstick task #51: Audit cron callers of Access::can() (it returns true with no staff session)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T09:40:02Z",
+   "at_utc": "2026-12-04T17:00:03Z"
   },
   {
    "id": 637,
@@ -5451,17 +5459,17 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Audit: scheduled jobs (Scheduler::JOBS/AUTO) reach Access::can() through Releases::can (StagingPublish publish/rollback, staging_publish_tick/releases_tick), StagingSite::canManage (staging_*_tick), ControlBoard/SystemStart::can (ControlAlarms, control_tick/system_start_tick), Blocks/Operations/Preflight::can. Access.php::can,who: with no staff session on the CLI who() is the Founder, so can() is true; add one explicit CLI-only helper (e.g. Access::cron(label)) that returns [true,''] only when PHP_SAPI==='cli' and records the job's name, never from the web, and keep can() refusing with no staff session off the CLI. Releases.php::can: replace the bare PHP_SAPI cli bypass with it (acts on what a person approved). StagingPublish.php and StagingSite.php::canManage: call it for the job path, canAs for any level-based check. ControlAlarms.php: its ControlBoard/SystemStart::can calls get the same job path. Test: apply session adds tools/access-tests/cron.php: lists each JOBS/AUTO caller of can(), checks the web with no staff login is refused and the CLI job passes. Follow-up: Operations/Preflight/Blocks web callers are already staff-gated; left out.",
-   "session": "PM task call (379-261212093502)",
-   "returned": "Returned to the queue Dec 12, 07:09 UTC: PM task call (379-261212070728) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 09:37 UTC: PM task call (379-261212093502) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T08:30:02Z",
+   "offered_utc": "2026-12-12T09:40:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -18992,6 +19000,11 @@
    {
     "ticket": 379,
     "type": "",
+    "why": "Draft check: stale (at apply) — task call 379-261212093502: apply_draft refused: the draft is stale for app/admin/Access.php (draft fingerprint fca43e6a54a54201, live file 8a1505211fd0b774), so it ne…"
+   },
+   {
+    "ticket": 379,
+    "type": "",
     "why": "Draft check: stale (at apply) — task call 379-261212070728: draft is stale: app/lib/Releases.php live fingerprint d78812915c5e3ec2 ≠ draft's 6ec4da66068da58e; nothing written or sent (no PR), needs a…"
    },
    {
@@ -19083,16 +19096,29 @@
     "ticket": 138,
     "type": "",
     "why": "Draft check: redraft — Its PLAN assumes code it was not given: PlatformCounts::METRICS (app/lib/PlatformCounts.php), Database::t (app/lib/Database.php), Database::connection (app/lib/Database.php), A…"
-   },
-   {
-    "ticket": 41,
-    "type": "",
-    "why": "Draft check: questions — It gives no CHANGES, only questions"
    }
   ],
   "untyped": {
-   "count": 1119,
+   "count": 1120,
    "last_day": [
+    {
+     "record": 17118,
+     "ticket": 379,
+     "kind": "decision",
+     "words": "Draft check: stale (at apply) — task call 379-261212093502: apply_draft refused: the draft is stale for app/admin/Acces…"
+    },
+    {
+     "record": 17117,
+     "ticket": 379,
+     "kind": "outcome",
+     "words": "Task call 379-261212093502: failed · apply_draft refused: the draft is stale for app/admin/Access.php (draft fingerprin…"
+    },
+    {
+     "record": 17116,
+     "ticket": 379,
+     "kind": "incident",
+     "words": "R6: PM task call (379-261212093502) · task #379 · 2026-12-12 09:37 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 17111,
      "ticket": 379,
@@ -19194,24 +19220,6 @@
      "ticket": 193,
      "kind": "incident",
      "words": "0182: ticket #193 · task #193 · 2026-12-12 08:25 UTC · No activity for 12.5 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 16999,
-     "ticket": 950,
-     "kind": "incident",
-     "words": "0182: ticket #950 · task #950 · 2026-12-12 08:20 UTC · No activity for 12.2 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 16998,
-     "ticket": 106,
-     "kind": "incident",
-     "words": "0182: ticket #106 · task #106 · 2026-12-12 08:20 UTC · No activity for 13.5 hours at Planning (Priority 3: its stall ti…"
-    },
-    {
-     "record": 16997,
-     "ticket": 87,
-     "kind": "incident",
-     "words": "0182: ticket #87 · task #87 · 2026-12-12 08:20 UTC · No activity for 13.5 hours at Building (Priority 3: its stall time…"
     }
    ]
   },
@@ -19240,7 +19248,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7821,
+   "agent": 7826,
    "escalation": 97,
    "substitution": 592,
    "person": 297,
@@ -19354,7 +19362,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 650,
+    "agent": 655,
     "escalation": 0,
     "substitution": 55,
     "person": 23,
@@ -19444,7 +19452,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7458,
+    "agent": 7463,
     "escalation": 46,
     "substitution": 413,
     "person": 135,
@@ -19998,7 +20006,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 650,
+    "agent": 655,
     "escalation": 0,
     "substitution": 42,
     "person": 20,
