@@ -1,0 +1,34 @@
+{
+    "id": 593,
+    "title": "The ticket-cost guard measures each call against its own kind's seed-floored norm, since the last lifted pause (#1201)",
+    "why": "Ticket #1201 (guard rail: #1126's calls cost past the norm): protects the money (R5) by finding and fixing why #1126 tripped at $0.47 against a $0.21 norm. Cause: costNorm took a kind's cheap measured median (here $0.21) below its TaskCall::KINDS seed, ticketOver judged each call against a norm that included the call itself, and summed every call in NORM_DAYS, so a lifted pause was re-tripped by old calls; the single-call check (onOutcome) used a different measure.",
+    "proposals": "",
+    "zip": "guard-cost-norm-1201.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/FlowGuard.php": {
+            "sha": "94b505c4251e29be76c11809e33ca6026d1b159f4f31c81fe5a0437a586da3aa",
+            "size": 31413,
+            "live_was": "200d813ffbba1753a23ca6b2a0593d5d26debdb3c0978cfaaaf974bb25f127dc"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T19:53:00+00:00",
+            "by": 0,
+            "msg": "Uploaded guard-cost-norm-1201.zip: 1 files."
+        }
+    ]
+}
