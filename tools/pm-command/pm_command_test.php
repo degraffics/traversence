@@ -11,18 +11,18 @@ final class QueueDispatch {
     public static function dispatch(PDO $p, int $id, string $by, string $tz = '', bool $take = true): array { self::$calls[] = ['dispatch', $id]; return ['state' => 'ready', 'hold' => '', 'message' => '']; }
     public static function records(PDO $p, int $id): array { return []; }
 }
-final class GaugeTasks { public static function task(PDO $p, int $id): ?array { return null; } }
+final class GaugeTasks { public static array $rows = []; public static function task(PDO $p, int $id): ?array { return self::$rows[$id] ?? null; } }
 
 final class StubStmt {
     public array $args = [];
     public function __construct(public string $q, private StubPDO $db) {}
     public function execute(array $a = []): bool { $this->args = $a; $this->db->log[] = [$this->q, $a]; return true; }
     public function fetchColumn() { return str_contains($this->q, 'SUM(usd)') ? $this->db->sum : 0; }
-    public function fetch($m = null) { return false; }
+    public function fetch($m = null) { return str_contains($this->q, 'FROM pm_approvals') ? ($this->db->approvals[$this->args[0] ?? 0] ?? false) : false; }
     public function fetchAll($m = null): array { return []; }
 }
 final class StubPDO extends PDO {
-    public float $sum = 0.0; public array $log = [];
+    public float $sum = 0.0; public array $log = []; public array $approvals = [];
     public function __construct() {}
     #[\ReturnTypeWillChange] public function exec($q) { return 0; }
     #[\ReturnTypeWillChange] public function prepare($q, $o = []) { return new StubStmt($q, $this); }
@@ -66,5 +66,28 @@ $ok((bool) array_filter(QueueDispatch::$calls, fn ($c) => $c[0] === 'incident' &
 $ok($b === true && end($pdo->log)[1][5] === 0, 'batch $0.50 inside the limit: counted');
 [$c] = PmCommand::spend($pdo, 924, 'session', 1.0, 'task call', '', 0.0);
 $ok($c === false, 'a session with no cap set: refused');
+
+// #373 condition 1: Undo for approve, until its plan is acted on; refused at Tier 5, past Planning, or once acted on
+$pdo = new StubPDO(); $open = ['cleared_at' => null, 'undone_at' => null, 'stage' => 'planning', 'tier' => 3, 'parent_id' => null];
+$refused = function (callable $f): string { try { $f(); return ''; } catch (RuntimeException $e) { return $e->getMessage(); } };
+GaugeTasks::$rows = [10 => ['ticket' => 'other'] + $open, 11 => ['tier' => 5] + $open, 12 => ['stage' => 'building'] + $open, 13 => $open, 14 => $open];
+$pdo->approvals = [10 => ['approved_at' => '2026-12-12 10:00:00', 'acted_at' => null], 13 => ['approved_at' => '2026-12-12 10:00:00', 'acted_at' => '2026-12-12 10:05:00'], 12 => ['approved_at' => '2026-12-12 10:00:00', 'acted_at' => null]];
+$ok(str_contains($refused(fn () => PmCommand::unapprove($pdo, 11, 'cfo')), 'Tier 5'), 'unapprove: refused at Tier 5');
+$ok(str_contains($refused(fn () => PmCommand::unapprove($pdo, 12, 'cfo')), 'past Planning'), 'unapprove: refused past Planning');
+$ok(str_contains($refused(fn () => PmCommand::unapprove($pdo, 13, 'cfo')), 'already acted on'), 'unapprove: refused once acted on');
+$ok(str_contains($refused(fn () => PmCommand::unapprove($pdo, 14, 'cfo')), 'no approval of its own'), 'unapprove: refused with no approval of its own');
+$ok(str_contains($refused(fn () => PmCommand::unapprove($pdo, 10, ' ')), 'Who undoes'), 'unapprove: refused with no name');
+QueueDispatch::$calls = []; $n = count($pdo->log);
+try { PmCommand::unapprove($pdo, 10, 'cfo'); } catch (Throwable $e) { echo 'unapprove threw: ' . $e->getMessage() . "\n"; $fail++; }
+$ok((bool) array_filter(array_slice($pdo->log, $n), fn ($l) => str_contains($l[0], 'SET approved_at = NULL')), 'unapprove at Planning: approved_at is cleared');
+$ok((bool) array_filter(QueueDispatch::$calls, fn ($c) => $c[0] === 'record' && $c[1] === 10), 'unapprove at Planning: recorded on the ticket');
+
+// #373 condition 2: R3a never extends a Tier 5 ruling: a parent's approval satisfies a child below Tier 5 only
+GaugeTasks::$rows = [20 => ['tier' => 3, 'parent_id' => 21] + $open, 21 => ['tier' => 4, 'parent_id' => null] + $open, 22 => ['tier' => 5, 'parent_id' => 21] + $open];
+$pdo->approvals = [21 => ['approved_at' => '2026-12-12 10:00:00']];
+$ok(PmCommand::approved($pdo, 20) === true, 'a parent\'s approval covers its Tier 3 child');
+$ok(PmCommand::approved($pdo, 22) === false, 'a parent\'s approval never covers a Tier 5 child');
+$pdo->approvals[22] = ['approved_at' => '2026-12-12 11:00:00'];
+$ok(PmCommand::approved($pdo, 22) === true, 'a Tier 5 ticket is approved by its own Founder-answered row');
 
 echo $fail ? "$fail failed\n" : "all passed\n"; exit($fail ? 1 : 0);

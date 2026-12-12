@@ -113,4 +113,8 @@ if (is_file("$b/app/lib/DesignGate.php")) { $g = file_get_contents("$b/app/lib/D
 $md = (string) @file_get_contents(dirname(__DIR__, 2) . '/handoffs/approval-matrix/matrix-2026-12-03.md');
 preg_match_all('/^\| (?!Kind|Gap|---)([^|]+?) \| [^|]+\| [^|]+\| [^|]+\| [^|]*\| [^|]*\| [^|]+\|$/m', $md, $m);
 $t('the locked file\'s rows: ' . count($m[1]) . '; the code table\'s: ' . count(ApprovalMatrix::ROWS), count($m[1]) === count(ApprovalMatrix::ROWS), [count($m[1]), count(ApprovalMatrix::ROWS)]);
+// #373: the plan row states the approve Undo and that R3a never extends a Tier 5 ruling
+$plan = ApprovalMatrix::ROWS['ticket.plan'] ?? []; $t('ticket.plan states approve is undoable until Building and R3a never extends Tier 5', str_contains(json_encode($plan), 'undoable until Building') && str_contains(json_encode($plan), 'never extends a Tier 5'));
+// #373: the data_reason exemption is stated (INSERT/REPLACE exempt; UPDATE/DELETE need it)
+if (is_file("$b/app/lib/ReleaseKind.php")) { $rk = file_get_contents("$b/app/lib/ReleaseKind.php"); $t('ReleaseKind states the data_reason exemption and its row-changing verbs', str_contains($rk, 'ROW_CHANGING_VERBS') && str_contains($rk, 'INSERT and REPLACE are exempt from data_reason')); }
 echo "\n$ok passed, $bad failed\n"; exit($bad ? 1 : 0);
