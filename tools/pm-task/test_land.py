@@ -209,6 +209,22 @@ class ToolsOnly(unittest.TestCase):
         ok, line, found = land.land_branch(self.CALL, gh, self.job)
         self.assertTrue(ok, line); self.assertIn('merged directly', line); self.assertTrue(land.in_main(tip, self.job))
 
+    def test_lost_races_to_main_are_retried_after_a_pause(self):
+        # call 10-261212071225 (07:14 UTC): three back-to-back pushes all lost to queue moves ("main kept moving (3 tries)")
+        tip = self.work({'tools/pm-task/x.py': 'print(1)\n'})
+        hook = os.path.join(self.origin, 'hooks', 'pre-receive'); count = os.path.join(self.tmp, 'n')
+        with open(hook, 'w') as f:
+            f.write('#!/bin/sh\ngrep -q " refs/heads/main$" || exit 0\nn=$(cat %s 2>/dev/null || echo 0); echo $((n+1)) > %s\n[ "$n" -ge 4 ] || { echo rejected >&2; exit 1; }\n' % (count, count))
+        os.chmod(hook, 0o755)
+        waits = []; old = land.pause; land.pause = waits.append
+        try:
+            gh = self.gh(); gh.open_pr = lambda *a: (False, {'message': 'GitHub Actions is not permitted to create or approve pull requests.'})
+            ok, line, found = land.land_branch(self.CALL, gh, self.job)
+        finally:
+            land.pause = old
+        self.assertTrue(ok, line); self.assertIn('merged directly', line); self.assertTrue(land.in_main(tip, self.job))
+        self.assertEqual(len(waits), 4); self.assertTrue(all(w > 0 for w in waits)); self.assertLess(sum(waits), 120)
+
     def test_a_site_or_other_file_is_refused_and_nothing_lands(self):
         tip = self.work({'tools/pm-task/x.py': 'print(1)\n', 'notes.md': 'changed\n', 'app/lib/X.php': '<?php\n'})
         gh = self.gh()
