@@ -4435,6 +4435,17 @@
    "build_brief": "Cause (live mirror, #367 records n 10493-10496): #367's verify judged a Done when whose last part (clean nightly run, alarm 2061 clearing) needs staging_night_tick to run after Live. The verify said 'not shown, needs the next nightly pass' and failed; onVerifyFailed turned that into a rework apply, the apply had nothing to build, and verify/apply repeated at one stage until FlowGuard::loop tripped (guard:t:367, lifted by sweep 19:06 UTC). verifyEarly only catches a call that began before the byte check or a recurring period (recurringWait), not a verdict 'not shown: needs event X'. Changes: TaskCall::verifyEarly also returns a reason when the call's failure detail says a part is 'not shown' and names a due event that has not yet run after Live (Scheduler::JOBS job's last run vs liveAt), so the call is early (no rework, uncounted); TaskCall::onVerifyFailed refuses the rework when every unmet part is 'not shown' (nothing for an apply to build) and records a wait on that job via verifyWait/jobWait instead; TaskCall::verifyWait reads that wait so the verify starts on the job's run event; FlowGuard::loop does not count verify calls recorded as early/waiting (VERIFY_EARLY). Test (apply session adds, tools/guard-tests/test_verify_not_shown_loop.php): a verify outcome 'not shown, needs next nightly pass' on a Confirmation ticket makes no rework and no count, six such calls never trip guard:t:, and it fails on the old code; existing test_guard_sweep_r8, test_kind_norms stay green. Follow-up not in scope: the 'help plan' wording of verify's 'not shown' result in the call brief (TaskCall.php:1704).",
    "n": 10878,
    "at": "2026-12-12T20:26:30Z"
+  },
+  {
+   "session": "PM task call (1240-261212202508)",
+   "id": 1240,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/TaskCall.php, app/lib/FlowGuard.php",
+    "role": "PM task call"
+   },
+   "n": 10879,
+   "at": "2026-12-12T20:26:32Z"
   }
  ],
  "last_n": 10866
