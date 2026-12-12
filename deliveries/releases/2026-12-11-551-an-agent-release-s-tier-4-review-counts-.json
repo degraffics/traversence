@@ -6,27 +6,29 @@
     "zip": "review-role-1136-r8.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-12 01:47:10",
     "staged_at": "2026-12-12 01:47:12",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-12 01:49:59",
+    "live_at": "2026-12-12 01:49:59",
     "files": {
         "app/lib/Releases.php": {
             "sha": "9bcd9aa437f2e2ca12a607ed3f75ed7a2d442b151b94b114f1f67e98931d49a9",
             "size": 196363,
-            "live_was": "ce0965160bfab0d5fbed875bb8358954da7160bca9f82c2f075d26e89c388402"
+            "live_was": "ce0965160bfab0d5fbed875bb8358954da7160bca9f82c2f075d26e89c388402",
+            "existed": true,
+            "old_sha": "ce0965160bfab0d5fbed875bb8358954da7160bca9f82c2f075d26e89c388402"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-12T01:47:12+00:00",
+        "where": "live",
+        "at": "2026-12-12T01:50:02+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -36,7 +38,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -76,6 +78,31 @@
             "at": "2026-12-12T01:47:12+00:00",
             "by": 0,
             "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2026-12-12T01:47:14+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-12T01:49:59+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (45 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-12T01:49:59+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-12T01:49:59+00:00",
+            "by": 0,
+            "msg": "Published: 1 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-12T01:50:02+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
