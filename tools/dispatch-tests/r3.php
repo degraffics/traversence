@@ -120,12 +120,36 @@ $add('ai_worker', 'minute');
 $add('control_tick', '5min', '/usr/local/bin/php /home/u/staging.trvgo.us/app/scripts/control_tick.php >/dev/null 2>&1');
 $add('x', 'daily', '/usr/local/bin/php /home/u/other-site/backup.php');
 $before = $cron;
+$norm0 = function (array $ls) { $o = array_map(fn ($l) => implode(' ', [$l['minute'], $l['hour'], $l['day'], $l['month'], $l['weekday'], $l['command']]), $ls); sort($o); return $o; };
 $t('measuring: sync adds no one-call line, and nothing else is missing', Scheduler::syncLines($pdo) === [] && !Scheduler::lineFor(Scheduler::cronLines(), 'scheduler_call'));
 $refused = '';
 try { Scheduler::toDispatcher($pdo); } catch (Throwable $e) { $refused = $e->getMessage(); }
-$t('the switch is refused until every job is ready (no runs measured)', str_contains($refused, 'Not every job is ready') && count($cron) === count($before) && Dispatcher::mode($pdo) === 'measure', $refused);
+$t('the switch is refused while no job is ready (no runs measured)', str_contains($refused, 'No job is ready') && count($cron) === count($before) && Dispatcher::mode($pdo) === 'measure', $refused);
+$t('… and the hourly switch-on does nothing yet', Scheduler::autoSwitch($pdo) === '' && Dispatcher::mode($pdo) === 'measure' && count($cron) === count($before));
 $ins = $pdo->prepare('INSERT INTO job_runs (job, started_at, finished_at, ok, note) VALUES (?, NOW(), NOW() + INTERVAL 2 SECOND, 1, ?)');
-foreach (Dispatcher::CLASS_OF as $j => $c) $ins->execute([$j, 'done']);
+foreach (Dispatcher::CLASS_OF as $j => $c) if ($j !== 'mail_keep') $ins->execute([$j, 'done']);
+$pdo->exec("INSERT INTO job_runs (job, started_at, finished_at, ok, note) VALUES ('staging_carry_tick', NOW(), NOW() + INTERVAL 400 SECOND, 1, 'long')");
+
+// #1200 r2 (verify: the switch was still off on live): it comes on by itself, a job not ready kept on its own line
+$did = Scheduler::autoSwitch($pdo);
+$own = Scheduler::ownLine($pdo);
+$t('r2: the hourly sync switches the one call on by itself once jobs read ready', str_starts_with($did, 'switched:') && Dispatcher::mode($pdo) === 'run' && Scheduler::lineFor(Scheduler::cronLines(), 'scheduler_call') !== null, $did);
+$t('r2: … a job not measured (mail_keep) and one longer than its kill timer (staging_carry_tick, 400 s) keep their own line', array_keys($own) === ['mail_keep', 'staging_carry_tick'] || (count($own) === 2 && isset($own['mail_keep'], $own['staging_carry_tick'])), $own);
+$t('r2: … their lines stay, every other job\'s line is gone', Scheduler::lineFor(Scheduler::cronLines(), 'mail_keep') !== null && Scheduler::lineFor(Scheduler::cronLines(), 'staging_carry_tick') !== null
+    && Scheduler::lineFor(Scheduler::cronLines(), 'sales_tick') === null && Scheduler::lineFor(Scheduler::cronLines(), 'control_tick') === null);
+$t('r2: … sync puts back no line and takes none of theirs', Scheduler::syncLines($pdo) === [] && Scheduler::lineFor(Scheduler::cronLines(), 'mail_keep') !== null);
+$order = []; Dispatcher::$runner = function ($job, $kill) use (&$order) { $order[] = $job; return ['ok', '']; };
+$pdo->exec('DELETE FROM dispatch_state'); Dispatcher::$now = $az(date('Y-m-d', time() + 2 * 86400) . ' 01:00'); Dispatcher::callAll($pdo);
+$t('r2: … the one call never runs a job kept on its own line (no double run), runs the rest', !in_array('mail_keep', $order, true) && !in_array('staging_carry_tick', $order, true) && in_array('sales_tick', $order, true) && in_array('guest_tick', $order, true), $order);
+Dispatcher::$now = null; Dispatcher::$runner = null;
+$pdo->exec("DELETE FROM job_runs WHERE job = 'staging_carry_tick' AND note = 'long'"); $ins->execute(['mail_keep', 'done']);
+$did = Scheduler::autoSwitch($pdo);
+$t('r2: once they read ready, the next hourly pass moves them over: their lines removed, saved for Undo', str_starts_with($did, 'moved:') && Scheduler::ownLine($pdo) === []
+    && Scheduler::lineFor(Scheduler::cronLines(), 'mail_keep') === null && (int) $pdo->query("SELECT COUNT(*) FROM job_setup WHERE job IN ('_cron:mail_keep', '_cron:staging_carry_tick')")->fetchColumn() === 2, $did);
+$back0 = Scheduler::fromDispatcher($pdo);
+$t('r2: Undo puts every line back, theirs too', $norm0($cron) === $norm0($before) && Dispatcher::mode($pdo) === 'measure', array_values(array_diff($norm0($before), $norm0($cron))));
+$t('r2: … and a person\'s Undo stands: the hourly pass doesn\'t switch it on again', Scheduler::autoSwitch($pdo) === '' && Dispatcher::mode($pdo) === 'measure');
+$t('r2: sync() calls the switch-on hourly', str_contains((string) file_get_contents($app . '/lib/Scheduler.php'), 'self::autoSwitch($pdo)'));
 $gone = Scheduler::toDispatcher($pdo);
 $left = array_map(fn ($l) => $l['command'], Scheduler::cronLines());
 $per = array_filter(array_keys(Scheduler::JOBS), fn ($j) => Scheduler::byOneCall($j) && Scheduler::lineFor(Scheduler::cronLines(), $j));
