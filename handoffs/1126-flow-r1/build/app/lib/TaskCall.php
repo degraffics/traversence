@@ -910,7 +910,7 @@ final class TaskCall
         // refused, GaugeTasks.php held by queue-review-2). It starts once they're free: the drain offers a Ready ticket again (QueueDispatch::drain).
         if ($kind === 'apply' && ($cl = self::claims()) && ($held = self::held($id, self::scopeOf(self::planText($pdo, $t)), $cl, self::claimsGone($pdo, $cl))) !== '') return $held;
         // #1126 (Jason, 2026-12-12: "a call with no usage available halts that ticket's request and delays it until work can resume, never breaking
-        // the system"): the flow, set by code from Thresholds: the week's stop, the running cap and the hour's budget (UsageMeter::capacityWhy). A call
+        // the system"): real capacity only (Jason's ruling of 2026-12-12 ~10:35 UTC: no fixed numbers): the week's stop and Claude's own refusal of a call (UsageMeter::capacityWhy). A call
         // they hold is Delayed at the ticket's stage and state, never failed or counted, and starts by itself when capacity returns, highest priority first.
         try { require_once __DIR__ . '/UsageMeter.php'; if (($cap = UsageMeter::capacityWhy($pdo, $kind)) !== '') { self::delay($pdo, $id, $kind, $qid, $cap); return $cap; } }
         catch (Throwable $x) { error_log('flow #' . $id . ': ' . $x->getMessage()); }
@@ -1219,8 +1219,8 @@ final class TaskCall
     }
 
     // ---- Delayed (#1126; Jason, 2026-12-12: "a call with no usage available halts that ticket's request and delays it until work can resume, never
-    // breaking the system; a delayed ticket never causes other failed tickets, tasks or states"). A call the flow holds at start (UsageMeter::capacityWhy:
-    // the week's stop, the running cap, the hour's budget) or one Claude's usage limit stopped mid-call leaves its ticket Delayed: its stage, state,
+    // breaking the system; a delayed ticket never causes other failed tickets, tasks or states"). A call real capacity holds at start (UsageMeter::capacityWhy:
+    // the week's stop, a usage hold) or one Claude's usage limit stopped mid-call leaves its ticket Delayed: its stage, state,
     // release and records are kept; nothing is counted, no help request, no rework, no Unstick ticket (TeamRunner::stallFor). The call starts again by
     // itself when capacity returns (resumeDelayed: on every call's outcome, and the drain's backstop), the highest priority first, as the drain orders.
 
@@ -1232,7 +1232,7 @@ final class TaskCall
     /** The words of a call Claude's usage or rate limit stopped: outcome.py's (USAGE), its limit tail's "rejected", Claude Code's own. */
     public const USAGE_WORDS = '/\bthe machinery: usage-stopped\b|\(limit (?:seven_day\w*|five_hour\w*) rejected\b|\bClaude (?:AI )?usage limit (?:reached|hit)\b|\byou(?:\'ve| have) hit your (?:usage |weekly |session )?limit\b/i';
 
-    /** Pure: whether a start's refusal is a capacity wait (the week's stop, the running cap, the hour's budget, a usage hold). */
+    /** Pure: whether a start's refusal is a capacity wait (the week's stop, a usage hold). */
     public static function isCapacity(string $why): bool
     {
         require_once __DIR__ . '/UsageMeter.php';
@@ -1255,8 +1255,6 @@ final class TaskCall
     /** Pure: the wait's short name, from a capacity refusal's words. */
     public static function delayKind(string $why): string
     {
-        if (str_starts_with($why, 'delayed: the running cap')) return 'the running cap (Thresholds task_calls_running_max)';
-        if (str_starts_with($why, 'delayed: the hour\'s budget')) return 'the hour\'s budget (Thresholds task_spend_hour_usd, paced to the weekly reset)';
         if (str_starts_with($why, 'paused: Claude usage limit stopped')) return 'Claude\'s usage limit, which stopped a call';
         return 'the week\'s usage stop (Thresholds claude_week_stop_pct)';
     }

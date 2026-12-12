@@ -53,7 +53,7 @@ $t('the seed reading calibrates: $19 by 23:15 at 38% → $0.50 a percent', $r['u
 $t('now: $22 recorded → 44% of the week, not paused', $r['spent_usd'] === 22.0 && $r['pct'] === 44.0 && $r['paused'] === false && UsageMeter::pausedWhy($pdo) === '', $r);
 $pdo->exec("INSERT INTO control_gauge_tasks (id, gauge, item, what, why, source, kind, ticket, stage, goal, done_when, in_scope, owner, session, at) VALUES (7, 'area:records', 'w7', 'Gate ticket 7', 'its words', 'test', 'fix', 'work', 'planning', '', '', '', '', '', UTC_TIMESTAMP())");
 $sent = []; $w = TaskCall::start($pdo, 7, 'scope');
-$t('below the stop a task call starts (or waits only on #1126\'s hour budget, never the week\'s stop)', (($w === '' && count($sent) === 1) || (str_starts_with($w, 'delayed: the hour\'s budget') && $sent === [])), $w);
+$t('below the stop a task call starts ', $w === '' && count($sent) === 1, $w);
 $pdo->exec("UPDATE control_gauge_tasks SET session = '' WHERE id = 7");
 
 // 3. the estimate alone never stops (Jason, 2026-12-11: "an arbitrary pause on something that was not actual")
@@ -64,7 +64,7 @@ $rec('2026-12-11 01:10:00', 'end', 'a big session', 400.00);
 UsageMeter::forget(); $r = UsageMeter::report($pdo);
 $t('… nor at an estimate far past 100%', $r['pct'] > 100 && $r['paused'] === false, $r);
 $sent = []; $w = TaskCall::start($pdo, 7, 'scope');
-$t('… a task call starts on it (or waits only on #1126\'s hour budget)', (($w === '' && count($sent) === 1) || (str_starts_with($w, 'delayed: the hour\'s budget') && $sent === [])), $w);
+$t('… a task call starts on it', $w === '' && count($sent) === 1, $w);
 $pdo->exec("UPDATE control_gauge_tasks SET session = '' WHERE id = 7");
 $t('the newest reading (the seed, 38%) is reported as the real number, under the stop', ($r['reading']['pct'] ?? null) === 38.0 && $r['reading']['fresh'] === true && $r['by'] === '', $r['reading'] ?? $r);
 

@@ -1,21 +1,21 @@
 {
- "title": "The queue's flow is set by code: a cap on agent calls running at once, an hourly budget paced to the weekly reset, a model for each kind of call, and a call that can't run waits Delayed instead of failing",
- "why": "Ticket #1126, release 1 (Jason's direction, 2026-12-12 ~10:00 UTC, recorded on #1126: \"there must be a cap on calls running at once and on spend per hour … agents use usage only where needed … a call with no usage available halts that ticket's request and delays it until work can resume, never breaking the system; a delayed ticket never causes other failed tickets, tasks or states\"). Before this release only the week's stop could hold a call. Nothing limited how many ran at once or what an hour cost, and every call ran on one model. A call Claude's usage limit stopped mid-call was read as the ticket's failure: it got an incident, a help request nobody answers, and for a verify a rework. The new usage-stopped correction type would also have been refused by Corrections::check, so its tag silently failed and the stop was counted.",
+ "title": "Agent calls wait only on real capacity: a call Claude's usage limit stops leaves its ticket Delayed, never failed, and every Delayed call starts by itself in priority order; each kind of call runs on its own model",
+ "why": "Ticket #1126, release 1. Jason's ruling of 2026-12-12 ~10:35 UTC (move 10332) replaces part 1: \"I dont want arbitrary numbers holding back work. Work should flow as cheap and as fast as possible always\", so there is no cap on calls running at once and no spend-per-hour limit. His direction of ~10:00 UTC still stands for the rest ( \"there must be a cap on calls running at once and on spend per hour … agents use usage only where needed … a call with no usage available halts that ticket's request and delays it until work can resume, never breaking the system; a delayed ticket never causes other failed tickets, tasks or states\"). Before this release, a call Claude's usage limit stopped mid-call was read as the ticket's failure: it got an incident, a help request nobody answers, and for a verify a rework. Every call ran on one model. The new correction type would also have been refused by Corrections::check, so its tag silently failed and the stop was counted.",
  "ticket": 1126,
  "replaces": [],
  "proposals": [],
  "switch": "",
  "changes": [
   {
-   "what": "Ten new Thresholds settings. Agent task calls running at once (4). Spend in an hour (a $15 ceiling). A model and effort step for each call kind (1 Haiku low … 5 Opus high): apply is Opus medium, every other kind is Sonnet medium.",
-   "where": "app/lib/Thresholds.php (GATES: task_calls_running_max, task_spend_hour_usd, task_tier_<kind>)"
+   "what": "A model and effort step for each call kind (1 Haiku low … 5 Opus high): apply is Opus medium, every other kind Sonnet medium. These are starting steps, to be measured against real cost per Done. No cap and no hourly limit is added.",
+   "where": "app/lib/Thresholds.php (GATES: task_tier_<kind>)"
   },
   {
-   "what": "UsageMeter::flow and capacityWhy count the calls running and the last hour's recorded cost, plus the expected cost of the calls still running. The budget is the lower of the ceiling and a pace that lasts to the weekly reset: the share left under the week's stop, from the newest real reading (a call's seven_day status or Jason's reading) plus the cost recorded since, divided by the hours left. A call Claude's usage limit stopped holds new calls until the reset it named, or 15 minutes. modelFor gives each kind its model and effort.",
-   "where": "app/lib/UsageMeter.php (TIERS, modelFor, running, expected, budget, flow, hold, held, capacityWhy)"
+   "what": "capacityWhy reads only real capacity. That is the week's stop (a call's seven_day status or Jason's reading), and a hold set when Claude refuses a call, which lasts until the reset it named, or 15 minutes. modelFor gives each kind its model and effort.",
+   "where": "app/lib/UsageMeter.php (TIERS, modelFor, running, hold, held, CAPACITY, capacityWhy)"
   },
   {
-   "what": "TaskCall::start asks the flow last, just before it takes the call. The week's stop moved here too. A call the flow holds leaves its ticket Delayed: its stage, state and release are kept, nothing is counted, no help request is opened, and the wait is said on the ticket once. resumeDelayed starts the Delayed calls in the drain's priority order, stopping at the first that capacity still holds. It runs when any call's outcome arrives and first in every drain. The call payload carries its model and effort.",
+   "what": "TaskCall::start asks real capacity last, just before it takes the call. The week's stop moved here too. A call real capacity holds leaves its ticket Delayed: its stage, state and release are kept, nothing is counted, no help request is opened, and the wait is said on the ticket once. resumeDelayed starts the Delayed calls in the drain's priority order, stopping at the first that capacity still holds. It runs when any call's outcome arrives and first in every drain. The call payload carries its model and effort.",
    "where": "app/lib/TaskCall.php (start, send, onRecord, delay, delayed, undelay, delayedAll, resumeDelayed, isCapacity, delayKind)"
   },
   {
@@ -28,9 +28,9 @@
   }
  ],
  "checks": {
-  "e2e": "tools/batch-tests/e2e_chain_test.php, new step 'flow r1' (12 cases): the model on the call; the running cap; a call that ends starts the Delayed tickets, P1 before an older P3; mid-call, mid-release and mid-verify usage stops; resumption in priority order; the hour's budget; outcome.py's words. Live copy (Sync 2026-12-12 09:28 UTC, f0eb28b): 25/26 steps, 9 flow checks fail. This build: 26/26.",
+  "e2e": "tools/batch-tests/e2e_chain_test.php, new step 'flow r1' (11 cases): no fixed cap, so six calls start together; the model on the call; mid-call, mid-release and mid-verify usage stops; a new call Delayed while the hold stands, with no Unstick ticket; the Delayed calls starting in priority order once the reset passes; outcome.py's words. Live copy (Sync 2026-12-12 09:28 UTC, f0eb28b): 25/26 steps, 7 flow checks fail. This build: 26/26.",
   "usage-meter": "tools/queue-tests/usage-meter.php: 48/48 on this build. Its stop cases now set 75 explicitly; the default has been 85 since Jason's ruling of 2026-12-11, so 6 of its cases had failed on live too.",
   "php": "php -l clean; nothing past PHP 8.0."
  },
- "notes": "No FAQ entry, because nothing a visitor sees changes. Tools on main in the same PR: pm-task.yml passes the model (--model, known aliases only) and the effort (CLAUDE_CODE_EFFORT_LEVEL, an assumption: ignored where Claude Code doesn't read it). outcome.py names a usage stop 'the machinery: usage-stopped'; test_outcome.py has the UsageStop cases. Undo: set the Thresholds back (a cap of 20 and a $200 ceiling lift the flow), or withdraw the release."
+ "notes": "No FAQ entry, because nothing a visitor sees changes. Tools on main in the same PR: pm-task.yml passes the model (--model, known aliases only) and the effort (CLAUDE_CODE_EFFORT_LEVEL, an assumption: ignored where Claude Code doesn't read it). outcome.py names a usage stop 'the machinery: usage-stopped'; test_outcome.py has the UsageStop cases. Undo: withdraw the release."
 }

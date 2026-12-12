@@ -188,16 +188,13 @@ final class UsageMeter
         return $r['paused'] ? 'paused: ' . $r['why'] : '';
     }
 
-    // ---- the queue's flow (Jason, 2026-12-12, #1126: "a cap on calls running at once and on spend per hour … agents use usage only where
-    // needed, and the queue resolves as fast as the system allows; a call with no usage available halts that ticket's request and delays it
-    // until work can resume, never breaking the system"). Set by code from Thresholds, never by a session: TaskCall::start asks capacityWhy
-    // before it sends a call; a call it holds is Delayed (TaskCall::delay) and starts by itself when capacity returns (TaskCall::resumeDelayed).
+    // ---- real capacity (#1126; Jason's ruling of 2026-12-12 ~10:35 UTC: "I dont want arbitrary numbers holding back work. Work should flow as
+    // cheap and as fast as possible always"). No cap on calls running at once and no spend-per-hour limit: a call waits only on a real signal, the
+    // week's stop (a call's seven_day status or Jason's reading, report()) or Claude's own refusal of a call (hold()). TaskCall::start asks
+    // capacityWhy before it sends a call; a call it holds is Delayed (TaskCall::delay) and starts by itself when capacity returns (resumeDelayed).
 
     /** The model and effort ladder a call kind's Thresholds step names (task_tier_<kind>): the cheapest model that does the step well. */
     public const TIERS = [1 => ['haiku', 'low'], 2 => ['sonnet', 'low'], 3 => ['sonnet', 'medium'], 4 => ['opus', 'medium'], 5 => ['opus', 'high']];
-    /** A running call's expected cost when no cost is recorded yet (dollars). */
-    public const EXPECT_USD = 1.0;
-
     /** A call kind's [model alias, effort, step] from Thresholds (task_tier_<kind>); Sonnet, medium for a kind it doesn't name. Never throws. */
     public static function modelFor(PDO $pdo, string $kind): array
     {
@@ -211,52 +208,6 @@ final class UsageMeter
     {
         try { return array_map(fn ($r) => [(int) $r['id'], (string) $r['session']], $pdo->query("SELECT id, session FROM control_gauge_tasks WHERE session LIKE 'PM task call (%' ORDER BY id")->fetchAll(PDO::FETCH_ASSOC)); }
         catch (Throwable $x) { return []; }
-    }
-
-    /** What a call is expected to cost: the mean of the last 20 task calls' recorded costs, else EXPECT_USD. */
-    public static function expected(PDO $pdo): float
-    {
-        try {
-            $st = $pdo->query("SELECT body FROM control_ticket_sessions WHERE kind = 'outcome' AND body LIKE 'Task call %(cost $%' ORDER BY id DESC LIMIT 20");
-            $c = array_filter(array_map(fn ($b) => self::costOf((string) $b), $st->fetchAll(PDO::FETCH_COLUMN)), fn ($v) => $v > 0);
-            return $c ? round(array_sum($c) / count($c), 2) : self::EXPECT_USD;
-        } catch (Throwable $x) { return self::EXPECT_USD; }
-    }
-
-    /**
-     * Pure: the hour's budget. $ceiling (Thresholds task_spend_hour_usd); the pace that lasts to the reset: (stop − pct now) × dollars a
-     * percent ÷ hours to the reset, when pct now and the calibration are known. Returns [budget, paced|null].
-     */
-    public static function budget(float $ceiling, ?float $pctNow, ?float $usdPerPct, float $stop, int $now, int $resets): array
-    {
-        if ($pctNow === null || $usdPerPct === null || $usdPerPct <= 0) return [round($ceiling, 2), null];
-        $hours = max(1.0, ($resets - $now) / 3600);
-        $paced = round(max(0.0, ($stop - $pctNow) * $usdPerPct) / $hours, 2);
-        return [round(min($ceiling, $paced), 2), $paced];
-    }
-
-    /** The flow now: running calls and the cap; the last hour's spend, what running calls are expected to cost, and the budget. Never throws. */
-    public static function flow(PDO $pdo): array
-    {
-        $out = ['running' => 0, 'cap' => 4, 'hour_usd' => 0.0, 'reserved_usd' => 0.0, 'expected_usd' => self::EXPECT_USD, 'ceiling_usd' => 15.0, 'paced_usd' => null, 'budget_usd' => 15.0, 'pct_now' => null, 'pct_from' => ''];
-        try {
-            require_once __DIR__ . '/Thresholds.php';
-            $now = self::now(); $r = self::report($pdo);
-            $out['running'] = count(self::running($pdo));
-            $out['cap'] = max(1, (int) Thresholds::get($pdo, 'task_calls_running_max'));
-            $out['ceiling_usd'] = (float) Thresholds::get($pdo, 'task_spend_hour_usd');
-            $out['hour_usd'] = self::spent($pdo, $now - 3600, $now + 1);
-            $out['expected_usd'] = self::expected($pdo);
-            $out['reserved_usd'] = round($out['running'] * $out['expected_usd'], 2);
-            // pct now: the newest real reading in the week (a call's seven_day status with its share, or Jason's own reading), plus the cost since
-            [$from] = self::weekStart($pdo, $now); $best = null;
-            $l = self::limitSignal($pdo); if ($l && $l[2] !== null && $l[4] >= $from) $best = [(float) $l[2], (int) $l[4], 'a call\'s seven_day rate-limit status'];
-            $rd = $r['reading'] ?? null; if ($rd) { $rt = (int) strtotime(str_replace(' UTC', '', (string) $rd['at']) . ' UTC'); if ($rt >= $from && (!$best || $rt > $best[1])) $best = [(float) $rd['pct'], $rt, 'Jason\'s reading']; }
-            $per = $r['usd_per_pct'] !== null ? (float) $r['usd_per_pct'] : null;
-            if ($best) { $out['pct_now'] = round($best[0] + ($per ? self::spent($pdo, $best[1] + 1, $now + 1) / $per : 0.0), 1); $out['pct_from'] = $best[2] . ' at ' . gmdate('Y-m-d H:i', $best[1]) . ' UTC'; }
-            [$out['budget_usd'], $out['paced_usd']] = self::budget($out['ceiling_usd'], $out['pct_now'], $per, (float) $r['stop_pct'], $now, $from + self::WEEK);
-        } catch (Throwable $x) { $out['error'] = mb_substr($x->getMessage(), 0, 200); error_log('usage flow: ' . $x->getMessage()); }
-        return $out;
     }
 
     /** A usage stop with no reset named holds new calls this long (seconds): a real signal, Claude's own refusal, never an estimate. */
@@ -279,21 +230,14 @@ final class UsageMeter
         return is_array($h) && (int) ($h['until'] ?? 0) > self::now() ? $h : null;
     }
 
-    /** The words that mark a capacity wait (TaskCall::isCapacity reads them): the week's stop, the running cap, the hour's budget. */
-    public const CAPACITY = '/^(?:paused: Claude usage|delayed: (?:the running cap|the hour\'s budget))/';
+    /** The words that mark a capacity wait (TaskCall::isCapacity reads them): the week's stop, or a usage hold. */
+    public const CAPACITY = '/^paused: Claude usage/';
 
-    /** '' when a call of $kind may start now, else why not, starting "paused: " (the week's stop) or "delayed: " (the cap or the budget). Never throws. */
+    /** '' when a call of $kind may start now, else why not ("paused: …"): only real capacity, never a fixed number. Never throws. */
     public static function capacityWhy(PDO $pdo, string $kind = ''): string
     {
         if (($p = self::pausedWhy($pdo)) !== '') return $p;
         if (($h = self::held($pdo)) !== null) return 'paused: Claude usage limit stopped ' . $h['why'] . ' at ' . $h['at'] . ' UTC: new task calls wait until ' . gmdate('Y-m-d H:i', (int) $h['until']) . ' UTC (the reset it named, else ' . intdiv(self::HOLD_S, 60) . ' minutes), then the Delayed tickets start, the highest priority first (#1126)';
-        $f = self::flow($pdo); $usd = fn ($v) => '$' . number_format((float) $v, 2);
-        if ($f['running'] >= $f['cap'])
-            return 'delayed: the running cap: ' . $f['running'] . ' task calls are running, the most at once (Thresholds task_calls_running_max ' . $f['cap'] . ', Jason 2026-12-12, #1126); it starts when one ends';
-        if ($f['hour_usd'] + $f['reserved_usd'] + $f['expected_usd'] > $f['budget_usd'] && ($f['hour_usd'] > 0 || $f['running'] > 0))
-            return 'delayed: the hour\'s budget: ' . $usd($f['hour_usd']) . ' recorded in the last hour and ' . $usd($f['reserved_usd']) . ' expected from ' . $f['running'] . ' running, with ' . $usd($f['expected_usd'])
-                . ' more, passes ' . $usd($f['budget_usd']) . ' (' . ($f['paced_usd'] !== null && $f['paced_usd'] < $f['ceiling_usd'] ? 'the pace that lasts to the weekly reset, from ' . $f['pct_from'] . ' at ' . $f['pct_now'] . '%' : 'Thresholds task_spend_hour_usd')
-                . ', Jason 2026-12-12, #1126); it starts as the hour\'s spend falls';
         return '';
     }
 
