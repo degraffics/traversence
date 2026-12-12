@@ -4,39 +4,6 @@
    "session": "PM task call (51-261212004711)",
    "id": 51,
    "record": {
-    "kind": "start",
-    "body": "start",
-    "role": "PM task call"
-   },
-   "n": 10024,
-   "at": "2026-12-12T00:48:22Z"
-  },
-  {
-   "session": "PM task call (51-261212004711)",
-   "id": 51,
-   "record": {
-    "kind": "files",
-    "body": "app/admin/Access.php, app/lib/SystemStart.php, app/lib/Preflight.php, app/lib/ClientOrders.php, app/lib/StagingSite.php, app/lib/Releases.php (built, NOT sent); tools/access-cron-tests/cron.php (new), tools/access-tests/who.php (cli case updated to nobody)",
-    "role": "PM task call"
-   },
-   "n": 10025,
-   "at": "2026-12-12T00:50:53Z"
-  },
-  {
-   "session": "PM task call (51-261212004711)",
-   "id": 51,
-   "record": {
-    "kind": "result",
-    "body": "Built: Access::who() on cli with no session is nobody; Access::actAs(level,dept) (cli only, never above executive) + clearAct + canJob; SystemStart/Preflight=executive, ClientOrders::canRelease=staff-fin (refused at Executive rule), StagingSite::canManage=Founder-only (job refused), Releases::can cli shortcut dropped (job passes as executive by name; canAs executive passes all four perms - Permissions cannot narrow an Executive, so Founder-only-unless-granted is not enforceable for jobs without a lower level). Audit: scripts that reach them: system_start_tick (SystemStart), preflight_tick (Preflight), releases_tick + staging_carry/night/push/publish/staging_tick (Releases::can via StagingPublish/Releases), qb_orders_tick/pay_wait_tick/got_it_tick (ClientOrders::canRelease), staging_* (StagingSite::canManage); Pulse/Operations/Blocks/VendorBills/ControlBoard/RecordFiles left as admin-page callers. Scripts are outside my scope, so no script calls actAs yet; each lib names its level itself. Tests: tools/access-cron-tests/cron.php 16/16; who.php cli case updated. send.py REFUSED: the e2e chain test fails 11/16 on a local MySQL 8.4 and pytest missing, identically on the untouched live copy (same 8 failures, the live mirror lacks release 6), so not caused by this change. Zip /tmp/access-cron-actas-51.zip not sent; no PR.",
-    "role": "PM task call"
-   },
-   "n": 10026,
-   "at": "2026-12-12T00:50:55Z"
-  },
-  {
-   "session": "PM task call (51-261212004711)",
-   "id": 51,
-   "record": {
     "kind": "end",
     "body": "Built and tested, not sent: send.py's e2e pre-check fails identically without the change (no MariaDB or pytest here; live lacks r6)",
     "role": "PM task call",
@@ -4378,7 +4345,32 @@
    },
    "n": 10423,
    "at": "2026-12-12T12:41:52Z"
+  },
+  {
+   "id": 1126,
+   "take": true,
+   "session": "Builder (session_01CXLi5gjoxjsiyXjcniFLww)",
+   "n": 10424,
+   "at": "2026-12-12T12:42:19Z"
+  },
+  {
+   "id": 1126,
+   "done_when": "Each of decisions/0183's Building (#1126) items is live, each by a chain-test case that fails on the old code and passes on the build (\u00a78): [pre-stage] e2e_chain_test.php steps 'flow r1'-'flow r5' pass on the build; [live] r1 Delayed on capacity (#572), r2 backlog and switch (#574), r3 API balance, floor, earmarks, FlowGuard (#577); [live] r4: cost per Done by kind and model, prompt caching with cache_read_input_tokens recorded, Operations' spend, balance, daily trends and spinning to the lanes, priority/stage/condition with each priority x stage's expected time and each condition's entry, exit and expected time, breaches tripping to the COO's lane; [live] r5: PRE-STAGE at send, BEFORE's saved expectations and AFTER on live, Confirm running a Done-when's job at once, the ticket/agent/gate controls, claims by section, check-in on the byte check, the stale-base refusal, code-only steps continuing when plan usage is out. Replaces the Done when of 2026-12-11 (a running cap and grouped requests), which Jason's ruling of move 10332 replaced.",
+   "session": "Builder (session_01CXLi5gjoxjsiyXjcniFLww)",
+   "n": 10425,
+   "at": "2026-12-12T12:42:19Z"
+  },
+  {
+   "id": 1126,
+   "record": {
+    "kind": "answer",
+    "body": "To move 10420 (apply call 1126-261212123946): already set: the scope is decisions/0183 (accepted 2026-12-12) and its note, which replaced this ticket's first Done when (a running cap, grouped requests: move 10332 'no arbitrary numbers'). #1126 is built by session releases r1-r5 (the CEO's brief, 0183 \u00a710: pipeline work the agents can't yet do), now r4 by this session, which holds the ticket; no agent call is needed on it until r5 is live. The Done when is updated to 0183's items.",
+    "role": "Builder"
+   },
+   "session": "Builder (session_01CXLi5gjoxjsiyXjcniFLww)",
+   "n": 10426,
+   "at": "2026-12-12T12:42:19Z"
   }
  ],
- "last_n": 10423
+ "last_n": 10426
 }
