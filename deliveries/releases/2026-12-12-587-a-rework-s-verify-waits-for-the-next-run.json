@@ -1,0 +1,34 @@
+{
+    "id": 587,
+    "title": "A rework's verify waits for the next run after its latest Confirmation, on that run's event (#372)",
+    "why": "Ticket #1126 (TaskCall's verify waits), found on #372. Its verify 372-261212153002 failed on the Dec 12 nightly. Its evidence-only rework landed and brought it back to Confirmation at 15:41 UTC. Its Done when names the nightly by words only, so the wait was a whole day from that moment (2026-12-13 15:51 UTC), about 6 h after the next nightly (staging_night_tick, 09:13 UTC). Now (TaskCall::waitSince) a rework's run wait counts only runs after its latest Confirmation, never the run the failed verify already judged. A time wait (verifyat:) whose Done when now names its job by its key switches to that job's run event in the drain's next read (R38; decisions/0183's note item 6). Test: tools/batch-tests/e2e_chain_test.php flow 372.",
+    "proposals": "",
+    "zip": "rework-wait-372.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TaskCall.php": {
+            "sha": "bf649c87eb017cb6636c19bf851c3a3167b3cad918e4dad25f20bef09bfb487c",
+            "size": 241467,
+            "live_was": "2538c0f65fec7f7147049b821af5708cb43ca1075ba816613f1c31080931ab7f"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T18:10:19+00:00",
+            "by": 0,
+            "msg": "Uploaded rework-wait-372.zip: 1 files."
+        }
+    ]
+}
