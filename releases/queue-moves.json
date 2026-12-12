@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (612-261212000522)",
-   "id": 612,
-   "record": {
-    "kind": "end",
-    "body": "verify done, nothing changed",
-    "role": "PM task call",
-    "cost_usd": 0.4
-   },
-   "n": 9953,
-   "at": "2026-12-12T00:14:29Z"
-  },
-  {
    "session": "PM task call (1185-261212001248)",
    "id": 1185,
    "record": {
@@ -4405,7 +4393,18 @@
    },
    "n": 10352,
    "at": "2026-12-12T10:41:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5kF4gz6wHg9gir7cmf)",
+   "id": 1126,
+   "record": {
+    "kind": "question",
+    "body": "(a) The real API balance can't be read by the site: Anthropic has no balance endpoint. The Admin API's cost data (/v1/organizations/analytics/cost) gives spend before credits, needs an admin key (sk-ant-admin, read:analytics) the site doesn't hold, and never the promotional or purchased credit left. Needed for (a): 1) the console's figures, entered on Thresholds & gates as a dated reading (promotional credit left and its expiry, purchased credit left, auto-reload on or off), the site then subtracting its own logged spend (ai_call_log, ai_batches) since the reading, as UsageMeter does for the plan; 2) optionally ANTHROPIC_ADMIN_KEY in .env so the spend side is Anthropic's own figure; 3) the reserve floor in dollars and the earmarks (which amounts are set aside for what: the batch's $50 a month, the site's own AI cap $40?). Until then (b)-(g) are built; the floor/earmark trip reads the reading once it exists.",
+    "role": ""
+   },
+   "n": 10353,
+   "at": "2026-12-12T10:41:12Z"
   }
  ],
- "last_n": 10352
+ "last_n": 10353
 }
