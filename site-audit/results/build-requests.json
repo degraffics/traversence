@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T15:40:29.331Z",
+ "at": "2026-12-12T15:42:16.123Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -5157,13 +5157,13 @@
    "why": "#367's Tier 4 (Release & QA bootstrap batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J): FAIL, because #433's partial COLLATE fixes the error but defeats the index. #433 stays live since the old code failed nightly. Fix: one collation on both sides (utf8mb4_unicode_ci) by a migration safe to run twice, guarded through information_schema (R34), then drop the per-query COLLATE.",
    "source": "",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "staging-collation-372.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "StagingSync::ensure: create stg_base with k VARCHAR(191) COLLATE utf8mb4_unicode_ci; for an existing table read k's COLLATION_NAME from information_schema.COLUMNS (each realm's staging DB) and run ALTER ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci only when it differs (safe twice; no IF NOT EXISTS in ALTER, no DELIMITER, R34). Extend the existing table-loop ALTER at ~l.74 in place; do not drop it.\nStagingSync::passTable (~l.613, 621): the live code wraps b.k in CONVERT(b.k USING utf8mb4) COLLATE ..., which blocks the (tbl,k) PK; use the bare indexed b.k (and b.tbl) on one side and put the single CONVERT/COLLATE utf8mb4_unicode_ci on the keySql() expression side only (keeps error 1253 safe per the l.608 comment). Draft r3's OLD text no longer matches live: re-read the mirror first.\nMigration 2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE on DATABASE(); skips if stg_base absent or k already unicode_ci. ensure() is the authority per realm DB (answers draft Q2).\nTest: apply session extends tools/staging-tests/collation.php: run migration twice (second a no-op), EXPLAIN of both passTable queries shows key PRIMARY. The EXPLAIN needs a staging DB, so it runs there; the draft only asserts the SQL text has no COLLATE/CONVERT on b.k. Follow-up: none.",
-   "session": "PM task call (372-261212153524)",
-   "returned": "Returned to the queue Dec 12, 07:11 UTC: PM task call (372-261212070722) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 15:41 UTC: PM task call (372-261212153524) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -13094,8 +13094,14 @@
    }
   ],
   "untyped": {
-   "count": 741,
+   "count": 742,
    "last_day": [
+    {
+     "record": 17569,
+     "ticket": 372,
+     "kind": "incident",
+     "words": "R6: PM task call (372-261212153524) · task #372 · 2026-12-12 15:41 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 17560,
      "ticket": 372,
@@ -13209,12 +13215,6 @@
      "ticket": 1179,
      "kind": "incident",
      "words": "0182: ticket #1179 · task #1179 · 2026-12-12 13:10 UTC · No activity for 12.6 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 17464,
-     "ticket": 1200,
-     "kind": "incident",
-     "words": "0182: PM task call (1200-261212125405) · task #1200 · 2026-12-12 13:07 UTC · its check failed or it gave no verdict: st…"
     }
    ]
   },
@@ -13244,7 +13244,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8109,
+   "agent": 8116,
    "escalation": 102,
    "substitution": 616,
    "person": 308,
@@ -13358,7 +13358,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 938,
+    "agent": 945,
     "escalation": 5,
     "substitution": 79,
     "person": 34,
@@ -13456,7 +13456,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7573,
+    "agent": 7580,
     "escalation": 47,
     "substitution": 436,
     "person": 146,
@@ -14028,7 +14028,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 765,
+    "agent": 772,
     "escalation": 1,
     "substitution": 65,
     "person": 31,
