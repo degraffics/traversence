@@ -4,17 +4,6 @@
    "session": "PM task call (372-261212070722)",
    "id": 372,
    "record": {
-    "kind": "result",
-    "body": "Live release 530 already makes Done-when true; no site file changed. New test collation-explain.php (run on the job test DB against the released migration from staging-collation-372.zip): migration skips without stg_base, converts k general_ci to unicode_ci on run 1, no-op on run 2; EXPLAIN of both passTable queries shows key PRIMARY on stg_base. 7/7 ok; source check collation.php 9/9. Not shown by any test: the nightly full pass itself on the real staging DB.",
-    "role": "PM task call"
-   },
-   "n": 10234,
-   "at": "2026-12-12T07:10:54Z"
-  },
-  {
-   "session": "PM task call (372-261212070722)",
-   "id": 372,
-   "record": {
     "kind": "end",
     "body": "evidence only, branch pm-task-372-261212070722, no zip",
     "role": "PM task call",
@@ -4348,7 +4337,18 @@
    "release": "scoped-pass-372.zip",
    "n": 10633,
    "at": "2026-12-12T19:39:08Z"
+  },
+  {
+   "session": "Escalation (session_01CXLi5iu2QavVDjsUTFn69H)",
+   "id": 372,
+   "record": {
+    "kind": "result",
+    "body": "Escalation (CEO redirect, Founder via prior CEO): #372 no longer waits for tonight. Cause: TaskCall::jobWait held a heavy job's verify 'Delayed on a named event' and Dispatcher::wake never wakes a heavy job. Rework release scoped-pass-372.zip on #1126: staging_scope_tick, the night pass's own code (StagingSync::passTable) over 5 small kept tables, asked and woken at once by jobWait; the verify starts on its job_runs record (note 'Scoped pass: ... stg_base read by index PRIMARY'). Tests: tools/staging-tests/scoped-pass.php 29/29; dispatch r1-r3 green; e2e chain no new failures. Tonight's full pass stays the audit after Done.",
+    "role": "session"
+   },
+   "n": 10634,
+   "at": "2026-12-12T19:39:27Z"
   }
  ],
- "last_n": 10633
+ "last_n": 10634
 }
