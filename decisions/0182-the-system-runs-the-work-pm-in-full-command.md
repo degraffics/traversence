@@ -15,6 +15,8 @@ the "Settled" list differ, the Settled list governs. The discussion log is
 2. **Spending.** The PM spends only inside the limits already set, every call counted on its ticket: task sessions on
    Claude Max (about $10 an hour per session, R6), the Batch API at $50 a month (0180:306), the platform's $40 AI cap
    (0180:389). Its charter line "never spends; every step is $0" becomes "spends only inside the set limits".
+   **Replaced by 0183 §4 and §5 (2026-12-12):** the session's "about $10 an hour" gives way to real capacity (the plan's
+   rate-limit signal at 85%, the real API balance, a reserve floor, earmarks) and guard rails that trip on harm.
 3. **Approvals.** The PM approves Tiers 1–2 itself. For Tiers 3–5 it obtains the approval: it asks the area's manager,
    the executive or the Founder (a Decision Brief), chases on events and at the backstop, and acts the moment the
    approval is recorded. An approved plan authorizes its whole chain (R3a).
@@ -84,7 +86,9 @@ records why and starts a fresh task call; nothing has to be handed off.
 4. **Report (code).** The task call writes `queue.py record` lines as it works (start, files, release, result, end with
    cost). The workflow posts its outcome to the ticket. A timeout, refusal or failed check becomes an `incident` record
    and the PM's help request, never a retry loop. Two failed calls on one ticket send it to the escalation flow.
-5. **Confirm (code).** `ReleaseWatch` and the before-and-after check judge the release, and the PM moves the ticket. The
+5. **Confirm (code).** `ReleaseWatch` and the before-and-after check judge the release, and the PM moves the ticket
+   **[Replaced by 0183 §2 (2026-12-12): the BEFORE check on staging and the AFTER audit on live judge it; code moves the
+   stage]**. The
    session never moves stages (R0; 2026-12-03 ruling that machinery sessions never lane or route).
 
 ### 3. Rules live in the system, scoped and enforced
@@ -177,5 +181,6 @@ running scope call may, `TaskCall::mayGate`), or records one precise question; t
 with the Prior Ruling Check, and records "<role> Tier N review: pass|changes|tier 5 — …": a pass is the approval (`PmCommand::approve`),
 changes a help request, tier 5 the Founder's Decision Brief, which the CEO takes to Jason (R20). Both start on the ticket's hold
 (`QueueDispatch::gateRun`, the drain and every dispatch, R38) and on the stall step; at most `gate_calls_running_max` run at once
-(Thresholds, Tier 4 to confirm). A done call that left its gate unfilled with no question, or gave no verdict, failed; failures are
+(Thresholds, Tier 4 to confirm) **[Replaced by 0183 §1.3 and §4 (2026-12-12): no cap on calls running at once; removed in code by
+#1014, release #526]**. A done call that left its gate unfilled with no question, or gave no verdict, failed; failures are
 counted per kind since the last resolution and go help request → escalation as §2.4. Neither ever moves money (R29) or a stage.
