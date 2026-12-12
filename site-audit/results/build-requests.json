@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T20:16:36.183Z",
+ "at": "2026-12-12T20:18:00.404Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -5143,9 +5143,9 @@
    "why": "#367's Tier 4 (Release & QA bootstrap batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J): FAIL, because #433's partial COLLATE fixes the error but defeats the index. #433 stays live since the old code failed nightly. Fix: one collation on both sides (utf8mb4_unicode_ci) by a migration safe to run twice, guarded through information_schema (R34), then drop the per-query COLLATE.",
    "source": "",
    "owner": "system · System Architect",
-   "release": "staging-collation-372.zip",
+   "release": "scoped-pass-372-r2.zip",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "implementation",
    "tier": 2,
    "build_brief": "StagingSync::ensure: create stg_base with k VARCHAR(191) COLLATE utf8mb4_unicode_ci; for an existing table read k's COLLATION_NAME from information_schema.COLUMNS (each realm's staging DB) and run ALTER ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci only when it differs (safe twice; no IF NOT EXISTS in ALTER, no DELIMITER, R34). Extend the existing table-loop ALTER at ~l.74 in place; do not drop it.\nStagingSync::passTable (~l.613, 621): the live code wraps b.k in CONVERT(b.k USING utf8mb4) COLLATE ..., which blocks the (tbl,k) PK; use the bare indexed b.k (and b.tbl) on one side and put the single CONVERT/COLLATE utf8mb4_unicode_ci on the keySql() expression side only (keeps error 1253 safe per the l.608 comment). Draft r3's OLD text no longer matches live: re-read the mirror first.\nMigration 2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE on DATABASE(); skips if stg_base absent or k already unicode_ci. ensure() is the authority per realm DB (answers draft Q2).\nTest: apply session extends tools/staging-tests/collation.php: run migration twice (second a no-op), EXPLAIN of both passTable queries shows key PRIMARY. The EXPLAIN needs a staging DB, so it runs there; the draft only asserts the SQL text has no COLLATE/CONVERT on b.k. Follow-up: none.",
    "session": "",
@@ -13931,8 +13931,8 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8589,
-   "escalation": 105,
+   "agent": 8590,
+   "escalation": 106,
    "substitution": 628,
    "person": 320,
    "governance": 146
@@ -14045,8 +14045,8 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1418,
-    "escalation": 8,
+    "agent": 1419,
+    "escalation": 9,
     "substitution": 91,
     "person": 46,
     "governance": 23
@@ -14143,7 +14143,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 8011,
+    "agent": 8012,
     "escalation": 50,
     "substitution": 443,
     "person": 157,
@@ -14152,7 +14152,7 @@
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
-    "escalation": 17,
+    "escalation": 18,
     "substitution": 65,
     "person": 23,
     "governance": 21
@@ -14715,7 +14715,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 1203,
+    "agent": 1204,
     "escalation": 4,
     "substitution": 72,
     "person": 42,
@@ -14725,7 +14725,7 @@
     "day": "2026-12-12",
     "role": "Release & QA Engineering Lead",
     "agent": 0,
-    "escalation": 0,
+    "escalation": 1,
     "substitution": 11,
     "person": 3,
     "governance": 0
