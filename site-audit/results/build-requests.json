@@ -1,12 +1,12 @@
 {
- "at": "2026-12-12T03:20:25.705Z",
+ "at": "2026-12-12T03:50:26.394Z",
  "ready_to_run": [
   {
    "id": 10,
    "what": "A load batch the server answers 503 is retried after a pause, never failing the whole task",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T02:50:01Z",
+   "offered_utc": "2026-12-12T03:50:02Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -246,7 +246,7 @@
    "what": "The :17 crowd: spread the hourly jobs over more minutes, and Scheduler::sync moves existing lines",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T02:50:01Z",
+   "offered_utc": "2026-12-12T03:50:02Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -1580,7 +1580,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T02:50:01Z",
+   "offered_utc": "2026-12-12T03:50:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -1671,7 +1671,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T02:50:01Z",
+   "offered_utc": "2026-12-12T03:50:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5459,7 +5459,7 @@
    "session": "",
    "returned": "",
    "help": [
-    "Help request: task call 367-261211214505 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+    "Help request: task call 367-261212032226 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "release-qa-lead",
    "ready": false,
@@ -5492,7 +5492,7 @@
    "session": "",
    "returned": "",
    "help": [
-    "Help request: task call 370-261210195640 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+    "Help request: task call 370-261212032510 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "",
    "ready": false,
@@ -5525,7 +5525,7 @@
    "session": "",
    "returned": "",
    "help": [
-    "Help request: task call 372-261211151714 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+    "Help request: task call 372-261212032514 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "release-qa-lead",
    "ready": false,
@@ -5557,9 +5557,7 @@
    "build_brief": "PmCommand::approve: record line says approval covers only the named plan and chain, never a Tier 5 ruling or later new setting (R3a). New PmCommand::unapprove beside approve: refused at Tier 5, past Planning, or once acted_at is set; else approved_at NULL, approved_by '', record 'Approval undone by <who>' via QueueDispatch::record, then onEvent. PmCommand::approved: parent's approval never satisfies a ticket with tierOf>=5; only its own Founder-answered Brief row. ApprovalMatrix ticket.plan row: record column notes approve is undoable until Building and R3a never extends Tier 5; no no_undo flag. ReleaseKind: new const ROW_CHANGING_VERBS=['UPDATE','DELETE'] placed beside writes (leave the KINDS line 20 untouched; it occurs once, so no OLD block needs it), used by changesRows; docblock states INSERT/REPLACE are exempt from data_reason. Draft's question answered: TeamRunner territories data sql includes UPDATE/DELETE, so writes() returns them and changesRows behaviour is unchanged. Apply session adds tests: tools/pm-command/pm_command_test.php (unapprove cases, Tier 5 parent refusal) and tools/approval-matrix-tests/matrix.php (plan row note). Follow-up: Release & QA recheck is the PM's.",
    "session": "",
    "returned": "Returned to the queue Dec 11, 15:03 UTC: PM task call (373-261211150018) was silent on it.",
-   "help": [
-    "Help request: task call 373-261211150018 ended (refused) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "project-manager",
    "ready": true,
    "priority": 2,
@@ -5621,9 +5619,7 @@
    "build_brief": "Audit: scheduled jobs (Scheduler::JOBS/AUTO) reach Access::can() through Releases::can (StagingPublish publish/rollback, staging_publish_tick/releases_tick), StagingSite::canManage (staging_*_tick), ControlBoard/SystemStart::can (ControlAlarms, control_tick/system_start_tick), Blocks/Operations/Preflight::can. Access.php::can,who: with no staff session on the CLI who() is the Founder, so can() is true; add one explicit CLI-only helper (e.g. Access::cron(label)) that returns [true,''] only when PHP_SAPI==='cli' and records the job's name, never from the web, and keep can() refusing with no staff session off the CLI. Releases.php::can: replace the bare PHP_SAPI cli bypass with it (acts on what a person approved). StagingPublish.php and StagingSite.php::canManage: call it for the job path, canAs for any level-based check. ControlAlarms.php: its ControlBoard/SystemStart::can calls get the same job path. Test: apply session adds tools/access-tests/cron.php: lists each JOBS/AUTO caller of can(), checks the web with no staff login is refused and the CLI job passes. Follow-up: Operations/Preflight/Blocks web callers are already staff-gated; left out.",
    "session": "",
    "returned": "Returned to the queue Dec 11, 18:17 UTC: PM task call (379-261211181502) was silent on it.",
-   "help": [
-    "Help request: task call 379-261211181502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "project-manager",
    "ready": true,
    "priority": 2,
@@ -10600,7 +10596,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 03:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads is late (due Dec 12, 3:00 AM UTC · last started Dec 12, 2:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4089. Opened",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 12, 3:00 AM UTC · last started Dec 12, 2:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4089. Opened by t",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10740,7 +10736,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 03:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 12, 2:45 AM UTC · last started Dec 12, 2:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4084. Opened by th",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 12, 2:45 AM UTC · last started Dec 12, 2:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4084. Opened by the sys",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10964,7 +10960,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 03:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 12, 3:00 AM UTC · last started Dec 12, 2:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4088. Opene",
+   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 12, 3:00 AM UTC · last started Dec 12, 2:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4088. Opened by t",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11076,7 +11072,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 02:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 12, 2:15 AM UTC · last started Dec 12, 2:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4082. Opened by ",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 12, 2:15 AM UTC · last started Dec 12, 2:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4082. Opened by the s",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -17123,8 +17119,8 @@
    "stage": "confirmation",
    "tier": 2,
    "build_brief": "Task #1123: A resent release is rechecked only for what withdrew it and what its fix changed, and expedited\nWhy: Jason, 2026-12-11: \"should the recheck not just confirm the specific issue has been resolved and if so expedite the release?\" A resend after a self-withdrawal reruns the full cycle (a new before look, every reached page), adding 15-30 minutes to a one-line fix. (source: Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-11 14:09 UTC · Create new ticket, draft #15)\nGoal: A live harm: every agent task call has been paused since about 02:58 UTC on an estimate (the agent pipeline plan of 2026-12-11: agents working correctly)\nIn scope: In scope:\nResend after a self-withdrawal: recheck limited to what withdrew it and what its fix changed; expedited release; skipping the new before look and full every-page rerun for that resend.\n\nNeeds:\nThe ADR check (by the site): open: nothing set covers \"A resent release is rechecked only for what withdrew it and what its fix changed, and expedited\"; anything it adds is a \"Suggest a change to <decision>\" decided by its tier before Building (R3a) (R3).\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: (1) Cause, not page: a release-check finding blocks only when the release's own changed lines cause it (absent on the before look and traceable to its changed files, or new markup or styles from them); anything older or caused elsewhere, even on a reached page, goes to site-audit/results/beforeafter/audit.json and opens one Work-queue ticket in its owner's lane (deduplicated), never a block; access checks and decisions/0066 still block on every page. (2) Resend fast path: a release that replaces a withdrawn one reuses that one's before look when staging hasn't changed since, rechecks the rule that withdrew it plus the pages its changed files reach, and publishes without a new before look. (3) The release check is described and recorded as the release check, not the advocates' look; the advocates' audit runs on its own schedule, raises tickets and never blocks a release (decisions/0180's note, 2026-11-28). Confirmed on real records: the first release after this one shows (1) or (2) in its log.\nDecisions: 0071 Adding a business: live in minutes, verified with one tap; 0162 Migrations at publish, copied first; leftovers after a rollback tracked and removed by release",
-   "session": "Session (session_01CXLi5iim2NdcWDyWH87X4i)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 03:29 UTC: Session (session_01CXLi5iim2NdcWDyWH87X4i) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -19248,127 +19244,127 @@
    }
   ],
   "untyped": {
-   "count": 1031,
+   "count": 1045,
    "last_day": [
     {
-     "record": 16424,
-     "ticket": 694,
+     "record": 16471,
+     "ticket": 1125,
      "kind": "incident",
-     "words": "0182: ticket #694 · task #694 · 2026-12-12 03:20 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
+     "words": "0182: ticket #1125 · task #1125 · 2026-12-12 03:50 UTC · No activity for 13.2 hours at Planning (Priority 4: its stall …"
     },
     {
-     "record": 16423,
-     "ticket": 1131,
+     "record": 16470,
+     "ticket": 1115,
      "kind": "incident",
-     "words": "0182: ticket #1131 · task #1131 · 2026-12-12 03:20 UTC · No activity for 12.1 hours at Building (Priority 4: its stall …"
+     "words": "0182: ticket #1115 · task #1115 · 2026-12-12 03:50 UTC · No activity for 13.2 hours at Building (Priority 4: its stall …"
     },
     {
-     "record": 16422,
-     "ticket": 1122,
+     "record": 16469,
+     "ticket": 1137,
      "kind": "incident",
-     "words": "0182: ticket #1122 · task #1122 · 2026-12-12 03:20 UTC · No activity for 13.4 hours at Planning (Priority 4: its stall …"
+     "words": "0182: ticket #1137 · task #1137 · 2026-12-12 03:50 UTC · No activity for 12.1 hours at Building (Priority 4: its stall …"
     },
     {
-     "record": 16421,
-     "ticket": 811,
+     "record": 16468,
+     "ticket": 954,
      "kind": "incident",
-     "words": "0182: ticket #811 · task #811 · 2026-12-12 03:20 UTC · No activity for 12.1 hours at Building (Priority 4: its stall ti…"
+     "words": "0182: ticket #954 · task #954 · 2026-12-12 03:50 UTC · No activity for 13.3 hours at Planning (Priority 4: its stall ti…"
     },
     {
-     "record": 16420,
-     "ticket": 743,
+     "record": 16467,
+     "ticket": 887,
      "kind": "incident",
-     "words": "0182: ticket #743 · task #743 · 2026-12-12 03:20 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
+     "words": "0182: ticket #887 · task #887 · 2026-12-12 03:45 UTC · No activity for 13.2 hours at Building (Priority 4: its stall ti…"
     },
     {
-     "record": 16419,
-     "ticket": 725,
+     "record": 16466,
+     "ticket": 917,
      "kind": "incident",
-     "words": "0182: ticket #725 · task #725 · 2026-12-12 03:10 UTC · No activity for 12 hours at Planning (Priority 4: its stall time…"
+     "words": "0182: ticket #917 · task #917 · 2026-12-12 03:45 UTC · No activity for 13.2 hours at Planning (Priority 4: its stall ti…"
     },
     {
-     "record": 16417,
-     "ticket": 1100,
+     "record": 16465,
+     "ticket": 916,
      "kind": "incident",
-     "words": "0182: ticket #1100 · task #1100 · 2026-12-12 03:00 UTC · No activity for 12.5 hours at Building (Priority 4: its stall …"
+     "words": "0182: ticket #916 · task #916 · 2026-12-12 03:45 UTC · No activity for 13.2 hours at Planning (Priority 4: its stall ti…"
     },
     {
-     "record": 16416,
-     "ticket": 1099,
+     "record": 16464,
+     "ticket": 889,
      "kind": "incident",
-     "words": "0182: ticket #1099 · task #1099 · 2026-12-12 03:00 UTC · No activity for 12.4 hours at Building (Priority 4: its stall …"
+     "words": "0182: ticket #889 · task #889 · 2026-12-12 03:45 UTC · No activity for 13.2 hours at Building (Priority 4: its stall ti…"
     },
     {
-     "record": 16415,
-     "ticket": 1083,
+     "record": 16463,
+     "ticket": 857,
      "kind": "incident",
-     "words": "0182: ticket #1083 · task #1083 · 2026-12-12 03:00 UTC · No activity for 12.2 hours at Building (Priority 4: its stall …"
+     "words": "0182: ticket #857 · task #857 · 2026-12-12 03:45 UTC · No activity for 13.2 hours at Building (Priority 4: its stall ti…"
     },
     {
-     "record": 16414,
-     "ticket": 1078,
+     "record": 16461,
+     "ticket": 370,
      "kind": "incident",
-     "words": "0182: ticket #1078 · task #1078 · 2026-12-12 03:00 UTC · No activity for 12.2 hours at Building (Priority 4: its stall …"
+     "words": "0182: PM task call (370-261212032510) · task #370 · 2026-12-12 03:30 UTC · its check failed or it gave no verdict: rele…"
     },
     {
-     "record": 16412,
-     "ticket": 714,
-     "kind": "incident",
-     "words": "0182: ticket #714 · task #714 · 2026-12-12 02:50 UTC · No activity for 12.2 hours at Building (Priority 3: its stall ti…"
+     "record": 16460,
+     "ticket": 370,
+     "kind": "outcome",
+     "words": "Task call 370-261212032510: failed · release #506 is Live and byte-checked, and the code for the Done group, phase grou…"
     },
     {
-     "record": 16411,
-     "ticket": 712,
+     "record": 16459,
+     "ticket": 1082,
      "kind": "incident",
-     "words": "0182: ticket #712 · task #712 · 2026-12-12 02:50 UTC · No activity for 12.3 hours at Building (Priority 3: its stall ti…"
+     "words": "0182: ticket #1082 · task #1082 · 2026-12-12 03:30 UTC · No activity for 12.3 hours at Building (Priority 4: its stall …"
     },
     {
-     "record": 16405,
-     "ticket": 713,
+     "record": 16458,
+     "ticket": 1105,
      "kind": "incident",
-     "words": "0182: ticket #713 · task #713 · 2026-12-12 02:40 UTC · No activity for 12 hours at Planning (Priority 3: its stall time…"
+     "words": "0182: ticket #1105 · task #1105 · 2026-12-12 03:30 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
     },
     {
-     "record": 16404,
-     "ticket": 986,
+     "record": 16457,
+     "ticket": 1063,
      "kind": "incident",
-     "words": "0182: ticket #986 · task #986 · 2026-12-12 02:35 UTC · No activity for 12.1 hours at Building (Priority 4: its stall ti…"
+     "words": "0182: ticket #1063 · task #1063 · 2026-12-12 03:30 UTC · No activity for 12.4 hours at Building (Priority 4: its stall …"
     },
     {
-     "record": 16398,
-     "ticket": 1183,
+     "record": 16454,
+     "ticket": 372,
      "kind": "incident",
-     "words": "0182: ticket #1183 · task #1183 · 2026-12-12 02:25 UTC · A fetched batch answer (Dec 12, 00:51 UTC) not applied: no fil…"
+     "words": "0182: PM task call (372-261212032514) · task #372 · 2026-12-12 03:29 UTC · its check failed or it gave no verdict: rele…"
     },
     {
-     "record": 16397,
+     "record": 16453,
+     "ticket": 372,
+     "kind": "outcome",
+     "words": "Task call 372-261212032514: failed · release 530 is Live and byte-checked and the source check passes 9/9, but EXPLAIN …"
+    },
+    {
+     "record": 16448,
+     "ticket": 1123,
+     "kind": "incident",
+     "words": "R6: Session (session_01CXLi5iim2NdcWDyWH87X4i) · task #1123 · 2026-12-12 03:29 UTC · claim held with no sign of work si…"
+    },
+    {
+     "record": 16443,
      "ticket": 367,
      "kind": "incident",
-     "words": "0182: ticket #367 · task #367 · 2026-12-12 02:20 UTC · No activity for 4.5 hours at Confirmation (Priority 2: its stall…"
+     "words": "0182: PM task call (367-261212032226) · task #367 · 2026-12-12 03:27 UTC · its check failed or it gave no verdict: rele…"
     },
     {
-     "record": 16396,
-     "ticket": 10,
-     "kind": "incident",
-     "words": "0182: ticket #10 · task #10 · 2026-12-12 02:10 UTC · No activity for 4.3 hours at Building (Priority 2: its stall time …"
+     "record": 16442,
+     "ticket": 367,
+     "kind": "outcome",
+     "words": "Task call 367-261212032226: failed · release 469 is live, but the Dec 11 nightly pass still tripped \"run never finished…"
     },
     {
-     "record": 16376,
-     "ticket": 700,
+     "record": 16436,
+     "ticket": 963,
      "kind": "incident",
-     "words": "0182: ticket #700 · task #700 · 2026-12-12 01:00 UTC · No activity for 4.4 hours at Building (Priority 2: its stall tim…"
-    },
-    {
-     "record": 16360,
-     "ticket": 51,
-     "kind": "incident",
-     "words": "0182: PM task call (51-261212004711) · task #51 · 2026-12-12 00:51 UTC · refused the task: held: send.py's end-to-end c…"
-    },
-    {
-     "record": 16358,
-     "ticket": 51,
-     "kind": "incident",
-     "words": "R6: PM task call (51-261212004711) · task #51 · 2026-12-12 00:51 UTC · claim held after the session ended · evidence: h…"
+     "words": "0182: ticket #963 · task #963 · 2026-12-12 03:25 UTC · No activity for 12.3 hours at Building (Priority 4: its stall ti…"
     }
    ]
   },
@@ -19396,13 +19392,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7513,
+   "agent": 7527,
    "escalation": 97,
-   "substitution": 551,
+   "substitution": 557,
    "person": 281,
    "governance": 125
   },
-  "agent_share": 0.921,
+  "agent_share": 0.92,
   "days": [
    {
     "day": "2026-11-29",
@@ -19510,9 +19506,9 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 342,
+    "agent": 356,
     "escalation": 0,
-    "substitution": 14,
+    "substitution": 20,
     "person": 7,
     "governance": 2
    }
@@ -19600,9 +19596,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7150,
+    "agent": 7164,
     "escalation": 46,
-    "substitution": 385,
+    "substitution": 388,
     "person": 122,
     "governance": 65
    },
@@ -19610,7 +19606,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 17,
-    "substitution": 54,
+    "substitution": 56,
     "person": 20,
     "governance": 21
    },
@@ -19626,7 +19622,7 @@
     "role": "System Architect",
     "agent": 0,
     "escalation": 20,
-    "substitution": 30,
+    "substitution": 31,
     "person": 9,
     "governance": 8
    },
@@ -20154,14 +20150,74 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 342,
+    "agent": 356,
     "escalation": 0,
-    "substitution": 14,
+    "substitution": 17,
     "person": 7,
     "governance": 2
+   },
+   {
+    "day": "2026-12-12",
+    "role": "Release & QA Engineering Lead",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 2,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-12",
+    "role": "System Architect",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 1,
+    "person": 0,
+    "governance": 0
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1136,
+    "at_utc": "2026-12-12T03:22:59Z",
+    "who": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 379,
+    "at_utc": "2026-12-12T03:22:59Z",
+    "who": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+    "step": "answer",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 373,
+    "at_utc": "2026-12-12T03:22:58Z",
+    "who": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+    "step": "answer",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 372,
+    "at_utc": "2026-12-12T03:22:58Z",
+    "who": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+    "step": "answer",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 370,
+    "at_utc": "2026-12-12T03:22:27Z",
+    "who": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+    "step": "answer",
+    "role": "System Architect"
+   },
+   {
+    "ticket": 367,
+    "at_utc": "2026-12-12T03:22:25Z",
+    "who": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
+    "step": "answer",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 1136,
     "at_utc": "2026-12-12T02:52:43Z",
@@ -20292,48 +20348,6 @@
     "ticket": 1136,
     "at_utc": "2026-12-11T21:44:31Z",
     "who": "Build session · #1136 r4 (session_01CXLi5kx5GwWNJFGkkXKxsZ)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1136,
-    "at_utc": "2026-12-11T21:44:31Z",
-    "who": "Build session · #1136 r4 (session_01CXLi5kx5GwWNJFGkkXKxsZ)",
-    "step": "release",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1136,
-    "at_utc": "2026-12-11T20:27:34Z",
-    "who": "Session (session_01CXLi5kb4DueegUM6MHpc1d)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1136,
-    "at_utc": "2026-12-11T19:25:18Z",
-    "who": "Session (session_01CXLi5j8iRMYt3RpRmKbpdx)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1136,
-    "at_utc": "2026-12-11T19:04:45Z",
-    "who": "Session (session_01CXLi5hG876L92keG63AQ52)",
-    "step": "release",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1126,
-    "at_utc": "2026-12-11T18:17:34Z",
-    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1136,
-    "at_utc": "2026-12-11T18:17:32Z",
-    "who": "Session (session_01CXLi5hzaFoQddcEu4779g4)",
     "step": "decision",
     "role": "Project Manager"
    }
