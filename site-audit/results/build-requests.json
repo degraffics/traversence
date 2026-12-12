@@ -1,14 +1,6 @@
 {
- "at": "2026-12-12T04:50:28.168Z",
+ "at": "2026-12-12T04:55:27.800Z",
  "ready_to_run": [
-  {
-   "id": 10,
-   "what": "A load batch the server answers 503 is retried after a pause, never failing the whole task",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-12T03:50:02Z",
-   "at_utc": "2026-11-24T12:56:42Z"
-  },
   {
    "id": 47,
    "what": "M3's first fix: the order tests green again",
@@ -102,7 +94,7 @@
    "what": "Queue truth (#434): its 3 Tier 4 conditions: Undo for approve, R3a never extends a Tier 5 ruling, data_reason exemption stated",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T04:50:02Z",
+   "offered_utc": "2026-12-12T04:55:01Z",
    "at_utc": "2026-12-04T16:41:39Z"
   },
   {
@@ -110,7 +102,7 @@
    "what": "A release never publishes before its Tier 4 review is recorded",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T04:50:02Z",
+   "offered_utc": "2026-12-12T04:55:01Z",
    "at_utc": "2026-12-04T16:41:39Z"
   },
   {
@@ -118,7 +110,7 @@
    "what": "Unstick task #51: Audit cron callers of Access::can() (it returns true with no staff session)",
    "owner": "system · Project Manager",
    "tier": null,
-   "offered_utc": "2026-12-12T04:50:02Z",
+   "offered_utc": "2026-12-12T04:55:01Z",
    "at_utc": "2026-12-04T17:00:03Z"
   },
   {
@@ -271,14 +263,6 @@
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-11T20:25:02Z",
-   "at_utc": "2026-11-24T12:56:42Z"
-  },
-  {
-   "id": 13,
-   "what": "The :17 crowd: spread the hourly jobs over more minutes, and Scheduler::sync moves existing lines",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-12T03:50:02Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -1602,11 +1586,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task\nWhy: W1 run #2148 (2026-11-24): foursquare_bulk failed on one 503 after an hour of loading, loads-reply makes a resent batch harmless (source: scope doc 2026-11-24 · note: Foursquare run #2148 · docs: W1 run #2148: handoffs/control-board-2026-11-24.md, handoffs/loads-reply.md)\nGoal: A batch answered 503 retries after a pause\nIn scope: W1 loads\nDone when: No whole-task failure from one 503",
-   "session": "",
+   "session": "PM task call (10-261212045502)",
    "returned": "Returned to the queue Dec 11, 19:02 UTC: PM task call (10-261211190019) was silent on it.",
    "help": [],
    "lane": "",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -1693,11 +1677,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "app/lib/Scheduler.php (whole file fits): JOBS: move 13 of 16 'hourly' (:17) jobs; sales_tick, work_orders_tick, got_it_tick stay hourly; daily_report stays hourly2 (:02). qb_orders, services, heritage -> hourly3 (:07); listing_messages, journeys, page_read -> hourly4 (:27); vectors, landmark_photos, like_watch -> hourly5 (:37); moments, vault_digest, audit_clock -> hourly6 (:47); frontier -> hourly7 (:52). No preset over 3 jobs.\nPRESETS: add hourly3..hourly7 beside hourly and hourly2.\nPACED: add moved jobs that have cPanel lines (not page_read_tick, vectors_tick) so keepPace() re-times existing :17 lines; a person's changed/removed line still stands; sync() PACED loop and offsetStaging unchanged.\nAnswers: (1) 13 moved is right (16-3). (2) The test is a tools/ file, not in scope: the apply session adds tools/ test (PHP 8.0-safe text read of JOBS/PRESETS/PACED): every job's preset exists, no preset holds over 3 jobs, PACED jobs are in JOBS, the three stayers are hourly.\nFollow-up: none.",
-   "session": "",
+   "session": "PM task call (13-261212045502)",
    "returned": "",
    "help": [],
    "lane": "",
-   "ready": true,
+   "ready": false,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5599,7 +5583,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T04:50:02Z",
+   "offered_utc": "2026-12-12T04:55:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5630,7 +5614,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T04:50:02Z",
+   "offered_utc": "2026-12-12T04:55:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5661,7 +5645,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T04:50:02Z",
+   "offered_utc": "2026-12-12T04:55:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -19342,8 +19326,20 @@
    }
   ],
   "untyped": {
-   "count": 1084,
+   "count": 1086,
    "last_day": [
+    {
+     "record": 16589,
+     "ticket": 1130,
+     "kind": "incident",
+     "words": "0182: ticket #1130 · task #1130 · 2026-12-12 04:55 UTC · No activity for 13.5 hours at Building (Priority 4: its stall …"
+    },
+    {
+     "record": 16588,
+     "ticket": 864,
+     "kind": "incident",
+     "words": "0182: ticket #864 · task #864 · 2026-12-12 04:55 UTC · No activity for 12.6 hours at Building (Priority 4: its stall ti…"
+    },
     {
      "record": 16579,
      "ticket": 829,
@@ -19451,18 +19447,6 @@
      "ticket": 994,
      "kind": "incident",
      "words": "0182: ticket #994 · task #994 · 2026-12-12 04:45 UTC · No activity for 4.6 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 16524,
-     "ticket": 924,
-     "kind": "incident",
-     "words": "0182: ticket #924 · task #924 · 2026-12-12 04:45 UTC · No activity for 4.6 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 16506,
-     "ticket": 1132,
-     "kind": "incident",
-     "words": "0182: ticket #1132 · task #1132 · 2026-12-12 04:40 UTC · No activity for 13.4 hours at Planning (Priority 4: its stall …"
     }
    ]
   },
@@ -19490,7 +19474,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7574,
+   "agent": 7582,
    "escalation": 97,
    "substitution": 558,
    "person": 282,
@@ -19604,7 +19588,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 403,
+    "agent": 411,
     "escalation": 0,
     "substitution": 21,
     "person": 8,
@@ -19694,7 +19678,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7211,
+    "agent": 7219,
     "escalation": 46,
     "substitution": 389,
     "person": 123,
@@ -20248,7 +20232,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 403,
+    "agent": 411,
     "escalation": 0,
     "substitution": 18,
     "person": 8,
