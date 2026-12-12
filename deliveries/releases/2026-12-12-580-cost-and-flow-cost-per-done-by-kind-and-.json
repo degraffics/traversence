@@ -6,57 +6,70 @@
     "zip": "flow-r4b-1126.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-12 13:16:02",
     "staged_at": "2026-12-12 13:16:03",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-12 13:20:23",
+    "live_at": "2026-12-12 13:20:23",
     "files": {
         "app/admin/operations-console.php": {
             "sha": "7d2dffbda25a12a51c79a329bfb02577d6d86160701df8296f133eb9499ac1ba",
             "size": 123410,
-            "live_was": "fe3a7d915cbf7e7f26d36fc9a7f98aaae24028759dd43d5c9727e401d98eb16b"
+            "live_was": "fe3a7d915cbf7e7f26d36fc9a7f98aaae24028759dd43d5c9727e401d98eb16b",
+            "existed": true,
+            "old_sha": "fe3a7d915cbf7e7f26d36fc9a7f98aaae24028759dd43d5c9727e401d98eb16b"
         },
         "app/lib/FlowMeasures.php": {
             "sha": "7088f1ffa343ea8dbfaf039db359055898a1c2092901e774cc4323d215da7a41",
             "size": 27677,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/FlowGuard.php": {
             "sha": "17a1cf1d236153a498296dc8552740f35460c0f5d7e9b1f3fb1f38236133a80b",
             "size": 22870,
-            "live_was": "515af048c23e003ebf1f286e82a8237f06506eab196dadc9a1e23900a26f1812"
+            "live_was": "515af048c23e003ebf1f286e82a8237f06506eab196dadc9a1e23900a26f1812",
+            "existed": true,
+            "old_sha": "515af048c23e003ebf1f286e82a8237f06506eab196dadc9a1e23900a26f1812"
         },
         "app/lib/BatchRun.php": {
             "sha": "51c55b799c8cba4995b903124538194bd39996fb4a175efde9ad267032822361",
             "size": 38057,
-            "live_was": "3d79b12c8010d97365cf1f289b0d75eefd0d2fb1aefca8e1cbeb5f7bd7e5e8d1"
+            "live_was": "3d79b12c8010d97365cf1f289b0d75eefd0d2fb1aefca8e1cbeb5f7bd7e5e8d1",
+            "existed": true,
+            "old_sha": "3d79b12c8010d97365cf1f289b0d75eefd0d2fb1aefca8e1cbeb5f7bd7e5e8d1"
         },
         "app/lib/TaskCall.php": {
             "sha": "2769a1df0364a6414f26a031d38e9dbd6c8c07253ac8c0190e2594dbd18c938c",
             "size": 233957,
-            "live_was": "49b80062f5573924d5d542b0bd086743eb6f015b7d8a7a3ae47ba0c5df61c748"
+            "live_was": "49b80062f5573924d5d542b0bd086743eb6f015b7d8a7a3ae47ba0c5df61c748",
+            "existed": true,
+            "old_sha": "49b80062f5573924d5d542b0bd086743eb6f015b7d8a7a3ae47ba0c5df61c748"
         },
         "app/lib/QueueReview.php": {
             "sha": "c67ca4192476e9212bc2ec4778eab99834f90b525ef9fc714d1af95e4603445c",
             "size": 87187,
-            "live_was": "acf20c461f11679bad8ad375c01e1a2cd63f0a76df79f5204c2f826922091c1e"
+            "live_was": "acf20c461f11679bad8ad375c01e1a2cd63f0a76df79f5204c2f826922091c1e",
+            "existed": true,
+            "old_sha": "acf20c461f11679bad8ad375c01e1a2cd63f0a76df79f5204c2f826922091c1e"
         },
         "app/lib/AiClient.php": {
             "sha": "07ce6fe627b851f8fcdbd8c2e28d39c76f1e1f5a24881f49c58191357c19309d",
             "size": 47055,
-            "live_was": "e4a8a29f6e63ad7c3f1dd71690ade2092a1f7d10e3500da24df8c469e3b34b2e"
+            "live_was": "e4a8a29f6e63ad7c3f1dd71690ade2092a1f7d10e3500da24df8c469e3b34b2e",
+            "existed": true,
+            "old_sha": "e4a8a29f6e63ad7c3f1dd71690ade2092a1f7d10e3500da24df8c469e3b34b2e"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-12T13:16:04+00:00",
+        "where": "live",
+        "at": "2026-12-12T13:20:26+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -66,7 +79,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -106,6 +119,36 @@
             "at": "2026-12-12T13:16:04+00:00",
             "by": 0,
             "msg": "Put on staging (7 files); its checks passed."
+        },
+        {
+            "at": "2026-12-12T13:16:07+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-12T13:19:02+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 13:16 UTC: https://github.com/degraffics/traversence/actions/runs/48978701214."
+        },
+        {
+            "at": "2026-12-12T13:20:23+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (45 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-12T13:20:23+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-12T13:20:23+00:00",
+            "by": 0,
+            "msg": "Published: 7 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-12T13:20:26+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
