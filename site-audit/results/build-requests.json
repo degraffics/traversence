@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T09:17:31.051Z",
+ "at": "2026-12-12T09:23:51.895Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -4832,37 +4832,6 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-11T14:00:02Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
-   "id": 222,
-   "at_utc": "2026-12-03T20:00:03Z",
-   "gauge": "area:gate-security",
-   "build": "",
-   "item": "S02: Email revert does not force a password reset",
-   "what": "S02: Email revert does not force a password reset",
-   "was": "task",
-   "why": "Wave 3 live check 2026-12-03 (s02 f02, extract-security.md): The revert transaction restores the email and bumps the session version; the forced password reset its comment states is not implemented. Evidence: traverse-3way-sync main sync-storage/api/auth/email/revert.php:61-84.",
-   "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-revert-php/f02",
-   "owner": "system · Project Manager",
-   "release": "fix-222-revert-reset.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "website/api/auth/email/revert.php (live still lacks the reset; line 61-84 comment promises it): before Database::transaction compute $locked = Auth::hashPassword(bin2hex(random_bytes(32))) (valid hash of a never-stored secret; bcrypt outside row locks); inside the transaction, after the collision check, set users.password_hash=:hash in the existing users UPDATE (single row, data_reason: owner reported takeover via revert link), keeping Auth::bumpSessionVersion; do not set is_suspended. Update the stale comment and the success message to say to use Forgot password at the restored address. Recovery stays the existing Auth::requestPasswordReset/resetPassword flow (no schema change, option A; B's must_reset flag needs a migration and login changes, a follow-up only if Jason wants it). Keep #227's collision guard intact (build on the live file). app/ui/faq.md: add/update the email-revert entry (visitor view: old password stops working, reset via Forgot password; check faq.php anchors first). Earlier draft: research/ai-results/ready/fix-security-revert-php/f02 (answers its question: choose A, no new setting). Test the apply session adds: tools test email-revert-forced-reset (from the f02 draft) asserting password_hash changes, password_verify of old password fails, session bumped, conflict path leaves hash untouched.",
-   "session": "PM task call (222-261212091728)",
-   "returned": "Returned to the queue Dec 12, 07:21 UTC: PM task call (222-261212071849) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-12T08:00:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -19161,7 +19130,7 @@
    }
   ],
   "untyped": {
-   "count": 1125,
+   "count": 1121,
    "last_day": [
     {
      "record": 17064,
@@ -19310,7 +19279,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7806,
+   "agent": 7808,
    "escalation": 97,
    "substitution": 592,
    "person": 296,
@@ -19424,7 +19393,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 635,
+    "agent": 637,
     "escalation": 0,
     "substitution": 55,
     "person": 22,
@@ -19514,7 +19483,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7443,
+    "agent": 7445,
     "escalation": 46,
     "substitution": 413,
     "person": 134,
@@ -20068,7 +20037,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 635,
+    "agent": 637,
     "escalation": 0,
     "substitution": 42,
     "person": 19,
