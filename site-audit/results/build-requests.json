@@ -1,12 +1,12 @@
 {
- "at": "2026-12-12T15:43:44.618Z",
+ "at": "2026-12-12T16:00:51.332Z",
  "ready_to_run": [
   {
    "id": 47,
    "what": "M3's first fix: the order tests green again",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T15:00:03Z",
+   "offered_utc": "2026-12-12T16:00:08Z",
    "at_utc": "2026-11-25T01:18:19Z"
   },
   {
@@ -46,7 +46,7 @@
    "what": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T15:00:02Z",
+   "offered_utc": "2026-12-12T16:00:08Z",
    "at_utc": "2026-12-03T20:00:05Z"
   },
   {
@@ -287,6 +287,14 @@
    "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-11T20:25:02Z",
+   "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
+   "id": 107,
+   "what": "Capacity: one test of many visitors at once on staging, W0 paced in busy hours (B.6)",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T19:20:01Z",
    "at_utc": "2026-11-28T15:00:08Z"
   },
   {
@@ -2106,7 +2114,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T15:00:03Z",
+   "offered_utc": "2026-12-12T16:00:08Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -2960,18 +2968,16 @@
    "why": "Gap: no capacity target exists. Suggestion, not a decision: 50 at once, median TTFB under 500 ms",
    "source": "research/launch-plan-jan1-2026-11-26.md §4 B.6",
    "owner": "system · System Architect",
-   "release": "w0-busy-hours-107.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": null,
    "build_brief": "Part 1 (this release): W0 paced in busy hours. Thresholds::: add indexer_busy_from, indexer_busy_to (site-time hours, defaults to be set from visitor traffic) and indexer_busy_gap_x (gap multiplier, default 3) beside indexer_gap_s. Frontier::settings: when now is inside the busy window, return gap_s x busy_gap_x and a smaller found/page batch, with a 'busy' flag; outside it, unchanged. website/api/crawl/index.php: the check-in already returns settings, so only pass the busy flag through (no new endpoint); the worker already obeys the gap it is sent. Test (apply session adds tools/ test): busy hour gives the multiplied gap, off-hours the plain gap, window across midnight, 0 multiplier = off. Follow-up, not in this scope (tools-only ticket): the many-visitors test on staging itself, an extension of tools/page-audit/load-check.mjs (concurrent GETs of the key public pages, 50 at once, median TTFB, result in site-audit/results/load.json) plus a workflow-dispatch run; its target (50 at once, median TTFB under 500 ms) is still a suggestion until the Tier 4 executive sets it (ADR check #6183: open). Staging note: Frontier::off sleeps W0 on staging, so the test measures only visitor pages.",
    "session": "",
    "returned": "Returned to the queue Dec 11, 18:51 UTC: PM task call (107-261211184718) was silent on it.",
-   "help": [
-    "Help request: task call 107-261211194647 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4567,7 +4573,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T15:00:02Z",
+   "offered_utc": "2026-12-12T16:00:08Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -8437,7 +8443,7 @@
    "item": "Alarm: Businesses' domains keeps flapping",
    "what": "Alarm: Businesses' domains keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 15:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Businesses' domains is late (due Dec 12, 3:15 PM UTC · last started Dec 12, 3:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4157. Opened by ",
+   "why": "It keeps flapping: raised 13 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Businesses' domains is late (due Dec 12, 3:15 PM UTC · last started Dec 12, 3:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4157. Opened by the s",
    "source": "The system: an alarm (joblate:domains_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8472,7 +8478,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 15 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 12, 2:45 PM UTC · last started Dec 12, 2:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4159. Opened by the sys",
+   "why": "It stays down: open since Dec 12, 16:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 12, 3:45 PM UTC · last started Dec 12, 3:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4164. Opened by th",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8514,7 +8520,7 @@
    "item": "Alarm: Pre-flight keeps flapping",
    "what": "Alarm: Pre-flight keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 15:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight is late (due Dec 12, 3:15 PM UTC · last started Dec 12, 3:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4162. Opened by the syste",
+   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pre-flight is late (due Dec 12, 3:15 PM UTC · last started Dec 12, 3:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4162. Opened by the system; it",
    "source": "The system: an alarm (joblate:preflight_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8696,7 +8702,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 12, 2:15 PM UTC · last started Dec 12, 2:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4153. Opened by ",
+   "why": "It stays down: open since Dec 12, 16:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 12, 3:45 PM UTC · last started Dec 12, 3:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4163. Opene",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8738,7 +8744,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 15:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 12, 3:15 PM UTC · last started Dec 12, 3:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4160. Opened by ",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 12, 3:15 PM UTC · last started Dec 12, 3:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4160. Opened by the s",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -9104,7 +9110,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (1,880 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4125. Opened by the syste",
+   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (1,880 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4125. Opened by the syste",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9139,7 +9145,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,376 ms for 125 records (usual 0.1 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,376 ms for 125 records (usual 0.1 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -13094,7 +13100,7 @@
    }
   ],
   "untyped": {
-   "count": 741,
+   "count": 720,
    "last_day": [
     {
      "record": 17569,
@@ -13244,7 +13250,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8118,
+   "agent": 8122,
    "escalation": 102,
    "substitution": 616,
    "person": 309,
@@ -13358,7 +13364,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 947,
+    "agent": 951,
     "escalation": 5,
     "substitution": 79,
     "person": 35,
@@ -13456,7 +13462,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7582,
+    "agent": 7586,
     "escalation": 47,
     "substitution": 436,
     "person": 147,
@@ -14028,7 +14034,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 774,
+    "agent": 778,
     "escalation": 1,
     "substitution": 65,
     "person": 32,
