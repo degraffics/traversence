@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `r374.zip` | 11e8101 Sync: 2026-12-12 07:07 UTC | pending |  | `app/lib/Releases.php` | Tier 4 gate by ticket tier, built on Sync: 2026-12-12 07:07 UTC Sent through git (releases/inbox). |
 | `fix-367-scan.zip` | 11e8101 Sync: 2026-12-12 07:07 UTC | pending |  | `app/lib/StagingSync.php` | built on Sync: 2026-12-12 07:07 UTC Sent through git (releases/inbox). |
 | `chain-r14-1136.zip` | 982962c Sync: 2026-12-12 06:27 UTC | live | Release #563 (byte-checked by the site, sync 11e8101) |  | built on Sync: 2026-12-12 06:27 UTC (982962c) Sent through git (releases/inbox). |
 | `chain-r13b-1136.zip` | 5d6a0e8 Sync: 2026-12-12 06:07 UTC | live | Release #562 (byte-checked by the site, sync 982962c) |  | #1136 r13b: Done never closes a ticket whose latest verify failed; #13 reopened at Confirmation; built on Sync: 2026-12-12 06:07 UTC Sent through git (releases/inbox). |
