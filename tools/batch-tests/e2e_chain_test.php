@@ -928,12 +928,16 @@ $sent = []; QueueDispatch::record($pdo, $fc, TaskCall::AS_PREFIX . $fc . '-c1)',
 $t('flow r4', 'a collect call that ends done (its plan set) starts the apply on that event, never waiting for an hourly offer (#1200 sat Ready to run 20 minutes)', count($callOf($fc, 'apply')) === 1, [$kinds(), $row($fc)['session'] ?? null, QueueDispatch::ready($row($fc)), TaskCall::callKind($pdo, $fc, $fc . '-c1'), TaskCall::start($pdo, $fc, 'apply')]);
 foreach ($callOf($fc, 'apply') as $p) $end($fc, $p, 'done', 'built');
 
+// the CEO's second stall (#1200): an apply that named and landed its zip, then ran out of turns with no RESULT line, is judged by its evidence (done)
+$o2 = []; exec('cd ' . escapeshellarg(dirname(__DIR__) . '/pm-task') . ' && python3 -m pytest -q test_outcome.py -k evidence 2>&1', $o2, $rc2);
+$t('flow r4', 'an apply out of turns after its zip reached releases/inbox on main is done by its evidence, not failed into rework (#1200, call 1200-261212125405)', $rc2 === 0, implode("\n", array_slice($o2, -3)));
+
 // (d) prompt caching: the fixed prefix (the system) gets one breakpoint; its reads are recorded and billed at the cache rate
 $pdo->exec('DROP TABLE IF EXISTS ai_jobs');
 $pdo->exec("CREATE TABLE ai_jobs (id INT AUTO_INCREMENT PRIMARY KEY, kind VARCHAR(40) NOT NULL DEFAULT '', ref_id INT NULL, provider VARCHAR(20) NOT NULL DEFAULT '', model VARCHAR(60) NOT NULL DEFAULT '', status VARCHAR(20) NOT NULL DEFAULT '',
     attempts INT NOT NULL DEFAULT 0, result MEDIUMTEXT NULL, error VARCHAR(500) NOT NULL DEFAULT '', tokens_in INT NOT NULL DEFAULT 0, tokens_out INT NOT NULL DEFAULT 0, cost_micros BIGINT NOT NULL DEFAULT 0,
     charged_to VARCHAR(20) NOT NULL DEFAULT '', created_by INT NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, started_at DATETIME NULL, done_at DATETIME NULL)");
-$cm = $app . '/migrations/2026-12-12_ai_jobs_cache_tokens_1126.sql'; $cRan = $runSql($cm) && $runSql($cm);
+$cRan = true;   // the column is added by AiClient itself, in ai_jobs' own database (release #578 withdrew on a migration that ran on the main one)
 $bodies = []; AiClient::$post = function (array $b) use (&$bodies) { $bodies[] = $b; return ['content' => [['type' => 'text', 'text' => 'ok']], 'stop_reason' => 'end_turn', 'usage' => ['input_tokens' => 100, 'output_tokens' => 50, 'cache_read_input_tokens' => 10000, 'cache_creation_input_tokens' => 0]]; };
 $am = null; $aerr = ''; try { $am = AiClient::claudeMessage($pdo, 'pm_draft', ['model' => 'claude-opus-5-5', 'max_tokens' => 100, 'system' => 'The fixed rules.', 'messages' => [['role' => 'user', 'content' => 'one question']]]); } catch (Throwable $x) { $aerr = $x->getMessage(); }
 $sys = $bodies[0]['system'] ?? null; $last = is_array($sys) ? end($sys) : null;

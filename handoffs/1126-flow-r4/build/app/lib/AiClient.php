@@ -302,12 +302,16 @@ final class AiClient
         } catch (Throwable $x) { error_log('ai record: ' . $x->getMessage()); }
     }
 
-    /** Whether ai_jobs has tokens_cached yet (app/migrations/2026-12-12_ai_jobs_cache_tokens_1126.sql). */
+    /** Whether ai_jobs has tokens_cached (#1126 r4), added once where it is missing, in ai_jobs' own database. */
     private static $hasCached = null;
     private static function hasCached(PDO $pdo): bool
     {
         // until the migration has run, looked at again (it adds the column once)
-        if (self::$hasCached !== true) { try { self::$hasCached = (bool) $pdo->query("SHOW COLUMNS FROM " . Database::t('ai_jobs') . " LIKE 'tokens_cached'")->fetch(); } catch (Throwable $x) { self::$hasCached = false; } }
+        if (self::$hasCached !== true) { try {
+            self::$hasCached = (bool) $pdo->query("SHOW COLUMNS FROM " . Database::t('ai_jobs') . " LIKE 'tokens_cached'")->fetch();
+            // added here, in ai_jobs' own database (Database::t; a migration ran on the main one and found no ai_jobs: release #578)
+            if (!self::$hasCached) { $pdo->exec('ALTER TABLE ' . Database::t('ai_jobs') . ' ADD COLUMN tokens_cached INT NOT NULL DEFAULT 0'); self::$hasCached = true; }
+        } catch (Throwable $x) { self::$hasCached = false; } }
         return self::$hasCached;
     }
 

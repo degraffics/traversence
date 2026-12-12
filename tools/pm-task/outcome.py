@@ -150,6 +150,18 @@ def truth(kind, status, line, zipname, sha, why='', commit=''):
     return 'done', '%s · %s reached releases/inbox on main (%s)' % (line, zipname, sha)
 
 
+def evidence(kind, status, line, zipname, sha):
+    """Pure (#1126, #1200's apply 1200-261212125405, the CEO 13:0x UTC): an apply that ran out of turns, or ended with no RESULT line,
+    after naming its zip and landing it is judged by its evidence, not its missing line: its zip in releases/inbox on main is what
+    "done" means for an apply (truth), and send.py let it in only with its tests and the chain test passing. So it is done, and the
+    site goes on to stage and publish it, not to rework. One whose zip did not reach main stays failed (unlanded says why)."""
+    if kind != 'apply' or status != 'failed' or not zipname or not sha:
+        return status, line
+    if not re.match(r'(stopped at its max turns with no RESULT line|no RESULT line in its answer)', line or ''):
+        return status, line
+    return 'done', 'judged by its evidence (%s): %s reached releases/inbox on main (%s), its checks passed at send' % ((line or '').split(' (cost')[0], zipname, sha) + (' (cost' + line.split(' (cost', 1)[1] if ' (cost' in (line or '') else '')
+
+
 def unlanded(kind, status, line, zipname, sha, why=''):
     """Pure (help plan G24): a failed apply that named a zip which never reached main says so, so the site doesn't count its
     release move (TaskCall::NOT_ON_MAIN: the ticket goes back to Building); anything else is as it was."""
@@ -162,6 +174,7 @@ def post_argv(env, landed=None, commit=''):
     """landed: (zip, sha on main) for an apply, read from main by post; None reads nothing (a test, or not an apply). commit: a tools-only call's commit on main."""
     status, line = final(env.get('JOB_RESULT', ''), env.get('STATUS', ''), env.get('LINE', ''))
     if landed is not None:
+        status, line = evidence(env.get('KIND', ''), status, line, landed[0], landed[1])
         status, line = truth(env.get('KIND', ''), status, line, landed[0], landed[1], env.get('LAND_WHY', ''), commit)
         status, line = unlanded(env.get('KIND', ''), status, line, landed[0], landed[1], env.get('LAND_WHY', ''))
     return ['python3', 'tools/page-audit/queue.py', 'record', env['TICKET'], 'outcome', '--as', env['AS'],

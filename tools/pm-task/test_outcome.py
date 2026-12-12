@@ -228,3 +228,13 @@ class ToolsOnly(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_evidence_max_turns_after_landing():
+    # #1200's apply 1200-261212125405: built, tests passed, zip named and landed, then out of turns with no RESULT line ($2.90)
+    import outcome
+    s, line = outcome.evidence('apply', 'failed', 'stopped at its max turns with no RESULT line (cost $2.90)', 'one-scheduler-call-1200.zip', 'abc1234')
+    assert s == 'done' and 'judged by its evidence' in line and 'one-scheduler-call-1200.zip reached releases/inbox on main (abc1234)' in line
+    assert outcome.evidence('apply', 'failed', 'no RESULT line in its answer', 'z.zip', '')[0] == 'failed'      # not landed: stays failed
+    assert outcome.evidence('verify', 'failed', 'no RESULT line in its answer', 'z.zip', 'abc')[0] == 'failed'  # a verify has no zip evidence
+    assert outcome.evidence('apply', 'failed', 'its check failed', 'z.zip', 'abc')[0] == 'failed'               # a real failure stays one

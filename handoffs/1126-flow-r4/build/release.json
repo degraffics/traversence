@@ -2,7 +2,9 @@
  "title": "Cost and flow: cost per Done by kind and model, prompt caching, the API balance and daily trends on Operations, and every ticket's priority, stage and condition against its expected time",
  "why": "Ticket #1126, release 4 (decisions/0183 §4.6, §9 and its note of 2026-12-12 (afternoon), items 1-3, 5 and 7). Jason, 2026-12-12 (move 10358): \"never spinning expensive wheels with no results. Measure it daily on Operations, by trend\"; (move 10379) \"every ticket's timing is tracked per stage ... a stage running past its norm trips the guard rail to its lane\"; (move 10384) \"Priority, stage and condition are separate fields. Each priority×stage has an expected time ... each condition has its entry trigger, its exit event and an expected duration. All are shown on Operations and watched by the guard rails, to their lanes.\" On live nothing measures cost per Done, no call caches its fixed prefix (and a cached read would be left out of its cost), stage time and conditions are seen nowhere, and a Critical ticket refused on a ten-second-old copy of releases/proving-set.json waits an hour (move 10378).",
  "ticket": 1126,
- "replaces": [],
+ "replaces": [
+  "flow-r4-1126.zip"
+ ],
  "proposals": [],
  "switch": "",
  "changes": [
@@ -15,7 +17,7 @@
    "source": "#1126 move 10378 (#1200 refused at 11:48:24 by a copy ten seconds old); the CEO's brief for r4"
   },
   {
-   "what": "(d) Prompt caching: a Messages call with a system prompt (its fixed rules) carries one cache breakpoint at the system's end (AiClient::cacheable), never the automatic breakpoint after the per-request question, which would pay the write premium on bytes never read back; a batch's shared system is cached the same way (BatchRun::build). Each call's cache_read_input_tokens is recorded (ai_jobs.tokens_cached, by app/migrations/2026-12-12_ai_jobs_cache_tokens_1126.sql, guarded, safe twice) and the cache's reads (0.05× on Opus 5.5 and Sonnet 5.5, else 0.1×) and writes (1.25×) are in its cost, where before they were left out.",
+   "what": "(d) Prompt caching: a Messages call with a system prompt (its fixed rules) carries one cache breakpoint at the system's end (AiClient::cacheable), never the automatic breakpoint after the per-request question, which would pay the write premium on bytes never read back; a batch's shared system is cached the same way (BatchRun::build). Each call's cache_read_input_tokens is recorded (ai_jobs.tokens_cached, added once by AiClient itself in ai_jobs' own database: release #578's migration ran on the main database, found no ai_jobs and withdrew it) and the cache's reads (0.05× on Opus 5.5 and Sonnet 5.5, else 0.1×) and writes (1.25×) are in its cost, where before they were left out.",
    "source": "decisions/0183 §4.6"
   },
   {
@@ -36,5 +38,5 @@
   "e2e": "tools/batch-tests/e2e_chain_test.php, new step 'flow r4' (15 cases: the two lessons of the day and the collect-to-apply event first). Live (Sync 2026-12-12 12:34 UTC, a7a70bb, release #577 in it): 29/30 steps, 14 flow r4 checks fail (the dispatch-size lesson passes on live too: it guards against a return of r1's 11-property payload). Build: 30/30.",
   "unchanged": "Every earlier step of the chain test passes the same on live and build."
  },
- "notes": "No FAQ entry: nothing a visitor sees changes (admin only). Admin's test: open https://traversence.com/admin/config/costs and its Costs fold; the five new folds read the live records: the balance as on Thresholds & gates, cost per Done by kind and model, 14 days of trends, every open ticket's priority, stage time against its expected time and its condition, and the expected-times table (all seeds at first). Way back: Roll back (the previous copy of each file); the migration's Undo is in its file (the column taken off by hand); a timing trip pauses nothing and its ticket can be closed. Not in this release (r5, a fresh session): PRE-STAGE at send, BEFORE's saved expectations and AFTER on live, Confirm running a Done-when's job at once, the ticket/agent/gate controls, claims by section, check-in on the byte check and the stale-base refusal, Delayed's claim and named-event reasons, and code-only steps continuing when plan usage is out."
+ "notes": "No FAQ entry: nothing a visitor sees changes (admin only). Admin's test: open https://traversence.com/admin/config/costs and its Costs fold; the five new folds read the live records: the balance as on Thresholds & gates, cost per Done by kind and model, 14 days of trends, every open ticket's priority, stage time against its expected time and its condition, and the expected-times table (all seeds at first). Way back: Roll back (the previous copy of each file); a timing trip pauses nothing and its ticket can be closed. Not in this release (r5, a fresh session): PRE-STAGE at send, BEFORE's saved expectations and AFTER on live, Confirm running a Done-when's job at once, the ticket/agent/gate controls, claims by section, check-in on the byte check and the stale-base refusal, Delayed's claim and named-event reasons, and code-only steps continuing when plan usage is out."
 }
