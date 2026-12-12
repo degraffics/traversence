@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (379-261212103409)",
-   "id": 379,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 379-261212103409: done \u00b7 draft applied (2 blocks), cron.php 8/8, access-cron-379.zip sent with team_ticket 379; PR pushed, not yet merged (cost $0.21) (limit seven_day allowed_warning 80%, resets 2026-12-16T01:00:00Z) \u00b7 access-cron-379.zip reached releases/inbox on main (8b58f53c1) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48963848098",
-    "role": "PM task call"
-   },
-   "n": 10339,
-   "at": "2026-12-12T10:37:46Z"
-  },
-  {
    "session": "COO (session_01CXLi5m8zbVSPWLPmW1MHCT)",
    "id": 10,
    "done_when": "A load batch the site answers 502, 503 or 504 is retried after a pause and resent, never failing the whole task: shown by workers/crawler/tests/test_load_retry.py on main, and Railway's crawler service (traversence) running a deploy of main that holds it",
@@ -4287,7 +4276,15 @@
    },
    "n": 10738,
    "at": "2026-12-12T19:47:52Z"
+  },
+  {
+   "session": "PM task call (1211-261212194511)",
+   "id": 1211,
+   "scope": "app/lib/FlowGuard.php::ticketOver,remeasureOne,sweep",
+   "build_brief": "Live mirror already carries #1126 r7/r8: ticketCost() judges a ticket against 2x the sum of its calls' kind norms, and sweep()/remeasureOne() lift guard:t:* pauses no longer over. The flat-norm cause is fixed; guard:t:1200 may still stand.\nFlowGuard.php::ticketOver: give a call of a kind with no measured norm its TaskCall::KINDS seed, so the total is not judged against a partial norm sum.\nFlowGuard.php::remeasureOne: when still over, record the figures (total, norms sum, limit) once on #1200 and #1211; when not over, lift as now.\nFlowGuard.php::sweep: after any lift of a guard:t:*, offer the offender's next call (TaskCall::onReady), memo reset first.\nTest (apply session adds a tools/ test): #1200's calls and kind norms are not over; a still-over case stays paused with figures; sweep lifts guard:t:1200 and onReady fires. Follow-up: if #1200's real calls exceed 2x norms, the multiplier is a Tier 4 call, not this release.",
+   "n": 10739,
+   "at": "2026-12-12T19:48:00Z"
   }
  ],
- "last_n": 10738
+ "last_n": 10739
 }
