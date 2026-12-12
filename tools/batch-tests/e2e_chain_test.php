@@ -576,6 +576,10 @@ TaskCall::sayOnce($pdo, $a20, 'Apply call not started: ', 'held: app/lib/Foo.php
 $st = $pdo->prepare("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = ? AND kind = 'decision' AND body LIKE 'Apply call not started: %'"); $st->execute([$a20]); $n20 = (int) $st->fetchColumn();
 $t('chain r14', 'a wait is said on the ticket again when its reason changes (once while it stays the same), so the ticket shows why no call starts now', $n20 === 2, $n20);
 TaskCall::$claims = $cl; $setFile([]);
+// (h) send.py's check-out (tools/page-audit/checkout.py, on main): the same claims never refuse the ticket's next call at send (#222's 222-261212070718
+// and #698's 698-261212070720 were refused at 07:09 UTC on their earlier calls' claims after r14 started them)
+exec('cd ' . escapeshellarg(dirname(__DIR__) . '/page-audit') . ' && python3 -m pytest -q test_r14_claims.py 2>&1', $o14, $rc14);
+$t('chain r14', '#222, #698: send.py\'s check-out takes a ticket\'s claim over from its own earlier call, and a withdrawn release\'s claim holds nothing', $rc14 === 0, implode("\n", array_slice($o14, -4)));
 
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
 echo "\ne2e chain: " . count(array_filter($steps)) . '/' . count($steps) . " steps pass, $fail check" . ($fail === 1 ? '' : 's') . " failed\n";

@@ -181,11 +181,36 @@ def overlap(a_fns, b_fns):
         return sorted(set(a_fns) | set(b_fns)) or ['(the whole file)']
     return sorted(set(a_fns) & set(b_fns))
 
-def clashes(d, session, path, fns, at=None):
-    """Other sessions' change claims that this change claim on (path, fns) would collide with."""
+CALL = re.compile(r'^(?:PM task call \()?(\d{1,9})-\d{12}\)?$')
+
+
+def call_ticket(session):
+    """Pure: the ticket a PM task call's session name belongs to ("PM task call (698-261212052648)" or "698-261212052648"), else ''."""
+    m = CALL.match((session or '').strip())
+    return m.group(1) if m else ''
+
+
+def withdrawn_release(name, docs=DOCS):
+    """The claim's release was withdrawn on the site (its release record says so, as zipcheck reads it): its claim holds nothing."""
+    if not name:
+        return False
+    try:
+        import zipcheck
+        return zipcheck._withdrawn(docs, name if name.endswith('.zip') else name + '.zip')
+    except Exception:
+        return False
+
+
+def clashes(d, session, path, fns, at=None, docs=DOCS):
+    """Other sessions' change claims that this change claim on (path, fns) would collide with. #1136 r14b: a claim an earlier call
+    of the same ticket took (send.py, as "PM task call (<id>-…)" or "<id>-…") is the ticket's own, and a claim whose release was
+    withdrawn holds nothing: #222's call 222-261212070718 and #698's 698-261212070720 were refused at 07:09 UTC on exactly those."""
     out = []
+    mine = call_ticket(session)
     for c in active(d, at):
         if c['session'] == session or c['path'] != path or c['kind'] != 'change':
+            continue
+        if (mine and call_ticket(c['session']) == mine) or withdrawn_release(c.get('release') or '', docs):
             continue
         hit = overlap(fns, c['functions'])
         if hit:
