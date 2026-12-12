@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T12:55:18.268Z",
+ "at": "2026-12-12T12:56:39.383Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -5151,37 +5151,6 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-12T07:00:02Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
-   "id": 379,
-   "at_utc": "2026-12-04T17:00:03Z",
-   "gauge": "area:admin",
-   "build": "",
-   "item": "Unstick task #51: Audit cron callers of Access::can() (it returns true with no staff session)",
-   "what": "Unstick task #51: Audit cron callers of Access::can() (it returns true with no staff session)",
-   "was": "task",
-   "why": "Stalled 8 days at Planning; it needs a goal, Done when, a decision attached (or \"No decision applies\"), someone to have it (Take it). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager.",
-   "source": "the Project Manager (stall of task #51)",
-   "owner": "system · Project Manager",
-   "release": "access-cron-379-b.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Audit: scheduled jobs (Scheduler::JOBS/AUTO) reach Access::can() through Releases::can (StagingPublish publish/rollback, staging_publish_tick/releases_tick), StagingSite::canManage (staging_*_tick), ControlBoard/SystemStart::can (ControlAlarms, control_tick/system_start_tick), Blocks/Operations/Preflight::can. Access.php::can,who: with no staff session on the CLI who() is the Founder, so can() is true; add one explicit CLI-only helper (e.g. Access::cron(label)) that returns [true,''] only when PHP_SAPI==='cli' and records the job's name, never from the web, and keep can() refusing with no staff session off the CLI. Releases.php::can: replace the bare PHP_SAPI cli bypass with it (acts on what a person approved). StagingPublish.php and StagingSite.php::canManage: call it for the job path, canAs for any level-based check. ControlAlarms.php: its ControlBoard/SystemStart::can calls get the same job path. Test: apply session adds tools/access-tests/cron.php: lists each JOBS/AUTO caller of can(), checks the web with no staff login is refused and the CLI job passes. Follow-up: Operations/Preflight/Blocks web callers are already staff-gated; left out.",
-   "session": "PM task call (379-261212125002)",
-   "returned": "Returned to the queue Dec 12, 09:37 UTC: PM task call (379-261212093502) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-12T09:40:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -12431,6 +12400,35 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 1203,
+   "at_utc": "2026-12-12T12:55:37Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: #379's calls cost past the norm",
+   "what": "Guard rail: #379's calls cost past the norm",
+   "was": "task",
+   "why": "Tripped on #379: its calls together cost $0.89, more than 2× the norm of $0.19 a done ticket. Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
+   "source": "The system: a guard rail (guard:t:379, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -12972,7 +12970,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8050,
+   "agent": 8052,
    "escalation": 102,
    "substitution": 605,
    "person": 303,
@@ -13086,7 +13084,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 879,
+    "agent": 881,
     "escalation": 5,
     "substitution": 68,
     "person": 29,
@@ -13160,7 +13158,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13184,7 +13182,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7519,
+    "agent": 7520,
     "escalation": 47,
     "substitution": 425,
     "person": 141,
@@ -13747,7 +13745,7 @@
    {
     "day": "2026-12-12",
     "role": "Guard rails",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13756,7 +13754,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 711,
+    "agent": 712,
     "escalation": 1,
     "substitution": 54,
     "person": 26,
