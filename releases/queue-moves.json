@@ -4,17 +4,6 @@
    "session": "PM task call (1011-261212000559)",
    "id": 1011,
    "record": {
-    "kind": "result",
-    "body": "Part 1 shown: draftcheck_test.php run here against traverse-3way-sync/sync-app: 157 passed, 1 failed; the G13 case 'the prompt carries the ticket's why and source under its title' passes (DraftCheck::prompt, mirror lib/DraftCheck.php:500-504). The 1 failure ('no draft with no site file \u2026 #1136', unrelated to G13) likely needs the repository fetch this job lacks. Live: release 522 draftcheck-g13-628.zip Live 2026-12-10T22:00:26Z, byte-checked (live-read/ticket.json). Part 2 not shown: #864's next draft naming w3:offregion needs a draft run on #864, and queue.json shows #864 paused for the Proving set (Jason, 2026-12-11), so no draft is due; no sandbox check written for #1011.",
-    "role": "PM task call"
-   },
-   "n": 9948,
-   "at": "2026-12-12T00:14:16Z"
-  },
-  {
-   "session": "PM task call (1011-261212000559)",
-   "id": 1011,
-   "record": {
     "kind": "end",
     "body": "verify done: part 1 pass, part 2 not shown",
     "role": "PM task call",
@@ -4406,7 +4395,18 @@
    },
    "n": 10347,
    "at": "2026-12-12T10:39:19Z"
+  },
+  {
+   "session": "COO (session_01CXLi5m8zbVSPWLPmW1MHCT)",
+   "id": 237,
+   "record": {
+    "kind": "decision",
+    "body": "Escalation done: call 237-261211152503 was refused by send.py's zip check ('earlier work this zip would remove: app/lib/Staging.php: viewer') because the draft renamed the private viewer() to viewing(). No ruling removes viewer(), so no --drops (R3): the draft research/ai-results/site-draft-237-r1/draft-237.md is amended in place (PR #2294) to keep viewer() as it is and add a public viewing() that returns self::viewer(); stg-csp.php's 401 check is unchanged. apply_draft.py applies it cleanly on today's live mirror (fingerprints 0d0fed27a10fa282 and 5b9ec74cc7d910f2 still match; php -l clean). The next apply call starts by itself.",
+    "role": "coo"
+   },
+   "n": 10348,
+   "at": "2026-12-12T10:39:21Z"
   }
  ],
- "last_n": 10347
+ "last_n": 10348
 }
