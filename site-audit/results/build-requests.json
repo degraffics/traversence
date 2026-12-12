@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T15:00:30.563Z",
+ "at": "2026-12-12T15:25:51.359Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -1091,7 +1091,7 @@
    "tier": null,
    "build_brief": "Diagnose (#4, 0171): one item's dependencies tested outside in; first failing step offers its fix. (1) app/lib/ControlDiagnose.php (new): steps(PDO,id) orders ControlRegister::dependsOn (services/workers, then needs) outside in, each with its stored Preflight::results state (no live calls); first() returns the first non-ok step with its fix from ServiceHealth::fixOf/ControlAlarms::fixOf (R26), or Next when all ok. (2) ControlRegister::dependsOn: append the item's own line last only when it has none; existing order unchanged. (3) control-console.php::tv_cb_alarms adds a Diagnose button per issue (next to its fix) opening the steps in a Peek drawer (data-peek-frame, R24); new tv_cb_diagnose (beside tv_cb_alarms) renders the steps as one task at a time, first failing one with its fix button (R23). Left out: faq.md (524 KB, can't be named as functions) and website/js/admin-control.js (the drawer needs no new JS): follow-up tickets for the R16 FAQ entry. Test: apply session adds tools/control-board-tests/diagnose-steps.php (order outside in, first failing step, all-ok gives Next, dependsOn order unchanged).",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 15:02 UTC: PM task call (4-261211150024) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 4-261211150024 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -2760,7 +2760,7 @@
    "tier": null,
    "build_brief": "Guides.php: new ringOrder($pdo) returns places as [key,ring,listings], busiest first per ring: ring0 zone (tiers 2-3), ring1 busiest tier-4 clusters (up to applies ring1_max, default 13), ring2 tier-5 towns under ring-1 clusters, ring3 the rest. draftTick auto branch walks ringOrder, takes the first unwritten place of the earliest ring, never a later ring; min_listings floor skipped for rings 0-1; stops when aiOn(guide_draft_auto) says the month's cap is reached (no new money number in code, R36). publishesItself: unchanged unless guide_publish setting isn't the 70 score; check, don't assume. ContentTemplates.php placeGuide applies gets rings [[2,3],[4],[5]], auto_tiers [2,3,4,5], ring1_max 13; Guides::template merges code defaults, so no migration. Q (which towns are 1A): the mirror has no 1A marker, so ring 2 is all towns under ring-1 clusters (superset, stops at the cap); narrowing to 1A via regions.md is a follow-up. Test: apply session adds tools/guide-tests/test_guide_rings.py (ring order, no later ring early, zone/cluster floor exempt, stop at cap).",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 15:15 UTC: PM task call (99-261211151002) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 99-261211151002 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -5369,7 +5369,7 @@
    "tier": null,
    "build_brief": "Review ticket: the CIO with the CTO records the Tier 4 verdict on #373 (Queue truth #434) on this ticket; no site change is required unless a condition fails. Files are the ones the review reads. PmCommand::approved,approve: confirm R3a wording says approval never covers a Tier 5 ruling and a Tier 5 ticket needs its own approved row (never inherited from the parent). PmCommand: an Undo for approve (unapprove, beside approve) is the gap if absent: refused when done, withdrawn, Tier 5 or acted on; clears approved_at/approved_by; records 'Approval undone'. ApprovalMatrix ticket.plan row: record column states approve is undoable until Building and that R3a never extends Tier 5. ReleaseKind: state that INSERT/REPLACE are exempt from data_reason (ROW_CHANGING_VERBS UPDATE,DELETE) in the docblock of the row-changing check. Prior Ruling Check cites decisions/0180 §3 and §4 (major-data-mutation territory) and R3a. Verdict on each of the 3 conditions and the 5 checks of run #1968 goes in the record. Test the apply session adds: a unit test for PmCommand::unapprove and approved at Tier 5, and one for the ReleaseKind exemption. Follow-up: none.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 15:04 UTC: PM task call (637-261211150019) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -5817,7 +5817,7 @@
    "tier": 3,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 15:17 UTC: PM task call (694-261211151523) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
    ],
@@ -6793,7 +6793,7 @@
    "tier": 4,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 15:08 UTC: PM task call (725-261211150501) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -7061,7 +7061,7 @@
    "tier": 5,
    "build_brief": "Cause (both): a staging sign-in request that never reached staging (#369 viewer socket hang up on session.php; #380 ops-staff context destroyed in staffIn), not a real access loss; neither release touched sign-in; fixed by ba-signin-284 (handoffs/ticket-284-staging-signin.md). Resend each as a fixed build with 'replaces' #369/#380: app/migrations/2026-12-02_task_seed_10.sql (#369; safe to run twice, data_reason on any UPDATE/DELETE); app/lib/GaugeTasks.php, app/lib/staging-tables.php, website/api/queue-pull.php (#380; byte-compare each to the live mirror and carry only what differs; if live already holds the same bytes, record superseded by the live release instead). Write both causes on the ticket. Tested by the apply session adding a test under tools/piece3-tests/ and the before-and-after check passing. Follow-up: none.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 15:13 UTC: PM task call (733-261211151009) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 733-261211155509 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
     "Help request: task call 733-261211160004 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -10003,7 +10003,7 @@
    "tier": null,
    "build_brief": "1) TeamRunner::stallFor: one open stall flag per ticket per stall period: return null while any stall help request or Unstick ticket for it (open or answered inside the period) exists, so a new Unstick child never raises a second 'session' ask; no Unstick of an Unstick. 2) TeamRunner::askHelp: record a stall request only if none is open for the ticket; pick the call by stage (collect in Planning, apply in Building, verify only in Implementation/Confirmation), never verify by default (help-intake G1). 3) QueueDispatch::sweep: Working = a live session claim or named-person activity inside the stall time; stale claims already return to the queue, so also show them Open/Stalled and clear session_at. 4) QueueDispatch::holdMissing and ::drain: recompute the hold each pass; when missingWords() and the gate are empty, clear the stored hold text (a filled gap leaves no 'Still missing'), also for tickets no longer in Planning. 5) GaugeTasks::regate: drop the Planning-and-nonempty-hold guard so a hold clears at any stage when the gate is empty. Test (apply session adds, tools/queue-dispatch-tests/): stale claim shows no Working; filled gap clears hold; two Unstick children give one stall request. Follow-up: TaskCall::decide/state (stall request never holds calls) is G1's own ticket, left out.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 15:07 UTC: PM task call (970-261211150502) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 970-261211142504 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -10885,7 +10885,7 @@
    "tier": null,
    "build_brief": "search.php: the ?removed= block takes POST only (a GET answers 405 and changes nothing) and calls Response::requireCsrf() before SuggestionFlags::remove, reading q, removed and rk from the POST body; a new read-only ?csrf=1 branch next to it returns {ok, csrf} from $_SESSION[csrf_token] (made if empty), as pin.php does. search-panel.js clicks(): the [data-rm] handler drops navigator.sendBeacon and fetches ?csrf=1 once (cached in a variable), then POSTs with X-CSRF-Token, keepalive:true, credentials:include; the row still removes at once. Test the apply session adds: tools/search-tests/removed_csrf_test.php (GET refused and no row written; POST without token 403; POST with token counts; staff user id kept) plus a cjs check that no sendBeacon ?removed= remains. Also on the ticket: the CIO records the Tier 4 review of #772 (5 checks, run #3157) with its Prior Ruling Check citing decisions/0063 §3. Follow-up, out of scope: the other state-changing sendBeacon GETs (?count, ?outcome, ?opened) count only anonymous readings and are not CSRF-sensitive.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 15:07 UTC: PM task call (1063-261211150503) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -10916,7 +10916,7 @@
    "tier": null,
    "build_brief": "TaskCall::parseOutcome: accept status 'waited' (a verify call's 'RESULT: wait — until <UTC> — <event>'). TaskCall::outcome: for kind verify and status waited, record the PM decision 'Verify waits for <event>' (until <UTC>), clear the call's session, open no incident or help request, count nothing toward the 2-fail (failures()/kindFailures see no incident); a second wait on the same Confirmation (a prior 'Verify waits for' since the last resolution/move) is treated as failed. TaskCall::brief: the verify brief gains the line: when Done when needs an event that cannot have happened since Live, end 'RESULT: wait — until <UTC> — <event>' (once per Confirmation). TaskCall::resume (or a new TaskCall::onEvent beside it): when a named event is recorded, call the waiting verify again (R38, event not timer). Scheduler::run: after staging_night_tick finishes, call TaskCall::onEvent for tickets whose latest decision is 'Verify waits for' that job. Tests (apply session adds, under tools/): a wait outcome records the decision, no incident, failures()=0, second wait fails, night tick re-calls verify; outcome.py/pm-task.yml must pass 'wait' through as 'waited' (a tools follow-up in the same apply, not a site file). Follow-up: the #367 and #667 display of the wait is the existing decision record in their threads.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 15:07 UTC: PM task call (1069-261211150504) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -10947,7 +10947,7 @@
    "tier": null,
    "build_brief": "Gap: TaskCall::machinery() types 'held by another release/session' and 'send.py refused ... claim/held', but not zipcheck.py:403's words ('another session's zip, not live yet, has the same files'), so that refusal stays untyped and counts toward MAX_FAILS. Also TaskCall::outcome() records the help question (helpWords) even for typed machinery failures. Release #501's answers on #822 are not in the mirror's TaskCall; not covered. 1) TaskCall.php::machinery: add a match for /another session.s zip, not live yet|has the same files|BLOCK another session/i returning 'apply-send-blocked' (already in MACHINERY, so failures()/kindFailures() skip it once Corrections::tag types it). 2) TaskCall.php::outcome: for $type==='apply-send-blocked', record a decision 'Task call <call>: its files are held by another session's zip, not live yet: the machinery's wait, not counted, no help request; the apply starts once it is live' and return $status before the helpWords question, as the site-unreachable branch does (also keep QueueDispatch::incident's note text apart: 'the machinery's wait'). 3) TaskCall.php::held: unchanged. Test: apply session adds tools/pm-task/ test: machinery() returns apply-send-blocked for zipcheck's BLOCK line; an outcome with it adds no failures() count and no help question at 2 such calls. Follow-up: making zipcheck/send.py wording an exported constant shared with the PHP is left out.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 15:07 UTC: PM task call (1070-261211150504) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 1070-261211155002 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -10980,7 +10980,7 @@
    "tier": null,
    "build_brief": "website/api/search.php (the ?removed= branch before suggest): staff block only when the request is a POST and the session token matches X-CSRF-Token (hash_equals on $_SESSION['csrf_token']; do not call Response::requireCsrf, it ends the call with 403 and would drop a visitor's ×). Else $staff=null so SuggestionFlags::remove only counts, never who; a GET never blocks. Keep Response::json(['ok'=>true]). website/js/search-panel.js (the × handler near line 1175): replace the sendBeacon GET with fetch(API+'?removed=…&rk=…&q=…',{method:'POST',credentials:'include',keepalive:true,headers:{'X-CSRF-Token':savedCsrf||''}}), using the existing savedCsrf (from /user/api/saved-searches.php, fetched on demand as at line 1286 when empty). Visitors without a token still count. SuggestionFlags.php unchanged. Test the apply session adds: a tools test (search-removed-csrf) asserting a GET with ?removed= and a staff session leaves blocked=0 and removed_n+1, a POST with a valid token blocks, a bad token counts only. Follow-up: none.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 15:08 UTC: PM task call (1082-261211150506) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -12343,12 +12343,12 @@
    "why": "Jason, 2026-12-12: 'cron jobs were supposed to be consolidated into a sequential single call'. Live Scheduler::AUTO has 48 separate cron lines; no decision records the consolidation (ADR check 2026-12-12), so his stated direction is the ruling (R20)",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "one-scheduler-call-1200.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": null,
    "build_brief": "Live mirror: Dispatcher (measure mode, 3 classes fast/routine/heavy, CLASS_OF) and Scheduler (JOBS, AUTO, sync(), cron lines via CPanel) exist; #744 left toDispatcher/fromDispatcher/run-mode switch-over undone. sales_tick (Lead scores, #13) is in Scheduler::JOBS but NOT in AUTO or Dispatcher::CLASS_OF, so no dispatcher would ever run it: must be added.\n- app/scripts/scheduler_call.php (new): the one cron line (every minute, Scheduler::run('scheduler_call')): calls Dispatcher::tick for fast, then routine, then heavy in turn (heavy returns at once outside the 1-5 am window); each job's job_runs row comes from Dispatcher::start/spawn.\n- Dispatcher.php::tick,dueAt,check: add a combined sequential entry (e.g. callAll) honouring one total budget and the per-class locks; classify sales_tick as routine hourly in CLASS_OF so it runs every hour; check() also flags any JOBS job with no class.\n- Scheduler.php::toDispatcher,fromDispatcher,sync,cronLines: toDispatcher sets mode run and removes the 48 per-job lines via CPanel while saving each line's preset in job_setup for Undo; fromDispatcher restores them from that record; sync() in run mode adds only scheduler_call, never the per-job lines; add scheduler_call and sales_tick to JOBS/AUTO.\n- admin/sections.php (Scheduled tasks section near line 579): a Switch to one scheduler call button (ready only when check() shows every job ready) and its Undo, one confirmed notice.\n- app/ui/faq.md: entry (visitor view: scheduled work runs on time, no change to use).\nKill timers: jobs not ready per check() (staging_carry_tick avg 147s vs Fast 45s kill) stay off the switch or move to a longer class; decide in apply from check()'s live row.\nTests: the apply session adds tools/dispatch-tests/r3.php (sequence, sales_tick hourly, switch/undo round trip with a stub CPanel, no miss over a simulated 24 h, no per-job lines after sync). Follow-up: Preflight site:sched check, left out of this release.",
-   "session": "",
+   "session": "PM task call (1200-261212152524)",
    "returned": "Returned to the queue Dec 12, 12:32 UTC: PM task call (1200-261212123006) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -12591,6 +12591,35 @@
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1211,
+   "at_utc": "2026-12-12T15:25:25Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: #1200's calls cost past the norm",
+   "what": "Guard rail: #1200's calls cost past the norm",
+   "was": "task",
+   "why": "Tripped on #1200: its calls together cost $3.32, more than 2× the norm of $0.20 a done ticket. Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
+   "source": "The system: a guard rail (guard:t:1200, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a decision attached (or \"No decision applies\")",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13001,8 +13030,50 @@
    }
   ],
   "untyped": {
-   "count": 868,
+   "count": 779,
    "last_day": [
+    {
+     "record": 17542,
+     "ticket": 1200,
+     "kind": "incident",
+     "words": "0182: PM task call (1200-261212152001) · task #1200 · 2026-12-12 15:25 UTC · its check failed or it gave no verdict: Re…"
+    },
+    {
+     "record": 17541,
+     "ticket": 1200,
+     "kind": "outcome",
+     "words": "Task call 1200-261212152001: failed · Release #579 is live and byte-checked, but the one-scheduler-call switch is still…"
+    },
+    {
+     "record": 17533,
+     "ticket": 370,
+     "kind": "incident",
+     "words": "0182: ticket #370 · task #370 · 2026-12-12 15:15 UTC · No activity for 4.6 hours at Confirmation (Priority 2: its stall…"
+    },
+    {
+     "record": 17532,
+     "ticket": 237,
+     "kind": "incident",
+     "words": "0182: ticket #237 · task #237 · 2026-12-12 15:15 UTC · No activity for 4.6 hours at Building (Priority 2: its stall tim…"
+    },
+    {
+     "record": 17531,
+     "ticket": 47,
+     "kind": "incident",
+     "words": "0182: ticket #47 · task #47 · 2026-12-12 15:15 UTC · No activity for 4.6 hours at Building (Priority 2: its stall time …"
+    },
+    {
+     "record": 17530,
+     "ticket": 367,
+     "kind": "incident",
+     "words": "0182: ticket #367 · task #367 · 2026-12-12 15:15 UTC · No activity for 4.6 hours at Confirmation (Priority 2: its stall…"
+    },
+    {
+     "record": 17529,
+     "ticket": 10,
+     "kind": "incident",
+     "words": "0182: ticket #10 · task #10 · 2026-12-12 15:15 UTC · No activity for 4.6 hours at Confirmation (Priority 2: its stall t…"
+    },
     {
      "record": 17501,
      "ticket": 1210,
@@ -13080,48 +13151,6 @@
      "ticket": 1185,
      "kind": "incident",
      "words": "0182: ticket #1185 · task #1185 · 2026-12-12 12:55 UTC · No activity for 12.6 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 17445,
-     "ticket": 612,
-     "kind": "incident",
-     "words": "0182: ticket #612 · task #612 · 2026-12-12 12:50 UTC · No activity for 12.6 hours at Confirmation (Priority 4: its stal…"
-    },
-    {
-     "record": 17443,
-     "ticket": 1117,
-     "kind": "incident",
-     "words": "R6: Usage-stop builder (session_01CXLi5i2SNMaqvbEBioeuNP) · task #1117 · 2026-12-12 12:50 UTC · claim held with no sign…"
-    },
-    {
-     "record": 17439,
-     "ticket": 1170,
-     "kind": "incident",
-     "words": "0182: ticket #1170 · task #1170 · 2026-12-12 12:45 UTC · No activity for 12.6 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 17434,
-     "ticket": 1126,
-     "kind": "incident",
-     "words": "0182: PM task call (1126-261212123946) · task #1126 · 2026-12-12 12:42 UTC · refused the task: the plan names no files …"
-    },
-    {
-     "record": 17432,
-     "ticket": 1126,
-     "kind": "incident",
-     "words": "R6: PM task call (1126-261212123946) · task #1126 · 2026-12-12 12:42 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 17421,
-     "ticket": 1126,
-     "kind": "incident",
-     "words": "0182: PM task call (1126-261212123427) · task #1126 · 2026-12-12 12:39 UTC · its check failed or it gave no verdict: re…"
-    },
-    {
-     "record": 17420,
-     "ticket": 1126,
-     "kind": "outcome",
-     "words": "Task call 1126-261212123427: failed · release #577 is Live, but no grouped task-call request or per-ticket call count a…"
     }
    ]
   },
@@ -13151,10 +13180,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8087,
+   "agent": 8096,
    "escalation": 102,
-   "substitution": 614,
-   "person": 307,
+   "substitution": 615,
+   "person": 308,
    "governance": 144
   },
   "agent_share": 0.919,
@@ -13265,10 +13294,10 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 916,
+    "agent": 925,
     "escalation": 5,
-    "substitution": 77,
-    "person": 33,
+    "substitution": 78,
+    "person": 34,
     "governance": 21
    }
   ],
@@ -13339,7 +13368,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 4,
+    "agent": 5,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13363,10 +13392,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7553,
+    "agent": 7561,
     "escalation": 47,
-    "substitution": 434,
-    "person": 145,
+    "substitution": 435,
+    "person": 146,
     "governance": 84
    },
    {
@@ -13926,7 +13955,7 @@
    {
     "day": "2026-12-12",
     "role": "Guard rails",
-    "agent": 4,
+    "agent": 5,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13935,10 +13964,10 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 745,
+    "agent": 753,
     "escalation": 1,
-    "substitution": 63,
-    "person": 30,
+    "substitution": 64,
+    "person": 31,
     "governance": 21
    },
    {
@@ -13970,6 +13999,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1136,
+    "at_utc": "2026-12-12T15:12:21Z",
+    "who": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+    "step": "release",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1200,
     "at_utc": "2026-12-12T14:34:08Z",
@@ -14136,13 +14172,6 @@
     "at_utc": "2026-12-12T08:27:20Z",
     "who": "Session (session_01CXLi5iRQV1dp6REECsZrDb)",
     "step": "release",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1136,
-    "at_utc": "2026-12-12T08:27:20Z",
-    "who": "Session (session_01CXLi5iRQV1dp6REECsZrDb)",
-    "step": "decision",
     "role": "Project Manager"
    }
   ]
