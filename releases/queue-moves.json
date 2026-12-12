@@ -4613,6 +4613,17 @@
    "build_brief": "Cause: call 1126-261212192742 built r5 (.92), then send.py refused it: the claim on its files was held by session '#1126 r9', which is the same ticket but not named like a call, so checkout.clashes/zipcheck (call_ticket matches only '<id>-<12 digits>') read it as another's; TaskCall::held() already treats a claim whose why starts '#<id> ' as own at start, so the two checks disagree. Tools-only fix, no site file (the site's held() is right).\ncheckout.py::call_ticket: also read a session named '#<id> \u2026' (e.g. '#1126 r9') as that ticket's.\ncheckout.py::clashes: a claim whose 'why' starts '#<id> ' of the caller's ticket is the ticket's own, as held() does.\nzipcheck.py (line ~267 same-ticket compare): use the same reading so the zip check and check-out agree.\nTest: test_checkout.py adds a case: call '1126-261212192742' vs a claim by session '#1126 r9' on the same path is no clash; a '#1127 r1' claim still clashes; run test_checkout.py and test_checkout_hooks.py. Follow-up: the cost is already machinery's (r15 not counted); FlowGuard counting a send-blocked call's cost toward guard:t is left out, recorded as a check (0183 \u00a78) once this lands.",
    "n": 10896,
    "at": "2026-12-12T20:46:43Z"
+  },
+  {
+   "session": "PM task call (1233-261212204511)",
+   "id": 1233,
+   "record": {
+    "kind": "result",
+    "body": "Cause: #1126 r9's claim (session name '#1126 r9') not read as the same ticket by checkout.py/zipcheck.py; scope+brief set (tools-only).",
+    "role": "PM task call"
+   },
+   "n": 10897,
+   "at": "2026-12-12T20:46:45Z"
   }
  ],
  "last_n": 10885
