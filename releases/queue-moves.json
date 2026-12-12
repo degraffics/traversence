@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 1126,
-   "record": {
-    "kind": "decision",
-    "body": "Founder direction (Jason, 2026-12-12 ~11:42 UTC, on Tuesday's reset): 'work should never stop, if no usage is available it should not stop non-usage required work to be completed... right.' Recorded here as the source of 0183's 2026-12-12 note item 8.",
-    "role": "CEO"
-   },
-   "n": 10389,
-   "at": "2026-12-12T12:12:29Z"
-  },
-  {
    "session": "Session (session_01CXLi5mAMD7Z36kpu4dXUiA)",
    "id": 1126,
    "record": {
@@ -4293,7 +4282,18 @@
    },
    "n": 10788,
    "at": "2026-12-12T19:52:32Z"
+  },
+  {
+   "session": "PM task call (372-261212194807)",
+   "id": 372,
+   "record": {
+    "kind": "result",
+    "body": "Migration tested twice: PASS, tools/staging-tests/collation.php --live (run vs mirror): 'migration run 1: unicode_ci', 'run 2 (a no-op) ... no error'; ensure() converts old table. Index used: PASS in test, EXPLAIN passTable stg_base uses PRIMARY every time (entities, entity_metadata, 20,000 rows, ~0.5s). Release 530 live 2026-12-11T15:17Z, byte-checked (live-read/ticket.json). Nightly full pass runs clean on live: FAIL/not shown clean: live-read/verify-alarms-1280.txt line 73 has a trip alarm 'Staging: the nightly full pass: its run never finished' dated Dec 12 2026 (after Live), and verify-scheduler shows the pass 'last ran 11 hours ago' with a Dec 2 failed alarm also still listed; staging_carry_tick 1151 s exceeds its 300 s kill timer. No sandbox check for #372.",
+    "role": "PM task call"
+   },
+   "n": 10789,
+   "at": "2026-12-12T19:52:41Z"
   }
  ],
- "last_n": 10788
+ "last_n": 10789
 }
