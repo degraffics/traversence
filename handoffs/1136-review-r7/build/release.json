@@ -1,0 +1,27 @@
+{
+ "title": "Agents give the release reviews: a held agent release starts its Design and Tier 4 review call, and \"changes\" starts the agent's rework",
+ "why": "Ticket #1136, release 7 (the CEO at Jason's direction, 2026-12-12: agents handle the release reviews themselves; R0, Jason 2026-12-11 #1136 move 7899: only Tier 5 reaches him). An agent's release that changes what visitors see waits on staging for the Design reviewer's and its Tier 4 executive's reviews (Releases::agentGate, Jason's ruling #1014 move 6005), but no task call wrote them: a session wrote them for #545 and #546 (moves 10039-10042). #546 (#222) also showed that an agent release in a high-risk territory went to a person ('Sent for review on staging', emailed) for its CIO review, and that tier4Review read no 'changes' or 'tier 5'.",
+ "ticket": 1136,
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "The hold is the event (R38): when agentGate holds an agent's release for its reviews, one release-review task call starts and acts as each role still due: the Design reviewer (decisions/0058, R17 at 1280 and 390, from the before-and-after looks) and the named Tier 4 executive (the Prior Ruling Check, within its authority). It records exactly the line agentGate reads: 'Design review of release #N: pass|changes — …' and 'Tier 4 review of release #N: pass|changes|tier 5 — …'. It starts once per release and set of reviews due. A done call that recorded no review is a failed one, counted as its own kind's. A lost one starts once more.",
+   "where": "app/lib/TaskCall.php (KINDS release-review, RULES, onReviewHold, reviewAskText, reviewBrief, reviewed, start, decide, state, outcome, again), app/lib/TeamRunner.php (SESSION_TASKS), app/lib/Releases.php (agentHold, reviewsDue)"
+  },
+  {
+   "what": "An agent's release in a high-risk territory that waits for its executive's Tier 4 review is held for that review's call and never sent to a person. The executive's 'changes' sends it back to the agent. 'tier 5' is never decided by a call: the release stays held and the Founder's Decision Brief goes to the CEO (briefFor). On the tick, a release sent for a person's review before this (#546) is held for its reviews now.",
+   "where": "app/lib/Releases.php (tier4Review, tier4Gate, T4_CHANGES, agentGate, agentReviews, tick)"
+  },
+  {
+   "what": "A 'changes' verdict withdraws the release (as before) and starts the agent's rework: back to Building and an apply call whose brief is the changes asked, resent with 'replaces' naming the withdrawn zip. The rework starts when the review call that asked ends, since a ticket runs one call at a time. The reviews that passed carry over to the resend while it changes no other file, so the resend is reviewed only for what was asked (#534's resend fast path).",
+   "where": "app/lib/Releases.php (agentBack, carried, filesOf), app/lib/TaskCall.php (onReviewChanges, reworkOf, afterReview, briefFrom)"
+  }
+ ],
+ "checks": {
+  "e2e": "tools/batch-tests/e2e_chain_test.php, new step 'review r7' (hold → one call acting as the Design reviewer and the CIO; no second call; its records read by agentReviews; 'changes' → rework apply after the call ends, with 'replaces'; the resend carries the CIO's pass and is reviewed only by the Design reviewer; 'tier 5' held). On the live copy (Sync 2026-12-12 00:50 UTC, 50afe73): 16/17 steps pass, and 'review r7' fails 7 checks. With this build: 17/17.",
+  "bench": "MariaDB 10.11, live vs this build, the same results: gate-calls 34, design-calls 34, returns-checks 21, usage-meter 48, chain 18, review-leak 21, meta-loop 62, brief-apply 24, proving-set 26, session-records 18, tools-only 53, lost-call 38, questions 38, withdrawn 25, review-pause 13, stall-route 17, question-verdict 35; tools/pm-task/test_outcome.py 31 (outcome.py's KINDS gains release-review on main).",
+  "php": "php -l clean; nothing past PHP 8.0."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes. Confirm on live: on the next tick, #546 is withdrawn with its Design review's changes, and #222's rework apply call starts. Its resend holds for the Design review only (the CIO's pass carries), and a 'release-review' call records 'Design review of release #N: …' on #222."
+}
