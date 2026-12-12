@@ -1,14 +1,6 @@
 {
- "at": "2026-12-12T07:05:25.806Z",
+ "at": "2026-12-12T07:07:46.927Z",
  "ready_to_run": [
-  {
-   "id": 10,
-   "what": "A load batch the server answers 503 is retried after a pause, never failing the whole task",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-12T07:05:01Z",
-   "at_utc": "2026-11-24T12:56:42Z"
-  },
   {
    "id": 47,
    "what": "M3's first fix: the order tests green again",
@@ -16,14 +8,6 @@
    "tier": null,
    "offered_utc": "2026-12-12T06:15:02Z",
    "at_utc": "2026-11-25T01:18:19Z"
-  },
-  {
-   "id": 51,
-   "what": "Audit cron callers of Access::can() (it returns true with no staff session)",
-   "owner": "system · Project Manager",
-   "tier": 2,
-   "offered_utc": "2026-12-12T06:35:01Z",
-   "at_utc": "2026-11-25T17:57:21Z"
   },
   {
    "id": 82,
@@ -50,14 +34,6 @@
    "at_utc": "2026-11-28T15:00:08Z"
   },
   {
-   "id": 222,
-   "what": "S02: Email revert does not force a password reset",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-12T06:55:01Z",
-   "at_utc": "2026-12-03T20:00:03Z"
-  },
-  {
    "id": 237,
    "what": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
    "owner": "system · System Architect",
@@ -74,46 +50,6 @@
    "at_utc": "2026-12-04T15:24:02Z"
   },
   {
-   "id": 367,
-   "what": "Staging's nightly full pass fails 3 nights running: illegal mix of collations at StagingSync.php:608",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-12T07:00:02Z",
-   "at_utc": "2026-12-04T16:21:04Z"
-  },
-  {
-   "id": 370,
-   "what": "Work queue: completed work moves out, each phase shown as its own group, every table sortable",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-12T07:00:02Z",
-   "at_utc": "2026-12-04T16:26:07Z"
-  },
-  {
-   "id": 372,
-   "what": "Staging collation done right: align the compared columns' collation (migration, safe twice) so StagingSync's index is used",
-   "owner": "system · System Architect",
-   "tier": 2,
-   "offered_utc": "2026-12-12T07:00:02Z",
-   "at_utc": "2026-12-04T16:41:39Z"
-  },
-  {
-   "id": 374,
-   "what": "A release never publishes before its Tier 4 review is recorded",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-12T06:25:01Z",
-   "at_utc": "2026-12-04T16:41:39Z"
-  },
-  {
-   "id": 379,
-   "what": "Unstick task #51: Audit cron callers of Access::can() (it returns true with no staff session)",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-12T06:25:01Z",
-   "at_utc": "2026-12-04T17:00:03Z"
-  },
-  {
    "id": 637,
    "what": "Tier 4 review of task #373: Queue truth (#434): its 3 Tier 4 conditions: Undo for approve, R3a never extends a Tier 5 ruling, data_reason exemption stated",
    "owner": "system · Project Manager",
@@ -128,14 +64,6 @@
    "tier": 4,
    "offered_utc": "2026-12-11T19:40:02Z",
    "at_utc": "2026-12-10T08:26:38Z"
-  },
-  {
-   "id": 698,
-   "what": "The Control Board shows the gauges from the last good gauges.json, with its age, and names a failed read",
-   "owner": "system · System Architect",
-   "tier": 2,
-   "offered_utc": "2026-12-12T06:30:01Z",
-   "at_utc": "2026-12-10T08:26:39Z"
   },
   {
    "id": 700,
@@ -1575,14 +1503,14 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task\nWhy: W1 run #2148 (2026-11-24): foursquare_bulk failed on one 503 after an hour of loading, loads-reply makes a resent batch harmless (source: scope doc 2026-11-24 · note: Foursquare run #2148 · docs: W1 run #2148: handoffs/control-board-2026-11-24.md, handoffs/loads-reply.md)\nGoal: A batch answered 503 retries after a pause\nIn scope: W1 loads\nDone when: No whole-task failure from one 503",
-   "session": "",
+   "session": "PM task call (10-261212070717)",
    "returned": "Returned to the queue Dec 12, 04:57 UTC: PM task call (10-261212045502) was silent on it.",
    "help": [],
    "lane": "",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -2458,11 +2386,11 @@
    "stage": "building",
    "tier": 2,
    "build_brief": "1) app/admin/Access.php::who,can,canAs: with no staff session on the CLI, who() stops reading the Founder; a scheduled job names its level once (new Access::actAs(level,dept) set in the script, cleared after) and can() then runs as canAs for it, never above executive. 2) app/lib/SystemStart.php::can, app/lib/Preflight.php::can, app/lib/ClientOrders.php::canRelease, app/lib/StagingSite.php::canManage: each CLI path gets a named level (executive for config.automation/config.preflight; staff-fin for release_unpaid; staging stays Founder-only so a job is refused). 3) app/lib/Releases.php::can: drop the PHP_SAPI==='cli' => true shortcut; a job passes only its named level, and the four perms stay Founder-only unless Permissions grants. 4) Audit list for the ticket record: every Scheduler::AUTO script (e.g. system_start_tick, preflight_tick, releases_tick, staging_*_tick, work_orders_tick, qb_orders_tick, team_tick) that reaches an Access::can caller, each with its level; Pulse, Operations, Blocks, VendorBills, ControlBoard, RecordFiles are admin-page callers, left as is. 5) Test (apply session adds tools/ one, e.g. access-cron-tests): Access::$cliTest=true with no session gives can()=false; actAs('executive','') passes config.preflight but refuses config.staging; Releases::can refuses with no named level. Follow-up: callers in lib/Pulse.php and admin consoles via cron paths if the audit finds any.",
-   "session": "",
+   "session": "PM task call (51-261212070725)",
    "returned": "Returned to the queue Dec 12, 00:51 UTC: PM task call (51-261212004711) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4859,11 +4787,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "website/api/auth/email/revert.php (live still lacks the reset; line 61-84 comment promises it): before Database::transaction compute $locked = Auth::hashPassword(bin2hex(random_bytes(32))) (valid hash of a never-stored secret; bcrypt outside row locks); inside the transaction, after the collision check, set users.password_hash=:hash in the existing users UPDATE (single row, data_reason: owner reported takeover via revert link), keeping Auth::bumpSessionVersion; do not set is_suspended. Update the stale comment and the success message to say to use Forgot password at the restored address. Recovery stays the existing Auth::requestPasswordReset/resetPassword flow (no schema change, option A; B's must_reset flag needs a migration and login changes, a follow-up only if Jason wants it). Keep #227's collision guard intact (build on the live file). app/ui/faq.md: add/update the email-revert entry (visitor view: old password stops working, reset via Forgot password; check faq.php anchors first). Earlier draft: research/ai-results/ready/fix-security-revert-php/f02 (answers its question: choose A, no new setting). Test the apply session adds: tools test email-revert-forced-reset (from the f02 draft) asserting password_hash changes, password_verify of old password fails, session bumped, conflict path leaves hash untouched.",
-   "session": "",
+   "session": "PM task call (222-261212070718)",
    "returned": "Returned to the queue Dec 12, 04:46 UTC: PM task call (222-261212044305) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5433,11 +5361,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "StagingSync.php (43 KB) changes in passTable and ensure only.\n1. passTable: the key join already has COLLATE utf8mb4_unicode_ci, but the WHERE 'b.lh <> hashSql(...)' compares stg_base.lh (table collation) with an MD5/CONCAT_WS expression (connection collation): the illegal mix. Write it as b.lh COLLATE utf8mb4_unicode_ci <> (hashSql) COLLATE utf8mb4_unicode_ci. Also COLLATE both sides of 'b.tbl = $tn' in the two queries (the join and the removed-rows query).\n2. ensure: after the CREATE TABLEs, once per realm read information_schema.COLUMNS for string columns of stg_base, stg_changes, stg_conflicts, pub_journal in the staging schema; if any COLLATION_NAME is not utf8mb4_unicode_ci, run ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci (safe twice, no data change); guard with the existing $done flag.\nAnswers to the draft's questions: the existing test is tools/staging-tests/collation.php (a source check, no database); the apply session extends it in place, adding checks for the lh and tbl COLLATE forms and for the ensure guard (information_schema + CONVERT TO), keeping its current checks. No other file; the check covering mixed collations is that test, run on each build. Alarm 2061 clears on the next good nightly run (no site change). Follow-up: other StagingSync comparisons of stg_* columns with live expressions, if any fail, get their own ticket.",
-   "session": "",
+   "session": "PM task call (367-261212070724)",
    "returned": "Returned to the queue Dec 12, 04:48 UTC: PM task call (367-261212044505) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5464,11 +5392,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Two files; live list already is per-group folds (config/wq 'list' in tools.php passes the query through to tv_cb_wq_list, so no third file). control-console.php: replace const TV_WQ_SECTIONS (just above tv_cb_wq_v12, a constant: replace it in place with tv_cb_wq_sections' edit) with groups needs, planning, building, implementation, confirmation, stuck, done (done last, no '7 days' wording; same [name,say,open,ageCol] tuples). tv_cb_wq_trow: section = closed->done, hold/stale->stuck, Tier 5 waiting->needs, else the stage group by position in GaugeTasks::STAGES (work/audit/resolution map by index; GaugeTasks::HOLD='hold'); rows gain raw sort values (id,title,stage index,role,area,age,due). tv_cb_wq_sections: array_fill_keys follows the new keys; done sorts by close time; others by existing rank. tv_cb_wq_list: whitelisted sort and dir (asc/desc) applied by stable usort after the filter, before paging; sec=counts keeps counting per group, done included, all groups return a count. tv_cb_wq_tables: each fold summary shows its count. admin-control.js: wqtQ sends sort/dir from sec._wqt; wqtRow/wqtInit header cells become buttons with aria-sort that toggle and reload that group; a sort select on cards at 390; wqtLoad/WQ_EMPTY gain the new keys; wqtCounts fills each group's count. Test the apply session adds: tools/queue-table-tests/groups.php (groups, done leaves working list, count per group, every column sorts asc/desc, bad sort key ignored); check at 1280 and 390. Draft questions: HOLD='hold' confirmed (lib/GaugeTasks.php:482,505); GaugeTasks::stageName exists and trow calls it; tools.php passes q unchanged (confirmed). Answer to the whole-function question: yes, whole-function replacement of the four PHP functions as named. Follow-up, not this release: sorting across groups at once.",
-   "session": "",
+   "session": "PM task call (370-261212070721)",
    "returned": "Returned to the queue Dec 12, 04:48 UTC: PM task call (370-261212044503) was silent on it.",
    "help": [],
    "lane": "",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5495,11 +5423,11 @@
    "stage": "building",
    "tier": 2,
    "build_brief": "StagingSync::ensure: create stg_base with k VARCHAR(191) COLLATE utf8mb4_unicode_ci; for an existing table read k's COLLATION_NAME from information_schema.COLUMNS (each realm's staging DB) and run ALTER ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci only when it differs (safe twice; no IF NOT EXISTS in ALTER, no DELIMITER, R34). Extend the existing table-loop ALTER at ~l.74 in place; do not drop it.\nStagingSync::passTable (~l.613, 621): the live code wraps b.k in CONVERT(b.k USING utf8mb4) COLLATE ..., which blocks the (tbl,k) PK; use the bare indexed b.k (and b.tbl) on one side and put the single CONVERT/COLLATE utf8mb4_unicode_ci on the keySql() expression side only (keeps error 1253 safe per the l.608 comment). Draft r3's OLD text no longer matches live: re-read the mirror first.\nMigration 2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE on DATABASE(); skips if stg_base absent or k already unicode_ci. ensure() is the authority per realm DB (answers draft Q2).\nTest: apply session extends tools/staging-tests/collation.php: run migration twice (second a no-op), EXPLAIN of both passTable queries shows key PRIMARY. The EXPLAIN needs a staging DB, so it runs there; the draft only asserts the SQL text has no COLLATE/CONVERT on b.k. Follow-up: none.",
-   "session": "",
+   "session": "PM task call (372-261212070722)",
    "returned": "Returned to the queue Dec 12, 04:48 UTC: PM task call (372-261212044504) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5526,11 +5454,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "app/lib/Releases.php only, by function. (1) New public static ticketTier(pdo,r) placed directly above tier4Review (which has no docblock, so no anchor clash with agentGate's docblock): reads wqticket:<rid> from site_release_settings, then the task's tier from control_gauge_tasks; 0 when none/unreadable. (2) rule2 and agentGate: when $t3 is '' and ticketTier>=3, set $t3 to a 'ticket-tier' area so tier4Gate holds until the verdict is recorded. (3) tier4Review: verdict regex also accepts fail. (4) tier4Gate: Q1 numeric/ticket-tier area: resolve the executive inside tier4Gate via TeamRoster::laneName(pdo, TeamRoster::lane(pdo, task row)) (lane(pdo,array t), laneName(pdo,string)), falling back to 'its Tier 4 executive'; TIER4_EXEC stays keyed by area names. Q2: a fail verdict withdraws once (flag tier4withdrawn:<rid> in site_release_settings, then withdrawAs(pdo,r,0,reason)) and returns the words. Q3: pass, hold, ruling paths unchanged. Test the apply session adds: tools/money-review-tests/tier4.php cases: Tier 3-4 ticket, no territory, no verdict = held; pass = published; fail = withdrawn once; wrong role does not count. Follow-up: none.",
-   "session": "",
+   "session": "PM task call (374-261212070726)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5557,11 +5485,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Audit: scheduled jobs (Scheduler::JOBS/AUTO) reach Access::can() through Releases::can (StagingPublish publish/rollback, staging_publish_tick/releases_tick), StagingSite::canManage (staging_*_tick), ControlBoard/SystemStart::can (ControlAlarms, control_tick/system_start_tick), Blocks/Operations/Preflight::can. Access.php::can,who: with no staff session on the CLI who() is the Founder, so can() is true; add one explicit CLI-only helper (e.g. Access::cron(label)) that returns [true,''] only when PHP_SAPI==='cli' and records the job's name, never from the web, and keep can() refusing with no staff session off the CLI. Releases.php::can: replace the bare PHP_SAPI cli bypass with it (acts on what a person approved). StagingPublish.php and StagingSite.php::canManage: call it for the job path, canAs for any level-based check. ControlAlarms.php: its ControlBoard/SystemStart::can calls get the same job path. Test: apply session adds tools/access-tests/cron.php: lists each JOBS/AUTO caller of can(), checks the web with no staff login is refused and the CLI job passes. Follow-up: Operations/Preflight/Blocks web callers are already staff-gated; left out.",
-   "session": "",
+   "session": "PM task call (379-261212070728)",
    "returned": "Returned to the queue Dec 11, 18:17 UTC: PM task call (379-261211181502) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -6389,11 +6317,11 @@
    "stage": "building",
    "tier": 2,
    "build_brief": "Live mirror already keeps gauges:last (a month) and shows 'made <time>' plus '(the last good copy: <error>)' in tv_cb_deliver; the gap is the no-copy case: runtime()/development() give _none rows whose score is setupPct of all-false = 0, so every dial draws 0%.\nControlGauges::runtime,development: for _none rows (no config read, no last good copy) set score=null, k='none', stage kept neutral, so nothing computes a 0%.\nControlGauges::source: also return age_s (now - read_at, and at-based age of the file) for the kept copy.\nControlGauges::config: keep the failure's cause in 'error' on both paths (curl missing, GitHub didn't answer, file unreadable, too big); no behaviour change otherwise.\ncontrol-console.php::tv_cb_deliver: failed read with a kept copy -> data-tv-status=warn 'Showing the last good gauges, made <age> ago: <cause>'; failed read, no copy -> data-tv-status=bad 'Gauges not read: <cause>', and cards say 'no reading' (not 0%); healthy keeps today's line plus its age.\ncontrol-console.php::tv_cb_gauge_card: score null renders the empty grey dial with 'not read', never '0 percent'.\nSame for the development view's source line if it uses tv_cb_deliver's pattern (check in the draft; leave out if separate: follow-up).\nTests (apply session adds tools/control-board-tests/gauges-last-good.php): (1) good read then failed read -> board html has the last good values, its age and the cause; (2) failed read with no copy -> warning naming the cause, no '0 percent' in any card. Then byte-check the live board after release.\nFollow-up: Work-queue/Pulse gauges that read gauges.json (GaugeTasks) are out of scope.",
-   "session": "",
+   "session": "PM task call (698-261212070720)",
    "returned": "Returned to the queue Dec 12, 05:20 UTC: PM task call (698-261212051503) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -19329,9 +19257,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7688,
+   "agent": 7700,
    "escalation": 97,
-   "substitution": 577,
+   "substitution": 586,
    "person": 289,
    "governance": 126
   },
@@ -19443,9 +19371,9 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 517,
+    "agent": 529,
     "escalation": 0,
-    "substitution": 40,
+    "substitution": 49,
     "person": 15,
     "governance": 3
    }
@@ -19533,9 +19461,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7325,
+    "agent": 7337,
     "escalation": 46,
-    "substitution": 402,
+    "substitution": 407,
     "person": 128,
     "governance": 66
    },
@@ -19543,7 +19471,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 17,
-    "substitution": 60,
+    "substitution": 62,
     "person": 21,
     "governance": 21
    },
@@ -19559,7 +19487,7 @@
     "role": "System Architect",
     "agent": 0,
     "escalation": 20,
-    "substitution": 33,
+    "substitution": 35,
     "person": 10,
     "governance": 8
    },
@@ -20087,9 +20015,9 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 517,
+    "agent": 529,
     "escalation": 0,
-    "substitution": 31,
+    "substitution": 36,
     "person": 13,
     "governance": 3
    },
@@ -20098,7 +20026,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 6,
+    "substitution": 8,
     "person": 1,
     "governance": 0
    },
@@ -20107,12 +20035,75 @@
     "role": "System Architect",
     "agent": 0,
     "escalation": 0,
-    "substitution": 3,
+    "substitution": 5,
     "person": 1,
     "governance": 0
    }
   ],
   "substitutions": [
+   {
+    "ticket": 379,
+    "at_utc": "2026-12-12T07:07:28Z",
+    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 374,
+    "at_utc": "2026-12-12T07:07:26Z",
+    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 51,
+    "at_utc": "2026-12-12T07:07:25Z",
+    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 367,
+    "at_utc": "2026-12-12T07:07:23Z",
+    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 372,
+    "at_utc": "2026-12-12T07:07:22Z",
+    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
+   {
+    "ticket": 370,
+    "at_utc": "2026-12-12T07:07:21Z",
+    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
+    "step": "result",
+    "role": "System Architect"
+   },
+   {
+    "ticket": 698,
+    "at_utc": "2026-12-12T07:07:19Z",
+    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 222,
+    "at_utc": "2026-12-12T07:07:18Z",
+    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 10,
+    "at_utc": "2026-12-12T07:07:16Z",
+    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
+    "step": "result",
+    "role": "System Architect"
+   },
    {
     "ticket": 1136,
     "at_utc": "2026-12-12T07:01:11Z",
@@ -20224,69 +20215,6 @@
     "who": "Session (session_01CXLi5hmsGv1VRFUid26ED4)",
     "step": "result",
     "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 370,
-    "at_utc": "2026-12-12T05:26:44Z",
-    "who": "Session (session_01CXLi5hmsGv1VRFUid26ED4)",
-    "step": "result",
-    "role": "System Architect"
-   },
-   {
-    "ticket": 1136,
-    "at_utc": "2026-12-12T05:20:14Z",
-    "who": "Session (session_01CXLi5hmsGv1VRFUid26ED4)",
-    "step": "release",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1136,
-    "at_utc": "2026-12-12T05:09:40Z",
-    "who": "Session (session_01CXLi5irjk5qQxPxg2i72dH)",
-    "step": "release",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1136,
-    "at_utc": "2026-12-12T04:35:29Z",
-    "who": "Session (session_01CXLi5irjk5qQxPxg2i72dH)",
-    "step": "release",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1136,
-    "at_utc": "2026-12-12T03:22:59Z",
-    "who": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 379,
-    "at_utc": "2026-12-12T03:22:59Z",
-    "who": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-    "step": "answer",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 373,
-    "at_utc": "2026-12-12T03:22:58Z",
-    "who": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-    "step": "answer",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 372,
-    "at_utc": "2026-12-12T03:22:58Z",
-    "who": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-    "step": "answer",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 370,
-    "at_utc": "2026-12-12T03:22:27Z",
-    "who": "Session manager (session_01CXLi5mEL5Kcw2wkjvt3Hfn)",
-    "step": "answer",
-    "role": "System Architect"
    }
   ]
  }
