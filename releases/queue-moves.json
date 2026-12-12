@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 1126,
-   "record": {
-    "kind": "decision",
-    "body": "Founder direction (Jason, 2026-12-12 ~11:45 UTC): everything is action-triggered. Confirm never waits on an hourly or nightly schedule: the after check triggers the scheduled job a Done-when depends on to run at once (Scheduler's own run path, safe twice) and verifies its result as the event; only a job that cannot safely run on demand holds the ticket, on a named event with its reason.",
-    "role": "CEO"
-   },
-   "n": 10369,
-   "at": "2026-12-12T11:41:17Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "new": {
     "gauge": "area:operations",
     "what": "One scheduler call: the cron jobs consolidated into a single sequential call that runs each due job in turn and records each run, replacing the separate cPanel cron lines",
@@ -4287,7 +4276,15 @@
    },
    "n": 10768,
    "at": "2026-12-12T19:51:40Z"
+  },
+  {
+   "session": "PM task call (1215-261212195011)",
+   "id": 1215,
+   "scope": "app/lib/FlowGuard.php",
+   "build_brief": "Cause already fixed and recorded: #1126 r7 (f65d91a32) replaced the flat $0.20 done-ticket norm with per-kind norms (FlowGuard::costNorm, ticketCost, ticketOver); tools/guard-tests/test_kind_norms.php fails on the old code (0183 s8); guard:t:367 lifted (move 10574, 0183 s5). app/lib/FlowGuard.php::ticketOver is the only file in play: confirm it on the live mirror matches handoffs/1126-flow-r8 and change nothing further. No new code; the apply session adds no test. Follow-up: none; the PM closes on the existing evidence.",
+   "n": 10769,
+   "at": "2026-12-12T19:51:44Z"
   }
  ],
- "last_n": 10768
+ "last_n": 10769
 }
