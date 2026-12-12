@@ -1,12 +1,12 @@
 {
- "at": "2026-12-12T09:09:05.527Z",
+ "at": "2026-12-12T09:15:28.555Z",
  "ready_to_run": [
   {
    "id": 10,
    "what": "A load batch the server answers 503 is retried after a pause, never failing the whole task",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T08:10:02Z",
+   "offered_utc": "2026-12-12T09:15:03Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -1548,7 +1548,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T08:10:02Z",
+   "offered_utc": "2026-12-12T09:15:03Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -2451,7 +2451,7 @@
    "stage": "implementation",
    "tier": 2,
    "build_brief": "1) app/admin/Access.php::who,can,canAs: with no staff session on the CLI, who() stops reading the Founder; a scheduled job names its level once (new Access::actAs(level,dept) set in the script, cleared after) and can() then runs as canAs for it, never above executive. 2) app/lib/SystemStart.php::can, app/lib/Preflight.php::can, app/lib/ClientOrders.php::canRelease, app/lib/StagingSite.php::canManage: each CLI path gets a named level (executive for config.automation/config.preflight; staff-fin for release_unpaid; staging stays Founder-only so a job is refused). 3) app/lib/Releases.php::can: drop the PHP_SAPI==='cli' => true shortcut; a job passes only its named level, and the four perms stay Founder-only unless Permissions grants. 4) Audit list for the ticket record: every Scheduler::AUTO script (e.g. system_start_tick, preflight_tick, releases_tick, staging_*_tick, work_orders_tick, qb_orders_tick, team_tick) that reaches an Access::can caller, each with its level; Pulse, Operations, Blocks, VendorBills, ControlBoard, RecordFiles are admin-page callers, left as is. 5) Test (apply session adds tools/ one, e.g. access-cron-tests): Access::$cliTest=true with no session gives can()=false; actAs('executive','') passes config.preflight but refuses config.staging; Releases::can refuses with no named level. Follow-up: callers in lib/Pulse.php and admin consoles via cron paths if the audit finds any.",
-   "session": "PM task call (51-261212090502)",
+   "session": "",
    "returned": "Returned to the queue Dec 12, 07:14 UTC: PM task call (51-261212070725) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -18691,7 +18691,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -19161,7 +19161,7 @@
    }
   ],
   "untyped": {
-   "count": 1128,
+   "count": 1125,
    "last_day": [
     {
      "record": 17064,
@@ -19310,7 +19310,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7798,
+   "agent": 7799,
    "escalation": 97,
    "substitution": 592,
    "person": 295,
@@ -19424,7 +19424,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 627,
+    "agent": 628,
     "escalation": 0,
     "substitution": 55,
     "person": 21,
@@ -19514,7 +19514,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7435,
+    "agent": 7436,
     "escalation": 46,
     "substitution": 413,
     "person": 133,
@@ -20068,7 +20068,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 627,
+    "agent": 628,
     "escalation": 0,
     "substitution": 42,
     "person": 18,
