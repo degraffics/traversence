@@ -4,17 +4,6 @@
    "session": "PM task call (372-261212032514)",
    "id": 372,
    "record": {
-    "kind": "result",
-    "body": "Release 530 (staging-collation-372.zip) Live 2026-12-11 15:17Z, byte-checked 1 file (live-read/ticket.json). Source check tools/staging-tests/collation.php against the mirror: 9/9 ok (mirror lib/StagingSync.php has stg_base.k utf8mb4_unicode_ci, CONVERT on compared sides, auto-convert of old tables). Nightly full pass: Scheduled tasks shows last ran 18 hours ago (~02:13 Dec 12, after Live); Alarms still list 'its run never finished' dated Dec 11 (count 1, likely the pre-Live 02:13 run) and 'job failed' Dec 2; no newer trip, but a clean run is not stated by any page. NOT SHOWN: EXPLAIN using the index (needs a live DB read; no page shows it) and the migration run twice (migration file app/migrations/2026-12-09_staging_collation.sql is not in the mirror; the fix is inline in StagingSync.php; twice-safety not shown, next nightly 2:13 am). Alarm 'never finished' not confirmed cleared.",
-    "role": "PM task call"
-   },
-   "n": 10071,
-   "at": "2026-12-12T03:29:10Z"
-  },
-  {
-   "session": "PM task call (372-261212032514)",
-   "id": 372,
-   "record": {
     "kind": "end",
     "body": "verify: partly shown, EXPLAIN and migration-twice not shown",
     "role": "PM task call",
@@ -4359,7 +4348,18 @@
    },
    "n": 10470,
    "at": "2026-12-12T15:24:31Z"
+  },
+  {
+   "session": "PM task call (1200-261212152001)",
+   "id": 1200,
+   "record": {
+    "kind": "result",
+    "body": "FAIL/not yet met. Release #579 live 2026-12-12 13:15Z, byte-checked (live-read/ticket.json). Scheduled tasks page (live-read/verify-scheduler-1280.txt) shows 'One scheduler call: off \u2014 Waiting for every job to be ready' with a 'Switch to one scheduler call' button; jobs still listed individually with their own cron lines (e.g. */16, */17, */18, */20), so the 48 separate lines are NOT removed and no single line is in use. 'No job misses a due run over 24h' and 'Lead scores every hour': page shows Lead scores every hour at :17, last ran 5 min ago, but 24h of runs under the single call not shown (needs switch on, then 24h). No sandbox check written for #1200.",
+    "role": "PM task call"
+   },
+   "n": 10471,
+   "at": "2026-12-12T15:24:33Z"
   }
  ],
- "last_n": 10470
+ "last_n": 10471
 }
