@@ -1,0 +1,71 @@
+{
+    "id": 578,
+    "title": "Cost and flow: cost per Done by kind and model, prompt caching, the API balance and daily trends on Operations, and every ticket's priority, stage and condition",
+    "why": "Ticket #1126, release 4 (decisions/0183 §4.6, §9 and its note of 2026-12-12 (afternoon), items 1-3, 5 and 7). Jason, 2026-12-12 (move 10358): \"never spinning expensive wheels with no results. Measure it daily on Operations, by trend\"; (move 10379) \"every ticket's timing is tracked per stage ... a stage running past its norm trips the guard rail to its lane\"; (move 10384) \"Priority, stage and condition are separate fields. Each priority×stage has an expected time ... each condition has its entry trigger, its exit event and an expected duration. All are shown on Operations and watched by the guard rails, to their lanes.\" On live nothing measures cost per Done, no call caches its fixed prefix (and a cached read would be left out of its cost), stage time and conditions are seen nowhere, and a Critical ticket refused on a ten-second-old copy of releases/proving-set.json waits an hour (move 10378).",
+    "proposals": "",
+    "zip": "flow-r4-1126.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/operations-console.php": {
+            "sha": "7d2dffbda25a12a51c79a329bfb02577d6d86160701df8296f133eb9499ac1ba",
+            "size": 123410,
+            "live_was": "fe3a7d915cbf7e7f26d36fc9a7f98aaae24028759dd43d5c9727e401d98eb16b"
+        },
+        "app/migrations/2026-12-12_ai_jobs_cache_tokens_1126.sql": {
+            "sha": "cc149ee9c7a4b9770eafff477f6ef69a1fd204d8567a1b0a15d0ac3db548f00f",
+            "size": 849,
+            "live_was": null
+        },
+        "app/lib/FlowMeasures.php": {
+            "sha": "7088f1ffa343ea8dbfaf039db359055898a1c2092901e774cc4323d215da7a41",
+            "size": 27677,
+            "live_was": null
+        },
+        "app/lib/FlowGuard.php": {
+            "sha": "17a1cf1d236153a498296dc8552740f35460c0f5d7e9b1f3fb1f38236133a80b",
+            "size": 22870,
+            "live_was": "515af048c23e003ebf1f286e82a8237f06506eab196dadc9a1e23900a26f1812"
+        },
+        "app/lib/BatchRun.php": {
+            "sha": "51c55b799c8cba4995b903124538194bd39996fb4a175efde9ad267032822361",
+            "size": 38057,
+            "live_was": "3d79b12c8010d97365cf1f289b0d75eefd0d2fb1aefca8e1cbeb5f7bd7e5e8d1"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "2769a1df0364a6414f26a031d38e9dbd6c8c07253ac8c0190e2594dbd18c938c",
+            "size": 233957,
+            "live_was": "49b80062f5573924d5d542b0bd086743eb6f015b7d8a7a3ae47ba0c5df61c748"
+        },
+        "app/lib/QueueReview.php": {
+            "sha": "c67ca4192476e9212bc2ec4778eab99834f90b525ef9fc714d1af95e4603445c",
+            "size": 87187,
+            "live_was": "acf20c461f11679bad8ad375c01e1a2cd63f0a76df79f5204c2f826922091c1e"
+        },
+        "app/lib/AiClient.php": {
+            "sha": "7e3dfa98e98f95dae20269ed2044d79259b648ad604f70180357815d000357c1",
+            "size": 46724,
+            "live_was": "e4a8a29f6e63ad7c3f1dd71690ade2092a1f7d10e3500da24df8c469e3b34b2e"
+        }
+    },
+    "migrations": [
+        "app/migrations/2026-12-12_ai_jobs_cache_tokens_1126.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T12:58:21+00:00",
+            "by": 0,
+            "msg": "Uploaded flow-r4-1126.zip: 8 files."
+        }
+    ]
+}
