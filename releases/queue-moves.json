@@ -2,21 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "new": {
-    "gauge": "area:operations",
-    "what": "One scheduler call: the cron jobs consolidated into a single sequential call that runs each due job in turn and records each run, replacing the separate cPanel cron lines",
-    "why": "Jason, 2026-12-12: 'cron jobs were supposed to be consolidated into a sequential single call'. Live Scheduler::AUTO has 48 separate cron lines; no decision records the consolidation (ADR check 2026-12-12), so his stated direction is the ruling (R20)",
-    "source": "",
-    "goal": "A live harm: scheduled jobs miss runs (Lead scores at :17, #13) and crowd the shared host's process limit (#1155)",
-    "goal_words": "A live harm: scheduled jobs miss runs (Lead scores at :17, #13) and crowd the shared host's process limit (#1155)",
-    "level": "urgent",
-    "done_when": "One cPanel cron line calls the scheduler, which runs every due job in sequence and records each in job_runs; the 48 separate lines are removed with Undo; no job misses a due run over 24 h on live, and #13's Lead scores runs every hour"
-   },
-   "n": 10370,
-   "at": "2026-12-12T11:43:23Z"
-  },
-  {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
    "id": 744,
    "record": {
     "kind": "decision",
@@ -4284,7 +4269,18 @@
    "build_brief": "Cause already fixed and recorded: #1126 r7 (f65d91a32) replaced the flat $0.20 done-ticket norm with per-kind norms (FlowGuard::costNorm, ticketCost, ticketOver); tools/guard-tests/test_kind_norms.php fails on the old code (0183 s8); guard:t:367 lifted (move 10574, 0183 s5). app/lib/FlowGuard.php::ticketOver is the only file in play: confirm it on the live mirror matches handoffs/1126-flow-r8 and change nothing further. No new code; the apply session adds no test. Follow-up: none; the PM closes on the existing evidence.",
    "n": 10769,
    "at": "2026-12-12T19:51:44Z"
+  },
+  {
+   "session": "PM task call (1215-261212195011)",
+   "id": 1215,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/FlowGuard.php (verify only)",
+    "role": "PM task call"
+   },
+   "n": 10770,
+   "at": "2026-12-12T19:51:45Z"
   }
  ],
- "last_n": 10769
+ "last_n": 10770
 }
