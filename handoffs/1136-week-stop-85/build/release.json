@@ -1,0 +1,13 @@
+{
+ "title": "Claude's weekly stop for agent work raised from 75% to 85% (Jason's ruling, 2026-12-12)",
+ "why": "Founder ruling (Tier 5), Jason, 2026-12-12 ~01:22 UTC, relayed by the CEO on #1136: \"Raise it to 85%. That should allow us to prove agents are functional\". The week stands at 73%; at 75% no agent task call would start (UsageMeter::pausedWhy), and the proving tickets could not reach Done.",
+ "ticket": 1136,
+ "proposals": [],
+ "switch": "",
+ "data_reason": "Jason, 2026-12-12: \"Raise it to 85%. That should allow us to prove agents are functional\". Sets one row only: search_index_state 'gate:claude_week_stop_pct' (the Thresholds value) to 85, inserting it when none was stored. The publish copies the table it touches first (DbCopies). Undo: Thresholds & gates, https://traversence.com/admin/config/thresholds, 'Claude: agent work pauses at this share of the week' back to 75.",
+ "changes": [
+  {"what": "Thresholds claude_week_stop_pct is 85 (was 75): agent task calls and new sessions pause at 85% of the week's Claude usage, on a real signal only, as before. Its note cites the ruling.", "where": "app/migrations/2026-12-12_claude_week_stop_85.sql, app/lib/Thresholds.php (GATES claude_week_stop_pct)"}
+ ],
+ "checks": {"php": "php -l clean; nothing past PHP 8.0.", "sql": "no DELIMITER or procedures; an UPDATE and an INSERT … WHERE NOT EXISTS: running it twice gives the same one row (R11, R34)."},
+ "notes": "No FAQ entry: nothing a visitor sees changes. Confirm on live: Thresholds & gates shows 85 for 'Claude: agent work pauses at this share of the week'."
+}
