@@ -6,7 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `pipeline-live-1136-r6.zip` | 4ee577b Sync: 2026-12-11 23:04 UTC | pending |  | `app/lib/QueueDispatch.php`, `app/lib/QueueReview.php`, `app/lib/TaskCall.php`, `app/lib/TeamRunner.php` | #1136 r6: no call the proving set's gate skips; Unstick outside the set held; unstarted call lost in 20 min. Built on Sync: 2026-12-11 23:04 UTC (4ee577b) Sent through git (releases/inbox). |
+| `pipeline-live-1136-r6.zip` | 4ee577b Sync: 2026-12-11 23:04 UTC | live | 50afe73 Sync: 2026-12-12 00:50 UTC |  | #1136 r6: no call the proving set's gate skips; Unstick outside the set held; unstarted call lost in 20 min. Built on Sync: 2026-12-11 23:04 UTC (4ee577b) Sent through git (releases/inbox). |
 | `email-revert-forced-reset-222.zip` | 4ee577b Sync: 2026-12-11 23:04 UTC | pending |  | `app/ui/faq.md`, `website/api/auth/email/revert.php` | Email revert forces a password reset (#222), built on Sync: 2026-12-11 23:04 UTC Sent through git (releases/inbox). |
 | `release-224-search-csrf.zip` | 4ee577b Sync: 2026-12-11 23:04 UTC | pending |  | `website/api/search.php`, `website/js/search-panel.js` | S05 #224: search ?removed= staff block needs POST + csrf. built on Sync: 2026-12-12 Sent through git (releases/inbox). |
 | `pipeline-chain-1136-r5.zip` | e39995e Sync: 2026-12-11 21:40 UTC | live | 4ee577b Sync: 2026-12-11 23:04 UTC |  | #1136 r5: the pipeline proven end to end (e2e chain test 15/15). Built on Sync: 2026-12-11 21:40 UTC Sent through git (releases/inbox). |
