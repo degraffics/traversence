@@ -37,7 +37,7 @@ $t('fixed: a staff login in Service passes both targets\' staff check', ($s['who
 $reset(false); $b = $run($fix, 'broken');
 $t('fixed: a staff lookup that fails is refused, never the Founder', ($b['who'] ?? null) === ['', ''] && str_starts_with((string) $b['order_proof'], 'refused'), $b);
 $c = $run($fix, 'member', 'cli');
-$t('fixed: a scheduled job (the command line) still runs as before', ($c['who'][0] ?? '') === 'founder' && $c['can'][0] === true, $c);
+$t('fixed: a scheduled job (the command line) with no named level is nobody (ticket #51; tools/access-cron-tests)', ($c['who'] ?? null) === ['', ''] && $c['can'][0] === false, $c);
 $reset(true, false); $a = $run($fix, 'admin_switchover');
 $t('fixed: decisions/0100\'s switch-over (no owner\'s staff login yet): an admin page still opens', ($a['who'][0] ?? '') === 'founder', $a);
 $reset(true, false); $a2 = $run($fix, 'member');
