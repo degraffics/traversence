@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Session (session_01CXLi5mHNdXy2b8WTkhwETY)",
-   "id": 1126,
-   "record": {
-    "kind": "decision",
-    "body": "Why #571 hadn't published: its before-and-after look passed at 10:53 UTC, but the verdict listed 17 visitor views as '(not compared)'; each was refused before and after alike (the sign-in page, a 404), skipped in compare() before it was marked compared, so Releases::agentGate held an admin-only change (Access.php, Releases.php::can) for a Design and a COO review that never started. Fixed at the cause: tools/page-audit/beforeafter.mjs counts an identical refusal as compared (PR #2296; compare-visitor.test.mjs cases 7-8). #379's zip resent unchanged as access-cron-379-b.zip, replacing #571, so the fixed check judges it (PR #2298); a zip named under 'replaces' no longer holds its resend at check-out or the zip check (test_r14_claims.py). r2 rebuilds on it once it is live and synced.",
-    "role": "Session"
-   },
-   "n": 10366,
-   "at": "2026-12-12T11:30:35Z"
-  },
-  {
-   "session": "Session (session_01CXLi5mHNdXy2b8WTkhwETY)",
    "id": 379,
    "record": {
     "kind": "decision",
@@ -4286,7 +4275,18 @@
    "build_brief": "Live mirror: FlowGuard (r7) trips guard:t:13 when ticketOver() sums #13's calls over NORM_DAYS (.45: its plan, apply of spread-hourly-13.zip, two failed verifies and a verify) above 2x the sum of the kinds' measured medians. Cause to confirm: same as #1200's (record on that ticket): an apply is dear by the size of its build, but its norm is the median of small done calls, and failed/escalated verifies of one release count again in the total; the live trip reason (ticketWhy) shows the norms sum. The live DB read is left to the verify call.\n- FlowGuard.php::ticketCost: add a floor: a call's norm is never below its TaskCall::KINDS seed's share, and a ticket's limit is x * max(sum of kind norms, the median ticketNorm of done tickets), so a normal multi-call release cannot look 2x over.\n- FlowGuard.php::ticketOver: count only outcomes since the ticket's last lifted pause (guard:t:<id> lift record) so old calls do not re-trip a lifted guard; pass that to ticketCost.\n- FlowGuard.php::remeasure: re-run ticketOver with the same measure and lift #13's pause when no longer over (existing sweep path offers its next call).\n- FlowGuard.php::ticketWhy: name the call kinds and the norm used, so the record shows the cause.\nTest (apply session adds tools/guard-tests/test_cost_floor.php beside test_kind_norms.php): #13's shape (plan+apply+3 verifies totalling .45 against small measured medians) stays within the limit and an existing pause lifts; a true outlier (6 on one verify) still trips. Follow-up: a per-build-size norm for apply (0183 \u00a75), left to #1126's list.",
    "n": 10765,
    "at": "2026-12-12T19:51:35Z"
+  },
+  {
+   "session": "PM task call (1227-261212195013)",
+   "id": 1227,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/FlowGuard.php",
+    "role": "PM task call"
+   },
+   "n": 10766,
+   "at": "2026-12-12T19:51:37Z"
   }
  ],
- "last_n": 10765
+ "last_n": 10766
 }
