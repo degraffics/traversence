@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T07:14:37.445Z",
+ "at": "2026-12-12T07:20:26.514Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -14,8 +14,16 @@
    "what": "M3's first fix: the order tests green again",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T06:15:02Z",
+   "offered_utc": "2026-12-12T07:20:01Z",
    "at_utc": "2026-11-25T01:18:19Z"
+  },
+  {
+   "id": 51,
+   "what": "Audit cron callers of Access::can() (it returns true with no staff session)",
+   "owner": "system · Project Manager",
+   "tier": 2,
+   "offered_utc": "2026-12-12T06:35:01Z",
+   "at_utc": "2026-11-25T17:57:21Z"
   },
   {
    "id": 82,
@@ -40,14 +48,6 @@
    "tier": null,
    "offered_utc": "2026-12-11T20:30:02Z",
    "at_utc": "2026-11-28T15:00:08Z"
-  },
-  {
-   "id": 222,
-   "what": "S02: Email revert does not force a password reset",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-12T06:55:01Z",
-   "at_utc": "2026-12-03T20:00:03Z"
   },
   {
    "id": 237,
@@ -96,14 +96,6 @@
    "tier": 4,
    "offered_utc": "2026-12-11T19:40:02Z",
    "at_utc": "2026-12-10T08:26:38Z"
-  },
-  {
-   "id": 698,
-   "what": "The Control Board shows the gauges from the last good gauges.json, with its age, and names a failed read",
-   "owner": "system · System Architect",
-   "tier": 2,
-   "offered_utc": "2026-12-12T06:30:01Z",
-   "at_utc": "2026-12-10T08:26:39Z"
   },
   {
    "id": 700,
@@ -1548,7 +1540,9 @@
    "build_brief": "Task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task\nWhy: W1 run #2148 (2026-11-24): foursquare_bulk failed on one 503 after an hour of loading, loads-reply makes a resent batch harmless (source: scope doc 2026-11-24 · note: Foursquare run #2148 · docs: W1 run #2148: handoffs/control-board-2026-11-24.md, handoffs/loads-reply.md)\nGoal: A batch answered 503 retries after a pause\nIn scope: W1 loads\nDone when: No whole-task failure from one 503",
    "session": "",
    "returned": "Returned to the queue Dec 12, 07:14 UTC: PM task call (10-261212071225) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 10-261212071225 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+   ],
    "lane": "",
    "ready": true,
    "priority": 2,
@@ -1637,9 +1631,11 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "app/lib/Scheduler.php (whole file fits): JOBS: move 13 of 16 'hourly' (:17) jobs; sales_tick, work_orders_tick, got_it_tick stay hourly; daily_report stays hourly2 (:02). qb_orders, services, heritage -> hourly3 (:07); listing_messages, journeys, page_read -> hourly4 (:27); vectors, landmark_photos, like_watch -> hourly5 (:37); moments, vault_digest, audit_clock -> hourly6 (:47); frontier -> hourly7 (:52). No preset over 3 jobs.\nPRESETS: add hourly3..hourly7 beside hourly and hourly2.\nPACED: add moved jobs that have cPanel lines (not page_read_tick, vectors_tick) so keepPace() re-times existing :17 lines; a person's changed/removed line still stands; sync() PACED loop and offsetStaging unchanged.\nAnswers: (1) 13 moved is right (16-3). (2) The test is a tools/ file, not in scope: the apply session adds tools/ test (PHP 8.0-safe text read of JOBS/PRESETS/PACED): every job's preset exists, no preset holds over 3 jobs, PACED jobs are in JOBS, the three stayers are hourly.\nFollow-up: none.",
-   "session": "PM task call (13-261212071002)",
+   "session": "",
    "returned": "Returned to the queue Dec 12, 04:57 UTC: PM task call (13-261212045502) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 13-261212071002 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+   ],
    "lane": "",
    "ready": false,
    "priority": 3,
@@ -2376,7 +2372,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T06:15:02Z",
+   "offered_utc": "2026-12-12T07:20:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -2457,11 +2453,13 @@
    "stage": "building",
    "tier": 2,
    "build_brief": "1) app/admin/Access.php::who,can,canAs: with no staff session on the CLI, who() stops reading the Founder; a scheduled job names its level once (new Access::actAs(level,dept) set in the script, cleared after) and can() then runs as canAs for it, never above executive. 2) app/lib/SystemStart.php::can, app/lib/Preflight.php::can, app/lib/ClientOrders.php::canRelease, app/lib/StagingSite.php::canManage: each CLI path gets a named level (executive for config.automation/config.preflight; staff-fin for release_unpaid; staging stays Founder-only so a job is refused). 3) app/lib/Releases.php::can: drop the PHP_SAPI==='cli' => true shortcut; a job passes only its named level, and the four perms stay Founder-only unless Permissions grants. 4) Audit list for the ticket record: every Scheduler::AUTO script (e.g. system_start_tick, preflight_tick, releases_tick, staging_*_tick, work_orders_tick, qb_orders_tick, team_tick) that reaches an Access::can caller, each with its level; Pulse, Operations, Blocks, VendorBills, ControlBoard, RecordFiles are admin-page callers, left as is. 5) Test (apply session adds tools/ one, e.g. access-cron-tests): Access::$cliTest=true with no session gives can()=false; actAs('executive','') passes config.preflight but refuses config.staging; Releases::can refuses with no named level. Follow-up: callers in lib/Pulse.php and admin consoles via cron paths if the audit finds any.",
-   "session": "PM task call (51-261212070725)",
-   "returned": "Returned to the queue Dec 12, 00:51 UTC: PM task call (51-261212004711) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 07:14 UTC: PM task call (51-261212070725) was silent on it.",
+   "help": [
+    "Help request: task call 51-261212070725 ended (refused) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -4858,13 +4856,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "website/api/auth/email/revert.php (live still lacks the reset; line 61-84 comment promises it): before Database::transaction compute $locked = Auth::hashPassword(bin2hex(random_bytes(32))) (valid hash of a never-stored secret; bcrypt outside row locks); inside the transaction, after the collision check, set users.password_hash=:hash in the existing users UPDATE (single row, data_reason: owner reported takeover via revert link), keeping Auth::bumpSessionVersion; do not set is_suspended. Update the stale comment and the success message to say to use Forgot password at the restored address. Recovery stays the existing Auth::requestPasswordReset/resetPassword flow (no schema change, option A; B's must_reset flag needs a migration and login changes, a follow-up only if Jason wants it). Keep #227's collision guard intact (build on the live file). app/ui/faq.md: add/update the email-revert entry (visitor view: old password stops working, reset via Forgot password; check faq.php anchors first). Earlier draft: research/ai-results/ready/fix-security-revert-php/f02 (answers its question: choose A, no new setting). Test the apply session adds: tools test email-revert-forced-reset (from the f02 draft) asserting password_hash changes, password_verify of old password fails, session bumped, conflict path leaves hash untouched.",
-   "session": "",
+   "session": "PM task call (222-261212071849)",
    "returned": "Returned to the queue Dec 12, 07:09 UTC: PM task call (222-261212070718) was silent on it.",
-   "help": [
-    "Help request: task call 222-261212070718 ended (refused) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5526,7 +5522,7 @@
    "owner": "system · System Architect",
    "release": "r374.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "app/lib/Releases.php only, by function. (1) New public static ticketTier(pdo,r) placed directly above tier4Review (which has no docblock, so no anchor clash with agentGate's docblock): reads wqticket:<rid> from site_release_settings, then the task's tier from control_gauge_tasks; 0 when none/unreadable. (2) rule2 and agentGate: when $t3 is '' and ticketTier>=3, set $t3 to a 'ticket-tier' area so tier4Gate holds until the verdict is recorded. (3) tier4Review: verdict regex also accepts fail. (4) tier4Gate: Q1 numeric/ticket-tier area: resolve the executive inside tier4Gate via TeamRoster::laneName(pdo, TeamRoster::lane(pdo, task row)) (lane(pdo,array t), laneName(pdo,string)), falling back to 'its Tier 4 executive'; TIER4_EXEC stays keyed by area names. Q2: a fail verdict withdraws once (flag tier4withdrawn:<rid> in site_release_settings, then withdrawAs(pdo,r,0,reason)) and returns the words. Q3: pass, hold, ruling paths unchanged. Test the apply session adds: tools/money-review-tests/tier4.php cases: Tier 3-4 ticket, no territory, no verdict = held; pass = published; fail = withdrawn once; wrong role does not count. Follow-up: none.",
    "session": "",
@@ -6394,13 +6390,11 @@
    "stage": "building",
    "tier": 2,
    "build_brief": "Live mirror already keeps gauges:last (a month) and shows 'made <time>' plus '(the last good copy: <error>)' in tv_cb_deliver; the gap is the no-copy case: runtime()/development() give _none rows whose score is setupPct of all-false = 0, so every dial draws 0%.\nControlGauges::runtime,development: for _none rows (no config read, no last good copy) set score=null, k='none', stage kept neutral, so nothing computes a 0%.\nControlGauges::source: also return age_s (now - read_at, and at-based age of the file) for the kept copy.\nControlGauges::config: keep the failure's cause in 'error' on both paths (curl missing, GitHub didn't answer, file unreadable, too big); no behaviour change otherwise.\ncontrol-console.php::tv_cb_deliver: failed read with a kept copy -> data-tv-status=warn 'Showing the last good gauges, made <age> ago: <cause>'; failed read, no copy -> data-tv-status=bad 'Gauges not read: <cause>', and cards say 'no reading' (not 0%); healthy keeps today's line plus its age.\ncontrol-console.php::tv_cb_gauge_card: score null renders the empty grey dial with 'not read', never '0 percent'.\nSame for the development view's source line if it uses tv_cb_deliver's pattern (check in the draft; leave out if separate: follow-up).\nTests (apply session adds tools/control-board-tests/gauges-last-good.php): (1) good read then failed read -> board html has the last good values, its age and the cause; (2) failed read with no copy -> warning naming the cause, no '0 percent' in any card. Then byte-check the live board after release.\nFollow-up: Work-queue/Pulse gauges that read gauges.json (GaugeTasks) are out of scope.",
-   "session": "",
+   "session": "PM task call (698-261212071851)",
    "returned": "Returned to the queue Dec 12, 07:10 UTC: PM task call (698-261212070720) was silent on it.",
-   "help": [
-    "Help request: task call 698-261212070720 ended (refused) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12244,7 +12238,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 07:20 UTC: PM task call (916-261210191953) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 916-261211142501 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -19087,6 +19081,11 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 374,
+    "type": "",
+    "why": "Draft check: stale — The ticket is no longer open at Building (stage implementation)."
+   },
+   {
     "ticket": 13,
     "type": "",
     "why": "Draft check: stale — The ticket is no longer open at Building (stage implementation)."
@@ -19180,16 +19179,53 @@
     "ticket": 888,
     "type": "",
     "why": "Draft check: stale (at apply) — task call 888-261211195503: apply_draft.py refused the draft as stale: the draft names fingerprint b5b96ddcf3ff6ec9 for app/lib/DraftCheck.php, but the live file is 0b…"
-   },
-   {
-    "ticket": 696,
-    "type": "",
-    "why": "Draft check: stale (at apply) — task call 696-261211195502: stale draft: TaskCall.php fingerprint mismatch (draft 7cd99a72…, live 9e95a168…); redraft on the live copy (cost $0.09) (limit five_hour al…"
    }
   ],
   "untyped": {
-   "count": 1134,
+   "count": 1135,
    "last_day": [
+    {
+     "record": 16926,
+     "ticket": 374,
+     "kind": "decision",
+     "words": "Draft check: stale — The ticket is no longer open at Building (stage implementation)."
+    },
+    {
+     "record": 16923,
+     "ticket": 51,
+     "kind": "incident",
+     "words": "0182: PM task call (51-261212070725) · task #51 · 2026-12-12 07:15 UTC · refused the task: held: send.py BLOCK \"another…"
+    },
+    {
+     "record": 16920,
+     "ticket": 13,
+     "kind": "incident",
+     "words": "0182: PM task call (13-261212071002) · task #13 · 2026-12-12 07:14 UTC · its check failed or it gave no verdict: spread…"
+    },
+    {
+     "record": 16919,
+     "ticket": 13,
+     "kind": "outcome",
+     "words": "Task call 13-261212071002: failed · spread is Live and byte-checked, but Lead scores (:17) last ran 2 hours ago, so not…"
+    },
+    {
+     "record": 16917,
+     "ticket": 10,
+     "kind": "incident",
+     "words": "0182: PM task call (10-261212071225) · task #10 · 2026-12-12 07:14 UTC · its check failed or it gave no verdict: the se…"
+    },
+    {
+     "record": 16915,
+     "ticket": 10,
+     "kind": "outcome",
+     "words": "Task call 10-261212071225: failed · the session said pass but named no zip on the ticket (queue.py release): nothing re…"
+    },
+    {
+     "record": 16914,
+     "ticket": 51,
+     "kind": "incident",
+     "words": "R6: PM task call (51-261212070725) · task #51 · 2026-12-12 07:14 UTC · claim held after the session ended · evidence: h…"
+    },
     {
      "record": 16906,
      "ticket": 10,
@@ -19267,48 +19303,6 @@
      "ticket": 1161,
      "kind": "incident",
      "words": "0182: ticket #1161 · task #1161 · 2026-12-12 07:10 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 16843,
-     "ticket": 379,
-     "kind": "incident",
-     "words": "0182: PM task call (379-261212070728) · task #379 · 2026-12-12 07:09 UTC · its check failed or it gave no verdict: draf…"
-    },
-    {
-     "record": 16842,
-     "ticket": 379,
-     "kind": "outcome",
-     "words": "Task call 379-261212070728: failed · draft is stale: app/lib/Releases.php live fingerprint d78812915c5e3ec2 ≠ draft's 6…"
-    },
-    {
-     "record": 16841,
-     "ticket": 222,
-     "kind": "incident",
-     "words": "R6: PM task call (222-261212070718) · task #222 · 2026-12-12 07:09 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 16836,
-     "ticket": 379,
-     "kind": "incident",
-     "words": "R6: PM task call (379-261212070728) · task #379 · 2026-12-12 07:09 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 16804,
-     "ticket": 1163,
-     "kind": "incident",
-     "words": "0182: ticket #1163 · task #1163 · 2026-12-12 07:05 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 16803,
-     "ticket": 1153,
-     "kind": "incident",
-     "words": "0182: ticket #1153 · task #1153 · 2026-12-12 07:05 UTC · No activity for 13.6 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16802,
-     "ticket": 688,
-     "kind": "incident",
-     "words": "0182: ticket #688 · task #688 · 2026-12-12 07:05 UTC · No activity for 12.1 hours at Planning (Priority 3: its stall ti…"
     }
    ]
   },
@@ -19336,9 +19330,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7742,
+   "agent": 7754,
    "escalation": 97,
-   "substitution": 586,
+   "substitution": 589,
    "person": 290,
    "governance": 126
   },
@@ -19450,9 +19444,9 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 571,
+    "agent": 583,
     "escalation": 0,
-    "substitution": 49,
+    "substitution": 52,
     "person": 16,
     "governance": 3
    }
@@ -19540,9 +19534,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7379,
+    "agent": 7391,
     "escalation": 46,
-    "substitution": 407,
+    "substitution": 410,
     "person": 129,
     "governance": 66
    },
@@ -20094,9 +20088,9 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 571,
+    "agent": 583,
     "escalation": 0,
-    "substitution": 36,
+    "substitution": 39,
     "person": 14,
     "governance": 3
    },
@@ -20120,6 +20114,27 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1136,
+    "at_utc": "2026-12-12T07:18:52Z",
+    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 698,
+    "at_utc": "2026-12-12T07:18:51Z",
+    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 222,
+    "at_utc": "2026-12-12T07:18:49Z",
+    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 379,
     "at_utc": "2026-12-12T07:07:28Z",
@@ -20273,27 +20288,6 @@
     "who": "Session (session_01CXLi5hmsGv1VRFUid26ED4)",
     "step": "result",
     "role": "System Architect"
-   },
-   {
-    "ticket": 222,
-    "at_utc": "2026-12-12T05:26:45Z",
-    "who": "Session (session_01CXLi5hmsGv1VRFUid26ED4)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 367,
-    "at_utc": "2026-12-12T05:26:45Z",
-    "who": "Session (session_01CXLi5hmsGv1VRFUid26ED4)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
-   },
-   {
-    "ticket": 372,
-    "at_utc": "2026-12-12T05:26:45Z",
-    "who": "Session (session_01CXLi5hmsGv1VRFUid26ED4)",
-    "step": "result",
-    "role": "Release & QA Engineering Lead"
    }
   ]
  }
