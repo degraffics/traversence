@@ -1,0 +1,34 @@
+{
+    "id": 588,
+    "title": "A verify's wait knows a job by its title where the Done when names a recurring run (#372: the nightly full pass)",
+    "why": "Ticket #1126, r2 of release #587 (rework-wait-372.zip). #372's Done when, 'The nightly full pass runs clean …', names its job by title, not key, and a session can't change the Done when at Confirmation. So its verify still waited a whole day (2026-12-13 15:51 UTC) instead of on tonight's run of staging_night_tick ('Staging: the nightly full pass', 09:13 UTC). TaskCall::jobsMeant: the jobs a Done when names by key, else (only where it names a recurring run) by a title of three words or more. jobWait, verifyWait and waitSweep's switch use it; the plan gate's key rule (GaugeTasks::doneWhenJob) is unchanged. Test: tools/batch-tests/e2e_chain_test.php flow 372.",
+    "proposals": "",
+    "zip": "rework-wait-372-r2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TaskCall.php": {
+            "sha": "76d28703491855adaebf53edd88d3e7f98d89e84da9545c42bb5e07ea176eb1c",
+            "size": 242801,
+            "live_was": "bf649c87eb017cb6636c19bf851c3a3167b3cad918e4dad25f20bef09bfb487c"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T18:21:20+00:00",
+            "by": 0,
+            "msg": "Uploaded rework-wait-372-r2.zip: 1 files."
+        }
+    ]
+}
