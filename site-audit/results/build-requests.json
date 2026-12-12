@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T07:28:22.052Z",
+ "at": "2026-12-12T07:34:29.243Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -920,6 +920,14 @@
    "tier": null,
    "offered_utc": "2026-12-11T17:35:02Z",
    "at_utc": "2026-12-10T20:40:27Z"
+  },
+  {
+   "id": 956,
+   "what": "Unstick task #709: The session manager checks its own usage on each event and hands off past R6's 200k guide",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T18:25:03Z",
+   "at_utc": "2026-12-10T20:45:08Z"
   },
   {
    "id": 957,
@@ -6366,10 +6374,10 @@
    "owner": "system · System Architect",
    "release": "gauges-last-good-698b.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "Live mirror already keeps gauges:last (a month) and shows 'made <time>' plus '(the last good copy: <error>)' in tv_cb_deliver; the gap is the no-copy case: runtime()/development() give _none rows whose score is setupPct of all-false = 0, so every dial draws 0%.\nControlGauges::runtime,development: for _none rows (no config read, no last good copy) set score=null, k='none', stage kept neutral, so nothing computes a 0%.\nControlGauges::source: also return age_s (now - read_at, and at-based age of the file) for the kept copy.\nControlGauges::config: keep the failure's cause in 'error' on both paths (curl missing, GitHub didn't answer, file unreadable, too big); no behaviour change otherwise.\ncontrol-console.php::tv_cb_deliver: failed read with a kept copy -> data-tv-status=warn 'Showing the last good gauges, made <age> ago: <cause>'; failed read, no copy -> data-tv-status=bad 'Gauges not read: <cause>', and cards say 'no reading' (not 0%); healthy keeps today's line plus its age.\ncontrol-console.php::tv_cb_gauge_card: score null renders the empty grey dial with 'not read', never '0 percent'.\nSame for the development view's source line if it uses tv_cb_deliver's pattern (check in the draft; leave out if separate: follow-up).\nTests (apply session adds tools/control-board-tests/gauges-last-good.php): (1) good read then failed read -> board html has the last good values, its age and the cause; (2) failed read with no copy -> warning naming the cause, no '0 percent' in any card. Then byte-check the live board after release.\nFollow-up: Work-queue/Pulse gauges that read gauges.json (GaugeTasks) are out of scope.",
-   "session": "",
+   "session": "PM task call (698-261212073404)",
    "returned": "Returned to the queue Dec 12, 07:10 UTC: PM task call (698-261212070720) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -13425,11 +13433,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "QueueDispatch.php: record() keeps context_k on any record kind (now only 'end'), so a working session's progress records carry its context. New contextWatch(): for each claimed working session (as silent() selects them), read its newest context_k from control_ticket_sessions; over Thresholds 'session_context_k' (new, default 200, = R6's guide) and no 'handoff-told' note since that figure, record a 'note' (kind handoff-told: 'over 200k: hand off at your next handoff point (R6)', context_k) and tell the session manager via AuditClock::dispatch('gauge-requests','context'). One note per session per crossing; never moves the ticket's stage or takes the claim away. sweep() (runs on each event and in the 5-minute backstop) calls contextWatch() and adds its lines, so the event log shows every checked session. Thresholds.php: add session_context_k (number, 200, 50-1000, 'k tokens'). Test the apply session adds: tools/queue-tests/test_context_watch.php (session at 250k gets one note, 150k none, repeat run adds no second note, ended/unclaimed sessions skipped). Follow-up (out of scope): session manager's own hand-off records in handoffs/ reporting it, and a control-console line.",
-   "session": "PM task call (956-261211193002)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 07:30 UTC: PM task call (956-261211193002) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -19161,8 +19169,20 @@
    }
   ],
   "untyped": {
-   "count": 1135,
+   "count": 1137,
    "last_day": [
+    {
+     "record": 16962,
+     "ticket": 956,
+     "kind": "incident",
+     "words": "R6: PM task call (956-261211193002) · task #956 · 2026-12-12 07:30 UTC · claim held with no sign of work since Dec 11, …"
+    },
+    {
+     "record": 16961,
+     "ticket": 956,
+     "kind": "incident",
+     "words": "0182: ticket #956 · task #956 · 2026-12-12 07:30 UTC · No activity for 29.2 hours at Building (Priority 4: its stall ti…"
+    },
     {
      "record": 16947,
      "ticket": 374,
@@ -19270,18 +19290,6 @@
      "ticket": 698,
      "kind": "incident",
      "words": "0182: PM task call (698-261212070720) · task #698 · 2026-12-12 07:10 UTC · refused the task: held: send.py blocked by 6…"
-    },
-    {
-     "record": 16865,
-     "ticket": 370,
-     "kind": "incident",
-     "words": "R6: PM task call (370-261212070721) · task #370 · 2026-12-12 07:10 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 16859,
-     "ticket": 222,
-     "kind": "incident",
-     "words": "0182: PM task call (222-261212070718) · task #222 · 2026-12-12 07:10 UTC · refused the task: held: send.py's check-out …"
     }
    ]
   },
@@ -19309,10 +19317,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7769,
+   "agent": 7771,
    "escalation": 97,
    "substitution": 589,
-   "person": 292,
+   "person": 293,
    "governance": 126
   },
   "agent_share": 0.919,
@@ -19423,10 +19431,10 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 598,
+    "agent": 600,
     "escalation": 0,
     "substitution": 52,
-    "person": 18,
+    "person": 19,
     "governance": 3
    }
   ],
@@ -19513,10 +19521,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7406,
+    "agent": 7408,
     "escalation": 46,
     "substitution": 410,
-    "person": 130,
+    "person": 131,
     "governance": 66
    },
    {
@@ -20067,10 +20075,10 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 598,
+    "agent": 600,
     "escalation": 0,
     "substitution": 39,
-    "person": 15,
+    "person": 16,
     "governance": 3
    },
    {
