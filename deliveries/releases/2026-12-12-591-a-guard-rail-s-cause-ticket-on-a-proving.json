@@ -1,0 +1,39 @@
+{
+    "id": 591,
+    "title": "A guard rail's cause ticket on a proving ticket is never held by the proving set's review, and its calls pass pm-task.yml's gate",
+    "why": "Ticket #1126, release 9, on the Founder's direction (Tier 5), Jason in the CEO session 2026-12-12 ~19:18 UTC, recorded as move 10599: 'The process chain for escalation should apply to proving set like everything else' (option A: escalation work on a proving-set ticket is never held by the proving-set pause). Live harm: after r8 (release #590), guard:t:1200 and guard:t:237 stayed, because their cause tickets #1211 and #1222 (like every guard cause ticket, #1201-#1227) were born 'Under review: Paused for Proving set', so no agent could close them and the pauses they hold could never lift (queue live read 19:12 UTC). #1200 (Critical) has had no verify call since 17:52.",
+    "proposals": "",
+    "zip": "escalation-runs-1126.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TaskCall.php": {
+            "sha": "5885f498ca4be7b5648c727fe6c8842a79d9d5cbcbdb84d6b67cbb5060dbb242",
+            "size": 243095,
+            "live_was": "76d28703491855adaebf53edd88d3e7f98d89e84da9545c42bb5e07ea176eb1c"
+        },
+        "app/lib/QueueReview.php": {
+            "sha": "f9ea8b975a9e89d42029ade665dad5c05c316aa696d5964510c93b1f6c600fd0",
+            "size": 91224,
+            "live_was": "c67ca4192476e9212bc2ec4778eab99834f90b525ef9fc714d1af95e4603445c"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T19:30:13+00:00",
+            "by": 0,
+            "msg": "Uploaded escalation-runs-1126.zip: 2 files."
+        }
+    ]
+}
