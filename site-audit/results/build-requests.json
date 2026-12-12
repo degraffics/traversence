@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T00:15:40.210Z",
+ "at": "2026-12-12T00:17:20.980Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -1282,6 +1282,14 @@
    "at_utc": "2026-12-11T22:40:05Z"
   },
   {
+   "id": 1175,
+   "what": "Unstick task #22: Work queue phase 2",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T00:02:27Z",
+   "at_utc": "2026-12-11T22:40:10Z"
+  },
+  {
    "id": 1177,
    "what": "Unstick task #372: Staging collation done right: align the compared columns' collation (migration, safe twice) so StagingSync's index is used",
    "owner": "system · Project Manager",
@@ -1306,12 +1314,28 @@
    "at_utc": "2026-12-11T22:40:28Z"
   },
   {
+   "id": 1181,
+   "what": "Unstick task #994: Task calls: the apply session updates an existing test that asserts what the draft replaces, instead of redrafting (help plan G23)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T00:06:35Z",
+   "at_utc": "2026-12-11T22:40:37Z"
+  },
+  {
    "id": 1183,
    "what": "Unstick task #996: Release watch: a live release is byte-checked as soon as its sync lands, not at releases_tick's next run (help plan G27)",
    "owner": "system · Project Manager",
    "tier": null,
    "offered_utc": "2026-12-12T00:07:25Z",
    "at_utc": "2026-12-11T22:45:12Z"
+  },
+  {
+   "id": 1185,
+   "what": "Unstick task #21: A vendor's default category from QuickBooks, once confirmed in the sandbox",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T00:08:41Z",
+   "at_utc": "2026-12-11T22:45:26Z"
   }
  ],
  "requests": [
@@ -2885,7 +2909,7 @@
    "tier": null,
    "build_brief": "Billing.php: PLANS gets 'qr_plan' (user, 1495/mo; planPrice yearly = 11940 as an override, not 10x); ADDONS gets 'maps_location' (5000/mo, qty = locations, listing plans Basic and up only); addonPrice unchanged per qty; addAddon charges the 12500 x locations setup as its own line once at first add (key sub<id>-maps-setup-<aid>), renew never repeats it; current() gets an optional plan-kind arg so the QR plan is read apart from personal_plus/pro (a user may hold both; subscriptions has no unique key on owner, current() only takes the newest row, so QR rows are selected by plan key). All charges via QuickBooksPay guardReal (R29). ShortCodes.php: memberPlan keeps reading member_plans; start/renew of a paid QR plan writes member_plans active, end writes canceled; trial path stays. CartPlans.php: add/groups/pay accept QR plan (month/year) and Maps lines (qty=locations, setup as a due-now line), reusing the cart_plans ON DUPLICATE KEY qty stacking. shop/index.php and qr/manage.php: show the QR plan and Maps add-on with price, Buy button, honest state; plans.php: quote/start/addAddon for the two items. Draft questions: location = the add-on qty on the listing's subscription (no separate location table is needed for the sale; per-location setup is qty x 12500); QR plan lives as its own subscriptions row (owner_type user), read by plan key. Which items sell Jan 1 is Brief D's, left out. Follow-up: Maps feature gating by locations. Test the apply session adds: tools/order-tests/test_plans_qr_maps.php (sandbox month, year, Maps setup once, renewal without setup, both plans held, no real money).",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 00:17 UTC: PM task call (90-261211001504) was silent on it.",
+   "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
@@ -5721,9 +5745,11 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (612-261212000522)",
+   "session": "",
    "returned": "Returned to the queue Dec 11, 09:05 UTC: Builder (session_01CXLi5iChmAwVeBRMwMXrdm) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 612-261212000522 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -5961,7 +5987,7 @@
    "tier": null,
    "build_brief": "Q answered: the event name is the job key 'staging_night_tick'; the verify call writes 'RESULT: waiting — staging_night_tick' (the brief tells it so, naming the key not the 09:13 UTC clock time), and onEvent matches that key.\nTaskCall::parseOutcome: accept a 4th status 'waiting' ('Task call <call>: waiting · <event>').\nTaskCall::outcome: verify + waiting frees the ticket, files no incident or help request, records decision 'Verify not yet observable: waits on <event>' (marker NOT_YET); non-verify waiting is a failure as before.\nTaskCall::failures: counts incidents only, so waiting never counts toward the 2-failure escalation (0182 §2.4); comment says so.\nTaskCall::decide: a waiting marker alone never trips 'already had its call' or escalation.\nTaskCall::onEvent(pdo,event) (new, beside onLive): starts one verify call per Live ticket whose latest NOT_YET marker names the event and has no later verify call (R38).\nTaskCall::briefFrom (verify lines): a part needing a named event not yet run ends 'RESULT: waiting — <event>', not fail.\napp/scripts/staging_night_tick.php: after the night state is stored, call TaskCall::onEvent(pdo,'staging_night_tick') in try/catch.\nTests: apply session adds tools/ test covering parseOutcome, outcome, failures, decide, onEvent. Follow-up (not site files): pm-task.yml and its outcome mapping accept the waiting RESULT line.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 00:17 UTC: PM task call (678-261211001503) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -18373,11 +18399,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1175-261212001509)",
-   "returned": "Returned to the queue Dec 12, 00:14 UTC: PM task call (1175-261212001244) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 00:17 UTC: PM task call (1175-261212001509) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -18561,11 +18587,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1181-261212001509)",
-   "returned": "Returned to the queue Dec 12, 00:14 UTC: PM task call (1181-261212001243) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 00:17 UTC: PM task call (1181-261212001509) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -18680,18 +18706,20 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1185-261212001506)",
-   "returned": "Returned to the queue Dec 12, 00:14 UTC: PM task call (1185-261212001248) was silent on it.",
+   "build_brief": "Code half is live (deliveries/vendor-default-category-21.json: VendorBills::toQuickBooks calls VendorDefaultAccount::vendorAccount first, then the 'Vendor bills post to' setting; createBill gets the chosen account). Left: the sandbox confirmation.\napp/lib/VendorDefaultAccount.php::vendorAccount — keep the read; once the sandbox Vendor read shows which field exists (Vendor has no documented default-expense field in the QBO API; ExpenseAccountRef/DefaultExpenseAccountRef are guesses), cut FIELDS to the confirmed one, or if none exists return null always and say so in the docblock.\nAdd beside it a new function fieldsSeen(PDO,string): lists the top-level keys of the sandbox Vendor read (names only, no vendor data), so the confirmation is a real read, run only under QuickBooksPay::withEnv sandbox; no money moves (R29).\nFollow-up, not in scope: recording the answer in handoffs/order-management-m1b.md 'Open items after M1b' and the delivery record (repo docs, written by the apply/PM session, not the site zip).\nTests: the apply session adds a tools/ test (mock env returns the mock account; unknown or inactive vendor returns null; FIELDS holds only the confirmed field; fieldsSeen returns key names only) and runs the existing vendor-default-category-21 tests.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 00:17 UTC: PM task call (1185-261212001506) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-12T00:08:41Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -18710,9 +18738,11 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1186-261212001434)",
-   "returned": "Returned to the queue Dec 12, 00:13 UTC: PM task call (1186-261212001122) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 00:17 UTC: PM task call (1186-261212001434) was silent on it.",
+   "help": [
+    "Help request: task call 1186-261212001434 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -18721,29 +18751,24 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1186/1186-261212001122-1280.png design/mockups/1186/1186-261212001122-390.png design/mockups/1186/1186-261212001122.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1186 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390, five states. At 390 the table hides columns 4+ (th/td:nth-child(n+4)), so Kill timer and Verdict vanish in State 1, the very reason the switch is greyed; show Verdict (drop Longest run or stack rows as cards). State 3's flash says 3 jobs started but the Fast row says 4 started: make them agree. State 1 says 3 jobs stay on cron lines while the switch is greyed until all are ready: pick one behaviour and draw it. Brand icons, no emoji, no browser dialog, edge-to-edge cards all fine."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/1186/1186-261212001122-1280.png design/mockups/1186/1186-261212001122-390.png design/mockups/1186/1186-261212001122.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1186 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: One next action per state is good. Crowding: State 3 stacks flash, three class rows and a raw cron-line row; State 1 shows class tiles plus a table. Cut to flash plus one summary line, fold the class rows and cron lines behind one closed section, and in State 1 list only not-ready jobs (drop the Ready example row). Resolve the greyed-vs-3-jobs-stay-on-cron contradiction so the owner has one clear choice."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/1186/1186-261212001122-1280.png design/mockups/1186/1186-261212001122-390.png design/mockups/1186/1186-261212001122.html) for the simplicity veto and the brand's voice; record it: queue.py design 1186 review --role editorial-director --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: Voice drifts to machine words: kill timer, deferred, lock released, set aside, raw cron expressions. Use plain ones: stop time, waits for the next run, ran alone, paused. Keep the way-forward sentence in State 4 but name a real contact path, not only 'the Project Manager is told on #744'."
     },
     {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/1186/1186-261212001122-1280.png design/mockups/1186/1186-261212001122-390.png design/mockups/1186/1186-261212001122.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1186 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-guest",
-     "name": "Guest advocate (A1)",
-     "ask": "Review the mockup (design/mockups/1186/1186-261212001122-1280.png design/mockups/1186/1186-261212001122-390.png design/mockups/1186/1186-261212001122.html) for the page as a visitor signed out sees it; record it: queue.py design 1186 review --role advocate-guest --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Legibility: 'Longer than its kill timer', 'Not measured', 'lock released', '2 deferred to the next run' need plain wording (e.g. 'Takes longer than its stop time', 'No run timed yet'). Cron strings in State 3 are unreadable to non-engineers: show 'every minute / every 10 minutes / nightly at 1 am' in words. Small grey .8-.85rem notes at 390 are near the type-size floor; raise to .9rem. Headings and labels otherwise clear."
     }
    ],
    "offered_utc": "",
@@ -19105,8 +19130,62 @@
    }
   ],
   "untyped": {
-   "count": 1439,
+   "count": 1443,
    "last_day": [
+    {
+     "record": 16203,
+     "ticket": 1186,
+     "kind": "incident",
+     "words": "0182: PM task call (1186-261212001434) · task #1186 · 2026-12-12 00:17 UTC · its check failed or it gave no verdict: 4 …"
+    },
+    {
+     "record": 16202,
+     "ticket": 1186,
+     "kind": "outcome",
+     "words": "Task call 1186-261212001434: failed · 4 of 5 roles asked for changes (390 hides the verdict columns, State 3 numbers di…"
+    },
+    {
+     "record": 16201,
+     "ticket": 1181,
+     "kind": "incident",
+     "words": "R6: PM task call (1181-261212001509) · task #1181 · 2026-12-12 00:17 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 16197,
+     "ticket": 1175,
+     "kind": "incident",
+     "words": "R6: PM task call (1175-261212001509) · task #1175 · 2026-12-12 00:17 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 16193,
+     "ticket": 1185,
+     "kind": "incident",
+     "words": "R6: PM task call (1185-261212001506) · task #1185 · 2026-12-12 00:17 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 16188,
+     "ticket": 1185,
+     "kind": "incident",
+     "words": "0182: Batch (site) · task #1185 · 2026-12-12 00:17 UTC · the submit stopped: nothing was sent · Claude is held: Didn't …"
+    },
+    {
+     "record": 16185,
+     "ticket": 1186,
+     "kind": "incident",
+     "words": "R6: PM task call (1186-261212001434) · task #1186 · 2026-12-12 00:17 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 16177,
+     "ticket": 612,
+     "kind": "incident",
+     "words": "0182: PM task call (612-261212000522) · task #612 · 2026-12-12 00:15 UTC · its check failed or it gave no verdict: the …"
+    },
+    {
+     "record": 16176,
+     "ticket": 612,
+     "kind": "outcome",
+     "words": "Task call 612-261212000522: failed · the release is Live and the daily audit runs, but the tally row, the twice-correct…"
+    },
     {
      "record": 16157,
      "ticket": 1175,
@@ -19172,60 +19251,6 @@
      "ticket": 921,
      "kind": "outcome",
      "words": "Task call 921-261212000519: failed · the machinery: the live site could not be read by the job's live read (3 tries ove…"
-    },
-    {
-     "record": 16083,
-     "ticket": 1185,
-     "kind": "incident",
-     "words": "R6: PM task call (1185-261212001008) · task #1185 · 2026-12-12 00:12 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 16080,
-     "ticket": 1179,
-     "kind": "incident",
-     "words": "R6: PM task call (1179-261212001006) · task #1179 · 2026-12-12 00:12 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 16068,
-     "ticket": 1175,
-     "kind": "incident",
-     "words": "R6: PM task call (1175-261212001009) · task #1175 · 2026-12-12 00:11 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 16064,
-     "ticket": 1181,
-     "kind": "incident",
-     "words": "R6: PM task call (1181-261212001006) · task #1181 · 2026-12-12 00:11 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 16046,
-     "ticket": 1186,
-     "kind": "incident",
-     "words": "R6: PM task call (1186-261212000839) · task #1186 · 2026-12-12 00:10 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 16029,
-     "ticket": 1033,
-     "kind": "incident",
-     "words": "0182: ticket #1033 · task #1033 · 2026-12-12 00:10 UTC · No activity for 4.3 hours at Building (Priority 2: its stall t…"
-    },
-    {
-     "record": 16028,
-     "ticket": 81,
-     "kind": "incident",
-     "words": "0182: ticket #81 · task #81 · 2026-12-12 00:10 UTC · No activity for 4 hours at Confirmation (Priority 2: its stall tim…"
-    },
-    {
-     "record": 16026,
-     "ticket": 1175,
-     "kind": "incident",
-     "words": "R6: PM task call (1175-261212000800) · task #1175 · 2026-12-12 00:09 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 16017,
-     "ticket": 924,
-     "kind": "outcome",
-     "words": "Task call 924-261212000223: failed · the machinery: the live site could not be read by the job's live read (3 tries ove…"
     }
    ]
   },
@@ -19253,7 +19278,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7396,
+   "agent": 7407,
    "escalation": 97,
    "substitution": 537,
    "person": 274,
@@ -19367,7 +19392,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 225,
+    "agent": 236,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -19457,7 +19482,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7033,
+    "agent": 7044,
     "escalation": 46,
     "substitution": 371,
     "person": 115,
@@ -20011,7 +20036,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 225,
+    "agent": 236,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
