@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `guard-cost-norm-1201.zip` | a6ffdb3 Sync: 2026-12-12 19:47 UTC | pending |  | `app/lib/FlowGuard.php` | FlowGuard ticket-cost norms per #1201's brief, built on Sync: 2026-12-12T19:47:18Z Sent through git (releases/inbox). |
 | `scoped-pass-372.zip` | 3336a54 Sync: 2026-12-12 19:37 UTC | live | Release #592 (byte-checked by the site, sync a6ffdb3) |  | #372's rework on #1126: the heavy nightly pass's scoped stand-in, run at once for Confirm (0183 §6); built on Sync: 2026-12-12T19:37:09+00:00 Sent through git (releases/inbox). |
 | `escalation-runs-1126.zip` | eaaa994 Sync: 2026-12-12 19:08 UTC | live | Release #591 (byte-checked by the site, sync 3336a54) |  | #1126 r9: a guard's cause ticket on a proving ticket is never held by the proving-set review (move 10599); built on Sync: 2026-12-12 19:08 UTC Sent through git (releases/inbox). |
 | `guard-sweep-1126.zip` | 8af5219 Sync: 2026-12-12 18:33 UTC | live | Release #590 (byte-checked by the site, sync eaaa994) |  | #1126 r8: guard pauses re-measured at the start, on a release's Live event and on the drain; built on Sync: 2026-12-12 18:33 UTC Sent through git (releases/inbox). |

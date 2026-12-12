@@ -1,7 +1,7 @@
 <?php
 // #1126 r7: the ticket-cost guard against each call kind's norm, not one flat $0.20 (Jason's Tier 5 "Yes", 2026-12-12; moves 10332, 10368).
 // Runs FlowGuard.php against SQLite with stub neighbours, so it needs no MariaDB:  php tools/guard-tests/test_kind_norms.php <app root>
-//   1. a kind's norm is its TaskCall::KINDS seed until NORM_MIN done calls are measured, then their median;
+//   1. a kind's norm is its TaskCall::KINDS seed until NORM_MIN done calls are measured, then their median, never below the seed (#1201);
 //   2. a ticket trips only above 2× the sum of its calls' kind norms (#1200's $3.32 over two calls is within it; $16 on one verify is not);
 //   3. sweep() lifts a ticket-cost pause no longer over, records why on the ticket, its cause and #1211, and offers its next call;
 //      a pause still over, a per-call trip and a loop trip stay.
@@ -40,7 +40,11 @@ $ok('apply seeds at $7.50', FlowGuard::costNorm($pdo, 'apply') === 7.5);
 $ok('no known kind has no norm', FlowGuard::costNorm($pdo, '') === null && FlowGuard::costNorm($pdo, 'nope') === null);
 foreach ([0.40, 0.50, 0.60, 0.70, 0.80] as $u) $call(900, 'collect', 'done', $u);
 FlowGuard::forget();
-$ok('collect measured: the median of 5 done calls ($0.60)', abs((float) FlowGuard::costNorm($pdo, 'collect') - 0.60) < 1e-9, FlowGuard::costNorm($pdo, 'collect'));
+// #1201: the seed is the floor of a measured norm: a cheap median ($0.60) never takes collect below its $3.50 seed
+$ok('collect measured at $0.60 stays at its $3.50 seed (#1201)', abs((float) FlowGuard::costNorm($pdo, 'collect') - 3.50) < 1e-9, FlowGuard::costNorm($pdo, 'collect'));
+foreach ([4.00, 5.00, 6.00, 7.00, 8.00] as $u) $call(901, 'scope', 'done', $u);
+FlowGuard::forget();
+$ok('scope measured above its seed: the median of 5 done calls ($6.00)', abs((float) FlowGuard::costNorm($pdo, 'scope') - 6.00) < 1e-9, FlowGuard::costNorm($pdo, 'scope'));
 
 // 2. the trip line: 2× the sum of the calls' kind norms
 $c = FlowGuard::ticketCost([['apply', 3.00], ['verify', 0.32]], ['apply' => 7.5, 'verify' => 2.5], 2.0);
@@ -76,6 +80,23 @@ $ok('the lifted tickets\' next calls are offered at once', (function () { $r = T
 $ok('a second sweep lifts nothing more', FlowGuard::sweep($pdo) === []);
 $ok('a paused ticket\'s pausedWhy still pauses #10', str_starts_with(FlowGuard::pausedWhy($pdo, 10, 'apply'), FlowGuard::PAUSED));
 $ok('#1200 runs again', FlowGuard::pausedWhy($pdo, 1200, 'apply') === '');
+
+// 4. #1201: #1126's shape: a cheap measured norm ($0.21) and a $0.47 call stay within; a true outlier still trips; old calls before a lift don't count
+foreach ([0.21, 0.21, 0.21, 0.21, 0.21] as $u) $call(902, 'apply', 'done', $u);
+$call(1126, 'apply', 'done', 0.47);
+FlowGuard::forget();
+$ok('the apply median is measured cheap ($0.21) but floored at $7.50', FlowGuard::median([0.21, 0.21, 0.21, 0.21, 0.21]) === 0.21 && FlowGuard::costNorm($pdo, 'apply') === 7.5);
+$ok('a call\'s norm leaves its own record out and keeps the seed floor', FlowGuard::normWithout(FlowGuard::outcomes($pdo), 'apply', '1126-' . $n, 7.5) === 7.5 && FlowGuard::normWithout([], 'apply', 'x', 7.5) === 7.5 && FlowGuard::normWithout([], 'x', 'x', null) === null);
+$c = FlowGuard::ticketOver($pdo, 1126);
+$ok('#1126: a $0.47 apply against a $0.21 measured norm is within (2×$7.50)', !$c['over'] && $c['calls'] === 1 && abs($c['limit'] - 15.0) < 1e-9, $c);
+$call(1127, 'apply', 'done', 16.00);
+FlowGuard::forget(); $c = FlowGuard::ticketOver($pdo, 1127);
+$ok('a true outlier ($16 apply) still trips', $c['over'] && $c['dear'][1] === 16.0 && $c['dear'][2] === 7.5, $c);
+$ok('the trip names the call and the norm used', str_contains(FlowGuard::ticketWhy($c, 2.0), 'the dearest, the apply call 1127-' . $n . ', cost $16.00 against its kind\'s norm of $7.50'), FlowGuard::ticketWhy($c, 2.0));
+$pdo->prepare('INSERT INTO control_ticket_sessions (task_id, kind, session, body, at) VALUES (?,?,?,?,?)')->execute([1127, 'decision', FlowGuard::BY, 'Guard rail lifted: its ticket #1201 closed (x).', $now]);
+$call(1127, 'apply', 'done', 0.50);
+FlowGuard::forget(); $c = FlowGuard::ticketOver($pdo, 1127);
+$ok('after a lifted pause only the newer calls count: not re-tripped by the old $16', !$c['over'] && $c['calls'] === 1 && abs($c['total'] - 0.50) < 1e-9, $c);
 
 array_map('unlink', glob($dir . '/*')); @rmdir($dir);
 echo ($fails ? $fails . ' FAILED' : 'all passed') . "\n"; exit($fails ? 1 : 0);
