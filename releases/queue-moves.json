@@ -4,17 +4,6 @@
    "session": "PM task call (51-261212005325)",
    "id": 51,
    "record": {
-    "kind": "result",
-    "body": "cron.php 15/15; who.php updated. AUDIT: scheduled scripts reaching an Access::can caller and their level now: system_start_tick -> SystemStart::can executive; preflight_tick -> Preflight::can executive; releases_tick, staging_publish_tick, staging_push_tick, staging_carry_tick, staging_night_tick -> Releases::can executive (Permissions can narrow) / StagingSite::canManage refused (Founder only); work_orders_tick, pay_wait_tick, qb_orders_tick, got_it_tick -> ClientOrders::canRelease finance staff vs executive rule (refused unless Permissions lowers it). Admin-page callers (Pulse, Operations, Blocks, VendorBills, ControlBoard, RecordFiles) left as is. Deviations: scripts are out of scope so none calls actAs yet (levels named inside the lib CLI paths); Releases CLI default is executive, not founder, so releases_tick keeps working - founder-only perms still refused under an actAs level. Not audited: callers in lib/Pulse.php via cron paths (follow-up).",
-    "role": "PM task call"
-   },
-   "n": 10034,
-   "at": "2026-12-12T00:56:23Z"
-  },
-  {
-   "session": "PM task call (51-261212005325)",
-   "id": 51,
-   "record": {
     "kind": "end",
     "body": "zip sent; PR open for land.py",
     "role": "PM task call",
@@ -4371,7 +4360,18 @@
    },
    "n": 10433,
    "at": "2026-12-12T12:54:24Z"
+  },
+  {
+   "session": "PM task call (1117-261212125003)",
+   "id": 1117,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 1117-261212125003: done \u00b7 estimate shown but stops nothing; the real-signal stops are described on the Thresholds page; task calls start at 48% after release #529 went Live. (cost $0.14) (limit seven_day allowed_warning 84%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48976258527",
+    "role": "PM task call"
+   },
+   "n": 10434,
+   "at": "2026-12-12T12:54:44Z"
   }
  ],
- "last_n": 10433
+ "last_n": 10434
 }
