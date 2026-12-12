@@ -707,6 +707,69 @@ $t('flow r1', '… once capacity returns its verify call starts by itself', coun
 exec('cd ' . escapeshellarg(dirname(__DIR__) . '/pm-task') . ' && python3 -m pytest -q test_outcome.py -k UsageStop 2>&1', $oF, $rcF);
 $t('flow r1', 'outcome.py reads Claude\'s usage limit (its words, or a rejected rate-limit status) as the machinery\'s "usage-stopped"', $rcF === 0 && !preg_grep('/no tests ran/', array_slice($oF, -1)), implode("\n", array_slice($oF, -3)));
 
+// ---------------------------------------------------------------- flow r2: the backlog's clean, the stall said on its ticket, the switch (#1126 r2)
+// Jason, 2026-12-12 ~10:00 UTC (move 10329): "the backlog must be grouped and sorted into like kinds, and the Unstick/Privacy loop tickets and
+// duplicates eliminated quickly and properly … the gate may open to everywhere as long as the work is monitored". On live: 213 Unstick and 19
+// privacy-check tickets open, #767 and #1138 the same title; the stall step opens a new Unstick ticket for every real ticket past its stall hours;
+// the proving set is lifted only by hand. Here: (a) the stall step says the stall on the ticket and opens nothing; (b) the clean closes every
+// open ticket about a ticket into its root (retired when the root is closed), a privacy check carried onto its root, duplicates into the oldest,
+// one with a release in flight kept, the counts before and after on #1126, the rest grouped; its Undo puts every one back; (c) the switch: one move
+// lifts the proving set's review, the set reads empty at once, front-end releases hold at Ready to publish; its one Undo puts both back.
+$setFile([]); $sent = []; require_once $app . '/lib/Releases.php';
+$hasR2 = method_exists('QueueReview', 'cleanBacklog') && method_exists('QueueReview', 'flowSwitch');
+$fh = fn () => method_exists('Releases', 'frontHold') && Releases::frontHold($pdo); $so = fn () => method_exists('QueueReview', 'switchOpen') && QueueReview::switchOpen($pdo);
+$pdo->exec("CREATE TABLE IF NOT EXISTS site_release_settings (k VARCHAR(80) PRIMARY KEY, v TEXT NULL)");
+$pdo->exec("CREATE TABLE IF NOT EXISTS db_copies (id INT AUTO_INCREMENT PRIMARY KEY)");
+$child = function (int $parent, string $src, string $what) use ($pdo, $pm) { $x = GaugeTasks::add($pdo, 'area:records', $what, 'w', $src . $parent . ')', $pm, 1, '', 'work', $parent); $pdo->prepare("UPDATE control_gauge_tasks SET review_at = NULL, review_why = '', session = '' WHERE id = ?")->execute([$x]); return $x; };
+$open = fn (int $x) => ($r = $row($x)) && $r['cleared_at'] === null && $r['undone_at'] === null;
+// (a) the stall step: a real ticket past its stall hours
+$s1 = $mk('E2E flow r2: a ticket stalled at Building'); $pdo->prepare("UPDATE control_gauge_tasks SET stage_at = UTC_TIMESTAMP() - INTERVAL 30 HOUR, at = UTC_TIMESTAMP() - INTERVAL 30 HOUR, priority = 3 WHERE id = ?")->execute([$s1]);
+$kids = fn (int $x) => (int) $pdo->query("SELECT COUNT(*) FROM control_gauge_tasks WHERE parent_id = " . $x . " AND source LIKE '" . TeamRunner::PM_SOURCE . "%'")->fetchColumn();
+$pmRole = ['slug' => 'project-manager', 'name' => 'Project Manager', 'id' => 8, 'status' => 'active', 'kind' => 'agent', 'acts_level' => 'executive', 'dept' => 'operations', 'depts' => ''];
+$sa = ''; try { $sa = TeamRunner::run($pdo, $row($s1), 'stall', $pmRole); } catch (Throwable $x) { $sa = 'threw: ' . $x->getMessage(); }
+$said = (int) $pdo->query("SELECT COUNT(*) FROM team_runs WHERE task_id = " . $s1 . " AND step = 'stall' AND did LIKE 'Said the stall on the ticket%'")->fetchColumn();
+$t('flow r2', 'the stall step says the stall on the ticket (a run and its History line) and opens no Unstick ticket', $kids($s1) === 0 && $said === 1, [$sa, $kids($s1), $said]);
+$sb = ''; try { $sb = TeamRunner::run($pdo, $row($s1), 'stall', $pmRole); } catch (Throwable $x) { $sb = 'threw: ' . $x->getMessage(); }
+$t('flow r2', '… said once per stage: the next run opens nothing and says nothing new', $kids($s1) === 0 && (int) $pdo->query("SELECT COUNT(*) FROM team_runs WHERE task_id = " . $s1 . " AND step = 'stall' AND did LIKE 'Said the stall%'")->fetchColumn() === 1, [$sb]);
+// (b) the clean
+$root = $mk('E2E flow r2: a real ticket, open'); $done = $mk('E2E flow r2: a real ticket, done'); $pdo->prepare('UPDATE control_gauge_tasks SET cleared_at = UTC_TIMESTAMP() WHERE id = ?')->execute([$done]);
+$u1 = $child($root, TeamRunner::PM_SOURCE, 'Unstick task #' . $root . ': E2E'); $p1 = $child($root, TeamRunner::PRIVACY_SOURCE, 'Privacy check of task #' . $root . ': E2E');
+$u2 = $child($done, TeamRunner::PM_SOURCE, 'Unstick task #' . $done . ': E2E');
+$u3 = $child($root, TeamRunner::PM_SOURCE, 'Unstick task #' . $root . ': E2E, its release in flight'); $pdo->prepare("UPDATE control_gauge_tasks SET stage = 'implementation', rel = 'e2e-u3.zip' WHERE id = ?")->execute([$u3]);
+$d1 = $mk('E2E flow r2: the same title twice'); $d2 = GaugeTasks::add($pdo, 'area:records', 'E2E flow r2: made before the duplicate check', 'w', 's', $pm, 1); $pdo->prepare("UPDATE control_gauge_tasks SET what = 'E2E flow r2: the same title twice', review_at = NULL, review_why = '' WHERE id = ?")->execute([$d2]);   // made before the check that stops it (#767, #1138)
+$p1b = $child($u1, TeamRunner::PRIVACY_SOURCE, 'Privacy check of task #' . $u1 . ': E2E nested');
+$res = ''; try { $res = $hasR2 ? QueueReview::cleanBacklog($pdo) : ''; } catch (Throwable $x) { $res = 'threw: ' . $x->getMessage(); }
+$r = fn (int $x) => $row($x);
+$t('flow r2', 'an Unstick ticket and a privacy check of an open ticket are consolidated into it; the check is carried onto it as History', !$open($u1) && (int) $r($u1)['merged_into'] === $root && !$open($p1) && (int) $r($p1)['merged_into'] === $root
+    && (int) $pdo->query("SELECT COUNT(*) FROM control_log WHERE what LIKE 'Task #" . $root . ": its privacy and 0066 check (task #" . $p1 . ")%'")->fetchColumn() === 1, [$res, $r($u1)['merged_into'] ?? null, $r($p1)['merged_into'] ?? null]);
+$t('flow r2', 'an Unstick ticket of a closed ticket is retired as History; a nested check goes to the real root', !$open($u2) && $r($u2)['retired_at'] !== null && !$open($p1b) && (int) $r($p1b)['merged_into'] === $root, [$r($u2)['retired_at'] ?? null, $r($p1b)['merged_into'] ?? null]);
+$t('flow r2', 'the same title twice: the newer is consolidated into the oldest (#1138 into #767); one with its release in flight is kept', !$open($d2) && (int) $r($d2)['merged_into'] === $d1 && $open($d1) && $open($u3) && $open($root), [$d1, $d2, $r($d2)['merged_into'] ?? null]);
+$endRec = (string) $pdo->query("SELECT what FROM control_log WHERE what LIKE 'Task #1126: The backlog%' ORDER BY id DESC LIMIT 1")->fetchColumn();
+$t('flow r2', 'the counts before and after and the like kinds are recorded on #1126; the clean runs once', (bool) preg_match('/open \d+ → \d+ \(Unstick \d+ → 1, privacy \d+ → 0/', $endRec) && str_contains($endRec, 'like kinds')
+    && $hasR2 && QueueReview::cleanBacklog($pdo) === '' && $hasR2 && QueueReview::backlogGroups($pdo, false) !== [], mb_substr($endRec, 0, 300));
+$undo = $hasR2 ? QueueReview::undoApply($pdo, QueueReview::BACKLOG_KEY, 'E2E') : '';
+$t('flow r2', 'its Undo puts every ticket back open as it stood', $open($u1) && $open($p1) && $open($u2) && $open($d2) && $open($p1b) && $r($u2)['retired_at'] === null && $r($u1)['merged_into'] === null, $undo);
+// (c) the switch
+$pv = $mk('E2E flow r2: a proving ticket'); $out2 = $mk('E2E flow r2: a ticket the proving set paused');
+$setFile([$pv]);
+$pdo->prepare("UPDATE control_gauge_tasks SET review_at = UTC_TIMESTAMP(), review_why = ? WHERE id = ?")->execute([QueueReview::PROVING . ' (releases/proving-set.json): agents work only its tickets (#' . $pv . ') until they reach Done on live; this ticket waits. Undo: unreview.', $out2]);
+$sent = []; $w0 = TaskCall::start($pdo, $out2, 'apply');
+$mvSw = function (string $act, array $set = []) use ($mv, $pdo) { return $mv(['session' => 'Session (CEO E2E)', 'id' => 1126, 'flow_switch' => $act, 'set' => $set]); };
+QueueReview::$setIds = null; $pdo->exec("CREATE TABLE IF NOT EXISTS control_gauge_task_git (n INT PRIMARY KEY, task_id INT NULL, result VARCHAR(400) NULL, at DATETIME NULL)");
+$lo = $mvSw('open', [$pv]); QueueReview::$setIds = null; $ids = QueueReview::setIds();
+$sent = []; $w1 = TaskCall::start($pdo, $out2, 'apply');
+$t('flow r2', 'the switch (one move): the set\'s review is lifted, the set reads empty at once, and the paused ticket\'s call starts', $w0 !== '' && $ids === [] && $row($out2)['review_at'] === null && $w1 === '' && count($callOf($out2, 'apply')) === 1, [$lo, $w0, $w1, $ids]);
+$t('flow r2', '… front-end releases hold at Ready to publish; monitoring is not touched (the before-and-after check\'s switch as it was)', $fh() && defined('Releases::FRONT_HOLD') && !Releases::agentWaitAsksFounder(Releases::FRONT_HOLD . ' x'), $lo);
+$pdo->prepare("UPDATE control_gauge_tasks SET session = '' WHERE id = ?")->execute([$out2]);
+$lu = $mvSw('undo'); QueueReview::$setIds = [$pv];
+$t('flow r2', 'its one Undo puts back the review pause and the front-end hold as they were', ($row($out2)['review_at'] ?? null) !== null && !$fh() && !$so(), $lu);
+$lt = $mvSw('open', [$pv]) . ' | ' . $mvSw('front-off'); $fo = $fh(); $lt .= ' | ' . $mvSw('front-on') . ' | ' . $mvSw('undo');
+$t('flow r2', 'it opens again after an Undo; Jason\'s front-off lifts only the front-end hold, front-on is its Undo', !$fo && !$so() && !$fh(), $lt);
+$pdo->prepare("UPDATE control_gauge_tasks SET session = 'PM task call (call-other) ', review_at = NULL WHERE id = ?")->execute([$out2]);
+$lx = ''; try { $lx = $mv(['session' => 'PM task call (1-1)', 'id' => 1126, 'flow_switch' => 'open']); } catch (Throwable $x) { $lx = $x->getMessage(); }
+$t('flow r2', 'a task call never flips the switch', !$so(), $lx);
+$setFile([]);
+
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
 echo "\ne2e chain: " . count(array_filter($steps)) . '/' . count($steps) . " steps pass, $fail check" . ($fail === 1 ? '' : 's') . " failed\n";
 exit($fail ? 1 : 0);

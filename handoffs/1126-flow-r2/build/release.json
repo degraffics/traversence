@@ -1,0 +1,28 @@
+{
+ "title": "The backlog cleaned and kept clean: every open Unstick and privacy-check ticket closed into its root (with Undo), a stall said on its own ticket instead of a new one, duplicates into the oldest; and the switch that opens the queue",
+ "why": "Ticket #1126, release 2 (part 3 and part 4). Jason, 2026-12-12 ~10:00 UTC (move 10329): \"the backlog must be grouped and sorted into like kinds, and the Unstick/Privacy loop tickets and duplicates eliminated quickly and properly; … the gate may open to everywhere as long as the work is monitored and no harm is done to working concepts … the switch opens when its chain test passes\". On live (export of 10:40 UTC): 536 open tickets, 213 Unstick and 19 privacy-check tickets about other tickets, #767 and #1138 the same title, and the Project Manager's stall step opens a new Unstick ticket for every real ticket past its stall hours (about 300 more). The proving set can only be lifted by hand, in two places.",
+ "ticket": 1126,
+ "replaces": [],
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "The backlog's clean (QueueReview::cleanBacklog, key backlog-1126), once, from the Team's run: a copy of the tables first; every open Unstick or privacy-check ticket consolidated into its root (or the ticket its root went into), retired as History when its root is closed; a privacy check carried onto its root as a History line (the 0066 check is done at its release's review, R33); same-title tickets into the oldest (#1138 into #767); a ticket with a release in flight or in the draft loop kept. The counts before and after and the open tickets grouped into like kinds (area · pages, site code, tooling or not yet planned) are recorded on #1126. Undo: queue.py undo-review 1126 backlog-1126.",
+   "source": "Jason, 2026-12-12, move 10329; handoffs/1126-flow-r1/handoff.md (r2 item 1); QueueReview::consolidateMeta (#1136) as the model"
+  },
+  {
+   "what": "The stall step says a stall on the ticket itself (a 'stall' run, 'Said the stall on the ticket…', and a History line), once per stage, and opens no Unstick ticket; still idle as long again, the Project Manager's question follows as before, once per saying. An old 'open an Unstick ticket' proposal, accepted, says the stall instead. The Undo takes the note back.",
+   "source": "Jason, 2026-12-12, move 10329; the handoff's r2 item 1 (TeamRunner stall step)"
+  },
+  {
+   "what": "The switch: one move with one Undo, flipped by the CEO (queue.py switch 1126 open). In one commit it empties releases/proving-set.json (its list kept under \"was\") and, on the site, lifts every proving-set review pause, reads the set as empty at once, and holds front-end releases at Ready to publish (Vetted) for Jason's Publish. queue.py switch 1126 undo puts all of it back; front-off lifts only the front-end hold (on Jason's word), front-on is its Undo. A task call can't flip it. The before-and-after check, the live audit and the rollback are untouched.",
+   "source": "The CEO's instruction for #1126 r2 (g); handoffs/1126-flow-r1/handoff.md (r2 item 2)"
+  }
+ ],
+ "checks": {
+  "e2e": "tools/batch-tests/e2e_chain_test.php, new step 'flow r2' (12 cases). Live (sync 11d354b): 26/27 steps, 8 flow r2 checks fail. Build: 27/27.",
+  "meta-loop": "tools/pipeline-repairs-tests/meta-loop.php: 63/63 (its session-ask case updated to the stall said on the ticket).",
+  "stall-route": "tools/queue-dispatch-tests/stall-route.php 17/17 on live and build."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes. Admin's test: Jason sees, on #1126, one line with the counts before and after; each closed ticket's History says where it went and the Undo; Releases shows an agent's front-end release at Vetted (ready to publish) once the switch is open, and his Publish takes it live. Tools on main in the same PR: queue.py switch. Not in this release (r3, a fresh session): (a) the real API balance (blocked: the site can't see it; asked the CEO, move 10353), (b) guard rails, (c) cost per Done by kind, (d) prompt caching, (e) spend by kind on Operations."
+}

@@ -96,8 +96,13 @@ $ok(TeamRunner::stallFor($pdo, $tu) === null && !TeamRunner::applies($pdo, 'stal
 $r2 = $mk('Fix a typo on the FAQ');
 $s = TeamRunner::stallFor($pdo, GaugeTasks::task($pdo, $r2));
 $ok(is_array($s) && $s['level'] === 'ticket', 'the stall step still flags a real ticket idle past its limit', $s);
+// #1126 r2: the stall is said on the ticket itself (a 'stall' run), never an Unstick ticket; still idle as long again, its session ask follows
 $s = TeamRunner::stallFor($pdo, GaugeTasks::task($pdo, $r1));
-$ok(is_array($s) && $s['level'] === 'session' && (int) $s['child'] === $u1, 'a real ticket whose Unstick ticket is idle too still gets its session ask', $s);
+$ok(is_array($s) && $s['level'] === 'ticket', 'a real ticket idle past its limit whose stall wasn\'t said yet: said on the ticket first (#1126 r2), whatever Unstick ticket it has', $s);
+$pdo->prepare("INSERT INTO team_runs (at, role, task_id, step, did, state) VALUES (UTC_TIMESTAMP() - INTERVAL 2 DAY, 'project-manager', ?, 'stall', ?, 'done')")->execute([$r1, TeamRunner::STALL_SAID . ': 1 day at Planning']);
+$said = (int) $pdo->lastInsertId();
+$s = TeamRunner::stallFor($pdo, GaugeTasks::task($pdo, $r1));
+$ok(is_array($s) && $s['level'] === 'session' && (int) $s['child'] === $said, 'a real ticket whose stall was said and stayed idle as long again still gets its session ask (#1126 r2)', $s);
 
 // ---- 3. the cleanup
 $u2 = $unstick($p1, 'Privacy and 0066 check for task #' . $r1 . ': A personal email address shows');            // nested, depth 2
