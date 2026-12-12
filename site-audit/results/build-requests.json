@@ -1,12 +1,12 @@
 {
- "at": "2026-12-12T00:17:20.980Z",
+ "at": "2026-12-12T00:40:26.463Z",
  "ready_to_run": [
   {
    "id": 10,
    "what": "A load batch the server answers 503 is retried after a pause, never failing the whole task",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T23:40:01Z",
+   "offered_utc": "2026-12-12T00:40:02Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -238,7 +238,7 @@
    "what": "The :17 crowd: spread the hourly jobs over more minutes, and Scheduler::sync moves existing lines",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T23:40:01Z",
+   "offered_utc": "2026-12-12T00:40:02Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -1274,38 +1274,6 @@
    "at_utc": "2026-12-11T19:45:30Z"
   },
   {
-   "id": 1174,
-   "what": "Unstick task #1117: The weekly Claude stop acts only on a real signal: a call's rate-limit status or Jason's own reading, never the estimate",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-12T00:03:07Z",
-   "at_utc": "2026-12-11T22:40:05Z"
-  },
-  {
-   "id": 1175,
-   "what": "Unstick task #22: Work queue phase 2",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-12T00:02:27Z",
-   "at_utc": "2026-12-11T22:40:10Z"
-  },
-  {
-   "id": 1177,
-   "what": "Unstick task #372: Staging collation done right: align the compared columns' collation (migration, safe twice) so StagingSync's index is used",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-12T00:04:41Z",
-   "at_utc": "2026-12-11T22:40:19Z"
-  },
-  {
-   "id": 1178,
-   "what": "Unstick task #921: Release watch: every live release gets its byte check, and its tickets are told (help plan G21b)",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-12T00:04:39Z",
-   "at_utc": "2026-12-11T22:40:24Z"
-  },
-  {
    "id": 1179,
    "what": "Unstick task #924: Draft check: the pipeline's own redrafts don't count toward the escalation, and 'none' is no question (help plan G22)",
    "owner": "system · Project Manager",
@@ -1580,7 +1548,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T23:40:01Z",
+   "offered_utc": "2026-12-12T00:40:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -1671,7 +1639,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T23:40:01Z",
+   "offered_utc": "2026-12-12T00:40:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -2388,7 +2356,7 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Tools-only ticket (no site file, no migration). Seeds leak rows from earlier runs into order counts, so the suites fail. rulings-seed.php: CREATE TABLE IF NOT EXISTS for order_files, order_vendor_bills, order_feedback (columns from live INSERTs in VendorBills.php, ClientOrders, ui), plus an information_schema-guarded ALTER helper (R34) for order_files.kind, order_vendor_bills.qb_account and the other live columns, orders.delivery/received_at, order_lines.ship_style; truncate the new tables. m1-seed.php: empty every order table first (each DELETE in try/catch, in the existing foreach). m1b-seed.php: same delete set. m1.php, m1.cjs, m1b.php, m1b.cjs, collect-balance.cjs, complete-owed.cjs: expected counts (15 orders; Needs us 10, Waiting 1, In production 1, Out the door 1; Money owed 5) already match the seeds, so no change unless a run differs; the apply session corrects any count that still differs. README.md: one index line. Tested by running every suite in tools/order-tests against the harness DB; all must pass. Draft's question (counts) answered: no OLD/NEW blocks for those six files. Follow-up: none.",
-   "session": "PM task call (47-261211223407)",
+   "session": "PM task call (47-261212001932)",
    "returned": "Returned to the queue Dec 11, 22:16 UTC: PM task call (47-261211221506) was silent on it.",
    "help": [],
    "lane": "customer-service-manager",
@@ -2480,9 +2448,9 @@
    "tier": 2,
    "build_brief": "1) app/admin/Access.php::who,can,canAs: with no staff session on the CLI, who() stops reading the Founder; a scheduled job names its level once (new Access::actAs(level,dept) set in the script, cleared after) and can() then runs as canAs for it, never above executive. 2) app/lib/SystemStart.php::can, app/lib/Preflight.php::can, app/lib/ClientOrders.php::canRelease, app/lib/StagingSite.php::canManage: each CLI path gets a named level (executive for config.automation/config.preflight; staff-fin for release_unpaid; staging stays Founder-only so a job is refused). 3) app/lib/Releases.php::can: drop the PHP_SAPI==='cli' => true shortcut; a job passes only its named level, and the four perms stay Founder-only unless Permissions grants. 4) Audit list for the ticket record: every Scheduler::AUTO script (e.g. system_start_tick, preflight_tick, releases_tick, staging_*_tick, work_orders_tick, qb_orders_tick, team_tick) that reaches an Access::can caller, each with its level; Pulse, Operations, Blocks, VendorBills, ControlBoard, RecordFiles are admin-page callers, left as is. 5) Test (apply session adds tools/ one, e.g. access-cron-tests): Access::$cliTest=true with no session gives can()=false; actAs('executive','') passes config.preflight but refuses config.staging; Releases::can refuses with no named level. Follow-up: callers in lib/Pulse.php and admin consoles via cron paths if the audit finds any.",
    "session": "",
-   "returned": "",
+   "returned": "Returned to the queue Dec 12, 00:38 UTC: PM task call (51-261212003344) was silent on it.",
    "help": [
-    "Help request: task call 51-261211215001 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+    "Help request: task call 51-261212003344 ended (refused) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "project-manager",
    "ready": true,
@@ -4877,12 +4845,12 @@
    "why": "Wave 3 live check 2026-12-03 (s02 f02, extract-security.md): The revert transaction restores the email and bumps the session version; the forced password reset its comment states is not implemented. Evidence: traverse-3way-sync main sync-storage/api/auth/email/revert.php:61-84.",
    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-revert-php/f02",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "email-revert-forced-reset-222.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "website/api/auth/email/revert.php (live still lacks the reset; line 61-84 comment promises it): before Database::transaction compute $locked = Auth::hashPassword(bin2hex(random_bytes(32))) (valid hash of a never-stored secret; bcrypt outside row locks); inside the transaction, after the collision check, set users.password_hash=:hash in the existing users UPDATE (single row, data_reason: owner reported takeover via revert link), keeping Auth::bumpSessionVersion; do not set is_suspended. Update the stale comment and the success message to say to use Forgot password at the restored address. Recovery stays the existing Auth::requestPasswordReset/resetPassword flow (no schema change, option A; B's must_reset flag needs a migration and login changes, a follow-up only if Jason wants it). Keep #227's collision guard intact (build on the live file). app/ui/faq.md: add/update the email-revert entry (visitor view: old password stops working, reset via Forgot password; check faq.php anchors first). Earlier draft: research/ai-results/ready/fix-security-revert-php/f02 (answers its question: choose A, no new setting). Test the apply session adds: tools test email-revert-forced-reset (from the f02 draft) asserting password_hash changes, password_verify of old password fails, session bumped, conflict path leaves hash untouched.",
-   "session": "PM task call (222-261211223502)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -4908,12 +4876,12 @@
    "why": "Wave 3 live check 2026-12-03 (s05 f05, extract-security.md): A staff GET ?removed= calls SuggestionFlags::remove with the staff id (sets blocked=1) with no CSRF token; SameSite=Lax allows top-level GET. Evidence: traverse-3way-sync main sync-storage/api/search.php:68-71.",
    "source": "Draft, verify, never apply blind: research/ai-results/ready/fix-security-search-php/f05",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "release-224-search-csrf.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "website/api/search.php (the ?removed= branch, ~l.68-71; suggest branch): the staff id reaches SuggestionFlags::remove only when the request is a POST and its token field 'csrf' matches $_SESSION['csrf_token'] by hash_equals; a GET or a bad token still counts the visitor's × (null staff, as now), never blocks. The suggest reply gives can_teach staff the session token as 'csrf' (create it if empty, as ai-assist.php does), and session_write_close stays after it. Response::requireCsrf reads only the header, which sendBeacon can't set, so compare the field inline. website/js/search-panel.js (~l.1175, the sendBeacon of removed=): send a POST with the token (FormData field csrf, kept from the last suggest reply's csrf) instead of a bare URL; a visitor has no token and still counts. Test: the apply session adds tools/search-tests/ a PHP-lint/source check that removed-with-staff needs POST+token and a GET with a staff session passes null staff. Follow-up, not here: other staff GET actions on search.php, if any.",
-   "session": "PM task call (224-261211223503)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -7060,7 +7028,7 @@
    "tier": 4,
    "build_brief": "market/index.php: read ?section= (shops|regional|aftermarket|trade); a section strip above the search; shops = from=business (all kinds), aftermarket = from=people, regional = business items of kinds ticket, booking, harvest, madetoorder with geo_hub_id set, labelled 'made in <geo hub name>' (0135 'How it's built for Jan 1'); trade = a 'coming' panel (data-tv-status), no grid; chips and paging keep section. MarketBiz.php::browseWhere,count: new f['section']='regional' filter (i.kind IN those four + legacy aliases from ItemKinds::LEGACY, i.geo_hub_id IS NOT NULL); guided services excluded and physical goods left to Shops until Q1 (0135 points 1,5). section-rails.php market case: rail entries Shops, Experiences & Regional Goods, Aftermarket, Trade (coming) linking /market/?section=. market-ui.php: strip CSS in tv_market_css, 390px no sideways scroll (R17). faq.md: entries for the four sections, Native-made statements as the seller's own (0135 point 4; R16). Jan 1 uses geo_hub_id until the Single Home Rule is in code. Tests: the apply session adds tools/ test for the regional filter (kinds, geo_hub_id, trade empty) and a 390 check. Follow-up, not in scope: Tier 4 review recorded on the ticket before release; Trade's build and the guided flag in Q1.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 00:23 UTC: PM task call (716-261211002003) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "sales-director",
    "ready": true,
@@ -10115,7 +10083,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 00:18 UTC: PM task call (815-261211001611) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: design rounds: 3 mockups were sent back with changes (Thresholds design_rounds_max: 3): a help request asks the Project Manager how to settle them (DesignGate; decisions/0180 §8). Answer here once settled (a mockup recorded, a reviewer unnamed with its reason, or the scope changed); the next mockup call starts then."
    ],
@@ -10710,7 +10678,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 00:21 UTC: PM task call (835-261211002001) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -10745,7 +10713,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 00:21 UTC: PM task call (836-261211002002) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -11046,7 +11014,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 00:37 UTC: PM task call (849-261211003502) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -13669,7 +13637,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 00:21 UTC: PM task call (959-261211001955) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -18306,7 +18274,9 @@
    "build_brief": "",
    "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 1172-261212003502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -18368,11 +18338,13 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Live mirror already carries every Done-when clause; the draft is a verification pass, no behaviour change expected.\napp/lib/UsageMeter.php: LIMIT regex, limitSignal() (seven_day rejected / allowed_warning at or past claude_week_stop_pct), report() reading branch (READING_HOLDS 86400, in-week), pausedWhy(); estimate never stops.\napp/lib/TaskCall.php (line ~412): pausedWhy() gate only; confirm the cost estimate is not consulted elsewhere.\napp/admin/sections.php (~1329): Thresholds & gates keeps 'An estimate only: it never stops anything'.\nTest: the apply session adds a test under tools/ for UsageMeter::pausedWhy (estimate over the stop and no signal means no pause; rejected, warning past stop, and fresh in-week reading past stop each pause; stale or out-of-week reading does not). Follow-up: none.",
-   "session": "",
+   "session": "PM task call (1174-261212004006)",
    "returned": "Returned to the queue Dec 12, 00:12 UTC: PM task call (1174-261212001008) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 1174-261212003506 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -18399,11 +18371,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "",
-   "returned": "Returned to the queue Dec 12, 00:17 UTC: PM task call (1175-261212001509) was silent on it.",
+   "session": "PM task call (1175-261212001936)",
+   "returned": "Returned to the queue Dec 12, 00:19 UTC: PM task call (1175-261212001741) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -18463,11 +18435,13 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Already shipped as release #530 (live 2026-12-11 15:17): app/migrations/2026-12-09_staging_collation.sql creates/converts stg_base.k to utf8mb4_unicode_ci (safe twice), and passTable compares b.tbl/b.k bare, converting only live's side, so stg_base's key is used.\nRemaining in app/lib/StagingSync.php::passTable: confirm both b.tbl/b.k comparisons (join and the 'base has, live lacks' query) keep the stg_base column bare and wrap only live's expression; the b.lh vs hash compare is unindexed and may keep its CONVERTs. Change nothing else unless a bare side is still wrapped.\nTest: the apply session adds a test under tools/ asserting passTable's SQL has no COLLATE/CONVERT on b.k or b.tbl, and the migration has an information_schema guard (R34).\nConfirm: the nightly staging pass record shows no error 1267/1253 after #530; if it does, the PM closes the ticket on that evidence. No follow-up needed.",
-   "session": "",
+   "session": "PM task call (1177-261212004006)",
    "returned": "Returned to the queue Dec 12, 00:12 UTC: PM task call (1177-261212001009) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 1177-261212003506 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -18494,11 +18468,13 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Release #516 is live; fix already in app/lib/ReleaseWatch.php (check, tickets recording 'synced and byte-checked by the site' via ticketsOf/recordOn; tickNow reads unchecked releases only). No code change expected: this is a confirm ticket. ReleaseWatch.php::check,tickNow: re-verify mirror sha equals release 516 record (011df762...) and that each live release's tickets carry the outcome. PmCommand.php::byteChecked: only if its BYTE_CHECK regex misses ReleaseWatch's wording, widen it. Apply session adds a test in tools/ asserting a live release's ticket gets the outcome matching BYTE_CHECK. Follow-up: backfill older live releases' tickets by the watch's own runs.",
-   "session": "",
+   "session": "PM task call (1178-261212004007)",
    "returned": "Returned to the queue Dec 12, 00:07 UTC: PM task call (1178-261212000507) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 1178-261212003507 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -18528,7 +18504,8 @@
    "session": "",
    "returned": "Returned to the queue Dec 12, 00:12 UTC: PM task call (1179-261212001006) was silent on it.",
    "help": [
-    "Help request: task call 1179-261212000508 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+    "Help request: task call 1179-261212000508 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
+    "Help request: task call 1179-261212003507 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "project-manager",
    "ready": true,
@@ -18588,8 +18565,11 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 12, 00:17 UTC: PM task call (1181-261212001509) was silent on it.",
-   "help": [],
+   "returned": "Returned to the queue Dec 12, 00:19 UTC: PM task call (1181-261212001743) was silent on it.",
+   "help": [
+    "Help request: task call 1181-261212002007 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
+    "Help request: task call 1181-261212002506 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": true,
    "priority": 4,
@@ -18788,11 +18768,11 @@
     "label": "A task call came back with no outcome (the run never started, was cancelled, or its report job failed)",
     "step": "dispatch",
     "role": "release-qa-lead",
-    "total": 63,
-    "new_since_last_audit": 63,
+    "total": 66,
+    "new_since_last_audit": 66,
     "trend": "new",
     "by": {
-     "TaskCall": 63
+     "TaskCall": 66
     },
     "logic": "QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request",
     "ticket": null,
@@ -19014,7 +18994,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 75,
+   "TaskCall": 78,
    "batch draft": 6,
    "draft": 5,
    "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 5,
@@ -19028,6 +19008,31 @@
   },
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
+   {
+    "ticket": 1183,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Releases::$grant (app/lib/Releases.php), Response::error (app/lib/Response.php). The redraft carries their definitions from the live mir…"
+   },
+   {
+    "ticket": 1177,
+    "type": "",
+    "why": "Draft check: questions — It asks 1 question(s): None. The join and the \"base has, live lacks\" query already keep `b.tbl`/`b.k` bare and wrap only live's side, matching the brief's target. The one vis…"
+   },
+   {
+    "ticket": 1179,
+    "type": "",
+    "why": "Draft check: questions — FILES names no file with its fingerprint"
+   },
+   {
+    "ticket": 1174,
+    "type": "",
+    "why": "Draft check: questions — FILES names no file with its fingerprint"
+   },
+   {
+    "ticket": 1178,
+    "type": "",
+    "why": "Draft check: questions — It asks 1 question(s): Does release #516 match the mirror's sha (011df762...), and does each live release's ticket carry the outcome record? Only a run on the live site can s…"
+   },
    {
     "ticket": 10,
     "type": "",
@@ -19102,160 +19107,135 @@
     "ticket": 1165,
     "type": "",
     "why": "Draft check: questions — Not in the fixed format (PLAN, FILES, CHANGES)"
-   },
-   {
-    "ticket": 695,
-    "type": "",
-    "why": "Draft check: high-risk — It touches a Tier 4 ticket's territory: an executive's Tier 4 review comes first (decisions/0180 §4)."
-   },
-   {
-    "ticket": 646,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
-   },
-   {
-    "ticket": 1033,
-    "type": "",
-    "why": "Draft check: stale (at apply) — task call 1033-261211195002: apply_draft refused the draft as stale: it names fingerprint 4cef968eebc3d335 for app/lib/TaskCall.php, but the live file is 9e95a168f9a3c…"
-   },
-   {
-    "ticket": 47,
-    "type": "",
-    "why": "Draft check: questions — It asks 2 question(s): The harness is the same DB for every suite, but I could not see app/migrations. Please give the `order_files` and `order_vendor_bills` CREATE or ALTER …"
-   },
-   {
-    "ticket": 699,
-    "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Checkouts::now (app/lib/Checkouts.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draf…"
    }
   ],
   "untyped": {
-   "count": 1443,
+   "count": 1450,
    "last_day": [
     {
-     "record": 16203,
-     "ticket": 1186,
+     "record": 16323,
+     "ticket": 1179,
      "kind": "incident",
-     "words": "0182: PM task call (1186-261212001434) · task #1186 · 2026-12-12 00:17 UTC · its check failed or it gave no verdict: 4 …"
+     "words": "0182: ticket #1179 · task #1179 · 2026-12-12 00:40 UTC · A fetched batch answer (Dec 12, 00:34 UTC) not applied: no fil…"
     },
     {
-     "record": 16202,
-     "ticket": 1186,
-     "kind": "outcome",
-     "words": "Task call 1186-261212001434: failed · 4 of 5 roles asked for changes (390 hides the verdict columns, State 3 numbers di…"
-    },
-    {
-     "record": 16201,
-     "ticket": 1181,
+     "record": 16321,
+     "ticket": 1178,
      "kind": "incident",
-     "words": "R6: PM task call (1181-261212001509) · task #1181 · 2026-12-12 00:17 UTC · claim held after the session ended · evidenc…"
+     "words": "0182: ticket #1178 · task #1178 · 2026-12-12 00:40 UTC · A fetched batch answer (Dec 12, 00:34 UTC) not applied: no fil…"
     },
     {
-     "record": 16197,
-     "ticket": 1175,
-     "kind": "incident",
-     "words": "R6: PM task call (1175-261212001509) · task #1175 · 2026-12-12 00:17 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 16193,
-     "ticket": 1185,
-     "kind": "incident",
-     "words": "R6: PM task call (1185-261212001506) · task #1185 · 2026-12-12 00:17 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 16188,
-     "ticket": 1185,
-     "kind": "incident",
-     "words": "0182: Batch (site) · task #1185 · 2026-12-12 00:17 UTC · the submit stopped: nothing was sent · Claude is held: Didn't …"
-    },
-    {
-     "record": 16185,
-     "ticket": 1186,
-     "kind": "incident",
-     "words": "R6: PM task call (1186-261212001434) · task #1186 · 2026-12-12 00:17 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 16177,
-     "ticket": 612,
-     "kind": "incident",
-     "words": "0182: PM task call (612-261212000522) · task #612 · 2026-12-12 00:15 UTC · its check failed or it gave no verdict: the …"
-    },
-    {
-     "record": 16176,
-     "ticket": 612,
-     "kind": "outcome",
-     "words": "Task call 612-261212000522: failed · the release is Live and the daily audit runs, but the tally row, the twice-correct…"
-    },
-    {
-     "record": 16157,
-     "ticket": 1175,
-     "kind": "incident",
-     "words": "R6: PM task call (1175-261212001244) · task #1175 · 2026-12-12 00:14 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 16151,
-     "ticket": 1181,
-     "kind": "incident",
-     "words": "R6: PM task call (1181-261212001243) · task #1181 · 2026-12-12 00:14 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 16145,
-     "ticket": 1185,
-     "kind": "incident",
-     "words": "R6: PM task call (1185-261212001248) · task #1185 · 2026-12-12 00:14 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 16138,
-     "ticket": 1186,
-     "kind": "incident",
-     "words": "R6: PM task call (1186-261212001122) · task #1186 · 2026-12-12 00:13 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 16126,
-     "ticket": 1174,
-     "kind": "incident",
-     "words": "R6: PM task call (1174-261212001008) · task #1174 · 2026-12-12 00:12 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 16116,
-     "ticket": 996,
-     "kind": "outcome",
-     "words": "Task call 996-261212000514: failed · the machinery: the live site could not be read by the job's live read (3 tries ove…"
-    },
-    {
-     "record": 16115,
-     "ticket": 1183,
-     "kind": "incident",
-     "words": "R6: PM task call (1183-261212001007) · task #1183 · 2026-12-12 00:12 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 16104,
-     "ticket": 1181,
-     "kind": "outcome",
-     "words": "Task call 1181-261212001006: asked · No file needs changing: G23 is already live in `TaskCall.php` (release #520), and …"
-    },
-    {
-     "record": 16101,
-     "ticket": 22,
-     "kind": "outcome",
-     "words": "Task call 22-261212000520: failed · the machinery: the live site could not be read by the job's live read (3 tries over…"
-    },
-    {
-     "record": 16095,
+     "record": 16319,
      "ticket": 1177,
      "kind": "incident",
-     "words": "R6: PM task call (1177-261212001009) · task #1177 · 2026-12-12 00:12 UTC · claim held after the session ended · evidenc…"
+     "words": "0182: ticket #1177 · task #1177 · 2026-12-12 00:40 UTC · A fetched batch answer (Dec 12, 00:34 UTC) not applied: no fil…"
     },
     {
-     "record": 16089,
-     "ticket": 921,
+     "record": 16317,
+     "ticket": 1174,
+     "kind": "incident",
+     "words": "0182: ticket #1174 · task #1174 · 2026-12-12 00:40 UTC · A fetched batch answer (Dec 12, 00:34 UTC) not applied: no fil…"
+    },
+    {
+     "record": 16312,
+     "ticket": 51,
+     "kind": "incident",
+     "words": "0182: PM task call (51-261212003344) · task #51 · 2026-12-12 00:38 UTC · refused the task: held: I built the change and…"
+    },
+    {
+     "record": 16310,
+     "ticket": 51,
+     "kind": "incident",
+     "words": "R6: PM task call (51-261212003344) · task #51 · 2026-12-12 00:38 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 16304,
+     "ticket": 1172,
+     "kind": "incident",
+     "words": "0182: PM task call (1172-261212003502) · task #1172 · 2026-12-12 00:36 UTC · its check failed or it gave no verdict: th…"
+    },
+    {
+     "record": 16303,
+     "ticket": 1172,
      "kind": "outcome",
-     "words": "Task call 921-261212000519: failed · the machinery: the live site could not be read by the job's live read (3 tries ove…"
+     "words": "Task call 1172-261212003502: failed · the job ended (skipped) with no verdict · run: https://github.com/degraffics/trav…"
+    },
+    {
+     "record": 16301,
+     "ticket": 1177,
+     "kind": "incident",
+     "words": "0182: PM task call (1177-261212003506) · task #1177 · 2026-12-12 00:36 UTC · its check failed or it gave no verdict: th…"
+    },
+    {
+     "record": 16300,
+     "ticket": 1177,
+     "kind": "outcome",
+     "words": "Task call 1177-261212003506: failed · the job ended (skipped) with no verdict · run: https://github.com/degraffics/trav…"
+    },
+    {
+     "record": 16298,
+     "ticket": 1178,
+     "kind": "incident",
+     "words": "0182: PM task call (1178-261212003507) · task #1178 · 2026-12-12 00:35 UTC · its check failed or it gave no verdict: th…"
+    },
+    {
+     "record": 16297,
+     "ticket": 1178,
+     "kind": "outcome",
+     "words": "Task call 1178-261212003507: failed · the job ended (skipped) with no verdict · run: https://github.com/degraffics/trav…"
+    },
+    {
+     "record": 16295,
+     "ticket": 1174,
+     "kind": "incident",
+     "words": "0182: PM task call (1174-261212003506) · task #1174 · 2026-12-12 00:35 UTC · its check failed or it gave no verdict: th…"
+    },
+    {
+     "record": 16294,
+     "ticket": 1174,
+     "kind": "outcome",
+     "words": "Task call 1174-261212003506: failed · the job ended (skipped) with no verdict · run: https://github.com/degraffics/trav…"
+    },
+    {
+     "record": 16292,
+     "ticket": 1179,
+     "kind": "incident",
+     "words": "0182: PM task call (1179-261212003507) · task #1179 · 2026-12-12 00:35 UTC · its check failed or it gave no verdict: th…"
+    },
+    {
+     "record": 16291,
+     "ticket": 1179,
+     "kind": "outcome",
+     "words": "Task call 1179-261212003507: failed · the job ended (skipped) with no verdict · run: https://github.com/degraffics/trav…"
+    },
+    {
+     "record": 16276,
+     "ticket": 1177,
+     "kind": "decision",
+     "words": "Draft check: questions — It asks 1 question(s): None. The join and the \"base has, live lacks\" query already keep `b.tbl…"
+    },
+    {
+     "record": 16273,
+     "ticket": 1179,
+     "kind": "decision",
+     "words": "Draft check: questions — FILES names no file with its fingerprint"
+    },
+    {
+     "record": 16270,
+     "ticket": 1174,
+     "kind": "decision",
+     "words": "Draft check: questions — FILES names no file with its fingerprint"
+    },
+    {
+     "record": 16267,
+     "ticket": 1178,
+     "kind": "decision",
+     "words": "Draft check: questions — It asks 1 question(s): Does release #516 match the mirror's sha (011df762...), and does each l…"
     }
    ]
   },
   "proposals": [
-   "call-lost (63): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · no ticket yet",
+   "call-lost (66): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · no ticket yet",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · no ticket yet",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
    "mirror-unreadable (4): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
@@ -19278,13 +19258,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7407,
+   "agent": 7476,
    "escalation": 97,
-   "substitution": 537,
+   "substitution": 538,
    "person": 274,
    "governance": 123
   },
-  "agent_share": 0.921,
+  "agent_share": 0.922,
   "days": [
    {
     "day": "2026-11-29",
@@ -19392,9 +19372,9 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 236,
+    "agent": 305,
     "escalation": 0,
-    "substitution": 0,
+    "substitution": 1,
     "person": 0,
     "governance": 0
    }
@@ -19482,9 +19462,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7044,
+    "agent": 7113,
     "escalation": 46,
-    "substitution": 371,
+    "substitution": 372,
     "person": 115,
     "governance": 63
    },
@@ -20036,14 +20016,21 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 236,
+    "agent": 305,
     "escalation": 0,
-    "substitution": 0,
+    "substitution": 1,
     "person": 0,
     "governance": 0
    }
   ],
   "substitutions": [
+   {
+    "ticket": 51,
+    "at_utc": "2026-12-12T00:33:43Z",
+    "who": "Release & QA Engineering Lead (session_01CXLi5hpXFq68Sq4TkVm1YF)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1136,
     "at_utc": "2026-12-11T22:30:16Z",
@@ -20210,13 +20197,6 @@
     "at_utc": "2026-12-10T23:23:59Z",
     "who": "Session (session_01CXLi5i8AuNyeKBaWHJLqXB)",
     "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 379,
-    "at_utc": "2026-12-10T23:22:22Z",
-    "who": "Session (session_01CXLi5i8AuNyeKBaWHJLqXB)",
-    "step": "answer",
     "role": "Project Manager"
    }
   ]
