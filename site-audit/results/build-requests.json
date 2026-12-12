@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T07:12:09.524Z",
+ "at": "2026-12-12T07:13:25.161Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -64,14 +64,6 @@
    "tier": null,
    "offered_utc": "2026-12-12T07:00:02Z",
    "at_utc": "2026-12-04T16:26:07Z"
-  },
-  {
-   "id": 372,
-   "what": "Staging collation done right: align the compared columns' collation (migration, safe twice) so StagingSync's index is used",
-   "owner": "system · System Architect",
-   "tier": 2,
-   "offered_utc": "2026-12-12T07:00:02Z",
-   "at_utc": "2026-12-04T16:41:39Z"
   },
   {
    "id": 379,
@@ -1543,10 +1535,10 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": null,
    "build_brief": "Task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task\nWhy: W1 run #2148 (2026-11-24): foursquare_bulk failed on one 503 after an hour of loading, loads-reply makes a resent batch harmless (source: scope doc 2026-11-24 · note: Foursquare run #2148 · docs: W1 run #2148: handoffs/control-board-2026-11-24.md, handoffs/loads-reply.md)\nGoal: A batch answered 503 retries after a pause\nIn scope: W1 loads\nDone when: No whole-task failure from one 503",
-   "session": "",
+   "session": "PM task call (10-261212071225)",
    "returned": "Returned to the queue Dec 12, 07:11 UTC: PM task call (10-261212070717) was silent on it.",
    "help": [],
    "lane": "",
@@ -5434,7 +5426,7 @@
    "stage": "implementation",
    "tier": null,
    "build_brief": "StagingSync.php (43 KB) changes in passTable and ensure only.\n1. passTable: the key join already has COLLATE utf8mb4_unicode_ci, but the WHERE 'b.lh <> hashSql(...)' compares stg_base.lh (table collation) with an MD5/CONCAT_WS expression (connection collation): the illegal mix. Write it as b.lh COLLATE utf8mb4_unicode_ci <> (hashSql) COLLATE utf8mb4_unicode_ci. Also COLLATE both sides of 'b.tbl = $tn' in the two queries (the join and the removed-rows query).\n2. ensure: after the CREATE TABLEs, once per realm read information_schema.COLUMNS for string columns of stg_base, stg_changes, stg_conflicts, pub_journal in the staging schema; if any COLLATION_NAME is not utf8mb4_unicode_ci, run ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci (safe twice, no data change); guard with the existing $done flag.\nAnswers to the draft's questions: the existing test is tools/staging-tests/collation.php (a source check, no database); the apply session extends it in place, adding checks for the lh and tbl COLLATE forms and for the ensure guard (information_schema + CONVERT TO), keeping its current checks. No other file; the check covering mixed collations is that test, run on each build. Alarm 2061 clears on the next good nightly run (no site change). Follow-up: other StagingSync comparisons of stg_* columns with live expressions, if any fail, get their own ticket.",
-   "session": "PM task call (367-261212070724)",
+   "session": "",
    "returned": "Returned to the queue Dec 12, 04:48 UTC: PM task call (367-261212044505) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -5493,9 +5485,9 @@
    "why": "#367's Tier 4 (Release & QA bootstrap batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J): FAIL, because #433's partial COLLATE fixes the error but defeats the index. #433 stays live since the old code failed nightly. Fix: one collation on both sides (utf8mb4_unicode_ci) by a migration safe to run twice, guarded through information_schema (R34), then drop the per-query COLLATE.",
    "source": "",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "staging-collation-372.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "StagingSync::ensure: create stg_base with k VARCHAR(191) COLLATE utf8mb4_unicode_ci; for an existing table read k's COLLATION_NAME from information_schema.COLUMNS (each realm's staging DB) and run ALTER ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci only when it differs (safe twice; no IF NOT EXISTS in ALTER, no DELIMITER, R34). Extend the existing table-loop ALTER at ~l.74 in place; do not drop it.\nStagingSync::passTable (~l.613, 621): the live code wraps b.k in CONVERT(b.k USING utf8mb4) COLLATE ..., which blocks the (tbl,k) PK; use the bare indexed b.k (and b.tbl) on one side and put the single CONVERT/COLLATE utf8mb4_unicode_ci on the keySql() expression side only (keeps error 1253 safe per the l.608 comment). Draft r3's OLD text no longer matches live: re-read the mirror first.\nMigration 2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE on DATABASE(); skips if stg_base absent or k already unicode_ci. ensure() is the authority per realm DB (answers draft Q2).\nTest: apply session extends tools/staging-tests/collation.php: run migration twice (second a no-op), EXPLAIN of both passTable queries shows key PRIMARY. The EXPLAIN needs a staging DB, so it runs there; the draft only asserts the SQL text has no COLLATE/CONVERT on b.k. Follow-up: none.",
    "session": "",
@@ -19188,8 +19180,20 @@
    }
   ],
   "untyped": {
-   "count": 1131,
+   "count": 1133,
    "last_day": [
+    {
+     "record": 16892,
+     "ticket": 10,
+     "kind": "incident",
+     "words": "0182: PM task call (10-261212070717) · task #10 · 2026-12-12 07:12 UTC · its check failed or it gave no verdict: retry …"
+    },
+    {
+     "record": 16891,
+     "ticket": 10,
+     "kind": "outcome",
+     "words": "Task call 10-261212070717: failed · retry code and tests pass, but no live release or live load run shows it; not confi…"
+    },
     {
      "record": 16884,
      "ticket": 370,
@@ -19297,18 +19301,6 @@
      "ticket": 1162,
      "kind": "incident",
      "words": "0182: ticket #1162 · task #1162 · 2026-12-12 07:00 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16798,
-     "ticket": 1159,
-     "kind": "incident",
-     "words": "0182: ticket #1159 · task #1159 · 2026-12-12 07:00 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 16797,
-     "ticket": 1152,
-     "kind": "incident",
-     "words": "0182: ticket #1152 · task #1152 · 2026-12-12 06:55 UTC · No activity for 13.6 hours at Planning (Priority 4: its stall …"
     }
    ]
   },
@@ -19336,7 +19328,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7723,
+   "agent": 7734,
    "escalation": 97,
    "substitution": 586,
    "person": 290,
@@ -19450,7 +19442,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 552,
+    "agent": 563,
     "escalation": 0,
     "substitution": 49,
     "person": 16,
@@ -19540,7 +19532,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7360,
+    "agent": 7371,
     "escalation": 46,
     "substitution": 407,
     "person": 129,
@@ -20094,7 +20086,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 552,
+    "agent": 563,
     "escalation": 0,
     "substitution": 36,
     "person": 14,
