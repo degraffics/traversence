@@ -9002,6 +9002,17 @@
    "build_brief": "Code half is live (deliveries/vendor-default-category-21.json: VendorBills::toQuickBooks calls VendorDefaultAccount::vendorAccount first, then the 'Vendor bills post to' setting; createBill gets the chosen account). Left: the sandbox confirmation.\napp/lib/VendorDefaultAccount.php::vendorAccount \u2014 keep the read; once the sandbox Vendor read shows which field exists (Vendor has no documented default-expense field in the QBO API; ExpenseAccountRef/DefaultExpenseAccountRef are guesses), cut FIELDS to the confirmed one, or if none exists return null always and say so in the docblock.\nAdd beside it a new function fieldsSeen(PDO,string): lists the top-level keys of the sandbox Vendor read (names only, no vendor data), so the confirmation is a real read, run only under QuickBooksPay::withEnv sandbox; no money moves (R29).\nFollow-up, not in scope: recording the answer in handoffs/order-management-m1b.md 'Open items after M1b' and the delivery record (repo docs, written by the apply/PM session, not the site zip).\nTests: the apply session adds a tools/ test (mock env returns the mock account; unknown or inactive vendor returns null; FIELDS holds only the confirmed field; fieldsSeen returns key names only) and runs the existing vendor-default-category-21 tests.",
    "n": 9970,
    "at": "2026-12-12T00:16:18Z"
+  },
+  {
+   "session": "PM task call (1185-261212001506)",
+   "id": 1185,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/VendorDefaultAccount.php",
+    "role": "PM task call"
+   },
+   "n": 9971,
+   "at": "2026-12-12T00:16:20Z"
   }
  ],
  "last_n": 9490
