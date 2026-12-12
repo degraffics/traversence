@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T20:24:55.049Z",
+ "at": "2026-12-12T20:35:32.001Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -5105,7 +5105,7 @@
    "owner": "system · System Architect",
    "release": "scoped-pass-372-r2.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "StagingSync::ensure: create stg_base with k VARCHAR(191) COLLATE utf8mb4_unicode_ci; for an existing table read k's COLLATION_NAME from information_schema.COLUMNS (each realm's staging DB) and run ALTER ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci only when it differs (safe twice; no IF NOT EXISTS in ALTER, no DELIMITER, R34). Extend the existing table-loop ALTER at ~l.74 in place; do not drop it.\nStagingSync::passTable (~l.613, 621): the live code wraps b.k in CONVERT(b.k USING utf8mb4) COLLATE ..., which blocks the (tbl,k) PK; use the bare indexed b.k (and b.tbl) on one side and put the single CONVERT/COLLATE utf8mb4_unicode_ci on the keySql() expression side only (keeps error 1253 safe per the l.608 comment). Draft r3's OLD text no longer matches live: re-read the mirror first.\nMigration 2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE on DATABASE(); skips if stg_base absent or k already unicode_ci. ensure() is the authority per realm DB (answers draft Q2).\nTest: apply session extends tools/staging-tests/collation.php: run migration twice (second a no-op), EXPLAIN of both passTable queries shows key PRIMARY. The EXPLAIN needs a staging DB, so it runs there; the draft only asserts the SQL text has no COLLATE/CONVERT on b.k. Follow-up: none.",
    "session": "",
@@ -8280,7 +8280,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 15 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 12, 7:43 PM UTC · last started Dec 12, 7:28 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4211. Opened by the system; it clos",
+   "why": "It stays down: open since Dec 12, 20:25 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads is late (due Dec 12, 8:19 PM UTC · last started Dec 12, 8:04 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4216. Opened by the system; it",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8315,7 +8315,7 @@
    "item": "Alarm: Guides on demand (job) keeps flapping",
    "what": "Alarm: Guides on demand (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 20:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guides on demand is late (due Dec 12, 8:06 PM UTC · last started Dec 12, 8:01 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4212. Opened by the system; it closes",
+   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guides on demand is late (due Dec 12, 8:06 PM UTC · last started Dec 12, 8:01 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4212. Opened by the system; it closes by i",
    "source": "The system: an alarm (joblate:guide_ondemand_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11665,43 +11665,6 @@
    "late": true
   },
   {
-   "id": 1170,
-   "at_utc": "2026-12-11T20:30:04Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Suggested journeys (job) keeps flapping",
-   "what": "Alarm: Suggested journeys (job) keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Suggested journeys is late (due Dec 12, 4:17 AM UTC · last started Dec 12, 3:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4092. Opened by the sys",
-   "source": "The system: an alarm (joblate:journeys_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "Returned to the queue Dec 12, 00:08 UTC: PM task call (1170-261212000601) was silent on it.",
-   "help": [
-    "Help request: task call 1170-261212000601 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1170 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "late": false
-  },
-  {
    "id": 1173,
    "at_utc": "2026-12-11T22:30:17Z",
    "gauge": "area:control-board",
@@ -12459,7 +12422,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 420 overlapping job run(s), 8 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the w",
+   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 447 overlapping job run(s), 8 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the w",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · System Architect",
    "release": "",
@@ -12657,7 +12620,7 @@
    "item": "Alarm: Pulse: follow-ups keeps flapping",
    "what": "Alarm: Pulse: follow-ups keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 20:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pulse: follow-ups is late (due Dec 12, 8:10 PM UTC · last started Dec 12, 8:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4214. Opened by the system; it close",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pulse: follow-ups is late (due Dec 12, 8:10 PM UTC · last started Dec 12, 8:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4214. Opened by the system; it closes by i",
    "source": "The system: an alarm (joblate:pulse_followup)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12814,7 +12777,7 @@
    "item": "Alarm: Files to the file store keeps flapping",
    "what": "Alarm: Files to the file store keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 20:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Files to the file store is late (due Dec 12, 8:10 PM UTC · last started Dec 12, 8:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4213. Opened by the system; it",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Files to the file store is late (due Dec 12, 8:10 PM UTC · last started Dec 12, 8:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4213. Opened by the system; it close",
    "source": "The system: an alarm (joblate:files_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12849,7 +12812,7 @@
    "item": "Alarm: Takedowns and the guide audit keeps flapping",
    "what": "Alarm: Takedowns and the guide audit keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 20:20 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Takedowns and the guide audit is late (due Dec 12, 8:10 PM UTC · last started Dec 12, 8:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4215. Opened by the syst",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Takedowns and the guide audit is late (due Dec 12, 8:10 PM UTC · last started Dec 12, 8:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4215. Opened by the system; it",
    "source": "The system: an alarm (joblate:takedowns_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12984,9 +12947,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Cause (live mirror, #367 records n 10493-10496): #367's verify judged a Done when whose last part (clean nightly run, alarm 2061 clearing) needs staging_night_tick to run after Live. The verify said 'not shown, needs the next nightly pass' and failed; onVerifyFailed turned that into a rework apply, the apply had nothing to build, and verify/apply repeated at one stage until FlowGuard::loop tripped (guard:t:367, lifted by sweep 19:06 UTC). verifyEarly only catches a call that began before the byte check or a recurring period (recurringWait), not a verdict 'not shown: needs event X'. Changes: TaskCall::verifyEarly also returns a reason when the call's failure detail says a part is 'not shown' and names a due event that has not yet run after Live (Scheduler::JOBS job's last run vs liveAt), so the call is early (no rework, uncounted); TaskCall::onVerifyFailed refuses the rework when every unmet part is 'not shown' (nothing for an apply to build) and records a wait on that job via verifyWait/jobWait instead; TaskCall::verifyWait reads that wait so the verify starts on the job's run event; FlowGuard::loop does not count verify calls recorded as early/waiting (VERIFY_EARLY). Test (apply session adds, tools/guard-tests/test_verify_not_shown_loop.php): a verify outcome 'not shown, needs next nightly pass' on a Confirmation ticket makes no rework and no count, six such calls never trip guard:t:, and it fails on the old code; existing test_guard_sweep_r8, test_kind_norms stay green. Follow-up not in scope: the 'help plan' wording of verify's 'not shown' result in the call brief (TaskCall.php:1704).",
    "session": "",
-   "returned": "",
+   "returned": "Returned to the queue Dec 12, 20:27 UTC: PM task call (1240-261212202508) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -12996,6 +12959,37 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-12T20:21:35Z",
+   "brief_to": "build",
+   "fence": "backend",
+   "late": false
+  },
+  {
+   "id": 1241,
+   "at_utc": "2026-12-12T20:35:11Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Tier 4 review of task #1216: Alarm: Bluehost stays down",
+   "what": "Tier 4 review of task #1216: Alarm: Bluehost stays down",
+   "was": "task",
+   "why": "Tier 4 review (decisions/0180 §4) of task #1216: data, by the Chief Information Officer with the Chief Technology Officer. Its 5 checks are in the logbook under this ticket's number (run #3657).",
+   "source": "the CIO (Tier 4 review of task #1216)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
    "late": false
   }
  ],
@@ -13303,6 +13297,11 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 1240,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Database::t (app/lib/Database.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draft-gu…"
+   },
+   {
     "ticket": 1226,
     "type": "",
     "why": "Draft check: questions — FILES names no file with its fingerprint"
@@ -13396,16 +13395,17 @@
     "ticket": 374,
     "type": "",
     "why": "Draft check: stale — The ticket is no longer open at Building (stage implementation)."
-   },
-   {
-    "ticket": 13,
-    "type": "",
-    "why": "Draft check: stale — The ticket is no longer open at Building (stage implementation)."
    }
   ],
   "untyped": {
-   "count": 511,
+   "count": 510,
    "last_day": [
+    {
+     "record": 18410,
+     "ticket": 1240,
+     "kind": "incident",
+     "words": "R6: PM task call (1240-261212202508) · task #1240 · 2026-12-12 20:27 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 18378,
      "ticket": 367,
@@ -13519,12 +13519,6 @@
      "ticket": 1226,
      "kind": "incident",
      "words": "R6: PM task call (1226-261212195720) · task #1226 · 2026-12-12 19:59 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18245,
-     "ticket": 1215,
-     "kind": "incident",
-     "words": "R6: PM task call (1215-261212195509) · task #1215 · 2026-12-12 19:57 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -13554,8 +13548,8 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8613,
-   "escalation": 106,
+   "agent": 8630,
+   "escalation": 108,
    "substitution": 628,
    "person": 321,
    "governance": 146
@@ -13668,8 +13662,8 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1442,
-    "escalation": 9,
+    "agent": 1459,
+    "escalation": 11,
     "substitution": 91,
     "person": 47,
     "governance": 23
@@ -13702,7 +13696,7 @@
    },
    {
     "role": "Chief Information Officer",
-    "agent": 11,
+    "agent": 12,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13766,8 +13760,8 @@
    },
    {
     "role": "Project Manager",
-    "agent": 8020,
-    "escalation": 50,
+    "agent": 8036,
+    "escalation": 51,
     "substitution": 443,
     "person": 158,
     "governance": 86
@@ -13775,7 +13769,7 @@
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
-    "escalation": 18,
+    "escalation": 19,
     "substitution": 65,
     "person": 23,
     "governance": 21
@@ -14319,6 +14313,15 @@
    },
    {
     "day": "2026-12-12",
+    "role": "Chief Information Officer",
+    "agent": 1,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-12",
     "role": "Customer Service Manager",
     "agent": 0,
     "escalation": 1,
@@ -14338,8 +14341,8 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 1212,
-    "escalation": 4,
+    "agent": 1228,
+    "escalation": 5,
     "substitution": 72,
     "person": 43,
     "governance": 23
@@ -14348,7 +14351,7 @@
     "day": "2026-12-12",
     "role": "Release & QA Engineering Lead",
     "agent": 0,
-    "escalation": 1,
+    "escalation": 2,
     "substitution": 11,
     "person": 3,
     "governance": 0
