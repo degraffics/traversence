@@ -43,7 +43,9 @@ class FakeGH:
 
     def pr(self, n):
         w, ok = self._try(); shutil.rmtree(w)
-        head = sh(self.origin, 'git', 'rev-parse', 'refs/heads/' + self.branch)
+        # --git-dir, never a bare repo found from its folder: git 2.56 on pm-task.yml's runner refuses that (safe.bareRepository=explicit),
+        # which failed the chain test's 'landed' step inside call 51-261212003344 (#1136 r6)
+        head = sh(self.tmp if hasattr(self, 'tmp') else os.path.dirname(self.origin), 'git', '--git-dir=' + self.origin, 'rev-parse', 'refs/heads/' + self.branch)
         return {'state': 'closed' if self.merged else 'open', 'merged': self.merged, 'mergeable': ok, 'head': {'sha': head}}
 
     def merge(self, n, sha):
