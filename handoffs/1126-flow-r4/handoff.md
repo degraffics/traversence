@@ -60,3 +60,17 @@ Release record: move 10437.
   - Its Done when was updated to 0183's items (moves 10424–10426).
   - The session took the ticket so agent calls don't run on it.
   - The cause (a named release going live moves its ticket, with no notion of later releases) is still open: r5 or a ticket.
+
+## r4b (13:10 UTC), and the next session's first steps
+- Release #578 (flow-r4) withdrew itself on staging: its migration ran on the main database, where `ai_jobs` doesn't exist
+  (`Database::t` puts it in another). It was resent as `flow-r4b-1126.zip` (PR #2309, `2ad086a`) without the migration: `AiClient::hasCached`
+  adds `tokens_cached` itself, in `ai_jobs`' own database.
+- In the same PR, `tools/pm-task/outcome.py evidence()` makes an apply that runs out of turns, or ends with no RESULT line, done when its
+  zip reached releases/inbox on main. Cause: #1200's apply 1200-261212125405 (move 10442) was judged failed after building and landing.
+- This session handed off at its context limit with r4b on its way to staging, not yet live. The next session:
+  1. follows `flow-r4b-1126` to Live and the byte check, and runs `checkout.py release-live`;
+  2. records the result on #1126 and sends the CEO one line;
+  3. if #1126 moves to Confirmation on r4b's live, sets it back to Building (incident, as move 10417);
+  4. then builds r5 per the list above, in a fresh session.
+- **What the system learned:** a migration for a table must find the table's database first (R34; `DataMove::GROUPS` and
+  `Database::t`). The chain test's single database hid it, so a release's checks on staging were the first to run it there.
