@@ -40,5 +40,9 @@ try: crawler.load_batch(p); raised = None
 except RuntimeError as e: raised = e
 check("a 406 isn't retried", raised is not None and len(calls) == 1 and not sleeps)
 
+calls.clear(); sleeps.clear()
+import inspect
+check("the done marker goes through load_batch too", 'load_batch({"dataset": dataset, "release": release, "key": t["key"], "done": True})' in inspect.getsource(crawler.open_load))
+
 print(f"\n{'all passed' if not fails else str(fails) + ' failed'}")
 sys.exit(1 if fails else 0)
