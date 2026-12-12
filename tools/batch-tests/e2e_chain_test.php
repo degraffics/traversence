@@ -31,6 +31,9 @@
 //   Chain r14:   calls keep flowing at Building: a ticket's own earlier call's claim and a withdrawn release's claim hold nothing (#698,
 //                #222, #370); a failed verify's rework stays the rework on every apply (#367, #372); a workers/ landing is evidence (#10);
 //                a failed verify never closes the ticket in its own move, and #13 is reopened on its release (#13); a changed wait is said.
+//   Chain r15:   a help request no role answers holds no call the machinery stopped: an apply refused at send for held files (#222, #51) or
+//                one that found its draft stale (#379) is not counted and starts again (or is redrafted); the drain answers such requests left on
+//                live; send.py in a PM task job knows its call's name, so its ticket's earlier call's claim never blocks it (#222).
 //   Chain r12:   a failed verify the live release already met is answered by a test landed on main (#370, #372); send.py takes a rework
 //                past a withdrawn release (#222), a stage main's list hasn't caught up with (#367) and a mirror edited in place (#13).
 //   Publish r8b: a passing review recorded in a web request with no staff session (TaskCall::onRecord) publishes as the system, the
@@ -580,6 +583,52 @@ TaskCall::$claims = $cl; $setFile([]);
 // and #698's 698-261212070720 were refused at 07:09 UTC on their earlier calls' claims after r14 started them)
 exec('cd ' . escapeshellarg(dirname(__DIR__) . '/page-audit') . ' && python3 -m pytest -q test_r14_claims.py 2>&1', $o14, $rc14);
 $t('chain r14', '#222, #698: send.py\'s check-out takes a ticket\'s claim over from its own earlier call, and a withdrawn release\'s claim holds nothing', $rc14 === 0, implode("\n", array_slice($o14, -4)));
+
+// ---------------------------------------------------------------- chain r15: no call started after 07:39 UTC (#1136 r15, 2026-12-12 07:09-08:05 UTC)
+// From live's records: every Building proving ticket's last call ended on a help request no role answers, and each later start said "waiting on
+// the Project Manager's help request". Three of them were the machinery's, read as the ticket's failure: #222's call 222-261212071849 ("send.py
+// blocked the send. … is checked out by an earlier call on this ticket"), #51's 51-261212070725 ("send.py BLOCK \"another session's zip, not live
+// yet, has the same files\""), and #379's 379-261212070728 ("draft is stale: … live fingerprint d788… ≠ draft's 6ec4…"). And send.py in the PM
+// task job knew no session name (no --session, no CLAUDE_CODE_REMOTE_SESSION_ID), so the ticket's own earlier call's claim blocked #222's send.
+$setFile([]); TaskCall::$claims = fn () => null;
+$runApply = function (int $x) use ($pdo, &$sent, $row, $callOf) { $sent = []; $w = TaskCall::onReady($pdo, $row($x)); return [$w, $callOf($x, 'apply')]; };
+// (a) #222 and (b) #51: an apply refused at send for held files: the machinery's, no help request, nothing counted, and the apply starts again
+$a21 = $mk('E2E r15 #222: its send refused on its own earlier call\'s claim'); $a22 = $mk('E2E r15 #51: its send refused on another release in flight'); $setFile([$a21, $a22]);
+[$w21, $c21] = $runApply($a21); $sent = [];
+$end($a21, $c21[0] ?? [], 'refused', 'held: send.py blocked the send. `website/api/auth/email/revert.php` is checked out by an earlier call on this ticket (222-261212044305, zip `email-revert-forced-reset-222-2.zip`) and isn\'t live yet. (cost $0.27)');
+$c21b = $callOf($a21, 'apply');
+[$w22, $c22] = $runApply($a22); $sent = [];
+$end($a22, $c22[0] ?? [], 'refused', 'held: send.py BLOCK "another session\'s zip, not live yet, has the same files": r374 (origin/claude/374-tier4-ticket-tier) holds app/lib/Releases.php. Nothing was sent. (cost $0.31)');
+$c22b = $callOf($a22, 'apply');
+$t('chain r15', '#222, #51: an apply refused at send only for held files is the machinery\'s: no help request, not counted, and its apply starts again', count($c21) === 1 && count($c22) === 1 && $helpOpen($a21) === 0 && $helpOpen($a22) === 0 && TaskCall::failures($pdo, $a21) === 0 && TaskCall::failures($pdo, $a22) === 0 && count($c21b) === 1 && count($c22b) === 1, [$w21, $w22, $helpOpen($a21), $helpOpen($a22), TaskCall::failures($pdo, $a21), $kinds()]);
+// (c) #379: an apply that found its draft stale ("… ≠ …") is redrafted, never a failure or a help request
+$a23 = $mk('E2E r15 #379: its draft went stale before the apply'); $setFile([$a23]);
+[$w23, $c23] = $runApply($a23); $sent = [];
+$end($a23, $c23[0] ?? [], 'failed', 'draft is stale: app/lib/Releases.php live fingerprint d78812915c5e3ec2 ≠ draft\'s 6ec4da66068da58e; nothing written or sent (no PR), needs a redraft on the live copy. (cost $0.08)');
+$t('chain r15', '#379: an apply that found its draft stale (live fingerprint ≠ the draft\'s) is redrafted on the live copy: no help request, nothing counted', count($c23) === 1 && $helpOpen($a23) === 0 && TaskCall::failures($pdo, $a23) === 0, [$w23, $helpOpen($a23), TaskCall::failures($pdo, $a23)]);
+// (d) #222, #51, #379 as live has them now: the call's outcome read as a failure, its incident untyped, its help request open, the ticket idle.
+// The drain answers each by code, the incident typed the machinery's, and the ticket's next call starts (or its redraft).
+$now15 = function (string $what, string $line, string $status) use ($pdo, $mk, $pm) {
+    $x = $mk($what); $call = $x . '-' . gmdate('ymdHis', time() - 3600); $as = TaskCall::AS_PREFIX . $call . ')';
+    $i = function (string $who, string $kind, string $body, array $more = []) use ($pdo, $x) { $pdo->prepare("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body, rule, who_ref) VALUES (?, UTC_TIMESTAMP() - INTERVAL 50 MINUTE, ?, '', ?, ?, ?, ?)")->execute([$x, $who, $kind, $body, $more[0] ?? '', $more[1] ?? '']); };
+    $i($pm, 'decision', 'Called a task session (apply, call ' . $call . '): repository_dispatch pm-task; limits 40 turns, 45 minutes, $7.50 (decisions/0182 §2).');
+    $i($as, 'outcome', 'Task call ' . $call . ': ' . $status . ' · ' . $line);
+    $i('system · the queue', 'incident', '0182: ' . $as . ' · task #' . $x . ' · its check failed: ' . $line, [TaskCall::RULE, $as]);
+    $i($pm, 'question', 'Help request: task call ' . $call . ' ended (' . $status . ') and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.');
+    return $x;
+};
+$a24 = $now15('E2E r15 #222 now', 'held: send.py blocked the send. `website/api/auth/email/revert.php` is checked out by an earlier call on this ticket (222-261212044305) and isn\'t live yet.', 'refused');
+$a25 = $now15('E2E r15 #51 now', 'held: send.py BLOCK "another session\'s zip, not live yet, has the same files": r374 holds app/lib/Releases.php.', 'refused');
+$a26 = $now15('E2E r15 #379 now', 'draft is stale: app/lib/Releases.php live fingerprint d78812915c5e3ec2 ≠ draft\'s 6ec4da66068da58e; nothing written or sent.', 'failed');
+$a27 = $now15('E2E r15: a real failure still waits', 'Foo::A still reads 1 after the apply; its test fails.', 'failed');
+$setFile([$a24, $a25, $a26, $a27]);
+$w24 = TaskCall::onReady($pdo, $row($a24));
+$sent = []; $dr24 = QueueDispatch::drain($pdo);
+$t('chain r15', '#222, #51, #379 now: the drain answers by code a help request a held send or a stale draft left, nothing counted; #222\'s and #51\'s apply starts, #379 is redrafted; a real failure still waits on its help request', str_contains($w24, 'help request') && $helpOpen($a24) === 0 && $helpOpen($a25) === 0 && $helpOpen($a26) === 0 && $helpOpen($a27) === 1 && count($callOf($a24, 'apply')) === 1 && count($callOf($a25, 'apply')) === 1 && $callOf($a27, 'apply') === [] && TaskCall::failures($pdo, $a24) === 0 && TaskCall::failures($pdo, $a26) === 0, [$w24, $dr24, $helpOpen($a24), $helpOpen($a25), $helpOpen($a26), $helpOpen($a27), $kinds()]);
+TaskCall::$claims = $cl; $setFile([]);
+// (e) send.py in the PM task job: the call's own name (QUEUE_AS, as pm-task.yml sets it) is its session, so its ticket's earlier call's claim never blocks it
+exec('cd ' . escapeshellarg(dirname(__DIR__) . '/page-audit') . ' && python3 -m pytest -q test_r15_sends.py 2>&1', $o15, $rc15);
+$t('chain r15', '#222: send.py in a PM task job knows the call\'s name (QUEUE_AS), so the earlier call\'s claim on its own ticket never blocks its send', $rc15 === 0, implode("\n", array_slice($o15, -4)));
 
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
 echo "\ne2e chain: " . count(array_filter($steps)) . '/' . count($steps) . " steps pass, $fail check" . ($fail === 1 ? '' : 's') . " failed\n";

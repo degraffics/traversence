@@ -54,7 +54,9 @@ def parse(s):
     return datetime.datetime.strptime(s, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc)
 
 def my_session(given=None):
-    s = given or os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID') or os.environ.get('CHECKOUT_SESSION') or ''
+    # #1136 r15: in a PM task job (pm-task.yml) the call's own name is QUEUE_AS ("PM task call (<id>-<12 digits>)"): with no --session and no
+    # remote session id, send.py knew no session, so #222's call 222-261212071849 was refused at 07:21 UTC on its own ticket's earlier claim
+    s = given or os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID') or os.environ.get('CHECKOUT_SESSION') or os.environ.get('QUEUE_AS') or ''
     return 'session_' + s[4:] if s.startswith('cse_') else s
 
 
