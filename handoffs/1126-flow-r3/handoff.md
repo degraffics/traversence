@@ -69,6 +69,16 @@ that release was live. The release is sent as `flow-r3-1126.zip` (`build/`). It 
 - **Also, from the Founder:**
   - when plan usage is out, code-only steps keep moving (a chain case);
   - Delayed and Escalated are conditions, separate from priority and stage, with each priority×stage's expected time (move 10384).
+- **The CEO's scope note (12:07–12:10 UTC).**
+  - Each ticket has three separate fields:
+    - priority: Critical, Urgent, Due or Routine;
+    - stage: Plan, Build, Implement, Confirm or Done;
+    - condition: Moving; Delayed, with its reason (capacity, a claim or a named event); or Escalated.
+  - Each priority×stage gets an expected time. It is seeded from 0183's table, then replaced by measured norms.
+  - Each condition gets its entry trigger, its exit event and its expected duration.
+  - All of it is shown on Operations. A breach is a guard-rail trip to its lane (`FlowGuard::trip`).
+  - This is code only. The 0183 map is written by the ADR manager on #1199: read 0183 as that session updates it. It fits r4 (e)'s
+    stage timing.
 
 ## What the system learned
 - **A guard on "repeated failure of a kind" must leave out a verify's verdict.** A failed verify is how Confirm sends work back to
