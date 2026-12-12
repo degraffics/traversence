@@ -2,71 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/admin/control-console.php",
-   "functions": [
-    "tv_cb_deliver",
-    "tv_cb_gauge_card"
-   ],
-   "kind": "change",
-   "session": "698-261212052648",
-   "why": "release gauges-last-good-698.zip",
-   "since": "2026-12-12T05:30:21Z",
-   "expires": "2026-12-12T09:30:21Z",
-   "release": "gauges-last-good-698.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/ControlGauges.php",
-   "functions": [
-    "development",
-    "source"
-   ],
-   "kind": "change",
-   "session": "698-261212052648",
-   "why": "release gauges-last-good-698.zip",
-   "since": "2026-12-12T05:30:21Z",
-   "expires": "2026-12-12T09:30:21Z",
-   "release": "gauges-last-good-698.zip",
-   "callers": {
-    "development": [
-     "app/admin/control-console.php"
-    ],
-    "source": [
-     "app/admin/control-console.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/TaskCall.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iRQV1dp6REECsZrDb",
-   "why": "#1136 \u00b7 #1136 r15b: helpSweep reads every open help request",
-   "since": "2026-12-12T08:22:33Z",
-   "expires": "2026-12-12T12:57:29Z",
-   "release": "chain-r15b-1136.zip",
-   "callers": {
-    "helpSweep": [
-     "app/lib/QueueDispatch.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/DraftCheck.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iRQV1dp6REECsZrDb",
-   "why": "#1136 \u00b7 #1136 r15: help requests on machinery failures answered by code; stale-at-apply wording",
-   "since": "2026-12-12T08:22:33Z",
-   "expires": "2026-12-12T12:26:12Z",
-   "release": "chain-r15-1136.zip",
-   "callers": {
-    "staleAtApply": [
-     "app/lib/TaskCall.php"
-    ]
-   }
-  },
-  {
    "path": "app/lib/QueueDispatch.php",
    "functions": [],
    "kind": "change",
@@ -86,41 +21,6 @@
    "since": "2026-12-12T08:23:13Z",
    "expires": "2026-12-12T12:23:13Z",
    "release": "",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/Corrections.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iRQV1dp6REECsZrDb",
-   "why": "release chain-r15-1136.zip",
-   "since": "2026-12-12T08:26:12Z",
-   "expires": "2026-12-12T12:26:12Z",
-   "release": "chain-r15-1136.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/QueueDispatch.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iRQV1dp6REECsZrDb",
-   "why": "release chain-r15-1136.zip",
-   "since": "2026-12-12T08:26:12Z",
-   "expires": "2026-12-12T12:26:12Z",
-   "release": "chain-r15-1136.zip",
-   "callers": {}
-  },
-  {
-   "path": "website/api/auth/email/revert.php",
-   "functions": [
-    "(top)"
-   ],
-   "kind": "change",
-   "session": "PM task call (222-261212090502)",
-   "why": "release fix-222-revert-reset.zip",
-   "since": "2026-12-12T09:06:42Z",
-   "expires": "2026-12-12T13:06:42Z",
-   "release": "fix-222-revert-reset.zip",
    "callers": {}
   },
   {
@@ -213,6 +113,43 @@
   }
  ],
  "lapsed": [
+  {
+   "path": "app/admin/control-console.php",
+   "functions": [
+    "tv_cb_deliver",
+    "tv_cb_gauge_card"
+   ],
+   "kind": "change",
+   "session": "698-261212052648",
+   "why": "release gauges-last-good-698.zip",
+   "since": "2026-12-12T05:30:21Z",
+   "expires": "2026-12-12T09:30:21Z",
+   "release": "gauges-last-good-698.zip",
+   "callers": {},
+   "lapsed": "2026-12-12T09:44:28Z"
+  },
+  {
+   "path": "app/lib/ControlGauges.php",
+   "functions": [
+    "development",
+    "source"
+   ],
+   "kind": "change",
+   "session": "698-261212052648",
+   "why": "release gauges-last-good-698.zip",
+   "since": "2026-12-12T05:30:21Z",
+   "expires": "2026-12-12T09:30:21Z",
+   "release": "gauges-last-good-698.zip",
+   "callers": {
+    "development": [
+     "app/admin/control-console.php"
+    ],
+    "source": [
+     "app/admin/control-console.php"
+    ]
+   },
+   "lapsed": "2026-12-12T09:44:28Z"
+  },
   {
    "path": "website/api/auth/email/revert.php",
    "functions": [
@@ -834,30 +771,6 @@
   },
   {
    "path": "app/lib/upload-targets.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5kGBAiRVN1Npcrx16u",
-   "why": "release company-identity-2.zip",
-   "since": "2026-12-03T21:58:37Z",
-   "expires": "2026-12-04T02:00:27Z",
-   "release": "company-identity-2.zip",
-   "callers": {},
-   "lapsed": "2026-12-04T02:05:54Z"
-  },
-  {
-   "path": "app/lib/CompanyIdentity.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5kGBAiRVN1Npcrx16u",
-   "why": "release company-identity-2.zip",
-   "since": "2026-12-03T21:58:37Z",
-   "expires": "2026-12-04T02:00:27Z",
-   "release": "company-identity-2.zip",
-   "callers": {},
-   "lapsed": "2026-12-04T02:05:54Z"
-  },
-  {
-   "path": "app/lib/staging-tables.php",
    "functions": [],
    "kind": "add",
    "session": "session_01CXLi5kGBAiRVN1Npcrx16u",
