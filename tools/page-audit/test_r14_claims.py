@@ -35,3 +35,16 @@ def test_withdrawn_release_claim_never_clashes():
     d = _d({'path': 'app/admin/control-console.php', 'functions': ['tv_cb_deliver'], 'session': '698-261212052648', 'why': 'release gauges-last-good-698.zip', 'release': 'gauges-last-good-698.zip'})
     assert checkout.clashes(d, '370-261212070721', 'app/admin/control-console.php', ['tv_cb_deliver'], docs=_docs(['gauges-last-good-698.zip'])) == []
     assert checkout.clashes(d, '370-261212070721', 'app/admin/control-console.php', ['tv_cb_deliver'], docs=_docs()) != []
+
+
+def test_replaced_release_claim_never_clashes():
+    """#1126 (2026-12-12): a resend naming an in-flight release's zip under "replaces" isn't refused by that release's claim (#571)."""
+    import zipfile
+    d = _d({'path': 'app/lib/Releases.php', 'functions': ['can'], 'session': '379-261212103409', 'why': 'release access-cron-379.zip', 'release': 'access-cron-379.zip'})
+    z = os.path.join(tempfile.mkdtemp(), 'access-cron-379-b.zip')
+    with zipfile.ZipFile(z, 'w') as f:
+        f.writestr('release.json', json.dumps({'ticket': 379, 'replaces': ['access-cron-379.zip', 571]}))
+    assert checkout.replaced_names(z) == {'access-cron-379.zip'}
+    assert checkout.clashes(d, 'session_x', 'app/lib/Releases.php', ['can'], docs=_docs(), replaces=checkout.replaced_names(z)) == []
+    assert checkout.clashes(d, 'session_x', 'app/lib/Releases.php', ['can'], docs=_docs()) != []
+    assert checkout.clashes(d, 'session_x', 'app/lib/Releases.php', ['can'], docs=_docs(), replaces={'other.zip'}) != []
