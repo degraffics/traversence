@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T12:40:11.085Z",
+ "at": "2026-12-12T12:50:27.657Z",
  "ready_to_run": [
   {
    "id": 1200,
@@ -14,7 +14,7 @@
    "what": "M3's first fix: the order tests green again",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T11:45:01Z",
+   "offered_utc": "2026-12-12T12:50:02Z",
    "at_utc": "2026-11-25T01:18:19Z"
   },
   {
@@ -46,7 +46,7 @@
    "what": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T11:45:01Z",
+   "offered_utc": "2026-12-12T12:50:02Z",
    "at_utc": "2026-12-03T20:00:05Z"
   },
   {
@@ -2090,7 +2090,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T11:45:01Z",
+   "offered_utc": "2026-12-12T12:50:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -4553,7 +4553,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T11:45:01Z",
+   "offered_utc": "2026-12-12T12:50:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5179,7 +5179,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "Audit: scheduled jobs (Scheduler::JOBS/AUTO) reach Access::can() through Releases::can (StagingPublish publish/rollback, staging_publish_tick/releases_tick), StagingSite::canManage (staging_*_tick), ControlBoard/SystemStart::can (ControlAlarms, control_tick/system_start_tick), Blocks/Operations/Preflight::can. Access.php::can,who: with no staff session on the CLI who() is the Founder, so can() is true; add one explicit CLI-only helper (e.g. Access::cron(label)) that returns [true,''] only when PHP_SAPI==='cli' and records the job's name, never from the web, and keep can() refusing with no staff session off the CLI. Releases.php::can: replace the bare PHP_SAPI cli bypass with it (acts on what a person approved). StagingPublish.php and StagingSite.php::canManage: call it for the job path, canAs for any level-based check. ControlAlarms.php: its ControlBoard/SystemStart::can calls get the same job path. Test: apply session adds tools/access-tests/cron.php: lists each JOBS/AUTO caller of can(), checks the web with no staff login is refused and the CLI job passes. Follow-up: Operations/Preflight/Blocks web callers are already staff-gated; left out.",
-   "session": "",
+   "session": "PM task call (379-261212125002)",
    "returned": "Returned to the queue Dec 12, 09:37 UTC: PM task call (379-261212093502) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -8351,7 +8351,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 12:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads is late (due Dec 12, 12:00 PM UTC · last started Dec 12, 11:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4144. Open",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 12, 12:00 PM UTC · last started Dec 12, 11:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4144. Opened by",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8491,7 +8491,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 12:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 12, 12:00 PM UTC · last started Dec 12, 11:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4145. Opened by ",
+   "why": "It keeps flapping: raised 13 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 12, 12:00 PM UTC · last started Dec 12, 11:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4145. Opened by the s",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8533,7 +8533,7 @@
    "item": "Alarm: Pre-flight keeps flapping",
    "what": "Alarm: Pre-flight keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pre-flight is late (due Dec 12, 10:15 AM UTC · last started Dec 12, 10:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4127. Opened by the system; ",
+   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pre-flight is late (due Dec 12, 10:15 AM UTC · last started Dec 12, 10:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4127. Opened by the system; i",
    "source": "The system: an alarm (joblate:preflight_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8715,7 +8715,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 12:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 12, 12:00 PM UTC · last started Dec 12, 11:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4143. Ope",
+   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 12, 12:00 PM UTC · last started Dec 12, 11:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4143. Opened by",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9158,7 +9158,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 28 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,376 ms for 125 records (usual 0.1 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
+   "why": "It keeps flapping: raised 27 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,376 ms for 125 records (usual 0.1 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11225,8 +11225,8 @@
    "stage": "confirmation",
    "tier": 5,
    "build_brief": "Already set (cited): #526/UsageMeter (#1014 move 5014) keeps the 75% stop, the week's reset, the readings field and the rate-limit signal. Changed on Jason's ruling of 2026-12-11: UsageMeter::report pauses only on a seven_day rate-limit status (rejected, or allowed_warning at or past the stop) or the newest reading at or past the stop within 24 hours; the estimate is labelled and stops nothing. One release: usage-stop-real-signal.zip.",
-   "session": "Usage-stop builder (session_01CXLi5i2SNMaqvbEBioeuNP)",
-   "returned": "",
+   "session": "PM task call (1117-261212125003)",
+   "returned": "Returned to the queue Dec 12, 12:50 UTC: Usage-stop builder (session_01CXLi5i2SNMaqvbEBioeuNP) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -11351,8 +11351,8 @@
    "stage": "building",
    "tier": 2,
    "build_brief": "Task #1126: Agent calls used efficiently: thinking-only steps batched together, tool steps grouped per session, a running cap from the real usage reading\nWhy: Jason, 2026-12-11: \"asking for 19 task calls at once, shouldnt there be a way to collect calls and send as one request?\" and \"System, Agents, Claude Sessions, Batch are all used with the utmost efficiency\" (source: Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-11 14:32 UTC · Create new ticket, draft #17)\nGoal: Protects the money and usage the system spends on agents (R5 indirect: money it protects; R36; 0182 §2 'spends only inside the set limits'; Jason 2026-12-11: 'asking for 19 task calls at once, shouldnt there be a way to collect calls and send as one request?')\nIn scope: In scope:\nAgent task calls from the System, Agents, Claude Sessions and Batch areas, where 19 separate calls are sent at once; thinking-only step batching; tool step grouping per session; the running cap at claude_week_stop_pct from the newest usage reading in the last 24 hours.\n\nNeeds:\nThe ADR check (by the site's AI): open: Batching thinking-only steps and grouping tool steps per session are not decided by any source; the running cap from the real usage reading is already set in [3] (stop at 75%, claude_week_stop_pct, from the newest reading in the last 24 hours).; it is a \"Suggest a change to <decision>\" decided by its tier before Building (R3a) (R3).\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: When several task calls are due at once, the PM sends them as one grouped request (thinking-only steps batched, tool steps grouped per session), and the ticket records show the call count and cost against a running cap read from real usage.\nDecisions: 0029 Admin Auth Uses Shared Session, Not a Separate Login System; 0089 No session files for machines; empty sessions go after a day; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (1126-261212123946)",
-   "returned": "Returned to the queue Dec 11, 14:34 UTC: PM task call (1126-261211143249) was silent on it.",
+   "session": "Builder (session_01CXLi5gjoxjsiyXjcniFLww)",
+   "returned": "Returned to the queue Dec 12, 12:42 UTC: PM task call (1126-261212123946) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -12412,6 +12412,64 @@
    "brief_to": "build",
    "fence": "backend",
    "late": false
+  },
+  {
+   "id": 1201,
+   "at_utc": "2026-12-12T12:42:03Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: #1126's calls cost past the norm",
+   "what": "Guard rail: #1126's calls cost past the norm",
+   "was": "task",
+   "why": "Tripped on #1126: its calls together cost $0.47, more than 2× the norm of $0.21 a done ticket. Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
+   "source": "The system: a guard rail (guard:t:1126, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1202,
+   "at_utc": "2026-12-12T12:45:04Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: the AI allocations are over the API balance",
+   "what": "Guard rail: the AI allocations are over the API balance",
+   "was": "task",
+   "why": "The API balance is $37.55 (promotional $24.63, purchased $12.92) by the reading of 2026-12-12 10:15 UTC less $0.00 logged since; its floor $2.00. Set aside this month: $42.00 (The site's own AI this month (Thresholds ai_month_usd): $3.30 left of $40.00; The Batch API this month (BatchRun, decisions/0180): $38.70 left of $50.00), more than the $35.55 above the floor: the balance is spent by priorit",
+   "source": "The system: a guard rail (guard:m:over, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "accounting-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -12608,6 +12666,22 @@
     "reopened": 0
    },
    {
+    "type": "wrong-stage",
+    "label": "A ticket at the wrong stage",
+    "step": "routing",
+    "role": "project-manager",
+    "total": 2,
+    "new_since_last_audit": 2,
+    "trend": "new",
+    "by": {
+     "Builder (r3)": 1,
+     "Releases live → stage (r3)": 1
+    },
+    "logic": "GaugeTasks::move and PmCommand::reconcile",
+    "ticket": null,
+    "reopened": 0
+   },
+   {
     "type": "draft-dead-code",
     "label": "A draft adds what nothing reads",
     "step": "draft",
@@ -12666,21 +12740,6 @@
     "logic": "the review and apply steps: a draft that changes SQL runs against a test MariaDB before approval and before send",
     "ticket": null,
     "reopened": 0
-   },
-   {
-    "type": "wrong-stage",
-    "label": "A ticket at the wrong stage",
-    "step": "routing",
-    "role": "project-manager",
-    "total": 1,
-    "new_since_last_audit": 1,
-    "trend": "new",
-    "by": {
-     "Builder (r3)": 1
-    },
-    "logic": "GaugeTasks::move and PmCommand::reconcile",
-    "ticket": null,
-    "reopened": 0
    }
   ],
   "by_role_or_step": {
@@ -12695,7 +12754,8 @@
    "builder session": 1,
    "GaugeTasks::advance": 1,
    "builder session (release #476, #609)": 1,
-   "Builder (r3)": 1
+   "Builder (r3)": 1,
+   "Releases live → stage (r3)": 1
   },
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
@@ -12801,8 +12861,38 @@
    }
   ],
   "untyped": {
-   "count": 1079,
+   "count": 1081,
    "last_day": [
+    {
+     "record": 17445,
+     "ticket": 612,
+     "kind": "incident",
+     "words": "0182: ticket #612 · task #612 · 2026-12-12 12:50 UTC · No activity for 12.6 hours at Confirmation (Priority 4: its stal…"
+    },
+    {
+     "record": 17443,
+     "ticket": 1117,
+     "kind": "incident",
+     "words": "R6: Usage-stop builder (session_01CXLi5i2SNMaqvbEBioeuNP) · task #1117 · 2026-12-12 12:50 UTC · claim held with no sign…"
+    },
+    {
+     "record": 17439,
+     "ticket": 1170,
+     "kind": "incident",
+     "words": "0182: ticket #1170 · task #1170 · 2026-12-12 12:45 UTC · No activity for 12.6 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 17434,
+     "ticket": 1126,
+     "kind": "incident",
+     "words": "0182: PM task call (1126-261212123946) · task #1126 · 2026-12-12 12:42 UTC · refused the task: the plan names no files …"
+    },
+    {
+     "record": 17432,
+     "ticket": 1126,
+     "kind": "incident",
+     "words": "R6: PM task call (1126-261212123946) · task #1126 · 2026-12-12 12:42 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 17421,
      "ticket": 1126,
@@ -12892,36 +12982,6 @@
      "ticket": 1014,
      "kind": "incident",
      "words": "R6: PM task call (1014-261211221823) · task #1014 · 2026-12-12 10:20 UTC · claim held with no sign of work since Dec 11…"
-    },
-    {
-     "record": 17134,
-     "ticket": 1014,
-     "kind": "incident",
-     "words": "0182: ticket #1014 · task #1014 · 2026-12-12 10:20 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 17118,
-     "ticket": 379,
-     "kind": "decision",
-     "words": "Draft check: stale (at apply) — task call 379-261212093502: apply_draft refused: the draft is stale for app/admin/Acces…"
-    },
-    {
-     "record": 17117,
-     "ticket": 379,
-     "kind": "outcome",
-     "words": "Task call 379-261212093502: failed · apply_draft refused: the draft is stale for app/admin/Access.php (draft fingerprin…"
-    },
-    {
-     "record": 17116,
-     "ticket": 379,
-     "kind": "incident",
-     "words": "R6: PM task call (379-261212093502) · task #379 · 2026-12-12 09:37 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 17111,
-     "ticket": 379,
-     "kind": "incident",
-     "words": "0182: ticket #379 · task #379 · 2026-12-12 09:35 UTC · A fetched batch answer (Dec 12, 09:17 UTC) not applied: no files…"
     }
    ]
   },
@@ -12935,7 +12995,8 @@
    "draft-data-shape (3): DraftCheck (#628): collect carries each Class::member the ticket names as a read-only reference; check returns a draft assuming code not given · #888 building",
    "draft-guessed-api (3): DraftCheck (#628): check returns a draft whose Assumes name code it wasn't given, the redraft carrying its definition as a reference · #889 building",
    "session-rule (3): the rule's own check in the session manager's watch (R4 silence, R6 context and cost, R20 routing): a check, never a reminder · #1115 building",
-   "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 building"
+   "draft-staging-tables (2): DraftCheck::RULES and the collect brief: a new table is classed in app/lib/staging-tables.php (decisions/0165; the zip check's R14 block) · #890 building",
+   "wrong-stage (2): GaugeTasks::move and PmCommand::reconcile · no ticket yet"
   ]
  },
  "steps": {
@@ -12950,9 +13011,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8040,
+   "agent": 8045,
    "escalation": 102,
-   "substitution": 604,
+   "substitution": 605,
    "person": 303,
    "governance": 143
   },
@@ -13064,9 +13125,9 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 869,
+    "agent": 874,
     "escalation": 5,
-    "substitution": 67,
+    "substitution": 68,
     "person": 29,
     "governance": 20
    }
@@ -13137,6 +13198,14 @@
     "governance": 5
    },
    {
+    "role": "Guard rails",
+    "agent": 1,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
     "role": "IT Manager",
     "agent": 0,
     "escalation": 0,
@@ -13154,9 +13223,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7510,
+    "agent": 7514,
     "escalation": 47,
-    "substitution": 424,
+    "substitution": 425,
     "person": 141,
     "governance": 83
    },
@@ -13716,10 +13785,19 @@
    },
    {
     "day": "2026-12-12",
+    "role": "Guard rails",
+    "agent": 1,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 702,
+    "agent": 706,
     "escalation": 1,
-    "substitution": 53,
+    "substitution": 54,
     "person": 26,
     "governance": 20
    },
@@ -13752,6 +13830,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1126,
+    "at_utc": "2026-12-12T12:42:28Z",
+    "who": "Builder (session_01CXLi5gjoxjsiyXjcniFLww)",
+    "step": "answer",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1126,
     "at_utc": "2026-12-12T12:36:59Z",
@@ -13919,13 +14004,6 @@
     "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
     "step": "result",
     "role": "System Architect"
-   },
-   {
-    "ticket": 698,
-    "at_utc": "2026-12-12T07:07:19Z",
-    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
-    "step": "result",
-    "role": "Project Manager"
    }
   ]
  }
