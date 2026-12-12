@@ -4,17 +4,6 @@
    "session": "PM task call (708-261212054613)",
    "id": 708,
    "record": {
-    "kind": "start",
-    "body": "Rework: build markDelivery/saveDelivery",
-    "role": "PM task call"
-   },
-   "n": 10176,
-   "at": "2026-12-12T05:47:39Z"
-  },
-  {
-   "session": "PM task call (708-261212054613)",
-   "id": 708,
-   "record": {
     "kind": "result",
     "body": "No site file changed, no zip. Live mirror has markDelivery/saveDelivery; deliveries/delivery-live-708.json now reads status live (Release #558, byte-checked). tools/delivery-live-tests/mark.php run against traverse-3way-sync/sync-app: all passed (all-ok marks live; mismatch/missing file/not compared/already live/missing record/staging unchanged; saveDelivery rejects subfolders and ..).",
     "role": "PM task call"
@@ -4366,7 +4355,18 @@
    },
    "n": 10575,
    "at": "2026-12-12T18:21:09Z"
+  },
+  {
+   "session": "Escalation (session_01CXLi5juQ1zHpUCxjrJSBMz)",
+   "id": 1126,
+   "record": {
+    "kind": "result",
+    "body": "Escalation: release 8 sent (guard-sweep-1126.zip, PR #2327 merged 115408cc into main), under move 10574 at the CEO's ask. Cause: live read run 49011561767 at 18:42 UTC still showed guard:t:1200, 1216, 1126, 379, 372, 370, 367, 237, 13, 10 after #589; FlowGuard::sweep ran only on a PM task call's outcome (TaskCall.php:243) and TaskCall::start refused the paused tickets (pausedWhy lifted only on a closed cause), so the calls that would sweep were held by the pauses. Fix: pausedWhy re-measures a ticket-cost pause before refusing (remeasureOne); ReleaseWatch::onLive and QueueDispatch::drain run sweep($pdo, false) (FlowMeasures stays on a call's outcome; the e2e chain's flow r4 caught the drain re-timing it). Tests: test_guard_sweep_r8.php 17/17 (12 fail on live), test_kind_norms all pass, e2e chain 33/34 as live (flow r3 pre-existing). Its own Live event runs the new sweep.",
+    "role": "Escalation"
+   },
+   "n": 10576,
+   "at": "2026-12-12T19:00:53Z"
   }
  ],
- "last_n": 10575
+ "last_n": 10576
 }
