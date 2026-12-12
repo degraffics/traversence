@@ -201,6 +201,10 @@ def move_of(a):
     elif a.cmd == 'record':
         if a.arg not in RECORDS or not (a.note or '').strip():
             raise SystemExit('A record is one of %s, with --note "what happened".' % ', '.join(RECORDS))
+        # #370/#237 (2026-12-12): an escalation's resolution posted as a 'decision' left both help requests open for 7 h; the site reads
+        # only a session's "Escalation done" result (or an answer) as one (TaskCall::resolution, TaskCall.php onRecord)
+        if a.note.strip().startswith('Escalation done') and a.arg != 'result':
+            raise SystemExit('An "Escalation done" note resolves the help request only as a result: record %s result --note "Escalation done: …".' % a.id)
         # the role it acts as (Jason, 2026-12-11, #1136 move 7967: sessions mirror the agents): --role "<role or call kind>" (apply, verify, collect,
         # scope, approve, mockup, design-review, or "<role> · <kind>"), else the role in --as; the site reads a session's question and outcome
         # records under a call kind's role as that call's (TaskCall::actsAs, openAsked, sessionOutcome)
