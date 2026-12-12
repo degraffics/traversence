@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 51,
-   "record": {
-    "kind": "result",
-    "role": "session",
-    "body": "Escalation done: r14 (release #563, live 07:06 UTC): the finished r11 session's stale claim on app/lib/Releases.php was returned (checkout.py, 06:51)"
-   },
-   "session": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
-   "n": 10208,
-   "at": "2026-12-12T07:07:06Z"
-  },
-  {
    "id": 374,
    "record": {
     "kind": "result",
@@ -4357,7 +4346,15 @@
    },
    "n": 10607,
    "at": "2026-12-12T19:26:24Z"
+  },
+  {
+   "session": "PM task call (1216-261212192519)",
+   "id": 1216,
+   "scope": "app/lib/Scheduler.php, app/lib/Thresholds.php",
+   "build_brief": "Cause: Scheduler::run lets a job start on top of its own unfinished earlier run; HostUsage counts those overlaps (93 + 2 never finished) and keeps limit:bluehost up.\napp/lib/Thresholds.php: add GATES key 'job_still_running_min' (number, default 30, min 5, max 240, step 5, 'min'); reason: a run unfinished longer than this is treated as dead so a crash cannot block its job forever; default ruled by Tier 4.\napp/lib/Scheduler.php::run: after the INSERT and before the work, read Thresholds::get('job_still_running_min') (no constant); look for an earlier run of the same job (id lower than this one) with finished_at NULL and started_at within that many minutes. If found, UPDATE this run finished (ok=1, note 'Paused: the last run is still going' so HostUsage's overlap query, which skips Paused: notes, ignores it) and exit(0). Runs older than the limit never block. Put this before the register_shutdown_function and keep it in its own try/catch (a failed check lets the job run).\nNot touched: HostUsage (counts unchanged); the 2 never-finished rows age out of the limit by themselves.\nTest (apply session adds tools/scheduler-tests/test_still_running.py): live earlier run blocks and records Paused:; a run older than the limit does not; finished earlier run does not; other jobs unaffected; threshold read via Thresholds::get. Follow-up: none.",
+   "n": 10608,
+   "at": "2026-12-12T19:26:30Z"
   }
  ],
- "last_n": 10607
+ "last_n": 10608
 }
