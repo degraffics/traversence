@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T05:20:27.343Z",
+ "at": "2026-12-12T05:25:28.320Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -98,6 +98,14 @@
    "at_utc": "2026-12-04T16:41:39Z"
   },
   {
+   "id": 373,
+   "what": "Queue truth (#434): its 3 Tier 4 conditions: Undo for approve, R3a never extends a Tier 5 ruling, data_reason exemption stated",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-12T05:25:01Z",
+   "at_utc": "2026-12-04T16:41:39Z"
+  },
+  {
    "id": 374,
    "what": "A release never publishes before its Tier 4 review is recorded",
    "owner": "system · System Architect",
@@ -134,7 +142,7 @@
    "what": "The Control Board shows the gauges from the last good gauges.json, with its age, and names a failed read",
    "owner": "system · System Architect",
    "tier": 2,
-   "offered_utc": "2026-12-12T04:10:01Z",
+   "offered_utc": "2026-12-12T05:25:01Z",
    "at_utc": "2026-12-10T08:26:39Z"
   },
   {
@@ -5583,17 +5591,19 @@
    "stage": "building",
    "tier": null,
    "build_brief": "PmCommand::approve: record line says approval covers only the named plan and chain, never a Tier 5 ruling or later new setting (R3a). New PmCommand::unapprove beside approve: refused at Tier 5, past Planning, or once acted_at is set; else approved_at NULL, approved_by '', record 'Approval undone by <who>' via QueueDispatch::record, then onEvent. PmCommand::approved: parent's approval never satisfies a ticket with tierOf>=5; only its own Founder-answered Brief row. ApprovalMatrix ticket.plan row: record column notes approve is undoable until Building and R3a never extends Tier 5; no no_undo flag. ReleaseKind: new const ROW_CHANGING_VERBS=['UPDATE','DELETE'] placed beside writes (leave the KINDS line 20 untouched; it occurs once, so no OLD block needs it), used by changesRows; docblock states INSERT/REPLACE are exempt from data_reason. Draft's question answered: TeamRunner territories data sql includes UPDATE/DELETE, so writes() returns them and changesRows behaviour is unchanged. Apply session adds tests: tools/pm-command/pm_command_test.php (unapprove cases, Tier 5 parent refusal) and tools/approval-matrix-tests/matrix.php (plan row note). Follow-up: Release & QA recheck is the PM's.",
-   "session": "PM task call (373-261212052002)",
-   "returned": "Returned to the queue Dec 11, 15:03 UTC: PM task call (373-261211150018) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 05:23 UTC: PM task call (373-261212052002) was silent on it.",
+   "help": [
+    "Help request: task call 373-261212052002 ended (refused) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-12T05:25:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6479,7 +6489,9 @@
    "build_brief": "Live mirror already keeps gauges:last (a month) and shows 'made <time>' plus '(the last good copy: <error>)' in tv_cb_deliver; the gap is the no-copy case: runtime()/development() give _none rows whose score is setupPct of all-false = 0, so every dial draws 0%.\nControlGauges::runtime,development: for _none rows (no config read, no last good copy) set score=null, k='none', stage kept neutral, so nothing computes a 0%.\nControlGauges::source: also return age_s (now - read_at, and at-based age of the file) for the kept copy.\nControlGauges::config: keep the failure's cause in 'error' on both paths (curl missing, GitHub didn't answer, file unreadable, too big); no behaviour change otherwise.\ncontrol-console.php::tv_cb_deliver: failed read with a kept copy -> data-tv-status=warn 'Showing the last good gauges, made <age> ago: <cause>'; failed read, no copy -> data-tv-status=bad 'Gauges not read: <cause>', and cards say 'no reading' (not 0%); healthy keeps today's line plus its age.\ncontrol-console.php::tv_cb_gauge_card: score null renders the empty grey dial with 'not read', never '0 percent'.\nSame for the development view's source line if it uses tv_cb_deliver's pattern (check in the draft; leave out if separate: follow-up).\nTests (apply session adds tools/control-board-tests/gauges-last-good.php): (1) good read then failed read -> board html has the last good values, its age and the cause; (2) failed read with no copy -> warning naming the cause, no '0 percent' in any card. Then byte-check the live board after release.\nFollow-up: Work-queue/Pulse gauges that read gauges.json (GaugeTasks) are out of scope.",
    "session": "",
    "returned": "Returned to the queue Dec 12, 05:20 UTC: PM task call (698-261212051503) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 698-261212051503 ended (refused) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": true,
    "priority": 2,
@@ -6487,7 +6499,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T04:10:01Z",
+   "offered_utc": "2026-12-12T05:25:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -19338,8 +19350,56 @@
    }
   ],
   "untyped": {
-   "count": 1092,
+   "count": 1100,
    "last_day": [
+    {
+     "record": 16671,
+     "ticket": 1139,
+     "kind": "incident",
+     "words": "0182: ticket #1139 · task #1139 · 2026-12-12 05:25 UTC · No activity for 13.5 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 16670,
+     "ticket": 1138,
+     "kind": "incident",
+     "words": "0182: ticket #1138 · task #1138 · 2026-12-12 05:25 UTC · No activity for 13.5 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 16669,
+     "ticket": 970,
+     "kind": "incident",
+     "words": "0182: ticket #970 · task #970 · 2026-12-12 05:25 UTC · No activity for 13.5 hours at Building (Priority 4: its stall ti…"
+    },
+    {
+     "record": 16668,
+     "ticket": 1070,
+     "kind": "incident",
+     "words": "0182: ticket #1070 · task #1070 · 2026-12-12 05:25 UTC · No activity for 13.6 hours at Building (Priority 4: its stall …"
+    },
+    {
+     "record": 16666,
+     "ticket": 373,
+     "kind": "incident",
+     "words": "0182: PM task call (373-261212052002) · task #373 · 2026-12-12 05:23 UTC · refused the task: held: send.py refused the …"
+    },
+    {
+     "record": 16665,
+     "ticket": 373,
+     "kind": "outcome",
+     "words": "Task call 373-261212052002: refused · held: send.py refused the release: \"it touches the pipeline and the end-to-end ch…"
+    },
+    {
+     "record": 16664,
+     "ticket": 373,
+     "kind": "incident",
+     "words": "R6: PM task call (373-261212052002) · task #373 · 2026-12-12 05:23 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 16657,
+     "ticket": 698,
+     "kind": "incident",
+     "words": "0182: PM task call (698-261212051503) · task #698 · 2026-12-12 05:20 UTC · refused the task: held: send.py blocked by r…"
+    },
     {
      "record": 16655,
      "ticket": 698,
@@ -19411,54 +19471,6 @@
      "ticket": 10,
      "kind": "incident",
      "words": "R6: PM task call (10-261212045502) · task #10 · 2026-12-12 04:57 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 16589,
-     "ticket": 1130,
-     "kind": "incident",
-     "words": "0182: ticket #1130 · task #1130 · 2026-12-12 04:55 UTC · No activity for 13.5 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 16588,
-     "ticket": 864,
-     "kind": "incident",
-     "words": "0182: ticket #864 · task #864 · 2026-12-12 04:55 UTC · No activity for 12.6 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 16579,
-     "ticket": 829,
-     "kind": "incident",
-     "words": "0182: ticket #829 · task #829 · 2026-12-12 04:50 UTC · No activity for 13.2 hours at Confirmation (Priority 4: its stal…"
-    },
-    {
-     "record": 16578,
-     "ticket": 996,
-     "kind": "incident",
-     "words": "0182: ticket #996 · task #996 · 2026-12-12 04:50 UTC · No activity for 4.6 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 16577,
-     "ticket": 921,
-     "kind": "incident",
-     "words": "0182: ticket #921 · task #921 · 2026-12-12 04:50 UTC · No activity for 4.6 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 16576,
-     "ticket": 22,
-     "kind": "incident",
-     "words": "0182: ticket #22 · task #22 · 2026-12-12 04:50 UTC · No activity for 4.6 hours at Confirmation (Priority 2: its stall t…"
-    },
-    {
-     "record": 16567,
-     "ticket": 372,
-     "kind": "incident",
-     "words": "0182: PM task call (372-261212044504) · task #372 · 2026-12-12 04:48 UTC · its check failed or it gave no verdict: the …"
-    },
-    {
-     "record": 16565,
-     "ticket": 372,
-     "kind": "outcome",
-     "words": "Task call 372-261212044504: failed · the session said pass but named no zip on the ticket (queue.py release): nothing r…"
     }
    ]
   },
@@ -19486,7 +19498,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7618,
+   "agent": 7622,
    "escalation": 97,
    "substitution": 560,
    "person": 283,
@@ -19600,7 +19612,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 447,
+    "agent": 451,
     "escalation": 0,
     "substitution": 23,
     "person": 9,
@@ -19690,7 +19702,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7255,
+    "agent": 7259,
     "escalation": 46,
     "substitution": 391,
     "person": 124,
@@ -20244,7 +20256,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 447,
+    "agent": 451,
     "escalation": 0,
     "substitution": 20,
     "person": 9,
