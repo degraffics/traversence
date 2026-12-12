@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T19:52:52.248Z",
+ "at": "2026-12-12T19:56:04.865Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -1050,14 +1050,6 @@
    "at_utc": "2026-12-12T12:55:37Z"
   },
   {
-   "id": 1211,
-   "what": "Guard rail: #1200's calls cost past the norm",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-12T19:43:21Z",
-   "at_utc": "2026-12-12T15:25:25Z"
-  },
-  {
    "id": 1213,
    "what": "Guard rail: #372's calls cost past the norm",
    "owner": "system · Project Manager",
@@ -1066,28 +1058,12 @@
    "at_utc": "2026-12-12T15:35:25Z"
   },
   {
-   "id": 1215,
-   "what": "Guard rail: #367's calls cost past the norm",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-12T19:43:23Z",
-   "at_utc": "2026-12-12T16:10:34Z"
-  },
-  {
    "id": 1222,
    "what": "Guard rail: a apply call on #237 cost past its norm",
    "owner": "system · Project Manager",
    "tier": null,
    "offered_utc": "2026-12-12T19:43:07Z",
    "at_utc": "2026-12-12T17:42:02Z"
-  },
-  {
-   "id": 1226,
-   "what": "Guard rail: #10's calls cost past the norm",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-12T19:43:59Z",
-   "at_utc": "2026-12-12T17:51:58Z"
   },
   {
    "id": 1227,
@@ -5117,7 +5093,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "StagingSync.php (43 KB) changes in passTable and ensure only.\n1. passTable: the key join already has COLLATE utf8mb4_unicode_ci, but the WHERE 'b.lh <> hashSql(...)' compares stg_base.lh (table collation) with an MD5/CONCAT_WS expression (connection collation): the illegal mix. Write it as b.lh COLLATE utf8mb4_unicode_ci <> (hashSql) COLLATE utf8mb4_unicode_ci. Also COLLATE both sides of 'b.tbl = $tn' in the two queries (the join and the removed-rows query).\n2. ensure: after the CREATE TABLEs, once per realm read information_schema.COLUMNS for string columns of stg_base, stg_changes, stg_conflicts, pub_journal in the staging schema; if any COLLATION_NAME is not utf8mb4_unicode_ci, run ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci (safe twice, no data change); guard with the existing $done flag.\nAnswers to the draft's questions: the existing test is tools/staging-tests/collation.php (a source check, no database); the apply session extends it in place, adding checks for the lh and tbl COLLATE forms and for the ensure guard (information_schema + CONVERT TO), keeping its current checks. No other file; the check covering mixed collations is that test, run on each build. Alarm 2061 clears on the next good nightly run (no site change). Follow-up: other StagingSync comparisons of stg_* columns with live expressions, if any fail, get their own ticket.",
-   "session": "PM task call (367-261212194807)",
+   "session": "PM task call (367-261212195346)",
    "returned": "Returned to the queue Dec 12, 04:48 UTC: PM task call (367-261212044505) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -5148,9 +5124,11 @@
    "stage": "confirmation",
    "tier": 2,
    "build_brief": "StagingSync::ensure: create stg_base with k VARCHAR(191) COLLATE utf8mb4_unicode_ci; for an existing table read k's COLLATION_NAME from information_schema.COLUMNS (each realm's staging DB) and run ALTER ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci only when it differs (safe twice; no IF NOT EXISTS in ALTER, no DELIMITER, R34). Extend the existing table-loop ALTER at ~l.74 in place; do not drop it.\nStagingSync::passTable (~l.613, 621): the live code wraps b.k in CONVERT(b.k USING utf8mb4) COLLATE ..., which blocks the (tbl,k) PK; use the bare indexed b.k (and b.tbl) on one side and put the single CONVERT/COLLATE utf8mb4_unicode_ci on the keySql() expression side only (keeps error 1253 safe per the l.608 comment). Draft r3's OLD text no longer matches live: re-read the mirror first.\nMigration 2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE on DATABASE(); skips if stg_base absent or k already unicode_ci. ensure() is the authority per realm DB (answers draft Q2).\nTest: apply session extends tools/staging-tests/collation.php: run migration twice (second a no-op), EXPLAIN of both passTable queries shows key PRIMARY. The EXPLAIN needs a staging DB, so it runs there; the draft only asserts the SQL text has no COLLATE/CONVERT on b.k. Follow-up: none.",
-   "session": "PM task call (372-261212194807)",
+   "session": "",
    "returned": "Returned to the queue Dec 12, 15:41 UTC: PM task call (372-261212153524) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 372-261212194807 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+   ],
    "lane": "release-qa-lead",
    "ready": false,
    "priority": 2,
@@ -5180,7 +5158,7 @@
    "tier": null,
    "build_brief": "#603 build brief. (1) Switch: no file change. pm_task_calls is already in Switches::DEFS (app/lib/Switches.php:22, default off) and TaskCall::on() reads it, so it lists Off on System Configuration → Switches; the apply session only verifies that (grep + Switches::all). (2) New app/migrations/2026-12-11_ai_batches_collect_603.sql, data only, safe twice, with \"data_reason\": first CREATE TABLE IF NOT EXISTS ai_batches_bak_603 AS SELECT * FROM ai_batches WHERE id BETWEEN 1 AND 22 (the backup and the Undo source; guarded so a second run does not overwrite it); then UPDATE ai_batches SET status='sent', tries=0, next_at=UTC_TIMESTAMP(), error='' , done_at=NULL WHERE id BETWEEN 1 AND 22 AND status='failed' AND error LIKE '%getaddrinfo() thread failed to start%' AND batch_id<>'' (cost_micros reset to NULL so BatchRun::tick's finish() records the real cost; check the ledger's column defaults in 2026-12-04_ai_batches.sql). BatchRun::tick (lib/BatchRun.php:285) then looks at rows status='sent' AND next_at<=now and fetches answers; no code change. Test the apply session adds: tools/ test that runs the migration twice on a scratch ai_batches (rows 1-22 failed, row 23 other) and asserts rows 1-22 sent/tries 0, the backup holds the originals, other rows untouched, and a second run changes nothing. Follow-up (out of scope): a Switches/Undo entry for the data fix if the Migrations page has none; the real cost on the ticket is recorded by BatchRun::finish after the next look.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 19:53 UTC: PM task call (603-261211195139) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 603-261211195139 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -12333,7 +12311,7 @@
    "stage": "implementation",
    "tier": null,
    "build_brief": "app/lib/FlowGuard.php::ticketOver,onOutcome,costNorm. Cause to confirm first from #1126's outcome records: the $0.47 trip is the ticket-cost guard (title 'calls cost past the norm') summing a multi-release ticket's calls over NORM_DAYS against 2x the kind norms; norms exclude nothing of the call itself (onOutcome's single-call path leaves its own record out of the median, ticketOver/costNorm does not), and a norm of $0.21 comes from cheap measured medians (plan/collect), so the one dear call (a $0.25 batch-sized draft, research/ai-results/site-draft-1126-r1/cost.json) is judged against the cheap kind.\n- ticketOver: measure each call against its own kind's norm computed without that call (as onOutcome does), and count only calls since the ticket's last lifted pause so a lifted guard is not re-tripped by old calls.\n- costNorm: keep the seed (TaskCall::KINDS) as the floor of a measured norm, never below it, so a cheap median cannot make a normal call look 2x over.\n- onOutcome: use the same measure for the single-call and ticket checks; ticketWhy names the call and norm used so the record shows the cause.\nTest (apply session adds, a tools test beside the others): ticketCost/ticketOver with a cheap measured norm ($0.21) and a $0.47 call stays within limit; a true outlier still trips. Follow-up: the live data check of #1126's records needs the live DB, left to the verify call.",
-   "session": "PM task call (1201-261212194802)",
+   "session": "",
    "returned": "Returned to the queue Dec 12, 19:47 UTC: PM task call (1201-261212194510) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -12569,11 +12547,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1211-261212195509)",
    "returned": "Returned to the queue Dec 12, 19:52 UTC: PM task call (1211-261212195010) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12693,11 +12671,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Cause already fixed and recorded: #1126 r7 (f65d91a32) replaced the flat $0.20 done-ticket norm with per-kind norms (FlowGuard::costNorm, ticketCost, ticketOver); tools/guard-tests/test_kind_norms.php fails on the old code (0183 s8); guard:t:367 lifted (move 10574, 0183 s5). app/lib/FlowGuard.php::ticketOver is the only file in play: confirm it on the live mirror matches handoffs/1126-flow-r8 and change nothing further. No new code; the apply session adds no test. Follow-up: none; the PM closes on the existing evidence.",
-   "session": "",
+   "session": "PM task call (1215-261212195509)",
    "returned": "Returned to the queue Dec 12, 19:52 UTC: PM task call (1215-261212195011) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12716,7 +12694,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 351 overlapping job run(s), 7 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the w",
+   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 384 overlapping job run(s), 7 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the w",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · System Architect",
    "release": "",
@@ -13040,11 +13018,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Read only: app/lib/FlowGuard.php (remeasure, remeasureOne, ticketOver, costNorm, onOutcome), app/lib/TaskCall.php (KINDS). No file to change. Cause: #10's $1.68 was measured against the flat $0.20 done-ticket norm; #1126 r7 replaced it with per-kind norms (ticketOver compares with 2x the sum of the calls' kind norms) and the sweep's remeasureOne lifts guard:t:10 when within that line. Check = FlowGuard::remeasureOne, tested by tools/guard-tests/test_kind_norms.php; same cause as #367 and #372. The apply session reads #10's History, confirms the pause is lifted (or names the kind whose norm is wrong), and records 'Escalation done: ...' (0183 s7-8). Follow-up: none.",
-   "session": "",
+   "session": "PM task call (1226-261212195510)",
    "returned": "Returned to the queue Dec 12, 19:52 UTC: PM task call (1226-261212195013) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -13401,6 +13379,35 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 1238,
+   "at_utc": "2026-12-12T19:53:48Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a apply call on #1201 cost past its norm",
+   "what": "Guard rail: a apply call on #1201 cost past its norm",
+   "was": "task",
+   "why": "Tripped on #1201: a apply call cost $0.95, more than 2× its kind's norm of $0.28 a done call (call 1201-261212194802). Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
+   "source": "The system: a guard rail (guard:t:1201, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -13707,6 +13714,21 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 1226,
+    "type": "",
+    "why": "Draft check: questions — FILES names no file with its fingerprint"
+   },
+   {
+    "ticket": 1215,
+    "type": "",
+    "why": "Draft check: questions — FILES names no file with its fingerprint"
+   },
+   {
+    "ticket": 1227,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Thresholds::get (app/lib/Thresholds.php), Thresholds::GATES (app/lib/Thresholds.php). The redraft carries their definitions from the liv…"
+   },
+   {
     "ticket": 1213,
     "type": "",
     "why": "Draft check: redraft — Its PLAN assumes code it was not given: GaugeTasks::task (app/lib/GaugeTasks.php), QueueDispatch::record (app/lib/QueueDispatch.php). The redraft carries their definitions from…"
@@ -13790,26 +13812,41 @@
     "ticket": 1179,
     "type": "",
     "why": "Draft check: questions — FILES names no file with its fingerprint"
-   },
-   {
-    "ticket": 1174,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
-   },
-   {
-    "ticket": 1178,
-    "type": "",
-    "why": "Draft check: questions — It asks 1 question(s): Does release #516 match the mirror's sha (011df762...), and does each live release's ticket carry the outcome record? Only a run on the live site can s…"
-   },
-   {
-    "ticket": 10,
-    "type": "",
-    "why": "Draft check: questions — It asks 1 question(s): none blocking"
    }
   ],
   "untyped": {
-   "count": 518,
+   "count": 515,
    "last_day": [
+    {
+     "record": 18216,
+     "ticket": 1226,
+     "kind": "decision",
+     "words": "Draft check: questions — FILES names no file with its fingerprint"
+    },
+    {
+     "record": 18212,
+     "ticket": 1215,
+     "kind": "decision",
+     "words": "Draft check: questions — FILES names no file with its fingerprint"
+    },
+    {
+     "record": 18196,
+     "ticket": 372,
+     "kind": "incident",
+     "words": "0182: PM task call (372-261212194807) · task #372 · 2026-12-12 19:53 UTC · its check failed or it gave no verdict: migr…"
+    },
+    {
+     "record": 18195,
+     "ticket": 372,
+     "kind": "outcome",
+     "words": "Task call 372-261212194807: failed · migration and index use pass in the test, but live still has a Dec 12 \"nightly ful…"
+    },
+    {
+     "record": 18192,
+     "ticket": 367,
+     "kind": "outcome",
+     "words": "Task call 367-261212194807: failed · nightly full pass last ran 11 h ago but its \"never finished\" alarm is still trippe…"
+    },
     {
      "record": 18178,
      "ticket": 1226,
@@ -13899,36 +13936,6 @@
      "ticket": 1201,
      "kind": "incident",
      "words": "R6: PM task call (1201-261212194510) · task #1201 · 2026-12-12 19:47 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18036,
-     "ticket": 1213,
-     "kind": "incident",
-     "words": "R6: PM task call (1213-261212194512) · task #1213 · 2026-12-12 19:47 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18019,
-     "ticket": 1222,
-     "kind": "incident",
-     "words": "R6: PM task call (1222-261212194513) · task #1222 · 2026-12-12 19:47 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 17981,
-     "ticket": 1225,
-     "kind": "incident",
-     "words": "0182: PM task call (1225-261212194021) · task #1225 · 2026-12-12 19:44 UTC · its check failed or it gave no verdict: qu…"
-    },
-    {
-     "record": 17980,
-     "ticket": 1225,
-     "kind": "outcome",
-     "words": "Task call 1225-261212194021: failed · queue.py goal 1225 would not land after two attempts (main kept moving); done-whe…"
-    },
-    {
-     "record": 17968,
-     "ticket": 1226,
-     "kind": "incident",
-     "words": "R6: PM task call (1226-261212194022) · task #1226 · 2026-12-12 19:43 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -13958,7 +13965,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8468,
+   "agent": 8497,
    "escalation": 102,
    "substitution": 628,
    "person": 317,
@@ -14072,7 +14079,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1297,
+    "agent": 1326,
     "escalation": 5,
     "substitution": 91,
     "person": 43,
@@ -14146,7 +14153,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 45,
+    "agent": 46,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14170,7 +14177,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7893,
+    "agent": 7921,
     "escalation": 47,
     "substitution": 443,
     "person": 155,
@@ -14733,7 +14740,7 @@
    {
     "day": "2026-12-12",
     "role": "Guard rails",
-    "agent": 45,
+    "agent": 46,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14742,7 +14749,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 1085,
+    "agent": 1113,
     "escalation": 1,
     "substitution": 72,
     "person": 40,
