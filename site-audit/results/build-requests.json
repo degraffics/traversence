@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T09:30:39.425Z",
+ "at": "2026-12-12T09:35:06.103Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -46,7 +46,7 @@
    "what": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T08:30:02Z",
+   "offered_utc": "2026-12-12T09:35:02Z",
    "at_utc": "2026-12-03T20:00:05Z"
   },
   {
@@ -64,14 +64,6 @@
    "tier": null,
    "offered_utc": "2026-12-12T09:05:04Z",
    "at_utc": "2026-12-04T16:26:07Z"
-  },
-  {
-   "id": 379,
-   "what": "Unstick task #51: Audit cron callers of Access::can() (it returns true with no staff session)",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-12T08:30:02Z",
-   "at_utc": "2026-12-04T17:00:03Z"
   },
   {
    "id": 637,
@@ -2434,37 +2426,6 @@
    "design_due": [],
    "offered_utc": "",
    "late": true
-  },
-  {
-   "id": 51,
-   "at_utc": "2026-11-25T17:57:21Z",
-   "gauge": "area:admin",
-   "build": "",
-   "item": "Audit cron callers of Access::can() (it returns true with no staff session)",
-   "what": "Audit cron callers of Access::can() (it returns true with no staff session)",
-   "was": "task",
-   "why": "Access::who() is the Founder when there is no staff session, so Access::can() allows everything in a scheduled job. Find every job or script that calls it and give each a named level (Access::canAs) or a real check.",
-   "source": "handoffs/piece2-team.md §1 finding 2 (Piece 2, 2026-11-25)",
-   "owner": "system · Project Manager",
-   "release": "ac.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": 2,
-   "build_brief": "1) app/admin/Access.php::who,can,canAs: with no staff session on the CLI, who() stops reading the Founder; a scheduled job names its level once (new Access::actAs(level,dept) set in the script, cleared after) and can() then runs as canAs for it, never above executive. 2) app/lib/SystemStart.php::can, app/lib/Preflight.php::can, app/lib/ClientOrders.php::canRelease, app/lib/StagingSite.php::canManage: each CLI path gets a named level (executive for config.automation/config.preflight; staff-fin for release_unpaid; staging stays Founder-only so a job is refused). 3) app/lib/Releases.php::can: drop the PHP_SAPI==='cli' => true shortcut; a job passes only its named level, and the four perms stay Founder-only unless Permissions grants. 4) Audit list for the ticket record: every Scheduler::AUTO script (e.g. system_start_tick, preflight_tick, releases_tick, staging_*_tick, work_orders_tick, qb_orders_tick, team_tick) that reaches an Access::can caller, each with its level; Pulse, Operations, Blocks, VendorBills, ControlBoard, RecordFiles are admin-page callers, left as is. 5) Test (apply session adds tools/ one, e.g. access-cron-tests): Access::$cliTest=true with no session gives can()=false; actAs('executive','') passes config.preflight but refuses config.staging; Releases::can refuses with no named level. Follow-up: callers in lib/Pulse.php and admin consoles via cron paths if the audit finds any.",
-   "session": "PM task call (51-261212092842)",
-   "returned": "Returned to the queue Dec 12, 07:14 UTC: PM task call (51-261212070725) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-12T08:45:02Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
   },
   {
    "id": 57,
@@ -4864,7 +4825,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T08:30:02Z",
+   "offered_utc": "2026-12-12T09:35:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5490,11 +5451,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Audit: scheduled jobs (Scheduler::JOBS/AUTO) reach Access::can() through Releases::can (StagingPublish publish/rollback, staging_publish_tick/releases_tick), StagingSite::canManage (staging_*_tick), ControlBoard/SystemStart::can (ControlAlarms, control_tick/system_start_tick), Blocks/Operations/Preflight::can. Access.php::can,who: with no staff session on the CLI who() is the Founder, so can() is true; add one explicit CLI-only helper (e.g. Access::cron(label)) that returns [true,''] only when PHP_SAPI==='cli' and records the job's name, never from the web, and keep can() refusing with no staff session off the CLI. Releases.php::can: replace the bare PHP_SAPI cli bypass with it (acts on what a person approved). StagingPublish.php and StagingSite.php::canManage: call it for the job path, canAs for any level-based check. ControlAlarms.php: its ControlBoard/SystemStart::can calls get the same job path. Test: apply session adds tools/access-tests/cron.php: lists each JOBS/AUTO caller of can(), checks the web with no staff login is refused and the CLI job passes. Follow-up: Operations/Preflight/Blocks web callers are already staff-gated; left out.",
-   "session": "",
+   "session": "PM task call (379-261212093502)",
    "returned": "Returned to the queue Dec 12, 07:09 UTC: PM task call (379-261212070728) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -19130,8 +19091,14 @@
    }
   ],
   "untyped": {
-   "count": 1118,
+   "count": 1119,
    "last_day": [
+    {
+     "record": 17111,
+     "ticket": 379,
+     "kind": "incident",
+     "words": "0182: ticket #379 · task #379 · 2026-12-12 09:35 UTC · A fetched batch answer (Dec 12, 09:17 UTC) not applied: no files…"
+    },
     {
      "record": 17093,
      "ticket": 107,
@@ -19245,12 +19212,6 @@
      "ticket": 87,
      "kind": "incident",
      "words": "0182: ticket #87 · task #87 · 2026-12-12 08:20 UTC · No activity for 13.5 hours at Building (Priority 3: its stall time…"
-    },
-    {
-     "record": 16996,
-     "ticket": 1168,
-     "kind": "incident",
-     "words": "0182: ticket #1168 · task #1168 · 2026-12-12 08:20 UTC · No activity for 12.3 hours at Building (Priority 4: its stall …"
     }
    ]
   },
@@ -19279,7 +19240,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7817,
+   "agent": 7821,
    "escalation": 97,
    "substitution": 592,
    "person": 297,
@@ -19393,7 +19354,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 646,
+    "agent": 650,
     "escalation": 0,
     "substitution": 55,
     "person": 23,
@@ -19483,7 +19444,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7454,
+    "agent": 7458,
     "escalation": 46,
     "substitution": 413,
     "person": 135,
@@ -20037,7 +19998,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 646,
+    "agent": 650,
     "escalation": 0,
     "substitution": 42,
     "person": 20,
