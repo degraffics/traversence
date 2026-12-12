@@ -41,3 +41,20 @@ Built from the live copy (Sync 2026-12-12 03:00 UTC, `5c5b2e9`), sent as `chain-
 - Seen after r11, not fixed here: #222's rework was refused by send.py (the withdrawn #546 zip on main holds the same files; r7's lesson,
   checkout.py returns no withdrawn release's claims); #367's rework was refused by send.py because main's export still read Confirmation;
   #13's apply edited the mirror in place. Each is on its ticket's own records.
+
+## What's left for the next session (handed off 05:12 UTC at the CEO's word, past 200k context)
+r11 is live as release #554; r11b (`chain-r11b-1136.zip`, PR #2273) is in main, not yet live. Once it's live, confirm the applies on #373,
+#374 and #379. The calls that failed after r11, each with its cause:
+- #222 (rework 222-261212044305, move 10088): send.py blocked it because the withdrawn #546 zip on origin/main still holds the same files
+  (even with --allow-pending). Cause: a withdrawn release's zip and claims are never returned (r7's lesson; decisions/0161).
+- #370 (rework 370-261212044503, move 10098): the code was already live (release #506); the call added tools/queue-table-tests/groups.php on a
+  branch and sent no zip. Cause: the verify failed on evidence it couldn't see (the 1280/390 views), not on code; a rework apply is the
+  wrong call for an evidence gap.
+- #367 (rework 367-261212044505, move 10099): refused at Confirmation. send.py read the ticket's stage from main's export, which still said
+  Confirmation after onVerifyFailed moved it to Building. Cause: the stage move didn't ask main's export to be written (r10's exportFn path)
+  before the apply started.
+- #372 (rework 372-261212044504, move 10100): no zip named. The live code was already right; the call extended its test only and named
+  no release. Cause: the same evidence gap as #370.
+- #13 (apply 13-261212045502, move 10110): the in-place edit to the mirror. The call edited traverse-3way-sync/ in place, so send.py saw
+  no difference and logged a no-op delivery. Cause: the apply brief says to start from the mirror but doesn't forbid editing it in place.
+- #237 (an open help request) and #47 (two lost calls, escalated) are with the escalation flow; r11 didn't change either.
