@@ -15,3 +15,12 @@ night; measuring counts a planned job as started, so each plan forecasts run mod
 against its cron starts and its longest run against its class's kill timer, ready / longer than its kill timer / not measured,
 in one `dispatch_runs` row (cls `check`) each Routine run updates; 26 checks on MariaDB, 7 of them fail on release 1's code).
 Run as r1. r1's running section now clears the measuring plan's start first (the plan counts as a start since #744).
+
+`r3.php` (ticket #1200, the one scheduler call; decisions/0183 §9): `Dispatcher::callAll()` runs Fast, then Routine, then
+Heavy in turn within one total budget (a class's first job keeps its full kill timer) and each class's lock; Lead scores
+(`sales_tick`, #13) is Routine, due hourly at :17; staging's refresh, carried on, is Routine (300 s kill); `check()` names the
+jobs with no class; a job removed on Scheduled tasks stays off; `Scheduler::toDispatcher()` / `fromDispatcher()` round trip
+with a stand-in cPanel (per-job lines removed with their presets saved, put back as they were); `syncLines()` in run mode adds
+only the one call; 24 simulated hours of calls, one a minute, miss no due run; 33 checks on MariaDB (about 2 minutes). Run as r1.
+r1's "every automatic job has a class" now leaves out `Dispatcher::SELF`; r2's long job is staging_carry_tick at 400 s
+against Routine's 300 s (it was 150 s against Fast's 45 s).

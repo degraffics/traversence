@@ -52,7 +52,7 @@ $t('Heavy at 2:20: staging\'s nightly pass, at its own time', $plan() === ['stag
 $pdo->exec('DELETE FROM job_runs'); $pdo->exec("DELETE FROM job_setup WHERE job = '_dispatch_check'");
 $base = time() + 60;   // runs after the check began (MySQL's NOW())
 foreach ([2, 3, 2] as $i => $s) $runs->execute(['control_tick', $base + $i * 300, $base + $i * 300 + $s, 1, 'done']);
-$runs->execute(['staging_carry_tick', $base, $base + 150, 1, 'Refresh: 400 rows']);
+$runs->execute(['staging_carry_tick', $base, $base + 400, 1, 'Refresh: 900 rows']);   // Routine since #1200 (300 s kill)
 $runs->execute(['mail_sync', $base, $base + 1, 0, 'Stopped: refused']);
 $runs->execute(['mail_sync', $base + 300, $base + 302, 1, 'done']);
 $runs->execute(['guide_live_tick', $base, $base + 61, 1, 'done']);
@@ -65,12 +65,12 @@ Dispatcher::$now = null;
 $c = Dispatcher::check($pdo); $by = array_column($c['jobs'], null, 'job');
 $t('every class job has a line', count($c['jobs']) === count(Dispatcher::CLASS_OF));
 $t('control_tick: planned 2, cron 3, longest 3 s against 45 s: ready', $by['control_tick']['planned'] === 2 && $by['control_tick']['cron'] === 3 && $by['control_tick']['max'] === 3 && $by['control_tick']['verdict'] === 'ready', $by['control_tick']);
-$t('staging_carry_tick: 150 s against Fast\'s 45 s: longer than its kill timer', $by['staging_carry_tick']['verdict'] === 'longer than its kill timer' && $by['staging_carry_tick']['kill'] === 45, $by['staging_carry_tick']);
+$t('staging_carry_tick: 400 s against Routine\'s 300 s (#1200): longer than its kill timer', $by['staging_carry_tick']['verdict'] === 'longer than its kill timer' && $by['staging_carry_tick']['kill'] === 300, $by['staging_carry_tick']);
 $t('guide_live_tick: 61 s against Routine\'s 300 s: ready', $by['guide_live_tick']['verdict'] === 'ready', $by['guide_live_tick']);
 $t('mail_sync: its failure counted', $by['mail_sync']['fails'] === 1 && $by['mail_sync']['cron'] === 2, $by['mail_sync']);
 $t('a paused run is not a measure: moments_tick not measured', $by['moments_tick']['verdict'] === 'not measured' && $by['moments_tick']['cron'] === 1, $by['moments_tick']);
 $t('a job never run: not measured, not ready', $by['staging_publish_tick']['verdict'] === 'not measured' && in_array('staging_publish_tick', json_decode($c['deferred'], true), true));
-$t('the summary names the long one with its numbers', str_contains($c['note'], 'staging_carry_tick (150 s, kill 45 s)') && !$c['ready'], $c['note']);
+$t('the summary names the long one with its numbers', str_contains($c['note'], 'staging_carry_tick (400 s, kill 300 s)') && !$c['ready'], $c['note']);
 $c2 = Dispatcher::check($pdo);
 $t('one check row, brought up to date in place', (int) $pdo->query("SELECT COUNT(*) FROM dispatch_runs WHERE cls = 'check'")->fetchColumn() === 1 && $c2['id'] === $c['id']);
 $t('the check row is not a class\'s last run', Dispatcher::status($pdo)['classes']['fast']['cls'] === 'fast');

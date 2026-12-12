@@ -35,7 +35,7 @@ $t('the night window: closed at 10:07', Dispatcher::windowOpen($now) === null);
 $t('… open at 2:40, from 1:00', Dispatcher::windowOpen($az('2026-12-10 02:40')) === $az('2026-12-10 01:00'));
 $t('a heavy job ran last night is due tonight once', Dispatcher::dueAt('guest_tick', $az('2026-12-09 01:10'), $az('2026-12-10 01:05')) === $az('2026-12-10 01:00')
     && Dispatcher::dueAt('guest_tick', $az('2026-12-10 01:05'), $az('2026-12-10 01:15')) === null);
-$t('every automatic job has a class', count(array_diff(array_diff(Scheduler::AUTO, ['dispatch_fast', 'dispatch_routine', 'dispatch_heavy']), array_keys(Dispatcher::CLASS_OF))) === 0);
+$t('every automatic job has a class', count(array_diff(array_diff(Scheduler::AUTO, Dispatcher::SELF), array_keys(Dispatcher::CLASS_OF))) === 0);
 $t('every class job is one of the Scheduler\'s', count(array_diff(array_keys(Dispatcher::CLASS_OF), array_keys(Scheduler::JOBS))) === 0);
 $t('the dispatchers\' own lines through the Scheduler (cPanel, R35)', in_array('dispatch_fast', Scheduler::AUTO, true) && Scheduler::JOBS['dispatch_heavy'][2] === 'window' && isset(Scheduler::PRESETS['window']));
 
