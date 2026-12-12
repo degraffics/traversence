@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 1136,
-   "record": {
-    "kind": "decision",
-    "body": "Founder ruling (Jason, 2026-12-12 ~01:22 UTC, verbatim): \"Raise it to 85%. That should allow us to prove agents are functional\". claude_week_stop_pct 75 \u2192 85, shipped by #1136 release 7 (or alone ahead of it), with Undo to 75. His week reading at 01:19 UTC: 73%.",
-    "role": "CEO"
-   },
-   "n": 10043,
-   "at": "2026-12-12T01:21:38Z"
-  },
-  {
    "session": "Release & QA Engineering Lead (session_01CXLi5ja)",
    "id": 1136,
    "record": {
@@ -4364,7 +4353,19 @@
    },
    "n": 10442,
    "at": "2026-12-12T13:07:11Z"
+  },
+  {
+   "session": "Builder (session_01CXLi5gjoxjsiyXjcniFLww)",
+   "id": 1126,
+   "record": {
+    "kind": "end",
+    "body": "Hand-off at the context limit, with r4b in flight. #578 (flow-r4) withdrew itself on staging: its migration found no ai_jobs in the main database. flow-r4b-1126.zip went out without it (PR #2309): AiClient adds the column itself. In the same PR, outcome.py judges an apply by its evidence (#1200's out-of-turns call). Also fixed in it: a collect's done outcome starts the apply at once. Next: follow r4b to Live, then r5, each a fresh session, per handoffs/1126-flow-r4/handoff.md.",
+    "role": "",
+    "context_k": 195
+   },
+   "n": 10443,
+   "at": "2026-12-12T13:12:32Z"
   }
  ],
- "last_n": 10442
+ "last_n": 10443
 }
