@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T15:35:51.269Z",
+ "at": "2026-12-12T15:40:29.331Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -966,7 +966,7 @@
    "what": "Agent calls used efficiently: thinking-only steps batched together, tool steps grouped per session, a running cap from the real usage reading",
    "owner": "system · System Architect",
    "tier": 2,
-   "offered_utc": "2026-12-12T14:35:02Z",
+   "offered_utc": "2026-12-12T15:40:02Z",
    "at_utc": "2026-12-11T14:32:49Z"
   },
   {
@@ -11311,7 +11311,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T14:35:02Z",
+   "offered_utc": "2026-12-12T15:40:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -11333,7 +11333,7 @@
    "tier": null,
    "build_brief": "Live mirror still has GET ?removed= calling SuggestionFlags::remove with staff id (search.php ~l.67-72). Earlier draft: research/ai-results/ready/fix-security-search-php/f05 (reuse it).\nsearch.php: the removed block: GET ?removed= is visitor-count only (staff arg always null, never a block); a staff block needs POST (form or JSON) with csrf_token/X-CSRF-Token checked via SuggestionRemoveGuard, and canTeach; bad token gives 403 JSON. The suggest reply adds csrf only when can_teach.\nSuggestionRemoveGuard.php (new): str(body,key) reads the POST field; check(token) wraps the Csrf check; no DB.\nsearch-panel.js clicks(): the data-rm tap sends staff (can_teach seen on the suggest reply) a POST with the csrf token via fetch keepalive, visitors keep the sendBeacon GET count; remove the word locally as now.\nTests: apply session adds tools/ test (suggestion-remove-guard-test.php plus search-removed-get-test.php from the draft): GET never blocks, POST without token refused, POST with token blocks, visitor POST counts.\nPrivacy/0066: the flags store only q, shown text, staff id; no member data and no landmark/nation data, so no 0066 impact. FAQ unchanged. Follow-up: other GET staff actions on search.php (e.g. lexicon add) are not in this release.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 15:37 UTC: PM task call (1135-261211153516) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -13094,7 +13094,7 @@
    }
   ],
   "untyped": {
-   "count": 750,
+   "count": 741,
    "last_day": [
     {
      "record": 17560,
