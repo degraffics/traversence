@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T19:45:57.566Z",
+ "at": "2026-12-12T19:47:39.469Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -1040,6 +1040,54 @@
    "tier": null,
    "offered_utc": "2026-12-12T00:08:41Z",
    "at_utc": "2026-12-11T22:45:26Z"
+  },
+  {
+   "id": 1201,
+   "what": "Guard rail: #1126's calls cost past the norm",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T19:43:17Z",
+   "at_utc": "2026-12-12T12:42:03Z"
+  },
+  {
+   "id": 1203,
+   "what": "Guard rail: #379's calls cost past the norm",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T19:43:19Z",
+   "at_utc": "2026-12-12T12:55:37Z"
+  },
+  {
+   "id": 1213,
+   "what": "Guard rail: #372's calls cost past the norm",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T19:43:56Z",
+   "at_utc": "2026-12-12T15:35:25Z"
+  },
+  {
+   "id": 1215,
+   "what": "Guard rail: #367's calls cost past the norm",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T19:43:23Z",
+   "at_utc": "2026-12-12T16:10:34Z"
+  },
+  {
+   "id": 1222,
+   "what": "Guard rail: a apply call on #237 cost past its norm",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T19:43:07Z",
+   "at_utc": "2026-12-12T17:42:02Z"
+  },
+  {
+   "id": 1226,
+   "what": "Guard rail: #10's calls cost past the norm",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T19:43:59Z",
+   "at_utc": "2026-12-12T17:51:58Z"
   }
  ],
  "requests": [
@@ -7922,7 +7970,7 @@
    "tier": null,
    "build_brief": "Answer to the draft's question: yes, ai_batches.ticket exists; a release Builder is a claim whose ticket has a non-empty rel (control_gauge_tasks.rel), as QueueDispatch.php line 84 already tests. 1) TaskCall::isSession stays the one who-test (hand-started session only); add isHandStarted(who) beside it for sweep. 2) TeamRunner::route: add const ROUTINE_TASKS (check, route, draft, review); route() maps them to 'code' if code settles else 'batch', never 'session'; SESSION_TASKS unchanged. 3) QueueDispatch::sweep: for a claim held by a hand-started session on a ticket with empty rel, record one R6 incident 'standing session on routine work' (once per session and ticket, via incident()); task calls and release Builders get none. 4) sweep also writes one 'result' record per ticket 'Routing (0182 §3): ...' naming how each routine step ran (code, batch or task call), rewritten only when its text changes. Apply session adds tools/team-tests test: route() never gives 'session' for routine steps; sweep() incident for hand-started claim, none for task call or release Builder. Follow-up, not in scope: Work queue page's spend and incident-per-rule view (0182 §5); session-manager.md usage-guard text.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 19:46 UTC: PM task call (769-261211194502) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -8077,7 +8125,7 @@
    "tier": null,
    "build_brief": "Plan step is live (releases #456-458); #370/#372 already passed it (apply moves 2551-2638); #373/#374 show no new 'names no file' return. Change is a guard only. DraftCheck::collect: when in_scope is set, take paths only from it (as planText does) so a Brief's folder never empties the file list. DraftCheck::setPlan: refuse a scope whose every path is a folder, naming the folder. DraftCheck::askCollect/collectDue: no second collect for an ask a plan move already closed. TaskCall::scopeOf/scopeFns: keep a trailing path::fn list intact. Apply session adds tools/batch-tests/planstep_test.php cases: Brief naming a folder plus scope of files collects; folder-only scope refused. No other endpoint touched; the #370/#372 failures (collation.php, live read) are separate tickets, left out.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 19:46 UTC: PM task call (792-261211194502) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -9964,7 +10012,7 @@
    "tier": null,
    "build_brief": "control-console.php::tv_cb_workqueue: add a status line at the top of the Work queue, 'The Team's runner: On/Off', read live from Switches::on($pdo,'team_runner') (try/catch: 'couldn't be read' on failure), with the Switches link. TeamRunner.php::blocked,tick: expose the same state as one pure helper (switchState) so the line and the runner agree. Staging.php: ON_AFTER_COPY already sets team_runner On after a staging copy; no change expected, only checked. The chain itself (PM gate, Tier 4 verdict, publish, sync) already exists in TeamRunner steps and Releases; this release adds no step, it adds the switch line, and the one test ticket is run on staging by the apply session, whose four steps are read from the ticket's timeline. Test: the apply session adds tools/ test for the switch line (On, Off, unreadable) plus a staging run of the test ticket recorded on #976. Follow-up: any step that fails to record on the timeline is its own ticket.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 19:46 UTC: PM task call (976-261211194504) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 976-261211194504 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -11193,7 +11241,7 @@
    "owner": "system · System Architect",
    "release": "scoped-pass-372.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "Left in 0183 under r5 (r1-r4 live); grouping thinking-only calls and a group counter stay out (running caps removed, #1014; follow-up 'Suggest a change to 0183').\nReleases::fromUpload,checks: PRE-STAGE re-reads each file's newest live copy and refuses a zip file whose base differs, naming the file; checks scope against the ticket's scope. (Draft Q2: it lives in fromUpload, the site side of send; the base is the file's fingerprint in the zip's release.json, as 0183 l.120 'PRE-STAGE re-reads the newest live copy'.)\nBeforeAfter::begin,advance: BEFORE saves expectations in a site_release_settings key 'baexp:<id>' (no new table, as 'wqticket:<id>' does); AFTER on live compares to it and only that pass lets Done be set.\nUsageMeter::capacityWhy: uses its $kind: code-only steps (byte check, tools-only apply, no Claude call) return '' when plan usage is out; TaskCall::start passes the kind and only Delays kinds in TaskCall::KINDS (all Claude calls). (Q1: code-only = steps not in KINDS, per 0183 §8 'Work never stops for usage'.)\nTaskCall::held + Checkouts::now: match claims by section (path::function from the claim's 'functions') as well as by path, so two sessions in one file's different functions don't block each other. (Q4: format is the existing claims' 'functions' list in releases/checkouts.json, written by checkout.py.)\nReleaseWatch::check: on the byte-check pass, return the release's claims (check-in) and re-claim for a rework.\nTests: apply session adds the chain-test cases 'flow r5' in e2e_chain_test.php (fail on old code, pass on build) plus a stale-base case; follow-up: checkout.py section keys and send.py side if the tools need change.",
    "session": "",
@@ -12276,18 +12324,20 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1201-261212194510)",
-   "returned": "Returned to the queue Dec 12, 19:43 UTC: PM task call (1201-261212194017) was silent on it.",
+   "build_brief": "app/lib/FlowGuard.php::ticketOver,onOutcome,costNorm. Cause to confirm first from #1126's outcome records: the $0.47 trip is the ticket-cost guard (title 'calls cost past the norm') summing a multi-release ticket's calls over NORM_DAYS against 2x the kind norms; norms exclude nothing of the call itself (onOutcome's single-call path leaves its own record out of the median, ticketOver/costNorm does not), and a norm of $0.21 comes from cheap measured medians (plan/collect), so the one dear call (a $0.25 batch-sized draft, research/ai-results/site-draft-1126-r1/cost.json) is judged against the cheap kind.\n- ticketOver: measure each call against its own kind's norm computed without that call (as onOutcome does), and count only calls since the ticket's last lifted pause so a lifted guard is not re-tripped by old calls.\n- costNorm: keep the seed (TaskCall::KINDS) as the floor of a measured norm, never below it, so a cheap median cannot make a normal call look 2x over.\n- onOutcome: use the same measure for the single-call and ticket checks; ticketWhy names the call and norm used so the record shows the cause.\nTest (apply session adds, a tools test beside the others): ticketCost/ticketOver with a cheap measured norm ($0.21) and a $0.47 call stays within limit; a true outlier still trips. Follow-up: the live data check of #1126's records needs the live DB, left to the verify call.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:47 UTC: PM task call (1201-261212194510) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-12T19:43:17Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -12334,18 +12384,20 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1203-261212194511)",
-   "returned": "Returned to the queue Dec 12, 19:43 UTC: PM task call (1203-261212194017) was silent on it.",
+   "build_brief": "Cause found: #379's six redrafts (research/ai-results/site-draft-379*, 0.216-0.231 each, ~210-223k input tokens: Access.php and Releases.php carried whole) were measured against one flat $0.19 norm; r7 (#1126) already compares a ticket's total with 2x the sum of its calls' kind norms, so six drafts get six draft norms and the pause re-measures itself. Remaining gap: a trip says only the total, not which kind drives it. FlowGuard::ticketCost also returns per-kind totals and calls (kind => [usd, n, norm]); ticketOver passes them through; ticketWhy names the costliest kind and its call count ('6 draft calls, $1.30 against $0.19 each'), so the check (0183 §8) records the cause on the ticket and the sweep lifts the #379 pause when this ticket closes. The cost of a draft's input size (whole large files) is a follow-up: name large files as path::fn (not this ticket). Test the apply session adds: tools/guard-tests/test_ticket_why.php (pure ticketCost with 6 draft calls at $0.22 and norm $0.19 is not over, 2x limit $2.28; seven calls at $0.40 is over and ticketWhy names draft). No migration, no UI, no FAQ change (staff-internal).",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:47 UTC: PM task call (1203-261212194511) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-12T19:43:19Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -12572,9 +12624,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1213-261212194512)",
-   "returned": "Returned to the queue Dec 12, 19:43 UTC: PM task call (1213-261212194019) was silent on it.",
+   "build_brief": "Cause: #372's pause (guard:t:372, 'its calls together cost $2.13, more than 2× the $0.20 norm') is the flat done-ticket norm that #1126 r7 replaced with per-kind norms (FlowGuard::costNorm: measured median per done call, else TaskCall::KINDS seed). Live mirror shows remeasureOne() lifts such a pause only when ticketOver() is no longer over; #372's heavy verify/apply calls (7.50/2.50 seeds) may still exceed 2× the summed kind norms, so the pause stays. Change, all in FlowGuard.php: ticketOver counts only calls since the pause's last lift or the ticket's current stage (as loop() does with 'Guard rail lifted'), so earlier-stage spend already ruled on isn't recounted; remeasureOne lifts the pause with a 'Guard rail lifted' decision record and returns true when the re-measured total is within limit, and its 'Escalation done: …' note goes on #372 and #1213 (0183 §7); onOutcome's per-call test keeps its own-call-excluded median. ticketCost stays pure (calls, norms, x). Test (apply session adds, tools/guard-tests): a case with #372-shaped outcomes ($2.13 over 6 calls of mixed verify/apply kinds, flat $0.20) that fails on the old code (still over) and passes on the fix (lifted); plus a case where a real runaway still trips. Follow-up: staging_scope_tick/jobWait cost for #372 is its own ticket.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:47 UTC: PM task call (1213-261212194512) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -12584,6 +12636,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-12T19:43:56Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -12631,11 +12685,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1215-261212194512)",
-   "returned": "Returned to the queue Dec 12, 19:43 UTC: PM task call (1215-261212194020) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:47 UTC: PM task call (1215-261212194512) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12855,18 +12909,20 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1222-261212194513)",
-   "returned": "Returned to the queue Dec 12, 19:42 UTC: PM task call (1222-261212194020) was silent on it.",
+   "build_brief": "Cause: onOutcome() measures an apply call's cost against the flat median of done apply calls ($0.26), but an apply's cost grows with the files its ticket's scope names, so a large ticket (#237) trips at $0.59 with no misfire. Change in app/lib/FlowGuard.php only: (1) onOutcome: compute the call's norm as the median cost per scope file of done calls of its kind times this ticket's scope-file count (min 1), falling back to the flat median when the scope is empty or fewer than NORM_MIN calls have a file count; the trip text names files and per-file norm. (2) costNorm/ticketCost: same per-file scaling so ticketOver agrees. (3) Add a lift in the existing re-measure sweep: a guard:t:* call-cost pause is lifted when its call is within 2x the scaled norm, recording 'Guard rail lifted on #N: ...' on the ticket (this lifts #237 and records 'Escalation done: ...' on #1222, 0183 s7-8). guard_cost_x stays 2.0 (0183 s5; no Thresholds change). Test: the apply session adds a case to tools/guard-tests/test_kind_norms.php (a 4-file apply at $0.59 passes, a 1-file apply at $0.59 still trips). Follow-up: the same scaling for draft/collect kinds.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:47 UTC: PM task call (1222-261212194513) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-12T19:43:07Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -12974,8 +13030,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1226-261212194514)",
-   "returned": "Returned to the queue Dec 12, 19:43 UTC: PM task call (1226-261212194022) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 19:47 UTC: PM task call (1226-261212194514) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -13007,7 +13063,7 @@
    "returned": "Returned to the queue Dec 12, 19:43 UTC: PM task call (1227-261212194023) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -13707,8 +13763,44 @@
    }
   ],
   "untyped": {
-   "count": 530,
+   "count": 523,
    "last_day": [
+    {
+     "record": 18053,
+     "ticket": 1226,
+     "kind": "incident",
+     "words": "R6: PM task call (1226-261212194514) · task #1226 · 2026-12-12 19:47 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 18047,
+     "ticket": 1203,
+     "kind": "incident",
+     "words": "R6: PM task call (1203-261212194511) · task #1203 · 2026-12-12 19:47 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 18046,
+     "ticket": 1215,
+     "kind": "incident",
+     "words": "R6: PM task call (1215-261212194512) · task #1215 · 2026-12-12 19:47 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 18042,
+     "ticket": 1201,
+     "kind": "incident",
+     "words": "R6: PM task call (1201-261212194510) · task #1201 · 2026-12-12 19:47 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 18036,
+     "ticket": 1213,
+     "kind": "incident",
+     "words": "R6: PM task call (1213-261212194512) · task #1213 · 2026-12-12 19:47 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 18019,
+     "ticket": 1222,
+     "kind": "incident",
+     "words": "R6: PM task call (1222-261212194513) · task #1222 · 2026-12-12 19:47 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 17981,
      "ticket": 1225,
@@ -13792,42 +13884,6 @@
      "ticket": 1126,
      "kind": "incident",
      "words": "0182: PM task call (1126-261212192742) · task #1126 · 2026-12-12 19:35 UTC · its check failed or it gave no verdict: r5…"
-    },
-    {
-     "record": 17889,
-     "ticket": 1126,
-     "kind": "outcome",
-     "words": "Task call 1126-261212192742: failed · r5 built (7 new chain checks fail on live code, pass on build) but send.py refuse…"
-    },
-    {
-     "record": 17888,
-     "ticket": 1216,
-     "kind": "incident",
-     "words": "R6: PM task call (1216-261212193106) · task #1216 · 2026-12-12 19:35 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 17883,
-     "ticket": 1126,
-     "kind": "incident",
-     "words": "R6: PM task call (1126-261212192742) · task #1126 · 2026-12-12 19:35 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 17872,
-     "ticket": 1216,
-     "kind": "incident",
-     "words": "R6: PM task call (1216-261212192725) · task #1216 · 2026-12-12 19:31 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 17861,
-     "ticket": 1126,
-     "kind": "incident",
-     "words": "R6: PM task call (1126-261212192519) · task #1126 · 2026-12-12 19:27 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 17855,
-     "ticket": 1216,
-     "kind": "incident",
-     "words": "R6: PM task call (1216-261212192519) · task #1216 · 2026-12-12 19:27 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -13857,10 +13913,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8370,
+   "agent": 8393,
    "escalation": 102,
    "substitution": 628,
-   "person": 316,
+   "person": 317,
    "governance": 146
   },
   "agent_share": 0.92,
@@ -13971,10 +14027,10 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1199,
+    "agent": 1222,
     "escalation": 5,
     "substitution": 91,
-    "person": 42,
+    "person": 43,
     "governance": 23
    }
   ],
@@ -14069,10 +14125,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7796,
+    "agent": 7819,
     "escalation": 47,
     "substitution": 443,
-    "person": 154,
+    "person": 155,
     "governance": 86
    },
    {
@@ -14641,10 +14697,10 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 988,
+    "agent": 1011,
     "escalation": 1,
     "substitution": 72,
-    "person": 39,
+    "person": 40,
     "governance": 23
    },
    {
