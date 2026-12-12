@@ -264,8 +264,8 @@ TASK_CALL = re.compile(r'^PM task call \((\d+)-\d{12}\)$')
 def same_ticket(theirs, mine):
     """Pure (#1136 r12): two task calls on the same ticket are one chain of work, so an earlier call's claims never block the next
     call's resend (#222's call 222-261212044305 kept its claims on revert.php until 08:45 after it ended)."""
-    a, b = TASK_CALL.match(theirs or ''), TASK_CALL.match(mine or '')
-    return bool(a and b and a.group(1) == b.group(1))
+    a, b = checkout.call_ticket(theirs), checkout.call_ticket(mine)   # r15: "PM task call (<id>-…)" or "<id>-…", as checkout reads them
+    return bool(a and b and a == b)
 
 
 def _withdrawn(docs, zipname):

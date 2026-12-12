@@ -1,0 +1,27 @@
+{
+ "title": "Agent calls start again on their own: a help request left by a held send or a stale draft is answered by code, and such a call is never counted as the ticket's failure",
+ "why": "Ticket #1136, release 15 (the CEO, 2026-12-12 08:04 UTC: only 4 agent calls after 07:20 and none after 07:39; #222's rework refused by send.py again). The live records show why. Every Building proving ticket's last call ended on a help request ('An answer here lets the Project Manager start one fresh call'), and no role answers one, so each start said 'waiting on the Project Manager's help request' (#370 08:05, #379 07:25, #237). Three were the machinery's, read as the ticket's failure: #222's call 222-261212071849 ('send.py blocked the send. … is checked out by an earlier call on this ticket'), #51's 51-261212070725 ('send.py BLOCK \"another session's zip, not live yet, has the same files\"': r374, now live) and #379's 379-261212070728 ('draft is stale: … live fingerprint d788… ≠ draft's 6ec4…'). TaskCall::machinery and DraftCheck::staleAtApply didn't know send.py's or the stale call's words. #222's send was refused because send.py in the PM task job knew no session name, so its own earlier call's claim read as another session's (fixed in tools on main with this release).",
+ "ticket": 1136,
+ "replaces": [],
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "send.py's words for a held file ('is checked out by an earlier call', 'another session's zip, not live yet') are typed the machinery's (apply-send-blocked). Such an apply is not counted and gets no help request. It starts again now, or once its files are free (start's held check, the drain's offer), up to two times since the last resolution.",
+   "where": "app/lib/TaskCall.php (machinery, outcome, sendBlocks, onSendBlocked)"
+  },
+  {
+   "what": "An apply that found its draft stale ('live fingerprint … ≠ draft's …', 'draft is stale') is redrafted on the live copy, never a failure or a help request. A new correction type, draft-stale-at-apply, is never counted.",
+   "where": "app/lib/DraftCheck.php (staleAtApply); app/lib/Corrections.php (TYPES); app/lib/TaskCall.php (MACHINERY)"
+  },
+  {
+   "what": "The drain answers by code an open help request left by such a call (its outcome now reads as a held send or a stale draft). Its incident is typed the machinery's and the answer is said on the ticket. The ticket's apply then starts, or its redraft does. A real failure's help request still waits.",
+   "where": "app/lib/TaskCall.php (helpSweep); app/lib/QueueDispatch.php (drain)"
+  }
+ ],
+ "checks": {
+  "e2e": "tools/batch-tests/e2e_chain_test.php, new step 'chain r15' (4 cases: #222/#51's held sends, #379's stale draft, the help requests live has now answered by the drain while a real failure still waits, send.py's session in a PM task job). Live copy (Sync 2026-12-12 07:33 UTC, 609bc13): 24/25, the 3 site cases fail. This build: 25/25.",
+  "php": "php -l clean; nothing past PHP 8.0."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes. Tools on main with the same PR: checkout.my_session reads QUEUE_AS (the PM task job's call name), zipcheck.same_ticket reads both claim shapes, tools/page-audit/test_r15_sends.py, and the e2e cases."
+}
