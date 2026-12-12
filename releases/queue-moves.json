@@ -4,17 +4,6 @@
    "session": "PM task call (698-261212070720)",
    "id": 698,
    "record": {
-    "kind": "result",
-    "body": "Rework built and tests pass (9/9 gauges-last-good.php, DB lv_main), adds \"Each gauge\" to the unread notice. NOT sent: stale claim by 698-261212052648 on both files (withdrawn #559) blocks send.py, and releasing another session's claim was denied. Needs the claim released.",
-    "role": "PM task call"
-   },
-   "n": 10226,
-   "at": "2026-12-12T07:10:05Z"
-  },
-  {
-   "session": "PM task call (698-261212070720)",
-   "id": 698,
-   "record": {
     "kind": "end",
     "body": "Stopped at the claim block (0182 2.4); no zip sent",
     "role": "PM task call",
@@ -4352,7 +4341,18 @@
    },
    "n": 10625,
    "at": "2026-12-12T19:34:13Z"
+  },
+  {
+   "session": "PM task call (1126-261212192742)",
+   "id": 1126,
+   "record": {
+    "kind": "result",
+    "body": "Built r5-flow-1126.zip; e2e_chain_test.php: flow r5's 7 new checks (code-only capacity, section claims, stale base, scope, baexp/AFTER on live, close gated, check-in) fail on the live copy and pass on the build; flow r3 fails the same 5 checks with and without the zip (pre-existing). NOT SENT: send.py's check-out refused app/lib/TaskCall.php (claimsGone, forStall, held) held by session_01CXLi5juQ1zHpUCxjrJSBMz for #1126 r9 (escalation-runs-1126.zip) until 2026-12-12T23:29Z; nothing claimed. The apply can start again once that claim is returned (it builds on r9's TaskCall.php).",
+    "role": "PM task call"
+   },
+   "n": 10626,
+   "at": "2026-12-12T19:34:15Z"
   }
  ],
- "last_n": 10625
+ "last_n": 10626
 }
