@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (372-261212044504)",
-   "id": 372,
-   "record": {
-    "kind": "start",
-    "body": "Rework: apply collation build over live mirror",
-    "role": "PM task call"
-   },
-   "n": 10085,
-   "at": "2026-12-12T04:46:12Z"
-  },
-  {
-   "session": "PM task call (370-261212044503)",
-   "id": 370,
-   "record": {
-    "kind": "start",
-    "body": "Rework after failed verify: inspecting mirror",
-    "role": "PM task call"
-   },
-   "n": 10086,
-   "at": "2026-12-12T04:46:13Z"
-  },
-  {
    "session": "PM task call (367-261212044505)",
    "id": 367,
    "record": {
@@ -4355,7 +4333,25 @@
    },
    "n": 10484,
    "at": "2026-12-12T15:34:30Z"
+  },
+  {
+   "id": 1200,
+   "record": {
+    "kind": "result",
+    "body": "Escalation done: my help request (move 10474) is answered by the system itself. The verify (call 1200-261212152001, moves 10469-10473) failed for the true reason (switch off, per-job lines still in place), the ticket went back to Building, and the rework apply (call 1200-261212152524, moves 10475-10481) built and sent one-scheduler-call-1200-r2.zip (Scheduler::autoSwitch; jobs not ready keep their own line; Undo stays). This session's parallel build (one-scheduler-call-on-1200.zip, branch claude/1200-rework) is not sent: one rework, the agent's.",
+    "role": "Escalation"
+   },
+   "session": "Escalation (session_01CXLi5iLnRYHc89CRznVmZt)",
+   "n": 10485,
+   "at": "2026-12-12T15:34:44Z"
+  },
+  {
+   "id": 1200,
+   "done_when": "Dispatcher in run mode (job_setup _dispatch = run); one cPanel cron line, scheduler_call, every minute; the per-job lines of the jobs it runs removed with Undo (Scheduler::fromDispatcher), a job not yet ready kept on its own line until it is; after Live scheduler_call runs and every due job runs from it and records in job_runs, sales_tick (Lead scores) included. The 24-hour no-miss watch moves to the live audit after Done (the plan owner's change, move 10459).",
+   "session": "Escalation (session_01CXLi5iLnRYHc89CRznVmZt)",
+   "n": 10486,
+   "at": "2026-12-12T15:34:44Z"
   }
  ],
- "last_n": 10484
+ "last_n": 10486
 }
