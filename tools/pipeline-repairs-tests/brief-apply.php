@@ -96,6 +96,8 @@ $pdo->exec("UPDATE control_ticket_sessions SET at = UTC_TIMESTAMP() - INTERVAL 3
 $ok(TaskCall::verifyCalledSince($pdo, $f, '1970-01-01 00:00:00'), 'a refusal said within the hour stands for the call (no call each tick)');
 $pdo->exec("UPDATE control_ticket_sessions SET at = UTC_TIMESTAMP() - INTERVAL 3 HOUR WHERE task_id = $f");
 $ok(!TaskCall::verifyCalledSince($pdo, $f, '1970-01-01 00:00:00'), 'a refusal older than an hour no longer stands for it: the verify is tried again');
+// its release synced and byte-checked, as #367's #469 was (#1136 r13: a verify waits for its release's byte check)
+$pdo->prepare("INSERT INTO control_ticket_sessions (task_id, at, session, kind, body) VALUES (?, UTC_TIMESTAMP(), 'system · ReleaseWatch', 'outcome', 'Release #469 synced and byte-checked by the site (https://github.com/degraffics/traverse-3way-sync/commit/abe): this task can close.')")->execute([$f]);
 $pdo->prepare("INSERT INTO control_ticket_sessions (task_id, at, session, kind, body) VALUES (?, UTC_TIMESTAMP(), 'system · Project Manager', 'question', 'Help request: task call x ended (failed) and is not retried')")->execute([$f]);
 $sent = []; $w = TaskCall::onLive($pdo, $f); $ok(str_contains($w, 'help request') && !$sent, 'its open help request holds the verify', $w);
 QueueDispatch::record($pdo, $f, 'Release & QA (session_01TEST)', 'result', 'Escalation done: the failed call\'s cause is fixed in release 4; No decision applies recorded', 'release-qa-lead');

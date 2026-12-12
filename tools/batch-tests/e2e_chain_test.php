@@ -24,6 +24,9 @@
 //                read against "Chief Operating Officer" only, kept #545 held on staging; #1136 r8).
 //   Export r10:  a ticket's stage move and its Done ask main's export (build-requests.json) to be written at once (#224 read
 //                Implementation on main 8 minutes after it was Done on live; the export was asked for hourly).
+//   Chain r13:   a verify starts on the event that makes its Done when visible: its release's byte check (#708), the next run of a
+//                recurring job its Done when names (#13); one that ran before is no failure and starts no rework; a release its own checks
+//                on staging withdrew starts its agent's rework at once, the checks' words its brief (#698, release #559).
 //   Chain r12:   a failed verify the live release already met is answered by a test landed on main (#370, #372); send.py takes a rework
 //                past a withdrawn release (#222), a stage main's list hasn't caught up with (#367) and a mirror edited in place (#13).
 //   Publish r8b: a passing review recorded in a web request with no staff session (TaskCall::onRecord) publishes as the system, the
@@ -125,12 +128,13 @@ $t('before-and-after', 'its look checked, still waiting for Publish', (string) $
 
 $sent = [];
 $pdo->prepare("UPDATE site_releases SET state = 'live' WHERE zip_name = ?")->execute([$zip]); GaugeTasks::advanceOne($pdo, $id);
-$ver = $callOf($id, 'verify');
-$t('publish', 'Live: Implementation → Confirmation, and its verify call starts at once', (string) $row($id)['stage'] === 'confirmation' && count($ver) === 1, [$row($id)['stage'], $kinds()]);
+// #1136 r13 (#708): the verify call waits for its release's byte check (R20: "live" only when synced and byte-checked), the event that starts it
+$t('publish', 'Live: Implementation → Confirmation; its verify call waits for its sync\'s byte check (#708\'s read the mirror before its sync)', (string) $row($id)['stage'] === 'confirmation' && $callOf($id, 'verify') === [], [$row($id)['stage'], $kinds()]);
 
 QueueDispatch::record($pdo, $id, 'system · ReleaseWatch', 'outcome', 'Release #901 synced and byte-checked by the site (https://github.com/degraffics/traverse-3way-sync/commit/abc): this task can close.', 'release');
 GaugeTasks::advanceOne($pdo, $id);
-$t('sync + byte-check', 'the byte-check is on the ticket; it is not Done before its verify call says so', PmCommand::byteChecked($pdo, $id) && $row($id)['cleared_at'] === null, $row($id)['done_how'] ?? null);
+$ver = $callOf($id, 'verify');
+$t('sync + byte-check', 'the byte-check is on the ticket and starts its verify call; it is not Done before that call says so', PmCommand::byteChecked($pdo, $id) && $row($id)['cleared_at'] === null && count($ver) === 1, [$row($id)['done_how'] ?? null, $kinds()]);
 
 $sent = [];
 if ($ver) $end($id, $ver[0], 'failed', 'release #901 is Live and byte-checked, but the nightly full pass raised a trip');
@@ -383,7 +387,7 @@ $setFile([$a6]); $z6 = 't370-queue-groups-' . $a6 . '.zip';
 $pdo->prepare("UPDATE control_gauge_tasks SET stage = 'confirmation', stage_at = UTC_TIMESTAMP() - INTERVAL 1 HOUR, rel = ? WHERE id = ?")->execute([$z6, $a6]);
 $pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at) VALUES (?, 'live', UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$z6]);
 QueueDispatch::record($pdo, $a6, 'system · ReleaseWatch', 'outcome', 'Release #506 synced and byte-checked by the site (https://github.com/degraffics/traverse-3way-sync/commit/abe): this task can close.', 'release');
-$vc6 = $a6 . '-261212032510';
+$vc6 = $a6 . '-' . gmdate('ymdHis');   // #1136 r13: started after its byte check, as 370-261212032510 was
 QueueDispatch::record($pdo, $a6, $pm, 'decision', 'Called a task session (verify, call ' . $vc6 . '): repository_dispatch pm-task; limits 30 turns, 20 minutes, $1.00 (decisions/0182 §2).', 'project-manager');
 $pdo->prepare('UPDATE control_gauge_tasks SET session = ? WHERE id = ?')->execute([TaskCall::AS_PREFIX . $vc6 . ')', $a6]);
 $sent = []; $end($a6, ['call' => $vc6], 'failed', 'release #506 is Live and byte-checked; the Done group and phase counts on the live page are not shown by this read. (cost $0.14)');
@@ -402,6 +406,64 @@ DraftCheck::$onMain = $om; $r6 = $row($a6); $v6 = $callOf($a6, 'verify'); $vb6 =
 $t('chain r12', '… a landed test is the live release\'s evidence: back to Confirmation on its release, and a verify call that runs the test', (string) $r6['stage'] === 'confirmation' && (string) $r6['rel'] === $z6 && count($v6) === 1 && str_contains($vb6, 'git show --stat ' . $sha6), [$r6['stage'], $r6['rel'], $kinds()]);
 exec('cd ' . escapeshellarg(dirname(__DIR__) . '/page-audit') . ' && python3 -m pytest -q test_r12_sends.py 2>&1', $o12, $rc12);
 $t('chain r12', '#222, #367, #13, #708, #698: send.py takes the rework past a withdrawn release and its own earlier call, a lagging stage, a mirror edited in place, a chain check failing on the live copy too, an abandoned branch', $rc12 === 0, implode("\n", array_slice($o12, -4)));
+$setFile([]);
+
+// ---------------------------------------------------------------- chain r13: the proving tickets held after r12 (#1136 r13, 2026-12-12 05:38-05:45 UTC)
+// #708: release #558 went Live 05:41:02 and its verify call 708-261212054110 started at once, read the mirror before the sync that carried it
+// and failed, so its rework began though the release was right. #13: release #557 went Live 05:37 and verify 13-261212053858 read "every
+// hourly job runs each hour" 5 minutes later, before any hourly run could show it, and failed. A verify now starts on the event that makes
+// its Done when visible (the byte check; the recurring run's due time), and one that ran before is no failure. #698: release #559 withdrew
+// itself on its staging checks at 05:38 and nothing started #698's rework: it starts at once now, with what the checks found as its brief.
+$a7 = $mk('E2E r13 #708: a release Live before its sync is byte-checked', 'implementation');
+$a8 = $mk('E2E r13 #13: spread the hourly jobs', 'implementation');
+$a9 = $mk('E2E r13 #698: the gauges with their age', 'implementation');
+$setFile([$a7, $a8, $a9]);
+$byte = fn (int $x, int $rid) => QueueDispatch::record($pdo, $x, 'system · ReleaseWatch', 'outcome', 'Release #' . $rid . ' synced and byte-checked by the site (https://github.com/degraffics/traverse-3way-sync/commit/abe): this task can close.', 'release');
+$helpOpen = function (int $x) use ($pdo) { $st = $pdo->prepare("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = ? AND kind = 'question' AND answered_at IS NULL AND body LIKE 'Help request:%'"); $st->execute([$x]); return (int) $st->fetchColumn(); };
+// (a) #708
+$z7 = 'delivery-live-' . $a7 . '.zip';
+$pdo->prepare("UPDATE control_gauge_tasks SET rel = ? WHERE id = ?")->execute([$z7, $a7]);
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at, live_at) VALUES (?, 'live', UTC_TIMESTAMP(), UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$z7]);
+$sent = []; GaugeTasks::advanceOne($pdo, $a7);
+$t('chain r13', '#708: Live, its sync not byte-checked yet: Confirmation and no verify call (it would read the mirror before the sync carried the release)', (string) $row($a7)['stage'] === 'confirmation' && $callOf($a7, 'verify') === [], [$row($a7)['stage'], $kinds()]);
+// the verify as it ran on live: started before the byte check, failed on the stale mirror
+$vc7 = $a7 . '-' . gmdate('ymdHis', time() - 300); $pdo->prepare('UPDATE control_gauge_tasks SET session = ? WHERE id = ?')->execute([TaskCall::AS_PREFIX . $vc7 . ')', $a7]);
+QueueDispatch::record($pdo, $a7, $pm, 'decision', 'Called a task session (verify, call ' . $vc7 . '): repository_dispatch pm-task; limits 30 turns, 20 minutes, $1.00 (decisions/0182 §2).', 'project-manager');
+$byte($a7, 558);
+$sent = []; $end($a7, ['call' => $vc7], 'failed', 'the mirror\'s ReleaseWatch.php still hashes to the old live_was sha, and deliveries/delivery-live-708.json reads pending. (cost $0.30)');
+$t('chain r13', '#708: a verify that started before the byte check is no failure: it stays at Confirmation, no rework, no help request, nothing counted, and a new verify call starts on the byte-checked release', (string) $row($a7)['stage'] === 'confirmation' && $callOf($a7, 'apply') === [] && count($callOf($a7, 'verify')) === 1 && $helpOpen($a7) === 0 && TaskCall::failures($pdo, $a7) === 0, [$row($a7)['stage'], $kinds(), TaskCall::failures($pdo, $a7)]);
+// (b) #13
+$z8 = 'spread-hourly-' . $a8 . '.zip';
+$pdo->prepare("UPDATE control_gauge_tasks SET rel = ?, done_when = ? WHERE id = ?")->execute([$z8, 'Every hourly job runs each hour, no more than 3 jobs on one minute', $a8]);
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at, live_at) VALUES (?, 'live', UTC_TIMESTAMP(), UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$z8]);
+$sent = []; GaugeTasks::advanceOne($pdo, $a8); $byte($a8, 557); GaugeTasks::advanceOne($pdo, $a8);
+$t('chain r13', '#13: Live and byte-checked, its Done when names an hourly run: no verify call until that run is due after Live, and the wait is said on the ticket', (string) $row($a8)['stage'] === 'confirmation' && $callOf($a8, 'verify') === [] && TaskCall::setting($pdo, 'verifyat:' . $a8) !== null, [$row($a8)['stage'], $kinds()]);
+$vc8 = $a8 . '-' . gmdate('ymdHis'); $pdo->prepare('UPDATE control_gauge_tasks SET session = ? WHERE id = ?')->execute([TaskCall::AS_PREFIX . $vc8 . ')', $a8]);
+QueueDispatch::record($pdo, $a8, $pm, 'decision', 'Called a task session (verify, call ' . $vc8 . '): repository_dispatch pm-task; limits 30 turns, 20 minutes, $1.00 (decisions/0182 §2).', 'project-manager');
+$sent = []; $end($a8, ['call' => $vc8], 'failed', 'spread is live, but six hourly jobs show a last run 8-12 hours ago, so "every hourly job runs each hour" isn\'t shown. (cost $0.17)');
+$t('chain r13', '#13: a verify 5 minutes after Live on "each hour" is no failure: no rework, no help request, and still no verify before the run is due', (string) $row($a8)['stage'] === 'confirmation' && $callOf($a8, 'apply') === [] && $callOf($a8, 'verify') === [] && $helpOpen($a8) === 0, [$row($a8)['stage'], $kinds()]);
+$pdo->prepare("UPDATE site_releases SET live_at = UTC_TIMESTAMP() - INTERVAL 2 HOUR WHERE zip_name = ?")->execute([$z8]);
+$pdo->prepare("UPDATE site_release_settings SET v = ? WHERE k = ?")->execute([(string) (time() - 60), 'verifyat:' . $a8]);
+$sent = []; $dr8 = QueueDispatch::drain($pdo);
+$t('chain r13', '#13: once the hourly run is due, the drain starts its verify call (the run\'s due time is the event)', count($callOf($a8, 'verify')) === 1 && TaskCall::setting($pdo, 'verifyat:' . $a8) === null, [$dr8, $kinds()]);
+// (c) #698: its release withdraws itself on its staging checks
+$z9 = 'gauges-last-good-' . $a9 . '.zip'; $f9 = 'Release check (before and after): 13 problems: Done when: what the ticket asked for: The Control Board shows the gauges with their age: "Each gauge" isn\'t on the page (new, /admin/control, phone)';
+$pdo->prepare("UPDATE control_gauge_tasks SET rel = ? WHERE id = ?")->execute([$z9, $a9]);
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at) VALUES (?, 'staged', UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$z9]); $rid9 = (int) $pdo->lastInsertId();
+$pdo->prepare("UPDATE site_releases SET checks = ?, checks_ok = 0, files = ?, log = ? WHERE id = ?")->execute([json_encode(['ok' => false, 'where' => 'staging', 'items' => [['PHP files parse', true, '2 checked'], ['Release check (before and after)', false, substr($f9, 35)]], 'first_fail' => $f9]),
+    json_encode(['app/lib/Foo.php' => ['hash' => 'x', 'size' => 1]]), json_encode([['at' => gmdate('c'), 'by' => 0, 'msg' => 'Came from git: releases/inbox/' . $z9 . ' (git 11cd4e1c6f).']]), $rid9]);
+$pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['ticket:' . $rid9, (string) $a9]);
+$sent = []; $w9 = ''; try { $w9 = Releases::selfWithdraw($pdo, Releases::get($pdo, $rid9)); } catch (Throwable $x) { $w9 = 'selfWithdraw: ' . $x->getMessage(); }
+$c9 = $callOf($a9, 'apply'); $b9 = (string) ($c9[0]['brief'] ?? '');
+$t('chain r13', '#698: a release its own staging checks withdrew sends its ticket back to Building and starts the rework at once, what the checks found as its brief', (string) (Releases::get($pdo, $rid9)['state'] ?? '') === 'withdrawn' && (string) $row($a9)['stage'] === 'building' && count($c9) === 1 && str_contains($b9, 'Each gauge') && str_contains($b9, 'withdrawn by its own checks on staging') && str_contains($b9, $z9), [$w9, $row($a9)['stage'], $kinds(), mb_substr($b9, 0, 300)]);
+// (d) #698 as live has it now: withdrawn at 05:38 UTC, back at Building on GaugeTasks::relGone's record alone, no call since
+$a10 = $mk('E2E r13 #698 as it is now: back at Building on its withdrawal record only'); $setFile([$a10]);
+$z10 = 'gauges-last-good-' . $a10 . '.zip';
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at) VALUES (?, 'withdrawn', UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$z10]); $rid10 = (int) $pdo->lastInsertId();
+$pdo->prepare("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES (?, UTC_TIMESTAMP(), ?, 'project-manager', 'decision', ?)")->execute([$a10, $pm, 'Release withdrawn: its release ' . $z10 . ' (release #' . $rid10 . ') was withdrawn: ' . mb_strimwidth('Withdrawn by itself: its checks on staging failed (' . $f9 . ' · https://github.com/degraffics/traversence/actions/runs/48937098641). Nothing on the live site changed; the session that built it sends a fixed build (2 files back to live\'s copy on staging).', 0, 220, '…') . '. Back at Building with no release named: a fixed build, named on the ticket, moves it on. To put it back: queue.py release ' . $a10 . ' ' . $z10 . ' (#1136; a withdrawn release never holds a ticket at Implementation).']);   // as live holds it: recorded before r13, its event long past
+$pdo->prepare('UPDATE control_gauge_tasks SET offered_at = NULL WHERE id = ?')->execute([$a10]);
+$sent = []; $dr10 = QueueDispatch::drain($pdo); $c10 = $callOf($a10, 'apply'); $b10 = (string) ($c10[0]['brief'] ?? '');
+$t('chain r13', '#698 now: the drain\'s apply on a ticket its release\'s checks sent back is that release\'s rework, with what they found', count($c10) === 1 && str_contains($b10, 'Each gauge') && str_contains($b10, 'withdrawn by its own checks on staging'), [$dr10, $kinds(), mb_substr($b10, 0, 300)]);
 $setFile([]);
 
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
