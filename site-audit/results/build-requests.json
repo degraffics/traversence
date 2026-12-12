@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T19:12:50.702Z",
+ "at": "2026-12-12T19:15:31.335Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -8452,7 +8452,7 @@
    "item": "Alarm: Pre-flight keeps flapping",
    "what": "Alarm: Pre-flight keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pre-flight is late (due Dec 12, 6:31 PM UTC · last started Dec 12, 6:16 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4186. Opened by the system; it closes by itself ",
+   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pre-flight is late (due Dec 12, 6:31 PM UTC · last started Dec 12, 6:16 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4186. Opened by the system; it closes by itself ",
    "source": "The system: an alarm (joblate:preflight_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12657,7 +12657,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 233 overlapping job run(s), 5 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the w",
+   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 276 overlapping job run(s), 6 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the w",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · System Architect",
    "release": "",
@@ -13014,6 +13014,41 @@
    "expedited_why": "",
    "hold": "Still missing: a decision attached (or \"No decision applies\")",
    "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1228,
+   "at_utc": "2026-12-12T19:15:02Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Pulse: follow-ups keeps flapping",
+   "what": "Alarm: Pulse: follow-ups keeps flapping",
+   "was": "task",
+   "why": "It stays down: open since Dec 12, 19:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pulse: follow-ups is late (due Dec 12, 7:09 PM UTC · last started Dec 12, 6:59 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4194. Opened by the system; it close",
+   "source": "The system: an alarm (joblate:pulse_followup)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1228 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   }
@@ -13423,7 +13458,7 @@
    }
   ],
   "untyped": {
-   "count": 528,
+   "count": 526,
    "last_day": [
     {
      "record": 17798,
@@ -13573,9 +13608,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8254,
+   "agent": 8256,
    "escalation": 102,
-   "substitution": 626,
+   "substitution": 627,
    "person": 315,
    "governance": 145
   },
@@ -13687,9 +13722,9 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1083,
+    "agent": 1085,
     "escalation": 5,
-    "substitution": 89,
+    "substitution": 90,
     "person": 41,
     "governance": 22
    }
@@ -13785,9 +13820,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7684,
+    "agent": 7686,
     "escalation": 47,
-    "substitution": 442,
+    "substitution": 443,
     "person": 153,
     "governance": 85
    },
@@ -14357,9 +14392,9 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 876,
+    "agent": 878,
     "escalation": 1,
-    "substitution": 71,
+    "substitution": 72,
     "person": 38,
     "governance": 22
    },
@@ -14392,6 +14427,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1126,
+    "at_utc": "2026-12-12T19:12:59Z",
+    "who": "Escalation (session_01CXLi5juQ1zHpUCxjrJSBMz)",
+    "step": "outcome",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1126,
     "at_utc": "2026-12-12T19:01:01Z",
@@ -14558,13 +14600,6 @@
     "at_utc": "2026-12-12T12:34:53Z",
     "who": "Builder (session_01CXLi5ia5PWB3298BSYRCDB)",
     "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1126,
-    "at_utc": "2026-12-12T12:27:13Z",
-    "who": "Builder (session_01CXLi5ia5PWB3298BSYRCDB)",
-    "step": "release",
     "role": "Project Manager"
    }
   ]
