@@ -13,6 +13,9 @@ $t('the margin is an existing setting (QueueDispatch::CADENCE_MIN), the minutes 
 // ---- a verify call that never came back
 $add(10); $pdo->exec("UPDATE control_gauge_tasks SET stage_at = UTC_TIMESTAMP() - INTERVAL 3 HOUR WHERE id = 10");
 $call(10, 'verify', '10-261211100000', $lostAt('verify') - 5);
+// it started (#1136 r6: its start record came back), so it has its kind's minutes plus the margin; one that never started is lost sooner (below)
+$startRec = function (int $id, string $c, int $ago) use ($pdo) { $pdo->prepare("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES (?, UTC_TIMESTAMP() - INTERVAL ? MINUTE, ?, 'PM task call', 'start', 'start')")->execute([$id, $ago, TaskCall::AS_PREFIX . $c . ')']); };
+$startRec(10, '10-261211100000', $lostAt('verify') - 6);
 $sent = []; $l = QueueDispatch::lostCalls($pdo);
 $t('inside its minutes plus the margin: not lost', $l === [] && $inc(10) === 0 && $sess(10) === TaskCall::AS_PREFIX . '10-261211100000)');
 $t('… and it counts as the Confirmation\'s verify call', TaskCall::verifyCalledSince($pdo, 10, '2026-01-01 00:00:00') === true);
@@ -27,7 +30,7 @@ QueueDispatch::sweep($pdo); QueueDispatch::lostCalls($pdo);
 $t('safe to run again: nothing more is written or sent', (int) $pdo->query('SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = 10')->fetchColumn() === $n0 && $kindsSent(10) === ['verify']);
 
 // ---- the retry is lost too: one help request, no third call
-$c2 = $cur(10); $ageCall(10, $c2, $lostAt('verify') + 1);
+$c2 = $cur(10); $startRec(10, $c2, 1); $ageCall(10, $c2, $lostAt('verify') + 1);
 QueueDispatch::sweep($pdo);
 $t('the retry lost too: a second mark, still not the ticket\'s failure', $inc(10, 'call-lost') === 2 && TaskCall::failures($pdo, 10) === 0 && TaskCall::lostRuns($pdo, 10)['verify'] === 2);
 $t('… one help request to the escalation flow, and no third call', $openQ(10, 'Help request (escalation): 2 verify calls in a row on this ticket were lost%') === 1 && $kindsSent(10) === ['verify'] && $sess(10) === '', [$kindsSent(10), $sess(10)]);
@@ -82,6 +85,16 @@ $add(41, ['stage' => 'building']);
 $call(41, 'collect', '41-261211090000', $lostAt('collect') + 1);
 QueueDispatch::lostCalls($pdo);
 $t('a lost collect call: marked, not a collect failure', $inc(41, 'call-lost') === 1 && TaskCall::collectFailures($pdo, 41) === 0);
+
+// ---- #1136 r6: a call that never started (pm-task.yml off at 22:35 UTC: #222's and #224's apply calls held them for 105 minutes)
+$add(60, ['stage' => 'building']); $call(60, 'apply', '60-261211223502', QueueDispatch::UNSTARTED_MIN - 2);
+$sent = []; QueueDispatch::lostCalls($pdo);
+$t('r6: nothing came back yet, inside UNSTARTED_MIN (20 minutes): not lost', $inc(60, 'call-lost') === 0 && $cur(60) === '60-261211223502');
+$ageCall(60, '60-261211223502', 3); $sent = []; QueueDispatch::lostCalls($pdo);
+$t('r6: not even its start came back after 20 minutes: lost now (not at 45 + 60), said as never started', $inc(60, 'call-lost') === 1 && $rec(60, 'Task call 60-261211223502 (apply) was lost: not even its start came back%') === 1, [$sent]);
+$add(61, ['stage' => 'building']); $call(61, 'apply', '61-261211223502', QueueDispatch::UNSTARTED_MIN + 5); $startRec(61, '61-261211223502', QueueDispatch::UNSTARTED_MIN + 4);
+$sent = []; QueueDispatch::lostCalls($pdo);
+$t('r6: one whose start came back runs its 45 minutes plus the margin: not lost at 25', $inc(61, 'call-lost') === 0 && $cur(61) === '61-261211223502');
 
 // ---- edges
 $add(50); $as50 = $call(50, 'verify', '50-261211080000', 300); $out(50, $as50, '50-261211080000', 'done', 'RESULT: pass — shown');

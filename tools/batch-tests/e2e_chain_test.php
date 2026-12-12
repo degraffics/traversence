@@ -10,6 +10,11 @@
 //   Paused:      while a proving set is in force, a ticket outside it gets no call from any path (TaskCall::start of every kind, the
 //                drain, a lost call's retry, a record's event hook, the stall path, the collect ask): one the set's moves marked though
 //                its zip was named at Planning (#218, #614), and one the set's moves never named (#1014). A proving ticket still runs.
+//   Live r6:     the live state of 2026-12-12 00:19 UTC (#1136 r6): releases/proving-set.json in force (pm-task.yml's gate) → a ticket
+//                outside it at Confirmation (a release in flight, so never paused: #921, #994) gets no call sent; the PM's stall step opens
+//                no Unstick ticket for it; an Unstick ticket made for it is born under review (#1174-#1186), a proving ticket's own child
+//                is not (#1171); a call sent while pm-task.yml was off (#222, #224 at 22:35) is lost at 20 minutes, not 105, and its
+//                apply starts again; a call that recorded its start is not lost early.
 // Staging, before-and-after and publish are the site's Releases page (files, zips, Piece 3's look); here their effect on the ticket
 // is what is driven: site_releases' state, as GaugeTasks::advanceOne reads it. Sync + byte-check is ReleaseWatch::check's own line.
 // Run: php tools/batch-tests/e2e_chain_test.php <root>/app   (resets lv_main; MariaDB; DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD)
@@ -38,6 +43,8 @@ $t = function (string $step, string $n, bool $ok, $got = null) use (&$steps, &$f
 };
 $sw = function (string $k, string $state) use ($pdo) { $pdo->prepare("REPLACE INTO feature_switches (switch_key, state, killed, updated_at) VALUES (?, ?, 0, UTC_TIMESTAMP())")->execute([$k, $state]); Switches::fresh($pdo, $k); };
 $sw('pm_task_calls', 'on'); $sw('team_runner', 'on');
+$setFile = function (array $ids) { if (property_exists('QueueReview', 'setIds')) QueueReview::$setIds = $ids; };   // releases/proving-set.json as the test says (never the real file's)
+$setFile([]);
 $sent = []; TaskCall::$sender = function (string $ev, array $p) use (&$sent) { $sent[] = $p; return ''; };
 BatchRun::$fake = fn (string $m, string $url, $json) => [200, json_encode(['id' => 'msgbatch_x', 'processing_status' => 'in_progress'])];
 $files = ['app/lib/Foo.php' => "<?php\nfinal class Foo { public const A = 1; }\n", 'tools/e2e/x.py' => "print(1)\n"];
@@ -159,6 +166,36 @@ $t('paused', 'the stall path and the collect ask: no call', array_filter($sent, 
 $t('paused', 'both read Under review now', QueueReview::paused($row($a)) && QueueReview::paused($row($b)), [$row($a)['review_at'], $row($b)['review_at']]);
 $sent = []; TaskCall::start($pdo, $prove, 'scope');
 $t('paused', 'the proving ticket still gets its call', count($callOf($prove, 'scope')) === 1, $kinds());
+
+// ---------------------------------------------------------------- live r6: the proving set's file, the meta loop, a call that never started
+$pdo->prepare("UPDATE control_gauge_tasks SET review_at = NULL, review_why = '' WHERE review_why LIKE 'Proving set (chain test)%'")->execute();   // the file alone is in force here
+$p6 = GaugeTasks::add($pdo, 'area:records', 'E2E r6 proving ticket at Building (#222)', 'w', 's', $pm, 1);
+$o6 = GaugeTasks::add($pdo, 'area:records', 'E2E r6 outside the set at Confirmation (#994)', 'w', 's', $pm, 1);
+foreach ([$p6, $o6] as $x) $pdo->prepare("UPDATE control_gauge_tasks SET session = '', owner = ?, goal = 'g', done_when = 'd', in_scope = 'app/lib/Foo.php', build_brief = 'Set A.', stage = 'building' WHERE id = ?")->execute([$pm, $x]);
+$pdo->prepare("UPDATE control_gauge_tasks SET stage = 'confirmation', rel = 'r6-994.zip' WHERE id = ?")->execute([$o6]);
+$setFile([$p6]);
+$sent = []; $w = TaskCall::start($pdo, $o6, 'verify');
+$t('live r6', 'a ticket outside releases/proving-set.json at Confirmation (exempt from the pause) gets no call sent (#1181: skipped jobs came back failed)', $callOf($o6, 'verify') === [] && str_contains($w, 'outside the proving set'), [$w, $kinds()]);
+$t('live r6', 'the PM\'s stall step has no work on it (no Unstick ticket for a ticket outside the set)', !TeamRunner::applies($pdo, 'stall', $row($o6)) && method_exists('TeamRunner', 'inProvingSet') && TeamRunner::inProvingSet($pdo, $row($p6)));
+$u6 = GaugeTasks::add($pdo, 'area:records', 'Unstick task #' . $o6 . ': E2E r6', 'Stalled', TeamRunner::PM_SOURCE . $o6 . ')', $pm, 0, '', 'work', $o6);
+$c6 = GaugeTasks::add($pdo, 'area:records', 'Privacy and 0066 check for task #' . $p6 . ': E2E r6', 'w', 'the Privacy Guards (privacy check of task #' . $p6 . ')', $pm, 0, '', 'work', $p6);
+$t('live r6', 'an Unstick ticket for it is born under review (#1174-#1186); a proving ticket\'s own child is not (#1171)', $row($u6)['review_at'] !== null && $row($c6)['review_at'] === null, [$row($u6)['review_at'], $row($c6)['review_at']]);
+// a call sent while pm-task.yml was off: nothing came back, not even its start (rows as the site wrote them, 25 minutes ago; no hooks)
+$ins = function (int $id, string $session, string $kind, string $body) use ($pdo) { $pdo->prepare("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES (?, UTC_TIMESTAMP() - INTERVAL 25 MINUTE, ?, 'project-manager', ?, ?)")->execute([$id, $session, $kind, $body]); };
+$s6 = GaugeTasks::add($pdo, 'area:records', 'E2E r6 a running call (#224)', 'w', 's', $pm, 1);
+$pdo->prepare("UPDATE control_gauge_tasks SET owner = ?, goal = 'g', done_when = 'd', in_scope = 'app/lib/Foo.php', build_brief = 'Set A.', stage = 'building' WHERE id = ?")->execute([$pm, $s6]);
+$setFile([$p6, $s6]);
+$lost = $p6 . '-261211223502'; $as6 = TaskCall::AS_PREFIX . $lost . ')';
+$run = $s6 . '-261212002003'; $asr = TaskCall::AS_PREFIX . $run . ')';
+foreach ([[$p6, $as6, $lost], [$s6, $asr, $run]] as [$x, $xs, $xc]) {
+    $pdo->prepare("UPDATE control_gauge_tasks SET session = ?, session_at = UTC_TIMESTAMP() - INTERVAL 25 MINUTE WHERE id = ?")->execute([$xs, $x]);
+    $ins($x, $pm, 'decision', 'Called a task session (apply, call ' . $xc . '): repository_dispatch pm-task; limits 40 turns, 45 minutes, $7.50 (decisions/0182 §2).');
+}
+$ins($s6, $asr, 'start', 'start');   // this one ran: its start came back
+$sent = []; $lines = QueueDispatch::lostCalls($pdo);
+$t('live r6', 'a call that never started is lost at 20 minutes (not 105) and its apply starts again', count($callOf($p6, 'apply')) === 1 && (string) $row($p6)['session'] !== $as6, [$lines, $kinds(), $row($p6)['session']]);
+$t('live r6', 'a call that recorded its start is not lost early', $callOf($s6, 'apply') === [] && (string) $row($s6)['session'] === $asr, [$lines, $row($s6)['session']]);
+$setFile([]);
 
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
 echo "\ne2e chain: " . count(array_filter($steps)) . '/' . count($steps) . " steps pass, $fail check" . ($fail === 1 ? '' : 's') . " failed\n";
