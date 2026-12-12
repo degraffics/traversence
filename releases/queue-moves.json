@@ -4,18 +4,6 @@
    "session": "PM task call (222-261212091728)",
    "id": 222,
    "record": {
-    "kind": "end",
-    "body": "verify pass",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 10311,
-   "at": "2026-12-12T09:22:34Z"
-  },
-  {
-   "session": "PM task call (222-261212091728)",
-   "id": 222,
-   "record": {
     "kind": "outcome",
     "body": "Task call 222-261212091728: done \u00b7 #222 is fixed on live. Release #569 went live 2026-12-12 09:15Z and was byte-checked against sync commit 42ce7a2. The mirror's `revert.php` now replaces the password hash with a random, never-stored one in the same transaction as the email rollback and session bump. No sandbox check is written for # (cost $0.09) (limit seven_day allowed_warning 78%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48956856444",
     "role": "PM task call"
@@ -4290,7 +4278,15 @@
    },
    "n": 10710,
    "at": "2026-12-12T19:46:35Z"
+  },
+  {
+   "session": "PM task call (1203-261212194511)",
+   "id": 1203,
+   "scope": "app/lib/FlowGuard.php::ticketCost,ticketOver,ticketWhy",
+   "build_brief": "Cause found: #379's six redrafts (research/ai-results/site-draft-379*, 0.216-0.231 each, ~210-223k input tokens: Access.php and Releases.php carried whole) were measured against one flat $0.19 norm; r7 (#1126) already compares a ticket's total with 2x the sum of its calls' kind norms, so six drafts get six draft norms and the pause re-measures itself. Remaining gap: a trip says only the total, not which kind drives it. FlowGuard::ticketCost also returns per-kind totals and calls (kind => [usd, n, norm]); ticketOver passes them through; ticketWhy names the costliest kind and its call count ('6 draft calls, $1.30 against $0.19 each'), so the check (0183 \u00a78) records the cause on the ticket and the sweep lifts the #379 pause when this ticket closes. The cost of a draft's input size (whole large files) is a follow-up: name large files as path::fn (not this ticket). Test the apply session adds: tools/guard-tests/test_ticket_why.php (pure ticketCost with 6 draft calls at $0.22 and norm $0.19 is not over, 2x limit $2.28; seven calls at $0.40 is over and ticketWhy names draft). No migration, no UI, no FAQ change (staff-internal).",
+   "n": 10711,
+   "at": "2026-12-12T19:46:37Z"
   }
  ],
- "last_n": 10710
+ "last_n": 10711
 }
