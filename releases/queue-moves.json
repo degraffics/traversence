@@ -1,13 +1,6 @@
 {
  "moves": [
   {
-   "session": "COO (session_01CXLi5m8zbVSPWLPmW1MHCT)",
-   "id": 10,
-   "done_when": "A load batch the site answers 502, 503 or 504 is retried after a pause and resent, never failing the whole task: shown by workers/crawler/tests/test_load_retry.py on main, and Railway's crawler service (traversence) running a deploy of main that holds it",
-   "n": 10340,
-   "at": "2026-12-12T10:38:25Z"
-  },
-  {
    "session": "PM task call (10-261212071225)",
    "id": 10,
    "record": {
@@ -4284,7 +4277,18 @@
    "build_brief": "Live mirror already carries #1126 r7/r8: ticketCost() judges a ticket against 2x the sum of its calls' kind norms, and sweep()/remeasureOne() lift guard:t:* pauses no longer over. The flat-norm cause is fixed; guard:t:1200 may still stand.\nFlowGuard.php::ticketOver: give a call of a kind with no measured norm its TaskCall::KINDS seed, so the total is not judged against a partial norm sum.\nFlowGuard.php::remeasureOne: when still over, record the figures (total, norms sum, limit) once on #1200 and #1211; when not over, lift as now.\nFlowGuard.php::sweep: after any lift of a guard:t:*, offer the offender's next call (TaskCall::onReady), memo reset first.\nTest (apply session adds a tools/ test): #1200's calls and kind norms are not over; a still-over case stays paused with figures; sweep lifts guard:t:1200 and onReady fires. Follow-up: if #1200's real calls exceed 2x norms, the multiplier is a Tier 4 call, not this release.",
    "n": 10739,
    "at": "2026-12-12T19:48:00Z"
+  },
+  {
+   "session": "PM task call (1227-261212194514)",
+   "id": 1227,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 1227-261212194514: asked \u00b7 No file needs changing: #13's trip is the pre-#1126-r7 flat $0.20 norm, which `FlowGuard::remeasureOne` already lifts under the kind norms. Did the live History lift `guard:t:13`? If it did, close #1227 with \"Escalation done\"; if not, it is a Tier 4 call on a genuinely over-norm kind. (cost $0.22) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018045900",
+    "role": "PM task call"
+   },
+   "n": 10740,
+   "at": "2026-12-12T19:48:02Z"
   }
  ],
- "last_n": 10739
+ "last_n": 10740
 }
