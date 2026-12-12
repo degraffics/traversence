@@ -1,12 +1,12 @@
 {
- "at": "2026-12-12T10:10:32.632Z",
+ "at": "2026-12-12T10:20:27.535Z",
  "ready_to_run": [
   {
    "id": 10,
    "what": "A load batch the server answers 503 is retried after a pause, never failing the whole task",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T09:15:03Z",
+   "offered_utc": "2026-12-12T10:20:01Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -1548,7 +1548,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T09:15:03Z",
+   "offered_utc": "2026-12-12T10:20:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -10374,7 +10374,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 10:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads is late (due Dec 12, 9:45 AM UTC · last started Dec 12, 9:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4120. Opened",
+   "why": "It keeps flapping: raised 13 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 12, 9:45 AM UTC · last started Dec 12, 9:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4120. Opened by t",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10514,7 +10514,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 13 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 12, 7:15 AM UTC · last started Dec 12, 7:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4112. Opened by the sys",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 12, 7:15 AM UTC · last started Dec 12, 7:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4112. Opened by the sys",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10883,7 +10883,7 @@
    "item": "Pre-flight: Supabase is not ready",
    "what": "Pre-flight: Supabase is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 1051 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 432.7 h (about 4 an hour, done in about 142 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: ",
+   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 843 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 433.0 h (about 4 an hour, done in about 142 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: h",
    "source": "The system: a red pre-flight line (pf:svc:supabase)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10921,7 +10921,7 @@
    "item": "Pre-flight: The vector index is not ready",
    "what": "Pre-flight: The vector index is not ready",
    "was": "task",
-   "why": "The pre-flight line \"The vector index\" is not ready: Supabase: Not ready. Google AI Studio (Gemini): Ready. Vector index: its cron line is there. Its workflow W3: Waiting (it comes on after its workflow) Its line: https://traversence.com/admin/config/preflight#pf-t-vectors. A person's step stays in Pulse: The pre-flight's Supabase line: #pf-svc-supabase. Opened by the system; it closes by itself w",
+   "why": "The pre-flight line \"The vector index\" is not ready: Supabase: Not ready. Google AI Studio (Gemini): Ready. Vector index: its cron line is there. Its workflow W3: On a backup (it comes on after its workflow) Its line: https://traversence.com/admin/config/preflight#pf-t-vectors. A person's step stays in Pulse: The pre-flight's Supabase line: #pf-svc-supabase. Opened by the system; it closes by itse",
    "source": "The system: a red pre-flight line (pf:t:vectors)",
    "owner": "system · Project Manager",
    "release": "",
@@ -14872,8 +14872,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "Move the Files & versions section (l.1097-1118) and the Shipping & manifests section (l.1119-1180) into app/ui/order-files.php and app/ui/order-shipping.php (pack-form.php's pattern), and their CSS (l.468-472, 523-524) into tv_order_shipping_css() / tv_order_files_css() in app/ui/order-sections-css.php; nothing else changes. Proof: the page reassembled from the partials is the live file byte for byte; a runtime render of both sections old vs new is identical in 4 states; live-read of order #12 at 1280 and 390 before and after.",
-   "session": "PM task call (1014-261211221823)",
-   "returned": "Returned to the queue Dec 11, 22:10 UTC: G10 build session (cse_01CXLi5i52tVYwM2SErj5Xyh) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 10:20 UTC: PM task call (1014-261211221823) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -18726,41 +18726,6 @@
    ],
    "offered_utc": "",
    "late": false
-  },
-  {
-   "id": 1197,
-   "at_utc": "2026-12-12T10:00:34Z",
-   "gauge": "area:preflight",
-   "build": "",
-   "item": "Pre-flight: Writing and judging (W4–W6, W8, W10) is not ready",
-   "what": "Pre-flight: Writing and judging (W4–W6, W8, W10) is not ready",
-   "was": "task",
-   "why": "The pre-flight line \"Writing and judging (W4–W6, W8, W10)\" is not ready: No source works, so queued; W5 gives a first look from what we hold. No backup yet. 1. Anthropic (Claude): waiting Its line: https://traversence.com/admin/config/preflight#pf-nd-writing. A person's step stays in Pulse: The Anthropic (Claude) line: #pf-svc-anthropic. Opened by the system; it closes by itself when the line pass",
-   "source": "The system: a red pre-flight line (pf:nd:writing)",
-   "owner": "",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1197 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "late": false
   }
  ],
  "corrections": {
@@ -19137,6 +19102,18 @@
    "count": 1112,
    "last_day": [
     {
+     "record": 17135,
+     "ticket": 1014,
+     "kind": "incident",
+     "words": "R6: PM task call (1014-261211221823) · task #1014 · 2026-12-12 10:20 UTC · claim held with no sign of work since Dec 11…"
+    },
+    {
+     "record": 17134,
+     "ticket": 1014,
+     "kind": "incident",
+     "words": "0182: ticket #1014 · task #1014 · 2026-12-12 10:20 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
      "record": 17118,
      "ticket": 379,
      "kind": "decision",
@@ -19243,18 +19220,6 @@
      "ticket": 685,
      "kind": "incident",
      "words": "0182: ticket #685 · task #685 · 2026-12-12 08:25 UTC · No activity for 13.4 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 17001,
-     "ticket": 199,
-     "kind": "incident",
-     "words": "0182: ticket #199 · task #199 · 2026-12-12 08:25 UTC · No activity for 13.5 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 17000,
-     "ticket": 193,
-     "kind": "incident",
-     "words": "0182: ticket #193 · task #193 · 2026-12-12 08:25 UTC · No activity for 12.5 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
