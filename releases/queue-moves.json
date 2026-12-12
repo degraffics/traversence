@@ -1,84 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "id": 1136,
-   "record": {
-    "kind": "release",
-    "body": "week-stop-95-1136.zip sent by the CEO session under Jason's authorization (move 10078; re-confirmed 15:09 UTC: 'I authorized you to adjust this'), PR #2314 merged. Cause: the week passed 85% (Jason's reading 86% at about 15:10 UTC), so agent calls had stopped since about 13:30. The builder session's permission check refused it without seeing the authorization.",
-    "role": "CEO"
-   },
-   "n": 10468,
-   "at": "2026-12-12T15:12:12Z"
-  },
-  {
-   "session": "PM task call (1200-261212152001)",
-   "id": 1200,
-   "record": {
-    "kind": "start",
-    "body": "verify call",
-    "role": "PM task call"
-   },
-   "n": 10469,
-   "at": "2026-12-12T15:24:23Z"
-  },
-  {
-   "session": "PM task call (1200-261212152001)",
-   "id": 1200,
-   "record": {
-    "kind": "files",
-    "body": "none changed (verify)",
-    "role": "PM task call"
-   },
-   "n": 10470,
-   "at": "2026-12-12T15:24:31Z"
-  },
-  {
-   "session": "PM task call (1200-261212152001)",
-   "id": 1200,
-   "record": {
-    "kind": "result",
-    "body": "FAIL/not yet met. Release #579 live 2026-12-12 13:15Z, byte-checked (live-read/ticket.json). Scheduled tasks page (live-read/verify-scheduler-1280.txt) shows 'One scheduler call: off \u2014 Waiting for every job to be ready' with a 'Switch to one scheduler call' button; jobs still listed individually with their own cron lines (e.g. */16, */17, */18, */20), so the 48 separate lines are NOT removed and no single line is in use. 'No job misses a due run over 24h' and 'Lead scores every hour': page shows Lead scores every hour at :17, last ran 5 min ago, but 24h of runs under the single call not shown (needs switch on, then 24h). No sandbox check written for #1200.",
-    "role": "PM task call"
-   },
-   "n": 10471,
-   "at": "2026-12-12T15:24:33Z"
-  },
-  {
-   "session": "PM task call (1200-261212152001)",
-   "id": 1200,
-   "record": {
-    "kind": "end",
-    "body": "verify ended: fail",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 10472,
-   "at": "2026-12-12T15:24:35Z"
-  },
-  {
-   "session": "PM task call (1200-261212152001)",
-   "id": 1200,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1200-261212152001: failed \u00b7 Release #579 is live and byte-checked, but the one-scheduler-call switch is still off, so the 48 separate cron lines remain and the 24 h no-missed-run check can't be shown yet. (cost $0.11) (limit seven_day allowed_warning 86%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48990756752",
-    "role": "PM task call"
-   },
-   "n": 10473,
-   "at": "2026-12-12T15:25:13Z"
-  },
-  {
-   "session": "Escalation (session_01CXLi5iLnRYHc89CRznVmZt)",
-   "id": 1200,
-   "record": {
-    "kind": "question",
-    "body": "Help request (escalation): #1200's rework (the CEO's step 3, move 10459) is built and tested by this session (one-scheduler-call-on-1200.zip on branch claude/1200-rework: run mode by migration, sync hands ready jobs' lines to the one call, Undo fromDispatcher; r4.php 21/21). When the verify running now (pm-task run 48991312927) fails and sends the ticket to Building, no apply call is needed: the session takes it, sets the plan owner's Done when and sends the release. Answered by this session's 'Escalation done' when the release is named.",
-    "role": ""
-   },
-   "n": 10474,
-   "at": "2026-12-12T15:25:52Z"
-  },
-  {
    "session": "PM task call (1200-261212152524)",
    "id": 1200,
    "record": {
@@ -4875,7 +4797,18 @@
    },
    "n": 10920,
    "at": "2026-12-12T21:00:39Z"
+  },
+  {
+   "session": "PM task call (1240-261212212504)",
+   "id": 1240,
+   "record": {
+    "kind": "start",
+    "body": "Task call 1240-261212212504: applying batch draft-1240 (msgbatch_01EhfPWqNSGsci8TTdUjR8iB)",
+    "role": "PM task call"
+   },
+   "n": 10921,
+   "at": "2026-12-12T21:26:35Z"
   }
  ],
- "last_n": 10885
+ "last_n": 10921
 }
