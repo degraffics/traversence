@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1183-261212001007)",
-   "id": 1183,
-   "record": {
-    "kind": "end",
-    "body": "plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.8
-   },
-   "n": 9921,
-   "at": "2026-12-12T00:12:08Z"
-  },
-  {
    "session": "PM task call (996-261212000514)",
    "id": 996,
    "record": {
@@ -4419,7 +4407,18 @@
    },
    "n": 10320,
    "at": "2026-12-12T09:33:49Z"
+  },
+  {
+   "session": "PM task call (51-261212092842)",
+   "id": 51,
+   "record": {
+    "kind": "result",
+    "body": "Release #570 (ac.zip) live 2026-12-12 09:27Z, byte-checked vs sync f0eb28b (live-read/ticket.json). Mirror sync-app/admin/Access.php: who() on CLI with no staff session = nobody unless actAs named a level (never founder); can() runs canAs for a named job and refuses Founder-only rows. Scheduled scripts reaching can() callers and their named level: preflight_tick -> Preflight::can executive; system_start_tick -> SystemStart::can executive; releases_tick/staging_publish_tick -> Releases::can canAs executive (Founder-only perms refused); pay_wait_tick/qb_orders_tick/got_it_tick -> ClientOrders::canRelease staff/fin (canAs); StagingSite::canManage refuses jobs. Other can() callers (Operations, ControlBoard, Blocks, Pulse, VendorBills, RecordFiles) now get nobody on CLI, i.e. refused. Test tools/access-cron-tests/cron.php run against the mirror on the test DB: 15 passed, 0 failed, incl. nobody-passes-as-Founder (isFounder false, who()=['','']). Not shown: the ticket's record had no written list before this note; sandbox checks none written.",
+    "role": "PM task call"
+   },
+   "n": 10321,
+   "at": "2026-12-12T09:33:51Z"
   }
  ],
- "last_n": 10320
+ "last_n": 10321
 }
