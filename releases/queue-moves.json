@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
-   "id": 1136,
-   "record": {
-    "kind": "result",
-    "body": "Sent chain-r14-1136.zip (PR #2285, in main): calls at Building were held by own/withdrawn claims (#698, #222, #370), a once-only verify rework (#367, #370, #372), a workers/ landing never read (#10), #13 closed in its failed verify's own move; waits said once a day hid the new reasons. Stale r11 claims and r13b's live claims returned (#51, #374, #379). e2e live 23/24, build 24/24.",
-    "role": ""
-   },
-   "n": 10201,
-   "at": "2026-12-12T07:00:37Z"
-  },
-  {
    "id": 10,
    "record": {
     "kind": "result",
@@ -4359,7 +4348,15 @@
    },
    "n": 10600,
    "at": "2026-12-12T19:21:26Z"
+  },
+  {
+   "session": "PM task call (1126-261212192020)",
+   "id": 1126,
+   "scope": "app/lib/Releases.php::checks,stage,onStaging,app/lib/UsageMeter.php::capacityWhy,held,app/lib/TaskCall.php::start,delay,app/lib/Checkouts.php,app/lib/QueueDispatch.php,app/lib/ReleaseWatch.php",
+   "build_brief": "Scope = what 0183 still marks Building under r5; r1-r4 are live (flow r1-r4 steps, FlowGuard, ApiBalance, AiClient cache_read_input_tokens, FlowMeasures). Grouping/batching thinking-only calls is left out (no ruling in 0183: a follow-up 'Suggest a change to 0183'); the earlier draft's questions are answered so: no 0183 change exists, and no group counter is built, since the running caps stay removed (#1014).\nReleases::checks,stage,onStaging: PRE-STAGE gate at send (stale-base refusal: a zip file whose base differs from the live copy is refused with the file named; scope check against the ticket's scope), BEFORE saves its expectations on the release record, AFTER on live compares to them and only that pass lets Done be set.\nUsageMeter::capacityWhy,held + TaskCall::start,delay: capacityWhy takes the call kind; when plan usage is out/held, code-only kinds (verify by byte check, apply of tools-only tickets, no Claude call) continue and only Claude-calling kinds are Delayed.\nCheckouts + QueueDispatch: claims by section (file claim keyed path+section, not whole file); check-in by ReleaseWatch on the byte check (release-live), the 12 h lapse kept.\nReleaseWatch: on byte-check pass returns the claims and records the check-in.\nTest: apply session adds tools/batch-tests cases 'flow r5' in e2e_chain_test.php that fail on old code: stale-base zip refused at PRE-STAGE; AFTER mismatch keeps Done unset; two sections of one file claimed by two tickets; a held-usage verify (code-only) still starts while an apply is Delayed.",
+   "n": 10601,
+   "at": "2026-12-12T19:22:23Z"
   }
  ],
- "last_n": 10600
+ "last_n": 10601
 }
