@@ -7334,6 +7334,14 @@
    },
    "n": 9816,
    "at": "2026-12-12T00:06:08Z"
+  },
+  {
+   "session": "PM task call (1178-261212000507)",
+   "id": 1178,
+   "scope": "app/lib/ReleaseWatch.php, app/lib/PmCommand.php",
+   "build_brief": "Release #516 is live; fix already in app/lib/ReleaseWatch.php (check, tickets recording 'synced and byte-checked by the site' via ticketsOf/recordOn; tickNow reads unchecked releases only). No code change expected: this is a confirm ticket. ReleaseWatch.php::check,tickNow: re-verify mirror sha equals release 516 record (011df762...) and that each live release's tickets carry the outcome. PmCommand.php::byteChecked: only if its BYTE_CHECK regex misses ReleaseWatch's wording, widen it. Apply session adds a test in tools/ asserting a live release's ticket gets the outcome matching BYTE_CHECK. Follow-up: backfill older live releases' tickets by the watch's own runs.",
+   "n": 9817,
+   "at": "2026-12-12T00:06:10Z"
   }
  ],
  "last_n": 9490
