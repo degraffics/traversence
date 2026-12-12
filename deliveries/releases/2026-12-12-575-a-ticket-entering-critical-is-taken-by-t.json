@@ -1,0 +1,44 @@
+{
+    "id": 575,
+    "title": "A ticket entering Critical is taken by the Project Manager and its first agent call starts at once, whoever sets it",
+    "why": "Ticket #1126 (the Founder's ruling, move 10376, ~11:51 UTC 2026-12-12: \"the moment we discuss work and I authorize it as critical I dont want any stalls or waiting around actions. The PM should immediately accept a critical ticket and start its processing\"; the CEO's correction ~11:53 UTC: the trigger is the Critical state itself, whoever or whatever sets it). On live, #1200 (the Founder's test) was set Critical at 11:48:24 UTC (move 10373): its dispatch ran, but its scope call was refused by TaskCall::start's proving-set check, which read releases/proving-set.json through a 10-minute cache 10 seconds before #1200 was added; the refusal was said nowhere, and the drain checks a held Planning ticket again only after 60 minutes.",
+    "proposals": "",
+    "zip": "critical-now-1126.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TaskCall.php": {
+            "sha": "5279121cd96981cf605ab54724a55a166a3df57c7e39c2dc6c008e7d5126e2e3",
+            "size": 231721,
+            "live_was": "d1e663f802d3c32e28f56eee2e222d314fe3d741d6a770ee81ab5c03aeb69b18"
+        },
+        "app/lib/QueueTruth.php": {
+            "sha": "aef53ebcca0134121d95c1ff2b3ddd01cda56e3b7b0e01602fb6622ac3373391",
+            "size": 24428,
+            "live_was": "b45b01ea4c40d0c47c816dbf2147b90d1e0bdb36cdd6f00b20f2a5c25d8e6fdd"
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "bf5fb7f313b2fed9995555e2cfdb1970983350d21288aca46a735514b2d6ac98",
+            "size": 57096,
+            "live_was": "b37866571c3682f6e144aa86e4814c31d52d05a1183bee54bcaaaa546b041759"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T12:01:00+00:00",
+            "by": 0,
+            "msg": "Uploaded critical-now-1126.zip: 3 files."
+        }
+    ]
+}
