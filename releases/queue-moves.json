@@ -4,17 +4,6 @@
    "id": 222,
    "record": {
     "kind": "decision",
-    "role": "cio",
-    "body": "Tier 4 review of release #546: pass \u2014 Prior Ruling Check: 0012's hashing and session_version kept; the revert locks password_hash in the same transaction, as the file's step 3 says; the #227 guard is intact. Reviewed by the review session acting as the CIO under R0 (Jason, 2026-12-11), recorded by the CEO."
-   },
-   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
-   "n": 10041,
-   "at": "2026-12-12T01:05:39Z"
-  },
-  {
-   "id": 222,
-   "record": {
-    "kind": "decision",
     "role": "design-reviewer",
     "body": "Design review of release #546: changes \u2014 the new FAQ entry names a 'This wasn't me' button that does not exist (confirm-change.php:79 has only an undo link) and promises 'a password you haven't used before', which the reset doesn't enforce. Retitle it 'I used the link in the email-change notice to undo the change\u2026' and say only 'a new password'. Reviewed under R0, recorded by the CEO."
    },
@@ -4364,7 +4353,18 @@
    "release": "one-scheduler-call-1200.zip",
    "n": 10440,
    "at": "2026-12-12T13:06:03Z"
+  },
+  {
+   "session": "PM task call (1200-261212125405)",
+   "id": 1200,
+   "record": {
+    "kind": "result",
+    "body": "r3.php 33/33 (sequence fast\u2192routine\u2192heavy in one budget, per-class locks, sales_tick routine hourly at :17, switch/Undo round trip with stub cPanel restoring each line's preset, syncLines in run mode only scheduler_call, 24 simulated hours: no missed or doubled run); r1 48/48, r2 26/26 (updated: r1's AUTO-class check excludes Dispatcher::SELF; r2's long job is staging_carry_tick 400 s vs Routine 300 s). Kill-timer choice: staging_carry_tick moved Fast\u2192Routine (147 s avg vs 45 s kill). Unclassed jobs (ai_worker, billing_tick, standing_tick, shipped-off ones) keep their own lines and are named by check(). send.py: checked clean.",
+    "role": "PM task call"
+   },
+   "n": 10441,
+   "at": "2026-12-12T13:06:05Z"
   }
  ],
- "last_n": 10440
+ "last_n": 10441
 }
