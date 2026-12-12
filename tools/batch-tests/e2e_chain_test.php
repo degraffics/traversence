@@ -1042,6 +1042,22 @@ $ws = TaskCall::waitSweep($pdo);
 $t('flow r5', '… its run recorded after Live is the event: the verify call starts on the drain\'s next read, not at the hour', count($callOf($jv, 'verify')) === 1 && $row($jv)['cleared_at'] === null, [$ws, $kinds()]);
 $pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'verifyjob:%' OR k LIKE 'verifyat:%'");
 
+// ---------------------------------------------------------------- flow r6: the plan gate names the job (#1126 r6; #1200's step 4)
+// #1200's Done when ("… and #13's Lead scores runs every hour") named no job key, so run-at-once (r5) couldn't apply and its verify
+// waited 70 minutes after Live. The plan gate now refuses a Done when that names a recurring run without its job's key: held at
+// Planning by the gate, and a move that sets such a Done when is refused with why; naming the key (sales_tick) passes.
+$gp = $mk('E2E flow r6: a Done when that names an hourly run and no job', 'planning');
+$pdo->prepare("UPDATE control_gauge_tasks SET done_when = 'Lead scores runs every hour on live' WHERE id = ?")->execute([$gp]);
+$hasDj = method_exists('GaugeTasks', 'doneWhenJob');
+$g1 = GaugeTasks::gate($pdo, $row($gp));
+$t('flow r6', 'the plan gate holds a ticket whose Done when names a recurring run but no job key (#1200\'s "Lead scores runs every hour")', (bool) array_filter($g1, fn ($m) => str_contains($m, 'names its job by its key')), $g1);
+$o6 = $mv(['session' => 'Builder (session_e2e6)', 'id' => $gp, 'done_when' => 'Lead scores runs each hour after Live']);
+$t('flow r6', '… a move setting such a Done when is refused with why, and the Done when is left as it was', str_contains($o6, 'refused: the plan gate refuses this Done when') && (string) $row($gp)['done_when'] === 'Lead scores runs every hour on live', $o6);
+$o7 = $mv(['session' => 'Builder (session_e2e6)', 'id' => $gp, 'done_when' => 'sales_tick (Lead scores) runs every hour after Live']);
+$g2 = GaugeTasks::gate($pdo, $row($gp));
+$t('flow r6', '… naming the job by its key (sales_tick) passes the gate, so Confirm can run it at once', !str_contains($o7, 'refused') && !array_filter($g2, fn ($m) => str_contains($m, 'names its job by its key')) && str_contains((string) $row($gp)['done_when'], 'sales_tick'), [$o7, $g2]);
+$t('flow r6', '… and a Done when with no recurring run needs no key', $hasDj && GaugeTasks::doneWhenJob('Foo::A is 2 on live') === '' && GaugeTasks::doneWhenJob('') === '');
+
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
 echo "\ne2e chain: " . count(array_filter($steps)) . '/' . count($steps) . " steps pass, $fail check" . ($fail === 1 ? '' : 's') . " failed\n";
 exit($fail ? 1 : 0);
