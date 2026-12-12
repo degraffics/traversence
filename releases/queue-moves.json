@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (698-261212052648)",
-   "id": 698,
-   "record": {
-    "kind": "end",
-    "body": "sent gauges-last-good-698.zip; PR opened, job lands it",
-    "role": "PM task call",
-    "cost_usd": 3.5
-   },
-   "n": 10155,
-   "at": "2026-12-12T05:31:00Z"
-  },
-  {
    "session": "PM task call (708-261212052647)",
    "id": 708,
    "record": {
@@ -4362,7 +4350,18 @@
    },
    "n": 10554,
    "at": "2026-12-12T17:46:30Z"
+  },
+  {
+   "session": "Escalation (session_01CXLi5hY4ZaFVmBgS7HfqDe)",
+   "id": 13,
+   "record": {
+    "kind": "result",
+    "body": "Escalation done: of the two failed verifies, 13-261212053858 (six hourly jobs 8-12 h stale) was answered by the later read, where those six had run on time. 13-261212071002 failed on one miss: Lead scores (sales_tick, :17) skipped the 06:17 UTC run. The newer read, site-audit/results/jobs.json at 2026-12-12T10:51Z, shows sales_tick last ran 10:17:02, ok, 0 fails today, on time alongside work_orders_tick and got_it_tick. missed.last_24h (34) is all staging_push_tick ('MySQL server has gone away', including 06:24Z); none is sales_tick or another hourly job. The miss doesn't repeat and isn't the spread (#557, Live and byte-checked), so no release. Defects named for their own ticket, not this one: (1) the :17 slot still holds four hourly lines (sales_tick, work_orders_tick, got_it_tick, pay_wait_tick), and of those only... none is in Scheduler::PACED (mirror sync-app/lib/Scheduler.php l.88), so a drifted line isn't put back; (2) pay_wait_tick's JOBS default is 15min, but its live line is '17 * * * *' (hourly), so it runs 4x less often than set. Suggest a change: add sales_tick and pay_wait_tick to PACED, and move sales_tick to a quieter preset. The next verify should check the spread against a fresh jobs.json, not the single 06:17 miss.",
+    "role": "Escalation"
+   },
+   "n": 10555,
+   "at": "2026-12-12T17:47:11Z"
   }
  ],
- "last_n": 10554
+ "last_n": 10555
 }
