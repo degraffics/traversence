@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T00:55:26.437Z",
+ "at": "2026-12-12T01:00:27.676Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -46,7 +46,7 @@
    "what": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-11T23:55:02Z",
+   "offered_utc": "2026-12-12T01:00:03Z",
    "at_utc": "2026-12-03T20:00:05Z"
   },
   {
@@ -102,7 +102,7 @@
    "what": "The Control Board shows the gauges from the last good gauges.json, with its age, and names a failed read",
    "owner": "system · System Architect",
    "tier": 2,
-   "offered_utc": "2026-12-11T23:55:02Z",
+   "offered_utc": "2026-12-12T01:00:03Z",
    "at_utc": "2026-12-10T08:26:39Z"
   },
   {
@@ -118,7 +118,7 @@
    "what": "Delivery records read live within minutes of each sync, so faq.md releases aren't blocked",
    "owner": "system · System Architect",
    "tier": 3,
-   "offered_utc": "2026-12-11T23:55:02Z",
+   "offered_utc": "2026-12-12T01:00:03Z",
    "at_utc": "2026-12-10T08:26:41Z"
   },
   {
@@ -2468,12 +2468,12 @@
    "why": "Access::who() is the Founder when there is no staff session, so Access::can() allows everything in a scheduled job. Find every job or script that calls it and give each a named level (Access::canAs) or a real check.",
    "source": "handoffs/piece2-team.md §1 finding 2 (Piece 2, 2026-11-25)",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "access-cron-51.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 2,
    "build_brief": "1) app/admin/Access.php::who,can,canAs: with no staff session on the CLI, who() stops reading the Founder; a scheduled job names its level once (new Access::actAs(level,dept) set in the script, cleared after) and can() then runs as canAs for it, never above executive. 2) app/lib/SystemStart.php::can, app/lib/Preflight.php::can, app/lib/ClientOrders.php::canRelease, app/lib/StagingSite.php::canManage: each CLI path gets a named level (executive for config.automation/config.preflight; staff-fin for release_unpaid; staging stays Founder-only so a job is refused). 3) app/lib/Releases.php::can: drop the PHP_SAPI==='cli' => true shortcut; a job passes only its named level, and the four perms stay Founder-only unless Permissions grants. 4) Audit list for the ticket record: every Scheduler::AUTO script (e.g. system_start_tick, preflight_tick, releases_tick, staging_*_tick, work_orders_tick, qb_orders_tick, team_tick) that reaches an Access::can caller, each with its level; Pulse, Operations, Blocks, VendorBills, ControlBoard, RecordFiles are admin-page callers, left as is. 5) Test (apply session adds tools/ one, e.g. access-cron-tests): Access::$cliTest=true with no session gives can()=false; actAs('executive','') passes config.preflight but refuses config.staging; Releases::can refuses with no named level. Follow-up: callers in lib/Pulse.php and admin consoles via cron paths if the audit finds any.",
-   "session": "PM task call (51-261212005325)",
+   "session": "",
    "returned": "Returned to the queue Dec 12, 00:51 UTC: PM task call (51-261212004711) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -4948,7 +4948,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T23:55:02Z",
+   "offered_utc": "2026-12-12T01:00:03Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6486,7 +6486,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T23:55:02Z",
+   "offered_utc": "2026-12-12T01:00:03Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6805,7 +6805,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T23:55:02Z",
+   "offered_utc": "2026-12-12T01:00:03Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6860,7 +6860,7 @@
    "tier": 2,
    "build_brief": "Task #710: See new work the moment it's entered: New badge, entered time, sort by newest, a notice\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #378, #382. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Jason, 2026-12-04: 'There is no way to see when a new work item has been entered.' It serves a Work queue that tells the truth. No Launch Checklist item is named.\nDone when: A new ticket shows as New with its entered time within a minute, sorting by newest works, and both are checked at 1280 and 390.\nDecisions: 0171 The System Control Board: start-to-finish management and control of the whole system; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 00:57 UTC: PM task call (710-261211005502) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -10623,7 +10623,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 13 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 11, 11:45 PM UTC · last started Dec 11, 11:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4068. Opened by",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 11, 11:45 PM UTC · last started Dec 11, 11:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4068. Opened by",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10658,7 +10658,7 @@
    "item": "Alarm: Guides on demand (job) keeps flapping",
    "what": "Alarm: Guides on demand (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guides on demand is slow (559 s (usual 32)). What to do: Open its job (beside this) for its runs and times; a large backlog or a slow query is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3976. Opened by the system; it closes by itsel",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guides on demand is slow (559 s (usual 32)). What to do: Open its job (beside this) for its runs and times; a large backlog or a slow query is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-3976. Opened by the system; it closes by itsel",
    "source": "The system: an alarm (joblate:guide_ondemand_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10693,7 +10693,7 @@
    "item": "Alarm: AI worker keeps flapping",
    "what": "Alarm: AI worker keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: AI worker is late (due Dec 11, 11:41 PM UTC · last started Dec 11, 11:40 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4067. Opened by the system; i",
+   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: AI worker is late (due Dec 11, 11:41 PM UTC · last started Dec 11, 11:40 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4067. Opened by the system; i",
    "source": "The system: an alarm (joblate:ai_worker)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10728,7 +10728,7 @@
    "item": "Alarm: Businesses' domains keeps flapping",
    "what": "Alarm: Businesses' domains keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Businesses' domains is late (due Dec 11, 11:15 PM UTC · last started Dec 11, 11:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4053. Opened by the",
+   "why": "It stays down: open since Dec 12, 01:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Businesses' domains is late (due Dec 12, 12:15 AM UTC · last started Dec 12, 12:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4070. Opened b",
    "source": "The system: an alarm (joblate:domains_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10763,7 +10763,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 11, 11:30 PM UTC · last started Dec 11, 11:15 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4064. Opened by the s",
+   "why": "It stays down: open since Dec 12, 01:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 12, 12:45 AM UTC · last started Dec 12, 12:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4071. Opened by ",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10805,7 +10805,7 @@
    "item": "Alarm: Pre-flight keeps flapping",
    "what": "Alarm: Pre-flight keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pre-flight is late (due Dec 11, 11:30 PM UTC · last started Dec 11, 11:15 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4066. Opened by the system; i",
+   "why": "It stays down: open since Dec 12, 01:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight is late (due Dec 12, 12:15 AM UTC · last started Dec 12, 12:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4072. Opened by the sys",
    "source": "The system: an alarm (joblate:preflight_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10987,7 +10987,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 11, 9:45 PM UTC · last started Dec 11, 9:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4051. Opened by ",
+   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 11, 9:45 PM UTC · last started Dec 11, 9:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4051. Opened by t",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11099,7 +11099,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 11, 11:15 PM UTC · last started Dec 11, 11:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4061. Opened by the",
+   "why": "It stays down: open since Dec 12, 01:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 12, 12:15 AM UTC · last started Dec 12, 12:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4073. Opened b",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -11170,7 +11170,7 @@
    "item": "Pre-flight: The vector index is not ready",
    "what": "Pre-flight: The vector index is not ready",
    "was": "task",
-   "why": "The pre-flight line \"The vector index\" is not ready: Supabase: Not ready. Google AI Studio (Gemini): Ready. Vector index: its cron line is there. Its workflow W3: Waiting (it comes on after its workflow) Its line: https://traversence.com/admin/config/preflight#pf-t-vectors. A person's step stays in Pulse: The pre-flight's Supabase line: #pf-svc-supabase. Opened by the system; it closes by itself w",
+   "why": "The pre-flight line \"The vector index\" is not ready: Supabase: Not ready. Google AI Studio (Gemini): Ready. Vector index: cPanel unread. Its workflow W3: Waiting (it comes on after its workflow) Its line: https://traversence.com/admin/config/preflight#pf-t-vectors. A person's step stays in Pulse: The pre-flight's Supabase line: #pf-svc-supabase. Opened by the system; it closes by itself when the l",
    "source": "The system: a red pre-flight line (pf:t:vectors)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12276,7 +12276,7 @@
    "item": "Alarm: Moments keeps flapping",
    "what": "Alarm: Moments keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Moments is late (due Dec 11, 9:17 PM UTC · last started Dec 11, 8:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4048. Opened by the system; it clo",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Moments is late (due Dec 11, 9:17 PM UTC · last started Dec 11, 8:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4048. Opened by the system; it clo",
    "source": "The system: an alarm (joblate:moments_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -18216,7 +18216,7 @@
    "item": "Alarm: Suggested journeys (job) keeps flapping",
    "what": "Alarm: Suggested journeys (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 23:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Suggested journeys is late (due Dec 11, 11:17 PM UTC · last started Dec 11, 10:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4065. Opened by",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Suggested journeys is late (due Dec 11, 11:17 PM UTC · last started Dec 11, 10:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4065. Opened by the s",
    "source": "The system: an alarm (joblate:journeys_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -19178,8 +19178,14 @@
    }
   ],
   "untyped": {
-   "count": 1438,
+   "count": 1433,
    "last_day": [
+    {
+     "record": 16376,
+     "ticket": 700,
+     "kind": "incident",
+     "words": "0182: ticket #700 · task #700 · 2026-12-12 01:00 UTC · No activity for 4.4 hours at Building (Priority 2: its stall tim…"
+    },
     {
      "record": 16360,
      "ticket": 51,
@@ -19293,12 +19299,6 @@
      "ticket": 1177,
      "kind": "outcome",
      "words": "Task call 1177-261212003506: failed · the job ended (skipped) with no verdict · run: https://github.com/degraffics/trav…"
-    },
-    {
-     "record": 16298,
-     "ticket": 1178,
-     "kind": "incident",
-     "words": "0182: PM task call (1178-261212003507) · task #1178 · 2026-12-12 00:35 UTC · its check failed or it gave no verdict: th…"
     }
    ]
   },
@@ -19326,11 +19326,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7494,
+   "agent": 7502,
    "escalation": 97,
    "substitution": 541,
    "person": 275,
-   "governance": 123
+   "governance": 124
   },
   "agent_share": 0.922,
   "days": [
@@ -19440,11 +19440,11 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 323,
+    "agent": 331,
     "escalation": 0,
     "substitution": 4,
     "person": 1,
-    "governance": 0
+    "governance": 1
    }
   ],
   "roles": [
@@ -19530,11 +19530,11 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7131,
+    "agent": 7139,
     "escalation": 46,
     "substitution": 375,
     "person": 116,
-    "governance": 63
+    "governance": 64
    },
    {
     "role": "Release & QA Engineering Lead",
@@ -20084,11 +20084,11 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 323,
+    "agent": 331,
     "escalation": 0,
     "substitution": 4,
     "person": 1,
-    "governance": 0
+    "governance": 1
    }
   ],
   "substitutions": [
