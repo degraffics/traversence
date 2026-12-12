@@ -1110,7 +1110,7 @@ if (method_exists('TaskCall', 'waitSince')) {
     $t('flow 372', '… a ticket with no failed verify still counts from its Live, as before', TaskCall::waitSince($pdo, ['id' => 999998, 'rel' => '', 'stage_at' => gmdate('Y-m-d H:i:s')]) <= time() + 1);
     // a time wait (verifyat:) set before the Done when named its job's key switches to that job's run at once
     $pdo->exec('DELETE FROM ' . Database::t('job_runs') . " WHERE job = 'staging_night_tick'"); $sent = []; $ja = $mk('E2E flow 372: a time wait whose Done when now names its job', 'implementation'); $za = 'e2e-timewait-' . $ja . '.zip';
-    $pdo->prepare("UPDATE control_gauge_tasks SET done_when = 'the nightly full pass finishes after Live', rel = ? WHERE id = ?")->execute([$za, $ja]);
+    $pdo->prepare("UPDATE control_gauge_tasks SET done_when = 'the staging pass finishes clean each night after Live', rel = ? WHERE id = ?")->execute([$za, $ja]);
     $pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at) VALUES (?, 'live', UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$za]);
     GaugeTasks::advanceOne($pdo, $ja);
     QueueDispatch::record($pdo, $ja, 'system · ReleaseWatch', 'outcome', 'Release #906 synced and byte-checked by the site (https://github.com/degraffics/traverse-3way-sync/commit/ac0): this task can close.', 'release');
@@ -1121,6 +1121,29 @@ if (method_exists('TaskCall', 'waitSince')) {
     $at1 = $pdo->query("SELECT v FROM site_release_settings WHERE k = 'verifyat:" . $ja . "'")->fetchColumn();
     $jw1 = $pdo->query("SELECT v FROM site_release_settings WHERE k = 'verifyjob:" . $ja . "'")->fetchColumn();
     $t('flow 372', '… a time wait whose Done when now names its job (staging_night_tick) waits on that run\'s event instead, at once', $at0 !== false && $at1 === false && $jw1 !== false && $callOf($ja, 'verify') === [], [$at0, $at1, $jw1, $kinds()]);
+    $pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'verifyjob:%' OR k LIKE 'verifyat:%'");
+}
+// r2: #372's own words name its job by title ("The nightly full pass …" = staging_night_tick, "Staging: the nightly full pass"); its time
+// wait, set before this release, switches to that run's event on the drain's next read. A Done when with no recurring run means no job.
+if (method_exists('TaskCall', 'jobsMeant')) {
+    $w372 = 'The nightly full pass runs clean and uses its index (EXPLAIN shows it); migration tested twice';
+    $t('flow 372', 'a Done when that names a recurring run by its job\'s title means that job (#372: staging_night_tick); one with no recurring run means none', TaskCall::jobsMeant($w372) === ['staging_night_tick'] && TaskCall::jobsMeant('Did it arrive is shown on the page') === [] && TaskCall::jobsMeant('sales_tick runs each hour') === ['sales_tick'], [TaskCall::jobsMeant($w372)]);
+    $pdo->exec('DELETE FROM ' . Database::t('job_runs') . " WHERE job = 'staging_night_tick'"); $sent = [];
+    $jb = $mk('E2E flow 372 r2: #372\'s words, a time wait set before', 'implementation'); $zb = 'e2e-words-' . $jb . '.zip';
+    $pdo->prepare("UPDATE control_gauge_tasks SET done_when = ?, rel = ? WHERE id = ?")->execute([$w372, $zb, $jb]);
+    $pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at) VALUES (?, 'live', UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$zb]);
+    GaugeTasks::advanceOne($pdo, $jb);
+    QueueDispatch::record($pdo, $jb, 'system · ReleaseWatch', 'outcome', 'Release #907 synced and byte-checked by the site (https://github.com/degraffics/traverse-3way-sync/commit/ac1): this task can close.', 'release');
+    GaugeTasks::advanceOne($pdo, $jb);
+    $pdo->exec("DELETE FROM site_release_settings WHERE k = 'verifyjob:" . $jb . "'");
+    $pdo->prepare("REPLACE INTO site_release_settings (k, v) VALUES (?, ?)")->execute(['verifyat:' . $jb, (string) (time() + 86400)]);
+    TaskCall::waitSweep($pdo);
+    $b1 = $pdo->query("SELECT v FROM site_release_settings WHERE k = 'verifyat:" . $jb . "'")->fetchColumn();
+    $b2 = $pdo->query("SELECT v FROM site_release_settings WHERE k = 'verifyjob:" . $jb . "'")->fetchColumn();
+    $t('flow 372', '… #372\'s time wait (a day) becomes a wait on the nightly\'s run event at the drain\'s next read', $b1 === false && $b2 !== false && $callOf($jb, 'verify') === [], [$b1, $b2, $kinds()]);
+    $pdo->prepare('INSERT INTO ' . Database::t('job_runs') . " (job, started_at, finished_at, ok, note) VALUES ('staging_night_tick', UTC_TIMESTAMP(), UTC_TIMESTAMP(), 1, 'e2e tonight')")->execute();
+    TaskCall::waitSweep($pdo);
+    $t('flow 372', '… and that run\'s record starts its verify call', count($callOf($jb, 'verify')) === 1, $kinds());
     $pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'verifyjob:%' OR k LIKE 'verifyat:%'");
 }
 

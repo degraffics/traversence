@@ -6,7 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `rework-wait-372.zip` | 34ecad6 Sync: 2026-12-12 17:49 UTC | pending |  | `app/lib/TaskCall.php` | A rework's verify waits for the next run after its latest Confirmation (#372, ticket #1126); built on Sync: 2026-12-12T17:49:48+00:00 Sent through git (releases/inbox). |
+| `rework-wait-372-r2.zip` | 6ed2b07 Sync: 2026-12-12 18:17 UTC | pending |  | `app/lib/TaskCall.php` | r2: a verify's wait knows a job by its title (#372, ticket #1126); built on Sync: 2026-12-12 18:17 UTC Sent through git (releases/inbox). |
+| `rework-wait-372.zip` | 34ecad6 Sync: 2026-12-12 17:49 UTC | live | Release #587 (byte-checked by the site, sync 6ed2b07) |  | A rework's verify waits for the next run after its latest Confirmation (#372, ticket #1126); built on Sync: 2026-12-12T17:49:48+00:00 Sent through git (releases/inbox). |
 | `stg-csp-gate-237.zip` | 61dc4ba Sync: 2026-12-12 17:03 UTC | live | Release #586 (byte-checked by the site, sync 34ecad6) |  | #237: stg-csp.php writes Held only behind staging's viewing password; built on Sync: 2026-12-12T17:03:33Z Sent through git (releases/inbox). |
 | `one-call-verify-clock-1200.zip` | 6f092f6 Sync: 2026-12-12 15:43 UTC | live | Release #585 (byte-checked by the site, sync 61dc4ba) |  | A verify's job wait reads job runs in the database's clock (#1126 r5 fix; unblocks #1200), built on Sync: 2026-12-12 15:43 UTC Sent through git (releases/inbox). |
 | `one-scheduler-call-1200-r2.zip` | faa28ce Sync: 2026-12-12 15:18 UTC | live | Release #584 (byte-checked by the site, sync 6f092f6) |  | #1200 r2: the one scheduler call switches itself on once jobs read ready (not-ready jobs keep their own line until ready); Undo stands. Tests r3 43/43, r1 48/48, r2 26/26. built on Sync: 2026-12-12 15:18 UTC Sent through git (releases/inbox). |
