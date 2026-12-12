@@ -1,0 +1,34 @@
+{
+    "id": 564,
+    "title": "Staging's nightly pass no longer scans live once per base row (the run never finished)",
+    "why": "Ticket #367 rework. Release 469 fixed the collation error, but the Dec 11 nightly pass still tripped 'run never finished' (alarm 2061). The removed-rows query in StagingSync::passTable joined the base to live on keySql(l), an expression on live's key, so live's index could not be used and live was scanned for every base row: on the big tables the run passed 2 hours and never ended. It now reads the base a chunk at a time by key and looks each chunk up on live by live's own key.",
+    "proposals": "",
+    "zip": "fix-367-scan.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/StagingSync.php": {
+            "sha": "a1ef2d6eba8b57bfc3b3181671a56e61554bb112a685d6805af81471695124b2",
+            "size": 46965,
+            "live_was": "8335df1a7a4f0dc93483db5738c39fc6bd9805b8fb6bb4174c477da3d6a37c63"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T07:11:57+00:00",
+            "by": 0,
+            "msg": "Uploaded fix-367-scan.zip: 1 files."
+        }
+    ]
+}
