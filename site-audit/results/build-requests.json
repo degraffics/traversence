@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T06:25:30.267Z",
+ "at": "2026-12-12T06:30:27.126Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -134,7 +134,7 @@
    "what": "The Control Board shows the gauges from the last good gauges.json, with its age, and names a failed read",
    "owner": "system · System Architect",
    "tier": 2,
-   "offered_utc": "2026-12-12T05:25:01Z",
+   "offered_utc": "2026-12-12T06:30:01Z",
    "at_utc": "2026-12-10T08:26:39Z"
   },
   {
@@ -6399,7 +6399,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T05:25:01Z",
+   "offered_utc": "2026-12-12T06:30:01Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -10575,7 +10575,7 @@
    "item": "Alarm: AI worker keeps flapping",
    "what": "Alarm: AI worker keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 06:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: AI worker is late (due Dec 12, 5:41 AM UTC · last started Dec 12, 5:40 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4102. Opened by the system",
+   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: AI worker is late (due Dec 12, 5:41 AM UTC · last started Dec 12, 5:40 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4102. Opened by the system; it ",
    "source": "The system: an alarm (joblate:ai_worker)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10645,7 +10645,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 06:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 12, 5:45 AM UTC · last started Dec 12, 5:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4105. Opened by th",
+   "why": "It keeps flapping: raised 14 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 12, 5:45 AM UTC · last started Dec 12, 5:30 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4105. Opened by the sys",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10687,7 +10687,7 @@
    "item": "Alarm: Pre-flight keeps flapping",
    "what": "Alarm: Pre-flight keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 05:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight is late (due Dec 12, 5:15 AM UTC · last started Dec 12, 5:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4100. Opened by the syste",
+   "why": "It stays down: open since Dec 12, 05:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight is late (due Dec 12, 6:15 AM UTC · last started Dec 12, 6:00 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4100. Opened by the syste",
    "source": "The system: an alarm (joblate:preflight_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -15822,63 +15822,6 @@
    "late": false
   },
   {
-   "id": 1052,
-   "at_utc": "2026-12-11T02:30:03Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Did it arrive? keeps flapping",
-   "what": "Alarm: Did it arrive? keeps flapping",
-   "was": "task",
-   "why": "It stays down: open since Dec 11, 22:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Did it arrive? is late (due Dec 11, 10:17 PM UTC · last started Dec 11, 9:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4054. Opened by the ",
-   "source": "The system: an alarm (joblate:got_it_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request: task call 1052-261211025243 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1052/1052-261211025243-1280.png design/mockups/1052/1052-261211025243-390.png design/mockups/1052/1052-261211025243.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1052 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/1052/1052-261211025243-1280.png design/mockups/1052/1052-261211025243-390.png design/mockups/1052/1052-261211025243.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1052 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/1052/1052-261211025243-1280.png design/mockups/1052/1052-261211025243-390.png design/mockups/1052/1052-261211025243.html) for the simplicity veto and the brand's voice; record it: queue.py design 1052 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/1052/1052-261211025243-1280.png design/mockups/1052/1052-261211025243-390.png design/mockups/1052/1052-261211025243.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1052 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/1052/1052-261211025243-1280.png design/mockups/1052/1052-261211025243-390.png design/mockups/1052/1052-261211025243.html) for the admin page as staff see it; record it: queue.py design 1052 review --role advocate-staff-views --verdict pass|changes"
-    }
-   ],
-   "offered_utc": "",
-   "late": false
-  },
-  {
    "id": 1053,
    "at_utc": "2026-12-11T02:30:04Z",
    "gauge": "area:alarms",
@@ -15886,7 +15829,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 11, 22:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 11, 9:32 PM UTC · last started Dec 11, 9:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4057. Opened by th",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 11, 9:32 PM UTC · last started Dec 11, 9:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4057. Opened by the syst",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -15994,7 +15937,7 @@
    "item": "Alarm: Lead scores keeps flapping",
    "what": "Alarm: Lead scores keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Lead scores is late (due Dec 12, 4:17 AM UTC · last started Dec 12, 3:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4093. Opened by the system; it",
+   "why": "It stays down: open since Dec 12, 06:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Lead scores is late (due Dec 12, 6:17 AM UTC · last started Dec 12, 5:17 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4106. Opened by the syst",
    "source": "The system: an alarm (joblate:sales_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -18165,43 +18108,6 @@
    "late": false
   },
   {
-   "id": 1172,
-   "at_utc": "2026-12-11T22:30:03Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Work order reminders keeps flapping",
-   "what": "Alarm: Work order reminders keeps flapping",
-   "was": "task",
-   "why": "It stays down: open since Dec 11, 22:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Work order reminders is late (due Dec 11, 10:17 PM UTC · last started Dec 11, 9:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4062. Opened b",
-   "source": "The system: an alarm (joblate:work_orders_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request: task call 1172-261212003502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1172 mockup --link \"…-1280.png …-390.png\""
-    }
-   ],
-   "offered_utc": "",
-   "late": false
-  },
-  {
    "id": 1173,
    "at_utc": "2026-12-11T22:30:17Z",
    "gauge": "area:control-board",
@@ -19275,8 +19181,14 @@
    }
   ],
   "untyped": {
-   "count": 1111,
+   "count": 1112,
    "last_day": [
+    {
+     "record": 16793,
+     "ticket": 733,
+     "kind": "incident",
+     "words": "0182: ticket #733 · task #733 · 2026-12-12 06:30 UTC · No activity for 13.2 hours at Building (Priority 4: its stall ti…"
+    },
     {
      "record": 16791,
      "ticket": 1126,
@@ -19390,12 +19302,6 @@
      "ticket": 822,
      "kind": "incident",
      "words": "0182: ticket #822 · task #822 · 2026-12-12 05:35 UTC · No activity for 13.5 hours at Building (Priority 3: its stall ti…"
-    },
-    {
-     "record": 16720,
-     "ticket": 13,
-     "kind": "decision",
-     "words": "Draft check: stale — The ticket is no longer open at Building (stage implementation)."
     }
    ]
   },
@@ -19426,7 +19332,7 @@
    "agent": 7688,
    "escalation": 97,
    "substitution": 575,
-   "person": 288,
+   "person": 289,
    "governance": 126
   },
   "agent_share": 0.92,
@@ -19540,7 +19446,7 @@
     "agent": 517,
     "escalation": 0,
     "substitution": 38,
-    "person": 14,
+    "person": 15,
     "governance": 3
    }
   ],
@@ -19630,7 +19536,7 @@
     "agent": 7325,
     "escalation": 46,
     "substitution": 400,
-    "person": 127,
+    "person": 128,
     "governance": 66
    },
    {
@@ -20184,7 +20090,7 @@
     "agent": 517,
     "escalation": 0,
     "substitution": 29,
-    "person": 12,
+    "person": 13,
     "governance": 3
    },
    {
