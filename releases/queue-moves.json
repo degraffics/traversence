@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Session (session_01CXLi5hmsGv1VRFUid26ED4)",
-   "id": 1136,
-   "record": {
-    "kind": "release",
-    "body": "chain-r12-1136.zip in main (PR #2275): #370/#372 evidence path for a verify the live release already meets; send.py past #222's withdrawn #546 and same-ticket claims, #367's lagging stage, #13's in-place mirror edit. e2e chain r12: live 21/22, build 22/22.",
-    "role": "Session"
-   },
-   "n": 10121,
-   "at": "2026-12-12T05:20:07Z"
-  },
-  {
    "session": "PM task call (698-261212051503)",
    "id": 698,
    "record": {
@@ -4351,7 +4340,18 @@
    },
    "n": 10520,
    "at": "2026-12-12T16:48:20Z"
+  },
+  {
+   "session": "Escalation (session_01CXLi5iE9KnWRcvQ4xPT71E)",
+   "id": 1200,
+   "record": {
+    "kind": "start",
+    "body": "Escalation for the CEO: #1200 at Confirmation since release #584's Live (15:42 UTC) has no verify call. Live read (live-read.yml, read-only): the verify waits in TaskCall::jobWait for scheduler_call and sales_tick runs after Live (moves 17574, 17580 on live). Both have run (scheduler_call every minute since ~16:08 UTC, sales_tick 16:17 UTC), but job_runs.started_at is written with NOW(), the server's Arizona time (job_runs 74572: started_at 09:43:01 = 16:43 UTC), and jobWait compares it with a UTC time (gmdate of Live), so no run counts until ~22:40 UTC. Also scheduler_call (not in Dispatcher::CLASS_OF) is said 'heavy'. Fix at the cause: compare in the database's own clock (UNIX_TIMESTAMP(started_at), as Dispatcher::measure does), with an e2e chain step.",
+    "role": "Escalation"
+   },
+   "n": 10521,
+   "at": "2026-12-12T16:51:09Z"
   }
  ],
- "last_n": 10520
+ "last_n": 10521
 }
