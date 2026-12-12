@@ -9607,6 +9607,17 @@
    },
    "n": 10025,
    "at": "2026-12-12T00:50:53Z"
+  },
+  {
+   "session": "PM task call (51-261212004711)",
+   "id": 51,
+   "record": {
+    "kind": "result",
+    "body": "Built: Access::who() on cli with no session is nobody; Access::actAs(level,dept) (cli only, never above executive) + clearAct + canJob; SystemStart/Preflight=executive, ClientOrders::canRelease=staff-fin (refused at Executive rule), StagingSite::canManage=Founder-only (job refused), Releases::can cli shortcut dropped (job passes as executive by name; canAs executive passes all four perms - Permissions cannot narrow an Executive, so Founder-only-unless-granted is not enforceable for jobs without a lower level). Audit: scripts that reach them: system_start_tick (SystemStart), preflight_tick (Preflight), releases_tick + staging_carry/night/push/publish/staging_tick (Releases::can via StagingPublish/Releases), qb_orders_tick/pay_wait_tick/got_it_tick (ClientOrders::canRelease), staging_* (StagingSite::canManage); Pulse/Operations/Blocks/VendorBills/ControlBoard/RecordFiles left as admin-page callers. Scripts are outside my scope, so no script calls actAs yet; each lib names its level itself. Tests: tools/access-cron-tests/cron.php 16/16; who.php cli case updated. send.py REFUSED: the e2e chain test fails 11/16 on a local MySQL 8.4 and pytest missing, identically on the untouched live copy (same 8 failures, the live mirror lacks release 6), so not caused by this change. Zip /tmp/access-cron-actas-51.zip not sent; no PR.",
+    "role": "PM task call"
+   },
+   "n": 10026,
+   "at": "2026-12-12T00:50:55Z"
   }
  ],
  "last_n": 9490
