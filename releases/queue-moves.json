@@ -2,13 +2,6 @@
  "moves": [
   {
    "id": 1126,
-   "take": true,
-   "session": "Builder (session_01CXLi5gjoxjsiyXjcniFLww)",
-   "n": 10424,
-   "at": "2026-12-12T12:42:19Z"
-  },
-  {
-   "id": 1126,
    "done_when": "Each of decisions/0183's Building (#1126) items is live, each by a chain-test case that fails on the old code and passes on the build (\u00a78): [pre-stage] e2e_chain_test.php steps 'flow r1'-'flow r5' pass on the build; [live] r1 Delayed on capacity (#572), r2 backlog and switch (#574), r3 API balance, floor, earmarks, FlowGuard (#577); [live] r4: cost per Done by kind and model, prompt caching with cache_read_input_tokens recorded, Operations' spend, balance, daily trends and spinning to the lanes, priority/stage/condition with each priority x stage's expected time and each condition's entry, exit and expected time, breaches tripping to the COO's lane; [live] r5: PRE-STAGE at send, BEFORE's saved expectations and AFTER on live, Confirm running a Done-when's job at once, the ticket/agent/gate controls, claims by section, check-in on the byte check, the stale-base refusal, code-only steps continuing when plan usage is out. Replaces the Done when of 2026-12-11 (a running cap and grouped requests), which Jason's ruling of move 10332 replaced.",
    "session": "Builder (session_01CXLi5gjoxjsiyXjcniFLww)",
    "n": 10425,
@@ -4303,7 +4296,18 @@
    "build_brief": "app/lib/FlowGuard.php (live mirror lines 201-241): read-only, the fix is already live. Cause: #10's $1.68 was judged against the flat $0.20 done-ticket norm; #1126 r7/r8 replaced it with per-kind norms (costNorm, ticketOver = 2x the sum of the calls' kind norms, seeded from TaskCall::KINDS). Check: remeasureOne() lifts guard:t:10 when ticketOver is no longer over (same cause as #367, #372). Change: none unless #10's pause why is the other rule ('a <kind> call cost more than 2x its kind norm'), which remeasureOne leaves alone; then fix costNorm for that kind. Apply session: read #10's History, confirm the pause is lifted, record 'Escalation done: ...' (0183 s7-8). Test: tools/guard-tests/test_kind_norms.php already covers remeasureOne; the apply session adds a case only if a change is made. Follow-up: none.",
    "n": 10823,
    "at": "2026-12-12T20:00:24Z"
+  },
+  {
+   "session": "PM task call (1226-261212195913)",
+   "id": 1226,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/FlowGuard.php",
+    "role": "PM task call"
+   },
+   "n": 10824,
+   "at": "2026-12-12T20:00:26Z"
   }
  ],
- "last_n": 10823
+ "last_n": 10824
 }
