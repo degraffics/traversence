@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T15:34:38.369Z",
+ "at": "2026-12-12T15:35:51.269Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -5157,12 +5157,12 @@
    "why": "#367's Tier 4 (Release & QA bootstrap batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J): FAIL, because #433's partial COLLATE fixes the error but defeats the index. #433 stays live since the old code failed nightly. Fix: one collation on both sides (utf8mb4_unicode_ci) by a migration safe to run twice, guarded through information_schema (R34), then drop the per-query COLLATE.",
    "source": "",
    "owner": "system · System Architect",
-   "release": "staging-collation-372.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": 2,
    "build_brief": "StagingSync::ensure: create stg_base with k VARCHAR(191) COLLATE utf8mb4_unicode_ci; for an existing table read k's COLLATION_NAME from information_schema.COLUMNS (each realm's staging DB) and run ALTER ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci only when it differs (safe twice; no IF NOT EXISTS in ALTER, no DELIMITER, R34). Extend the existing table-loop ALTER at ~l.74 in place; do not drop it.\nStagingSync::passTable (~l.613, 621): the live code wraps b.k in CONVERT(b.k USING utf8mb4) COLLATE ..., which blocks the (tbl,k) PK; use the bare indexed b.k (and b.tbl) on one side and put the single CONVERT/COLLATE utf8mb4_unicode_ci on the keySql() expression side only (keeps error 1253 safe per the l.608 comment). Draft r3's OLD text no longer matches live: re-read the mirror first.\nMigration 2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE on DATABASE(); skips if stg_base absent or k already unicode_ci. ensure() is the authority per realm DB (answers draft Q2).\nTest: apply session extends tools/staging-tests/collation.php: run migration twice (second a no-op), EXPLAIN of both passTable queries shows key PRIMARY. The EXPLAIN needs a staging DB, so it runs there; the draft only asserts the SQL text has no COLLATE/CONVERT on b.k. Follow-up: none.",
-   "session": "PM task call (372-261212153002)",
+   "session": "PM task call (372-261212153524)",
    "returned": "Returned to the queue Dec 12, 07:11 UTC: PM task call (372-261212070722) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -12350,9 +12350,7 @@
    "build_brief": "Live mirror: Dispatcher (measure mode, 3 classes fast/routine/heavy, CLASS_OF) and Scheduler (JOBS, AUTO, sync(), cron lines via CPanel) exist; #744 left toDispatcher/fromDispatcher/run-mode switch-over undone. sales_tick (Lead scores, #13) is in Scheduler::JOBS but NOT in AUTO or Dispatcher::CLASS_OF, so no dispatcher would ever run it: must be added.\n- app/scripts/scheduler_call.php (new): the one cron line (every minute, Scheduler::run('scheduler_call')): calls Dispatcher::tick for fast, then routine, then heavy in turn (heavy returns at once outside the 1-5 am window); each job's job_runs row comes from Dispatcher::start/spawn.\n- Dispatcher.php::tick,dueAt,check: add a combined sequential entry (e.g. callAll) honouring one total budget and the per-class locks; classify sales_tick as routine hourly in CLASS_OF so it runs every hour; check() also flags any JOBS job with no class.\n- Scheduler.php::toDispatcher,fromDispatcher,sync,cronLines: toDispatcher sets mode run and removes the 48 per-job lines via CPanel while saving each line's preset in job_setup for Undo; fromDispatcher restores them from that record; sync() in run mode adds only scheduler_call, never the per-job lines; add scheduler_call and sales_tick to JOBS/AUTO.\n- admin/sections.php (Scheduled tasks section near line 579): a Switch to one scheduler call button (ready only when check() shows every job ready) and its Undo, one confirmed notice.\n- app/ui/faq.md: entry (visitor view: scheduled work runs on time, no change to use).\nKill timers: jobs not ready per check() (staging_carry_tick avg 147s vs Fast 45s kill) stay off the switch or move to a longer class; decide in apply from check()'s live row.\nTests: the apply session adds tools/dispatch-tests/r3.php (sequence, sales_tick hourly, switch/undo round trip with a stub CPanel, no miss over a simulated 24 h, no per-job lines after sync). Follow-up: Preflight site:sched check, left out of this release.",
    "session": "",
    "returned": "Returned to the queue Dec 12, 12:32 UTC: PM task call (1200-261212123006) was silent on it.",
-   "help": [
-    "Help request (escalation): #1200's rework (the CEO's step 3, move 10459) is built and tested by this session (one-scheduler-call-on-1200.zip on branch claude/1200-rework: run mode by migration, sync hands ready jobs' lines to the one call, Undo fromDispatcher; r4.php 21/21). When the verify running now (pm-task run 48991312927) fails and sends the ticket to Building, no apply call is needed: the session takes it, sets the plan owner's Done when and sends the release. Answered by this session's 'Escalation done' when the release is named."
-   ],
+   "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 1,
@@ -12658,6 +12656,35 @@
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1212 mockup --link \"…-1280.png …-390.png\""
     }
    ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1213,
+   "at_utc": "2026-12-12T15:35:25Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: #372's calls cost past the norm",
+   "what": "Guard rail: #372's calls cost past the norm",
+   "was": "task",
+   "why": "Tripped on #372: its calls together cost $2.13, more than 2× the norm of $0.20 a done ticket. Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
+   "source": "The system: a guard rail (guard:t:372, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "design_due": [],
    "offered_utc": "",
    "late": false
   }
@@ -13067,8 +13094,20 @@
    }
   ],
   "untyped": {
-   "count": 753,
+   "count": 750,
    "last_day": [
+    {
+     "record": 17560,
+     "ticket": 372,
+     "kind": "incident",
+     "words": "0182: PM task call (372-261212153002) · task #372 · 2026-12-12 15:35 UTC · its check failed or it gave no verdict: the …"
+    },
+    {
+     "record": 17559,
+     "ticket": 372,
+     "kind": "outcome",
+     "words": "Task call 372-261212153002: failed · the nightly full pass still trips \"its run never finished\" on Dec 12 after Live, a…"
+    },
     {
      "record": 17542,
      "ticket": 1200,
@@ -13176,18 +13215,6 @@
      "ticket": 1200,
      "kind": "incident",
      "words": "0182: PM task call (1200-261212125405) · task #1200 · 2026-12-12 13:07 UTC · its check failed or it gave no verdict: st…"
-    },
-    {
-     "record": 17463,
-     "ticket": 1200,
-     "kind": "outcome",
-     "words": "Task call 1200-261212125405: failed · stopped at its max turns with no RESULT line (cost $2.90) (limit seven_day allowe…"
-    },
-    {
-     "record": 17455,
-     "ticket": 1185,
-     "kind": "incident",
-     "words": "0182: ticket #1185 · task #1185 · 2026-12-12 12:55 UTC · No activity for 12.6 hours at Building (Priority 4: its stall …"
     }
    ]
   },
@@ -13217,9 +13244,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8102,
+   "agent": 8109,
    "escalation": 102,
-   "substitution": 615,
+   "substitution": 616,
    "person": 308,
    "governance": 144
   },
@@ -13331,9 +13358,9 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 931,
+    "agent": 938,
     "escalation": 5,
-    "substitution": 78,
+    "substitution": 79,
     "person": 34,
     "governance": 21
    }
@@ -13405,7 +13432,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 5,
+    "agent": 6,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13429,9 +13456,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7567,
+    "agent": 7573,
     "escalation": 47,
-    "substitution": 435,
+    "substitution": 436,
     "person": 146,
     "governance": 84
    },
@@ -13992,7 +14019,7 @@
    {
     "day": "2026-12-12",
     "role": "Guard rails",
-    "agent": 5,
+    "agent": 6,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14001,9 +14028,9 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 759,
+    "agent": 765,
     "escalation": 1,
-    "substitution": 64,
+    "substitution": 65,
     "person": 31,
     "governance": 21
    },
@@ -14036,6 +14063,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1200,
+    "at_utc": "2026-12-12T15:34:53Z",
+    "who": "Escalation (session_01CXLi5iLnRYHc89CRznVmZt)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1136,
     "at_utc": "2026-12-12T15:12:21Z",
@@ -14200,13 +14234,6 @@
    {
     "ticket": 1136,
     "at_utc": "2026-12-12T08:58:19Z",
-    "who": "Session (session_01CXLi5iRQV1dp6REECsZrDb)",
-    "step": "release",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1136,
-    "at_utc": "2026-12-12T08:27:20Z",
     "who": "Session (session_01CXLi5iRQV1dp6REECsZrDb)",
     "step": "release",
     "role": "Project Manager"
