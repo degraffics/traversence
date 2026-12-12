@@ -1,12 +1,12 @@
 {
- "at": "2026-12-12T14:35:26.882Z",
+ "at": "2026-12-12T15:00:30.563Z",
  "ready_to_run": [
   {
    "id": 47,
    "what": "M3's first fix: the order tests green again",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T13:55:03Z",
+   "offered_utc": "2026-12-12T15:00:03Z",
    "at_utc": "2026-11-25T01:18:19Z"
   },
   {
@@ -46,7 +46,7 @@
    "what": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T13:55:03Z",
+   "offered_utc": "2026-12-12T15:00:02Z",
    "at_utc": "2026-12-03T20:00:05Z"
   },
   {
@@ -2062,7 +2062,7 @@
    "tier": null,
    "build_brief": "Q1 (staging-tables.php OLD blocks from a long line): add control_gauge_task_docs beside control_gauge_task_adrs in the class list (~line 43) and the task_id parent map (~line 126); draft each OLD block as the short unique substring 'control_gauge_task_adrs' with its neighbours, not the whole line. Q2 (other four files not carried): name their functions so the draft carries them. GaugeTasks::ensure,docs,docAttach,docKeep,docFind: new table control_gauge_task_docs (task_id,path,at,who,removed_at,removed_by; safe twice); path = .md under handoffs/ research/ design/ decisions/, no .., DocsRepo::raw non-null; once only; History 'Task #n document <path> attached/detached'; docFind max 15. api.php: qdoc,qdockeep,qdocfind join the qadr actions. admin-control.js: docadd/docpick/docedit mirror the adr ones. control-console.php: Documents section beside Decisions with data-peek-frame links to ?f=; not part of the Planning gate. sections.php::tv_admin_mod_decisions: ?f=<path> read-only via DocsRepo::html, same allowlist, before ?d=. Apply session adds tools test for attach/once/detach/History/bad path, and faq.md entry. Follow-up: Thresholds setting for the 15 limit.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:45 UTC: PM task call (46-261211144013) was silent on it.",
+   "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
@@ -2106,7 +2106,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T13:55:03Z",
+   "offered_utc": "2026-12-12T15:00:03Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -4567,7 +4567,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T13:55:03Z",
+   "offered_utc": "2026-12-12T15:00:02Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6250,7 +6250,7 @@
    "tier": 3,
    "build_brief": "Thresholds.php: add GATES keys 'session_context_guide_k' (number, default 200, 50-2000, 'k tokens'; R6's 200k guide; Tier 4 confirms) and 'session_cost_guide_usd_hr' (default 10, 1-100, 'USD an hour'; R6's ~$10/h guide), each with a reason line beside draft_max_files.\nQueueDispatch.php: record(): an 'end' record whose context_k exceeds Thresholds::get(session_context_guide_k) or whose cost_usd per hour (x['hours'], else 1h) exceeds session_cost_guide_usd_hr logs one R6 incident via incident() (no recursion; nothing blocked; fall back to 200/10 if Thresholds fails). New overGuide(pdo,id) beside spend() lists such end records (at, session, context_k, cost_usd, who). spend() gains 'over' (count past the context guide; error fallback 0). No constants in code.\ncontrol-console.php::tv_cb_wq_page: the spend line (after QueueDispatch::spend) appends ' · N hand-offs past 200k' (the guide read from Thresholds) when over>0.\nAnswers: limits are Thresholds keys, not constants (0163, 0171). Only tv_cb_wq_page is carried; the Sessions heading elsewhere is out of scope.\nTest (apply session adds under tools/): a queue test records end records at 150k/$5, 320k and $30/1h; checks one incident each for the two breaches, none for the first, spend()['over']==1, overGuide lists it, spend line text. Follow-up: the session manager's own per-event usage check lives in its handoff routine, not this ticket.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:51 UTC: PM task call (709-261211145002) was silent on it.",
+   "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
@@ -6378,7 +6378,7 @@
    "tier": 4,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:37 UTC: PM task call (713-261211143501) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -6413,7 +6413,7 @@
    "tier": 4,
    "build_brief": "Gate 3 (0181 §1) has no measure yet. (1) NEW app/lib/LaunchData.php::scorecard(PDO): per 1A town (cluster code 1A looked up, not hand-listed; towns via Guides::townsOf): live listings by the town's zips, guide status, Guides::score, a person's read (published or kept by a person, not auto_published), the 'no listings' note flag (UniversalSearch place-note path); green when listings>0, score>=Thresholds::get('launch_guide_score'), read, no note. Read-only, PHP 8.0. (2) app/lib/Thresholds.php GATES: add key launch_guide_score (number, default 70, min 50, max 100, step 1, 'score'; reason: gate 3's 70 per 0181's note; default ruled by Tier 4, 0163/0171); replaces the MIN_SCORE constant. (3) Guides::townsOf: optional filter by cluster code. (4) app/admin/tools.php explore/place_guides list: '1A scorecard' filter and Gate 3 column (green/red with reason) from LaunchData::scorecard; red rows open the guide. (5) UniversalSearch: only the note flag read; change only if a town with listings shows the note. Assumes micro_clusters has a code column holding 1A: apply session verifies the column name first. Test: apply session adds tools/guide-tests/test_launch_data.py (green/red per rule, threshold read from Thresholds). Follow-up: Gate 3's live fixes for any red town (listings, guides) are separate tickets.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:37 UTC: PM task call (714-261211143503) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "editorial-director",
    "ready": true,
@@ -8275,7 +8275,7 @@
    "tier": null,
    "build_brief": "New app/lib/LadderReport.php: build(PDO,week) returns counts only for the last 7 days: visitors = SUM(visits) of PlatformCounts 'land' (distinct visits, no identity); taps per listing = PlatformCounts::top('act'/'view' k 'listing:<id>') as id+count, no names; invites = listing_invites created_at in week; claims = listing_claims created in week (and approved); multipliers partnered = count of chambers/venues/guide influencers marked partnered (no source table exists: read the sales/prospects stage if Claims/MarketBiz carry one, else report 'not tracked yet' rather than invent). file(PDO) stores the week's JSON once per ISO week (idempotent, via AdminTables::make, ladder_reports) and shows ladder targets 4a 10 / 4b 73 / stretch 100 from decisions/0181 against paying count (Billing/Plan). Every query in try/catch, missing table = null. New app/scripts/ladder_report_tick.php (CLI only, Scheduler::run('ladder_report_tick')) files the report on Mondays. Scheduler.php: add the ladder_report_tick entry to JOBS and AUTO (weekly). Open: the PM opens the record from the scheduled-task run history. Test (apply session adds tools/ test): build() on a seeded sqlite/PDO returns only integers, no emails or names, is idempotent per week, and tolerates missing tables. Follow-up: a Pulse/admin view and the multiplier source if none exists.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:57 UTC: PM task call (826-261211145514) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 826-261211142502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -8332,7 +8332,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 14:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads is late (due Dec 12, 2:15 PM UTC · last started Dec 12, 2:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4154. Opened",
+   "why": "It stays down: open since Dec 12, 15:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads is late (due Dec 12, 2:45 PM UTC · last started Dec 12, 2:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4158. Opened",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8437,7 +8437,7 @@
    "item": "Alarm: Businesses' domains keeps flapping",
    "what": "Alarm: Businesses' domains keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Businesses' domains is late (due Dec 12, 1:15 PM UTC · last started Dec 12, 1:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4139. Opened by the s",
+   "why": "It stays down: open since Dec 12, 15:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Businesses' domains is late (due Dec 12, 2:45 PM UTC · last started Dec 12, 2:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4157. Opened by ",
    "source": "The system: an alarm (joblate:domains_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8472,7 +8472,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 14:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 12, 2:15 PM UTC · last started Dec 12, 2:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4155. Opened by th",
+   "why": "It stays down: open since Dec 12, 15:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 12, 2:45 PM UTC · last started Dec 12, 2:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4159. Opened by th",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8738,7 +8738,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 14:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 12, 2:15 PM UTC · last started Dec 12, 2:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4156. Opened by ",
+   "why": "It stays down: open since Dec 12, 15:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 12, 2:45 PM UTC · last started Dec 12, 2:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4160. Opened by ",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -9104,7 +9104,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (1,880 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4125. Opened by the syst",
+   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (1,880 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4125. Opened by the syst",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9139,7 +9139,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 15 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,376 ms for 125 records (usual 0.1 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
+   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,376 ms for 125 records (usual 0.1 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10780,7 +10780,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:46 UTC: PM task call (1058-261211144004) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 1058-261211144004 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -10817,7 +10817,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:45 UTC: PM task call (1059-261211144005) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 1059-261211144005 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -10848,7 +10848,7 @@
    "tier": null,
    "build_brief": "",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:45 UTC: PM task call (1061-261211144006) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 1061-261211144006 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -13001,7 +13001,7 @@
    }
   ],
   "untyped": {
-   "count": 982,
+   "count": 868,
    "last_day": [
     {
      "record": 17501,
