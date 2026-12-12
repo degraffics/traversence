@@ -4,17 +4,6 @@
    "session": "PM task call (708-261212060627)",
    "id": 708,
    "record": {
-    "kind": "start",
-    "body": "start rework",
-    "role": "PM task call"
-   },
-   "n": 10187,
-   "at": "2026-12-12T06:07:46Z"
-  },
-  {
-   "session": "PM task call (708-261212060627)",
-   "id": 708,
-   "record": {
     "kind": "files",
     "body": "tools/delivery-live-tests/record_vs_mirror.py (no site file changed)",
     "role": "PM task call"
@@ -4367,7 +4356,15 @@
    },
    "n": 10586,
    "at": "2026-12-12T19:11:32Z"
+  },
+  {
+   "session": "PM task call (1126-261212191012)",
+   "id": 1126,
+   "scope": "app/lib/TaskCall.php::start,onReady,gateRunning,gateMax,app/lib/UsageMeter.php::capacityWhy,held,hold,running,app/lib/BatchRun.php::submitDraft,tick,app/lib/QueueDispatch.php,app/lib/Thresholds.php,app/admin/sections.php",
+   "build_brief": "TaskCall::start: after the capacity check, calls that only think (collect/plan/draft kinds) wait in one group per ticket-area and go out as one BatchRun request (BatchRun::submitDraft, half price) instead of N sends; tool-step kinds (apply/verify) are grouped per session so one session serves a ticket's steps in turn. onReady/gateRunning/gateMax: count a group as one call for the running read; no new pace cap (the removed caps stay removed, #1014). UsageMeter::capacityWhy,held,hold,running: the running cap stays claude_week_stop_pct from the newest real reading within 24h (already set in 0183 r1/r3); a held group is Delayed with its reason and resumes at reset; code-only steps continue when plan usage is out. BatchRun::tick: fetch a group's answers and split them back onto each ticket with its cost (cache_read_input_tokens recorded). QueueDispatch/Thresholds/sections.php: a group-size and wait setting (Thresholds, a request count not a cap on work) and Operations shows grouped vs single calls and cost per Done. Follow-up: batching thinking-only steps is not decided by any ADR: it is a Suggest a change to decisions/0183 (R3a) for its tier before Building. Test (apply session adds it): extend e2e_chain_test.php step 'flow r4' with 19 collect calls becoming one request, failing on old code.",
+   "n": 10587,
+   "at": "2026-12-12T19:11:34Z"
   }
  ],
- "last_n": 10586
+ "last_n": 10587
 }
