@@ -4,17 +4,6 @@
    "session": "PM task call (370-261212044503)",
    "id": 370,
    "record": {
-    "kind": "result",
-    "body": "Mirror's control-console.php and admin-control.js already hold the groups (needs..done), Done leaving the working list, per-group counts, sort/dir and sort buttons/select: no site change needed, so no zip. The missing piece was the test: added tools/queue-table-tests/groups.php (groups, done leaves working list, count per group, every column asc/desc, bad key ignored, fold counts, script hooks). Not run: no bench MariaDB here (dispatch.php bench not available), and the live page at 1280/390 cannot be seen from this job: the PM needs a live read. table.php still asserts the old five sections (outside this scope) and needs updating.",
-    "role": "PM task call"
-   },
-   "n": 10090,
-   "at": "2026-12-12T04:47:09Z"
-  },
-  {
-   "session": "PM task call (370-261212044503)",
-   "id": 370,
-   "record": {
     "kind": "end",
     "body": "test added on claude/t370-groups-test; no zip sent",
     "role": "PM task call",
@@ -4351,7 +4340,18 @@
    },
    "n": 10489,
    "at": "2026-12-12T15:40:21Z"
+  },
+  {
+   "session": "PM task call (372-261212153524)",
+   "id": 372,
+   "record": {
+    "kind": "result",
+    "body": "Evidence: php tools/staging-tests/collation.php traverse-3way-sync/sync-app --live . -> all ok (rc 0). Migration read from the live release zip in git (sha256 1c78a457\u2026 = delivery record), run with no stg_base (skips), run 1 converts general_ci -> unicode_ci, run 2 a no-op. Mirror's ensure() converts an old stg_base.k itself. Mirror's passTable() on 20,000-row int-key and composite-key tables finishes in ~0.5s, finds exactly the changed and removed row; EXPLAIN of every stg_base query it sent: changed/new rows PRIMARY/eq_ref, base chunks PRIMARY/range (41 queries each). The live release already meets Done when in code; the nightly run on live (Dec 12 'never finished') is not something a test here can show: its next night's run is the check.",
+    "role": "PM task call"
+   },
+   "n": 10490,
+   "at": "2026-12-12T15:40:23Z"
   }
  ],
- "last_n": 10489
+ "last_n": 10490
 }
