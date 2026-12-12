@@ -4,17 +4,6 @@
    "session": "Builder (session_01CXLi5ia5PWB3298BSYRCDB)",
    "id": 1126,
    "record": {
-    "kind": "release",
-    "body": "flow-r3-1126.zip in main (PR #2306), rebuilt on release #576 (Sync 12:24 UTC, 5b7e92f): (a) the API balance from Jason's reading less logged spend, promotional first; the $2 floor (api_floor_usd) stops site AI and Batch sends; earmarks from ai_month_usd and BatchRun's cap, over the balance opens a CFO-lane ticket; (b) FlowGuard: runaway loop, repeated failure of a kind, cost past 2x the norm, each pausing only the offender with a COO-lane ticket, lifting when it closes. e2e 'flow r3': live 13 checks fail (28/29), build 29/29.",
-    "role": "Builder"
-   },
-   "n": 10401,
-   "at": "2026-12-12T12:27:08Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5ia5PWB3298BSYRCDB)",
-   "id": 1126,
-   "record": {
     "kind": "incident",
     "body": "R3a: move 10400 (queue.py release 1126 flow-r3-1126.zip) named r3's zip as #1126's release; r1 and r2 named none. #1126 has r4 and r5 to come, so its release going live must not mark it Done. If the site moves it to Done on r3's live, the CEO reopens it. The builder names no release on a multi-release ticket from here on.",
     "role": "Builder",
@@ -4310,7 +4299,15 @@
    },
    "n": 10800,
    "at": "2026-12-12T19:56:31Z"
+  },
+  {
+   "session": "PM task call (1211-261212195509)",
+   "id": 1211,
+   "scope": "app/lib/FlowGuard.php",
+   "build_brief": "The kind-norm comparison (ticketOver/ticketCost, #1126 r7) is already live; what is left is lifting guard:t:1200. FlowGuard::remeasureOne lifts only pauses whose why starts 'its calls together cost'; the pause #1200 got under the old flat $0.20 norm may carry older wording, so it is never re-measured. Change remeasureOne: also treat a guard:t: pause whose why mentions a flat done-ticket norm (older 'a ticket's calls together cost' / 'norm of a done ticket' wording) as a ticket-cost pause, via one small helper isTicketCostWhy(why) used there. sweep: unchanged except it already calls TaskCall::onReady for each lifted key, so #1200's verify call starts. Record the cause as a check: the lift note already names #1211. Test (apply session adds tools/ test): a guard:t:1200 with the old-wording why and calls under 2x the kind norms is lifted by sweep and onReady is offered; one still over stays paused; a loop or single-call-cost pause is untouched. Follow-up: if the old wording differs from both, the apply session reads guard:t:1200's why on the live site (read-only) first.",
+   "n": 10801,
+   "at": "2026-12-12T19:56:33Z"
   }
  ],
- "last_n": 10800
+ "last_n": 10801
 }
