@@ -3,13 +3,6 @@
   {
    "session": "PM task call (1200-261212125405)",
    "id": 1200,
-   "release": "one-scheduler-call-1200.zip",
-   "n": 10440,
-   "at": "2026-12-12T13:06:03Z"
-  },
-  {
-   "session": "PM task call (1200-261212125405)",
-   "id": 1200,
    "record": {
     "kind": "result",
     "body": "r3.php 33/33 (sequence fast\u2192routine\u2192heavy in one budget, per-class locks, sales_tick routine hourly at :17, switch/Undo round trip with stub cPanel restoring each line's preset, syncLines in run mode only scheduler_call, 24 simulated hours: no missed or doubled run); r1 48/48, r2 26/26 (updated: r1's AUTO-class check excludes Dispatcher::SELF; r2's long job is staging_carry_tick 400 s vs Routine 300 s). Kill-timer choice: staging_carry_tick moved Fast\u2192Routine (147 s avg vs 45 s kill). Unclassed jobs (ai_worker, billing_tick, standing_tick, shipped-off ones) keep their own lines and are named by check(). send.py: checked clean.",
@@ -4307,7 +4300,18 @@
    },
    "n": 10839,
    "at": "2026-12-12T20:03:31Z"
+  },
+  {
+   "session": "PM task call (1200-261212195923)",
+   "id": 1200,
+   "record": {
+    "kind": "result",
+    "body": "Live: r2 (#584, Live 2026-12-12 15:41Z, byte-checked) and r1 (#579). live-read/verify-scheduler-1280.txt: switch 'One scheduler call: on'; 'Every job runs from one cron line \u00b7 Ready 45 of 48'; 45 jobs 'Run by the one scheduler call' with recent last-ran (Lead scores 45 min ago, board watch just now, Files to file store just now). Not fully met: 8 not-ready jobs keep own cron lines (allowed by Done when); data_cleanup_tick 'not set up in cPanel, never ran'; staging_carry_tick 1151s over 300s kill timer; some 3 jobs still show (cron) lines (e.g. */18, */20, */24 staging). Exact cPanel cron-line count and job_setup _dispatch=run are not shown on pages (needs cPanel read / DB). No sandbox check for #1200. 24h no-miss watch moves to live audit.",
+    "role": "PM task call"
+   },
+   "n": 10840,
+   "at": "2026-12-12T20:03:42Z"
   }
  ],
- "last_n": 10839
+ "last_n": 10840
 }
