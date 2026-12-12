@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T04:45:31.605Z",
+ "at": "2026-12-12T04:48:30.402Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -50,6 +50,14 @@
    "at_utc": "2026-11-28T15:00:08Z"
   },
   {
+   "id": 222,
+   "what": "S02: Email revert does not force a password reset",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T21:35:01Z",
+   "at_utc": "2026-12-03T20:00:03Z"
+  },
+  {
    "id": 237,
    "what": "S25: Staging CSP report endpoint writes the Held ledger unauthenticated",
    "owner": "system · System Architect",
@@ -64,6 +72,30 @@
    "tier": null,
    "offered_utc": "2026-12-11T19:40:02Z",
    "at_utc": "2026-12-04T15:24:02Z"
+  },
+  {
+   "id": 367,
+   "what": "Staging's nightly full pass fails 3 nights running: illegal mix of collations at StagingSync.php:608",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-10T03:40:02Z",
+   "at_utc": "2026-12-04T16:21:04Z"
+  },
+  {
+   "id": 370,
+   "what": "Work queue: completed work moves out, each phase shown as its own group, every table sortable",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-10T17:40:03Z",
+   "at_utc": "2026-12-04T16:26:07Z"
+  },
+  {
+   "id": 372,
+   "what": "Staging collation done right: align the compared columns' collation (migration, safe twice) so StagingSync's index is used",
+   "owner": "system · System Architect",
+   "tier": 2,
+   "offered_utc": "2026-12-11T14:00:02Z",
+   "at_utc": "2026-12-04T16:41:39Z"
   },
   {
    "id": 373,
@@ -4882,11 +4914,13 @@
    "stage": "building",
    "tier": null,
    "build_brief": "website/api/auth/email/revert.php (live still lacks the reset; line 61-84 comment promises it): before Database::transaction compute $locked = Auth::hashPassword(bin2hex(random_bytes(32))) (valid hash of a never-stored secret; bcrypt outside row locks); inside the transaction, after the collision check, set users.password_hash=:hash in the existing users UPDATE (single row, data_reason: owner reported takeover via revert link), keeping Auth::bumpSessionVersion; do not set is_suspended. Update the stale comment and the success message to say to use Forgot password at the restored address. Recovery stays the existing Auth::requestPasswordReset/resetPassword flow (no schema change, option A; B's must_reset flag needs a migration and login changes, a follow-up only if Jason wants it). Keep #227's collision guard intact (build on the live file). app/ui/faq.md: add/update the email-revert entry (visitor view: old password stops working, reset via Forgot password; check faq.php anchors first). Earlier draft: research/ai-results/ready/fix-security-revert-php/f02 (answers its question: choose A, no new setting). Test the apply session adds: tools test email-revert-forced-reset (from the f02 draft) asserting password_hash changes, password_verify of old password fails, session bumped, conflict path leaves hash untouched.",
-   "session": "PM task call (222-261212044305)",
-   "returned": "",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 04:46 UTC: PM task call (222-261212044305) was silent on it.",
+   "help": [
+    "Help request: task call 222-261212044305 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5456,11 +5490,13 @@
    "stage": "building",
    "tier": null,
    "build_brief": "StagingSync.php (43 KB) changes in passTable and ensure only.\n1. passTable: the key join already has COLLATE utf8mb4_unicode_ci, but the WHERE 'b.lh <> hashSql(...)' compares stg_base.lh (table collation) with an MD5/CONCAT_WS expression (connection collation): the illegal mix. Write it as b.lh COLLATE utf8mb4_unicode_ci <> (hashSql) COLLATE utf8mb4_unicode_ci. Also COLLATE both sides of 'b.tbl = $tn' in the two queries (the join and the removed-rows query).\n2. ensure: after the CREATE TABLEs, once per realm read information_schema.COLUMNS for string columns of stg_base, stg_changes, stg_conflicts, pub_journal in the staging schema; if any COLLATION_NAME is not utf8mb4_unicode_ci, run ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci (safe twice, no data change); guard with the existing $done flag.\nAnswers to the draft's questions: the existing test is tools/staging-tests/collation.php (a source check, no database); the apply session extends it in place, adding checks for the lh and tbl COLLATE forms and for the ensure guard (information_schema + CONVERT TO), keeping its current checks. No other file; the check covering mixed collations is that test, run on each build. Alarm 2061 clears on the next good nightly run (no site change). Follow-up: other StagingSync comparisons of stg_* columns with live expressions, if any fail, get their own ticket.",
-   "session": "PM task call (367-261212044505)",
-   "returned": "",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 04:48 UTC: PM task call (367-261212044505) was silent on it.",
+   "help": [
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 367-261212044505 (refused). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+   ],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5487,11 +5523,13 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Two files; live list already is per-group folds (config/wq 'list' in tools.php passes the query through to tv_cb_wq_list, so no third file). control-console.php: replace const TV_WQ_SECTIONS (just above tv_cb_wq_v12, a constant: replace it in place with tv_cb_wq_sections' edit) with groups needs, planning, building, implementation, confirmation, stuck, done (done last, no '7 days' wording; same [name,say,open,ageCol] tuples). tv_cb_wq_trow: section = closed->done, hold/stale->stuck, Tier 5 waiting->needs, else the stage group by position in GaugeTasks::STAGES (work/audit/resolution map by index; GaugeTasks::HOLD='hold'); rows gain raw sort values (id,title,stage index,role,area,age,due). tv_cb_wq_sections: array_fill_keys follows the new keys; done sorts by close time; others by existing rank. tv_cb_wq_list: whitelisted sort and dir (asc/desc) applied by stable usort after the filter, before paging; sec=counts keeps counting per group, done included, all groups return a count. tv_cb_wq_tables: each fold summary shows its count. admin-control.js: wqtQ sends sort/dir from sec._wqt; wqtRow/wqtInit header cells become buttons with aria-sort that toggle and reload that group; a sort select on cards at 390; wqtLoad/WQ_EMPTY gain the new keys; wqtCounts fills each group's count. Test the apply session adds: tools/queue-table-tests/groups.php (groups, done leaves working list, count per group, every column sorts asc/desc, bad sort key ignored); check at 1280 and 390. Draft questions: HOLD='hold' confirmed (lib/GaugeTasks.php:482,505); GaugeTasks::stageName exists and trow calls it; tools.php passes q unchanged (confirmed). Answer to the whole-function question: yes, whole-function replacement of the four PHP functions as named. Follow-up, not this release: sorting across groups at once.",
-   "session": "PM task call (370-261212044503)",
-   "returned": "",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 04:48 UTC: PM task call (370-261212044503) was silent on it.",
+   "help": [
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 370-261212044503 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+   ],
    "lane": "",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5518,11 +5556,11 @@
    "stage": "building",
    "tier": 2,
    "build_brief": "StagingSync::ensure: create stg_base with k VARCHAR(191) COLLATE utf8mb4_unicode_ci; for an existing table read k's COLLATION_NAME from information_schema.COLUMNS (each realm's staging DB) and run ALTER ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci only when it differs (safe twice; no IF NOT EXISTS in ALTER, no DELIMITER, R34). Extend the existing table-loop ALTER at ~l.74 in place; do not drop it.\nStagingSync::passTable (~l.613, 621): the live code wraps b.k in CONVERT(b.k USING utf8mb4) COLLATE ..., which blocks the (tbl,k) PK; use the bare indexed b.k (and b.tbl) on one side and put the single CONVERT/COLLATE utf8mb4_unicode_ci on the keySql() expression side only (keeps error 1253 safe per the l.608 comment). Draft r3's OLD text no longer matches live: re-read the mirror first.\nMigration 2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE on DATABASE(); skips if stg_base absent or k already unicode_ci. ensure() is the authority per realm DB (answers draft Q2).\nTest: apply session extends tools/staging-tests/collation.php: run migration twice (second a no-op), EXPLAIN of both passTable queries shows key PRIMARY. The EXPLAIN needs a staging DB, so it runs there; the draft only asserts the SQL text has no COLLATE/CONVERT on b.k. Follow-up: none.",
-   "session": "PM task call (372-261212044504)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 04:48 UTC: PM task call (372-261212044504) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -19302,8 +19340,62 @@
    }
   ],
   "untyped": {
-   "count": 1069,
+   "count": 1078,
    "last_day": [
+    {
+     "record": 16563,
+     "ticket": 367,
+     "kind": "incident",
+     "words": "0182: PM task call (367-261212044505) · task #367 · 2026-12-12 04:48 UTC · refused the task: held: send.py refused the …"
+    },
+    {
+     "record": 16560,
+     "ticket": 370,
+     "kind": "incident",
+     "words": "0182: PM task call (370-261212044503) · task #370 · 2026-12-12 04:48 UTC · its check failed or it gave no verdict: the …"
+    },
+    {
+     "record": 16559,
+     "ticket": 370,
+     "kind": "outcome",
+     "words": "Task call 370-261212044503: failed · the live mirror already holds the Done, groups and sorting code, so no zip was sen…"
+    },
+    {
+     "record": 16558,
+     "ticket": 372,
+     "kind": "incident",
+     "words": "R6: PM task call (372-261212044504) · task #372 · 2026-12-12 04:48 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 16553,
+     "ticket": 367,
+     "kind": "incident",
+     "words": "R6: PM task call (367-261212044505) · task #367 · 2026-12-12 04:48 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 16548,
+     "ticket": 370,
+     "kind": "incident",
+     "words": "R6: PM task call (370-261212044503) · task #370 · 2026-12-12 04:48 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 16542,
+     "ticket": 222,
+     "kind": "incident",
+     "words": "0182: PM task call (222-261212044305) · task #222 · 2026-12-12 04:46 UTC · its check failed or it gave no verdict: rewo…"
+    },
+    {
+     "record": 16541,
+     "ticket": 222,
+     "kind": "outcome",
+     "words": "Task call 222-261212044305: failed · rework built and its test passes, but send.py blocked it because the withdrawn #54…"
+    },
+    {
+     "record": 16537,
+     "ticket": 222,
+     "kind": "incident",
+     "words": "R6: PM task call (222-261212044305) · task #222 · 2026-12-12 04:46 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 16527,
      "ticket": 767,
@@ -19369,60 +19461,6 @@
      "ticket": 1074,
      "kind": "incident",
      "words": "0182: ticket #1074 · task #1074 · 2026-12-12 04:30 UTC · No activity for 13.4 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 16496,
-     "ticket": 1069,
-     "kind": "incident",
-     "words": "0182: ticket #1069 · task #1069 · 2026-12-12 04:30 UTC · No activity for 13.4 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 16495,
-     "ticket": 1067,
-     "kind": "incident",
-     "words": "0182: ticket #1067 · task #1067 · 2026-12-12 04:30 UTC · No activity for 13.4 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 16494,
-     "ticket": 1066,
-     "kind": "incident",
-     "words": "0182: ticket #1066 · task #1066 · 2026-12-12 04:30 UTC · No activity for 13.4 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16493,
-     "ticket": 774,
-     "kind": "incident",
-     "words": "0182: ticket #774 · task #774 · 2026-12-12 04:25 UTC · No activity for 13.3 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 16492,
-     "ticket": 1075,
-     "kind": "incident",
-     "words": "0182: ticket #1075 · task #1075 · 2026-12-12 04:25 UTC · No activity for 13.4 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16491,
-     "ticket": 1073,
-     "kind": "incident",
-     "words": "0182: ticket #1073 · task #1073 · 2026-12-12 04:25 UTC · No activity for 13.4 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16490,
-     "ticket": 735,
-     "kind": "incident",
-     "words": "0182: ticket #735 · task #735 · 2026-12-12 04:25 UTC · No activity for 13.3 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 16489,
-     "ticket": 991,
-     "kind": "incident",
-     "words": "0182: ticket #991 · task #991 · 2026-12-12 04:25 UTC · No activity for 12.1 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 16487,
-     "ticket": 1144,
-     "kind": "incident",
-     "words": "0182: ticket #1144 · task #1144 · 2026-12-12 04:20 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -19450,7 +19488,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7551,
+   "agent": 7562,
    "escalation": 97,
    "substitution": 558,
    "person": 282,
@@ -19564,7 +19602,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 380,
+    "agent": 391,
     "escalation": 0,
     "substitution": 21,
     "person": 8,
@@ -19654,7 +19692,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7188,
+    "agent": 7199,
     "escalation": 46,
     "substitution": 389,
     "person": 123,
@@ -20208,7 +20246,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 380,
+    "agent": 391,
     "escalation": 0,
     "substitution": 18,
     "person": 8,
