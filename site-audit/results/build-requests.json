@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T11:45:29.884Z",
+ "at": "2026-12-12T11:46:45.248Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -5432,7 +5432,7 @@
    "owner": "system · Project Manager",
    "release": "access-cron-379-b.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Audit: scheduled jobs (Scheduler::JOBS/AUTO) reach Access::can() through Releases::can (StagingPublish publish/rollback, staging_publish_tick/releases_tick), StagingSite::canManage (staging_*_tick), ControlBoard/SystemStart::can (ControlAlarms, control_tick/system_start_tick), Blocks/Operations/Preflight::can. Access.php::can,who: with no staff session on the CLI who() is the Founder, so can() is true; add one explicit CLI-only helper (e.g. Access::cron(label)) that returns [true,''] only when PHP_SAPI==='cli' and records the job's name, never from the web, and keep can() refusing with no staff session off the CLI. Releases.php::can: replace the bare PHP_SAPI cli bypass with it (acts on what a person approved). StagingPublish.php and StagingSite.php::canManage: call it for the job path, canAs for any level-based check. ControlAlarms.php: its ControlBoard/SystemStart::can calls get the same job path. Test: apply session adds tools/access-tests/cron.php: lists each JOBS/AUTO caller of can(), checks the web with no staff login is refused and the CLI job passes. Follow-up: Operations/Preflight/Blocks web callers are already staff-gated; left out.",
    "session": "",
@@ -19142,10 +19142,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7849,
+   "agent": 7851,
    "escalation": 102,
    "substitution": 598,
-   "person": 298,
+   "person": 299,
    "governance": 136
   },
   "agent_share": 0.918,
@@ -19256,10 +19256,10 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 678,
+    "agent": 680,
     "escalation": 5,
     "substitution": 61,
-    "person": 24,
+    "person": 25,
     "governance": 13
    }
   ],
@@ -19346,10 +19346,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7486,
+    "agent": 7488,
     "escalation": 47,
     "substitution": 418,
-    "person": 136,
+    "person": 137,
     "governance": 76
    },
    {
@@ -19909,10 +19909,10 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 678,
+    "agent": 680,
     "escalation": 1,
     "substitution": 47,
-    "person": 21,
+    "person": 22,
     "governance": 13
    },
    {
