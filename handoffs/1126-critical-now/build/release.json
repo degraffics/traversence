@@ -1,0 +1,23 @@
+{
+ "title": "A ticket entering Critical is taken by the Project Manager and its first agent call starts at once, whoever sets it",
+ "why": "Ticket #1126 (the Founder's ruling, move 10376, ~11:51 UTC 2026-12-12: \"the moment we discuss work and I authorize it as critical I dont want any stalls or waiting around actions. The PM should immediately accept a critical ticket and start its processing\"; the CEO's correction ~11:53 UTC: the trigger is the Critical state itself, whoever or whatever sets it). On live, #1200 (the Founder's test) was set Critical at 11:48:24 UTC (move 10373): its dispatch ran, but its scope call was refused by TaskCall::start's proving-set check, which read releases/proving-set.json through a 10-minute cache 10 seconds before #1200 was added; the refusal was said nowhere, and the drain checks a held Planning ticket again only after 60 minutes.",
+ "ticket": 1126,
+ "replaces": [],
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "QueueDispatch::onCritical: on the event that makes a ticket Critical (a queue move, the editor, a live alarm's SystemTickets, the code), the hourly re-check is cleared, the dispatch runs (the PM's single-owner lock and its Pre-Build Scope Gate), and if no call is then running the call its state asks for starts now (TaskCall::forStall: the scope call that fills decisions, scope and expectations; a gate hold's own resolving call; at Building its apply). What happened is recorded on the ticket ('Critical: taken at once by … Its call is running now: …', or why no call started). QueueTruth::critical uses it; setting Critical again on a ticket with nothing running is the event again (how #1200 is started once this is live).",
+   "source": "#1126 moves 10376 and the CEO's correction; QueueTruth::critical and QueueDispatch::dispatch (#609, #628 R3) as they were"
+  },
+  {
+   "what": "TaskCall::start: a Critical ticket is never outside the proving set, and its call carries client_payload.critical; pm-task.yml's gate (on main, same PR) runs a Critical ticket's call. An Urgent, Due or Routine ticket outside the set is held as before.",
+   "source": "#1126 move 10376; QueueReview::exemptRow already never pauses a Critical ticket (#618)"
+  }
+ ],
+ "checks": {
+  "e2e": "tools/batch-tests/e2e_chain_test.php, new step 'critical now' (7 cases: the move is the event and the scope call is sent within a minute; outside the proving set with critical in the payload; recorded on the ticket; #1200's state re-set starts its call; a running call isn't doubled; the code setting Critical; an Urgent ticket outside the set still held). Live + this build: 27/28 (flow r2's 8, r2 not yet live, as on live alone). Live + r2 + this build: 28/28.",
+  "others": "queue-advance, step-ledger, gate-calls, design-calls, review-pause, brief-apply, withdrawn: pass as on live; tools-only 52/53 (live 50/53); queue_truth_db, system_tickets_db, queue_review_db: the same failures as on live."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes. Admin's test: set a ticket Critical on the Work queue; within a minute its row shows the Project Manager and a running call, and its History says 'Critical: taken at once by system · Project Manager … Its call is running now'."
+}
