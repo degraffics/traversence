@@ -1,6 +1,14 @@
 {
- "at": "2026-12-12T12:30:28.134Z",
+ "at": "2026-12-12T12:34:49.113Z",
  "ready_to_run": [
+  {
+   "id": 1200,
+   "what": "One scheduler call: the cron jobs consolidated into a single sequential call that runs each due job in turn and records each run, replacing the separate cPanel cron lines",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T12:30:02Z",
+   "at_utc": "2026-12-12T11:43:32Z"
+  },
   {
    "id": 47,
    "what": "M3's first fix: the order tests green again",
@@ -11340,10 +11348,10 @@
    "owner": "system · System Architect",
    "release": "flow-r3-1126.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": 2,
    "build_brief": "Task #1126: Agent calls used efficiently: thinking-only steps batched together, tool steps grouped per session, a running cap from the real usage reading\nWhy: Jason, 2026-12-11: \"asking for 19 task calls at once, shouldnt there be a way to collect calls and send as one request?\" and \"System, Agents, Claude Sessions, Batch are all used with the utmost efficiency\" (source: Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-11 14:32 UTC · Create new ticket, draft #17)\nGoal: Protects the money and usage the system spends on agents (R5 indirect: money it protects; R36; 0182 §2 'spends only inside the set limits'; Jason 2026-12-11: 'asking for 19 task calls at once, shouldnt there be a way to collect calls and send as one request?')\nIn scope: In scope:\nAgent task calls from the System, Agents, Claude Sessions and Batch areas, where 19 separate calls are sent at once; thinking-only step batching; tool step grouping per session; the running cap at claude_week_stop_pct from the newest usage reading in the last 24 hours.\n\nNeeds:\nThe ADR check (by the site's AI): open: Batching thinking-only steps and grouping tool steps per session are not decided by any source; the running cap from the real usage reading is already set in [3] (stop at 75%, claude_week_stop_pct, from the newest reading in the last 24 hours).; it is a \"Suggest a change to <decision>\" decided by its tier before Building (R3a) (R3).\nSomeone to have it (Take it) once it is queued.\nWhere it is seen: the page or record, and what a person sees now.\n\nChecks:\nIts tests and zipcheck.py, then the release's own checks on staging (R10).\nThe issue's own check passes again, and the before-and-after check finds nothing made worse (R7).\nOut of scope: Nothing outside the admin's manifests: no new sidebar item or page (R14).\nNo money moves and nothing is spent (R29, R36).\nDone when: When several task calls are due at once, the PM sends them as one grouped request (thinking-only steps batched, tool steps grouped per session), and the ticket records show the call count and cost against a running cap read from real usage.\nDecisions: 0029 Admin Auth Uses Shared Session, Not a Separate Login System; 0089 No session files for machines; empty sessions go after a day; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "",
+   "session": "PM task call (1126-261212123427)",
    "returned": "Returned to the queue Dec 11, 14:34 UTC: PM task call (1126-261211143249) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -12389,18 +12397,20 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1200-261212123006)",
-   "returned": "Returned to the queue Dec 12, 12:25 UTC: PM task call (1200-261212122332) was silent on it.",
+   "build_brief": "Live mirror: Dispatcher (measure mode, 3 classes fast/routine/heavy, CLASS_OF) and Scheduler (JOBS, AUTO, sync(), cron lines via CPanel) exist; #744 left toDispatcher/fromDispatcher/run-mode switch-over undone. sales_tick (Lead scores, #13) is in Scheduler::JOBS but NOT in AUTO or Dispatcher::CLASS_OF, so no dispatcher would ever run it: must be added.\n- app/scripts/scheduler_call.php (new): the one cron line (every minute, Scheduler::run('scheduler_call')): calls Dispatcher::tick for fast, then routine, then heavy in turn (heavy returns at once outside the 1-5 am window); each job's job_runs row comes from Dispatcher::start/spawn.\n- Dispatcher.php::tick,dueAt,check: add a combined sequential entry (e.g. callAll) honouring one total budget and the per-class locks; classify sales_tick as routine hourly in CLASS_OF so it runs every hour; check() also flags any JOBS job with no class.\n- Scheduler.php::toDispatcher,fromDispatcher,sync,cronLines: toDispatcher sets mode run and removes the 48 per-job lines via CPanel while saving each line's preset in job_setup for Undo; fromDispatcher restores them from that record; sync() in run mode adds only scheduler_call, never the per-job lines; add scheduler_call and sales_tick to JOBS/AUTO.\n- admin/sections.php (Scheduled tasks section near line 579): a Switch to one scheduler call button (ready only when check() shows every job ready) and its Undo, one confirmed notice.\n- app/ui/faq.md: entry (visitor view: scheduled work runs on time, no change to use).\nKill timers: jobs not ready per check() (staging_carry_tick avg 147s vs Fast 45s kill) stay off the switch or move to a longer class; decide in apply from check()'s live row.\nTests: the apply session adds tools/dispatch-tests/r3.php (sequence, sales_tick hourly, switch/undo round trip with a stub CPanel, no miss over a simulated 24 h, no per-job lines after sync). Follow-up: Preflight site:sched check, left out of this release.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 12:32 UTC: PM task call (1200-261212123006) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 1,
    "expedited_utc": "2026-12-12T11:48:30Z",
    "expedited_why": "Jason, 2026-12-12 ~12:05 UTC: 'this is the work I want us to use to input a ticket and have the system process it from start to finish as a critical ticket and to be done now. this is my test'",
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-12T12:30:02Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   }
  ],
@@ -12791,8 +12801,14 @@
    }
   ],
   "untyped": {
-   "count": 1079,
+   "count": 1080,
    "last_day": [
+    {
+     "record": 17409,
+     "ticket": 1200,
+     "kind": "incident",
+     "words": "R6: PM task call (1200-261212123006) · task #1200 · 2026-12-12 12:32 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 17395,
      "ticket": 1200,
@@ -12906,12 +12922,6 @@
      "ticket": 696,
      "kind": "incident",
      "words": "0182: ticket #696 · task #696 · 2026-12-12 09:05 UTC · No activity for 12.2 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 17063,
-     "ticket": 265,
-     "kind": "incident",
-     "words": "0182: ticket #265 · task #265 · 2026-12-12 09:05 UTC · No activity for 12.2 hours at Building (Priority 4: its stall ti…"
     }
    ]
   },
@@ -12940,10 +12950,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8029,
+   "agent": 8035,
    "escalation": 102,
    "substitution": 602,
-   "person": 302,
+   "person": 303,
    "governance": 143
   },
   "agent_share": 0.919,
@@ -13054,10 +13064,10 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 858,
+    "agent": 864,
     "escalation": 5,
     "substitution": 65,
-    "person": 28,
+    "person": 29,
     "governance": 20
    }
   ],
@@ -13144,10 +13154,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7499,
+    "agent": 7505,
     "escalation": 47,
     "substitution": 422,
-    "person": 140,
+    "person": 141,
     "governance": 83
    },
    {
@@ -13707,10 +13717,10 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 691,
+    "agent": 697,
     "escalation": 1,
     "substitution": 51,
-    "person": 25,
+    "person": 26,
     "governance": 20
    },
    {
