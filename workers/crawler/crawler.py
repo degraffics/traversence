@@ -462,8 +462,25 @@ LOAD_READ = 120         # seconds to wait for a batch's answer; a timeout is sen
 LOAD_RETRY_READ = 240
 
 
+LOAD_WAITS = (30, 90, 180)   # seconds of pause before a batch the site answered 502, 503 or 504 is sent again (W1 run #2148)
+
+
 def load_batch(payload):
-    """One batch of a town's records: its number makes a resend safe (the site answers a taken batch with what it did)."""
+    """One batch of a town's records: its number makes a resend safe (the site answers a taken batch with what it did).
+    A 502, 503 or 504 waits and sends the same batch again (LOAD_WAITS), never failing the task on one answer."""
+    for i, wait in enumerate((0,) + LOAD_WAITS):
+        if wait:
+            log(f"open load: batch {payload.get('batch')} of {payload.get('key')}: the site was busy; sending it again in {wait} s ({i} of {len(LOAD_WAITS)})")
+            time.sleep(wait)
+        try:
+            return _load_batch_once(payload)
+        except RuntimeError as e:
+            if not re.search(r" said 50[234]: ", str(e)) or i == len(LOAD_WAITS):
+                raise
+    raise RuntimeError("unreachable")
+
+
+def _load_batch_once(payload):
     try:
         return site_call("/api/crawl/loads.php", payload, timeout=LOAD_READ)
     except (TimeoutError, urllib.error.URLError, ConnectionError) as e:
