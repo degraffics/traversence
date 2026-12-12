@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T06:00:36.896Z",
+ "at": "2026-12-12T06:09:26.438Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -144,14 +144,6 @@
    "tier": 3,
    "offered_utc": "2026-12-11T20:05:01Z",
    "at_utc": "2026-12-10T08:26:39Z"
-  },
-  {
-   "id": 708,
-   "what": "Delivery records read live within minutes of each sync, so faq.md releases aren't blocked",
-   "owner": "system · System Architect",
-   "tier": 3,
-   "offered_utc": "2026-12-12T05:20:03Z",
-   "at_utc": "2026-12-10T08:26:41Z"
   },
   {
    "id": 903,
@@ -6711,18 +6703,16 @@
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #270.",
    "source": "research/ai-results/618-queue-review/apply.json",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "delivery-live-708.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": 3,
    "build_brief": "Answer to the draft's question: the record is deliveries/<zip stem>.json (zip name WITHOUT '.zip', e.g. deliveries/0175-paused.json); top-level keys zip, built_on, recorded, note, status (pending|partial|live), live_in (string), files = map path -> {sha256, live:bool} (a map, never a list; see deliveries.py lines 39, 98-106). Strip a trailing '.zip' from zip_name before building the path; a missing record is a no-op.\nDocsRepo::saveDelivery (new, beside saveRecord): accepts only deliveries/<stem>.json (flat, no '..'), reuses putFile.\nReleaseWatch::check: in the no-mismatch branch (all files compared, none skipped/unread, not staging) call new private markDelivery after the 'checked' state is saved.\nReleaseWatch::markDelivery (new, beside check): read the record fresh via DocsRepo::now; if status is not 'live', set every files[path].live=true, status 'live', live_in 'Release #<id> (byte-checked by the site, sync <sha7>)'; save via saveDelivery. Best effort: errors are error_log'd and noted, never block the check; deliveries.py verify stays the backstop and must accept a record already live (it skips status live).\nOnly files whose sha256 matches the byte-checked file may be marked live; a record listing a file the check did not compare stays unchanged.\nTest (apply session adds, under tools/): a PHP/py test with a fake record in the shape above: all-ok marks live; skipped/unread/staging/missing record/already-live leave it unchanged; saveDelivery rejects subfolders and '..'. faq.md: no visitor-facing change. Follow-up: none.",
-   "session": "",
-   "returned": "Returned to the queue Dec 12, 05:48 UTC: PM task call (708-261212054613) was silent on it.",
-   "help": [
-    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 708-261212054613 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
-   ],
+   "session": "PM task call (708-261212060859)",
+   "returned": "Returned to the queue Dec 12, 06:08 UTC: PM task call (708-261212060627) was silent on it.",
+   "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -19316,8 +19306,14 @@
    }
   ],
   "untyped": {
-   "count": 1116,
+   "count": 1112,
    "last_day": [
+    {
+     "record": 16777,
+     "ticket": 708,
+     "kind": "incident",
+     "words": "R6: PM task call (708-261212060627) · task #708 · 2026-12-12 06:08 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 16763,
      "ticket": 891,
@@ -19431,12 +19427,6 @@
      "ticket": 1139,
      "kind": "incident",
      "words": "0182: ticket #1139 · task #1139 · 2026-12-12 05:25 UTC · No activity for 13.5 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 16670,
-     "ticket": 1138,
-     "kind": "incident",
-     "words": "0182: ticket #1138 · task #1138 · 2026-12-12 05:25 UTC · No activity for 13.5 hours at Planning (Priority 4: its stall …"
     }
    ]
   },
@@ -19464,10 +19454,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7678,
+   "agent": 7686,
    "escalation": 97,
-   "substitution": 570,
-   "person": 287,
+   "substitution": 573,
+   "person": 288,
    "governance": 126
   },
   "agent_share": 0.92,
@@ -19578,10 +19568,10 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 507,
+    "agent": 515,
     "escalation": 0,
-    "substitution": 33,
-    "person": 13,
+    "substitution": 36,
+    "person": 14,
     "governance": 3
    }
   ],
@@ -19668,17 +19658,17 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7315,
+    "agent": 7323,
     "escalation": 46,
-    "substitution": 396,
-    "person": 126,
+    "substitution": 398,
+    "person": 127,
     "governance": 66
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 17,
-    "substitution": 59,
+    "substitution": 60,
     "person": 21,
     "governance": 21
    },
@@ -20222,10 +20212,10 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 507,
+    "agent": 515,
     "escalation": 0,
-    "substitution": 25,
-    "person": 11,
+    "substitution": 27,
+    "person": 12,
     "governance": 3
    },
    {
@@ -20233,7 +20223,7 @@
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 5,
+    "substitution": 6,
     "person": 1,
     "governance": 0
    },
@@ -20248,6 +20238,27 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1136,
+    "at_utc": "2026-12-12T06:06:28Z",
+    "who": "Session (session_01CXLi5kaD8hEXNPrx1SoMvG)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 698,
+    "at_utc": "2026-12-12T06:06:28Z",
+    "who": "Session (session_01CXLi5kaD8hEXNPrx1SoMvG)",
+    "step": "result",
+    "role": "Project Manager"
+   },
+   {
+    "ticket": 708,
+    "at_utc": "2026-12-12T06:06:26Z",
+    "who": "Session (session_01CXLi5kaD8hEXNPrx1SoMvG)",
+    "step": "result",
+    "role": "Release & QA Engineering Lead"
+   },
    {
     "ticket": 1136,
     "at_utc": "2026-12-12T06:00:05Z",
@@ -20400,27 +20411,6 @@
     "at_utc": "2026-12-12T02:26:36Z",
     "who": "Session (session_01CXLi5mMzSLQp11gMnKuXam)",
     "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1136,
-    "at_utc": "2026-12-12T01:38:36Z",
-    "who": "Session (session_01CXLi5mMzSLQp11gMnKuXam)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 51,
-    "at_utc": "2026-12-12T01:33:09Z",
-    "who": "Release & QA Engineering Lead (session_01CXLi5ja)",
-    "step": "decision",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 1136,
-    "at_utc": "2026-12-12T01:33:08Z",
-    "who": "Release & QA Engineering Lead (session_01CXLi5ja)",
-    "step": "release",
     "role": "Project Manager"
    }
   ]
