@@ -27,6 +27,19 @@ Built on Sync 2026-12-12 13:21 UTC (`0056b3a`, release #580 in it). Sent as `flo
   Building (incident, as move 10417). From r6 on, send each part with `"more"`.
 
 ## Left for r6 (a fresh session, under 200k)
+- **Item 1, first: #1200's switch (the CEO, after r5 live; plan change move 10459; Founder's authority move 10372).** The ticket is
+  at Confirmation and its verify waits for the hourly run (about 14:25 UTC). Its Done when ("Lead scores runs every hour") names no job
+  key. Steps:
+  1. Acting as the escalation role, have #1200's verify run now. It judges what's true: the dispatcher isn't in run mode and the 48 lines
+     remain. It fails with that reason, and code moves the ticket back to Building.
+  2. At Building the plan owner's new Done when applies: run mode on; one cPanel line; the 48 lines removed, with Undo; the after check
+     triggers the one call, and every due job runs and records, `sales_tick` included; the 24-hour watch moves to the live audit after
+     Done. (The queue refused the CEO's Done-when change at Confirmation.)
+  3. The rework apply ships the switch as a release: a migration setting `_dispatch=run` (`job_setup`, in its own database: R34, find
+     it first), plus `Scheduler::sync` placing the one line and removing the 48, with `fromDispatcher` as its Undo.
+  4. Add a chain case: a Done when that names no job key (so run-at-once can't apply) is refused by the plan gate.
+- Note: this session's brief said "Don't flip the switch". The CEO reads #1200's switch as the ticket's own work, authorized by the
+  Founder. Here it ships as #1200's rework release, through its gates, never by hand.
 - (g) BEFORE saves its expectations; the AFTER audit checks them on live; Done set only on the AFTER pass.
 - (h) The ticket, agent and gate controls (move 10357).
 - Claims: `faq.md` by section; check-in on the byte check; the stale-base refusal at PRE-STAGE; Delayed's claim reason
