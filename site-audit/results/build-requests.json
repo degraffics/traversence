@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T16:02:29.535Z",
+ "at": "2026-12-12T16:35:30.542Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -8478,7 +8478,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 16:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 12, 3:45 PM UTC · last started Dec 12, 3:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4164. Opened by th",
+   "why": "It keeps flapping: raised 16 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 12, 3:45 PM UTC · last started Dec 12, 3:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4164. Opened by the sys",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8702,7 +8702,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 16:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 12, 3:45 PM UTC · last started Dec 12, 3:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4163. Opene",
+   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 12, 3:45 PM UTC · last started Dec 12, 3:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4163. Opened by ",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10735,7 +10735,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 12, 1:32 PM UTC · last started Dec 12, 1:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4152. Opened by the syst",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 12, 3:32 PM UTC · last started Dec 12, 3:17 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4167. Opened by the system; it closes by i",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12638,7 +12638,7 @@
    "item": "Alarm: Did it arrive? keeps flapping",
    "what": "Alarm: Did it arrive? keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 15:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Did it arrive? is late (due Dec 12, 3:17 PM UTC · last started Dec 12, 2:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4161. Opened by the s",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Did it arrive? is late (due Dec 12, 3:17 PM UTC · last started Dec 12, 2:17 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4161. Opened by the system; it closes by itse",
    "source": "The system: an alarm (joblate:got_it_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12691,6 +12691,99 @@
    "expedited_why": "",
    "hold": "Still missing: a decision attached (or \"No decision applies\")",
    "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1214,
+   "at_utc": "2026-12-12T16:09:46Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Fix the scheduled job staging_push_tick: Staging: live's changes pushed keeps running past its time limit",
+   "what": "Fix the scheduled job staging_push_tick: Staging: live's changes pushed keeps running past its time limit",
+   "was": "task",
+   "why": "The scheduler set it aside after 2 in a row (ticket #608's dispatcher). Last: ran past its 45 s limit, stopped by the dispatcher",
+   "source": "the scheduler (#608)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1215,
+   "at_utc": "2026-12-12T16:10:34Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: #367's calls cost past the norm",
+   "what": "Guard rail: #367's calls cost past the norm",
+   "was": "task",
+   "why": "Tripped on #367: its calls together cost $1.83, more than 2× the norm of $0.20 a done ticket. Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
+   "source": "The system: a guard rail (guard:t:367, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1216,
+   "at_utc": "2026-12-12T16:35:02Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Bluehost stays down",
+   "what": "Alarm: Bluehost stays down",
+   "was": "task",
+   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 4 overlapping job run(s), 1 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the way",
+   "source": "The system: an alarm (limit:bluehost)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "PM task call (1216-261212163504)",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 1,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1216 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   }
@@ -13100,8 +13193,14 @@
    }
   ],
   "untyped": {
-   "count": 712,
+   "count": 685,
    "last_day": [
+    {
+     "record": 17584,
+     "ticket": 367,
+     "kind": "outcome",
+     "words": "Task call 367-261212160508: failed · Both fixes are live and the collation check passes, but no nightly full pass has r…"
+    },
     {
      "record": 17569,
      "ticket": 372,
@@ -13215,12 +13314,6 @@
      "ticket": 1174,
      "kind": "incident",
      "words": "0182: ticket #1174 · task #1174 · 2026-12-12 13:10 UTC · No activity for 12.5 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 17467,
-     "ticket": 1179,
-     "kind": "incident",
-     "words": "0182: ticket #1179 · task #1179 · 2026-12-12 13:10 UTC · No activity for 12.6 hours at Building (Priority 4: its stall …"
     }
    ]
   },
@@ -13250,7 +13343,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8122,
+   "agent": 8131,
    "escalation": 102,
    "substitution": 616,
    "person": 309,
@@ -13364,7 +13457,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 951,
+    "agent": 960,
     "escalation": 5,
     "substitution": 79,
     "person": 35,
@@ -13438,7 +13531,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 6,
+    "agent": 7,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13462,7 +13555,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7586,
+    "agent": 7594,
     "escalation": 47,
     "substitution": 436,
     "person": 147,
@@ -14025,7 +14118,7 @@
    {
     "day": "2026-12-12",
     "role": "Guard rails",
-    "agent": 6,
+    "agent": 7,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14034,7 +14127,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 778,
+    "agent": 786,
     "escalation": 1,
     "substitution": 65,
     "person": 32,
