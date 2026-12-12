@@ -28,6 +28,9 @@
 //                recurring job its Done when names (#13); one that ran before is no failure and starts no rework; a release its own checks
 //                on staging withdrew starts its agent's rework at once, the checks' words its brief (#698, release #559); Done never closes
 //                a ticket whose latest verify failed, and one closed so is reopened at Confirmation with its Undo (#13, the CEO).
+//   Chain r14:   calls keep flowing at Building: a ticket's own earlier call's claim and a withdrawn release's claim hold nothing (#698,
+//                #222, #370); a failed verify's rework stays the rework on every apply (#367, #372); a workers/ landing is evidence (#10);
+//                a failed verify never closes the ticket in its own move, and #13 is reopened on its release (#13); a changed wait is said.
 //   Chain r12:   a failed verify the live release already met is answered by a test landed on main (#370, #372); send.py takes a rework
 //                past a withdrawn release (#222), a stage main's list hasn't caught up with (#367) and a mirror edited in place (#13).
 //   Publish r8b: a passing review recorded in a web request with no staff session (TaskCall::onRecord) publishes as the system, the
@@ -489,6 +492,90 @@ $st = $pdo->prepare("SELECT body FROM control_ticket_sessions WHERE task_id = ? 
 $t('chain r13', '#13 now: a proving ticket closed while its latest verify had failed is reopened at Confirmation, the reason and its Undo on its record, and its verify runs on its event', $r11['cleared_at'] === null && (string) $r11['stage'] === 'confirmation' && str_contains($why11, $vc11) && str_contains($why11, 'Undo') && (count($callOf($a11, 'verify')) === 1 || TaskCall::setting($pdo, 'verifyat:' . $a11) !== null), [$dr11, $r11['stage'], $r11['cleared_at'], $why11, $kinds()]);
 $t('chain r13', '… and its Undo puts that Done back', TaskCall::undoReopen($pdo, $a11) === '' && $row($a11)['cleared_at'] !== null);
 $setFile([]);
+
+// ---------------------------------------------------------------- chain r14: why so few calls started at Building (#1136 r14, 2026-12-12 05:26-06:31 UTC)
+// From live's records: only 2 agent calls started from 06:00 UTC while 11 proving tickets sat at Building, each offered hourly by the drain.
+// #698 waited on its own withdrawn release's claim and #222 on its own failed call's (send.py's claims say "release <zip>", never "#<id> ·"),
+// #370 on #698's withdrawn claim; #367/#370/#372's second rework apply was refused on an old batch answer (reworkOf is once only); #10's change
+// landed on main (workers/ only) and was never read as its evidence; #13 closed in the same second its failed verify sent it back, and the
+// waits were said on the ticket once a day, so the new reasons never showed.
+$cl = TaskCall::$claims; $claimSet = function (array $c) { TaskCall::$claims = fn () => $c; };
+// (a) #698 / #222: its own earlier call's claim, taken at send ("PM task call (<id>-…)" / "<id>-…", why "release <zip>")
+$a12 = $mk('E2E r14 #698: its own earlier call holds its file'); $a13 = $mk('E2E r14 #222: its own failed call holds its file'); $setFile([$a12, $a13]);
+$sent = []; $claimSet([['path' => 'app/lib/Foo.php', 'session' => $a12 . '-261212052648', 'why' => 'release gauges-last-good-' . $a12 . '.zip', 'release' => 'gauges-last-good-' . $a12 . '.zip']]);
+$w12 = TaskCall::onReady($pdo, $row($a12));
+$claimSet([['path' => 'app/lib/Foo.php', 'session' => TaskCall::AS_PREFIX . $a13 . '-261212044305)', 'why' => 'release email-revert-' . $a13 . '-2.zip', 'release' => 'email-revert-' . $a13 . '-2.zip']]);
+$w13 = TaskCall::onReady($pdo, $row($a13));
+$t('chain r14', '#698, #222: a claim its own earlier call took at send never holds the ticket\'s next apply', count($callOf($a12, 'apply')) === 1 && count($callOf($a13, 'apply')) === 1, [$w12, $w13, $kinds()]);
+// (b) #370: another ticket's claim whose release was withdrawn holds nothing; one whose release is still in flight does
+$a14 = $mk('E2E r14 #370: another ticket\'s withdrawn release claims its file'); $a15 = $mk('E2E r14: a release in flight claims its file'); $setFile([$a14, $a15]);
+$pdo->exec("INSERT INTO site_releases (zip_name, state, created_at, updated_at) VALUES ('gauges-last-good-r14w.zip', 'withdrawn', UTC_TIMESTAMP(), UTC_TIMESTAMP()), ('other-r14s.zip', 'staged', UTC_TIMESTAMP(), UTC_TIMESTAMP())");
+$claimSet([['path' => 'app/lib/Foo.php', 'session' => '698-261212052648', 'why' => 'release gauges-last-good-r14w.zip', 'release' => 'gauges-last-good-r14w.zip']]);
+$sent = []; $w14 = TaskCall::onReady($pdo, $row($a14));
+$claimSet([['path' => 'app/lib/Foo.php', 'session' => '51-261212052648', 'why' => 'release other-r14s.zip', 'release' => 'other-r14s.zip']]);
+$w15 = TaskCall::onReady($pdo, $row($a15));
+$t('chain r14', '#370: a claim whose release was withdrawn holds nothing; a release still in flight holds the file', count($callOf($a14, 'apply')) === 1 && $callOf($a15, 'apply') === [] && str_starts_with($w15, 'held: '), [$w14, $w15, $kinds()]);
+TaskCall::$claims = fn () => null;
+// (c) #372 / #367: a failed verify's rework whose first apply failed; its old batch answer already had its call: the next apply is still the rework
+$a16 = $mk('E2E r14 #372: the second rework apply after an old batch answer'); $setFile([$a16]); $z16 = 'staging-collation-' . $a16 . '.zip';
+$pdo->prepare("UPDATE control_gauge_tasks SET stage = 'confirmation', rel = ?, stage_at = UTC_TIMESTAMP() - INTERVAL 1 HOUR WHERE id = ?")->execute([$z16, $a16]);
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at, live_at) VALUES (?, 'live', UTC_TIMESTAMP(), UTC_TIMESTAMP(), UTC_TIMESTAMP() - INTERVAL 2 HOUR)")->execute([$z16]);
+$ins = function (int $x, string $who, string $kind, string $body, int $min = 180) use ($pdo) { $pdo->prepare("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES (?, UTC_TIMESTAMP() - INTERVAL $min MINUTE, ?, '', ?, ?)")->execute([$x, $who, $kind, $body]); };
+$ins($a16, 'Batch (site)', 'result', 'Batch msgbatch_r14 ended: research/ai-results/site-draft-' . $a16 . '.md (1 answer)');
+$ins($a16, $pm, 'decision', 'Called a task session (apply, call ' . $a16 . '-261211151700): repository_dispatch pm-task with batch msgbatch_r14\'s answer; limits 40 turns, 45 minutes, $7.50 (decisions/0182 §2).');
+$ins($a16, 'system · ReleaseWatch', 'outcome', 'Release #530 synced and byte-checked by the site (https://github.com/degraffics/traverse-3way-sync/commit/abe): this task can close.', 100);   // byte-checked before its verify, as 372-261212032514's
+$vc16 = $a16 . '-' . gmdate('ymdHis', time() - 60);
+QueueDispatch::record($pdo, $a16, $pm, 'decision', 'Called a task session (verify, call ' . $vc16 . '): repository_dispatch pm-task; limits 30 turns, 20 minutes, $1.00 (decisions/0182 §2).', 'project-manager');
+$pdo->prepare('UPDATE control_gauge_tasks SET session = ?, session_at = UTC_TIMESTAMP() WHERE id = ?')->execute([TaskCall::AS_PREFIX . $vc16 . ')', $a16]);
+$sent = []; $end($a16, ['call' => $vc16], 'failed', 'release 530 is Live and byte-checked, but EXPLAIN index use and the migration run twice are not shown. (cost $0.14)');
+$c16 = $callOf($a16, 'apply'); $end($a16, $c16[0] ?? [], 'failed', 'the session said pass but named no zip on the ticket (queue.py release)');
+$sent = []; $mv(['session' => 'Session (session_r14)', 'id' => $a16, 'record' => ['kind' => 'result', 'role' => 'session', 'body' => TaskCall::DONE . ': the evidence path for a verify the live release already meets (#1136 r12)']]);
+$w16 = $callOf($a16, 'apply') ? '' : TaskCall::onReady($pdo, $row($a16)); $c16b = $callOf($a16, 'apply'); $b16 = (string) ($c16b[0]['brief'] ?? '');
+$t('chain r14', '#372, #367: after its first rework apply failed and the escalation was cleared, the next apply is still the rework, never refused on an old batch answer', count($c16) === 1 && count($c16b) === 1 && str_contains($b16, 'EXPLAIN index use'), [$w16, $kinds()]);
+// (d) #10: a tools-only plan that names only workers/: its landing on main is its evidence (Confirmation and its verify call)
+$a17 = $mk('E2E r14 #10: a workers/ change landed on main'); $setFile([$a17]);
+$pdo->prepare("UPDATE control_gauge_tasks SET in_scope = 'workers/crawler/crawler.py, workers/crawler/tests/test_load_retry.py', build_brief = 'A load batch answered 503 is retried after a pause.' WHERE id = ?")->execute([$a17]);
+QueueDispatch::record($pdo, $a17, $pm, 'decision', DraftCheck::PLAN . 'workers/crawler/crawler.py, workers/crawler/tests/test_load_retry.py', 'project-manager');
+$sent = []; $w17 = TaskCall::onReady($pdo, $row($a17)); $c17 = $callOf($a17, 'apply');
+$sha17 = str_repeat('cd34', 10); $om = DraftCheck::$onMain; DraftCheck::$onMain = fn (string $x) => $x === $sha17;
+$sent = []; $end($a17, $c17[0] ?? [], 'done', 'load_batch retries a 503 · landed on main with no site release (' . $sha17 . ')');
+DraftCheck::$onMain = $om; $r17 = $row($a17);
+$t('chain r14', '#10: a change under workers/ landed on main is its evidence: Confirmation and its verify call', count($c17) === 1 && (string) $r17['stage'] === 'confirmation' && count($callOf($a17, 'verify')) === 1, [$w17, $r17['stage'], $kinds()]);
+// (e) #13: a failed verify's own move back to Building never closes the ticket on its still-named, byte-checked release
+$a18 = $mk('E2E r14 #13: a failed verify on a byte-checked release with its steps confirmed'); $setFile([$a18]); $z18 = 'spread-hourly-' . $a18 . '.zip';
+$st18 = GaugeTasks::stepAdd($pdo, $a18, 'the Scheduler page', 'read the hourly minutes', 'no minute has more than 3 jobs', $pm);
+$pdo->prepare("UPDATE control_gauge_tasks SET stage = 'confirmation', rel = ?, stage_at = UTC_TIMESTAMP() - INTERVAL 2 HOUR WHERE id = ?")->execute([$z18, $a18]);
+$pdo->prepare('UPDATE control_gauge_task_steps SET done_at = UTC_TIMESTAMP(), done_by = ? WHERE id = ?')->execute([$pm, $st18]);
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at, live_at) VALUES (?, 'live', UTC_TIMESTAMP(), UTC_TIMESTAMP(), UTC_TIMESTAMP() - INTERVAL 3 HOUR)")->execute([$z18]);
+$ins($a18, 'system · ReleaseWatch', 'outcome', 'Release #557 synced and byte-checked by the site (https://github.com/degraffics/traverse-3way-sync/commit/abe): this task can close.');
+$vc18 = $a18 . '-' . gmdate('ymdHis', time() - 60);
+$pdo->prepare('UPDATE control_gauge_tasks SET session = ?, session_at = UTC_TIMESTAMP() WHERE id = ?')->execute([TaskCall::AS_PREFIX . $vc18 . ')', $a18]);   // as TaskCall::start: the call has it, then its record
+QueueDispatch::record($pdo, $a18, $pm, 'decision', 'Called a task session (verify, call ' . $vc18 . '): repository_dispatch pm-task; limits 30 turns, 20 minutes, $1.00 (decisions/0182 §2).', 'project-manager');
+$sent = []; $end($a18, ['call' => $vc18], 'failed', 'Foo::A still reads 1 on live. (cost $0.17)'); $r18 = $row($a18);
+$t('chain r14', '#13: Done waits while a call works the ticket; a failed verify sends it back to Building for its rework, never closing it as Done in that same move', $r18['cleared_at'] === null && (string) $r18['stage'] === 'building', [$r18['stage'], $r18['done_how'], $kinds()]);
+// (f) #13 as live has it (05:43:40 UTC): closed in the second its verify failed, its release cleared, its Confirmation newer than that verify,
+// its help request open. The drain reopens it at Confirmation on that release, sets the early verify aside, and its verify starts.
+$a19 = $mk('E2E r14 #13 now: closed in the second its early verify failed'); $setFile([$a19]); $z19 = 'spread-hourly-' . $a19 . '.zip';
+$pdo->prepare("UPDATE control_gauge_tasks SET done_when = 'Every hourly job runs each hour, no more than 3 jobs on one minute' WHERE id = ?")->execute([$a19]);
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at, live_at) VALUES (?, 'live', UTC_TIMESTAMP(), UTC_TIMESTAMP(), UTC_TIMESTAMP() - INTERVAL 80 MINUTE)")->execute([$z19]);
+$at19 = gmdate('Y-m-d H:i:s', time() - 70 * 60); $vc19 = $a19 . '-' . gmdate('ymdHis', time() - 75 * 60);
+$i19 = function (string $at, string $who, string $kind, string $body) use ($pdo, $a19) { $pdo->prepare("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES (?, ?, ?, '', ?, ?)")->execute([$a19, $at, $who, $kind, $body]); };
+$i19(gmdate('Y-m-d H:i:s', time() - 76 * 60), 'system · ReleaseWatch', 'outcome', 'Release #557 synced and byte-checked by the site (https://github.com/degraffics/traverse-3way-sync/commit/abe): this task can close.');
+$i19(gmdate('Y-m-d H:i:s', time() - 75 * 60), $pm, 'decision', 'Called a task session (verify, call ' . $vc19 . '): repository_dispatch pm-task; limits 15 turns, 15 minutes, $2.50 (decisions/0182 §2).');
+$i19($at19, TaskCall::AS_PREFIX . $vc19 . ')', 'outcome', 'Task call ' . $vc19 . ': failed · six hourly jobs show a last run 8-12 hours ago. (cost $0.17)');
+$i19($at19, $pm, 'decision', TaskCall::VERIFY_BACK . $vc19 . ' on ' . $z19 . ' found: six hourly jobs show a last run 8-12 hours ago. Back to the agent: a fixed build on top of the live release answers it (#1136 r11).');
+$i19($at19, $pm, 'question', 'Help request: task call ' . $vc19 . ' ended (failed) and is not retried (decisions/0182 §2.4).');
+$pdo->prepare("UPDATE control_gauge_tasks SET stage = 'confirmation', rel = '', stage_at = ?, cleared_at = ?, done_how = 'Done: confirmed' WHERE id = ?")->execute([$at19, $at19, $a19]);
+$sent = []; $dr19 = QueueDispatch::drain($pdo); $r19 = $row($a19);
+$t('chain r14', '#13 now: reopened at Confirmation on its live release, the early verify set aside (no rework, its help request answered), and its verify call starts', $r19['cleared_at'] === null && (string) $r19['stage'] === 'confirmation' && (string) $r19['rel'] === $z19 && $callOf($a19, 'apply') === [] && count($callOf($a19, 'verify')) === 1 && $helpOpen($a19) === 0, [$dr19, $r19['stage'], $r19['rel'], $r19['cleared_at'], $kinds()]);
+// (g) a wait is said again whenever its reason changes, not once a day only (R26)
+$a20 = $mk('E2E r14: a wait whose reason changed'); $setFile([$a20]);
+TaskCall::sayOnce($pdo, $a20, 'Apply call not started: ', 'escalated: 2 task calls failed on it (decisions/0182 §2.4)');
+TaskCall::sayOnce($pdo, $a20, 'Apply call not started: ', 'held: app/lib/Foo.php is claimed by release other.zip');
+TaskCall::sayOnce($pdo, $a20, 'Apply call not started: ', 'held: app/lib/Foo.php is claimed by release other.zip');
+$st = $pdo->prepare("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = ? AND kind = 'decision' AND body LIKE 'Apply call not started: %'"); $st->execute([$a20]); $n20 = (int) $st->fetchColumn();
+$t('chain r14', 'a wait is said on the ticket again when its reason changes (once while it stays the same), so the ticket shows why no call starts now', $n20 === 2, $n20);
+TaskCall::$claims = $cl; $setFile([]);
 
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
 echo "\ne2e chain: " . count(array_filter($steps)) . '/' . count($steps) . " steps pass, $fail check" . ($fail === 1 ? '' : 's') . " failed\n";

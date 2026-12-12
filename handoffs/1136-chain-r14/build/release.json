@@ -1,0 +1,39 @@
+{
+ "title": "Agent calls keep flowing at Building: no ticket waits on its own or a withdrawn release's claim, a failed verify's rework stays the rework, a workers/ landing is evidence, and #13 is reopened on its release",
+ "why": "Ticket #1136, release 14 (the CEO, 2026-12-12: only 2 agent calls started after 06:00 UTC while 11 proving tickets sat at Building). The live records show why. #698 waited on the claim its own withdrawn release took at send, #222 on its own failed call's claim, and #370 on #698's withdrawn claim (TaskCall::held counted only '#<id> ·' claims as the ticket's own). #367, #370 and #372 were sent back by a failed verify. Their first rework apply failed, and reworkOf allows only one rework, so the next apply hit the old batch answer or draft gate. #10's change landed on main at 04:57 ('Landed on main: 13e9dd0'), but its plan names only workers/ and the landing read looked for tools/ and .github/, so it never moved. #13 closed in the same second its failed verify sent it back (the move re-read the ticket while its byte-checked release was still named), so r13b's reopen never saw that verify. Each new wait was said on the ticket once a day only, so the tickets still showed the 04:50 reasons.",
+ "ticket": 1136,
+ "replaces": [],
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "An apply call is never held by a claim its own earlier call took at send ('PM task call (<id>-…)' or '<id>-…'), nor by a claim whose release is withdrawn or live on the site (claimsGone). A release still in flight holds its files as before.",
+   "where": "app/lib/TaskCall.php (held, claimsGone, start)"
+  },
+  {
+   "what": "A failed verify's rework stays the rework on every apply while the ticket is at Building on it (verifyRework), not only the first. No old draft gate or batch answer refuses it. Its failures still go to the escalation flow at two.",
+   "where": "app/lib/TaskCall.php (start)"
+  },
+  {
+   "what": "A tools-only ticket whose plan names only workers/ has its landing on main read as its evidence (namesTooling: tools/, .github/, workers/, as DraftCheck::TOOLING and land.py). It goes to Confirmation and its verify call.",
+   "where": "app/lib/GaugeTasks.php (advance, landedOnMain, namesTooling)"
+  },
+  {
+   "what": "A failed verify clears the ticket's release before it moves the ticket back to Building, so that move never closes the ticket on the still-named release. Done also waits while a task call is working the ticket.",
+   "where": "app/lib/TaskCall.php (onVerifyFailed); app/lib/GaugeTasks.php (advance)"
+  },
+  {
+   "what": "The drain reopens a proving ticket that closed while its latest verify had failed, whenever that verify ran. The live release that verify judged is named again. A verify that ran before its Done when could be seen is set aside: its help request is answered, there is no rework, and the new verify starts on its event. This is #13's reopen, with the reason and Undo (TaskCall::undoReopen) on its record.",
+   "where": "app/lib/TaskCall.php (reopenSweep)"
+  },
+  {
+   "what": "A wait is said on the ticket again whenever its reason changes, and once a day while the reason stays the same (R26).",
+   "where": "app/lib/TaskCall.php (sayOnce)"
+  }
+ ],
+ "checks": {
+  "e2e": "tools/batch-tests/e2e_chain_test.php, new step 'chain r14' (7 cases: #698/#222's own claims, #370's withdrawn claim vs one in flight, #372/#367's second rework apply after an old batch answer, #10's workers/ landing, #13's failed verify never closing in its own move, #13 reopened on its release with its early verify set aside, a changed wait said again). Live copy (Sync 2026-12-12 06:27 UTC, 982962c): 23/24, all 7 chain r14 checks fail. This build: 24/24.",
+  "php": "php -l clean; nothing past PHP 8.0."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes. Tools on main with the same PR: the e2e cases. Stale claims of the finished r11 session (Releases.php, QueueDispatch.php, QueueReview.php) and r13b's claims (release #562, live) were returned through checkout.py at 06:51 UTC, which frees #51, #374 and #379's apply."
+}
