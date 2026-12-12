@@ -1,0 +1,49 @@
+{
+    "id": 547,
+    "title": "The live pipeline: the site sends no call the proving set's gate would skip, Unstick tickets outside the set held, a call that never started lost in 20 minutes",
+    "why": "Ticket #1136, release 6 (CEO, 2026-12-12; Jason's goal: the 10 proving tickets reach Done on live by agents). Live read 48905334072 (00:29 UTC) and moves 9734-10006: agents back on 23:46-00:19 UTC started 46 calls, none on a proving ticket. (1) #222's and #224's apply calls were sent at 22:35 while pm-task.yml was off; nothing came back and the tickets stayed held until the lost-call margin ran out at 00:20 (105 minutes), when their retries ran and ended done in 3-4 minutes (#47's 47-261212001932 is the same). (2) The PM's stall step opened Unstick tickets #1174-#1186 for #22, #370, #372, #921, #924, #994, #996, #21, #744 and #1117, all at Confirmation, which a pause never holds (a release in flight); a child of any parent not under review ran, so they were never born under review. (3) With pm-task.yml's gate (PR #2255) the site still sent calls for tickets outside releases/proving-set.json; each skipped job came back as a failed call (#1181: 00:20 and 00:25 UTC), raising help requests.",
+    "proposals": "",
+    "zip": "pipeline-live-1136-r6.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/TeamRunner.php": {
+            "sha": "95b3fe48a7cbab8f51973bf6d6025cc9c7243aea454ac8384bb6ffc2fc6fbd4d",
+            "size": 271915,
+            "live_was": "cedb58b5c93405558de8271664d559887e3324caa5858343e01cda39f63fd2b0"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "1759e2cc7186cd527814689e49c4c1f062d299a7ee7606543b2105c2afac7dd4",
+            "size": 161005,
+            "live_was": "b5d84a0bc23326893b29c4bd52f8df7e172dbcc0bbd607f6c59352591a4e433b"
+        },
+        "app/lib/QueueDispatch.php": {
+            "sha": "25e70781e7fb0c21df2e3721dc7e0dbe35afcb356bc8b23a10547833d6b82bd4",
+            "size": 52520,
+            "live_was": "63d8b7c9edb594558f9dbadd1cba1f03f5f76cd7789ecf178ec24a3aa889d04c"
+        },
+        "app/lib/QueueReview.php": {
+            "sha": "c27e644a8865773e2e3ab3b60c6400764d8143b7761776d9c965544cfcdeb389",
+            "size": 64211,
+            "live_was": "fadfe90461bf8d96e6643e4ef0817d4eaf3e86ed98877fe2a9bd9ae8aad58ba7"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T00:43:43+00:00",
+            "by": 0,
+            "msg": "Uploaded pipeline-live-1136-r6.zip: 4 files."
+        }
+    ]
+}
