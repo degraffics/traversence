@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T05:46:36.697Z",
+ "at": "2026-12-12T05:48:39.152Z",
  "ready_to_run": [
   {
    "id": 10,
@@ -144,6 +144,14 @@
    "tier": 3,
    "offered_utc": "2026-12-11T20:05:01Z",
    "at_utc": "2026-12-10T08:26:39Z"
+  },
+  {
+   "id": 708,
+   "what": "Delivery records read live within minutes of each sync, so faq.md releases aren't blocked",
+   "owner": "system · System Architect",
+   "tier": 3,
+   "offered_utc": "2026-12-12T05:20:03Z",
+   "at_utc": "2026-12-10T08:26:41Z"
   },
   {
    "id": 903,
@@ -5511,37 +5519,6 @@
    "late": false
   },
   {
-   "id": 373,
-   "at_utc": "2026-12-04T16:41:39Z",
-   "gauge": "area:control-board",
-   "build": "",
-   "item": "Queue truth (#434): its 3 Tier 4 conditions: Undo for approve, R3a never extends a Tier 5 ruling, data_reason exemption stated",
-   "what": "Queue truth (#434): its 3 Tier 4 conditions: Undo for approve, R3a never extends a Tier 5 ruling, data_reason exemption stated",
-   "was": "task",
-   "why": "#368's Tier 4 (Release & QA bootstrap batch msgbatch_016xpnQWTx6KvpNVSMJ9ys6J): pass with 3 conditions, recorded on #368. #434 went live before they were met.",
-   "source": "",
-   "owner": "system · System Architect",
-   "release": "queue-truth-373.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "PmCommand::approve: record line says approval covers only the named plan and chain, never a Tier 5 ruling or later new setting (R3a). New PmCommand::unapprove beside approve: refused at Tier 5, past Planning, or once acted_at is set; else approved_at NULL, approved_by '', record 'Approval undone by <who>' via QueueDispatch::record, then onEvent. PmCommand::approved: parent's approval never satisfies a ticket with tierOf>=5; only its own Founder-answered Brief row. ApprovalMatrix ticket.plan row: record column notes approve is undoable until Building and R3a never extends Tier 5; no no_undo flag. ReleaseKind: new const ROW_CHANGING_VERBS=['UPDATE','DELETE'] placed beside writes (leave the KINDS line 20 untouched; it occurs once, so no OLD block needs it), used by changesRows; docblock states INSERT/REPLACE are exempt from data_reason. Draft's question answered: TeamRunner territories data sql includes UPDATE/DELETE, so writes() returns them and changesRows behaviour is unchanged. Apply session adds tests: tools/pm-command/pm_command_test.php (unapprove cases, Tier 5 parent refusal) and tools/approval-matrix-tests/matrix.php (plan row note). Follow-up: Release & QA recheck is the PM's.",
-   "session": "PM task call (373-261212054252)",
-   "returned": "Returned to the queue Dec 12, 05:23 UTC: PM task call (373-261212052002) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 2,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-12T05:25:01Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "late": false
-  },
-  {
    "id": 374,
    "at_utc": "2026-12-04T16:41:39Z",
    "gauge": "area:control-board",
@@ -6739,11 +6716,11 @@
    "stage": "building",
    "tier": 3,
    "build_brief": "Answer to the draft's question: the record is deliveries/<zip stem>.json (zip name WITHOUT '.zip', e.g. deliveries/0175-paused.json); top-level keys zip, built_on, recorded, note, status (pending|partial|live), live_in (string), files = map path -> {sha256, live:bool} (a map, never a list; see deliveries.py lines 39, 98-106). Strip a trailing '.zip' from zip_name before building the path; a missing record is a no-op.\nDocsRepo::saveDelivery (new, beside saveRecord): accepts only deliveries/<stem>.json (flat, no '..'), reuses putFile.\nReleaseWatch::check: in the no-mismatch branch (all files compared, none skipped/unread, not staging) call new private markDelivery after the 'checked' state is saved.\nReleaseWatch::markDelivery (new, beside check): read the record fresh via DocsRepo::now; if status is not 'live', set every files[path].live=true, status 'live', live_in 'Release #<id> (byte-checked by the site, sync <sha7>)'; save via saveDelivery. Best effort: errors are error_log'd and noted, never block the check; deliveries.py verify stays the backstop and must accept a record already live (it skips status live).\nOnly files whose sha256 matches the byte-checked file may be marked live; a record listing a file the check did not compare stays unchanged.\nTest (apply session adds, under tools/): a PHP/py test with a fake record in the shape above: all-ok marks live; skipped/unread/staging/missing record/already-live leave it unchanged; saveDelivery rejects subfolders and '..'. faq.md: no visitor-facing change. Follow-up: none.",
-   "session": "PM task call (708-261212054613)",
-   "returned": "Returned to the queue Dec 12, 05:18 UTC: PM task call (708-261212051504) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 05:48 UTC: PM task call (708-261212054613) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -19337,8 +19314,14 @@
    }
   ],
   "untyped": {
-   "count": 1112,
+   "count": 1113,
    "last_day": [
+    {
+     "record": 16756,
+     "ticket": 708,
+     "kind": "incident",
+     "words": "R6: PM task call (708-261212054613) · task #708 · 2026-12-12 05:48 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 16745,
      "ticket": 708,
@@ -19452,12 +19435,6 @@
      "ticket": 373,
      "kind": "outcome",
      "words": "Task call 373-261212052002: refused · held: send.py refused the release: \"it touches the pipeline and the end-to-end ch…"
-    },
-    {
-     "record": 16664,
-     "ticket": 373,
-     "kind": "incident",
-     "words": "R6: PM task call (373-261212052002) · task #373 · 2026-12-12 05:23 UTC · claim held after the session ended · evidence:…"
     }
    ]
   },
@@ -19485,7 +19462,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7672,
+   "agent": 7676,
    "escalation": 97,
    "substitution": 568,
    "person": 287,
@@ -19599,7 +19576,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 501,
+    "agent": 505,
     "escalation": 0,
     "substitution": 31,
     "person": 13,
@@ -19689,7 +19666,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7309,
+    "agent": 7313,
     "escalation": 46,
     "substitution": 394,
     "person": 126,
@@ -20243,7 +20220,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 501,
+    "agent": 505,
     "escalation": 0,
     "substitution": 23,
     "person": 11,
