@@ -4,17 +4,6 @@
    "session": "PM task call (1210-261212133504)",
    "id": 1210,
    "record": {
-    "kind": "question",
-    "body": "Ticket #1210 is the outside heartbeat's alarm (tools/heartbeat/heartbeat.py, part 'page': home page not answering 200) that Bluehost is down; its fix is the host answering again, which no site file or tooling change gives (heartbeat.py already opens, updates and closes the record by itself). It touches no site file and none of this repository's tooling, so there is no scope to plan. Project Manager decides: leave it open for the alarm to clear and close by itself, or withdraw it as an alarm, not a build; a real outage is for the session manager/CEO to see on Railway/Bluehost status.",
-    "role": "PM task call"
-   },
-   "n": 10451,
-   "at": "2026-12-12T13:36:06Z"
-  },
-  {
-   "session": "PM task call (1210-261212133504)",
-   "id": 1210,
-   "record": {
     "kind": "result",
     "body": "No files named: the ticket is a host outage alarm, not a code change.",
     "role": "PM task call"
@@ -4308,7 +4297,18 @@
    "build_brief": "app/lib/FlowGuard.php::remeasureOne,ticketOver,costNorm (live mirror lines 201-241; fingerprint = the live copy). Cause: #10's $1.68 was judged against the flat $0.20 done-ticket norm; #1126 r7/r8 replaced it with per-kind norms (ticketOver = 2x the sum of the calls' kind norms, floored by TaskCall::KINDS seeds). Check: remeasureOne() lifts guard:t:10 when ticketOver is no longer over; sweep() and pausedWhy() call it. Change: none expected; only if #10's pause why is 'a <kind> call cost more than 2x its kind norm' (remeasureOne skips it), then costNorm/floorNorm for that kind get a fix. Apply session: read #10's History, confirm the pause is lifted, record 'Escalation done: ...' (0183 s7-8). Test: tools/guard-tests/test_kind_norms.php already covers remeasureOne; the apply session adds a case only if a change is made.",
    "n": 10850,
    "at": "2026-12-12T20:06:13Z"
+  },
+  {
+   "session": "PM task call (1226-261212200509)",
+   "id": 1226,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/FlowGuard.php",
+    "role": "PM task call"
+   },
+   "n": 10851,
+   "at": "2026-12-12T20:06:15Z"
   }
  ],
- "last_n": 10850
+ "last_n": 10851
 }
