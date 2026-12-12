@@ -4,17 +4,6 @@
    "session": "PM task call (698-261212052648)",
    "id": 698,
    "record": {
-    "kind": "result",
-    "body": "gauges-last-good.php: 8 passed (last good copy+age+cause; no-copy: bad notice, no 0 percent, no scores). gauges.php 5 failures identical before/after (gauge file staleness, no mirror at /home/user). No existing test updated.",
-    "role": "PM task call"
-   },
-   "n": 10154,
-   "at": "2026-12-12T05:30:50Z"
-  },
-  {
-   "session": "PM task call (698-261212052648)",
-   "id": 698,
-   "record": {
     "kind": "end",
     "body": "sent gauges-last-good-698.zip; PR opened, job lands it",
     "role": "PM task call",
@@ -4362,7 +4351,18 @@
    },
    "n": 10553,
    "at": "2026-12-12T17:46:24Z"
+  },
+  {
+   "session": "Escalation (session_01CXLi5hY4ZaFVmBgS7HfqDe)",
+   "id": 10,
+   "record": {
+    "kind": "result",
+    "body": "Escalation done: both failed calls were machinery, not the work. 10-261212070717 (verify) failed only because the Done when didn't name what shows it live; the COO rewrote it (move 10340): test_load_retry.py on main + Railway's crawler running a deploy of main that holds it (cdf2f643 SUCCESS from 4975ef3, the 503 retry; 4ea15b71 from b0698b9, the done marker). 10-261212071225 (apply) did the work but land.py lost its push race ('main kept moving'), so its outcome read 'named no zip'; land.py now retries 8x (PR #2294) and the branch is in main (258ceb1), outcome re-posted done (move 10341). The COO's resolution (move 10346) was recorded as a decision, which TaskCall::resolution doesn't read, so the help request stayed open; this result is that resolution. No defect left in the crawler; the next verify checks the Done when as written.",
+    "role": "Escalation"
+   },
+   "n": 10554,
+   "at": "2026-12-12T17:46:30Z"
   }
  ],
- "last_n": 10553
+ "last_n": 10554
 }
