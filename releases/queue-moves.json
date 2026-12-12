@@ -4,17 +4,6 @@
    "session": "Session (session_01CXLi5kaD8hEXNPrx1SoMvG)",
    "id": 1136,
    "record": {
-    "kind": "release",
-    "body": "chain-r13b-1136.zip",
-    "role": "session"
-   },
-   "n": 10197,
-   "at": "2026-12-12T06:20:42Z"
-  },
-  {
-   "session": "Session (session_01CXLi5kaD8hEXNPrx1SoMvG)",
-   "id": 1136,
-   "record": {
     "kind": "result",
     "body": "Sent chain-r13b-1136.zip (PR #2284): GaugeTasks' Done waits while the latest verify since Confirmation failed (#13 closed 05:44 a minute after verify 13-261212053858 failed); the drain reopens such a proving ticket at Confirmation with the reason and its Undo (TaskCall::undoReopen), and its verify waits for the next hourly run (r13). e2e live 21/23, build 23/23.",
     "role": "session"
@@ -4359,7 +4348,18 @@
    },
    "n": 10596,
    "at": "2026-12-12T19:12:13Z"
+  },
+  {
+   "session": "Escalation (session_01CXLi5juQ1zHpUCxjrJSBMz)",
+   "id": 1126,
+   "record": {
+    "kind": "outcome",
+    "body": "Escalation, after release #590 (r8) went Live ~19:06 UTC: the sweep ran on its Live event and PM task calls started again at 19:06 (#10, #370; runs 49014072578, 49014073589), the first since 17:52. Live read 19:07: guard:t:1216, 1126, 379, 372, 370, 367, 13 and 10 lifted; guard:t:1200 and guard:t:237 still set (guard:m:over pauses nothing). Under the approved rule a pause stays when the ticket is still over 2x its calls' measured kind norms, or the trip wasn't a ticket-cost one; it lifts when its cause #1211 closes. That's #1211's lane (COO), not forced. #372 (item 3): the queue read at ~19:12 shows it at Confirmation with no Delayed line, so 'Delayed: staging_night_tick' isn't confirmed. Its guard lifted at 19:06; #588's wait is set on the drain's next read. Not done: no 1200 verify call has started.",
+    "role": "Escalation"
+   },
+   "n": 10597,
+   "at": "2026-12-12T19:12:22Z"
   }
  ],
- "last_n": 10596
+ "last_n": 10597
 }
