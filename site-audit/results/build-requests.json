@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T20:44:30.141Z",
+ "at": "2026-12-12T20:45:38.543Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -1040,22 +1040,6 @@
    "tier": null,
    "offered_utc": "2026-12-12T00:08:41Z",
    "at_utc": "2026-12-11T22:45:26Z"
-  },
-  {
-   "id": 1222,
-   "what": "Guard rail: a apply call on #237 cost past its norm",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-12T19:43:07Z",
-   "at_utc": "2026-12-12T17:42:02Z"
-  },
-  {
-   "id": 1233,
-   "what": "Guard rail: a apply call on #1126 cost past its norm",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-12T20:42:58Z",
-   "at_utc": "2026-12-12T19:35:10Z"
   },
   {
    "id": 1240,
@@ -12430,7 +12414,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 447 overlapping job run(s), 8 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the w",
+   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 463 overlapping job run(s), 9 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the w",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · System Architect",
    "release": "",
@@ -12605,11 +12589,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Cause: onOutcome() measures an apply call's cost against the flat median of done apply calls ($0.26), but an apply's cost grows with the files its ticket's scope names, so a large ticket (#237) trips at $0.59 with no misfire. Change in app/lib/FlowGuard.php only: (1) onOutcome: compute the call's norm as the median cost per scope file of done calls of its kind times this ticket's scope-file count (min 1), falling back to the flat median when the scope is empty or fewer than NORM_MIN calls have a file count; the trip text names files and per-file norm. (2) costNorm/ticketCost: same per-file scaling so ticketOver agrees. (3) Add a lift in the existing re-measure sweep: a guard:t:* call-cost pause is lifted when its call is within 2x the scaled norm, recording 'Guard rail lifted on #N: ...' on the ticket (this lifts #237 and records 'Escalation done: ...' on #1222, 0183 s7-8). guard_cost_x stays 2.0 (0183 s5; no Thresholds change). Test: the apply session adds a case to tools/guard-tests/test_kind_norms.php (a 4-file apply at $0.59 passes, a 1-file apply at $0.59 still trips). Follow-up: the same scaling for draft/collect kinds.",
-   "session": "",
+   "session": "PM task call (1222-261212204504)",
    "returned": "Returned to the queue Dec 12, 19:47 UTC: PM task call (1222-261212194513) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12729,11 +12713,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1233-261212204511)",
    "returned": "Returned to the queue Dec 12, 20:42 UTC: PM task call (1233-261212204005) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -13406,8 +13390,14 @@
    }
   ],
   "untyped": {
-   "count": 511,
+   "count": 512,
    "last_day": [
+    {
+     "record": 18472,
+     "ticket": 1222,
+     "kind": "incident",
+     "words": "0182: ticket #1222 · task #1222 · 2026-12-12 20:45 UTC · A fetched batch answer (Dec 12, 19:49 UTC) not applied: no fil…"
+    },
     {
      "record": 18468,
      "ticket": 1233,
@@ -13521,12 +13511,6 @@
      "ticket": 1215,
      "kind": "decision",
      "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 18266,
-     "ticket": 367,
-     "kind": "outcome",
-     "words": "Task call 367-261212195346: failed · nightly pass and alarm clearing not yet shown (no run since release 564 went Live;…"
     }
    ]
   },
@@ -13556,7 +13540,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8636,
+   "agent": 8638,
    "escalation": 108,
    "substitution": 628,
    "person": 322,
@@ -13670,7 +13654,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1465,
+    "agent": 1467,
     "escalation": 11,
     "substitution": 91,
     "person": 48,
@@ -13768,7 +13752,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 8042,
+    "agent": 8044,
     "escalation": 51,
     "substitution": 443,
     "person": 158,
@@ -14349,7 +14333,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 1234,
+    "agent": 1236,
     "escalation": 5,
     "substitution": 72,
     "person": 43,
