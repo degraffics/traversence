@@ -62,7 +62,7 @@ def take_claims(a, name):
         return
     why = ''   # a claim taken earlier keeps its own why; a new one says 'release <zip>'
     try:
-        res = checkout.save(lambda d: checkout.take(d, session, items, why, name, a.mirror),
+        res = checkout.save(lambda d: checkout.take(d, session, items, why, name, a.mirror, replaces=checkout.replaced_names(a.zip)),
                             'Check-out: %s claims the files of %s' % (session, name))
     except SystemExit as e:
         print('Check-out: the claims weren\'t written (%s). Sending anyway; the zip check still checks for clashes.' % e)

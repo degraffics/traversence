@@ -354,7 +354,8 @@ def main():
                 shutil.copytree(src, os.path.join(over, top), ignore=shutil.ignore_patterns('.git'))
         stale = current(a.mirror)
         lost = [] if stale else lost_lines(docs, a.zip, a.mirror, a.base)
-        pending = others_pending(docs, a.zip, {d.strip() for d in a.allow_pending.split(',') if d.strip()}, checkout.my_session(a.session))
+        # #1126: a zip its release.json "replaces" is withdrawn on the site before this one is staged: never pending against it (#571)
+        pending = others_pending(docs, a.zip, {d.strip() for d in a.allow_pending.split(',') if d.strip()} | {n[:-4] for n in checkout.replaced_names(a.zip)} | checkout.replaced_names(a.zip), checkout.my_session(a.session))
         rows = []; dropped = []; churn = []
         allowed = {d.strip() for d in a.drops.split(',') if d.strip()}
         with zipfile.ZipFile(a.zip) as z:
