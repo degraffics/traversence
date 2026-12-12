@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T21:20:44.862Z",
+ "at": "2026-12-12T21:25:29.401Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -1040,14 +1040,6 @@
    "tier": null,
    "offered_utc": "2026-12-12T00:08:41Z",
    "at_utc": "2026-12-11T22:45:26Z"
-  },
-  {
-   "id": 1240,
-   "what": "Guard rail: a runaway loop of verify calls on #367",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-12T20:21:35Z",
-   "at_utc": "2026-12-12T20:21:34Z"
   }
  ],
  "requests": [
@@ -8241,7 +8233,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 15 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 12, 8:19 PM UTC · last started Dec 12, 8:04 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4216. Opened by the system; it clos",
+   "why": "It stays down: open since Dec 12, 21:25 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads is late (due Dec 12, 9:16 PM UTC · last started Dec 12, 9:01 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4219. Opened by the system; it",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12348,7 +12340,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 495 overlapping job run(s), 9 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the w",
+   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 496 overlapping job run(s), 9 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the w",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · System Architect",
    "release": "",
@@ -12381,7 +12373,7 @@
    "item": "Alarm: Staging: live's changes pushed stays down",
    "what": "Alarm: Staging: live's changes pushed stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 16:09 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Staging: live's changes pushed set aside by the scheduler (6 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-4168. Opened by the system; i",
+   "why": "It stays down: open since Dec 12, 16:09 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Staging: live's changes pushed set aside by the scheduler (7 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-4168. Opened by the system; i",
    "source": "The system: an alarm (dispatch:staging_push_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12756,11 +12748,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Cause (live mirror, #367 records n 10493-10496): #367's verify judged a Done when whose last part (clean nightly run, alarm 2061 clearing) needs staging_night_tick to run after Live. The verify said 'not shown, needs the next nightly pass' and failed; onVerifyFailed turned that into a rework apply, the apply had nothing to build, and verify/apply repeated at one stage until FlowGuard::loop tripped (guard:t:367, lifted by sweep 19:06 UTC). verifyEarly only catches a call that began before the byte check or a recurring period (recurringWait), not a verdict 'not shown: needs event X'. Changes: TaskCall::verifyEarly also returns a reason when the call's failure detail says a part is 'not shown' and names a due event that has not yet run after Live (Scheduler::JOBS job's last run vs liveAt), so the call is early (no rework, uncounted); TaskCall::onVerifyFailed refuses the rework when every unmet part is 'not shown' (nothing for an apply to build) and records a wait on that job via verifyWait/jobWait instead; TaskCall::verifyWait reads that wait so the verify starts on the job's run event; FlowGuard::loop does not count verify calls recorded as early/waiting (VERIFY_EARLY). Test (apply session adds, tools/guard-tests/test_verify_not_shown_loop.php): a verify outcome 'not shown, needs next nightly pass' on a Confirmation ticket makes no rework and no count, six such calls never trip guard:t:, and it fails on the old code; existing test_guard_sweep_r8, test_kind_norms stay green. Follow-up not in scope: the 'help plan' wording of verify's 'not shown' result in the call brief (TaskCall.php:1704).",
-   "session": "",
+   "session": "PM task call (1240-261212212504)",
    "returned": "Returned to the queue Dec 12, 20:27 UTC: PM task call (1240-261212202508) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -13206,8 +13198,14 @@
    }
   ],
   "untyped": {
-   "count": 510,
+   "count": 511,
    "last_day": [
+    {
+     "record": 18544,
+     "ticket": 1240,
+     "kind": "incident",
+     "words": "0182: ticket #1240 · task #1240 · 2026-12-12 21:25 UTC · A fetched batch answer (Dec 12, 20:31 UTC) not applied: no fil…"
+    },
     {
      "record": 18509,
      "ticket": 1233,
@@ -13321,12 +13319,6 @@
      "ticket": 1226,
      "kind": "decision",
      "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 18313,
-     "ticket": 1215,
-     "kind": "incident",
-     "words": "R6: PM task call (1215-261212200011) · task #1215 · 2026-12-12 20:02 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -13356,7 +13348,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8684,
+   "agent": 8685,
    "escalation": 108,
    "substitution": 628,
    "person": 323,
@@ -13470,7 +13462,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1513,
+    "agent": 1514,
     "escalation": 11,
     "substitution": 91,
     "person": 49,
@@ -13568,7 +13560,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 8077,
+    "agent": 8078,
     "escalation": 51,
     "substitution": 443,
     "person": 159,
@@ -14149,7 +14141,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 1269,
+    "agent": 1270,
     "escalation": 5,
     "substitution": 72,
     "person": 44,
