@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T15:25:51.359Z",
+ "at": "2026-12-12T15:30:28.418Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -1153,7 +1153,7 @@
    "tier": null,
    "build_brief": "Ask answered: sections.php is already out of scope (no function of it changes); operations-console.php (114 KB) is carried only as ::tv_ops_ctx plus its first lines. The last draft failed only because it saw manifests.php alone; the shapes are named here. 1) manifests.php: add 'paidledger' => $W('Ledger','chart',[['html','tv_admin_mod_paid_ledger']]) after 'costs' (line 176, config module). 2) operations-console.php::tv_ops_ctx: after the declare line (line 10) add require_once __DIR__.'/paid-ledger-console.php' (sections.php:13 already loads this file); nothing else. 3) lib/PaidLedger.php (new): PaidLedger::rows(PDO) walks Operations::register() (name, price, caps [[label,value,unit,how]], cost, use) and Operations::costs()['services'] (key=>usd, flat plans incl.), each service in its own try; row = name, cap (caps words else use cap), spend (register cost), bills (OutsideServices::COMPANIES[k][3] link labelled Billing), source (provider word, 'Our count only' unless a bill); paid = cost>0, caps, or flat plan; read-only (R29), PHP 8.0 (R37). 4) paid-ledger-console.php (new): tv_admin_mod_paid_ledger(PDO): string draws rows as a table, cards at 390 with tv-bleed, data-out on bill links, empty line with a way forward (R26); copy conventions of tv_admin_mod_costs in operations-console.php. Test the apply session adds: tools/control-board-tests/paid-ledger-test.php (cap, plan-only, throwing service keeps others, free omitted, no writes). Follow-up: faq.md entry (R16) as a short patch in a later part.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 15:28 UTC: PM task call (6-261211152506) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "accounting-manager",
    "ready": true,
@@ -4556,7 +4556,7 @@
    "tier": null,
    "build_brief": "stg-csp.php never calls Staging::guard() or viewer(), so any POST on staging writes the Held ledger (csp). Fix: (1) app/lib/Staging.php: make viewer() public as viewing() (same checks: Apache REMOTE_USER, tv_stg_pass cookie, Basic header vs .htpasswd); keep guard() calling it, unchanged behaviour. (2) website/api/stg-csp.php: after the Staging::here()/POST check, if !Staging::viewing() send 401 with the X-Tv-Stg-Gate: endpoint header and exit before reading the body or StagingGate::record. Browsers send the cached Basic credentials/cookie on same-origin report-uri posts, so real reports still land. No change to StagingGate::csp() or record(). Test the apply session adds: tools/staging-tests/ case (pretend staging; no credentials -> 401 and no csp row in held; valid cookie/htpasswd -> 204 and row written; live -> 404). Follow-up, out of scope: other unauthenticated staging endpoints that skip guard() (audit by scan, separate ticket). Questions: none.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 15:28 UTC: PM task call (237-261211152503) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 237-261211152503 ended (refused) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -5162,7 +5162,7 @@
    "stage": "confirmation",
    "tier": 2,
    "build_brief": "StagingSync::ensure: create stg_base with k VARCHAR(191) COLLATE utf8mb4_unicode_ci; for an existing table read k's COLLATION_NAME from information_schema.COLUMNS (each realm's staging DB) and run ALTER ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci only when it differs (safe twice; no IF NOT EXISTS in ALTER, no DELIMITER, R34). Extend the existing table-loop ALTER at ~l.74 in place; do not drop it.\nStagingSync::passTable (~l.613, 621): the live code wraps b.k in CONVERT(b.k USING utf8mb4) COLLATE ..., which blocks the (tbl,k) PK; use the bare indexed b.k (and b.tbl) on one side and put the single CONVERT/COLLATE utf8mb4_unicode_ci on the keySql() expression side only (keeps error 1253 safe per the l.608 comment). Draft r3's OLD text no longer matches live: re-read the mirror first.\nMigration 2026-12-09_staging_collation.sql: information_schema-guarded PREPARE/EXECUTE on DATABASE(); skips if stg_base absent or k already unicode_ci. ensure() is the authority per realm DB (answers draft Q2).\nTest: apply session extends tools/staging-tests/collation.php: run migration twice (second a no-op), EXPLAIN of both passTable queries shows key PRIMARY. The EXPLAIN needs a staging DB, so it runs there; the draft only asserts the SQL text has no COLLATE/CONVERT on b.k. Follow-up: none.",
-   "session": "",
+   "session": "PM task call (372-261212153002)",
    "returned": "Returned to the queue Dec 12, 07:11 UTC: PM task call (372-261212070722) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -8332,7 +8332,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 15:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads is late (due Dec 12, 2:45 PM UTC · last started Dec 12, 2:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4158. Opened",
+   "why": "It keeps flapping: raised 14 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 12, 2:45 PM UTC · last started Dec 12, 2:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4158. Opened by t",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8437,7 +8437,7 @@
    "item": "Alarm: Businesses' domains keeps flapping",
    "what": "Alarm: Businesses' domains keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 15:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Businesses' domains is late (due Dec 12, 2:45 PM UTC · last started Dec 12, 2:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4157. Opened by ",
+   "why": "It stays down: open since Dec 12, 15:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Businesses' domains is late (due Dec 12, 3:15 PM UTC · last started Dec 12, 3:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4157. Opened by ",
    "source": "The system: an alarm (joblate:domains_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8472,7 +8472,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 15:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 12, 2:45 PM UTC · last started Dec 12, 2:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4159. Opened by th",
+   "why": "It keeps flapping: raised 15 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 12, 2:45 PM UTC · last started Dec 12, 2:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4159. Opened by the sys",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8514,7 +8514,7 @@
    "item": "Alarm: Pre-flight keeps flapping",
    "what": "Alarm: Pre-flight keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pre-flight is late (due Dec 12, 1:15 PM UTC · last started Dec 12, 1:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4149. Opened by the system; it",
+   "why": "It stays down: open since Dec 12, 15:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight is late (due Dec 12, 3:15 PM UTC · last started Dec 12, 3:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4162. Opened by the syste",
    "source": "The system: an alarm (joblate:preflight_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8696,7 +8696,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 14:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 12, 2:15 PM UTC · last started Dec 12, 2:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4153. Opene",
+   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 12, 2:15 PM UTC · last started Dec 12, 2:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4153. Opened by ",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8738,7 +8738,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 15:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 12, 2:45 PM UTC · last started Dec 12, 2:30 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4160. Opened by ",
+   "why": "It stays down: open since Dec 12, 15:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 12, 3:15 PM UTC · last started Dec 12, 3:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4160. Opened by ",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -9104,7 +9104,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (1,880 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4125. Opened by the syst",
+   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (1,880 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4125. Opened by the syste",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9139,7 +9139,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,376 ms for 125 records (usual 0.1 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,376 ms for 125 records (usual 0.1 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12350,7 +12350,9 @@
    "build_brief": "Live mirror: Dispatcher (measure mode, 3 classes fast/routine/heavy, CLASS_OF) and Scheduler (JOBS, AUTO, sync(), cron lines via CPanel) exist; #744 left toDispatcher/fromDispatcher/run-mode switch-over undone. sales_tick (Lead scores, #13) is in Scheduler::JOBS but NOT in AUTO or Dispatcher::CLASS_OF, so no dispatcher would ever run it: must be added.\n- app/scripts/scheduler_call.php (new): the one cron line (every minute, Scheduler::run('scheduler_call')): calls Dispatcher::tick for fast, then routine, then heavy in turn (heavy returns at once outside the 1-5 am window); each job's job_runs row comes from Dispatcher::start/spawn.\n- Dispatcher.php::tick,dueAt,check: add a combined sequential entry (e.g. callAll) honouring one total budget and the per-class locks; classify sales_tick as routine hourly in CLASS_OF so it runs every hour; check() also flags any JOBS job with no class.\n- Scheduler.php::toDispatcher,fromDispatcher,sync,cronLines: toDispatcher sets mode run and removes the 48 per-job lines via CPanel while saving each line's preset in job_setup for Undo; fromDispatcher restores them from that record; sync() in run mode adds only scheduler_call, never the per-job lines; add scheduler_call and sales_tick to JOBS/AUTO.\n- admin/sections.php (Scheduled tasks section near line 579): a Switch to one scheduler call button (ready only when check() shows every job ready) and its Undo, one confirmed notice.\n- app/ui/faq.md: entry (visitor view: scheduled work runs on time, no change to use).\nKill timers: jobs not ready per check() (staging_carry_tick avg 147s vs Fast 45s kill) stay off the switch or move to a longer class; decide in apply from check()'s live row.\nTests: the apply session adds tools/dispatch-tests/r3.php (sequence, sales_tick hourly, switch/undo round trip with a stub CPanel, no miss over a simulated 24 h, no per-job lines after sync). Follow-up: Preflight site:sched check, left out of this release.",
    "session": "PM task call (1200-261212152524)",
    "returned": "Returned to the queue Dec 12, 12:32 UTC: PM task call (1200-261212123006) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request (escalation): #1200's rework (the CEO's step 3, move 10459) is built and tested by this session (one-scheduler-call-on-1200.zip on branch claude/1200-rework: run mode by migration, sync hands ready jobs' lines to the one call, Undo fromDispatcher; r4.php 21/21). When the verify running now (pm-task run 48991312927) fails and sends the ticket to Building, no apply call is needed: the session takes it, sets the plan owner's Done when and sends the release. Answered by this session's 'Escalation done' when the release is named."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 1,
@@ -12621,6 +12623,41 @@
    "expedited_why": "",
    "hold": "Still missing: a decision attached (or \"No decision applies\")",
    "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1212,
+   "at_utc": "2026-12-12T15:30:04Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Did it arrive? keeps flapping",
+   "what": "Alarm: Did it arrive? keeps flapping",
+   "was": "task",
+   "why": "It stays down: open since Dec 12, 15:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Did it arrive? is late (due Dec 12, 3:17 PM UTC · last started Dec 12, 2:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4161. Opened by the s",
+   "source": "The system: an alarm (joblate:got_it_tick)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1212 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
    "offered_utc": "",
    "late": false
   }
@@ -13030,7 +13067,7 @@
    }
   ],
   "untyped": {
-   "count": 779,
+   "count": 755,
    "last_day": [
     {
      "record": 17542,
@@ -13180,7 +13217,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8096,
+   "agent": 8097,
    "escalation": 102,
    "substitution": 615,
    "person": 308,
@@ -13294,7 +13331,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 925,
+    "agent": 926,
     "escalation": 5,
     "substitution": 78,
     "person": 34,
@@ -13392,7 +13429,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7561,
+    "agent": 7562,
     "escalation": 47,
     "substitution": 435,
     "person": 146,
@@ -13964,7 +14001,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 753,
+    "agent": 754,
     "escalation": 1,
     "substitution": 64,
     "person": 31,
