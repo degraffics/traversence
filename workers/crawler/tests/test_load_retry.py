@@ -44,5 +44,12 @@ calls.clear(); sleeps.clear()
 import inspect
 check("the done marker goes through load_batch too", 'load_batch({"dataset": dataset, "release": release, "key": t["key"], "done": True})' in inspect.getsource(crawler.open_load))
 
+# the live evidence (verify of #10): the site records worker_v (12 characters, crawl_runs) and shows it on its crawler
+# check ("Its last run (worker …)"), so a run reporting 2.17.1 is a deploy that holds this retry; the start names the commit
+check("worker version marks the retry build and fits crawl_runs.worker_v", crawler.WORKER_V == "2.17.1" and len(crawler.WORKER_V) <= 12, crawler.WORKER_V)
+src = inspect.getsource(crawler.run_service)
+check("each run's start sends its version and Railway's commit", '"worker_v": WORKER_V' in src and '"commit": WORKER_COMMIT' in src)
+check("the commit comes from Railway's RAILWAY_GIT_COMMIT_SHA", 'RAILWAY_GIT_COMMIT_SHA' in inspect.getsource(crawler))
+
 print(f"\n{'all passed' if not fails else str(fails) + ' failed'}")
 sys.exit(1 if fails else 0)
