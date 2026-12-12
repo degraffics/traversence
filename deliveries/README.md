@@ -6,7 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `chain-r15-1136.zip` | 609bc13 Sync: 2026-12-12 07:33 UTC | pending |  | `app/lib/Corrections.php`, `app/lib/DraftCheck.php`, `app/lib/QueueDispatch.php`, `app/lib/TaskCall.php` | #1136 r15, built on Sync: 2026-12-12 07:33 UTC Sent through git (releases/inbox). |
+| `chain-r15b-1136.zip` | 891594e Sync: 2026-12-12 08:34 UTC | pending |  | `app/lib/TaskCall.php` | #1136 r15b, built on Sync: 2026-12-12 08:34 UTC Sent through git (releases/inbox). |
+| `chain-r15-1136.zip` | 609bc13 Sync: 2026-12-12 07:33 UTC | live | Release #567 (byte-checked by the site, sync 891594e) |  | #1136 r15, built on Sync: 2026-12-12 07:33 UTC Sent through git (releases/inbox). |
 | `gauges-last-good-698b.zip` | 00e1013 Sync: 2026-12-12 07:21 UTC | live | Release #566 (byte-checked by the site, sync 609bc13) |  | Control Board: last good gauges with age, failed read named; built on Sync: 2026-12-12 07:21 Sent through git (releases/inbox). |
 | `r374.zip` | 11e8101 Sync: 2026-12-12 07:07 UTC | live | Release #565 (byte-checked by the site, sync 00e1013) |  | Tier 4 gate by ticket tier, built on Sync: 2026-12-12 07:07 UTC Sent through git (releases/inbox). |
 | `fix-367-scan.zip` | 11e8101 Sync: 2026-12-12 07:07 UTC | live | Release #564 (byte-checked by the site, sync e5f64bd) |  | built on Sync: 2026-12-12 07:07 UTC Sent through git (releases/inbox). |

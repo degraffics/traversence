@@ -625,6 +625,14 @@ $setFile([$a24, $a25, $a26, $a27]);
 $w24 = TaskCall::onReady($pdo, $row($a24));
 $sent = []; $dr24 = QueueDispatch::drain($pdo);
 $t('chain r15', '#222, #51, #379 now: the drain answers by code a help request a held send or a stale draft left, nothing counted; #222\'s and #51\'s apply starts, #379 is redrafted; a real failure still waits on its help request', str_contains($w24, 'help request') && $helpOpen($a24) === 0 && $helpOpen($a25) === 0 && $helpOpen($a26) === 0 && $helpOpen($a27) === 1 && count($callOf($a24, 'apply')) === 1 && count($callOf($a25, 'apply')) === 1 && $callOf($a27, 'apply') === [] && TaskCall::failures($pdo, $a24) === 0 && TaskCall::failures($pdo, $a26) === 0, [$w24, $dr24, $helpOpen($a24), $helpOpen($a25), $helpOpen($a26), $helpOpen($a27), $kinds()]);
+// (f) r15b, live at 08:35-08:50 UTC: the sweep read the 20 oldest open help requests only. Older ones on other tickets (real failures) filled them,
+// so #222's never came up. Here 25 older real failures wait first; #222's two (its check-out refusal at 07:10, its held send at 07:21) are still answered.
+$old15 = []; for ($k = 0; $k < 25; $k++) $old15[] = $now15('E2E r15b: an older real failure ' . $k, 'Foo::A still reads 1 after the apply; its test fails.', 'failed');
+$a28 = $now15('E2E r15b #222: its check-out refusal at 07:10', 'held: send.py\'s check-out refused because call 222-261212044305 still holds the claim on website/api/auth/email/revert.php (release email-revert-forced-reset-222-2.zip).', 'refused');
+$a29 = $now15('E2E r15b #222: its held send at 07:21', 'held: send.py blocked the send. `website/api/auth/email/revert.php` is checked out by an earlier call on this ticket (222-261212044305) and isn\'t live yet.', 'refused');
+$setFile(array_merge($old15, [$a28, $a29]));
+$sent = []; $dr28 = QueueDispatch::drain($pdo);
+$t('chain r15', '#222 now (r15b): with 25 older real failures waiting first, its help requests (a check-out refusal, a held send) are still answered by code and its apply starts', $helpOpen($a28) === 0 && $helpOpen($a29) === 0 && count($callOf($a28, 'apply')) === 1 && count($callOf($a29, 'apply')) === 1 && $helpOpen($old15[0]) === 1, [$dr28, $helpOpen($a28), $helpOpen($a29), $kinds()]);
 TaskCall::$claims = $cl; $setFile([]);
 // (e) send.py in the PM task job: the call's own name (QUEUE_AS, as pm-task.yml sets it) is its session, so its ticket's earlier call's claim never blocks it
 exec('cd ' . escapeshellarg(dirname(__DIR__) . '/page-audit') . ' && python3 -m pytest -q test_r15_sends.py 2>&1', $o15, $rc15);

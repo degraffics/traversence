@@ -24,3 +24,9 @@ Built from the live copy (Sync 2026-12-12 07:33 UTC, `609bc13`). Sent as `chain-
 - The words a tool refuses with are part of the interface: when send.py's wording changes, the classifier that reads them must learn it,
   and the e2e test holds both together.
 - A same-ticket rule needs the caller's name: a job that runs a tool must give the tool its identity (QUEUE_AS), never rely on a session id.
+
+## r15b (08:55 UTC): the sweep never reached the proving tickets
+- r15 went live at 08:33 (release #567, byte-checked), and no call started by 08:51. `helpSweep` read the 20 oldest open help requests,
+  and older real failures on other tickets filled them. Fix: it reads every open request, newest first, and answers at most 20 a run.
+  #222's 07:10 check-out refusal ("still holds the claim") is now read as a held file too. e2e case added: live 24/25, build 25/25.
+- Learned: a sweep with a LIMIT over a backlog nobody clears must filter in SQL or read newest first, or it starves forever.

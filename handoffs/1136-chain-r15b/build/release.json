@@ -1,0 +1,19 @@
+{
+ "title": "The help-request sweep reads every open request, so #222's, #51's and #379's are answered and their calls start",
+ "why": "Ticket #1136, release 15b. r15 went live at 08:33 UTC (release #567, byte-checked), but no call started by 08:51. The sweep read only the 20 oldest open help requests. Older ones on other tickets (real failures, still open) filled those 20, so the proving tickets' requests never came up. #222 also has a second open request, from its 07:10 call ('send.py's check-out refused because call 222-261212044305 still holds the claim'), and those words weren't read as a held file.",
+ "ticket": 1136,
+ "replaces": [],
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "helpSweep reads every open help request, newest first, and answers at most 20 each run. A check-out refusal ('still holds the claim') is read as a held file (apply-send-blocked).",
+   "where": "app/lib/TaskCall.php (helpSweep, machinery)"
+  }
+ ],
+ "checks": {
+  "e2e": "tools/batch-tests/e2e_chain_test.php, step 'chain r15', new case: 25 older real failures wait first, and #222's two requests are still answered. Live (Sync 2026-12-12 08:34 UTC, 891594e): 24/25, the case fails. This build: 25/25.",
+  "php": "php -l clean; nothing past PHP 8.0."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes."
+}
