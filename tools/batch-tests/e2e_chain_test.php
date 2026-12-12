@@ -788,6 +788,7 @@ $t('critical now', 'the move that sets it Critical is the event: the Project Man
     && str_starts_with((string) $rc['owner'], 'system · ') && count($sc1) === 1 && str_starts_with((string) $rc['session'], TaskCall::AS_PREFIX), [$lc, $rc['owner'] ?? null, $rc['session'] ?? null, $kinds()]);
 $t('critical now', '… even while a proving set that doesn\'t name it is in force: the call carries critical, and pm-task.yml\'s gate runs it', !empty($sc1[0]['critical'])
     && str_contains((string) @file_get_contents(dirname(__DIR__, 2) . '/.github/workflows/pm-task.yml'), "crit or not ids"), $sc1[0] ?? null);
+$t('critical now', '… and its dispatch carries at most 10 properties, the most GitHub takes (#1200\'s first was refused: "12 were supplied")', $sc1 && count($sc1[0]) <= 10, array_keys($sc1[0] ?? []));
 $rec = (string) $pdo->query("SELECT body FROM control_ticket_sessions WHERE task_id = " . $c1 . " AND kind = 'decision' AND body LIKE 'Critical: %' ORDER BY id DESC LIMIT 1")->fetchColumn();
 $t('critical now', 'what happened is recorded on the ticket: taken at once, its call running', str_contains($rec, 'taken at once by system · ') && str_contains($rec, 'Its call is running now: ' . TaskCall::AS_PREFIX), $rec);
 if ($sc1) $end($c1, $sc1[0], 'done', 'scope filled');

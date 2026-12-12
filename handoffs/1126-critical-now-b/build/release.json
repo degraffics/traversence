@@ -1,0 +1,18 @@
+{
+ "title": "A task call's dispatch fits GitHub's limit of 10 properties, so a Critical ticket's call is sent",
+ "why": "Ticket #1126. critical-now-1126.zip (release #575) went live at 12:07 UTC. Move 10381 set #1200 Critical again: the PM took it at once, but GitHub refused its scope call with \"422: No more than 10 properties are allowed; 12 were supplied\". The payload carried max_usd, which pm-task.yml never reads, plus model and effort (#1126 r1) and now critical.",
+ "ticket": 1126,
+ "replaces": [],
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "TaskCall::send keeps the repository_dispatch payload at GitHub's 10 properties at most (TaskCall::PAYLOAD_MAX). It no longer sends max_usd: pm-task.yml never reads it, and the limit stays on the call's record. It sends no empty 'read'. When the payload is still over the limit, it drops 'read': pm-task.yml reads 'read' only in a verify, where 'verify' is already its default. A call with model, effort and critical now fits.",
+   "source": "GitHub's repository_dispatch limit (the queue ping's answer to move 10381); .github/workflows/pm-task.yml's client_payload reads"
+  }
+ ],
+ "checks": {
+  "e2e": "tools/batch-tests/e2e_chain_test.php 'critical now' gains the payload-size case (8 cases)."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes. Once live: move 'priority 1200 critical' again starts #1200's call."
+}

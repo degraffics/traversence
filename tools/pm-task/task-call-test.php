@@ -63,7 +63,7 @@ ok(TaskCall::send(923, 'apply', 'c', 'a', $b) === 'GitHub said 404.', 'dispatch:
 TaskCall::$sender = function ($e, $p) use (&$got) { $got = [$e, $p]; return ''; };
 $vb = TaskCall::briefFrom($t, 'verify', null, [], '923-1', 'PM task call (923-1)');
 ok(TaskCall::send(923, 'verify', '923-1', 'PM task call (923-1)', $vb) === '' && $got[1]['read'] === 'verify', 'verify: the job reads live-read \'verify\', not \'queue\' alone');
-ok($got[1]['read'] === 'verify' && TaskCall::send(923, 'apply', 'c', 'a', $b) === '' && $got[1]['read'] === '', 'verify: an apply reads nothing live');
+ok($got[1]['read'] === 'verify' && TaskCall::send(923, 'apply', 'c', 'a', $b) === '' && ($got[1]['read'] ?? '') === '', 'verify: an apply reads nothing live');
 ok(str_contains($vb, 'verify-alarms-') && str_contains($vb, 'verify-scheduler-') && str_contains($vb, 'verify-thresholds-') && str_contains($vb, '"not shown"'), 'verify brief: names the pages live-read/ holds, and says what a part it can\'t see is called');
 // #628: the apply is applied by code, and a send that didn't happen returns its claims
 ok(str_contains($b, 'tools/pm-task/apply_draft.py') && str_contains($b, 'never by hand') && str_contains($b, 'checkout.py release'), 'apply brief: apply_draft.py, and claims returned when nothing was sent');

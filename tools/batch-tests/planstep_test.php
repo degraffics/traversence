@@ -65,7 +65,7 @@ $t('… the other ticket\'s call in the same run', $cid > 0 && (int) ($ocall['ti
 $t('… recorded on the ticket with its limits, and the ticket names the call while it runs', $recs($cid, 'Called a task session (collect, call ' . $call['call'] . ')%') === 1 && (string) $task($cid)['session'] === $call['as']);
 $b = (string) ($call['brief'] ?? '');
 $t('… its brief: read the live mirror, name the files, write the brief, record with queue.py plan, change no file', str_contains($b, 'traverse-3way-sync') && str_contains($b, 'queue.py plan ' . $cid) && str_contains($b, '--scope') && str_contains($b, '--brief') && str_contains($b, 'change no file') && str_contains($b, 'names no file of the site') && str_contains($b, 'Draft no code'), $b);
-$t('… within the collect limits (20 turns, 20 minutes, $3.50)', ($call['max_turns'] ?? 0) === 20 && ($call['minutes'] ?? 0) === 20 && (float) ($call['max_usd'] ?? 0) === 3.5);
+$t('… within the collect limits (20 turns, 20 minutes, $3.50)', ($call['max_turns'] ?? 0) === 20 && ($call['minutes'] ?? 0) === 20 && !isset($call['max_usd']) && $recs($cid, '%limits 20 turns, 20 minutes, $3.50%') === 1);   // #1126: $ on the record, not in the payload (GitHub's 10-property limit)
 $sent = []; TeamRunner::draftBatch($pdo, 0, $qOf([372, 373]), $none);
 $t('the next run calls neither again (one per ticket a day)', count($sent) === 0, array_map(fn ($s) => $s[1]['ticket'], $sent));
 
