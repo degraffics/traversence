@@ -1084,6 +1084,46 @@ $g2 = GaugeTasks::gate($pdo, $row($gp));
 $t('flow r6', '… naming the job by its key (sales_tick) passes the gate, so Confirm can run it at once', !str_contains($o7, 'refused') && !array_filter($g2, fn ($m) => str_contains($m, 'names its job by its key')) && str_contains((string) $row($gp)['done_when'], 'sales_tick'), [$o7, $g2]);
 $t('flow r6', '… and a Done when with no recurring run needs no key', $hasDj && GaugeTasks::doneWhenJob('Foo::A is 2 on live') === '' && GaugeTasks::doneWhenJob('') === '');
 
+// ---------------------------------------------------------------- flow 372: a rework's verify waits for the run after its latest Confirmation
+// Live, 2026-12-12: #372's verify 372-261212153002 failed on the Dec 12 nightly; its evidence-only rework landed and the ticket came back
+// to Confirmation at 15:41 UTC. Its wait was counted from then plus a whole day (2026-12-13 15:51 UTC), ~6 h after the next nightly
+// (staging_night_tick, 09:13 UTC). Now: a run before the latest Confirmation (the one the failed verify judged) never counts, the next
+// run's event starts the verify, and a time wait whose Done when now names its job by its key switches to that run's event at once.
+if (method_exists('TaskCall', 'waitSince')) {
+    $pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'verifyjob:%' OR k LIKE 'verifyat:%'");
+    $sent = []; $jr = $mk('E2E flow 372: a rework back at Confirmation waits for the next nightly', 'implementation'); $zr = 'e2e-rework-' . $jr . '.zip';
+    $pdo->prepare("UPDATE control_gauge_tasks SET done_when = 'staging_night_tick (the nightly full pass) finishes after Live', rel = ? WHERE id = ?")->execute([$zr, $jr]);
+    $pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at) VALUES (?, 'live', UTC_TIMESTAMP() - INTERVAL 1 DAY, UTC_TIMESTAMP() - INTERVAL 1 DAY)")->execute([$zr]);
+    try { $pdo->prepare("UPDATE site_releases SET live_at = UTC_TIMESTAMP() - INTERVAL 1 DAY, at = UTC_TIMESTAMP() - INTERVAL 1 DAY WHERE zip_name = ?")->execute([$zr]); } catch (Throwable $x) {}
+    QueueDispatch::record($pdo, $jr, 'system · ReleaseWatch', 'outcome', 'Release #905 synced and byte-checked by the site (https://github.com/degraffics/traverse-3way-sync/commit/abf): this task can close.', 'release');
+    GaugeTasks::advanceOne($pdo, $jr);
+    // the nightly ran after Live (an hour ago), the verify judged it and failed, the rework came back to Confirmation now
+    $pdo->prepare('INSERT INTO ' . Database::t('job_runs') . " (job, started_at, finished_at, ok, note) VALUES ('staging_night_tick', UTC_TIMESTAMP() - INTERVAL 1 HOUR, UTC_TIMESTAMP() - INTERVAL 1 HOUR, 1, 'e2e the judged nightly')")->execute();
+    QueueDispatch::record($pdo, $jr, $pm, 'decision', 'Verify call ' . $jr . '-261212153002 on ' . $zr . ' found: the nightly full pass still trips. Back to the agent: a fixed build on top of the live release answers it (#1136 r11).', 'project-manager');
+    $pdo->prepare("UPDATE control_gauge_tasks SET stage = 'confirmation', stage_at = UTC_TIMESTAMP(), session = '' WHERE id = ?")->execute([$jr]);
+    $pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'verifyjob:%'"); $sent = [];
+    $w72 = TaskCall::verifyWait($pdo, $row($jr));
+    $t('flow 372', 'a rework back at Confirmation never counts the nightly its failed verify already judged: it waits for the next run', $w72 !== null && str_contains((string) $w72[1], 'staging_night_tick') && $callOf($jr, 'verify') === [], $w72);
+    $pdo->prepare('INSERT INTO ' . Database::t('job_runs') . " (job, started_at, finished_at, ok, note) VALUES ('staging_night_tick', UTC_TIMESTAMP(), UTC_TIMESTAMP(), 1, 'e2e the next nightly')")->execute();
+    $ws72 = TaskCall::waitSweep($pdo);
+    $t('flow 372', '… the next nightly\'s run is the event: the verify call starts on the drain\'s next read', count($callOf($jr, 'verify')) === 1, [$ws72, $kinds()]);
+    $t('flow 372', '… a ticket with no failed verify still counts from its Live, as before', TaskCall::waitSince($pdo, ['id' => 999998, 'rel' => '', 'stage_at' => gmdate('Y-m-d H:i:s')]) <= time() + 1);
+    // a time wait (verifyat:) set before the Done when named its job's key switches to that job's run at once
+    $pdo->exec('DELETE FROM ' . Database::t('job_runs') . " WHERE job = 'staging_night_tick'"); $sent = []; $ja = $mk('E2E flow 372: a time wait whose Done when now names its job', 'implementation'); $za = 'e2e-timewait-' . $ja . '.zip';
+    $pdo->prepare("UPDATE control_gauge_tasks SET done_when = 'the nightly full pass finishes after Live', rel = ? WHERE id = ?")->execute([$za, $ja]);
+    $pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at) VALUES (?, 'live', UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$za]);
+    GaugeTasks::advanceOne($pdo, $ja);
+    QueueDispatch::record($pdo, $ja, 'system · ReleaseWatch', 'outcome', 'Release #906 synced and byte-checked by the site (https://github.com/degraffics/traverse-3way-sync/commit/ac0): this task can close.', 'release');
+    GaugeTasks::advanceOne($pdo, $ja);
+    $at0 = $pdo->query("SELECT v FROM site_release_settings WHERE k = 'verifyat:" . $ja . "'")->fetchColumn();
+    $pdo->prepare("UPDATE control_gauge_tasks SET done_when = 'staging_night_tick (the nightly full pass) finishes after Live' WHERE id = ?")->execute([$ja]);
+    TaskCall::waitSweep($pdo);
+    $at1 = $pdo->query("SELECT v FROM site_release_settings WHERE k = 'verifyat:" . $ja . "'")->fetchColumn();
+    $jw1 = $pdo->query("SELECT v FROM site_release_settings WHERE k = 'verifyjob:" . $ja . "'")->fetchColumn();
+    $t('flow 372', '… a time wait whose Done when now names its job (staging_night_tick) waits on that run\'s event instead, at once', $at0 !== false && $at1 === false && $jw1 !== false && $callOf($ja, 'verify') === [], [$at0, $at1, $jw1, $kinds()]);
+    $pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'verifyjob:%' OR k LIKE 'verifyat:%'");
+}
+
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
 echo "\ne2e chain: " . count(array_filter($steps)) . '/' . count($steps) . " steps pass, $fail check" . ($fail === 1 ? '' : 's') . " failed\n";
 exit($fail ? 1 : 0);
