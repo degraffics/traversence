@@ -182,6 +182,16 @@ final class FlowGuard
         return ['cost' => self::median($cost), 'calls' => self::median(array_values($per))];
     }
 
+    /** The median of the done tickets' call costs together (closed in the last NORM_DAYS), or null. #1126 r7: a measure only; no trip compares with it (the kinds' norms do, ticketOver). */
+    public static function ticketNorm(PDO $pdo): ?float
+    {
+        $tot = []; foreach (self::outcomes($pdo) as [$t, , , , $usd]) if ($usd > 0) $tot[$t] = ($tot[$t] ?? 0) + $usd;
+        if (!$tot) return null;
+        try { $done = array_map('intval', $pdo->query('SELECT id FROM control_gauge_tasks WHERE cleared_at IS NOT NULL AND id IN (' . implode(',', array_map('intval', array_keys($tot))) . ')')->fetchAll(PDO::FETCH_COLUMN)); }
+        catch (Throwable $x) { return null; }
+        return self::median(array_values(array_intersect_key($tot, array_flip($done))));
+    }
+
     /** A call kind's cost norm (#1126 r7): its measured median cost per done call once it has NORM_MIN, else its seed (TaskCall::KINDS' dollars); null for no known kind. */
     public static function costNorm(PDO $pdo, string $kind): ?float
     {
