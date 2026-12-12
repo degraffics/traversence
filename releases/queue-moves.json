@@ -3,17 +3,6 @@
   {
    "session": "PM task call (138-261211194013)",
    "id": 138,
-   "record": {
-    "kind": "start",
-    "body": "Plan step: reading draft and mirror",
-    "role": "PM task call"
-   },
-   "n": 9331,
-   "at": "2026-12-11T19:41:05Z"
-  },
-  {
-   "session": "PM task call (138-261211194013)",
-   "id": 138,
    "scope": "app/lib/LadderReport.php, app/scripts/ladder_report.php, app/lib/Scheduler.php, app/lib/staging-tables.php",
    "build_brief": "New app/lib/LadderReport.php: ensure() makes ladder_reports (week DATE PK, counts JSON, filed_at) like DailyReport::ensure; build() returns only ints/null for the past 7 days. Sources (real, git grep confirmed): visitors = SUM(visits) of platform_counts metric 'land' (PlatformCounts::total, no ids; day-level, no identity); taps per listing = platform_counts metric 'act' keys that are data-out taps (apply session confirms the exact key prefix in ListingActions 'out' + PlatformCounts::add callers), total and total/listings tapped; invites = COUNT of listing_invites + people_invites rows created in window (listing_invites is in lib/Clients.php/Team.php); claims = COUNT listing_claims created in window (status column; table checked via Claims::ready-style SELECT 1); multipliers partnered: no table named multiplier exists in the mirror, so count it from whatever Clients/Team marks as a partner (apply session git greps; if none exists, store null and say 'not yet tracked'). Each query in try/catch returning null. file() INSERT IGNORE one row per week (Monday, Arizona), safe twice; tick() files when the week's row is missing. New app/scripts/ladder_report.php: CLI-only like scripts/daily_report.php (Scheduler::run then LadderReport::tick). Scheduler.php::JOBS,AUTO: add 'ladder_report' hourly2-style job and AUTO entry. staging-tables.php: add 'ladder_reports' to the records list (R14 class). Apply session adds tools/ test: build() returns only ints/null, file twice leaves one row, tick files the first report; also files the first dated report. Follow-up: admin view with 4a/4b targets beside counts; answer to draft Q: table names resolved as above, the multiplier source is the one open assumption.",
    "n": 9332,
@@ -7183,7 +7172,18 @@
    },
    "n": 10046,
    "at": "2026-12-12T01:38:29Z"
+  },
+  {
+   "session": "PM task call (224-261212014002)",
+   "id": 224,
+   "record": {
+    "kind": "start",
+    "body": "Tier 4 review of release #545 starting",
+    "role": "PM task call"
+   },
+   "n": 10047,
+   "at": "2026-12-12T01:41:08Z"
   }
  ],
- "last_n": 10046
+ "last_n": 10047
 }
