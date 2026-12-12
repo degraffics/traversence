@@ -1,0 +1,19 @@
+{
+ "title": "A guard rail's cause ticket closes by itself once the pause it was opened for no longer stands",
+ "why": "Ticket #1126, release 9b (rework, moves 10835 and 10868, the CEO). Live harm: r9 (release #591) freed the guard cause tickets from the proving set's review (Jason, move 10599), but most of their pauses had already lifted with r8 at 19:06. Nothing closes a cause ticket whose pause is gone, so each call ended 'asked' or 'no change', the Project Manager answered 'close it with Escalation done', and it was offered again: #1226 ran scope→asked→answer→plan→asked from 19:41, with about 25 calls on the cause tickets in 18 minutes and the week's usage at 92% (agent calls stop at 95%).",
+ "ticket": 1126,
+ "more": "",
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "FlowGuard::lift closes the cause ticket of the pause it lifts ('Done by itself: the pause it held (<key>) lifted: …'), never the offender; a cause already closed keeps its own done_how. FlowGuard::staleCauses, run by every sweep (a call's outcome, a release's Live event, the drain), closes each open guard cause ticket whose key no longer stands or names a newer cause ticket. Each closing is recorded on the ticket and in the logbook; FlowGuard::undoClose reopens only a ticket this closed. A money guard's clear() is unchanged.",
+   "source": "moves 10599, 10835; decisions/0183 §5 (closing the cause ticket is what a lifted pause means); R23 (Undo)"
+  }
+ ],
+ "data_reason": "",
+ "checks": {
+  "unit": "tools/guard-tests/test_guard_close_r9b.php <app>: 12/12 on the build; it fails on live's copy. test_kind_norms.php and test_guard_sweep_r8.php: all pass on the build."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes (the Work queue's guard rails). Way back: Roll back (the previous FlowGuard.php); a ticket it closed reopens with FlowGuard::undoClose. FlowGuard.php's other functions (costNorm, onOutcome, ticketCost …) are claimed by #1201's PM task call (guard-cost-norm-1201.zip); this release touches only lift, sweep and three new functions, built on Sync 20:00."
+}
