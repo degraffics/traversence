@@ -1,0 +1,27 @@
+{
+ "title": "The live pipeline: the site sends no call the proving set's gate would skip, Unstick tickets outside the set held, a call that never started lost in 20 minutes",
+ "why": "Ticket #1136, release 6 (CEO, 2026-12-12; Jason's goal: the 10 proving tickets reach Done on live by agents). Live read 48905334072 (00:29 UTC) and moves 9734-10006: agents back on 23:46-00:19 UTC started 46 calls, none on a proving ticket. (1) #222's and #224's apply calls were sent at 22:35 while pm-task.yml was off; nothing came back and the tickets stayed held until the lost-call margin ran out at 00:20 (105 minutes), when their retries ran and ended done in 3-4 minutes (#47's 47-261212001932 is the same). (2) The PM's stall step opened Unstick tickets #1174-#1186 for #22, #370, #372, #921, #924, #994, #996, #21, #744 and #1117, all at Confirmation, which a pause never holds (a release in flight); a child of any parent not under review ran, so they were never born under review. (3) With pm-task.yml's gate (PR #2255) the site still sent calls for tickets outside releases/proving-set.json; each skipped job came back as a failed call (#1181: 00:20 and 00:25 UTC), raising help requests.",
+ "ticket": 1136,
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "No task call is sent for a ticket releases/proving-set.json doesn't list while it lists any (the file pm-task.yml's gate reads; read through DocsRepo, kept 10 minutes). The refusal says why on the ticket as any refused start does. Undo: empty the file's list.",
+   "where": "app/lib/QueueReview.php (setIds, outsideSet, inForce), app/lib/TaskCall.php (start)"
+  },
+  {
+   "what": "While a proving set is in force (the reviews' words or the file), a new ticket's or a held ticket's parent lets it run only when the parent is one of the set's (a proving ticket's privacy check, Tier 4 review or split); before, any parent not under review did. The PM's stall step has no work on a ticket outside the set, so no Unstick ticket is opened for it.",
+   "where": "app/lib/QueueReview.php (onNew, outsideProving, childRuns), app/lib/TeamRunner.php (applies, inProvingSet)"
+  },
+  {
+   "what": "A task call that recorded nothing, not even its start, 20 minutes after it was sent is lost (QueueDispatch::UNSTARTED_MIN) and its kind starts once more, said as never started; a call whose start came back keeps its kind's minutes plus the margin.",
+   "where": "app/lib/QueueDispatch.php (lostCalls), app/lib/TaskCall.php (onLost)"
+  }
+ ],
+ "checks": {
+  "e2e": "tools/batch-tests/e2e_chain_test.php, new step 'live r6' (the live state of 00:19 UTC: the file in force, a ticket at Confirmation outside it, an Unstick child of it, a proving ticket's privacy child, a call sent while pm-task.yml was off, one that started): 16/16 steps pass with this build over the live copy (Sync 2026-12-11 23:04 UTC, 4ee577b); on the untouched live copy 15/16, 'live r6' fails all 4 of its checks (a verify sent outside the set, the stall step applies, the Unstick child runs, the unstarted call still held).",
+  "bench": "MariaDB 10.11, live vs this build: lost-call 38/38 (3 new r6 cases; its first case now records the call's start, the rule it tests), brief-apply 24, proving-set 26, questions 38, review-leak 21, review-pause 13, session-records 18, tools-only 53, meta-loop 62, withdrawn 25, stale-apply 12, gate-calls 34, design-calls 34, returns-checks 21, usage-meter 48, chain 18: the same before and after.",
+  "php": "php -l clean on PHP 8.3; nothing past PHP 8.0 used."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes. Confirm on live: #1174-#1186 get no call and read Under review at their next start; no 'failed · the job ended (skipped)' outcome after this is live; a call sent while pm-task.yml is off is marked lost within about 20-30 minutes."
+}
