@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T17:53:30.265Z",
+ "at": "2026-12-12T17:56:54.910Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -1277,11 +1277,11 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task\nWhy: W1 run #2148 (2026-11-24): foursquare_bulk failed on one 503 after an hour of loading, loads-reply makes a resent batch harmless (source: scope doc 2026-11-24 · note: Foursquare run #2148 · docs: W1 run #2148: handoffs/control-board-2026-11-24.md, handoffs/loads-reply.md)\nGoal: A batch answered 503 retries after a pause\nIn scope: W1 loads\nDone when: No whole-task failure from one 503",
-   "session": "PM task call (10-261212175157)",
-   "returned": "Returned to the queue Dec 12, 17:51 UTC: PM task call (10-261212174635) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 17:56 UTC: PM task call (10-261212175157) was silent on it.",
    "help": [],
    "lane": "",
    "ready": false,
@@ -12721,7 +12721,7 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 106 overlapping job run(s), 3 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the w",
+   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 119 overlapping job run(s), 3 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the w",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · System Architect",
    "release": "",
@@ -13487,8 +13487,14 @@
    }
   ],
   "untyped": {
-   "count": 677,
+   "count": 678,
    "last_day": [
+    {
+     "record": 17721,
+     "ticket": 10,
+     "kind": "incident",
+     "words": "R6: PM task call (10-261212175157) · task #10 · 2026-12-12 17:56 UTC · claim held after the session ended · evidence: h…"
+    },
     {
      "record": 17707,
      "ticket": 10,
@@ -13602,12 +13608,6 @@
      "ticket": 1200,
      "kind": "outcome",
      "words": "Task call 1200-261212152001: failed · Release #579 is live and byte-checked, but the one-scheduler-call switch is still…"
-    },
-    {
-     "record": 17533,
-     "ticket": 370,
-     "kind": "incident",
-     "words": "0182: ticket #370 · task #370 · 2026-12-12 15:15 UTC · No activity for 4.6 hours at Confirmation (Priority 2: its stall…"
     }
    ]
   },
@@ -13637,7 +13637,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8199,
+   "agent": 8205,
    "escalation": 102,
    "substitution": 623,
    "person": 311,
@@ -13751,7 +13751,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1028,
+    "agent": 1034,
     "escalation": 5,
     "substitution": 86,
     "person": 37,
@@ -13849,7 +13849,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7655,
+    "agent": 7661,
     "escalation": 47,
     "substitution": 440,
     "person": 149,
@@ -14421,7 +14421,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 847,
+    "agent": 853,
     "escalation": 1,
     "substitution": 69,
     "person": 34,
