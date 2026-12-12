@@ -54,6 +54,12 @@ No release per move. New work is a ticket first.
                                                                         # (each Consolidated into it in the same move; one in flight is kept)
     python3 tools/page-audit/queue.py apply-review <ticket> <plan.json> # #618 release 2: the reviewed apply (its plan on main, by its sha1;
                                                                         # safe twice); undo-review <ticket> <key> is its Undo
+    python3 tools/page-audit/queue.py switch 1126 open|undo|front-off|front-on
+                                                                        # #1126 r2 (g): the switch, one move with one Undo, flipped by the CEO: open
+                                                                        # empties releases/proving-set.json (its list kept under "was") and, in the
+                                                                        # same commit, the move lifts the set's review pause on the site; front-end
+                                                                        # releases hold at Ready to publish; undo puts both back; front-off lifts
+                                                                        # the front-end hold (Jason's word), front-on its Undo
     python3 tools/page-audit/queue.py record  <id> <kind> --note "…" --etype <type> --eby "<role or step>"
                                                                         # a correction carries its error type and who or what made it
                                                                         # (item 9, #612): required on an incident and a "Draft review:
@@ -68,7 +74,7 @@ Who you are: --as "<role> (<session id>)", else QUEUE_AS, else "Session (<CLAUDE
 --local works on the working copy (tests). The site's answer for each move (applied, or refused with why) is in the
 ticket's History and in /api/queue-pull.php's lines.
 """
-import argparse, datetime, json, os, re, sys
+import argparse, datetime, json, os, re, sys, tempfile, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import checkout  # noqa: E402  (its git helpers and the commit straight to main)
@@ -344,6 +350,66 @@ def trim(d, now=None):
         d['moves'] = d['moves'][cut:]
 
 
+SET = 'releases/proving-set.json'
+
+
+def switch_files(d, act, me, now):
+    """Pure (#1126 r2 (g)): the proving set's file after the switch's act, from the file as it is ('' when it doesn't change)."""
+    if act == 'open':
+        if not d.get('tickets'):
+            raise SystemExit('The proving set is already empty: the switch is open (its Undo: queue.py switch 1126 undo).')
+        return {'why': 'Emptied by the switch (#1126; %s, %s): agent task calls run for every ticket. Undo: queue.py switch 1126 undo puts the list under "was" back.' % (me, now),
+                'tickets': [], 'was': {'why': d.get('why', ''), 'tickets': d.get('tickets', [])}}
+    if act == 'undo':
+        w = d.get('was')
+        if not isinstance(w, dict) or not w.get('tickets'):
+            raise SystemExit('The proving set holds no list to put back: the switch isn\'t open.')
+        return {'why': w.get('why', ''), 'tickets': w['tickets']}
+    return ''
+
+
+def commit_switch(act, me):
+    """One commit to main: releases/proving-set.json (open, undo) and the move on queue-moves.json, so pm-task.yml's gate and the site
+    change together. Retries when someone else's push wins, as checkout.commit_to_main."""
+    git, docs = checkout.git, checkout.DOCS
+    for n in range(5):
+        git('fetch', '-q', 'origin', 'main', docs=docs)
+        rc, out, _ = git('show', 'origin/main:' + SET, docs=docs)
+        cur = json.loads(out) if rc == 0 and out else {'tickets': []}
+        now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
+        new = switch_files(cur, act, me, now)
+        rc, out, _ = git('show', 'origin/main:' + REL, docs=docs)
+        d = json.loads(out) if rc == 0 and out else {'moves': []}
+        m = {'session': me, 'id': 1126, 'flow_switch': act}
+        if act == 'open':
+            m['set'] = [int(i) for i in cur.get('tickets', [])]
+        res = add(d, m)
+        files = {REL: json.dumps(d, indent=1, ensure_ascii=False) + '\n'}
+        if new != '':
+            files[SET] = json.dumps(new, indent=1) + '\n'
+        idx = tempfile.mktemp(prefix='switch-index-')
+        env = dict(os.environ, GIT_INDEX_FILE=idx)
+        try:
+            git('read-tree', 'origin/main', docs=docs, env=env)
+            for path, body in files.items():
+                _, blob, _ = git('hash-object', '-w', '--stdin', docs=docs, inp=body)
+                git('update-index', '--add', '--cacheinfo', '100644,%s,%s' % (blob, path), docs=docs, env=env)
+            _, tree, _ = git('write-tree', docs=docs, env=env)
+        finally:
+            if os.path.exists(idx):
+                os.remove(idx)
+        _, base, _ = git('rev-parse', 'origin/main', docs=docs)
+        _, c, err = git('commit-tree', tree, '-p', base, '-m', 'Queue: %s switch 1126 %s' % (me, act), docs=docs)
+        if not c:
+            raise SystemExit('Couldn\'t write the switch commit: ' + err)
+        rc, _, err = git('push', '-q', 'origin', c + ':refs/heads/main', docs=docs)
+        if rc == 0:
+            git('fetch', '-q', 'origin', 'main', docs=docs)
+            return res
+        time.sleep(1 + n * 2)
+    raise SystemExit('Main kept moving: the switch didn\'t land after 5 tries. Run it again.')
+
+
 def commit(apply, msg, local):
     docs = checkout.DOCS
     path = os.path.join(docs, REL)
@@ -365,7 +431,7 @@ LEVELS = ['critical', 'urgent', 'due', 'routine']   # the queue's priority level
 
 def main(argv=None):
     p = argparse.ArgumentParser(description='A session\'s moves on the Work queue (releases/queue-moves.json).')
-    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'done-when', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'expedite', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review', 'undo-review', 'correct'])
+    p.add_argument('cmd', choices=['new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'done-when', 'brief', 'hold', 'unhold', 'plan', 'batch', 'list', 'priority', 'expedite', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review', 'undo-review', 'correct', 'switch'])
     p.add_argument('--replaces', help='new: the tickets it replaces (12,34), each consolidated into it (#618)')
     p.add_argument('--type', choices=['issue', 'idea', 'rules', 'report'])
     p.add_argument('--words')
@@ -401,6 +467,12 @@ def main(argv=None):
             m.setdefault('session', me)
         res = commit(lambda d: [add(d, dict(m)) for m in ms][-1], 'Queue: %s, %d moves' % (me, len(ms)), a.local)
         print('Moves up to %s %s.' % (res['n'], 'in the working copy (--local)' if a.local else 'on main: the site applies them within a minute'))
+        return 0
+    if a.cmd == 'switch':   # #1126 r2 (g)
+        if (a.id or '').lstrip('#') != '1126' or a.arg not in ('open', 'undo', 'front-off', 'front-on'):
+            raise SystemExit('queue.py switch 1126 open|undo|front-off|front-on')
+        res = commit_switch(a.arg, who(a))
+        print('Move %s on main: the switch (%s) is applied by the site within a minute (its History says how it went).' % (res['n'], a.arg))
         return 0
     if a.cmd == 'release':
         a.zip = a.arg
