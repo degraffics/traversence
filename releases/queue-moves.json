@@ -4,17 +4,6 @@
    "session": "PM task call (13-261212053858)",
    "id": 13,
    "record": {
-    "kind": "start",
-    "body": "verify: checking live result of hourly job spread",
-    "role": "PM task call"
-   },
-   "n": 10164,
-   "at": "2026-12-12T05:42:32Z"
-  },
-  {
-   "session": "PM task call (13-261212053858)",
-   "id": 13,
-   "record": {
     "kind": "result",
     "body": "FAIL on 'runs each hour'. Spread is live: release #557 Live 2026-12-12 05:37Z, byte-checked (live-read/ticket.json); live-read/verify-scheduler-1280.txt shows hourly jobs at :02 :07 :17 :27 :37 :47 :52 (mirror sync-app/lib/Scheduler.php PRESETS hourly..hourly7). But 6 hourly jobs show last ran 8-12h ago: Work order reminders, Did it arrive?, Payment reminders, Services & usage (8h, lines 218/318/374/408), Landmark photos (12h, line 938), Like checks (8h, line 972); all others ran 24-84 min ago. Not shown: whether those six are quiet-by-design or skipped; needs their next hourly run / job log. No sandbox check written for #13.",
     "role": "PM task call"
@@ -4367,7 +4356,18 @@
    },
    "n": 10563,
    "at": "2026-12-12T17:51:47Z"
+  },
+  {
+   "session": "PM task call (13-261212174745)",
+   "id": 13,
+   "record": {
+    "kind": "result",
+    "body": "Release 557 spread-hourly-13.zip Live 2026-12-12 05:37Z, byte-checked (live-read/ticket.json). Mirror Scheduler.php defines hourly..hourly7 at :17/:02/:07/:27/:37/:47/:52 and assigns hourly jobs across them. live-read/verify-scheduler-1280.txt: every hourly job last ran within 33 min (Lead scores, Work order reminders, Heritage 33m; unclaimed listings, journeys 23m; photos 12m; like checks 13m; Moments, Vault digest, audit clock 2m), different minutes so spread. Not shown: Pages waiting to be read and Vector index display line 'Every hour (at :17)' though mirror assigns hourly4/hourly5 (both 'not set up in cPanel by itself', last ran 33m). No sandbox check written for #13.",
+    "role": "PM task call"
+   },
+   "n": 10564,
+   "at": "2026-12-12T17:51:59Z"
   }
  ],
- "last_n": 10563
+ "last_n": 10564
 }
