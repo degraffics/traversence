@@ -1,50 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1181-261212001243)",
-   "id": 1181,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1181-261212001243: done \u00b7 answered \"already set\": G23 is live (#520, Sync 5b6f55c) and move 9743 was a machinery failure, so the PM re-runs #994's Confirmation check. (cost $0.09) (limit five_hour allowed, resets 2026-12-12T04:20:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48904027690",
-    "role": "PM task call"
-   },
-   "n": 9955,
-   "at": "2026-12-12T00:14:48Z"
-  },
-  {
-   "session": "PM task call (1011-261212000559)",
-   "id": 1011,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1011-261212000559: done \u00b7 the test's G13 case passes on the live mirror and release 522 is live and byte-checked; #864's next draft naming w3:offregion is not shown because #864 is paused. (cost $0.14) (limit five_hour allowed, resets 2026-12-12T04:20:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48903175534",
-    "role": "PM task call"
-   },
-   "n": 9956,
-   "at": "2026-12-12T00:14:56Z"
-  },
-  {
-   "session": "PM task call (1175-261212001244)",
-   "id": 1175,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1175-261212001244: done \u00b7 answered A: the PM narrows #22's Done when to release 1 (thread plus four stages), with #146, #147 and #148 keeping the rest. The decision record landed on the second try (move 9951). (cost $0.11) (limit five_hour allowed, resets 2026-12-12T04:20:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48904031580",
-    "role": "PM task call"
-   },
-   "n": 9957,
-   "at": "2026-12-12T00:14:59Z"
-  },
-  {
-   "session": "PM task call (612-261212000522)",
-   "id": 612,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 612-261212000522: failed \u00b7 the release is Live and the daily audit runs, but the tally row, the twice-corrected rule and the status report's tally and trend are not shown (cost $0.13) (limit five_hour allowed, resets 2026-12-12T04:20:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48903097673",
-    "role": "PM task call"
-   },
-   "n": 9958,
-   "at": "2026-12-12T00:15:13Z"
-  },
-  {
    "session": "PM task call (1186-261212001434)",
    "id": 1186,
    "record": {
@@ -4404,7 +4360,51 @@
    },
    "n": 10354,
    "at": "2026-12-12T10:44:38Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 1126,
+   "record": {
+    "kind": "decision",
+    "body": "Founder direction (Jason, 2026-12-12 ~11:00 UTC): the BEFORE check (the release check on staging) also checks that the release meets its ticket. (1) Scope: the release changes only files in the ticket's in_scope; anything else is refused or needs the scope widened first. (2) Goal: the ticket's Done-when checks that can run on staging pass there before publish; checks that can only be observed on live are named and carried to the AFTER check. (3) Harm, as now. The AFTER check on live confirms the rest and triggers the audit.",
+    "role": "CEO"
+   },
+   "n": 10355,
+   "at": "2026-12-12T10:52:19Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 1126,
+   "record": {
+    "kind": "decision",
+    "body": "Founder approval (Jason, 2026-12-12 ~11:10 UTC): add the PRE-STAGE check, and refine the four stages (R3a) on the pre-check concept, with each stage's exit gate checked by code. PLAN: the ADR check; scope (in_scope files) set; goal, Done when and decisions set; each Done-when item written as a check, marked pre-stage, staging or live; the ticket placed in its kind group (scope, area, release type). Exit: all set, else it holds with the reason. BUILD: an agent builds for the whole group where it can. Exit = PRE-STAGE: only in-scope files, the named tests pass on the newest live copy, the chain test and zip check pass; a failure reworks in the same call. IMPLEMENT: staging BEFORE check records what was and what should be (the saved expectations); harm checks; staging Done-when items; agent reviews by tier; publish by itself on a pass. CONFIRM: live AFTER audit at once against the saved expectations, plus the live-only items on their named events; pass means Done; fail means rollback or rework with the reason; each failure cause becomes a check (learning).",
+    "role": "CEO"
+   },
+   "n": 10356,
+   "at": "2026-12-12T10:59:10Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 1126,
+   "record": {
+    "kind": "decision",
+    "body": "Founder direction (Jason, 2026-12-12 ~11:25 UTC): ticket, agent and gate are three independent layers that must mesh. Each is never altered to get around an obstacle; an obstacle gets a resolution. The TICKET is what needs to be done (goal, scope, Done when, decisions). The AGENT has its protocols and routines to solve problems and render solutions within its role. The GATE ensures both ticket and agent have moved into the correct phase of processing accurately. Build to it: a gate failure produces a resolution (rework within protocol, or escalation recorded as 'Escalation done: \u2026'), never an edit to the ticket's terms, the agent's protocol or the gate's check. Changing any of the three is its own recorded change by its owner, with a reason.",
+    "role": "CEO"
+   },
+   "n": 10357,
+   "at": "2026-12-12T11:06:21Z"
+  },
+  {
+   "session": "Session (session_01CXLi5i9BvotZMgLbweXvpN)",
+   "id": 1126,
+   "record": {
+    "kind": "decision",
+    "body": "Founder direction (Jason, 2026-12-12 ~11:35 UTC): growing pains are expected only while we are growing, never spinning expensive wheels with no results. Measure it daily on Operations, by trend, not a fixed number: tickets Done per day (must rise), cost per Done (must fall), repeat failure causes (must stay at zero), escalations (rise, then fall). When Done per day stops rising, cost per Done stops falling, a cause repeats, or escalations keep rising, spend on the affected area pauses, the cause is found, and the CEO tells the Founder in one line.",
+    "role": "CEO"
+   },
+   "n": 10358,
+   "at": "2026-12-12T11:10:06Z"
   }
  ],
- "last_n": 10354
+ "last_n": 10358
 }

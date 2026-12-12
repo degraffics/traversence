@@ -2,58 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/TaskCall.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iU1GACwTe7ntmZARS",
-   "why": "#1126 \u00b7 #1126 r1: the queue's flow (running cap, hour budget, model map) and Delayed tickets",
-   "since": "2026-12-12T10:23:02Z",
-   "expires": "2026-12-12T14:37:07Z",
-   "release": "flow-r1-1126.zip",
-   "callers": {
-    "start": [
-     "app/lib/Corrections.php",
-     "app/lib/DraftCheck.php"
-    ],
-    "forStall": [
-     "app/lib/TeamRunner.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/UsageMeter.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iU1GACwTe7ntmZARS",
-   "why": "#1126 \u00b7 #1126 r1: the queue's flow (running cap, hour budget, model map) and Delayed tickets",
-   "since": "2026-12-12T10:23:02Z",
-   "expires": "2026-12-12T14:23:02Z",
-   "release": "",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/Thresholds.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iU1GACwTe7ntmZARS",
-   "why": "#1126 \u00b7 #1126 r1: the queue's flow (running cap, hour budget, model map) and Delayed tickets",
-   "since": "2026-12-12T10:23:02Z",
-   "expires": "2026-12-12T14:23:02Z",
-   "release": "",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/TeamRunner.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iU1GACwTe7ntmZARS",
-   "why": "#1126 \u00b7 #1126 r1: the queue's flow (running cap, hour budget, model map) and Delayed tickets",
-   "since": "2026-12-12T10:23:02Z",
-   "expires": "2026-12-12T14:23:02Z",
-   "release": "",
-   "callers": {}
-  },
-  {
    "path": "app/admin/Access.php",
    "functions": [],
    "kind": "add",
@@ -86,80 +34,82 @@
    }
   },
   {
-   "path": "app/lib/QueueDispatch.php",
+   "path": "app/lib/QueueReview.php",
    "functions": [],
    "kind": "change",
-   "session": "session_01CXLi5iU1GACwTe7ntmZARS",
-   "why": "#1126 \u00b7 #1126 r1: real capacity only and Delayed tickets",
-   "since": "2026-12-12T10:36:29Z",
-   "expires": "2026-12-12T14:36:29Z",
-   "release": "",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/Corrections.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iU1GACwTe7ntmZARS",
-   "why": "#1126 \u00b7 #1126 r1: real capacity only and Delayed tickets",
-   "since": "2026-12-12T10:36:29Z",
-   "expires": "2026-12-12T14:36:29Z",
-   "release": "",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/Corrections.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iU1GACwTe7ntmZARS",
-   "why": "release flow-r1-1126.zip",
-   "since": "2026-12-12T10:37:07Z",
-   "expires": "2026-12-12T14:37:07Z",
-   "release": "flow-r1-1126.zip",
-   "callers": {}
+   "session": "session_01CXLi5kF4gz6wHg9gir7cmf",
+   "why": "#1126 \u00b7 #1126 r2: backlog clean, stall said on the ticket, the switch",
+   "since": "2026-12-12T10:49:09Z",
+   "expires": "2026-12-12T14:58:54Z",
+   "release": "flow-r2-1126.zip",
+   "callers": {
+    "undoApply": [
+     "app/lib/GaugeTasks.php"
+    ]
+   }
   },
   {
    "path": "app/lib/TeamRunner.php",
    "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iU1GACwTe7ntmZARS",
-   "why": "release flow-r1-1126.zip",
-   "since": "2026-12-12T10:37:07Z",
-   "expires": "2026-12-12T14:37:07Z",
-   "release": "flow-r1-1126.zip",
+   "kind": "change",
+   "session": "session_01CXLi5kF4gz6wHg9gir7cmf",
+   "why": "#1126 \u00b7 #1126 r2: backlog clean, stall said on the ticket, the switch",
+   "since": "2026-12-12T10:49:09Z",
+   "expires": "2026-12-12T14:58:54Z",
+   "release": "flow-r2-1126.zip",
+   "callers": {
+    "run": [
+     "app/lib/TeamVet.php"
+    ],
+    "undo": [
+     "app/lib/TeamVet.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/GaugeTasks.php",
+   "functions": [],
+   "kind": "change",
+   "session": "session_01CXLi5kF4gz6wHg9gir7cmf",
+   "why": "#1126 \u00b7 #1126 r2: backlog clean, stall said on the ticket, the switch",
+   "since": "2026-12-12T10:49:09Z",
+   "expires": "2026-12-12T14:49:09Z",
+   "release": "flow-r2-1126.zip",
    "callers": {}
   },
   {
-   "path": "app/lib/Thresholds.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iU1GACwTe7ntmZARS",
-   "why": "release flow-r1-1126.zip",
-   "since": "2026-12-12T10:37:07Z",
-   "expires": "2026-12-12T14:37:07Z",
-   "release": "flow-r1-1126.zip",
-   "callers": {}
+   "path": "app/lib/Releases.php",
+   "functions": [
+    "agentGate",
+    "agentReviewed",
+    "agentWaitAsksFounder",
+    "autoPublish",
+    "tick"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kF4gz6wHg9gir7cmf",
+   "why": "#1126 \u00b7 #1126 r2: backlog clean, stall said on the ticket, the switch",
+   "since": "2026-12-12T10:49:09Z",
+   "expires": "2026-12-12T14:58:54Z",
+   "release": "flow-r2-1126.zip",
+   "callers": {
+    "tick": [
+     "app/scripts/releases_tick.php"
+    ],
+    "agentReviewed": [
+     "app/lib/TaskCall.php"
+    ]
+   }
   },
   {
-   "path": "app/lib/UsageMeter.php",
+   "path": "app/lib/GaugeTasks.php",
    "functions": [],
    "kind": "add",
-   "session": "session_01CXLi5iU1GACwTe7ntmZARS",
-   "why": "release flow-r1-1126.zip",
-   "since": "2026-12-12T10:37:07Z",
-   "expires": "2026-12-12T14:37:07Z",
-   "release": "flow-r1-1126.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/QueueDispatch.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5iU1GACwTe7ntmZARS",
-   "why": "release flow-r1-1126.zip",
-   "since": "2026-12-12T10:37:07Z",
-   "expires": "2026-12-12T14:37:07Z",
-   "release": "flow-r1-1126.zip",
+   "session": "session_01CXLi5kF4gz6wHg9gir7cmf",
+   "why": "release flow-r2-1126.zip",
+   "since": "2026-12-12T10:58:54Z",
+   "expires": "2026-12-12T14:58:54Z",
+   "release": "flow-r2-1126.zip",
    "callers": {}
   }
  ],
