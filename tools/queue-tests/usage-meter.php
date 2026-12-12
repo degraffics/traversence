@@ -38,6 +38,7 @@ $t('… seen from Thursday 22:00 → the Thursday a week before', UsageMeter::re
 $t('the default reset is Jason\'s: Wednesday 01:00 UTC (Tuesday 6 pm Phoenix; the CEO, 2026-12-11)', Thresholds::GATES['claude_week_reset_day'][2] === 3 && Thresholds::GATES['claude_week_reset_hour'][2] === 1);
 $t('… so the week in progress started 2026-12-09 01:00 UTC and resets 2026-12-16 01:00 UTC', UsageMeter::resetBefore($at('2026-12-11 01:30:00'), 3, 1) === $at('2026-12-09 01:00:00'));
 $set('claude_week_reset_day', 0);   // the fallbacks below: as if no reset were set
+$set('claude_week_stop_pct', 75);   // #1126: the cases below are written for a stop at 75 (the default is 85 since Jason's ruling of 2026-12-11; these failed on live)
 // 2. the seed calibration: $19.00 recorded from the week's first record to Jason's 38% → $0.50 a percent
 UsageMeter::$now = $at('2026-12-11 01:30:00');
 $rec('2026-12-05 10:00:00', 'outcome', 'Task call 9-1: done · x (cost $4.00) · run: u');
@@ -52,7 +53,7 @@ $t('the seed reading calibrates: $19 by 23:15 at 38% → $0.50 a percent', $r['u
 $t('now: $22 recorded → 44% of the week, not paused', $r['spent_usd'] === 22.0 && $r['pct'] === 44.0 && $r['paused'] === false && UsageMeter::pausedWhy($pdo) === '', $r);
 $pdo->exec("INSERT INTO control_gauge_tasks (id, gauge, item, what, why, source, kind, ticket, stage, goal, done_when, in_scope, owner, session, at) VALUES (7, 'area:records', 'w7', 'Gate ticket 7', 'its words', 'test', 'fix', 'work', 'planning', '', '', '', '', '', UTC_TIMESTAMP())");
 $sent = []; $w = TaskCall::start($pdo, 7, 'scope');
-$t('below the stop a task call starts', $w === '' && count($sent) === 1, $w);
+$t('below the stop a task call starts (or waits only on #1126\'s hour budget, never the week\'s stop)', (($w === '' && count($sent) === 1) || (str_starts_with($w, 'delayed: the hour\'s budget') && $sent === [])), $w);
 $pdo->exec("UPDATE control_gauge_tasks SET session = '' WHERE id = 7");
 
 // 3. the estimate alone never stops (Jason, 2026-12-11: "an arbitrary pause on something that was not actual")
@@ -63,7 +64,7 @@ $rec('2026-12-11 01:10:00', 'end', 'a big session', 400.00);
 UsageMeter::forget(); $r = UsageMeter::report($pdo);
 $t('… nor at an estimate far past 100%', $r['pct'] > 100 && $r['paused'] === false, $r);
 $sent = []; $w = TaskCall::start($pdo, 7, 'scope');
-$t('… a task call starts on it', $w === '' && count($sent) === 1, $w);
+$t('… a task call starts on it (or waits only on #1126\'s hour budget)', (($w === '' && count($sent) === 1) || (str_starts_with($w, 'delayed: the hour\'s budget') && $sent === [])), $w);
 $pdo->exec("UPDATE control_gauge_tasks SET session = '' WHERE id = 7");
 $t('the newest reading (the seed, 38%) is reported as the real number, under the stop', ($r['reading']['pct'] ?? null) === 38.0 && $r['reading']['fresh'] === true && $r['by'] === '', $r['reading'] ?? $r);
 
@@ -123,7 +124,7 @@ $t('the reset set in Thresholds (Friday 00:00 UTC) starts the week', ($r['week_f
 // 7. the stop is a setting; the removed pace caps are retired
 $pdo->exec("DELETE FROM control_ticket_sessions WHERE body LIKE '%(limit %'");
 $set('claude_week_stop_pct', 100); UsageMeter::forget();
-$t('the stop is Thresholds claude_week_stop_pct (75 by default, Jason\'s)', Thresholds::GATES['claude_week_stop_pct'][2] === 75 && UsageMeter::report($pdo)['stop_pct'] === 100.0);
+$t('the stop is Thresholds claude_week_stop_pct (85 by default, Jason\'s ruling of 2026-12-11)', Thresholds::GATES['claude_week_stop_pct'][2] === 85 && UsageMeter::report($pdo)['stop_pct'] === 100.0);
 foreach (['collect_per_day', 'collect_per_run', 'collect_running_max', 'gate_calls_running_max', 'draft_collects'] as $k)
     $t("$k is retired (0, 0, 0: nothing reads it)", Thresholds::GATES[$k][2] === 0 && Thresholds::GATES[$k][4] === 0 && str_contains(Thresholds::GATES[$k][7], '#1014 move 5014'));
 

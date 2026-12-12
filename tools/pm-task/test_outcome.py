@@ -5,6 +5,23 @@ import outcome as o
 GOOD = {'TICKET': '923', 'KIND': 'apply', 'CALL': '923-261204013500', 'AS': 'PM task call (923-261204013500)', 'MAX_TURNS': '40', 'MINUTES': '45'}
 
 
+class UsageStop(unittest.TestCase):
+    """#1126: a session Claude's usage limit stopped is the machinery's (TaskCall::USAGE_WORDS), never the ticket's failure."""
+    def test_usage_words(self):
+        st, line = o.verdict([{'type': 'result', 'subtype': 'success', 'is_error': True, 'result': 'Claude AI usage limit reached|1765500000', 'total_cost_usd': 0.4}])
+        self.assertEqual(st, 'failed'); self.assertIn('the machinery: usage-stopped', line); self.assertIn('(cost $0.40)', line)
+
+    def test_rejected_status(self):
+        msgs = [{'type': 'rate_limit_event', 'rate_limit_info': {'rateLimitType': 'five_hour', 'status': 'rejected', 'resetsAt': 1765500000}},
+                {'type': 'result', 'subtype': 'error_during_execution', 'result': ''}]
+        st, line = o.verdict(msgs)
+        self.assertTrue(line.startswith('the machinery: usage-stopped')); self.assertIn('(limit five_hour rejected', line)
+
+    def test_a_verdict_stands(self):
+        st, line = o.verdict([{'type': 'result', 'result': 'RESULT: fail — the rate limit test failed'}])
+        self.assertEqual(st, 'failed'); self.assertNotIn('usage-stopped', line)
+
+
 class Check(unittest.TestCase):
     def test_good(self):
         self.assertEqual(o.check(GOOD), '')

@@ -22,6 +22,11 @@ import land
 KINDS = ('apply', 'verify', 'collect', 'scope', 'approve', 'mockup', 'design-review', 'release-review')   # #628 R3: the Planning gate's scope and approve calls; R4: its design calls; #1136 r7: a held agent release's reviews
 RESULT = re.compile(r'^RESULT:\s*(pass|fail|refused|stale|question)\b\s*[—:\-]*\s*(.*)$', re.M | re.I)
 MAP = {'pass': 'done', 'fail': 'failed', 'refused': 'refused', 'stale': 'stale', 'question': 'asked'}
+# #1126: Claude's usage or rate limit stopped the session (its words, or a rejected rate-limit status): the machinery's, never the ticket's.
+# TaskCall::USAGE_WORDS reads USAGE_LINE: the ticket is Delayed at its stage and its call starts again when capacity returns.
+USAGE = re.compile(r"\b(?:Claude (?:AI )?usage limit (?:reached|hit)|you(?:'ve| have) hit your (?:usage |weekly |session )?limit|rate_limit_error|"
+                   r"(?:usage|rate) limit (?:reached|exceeded)|overloaded_error)\b", re.I)
+USAGE_LINE = 'the machinery: usage-stopped (Claude\'s usage or rate limit stopped the session before its verdict)'
 # apply_draft.py's fingerprint refusal, in its own words or a session's (calls 4-261210163002, 891-261210163003: "apply_draft refused: the
 # draft's fingerprint … doesn't match the live file"). Only that: an OLD block that no longer matches stays a failure.
 STALE = re.compile(r'fingerprint\b.{0,160}?(?:live file is [0-9a-f]{16}|(?:doesn\'t|does not|didn\'t|did not) match|mismatch)|Refused \(stale\)', re.I | re.S)
@@ -93,6 +98,8 @@ def verdict(data):
     tail = ' (cost $%.2f)' % cost if isinstance(cost, (int, float)) else ''
     tail += limit_tail(msgs)
     found = RESULT.findall(str(res.get('result') or ''))
+    if not found and (USAGE.search(str(res.get('result') or '')) or re.search(r'\(limit \w+ rejected\b', tail)):
+        return 'failed', USAGE_LINE + tail
     if found:
         v, line = found[-1]
         return MAP[v.lower()], (line.strip() or v)[:300] + tail
