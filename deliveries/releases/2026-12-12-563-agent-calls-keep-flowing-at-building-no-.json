@@ -1,0 +1,39 @@
+{
+    "id": 563,
+    "title": "Agent calls keep flowing at Building: no ticket waits on its own or a withdrawn release's claim, a failed verify's rework stays the rework, a workers/ landing i",
+    "why": "Ticket #1136, release 14 (the CEO, 2026-12-12: only 2 agent calls started after 06:00 UTC while 11 proving tickets sat at Building). The live records show why. #698 waited on the claim its own withdrawn release took at send, #222 on its own failed call's claim, and #370 on #698's withdrawn claim (TaskCall::held counted only '#<id> ·' claims as the ticket's own). #367, #370 and #372 were sent back by a failed verify. Their first rework apply failed, and reworkOf allows only one rework, so the next apply hit the old batch answer or draft gate. #10's change landed on main at 04:57 ('Landed on main: 13e9dd0'), but its plan names only workers/ and the landing read looked for tools/ and .github/, so it never moved. #13 closed in the same second its failed verify sent it back (the move re-read the ticket while its byte-checked release was still named), so r13b's reopen never saw that verify. Each new wait was said on the ticket once a day only, so the tickets still showed the 04:50 reasons.",
+    "proposals": "",
+    "zip": "chain-r14-1136.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/GaugeTasks.php": {
+            "sha": "63a8c74b7dda255e2577c3f4c3374a818a6ab82492082b12dca8c6260a33751d",
+            "size": 117580,
+            "live_was": "0c4e1d393ae34bbcd0dcfefcbbfa5419187a12eb0aa1011118fb16e68e8cfbe3"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "9faf018af644543434024512d48442aaa32b0ae3d7dc4778a38115d14179f95a",
+            "size": 214486,
+            "live_was": "e78b3abaf250f21420f77ec3279cb1bce6504a33149894aaf099d687bc211e0f"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T07:00:30+00:00",
+            "by": 0,
+            "msg": "Uploaded chain-r14-1136.zip: 2 files."
+        }
+    ]
+}
