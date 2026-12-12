@@ -972,6 +972,9 @@ final class Releases
             if (str_starts_with($why, self::AGENT_HOLD)) return self::agentHold($pdo, $id, $why);   // A7: the reviews' calls, never the Founder
             if (str_starts_with($why, self::AGENT_BACK)) return $why;   // A7: a review asked for changes: withdrawn, back to the agent
             $r = (array) self::get($pdo, $id); self::note($r, 'An agent\'s release waits: ' . $why, $uid); self::save($pdo, $r);
+            // #1136 r7 (Jason's tier mandate, #1136 move 7899): only a Tier 5 hold asks the Founder (sendForReview's email); any other wait of an
+            // agent's release stays on staging, said on its record, for its agents (#546 emailed him at 00:34 UTC on 2026-12-12 for a CIO review)
+            if (!self::agentWaitAsksFounder($why)) return 'Release #' . $id . ' waits on staging: ' . $why;
             return self::sendForReview($pdo, (array) self::get($pdo, $id), $uid);
         }
         if ($r['state'] === 'staged' && $r['checks_ok'] && ($why = self::rule2($pdo, $r)) !== '') {   // 0179: rule 1 and rule 2, when the site keeps them
@@ -1929,6 +1932,13 @@ final class Releases
     /** A7: agentGate's words for a release held for its visitor-facing reviews, and for one a review sent back. */
     public const AGENT_HOLD = 'Held for its reviews:';
     public const AGENT_BACK = 'Back to the agent:';
+    /** #1136 r7 (Jason's tier mandate, move 7899): whether an agent's release's wait goes to the Founder (an email): only a Tier 5 hold does. Pure. */
+    public static function agentWaitAsksFounder(string $why): bool
+    {
+        if (str_starts_with($why, self::AGENT_HOLD) || str_starts_with($why, self::AGENT_BACK)) return false;   // the agents' reviews, or back to the agent
+        return (bool) preg_match('/\bFounder ruling \(Tier 5\)/', $why);
+    }
+
     /** #1136 r7: tier4Gate's words for a Tier 4 review that asked for changes (a release-review call's "changes"). */
     public const T4_CHANGES = 'Changes asked:';
 

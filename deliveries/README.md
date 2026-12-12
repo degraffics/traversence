@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `review-calls-1136-r7.zip` | fc39f48 Sync: 2026-12-12 01:31 UTC | pending |  | `app/lib/Releases.php`, `app/lib/TaskCall.php`, `app/lib/TeamRunner.php` | #1136 r7: release-review task calls, the rework, Tier 5-only Founder asks (access-cron-51 is release #548, withdrawn 01:11 UTC: it never goes live); built on Sync: 2026-12-12 01:31 UTC Sent through git (releases/inbox). |
 | `week-stop-85-1136.zip` | 50afe73 Sync: 2026-12-12 00:50 UTC | pending |  | `app/lib/Thresholds.php`, `app/migrations/2026-12-12_claude_week_stop_85.sql` (can't be checked from the mirror; live per the release record) | Thresholds claude_week_stop_pct 75 -> 85 (Jason's ruling 2026-12-12, #1136), built on Sync: 2026-12-12 00:50 UTC Sent through git (releases/inbox). |
 | `access-cron-51.zip` | 50afe73 Sync: 2026-12-12 00:50 UTC | pending |  | `app/admin/Access.php`, `app/lib/ClientOrders.php`, `app/lib/Preflight.php`, `app/lib/Releases.php`, `app/lib/StagingSite.php` … | Ticket #51: scheduled jobs no longer read as the Founder; built on Sync: 2026-12-12 00:50 UTC Sent through git (releases/inbox). |
 | `pipeline-live-1136-r6.zip` | 4ee577b Sync: 2026-12-11 23:04 UTC | live | 50afe73 Sync: 2026-12-12 00:50 UTC |  | #1136 r6: no call the proving set's gate skips; Unstick outside the set held; unstarted call lost in 20 min. Built on Sync: 2026-12-11 23:04 UTC (4ee577b) Sent through git (releases/inbox). |

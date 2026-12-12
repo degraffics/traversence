@@ -14,12 +14,16 @@
    "where": "app/lib/Releases.php (tier4Review, tier4Gate, T4_CHANGES, agentGate, agentReviews, tick)"
   },
   {
+   "what": "Only a Tier 5 hold asks the Founder (Jason's tier mandate, #1136 move 7899). Any other wait of an agent's release (a Design or Tier 4 review, its release check) stays on staging, said on its record, and sends no email. At 00:34 UTC #546 emailed Jason 'Review release #546 on staging' for a CIO review.",
+   "where": "app/lib/Releases.php (autoPublish, agentWaitAsksFounder)"
+  },
+  {
    "what": "A 'changes' verdict withdraws the release (as before) and starts the agent's rework: back to Building and an apply call whose brief is the changes asked, resent with 'replaces' naming the withdrawn zip. The rework starts when the review call that asked ends, since a ticket runs one call at a time. The reviews that passed carry over to the resend while it changes no other file, so the resend is reviewed only for what was asked (#534's resend fast path).",
    "where": "app/lib/Releases.php (agentBack, carried, filesOf), app/lib/TaskCall.php (onReviewChanges, reworkOf, afterReview, briefFrom)"
   }
  ],
  "checks": {
-  "e2e": "tools/batch-tests/e2e_chain_test.php, new step 'review r7' (hold → one call acting as the Design reviewer and the CIO; no second call; its records read by agentReviews; 'changes' → rework apply after the call ends, with 'replaces'; the resend carries the CIO's pass and is reviewed only by the Design reviewer; 'tier 5' held). On the live copy (Sync 2026-12-12 00:50 UTC, 50afe73): 16/17 steps pass, and 'review r7' fails 7 checks. With this build: 17/17.",
+  "e2e": "tools/batch-tests/e2e_chain_test.php, new step 'review r7' (hold → one call acting as the Design reviewer and the CIO; no second call; its records read by agentReviews; 'changes' → rework apply after the call ends, with 'replaces'; the resend carries the CIO's pass and is reviewed only by the Design reviewer; 'tier 5' held; only a Tier 5 wait asks the Founder). On the live copy (Sync 2026-12-12 00:50 UTC, 50afe73): 16/17 steps pass, and 'review r7' fails 8 checks. With this build: 17/17.",
   "bench": "MariaDB 10.11, live vs this build, the same results: gate-calls 34, design-calls 34, returns-checks 21, usage-meter 48, chain 18, review-leak 21, meta-loop 62, brief-apply 24, proving-set 26, session-records 18, tools-only 53, lost-call 38, questions 38, withdrawn 25, review-pause 13, stall-route 17, question-verdict 35; tools/pm-task/test_outcome.py 31 (outcome.py's KINDS gains release-review on main).",
   "php": "php -l clean; nothing past PHP 8.0."
  },
