@@ -6,7 +6,7 @@
     "zip": "flow-r4-1126.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -123,6 +123,11 @@
             "at": "2026-12-12T13:01:59+00:00",
             "by": 0,
             "msg": "Put on staging (8 files); its checks found a problem: Migrations ran on staging: 2026-12-12_ai_jobs_cache_tokens_1126.sql: Base table or view not found: 1146 Table 'degraff1_stg.ai_jobs' doesn't exist."
+        },
+        {
+            "at": "2026-12-12T13:02:01+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Migrations ran on staging: 2026-12-12_ai_jobs_cache_tokens_1126.sql: Base table or view not found: 1146 Table 'degraff1_stg.ai_jobs' doesn't exist). Nothing on the live site changed; the session that built it sends a fixed build (6 files back to live's copy on staging; 2 taken off staging (its migrations, and files that were new))."
         }
     ]
 }
