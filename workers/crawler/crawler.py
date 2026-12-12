@@ -3630,7 +3630,7 @@ def open_load(dataset, deadline):
             res = load_batch({"dataset": dataset, "release": release, "key": t["key"], "batch": n, "rows": rows[i:i + LOAD_BATCH]})
             if res.get("paused"):
                 return "paused"
-        site_call("/api/crawl/loads.php", {"dataset": dataset, "release": release, "key": t["key"], "done": True})
+        load_batch({"dataset": dataset, "release": release, "key": t["key"], "done": True})
         log(f"{dataset}: {t['name']}, {t['state']}: {len(rows)} records sent")
         done += 1
     return done > 0
