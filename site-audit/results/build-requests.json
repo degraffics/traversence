@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T15:30:28.418Z",
+ "at": "2026-12-12T15:34:38.369Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -10552,7 +10552,7 @@
    "tier": null,
    "build_brief": "Cause: a design-review call whose verdict is 'changes' is told 'A failed check is fail' (briefFrom's result line) and ends RESULT: fail; TaskCall::outcome then records an incident and a help request (kindFailures counts it, helpWords raises it). The review itself is recorded and DesignGate::state already sends the next round (a new mockup 'with the changes' via gateKindOf/due).\nTaskCall::briefFrom: for kind design-review add a line: a 'changes' verdict recorded is a done call, end RESULT: pass — <role>: changes asked (fail only when no review could be recorded).\nTaskCall::gateUnmet: unchanged logic, but state in a comment that a recorded 'changes' review satisfies a due review (DesignGate lists it as a new mockup, not 'a design review from the').\nTaskCall::outcome: before the failure path, when kind is design-review, status is failed and this session recorded a review (DesignGate::records, who = session) and gateUnmet is '', treat it as done: no incident, no help request; run the existing done path (dispatch, ControlLog) so the designer's next mockup starts.\nNot touched: DesignGate (already right), tools/pm-task/outcome.py (RESULT parser stays). Follow-up: none.\nTest: the apply session adds a case to tools/pm-task/task-call-test.php: design-review call with a 'changes' review and RESULT fail ends done, no incident or question, and gateKind then returns mockup; a call with no review still fails.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 15:32 UTC: PM task call (1030-261211153002) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 1030-261211163501 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -12343,12 +12343,12 @@
    "why": "Jason, 2026-12-12: 'cron jobs were supposed to be consolidated into a sequential single call'. Live Scheduler::AUTO has 48 separate cron lines; no decision records the consolidation (ADR check 2026-12-12), so his stated direction is the ruling (R20)",
    "source": "",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "one-scheduler-call-1200-r2.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Live mirror: Dispatcher (measure mode, 3 classes fast/routine/heavy, CLASS_OF) and Scheduler (JOBS, AUTO, sync(), cron lines via CPanel) exist; #744 left toDispatcher/fromDispatcher/run-mode switch-over undone. sales_tick (Lead scores, #13) is in Scheduler::JOBS but NOT in AUTO or Dispatcher::CLASS_OF, so no dispatcher would ever run it: must be added.\n- app/scripts/scheduler_call.php (new): the one cron line (every minute, Scheduler::run('scheduler_call')): calls Dispatcher::tick for fast, then routine, then heavy in turn (heavy returns at once outside the 1-5 am window); each job's job_runs row comes from Dispatcher::start/spawn.\n- Dispatcher.php::tick,dueAt,check: add a combined sequential entry (e.g. callAll) honouring one total budget and the per-class locks; classify sales_tick as routine hourly in CLASS_OF so it runs every hour; check() also flags any JOBS job with no class.\n- Scheduler.php::toDispatcher,fromDispatcher,sync,cronLines: toDispatcher sets mode run and removes the 48 per-job lines via CPanel while saving each line's preset in job_setup for Undo; fromDispatcher restores them from that record; sync() in run mode adds only scheduler_call, never the per-job lines; add scheduler_call and sales_tick to JOBS/AUTO.\n- admin/sections.php (Scheduled tasks section near line 579): a Switch to one scheduler call button (ready only when check() shows every job ready) and its Undo, one confirmed notice.\n- app/ui/faq.md: entry (visitor view: scheduled work runs on time, no change to use).\nKill timers: jobs not ready per check() (staging_carry_tick avg 147s vs Fast 45s kill) stay off the switch or move to a longer class; decide in apply from check()'s live row.\nTests: the apply session adds tools/dispatch-tests/r3.php (sequence, sales_tick hourly, switch/undo round trip with a stub CPanel, no miss over a simulated 24 h, no per-job lines after sync). Follow-up: Preflight site:sched check, left out of this release.",
-   "session": "PM task call (1200-261212152524)",
+   "session": "",
    "returned": "Returned to the queue Dec 12, 12:32 UTC: PM task call (1200-261212123006) was silent on it.",
    "help": [
     "Help request (escalation): #1200's rework (the CEO's step 3, move 10459) is built and tested by this session (one-scheduler-call-on-1200.zip on branch claude/1200-rework: run mode by migration, sync hands ready jobs' lines to the one call, Undo fromDispatcher; r4.php 21/21). When the verify running now (pm-task run 48991312927) fails and sends the ticket to Building, no apply call is needed: the session takes it, sets the plan owner's Done when and sends the release. Answered by this session's 'Escalation done' when the release is named."
@@ -13067,7 +13067,7 @@
    }
   ],
   "untyped": {
-   "count": 755,
+   "count": 753,
    "last_day": [
     {
      "record": 17542,
@@ -13217,7 +13217,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8097,
+   "agent": 8102,
    "escalation": 102,
    "substitution": 615,
    "person": 308,
@@ -13331,7 +13331,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 926,
+    "agent": 931,
     "escalation": 5,
     "substitution": 78,
     "person": 34,
@@ -13429,7 +13429,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7562,
+    "agent": 7567,
     "escalation": 47,
     "substitution": 435,
     "person": 146,
@@ -14001,7 +14001,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 754,
+    "agent": 759,
     "escalation": 1,
     "substitution": 64,
     "person": 31,
