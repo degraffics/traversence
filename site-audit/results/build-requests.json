@@ -1,14 +1,6 @@
 {
- "at": "2026-12-12T14:13:26.131Z",
+ "at": "2026-12-12T14:30:27.207Z",
  "ready_to_run": [
-  {
-   "id": 1210,
-   "what": "Alarm: Bluehost stays down",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-12T13:32:02Z",
-   "at_utc": "2026-12-12T13:30:05Z"
-  },
   {
    "id": 47,
    "what": "M3's first fix: the order tests green again",
@@ -16,6 +8,14 @@
    "tier": null,
    "offered_utc": "2026-12-12T13:55:03Z",
    "at_utc": "2026-11-25T01:18:19Z"
+  },
+  {
+   "id": 81,
+   "what": "The promise check: every outbound message kind tested in the path checker, its link landing on exactly what it names and its words matching the real state, a failing message blocks its release",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T19:45:01Z",
+   "at_utc": "2026-11-28T15:00:08Z"
   },
   {
    "id": 82,
@@ -2327,18 +2327,16 @@
    "why": "Jason, 2026-11-27: \"if we dont make our communication align with delivery… we fail to be the choice\". Notify's email, push, Pulse rows and notices, followed by the advocates as guest, member and business owner",
    "source": "decisions/0181 gate 1 note (#1579) · 0172 and 0176 notes · CLAUDE.md \"Never a dead end\"",
    "owner": "system · System Architect",
-   "release": "promise-81.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": null,
    "build_brief": "Answers to the draft's question: DB handle is Database::connection() (not pdo(); handoffs/team-pm-8); the checks' token goes as 'Authorization: Bearer <HEALTH_TOKEN>' (as api/health.php is read in tools/control-board-tests/health-report.php), compare with hash_equals, 503 if HEALTH_TOKEN unset. Model the endpoint on api/guide-paths.php.\nNotify.php::promiseKinds (new, beside kinds()): for every KINDS key (email, push, Pulse row, notice via NOTICE_LEVELS) return kind, channels, audience (guest/member/owner), the link the message really carries (same url build as send()/deliverPush(), absolute against SITE) and the state words it claims from BODIES/KINDS; a kind with no link is listed as link=null, never skipped.\nwebsite/api/message-paths.php (new): GET only, Bearer HEALTH_TOKEN, no-store; answers {ok, at, kinds:[...]} from promiseKinds plus latest comms_messages url/title rows (public fields only, no person data).\nTest (apply session adds, tools only): tools/path-checker-tests/promise-kinds.php runs the endpoint on the bench and asserts every KINDS key appears with its link. Follow-up, not in this scope: tools/page-audit/promise.mjs (the checker visiting each link as guest/member/owner and comparing words) and the release block on a failing message, a separate tools-only ticket.",
    "session": "",
    "returned": "Returned to the queue Dec 11, 19:02 UTC: PM task call (81-261211190025) was silent on it.",
-   "help": [
-    "Help request: task call 81-261211200302 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5788,7 +5786,7 @@
    "tier": 4,
    "build_brief": "Live mirror has no pilot limit and no grant record: Billing::trial() takes any paid plan (basic..cornerstone); Promotions::create, the promotions-admin plan list, tools.php 'Start a trial', ecommerce.php and Claims.php all offer or start non-Core trials. 0034 says Core only, plus up to 3 chambers at Cornerstone, each with a review date and capped AI credits (0181).\n- Migration (new): table chamber_grants (id, listing_id, sub_id, granted_by, granted_at, review_date, ai_credit_cap, status, note), safe twice, information_schema-guarded; no UPDATE/DELETE.\n- Billing.php: const PILOT_TRIAL_PLAN='core'; trialPlanWhyNot(plan,type) = '' only for core (and personal self-trial, unchanged); trial() refuses any other plan unless called via new chamberGrant(pdo,by,listingId,reviewDate,aiCap) which allows at most 3 open grants (refuses a 4th), starts cornerstone trial, writes the chamber_grants row, and is the only path to cornerstone; syncTier unchanged except it reads the grant so the tier stays cornerstone until review lapses.\n- Promotions.php::create: trial_plan must pass trialPlanWhyNot (Core only). promotions-admin.php + tools.php create-field + ecommerce.php plan select list Core only; tools.php adds 'Give a chamber the Co-Op Master Hub' (min manager, Founder review date required, shows N of 3 used). Claims.php line ~775 and api/plans.php code path call trial() so inherit the guard; Claims offers Core (or Free) only.\n- AiCredits.php::pots: a chamber-grant sub gets min(plan credits, ai_credit_cap) so spend fits E1 (0181); expired review => back to Core.\n- faq.md: trials are Core only during the pilot.\nTests (apply session adds tools/ test): non-core trial refused via trial(), promo create, claim; core trial works; 3 grants ok, 4th refused; grant row has review date and cap; AiCredits pots capped; migration twice. Follow-up (not in scope): Founder review workflow/reminder and revocation UI for grants; resolve how review lapse downgrades (Pulse case).",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:29 UTC: PM task call (693-261211142508) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "accounting-manager",
    "ready": true,
@@ -8334,7 +8332,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 12, 12:00 PM UTC · last started Dec 12, 11:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4144. Opened by",
+   "why": "It stays down: open since Dec 12, 14:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads is late (due Dec 12, 2:15 PM UTC · last started Dec 12, 2:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4154. Opened",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8369,7 +8367,7 @@
    "item": "Alarm: Guides on demand (job) keeps flapping",
    "what": "Alarm: Guides on demand (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 14:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guides on demand is late (due Dec 12, 1:53 PM UTC · last started Dec 12, 1:48 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4151. Opened by the",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guides on demand is late (due Dec 12, 1:53 PM UTC · last started Dec 12, 1:48 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4151. Opened by the syste",
    "source": "The system: an alarm (joblate:guide_ondemand_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8404,7 +8402,7 @@
    "item": "Alarm: AI worker keeps flapping",
    "what": "Alarm: AI worker keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 14:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: AI worker is late (due Dec 12, 1:41 PM UTC · last started Dec 12, 1:40 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4150. Opened by the system",
+   "why": "It keeps flapping: raised 8 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: AI worker is late (due Dec 12, 1:41 PM UTC · last started Dec 12, 1:40 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4150. Opened by the system; it c",
    "source": "The system: an alarm (joblate:ai_worker)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8474,7 +8472,7 @@
    "item": "Alarm: Listings pipeline (job) keeps flapping",
    "what": "Alarm: Listings pipeline (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 13 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Listings pipeline is late (due Dec 12, 12:00 PM UTC · last started Dec 12, 11:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4145. Opened by the s",
+   "why": "It stays down: open since Dec 12, 14:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Listings pipeline is late (due Dec 12, 2:15 PM UTC · last started Dec 12, 2:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4155. Opened by th",
    "source": "The system: an alarm (joblate:listings_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8516,7 +8514,7 @@
    "item": "Alarm: Pre-flight keeps flapping",
    "what": "Alarm: Pre-flight keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 13:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight is late (due Dec 12, 1:15 PM UTC · last started Dec 12, 1:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4149. Opened by the syste",
+   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pre-flight is late (due Dec 12, 1:15 PM UTC · last started Dec 12, 1:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4149. Opened by the system; it",
    "source": "The system: an alarm (joblate:preflight_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8698,7 +8696,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 12, 12:00 PM UTC · last started Dec 12, 11:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4143. Opened by",
+   "why": "It stays down: open since Dec 12, 14:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 12, 2:15 PM UTC · last started Dec 12, 2:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4153. Opene",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8740,7 +8738,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 12, 12:00 PM UTC · last started Dec 12, 11:45 AM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4146. Opened by the",
+   "why": "It stays down: open since Dec 12, 14:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 12, 2:15 PM UTC · last started Dec 12, 2:00 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4156. Opened by ",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -8749,7 +8747,7 @@
    "tier": null,
    "build_brief": "Cause: joblate (ControlAlarms::tick) judges every job late at due+5min, but a routine job (ses_setup_tick) starts on a 15min cron with a 720s budget, so it slips, raises, then clears at next start. 1) ControlAlarms.php::tick: both lateness checks (candidate pass and cron-line pass) use Dispatcher::graceFor(job) instead of the fixed 300s when non-null (routine 900+720, fast 60+50 s; heavy/undispatched keep 300); cron-line wording unchanged; a job never starts earlier. 2) Dispatcher.php: new graceFor(job) (class cycle+budget, null for heavy/undispatched) and deferNote(pdo,job) beside now(); tick() records a budget-deferred job (last_result 'deferred', last_note 'deferred by the routine budget') without touching strikes; ControlAlarms adds that note to the joblate 'means' line. ses_setup_tick.php stays unchanged (still routine, calls AWS/cPanel). Draft question (OLD blocks ending mid-line): every OLD block must be whole lines copied verbatim from the live file, including the long 'means' raise line in ControlAlarms (quote full line, not a prefix). Test: apply session adds tools/ test asserting graceFor values, a routine job 20min past due not raised, one 40min past due raised, and the deferred note. Follow-up: none.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:29 UTC: PM task call (857-261211142502) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 857-261211021012 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -8954,7 +8952,7 @@
    "tier": null,
    "build_brief": "Cause: 2 'bad-draft' returns by the CEO's draft review: #864 (code did the opposite of its plan: set 'wait' where the plan said red) and #842 (BUDGET_SECS = 80 as a new numeric limit in code, and a hidden dependency on the worker's resend of 'rest'). Both are caught by a person today; DraftCheck has no rule for either.\nDraftCheck.php (RULES const, carried with the file's first lines): add 2 rules: ['0180 §4','A new numeric limit is a Thresholds setting (suggested default and reason, listed in LIMITS), never a constant in code'] and ['R7','The code does what the plan says; when the change alters a reply another component reads (the worker, a page), the draft names that side and ships it first or in the same release'].\ncheck(): after the scope loop, scan each change's NEW block for a newly added numeric constant (const NAME = <number>, or a literal assigned to a name matching /(BUDGET|LIMIT|MAX|SECS|TIMEOUT|CAP)/) absent from its OLD block; return ['questions','<file> adds the limit <NAME> in code: make it a Thresholds setting (decisions/0180 §4)']. Pure, no new setting, so no Tier 4 ruling.\nsystem(): its text carries the new rules via RULES (no extra change expected; check the prompt names RULES' two new lines).\nTested by the apply session adding a tools/ test (DraftCheck::check with a NEW block that adds const BUDGET_SECS = 80 → 'questions'; the same change reading the value from Thresholds → 'pass'; an unchanged existing constant → 'pass').\nFollow-up (not this release): the plan-vs-code contradiction (#864) can't be tested mechanically; the rule line is its only guard until the CEO's review reports a pattern.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:28 UTC: PM task call (887-261211142504) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 887-261211143119 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -9018,7 +9016,7 @@
    "tier": null,
    "build_brief": "DraftCheck.php only (the draft's own gate; Corrections::TYPES already names 'draft-guessed-api').\n1. New pure DraftCheck::unseenCalls(array $d, array $ctx, callable $read), placed beside check(): lists each Class::method( and new Class( in the NEW blocks of CHANGES; a class is seen when app/lib/<Class>.php is carried (ctx seen/files) or readable on the mirror via $read and defines the method (regex function <name>(); classes the draft adds (new in FILES), PHP built-ins and self/static/parent are skipped.\n2. check(): after the scope test, return ['questions','It calls <Class::method> it was not shown: carry the file.'] when the PLAN or a QUESTION says it could not see/guessed/not visible/unseen (or assumed a file/api/class/method/function/signature), or unseenCalls() is non-empty. Plain 'Assumes:' lines do not trip it.\n3. collect(): for each carried file, find Class:: references, read app/lib/<Class>.php from the mirror and carry unseen ones read-only under $out['context'] (not in files/FILES), bounded by room(), largest dropped first; ctx['seen'] stores path => defined function names.\n4. prompt(): a 'Called, not changeable' heading lists the context files; one rule line: never call a function not shown, ask a question instead.\nTest: the apply session adds tools/batch-tests/draftcheck_test.php cases: Foo::missing() => questions; method present in carried/mirror file => pass; PLAN 'I couldn't see X' => questions; collect carries the called file. Follow-up: none.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:29 UTC: PM task call (889-261211142506) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 889-261211142506 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -9106,7 +9104,7 @@
    "item": "Alarm: The crawler keeps flapping",
    "what": "Alarm: The crawler keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 15 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (1,880 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4125. Opened by the syst",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/service is slow (1,880 ms (usual 0.6 s)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4125. Opened by the syst",
    "source": "The system: an alarm (ep:crawl/service:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9141,7 +9139,7 @@
    "item": "Alarm: W0 Indexer keeps flapping",
    "what": "Alarm: W0 Indexer keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 21 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,376 ms for 125 records (usual 0.1 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
+   "why": "It keeps flapping: raised 15 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/index is slow (1,376 ms for 125 records (usual 0.1 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-",
    "source": "The system: an alarm (ep:crawl/index:slow)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9974,7 +9972,7 @@
    "tier": null,
    "build_brief": "AiCredits: new AiCreditsUnavailable; count() throws it on a DB error (not 0); pots()/state() let it through and state() returns next=null, why='unavailable' (ask refused); funded() returns false on it. state() stops swallowing the spent query.\nAiClient::monthUsd returns INF on a DB error so overCap()/allow() refuse with 'The AI cap can't be checked right now: try again in a few minutes' (R26); used() fails closed (at every limit).\nAiAssist::ask and ItemWriter::can/write show the same way forward when why='unavailable'.\nParallel asks (answers to the draft's question): claim() is the queue path only; it flips queued->working on rows whose cost is 0 until finish(), and AiCredits::count() already filters kind IN ('topic_assist','item_write'), so counting status IN ('done','working') for those kinds cannot take in queue rows. No migration: reserve() marks its row by kind + charged_to=<pot> + status 'working' + cost_micros=estimate; monthUsd already sums every status so reservations count toward the cap.\nAiClient::reserve(pdo,kind,refId,uid,charged,estMicros) under GET_LOCK('ai_reserve',5): re-reads the pot's used/left (count incl. working rows younger than 15 min) and the month's spend+estimate vs cap, inserts the working row, returns its id or refuses (lock/DB failure refuses too). New AiClient::settle(pdo,id,status,r) updates that row to done/failed with real cost; record() stays for the followup path.\nAiAssist::ask and ItemWriter::write: reserve after state()/allow(), settle on success, settle 'failed' (cost 0) on error so credits are released.\nAiCredits::count: status IN ('done','working') AND (status='done' OR created_at >= now-15min) so stale reservations expire.\nTests: apply session adds tools/ai-credits-tests/ai-credits.php: DB error -> state why='unavailable', monthUsd INF, allow refused; two reserves on a one-credit pot -> second refused; reserves past the cap refused; failed ask releases its reservation; stale working row ignored.\nFollow-up: none; the AiAssist followup path (line ~147) keeps record() and is a later part.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:29 UTC: PM task call (963-261211142504) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "accounting-manager",
    "ready": true,
@@ -10135,7 +10133,7 @@
    "tier": null,
    "build_brief": "Answer to the draft's question: yes, Thresholds.php is in scope; add GATES keys domains_tick_budget_s (number, default 480, 30-900, s) and domains_call_timeout_s (number, default 10, 3-25, s) beside draft_max_files, text 'Tier 4 to confirm'.\nDomains.php::tick: time budget from Thresholds, ORDER BY last_check_at oldest first, skip a domain whose check errored within the hour, expose static $lastRun; one failure never ends the loop.\nDomains.php::check: Fly call timeout from Thresholds (connect 5s); on transient lookup/Fly error keep status and last_ok_at, record last_error and last_check_at only; the 3-day grace stays.\nAccountDomains.php::tick: each part (renewals, expiry, transfer checks, Wallet::tick, email checks) in its own try/catch; no renewal logic change (R29).\ndomains_tick.php: wrap AccountDomains::tick in try/catch; print checked/stopped/carried; a cut-short run ends ok.\nScheduler.php unchanged. Test: apply session adds tools test (e.g. tools/domains-tests/test_domains_tick_budget.py) for budget stop, ordering, error-skip, live domain not flipped on Fly error. Follow-up: time budget for AccountDomains::tick's own parts.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 14:29 UTC: PM task call (986-261211142505) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -10731,7 +10729,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 14:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 12, 1:32 PM UTC · last started Dec 12, 1:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4152. Opened by th",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 12, 1:32 PM UTC · last started Dec 12, 1:17 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4152. Opened by the syst",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12596,35 +12594,6 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
-  },
-  {
-   "id": 1210,
-   "at_utc": "2026-12-12T13:30:05Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Bluehost stays down",
-   "what": "Alarm: Bluehost stays down",
-   "was": "task",
-   "why": "It stays down: open since Dec 12, 13:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 4 overlapping job run(s), 1 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the way",
-   "source": "The system: an alarm (limit:bluehost)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "building",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "Returned to the queue Dec 12, 13:37 UTC: PM task call (1210-261212133504) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": true,
-   "priority": 1,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-12T13:32:02Z",
-   "late": false
   }
  ],
  "corrections": {
@@ -13032,7 +13001,7 @@
    }
   ],
   "untyped": {
-   "count": 1065,
+   "count": 1028,
    "last_day": [
     {
      "record": 17501,
@@ -13182,9 +13151,9 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8081,
+   "agent": 8087,
    "escalation": 102,
-   "substitution": 612,
+   "substitution": 613,
    "person": 307,
    "governance": 144
   },
@@ -13296,9 +13265,9 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 910,
+    "agent": 916,
     "escalation": 5,
-    "substitution": 75,
+    "substitution": 76,
     "person": 33,
     "governance": 21
    }
@@ -13370,7 +13339,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 3,
+    "agent": 4,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13394,9 +13363,9 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7548,
+    "agent": 7553,
     "escalation": 47,
-    "substitution": 432,
+    "substitution": 433,
     "person": 145,
     "governance": 84
    },
@@ -13957,7 +13926,7 @@
    {
     "day": "2026-12-12",
     "role": "Guard rails",
-    "agent": 3,
+    "agent": 4,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13966,9 +13935,9 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 740,
+    "agent": 745,
     "escalation": 1,
-    "substitution": 61,
+    "substitution": 62,
     "person": 30,
     "governance": 21
    },
@@ -14001,6 +13970,13 @@
    }
   ],
   "substitutions": [
+   {
+    "ticket": 1126,
+    "at_utc": "2026-12-12T14:13:57Z",
+    "who": "Builder (session_01CXLi5iLnRYHc89CRznVmZt)",
+    "step": "result",
+    "role": "Project Manager"
+   },
    {
     "ticket": 1126,
     "at_utc": "2026-12-12T14:06:09Z",
@@ -14165,13 +14141,6 @@
    {
     "ticket": 1136,
     "at_utc": "2026-12-12T07:18:52Z",
-    "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
-    "step": "result",
-    "role": "Project Manager"
-   },
-   {
-    "ticket": 698,
-    "at_utc": "2026-12-12T07:18:51Z",
     "who": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
     "step": "result",
     "role": "Project Manager"
