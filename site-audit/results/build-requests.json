@@ -1,6 +1,14 @@
 {
- "at": "2026-12-12T07:13:25.161Z",
+ "at": "2026-12-12T07:14:37.445Z",
  "ready_to_run": [
+  {
+   "id": 10,
+   "what": "A load batch the server answers 503 is retried after a pause, never failing the whole task",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-12T07:05:01Z",
+   "at_utc": "2026-11-24T12:56:42Z"
+  },
   {
    "id": 47,
    "what": "M3's first fix: the order tests green again",
@@ -1538,11 +1546,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #10: A load batch the server answers 503 is retried after a pause, never failing the whole task\nWhy: W1 run #2148 (2026-11-24): foursquare_bulk failed on one 503 after an hour of loading, loads-reply makes a resent batch harmless (source: scope doc 2026-11-24 · note: Foursquare run #2148 · docs: W1 run #2148: handoffs/control-board-2026-11-24.md, handoffs/loads-reply.md)\nGoal: A batch answered 503 retries after a pause\nIn scope: W1 loads\nDone when: No whole-task failure from one 503",
-   "session": "PM task call (10-261212071225)",
-   "returned": "Returned to the queue Dec 12, 07:11 UTC: PM task call (10-261212070717) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 12, 07:14 UTC: PM task call (10-261212071225) was silent on it.",
    "help": [],
    "lane": "",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5494,7 +5502,7 @@
    "returned": "Returned to the queue Dec 12, 07:11 UTC: PM task call (372-261212070722) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5516,12 +5524,12 @@
    "why": "Incident on #367 (move 1064): #433 and #434 went live at 16:35-16:37 UTC before their Release & QA verdicts landed, and #433's verdict was FAIL. 0179 rule 2 and 0180 G14: Tier 4 is recorded before publish. #397 enforces this only for money releases. Extend the publish gate: any release whose ticket's tier is 3-4, or which touches a Tier 4 territory, waits for the recorded verdict; a FAIL withdraws",
    "source": "",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "r374.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "app/lib/Releases.php only, by function. (1) New public static ticketTier(pdo,r) placed directly above tier4Review (which has no docblock, so no anchor clash with agentGate's docblock): reads wqticket:<rid> from site_release_settings, then the task's tier from control_gauge_tasks; 0 when none/unreadable. (2) rule2 and agentGate: when $t3 is '' and ticketTier>=3, set $t3 to a 'ticket-tier' area so tier4Gate holds until the verdict is recorded. (3) tier4Review: verdict regex also accepts fail. (4) tier4Gate: Q1 numeric/ticket-tier area: resolve the executive inside tier4Gate via TeamRoster::laneName(pdo, TeamRoster::lane(pdo, task row)) (lane(pdo,array t), laneName(pdo,string)), falling back to 'its Tier 4 executive'; TIER4_EXEC stays keyed by area names. Q2: a fail verdict withdraws once (flag tier4withdrawn:<rid> in site_release_settings, then withdrawAs(pdo,r,0,reason)) and returns the words. Q3: pass, hold, ruling paths unchanged. Test the apply session adds: tools/money-review-tests/tier4.php cases: Tier 3-4 ticket, no territory, no verdict = held; pass = published; fail = withdrawn once; wrong role does not count. Follow-up: none.",
-   "session": "PM task call (374-261212070726)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -19180,8 +19188,14 @@
    }
   ],
   "untyped": {
-   "count": 1133,
+   "count": 1134,
    "last_day": [
+    {
+     "record": 16906,
+     "ticket": 10,
+     "kind": "incident",
+     "words": "R6: PM task call (10-261212071225) · task #10 · 2026-12-12 07:14 UTC · claim held after the session ended · evidence: h…"
+    },
     {
      "record": 16892,
      "ticket": 10,
@@ -19295,12 +19309,6 @@
      "ticket": 688,
      "kind": "incident",
      "words": "0182: ticket #688 · task #688 · 2026-12-12 07:05 UTC · No activity for 12.1 hours at Planning (Priority 3: its stall ti…"
-    },
-    {
-     "record": 16799,
-     "ticket": 1162,
-     "kind": "incident",
-     "words": "0182: ticket #1162 · task #1162 · 2026-12-12 07:00 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
     }
    ]
   },
@@ -19328,7 +19336,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7734,
+   "agent": 7742,
    "escalation": 97,
    "substitution": 586,
    "person": 290,
@@ -19442,7 +19450,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 563,
+    "agent": 571,
     "escalation": 0,
     "substitution": 49,
     "person": 16,
@@ -19532,7 +19540,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7371,
+    "agent": 7379,
     "escalation": 46,
     "substitution": 407,
     "person": 129,
@@ -20086,7 +20094,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 563,
+    "agent": 571,
     "escalation": 0,
     "substitution": 36,
     "person": 14,
