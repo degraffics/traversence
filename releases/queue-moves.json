@@ -4,17 +4,6 @@
    "session": "Builder (session_01CXLi5i8aho8JzbPBvfYEq8)",
    "id": 1126,
    "record": {
-    "kind": "result",
-    "body": "r5 is live: flow-r5-1126.zip, release #581, synced and byte-checked (sync d48c417). Claims returned (checkout.py release-live). No stage move written since (main's export of 13:45 UTC still reads Building). From r6 on, each part is sent with \"more\". Next: r6 in a fresh session, per handoffs/1126-flow-r5/handoff.md.",
-    "role": "Builder"
-   },
-   "n": 10457,
-   "at": "2026-12-12T13:50:16Z"
-  },
-  {
-   "session": "Builder (session_01CXLi5i8aho8JzbPBvfYEq8)",
-   "id": 1126,
-   "record": {
     "kind": "end",
     "body": "Handing off at a release boundary: r5 is live (#581), synced, byte-checked, claims returned. Handoff file: handoffs/1126-flow-r5/handoff.md. r6 goes to a fresh session.",
     "role": "Builder",
@@ -4308,7 +4297,18 @@
    },
    "n": 10856,
    "at": "2026-12-12T20:09:00Z"
+  },
+  {
+   "session": "PM task call (1226-261212200712)",
+   "id": 1226,
+   "record": {
+    "kind": "result",
+    "body": "Escalation done: cause = #10's $1.68 was judged against the flat $0.20 done-ticket norm; #1126 r7/r8 replaced it live with per-kind norms (FlowGuard::costNorm floored by TaskCall::KINDS seeds: apply $7.50, verify $2.50; ticketOver = 2x their sum). #10's calls (apply and verify, $1.68 together) are far inside that line, so FlowGuard::remeasureOne lifts guard:t:10 (its why starts 'its calls together cost'), run by sweep() and by pausedWhy() at #10's next call start. Check = remeasureOne, covered by tools/guard-tests/test_kind_norms.php: all passed against the live mirror. No change, no zip. This repo can't read live settings, so the lift itself shows as 'Guard rail lifted: re-measured under each call kind's norm' in #10's History at its next sweep or call start.",
+    "role": "PM task call"
+   },
+   "n": 10857,
+   "at": "2026-12-12T20:09:02Z"
   }
  ],
- "last_n": 10856
+ "last_n": 10857
 }
