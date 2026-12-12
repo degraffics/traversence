@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T19:15:31.335Z",
+ "at": "2026-12-12T19:39:49.514Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -968,14 +968,6 @@
    "tier": null,
    "offered_utc": "2026-12-11T19:50:03Z",
    "at_utc": "2026-12-11T13:13:03Z"
-  },
-  {
-   "id": 1126,
-   "what": "Agent calls used efficiently: thinking-only steps batched together, tool steps grouped per session, a running cap from the real usage reading",
-   "owner": "system · System Architect",
-   "tier": 2,
-   "offered_utc": "2026-12-12T18:45:02Z",
-   "at_utc": "2026-12-11T14:32:49Z"
   },
   {
    "id": 1135,
@@ -4686,7 +4678,7 @@
    "tier": null,
    "build_brief": "Tools-only ticket: no site file; batch.py is this repo's own tooling (mirror has no copy).\ntools/batch/batch.py::build: read optional job field \"expect_tokens\" (expected answer length, set by the submitter, e.g. from a prior pass); compare with max_tokens. Over it: refuse the whole file before anything is sent (sys.exit 'Refused (nothing was sent): line N (id) expects ~X output tokens but max_tokens is Y'), like the existing ticket refusal. Job with \"allow_cut\": true is warned only (stderr WARNING), not refused.\nNo expect_tokens given: a cheap heuristic warns (never refuses) when max_tokens < 1500 and the prompt asks for many parts (e.g. >8 numbered/listed items or >3 files), since #151's cut-offs came from short limits on long answers.\nAlso print per-job warning count in submit's summary line. Update the module docstring's jobs.jsonl line to document expect_tokens/allow_cut.\ntools/batch/test_batch_maxtokens.py (new, same style as test_batch_blank.py, no network, ticket check stubbed as in test_batch_ticket.py): (1) expect 3000 vs max 2000 -> SystemExit, (2) expect 1000 vs 2000 -> passes, (3) allow_cut -> passes with warning, (4) heuristic warns not refuses. Shown by running python3 tools/batch/test_batch_maxtokens.py plus the existing batch tests.\nFollow-up: auto-measuring expected length from past cost.json answers is left out.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 19:36 UTC: PM task call (264-261211193406) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": true,
@@ -5807,7 +5799,7 @@
    "tier": 4,
    "build_brief": "Tools-only: no site file, no site release; the report is a repository file. Answers to the draft's questions: the mirror root is the --mirror argument (a traverse-3way-sync checkout), as routes-check.py takes it; reach.index(mirror) returns (texts, used_by) keyed by 'website/…' and 'app/…' paths and its site_files() already includes app/admin/manifests.php, so manifests count as links with no extra path; reach.page_url(path) gives a page's address or None for endpoints. Registers: pages.md and archive.md are read as text the way routes-check.py's routes_named() and its 'url in archive' test do (import them, do not re-parse); page-tree.md rows are '| `/addr` | `file` | Session | Bar | Listed | Decisions |'.\ntools/page-audit/stray-pages.py (new, beside routes-check.py): main() takes --mirror and --docs, calls reach.index, writes site-audit/stray-pages.md (one table: page, kind, evidence, proposal; header says generated, do not edit) and site-audit/results/stray-pages.json. orphans(texts,used_by): a page_url() page whose used_by holds no other page or manifests.php and not a router-reached admin/portal page (routes-check's rewrite list). duplicates(texts): pages with equal <title>/h1 or one address from two files (foo.php and foo/index.php). strays(): pages in neither pages.md nor archive.md (routes-check evidence). propose(row): 'fold into <page>' (a duplicate's twin, or the page that links most to it) or 'retire' (orphan with no archive entry, or forwarding only), always with the evidence; nothing applied. Read only.\ntools/page-audit/test_stray_pages.py (the apply session adds it): a fixture mirror with one orphan, one duplicate, one stray, one linked page and one manifest-linked page; asserts each lands in the right kind with a proposal and the linked ones are absent; and a second run gives identical output.\ntools/page-audit/README.md: one index line for stray-pages.py. Follow-up, not this release: each fold or retire ships as its own ticketed release from the report (R3 prior ruling check and archive.md first).",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 19:36 UTC: PM task call (695-261211193506) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -6766,7 +6758,7 @@
    "tier": 4,
    "build_brief": "AiCredits.php: pots() stops swallowing errors; state() wraps pots, spent query and Thresholds::get, on a DB error returns no pots, next=null, why='error', cover=0 (never full credits); count() rethrows and counts status IN ('done','working'); funded() false on error; cover counted ONCE per shared business pot, spending summed by ai_jobs.charged_to='listing:<id>' (CFO #13027), a member's own pot and free asks by created_by.\nAiClient.php: add reserve(kind,uid,charged) inserting an ai_jobs row with the existing status 'working' (no new enum value, so no migration; Q answered: status is already written as queued/working/done/failed, and charged_to is cut to 20 chars, so 'listing:<id>' holds for ids up to 11 digits) and settle(id,done|failed,real cost); failed asks settle to cost 0.\nAiAssist.php::ask and ItemWriter.php::can,write: under GET_LOCK('aicredits:'.pot,5) re-run AiCredits::state(), refuse on why='error' or no credit, reserve the row, RELEASE_LOCK; call Claude outside the lock; settle the row, failed on error/exception.\nTest the apply session adds: tools/ai-credits-tests (DB error returns no credits and cover 0; two parallel asks on one credit, second refused; co-owner cover counted once across two owners; failed ask frees its reserve).\nFollow-up: other AiClient callers (Topics, Dossier, CardScan...) keep their path until a later ticket.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 19:37 UTC: PM task call (726-261211193509) was silent on it.",
+   "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
@@ -8270,7 +8262,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 13 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 12, 6:32 PM UTC · last started Dec 12, 6:17 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4183. Opened by the system; it clos",
+   "why": "It keeps flapping: raised 14 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 12, 7:15 PM UTC · last started Dec 12, 7:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4197. Opened by the system; it clos",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8305,7 +8297,7 @@
    "item": "Alarm: Guides on demand (job) keeps flapping",
    "what": "Alarm: Guides on demand (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 19:10 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guides on demand is late (due Dec 12, 7:04 PM UTC · last started Dec 12, 6:59 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4192. Opened by the system; it closes",
+   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guides on demand is late (due Dec 12, 7:04 PM UTC · last started Dec 12, 6:59 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4192. Opened by the system; it closes by it",
    "source": "The system: an alarm (joblate:guide_ondemand_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8709,7 +8701,7 @@
    "item": "Pre-flight: Supabase is not ready",
    "what": "Pre-flight: Supabase is not ready",
    "was": "task",
-   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 1045 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 436.5 h (about 4 an hour, done in about 143 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: ",
+   "why": "The pre-flight line \"Supabase\" is not ready: Awake, 1171 ms. The index holds 3,365 vector(s) for 15,695 public listings; 13,270 changed since its last upkeep and wait for it: catching up, 1,686 done in 442.6 h (about 4 an hour, done in about 145 days). Without our… Its line: https://traversence.com/admin/config/preflight#pf-svc-supabase. A person's step stays in Pulse: Its task: the vector index: ",
    "source": "The system: a red pre-flight line (pf:svc:supabase)",
    "owner": "system · Project Manager",
    "release": "",
@@ -9625,7 +9617,7 @@
    "tier": null,
    "build_brief": "TeamRunner::applies (privacy step, line ~815): also skip tickets whose source starts with PM_SOURCE (an Unstick ticket gets no privacy check). TeamRunner::stallFor (~1855): also return null for PRIVACY_SOURCE tickets, so a check ticket never gets an Unstick. TeamRunner::accept (~2829): before opening a check ticket, return without one when the ticket's source is PM_SOURCE or PRIVACY_SOURCE (inherits the parent's gate; no new design run). QueueReview::consolidate: when the old ticket is a PM_SOURCE/PRIVACY_SOURCE meta ticket, accept a root-resolving call (walk source '#N)' to the first non-meta ticket) so the PM can fold each chain into its root with Undo (unconsolidate already exists); no new tickets opened for it. The 196-ticket cleanup itself is a PM run of consolidate, not code. Test the apply session adds: tools/queue-review-tests/test_meta_chain.py (a PM-source ticket gets no privacy check, a privacy ticket no stall, chain resolves to root, unconsolidate restores). Follow-up: none.",
    "session": "",
-   "returned": "Returned to the queue Dec 11, 19:37 UTC: PM task call (923-261211193502) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 923-261211193502 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -11199,16 +11191,19 @@
    "why": "Jason, 2026-12-11: \"asking for 19 task calls at once, shouldnt there be a way to collect calls and send as one request?\" and \"System, Agents, Claude Sessions, Batch are all used with the utmost efficiency\"",
    "source": "Session (session_01CXLi5i9BvotZMgLbweXvpN), in Create new ticket, 2026-12-11 14:32 UTC · Create new ticket, draft #17",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "scoped-pass-372.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": 2,
-   "build_brief": "TaskCall::start: after the capacity check, calls that only think (collect/plan/draft kinds) wait in one group per ticket-area and go out as one BatchRun request (BatchRun::submitDraft, half price) instead of N sends; tool-step kinds (apply/verify) are grouped per session so one session serves a ticket's steps in turn. onReady/gateRunning/gateMax: count a group as one call for the running read; no new pace cap (the removed caps stay removed, #1014). UsageMeter::capacityWhy,held,hold,running: the running cap stays claude_week_stop_pct from the newest real reading within 24h (already set in 0183 r1/r3); a held group is Delayed with its reason and resumes at reset; code-only steps continue when plan usage is out. BatchRun::tick: fetch a group's answers and split them back onto each ticket with its cost (cache_read_input_tokens recorded). QueueDispatch/Thresholds/sections.php: a group-size and wait setting (Thresholds, a request count not a cap on work) and Operations shows grouped vs single calls and cost per Done. Follow-up: batching thinking-only steps is not decided by any ADR: it is a Suggest a change to decisions/0183 (R3a) for its tier before Building. Test (apply session adds it): extend e2e_chain_test.php step 'flow r4' with 19 collect calls becoming one request, failing on old code.",
+   "build_brief": "Left in 0183 under r5 (r1-r4 live); grouping thinking-only calls and a group counter stay out (running caps removed, #1014; follow-up 'Suggest a change to 0183').\nReleases::fromUpload,checks: PRE-STAGE re-reads each file's newest live copy and refuses a zip file whose base differs, naming the file; checks scope against the ticket's scope. (Draft Q2: it lives in fromUpload, the site side of send; the base is the file's fingerprint in the zip's release.json, as 0183 l.120 'PRE-STAGE re-reads the newest live copy'.)\nBeforeAfter::begin,advance: BEFORE saves expectations in a site_release_settings key 'baexp:<id>' (no new table, as 'wqticket:<id>' does); AFTER on live compares to it and only that pass lets Done be set.\nUsageMeter::capacityWhy: uses its $kind: code-only steps (byte check, tools-only apply, no Claude call) return '' when plan usage is out; TaskCall::start passes the kind and only Delays kinds in TaskCall::KINDS (all Claude calls). (Q1: code-only = steps not in KINDS, per 0183 §8 'Work never stops for usage'.)\nTaskCall::held + Checkouts::now: match claims by section (path::function from the claim's 'functions') as well as by path, so two sessions in one file's different functions don't block each other. (Q4: format is the existing claims' 'functions' list in releases/checkouts.json, written by checkout.py.)\nReleaseWatch::check: on the byte-check pass, return the release's claims (check-in) and re-claim for a rework.\nTests: apply session adds the chain-test cases 'flow r5' in e2e_chain_test.php (fail on old code, pass on build) plus a stale-base case; follow-up: checkout.py section keys and send.py side if the tools need change.",
    "session": "",
-   "returned": "Returned to the queue Dec 12, 19:12 UTC: PM task call (1126-261212191012) was silent on it.",
-   "help": [],
+   "returned": "Returned to the queue Dec 12, 19:35 UTC: PM task call (1126-261212192742) was silent on it.",
+   "help": [
+    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2).",
+    "Help request: task call 1126-261212192742 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12657,17 +12652,19 @@
    "item": "Alarm: Bluehost stays down",
    "what": "Alarm: Bluehost stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 276 overlapping job run(s), 6 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the w",
+   "why": "It stays down: open since Dec 12, 16:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Bluehost: the account hit a resource limit (No outside call failed in the last hour; 308 overlapping job run(s), 6 run(s) never finished). What to do: Open Bluehost's card for the reading; fewer jobs at once (the scheduler's dispatcher), or a bigger plan, is the w",
    "source": "The system: an alarm (limit:bluehost)",
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Cause: HostUsage::tick counts a job_runs row as overlapping when the same job starts again before its earlier run finished; 93 such runs plus 2 never finished keep the limit:bluehost alarm up. Scheduler::run has no guard against a job starting on top of itself.\napp/lib/Scheduler.php::run — after recording the start and before the work, look for an earlier run of the same job with finished_at NULL started within the last 30 min (its row id lower than this one). If one exists, mark this run finished (ok=1, note 'Skipped: the last run is still going') and exit(0), so no two runs of one job overlap. A run unfinished over 30 min is treated as dead and does not block (so a crashed run can't block the job forever). Reuse the Automation 'Paused:' note pattern so HostUsage's overlap count (which excludes only 'Paused:%') is not inflated: use the note prefix 'Paused: still running' or add the guard so the skipped run is not counted.\nNot changed (follow-up): HostUsage thresholds and the 2 never-finished runs, which age out of the 1-day window by themselves; the alarm clears on the next good reading and the ticket closes by itself.\nTest: the apply session adds a tools/ test that runs Scheduler::run twice for one job against a test database: second call skips while the first is open, runs after 30 min, and a skipped run is not counted by HostUsage's overlap query.",
+   "build_brief": "Cause: Scheduler::run lets a job start on top of its own unfinished earlier run; HostUsage counts those overlaps (93 + 2 never finished) and keeps limit:bluehost up.\napp/lib/Thresholds.php: add GATES key 'job_still_running_min' (number, default 30, min 5, max 240, step 5, 'min'); reason: a run unfinished longer than this is treated as dead so a crash cannot block its job forever; default ruled by Tier 4.\napp/lib/Scheduler.php::run: after the INSERT and before the work, read Thresholds::get('job_still_running_min') (no constant); look for an earlier run of the same job (id lower than this one) with finished_at NULL and started_at within that many minutes. If found, UPDATE this run finished (ok=1, note 'Paused: the last run is still going' so HostUsage's overlap query, which skips Paused: notes, ignores it) and exit(0). Runs older than the limit never block. Put this before the register_shutdown_function and keep it in its own try/catch (a failed check lets the job run).\nNot touched: HostUsage (counts unchanged); the 2 never-finished rows age out of the limit by themselves.\nTest (apply session adds tools/scheduler-tests/test_still_running.py): live earlier run blocks and records Paused:; a run older than the limit does not; finished earlier run does not; other jobs unaffected; threshold read via Thresholds::get. Follow-up: none.",
    "session": "",
-   "returned": "Returned to the queue Dec 12, 19:12 UTC: PM task call (1216-261212191011) was silent on it.",
-   "help": [],
+   "returned": "Returned to the queue Dec 12, 19:35 UTC: PM task call (1216-261212193106) was silent on it.",
+   "help": [
+    "Help request: task call 1216-261212193106 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": true,
    "priority": 1,
@@ -13025,7 +13022,7 @@
    "item": "Alarm: Pulse: follow-ups keeps flapping",
    "what": "Alarm: Pulse: follow-ups keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 19:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pulse: follow-ups is late (due Dec 12, 7:09 PM UTC · last started Dec 12, 6:59 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4194. Opened by the system; it close",
+   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pulse: follow-ups is late (due Dec 12, 7:09 PM UTC · last started Dec 12, 6:59 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4194. Opened by the system; it closes by i",
    "source": "The system: an alarm (joblate:pulse_followup)",
    "owner": "system · Project Manager",
    "release": "",
@@ -13049,6 +13046,151 @@
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1228 mockup --link \"…-1280.png …-390.png\""
     }
    ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1229,
+   "at_utc": "2026-12-12T19:16:01Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Fix the scheduled job guide_live_tick: Guide weather and roads keeps failing",
+   "what": "Fix the scheduled job guide_live_tick: Guide weather and roads keeps failing",
+   "was": "task",
+   "why": "The scheduler set it aside after 2 in a row (ticket #608's dispatcher). Last: The dispatcher stopped while it ran (the process was killed or ran out of memory).",
+   "source": "the scheduler (#608)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1230,
+   "at_utc": "2026-12-12T19:23:22Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: #1216 past its Build time",
+   "what": "Guard rail: #1216 past its Build time",
+   "was": "task",
+   "why": "Tripped on #1216: Critical at Build for 21.2 min of work (Delayed and Escalated time apart), past its expected 15 min (the seed from 0183's table 2, note of 2026-12-12 items 2, 5). Nothing is paused (a slow ticket is never held: 0183 §1.3); find why it is slow and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7), or record the cause as a check (§8). This ticket is th",
+   "source": "The system: a guard rail (guard:s:1216:building, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1231,
+   "at_utc": "2026-12-12T19:23:23Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: #372 past its Confirm time",
+   "what": "Guard rail: #372 past its Confirm time",
+   "was": "task",
+   "why": "Tripped on #372: Urgent at Confirm for 11.9 min of work (Delayed and Escalated time apart), past its expected 6.8 min (the measured norm, note of 2026-12-12 items 2, 5). Nothing is paused (a slow ticket is never held: 0183 §1.3); find why it is slow and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7), or record the cause as a check (§8). This ticket is the record of",
+   "source": "The system: a guard rail (guard:s:372:confirmation, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1232,
+   "at_utc": "2026-12-12T19:31:06Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a apply call on #1216 cost past its norm",
+   "what": "Guard rail: a apply call on #1216 cost past its norm",
+   "was": "task",
+   "why": "Tripped on #1216: a apply call cost $0.70, more than 2× its kind's norm of $0.28 a done call (call 1216-261212192725). Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
+   "source": "The system: a guard rail (guard:t:1216, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1233,
+   "at_utc": "2026-12-12T19:35:10Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a apply call on #1126 cost past its norm",
+   "what": "Guard rail: a apply call on #1126 cost past its norm",
+   "was": "task",
+   "why": "Tripped on #1126: a apply call cost $1.92, more than 2× its kind's norm of $0.28 a done call (call 1126-261212192742). Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
+   "source": "The system: a guard rail (guard:t:1126, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "design_due": [],
    "offered_utc": "",
    "late": false
   }
@@ -13104,12 +13246,12 @@
     "label": "An apply blocked at send (its files held by another release)",
     "step": "apply",
     "role": "release-qa-lead",
-    "total": 6,
+    "total": 7,
     "new_since_last_audit": 5,
     "trend": "up",
     "by": {
      "apply call": 1,
-     "TaskCall": 5
+     "TaskCall": 6
     },
     "logic": "TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts",
     "ticket": {
@@ -13340,7 +13482,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 88,
+   "TaskCall": 89,
    "batch draft": 6,
    "draft": 5,
    "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 5,
@@ -13356,6 +13498,31 @@
   },
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
+   {
+    "ticket": 1126,
+    "type": "",
+    "why": "Draft check: questions — FILES names no file with its fingerprint"
+   },
+   {
+    "ticket": 1216,
+    "type": "",
+    "why": "Draft check: questions — It adds a number in code: STILL_RUNNING_MIN = 30 (app/lib/Scheduler.php). A limit is a Thresholds setting (decisions/0163, 0171; Jason, 2026-12-10): a key in app/lib/Threshol…"
+   },
+   {
+    "ticket": 1216,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Database::connection (app/lib/Database.php). The redraft carries their definitions from the live mirror as references (#628; Corrections…"
+   },
+   {
+    "ticket": 1216,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Database::t (app/lib/Database.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draft-gu…"
+   },
+   {
+    "ticket": 1126,
+    "type": "",
+    "why": "Draft check: questions — FILES names no file with its fingerprint"
+   },
    {
     "ticket": 379,
     "type": "",
@@ -13430,36 +13597,101 @@
     "ticket": 47,
     "type": "",
     "why": "Draft check: questions — It asks 1 question(s): None. m1.php, m1.cjs, m1b.php, m1b.cjs, collect-balance.cjs and complete-owed.cjs get no OLD/NEW blocks: their expected counts already match the seeds …"
-   },
-   {
-    "ticket": 700,
-    "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Notify::KINDS (app/lib/Notify.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draft-gu…"
-   },
-   {
-    "ticket": 1114,
-    "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: GaugeTasks::task (app/lib/GaugeTasks.php). The redraft carries their definitions from the live mirror as references (#628; Corrections d…"
-   },
-   {
-    "ticket": 699,
-    "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Releases::fromGitBuild (app/lib/Releases.php). The redraft carries their definitions from the live mirror as references (#628; Correctio…"
-   },
-   {
-    "ticket": 792,
-    "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: GaugeTasks::steps (app/lib/GaugeTasks.php). The redraft carries their definitions from the live mirror as references (#628; Corrections …"
-   },
-   {
-    "ticket": 920,
-    "type": "",
-    "why": "Draft check: stale — The ticket is no longer open at Building (stage building)."
    }
   ],
   "untyped": {
    "count": 526,
    "last_day": [
+    {
+     "record": 17894,
+     "ticket": 1216,
+     "kind": "incident",
+     "words": "0182: PM task call (1216-261212193106) · task #1216 · 2026-12-12 19:35 UTC · its check failed or it gave no verdict: se…"
+    },
+    {
+     "record": 17893,
+     "ticket": 1216,
+     "kind": "outcome",
+     "words": "Task call 1216-261212193106: failed · send.py blocked the release (`scoped-pass-372` is pending on `Scheduler.php`); bu…"
+    },
+    {
+     "record": 17890,
+     "ticket": 1126,
+     "kind": "incident",
+     "words": "0182: PM task call (1126-261212192742) · task #1126 · 2026-12-12 19:35 UTC · its check failed or it gave no verdict: r5…"
+    },
+    {
+     "record": 17889,
+     "ticket": 1126,
+     "kind": "outcome",
+     "words": "Task call 1126-261212192742: failed · r5 built (7 new chain checks fail on live code, pass on build) but send.py refuse…"
+    },
+    {
+     "record": 17888,
+     "ticket": 1216,
+     "kind": "incident",
+     "words": "R6: PM task call (1216-261212193106) · task #1216 · 2026-12-12 19:35 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 17883,
+     "ticket": 1126,
+     "kind": "incident",
+     "words": "R6: PM task call (1126-261212192742) · task #1126 · 2026-12-12 19:35 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 17872,
+     "ticket": 1216,
+     "kind": "incident",
+     "words": "R6: PM task call (1216-261212192725) · task #1216 · 2026-12-12 19:31 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 17861,
+     "ticket": 1126,
+     "kind": "incident",
+     "words": "R6: PM task call (1126-261212192519) · task #1126 · 2026-12-12 19:27 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 17855,
+     "ticket": 1216,
+     "kind": "incident",
+     "words": "R6: PM task call (1216-261212192519) · task #1216 · 2026-12-12 19:27 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 17843,
+     "ticket": 1126,
+     "kind": "decision",
+     "words": "Draft check: questions — FILES names no file with its fingerprint"
+    },
+    {
+     "record": 17839,
+     "ticket": 1216,
+     "kind": "decision",
+     "words": "Draft check: questions — It adds a number in code: STILL_RUNNING_MIN = 30 (app/lib/Scheduler.php). A limit is a Thresho…"
+    },
+    {
+     "record": 17833,
+     "ticket": 1126,
+     "kind": "incident",
+     "words": "R6: PM task call (1126-261212192020) · task #1126 · 2026-12-12 19:23 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 17824,
+     "ticket": 1126,
+     "kind": "incident",
+     "words": "0182: ticket #1126 · task #1126 · 2026-12-12 19:23 UTC · A fetched batch answer (Dec 12, 19:16 UTC) not applied: no fil…"
+    },
+    {
+     "record": 17821,
+     "ticket": 81,
+     "kind": "incident",
+     "words": "0182: ticket #81 · task #81 · 2026-12-12 19:20 UTC · No activity for 4.8 hours at Building (Priority 2: its stall time …"
+    },
+    {
+     "record": 17807,
+     "ticket": 1126,
+     "kind": "decision",
+     "words": "Draft check: questions — FILES names no file with its fingerprint"
+    },
     {
      "record": 17798,
      "ticket": 1216,
@@ -13489,103 +13721,13 @@
      "ticket": 10,
      "kind": "incident",
      "words": "R6: PM task call (10-261212190637) · task #10 · 2026-12-12 19:11 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 17721,
-     "ticket": 10,
-     "kind": "incident",
-     "words": "R6: PM task call (10-261212175157) · task #10 · 2026-12-12 17:56 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 17707,
-     "ticket": 10,
-     "kind": "incident",
-     "words": "0182: PM task call (10-261212174635) · task #10 · 2026-12-12 17:51 UTC · its check failed or it gave no verdict: the te…"
-    },
-    {
-     "record": 17706,
-     "ticket": 10,
-     "kind": "outcome",
-     "words": "Task call 10-261212174635: failed · the test is on main and passes, but no live-read page shows which commit Railway's …"
-    },
-    {
-     "record": 17705,
-     "ticket": 10,
-     "kind": "incident",
-     "words": "R6: PM task call (10-261212174635) · task #10 · 2026-12-12 17:51 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 17688,
-     "ticket": 370,
-     "kind": "incident",
-     "words": "R6: PM task call (370-261212174238) · task #370 · 2026-12-12 17:46 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 17678,
-     "ticket": 370,
-     "kind": "incident",
-     "words": "0182: PM task call (370-261212173756) · task #370 · 2026-12-12 17:42 UTC · its check failed or it gave no verdict: the …"
-    },
-    {
-     "record": 17677,
-     "ticket": 370,
-     "kind": "outcome",
-     "words": "Task call 370-261212173756: failed · the code is shown by the passing test (20 of 20), but the live groups, counts and …"
-    },
-    {
-     "record": 17663,
-     "ticket": 1191,
-     "kind": "incident",
-     "words": "0182: ticket #1191 · task #1191 · 2026-12-12 17:40 UTC · No activity for 12.9 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 17647,
-     "ticket": 1199,
-     "kind": "incident",
-     "words": "0182: ticket #1199 · task #1199 · 2026-12-12 16:55 UTC · No activity for 4.7 hours at Planning (Priority 2: its stall t…"
-    },
-    {
-     "record": 17640,
-     "ticket": 1216,
-     "kind": "incident",
-     "words": "R6: PM task call (1216-261212164635) · task #1216 · 2026-12-12 16:48 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 17628,
-     "ticket": 1216,
-     "kind": "incident",
-     "words": "R6: PM task call (1216-261212164433) · task #1216 · 2026-12-12 16:46 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 17619,
-     "ticket": 1216,
-     "kind": "incident",
-     "words": "R6: PM task call (1216-261212164230) · task #1216 · 2026-12-12 16:44 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 17608,
-     "ticket": 1216,
-     "kind": "incident",
-     "words": "R6: PM task call (1216-261212164011) · task #1216 · 2026-12-12 16:42 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 17594,
-     "ticket": 1216,
-     "kind": "incident",
-     "words": "R6: PM task call (1216-261212163504) · task #1216 · 2026-12-12 16:37 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 17584,
-     "ticket": 367,
-     "kind": "outcome",
-     "words": "Task call 367-261212160508: failed · Both fixes are live and the collation check passes, but no nightly full pass has r…"
     }
    ]
   },
   "proposals": [
    "call-lost (70): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 planning",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 planning",
-   "apply-send-blocked (6): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 planning",
+   "apply-send-blocked (7): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 planning",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
    "mirror-unreadable (4): TaskCall::start and its workflow: the live mirror (degraffics/traverse-3way-sync) checked out before the call, or the call refused at once · #891 building",
    "bad-draft (3): DraftCheck::RULES and the collect brief · #887 building",
@@ -13608,11 +13750,11 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8256,
+   "agent": 8306,
    "escalation": 102,
    "substitution": 627,
-   "person": 315,
-   "governance": 145
+   "person": 316,
+   "governance": 146
   },
   "agent_share": 0.919,
   "days": [
@@ -13722,11 +13864,11 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1085,
+    "agent": 1135,
     "escalation": 5,
     "substitution": 90,
-    "person": 41,
-    "governance": 22
+    "person": 42,
+    "governance": 23
    }
   ],
   "roles": [
@@ -13796,7 +13938,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 40,
+    "agent": 44,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13820,11 +13962,11 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7686,
+    "agent": 7732,
     "escalation": 47,
     "substitution": 443,
-    "person": 153,
-    "governance": 85
+    "person": 154,
+    "governance": 86
    },
    {
     "role": "Release & QA Engineering Lead",
@@ -14383,7 +14525,7 @@
    {
     "day": "2026-12-12",
     "role": "Guard rails",
-    "agent": 40,
+    "agent": 44,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14392,11 +14534,11 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 878,
+    "agent": 924,
     "escalation": 1,
     "substitution": 72,
-    "person": 38,
-    "governance": 22
+    "person": 39,
+    "governance": 23
    },
    {
     "day": "2026-12-12",
