@@ -39,6 +39,79 @@
    "expires": "2026-12-12T04:22:59Z",
    "release": "email-revert-forced-reset-222.zip",
    "callers": {}
+  },
+  {
+   "path": "app/lib/QueueReview.php",
+   "functions": [
+    "onNew",
+    "outsideProving",
+    "outsideSet",
+    "setIds"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hpXFq68Sq4TkVm1YF",
+   "why": "#1136 \u00b7 #1136 r6: the site holds calls to releases/proving-set.json as pm-task.yml does; Unstick children of tickets outside it held; a call that never starts is lost in 20 minutes",
+   "since": "2026-12-12T00:34:52Z",
+   "expires": "2026-12-12T04:34:52Z",
+   "release": "pipeline-live-1136-r6.zip",
+   "callers": {
+    "onNew": [
+     "app/lib/GaugeTasks.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/TaskCall.php",
+   "functions": [
+    "onLost",
+    "start"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hpXFq68Sq4TkVm1YF",
+   "why": "#1136 \u00b7 #1136 r6: the site holds calls to releases/proving-set.json as pm-task.yml does; Unstick children of tickets outside it held; a call that never starts is lost in 20 minutes",
+   "since": "2026-12-12T00:34:52Z",
+   "expires": "2026-12-12T04:34:52Z",
+   "release": "pipeline-live-1136-r6.zip",
+   "callers": {
+    "start": [
+     "app/lib/Corrections.php",
+     "app/lib/DraftCheck.php"
+    ],
+    "onLost": [
+     "app/lib/Corrections.php",
+     "app/lib/QueueDispatch.php"
+    ]
+   }
+  },
+  {
+   "path": "app/lib/QueueDispatch.php",
+   "functions": [
+    "lostCalls"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hpXFq68Sq4TkVm1YF",
+   "why": "#1136 \u00b7 #1136 r6: the site holds calls to releases/proving-set.json as pm-task.yml does; Unstick children of tickets outside it held; a call that never starts is lost in 20 minutes",
+   "since": "2026-12-12T00:34:52Z",
+   "expires": "2026-12-12T04:34:52Z",
+   "release": "pipeline-live-1136-r6.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/TeamRunner.php",
+   "functions": [
+    "applies"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5hpXFq68Sq4TkVm1YF",
+   "why": "#1136 \u00b7 #1136 r6: the site holds calls to releases/proving-set.json as pm-task.yml does; Unstick children of tickets outside it held; a call that never starts is lost in 20 minutes",
+   "since": "2026-12-12T00:34:52Z",
+   "expires": "2026-12-12T04:34:52Z",
+   "release": "pipeline-live-1136-r6.zip",
+   "callers": {
+    "applies": [
+     "app/lib/TeamVet.php"
+    ]
+   }
   }
  ],
  "lapsed": [
