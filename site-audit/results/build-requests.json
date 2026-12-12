@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T19:43:32.990Z",
+ "at": "2026-12-12T19:44:51.444Z",
  "ready_to_run": [
   {
    "id": 1216,
@@ -1066,6 +1066,14 @@
    "at_utc": "2026-12-12T15:25:25Z"
   },
   {
+   "id": 1213,
+   "what": "Guard rail: #372's calls cost past the norm",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T19:43:56Z",
+   "at_utc": "2026-12-12T15:35:25Z"
+  },
+  {
    "id": 1215,
    "what": "Guard rail: #367's calls cost past the norm",
    "owner": "system · Project Manager",
@@ -1080,6 +1088,22 @@
    "tier": null,
    "offered_utc": "2026-12-12T19:43:07Z",
    "at_utc": "2026-12-12T17:42:02Z"
+  },
+  {
+   "id": 1226,
+   "what": "Guard rail: #10's calls cost past the norm",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T19:43:59Z",
+   "at_utc": "2026-12-12T17:51:58Z"
+  },
+  {
+   "id": 1227,
+   "what": "Guard rail: #13's calls cost past the norm",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-12T19:43:58Z",
+   "at_utc": "2026-12-12T17:52:44Z"
   }
  ],
  "requests": [
@@ -12607,23 +12631,23 @@
    "was": "task",
    "why": "Tripped on #372: its calls together cost $2.13, more than 2× the norm of $0.20 a done ticket. Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
    "source": "The system: a guard rail (guard:t:372, decisions/0183 §5)",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 12, 19:43 UTC: PM task call (1213-261212194019) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-12T19:43:56Z",
    "late": false
   },
   {
@@ -12985,7 +13009,9 @@
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 12, 19:43 UTC: PM task call (1225-261212194021) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 1225-261212194021 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -13006,23 +13032,23 @@
    "was": "task",
    "why": "Tripped on #10: its calls together cost $1.68, more than 2× the norm of $0.20 a done ticket. Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
    "source": "The system: a guard rail (guard:t:10, decisions/0183 §5)",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 12, 19:43 UTC: PM task call (1226-261212194022) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-12T19:43:59Z",
    "late": false
   },
   {
@@ -13035,23 +13061,23 @@
    "was": "task",
    "why": "Tripped on #13: its calls together cost $1.45, more than 2× the norm of $0.20 a done ticket. Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
    "source": "The system: a guard rail (guard:t:13, decisions/0183 §5)",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 12, 19:43 UTC: PM task call (1227-261212194023) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-12T19:43:58Z",
    "late": false
   },
   {
@@ -13745,8 +13771,20 @@
    }
   ],
   "untyped": {
-   "count": 528,
+   "count": 530,
    "last_day": [
+    {
+     "record": 17981,
+     "ticket": 1225,
+     "kind": "incident",
+     "words": "0182: PM task call (1225-261212194021) · task #1225 · 2026-12-12 19:44 UTC · its check failed or it gave no verdict: qu…"
+    },
+    {
+     "record": 17980,
+     "ticket": 1225,
+     "kind": "outcome",
+     "words": "Task call 1225-261212194021: failed · queue.py goal 1225 would not land after two attempts (main kept moving); done-whe…"
+    },
     {
      "record": 17968,
      "ticket": 1226,
@@ -13854,18 +13892,6 @@
      "ticket": 1216,
      "kind": "incident",
      "words": "R6: PM task call (1216-261212192519) · task #1216 · 2026-12-12 19:27 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 17843,
-     "ticket": 1126,
-     "kind": "decision",
-     "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 17839,
-     "ticket": 1216,
-     "kind": "decision",
-     "words": "Draft check: questions — It adds a number in code: STILL_RUNNING_MIN = 30 (app/lib/Scheduler.php). A limit is a Thresho…"
     }
    ]
   },
@@ -13895,7 +13921,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8351,
+   "agent": 8361,
    "escalation": 102,
    "substitution": 628,
    "person": 316,
@@ -14009,7 +14035,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1180,
+    "agent": 1190,
     "escalation": 5,
     "substitution": 91,
     "person": 42,
@@ -14107,7 +14133,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 7777,
+    "agent": 7787,
     "escalation": 47,
     "substitution": 443,
     "person": 154,
@@ -14679,7 +14705,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 969,
+    "agent": 979,
     "escalation": 1,
     "substitution": 72,
     "person": 39,
