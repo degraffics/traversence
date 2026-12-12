@@ -1007,6 +1007,41 @@ $t('flow r4', '(e) spinning by trend: Done not rising while cost per Done isn\'t
     && $csp && (string) $csp['lane'] === 'project-manager' && (string) ($csp['level'] ?? '') !== 'critical', [$s1, $s2, $today, $gsp]);
 $pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'guard:%' OR k LIKE 'delayed:%' OR k = 'flow:watch_from'"); if ($hasFm) FlowMeasures::$now = null;
 
+// ---------------------------------------------------------------- flow r5: the lessons of r3 and r4 first (#1126 r5)
+// A ticket built in several releases (#1126: r1-r5) went to Confirmation when r3 (release #577) and again when r4b (#580) went live,
+// and its verify judged the parts still to come (moves 10414, 10417). A release whose release.json says "more" is one part: it going
+// live keeps the ticket at Building with no release named and no verify call; its last part, sent without "more", takes it on.
+$sent = []; $setFile([]);
+$mp = $mk('E2E flow r5: a ticket built in parts', 'implementation'); $zp = 'e2e-part1-' . $mp . '.zip';
+$pdo->prepare('UPDATE control_gauge_tasks SET rel = ? WHERE id = ?')->execute([$zp, $mp]);
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at) VALUES (?, 'live', UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$zp]); $rp = (int) $pdo->lastInsertId();
+$pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?)')->execute(['more:' . $rp, 'r2: the gates']);   // as Releases::take keeps release.json's "more"
+GaugeTasks::advanceOne($pdo, $mp); GaugeTasks::advanceOne($pdo, $mp);
+$partSaid = fn (int $x) => (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = " . $x . " AND kind = 'decision' AND body LIKE 'One part is live: %'")->fetchColumn();
+$rp1 = $row($mp);
+$t('flow r5', 'lesson: one part of a multi-release ticket going live (its release.json\'s "more") keeps it at Building, no release named, no verify call, said once on the ticket', (string) $rp1['stage'] === 'building' && (string) $rp1['rel'] === '' && $callOf($mp, 'verify') === [] && $partSaid($mp) === 1, [$rp1['stage'], $rp1['rel'], $partSaid($mp), $kinds()]);
+$zl = 'e2e-part2-' . $mp . '.zip'; $pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at) VALUES (?, 'live', UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$zl]);
+$pdo->prepare("UPDATE control_gauge_tasks SET session = '' WHERE id = ?")->execute([$mp]);
+GaugeTasks::release($pdo, $mp, $zl, $pm);
+$t('flow r5', '… its last part, sent without "more", takes it to Confirmation on its Live', (string) $row($mp)['stage'] === 'confirmation' && $partSaid($mp) === 1, [$row($mp)['stage']]);
+
+// 0183's note item 6 (move 10369, "everything is action-triggered"): Confirm never waits on a schedule. A Done when naming a scheduled job
+// had its verify wait the job's whole period after Live (#13: 70 minutes for an hourly job); now the job is run at once (Dispatcher::wake)
+// and the verify starts on the event of its run recorded after Live.
+require_once $app . '/lib/Scheduler.php'; require_once $app . '/lib/Dispatcher.php'; Scheduler::ensure($pdo); Dispatcher::ensure($pdo);
+$sent = []; $jv = $mk('E2E flow r5: a Done when that names a scheduled job', 'implementation'); $zj = 'e2e-job-' . $jv . '.zip';
+$pdo->prepare("UPDATE control_gauge_tasks SET done_when = 'sales_tick runs each hour and records its lead scores', rel = ? WHERE id = ?")->execute([$zj, $jv]);
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at) VALUES (?, 'live', UTC_TIMESTAMP(), UTC_TIMESTAMP())")->execute([$zj]);
+GaugeTasks::advanceOne($pdo, $jv);
+QueueDispatch::record($pdo, $jv, 'system · ReleaseWatch', 'outcome', 'Release #902 synced and byte-checked by the site (https://github.com/degraffics/traverse-3way-sync/commit/abc): this task can close.', 'release');
+GaugeTasks::advanceOne($pdo, $jv); $w1 = TaskCall::onLive($pdo, $jv);
+$wk = $pdo->query("SELECT woken_at FROM " . Database::t('dispatch_state') . " WHERE job = 'sales_tick'")->fetchColumn();
+$t('flow r5', 'Confirm never waits on a schedule: the job its Done when names (sales_tick) is woken to run at once, the verify waits only for that run', (string) $row($jv)['stage'] === 'confirmation' && $callOf($jv, 'verify') === [] && $wk !== false && $wk !== null && str_contains($w1, 'sales_tick'), [$row($jv)['stage'], $w1, $wk]);
+$pdo->prepare('INSERT INTO ' . Database::t('job_runs') . " (job, started_at, finished_at, ok, note) VALUES ('sales_tick', UTC_TIMESTAMP(), UTC_TIMESTAMP(), 1, 'e2e')")->execute();
+$ws = TaskCall::waitSweep($pdo);
+$t('flow r5', '… its run recorded after Live is the event: the verify call starts on the drain\'s next read, not at the hour', count($callOf($jv, 'verify')) === 1 && $row($jv)['cleared_at'] === null, [$ws, $kinds()]);
+$pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'verifyjob:%' OR k LIKE 'verifyat:%'");
+
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
 echo "\ne2e chain: " . count(array_filter($steps)) . '/' . count($steps) . " steps pass, $fail check" . ($fail === 1 ? '' : 's') . " failed\n";
 exit($fail ? 1 : 0);

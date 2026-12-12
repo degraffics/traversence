@@ -1,0 +1,25 @@
+{
+ "title": "Parts and schedules: one part of a multi-release ticket going live keeps it at Building, and Confirm runs the job its Done when names at once",
+ "why": "Ticket #1126, release 5 (decisions/0183 §2, §8 and its note of 2026-12-12 (afternoon), item 6). The lessons of r3 and r4 first (§8): when r3 (release #577) and r4b (#580) of #1126 went live, the site moved the ticket to Confirmation, where its verify judged the parts still to come (moves 10414, 10417), because a release going live had no notion of a ticket's later releases. Jason, 2026-12-12 (move 10369): \"everything is action-triggered\": on live a verify whose Done when names a scheduled job waits its whole period after Live (70 minutes for an hourly job, #13) instead of having that job run at once.",
+ "ticket": 1126,
+ "more": "r6 of #1126: BEFORE's saved expectations and the AFTER audit on live, the ticket/agent/gate controls (move 10357), claims by section, check-in on the byte check and the stale-base refusal, Delayed's claim reason, code-only steps past a capacity wait, priority raised and lowered by code",
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "A release whose release.json says \"more\" (what the ticket's later releases still build) is one part of its ticket: the site keeps those words when it takes the zip (Releases), and when that part goes live the ticket stays at, or goes back to, Building with no release named and no verify call, said once on the ticket (\"One part is live: …\"). Its last part, sent without \"more\", takes it to Confirmation as before (GaugeTasks::advance, moreAfter).",
+   "source": "#1126 moves 10414, 10417 (r3) and the r4 handoff (r4b); decisions/0183 §2 (Done only on the AFTER pass), §8"
+  },
+  {
+   "what": "Confirm never waits on a schedule: a verify whose Done when names a scheduled job by its key (Scheduler::JOBS, e.g. sales_tick) has that job woken to run at once (Dispatcher::wake, its own safe run path; in measure mode until #1200's switch it runs at its next scheduled time) and starts on the event of its run recorded after Live (job_runs, read by the drain's waitSweep), not after the job's whole period. A heavy job isn't run on demand: the ticket waits on that named event, said on it.",
+   "source": "decisions/0183's note of 2026-12-12 (afternoon), item 6 (move 10369); its table 3 (Delayed: named event)"
+  }
+ ],
+ "data_reason": "",
+ "checks": {
+  "e2e": "tools/batch-tests/e2e_chain_test.php, new step 'flow r5' (4 cases, the lessons first). Live (Sync 2026-12-12 13:21 UTC, 0056b3a, release #580 in it): 30/31 steps, the 4 flow r5 checks fail. Build: 31/31.",
+  "prestage": "tools/page-audit/send.py (on main with this release): PRE-STAGE refuses a migration naming a table DataMove::GROUPS moves out of the main database (release #578's lesson, R34); tools/page-audit/test_send_prestage.py fails on the old send.py and passes on the new.",
+  "unchanged": "Every earlier step of the chain test passes the same on live and build."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes (the Work queue's own flow). This release itself says \"more\", but the Releases.php that keeps those words arrives with it, so on its own Live #1126 may move to Confirmation one last time: the build session sets it back to Building (as move 10417); from r6 on the part rule holds. Way back: Roll back (the previous copy of each file)."
+}
