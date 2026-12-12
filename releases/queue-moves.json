@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (222-261212090502)",
-   "id": 222,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 222-261212090502: done \u00b7 `revert.php` now locks the old password in the revert transaction, with a FAQ entry, and the existing behaviour test passes. The zip `fix-222-revert-reset.zip` is sent. PR #2291 is open and not yet merged because GitHub refused the merge as \"not mergeable\", so `land.py` has to land it. (cost $0.36) (limit seven_day allowed_warning 78%, resets 2026-12-16T01:00:00Z) \u00b7 fix-222-revert-reset.zip reached releases/inbox on main (595c4b130) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48955722956",
-    "role": "PM task call"
-   },
-   "n": 10307,
-   "at": "2026-12-12T09:08:26Z"
-  },
-  {
    "session": "PM task call (51-261212090502)",
    "id": 51,
    "record": {
@@ -4292,7 +4281,15 @@
    },
    "n": 10706,
    "at": "2026-12-12T19:46:27Z"
+  },
+  {
+   "session": "PM task call (1222-261212194513)",
+   "id": 1222,
+   "scope": "app/lib/FlowGuard.php",
+   "build_brief": "Cause: onOutcome() measures an apply call's cost against the flat median of done apply calls ($0.26), but an apply's cost grows with the files its ticket's scope names, so a large ticket (#237) trips at $0.59 with no misfire. Change in app/lib/FlowGuard.php only: (1) onOutcome: compute the call's norm as the median cost per scope file of done calls of its kind times this ticket's scope-file count (min 1), falling back to the flat median when the scope is empty or fewer than NORM_MIN calls have a file count; the trip text names files and per-file norm. (2) costNorm/ticketCost: same per-file scaling so ticketOver agrees. (3) Add a lift in the existing re-measure sweep: a guard:t:* call-cost pause is lifted when its call is within 2x the scaled norm, recording 'Guard rail lifted on #N: ...' on the ticket (this lifts #237 and records 'Escalation done: ...' on #1222, 0183 s7-8). guard_cost_x stays 2.0 (0183 s5; no Thresholds change). Test: the apply session adds a case to tools/guard-tests/test_kind_norms.php (a 4-file apply at $0.59 passes, a 1-file apply at $0.59 still trips). Follow-up: the same scaling for draft/collect kinds.",
+   "n": 10707,
+   "at": "2026-12-12T19:46:30Z"
   }
  ],
- "last_n": 10706
+ "last_n": 10707
 }
