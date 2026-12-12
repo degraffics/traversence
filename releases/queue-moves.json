@@ -2,17 +2,6 @@
  "moves": [
   {
    "id": 1205,
-   "record": {
-    "kind": "result",
-    "body": "Escalation done: cause found. Apply call 1200-261212125405 cost $2.90 because it built and landed the whole release (9 files: Dispatcher callAll, Scheduler's switch and Undo, scheduler_call.php, the admin button, FAQ, three test suites, 33+48+26 checks) and then ran out of turns before its RESULT line (move 10442); release #579 went live at 13:15 UTC and was byte-checked. No loop and no repeated failure: the cost follows the build's size, against a norm ($0.26) drawn from small done calls of mixed size. Nothing to rework on the call; #1200's next step is its verify. Lesson for the system: a cost norm per kind and build size (in #1126's r6 list).",
-    "role": "Escalation"
-   },
-   "session": "Escalation (session_01CXLi5iLnRYHc89CRznVmZt)",
-   "n": 10461,
-   "at": "2026-12-12T13:54:07Z"
-  },
-  {
-   "id": 1205,
    "withdraw": "Resolved (Escalation done, cause found): #1200's apply cost followed its build's size, not harm; the guard on #1200 lifts with this ticket's closing (decisions/0183 \u00a75).",
    "session": "Escalation (session_01CXLi5iLnRYHc89CRznVmZt)",
    "n": 10462,
@@ -4308,7 +4297,19 @@
    },
    "n": 10860,
    "at": "2026-12-12T20:09:22Z"
+  },
+  {
+   "session": "PM task call (367-261212200424)",
+   "id": 367,
+   "record": {
+    "kind": "end",
+    "body": "verify: part 3 shown, parts 1-2 not shown until the next nightly full pass after release 564",
+    "role": "PM task call",
+    "cost_usd": 0.3
+   },
+   "n": 10861,
+   "at": "2026-12-12T20:09:24Z"
   }
  ],
- "last_n": 10860
+ "last_n": 10861
 }
