@@ -3,14 +3,6 @@
   {
    "session": "PM task call (47-261211221506)",
    "id": 47,
-   "scope": "tools/order-tests/rulings-seed.php, tools/order-tests/m1-seed.php, tools/order-tests/m1b-seed.php, tools/order-tests/m1.php, tools/order-tests/m1.cjs, tools/order-tests/m1b.cjs, tools/order-tests/m1b.php, tools/order-tests/collect-balance.cjs, tools/order-tests/complete-owed.cjs, tools/order-tests/README.md",
-   "build_brief": "Tools-only ticket (no site file, no migration). Seeds leak rows from earlier runs into order counts, so the suites fail. rulings-seed.php: CREATE TABLE IF NOT EXISTS for order_files, order_vendor_bills, order_feedback (columns from live INSERTs in VendorBills.php, ClientOrders, ui), plus an information_schema-guarded ALTER helper (R34) for order_files.kind, order_vendor_bills.qb_account and the other live columns, orders.delivery/received_at, order_lines.ship_style; truncate the new tables. m1-seed.php: empty every order table first (each DELETE in try/catch, in the existing foreach). m1b-seed.php: same delete set. m1.php, m1.cjs, m1b.php, m1b.cjs, collect-balance.cjs, complete-owed.cjs: expected counts (15 orders; Needs us 10, Waiting 1, In production 1, Out the door 1; Money owed 5) already match the seeds, so no change unless a run differs; the apply session corrects any count that still differs. README.md: one index line. Tested by running every suite in tools/order-tests against the harness DB; all must pass. Draft's question (counts) answered: no OLD/NEW blocks for those six files. Follow-up: none.",
-   "n": 9688,
-   "at": "2026-12-11T22:16:08Z"
-  },
-  {
-   "session": "PM task call (47-261211221506)",
-   "id": 47,
    "record": {
     "kind": "files",
     "body": "tools/order-tests/*-seed.php, README.md and the suites",
@@ -4330,7 +4322,18 @@
    },
    "n": 10087,
    "at": "2026-12-12T04:46:28Z"
+  },
+  {
+   "session": "PM task call (222-261212044305)",
+   "id": 222,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 222-261212044305: failed \u00b7 rework built and its test passes, but send.py blocked it because the withdrawn #546 copy on origin/main still holds the same files, even with --allow-pending; nothing sent, no PR merged (cost $0.21) (limit five_hour allowed, resets 2026-12-12T09:20:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48932260370",
+    "role": "PM task call"
+   },
+   "n": 10088,
+   "at": "2026-12-12T04:46:34Z"
   }
  ],
- "last_n": 10087
+ "last_n": 10088
 }
