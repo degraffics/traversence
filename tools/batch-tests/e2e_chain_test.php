@@ -26,7 +26,8 @@
 //                Implementation on main 8 minutes after it was Done on live; the export was asked for hourly).
 //   Chain r13:   a verify starts on the event that makes its Done when visible: its release's byte check (#708), the next run of a
 //                recurring job its Done when names (#13); one that ran before is no failure and starts no rework; a release its own checks
-//                on staging withdrew starts its agent's rework at once, the checks' words its brief (#698, release #559).
+//                on staging withdrew starts its agent's rework at once, the checks' words its brief (#698, release #559); Done never closes
+//                a ticket whose latest verify failed, and one closed so is reopened at Confirmation with its Undo (#13, the CEO).
 //   Chain r12:   a failed verify the live release already met is answered by a test landed on main (#370, #372); send.py takes a rework
 //                past a withdrawn release (#222), a stage main's list hasn't caught up with (#367) and a mirror edited in place (#13).
 //   Publish r8b: a passing review recorded in a web request with no staff session (TaskCall::onRecord) publishes as the system, the
@@ -464,6 +465,29 @@ $pdo->prepare("INSERT INTO control_ticket_sessions (task_id, at, session, role, 
 $pdo->prepare('UPDATE control_gauge_tasks SET offered_at = NULL WHERE id = ?')->execute([$a10]);
 $sent = []; $dr10 = QueueDispatch::drain($pdo); $c10 = $callOf($a10, 'apply'); $b10 = (string) ($c10[0]['brief'] ?? '');
 $t('chain r13', '#698 now: the drain\'s apply on a ticket its release\'s checks sent back is that release\'s rework, with what they found', count($c10) === 1 && str_contains($b10, 'Each gauge') && str_contains($b10, 'withdrawn by its own checks on staging'), [$dr10, $kinds(), mb_substr($b10, 0, 300)]);
+$setFile([]);
+
+// (e) #13's close (the CEO, 2026-12-12): Done on its byte check and confirmed steps while its latest verify had failed (05:43-05:44 UTC)
+$a11 = $mk('E2E r13 #13: steps confirmed, its latest verify failed', 'implementation'); $setFile([$a11]);
+$z11 = 'spread-hourly-' . $a11 . '.zip';
+$pdo->prepare("UPDATE control_gauge_tasks SET rel = ?, done_when = ? WHERE id = ?")->execute([$z11, 'Every hourly job runs each hour', $a11]);
+$st11 = GaugeTasks::stepAdd($pdo, $a11, 'the Scheduler page', 'read the hourly minutes', 'no minute has more than 3 jobs', $pm);
+$pdo->prepare('UPDATE control_gauge_task_steps SET done_at = UTC_TIMESTAMP(), done_by = ? WHERE id = ?')->execute([$pm, $st11]);
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, created_at, updated_at, live_at) VALUES (?, 'live', UTC_TIMESTAMP(), UTC_TIMESTAMP(), UTC_TIMESTAMP() - INTERVAL 2 HOUR)")->execute([$z11]);
+$pdo->prepare("UPDATE control_gauge_tasks SET stage = 'confirmation', stage_at = UTC_TIMESTAMP() - INTERVAL 1 HOUR WHERE id = ?")->execute([$a11]);
+$vc11 = $a11 . '-' . gmdate('ymdHis'); $pdo->prepare('UPDATE control_gauge_tasks SET session = ? WHERE id = ?')->execute([TaskCall::AS_PREFIX . $vc11 . ')', $a11]);
+$pdo->prepare("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES (?, UTC_TIMESTAMP(), ?, 'project-manager', 'decision', ?)")->execute([$a11, $pm, 'Called a task session (verify, call ' . $vc11 . '): repository_dispatch pm-task; limits 30 turns, 20 minutes, $1.00 (decisions/0182 §2).']);
+$pdo->prepare("INSERT INTO control_ticket_sessions (task_id, at, session, role, kind, body) VALUES (?, UTC_TIMESTAMP(), ?, 'PM task call', 'outcome', ?)")->execute([$a11, TaskCall::AS_PREFIX . $vc11 . ')', 'Task call ' . $vc11 . ': failed · six hourly jobs show a last run 8-12 hours ago. (cost $0.17)']);
+$pdo->prepare("UPDATE control_gauge_tasks SET session = '' WHERE id = ?")->execute([$a11]);
+$byte($a11, 557);   // the byte check's record is the event that closed #13 (05:44 UTC), a minute after its verify failed
+GaugeTasks::advanceOne($pdo, $a11);
+$t('chain r13', '#13: Done never closes a ticket whose latest verify failed, though its release is byte-checked and its steps confirmed', $row($a11)['cleared_at'] === null, $row($a11)['done_how'] ?? null);
+// (f) #13 as live has it: closed that way at 05:44 UTC; the drain reopens it at Confirmation, with the reason and its Undo
+$pdo->prepare("UPDATE control_gauge_tasks SET cleared_at = UTC_TIMESTAMP() - INTERVAL 20 MINUTE, done_how = ? WHERE id = ?")->execute(['Done: ' . $z11 . ' is live, byte-checked, and every step is confirmed', $a11]);
+$sent = []; $dr11 = QueueDispatch::drain($pdo); $r11 = $row($a11);
+$st = $pdo->prepare("SELECT body FROM control_ticket_sessions WHERE task_id = ? AND kind = 'decision' AND body LIKE 'Reopened at Confirmation:%'"); $st->execute([$a11]); $why11 = (string) $st->fetchColumn();
+$t('chain r13', '#13 now: a proving ticket closed while its latest verify had failed is reopened at Confirmation, the reason and its Undo on its record, and its verify runs on its event', $r11['cleared_at'] === null && (string) $r11['stage'] === 'confirmation' && str_contains($why11, $vc11) && str_contains($why11, 'Undo') && (count($callOf($a11, 'verify')) === 1 || TaskCall::setting($pdo, 'verifyat:' . $a11) !== null), [$dr11, $r11['stage'], $r11['cleared_at'], $why11, $kinds()]);
+$t('chain r13', '… and its Undo puts that Done back', TaskCall::undoReopen($pdo, $a11) === '' && $row($a11)['cleared_at'] !== null);
 $setFile([]);
 
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";

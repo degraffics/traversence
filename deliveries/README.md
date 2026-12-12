@@ -6,7 +6,8 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
-| `chain-r13-1136.zip` | 1022749 Sync: 2026-12-12 05:44 UTC | pending |  | `app/lib/TaskCall.php` | #1136 r13: a verify waits for its byte check and a recurring run; a self-withdrawn release starts its rework; built on Sync: 2026-12-12 05:44 UTC Sent through git (releases/inbox). |
+| `chain-r13b-1136.zip` | 5d6a0e8 Sync: 2026-12-12 06:07 UTC | pending |  | `app/lib/GaugeTasks.php`, `app/lib/TaskCall.php` | #1136 r13b: Done never closes a ticket whose latest verify failed; #13 reopened at Confirmation; built on Sync: 2026-12-12 06:07 UTC Sent through git (releases/inbox). |
+| `chain-r13-1136.zip` | 1022749 Sync: 2026-12-12 05:44 UTC | live | Release #561 (byte-checked by the site, sync 5d6a0e8) |  | #1136 r13: a verify waits for its byte check and a recurring run; a self-withdrawn release starts its rework; built on Sync: 2026-12-12 05:44 UTC Sent through git (releases/inbox). |
 | `queue-truth-373.zip` | fbe2656 Sync: 2026-12-12 05:27 UTC | live | Release #560 (byte-checked by the site, sync 1022749) |  | Queue truth #373: Undo for approve, R3a Tier 5, data_reason exemption; built on Sync: 2026-12-12 Sent through git (releases/inbox). |
 | `gauges-last-good-698.zip` | fbe2656 Sync: 2026-12-12 05:27 UTC | withdrawn | withdrawn as Release #559 (per the release record, derived by verify) | `app/admin/control-console.php`, `app/lib/ControlGauges.php` | Control Board: last good gauges with age, failed read named, no 0% (#698). built on Sync: 2026-12-12 Sent through git (releases/inbox). |
 | `spread-hourly-13.zip` | fbe2656 Sync: 2026-12-12 05:27 UTC | live | 1022749 Sync: 2026-12-12 05:44 UTC |  | Spread the hourly jobs, built on Sync: 2026-12-12 Sent through git (releases/inbox). |
