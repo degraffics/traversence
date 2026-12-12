@@ -32,3 +32,12 @@ Built from the live copy (Sync 2026-12-12 03:00 UTC, `5c5b2e9`), sent as `chain-
   is the session manager's alarm.
 - A decision that reads only on one branch is lost on the other: put the read where every path meets (as r7 learned for the hold).
 - Not fixed here: the tick leaves a staged agent release that agentGate passes with no hold ('' = publish alone) where it is.
+
+## r11b (05:10 UTC)
+- Live at 04:55: apply calls on #10 and #13 (moves 10101, 10102); reworks for #222 (10081) and the failed verifies #372, #370 and #367 (10085-10087).
+- #373, #374, #379 were lifted at 05:05:02 and paused again at 05:05:06: `held()` read `deferredByProving` (the set's 2026-12-11 "not
+  paused: …" moves) right after the lift. r11b: `held()` never pauses a file-listed ticket on the set's account. The test missed it because
+  the bench had no other ticket under the set's words and no moves row: both are in 'chain r11' now.
+- Seen after r11, not fixed here: #222's rework was refused by send.py (the withdrawn #546 zip on main holds the same files; r7's lesson,
+  checkout.py returns no withdrawn release's claims); #367's rework was refused by send.py because main's export still read Confirmation;
+  #13's apply edited the mirror in place. Each is on its ticket's own records.

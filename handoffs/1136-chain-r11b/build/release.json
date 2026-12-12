@@ -1,0 +1,16 @@
+{
+ "title": "A proving ticket the set's file names is never paused again by the set's deferred review",
+ "ticket": 1136,
+ "why": "Ticket #1136, release 11b. r11 (chain-r11-1136.zip) lifted #373, #374 and #379 out of the proving set's review at 05:05:02 UTC on 2026-12-12 (live read: offered_at 05:05:02). At 05:05:06 they were under review again: QueueReview::held, with the review lifted, read deferredByProving, and the set's moves of 2026-12-11 had left them running for an exemption ('not paused: …'), so it paused them again in the same call and no apply started.",
+ "replaces": [],
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {"what": "held() never pauses a ticket releases/proving-set.json names on the proving set's account (deferredByProving, outsideProving). A review with other words still holds it.", "where": "app/lib/QueueReview.php (held)"}
+ ],
+ "checks": {
+  "e2e": "tools/batch-tests/e2e_chain_test.php 'chain r11': the set's 'not paused' move and a ticket outside the set still under review, as on live. Live + r11: 20/21, 2 checks fail (#373's apply and its re-pause). This build on r11: 21/21.",
+  "php": "php -l clean; nothing past PHP 8.0."
+ },
+ "notes": "Built on chain-r11-1136.zip's QueueReview.php. No FAQ entry. Confirm on live: within the drain's 10 minutes, apply calls on #373, #374 and #379."
+}

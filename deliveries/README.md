@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `chain-r11b-1136.zip` | 66b644b Sync: 2026-12-12 04:43 UTC | pending |  | `app/lib/QueueReview.php` | #1136 r11b, built on Sync 2026-12-12 04:43 UTC (66b644b, r11 live) Sent through git (releases/inbox). |
 | `chain-r11-1136.zip` | 5c5b2e9 Sync: 2026-12-12 03:00 UTC | pending |  | `app/lib/QueueDispatch.php`, `app/lib/QueueReview.php`, `app/lib/Releases.php`, `app/lib/TaskCall.php` | #1136 r11, built on Sync: 2026-12-12 03:00 UTC (5c5b2e9) Sent through git (releases/inbox). |
 | `export-on-move-1136-r10.zip` | a1b6560 Sync: 2026-12-12 02:35 UTC | pending |  | `app/lib/GaugeTasks.php` | built on the live copy with r9 Sent through git (releases/inbox). |
 | `publish-grant-1136-r9.zip` | 5704c24 Sync: 2026-12-12 01:51 UTC | live | a1b6560 Sync: 2026-12-12 02:35 UTC |  | built on the live copy with r8 Sent through git (releases/inbox). |
