@@ -30,3 +30,11 @@ Built from the live copy (Sync 2026-12-12 07:33 UTC, `609bc13`). Sent as `chain-
   and older real failures on other tickets filled them. Fix: it reads every open request, newest first, and answers at most 20 a run.
   #222's 07:10 check-out refusal ("still holds the claim") is now read as a held file too. e2e case added: live 24/25, build 25/25.
 - Learned: a sweep with a LIMIT over a backlog nobody clears must filter in SQL or read newest first, or it starves forever.
+
+## State at hand-off (09:43 UTC)
+- r15 live as release #567 (08:33), r15b as #568 (09:04), both byte-checked. The drain answered the help requests by code at 09:05, and
+  the apply calls started on their own: #222 (222-261212090502, release #569 Live 09:15) and #51 (51-261212090502, release #570 Live 09:27).
+  Their verify calls passed (#222 at 09:2x; #51 verify 48957872394), and both left the open queue (Done) by the 09:42 live read.
+- #379: its stale draft is being redrafted by batch (09:37); its apply follows the redraft's check.
+- Still on a real failure's help request: #10, #370 (evidence named no zip), #237 (drop check: Tier 4 Prior Ruling Check), #47 (2 lost
+  calls), #13 (escalated). #367 and #372 wait for their recurring runs (#372 15:27 UTC today).
