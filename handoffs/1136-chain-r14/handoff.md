@@ -28,3 +28,9 @@ Built from the live copy (Sync 2026-12-12 06:27 UTC, `982962c`; r13b live as rel
 - A move's own event re-reads the ticket, so state the move depends on (its release) must be cleared before the move, not after.
 - A wait that is said once a day hides the wait that replaced it. Say it again when the reason changes.
 - Suggest a change to decisions/0182: Done waits while a task call is working the ticket.
+
+## r14b (tools only, 07:20 UTC): send.py's check-out refused the calls r14 started
+- After r14 went live (release #563, 07:06), 10 calls started within 6 minutes. send.py's check-out (checkout.py `clashes`) then refused
+  #222 (222-261212070718) on its own earlier call's claim and #698 (698-261212070720) on its withdrawn #559's claim. Fix: `call_ticket`
+  (a claim taken by an earlier call of the same ticket never clashes) and `withdrawn_release` (zipcheck's release record). Tests in
+  `tools/page-audit/test_r14_claims.py`, run by the e2e step 'chain r14'.
