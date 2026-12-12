@@ -15,6 +15,11 @@
 //                no Unstick ticket for it; an Unstick ticket made for it is born under review (#1174-#1186), a proving ticket's own child
 //                is not (#1171); a call sent while pm-task.yml was off (#222, #224 at 22:35) is lost at 20 minutes, not 105, and its
 //                apply starts again; a call that recorded its start is not lost early.
+//   Review r7:   an agent's release held on staging for its reviews (Releases::agentGate, Jason's ruling #1014 move 6005; #1136 r7): the
+//                hold starts a release-review call (TaskCall::onReviewHold) acting as the Design reviewer and the named Tier 4 executive, once;
+//                its records are exactly the lines agentGate reads (Releases::agentReviews); a "changes" verdict starts the agent's rework (an
+//                apply call with the changes as its brief) when the review call ends; the resend carries the passed review and is reviewed
+//                only for what was asked (#534's fast path); a "tier 5" is held for the Founder, never decided by the call.
 // Staging, before-and-after and publish are the site's Releases page (files, zips, Piece 3's look); here their effect on the ticket
 // is what is driven: site_releases' state, as GaugeTasks::advanceOne reads it. Sync + byte-check is ReleaseWatch::check's own line.
 // Run: php tools/batch-tests/e2e_chain_test.php <root>/app   (resets lv_main; MariaDB; DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD)
@@ -195,6 +200,61 @@ $ins($s6, $asr, 'start', 'start');   // this one ran: its start came back
 $sent = []; $lines = QueueDispatch::lostCalls($pdo);
 $t('live r6', 'a call that never started is lost at 20 minutes (not 105) and its apply starts again', count($callOf($p6, 'apply')) === 1 && (string) $row($p6)['session'] !== $as6, [$lines, $kinds(), $row($p6)['session']]);
 $t('live r6', 'a call that recorded its start is not lost early', $callOf($s6, 'apply') === [] && (string) $row($s6)['session'] === $asr, [$lines, $row($s6)['session']]);
+$setFile([]);
+
+// ---------------------------------------------------------------- review r7: the held release's reviews are agents' calls (#1136 r7)
+require_once $app . '/lib/Releases.php';
+$pdo->exec('CREATE TABLE IF NOT EXISTS site_release_settings (k VARCHAR(40) NOT NULL PRIMARY KEY, v TEXT NOT NULL)');
+foreach (['log' => 'MEDIUMTEXT NULL', 'files' => 'MEDIUMTEXT NULL'] as $col => $def) if (!$pdo->query("SHOW COLUMNS FROM site_releases LIKE '$col'")->fetch()) $pdo->exec("ALTER TABLE site_releases ADD COLUMN $col $def");
+$has = fn (string $c, string $m) => method_exists($c, $m);
+$rv = GaugeTasks::add($pdo, 'area:records', 'E2E r7 an agent build held for its reviews (#222, release #546)', 'w', 's', $pm, 1);
+$setFile([$rv]);   // a proving ticket, as #222 is (releases/proving-set.json)
+$pdo->prepare("UPDATE control_gauge_tasks SET review_at = NULL, review_why = '' WHERE id = ?")->execute([$rv]);
+$zip7 = 'r7-' . $rv . '.zip';
+$pdo->prepare("UPDATE control_gauge_tasks SET session = '', owner = ?, goal = 'g', done_when = 'd', in_scope = 'app/lib/Foo.php', build_brief = 'Set A.', stage = 'implementation', rel = ? WHERE id = ?")->execute([$pm, $zip7, $rv]);
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, at) VALUES (?, 'staging', UTC_TIMESTAMP())")->execute([$zip7]); $rid7 = (int) $pdo->lastInsertId();
+$pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?), (?, ?)')->execute(['ticket:' . $rid7, (string) $rv, 'wqticket:' . $rid7, (string) $rv]);
+$d7 = ['rid' => $rid7, 'ticket' => $rv, 'zip' => $zip7, 'area' => 'privacy', 'visitor' => ['/faq.php (guest, desktop)'], 'due' => ['design' => 'Design reviewer', 'exec' => 'CIO'], 'resend' => null];
+$src = (string) @file_get_contents($app . '/lib/Releases.php');
+$sent = []; $w7 = $has('TaskCall', 'onReviewHold') ? TaskCall::onReviewHold($pdo, $d7) : 'no TaskCall::onReviewHold';
+$rc = $callOf($rv, 'release-review'); $brief = (string) ($rc[0]['brief'] ?? '');
+$t('review r7', 'the hold is the event: Releases::agentHold starts the review calls (TaskCall::onReviewHold), and the agent\'s Tier 4 wait is held for them, not sent to a person', str_contains($src, 'TaskCall::onReviewHold') && str_contains($src, "str_starts_with(\$why4, 'Held: it ')"));
+$t('review r7', 'one release-review call starts for the reviews due, acting as the Design reviewer and the named executive (CIO)', count($rc) === 1 && str_contains($brief, 'Design review of release #' . $rid7 . ': pass|changes') && str_contains($brief, 'Tier 4 review of release #' . $rid7 . ': pass|changes|tier 5') && str_contains($brief, '--role design-reviewer') && str_contains($brief, '--role "CIO"') && str_contains($brief, '1280') && str_contains($brief, '390'), [$w7, $kinds()]);
+$sent = []; if ($has('TaskCall', 'onReviewHold')) TaskCall::onReviewHold($pdo, $d7);
+$t('review r7', 'the hold seen again (the tick) starts no second call while it runs', $callOf($rv, 'release-review') === [], $kinds());
+$as7 = TaskCall::AS_PREFIX . (string) ($rc[0]['call'] ?? 'none') . ')';
+$mv(['session' => $as7, 'id' => $rv, 'record' => ['kind' => 'decision', 'role' => 'CIO', 'body' => 'Tier 4 review of release #' . $rid7 . ': pass — Prior Ruling Check: decisions/0012 kept']]);
+$mv(['session' => $as7, 'id' => $rv, 'record' => ['kind' => 'decision', 'role' => 'design-reviewer', 'body' => 'Design review of release #' . $rid7 . ': changes — the FAQ entry names a button that does not exist; say only "a new password"']]);
+$ar = Releases::agentReviews($pdo, $rid7, $rv, 'privacy', ['app/lib/Foo.php']);
+$t('review r7', 'its records are exactly what agentGate reads: the CIO\'s pass counts, the Design reviewer\'s changes send it back', $ar['exec'] === true && str_contains((string) $ar['changes'], 'the Design reviewer asked for changes'), $ar);
+// Releases::agentBack's effect, as on the site: withdrawn, the PM's record, the carry and the rework
+$what7 = (string) $ar['changes'];
+$pdo->prepare("UPDATE site_releases SET state = 'withdrawn' WHERE id = ?")->execute([$rid7]);
+QueueDispatch::record($pdo, $rv, $pm, 'decision', 'Release #' . $rid7 . ' withdrawn: ' . $what7 . '. Back to the agent: a fixed build answers it (A7).', 'project-manager');
+$sent = []; $w7 = $has('TaskCall', 'onReviewChanges') ? TaskCall::onReviewChanges($pdo, $rv, $rid7, $zip7, $what7, ['exec' => ['by' => $as7, 'role' => 'CIO', 'words' => 'Prior Ruling Check: decisions/0012 kept', 'at' => '']], ['app/lib/Foo.php']) : 'no TaskCall::onReviewChanges';
+$t('review r7', 'while the review call runs, the rework waits for it (one call on a ticket at a time)', $callOf($rv, 'apply') === [], [$w7, $kinds()]);
+if ($rc) $end($rv, $rc[0], 'done', 'Design: changes; CIO: pass');
+$ra = $callOf($rv, 'apply'); $rb = (string) ($ra[0]['brief'] ?? '');
+$t('review r7', '"changes" → the agent\'s rework: back to Building and an apply call whose brief is the changes asked, resent with "replaces"', count($ra) === 1 && (string) $row($rv)['stage'] === 'building' && str_contains($rb, 'button that does not exist') && str_contains($rb, '"replaces": ["' . $zip7 . '"]'), [$w7, $kinds(), $row($rv)['stage'], TaskCall::start($pdo, $rv, 'apply')]);
+if ($ra) $end($rv, $ra[0], 'done', 'resent');
+$zip8 = 'r7b-' . $rv . '.zip';
+$pdo->prepare("INSERT INTO site_releases (zip_name, state, at) VALUES (?, 'staging', UTC_TIMESTAMP())")->execute([$zip8]); $rid8 = (int) $pdo->lastInsertId();
+$pdo->prepare('REPLACE INTO site_release_settings (k, v) VALUES (?, ?), (?, ?)')->execute(['ticket:' . $rid8, (string) $rv, 'wqticket:' . $rid8, (string) $rv]);
+$ar8 = Releases::agentReviews($pdo, $rid8, $rv, 'privacy', ['app/lib/Foo.php']);
+$c8 = $has('Releases', 'carried') ? Releases::carried($pdo, $rid8, ['app/lib/Foo.php']) : null;
+$t('review r7', 'the resend carries the CIO\'s pass (same ticket, no new file): only the Design review is due again', $ar8['exec'] === true && $ar8['design'] === false && $c8 !== null && (int) $c8['rid'] === $rid7, [$ar8, $c8]);
+$sent = []; $d8 = ['rid' => $rid8, 'ticket' => $rv, 'zip' => $zip8, 'area' => 'privacy', 'visitor' => ['/faq.php (guest, desktop)'], 'due' => ['design' => 'Design reviewer'], 'resend' => ['rid' => $rid7, 'zip' => $zip7, 'asked' => $what7]];
+$pdo->prepare("UPDATE control_gauge_tasks SET session = '' WHERE id = ?")->execute([$rv]);
+$w8 = $has('TaskCall', 'onReviewHold') ? TaskCall::onReviewHold($pdo, $d8) : 'no TaskCall::onReviewHold'; $r8 = $callOf($rv, 'release-review'); $b8 = (string) ($r8[0]['brief'] ?? '');
+$t('review r7', 'its review call reviews only what was asked (#534\'s resend fast path): the Design reviewer alone, against the earlier zip', count($r8) === 1 && str_contains($b8, 'Review only that') && str_contains($b8, 'Design review of release #' . $rid8) && !str_contains($b8, 'Tier 4 review of release #' . $rid8), [$w8, $kinds()]);
+$as8 = TaskCall::AS_PREFIX . (string) ($r8[0]['call'] ?? 'none') . ')';
+$mv(['session' => $as8, 'id' => $rv, 'record' => ['kind' => 'decision', 'role' => 'design-reviewer', 'body' => 'Design review of release #' . $rid8 . ': pass — the FAQ entry now says only what the page does']]);
+$ar8 = Releases::agentReviews($pdo, $rid8, $rv, 'privacy', ['app/lib/Foo.php']);
+$t('review r7', 'both reviews pass on the resend: nothing holds it (it publishes by itself)', $ar8['design'] === true && $ar8['exec'] === true && $ar8['changes'] === '', $ar8);
+if ($r8) $end($rv, $r8[0], 'done', 'Design: pass');
+$mv(['session' => $as8, 'id' => $rv, 'record' => ['kind' => 'decision', 'role' => 'CIO', 'body' => 'Tier 4 review of release #' . ($rid8 + 50) . ': tier 5 — it sets a new retention rule no decision states']]);
+$ar9 = Releases::agentReviews($pdo, $rid8 + 50, $rv, 'privacy', ['app/lib/Foo.php', 'app/lib/New.php']);
+$t('review r7', '"tier 5" is never decided by the call: held for the Founder\'s ruling (the CEO\'s Decision Brief), no pass', $ar9['exec'] === false && (string) ($ar9['ruling'] ?? '') !== '', $ar9);
 $setFile([]);
 
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
