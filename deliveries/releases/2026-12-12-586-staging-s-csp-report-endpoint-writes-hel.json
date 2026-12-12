@@ -1,0 +1,39 @@
+{
+    "id": 586,
+    "title": "Staging's CSP report endpoint writes Held only behind the viewing password (#237, S25)",
+    "why": "Ticket #237 (wave3-live-check-2026-12-03.md s25): /api/stg-csp.php skips Staging::guard() and wrote CSP reports into staging's held ledger (decisions/0165 §1) for anyone who POSTed to it, so a launch-gate review of Held could be polluted. Applied as written from batch msgbatch_01FAazL4txHWkXRcVqpUJWaC (draft-237, ticket record #6589).",
+    "proposals": "",
+    "zip": "stg-csp-gate-237.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Staging.php": {
+            "sha": "bbcb70185633b7746c27e7bf5e9cf16b03c84f5c9be190db2c9120a9ba06822a",
+            "size": 16166,
+            "live_was": "94a9bebd3e1e5e8a44397611120199d322713c6ea7d974f8e0cd9db4af03e60b"
+        },
+        "website/api/stg-csp.php": {
+            "sha": "8adc57c5005977b4a033bf15d1393e5d9819bbd29124b29bf2b91a62054a34aa",
+            "size": 1491,
+            "live_was": "80bd86ba8986ada9c5a58d57bb881fe3de149a28649dd1effcbd6c577e556cf7"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-12T17:41:20+00:00",
+            "by": 0,
+            "msg": "Uploaded stg-csp-gate-237.zip: 2 files."
+        }
+    ]
+}
