@@ -4,17 +4,6 @@
    "session": "PM task call (1181-261212001243)",
    "id": 1181,
    "record": {
-    "kind": "decision",
-    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 1 answer: already set: G23 is live (handoffs/2026-12-10-help-g23-g26-g30-g13.md: #994, release #520 taskcall-g23-628.zip, app/lib/TaskCall.php, identical in Sync 5b6f55c); #994's last move 9743 is a failed live read (machinery), not a verdict on G23. No file to change; the PM re-runs #994's Confirmation check (decisions/0182 \u00a72.5) and moves it on the evidence. R5 link: already set by Jason's ruling 2026-12-10, #628 move 1990 (3). Decides: PM.",
-    "role": "PM task call"
-   },
-   "n": 9941,
-   "at": "2026-12-12T00:13:56Z"
-  },
-  {
-   "session": "PM task call (1181-261212001243)",
-   "id": 1181,
-   "record": {
     "kind": "result",
     "body": "answer recorded; no files touched",
     "role": "PM task call"
@@ -4410,7 +4399,18 @@
    "done_when": "A load batch the site answers 502, 503 or 504 is retried after a pause and resent, never failing the whole task: shown by workers/crawler/tests/test_load_retry.py on main, and Railway's crawler service (traversence) running a deploy of main that holds it",
    "n": 10340,
    "at": "2026-12-12T10:38:25Z"
+  },
+  {
+   "session": "PM task call (10-261212071225)",
+   "id": 10,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 10-261212071225: done \u00b7 The batch retry after a 503 was already on main, so I added the \"done\" marker to it. `tests/test_load_retry.py`, `test_load_batches.py` and `test_site_call.py` pass. The change is committed on pm-task-10-261212071225. (cost $0.12) (limit seven_day allowed_warning 77%, resets 2026-12-16T01:00:00Z) \u00b7 re-posted by the escalation session (session_01CXLi5m8zbVSPWLPmW1MHCT) after its branch landed on main through PR #2294: the job's land had lost three pushes to main ('main kept moving'), fixed in land.py \u00b7 landed on main with no site release (258ceb115df1dd073f7127d7b3e35f6f5c57f32f) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/48945679078",
+    "role": "PM task call"
+   },
+   "n": 10341,
+   "at": "2026-12-12T10:38:37Z"
   }
  ],
- "last_n": 10340
+ "last_n": 10341
 }
