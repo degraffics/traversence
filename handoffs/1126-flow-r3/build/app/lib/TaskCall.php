@@ -79,6 +79,8 @@ final class TaskCall
     public const EVENT = 'pm-task';
     /** A task call's name on its records and in the ticket's session column. */
     public const AS_PREFIX = 'PM task call (';
+    /** The most client_payload properties GitHub's repository_dispatch takes (#1126: #1200's call was refused at 12). */
+    public const PAYLOAD_MAX = 10;
     /** Off only by the switch (System Configuration → Switches); it runs unless turned off or killed, as audit_clock does. */
     public const SWITCH = 'pm_task_calls';
     /** The rule a failed call's incident is filed under (QueueDispatch::incident takes a decision's number). */
@@ -1071,9 +1073,14 @@ final class TaskCall
         // a verify call reads the live site in its job, read-only, as the test Executive (decisions/0182's note, Jason 2026-12-04): live-read.mjs
         // 'verify', the queue export with the Alarms, Scheduled tasks, Thresholds and Switches pages (#628: 'queue' alone showed #367's verify
         // no alarm or nightly run, and #744's no scheduler or Thresholds)
-        $payload = ['ticket' => $id, 'kind' => $kind, 'read' => $kind === 'verify' ? 'verify' : (in_array($kind, self::DESIGN_KINDS, true) ? 'design' : ''), 'call' => $call, 'as' => $as, 'brief' => $brief, 'max_turns' => $turns, 'minutes' => $mins, 'max_usd' => $usd];
+        $payload = ['ticket' => $id, 'kind' => $kind, 'read' => $kind === 'verify' ? 'verify' : (in_array($kind, self::DESIGN_KINDS, true) ? 'design' : ''), 'call' => $call, 'as' => $as, 'brief' => $brief, 'max_turns' => $turns, 'minutes' => $mins];
         if ($critical) $payload['critical'] = true;   // #1126: pm-task.yml's proving-set gate runs a Critical ticket's call
         if ($mx) { $payload['model'] = (string) $mx[0]; $payload['effort'] = (string) $mx[1]; }   // #1126: the kind's model and effort (UsageMeter::modelFor); pm-task.yml passes them on
+        // #1126: GitHub takes at most 10 client_payload properties (it refused #1200's Critical call, "12 were supplied"; with model and effort
+        // every call carried 11). max_usd is read by nothing in pm-task.yml (the limit stays on the call's record), so it isn't sent; an empty
+        // 'read' isn't either, and when still over, 'read' goes: pm-task.yml reads it only in a verify, where 'verify' is its default.
+        if (($payload['read'] ?? '') === '') unset($payload['read']);
+        if (count($payload) > self::PAYLOAD_MAX) unset($payload['read']);
         if (self::$sender !== null) return (string) (self::$sender)(self::EVENT, $payload);
         require_once __DIR__ . '/AuditClock.php';
         return AuditClock::askGitHub(self::EVENT, $payload);

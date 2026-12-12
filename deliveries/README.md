@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `flow-r3-1126.zip` | 5b7e92f Sync: 2026-12-12 12:24 UTC | pending |  | `app/admin/sections.php`, `app/lib/AiClient.php`, `app/lib/ApiBalance.php`, `app/lib/BatchRun.php`, `app/lib/FlowGuard.php` … | #1126 r3: the API balance, the floor, earmarks, FlowGuard; built on Sync: 2026-12-12 12:24 UTC (5b7e92f) Sent through git (releases/inbox). |
 | `critical-now-b-1126.zip` | 205e07a Sync: 2026-12-12 12:07 UTC | pending |  | `app/lib/TaskCall.php` | #1126: a task call's dispatch fits GitHub's 10 properties (#1200's critical call was refused at 12); built on Sync: 2026-12-12 12:07 UTC Sent through git (releases/inbox). |
 | `critical-now-1126.zip` | a41d069 Sync: 2026-12-12 11:55 UTC | live | Release #575 (byte-checked by the site, sync 205e07a) |  | #1126: a ticket entering Critical is taken by the PM and its first call starts at once; built on Sync: 2026-12-12 11:55 UTC Sent through git (releases/inbox). |
 | `flow-r2-1126.zip` | 47ad8f3 Sync: 2026-12-12 11:46 UTC | live | Release #574 (byte-checked by the site, sync a41d069) |  | #1126 r2: the backlog clean, the stall said on its ticket, the switch; rebuilt on #379's Releases.php::can (release #573); built on Sync: 2026-12-12 11:46 UTC Sent through git (releases/inbox). |
