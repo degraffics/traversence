@@ -255,6 +255,10 @@ if ($r8) $end($rv, $r8[0], 'done', 'Design: pass');
 $mv(['session' => $as8, 'id' => $rv, 'record' => ['kind' => 'decision', 'role' => 'CIO', 'body' => 'Tier 4 review of release #' . ($rid8 + 50) . ': tier 5 — it sets a new retention rule no decision states']]);
 $ar9 = Releases::agentReviews($pdo, $rid8 + 50, $rv, 'privacy', ['app/lib/Foo.php', 'app/lib/New.php']);
 $t('review r7', '"tier 5" is never decided by the call: held for the Founder\'s ruling (the CEO\'s Decision Brief), no pass', $ar9['exec'] === false && (string) ($ar9['ruling'] ?? '') !== '', $ar9);
+$asks = fn (string $w) => $has('Releases', 'agentWaitAsksFounder') ? Releases::agentWaitAsksFounder($w) : true;   // live: every such wait went to sendForReview (an email)
+$t4w = 'task #' . $rv . '\'s build: Held: it touches privacy, so it waits for the CIO\'s Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #' . $rv;
+$t5w = 'task #' . $rv . '\'s build: the CIO\'s Tier 4 review found it needs a Founder ruling (Tier 5): a Decision Brief in the Work queue.';
+$t('review r7', 'a Design or Tier 4 hold notifies no one (#546 emailed Jason at 00:34 UTC for a CIO review); only a Tier 5 hold goes to the Founder', !$asks($t4w) && !$asks(Releases::AGENT_HOLD . ' ' . $t4w) && !$asks('task #1\'s build hasn\'t been passed by the release check') && $asks($t5w) && str_contains($src, 'if (!self::agentWaitAsksFounder($why))'));
 $setFile([]);
 
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
