@@ -1,12 +1,12 @@
 {
- "at": "2026-12-12T20:45:38.543Z",
+ "at": "2026-12-12T20:50:48.613Z",
  "ready_to_run": [
   {
    "id": 1216,
    "what": "Alarm: Bluehost stays down",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T19:45:05Z",
+   "offered_utc": "2026-12-12T20:50:23Z",
    "at_utc": "2026-12-12T16:35:02Z"
   },
   {
@@ -12434,7 +12434,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T19:45:05Z",
+   "offered_utc": "2026-12-12T20:50:23Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -12584,12 +12584,12 @@
    "why": "Tripped on #237: a apply call cost $0.59, more than 2× its kind's norm of $0.26 a done call (call 237-261212173757). Only that ticket is paused; nothing else stops (decisions/0183 §5). Find the cause and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7); closing this ticket lifts the pause.",
    "source": "The system: a guard rail (guard:t:237, decisions/0183 §5)",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "guard-scope-norm-1222.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Cause: onOutcome() measures an apply call's cost against the flat median of done apply calls ($0.26), but an apply's cost grows with the files its ticket's scope names, so a large ticket (#237) trips at $0.59 with no misfire. Change in app/lib/FlowGuard.php only: (1) onOutcome: compute the call's norm as the median cost per scope file of done calls of its kind times this ticket's scope-file count (min 1), falling back to the flat median when the scope is empty or fewer than NORM_MIN calls have a file count; the trip text names files and per-file norm. (2) costNorm/ticketCost: same per-file scaling so ticketOver agrees. (3) Add a lift in the existing re-measure sweep: a guard:t:* call-cost pause is lifted when its call is within 2x the scaled norm, recording 'Guard rail lifted on #N: ...' on the ticket (this lifts #237 and records 'Escalation done: ...' on #1222, 0183 s7-8). guard_cost_x stays 2.0 (0183 s5; no Thresholds change). Test: the apply session adds a case to tools/guard-tests/test_kind_norms.php (a 4-file apply at $0.59 passes, a 1-file apply at $0.59 still trips). Follow-up: the same scaling for draft/collect kinds.",
-   "session": "PM task call (1222-261212204504)",
+   "session": "",
    "returned": "Returned to the queue Dec 12, 19:47 UTC: PM task call (1222-261212194513) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -12712,9 +12712,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1233-261212204511)",
-   "returned": "Returned to the queue Dec 12, 20:42 UTC: PM task call (1233-261212204005) was silent on it.",
+   "build_brief": "Cause: call 1126-261212192742 built r5 (.92), then send.py refused it: the claim on its files was held by session '#1126 r9', which is the same ticket but not named like a call, so checkout.clashes/zipcheck (call_ticket matches only '<id>-<12 digits>') read it as another's; TaskCall::held() already treats a claim whose why starts '#<id> ' as own at start, so the two checks disagree. Tools-only fix, no site file (the site's held() is right).\ncheckout.py::call_ticket: also read a session named '#<id> …' (e.g. '#1126 r9') as that ticket's.\ncheckout.py::clashes: a claim whose 'why' starts '#<id> ' of the caller's ticket is the ticket's own, as held() does.\nzipcheck.py (line ~267 same-ticket compare): use the same reading so the zip check and check-out agree.\nTest: test_checkout.py adds a case: call '1126-261212192742' vs a claim by session '#1126 r9' on the same path is no clash; a '#1127 r1' claim still clashes; run test_checkout.py and test_checkout_hooks.py. Follow-up: the cost is already machinery's (r15 not counted); FlowGuard counting a send-blocked call's cost toward guard:t is left out, recorded as a check (0183 §8) once this lands.",
+   "session": "PM task call (1233-261212205028)",
+   "returned": "Returned to the queue Dec 12, 20:47 UTC: PM task call (1233-261212204511) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -12724,6 +12724,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-12T20:42:58Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -13289,6 +13291,11 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 1233,
+    "type": "",
+    "why": "Draft check: questions — It asks 1 question(s): None blocking. test_checkout.py needs the new case (clash vs '#1126 r9' is none; '#1127 r1' clashes); the applying session writes it."
+   },
+   {
     "ticket": 1240,
     "type": "",
     "why": "Draft check: redraft — Its PLAN assumes code it was not given: Database::t (app/lib/Database.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draft-gu…"
@@ -13382,16 +13389,23 @@
     "ticket": 379,
     "type": "",
     "why": "Draft check: stale (at apply) — task call 379-261212070728: draft is stale: app/lib/Releases.php live fingerprint d78812915c5e3ec2 ≠ draft's 6ec4da66068da58e; nothing written or sent (no PR), needs a…"
-   },
-   {
-    "ticket": 374,
-    "type": "",
-    "why": "Draft check: stale — The ticket is no longer open at Building (stage implementation)."
    }
   ],
   "untyped": {
-   "count": 512,
+   "count": 514,
    "last_day": [
+    {
+     "record": 18491,
+     "ticket": 1233,
+     "kind": "decision",
+     "words": "Draft check: questions — It asks 1 question(s): None blocking. test_checkout.py needs the new case (clash vs '#1126 r9'…"
+    },
+    {
+     "record": 18486,
+     "ticket": 1233,
+     "kind": "incident",
+     "words": "R6: PM task call (1233-261212204511) · task #1233 · 2026-12-12 20:47 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 18472,
      "ticket": 1222,
@@ -13499,18 +13513,6 @@
      "ticket": 1226,
      "kind": "incident",
      "words": "R6: PM task call (1226-261212195913) · task #1226 · 2026-12-12 20:01 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18290,
-     "ticket": 1226,
-     "kind": "incident",
-     "words": "0182: ticket #1226 · task #1226 · 2026-12-12 20:00 UTC · A fetched batch answer (Dec 12, 19:54 UTC) not applied: no fil…"
-    },
-    {
-     "record": 18283,
-     "ticket": 1215,
-     "kind": "decision",
-     "words": "Draft check: questions — FILES names no file with its fingerprint"
     }
    ]
   },
@@ -13540,13 +13542,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8638,
+   "agent": 8653,
    "escalation": 108,
    "substitution": 628,
    "person": 322,
    "governance": 146
   },
-  "agent_share": 0.921,
+  "agent_share": 0.922,
   "days": [
    {
     "day": "2026-11-29",
@@ -13654,7 +13656,7 @@
    },
    {
     "day": "2026-12-12",
-    "agent": 1467,
+    "agent": 1482,
     "escalation": 11,
     "substitution": 91,
     "person": 48,
@@ -13752,7 +13754,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 8044,
+    "agent": 8059,
     "escalation": 51,
     "substitution": 443,
     "person": 158,
@@ -14333,7 +14335,7 @@
    {
     "day": "2026-12-12",
     "role": "Project Manager",
-    "agent": 1236,
+    "agent": 1251,
     "escalation": 5,
     "substitution": 72,
     "person": 43,
