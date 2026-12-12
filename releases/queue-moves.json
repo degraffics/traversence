@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (370-261212070721)",
-   "id": 370,
-   "record": {
-    "kind": "start",
-    "body": "rework: reading live mirror",
-    "role": "PM task call"
-   },
-   "n": 10213,
-   "at": "2026-12-12T07:08:33Z"
-  },
-  {
    "session": "PM task call (698-261212070720)",
    "id": 698,
    "record": {
@@ -4352,7 +4341,18 @@
    "build_brief": "Left in 0183 under r5 (r1-r4 live); grouping thinking-only calls and a group counter stay out (running caps removed, #1014; follow-up 'Suggest a change to 0183').\nReleases::fromUpload,checks: PRE-STAGE re-reads each file's newest live copy and refuses a zip file whose base differs, naming the file; checks scope against the ticket's scope. (Draft Q2: it lives in fromUpload, the site side of send; the base is the file's fingerprint in the zip's release.json, as 0183 l.120 'PRE-STAGE re-reads the newest live copy'.)\nBeforeAfter::begin,advance: BEFORE saves expectations in a site_release_settings key 'baexp:<id>' (no new table, as 'wqticket:<id>' does); AFTER on live compares to it and only that pass lets Done be set.\nUsageMeter::capacityWhy: uses its $kind: code-only steps (byte check, tools-only apply, no Claude call) return '' when plan usage is out; TaskCall::start passes the kind and only Delays kinds in TaskCall::KINDS (all Claude calls). (Q1: code-only = steps not in KINDS, per 0183 \u00a78 'Work never stops for usage'.)\nTaskCall::held + Checkouts::now: match claims by section (path::function from the claim's 'functions') as well as by path, so two sessions in one file's different functions don't block each other. (Q4: format is the existing claims' 'functions' list in releases/checkouts.json, written by checkout.py.)\nReleaseWatch::check: on the byte-check pass, return the release's claims (check-in) and re-claim for a rework.\nTests: apply session adds the chain-test cases 'flow r5' in e2e_chain_test.php (fail on old code, pass on build) plus a stale-base case; follow-up: checkout.py section keys and send.py side if the tools need change.",
    "n": 10612,
    "at": "2026-12-12T19:26:40Z"
+  },
+  {
+   "session": "PM task call (1126-261212192519)",
+   "id": 1126,
+   "record": {
+    "kind": "files",
+    "body": "Releases.php, BeforeAfter.php, UsageMeter.php, TaskCall.php, Checkouts.php, ReleaseWatch.php",
+    "role": "PM task call"
+   },
+   "n": 10613,
+   "at": "2026-12-12T19:26:42Z"
   }
  ],
- "last_n": 10612
+ "last_n": 10613
 }
