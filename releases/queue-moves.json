@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "id": 10,
-   "record": {
-    "kind": "result",
-    "role": "session",
-    "body": "Escalation done: r14 (release #563, live 07:06 UTC): #10's workers/ landing (13e9dd0, 04:57) is now read as its evidence (GaugeTasks::namesTooling): Confirmation and its verify call"
-   },
-   "session": "Session (session_01CXLi5geAeamVDDJjL6sNSF)",
-   "n": 10202,
-   "at": "2026-12-12T07:07:06Z"
-  },
-  {
    "id": 222,
    "record": {
     "kind": "result",
@@ -4356,7 +4345,18 @@
    "build_brief": "Scope = what 0183 still marks Building under r5; r1-r4 are live (flow r1-r4 steps, FlowGuard, ApiBalance, AiClient cache_read_input_tokens, FlowMeasures). Grouping/batching thinking-only calls is left out (no ruling in 0183: a follow-up 'Suggest a change to 0183'); the earlier draft's questions are answered so: no 0183 change exists, and no group counter is built, since the running caps stay removed (#1014).\nReleases::checks,stage,onStaging: PRE-STAGE gate at send (stale-base refusal: a zip file whose base differs from the live copy is refused with the file named; scope check against the ticket's scope), BEFORE saves its expectations on the release record, AFTER on live compares to them and only that pass lets Done be set.\nUsageMeter::capacityWhy,held + TaskCall::start,delay: capacityWhy takes the call kind; when plan usage is out/held, code-only kinds (verify by byte check, apply of tools-only tickets, no Claude call) continue and only Claude-calling kinds are Delayed.\nCheckouts + QueueDispatch: claims by section (file claim keyed path+section, not whole file); check-in by ReleaseWatch on the byte check (release-live), the 12 h lapse kept.\nReleaseWatch: on byte-check pass returns the claims and records the check-in.\nTest: apply session adds tools/batch-tests cases 'flow r5' in e2e_chain_test.php that fail on old code: stale-base zip refused at PRE-STAGE; AFTER mismatch keeps Done unset; two sections of one file claimed by two tickets; a held-usage verify (code-only) still starts while an apply is Delayed.",
    "n": 10601,
    "at": "2026-12-12T19:22:23Z"
+  },
+  {
+   "session": "PM task call (1126-261212192020)",
+   "id": 1126,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/Releases.php, UsageMeter.php, TaskCall.php, Checkouts.php, QueueDispatch.php, ReleaseWatch.php",
+    "role": "PM task call"
+   },
+   "n": 10602,
+   "at": "2026-12-12T19:22:25Z"
   }
  ],
- "last_n": 10601
+ "last_n": 10602
 }
