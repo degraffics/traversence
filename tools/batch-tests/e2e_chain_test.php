@@ -811,6 +811,91 @@ $sent = []; $mv(['session' => 'Session (CEO E2E)', 'id' => $c4, 'level' => 'urge
 $t('critical now', 'an Urgent ticket outside the proving set still gets no call (only Critical passes it)', $callOf($c4, 'scope') === [] && (str_starts_with($w4, 'outside the proving set') || str_starts_with($w4, 'under review (Proving set')), [$w4, $kinds()]);
 $setFile([]);
 
+// ---------------------------------------------------------------- flow r3: the real API balance and guard rails on harm (#1126 r3; decisions/0183 §4.2-4.4, §5)
+// Jason's ruling (move 10332): "We watch our money/spend and ensure we are profitable and not spending money we dont have or earmarked for something
+// else", and guard rails "to keep overspending or out of bounds processes or routines from causing our system/platform harm". Before r3 the site knew no
+// balance (#1126 move 10353): nothing stopped at a floor, allocations were never set against real money, and a loop, a repeated failure or a call
+// costing far past its kind's norm ran on until a person saw it. Here: the Founder's console reading by migration, less the spend logged since
+// (promotional first, until it expires); the $2 floor stops the site's AI and batches with the reason; allocations over the balance open a ticket in
+// the CFO's lane; a runaway loop, a repeated failure and a cost past 2× the norm each pause only the offender, open a ticket in the COO's lane, and
+// lift when it closes. Nothing goes to the Founder (move 10368).
+$hasBal = class_exists('ApiBalance') || is_file($app . '/lib/ApiBalance.php'); $hasGuard = is_file($app . '/lib/FlowGuard.php');
+if ($hasBal) require_once $app . '/lib/ApiBalance.php'; if ($hasGuard) require_once $app . '/lib/FlowGuard.php';
+require_once $app . '/lib/Thresholds.php';
+$pdo->exec("CREATE TABLE IF NOT EXISTS ai_jobs (id INT AUTO_INCREMENT PRIMARY KEY, kind VARCHAR(40) NOT NULL DEFAULT '', cost_micros BIGINT NOT NULL DEFAULT 0, created_at DATETIME NOT NULL)");
+$pdo->exec("CREATE TABLE IF NOT EXISTS site_release_settings (k VARCHAR(40) NOT NULL PRIMARY KEY, v TEXT NOT NULL)");
+$pdo->exec("DELETE FROM ai_jobs"); $pdo->exec("DELETE FROM ai_batches");
+$mig = $app . '/migrations/2026-12-12_api_balance_reading_1126.sql';
+$runSql = function (string $f) use ($pdo) { $sql = (string) @file_get_contents($f); if ($sql === '') return false; foreach (array_filter(array_map('trim', preg_split('/;\s*\n/', preg_replace('/^--.*$/m', '', $sql)))) as $q) $pdo->exec($q); return true; };
+$ran = $runSql($mig) && $runSql($mig);   // safe twice
+$bal = function () use ($pdo, $hasBal) { if (!$hasBal) return null; ApiBalance::forget(); return ApiBalance::report($pdo); };
+if ($hasBal) ApiBalance::$now = (int) strtotime('2026-12-12 12:30:00 UTC');
+$b0 = $bal();
+$t('flow r3', '(a) the Founder\'s console reading is recorded by migration, once though run twice: promotional $24.63 to 2026-12-27 14:12 UTC, purchased $12.92, auto-reload off', $ran && $b0 && $b0['known'] && count(ApiBalance::readings($pdo)) === 1
+    && abs($b0['balance'] - 37.55) < 0.001 && ($b0['reading']['promo_expires'] ?? '') === '2026-12-27 14:12:00' && empty($b0['reading']['auto_reload']), $b0);
+$pdo->exec("INSERT INTO ai_jobs (kind, cost_micros, created_at) VALUES ('guide_draft', 3000000, '2026-12-12 09:00:00'), ('guide_draft', 5000000, '2026-12-12 11:00:00')");
+$pdo->exec("INSERT INTO ai_batches (ticket, status, est_micros, cost_micros, created_at) VALUES (1, 'sent', 1000000, NULL, '2026-12-12 11:30:00')");
+$b1 = $bal();
+$t('flow r3', '… less the spend logged since it (the site\'s AI and the batch\'s reserve; not what came before), the promotional credit first', $b1 && abs($b1['spent'] - 6.0) < 0.001 && abs($b1['promo_left'] - 18.63) < 0.001 && abs($b1['purchased_left'] - 12.92) < 0.001 && abs($b1['balance'] - 31.55) < 0.001, $b1);
+if ($hasBal) ApiBalance::$now = (int) strtotime('2026-12-28 00:00:00 UTC');
+$pdo->exec("INSERT INTO ai_jobs (kind, cost_micros, created_at) VALUES ('guide_draft', 2000000, '2026-12-27 20:00:00')");
+$b2 = $bal();
+$t('flow r3', '… once the promotional credit expires (Dec 27, 14:12 UTC) it counts for nothing, and later spend comes off the purchased credit', $b2 && $b2['promo_expired'] && $b2['promo_left'] == 0.0 && abs($b2['purchased_left'] - 10.92) < 0.001, $b2);
+if ($hasBal) ApiBalance::$now = (int) strtotime('2026-12-12 12:30:00 UTC');
+$pdo->exec("DELETE FROM ai_jobs WHERE created_at > '2026-12-13'");
+$t('flow r3', 'the floor is a Thresholds setting, $2 by default (0183 §4.3)', isset(Thresholds::GATES['api_floor_usd']) && (float) Thresholds::get($pdo, 'api_floor_usd') === 2.0 && $b1 && (float) $b1['floor'] === 2.0);
+// the earmarks: the allocations the system holds (ai_month_usd $40, the Batch API's $50), against the balance above the floor: over, so a CFO-lane ticket
+$cfo = fn (string $title) => $pdo->query("SELECT * FROM control_gauge_tasks WHERE what = " . $pdo->quote($title) . " ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC) ?: null;
+$w1 = $hasBal ? ApiBalance::stopWhy($pdo) : 'no ApiBalance';
+$ov = $cfo('Guard rail: the AI allocations are over the API balance');
+$earm = $b1 ? array_column($b1['earmarks'], 'key') : [];
+$t('flow r3', 'earmarks are read from each service\'s allocation (ai_month_usd, the Batch API\'s cap); over the balance above the floor, one ticket opens in the CFO\'s lane and spend isn\'t stopped', $b1 && $earm === ['ai_month_usd', 'batch'] && !empty($b1['over'])
+    && $w1 === '' && $ov && (string) $ov['lane'] === 'accounting-manager' && (string) ($ov['level'] ?? '') !== 'critical' && $ov['cleared_at'] === null, [$earm, $b1['over'] ?? null, $w1, $ov['lane'] ?? null]);
+if ($hasBal) { ApiBalance::forget(); ApiBalance::stopWhy($pdo); }
+$t('flow r3', '… once: asked again, the same ticket stands', (int) $pdo->query("SELECT COUNT(*) FROM control_gauge_tasks WHERE what = 'Guard rail: the AI allocations are over the API balance'")->fetchColumn() === 1);
+// the floor reached: a new reading under it; the site's AI and the batch stop with the reason; one CFO-lane ticket; a reading above lifts it and the ticket closes by itself
+if ($hasBal) ApiBalance::addReading($pdo, 0.0, null, 1.50, false, 'E2E', (int) strtotime('2026-12-12 12:20:00 UTC'));
+$w2 = $hasBal ? (ApiBalance::forget() ?? ApiBalance::stopWhy($pdo)) : '';
+$bs = BatchRun::submitDraft($pdo, 1, ['ticket' => 1], 5.0, 'pm', 'e2e-floor');
+$fl = $cfo('Guard rail: the API balance is at its floor');
+$t('flow r3', 'the floor reached ($1.50 left): the site\'s AI and Batch sends stop with the reason, and one ticket opens in the CFO\'s lane, never the Founder', str_starts_with($w2, 'paused: the API balance is $1.50, at or under its floor of $2.00')
+    && str_contains($bs, 'the API balance is $1.50') && $fl && (string) $fl['lane'] === 'accounting-manager' && (string) ($fl['level'] ?? '') !== 'critical', [$w2, $bs, $fl['lane'] ?? null]);
+if ($hasBal) ApiBalance::addReading($pdo, 20.0, null, 12.92, false, 'E2E', (int) strtotime('2026-12-12 12:25:00 UTC'));
+$w3 = $hasBal ? (ApiBalance::forget() ?? ApiBalance::stopWhy($pdo)) : 'x'; $fl2 = $fl ? $row((int) $fl['id']) : null;
+$t('flow r3', '… a new reading above it lifts the stop at once, and the floor\'s ticket closes by itself', $w3 === '' && $fl2 && $fl2['cleared_at'] !== null, [$w3, $fl2['done_how'] ?? null]);
+// (b) guard rails on harm: each pauses only the offender, opens one ticket in the COO's lane, and lifts when that ticket closes
+$setFile([]); $pdo->exec("UPDATE control_gauge_tasks SET session = '' WHERE session LIKE 'PM task call (%'"); TaskCall::$claims = fn () => null;
+$called = function (int $x, string $kind, string $call) use ($pdo, $pm) { QueueDispatch::record($pdo, $x, $pm, 'decision', 'Called a task session (' . $kind . ', call ' . $call . '): repository_dispatch pm-task; model opus, effort medium (Thresholds task_tier_' . $kind . ' 4, #1126).', 'project-manager'); };
+$guardT = fn (string $k) => $hasGuard ? FlowGuard::get($pdo, $k) : null;
+$g1 = $mk('E2E flow r3: a runaway apply loop'); $g2 = $mk('E2E flow r3: its neighbour'); $setFile([$g1, $g2]);
+$pdo->prepare("UPDATE control_gauge_tasks SET stage_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 HOUR) WHERE id IN (?, ?)")->execute([$g1, $g2]);
+for ($k = 0; $k < 6; $k++) { $called($g1, 'apply', $g1 . '-loop' . $k); }
+if ($hasGuard) FlowGuard::forget();
+$sent = []; $wl = TaskCall::start($pdo, $g1, 'apply'); $wn = TaskCall::start($pdo, $g2, 'apply');
+$gl = $guardT('guard:t:' . $g1); $cl = $gl ? $row((int) $gl['cause']) : null;
+$t('flow r3', '(b) a runaway loop (six apply calls at Building, no stage move): that ticket alone is paused, not Delayed and not counted; its neighbour\'s apply starts', str_starts_with($wl, 'paused: guard rail (a runaway loop') && $callOf($g1, 'apply') === [] && $dl($g1) === null
+    && TaskCall::failures($pdo, $g1) === 0 && $helpOpen($g1) === 0 && $wn === '' && count($callOf($g2, 'apply')) === 1, [$wl, $wn, $kinds()]);
+$t('flow r3', '… why is recorded on it, and one ticket opens in the COO\'s lane (the Project Manager\'s), never the Founder', $cl && (string) $cl['lane'] === 'project-manager' && (string) ($cl['level'] ?? '') !== 'critical'
+    && (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = " . $g1 . " AND body LIKE 'Guard rail tripped: a runaway loop%'")->fetchColumn() === 1, [$cl['lane'] ?? null, $cl['what'] ?? null]);
+if ($cl) $pdo->prepare("UPDATE control_gauge_tasks SET cleared_at = UTC_TIMESTAMP(), done_how = 'Escalation done: the loop\'s cause fixed' WHERE id = ?")->execute([(int) $cl['id']]);
+$sent = []; $sw1 = $hasGuard ? FlowGuard::sweep($pdo) : [];
+$lifted = (int) $pdo->query("SELECT COUNT(*) FROM control_ticket_sessions WHERE task_id = " . $g1 . " AND body LIKE 'Guard rail lifted: its ticket #%'")->fetchColumn(); $wl2 = TaskCall::start($pdo, $g1, 'apply');
+$t('flow r3', '… its ticket closed: the pause lifts on the event (the sweep after a call\'s outcome), said on the ticket, and its calls are no longer refused by the guard', $guardT('guard:t:' . $g1) === null && $sw1 === ['guard:t:' . $g1] && $lifted === 1 && !str_starts_with($wl2, 'paused: guard rail'), [$sw1, $lifted, $wl2]);
+foreach ([$g1, $g2] as $x) foreach ($callOf($x, 'apply') as $p) $end($x, $p, 'done', 'built');
+// a cost past 2× its kind's norm: five done verify calls at $1.00 on other tickets, then one at $3.00
+$cv = []; for ($k = 0; $k < 5; $k++) { $x = $mk('E2E flow r3: a verify at the norm ' . $k, 'confirmation'); $called($x, 'verify', $x . '-v' . $k); QueueDispatch::record($pdo, $x, TaskCall::AS_PREFIX . $x . '-v' . $k . ')', 'outcome', 'Task call ' . $x . '-v' . $k . ': done · verified (cost $1.00)', 'PM task call'); $cv[] = $x; }
+$g3 = $mk('E2E flow r3: a verify costing past its norm', 'confirmation'); $setFile(array_merge([$g1, $g2, $g3], $cv)); $called($g3, 'verify', $g3 . '-vx');
+QueueDispatch::record($pdo, $g3, TaskCall::AS_PREFIX . $g3 . '-vx)', 'outcome', 'Task call ' . $g3 . '-vx: done · verified (cost $3.00)', 'PM task call');
+$gc = $guardT('guard:t:' . $g3); $cc = $gc ? $row((int) $gc['cause']) : null;
+$t('flow r3', 'a verify costing $3.00, past 2× its kind\'s norm ($1.00 a done call): that ticket alone is paused, one COO-lane ticket; the norm\'s tickets are not', $gc && str_contains((string) $gc['why'], 'cost $3.00') && $cc && (string) $cc['lane'] === 'project-manager'
+    && $guardT('guard:t:' . $cv[0]) === null && str_starts_with(TaskCall::start($pdo, $g3, 'verify'), 'paused: guard rail'), [$gc, $cc['lane'] ?? null]);
+// a repeated failure: one kind (mockup) failing on three tickets in a row pauses that kind alone
+$gf = []; for ($k = 0; $k < 3; $k++) { $x = $mk('E2E flow r3: a mockup failing ' . $k, 'planning'); $called($x, 'mockup', $x . '-m'); QueueDispatch::record($pdo, $x, TaskCall::AS_PREFIX . $x . '-m)', 'outcome', 'Task call ' . $x . '-m: failed · its check failed', 'PM task call'); $gf[] = $x; }
+$setFile(array_merge([$g1, $g2, $g3], $cv, $gf)); $gk = $guardT('guard:k:mockup'); $ck = $gk ? $row((int) $gk['cause']) : null;
+$t('flow r3', 'mockup calls failing on three tickets in a row: that kind alone is paused (one COO-lane ticket); other kinds still start', $gk && str_contains((string) $gk['why'], 'repeated failure') && $ck && (string) $ck['lane'] === 'project-manager'
+    && ($hasGuard && str_starts_with(FlowGuard::pausedWhy($pdo, $g2, 'mockup'), 'paused: guard rail')) && ($hasGuard && FlowGuard::pausedWhy($pdo, $g2, 'apply') === ''), [$gk, $ck['lane'] ?? null]);
+$pdo->exec("DELETE FROM site_release_settings WHERE k LIKE 'guard:%'"); if ($hasBal) ApiBalance::$now = null; $setFile([]);
+
 echo "\nStep by step:\n"; foreach ($steps as $s => $ok) echo '  ' . ($ok ? 'pass' : 'FAIL') . "  $s\n";
 echo "\ne2e chain: " . count(array_filter($steps)) . '/' . count($steps) . " steps pass, $fail check" . ($fail === 1 ? '' : 's') . " failed\n";
 exit($fail ? 1 : 0);

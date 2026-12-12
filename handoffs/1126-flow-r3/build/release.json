@@ -1,0 +1,32 @@
+{
+ "title": "Money and guard rails: the real API balance from Jason's console reading, a $2 floor never spent, allocations set against it, and guard rails that pause only what does harm",
+ "why": "Ticket #1126, release 3 (decisions/0183 §4.2-4.4, §5). Jason, 2026-12-12 ~10:35 UTC (move 10332): \"when there are obstacles the allocation for resources and funds needs specific guard rails to keep overspending or out of bounds processes or routines from causing our system/platform harm. We watch our money/spend and ensure we are profitable and not spending money we dont have or earmarked for something else.\" On live the site knows no API balance (move 10353): nothing stops at a floor, the allocations ($40 site AI, $50 Batch API) are never set against real money (about $37.55 by his reading), and a runaway loop, a repeated failure or a call costing far past its kind's norm runs on until someone sees it.",
+ "ticket": 1126,
+ "replaces": [],
+ "proposals": [],
+ "switch": "",
+ "changes": [
+  {
+   "what": "(a) The API balance (new app/lib/ApiBalance.php): Jason's dated console reading less the spend the site logged since (ai_jobs for the site's AI, ai_batches for the Batch API, the reserve until settled), the promotional credit spent first until it expires (2026-12-27 14:12 UTC), then the purchased credit. The first reading is recorded by app/migrations/2026-12-12_api_balance_reading_1126.sql (promotional $24.63, purchased $12.92, auto-reload off, read ~10:15 UTC), safe twice, its Undo in the file. A new reading is entered in seconds on Thresholds & gates → API balance and counts at once.",
+   "source": "decisions/0183 §4.2; the CEO's direction of 10:41 UTC (handoffs/1126-flow-r2/handoff.md); move 10353"
+  },
+  {
+   "what": "The floor: Thresholds api_floor_usd, $2 by default, never spent. At it, AiClient::allow and BatchRun::send refuse with the reason (a new reading above it lifts it at once), and one ticket opens in the CFO's lane (accounting-manager), closing by itself once the balance is above it.",
+   "source": "decisions/0183 §4.3"
+  },
+  {
+   "what": "Earmarks are read from the allocations the system holds: the site AI's month (ai_month_usd) and the Batch API's month (BatchRun::CAP_USD), each what is left this month. When they add up to more than the balance above the floor, one ticket opens in the CFO's lane (spend by priority, the CFO's call) and nothing is stopped; it closes by itself once they fit. With today's figures ($90 left of the allocations against about $35 above the floor) that ticket opens on the first AI call after this goes live.",
+   "source": "decisions/0183 §4.4; move 10354 (4); the CEO's direction of 10:44 UTC"
+  },
+  {
+   "what": "(b) Guard rails on harm (new app/lib/FlowGuard.php), each pausing only the offender and opening one ticket for the cause in the COO's lane (project-manager), never the Founder: a runaway loop (one kind of call on a ticket at one stage more than twice its kind's measured calls per ticket, and at least guard_loop_calls 6); a repeated failure (one kind failing on guard_kind_fails 3 tickets in a row, not the machinery's and not a verify's verdict); a call costing more than guard_cost_x 2× its kind's median per done call, or a ticket's calls together more than 2× the done tickets' median (a norm needs 5 records). TaskCall::start refuses a paused offender with 'paused: guard rail …' (never Delayed, counted or a help request); the pause lifts when the cause's ticket closes (checked after every call's outcome and at the next start), said on the ticket, and the count starts again.",
+   "source": "decisions/0183 §5, §7; move 10368 (trips to their lanes, never the Founder); handoffs/1126-flow-r2/handoff.md (b)"
+  }
+ ],
+ "data_reason": "Jason's console reading of the Claude API balance (~10:15 UTC 2026-12-12, Tier 5, through the CEO, #1126) is added to the one row search_index_state k = 'api_balance_readings' (inserted where none is stored; appended once where readings are). Nothing is deleted; safe twice (added only where no reading of that moment is there). The runner copies the table first (decisions/0162). Undo, written in the file: one UPDATE that takes out this reading only and keeps any entered since.",
+ "checks": {
+  "e2e": "tools/batch-tests/e2e_chain_test.php, new step 'flow r3' (13 cases). Live (Sync 2026-12-12 12:24 UTC, 5b7e92f, release #576 in it): 28/29 steps, all 13 flow r3 checks fail. Build: 29/29.",
+  "unchanged": "On live and build alike: usage-meter 48/48, gate-calls 34/34, design-calls 34/34, stall-route 17/17, fastlane 24/24, task-call-test all passed. batchrun_test.php fails cases 2-3 the same on live and build (its own stale text checks, not this release)."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes. Admin's test: on Thresholds & gates (https://traversence.com/admin/config/thresholds#api-balance) Jason sees API balance: about $37.55 less what the site has spent since 10:15 UTC, the promotional part first with its expiry, the $2 floor, and the two allocations set aside this month with what is left of each; a ticket in the CFO's lane says the allocations are over the balance; he can enter a new reading (promotional left, its expiry, purchased left, auto-reload, when) and it counts at once. Guard rail tickets show on the Work queue in the COO's or the CFO's lane. Way back: Roll back (the previous copy of each file); the reading's Undo is in the migration file; a guard's pause lifts when its ticket closes. Not in this release (r4, a fresh session): (c) cost per Done by kind, (d) prompt caching, (e) Operations' spend by kind, trends and stage timing; r5: (f) PRE-STAGE, (g) BEFORE/AFTER expectations, (h) the ticket, agent and gate controls, claims by section; the plan-out chain case and Delayed/Escalated as conditions."
+}
