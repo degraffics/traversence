@@ -64,8 +64,9 @@ jobs:
       DB_PASSWORD: tv
     services:
       mariadb:
-        # only a verify call starts it (an empty image is no service)
-        image: ${{ github.event.client_payload.kind == 'verify' && 'mariadb:10.11' || '' }}
+        # a verify call and an apply call start it (an empty image is no service). #1136 r6: an apply touching the pipeline is sent only once
+        # send.py's e2e chain test passes, which needs this database and pytest; call 51-261212004711 was refused for want of both
+        image: ${{ (github.event.client_payload.kind == 'verify' || github.event.client_payload.kind == 'apply') && 'mariadb:10.11' || '' }}
         env:
           MARIADB_ROOT_PASSWORD: root
           MARIADB_DATABASE: lv_main
@@ -89,8 +90,11 @@ jobs:
           git config --global user.name "PM task call"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: The test database lets the tests create theirs (tv may make lv_main and others, as on a builder's machine)
-        if: github.event.client_payload.kind == 'verify'
+        if: github.event.client_payload.kind == 'verify' || github.event.client_payload.kind == 'apply'
         run: docker exec ${{ job.services.mariadb.id }} mariadb -uroot -proot -e "GRANT ALL ON *.* TO 'tv'@'%'; FLUSH PRIVILEGES;" || echo "::warning::the test database's grant failed"
+      - name: pytest for send.py's e2e chain test (its 'landed' step runs tools/pm-task/test_land.py)
+        if: github.event.client_payload.kind == 'apply'
+        run: python3 -m pytest --version >/dev/null 2>&1 || pip3 install -q pytest || echo "::warning::pytest couldn't be installed"
       # #628 (CEO, 2026-12-10: #21's verify, run 48598266078, never started: "staff sign-in TRV-0002 couldn't reach the site in 3 tries"):
       # the site not answering is the machinery's, retried here with waits; if it still can't be read, no session is called and the
       # outcome says so as the machinery's (outcome.py MACHINERY_SITE), never the ticket's failure.
