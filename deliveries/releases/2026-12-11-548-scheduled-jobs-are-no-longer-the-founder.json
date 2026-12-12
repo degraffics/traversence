@@ -6,7 +6,7 @@
     "zip": "access-cron-51.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
+    "state": "withdrawn",
     "step": 0,
     "paused": false,
     "urgent": null,
@@ -49,9 +49,9 @@
     },
     "migrations": [],
     "checks": {
-        "ok": true,
+        "ok": false,
         "where": "staging",
-        "at": "2026-12-12T01:05:25+00:00",
+        "at": "2026-12-12T01:11:07+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -67,9 +67,14 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
+            ],
+            [
+                "Release check (before and after)",
+                false,
+                "1 problem: Design rules (brand, table standard, folds, contrast, type, reading level): Colours from the brand palette (css-theme-brand.md): new colours #0078a8, #333333, #dddddd (guest, /directory/, desktop) · https://github.com/degraffics/traversence/actions/runs/48910447425"
             ]
         ],
-        "first_fail": ""
+        "first_fail": "Release check (before and after): 1 problem: Design rules (brand, table standard, folds, contrast, type, reading level): Colours from the brand palette (css-theme-brand.md): new colours #0078a8, #333333, #dddddd (guest, /directory/, desktop) · https://github.com/degraffics/traversence/actions/runs/48910447425"
     },
     "log": [
         {
@@ -101,6 +106,21 @@
             "at": "2026-12-12T01:05:25+00:00",
             "by": 0,
             "msg": "Put on staging (6 files); its checks passed."
+        },
+        {
+            "at": "2026-12-12T01:05:27+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-12T01:11:07+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): blocked it: Design rules (brand, table standard, folds, contrast, type, reading level): Colours from the brand palette (css-theme-brand.md): new colours #0078a8, #333333, #dddddd (guest, /directory/, desktop)"
+        },
+        {
+            "at": "2026-12-12T01:11:07+00:00",
+            "by": 0,
+            "msg": "Withdrawn by itself: its checks on staging failed (Release check (before and after): 1 problem: Design rules (brand, table standard, folds, contrast, type, reading level): Colours from the brand palette (css-theme-brand.md): new colours #0078a8, #333333, #dddddd (guest, /directory/, desktop) · https://github.com/degraffics/traversence/actions/runs/48910447425). Nothing on the live site changed; the session that built it sends a fixed build (6 files back to live's copy on staging)."
         }
     ]
 }
