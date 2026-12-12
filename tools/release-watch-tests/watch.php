@@ -12,6 +12,7 @@ $app = rtrim($argv[1] ?? '', '/');
 putenv('TV_TEST=1'); putenv('GITHUB_SYNC_TOKEN=test-token-not-real'); putenv('STAGING=0');
 require_once $app . '/lib/Database.php'; require_once $app . '/lib/Releases.php'; require_once $app . '/lib/ReleaseWatch.php';
 require_once $app . '/lib/GaugeTasks.php'; require_once $app . '/lib/QueueDispatch.php';
+require_once $app . '/lib/DocsRepo.php'; DocsRepo::$fake = fn ($m, $u, $j) => [404, '{}'];   // #708: no delivery record to mark here (mark.php tests that)
 $pdo = Database::connection(); Releases::ensure($pdo); GaugeTasks::ensure($pdo); QueueDispatch::ensure($pdo);
 $fails = 0; $n = 0;
 function ok(bool $c, string $what): void { global $fails, $n; $n++; echo ($c ? '  ok  ' : 'FAIL  ') . $what . "\n"; if (!$c) $fails++; }
