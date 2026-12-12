@@ -6,6 +6,7 @@ Files under `app/migrations/` can't be checked from the mirror; live per the rel
 
 | Zip | Built on | Status | Live in | Not live yet | What |
 |---|---|---|---|---|---|
+| `delivery-live-708.zip` | fbe2656 Sync: 2026-12-12 05:27 UTC | pending |  | `app/lib/DocsRepo.php`, `app/lib/ReleaseWatch.php` | Delivery records read live on the byte check; built on Sync: 2026-12-12 05:27 UTC Sent through git (releases/inbox). |
 | `spread-hourly-13.zip` | fbe2656 Sync: 2026-12-12 05:27 UTC | pending |  | `app/lib/Scheduler.php` | Spread the hourly jobs, built on Sync: 2026-12-12 Sent through git (releases/inbox). |
 | `chain-r12-1136.zip` | 4d8ebec Sync: 2026-12-12 05:16 UTC | pending |  | `app/lib/TaskCall.php` | #1136 r12: failed-verify evidence path, rework brief on every apply, no in-place mirror edits; built on Sync: 2026-12-12 05:16 UTC Sent through git (releases/inbox). |
 | `chain-r11b-1136.zip` | 66b644b Sync: 2026-12-12 04:43 UTC | live | 4d8ebec Sync: 2026-12-12 05:16 UTC |  | #1136 r11b, built on Sync 2026-12-12 04:43 UTC (66b644b, r11 live) Sent through git (releases/inbox). |
