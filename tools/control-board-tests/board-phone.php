@@ -51,7 +51,7 @@ $t('a part whose trips all started again: amber, Waiting for its run, never "Tri
 [$rows] = tv_cb_table_rows($pdo, ['q' => 'W1']); $w1 = null; foreach ($rows as $g) foreach ($g['_group']['rows'] ?? [] as $r) if ($r['id'] === 'wf:W1') $w1 = $r;
 $t('…its row in the systems table: Waiting for its run, "Started again: …", Check and start again greyed with why', $w1 && $w1['light']['word'] === 'Waiting for its run' && $w1['stage'] === 'Waiting for its run' && str_starts_with($w1['where'], 'Started again:') && str_starts_with((string) ($w1['_off']['resolve'] ?? ''), 'Already started again'), $w1);
 // the Scheduled tasks page's "Late": never sooner than the job's own schedule (seven daily jobs said Late at 30 to 600 minutes)
-require_once $app . '/lib/Scheduler.php'; $every = ['minute' => 1, '5min' => 5, '10min' => 10, '15min' => 15, 'hourly' => 60, 'hourly2' => 60, '6hours' => 360, 'daily' => 1440, 'nightly' => 1440, 'weekly' => 10080];
+require_once $app . '/lib/Scheduler.php'; $every = ['minute' => 1, '5min' => 5, '10min' => 10, '15min' => 15, 'hourly' => 60, 'hourly2' => 60, 'hourly3' => 60, 'hourly4' => 60, 'hourly5' => 60, 'hourly6' => 60, 'hourly7' => 60, '6hours' => 360, 'daily' => 1440, 'nightly' => 1440, 'weekly' => 10080];
 $short = []; foreach (Scheduler::JOBS as $j => $x) if (isset($every[$x[2]]) && (int) $x[3] < $every[$x[2]]) $short[] = $j . ' ' . $x[2] . ' ' . $x[3];
 $t('no job is "Late" before its own schedule comes round (every late limit at least its interval)', !$short, $short);
 echo "\n$pass passed, $fail failed\n"; exit($fail ? 1 : 0);

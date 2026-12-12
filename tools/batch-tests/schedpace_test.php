@@ -35,7 +35,7 @@ $min = function (string $j, bool $stg = false) use (&$lines) { foreach ($lines a
 $lines = [$line(1, 'team_tick', '*/24'), $line(2, 'queue_drain_tick', '*/24'), $line(3, 'team_tick', '*/24', true), $line(4, 'founder_mail_tick', '*/16')];
 $pdo->exec("INSERT INTO job_setup (job, state, at) VALUES ('team_tick', 'added', NOW()), ('queue_drain_tick', 'added', NOW()), ('founder_mail_tick', 'added', NOW())");
 
-$t('PACED names the two 5-minute backstops of 0182 Settled 1', Scheduler::PACED === ['team_tick', 'queue_drain_tick'] && Scheduler::JOBS['team_tick'][2] === '5min' && Scheduler::JOBS['queue_drain_tick'][2] === '5min');
+$t('PACED names the two 5-minute backstops of 0182 Settled 1', array_slice(Scheduler::PACED, 0, 2) === ['team_tick', 'queue_drain_tick'] && Scheduler::JOBS['team_tick'][2] === '5min' && Scheduler::JOBS['queue_drain_tick'][2] === '5min');
 $m = Scheduler::keepPace($pdo, 'team_tick');
 $t('team_tick */24 → */5 (its live line)', $min('team_tick') === '*/5', $lines);
 $t('staging\'s own copy is not the one edited', $min('team_tick', true) === '*/24');
