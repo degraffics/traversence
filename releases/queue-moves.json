@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Escalation (session_01CXLi5iu2QavVDjsUTFn69H)",
-   "id": 372,
-   "record": {
-    "kind": "result",
-    "body": "Escalation (CEO redirect, Founder via prior CEO): #372 no longer waits for tonight. Cause: TaskCall::jobWait held a heavy job's verify 'Delayed on a named event' and Dispatcher::wake never wakes a heavy job. Rework release scoped-pass-372.zip on #1126: staging_scope_tick, the night pass's own code (StagingSync::passTable) over 5 small kept tables, asked and woken at once by jobWait; the verify starts on its job_runs record (note 'Scoped pass: ... stg_base read by index PRIMARY'). Tests: tools/staging-tests/scoped-pass.php 29/29; dispatch r1-r3 green; e2e chain no new failures. Tonight's full pass stays the audit after Done.",
-    "role": "session"
-   },
-   "n": 10634,
-   "at": "2026-12-12T19:39:27Z"
-  },
-  {
    "session": "PM task call (1201-261212194017)",
    "id": 1201,
    "record": {
@@ -7274,7 +7263,19 @@
    },
    "n": 11304,
    "at": "2026-12-13T01:39:26Z"
+  },
+  {
+   "session": "PM task call (836-261213013133)",
+   "id": 836,
+   "record": {
+    "kind": "end",
+    "body": "No mockup drawn; question recorded: no page changes",
+    "role": "PM task call",
+    "cost_usd": 0.2
+   },
+   "n": 11305,
+   "at": "2026-12-13T01:39:28Z"
   }
  ],
- "last_n": 11295
+ "last_n": 11305
 }
