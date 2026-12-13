@@ -4,17 +4,6 @@
    "session": "PM task call (10-261212175157)",
    "id": 10,
    "record": {
-    "kind": "files",
-    "body": "workers/crawler/crawler.py, workers/crawler/tests/test_load_retry.py",
-    "role": "PM task call"
-   },
-   "n": 10568,
-   "at": "2026-12-12T17:55:12Z"
-  },
-  {
-   "session": "PM task call (10-261212175157)",
-   "id": 10,
-   "record": {
     "kind": "result",
     "body": "test_load_retry.py all passed (7 checks): retry on 502/503/504 plus new evidence: WORKER_V bumped 2.17.0->2.17.1 (the retry commits had not bumped it, so the site's crawler check 'Its last run (worker \u2026)' from crawl_runs.worker_v could not tell the build); each run's start also sends commit=RAILWAY_GIT_COMMIT_SHA. Once Railway deploys main, a live run reporting worker 2.17.1 shows the retry is running. Storing/showing 'commit' on the site is a site change outside this scope (service.php ignores it harmlessly). Other crawler tests pass; test_cc_columnar needs duckdb (absent here, pre-existing). The Railway deploy itself is not something a test here can show.",
     "role": "PM task call"
@@ -4304,7 +4293,18 @@
    },
    "n": 10967,
    "at": "2026-12-13T01:27:01Z"
+  },
+  {
+   "session": "PM task call (732-261213012508)",
+   "id": 732,
+   "record": {
+    "kind": "decision",
+    "body": "the executive over the Release & QA Engineering Lead's lane Tier 4 answer: confirmed, not a page. 'held-names check' is the phrase in decisions/0180 \u00a78 line 84 (Tribal nations' land, 0066); the check is Landmarks::visibleSql()/visible() per CLAUDE.md R33, no '/held-names' page exists. #732's Done when (a pass or named fixes recorded on #203 before #409's switch) changes no page a person sees, so there is nothing to mock up at 1280 or 390; the Project Manager may close the design step with 'queue.py design 732 notpage --note \u2026' (DesignGate::KINDS in tools/page-audit/queue.py). The check itself is a Tier 4 review of a high-risk territory (0180 \u00a74) and still runs before the switch. Already set: R5 link per Jason's 2026-12-10 ruling, #628 move 1990 (3). Not tier 5.",
+    "role": "PM task call"
+   },
+   "n": 10968,
+   "at": "2026-12-13T01:27:03Z"
   }
  ],
- "last_n": 10967
+ "last_n": 10968
 }
