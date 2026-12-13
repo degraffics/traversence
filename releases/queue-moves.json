@@ -4,17 +4,6 @@
    "session": "PM task call (1233-261212205408)",
    "id": 1233,
    "record": {
-    "kind": "files",
-    "body": "tools/page-audit/checkout.py, tools/page-audit/test_checkout.py",
-    "role": "PM task call"
-   },
-   "n": 10913,
-   "at": "2026-12-12T20:55:45Z"
-  },
-  {
-   "session": "PM task call (1233-261212205408)",
-   "id": 1233,
-   "record": {
     "kind": "result",
     "body": "Cause: call 1126-261212192742 built r5 but send.py was refused by the claim of session '#1126 r9' on TaskCall.php (till 23:29 UTC); checkout.call_ticket read only 'PM task call (<id>-\u2026)'/'<id>-\u2026', so its own ticket's '#1126 r9' claim blocked it and $1.92 bought no release. Fix: call_ticket also reads '#<id> \u2026' (as TaskCall::held()), so clashes() skips its own ticket's claim. apply_draft.py applied 2 blocks; new test test_hash_session_is_its_tickets_own in test_checkout.py; test_checkout 19 passed, test_zipcheck_* 14 passed. Commit 5c19e9419 on pm-task-1233-261212205408.",
     "role": "PM task call"
@@ -16310,7 +16299,18 @@
    },
    "n": 12396,
    "at": "2026-12-13T02:55:44Z"
+  },
+  {
+   "session": "PM task call (1207-261213025409)",
+   "id": 1207,
+   "record": {
+    "kind": "result",
+    "body": "Scope and brief set; rule already exists (lostCalls/onLost); live mirror not available here, checked via handoffs/1126-* build copies",
+    "role": "PM task call"
+   },
+   "n": 12397,
+   "at": "2026-12-13T02:55:46Z"
   }
  ],
- "last_n": 12394
+ "last_n": 12397
 }
