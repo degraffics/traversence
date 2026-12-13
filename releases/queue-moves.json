@@ -11460,6 +11460,14 @@
    },
    "n": 11931,
    "at": "2026-12-13T02:30:15Z"
+  },
+  {
+   "session": "PM task call (728-261213022516)",
+   "id": 728,
+   "scope": "app/lib/AiCredits.php, app/lib/AiAssist.php, app/lib/ItemWriter.php, app/lib/AiClient.php",
+   "build_brief": "AiCredits.php: count() and state()'s month-spend read return fail-closed on a database error (count throws/returns a sentinel; state() sets next=null, why='error', message 'try again shortly'), so M09/M10 refuse; add reserve(pdo,uid,pot) that under GET_LOCK('aicr:'.pot) re-reads state and inserts a status='working' ai_jobs row carrying charged_to, and count() counts done+working so parallel asks can't exceed credits (M11); settle/release the row on finish/failure; keep shared pots (CFO #8894 part 1: no change); state(): per CFO part 2 the backstop must not be summed across pots as one cover - compute cover from the plan(s) charged, per #8894's text. AiAssist.php::ask: call reserve before AiClient::allow/write, settle via record, release on throw, map 'error' why to a retry message. ItemWriter.php::can,write: same reserve/settle/release; can() refuses on 'error'. AiClient.php::record,monthUsd: record() updates the reserved row instead of a second insert; monthUsd/overCap fail closed on a DB error for the member backstop callers only. Tests (apply session adds tools/ ai-credits-tests): PDO that throws -> state next null; two concurrent reserves with 1 credit left -> one wins; cover not multiplied for co-owners. Follow-up: Gemini/other-feature caps out of scope.",
+   "n": 11932,
+   "at": "2026-12-13T02:30:16Z"
   }
  ],
  "last_n": 11881
