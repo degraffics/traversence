@@ -1,28 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1201-261212194802)",
-   "id": 1201,
-   "record": {
-    "kind": "result",
-    "body": "Cause: #1126's $0.47 trip was the ticket-cost guard judging calls against a cheap measured median ($0.21, below the kind's TaskCall::KINDS seed), with each call's own record inside its norm, and every call in NORM_DAYS counted even after a lifted pause; onOutcome's single-call check measured differently. Fix: costNorm floored by the seed; normWithout (own record left out, seed floor) used by ticketOver and onOutcome; ticketOver counts only calls since the last 'Guard rail lifted'; ticketWhy names the dearest call and its norm. Tests: tools/guard-tests/test_kind_norms.php all passed (new #1201 cases: $0.47 vs $0.21 measured is within 2x$7.50; a $16 outlier still trips; old calls before a lift don't count; updated the collect $0.60 case to the $3.50 seed floor); test_guard_sweep_r8.php all passed; test_escalation_runs_r9.php needs MariaDB, not run. Live check of #1126's records left to the verify call.",
-    "role": "PM task call"
-   },
-   "n": 10762,
-   "at": "2026-12-12T19:51:28Z"
-  },
-  {
-   "session": "PM task call (1213-261212194803)",
-   "id": 1213,
-   "record": {
-    "kind": "result",
-    "body": "Tests: on the fix all guard-tests pass (kind_norms, sweep_r8, new ticket_cost_since_1213); the new check fails on live code (7 FAIL: #372-shaped $2.13/6 calls stays over) and passes on the fix, a stage runaway still trips. Send refused at check-out: app/lib/FlowGuard.php ticketOver is claimed by PM task call (1201-261212194802) for guard-cost-norm-1201.zip until 2026-12-12T23:50:56Z. Nothing claimed, nothing sent; the change waits until 1201's release is live, or 1201 folds it in.",
-    "role": "PM task call"
-   },
-   "n": 10763,
-   "at": "2026-12-12T19:51:30Z"
-  },
-  {
    "session": "PM task call (1213-261212194803)",
    "id": 1213,
    "record": {
@@ -8761,7 +8739,15 @@
    },
    "n": 11567,
    "at": "2026-12-13T01:51:28Z"
+  },
+  {
+   "session": "PM task call (756-261213014032)",
+   "id": 756,
+   "scope": "app/lib/TeamRunner.php, app/lib/Thresholds.php",
+   "build_brief": "Live mirror already stops Unstick tickets (sayStall, #1126 r2) and skips check/Unstick tickets (metaKind in the privacy gate); the remaining loop is the words-only privacy check. 1) TeamRunner.php::privacyFrom,privacyFor: when no target names a surface (by=words, no $hit), return null instead of a check, so a privacy check opens only for a ticket naming a page, file or table. 2) TeamRunner.php::stallFor,sayStall: unchanged; add a guard so a ticket whose metaKind is non-empty never gets a stall proposal that could open a child. 3) Thresholds.php: new setting privacy_check_pause_hours (number, Tier 4 to confirm, #618) read by privacyFor: when set, no words-only check is proposed for that period after deploy. Test: apply session adds tools/pipeline-repairs-tests/ case (privacyFrom with words only returns null; with a named path returns the check; metaKind tickets get none). Follow-up, no file: closing the open chain tickets (#561-#680) as consolidated into #756 is a queue.py data step by the PM after Live, not part of this scope.",
+   "n": 11568,
+   "at": "2026-12-13T01:51:31Z"
   }
  ],
- "last_n": 11567
+ "last_n": 11568
 }
