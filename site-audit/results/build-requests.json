@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T02:52:23.865Z",
+ "at": "2026-12-13T02:53:33.890Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -1224,6 +1224,14 @@
    "tier": null,
    "offered_utc": "2026-12-13T02:29:17Z",
    "at_utc": "2026-12-12T20:35:11Z"
+  },
+  {
+   "id": 1260,
+   "what": "Guard rail: apply calls failing on 3 tickets in a row",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-13T02:00:08Z",
+   "at_utc": "2026-12-13T01:51:09Z"
   }
  ],
  "requests": [
@@ -4391,7 +4399,7 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "Task #200: Sessions only for building and judgement calls: one-shot Builders per release; routine agent work runs in the site's runner or as batch\nWhy: Jason, 2026-12-03 (CEO session, 'Yes'): sessions are for building and judgement calls only, each one short; everything routine runs as background work in the site or as batch. Rests on R0 (agents never do what the code should), R6 (one session per release, handoff points), R38, 0179 Piece 2 / 0180 (TeamRunner), README tools/batch. Money protected: Builders reached 478k-636k context and $44-$79 eac\nGoal: Protects money: Builders reached 478k-636k context and $44-$79 each; sessions run only for building and judgement calls (one-shot Builder per release, R6), routine agent work runs in the site (R0, R38) or as batch (0182 §4, §6; Jason, 2026-12-03).\nDone when: Builders are started per release and archived at its handoff point by the system; the hourly check trigger and the session manager's routine checks run as site jobs or batch, not sessions; R6 and handoffs/session-manager.md match; session spend per release is recorded on its ticket.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "",
+   "session": "PM task call (200-261213025310)",
    "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (200-261213013007) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -10946,8 +10954,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #1099: Unstick task #1021: Privacy and 0066 check for task #922: Unstick task #686: Privacy and 0066 check for task #674: Unstick task #666: Privacy and 0066 check for task #658: Unstick task #648: Privacy and 0066 check for\nWhy: Stalled 12 hours at Planning; it needs a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager. (source: the Project Manager (stall of task #1021))\nGoal: Stop the runaway Unstick/privacy-check ticket chain (handoffs/pipeline-map-2026-12-11.md §3 S7, row 22; fix row 10): these meta tickets crowd the gate-call capacity that the Launch Checklist work needs (R5, decisions/0181 §2)\nDone when: This ticket is consolidated into its root ticket (QueueReview consolidate, with Undo, #618) and no new Unstick or privacy-check ticket is opened for an Unstick or privacy-check ticket; confirmed in releases/queue-moves.json.\nDecisions: 0066 Public data, the Discovery funnel, and expansion that grows on its own; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (1099-261213025103)",
-   "returned": "Returned to the queue Dec 13, 02:51 UTC: PM task call (1099-261213024925) was silent on it.",
+   "session": "PM task call (1099-261213025315)",
+   "returned": "Returned to the queue Dec 13, 02:52 UTC: PM task call (1099-261213025103) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -12622,8 +12630,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1228-261213025102)",
-   "returned": "Returned to the queue Dec 13, 02:50 UTC: PM task call (1228-261213024828) was silent on it.",
+   "session": "PM task call (1228-261213025242)",
+   "returned": "Returned to the queue Dec 13, 02:52 UTC: PM task call (1228-261213025102) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -13036,18 +13044,20 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1260-261213025012)",
-   "returned": "Returned to the queue Dec 13, 02:50 UTC: PM task call (1260-261213024753) was silent on it.",
+   "build_brief": "Cause: apply calls on #678, #86, #691 hit the 40-turn cap (TaskCall::KINDS 'apply' [40,45,7.50]) at about $2 of $7.50, no RESULT line, so FlowGuard tripped (guard_kind_fails 3). The turn cap, not the dollars, is what binds. TaskCall.php::KINDS: raise apply turns to 80 (minutes and dollars unchanged). TaskCall.php::start: read apply turns through Thresholds (new key task_apply_turns, default 80) in the two places that destructure KINDS (dispatch and brief). Thresholds.php: add task_apply_turns (number, default 80, range 40-200, turns) in the table beside guard_kind_fails. Test the apply session adds: a PHP test under tools/ asserting the apply limit comes from Thresholds and a max-turns outcome is unchanged. Follow-up, not in scope: .github/workflows/pm-task.yml caps max_turns payload at 200 in tools/pm-task/outcome.py (already enough); a collect-side check that a brief-built apply fits its turns is a later ticket.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:52 UTC: PM task call (1260-261213025012) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-13T02:00:08Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -13782,8 +13792,26 @@
    }
   ],
   "untyped": {
-   "count": 750,
+   "count": 753,
    "last_day": [
+    {
+     "record": 21856,
+     "ticket": 1228,
+     "kind": "incident",
+     "words": "R6: PM task call (1228-261213025102) · task #1228 · 2026-12-13 02:52 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 21851,
+     "ticket": 1099,
+     "kind": "incident",
+     "words": "R6: PM task call (1099-261213025103) · task #1099 · 2026-12-13 02:52 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 21844,
+     "ticket": 1260,
+     "kind": "incident",
+     "words": "R6: PM task call (1260-261213025012) · task #1260 · 2026-12-13 02:52 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 21831,
      "ticket": 741,
@@ -13885,24 +13913,6 @@
      "ticket": 1110,
      "kind": "incident",
      "words": "R6: PM task call (1110-261213024524) · task #1110 · 2026-12-13 02:46 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 21699,
-     "ticket": 1241,
-     "kind": "incident",
-     "words": "R6: PM task call (1241-261213024441) · task #1241 · 2026-12-13 02:46 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 21686,
-     "ticket": 1208,
-     "kind": "incident",
-     "words": "0182: ticket #1208 · task #1208 · 2026-12-13 02:46 UTC · A fetched batch answer (Dec 13, 01:53 UTC) not applied: no fil…"
-    },
-    {
-     "record": 21672,
-     "ticket": 1229,
-     "kind": "decision",
-     "words": "Draft check: questions — It adds a number in code: TICK_WEATHER_BUDGET = 150 (app/scripts/guide_live_tick.php), TICK_WE…"
     }
    ]
   },
@@ -13932,7 +13942,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 10571,
+   "agent": 10587,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
@@ -14046,7 +14056,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 1881,
+    "agent": 1897,
     "escalation": 0,
     "substitution": 0,
     "person": 6,
@@ -14144,7 +14154,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9897,
+    "agent": 9913,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -14806,7 +14816,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 1815,
+    "agent": 1831,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
