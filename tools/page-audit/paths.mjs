@@ -24,6 +24,7 @@ import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { SITE, ACC, CHECK_TOKEN, STAGING, memberIn, staffIn, checkContext } from './check-kit.mjs';
 import { stagingRunners } from './paths-staging.mjs';
+import { promiseCheck } from './promise-check.mjs';
 
 const FULL = process.env.FULL === '1';
 const GUIDES_PER_RUN = +(process.env.GUIDES_PER_RUN || (FULL ? 12 : 4));
@@ -336,7 +337,8 @@ const CORE = [
     const menu = await firstVisible(page, ['#icon-menu-btn', '#tv-main-nav [aria-haspopup]', '#tv-main-nav button[aria-controls]', '#tv-main-nav button']);
     let si = await firstVisible(page, SIGN_IN);
     if (!si && menu) { await w.tap(menu, 'the menu'); await page.waitForTimeout(300); si = await firstVisible(page, SIGN_IN); }
-    if (!si) { w.stuck = 'no Sign in in the menu'; await w.shot('nosignin'); return; }
+    // the sign-in selector is asserted (#700, launch gate 1): a menu without a visible Sign in is a dead end, not only stuck
+    if (!si) { w.stuck = 'no Sign in in the menu'; w.add('dead_end', 'J01', w.here(), `no visible Sign in in the menu (looked for ${SIGN_IN.join(', ')})`); await w.shot('nosignin'); return; }
     await w.tap(si, 'Sign in', { nav: true });
     if (!(await w.type('#email', a.email)) || !(await w.type('#password', a.password))) return;
     const human = await page.locator('.cf-turnstile').count();
@@ -662,6 +664,23 @@ for (const g of GUIDE_LIST) {
   const r = await guidePath(g); results.push(r); walked++;
   console.log(`${r.id}: ${r.status}`);
 }
+// ---- the promise check (decisions/0181 §2, part of gate 1; #700) --------------------------------------------------------
+// Staging only, never live, with its own time share (PROMISE_S): each message kind fired and its link opened as the
+// person it's for. Any finding blocks the release (the exit code below). hooks: none yet (it waits for the staging fire
+// endpoint, a follow-up ticket), so it reports waiting, never a pass.
+const PROMISE_ON = process.env.PATHS_PROMISE !== '0' && (!ONLY.length || ONLY.includes('promise'));
+let promise = null;
+if (PROMISE_ON) {
+  const open = async (link, who) => {
+    const a = await as(who === 'guest' ? 'guest' : who, 'staging'); if (a.error) throw new Error(a.error);
+    const page = await a.ctx.newPage();
+    try { const r = await page.goto(new URL(link, a.site).href, { waitUntil: 'load', timeout: 45000 }); return { status: r ? r.status() : 0, url: page.url(), text: await textOf(page) }; }
+    finally { await page.close().catch(() => {}); }
+  };
+  const found = STAGING ? await promiseCheck({ ACC, STAGING, hooks: null, open, budgetMs: 1000 * +(process.env.PROMISE_S || 180) }) : Object.assign([], { waits: 'staging isn\'t set: the promise check runs on staging only, never on live', kinds: 0, messages: 0 });
+  promise = { waits: found.waits || '', kinds: found.kinds || 0, messages: found.messages || 0, findings: [...found] };
+  console.log(`promise check: ${promise.waits || promise.findings.length + ' finding(s) over ' + promise.messages + ' message(s)'}`);
+}
 const health = await healthInputs();
 for (const c of Object.values(contexts)) if (c.ctx) await c.ctx.close().catch(() => {});
 await browser.close();
@@ -672,7 +691,7 @@ const next = GUIDE_TOTAL ? (ROT + walked) % GUIDE_TOTAL : 0;
 mkdirSync('site-audit/results', { recursive: true });
 const data = { at, site: SITE, run_url: RUN_URL, staging: STAGING ? STAGING.site : null, signed_in: !!ACC, full: FULL, budget_s: BUDGET_MS / 1000, took_s: Math.round((Date.now() - T0) / 1000),
   guides: { source: GUIDE_SOURCE, total: GUIDE_TOTAL, this_run: GUIDE_LIST.map(g => g.key), per_run: GUIDES_PER_RUN }, rotation: { from: ROT, next },
-  measures: { 'eat-near-me': 3, 'town-guide': 3, other: 5 }, results, health };
+  measures: { 'eat-near-me': 3, 'town-guide': 3, other: 5 }, results, promise, health };
 writeFileSync(OUT, JSON.stringify(data, null, 1));
 // history: a line per path per run, the last 60 runs
 let hist = []; try { hist = JSON.parse(readFileSync(HIST, 'utf8')); } catch {}
@@ -710,6 +729,12 @@ if (probs.length) {
     for (const p of r.problems) L.push(`| ${esc(r.title)} | ${r.who} | ${p.kind.replace('_', ' ')} | ${p.rule} | \`${esc(p.page)}\` | ${esc(p.what)} |`);
   }
 }
+if (promise) {
+  L.push('', '## Promise check', '', 'decisions/0181 §2 (part of gate 1): each kind of outbound message (Notify email, push, Pulse rows, notices) fired on staging and its link opened as the person it\'s for; a link answering 400+, falling back to the dashboard or landing outside its thing is J01, a page not saying the state the words claim is J02. Any finding blocks the release. Never run on live.', '');
+  if (promise.waits) L.push(`Not run: ${esc(promise.waits)}. This is not a pass.`);
+  else if (!promise.findings.length) L.push(`${promise.messages} message${promise.messages === 1 ? '' : 's'} over ${promise.kinds} kinds: every link landed on its thing and said its state.`);
+  else { L.push('| Kind | Channel | Rule | Link | What |', '|---|---|---|---|---|'); for (const f of promise.findings) L.push(`| ${esc(f.kind)} | ${esc(f.channel)} | ${f.rule} | \`${esc(f.link)}\` | ${esc(f.problem)} |`); }
+}
 const slow = results.flatMap(r => (r.timings || []).map(t => ({ ...t, path: r.title }))).sort((a, b) => b.ms - a.ms).slice(0, 8);
 if (slow.length) { L.push('', '## Slowest pages on the way', '', '| Page | Seconds | Path |', '|---|---|---|'); for (const t of slow) L.push(`| \`${esc(t.page)}\` | ${(t.ms / 1000).toFixed(1)} | ${esc(t.path)} |`); }
 const notes = results.filter(r => (r.notes || []).length && r.status !== 'waits');
@@ -727,3 +752,4 @@ if (health) {
 }
 writeFileSync(MD, L.join('\n') + '\n');
 console.log(`Paths: ${results.length} (${results.filter(r => r.status === 'passed').length} passed, ${results.filter(r => r.status === 'waits').length} wait for staging), ${data.took_s} s.`);
+if (promise && promise.findings.length) { console.log(`Promise check: ${promise.findings.length} message(s) fail a visitor: the release is blocked (decisions/0181 §2).`); process.exit(1); }
