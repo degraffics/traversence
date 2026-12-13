@@ -3,14 +3,6 @@
   {
    "session": "PM task call (1216-261212191011)",
    "id": 1216,
-   "scope": "app/lib/Scheduler.php",
-   "build_brief": "Cause: HostUsage::tick counts a job_runs row as overlapping when the same job starts again before its earlier run finished; 93 such runs plus 2 never finished keep the limit:bluehost alarm up. Scheduler::run has no guard against a job starting on top of itself.\napp/lib/Scheduler.php::run \u2014 after recording the start and before the work, look for an earlier run of the same job with finished_at NULL started within the last 30 min (its row id lower than this one). If one exists, mark this run finished (ok=1, note 'Skipped: the last run is still going') and exit(0), so no two runs of one job overlap. A run unfinished over 30 min is treated as dead and does not block (so a crashed run can't block the job forever). Reuse the Automation 'Paused:' note pattern so HostUsage's overlap count (which excludes only 'Paused:%') is not inflated: use the note prefix 'Paused: still running' or add the guard so the skipped run is not counted.\nNot changed (follow-up): HostUsage thresholds and the 2 never-finished runs, which age out of the 1-day window by themselves; the alarm clears on the next good reading and the ticket closes by itself.\nTest: the apply session adds a tools/ test that runs Scheduler::run twice for one job against a test database: second call skips while the first is open, runs after 30 min, and a skipped run is not counted by HostUsage's overlap query.",
-   "n": 10591,
-   "at": "2026-12-12T19:11:42Z"
-  },
-  {
-   "session": "PM task call (1216-261212191011)",
-   "id": 1216,
    "record": {
     "kind": "files",
     "body": "app/lib/Scheduler.php",
@@ -4313,7 +4305,18 @@
    },
    "n": 10990,
    "at": "2026-12-13T01:27:45Z"
+  },
+  {
+   "session": "PM task call (728-261213012507)",
+   "id": 728,
+   "record": {
+    "kind": "decision",
+    "body": "the Chief Financial Officer (the executive over its lane) Tier 4 answer: M25 split in two. (1) Shared credits are intended: already set in sync-app/lib/AiCredits.php header (Jason, 2026-10-30): 'a business's credits are shared by its owners'; ai_jobs.charged_to counts used per pot, so credits are NOT multiplied and need no change. (2) The summed cover is NOT intended: the same header sets the backstop at half of what 'their plans pay a month' (COVER 0.5, Thresholds ai_cover) and CLAUDE.md R36 says nothing spends Traversence money unless revenue covers it; state() sums every owned pot's cents into each co-owner's cover while counting only that member's own spend (created_by), so N co-owners may spend N x half the plan. No decision or faq.md entry sets the multiplication. Decision: change it, tightening only. Measure the backstop per pot: spend of jobs charged_to that pot vs the pot's cents x ai_cover (a member's own plan pot still against their own spend), so the plan's total spend stays <= half its revenue. This changes no credit, free ask or +50 pack, so what a plan gives is unchanged and no Founder ruling is needed (carries out the set rule; no new money policy). Done-when third item is met by this change, with a test of two co-owners on one business plan. No real money moves (R29).",
+    "role": "PM task call"
+   },
+   "n": 10991,
+   "at": "2026-12-13T01:27:47Z"
   }
  ],
- "last_n": 10990
+ "last_n": 10991
 }
