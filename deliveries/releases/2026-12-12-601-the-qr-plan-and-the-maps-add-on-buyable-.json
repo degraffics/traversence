@@ -1,0 +1,59 @@
+{
+    "id": 601,
+    "title": "The QR plan and the Maps add-on buyable end to end (#90, F.3)",
+    "why": "Revenue goal and launch gate (decisions/0181 §1 gate 2): the QR plan ($14.95/mo, $119.40/yr, commercial §1.3) and the Maps add-on ($125 setup + $50/mo a location, commercial §2) were priced but couldn't be bought. 1) Billing: qr_plan (its own subscription row beside Plus/Pro, yearly $119.40 as an override), maps_location add-on (Basic and up, qty = locations), its setup charged once as its own line (key sub<id>-maps-setup-<aid>), never at renewal; current() reads the QR plan apart; guardReal before every plan charge (R29). 2) ShortCodes: a paid QR plan writes member_plans active, its end canceled; the trial stays. 3) CartPlans: the QR plan (month/year) in its own group; Maps lines stack per location with the setup as a due-now line. 4) Shop and QR manage: Buy monthly/yearly, the Maps card with price and honest state. 5) api/plans.php: kind 'qr' for quote/start/card/cancel; Maps via addon.",
+    "proposals": "",
+    "zip": "2026-12-13-90-qr-plan-maps-addon.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Billing.php": {
+            "sha": "8d67f81657196b53de265637075dcf24fd0e241e828199966f28263bead04a5b",
+            "size": 48565,
+            "live_was": "dfc855f6c61a3c2aa961c5b8158fe0913cef936f652593d67b5c114af357a04c"
+        },
+        "app/lib/ShortCodes.php": {
+            "sha": "1862b65c1c8eb7123f5d76ef15edbef3733c6c594ed58289c39696cb7bfa3a23",
+            "size": 22196,
+            "live_was": "bc095497b751150f95d653732508a2c9db3dcd706d1057de5551ee057a6232ee"
+        },
+        "app/lib/CartPlans.php": {
+            "sha": "de97fcddd528189fb436f5408824392d859619f29aeeda6e9f181a720b234986",
+            "size": 11637,
+            "live_was": "5364b1560b79de3c3a5782669e70b8d2023803ca104d49934909482eac6f3cbc"
+        },
+        "website/shop/index.php": {
+            "sha": "0426e1ba65d1b83dbaf3253d07d11dd6f00d4f989d846545e30682ddca014a15",
+            "size": 14490,
+            "live_was": "f0e183013d6305cc3d5800ec34bd49eeaa2edb4a1fb02d53586dc1feb07d9338"
+        },
+        "website/qr/manage.php": {
+            "sha": "fe52687a510b3e4ecea652421d477ff142e5370c09ae68ab7c359028214e8636",
+            "size": 20502,
+            "live_was": "1009b246028a3403ccb2efeff38ccfeb3e9c6529001e1f16a679bb8404e4ab01"
+        },
+        "website/api/plans.php": {
+            "sha": "a03b17b6ce209291108461b17c65fae4a72ba2f2b542f8c1014e1078572e023f",
+            "size": 13322,
+            "live_was": "790fd7b0d832c0885cff09dc21d09a4278195becf8008cc8ff866159b63741e6"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-13T01:49:47+00:00",
+            "by": 0,
+            "msg": "Uploaded 2026-12-13-90-qr-plan-maps-addon.zip: 6 files."
+        }
+    ]
+}
