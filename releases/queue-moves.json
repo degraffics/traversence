@@ -3,13 +3,6 @@
   {
    "session": "PM task call (1233-261212204005)",
    "id": 1233,
-   "goal": "Keep #1126's paused work (the operating model's flow build, release r5) running without a runaway cost: find why one apply call cost $1.92, over 2\u00d7 its kind's norm, and resolve it so the guard rail's pause (decisions/0183 \u00a75) lifts. Serves the operating model of decisions/0183 \u00a75 and R6's cost guard; indirect link to the Launch Checklist (R5), stated.",
-   "n": 10886,
-   "at": "2026-12-12T20:41:36Z"
-  },
-  {
-   "session": "PM task call (1233-261212204005)",
-   "id": 1233,
    "done_when": "The cause is written on #1233 (the call 1126-261212192742 built r5 but was refused at send.py by TaskCall.php's claim held by #1126 r9 until 23:29 UTC, so $1.92 bought no release) and fixed or recorded as a check (0183 \u00a78); FlowGuard::sweep then lifts guard:t:1126 ('Guard rail lifted' on #1126) and the apply call runs again.",
    "n": 10887,
    "at": "2026-12-12T20:41:37Z"
@@ -14673,7 +14666,15 @@
    },
    "n": 12221,
    "at": "2026-12-13T02:41:35Z"
+  },
+  {
+   "session": "PM task call (737-261213024014)",
+   "id": 737,
+   "scope": "app/lib/TeamRoster.php, app/lib/SiteHealth.php, app/lib/TaskCall.php, app/lib/Releases.php, app/lib/QueueDispatch.php, app/lib/TeamRunner.php, app/lib/BeforeAfter.php",
+   "build_brief": "TeamRoster: LANES drops it-manager, adds data-trust-lead (keeps release-qa-lead); RETIRED_LANES stays it-manager=>release-qa-lead (already live); lane() maps a stored it-manager and the 'audit' fallback (l.182) through it; LANE_ROUTES it-manager key becomes release-qa-lead, data/address/nations/privacy territories go to data-trust-lead; LANE_NAMES likewise; new retireLanes() reassigns open it-manager tickets (UPDATE with data_reason + ControlLog), idempotent. QueueDispatch::setLane refuses a retired lane by name ('retired by V12, use release-qa-lead'). SiteHealth LANE const='release-qa-lead'. TaskCall (~1913) and Releases (~2230 SQL literal) set release-qa-lead. TeamRunner: l.2253 compares lane to release-qa-lead; setLanes calls retireLanes; triage step keeps role slug it-manager (the team_roster row and ItManager.php stay, out of scope; ItManager::applies must be checked by the apply session for a lane test and a follow-up ticket opened if it matches only it-manager). BeforeAfter l.250 owner default becomes release-qa-lead. Answer to the draft's question: ItManager.php is not touched; its roster row stays. Test: apply session adds tools/team-tests/lanes-v12.php (LANES has release-qa-lead and data-trust-lead, lacks it-manager; setLane refuses it-manager; lane() maps stored it-manager; retireLanes leaves none). Docs follow-up: 0180 appendix mark-superseded and CEO standby-claim correction (0180:320-321) are docs edits, not site files.",
+   "n": 12222,
+   "at": "2026-12-13T02:41:37Z"
   }
  ],
- "last_n": 12214
+ "last_n": 12222
 }
