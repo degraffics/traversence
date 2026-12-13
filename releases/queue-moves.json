@@ -15826,6 +15826,14 @@
    },
    "n": 12344,
    "at": "2026-12-13T02:49:35Z"
+  },
+  {
+   "session": "PM task call (737-261213024624)",
+   "id": 737,
+   "scope": "app/lib/TeamRoster.php, app/lib/SiteHealth.php, app/lib/TaskCall.php, app/lib/Releases.php, app/lib/QueueDispatch.php, app/lib/TeamRunner.php, app/lib/BeforeAfter.php, app/lib/ItManager.php",
+   "build_brief": "TeamRoster: LANES drops it-manager, adds data-trust-lead (keeps release-qa-lead); lane() maps stored it-manager via RETIRED_LANES and the 'audit' fallback to release-qa-lead; LANE_ROUTES/LANE_NAMES move it-manager to release-qa-lead, data/address/nations/privacy territories to data-trust-lead (first); new retireLanes() reassigns open it-manager tickets (data_reason, ControlLog), idempotent. QueueDispatch::setLane refuses a retired lane by name. SiteHealth LANE, TaskCall reader fault, Releases before-after SQL literal, BeforeAfter owner default: release-qa-lead. TeamRunner: l.2253 compares to release-qa-lead; setLanes calls retireLanes; triage step keeps role slug it-manager. ANSWER to the draft's question: ItManager::SLUG is 'it-manager' and applies() (l.91) tests lane()===SLUG, so it WOULD stop matching once lane() never returns it-manager; fix in this release: ItManager::applies matches lane in [release-qa-lead, data-trust-lead] (propose keeps SLUG as the role slug), so no follow-up ticket. Apply session adds tools/team-tests/lanes-v12.php (LANES has both V12 leads, refuses it-manager, retireLanes twice moves nothing, applies() true for release-qa-lead) and the 0180 appendix supersede mark + CEO claims correction (0180:320-321, docs, not site files).",
+   "n": 12345,
+   "at": "2026-12-13T02:49:40Z"
   }
  ],
  "last_n": 12340
