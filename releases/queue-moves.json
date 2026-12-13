@@ -3,16 +3,6 @@
   {
    "session": "PM task call (1320-261213114505)",
    "id": 1320,
-   "adrs": [
-    "0171",
-    "0182"
-   ],
-   "n": 12502,
-   "at": "2026-12-13T11:46:20Z"
-  },
-  {
-   "session": "PM task call (1320-261213114505)",
-   "id": 1320,
    "record": {
     "kind": "result",
     "body": "Searched decisions/, handoffs/, live mirror: team_tick in Scheduler.php (JOBS/AUTO/PACED); stays-down rule in 0171 \u00a77 note, tries in 0171 \u00a75/0175 \u00a73/0176. Goal, Done when, ADRs filled.",
@@ -4427,7 +4417,15 @@
    },
    "n": 12901,
    "at": "2026-12-13T22:16:11Z"
+  },
+  {
+   "session": "PM task call (1437-261213221510)",
+   "id": 1437,
+   "scope": "app/lib/QueueDispatch.php, app/lib/Scheduler.php, app/lib/ControlAlarms.php, app/scripts/queue_drain_tick.php",
+   "build_brief": "Cause read from the mirror: queue_drain_tick is JOBS '5min'; ControlAlarms joblate raises when last start > due+5 min, and Scheduler::run records the start before any work, so lateness means the cron line did not fire (or fired 10-min lines: QueueDispatch header and drain() docblock still say 10 minutes while JOBS says 5min). Changes: (1) QueueDispatch::drain: wrap each sweep (resumeDelayed, reworkSweep, helpSweep, offer, silent, sweep, PmCommand::backstop) with an elapsed-time budget so one slow step cannot hold GET_LOCK('queue_drain') and starve later runs; log skipped steps; fix the 10-minute wording to 5. (2) queue_drain_tick.php: set_time_limit under the 5-minute pace so a hung run ends before the next start. (3) Scheduler::keepPace: for PACED jobs, when the line already reads the wanted preset but the last start is older than 2 paces, mark and log it once (ControlLog) so a drifting line is seen. (4) ControlAlarms joblate block: a flapping job (raised again after clear, under control_fix_tries per 0171 7 note) names last start and due in the alarm body; no threshold change. Tested by the apply session adding tools/scheduler-tests/test_drain_budget.py (a slow step is skipped, lock released, later runs start; keepPace stand-in cpanel with a 10min line is edited to 5min). Follow-up: whether the cron line itself is missing on live is a live read of Scheduled tasks, not this release.",
+   "n": 12902,
+   "at": "2026-12-13T22:16:35Z"
   }
  ],
- "last_n": 12901
+ "last_n": 12902
 }
