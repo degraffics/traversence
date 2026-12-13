@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T02:55:25.642Z",
+ "at": "2026-12-13T02:56:38.692Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -1194,6 +1194,14 @@
    "at_utc": "2026-12-12T13:13:02Z"
   },
   {
+   "id": 1207,
+   "what": "Make this a check or rule: A task call came back with no outcome (the run never started, was cancelled, or its report job failed)",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-13T02:35:17Z",
+   "at_utc": "2026-12-12T13:13:02Z"
+  },
+  {
    "id": 1208,
    "what": "Make this a check or rule: A verify call's live read couldn't reach the site",
    "owner": "system · Project Manager",
@@ -1228,7 +1236,7 @@
   {
    "id": 1241,
    "what": "Tier 4 review of task #1216: Alarm: Bluehost stays down",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "tier": null,
    "offered_utc": "2026-12-13T02:29:17Z",
    "at_utc": "2026-12-12T20:35:11Z"
@@ -12362,12 +12370,12 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #1207: Make this a check or rule: A task call came back with no outcome (the run never started, was cancelled, or its report job failed)\nWhy: Corrected 70 times (on #22, #47, #82, #107, #113, #138, #193, #218, #222, #224, #259, #264, #603, #612, #614, #685, #686, #699, #726, #733, #811, #864, #921, #924, #925, #942, #944, #950, #963, #976, #994, #995, #996, #1011, #1033, #1063, #1082, #1114, #1158, #1166, #1167, #1170, #1171, #1172, #1174, #1175, #1176, #1177, #1178, #1179, #1181, #1183, #1184, #1185, #1186; made by TaskCall 70). Points (source: The system: the daily audit's corrections tally (item 9, #612): call-lost)\nGoal: The system learns from corrections (item 9, #612): A task call came back with no outcome (the run never started, was cancelled, or its report job failed) stops recurring.\nDone when: A check or rule in code or rules.json stops this error, named on this ticket with its test; a correction of this type after it is done reopens this ticket.\nDecisions: 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (1207-261213025409)",
+   "build_brief": "Already set: call-lost is stopped by QueueDispatch::lostCalls + TaskCall::onLost (#1136, order 11); the 70 corrections predate or outrun it. This ticket closes the gap, not a new rule.\nQueueDispatch::lostCalls: confirm it runs on every sweep and event (R38), and that a call that never started (no start record) is lost at its kind's minutes + CADENCE_MIN, not only one that started and went silent.\nTaskCall::onLost: keep one retry; a second lost call in a row opens one help request; the call stays the machinery's (not counted against the ticket); no retry loop (0182 §2.4).\nCorrections.php (call-lost entry): name this ticket and its test as the stopping rule, so a later call-lost correction reopens #1207 and is not re-ticketed as new.\nTest (added by the apply session, tools/): a call with no outcome past its limit is marked call-lost once, retried once, and a second becomes one help request; a call that never started is covered.\nFollow-up (not in this release): cause of runs never starting (Actions dispatch or report-job failures).",
+   "session": "",
    "returned": "Returned to the queue Dec 13, 02:53 UTC: PM task call (1207-261213025208) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12851,12 +12859,12 @@
    "was": "task",
    "why": "Tier 4 review (decisions/0180 §4) of task #1216: data, by the Chief Information Officer with the Chief Technology Officer. Its 5 checks are in the logbook under this ticket's number (run #3657).",
    "source": "the CIO (Tier 4 review of task #1216)",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Task #1241: Tier 4 review of task #1216: Alarm: Bluehost stays down\nWhy: Tier 4 review (decisions/0180 §4) of task #1216: data, by the Chief Information Officer with the Chief Technology Officer. Its 5 checks are in the logbook under this ticket's number (run #3657). (source: the CIO (Tier 4 review of task #1216))\nGoal: Protects the live site's availability (live harm if hosting stays down, R5): the CIO with the CTO review the alarm 'Bluehost stays down' (task #1216) before it is closed, per decisions/0180 §4 (Tier 4 review) and decisions/0171 §7's note of 2026-12-09 (stays-down alarms open a ticket; a page-load/database duty part down is Critical); Bluehost has no backup (decisions/0163, services table: 'no back\nDone when: The Tier 4 review's 5 checks (logbook run #3657) are recorded on this ticket with the CIO's and CTO's verdict, and the Bluehost alarm is cleared on the board (alarm closed by itself, 0171 §7 note) or its live-harm state is passed to Tier 5 as a Decision Brief.\nDecisions: 0163 Operations: one view of outside services, workflows and spend; 0171 The System Control Board: start-to-finish management and control of the whole system; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "",
    "returned": "Returned to the queue Dec 13, 02:48 UTC: PM task call (1241-261213024706) was silent on it.",
    "help": [
@@ -12870,6 +12878,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-13T02:29:17Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -13989,7 +13999,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 10601,
+   "agent": 10607,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
@@ -14103,7 +14113,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 1911,
+    "agent": 1917,
     "escalation": 0,
     "substitution": 0,
     "person": 6,
@@ -14201,7 +14211,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9927,
+    "agent": 9933,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -14863,7 +14873,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 1845,
+    "agent": 1851,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
