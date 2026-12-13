@@ -9743,6 +9743,17 @@
    },
    "n": 11770,
    "at": "2026-12-13T02:24:18Z"
+  },
+  {
+   "session": "PM task call (1202-261213022034)",
+   "id": 1202,
+   "record": {
+    "kind": "question",
+    "body": "No site file or repo tooling needs to change: ApiBalance::report sets 'over' when earmarked (ai_month_usd left + BatchRun::CAP_USD left) exceeds balance minus the $2 floor, and FlowGuard::money opens/clears guard:m:over by itself. The fix is a money setting, not code: the CFO (Tier 3, lane money, decisions/0183 \u00a74.4) tops up the API balance and records a new console reading at /admin/config/thresholds#api-balance, or lowers Thresholds ai_month_usd (Batch cap is a constant, BatchRun::CAP_USD). Who decides: the CFO; Jason only if a top-up needs Founder money (Tier 5, R36). Re-plan only if the CFO wants the allocations to adjust by code.",
+    "role": "PM task call"
+   },
+   "n": 11771,
+   "at": "2026-12-13T02:24:19Z"
   }
  ],
  "last_n": 11683
