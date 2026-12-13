@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#1344 mockup</title>
+<style>
+:root{--ink:#2b2118;--mut:#6b5d4f;--line:#EFE6D6;--fail:#B91C1C;--fail-bg:#FEF2F2;--fail-line:#FCA5A5;--hold-line:#F5D08A;--ok:#15803D}
+*{box-sizing:border-box}body{margin:0;background:#FAF6EE;color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:1rem}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:1rem}
+h1{font-size:1.1rem;margin:0}h2{font-size:.95rem;margin:0 0 .4rem;color:var(--mut);font-weight:600}
+.card{background:#fff;border:1px solid var(--line);border-radius:.5rem;padding:.7rem}
+.chg{outline:2px dashed #B45309;outline-offset:3px;position:relative}
+.lbl{display:block;font-size:12px;color:#92400E;margin:.2rem 0 .5rem;font-weight:600}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+li.al{display:flex;gap:.5rem;align-items:flex-start;padding:.45rem .55rem;border:1px solid var(--line);border-radius:.4rem;background:#FFFDF8}
+li.al.warning{border-color:var(--hold-line)}li.al.cleared{border-color:#BBF7D0;background:#F0FDF4}
+.m{flex:none;width:1.15rem;height:1.15rem;margin-top:.1rem}.am{flex:1;min-width:0}
+.am b{display:block}.am small,.mono{color:var(--mut)}.mono{font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
+.pill{display:inline-block;font-size:12px;border-radius:99px;padding:.05rem .5rem;border:1px solid var(--hold-line);background:#FFFBEB;color:#92400E}
+.pill.ok{border-color:#BBF7D0;background:#F0FDF4;color:var(--ok)}
+.acts{display:flex;gap:.4rem;margin-top:.4rem;flex-wrap:wrap}
+.btn{border:1px solid #E5D9C3;background:#FFFDF8;color:#92400E;border-radius:.4rem;padding:.3rem .65rem;font:inherit;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:.3rem .4rem;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}.slow{color:var(--fail);font-weight:600}.good{color:var(--ok)}
+@media(max-width:767px){body{padding:.5rem 0}.card{border-radius:.5rem;margin:0 3px}h1,h2{padding:0 .5rem}th,td{padding:.3rem .25rem}}
+</style></head><body><div class="wrap">
+<h1>#1344 · Alarm "The one scheduler call is slow": three states on Config → Control → Alarms (/admin/config/control#cb-alarm-4318)</h1>
+
+<section class="card"><h2>1. Failure: raised (warning, today)</h2><span class="lbl chg" style="display:inline-block;padding:.1rem .4rem">Change: the alarm's evidence names the cause and the runs, not only "105 s"</span>
+<ul><li class="al warning" id="cb-alarm-4318"><svg class="m" viewBox="0 0 20 20" fill="none" stroke="#B45309" stroke-width="2"><path d="M10 3l8 14H2z"/><path d="M10 8v4M10 14.5v.5"/></svg>
+<div class="am"><b>The one scheduler call is slow</b><span class="pill">warning · slow · ×4</span>
+<p>Its last run took 105 s against its usual 1 s (4 slow in a row): what follows it waits.</p>
+<p class="mono">105 s (usual 1)</p>
+<div class="acts"><button class="btn">Open its job: The one scheduler call</button></div></div></li></ul></section>
+
+<section class="card"><h2>Its job's runs (Config → Scheduler, #job-scheduler_call)</h2><span class="lbl">Runs while flapping: 1 s, then 105 s, then 1 s</span>
+<table><tr><th>Started (UTC)</th><th class="n">Took</th><th>Result</th></tr>
+<tr><td>12:30</td><td class="n slow">105 s</td><td>ok</td></tr><tr><td>12:29</td><td class="n">1 s</td><td>ok</td></tr>
+<tr><td>12:28</td><td class="n slow">98 s</td><td>ok</td></tr><tr><td>12:27</td><td class="n">1 s</td><td>ok</td></tr></table></section>
+
+<section class="card"><h2>2. Recovery: runs back to about 1 s</h2><span class="lbl chg" style="display:inline-block;padding:.1rem .4rem">Change: last runs at the usual time, so the alarm clears</span>
+<table class="chg"><tr><th>Started (UTC)</th><th class="n">Took</th><th>Result</th></tr>
+<tr><td>13:30</td><td class="n good">1 s</td><td>ok</td></tr><tr><td>13:29</td><td class="n good">1 s</td><td>ok</td></tr><tr><td>13:28</td><td class="n good">1 s</td><td>ok</td></tr></table></section>
+
+<section class="card"><h2>3. Cleared, held a day (not raised again)</h2><span class="lbl chg" style="display:inline-block;padding:.1rem .4rem">Change: cleared with its reason; no new alarm for a day</span>
+<ul><li class="al cleared"><svg class="m" viewBox="0 0 20 20" fill="none" stroke="#15803D" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="M6 10l3 3 5-6"/></svg>
+<div class="am"><b>The one scheduler call is slow</b><span class="pill ok">cleared</span>
+<p>Its last run took its usual time (13:31 UTC).</p><p class="mono">1 s (usual 1)</p></div></li></ul></section>
+
+<section class="card"><h2>Empty: no slow job</h2><p><small>No alarms are open. Every job's last runs are at their usual time.</small></p></section>
+</div></body></html>
