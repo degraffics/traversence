@@ -4,29 +4,6 @@
    "session": "PM task call (1233-261212205408)",
    "id": 1233,
    "record": {
-    "kind": "result",
-    "body": "Cause: call 1126-261212192742 built r5 but send.py was refused by the claim of session '#1126 r9' on TaskCall.php (till 23:29 UTC); checkout.call_ticket read only 'PM task call (<id>-\u2026)'/'<id>-\u2026', so its own ticket's '#1126 r9' claim blocked it and $1.92 bought no release. Fix: call_ticket also reads '#<id> \u2026' (as TaskCall::held()), so clashes() skips its own ticket's claim. apply_draft.py applied 2 blocks; new test test_hash_session_is_its_tickets_own in test_checkout.py; test_checkout 19 passed, test_zipcheck_* 14 passed. Commit 5c19e9419 on pm-task-1233-261212205408.",
-    "role": "PM task call"
-   },
-   "n": 10914,
-   "at": "2026-12-12T20:55:47Z"
-  },
-  {
-   "session": "PM task call (1233-261212205408)",
-   "id": 1233,
-   "record": {
-    "kind": "end",
-    "body": "Applied draft-1233 and tested; committed on pm-task-1233-261212205408 for the job to land.",
-    "role": "PM task call",
-    "cost_usd": 0.6
-   },
-   "n": 10915,
-   "at": "2026-12-12T20:55:49Z"
-  },
-  {
-   "session": "PM task call (1233-261212205408)",
-   "id": 1233,
-   "record": {
     "kind": "outcome",
     "body": "Task call 1233-261212205408: done \u00b7 checkout.call_ticket now reads '#<id> \u2026' sessions as that ticket's own, so #1126's call isn't refused by its own claim; tests pass, committed 5c19e9419 on pm-task-1233-261212205408 (cost $0.31) (limit seven_day allowed_warning 93%, resets 2026-12-16T01:00:00Z) \u00b7 landed on main with no site release (5c19e9419a07bb6284635defa6c9ad2746609822) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49025043537",
     "role": "PM task call"
@@ -16322,7 +16299,18 @@
    },
    "n": 12398,
    "at": "2026-12-13T02:55:47Z"
+  },
+  {
+   "session": "PM task call (730-261213025513)",
+   "id": 730,
+   "record": {
+    "kind": "start",
+    "body": "Mockup of Bookkeeper money ledger",
+    "role": "PM task call"
+   },
+   "n": 12399,
+   "at": "2026-12-13T02:56:18Z"
   }
  ],
- "last_n": 12397
+ "last_n": 12399
 }
