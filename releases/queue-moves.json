@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1199-261213023930)",
-   "id": 1199,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1199-261213023930: done \u00b7 accepted a docs-only plan for #1199 (no zip, merged through the R2 PR path); answer recorded on the ticket. (cost $0.10) (limit seven_day allowed_warning 98%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49057480094",
-    "role": "PM task call"
-   },
-   "n": 12218,
-   "at": "2026-12-13T02:41:28Z"
-  },
-  {
    "session": "PM task call (1202-261213023927)",
    "id": 1202,
    "record": {
@@ -4404,7 +4393,18 @@
    "build_brief": "Cause read from the mirror: founder_mail_tick runs in the Dispatcher 'fast' lane (50 s budget, 45 s kill); the alarm (ControlAlarms::tick, 'joblate') fires when its last start is older than 10 min + 5 min. FounderMail::tick does a GitHub read (DocsRepo::raw releases/batch.json) plus ControlGauges::config each run, so a slow fetch gets it killed or deferred and the alarm flaps.\n- FounderMail.php::tick: read batch.json once, fail soft (a failed or slow fetch returns the sent-state lines and 'Nothing to send', never throws); no work before Scheduler::run's record, so every run still logs.\n- Dispatcher.php::order: a job overdue by more than its own period goes ahead of the fastest-first ageing, so a 10-min job is not starved by the fast lane's budget; deferred count stays the first key.\n- ControlAlarms.php::tick (the joblate block): for a job run by the dispatcher, judge lateness from the later of its last job_runs start and its dispatch_state last run, so a run the dispatcher deferred and then took is not read as silence; clear stays after control_fix_tries clean checks.\n- Tests (apply session adds one under tools/): Dispatcher::order puts an overdue 10-min job first; FounderMail::tick returns without throwing when DocsRepo::raw fails; the lateness reading ignores a job started within period+5 min by either record.\n- Follow-up, not in scope: live runs of founder_mail_tick (job_runs, dispatch_state) are not in the mirror; if the apply session finds the cause is cron or load, not these files, it records a question.",
    "n": 12617,
    "at": "2026-12-13T12:31:47Z"
+  },
+  {
+   "session": "PM task call (1323-261213123014)",
+   "id": 1323,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/FounderMail.php, app/lib/Dispatcher.php, app/lib/ControlAlarms.php::tick",
+    "role": "PM task call"
+   },
+   "n": 12618,
+   "at": "2026-12-13T12:31:49Z"
   }
  ],
- "last_n": 12617
+ "last_n": 12618
 }
