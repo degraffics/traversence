@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#730 mockup: Bookkeeper paid accounts</title>
+<style>
+:root{--page:#E4DCC5;--sec:#EDE6D5;--card:#F6F1E4;--line:#D9CDAF;--line2:#CBB98D;--ink:#2A1D14;--meta:#6B5B45;--umber:#3E2B1F;--btn:#92400E;--btn-text:#F6F1E4;--sage:#92BEA5;--sage-ink:#2F5A45;--amber:#8f5600;--red:#a62b2b}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif}
+.bar{background:var(--umber);color:#F6F1E4;height:48px;display:flex;align-items:center;gap:.8rem;padding:0 1rem;font-weight:600}.bar small{font-weight:400;opacity:.8}
+main{max-width:1240px;margin:0 auto;padding:1rem}
+h1{font:700 1.35rem/1.2 Merriweather,Georgia,serif;margin:.2rem 0 .8rem}
+.bk-h{font:700 1.05rem Merriweather,Georgia,serif;margin:1.1rem 0 .3rem}
+.lbl{font:600 .74rem system-ui;color:var(--meta);text-transform:uppercase;letter-spacing:.04em;margin:1.4rem 0 .3rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.9rem;padding:.7rem .9rem;margin:.4rem 0}
+.new{outline:2px dashed var(--btn);outline-offset:3px;position:relative;margin-top:1.6rem}
+.new::before{content:attr(data-label);position:absolute;top:-1.45rem;left:0;font:700 .74rem system-ui;color:var(--btn)}
+.note{color:var(--meta);font-size:.82rem;margin:.4rem 0 0}
+.st{display:flex;gap:.45rem;align-items:flex-start;margin:.2rem 0}.st b{white-space:nowrap}
+.st.ok b{color:var(--sage-ink)}.st.bad b{color:var(--red)}.st.info b{color:var(--amber)}
+.bk-t{width:100%;border-collapse:collapse;font-size:.88rem}
+.bk-t th,.bk-t td{padding:.4rem .5rem;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.bk-t th:first-child,.bk-t td:first-child,.bk-t .l{text-align:left}
+.bk-t th{color:var(--meta);font-weight:700;font-size:.78rem}
+.src{font-size:.8rem;color:var(--meta)}
+.meter{height:6px;border-radius:99px;background:var(--line);margin-top:.25rem;min-width:90px;overflow:hidden}.meter i{display:block;height:100%;background:var(--sage-ink)}
+.meter.warn i{background:var(--amber)}.meter.over i{background:var(--red)}
+.pill{display:inline-flex;align-items:center;gap:.3rem;font:600 .75rem system-ui;border-radius:99px;padding:.05rem .5rem;border:1px solid var(--line2)}
+.pill.ok{color:var(--sage-ink)}.pill.warn{color:var(--amber)}.pill.over{color:var(--red)}
+.ic{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:99px;border:1px solid var(--line2);background:var(--card);color:var(--meta)}
+.go{background:var(--btn);color:var(--btn-text);border:0;border-radius:.6rem;padding:.45rem .9rem;font:700 .85rem system-ui}
+a{color:var(--btn)}
+.tot td{font-weight:700;border-top:2px solid var(--line2)}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:768px){main{padding:.5rem 0}h1,.lbl,.bk-h,.note{padding:0 .75rem}.card{border-radius:.5rem;margin:.4rem 3px;border-left:1px solid var(--line)}.new{margin-left:6px;margin-right:6px}}
+@media (max-width:600px){.bk-t thead{display:none}.bk-t,.bk-t tbody,.bk-t tr,.bk-t td{display:block;width:100%}.bk-t tr{border-bottom:1px solid var(--line2);padding:.35rem 0}.bk-t td{border:0;text-align:left;display:flex;justify-content:space-between;gap:.6rem;padding:.12rem .2rem}.bk-t td::before{content:attr(data-l);color:var(--meta);font-weight:700;flex:none}.bk-t td:first-child{font-weight:700}.bk-t td:first-child::before{content:none}.bk-t td>span,.bk-t td>div{text-align:right}}
+</style></head><body>
+<div class="bar">Traversence Admin <small>Back-Office · Money</small></div>
+<main>
+<h1>Money</h1>
+<div class="card"><p class="st ok" style="margin:0"><b>Standalone:</b><span>No connectors active. Every figure here is from our own records. (unchanged)</span></p></div>
+
+<div class="lbl">State 1 · Paid accounts, July 2026 (sample data)</div>
+<div class="new" data-label="CHANGED: one row per paid account">
+<h2 class="bk-h" style="margin-top:0">Paid accounts: cap, spend, bills and source</h2>
+<div class="card">
+<table class="bk-t"><thead><tr><th>Paid account</th><th>Cap</th><th>Spend this month</th><th>Bills</th><th>Source</th></tr></thead><tbody>
+<tr><td data-l="Paid account">Claude API (guides)</td><td data-l="Cap">$40.00 / month</td><td data-l="Spend this month"><div>$12.40 · 31%<div class="meter"><i style="width:31%"></i></div></div></td><td data-l="Bills"><span>3 · <a href="#">view</a></span></td><td data-l="Source"><span class="src">AI jobs ledger</span></td></tr>
+<tr><td data-l="Paid account">Hosting (Bluehost)</td><td data-l="Cap">$15.00 / month</td><td data-l="Spend this month"><div>$13.99 · 93% <span class="pill warn">near cap</span><div class="meter warn"><i style="width:93%"></i></div></div></td><td data-l="Bills"><span>1 · <a href="#">view</a></span></td><td data-l="Source"><span class="src">Service register (flat plan)</span></td></tr>
+<tr><td data-l="Paid account">Railway (workers)</td><td data-l="Cap">$20.00 / month</td><td data-l="Spend this month"><div>$23.10 · 116% <span class="pill over">over cap</span><div class="meter over"><i style="width:100%"></i></div></div></td><td data-l="Bills"><span>2 · <a href="#">view</a></span></td><td data-l="Source"><span class="src">Crawler cost ledger</span></td></tr>
+<tr><td data-l="Paid account">Transactional email</td><td data-l="Cap"><span class="src">No cap set</span></td><td data-l="Spend this month"><span>$0.00</span></td><td data-l="Bills"><span>0</span></td><td data-l="Source"><span class="src">Service register</span></td></tr>
+<tr class="tot"><td data-l="Total">Total</td><td data-l="Cap">$75.00</td><td data-l="Spend this month">$49.49</td><td data-l="Bills">6</td><td data-l="Source"><span class="src">sum of the rows</span></td></tr>
+</tbody></table>
+<p class="note">Caps are the Service register's (decisions/0163 §1), read here and never changed. Read only: no money moves. <a href="#">Service register</a></p>
+</div></div>
+
+<div class="lbl">State 2 · A bill expands (opens in place)</div>
+<div class="new" data-label="CHANGED: bills listed under the account">
+<div class="card"><b>Railway (workers) · 2 bills this month</b>
+<table class="bk-t" style="margin-top:.3rem"><thead><tr><th>Bill</th><th>Date</th><th>Amount</th><th>Source</th><th></th></tr></thead><tbody>
+<tr><td data-l="Bill">Usage, workers</td><td data-l="Date">Jul 14</td><td data-l="Amount">$14.60</td><td data-l="Source"><span class="src">Crawler cost ledger</span></td><td data-l=""><span class="ic" title="Open the bill's source"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></td></tr>
+<tr><td data-l="Bill">Usage, video</td><td data-l="Date">Jul 21</td><td data-l="Amount">$8.50</td><td data-l="Source"><span class="src">Crawler cost ledger</span></td><td data-l=""><span class="ic" title="Open the bill's source"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></td></tr>
+</tbody></table></div></div>
+
+<div class="lbl">State 3 · Empty: no paid accounts yet</div>
+<div class="new" data-label="CHANGED: empty state"><div class="card"><p class="st info" style="margin:0"><b>No paid accounts:</b><span>Nothing is on the Service register as paid, so there are no caps, spend or bills to show. <a href="#">Add a service in the Service register</a>.</span></p></div></div>
+
+<div class="lbl">State 4 · Failure: the register can't be read</div>
+<div class="new" data-label="CHANGED: failure keeps spend, drops caps, offers retry">
+<div class="card"><p class="st info" style="margin:0"><b>Caps:</b><span>The Service register couldn't be read just now, so the caps aren't shown; spend and bills are from our own ledgers.</span></p>
+<table class="bk-t" style="margin-top:.3rem"><thead><tr><th>Paid account</th><th>Cap</th><th>Spend this month</th><th>Bills</th><th>Source</th></tr></thead><tbody>
+<tr><td data-l="Paid account">Claude API (guides)</td><td data-l="Cap"><span class="src">Not available</span></td><td data-l="Spend this month"><span>$12.40</span></td><td data-l="Bills"><span>3</span></td><td data-l="Source"><span class="src">AI jobs ledger</span></td></tr></tbody></table>
+<p style="margin:.6rem 0 0"><button class="go">Reload the caps</button> <a href="#" class="note">or ask our team</a></p></div></div>
+
+<div class="lbl">State 5 · Recovery: caps back after reload</div>
+<div class="new" data-label="CHANGED: recovery notice, table returns to State 1">
+<div class="card"><p class="st ok" style="margin:0"><b>Caps loaded:</b><span>The Service register was read again; every cap is shown above.</span></p></div></div>
+</main></body></html>
