@@ -6,52 +6,64 @@
     "zip": "2026-12-13-90-qr-plan-maps-addon.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-13 01:55:59",
     "staged_at": "2026-12-13 01:56:00",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-13 02:22:55",
+    "live_at": "2026-12-13 02:22:55",
     "files": {
         "app/lib/Billing.php": {
             "sha": "8d67f81657196b53de265637075dcf24fd0e241e828199966f28263bead04a5b",
             "size": 48565,
-            "live_was": "dfc855f6c61a3c2aa961c5b8158fe0913cef936f652593d67b5c114af357a04c"
+            "live_was": "dfc855f6c61a3c2aa961c5b8158fe0913cef936f652593d67b5c114af357a04c",
+            "existed": true,
+            "old_sha": "dfc855f6c61a3c2aa961c5b8158fe0913cef936f652593d67b5c114af357a04c"
         },
         "app/lib/ShortCodes.php": {
             "sha": "1862b65c1c8eb7123f5d76ef15edbef3733c6c594ed58289c39696cb7bfa3a23",
             "size": 22196,
-            "live_was": "bc095497b751150f95d653732508a2c9db3dcd706d1057de5551ee057a6232ee"
+            "live_was": "bc095497b751150f95d653732508a2c9db3dcd706d1057de5551ee057a6232ee",
+            "existed": true,
+            "old_sha": "bc095497b751150f95d653732508a2c9db3dcd706d1057de5551ee057a6232ee"
         },
         "app/lib/CartPlans.php": {
             "sha": "de97fcddd528189fb436f5408824392d859619f29aeeda6e9f181a720b234986",
             "size": 11637,
-            "live_was": "5364b1560b79de3c3a5782669e70b8d2023803ca104d49934909482eac6f3cbc"
+            "live_was": "5364b1560b79de3c3a5782669e70b8d2023803ca104d49934909482eac6f3cbc",
+            "existed": true,
+            "old_sha": "5364b1560b79de3c3a5782669e70b8d2023803ca104d49934909482eac6f3cbc"
         },
         "website/shop/index.php": {
             "sha": "0426e1ba65d1b83dbaf3253d07d11dd6f00d4f989d846545e30682ddca014a15",
             "size": 14490,
-            "live_was": "f0e183013d6305cc3d5800ec34bd49eeaa2edb4a1fb02d53586dc1feb07d9338"
+            "live_was": "f0e183013d6305cc3d5800ec34bd49eeaa2edb4a1fb02d53586dc1feb07d9338",
+            "existed": true,
+            "old_sha": "f0e183013d6305cc3d5800ec34bd49eeaa2edb4a1fb02d53586dc1feb07d9338"
         },
         "website/qr/manage.php": {
             "sha": "fe52687a510b3e4ecea652421d477ff142e5370c09ae68ab7c359028214e8636",
             "size": 20502,
-            "live_was": "1009b246028a3403ccb2efeff38ccfeb3e9c6529001e1f16a679bb8404e4ab01"
+            "live_was": "1009b246028a3403ccb2efeff38ccfeb3e9c6529001e1f16a679bb8404e4ab01",
+            "existed": true,
+            "old_sha": "1009b246028a3403ccb2efeff38ccfeb3e9c6529001e1f16a679bb8404e4ab01"
         },
         "website/api/plans.php": {
             "sha": "a03b17b6ce209291108461b17c65fae4a72ba2f2b542f8c1014e1078572e023f",
             "size": 13322,
-            "live_was": "790fd7b0d832c0885cff09dc21d09a4278195becf8008cc8ff866159b63741e6"
+            "live_was": "790fd7b0d832c0885cff09dc21d09a4278195becf8008cc8ff866159b63741e6",
+            "existed": true,
+            "old_sha": "790fd7b0d832c0885cff09dc21d09a4278195becf8008cc8ff866159b63741e6"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-13T01:56:01+00:00",
+        "where": "live",
+        "at": "2026-12-13T02:22:58+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -61,7 +73,7 @@
             [
                 "Pages answer",
                 true,
-                "5 pages answered on staging.trvgo.us"
+                "5 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -96,6 +108,41 @@
             "at": "2026-12-13T01:56:01+00:00",
             "by": 0,
             "msg": "Put on staging (6 files); its checks passed."
+        },
+        {
+            "at": "2026-12-13T01:56:03+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-13T01:58:42+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (60 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-13T01:58:42+00:00",
+            "by": 0,
+            "msg": "Held for its reviews: task #90's build: Held: it touches money, so it waits for the CFO's Tier 4 review and Prior Ruling Check (decisions/0180 §4), recorded on ticket #90 (queue.py record 90 decision --as \"CFO (<session>)\" --note \"Tier 4 review of release #601: pass. Prior Ruling Check: <ADR §>\")."
+        },
+        {
+            "at": "2026-12-13T02:22:55+00:00",
+            "by": 0,
+            "msg": "Kept in Tier 4 by the Prior Ruling Check: the CFO passed it (Prior Ruling Check: commercial.md §1.3 (QR plan $14.95/mo, $119.40/yr) and §2 (Maps $125 setup + $50/mo a location) match Billing.php 1495/11940/12500/5000; decisions/0095 (QR plan via QuickBooks chec), 2026-12-13 02:22:55 UTC, ticket #90."
+        },
+        {
+            "at": "2026-12-13T02:22:55+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-13T02:22:55+00:00",
+            "by": 0,
+            "msg": "Published: 6 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-13T02:22:57+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
