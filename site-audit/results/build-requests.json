@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T12:35:53.087Z",
+ "at": "2026-12-13T12:38:34.779Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -15074,40 +15074,35 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1344-261213123530)",
-   "returned": "Returned to the queue Dec 13, 12:35 UTC: PM task call (1344-261213123233) was silent on it.",
+   "session": "PM task call (1344-261213123812)",
+   "returned": "Returned to the queue Dec 13, 12:38 UTC: PM task call (1344-261213123530) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked brand colours, SVG icons, 1280 and 390 (no sideways scroll, cards edge to edge), all states drawn. Changes: (1)…, a new mockup with the changes the Editorial Director (12) asked for: Voice is plain, but 'what follows it waits' is vague: say 'jobs after it start late'. Use one name for the thi",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1344/1344-261213123233-1280.png design/mockups/1344/1344-261213123233-390.png design/mockups/1344/1344-261213123233.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1344 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked brand colours, SVG icons, 1280 and 390 (no sideways scroll, cards edge to edge), all states drawn. Changes: (1) state 1's label says the evidence 'names the cause' but the alarm card shows only '105 s (usual 1)'; draw the cause line or fix the label. (2) The runs table shows 1 s and 105 s alternating, yet the card says '4 slow in a row'; make the card match the runs (e.g. '2 of the last 4 runs slow') or the runs. (3) Title says 'is slow' but ticket is 'keeps flapping'; name flapping in the state-1 card."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/1344/1344-261213123233-1280.png design/mockups/1344/1344-261213123233-390.png design/mockups/1344/1344-261213123233.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1344 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: Voice is plain, but 'what follows it waits' is vague: say 'jobs after it start late'. Use one name for the thing: 'The one scheduler call' in title and button; cleared card should state its reason ('last 3 runs took about 1 s') not only the last one."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/1344/1344-261213123233-1280.png design/mockups/1344/1344-261213123233-390.png design/mockups/1344/1344-261213123233.html) for the simplicity veto and the brand's voice; record it: queue.py design 1344 review --role editorial-director --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Legibility: the mono evidence line (11.5px, grey #6b5d4f) is below a readable size; raise to 13px minimum. Pill 12px, same. Wording: '4 slow in a row' contradicts the alternating runs table. 'Took' header is fine; add unit-free consistency (105 s vs 1 s ok)."
     },
     {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/1344/1344-261213123233-1280.png design/mockups/1344/1344-261213123233-390.png design/mockups/1344/1344-261213123233.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1344 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/1344/1344-261213123233-1280.png design/mockups/1344/1344-261213123233-390.png design/mockups/1344/1344-261213123233.html) for the admin page as staff see it; record it: queue.py design 1344 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff need to see the cause and the runs where they read the alarm: the card must show the runs (or the last 4 as 'slow, ok, slow, ok') and the reason it cleared, with the link landing on #job-scheduler_call. Cause line is not drawn. Open button and anchor are good."
     }
    ],
    "offered_utc": "",
@@ -15519,8 +15514,14 @@
    }
   ],
   "untyped": {
-   "count": 608,
+   "count": 609,
    "last_day": [
+    {
+     "record": 22449,
+     "ticket": 1344,
+     "kind": "incident",
+     "words": "R6: PM task call (1344-261213123530) · task #1344 · 2026-12-13 12:38 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 22442,
      "ticket": 1344,
@@ -15634,12 +15635,6 @@
      "ticket": 1320,
      "kind": "incident",
      "words": "R6: PM task call (1320-261213114932) · task #1320 · 2026-12-13 11:51 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 22253,
-     "ticket": 1319,
-     "kind": "incident",
-     "words": "R6: PM task call (1319-261213114758) · task #1319 · 2026-12-13 11:49 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -15669,7 +15664,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 10913,
+   "agent": 10921,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
@@ -15783,7 +15778,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 2223,
+    "agent": 2231,
     "escalation": 0,
     "substitution": 0,
     "person": 6,
@@ -15881,7 +15876,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10191,
+    "agent": 10199,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -16552,7 +16547,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 2109,
+    "agent": 2117,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
