@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1229-261213024626)",
-   "id": 1229,
-   "record": {
-    "kind": "end",
-    "body": "plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 12323,
-   "at": "2026-12-13T02:47:55Z"
-  },
-  {
    "session": "PM task call (741-261213024625)",
    "id": 741,
    "scope": "app/lib/PmAsk.php, app/lib/TaskThread.php, website/admin/api.php, website/js/admin-control.js, app/admin/control-console.php, app/ui/faq.md",
@@ -4421,7 +4409,18 @@
    "build_brief": "Cause: got_it_tick (hourly, :17) is the only hourly order job not in Scheduler::PACED, so a drifted/missing cron line is never put back; ControlAlarms (joblate, hourly + 5 min grace) then raises 'Did it arrive? is late' repeatedly and it flaps. app/lib/Scheduler.php: add 'got_it_tick' to the PACED const (beside qb_orders_tick) so run() and the hourly sync() call keepPace() and restore its line to its JOBS preset; nothing else changes (ControlAlarms::joblate logic stays as is; no threshold change). Test: the apply session adds tools/ test asserting got_it_tick is in Scheduler::PACED and that keepPace('got_it_tick') returns its preset line; live check: Did it arrive? on /admin/config/control shows last started within the hour and joblate:got_it_tick clears. Follow-up (not this release): if it still flaps with the line correct, it is server cron/too many connections (Scheduler::missed), a separate ticket. FAQ: no visitor-facing change.",
    "n": 12722,
    "at": "2026-12-13T15:01:31Z"
+  },
+  {
+   "session": "PM task call (1374-261213150011)",
+   "id": 1374,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/Scheduler.php",
+    "role": "PM task call"
+   },
+   "n": 12723,
+   "at": "2026-12-13T15:01:35Z"
   }
  ],
- "last_n": 12722
+ "last_n": 12723
 }
