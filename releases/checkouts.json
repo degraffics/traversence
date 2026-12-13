@@ -1,102 +1,7 @@
 {
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
- "claims": [
-  {
-   "path": "app/lib/Thresholds.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5hpqNJZse4MQtAsD3b",
-   "why": "#1136 \u00b7 #1136: weekly stop to 100 (Jason, 2026-12-13: remove the 95% cap; not Tier 5)",
-   "since": "2026-12-13T01:28:28Z",
-   "expires": "2026-12-13T05:29:58Z",
-   "release": "week-stop-100-1136.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/migrations/2026-12-13_claude_week_stop_100.sql",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5hpqNJZse4MQtAsD3b",
-   "why": "release week-stop-100-1136.zip",
-   "since": "2026-12-13T01:29:58Z",
-   "expires": "2026-12-13T05:29:58Z",
-   "release": "week-stop-100-1136.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/ControlAlarms.php",
-   "functions": [
-    "actionOf"
-   ],
-   "kind": "change",
-   "session": "220-261213012546",
-   "why": "#220 \u00b7 #220: Behind action on '<line>: Behind:' titles",
-   "since": "2026-12-13T01:35:34Z",
-   "expires": "2026-12-13T05:35:34Z",
-   "release": "vector-behind-220-r2.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/Preflight.php",
-   "functions": [
-    "alarm",
-    "summary"
-   ],
-   "kind": "change",
-   "session": "220-261213012546",
-   "why": "#220 \u00b7 #220: a held trip steps down to a Behind notice; roll-ups count Behind amber",
-   "since": "2026-12-13T01:35:38Z",
-   "expires": "2026-12-13T05:35:38Z",
-   "release": "vector-behind-220-r2.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/TaskCall.php",
-   "functions": [
-    "designAsk"
-   ],
-   "kind": "change",
-   "session": "PM task call (1033-261213013020)",
-   "why": "release rereview-brief-1033.zip",
-   "since": "2026-12-13T01:38:39Z",
-   "expires": "2026-12-13T05:38:39Z",
-   "release": "rereview-brief-1033.zip",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/crawler/OpenLoads.php",
-   "functions": [
-    "batch",
-    "geofabrikBatch"
-   ],
-   "kind": "change",
-   "session": "PM task call (11-261213013028)",
-   "why": "release loads-receipt-11.zip",
-   "since": "2026-12-13T01:38:42Z",
-   "expires": "2026-12-13T05:38:42Z",
-   "release": "loads-receipt-11.zip",
-   "callers": {
-    "batch": [
-     "website/api/crawl/loads.php"
-    ],
-    "geofabrikBatch": [
-     "website/api/crawl/loads.php"
-    ]
-   }
-  },
-  {
-   "path": "app/lib/ControlLedger.php",
-   "functions": [
-    "finish"
-   ],
-   "kind": "change",
-   "session": "PM task call (11-261213013028)",
-   "why": "release loads-receipt-11.zip",
-   "since": "2026-12-13T01:38:42Z",
-   "expires": "2026-12-13T05:38:42Z",
-   "release": "loads-receipt-11.zip",
-   "callers": {}
-  },
+ "claims": [],
+ "lapsed": [
   {
    "path": "website/api/search_listings.php",
    "functions": [],
@@ -106,7 +11,8 @@
    "since": "2026-12-13T01:41:18Z",
    "expires": "2026-12-13T05:41:18Z",
    "release": "get-local-10k-86.zip",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-13T07:51:26Z"
   },
   {
    "path": "website/directory/index.php",
@@ -168,7 +74,8 @@
      "website/js/search-panel.js",
      "website/listing/view.php"
     ]
-   }
+   },
+   "lapsed": "2026-12-13T07:51:26Z"
   },
   {
    "path": "app/migrations/2026121001_directory_filter_indexes.sql",
@@ -179,7 +86,8 @@
    "since": "2026-12-13T01:41:18Z",
    "expires": "2026-12-13T05:41:18Z",
    "release": "get-local-10k-86.zip",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-13T07:51:26Z"
   },
   {
    "path": "app/lib/LawSources.php",
@@ -190,7 +98,8 @@
    "since": "2026-12-13T01:42:28Z",
    "expires": "2026-12-13T05:43:54Z",
    "release": "law-sources-691.zip",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-13T07:51:26Z"
   },
   {
    "path": "app/lib/Jurisdictions.php",
@@ -213,7 +122,8 @@
      "app/admin/sections.php",
      "app/lib/Heritage.php"
     ]
-   }
+   },
+   "lapsed": "2026-12-13T07:51:26Z"
   },
   {
    "path": "app/lib/Scheduler.php",
@@ -224,7 +134,8 @@
    "since": "2026-12-13T01:42:28Z",
    "expires": "2026-12-13T05:43:54Z",
    "release": "law-sources-691.zip",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-13T07:51:26Z"
   },
   {
    "path": "app/admin/sections.php",
@@ -237,7 +148,8 @@
    "since": "2026-12-13T01:42:28Z",
    "expires": "2026-12-13T05:43:54Z",
    "release": "law-sources-691.zip",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-13T07:51:26Z"
   },
   {
    "path": "app/scripts/law_sources_tick.php",
@@ -248,7 +160,8 @@
    "since": "2026-12-13T01:42:28Z",
    "expires": "2026-12-13T05:43:54Z",
    "release": "law-sources-691.zip",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-13T07:51:26Z"
   },
   {
    "path": "app/lib/TaskCall.php",
@@ -266,7 +179,8 @@
     "parseOutcome": [
      "app/lib/FlowGuard.php"
     ]
-   }
+   },
+   "lapsed": "2026-12-13T07:51:26Z"
   },
   {
    "path": "app/scripts/staging_night_tick.php",
@@ -277,7 +191,8 @@
    "since": "2026-12-13T01:43:37Z",
    "expires": "2026-12-13T05:43:37Z",
    "release": "verify-waiting-678.zip",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-13T07:51:26Z"
   },
   {
    "path": "app/lib/Billing.php",
@@ -288,7 +203,8 @@
    "since": "2026-12-13T01:43:40Z",
    "expires": "2026-12-13T05:45:45Z",
    "release": "",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-13T07:51:26Z"
   },
   {
    "path": "app/lib/CartPlans.php",
@@ -303,7 +219,8 @@
    "since": "2026-12-13T01:43:40Z",
    "expires": "2026-12-13T05:43:40Z",
    "release": "",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-13T07:51:26Z"
   },
   {
    "path": "website/shop/index.php",
@@ -314,7 +231,8 @@
    "since": "2026-12-13T01:43:40Z",
    "expires": "2026-12-13T05:43:40Z",
    "release": "",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-13T07:51:26Z"
   },
   {
    "path": "website/qr/manage.php",
@@ -327,7 +245,8 @@
    "since": "2026-12-13T01:43:40Z",
    "expires": "2026-12-13T05:43:40Z",
    "release": "",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-13T07:51:26Z"
   },
   {
    "path": "website/api/plans.php",
@@ -338,7 +257,8 @@
    "since": "2026-12-13T01:43:40Z",
    "expires": "2026-12-13T05:45:45Z",
    "release": "",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-13T07:51:26Z"
   },
   {
    "path": "website/market/index.php",
@@ -349,7 +269,8 @@
    "since": "2026-12-13T01:44:20Z",
    "expires": "2026-12-13T05:44:20Z",
    "release": "m-sections-716.zip",
-   "callers": {}
+   "callers": {},
+   "lapsed": "2026-12-13T07:51:26Z"
   },
   {
    "path": "app/lib/MarketBiz.php",
@@ -369,7 +290,8 @@
      "website/market/index.php",
      "website/market/item.php"
     ]
-   }
+   },
+   "lapsed": "2026-12-13T07:51:26Z"
   },
   {
    "path": "app/ui/section-rails.php",
@@ -393,10 +315,9 @@
      "website/directory/index.php",
      "website/discovery/index.php"
     ]
-   }
-  }
- ],
- "lapsed": [
+   },
+   "lapsed": "2026-12-13T07:51:26Z"
+  },
   {
    "path": "app/lib/FlowGuard.php",
    "functions": [
@@ -853,236 +774,6 @@
    "release": "paid-ledger-6.zip",
    "callers": {},
    "lapsed": "2026-12-10T21:33:31Z"
-  },
-  {
-   "path": "app/admin/paid-ledger-console.php",
-   "functions": [],
-   "kind": "add",
-   "session": "6-261210170503",
-   "why": "release paid-ledger-6.zip",
-   "since": "2026-12-10T17:06:33Z",
-   "expires": "2026-12-10T21:06:33Z",
-   "release": "paid-ledger-6.zip",
-   "callers": {},
-   "lapsed": "2026-12-10T21:33:31Z"
-  },
-  {
-   "path": "app/lib/GaugeTasks.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
-   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
-   "since": "2026-12-10T05:07:38Z",
-   "expires": "2026-12-10T09:07:38Z",
-   "release": "queue-truth-1.zip",
-   "callers": {},
-   "lapsed": "2026-12-10T09:08:14Z"
-  },
-  {
-   "path": "app/lib/ControlGauges.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
-   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
-   "since": "2026-12-10T05:07:38Z",
-   "expires": "2026-12-10T09:07:38Z",
-   "release": "queue-truth-1.zip",
-   "callers": {},
-   "lapsed": "2026-12-10T09:08:14Z"
-  },
-  {
-   "path": "app/lib/QueueDispatch.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
-   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
-   "since": "2026-12-10T05:07:38Z",
-   "expires": "2026-12-10T09:07:38Z",
-   "release": "queue-truth-1.zip",
-   "callers": {},
-   "lapsed": "2026-12-10T09:08:14Z"
-  },
-  {
-   "path": "app/lib/TeamRunner.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
-   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
-   "since": "2026-12-10T05:07:38Z",
-   "expires": "2026-12-10T09:07:38Z",
-   "release": "queue-truth-1.zip",
-   "callers": {},
-   "lapsed": "2026-12-10T09:08:14Z"
-  },
-  {
-   "path": "app/admin/control-console.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
-   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
-   "since": "2026-12-10T05:07:38Z",
-   "expires": "2026-12-10T09:07:38Z",
-   "release": "queue-truth-1.zip",
-   "callers": {},
-   "lapsed": "2026-12-10T09:08:14Z"
-  },
-  {
-   "path": "website/admin/api.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
-   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
-   "since": "2026-12-10T05:07:38Z",
-   "expires": "2026-12-10T09:07:38Z",
-   "release": "queue-truth-1.zip",
-   "callers": {},
-   "lapsed": "2026-12-10T09:08:14Z"
-  },
-  {
-   "path": "website/js/admin-control.js",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5k2xvnaQ5S51ohwK9B",
-   "why": "#609 \u00b7 #609 Queue truth, part 1 (release 1)",
-   "since": "2026-12-10T05:07:38Z",
-   "expires": "2026-12-10T09:07:38Z",
-   "release": "queue-truth-1.zip",
-   "callers": {},
-   "lapsed": "2026-12-10T09:08:14Z"
-  },
-  {
-   "path": "app/lib/DraftCheck.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5ikaekh9wqHbiZfE3e",
-   "why": "#628 \u00b7 An approved draft answers the ticket's stall help requests; a refused apply says why on the ticket",
-   "since": "2026-12-10T02:13:04Z",
-   "expires": "2026-12-10T06:13:04Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-12-10T06:14:29Z"
-  },
-  {
-   "path": "app/lib/Scheduler.php",
-   "functions": [
-    "AUTO",
-    "JOBS",
-    "PRESETS"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5jvspKLumvHD48geMX",
-   "why": "#608 \u00b7 #608 \u00b7 one scheduler dispatcher (release 1: alongside, measuring)",
-   "since": "2026-12-09T17:05:56Z",
-   "expires": "2026-12-09T21:05:56Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-12-09T21:36:36Z"
-  },
-  {
-   "path": "app/lib/staging-tables.php",
-   "functions": [
-    "NEVER",
-    "OWN"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5jvspKLumvHD48geMX",
-   "why": "#608 \u00b7 #608 \u00b7 the dispatcher's three tables classed for staging",
-   "since": "2026-12-09T17:12:07Z",
-   "expires": "2026-12-09T21:12:07Z",
-   "release": "",
-   "callers": {},
-   "lapsed": "2026-12-09T21:36:36Z"
-  },
-  {
-   "path": "website/admin/api.php",
-   "functions": [
-    "(top)"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5hURHTdhUJJnGjGfgc",
-   "why": "release traversence-nav-json.zip",
-   "since": "2026-12-04T00:28:18Z",
-   "expires": "2026-12-04T04:28:18Z",
-   "release": "traversence-nav-json.zip",
-   "callers": {},
-   "lapsed": "2026-12-04T05:10:45Z"
-  },
-  {
-   "path": "app/admin/control-console.php",
-   "functions": [
-    "tv_cb_development",
-    "tv_cb_workqueue"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5mEL5Kcw2wkjvt3Hfn",
-   "why": "release work-queue-282.zip",
-   "since": "2026-12-04T01:05:08Z",
-   "expires": "2026-12-04T05:05:08Z",
-   "release": "work-queue-282.zip",
-   "callers": {},
-   "lapsed": "2026-12-04T05:10:45Z"
-  },
-  {
-   "path": "app/admin/manifests.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5mEL5Kcw2wkjvt3Hfn",
-   "why": "release work-queue-282.zip",
-   "since": "2026-12-04T01:05:08Z",
-   "expires": "2026-12-04T05:05:08Z",
-   "release": "work-queue-282.zip",
-   "callers": {},
-   "lapsed": "2026-12-04T05:10:45Z"
-  },
-  {
-   "path": "website/js/admin-control.js",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5mEL5Kcw2wkjvt3Hfn",
-   "why": "release work-queue-282.zip",
-   "since": "2026-12-04T01:05:08Z",
-   "expires": "2026-12-04T05:05:08Z",
-   "release": "work-queue-282.zip",
-   "callers": {},
-   "lapsed": "2026-12-04T05:10:45Z"
-  },
-  {
-   "path": "app/admin/DataMove.php",
-   "functions": [
-    "(top)"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5kGBAiRVN1Npcrx16u",
-   "why": "release company-identity-2.zip",
-   "since": "2026-12-03T21:58:37Z",
-   "expires": "2026-12-04T02:00:27Z",
-   "release": "company-identity-2.zip",
-   "callers": {},
-   "lapsed": "2026-12-04T02:05:54Z"
-  },
-  {
-   "path": "app/admin/sections.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5kGBAiRVN1Npcrx16u",
-   "why": "release company-identity-2.zip",
-   "since": "2026-12-03T21:58:37Z",
-   "expires": "2026-12-04T02:00:27Z",
-   "release": "company-identity-2.zip",
-   "callers": {},
-   "lapsed": "2026-12-04T02:05:54Z"
-  },
-  {
-   "path": "app/admin/manifests.php",
-   "functions": [],
-   "kind": "add",
-   "session": "session_01CXLi5kGBAiRVN1Npcrx16u",
-   "why": "release company-identity-2.zip",
-   "since": "2026-12-03T21:58:37Z",
-   "expires": "2026-12-04T02:00:27Z",
-   "release": "company-identity-2.zip",
-   "callers": {},
-   "lapsed": "2026-12-04T02:05:54Z"
   }
  ]
 }
