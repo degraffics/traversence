@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T19:20:42.594Z",
+ "at": "2026-12-13T19:23:08.973Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -16903,9 +16903,11 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1410-261213192017)",
-   "returned": "Returned to the queue Dec 13, 19:20 UTC: PM task call (1410-261213191748) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 19:22 UTC: PM task call (1410-261213192017) was silent on it.",
+   "help": [
+    "Help request: task call 1410-261213192017 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -16914,29 +16916,14 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1410/1410-261213191748-1280.png design/mockups/1410/1410-261213191748-390.png design/mockups/1410/1410-261213191748.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1410 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: 1) Times (08:02, 14:12, 14:14, 13 Dec) show no time zone: label them per R27 (data-tv-time), e.g. '14:12 CST'. 2) 'joblate' is jargon: write 'Alarm cb-alarm-4401 (job running late)'. 3) 'fix tried 2 of 3 (60 min each)' → 'the system has tried to fix it 2 of 3 times (up to 60 min each)'. 4) State 5 has an empty second line: remove it. Contrast and type size are fine."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/1410/1410-261213191748-1280.png design/mockups/1410/1410-261213191748-390.png design/mockups/1410/1410-261213191748.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1410 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/1410/1410-261213191748-1280.png design/mockups/1410/1410-261213191748-390.png design/mockups/1410/1410-261213191748.html) for the simplicity veto and the brand's voice; record it: queue.py design 1410 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/1410/1410-261213191748-1280.png design/mockups/1410/1410-261213191748-390.png design/mockups/1410/1410-261213191748.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1410 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/1410/1410-261213191748-1280.png design/mockups/1410/1410-261213191748-390.png design/mockups/1410/1410-261213191748.html) for the admin page as staff see it; record it: queue.py design 1410 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff need to see when the drain last ran in their own zone: add the zone label to every time (R27). State 2 tells staff Work-queue tickets wait but not who acts: add 'Ticket #1410 is with the Project Manager' or a link to the ticket. Otherwise the page reads clearly as staff would see it."
     }
    ],
    "offered_utc": "",
@@ -18102,8 +18089,26 @@
    }
   ],
   "untyped": {
-   "count": 641,
+   "count": 644,
    "last_day": [
+    {
+     "record": 22898,
+     "ticket": 1410,
+     "kind": "incident",
+     "words": "0182: PM task call (1410-261213192017) · task #1410 · 2026-12-13 19:22 UTC · its check failed or it gave no verdict: ui…"
+    },
+    {
+     "record": 22897,
+     "ticket": 1410,
+     "kind": "outcome",
+     "words": "Task call 1410-261213192017: failed · ui-ux, cognitive-load and editorial-director pass; content-editor and advocate-st…"
+    },
+    {
+     "record": 22896,
+     "ticket": 1410,
+     "kind": "incident",
+     "words": "R6: PM task call (1410-261213192017) · task #1410 · 2026-12-13 19:22 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 22889,
      "ticket": 1410,
@@ -18205,24 +18210,6 @@
      "ticket": 1290,
      "kind": "incident",
      "words": "0182: ticket #1290 · task #1290 · 2026-12-13 18:00 UTC · No activity for 12.3 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 22832,
-     "ticket": 1123,
-     "kind": "incident",
-     "words": "0182: ticket #1123 · task #1123 · 2026-12-13 18:00 UTC · No activity for 16.2 hours at Building (Priority 4: its stall …"
-    },
-    {
-     "record": 22831,
-     "ticket": 1160,
-     "kind": "incident",
-     "words": "0182: ticket #1160 · task #1160 · 2026-12-13 17:45 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
-    },
-    {
-     "record": 22829,
-     "ticket": 722,
-     "kind": "incident",
-     "words": "0182: ticket #722 · task #722 · 2026-12-13 17:45 UTC · No activity for 14.2 hours at Building (Priority 3: its stall ti…"
     }
    ]
   },
@@ -18252,7 +18239,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 11198,
+   "agent": 11205,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
@@ -18366,7 +18353,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 2508,
+    "agent": 2515,
     "escalation": 0,
     "substitution": 0,
     "person": 6,
@@ -18464,7 +18451,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10390,
+    "agent": 10397,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -19135,7 +19122,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 2308,
+    "agent": 2315,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
