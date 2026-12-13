@@ -6,13 +6,13 @@
     "zip": "week-stop-100-1136.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-13 02:13:30",
-    "staged_at": null,
+    "staged_at": "2026-12-13 02:13:31",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -30,7 +30,44 @@
     "migrations": [
         "app/migrations/2026-12-13_claude_week_stop_100.sql"
     ],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2026-12-13T02:13:32+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "1 checked"
+            ],
+            [
+                "Migrations only add",
+                true,
+                "1 checked"
+            ],
+            [
+                "Data changes have a reason",
+                true,
+                "2026-12-13_claude_week_stop_100.sql change rows: Jason, 2026-12-13: remove the 95% cap for the test phase until the weekly reset. Sets one row only: search_index_state 'gate:claude_week_stop_pct' to 100, inserting it when none was stored. The publish copies the table it touches first (DbCopies). Undo: https://traversence.com/admin/config/threshold (a copy of every table they touch is kept first)"
+            ],
+            [
+                "Migrations ran on staging",
+                true,
+                "Ran 2026-12-13_claude_week_stop_100.sql"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2026-12-13T01:31:05+00:00",
@@ -61,6 +98,11 @@
             "at": "2026-12-13T02:13:30+00:00",
             "by": 0,
             "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2026-12-13T02:13:32+00:00",
+            "by": 0,
+            "msg": "Put on staging (2 files); its checks passed."
         }
     ]
 }
