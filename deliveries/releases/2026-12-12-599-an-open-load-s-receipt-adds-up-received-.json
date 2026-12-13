@@ -1,0 +1,39 @@
+{
+    "id": 599,
+    "title": "An open load's receipt adds up: received = listed + closed + staged + skipped (#11)",
+    "why": "Ticket #11: the ledger warned '/api/crawl/loads: received 100, accounted for 80', so the board's crawler numbers couldn't be trusted (live harm). Cause: OpenLoads::batch counted a listed row in listed and in staged, dropped the rows fold() merged and what stage() didn't take, and ControlLedger read loads' answer by its top-level words only, missing listed and closed.",
+    "proposals": "",
+    "zip": "loads-receipt-11.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/crawler/OpenLoads.php": {
+            "sha": "4cb7298479375ccefdf05a3225cacf699cd6c2252a8445a47ac1ad6adf13357d",
+            "size": 19759,
+            "live_was": "5e20ac72c31320f3888096a9676d58fc20b1198373cfd06cbe0cec1a4931b234"
+        },
+        "app/lib/ControlLedger.php": {
+            "sha": "4ea86a1a0b824fd3c8cfd0647bbab6481113e8a3501287b0bb3944f3acc74033",
+            "size": 23575,
+            "live_was": "e6f5221af1995445ca5493be42f7eac37749a0abd7c7cc1590101ccd64e528bd"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2026-12-13T01:41:38+00:00",
+            "by": 0,
+            "msg": "Uploaded loads-receipt-11.zip: 2 files."
+        }
+    ]
+}
