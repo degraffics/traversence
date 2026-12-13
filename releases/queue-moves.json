@@ -9415,6 +9415,14 @@
    },
    "n": 11739,
    "at": "2026-12-13T02:23:13Z"
+  },
+  {
+   "session": "PM task call (740-261213022024)",
+   "id": 740,
+   "scope": "app/lib/Releases.php, app/lib/ReleaseWatch.php, app/lib/BeforeAfter.php",
+   "build_brief": "Built already: BeforeAfter verdict blocks only on the release's own changed lines and sends the rest to BeforeAfter::auditTickets (one ticket each, naming the release). Gaps: (1) Releases.php::checks - the 'No new fatal errors in the logs' item reads shared error_logs, so an unrelated fatal logged while pages are asked blocks the release: count a fatal only when its line names a file the release carries; other fatals go to the audit, noted not blocking. (2) Releases.php::errorLogs - keep logs to the release's own directories, dropping shared website/admin and website/api unless touched. (3) ReleaseWatch.php::onLive - on the Live event ask the full site audit at once (AuditClock::dispatch site-audit), once per release, with a line on the release. (4) BeforeAfter.php::auditTickets - also take after-live audit findings, same key, naming the release. Follow-up: site-audit workflow results to tickets per release. Test the apply session adds: tools/release-tests/scope-only.php (unrelated fatal does not fail checks(); own fatal does; onLive asks the audit once; a finding opens one ticket naming the release).",
+   "n": 11740,
+   "at": "2026-12-13T02:23:16Z"
   }
  ],
  "last_n": 11683
