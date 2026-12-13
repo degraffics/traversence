@@ -9243,6 +9243,14 @@
    },
    "n": 11723,
    "at": "2026-12-13T02:22:40Z"
+  },
+  {
+   "session": "PM task call (745-261213022024)",
+   "id": 745,
+   "scope": "tools/page-audit/routes-check.py",
+   "build_brief": "Tooling-only ticket: no site file changes. The register check already runs clean (routes-check.py on the live mirror: 0 pages missing from the server, 0 pages in neither pages.md nor archive.md). What is missing is the ticket's 'one audit report' for reachability, duplicates and strays. routes-check.py::routes_named,main gains a section 3 'Orphans': pages in pages.md or on the server that no menu file (section-rails.php, manifests.php, header.php, footer.php, routes.php) and no other page links to, excluding REWRITE endpoints; section 4 'Duplicates': pages sharing a title or the same include target; section 5 'Strays': files in website/ matching test, tmp, old, backup, copy patterns (R11). Each row suggests fold in, redirect or retire, for the executive's call. Retiring a page then follows the existing archive.md register and a redirect, as separate per-page tickets (follow-up, not this release). Test: the apply session adds tools/page-audit tests for the three new sections on a small fixture mirror, and reruns the check on the live mirror to write site-audit/routes-check.md. Note: ticket is R5-indirect (Launch standard); answered already by #8905.",
+   "n": 11724,
+   "at": "2026-12-13T02:22:43Z"
   }
  ],
  "last_n": 11683
