@@ -6664,6 +6664,17 @@
    },
    "n": 11248,
    "at": "2026-12-13T01:36:57Z"
+  },
+  {
+   "session": "PM task call (220-261213012546)",
+   "id": 220,
+   "record": {
+    "kind": "result",
+    "body": "Tests: tools/preflight-tests/preflight-behind.php 14/14 on the build (5 fail on the live lib: the gap the verify saw). Why live still read Down/Not ready: Preflight::alarm cleared an open trip only on ok/na, so the trip raised by the old 'bad' line stayed a trip after the line turned 'behind'; and actionOf matched titles starting 'Behind:' while they read 'Supabase: Behind: ...', so it fell to 'Down: the system is still trying'. Fix: a held trip steps down to a notice (pause lifted, no push), actionOf matches '<line>: Behind:', roll-ups (worst) count behind as amber. Cause of ~8 an hour (named): Vectors::tick's embed() stops at Gemini::room's first refusal; room() lets background calls reach only max(20, bg*dayfraction+20) by now, shared with all other Gemini background work (W5 etc.), so the hourly 50-batch is cut to a handful; the reason is stored in SearchIndex 'vectors:stop' and the line quotes it ('Last batch stopped: ...'). Pace unchanged (Gemini.php untouched); raising it is a Suggest a change to decisions/0163 \u00a711 for its tier. preflight-stall.php: 2 fails identical on live and build (pre-existing, ticket rows).",
+    "role": "PM task call"
+   },
+   "n": 11249,
+   "at": "2026-12-13T01:37:03Z"
   }
  ],
  "last_n": 11198
