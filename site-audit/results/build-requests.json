@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T02:27:23.568Z",
+ "at": "2026-12-13T02:29:05.226Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -152,14 +152,6 @@
    "tier": null,
    "offered_utc": "2026-12-11T19:55:02Z",
    "at_utc": "2026-12-10T23:24:59Z"
-  },
-  {
-   "id": 1199,
-   "what": "Decision 0183, the operating model: the system map, the four stage gates, flow and money, guard rails, claims, escalation, learning and measures, written from Jason's rulings; and the ADR sweep marking every conflicting older rule 'Replaced by 0183'",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-13T01:41:23Z",
-   "at_utc": "2026-12-12T11:21:57Z"
   },
   {
    "id": 3,
@@ -1076,6 +1068,14 @@
   {
    "id": 1206,
    "what": "Make this a check or rule: An apply blocked at send (its files held by another release)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-13T01:35:09Z",
+   "at_utc": "2026-12-12T13:13:02Z"
+  },
+  {
+   "id": 1207,
+   "what": "Make this a check or rule: A task call came back with no outcome (the run never started, was cancelled, or its report job failed)",
    "owner": "system · Project Manager",
    "tier": null,
    "offered_utc": "2026-12-13T01:35:09Z",
@@ -4555,9 +4555,11 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "Preflight.php::supabase: when Supabase answers and the table is locked but the index is incomplete, return a new 'behind' line (not 'bad'): 'Behind: N to go, about X days' from the measured rate, using the existing $behind/$rate/eta; stay 'bad' only when Supabase is down, unlocked, task off after Start, or stalled 24 h (nothing shrinks). ControlAlarms.php::actionOf: show 'Behind: N to go' for a pf: trip whose line is behind, never 'Down: the system is still trying'; and no SYSTEM ALARM push for it. Vectors.php::tick: record the cause of ~8 an hour: embed() breaks on the first Gemini::room refusal, and room() lets background calls reach only max(20, bg*dayfraction+20) by now, shared with all other Gemini background work (W5 etc.), so the hourly 50-batch is cut short; tick stores the stop reason in SearchIndex state 'vectors:stop' and the line quotes it. Gemini.php::room stays unchanged; any pace change (gemini_daily/reserve) stays within the 1,000/day free tier and AI cap, and is a 'Suggest a change to decisions/0163 §11' for its tier, not applied here. Test the apply session adds: tools test for Preflight::supabase behind vs down vs stall states and actionOf wording. Follow-up: raising the pace is a separate decision.",
-   "session": "PM task call (220-261213022018)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 220-261213022018 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -6982,8 +6984,8 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (732-261213022314)",
-   "returned": "Returned to the queue Dec 13, 02:23 UTC: PM task call (732-261213022022) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:28 UTC: PM task call (732-261213022314) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -7869,8 +7871,8 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (759-261213022319)",
-   "returned": "Returned to the queue Dec 13, 02:23 UTC: PM task call (759-261213022007) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:28 UTC: PM task call (759-261213022319) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -8391,7 +8393,9 @@
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 13, 02:27 UTC: PM task call (835-261213022340) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 835-261213022340 ended (refused) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -8796,8 +8800,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (863-261213022343)",
-   "returned": "Returned to the queue Dec 13, 01:54 UTC: PM task call (863-261213014041) was silent on it.",
+   "session": "PM task call (863-261213022728)",
+   "returned": "Returned to the queue Dec 13, 02:27 UTC: PM task call (863-261213022343) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -9352,14 +9356,9 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Guest advocate (A1), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/908/908-261213013251-1280.png design/mockups/908/908-261213013251-390.png design/mockups/908/908-261213013251.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 908 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/908/908-261213013251-1280.png design/mockups/908/908-261213013251-390.png design/mockups/908/908-261213013251.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 908 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Contrast math checks (#92400E on #E4DCC5 = 5.18:1, brand tokens used, 0/99+ states drawn). But Done-when needs badges read at 390 and the 390 render only stacks the desktop rail; it says the rail folds away and shows no folded/opened rail at 390. Draw the 390 rail as it appears (drawer open) with badges, no sideways scroll. Also mark the dashed outline as an annotation, not part of the design."
     },
     {
      "role": "editorial-director",
@@ -10876,8 +10875,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #1100: Unstick task #1022: Privacy and 0066 check for task #923: Unstick task #687: Privacy and 0066 check for task #675: Unstick task #665: Privacy and 0066 check for task #659: Unstick task #647: Privacy and 0066 check for\nWhy: Stalled 12 hours at Planning; it needs a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager. (source: the Project Manager (stall of task #1022))\nGoal: Stops a live harm: the runaway Unstick / Privacy-and-0066-check chain (196 of 472 open tickets, nested up to 7 deep) that competes for gate-call capacity (handoffs/pipeline-map-2026-12-11.md §3 S7, fix list item 10; research/ai-results/618-queue-review/proposals.md G1; R5 live harm). Unstick per decisions/0180 §5 (12-hour stall).\nDone when: This ticket is consolidated into its root ticket (with Undo) and no mockup, design approval or privacy check runs on it; no new chain ticket opens from it once the loop fix (pipeline map item 10) is live. Check: its record in the Work queue shows the consolidation, and no child Unstick/privacy ticket is open under it.\nDecisions: 0066 Public data, the Discovery funnel, and expansion that grows on its own; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (1100-261213022348)",
-   "returned": "Returned to the queue Dec 13, 01:45 UTC: PM task call (1100-261213013253) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:28 UTC: PM task call (1100-261213022348) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -10907,8 +10906,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #1109: Privacy and 0066 check for task #1099: Unstick task #1021: Privacy and 0066 check for task #922: Unstick task #686: Privacy and 0066 check for task #674: Unstick task #666: Privacy and 0066 check for\nWhy: Check before it ships: No held name (decisions/0066; HeldNames, /api/held-hashes.php) is shown, sent, logged or cached on any surface listed; No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen (source: the Privacy Guards (privacy check of task #1099))\nGoal: Protects against a live harm (R5): a held nation-land name or a personal detail shown to the public. Source: CLAUDE.md R33; decisions/0066 (held names, nation's land); decisions/0163 line 193 and faq.md 'Privacy Guards check anything private or protected'; the check of task #1099.\nDone when: On each surface the task lists, its page, its API answer and its page source show no held name (decisions/0066; HeldNames, /api/held-hashes.php) and no email address, phone number or test account; the Privacy Guards' pass is recorded on the ticket.\nDecisions: 0066 Public data, the Discovery funnel, and expansion that grows on its own; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
-   "session": "PM task call (1109-261213022349)",
-   "returned": "Returned to the queue Dec 13, 01:51 UTC: PM task call (1109-261213014025) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:28 UTC: PM task call (1109-261213022349) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -10938,8 +10937,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1110-261213022350)",
-   "returned": "Returned to the queue Dec 13, 01:47 UTC: PM task call (1110-261213013332) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:28 UTC: PM task call (1110-261213022350) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -12116,7 +12115,7 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1199-261213022843)",
    "returned": "Returned to the queue Dec 13, 02:27 UTC: PM task call (1199-261213022304) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -12234,8 +12233,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1207-261213022352)",
-   "returned": "Returned to the queue Dec 13, 01:51 UTC: PM task call (1207-261213014029) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:28 UTC: PM task call (1207-261213022352) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -12356,8 +12355,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1218-261213022353)",
-   "returned": "Returned to the queue Dec 13, 01:51 UTC: PM task call (1218-261213014007) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:27 UTC: PM task call (1218-261213022353) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -12468,9 +12467,29 @@
    "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1221 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/1221/1221-261213022355-1280.png design/mockups/1221/1221-261213022355-390.png design/mockups/1221/1221-261213022355.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1221 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/1221/1221-261213022355-1280.png design/mockups/1221/1221-261213022355-390.png design/mockups/1221/1221-261213022355.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1221 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/1221/1221-261213022355-1280.png design/mockups/1221/1221-261213022355-390.png design/mockups/1221/1221-261213022355.html) for the simplicity veto and the brand's voice; record it: queue.py design 1221 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/1221/1221-261213022355-1280.png design/mockups/1221/1221-261213022355-390.png design/mockups/1221/1221-261213022355.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1221 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/1221/1221-261213022355-1280.png design/mockups/1221/1221-261213022355-390.png design/mockups/1221/1221-261213022355.html) for the admin page as staff see it; record it: queue.py design 1221 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -13218,35 +13237,6 @@
    "design_due": [],
    "offered_utc": "",
    "late": false
-  },
-  {
-   "id": 1281,
-   "at_utc": "2026-12-13T02:26:19Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: #220 past its Confirm time",
-   "what": "Guard rail: #220 past its Confirm time",
-   "was": "task",
-   "why": "Tripped on #220: Routine at Confirm for 4.1 min of work (Delayed and Escalated time apart), past its expected 3.8 min (the measured norm, note of 2026-12-12 items 2, 5). Nothing is paused (a slow ticket is never held: 0183 §1.3); find why it is slow and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7), or record the cause as a check (§8). This ticket is the record of",
-   "source": "The system: a guard rail (guard:s:220:confirmation, decisions/0183 §5)",
-   "owner": "",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "late": false
   }
  ],
  "corrections": {
@@ -13553,6 +13543,21 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 612,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: TeamRunner::audit (app/lib/TeamRunner.php), Dispatcher::CLASS_OF (app/lib/Dispatcher.php). The redraft carries their definitions from th…"
+   },
+   {
+    "ticket": 1206,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Checkouts::now (app/lib/Checkouts.php), GaugeTasks::task (app/lib/GaugeTasks.php). The redraft carries their definitions from the live m…"
+   },
+   {
+    "ticket": 752,
+    "type": "",
+    "why": "Draft check: questions — It asks 1 question(s): mergeFaq needs the release's old copy of faq.md (the text live had when the release was built). fromUpload stores only its sha (`live_was`), not the te…"
+   },
+   {
     "ticket": 997,
     "type": "",
     "why": "Draft check: questions — FILES names no file with its fingerprint"
@@ -13636,26 +13641,83 @@
     "ticket": 753,
     "type": "",
     "why": "Draft check: questions — It asks 1 question(s): None blocks; the parse formats above are assumptions, listed in PLAN."
-   },
-   {
-    "ticket": 998,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
-   },
-   {
-    "ticket": 997,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
-   },
-   {
-    "ticket": 713,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
    }
   ],
   "untyped": {
-   "count": 604,
+   "count": 616,
    "last_day": [
+    {
+     "record": 20829,
+     "ticket": 1110,
+     "kind": "incident",
+     "words": "R6: PM task call (1110-261213022350) · task #1110 · 2026-12-13 02:28 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 20820,
+     "ticket": 835,
+     "kind": "incident",
+     "words": "0182: PM task call (835-261213022340) · task #835 · 2026-12-13 02:28 UTC · refused the task: no page changes; the Proje…"
+    },
+    {
+     "record": 20812,
+     "ticket": 220,
+     "kind": "incident",
+     "words": "0182: PM task call (220-261213022018) · task #220 · 2026-12-13 02:28 UTC · its check failed or it gave no verdict: Both…"
+    },
+    {
+     "record": 20811,
+     "ticket": 220,
+     "kind": "outcome",
+     "words": "Task call 220-261213022018: failed · Both releases are live, but the alarms page still shows the vector index as a \"Not…"
+    },
+    {
+     "record": 20808,
+     "ticket": 759,
+     "kind": "incident",
+     "words": "R6: PM task call (759-261213022319) · task #759 · 2026-12-13 02:28 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 20804,
+     "ticket": 1109,
+     "kind": "incident",
+     "words": "R6: PM task call (1109-261213022349) · task #1109 · 2026-12-13 02:28 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 20800,
+     "ticket": 1207,
+     "kind": "incident",
+     "words": "R6: PM task call (1207-261213022352) · task #1207 · 2026-12-13 02:28 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 20794,
+     "ticket": 732,
+     "kind": "incident",
+     "words": "R6: PM task call (732-261213022314) · task #732 · 2026-12-13 02:28 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 20782,
+     "ticket": 1100,
+     "kind": "incident",
+     "words": "R6: PM task call (1100-261213022348) · task #1100 · 2026-12-13 02:28 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 20766,
+     "ticket": 1218,
+     "kind": "incident",
+     "words": "R6: PM task call (1218-261213022353) · task #1218 · 2026-12-13 02:27 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 20762,
+     "ticket": 863,
+     "kind": "incident",
+     "words": "R6: PM task call (863-261213022343) · task #863 · 2026-12-13 02:27 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 20754,
+     "ticket": 752,
+     "kind": "decision",
+     "words": "Draft check: questions — It asks 1 question(s): mergeFaq needs the release's old copy of faq.md (the text live had when…"
+    },
     {
      "record": 20748,
      "ticket": 997,
@@ -13703,78 +13765,6 @@
      "ticket": 841,
      "kind": "incident",
      "words": "R6: PM task call (841-261213022343) · task #841 · 2026-12-13 02:27 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 20710,
-     "ticket": 835,
-     "kind": "incident",
-     "words": "R6: PM task call (835-261213022340) · task #835 · 2026-12-13 02:27 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 20702,
-     "ticket": 998,
-     "kind": "decision",
-     "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 20699,
-     "ticket": 1033,
-     "kind": "incident",
-     "words": "0182: PM task call (1033-261213022013) · task #1033 · 2026-12-13 02:27 UTC · its check failed or it gave no verdict: br…"
-    },
-    {
-     "record": 20698,
-     "ticket": 1033,
-     "kind": "outcome",
-     "words": "Task call 1033-261213022013: failed · brief paragraph is live (release #600, byte-checked), but #201 and #837 are still…"
-    },
-    {
-     "record": 20697,
-     "ticket": 840,
-     "kind": "incident",
-     "words": "R6: PM task call (840-261213022342) · task #840 · 2026-12-13 02:27 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 20689,
-     "ticket": 832,
-     "kind": "incident",
-     "words": "R6: PM task call (832-261213022339) · task #832 · 2026-12-13 02:27 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 20675,
-     "ticket": 900,
-     "kind": "decision",
-     "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 20658,
-     "ticket": 1010,
-     "kind": "decision",
-     "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 20654,
-     "ticket": 745,
-     "kind": "decision",
-     "words": "Draft check: high-risk — It touches a Tier 4 ticket's territory: an executive's Tier 4 review comes first (decisions/01…"
-    },
-    {
-     "record": 20652,
-     "ticket": 753,
-     "kind": "incident",
-     "words": "R6: PM task call (753-261213022032) · task #753 · 2026-12-13 02:25 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 20648,
-     "ticket": 752,
-     "kind": "outcome",
-     "words": "Task call 752-261213022031: done · scope set to app/lib/Releases.php and app/lib/ReleaseKind.php, with the build brief …"
-    },
-    {
-     "record": 20625,
-     "ticket": 1260,
-     "kind": "incident",
-     "words": "R6: PM task call (1260-261213022036) · task #1260 · 2026-12-13 02:25 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -13804,13 +13794,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 9997,
+   "agent": 10037,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
    "governance": 146
   },
-  "agent_share": 0.931,
+  "agent_share": 0.932,
   "days": [
    {
     "day": "2026-11-30",
@@ -13918,7 +13908,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 1307,
+    "agent": 1347,
     "escalation": 0,
     "substitution": 0,
     "person": 6,
@@ -13992,7 +13982,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 134,
+    "agent": 135,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14016,7 +14006,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9330,
+    "agent": 9369,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -14660,7 +14650,7 @@
    {
     "day": "2026-12-13",
     "role": "Guard rails",
-    "agent": 57,
+    "agent": 58,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14669,7 +14659,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 1248,
+    "agent": 1287,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
