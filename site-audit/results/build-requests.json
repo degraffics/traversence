@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T03:41:34.241Z",
+ "at": "2026-12-13T03:45:27.732Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -206,7 +206,7 @@
    "what": "M3: the Money section: Outstanding with aging, Take a payment across orders, Credits on account",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-13T02:40:04Z",
+   "offered_utc": "2026-12-13T03:45:04Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -214,7 +214,7 @@
    "what": "M4: Place an order, guided, the archived E-Commerce orders page retired",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-13T02:40:05Z",
+   "offered_utc": "2026-12-13T03:45:04Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -222,7 +222,7 @@
    "what": "M7: credit terms, Net 15 / Net 30, granted by Jason",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-13T02:40:05Z",
+   "offered_utc": "2026-12-13T03:45:04Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -438,7 +438,7 @@
    "what": "Suggest a change to 0181 §2: park blocked tickets and plan the next 2-3 in parallel",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-13T02:40:06Z",
+   "offered_utc": "2026-12-13T03:45:04Z",
    "at_utc": "2026-12-03T20:05:26Z"
   },
   {
@@ -1583,7 +1583,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T02:40:04Z",
+   "offered_utc": "2026-12-13T03:45:04Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -1614,7 +1614,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T02:40:05Z",
+   "offered_utc": "2026-12-13T03:45:04Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -1703,7 +1703,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T02:40:05Z",
+   "offered_utc": "2026-12-13T03:45:04Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -4775,7 +4775,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T02:40:06Z",
+   "offered_utc": "2026-12-13T03:45:04Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -12255,7 +12255,9 @@
    "build_brief": "Task #1202: Guard rail: the AI allocations are over the API balance\nWhy: The API balance is $37.55 (promotional $24.63, purchased $12.92) by the reading of 2026-12-12 10:15 UTC less $0.00 logged since; its floor $2.00. Set aside this month: $42.00 (The site's own AI this month (Thresholds ai_month_usd): $3.30 left of $40.00; The Batch API this month (BatchRun, decisions/0180): $38.70 left of $50.00), more than the $35.55 above the floor: the balance is spent by priorit (source: The system: a guard rail (guard:m:over, decisions/0183 §5))\nGoal: Protects the money: spend stays inside the real API balance above its $2 reserve floor (decisions/0183 §4.2–§4.4; R5 'the money it protects'; R36 no spend without cover).\nDone when: The real API balance is above its floor and the allocations (site AI ai_month_usd + Batch API $50/month cap) sum to no more than the balance above the floor; the guard rail guard:m:over clears and this ticket closes by itself.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks; 0183 The operating model: four code-checked stages, flow on real capacity, guard rails on harm",
    "session": "",
    "returned": "Returned to the queue Dec 13, 02:44 UTC: PM task call (1202-261213024153) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its collect step asks again (Thresholds design_rounds_max: 3): \"No site or tooling file to draft: the ticket is a money setting (decisions/0183 §4.2-§4.4; ApiBalance/FlowGuard::money already trip and clear guard:m:over by themselves). Fix is the CFO's: top up the API balance and record the console reading at /admin/config/thresholds#api-balance, or lower Thresh…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop)."
+   ],
    "lane": "accounting-manager",
    "ready": true,
    "priority": 4,
@@ -13471,11 +13473,11 @@
     "label": "A task call came back with no outcome (the run never started, was cancelled, or its report job failed)",
     "step": "dispatch",
     "role": "release-qa-lead",
-    "total": 89,
+    "total": 94,
     "new_since_last_audit": 70,
     "trend": "new",
     "by": {
-     "TaskCall": 89
+     "TaskCall": 94
     },
     "logic": "QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request",
     "ticket": {
@@ -13745,7 +13747,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 108,
+   "TaskCall": 113,
    "batch draft": 6,
    "draft": 5,
    "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 5,
@@ -13863,7 +13865,7 @@
    }
   ],
   "untyped": {
-   "count": 750,
+   "count": 745,
    "last_day": [
     {
      "record": 21976,
@@ -13988,7 +13990,7 @@
    ]
   },
   "proposals": [
-   "call-lost (89): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 building",
+   "call-lost (94): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 building",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 building",
    "apply-send-blocked (7): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 building",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
@@ -14013,7 +14015,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 10650,
+   "agent": 10660,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
@@ -14127,7 +14129,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 1960,
+    "agent": 1970,
     "escalation": 0,
     "substitution": 0,
     "person": 6,
@@ -14225,7 +14227,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9973,
+    "agent": 9983,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -14887,7 +14889,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 1891,
+    "agent": 1901,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
