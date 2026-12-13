@@ -9074,6 +9074,14 @@
    },
    "n": 11708,
    "at": "2026-12-13T02:22:11Z"
+  },
+  {
+   "session": "PM task call (612-261213022019)",
+   "id": 612,
+   "scope": "app/lib/Corrections.php, app/scripts/team_audit_tick.php, app/lib/Scheduler.php, app/lib/GaugeTasks.php",
+   "build_brief": "Corrections 1 (handoffs/612-corrections.md) is already in the live mirror: Corrections.php, team_audit_tick.php (records its run first; live runs Corrections::audit), Scheduler (job not QUIET), GaugeTasks::report 'corrections'. This release closes the Done-when gap only: prove and harden it on live. Corrections::audit: make sure it writes a correction_tallies row per error type and role/step for the day (idempotent per day), and opens exactly one 'Make this a check or rule' ticket per type at 2 corrections (correction_patterns guards duplicates). team_audit_tick.php: keep run-first order; a failed audit exits 1 with the error in the run note. Scheduler::JOBS team_audit_tick: check the 1560 minute-of-day slot is in AUTO and not skipped by the dispatcher's Heavy class. GaugeTasks::report: the corrections block shows tally, trend (vs prior 7 days) and the logic each pattern points to (TYPES). Test the apply session adds: tools/corrections-tests/corrections_db.php extended (tally row per type/role, second correction opens one ticket, third opens none, trend, a done ticket reopens). Follow-up, not in scope: the PM status-report page layout, and reading the live Scheduler run after Live (the PM's Confirm step).",
+   "n": 11709,
+   "at": "2026-12-13T02:22:13Z"
   }
  ],
  "last_n": 11683
