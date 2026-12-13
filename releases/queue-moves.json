@@ -16010,6 +16010,17 @@
    "build_brief": "New app/lib/PmAsk.php: answer(PDO,?int ticket,string q) by code, no AI (R36): 'what happened overnight?' reads QueueDispatch::records of the last 24h (stage moves, releases, flags); 'why is #X stuck?' uses QueueTruth::waitingOn/flags and PmCommand::mismatches, citing record ids; direction(PDO,?int,string,who) records text starting 'Direction:' via QueueDispatch::record kind decision as the Founder's direction. TaskThread.php::post,render: a question in the thread also posts the PmAsk answer as 'system \u00b7 Project Manager'; render gets the ask box label. website/admin/api.php: new action qask added to the qpost-family allowlist (line 239); ticket optional (page level), Response::success rows. website/js/admin-control.js: wqpSend reuse; submit handler for data-wqp-tform sends qask when body is a question or Direction; new page-level ask form handler. app/admin/control-console.php::tv_cb_wq_page,tv_cb_workqueue: ask box on the ticket and above the Work queue list. app/ui/faq.md: add entry 'Ask the PM on the Work queue' (check faq anchors first). Test the apply session adds: tools/pm-ask-tests/test_pm_ask.py (overnight answer cites records, stuck answer names the wait, Direction recorded, unknown question gets a way forward R26). Follow-up: none.",
    "n": 12362,
    "at": "2026-12-13T02:51:23Z"
+  },
+  {
+   "session": "PM task call (741-261213025011)",
+   "id": 741,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/PmAsk.php, TaskThread.php, website/admin/api.php, js/admin-control.js, control-console.php, faq.md",
+    "role": "PM task call"
+   },
+   "n": 12363,
+   "at": "2026-12-13T02:51:25Z"
   }
  ],
  "last_n": 12358
