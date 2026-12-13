@@ -1,12 +1,12 @@
 {
- "at": "2026-12-12T23:40:29.906Z",
+ "at": "2026-12-13T00:30:28.978Z",
  "ready_to_run": [
   {
    "id": 47,
    "what": "M3's first fix: the order tests green again",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-12T23:25:04Z",
+   "offered_utc": "2026-12-13T00:30:05Z",
    "at_utc": "2026-11-25T01:18:19Z"
   },
   {
@@ -2073,7 +2073,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-12T23:25:04Z",
+   "offered_utc": "2026-12-13T00:30:05Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -8303,7 +8303,7 @@
    "item": "Alarm: AI worker keeps flapping",
    "what": "Alarm: AI worker keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: AI worker is late (due Dec 12, 1:41 PM UTC · last started Dec 12, 1:40 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4150. Opened by the system; it c",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: AI worker is late (due Dec 12, 1:41 PM UTC · last started Dec 12, 1:40 PM UTC). What to do: Open its job (beside this): its line and its last runs. It clears when it starts Its alarm: https://traversence.com/admin/config/control#cb-alarm-4150. Opened by the system; it c",
    "source": "The system: an alarm (joblate:ai_worker)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8415,7 +8415,7 @@
    "item": "Alarm: Pre-flight keeps flapping",
    "what": "Alarm: Pre-flight keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 11 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pre-flight is late (due Dec 12, 10:45 PM UTC · last started Dec 12, 10:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4228. Opened by the system; it closes by itsel",
+   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pre-flight is late (due Dec 12, 10:45 PM UTC · last started Dec 12, 10:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4228. Opened by the system; it closes by itsel",
    "source": "The system: an alarm (joblate:preflight_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -11591,7 +11591,7 @@
    "tier": null,
    "build_brief": "Live mirror already carries every Done-when clause; the draft is a verification pass, no behaviour change expected.\napp/lib/UsageMeter.php: LIMIT regex, limitSignal() (seven_day rejected / allowed_warning at or past claude_week_stop_pct), report() reading branch (READING_HOLDS 86400, in-week), pausedWhy(); estimate never stops.\napp/lib/TaskCall.php (line ~412): pausedWhy() gate only; confirm the cost estimate is not consulted elsewhere.\napp/admin/sections.php (~1329): Thresholds & gates keeps 'An estimate only: it never stops anything'.\nTest: the apply session adds a test under tools/ for UsageMeter::pausedWhy (estimate over the stop and no signal means no pause; rejected, warning past stop, and fresh in-week reading past stop each pause; stale or out-of-week reading does not). Follow-up: none.",
    "session": "",
-   "returned": "Returned to the queue Dec 12, 00:12 UTC: PM task call (1174-261212001008) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 1174-261212003506 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
     "Help request: task call 1174-261212004006 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -11625,7 +11625,7 @@
    "tier": 2,
    "build_brief": "Already shipped as release #530 (live 2026-12-11 15:17): app/migrations/2026-12-09_staging_collation.sql creates/converts stg_base.k to utf8mb4_unicode_ci (safe twice), and passTable compares b.tbl/b.k bare, converting only live's side, so stg_base's key is used.\nRemaining in app/lib/StagingSync.php::passTable: confirm both b.tbl/b.k comparisons (join and the 'base has, live lacks' query) keep the stg_base column bare and wrap only live's expression; the b.lh vs hash compare is unindexed and may keep its CONVERTs. Change nothing else unless a bare side is still wrapped.\nTest: the apply session adds a test under tools/ asserting passTable's SQL has no COLLATE/CONVERT on b.k or b.tbl, and the migration has an information_schema guard (R34).\nConfirm: the nightly staging pass record shows no error 1267/1253 after #530; if it does, the PM closes the ticket on that evidence. No follow-up needed.",
    "session": "",
-   "returned": "Returned to the queue Dec 12, 00:12 UTC: PM task call (1177-261212001009) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 1177-261212003506 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
     "Help request: task call 1177-261212004006 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -11659,7 +11659,7 @@
    "tier": null,
    "build_brief": "Release #516 is live; fix already in app/lib/ReleaseWatch.php (check, tickets recording 'synced and byte-checked by the site' via ticketsOf/recordOn; tickNow reads unchecked releases only). No code change expected: this is a confirm ticket. ReleaseWatch.php::check,tickNow: re-verify mirror sha equals release 516 record (011df762...) and that each live release's tickets carry the outcome. PmCommand.php::byteChecked: only if its BYTE_CHECK regex misses ReleaseWatch's wording, widen it. Apply session adds a test in tools/ asserting a live release's ticket gets the outcome matching BYTE_CHECK. Follow-up: backfill older live releases' tickets by the watch's own runs.",
    "session": "",
-   "returned": "Returned to the queue Dec 12, 00:07 UTC: PM task call (1178-261212000507) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 1178-261212003507 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
     "Help request: task call 1178-261212004007 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -11693,7 +11693,7 @@
    "tier": null,
    "build_brief": "G22 is already live (deliveries/draftcheck-g22-628.json, live; mirror shows noQuestion() at DraftCheck.php:555, FAILED=['questions','stale'] without 'redraft', FRESH at :939). Ticket is a confirmation, not a rebuild. app/lib/DraftCheck.php: re-carry unchanged for the byte-check; only if the live-steps check shows a gap, adjust parse() (QUESTIONS 'none' variants), noQuestion(), feedback() (FRESH note). Test: the apply session re-runs tools/batch-tests/draftcheck_test.php (G22 a-d cases: none variants, real question beside none, redraft not in FAILED, FRESH after a moved file). Follow-up: none.",
    "session": "",
-   "returned": "Returned to the queue Dec 12, 00:12 UTC: PM task call (1179-261212001006) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 1179-261212000508 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
     "Help request: task call 1179-261212003507 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -11727,7 +11727,7 @@
    "tier": null,
    "build_brief": "G27's ping and watch call are already live (release-watch-g26-g27-628); the gap is the 60 s gate: releases-pull.php answers 429 'too_soon' (git_seen_ping, set by any ping incl. release-ping/beforeafter) BEFORE the watch runs, so a sync ping within a minute of another ping skips the byte check until sync.yml's 65 s retry or releases_tick. Changes: releases-pull.php: run ReleaseWatch::tick (its own GET_LOCK keeps one caller) even when the gate answers too_soon, i.e. move the watch ahead of / outside the 429 return and answer 429 only for the build look; keep POST, no-secret and staging 404. ReleaseWatch.php::tick: accept a 'ping' caller that runs the check under Releases::asPing (as BeforeAfter::advance is) so PmCommand::byteChecked and the record 'Live, byte-checked' write without a staff session; check(): when the newest Sync commit is not yet visible on GitHub (propagation), return quietly and leave state for the next tick rather than counting a mismatch. No other file; the sync.yml ping (traverse-3way-sync repo) already retries and is out of scope. Test: apply session adds tools/ test (ReleaseWatch fake GitHub + TV_TEST) showing a second ping inside 60 s still byte-checks a live release and records 'Live, byte-checked', plus staging 404. Follow-up: confirming #522/e1cb96b's cause (log of that ping) is the PM's after live.",
    "session": "",
-   "returned": "Returned to the queue Dec 12, 00:12 UTC: PM task call (1183-261212001007) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": true,
@@ -11758,7 +11758,7 @@
    "tier": null,
    "build_brief": "Code half is live (deliveries/vendor-default-category-21.json: VendorBills::toQuickBooks calls VendorDefaultAccount::vendorAccount first, then the 'Vendor bills post to' setting; createBill gets the chosen account). Left: the sandbox confirmation.\napp/lib/VendorDefaultAccount.php::vendorAccount — keep the read; once the sandbox Vendor read shows which field exists (Vendor has no documented default-expense field in the QBO API; ExpenseAccountRef/DefaultExpenseAccountRef are guesses), cut FIELDS to the confirmed one, or if none exists return null always and say so in the docblock.\nAdd beside it a new function fieldsSeen(PDO,string): lists the top-level keys of the sandbox Vendor read (names only, no vendor data), so the confirmation is a real read, run only under QuickBooksPay::withEnv sandbox; no money moves (R29).\nFollow-up, not in scope: recording the answer in handoffs/order-management-m1b.md 'Open items after M1b' and the delivery record (repo docs, written by the apply/PM session, not the site zip).\nTests: the apply session adds a tools/ test (mock env returns the mock account; unknown or inactive vendor returns null; FIELDS holds only the confirmed field; fieldsSeen returns key names only) and runs the existing vendor-default-category-21 tests.",
    "session": "",
-   "returned": "Returned to the queue Dec 12, 00:17 UTC: PM task call (1185-261212001506) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "accounting-manager",
    "ready": true,
@@ -13124,8 +13124,26 @@
    }
   ],
   "untyped": {
-   "count": 473,
+   "count": 392,
    "last_day": [
+    {
+     "record": 18561,
+     "ticket": 81,
+     "kind": "incident",
+     "words": "0182: ticket #81 · task #81 · 2026-12-12 23:55 UTC · No activity for 4 hours at Building (Priority 2: its stall time is…"
+    },
+    {
+     "record": 18560,
+     "ticket": 744,
+     "kind": "incident",
+     "words": "0182: ticket #744 · task #744 · 2026-12-12 23:45 UTC · No activity for 12 hours at Confirmation (Priority 4: its stall …"
+    },
+    {
+     "record": 18559,
+     "ticket": 1198,
+     "kind": "incident",
+     "words": "0182: ticket #1198 · task #1198 · 2026-12-12 23:45 UTC · No activity for 12.5 hours at Planning (Priority 4: its stall …"
+    },
     {
      "record": 18558,
      "ticket": 10,
@@ -13227,24 +13245,6 @@
      "ticket": 1226,
      "kind": "incident",
      "words": "0182: PM task call (1226-261212200712) · task #1226 · 2026-12-12 20:09 UTC · its check failed or it gave no verdict: th…"
-    },
-    {
-     "record": 18360,
-     "ticket": 1226,
-     "kind": "outcome",
-     "words": "Task call 1226-261212200712: failed · the session said pass but named no zip on the ticket (queue.py release): nothing …"
-    },
-    {
-     "record": 18356,
-     "ticket": 1226,
-     "kind": "incident",
-     "words": "R6: PM task call (1226-261212200712) · task #1226 · 2026-12-12 20:09 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18348,
-     "ticket": 1226,
-     "kind": "incident",
-     "words": "R6: PM task call (1226-261212200509) · task #1226 · 2026-12-12 20:07 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -13264,7 +13264,7 @@
  },
  "steps": {
   "window": {
-   "from_utc": "2026-11-29T00:00:00Z",
+   "from_utc": "2026-11-30T00:00:00Z",
    "days": 14
   },
   "source": "the site's records: control_ticket_sessions (decision, files, release, result, outcome, answer), control_gauge_task_moves and control_design_reviews (mockup, review, approve); never GitHub's run status",
@@ -13274,7 +13274,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8690,
+   "agent": 8695,
    "escalation": 108,
    "substitution": 628,
    "person": 323,
@@ -13282,14 +13282,6 @@
   },
   "agent_share": 0.922,
   "days": [
-   {
-    "day": "2026-11-29",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
    {
     "day": "2026-11-30",
     "agent": 0,
@@ -13393,6 +13385,14 @@
     "substitution": 91,
     "person": 49,
     "governance": 23
+   },
+   {
+    "day": "2026-12-13",
+    "agent": 5,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
    }
   ],
   "roles": [
@@ -13486,7 +13486,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 8082,
+    "agent": 8087,
     "escalation": 51,
     "substitution": 443,
     "person": 159,
@@ -14095,6 +14095,15 @@
     "day": "2026-12-12",
     "role": "the queue review (#618)",
     "agent": 167,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-13",
+    "role": "Project Manager",
+    "agent": 5,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
