@@ -7020,6 +7020,14 @@
    },
    "n": 11280,
    "at": "2026-12-13T01:38:22Z"
+  },
+  {
+   "session": "PM task call (890-261213013047)",
+   "id": 890,
+   "scope": "app/lib/DraftCheck.php",
+   "build_brief": "Already in live code, no new behaviour: DraftCheck::check (line ~626) collects tables made by each change (tablesIn: CREATE TABLE, Database::t(), backticks; temporary excluded) and refuses the draft unless DraftCheck::classed finds the table quoted in app/lib/staging-tables.php, in a change to it, or matching a FOLLOWS_LIKE regex; tested at tools/batch-tests/draftcheck_test.php:255. The draft's question (LIKE-to-regex via preg_quote) does not apply: classed() matches FOLLOWS_LIKE entries as ready regexes, no LIKE conversion. Draft: change nothing but a doc comment on classed(); apply session adds one test in draftcheck_test.php that a table matching a FOLLOWS_LIKE pattern and one with % or _ in its name are judged right. Follow-up: none.",
+   "n": 11281,
+   "at": "2026-12-13T01:38:31Z"
   }
  ],
  "last_n": 11198
