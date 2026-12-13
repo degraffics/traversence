@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T12:31:26.915Z",
+ "at": "2026-12-13T12:35:53.087Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -1256,6 +1256,14 @@
    "tier": null,
    "offered_utc": "2026-12-13T11:45:07Z",
    "at_utc": "2026-12-13T05:10:03Z"
+  },
+  {
+   "id": 1323,
+   "what": "Alarm: Email to the Founder keeps flapping",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-13T12:30:10Z",
+   "at_utc": "2026-12-13T12:15:02Z"
   }
  ],
  "requests": [
@@ -14448,18 +14456,20 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1323-261213123014)",
-   "returned": "Returned to the queue Dec 13, 12:28 UTC: PM task call (1323-261213122549) was silent on it.",
+   "build_brief": "Cause read from the mirror: founder_mail_tick runs in the Dispatcher 'fast' lane (50 s budget, 45 s kill); the alarm (ControlAlarms::tick, 'joblate') fires when its last start is older than 10 min + 5 min. FounderMail::tick does a GitHub read (DocsRepo::raw releases/batch.json) plus ControlGauges::config each run, so a slow fetch gets it killed or deferred and the alarm flaps.\n- FounderMail.php::tick: read batch.json once, fail soft (a failed or slow fetch returns the sent-state lines and 'Nothing to send', never throws); no work before Scheduler::run's record, so every run still logs.\n- Dispatcher.php::order: a job overdue by more than its own period goes ahead of the fastest-first ageing, so a 10-min job is not starved by the fast lane's budget; deferred count stays the first key.\n- ControlAlarms.php::tick (the joblate block): for a job run by the dispatcher, judge lateness from the later of its last job_runs start and its dispatch_state last run, so a run the dispatcher deferred and then took is not read as silence; clear stays after control_fix_tries clean checks.\n- Tests (apply session adds one under tools/): Dispatcher::order puts an overdue 10-min job first; FounderMail::tick returns without throwing when DocsRepo::raw fails; the lateness reading ignores a job started within period+5 min by either record.\n- Follow-up, not in scope: live runs of founder_mail_tick (job_runs, dispatch_state) are not in the mirror; if the apply session finds the cause is cron or load, not these files, it records a question.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 12:32 UTC: PM task call (1323-261213123014) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-13T12:30:10Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -15064,20 +15074,40 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1344-261213123005)",
-   "returned": "",
+   "session": "PM task call (1344-261213123530)",
+   "returned": "Returned to the queue Dec 13, 12:35 UTC: PM task call (1344-261213123233) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1344 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/1344/1344-261213123233-1280.png design/mockups/1344/1344-261213123233-390.png design/mockups/1344/1344-261213123233.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1344 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/1344/1344-261213123233-1280.png design/mockups/1344/1344-261213123233-390.png design/mockups/1344/1344-261213123233.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1344 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/1344/1344-261213123233-1280.png design/mockups/1344/1344-261213123233-390.png design/mockups/1344/1344-261213123233.html) for the simplicity veto and the brand's voice; record it: queue.py design 1344 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/1344/1344-261213123233-1280.png design/mockups/1344/1344-261213123233-390.png design/mockups/1344/1344-261213123233.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1344 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/1344/1344-261213123233-1280.png design/mockups/1344/1344-261213123233-390.png design/mockups/1344/1344-261213123233.html) for the admin page as staff see it; record it: queue.py design 1344 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -15489,8 +15519,26 @@
    }
   ],
   "untyped": {
-   "count": 606,
+   "count": 608,
    "last_day": [
+    {
+     "record": 22442,
+     "ticket": 1344,
+     "kind": "incident",
+     "words": "R6: PM task call (1344-261213123233) · task #1344 · 2026-12-13 12:35 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 22433,
+     "ticket": 1323,
+     "kind": "incident",
+     "words": "R6: PM task call (1323-261213123014) · task #1323 · 2026-12-13 12:32 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 22424,
+     "ticket": 1344,
+     "kind": "incident",
+     "words": "R6: PM task call (1344-261213123005) · task #1344 · 2026-12-13 12:32 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 22412,
      "ticket": 1323,
@@ -15592,24 +15640,6 @@
      "ticket": 1319,
      "kind": "incident",
      "words": "R6: PM task call (1319-261213114758) · task #1319 · 2026-12-13 11:49 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 22246,
-     "ticket": 1320,
-     "kind": "incident",
-     "words": "R6: PM task call (1320-261213114719) · task #1320 · 2026-12-13 11:49 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 22237,
-     "ticket": 1320,
-     "kind": "incident",
-     "words": "R6: PM task call (1320-261213114505) · task #1320 · 2026-12-13 11:47 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 22234,
-     "ticket": 1319,
-     "kind": "incident",
-     "words": "R6: PM task call (1319-261213114503) · task #1319 · 2026-12-13 11:47 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -15639,7 +15669,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 10900,
+   "agent": 10913,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
@@ -15753,7 +15783,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 2210,
+    "agent": 2223,
     "escalation": 0,
     "substitution": 0,
     "person": 6,
@@ -15851,7 +15881,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10178,
+    "agent": 10191,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -16522,7 +16552,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 2096,
+    "agent": 2109,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
