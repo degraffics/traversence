@@ -1,0 +1,21 @@
+{
+ "title": "Claude's weekly stop for agent work set to 100% for the test phase (Jason, 2026-12-13)",
+ "why": "Jason, 2026-12-13 ~01:25 UTC, to the CEO (recorded on #1126, move 10926): \"Remove the 95% cap, flip the switch and lets monitor the agents work for anything pushed for sessions ... a good test phase from now until Tuesday reset to evaluate what's what\"; and on the stop itself: \"this is not a tier5 issue\". The proving set closed 12 of 18 and the switch is open (move 10927); at 95% no agent task call would start, so the test phase couldn't run.",
+ "ticket": 1136,
+ "more": "",
+ "proposals": [],
+ "switch": "",
+ "data_reason": "Jason, 2026-12-13: remove the 95% cap for the test phase until the weekly reset. Sets one row only: search_index_state 'gate:claude_week_stop_pct' to 100, inserting it when none was stored. The publish copies the table it touches first (DbCopies). Undo: https://traversence.com/admin/config/thresholds#claude-week back to 95.",
+ "changes": [
+  {
+   "what": "Thresholds claude_week_stop_pct is 100 (was 95): agent task calls and new sessions stop only at Claude's own weekly limit. Its note no longer calls it a Founder number: the CEO or COO sets it in their lane (Jason, 2026-12-13).",
+   "where": "app/migrations/2026-12-13_claude_week_stop_100.sql, app/lib/Thresholds.php (GATES claude_week_stop_pct)",
+   "source": "moves 10926, 10927; Jason 2026-12-13"
+  }
+ ],
+ "checks": {
+  "php": "php -l clean; one line changed (the gate's default and note), nothing past PHP 8.0.",
+  "sql": "no DELIMITER or procedures; an UPDATE and an INSERT ... WHERE NOT EXISTS: running it twice gives the same one row (R11, R34)."
+ },
+ "notes": "No FAQ entry: nothing a visitor sees changes. Confirm on live: Thresholds & gates shows 100 for 'Claude: agent work pauses at this share of the week'. Built on Sync 09e01bb (20:56 UTC)."
+}
