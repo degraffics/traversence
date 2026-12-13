@@ -6,15 +6,15 @@
     "zip": "week-stop-100-1136.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-13 02:13:30",
     "staged_at": "2026-12-13 02:13:31",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-13 02:16:07",
+    "live_at": "2026-12-13 02:16:07",
     "files": {
         "app/migrations/2026-12-13_claude_week_stop_100.sql": {
             "sha": "6269fc956cf2fef9a23abdae4a0158acb80d12bf5abea6ba7cdf2e210e0e0f76",
@@ -24,7 +24,9 @@
         "app/lib/Thresholds.php": {
             "sha": "7b121e655db87a61572113e58ae82050ccc0772f47c6a71edc87256ace80c49f",
             "size": 46714,
-            "live_was": "dcea53dc26bef1fff0607d7c973e971e3d58eb392721eaa52a4db49b385e1684"
+            "live_was": "dcea53dc26bef1fff0607d7c973e971e3d58eb392721eaa52a4db49b385e1684",
+            "existed": true,
+            "old_sha": "dcea53dc26bef1fff0607d7c973e971e3d58eb392721eaa52a4db49b385e1684"
         }
     },
     "migrations": [
@@ -32,8 +34,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-13T02:13:32+00:00",
+        "where": "live",
+        "at": "2026-12-13T02:16:10+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,24 +43,9 @@
                 "1 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Data changes have a reason",
-                true,
-                "2026-12-13_claude_week_stop_100.sql change rows: Jason, 2026-12-13: remove the 95% cap for the test phase until the weekly reset. Sets one row only: search_index_state 'gate:claude_week_stop_pct' to 100, inserting it when none was stored. The publish copies the table it touches first (DbCopies). Undo: https://traversence.com/admin/config/threshold (a copy of every table they touch is kept first)"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2026-12-13_claude_week_stop_100.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -103,6 +90,31 @@
             "at": "2026-12-13T02:13:32+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-13T02:13:34+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-13T02:16:07+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (45 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-13T02:16:07+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-13T02:16:07+00:00",
+            "by": 0,
+            "msg": "Published: 1 files, after its 1 migration ran first (2026-12-13_claude_week_stop_100.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-13T02:16:10+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
