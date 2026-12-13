@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T01:55:03.868Z",
+ "at": "2026-12-13T01:56:25.583Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -78,7 +78,7 @@
    "what": "Sign-in, current-password and guest-code guessing limited per account and address, resends with a cooldown",
    "owner": "system · Project Manager",
    "tier": 4,
-   "offered_utc": "",
+   "offered_utc": "2026-12-13T01:55:25Z",
    "at_utc": "2026-12-10T08:26:56Z"
   },
   {
@@ -478,7 +478,7 @@
    "what": "The system learns from corrections (item 9): typed corrections, a daily tally by the Team's audit (team_audit_tick has never run: find why and fix it), the second of a type opens a 'make this a check or rule' ticket by tier, the fix measured; the PM's status report is the gauge of what PM and agent logic needs changing",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "",
+   "offered_utc": "2026-12-13T01:55:25Z",
    "at_utc": "2026-12-09T15:23:14Z"
   },
   {
@@ -558,7 +558,7 @@
    "what": "See new work the moment it's entered: New badge, entered time, sort by newest, a notice",
    "owner": "system · System Architect",
    "tier": 2,
-   "offered_utc": "2026-12-11T17:10:02Z",
+   "offered_utc": "2026-12-13T01:55:26Z",
    "at_utc": "2026-12-10T08:26:42Z"
   },
   {
@@ -592,6 +592,14 @@
    "tier": 3,
    "offered_utc": "2026-12-11T20:30:02Z",
    "at_utc": "2026-12-10T08:26:51Z"
+  },
+  {
+   "id": 740,
+   "what": "Release checks before live cover only the release's scope; the audit after live opens tickets",
+   "owner": "system · System Architect",
+   "tier": 3,
+   "offered_utc": "2026-12-13T01:55:26Z",
+   "at_utc": "2026-12-10T08:26:52Z"
   },
   {
    "id": 742,
@@ -1130,6 +1138,14 @@
    "at_utc": "2026-12-11T22:45:26Z"
   },
   {
+   "id": 1202,
+   "what": "Guard rail: the AI allocations are over the API balance",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-13T01:55:07Z",
+   "at_utc": "2026-12-12T12:45:04Z"
+  },
+  {
    "id": 1206,
    "what": "Make this a check or rule: An apply blocked at send (its files held by another release)",
    "owner": "system · Project Manager",
@@ -1170,36 +1186,12 @@
    "at_utc": "2026-12-12T20:21:34Z"
   },
   {
-   "id": 1247,
-   "what": "Guard rail: #1221 past its Plan time",
+   "id": 1260,
+   "what": "Guard rail: apply calls failing on 3 tickets in a row",
    "owner": "system · Project Manager",
    "tier": null,
    "offered_utc": "",
-   "at_utc": "2026-12-13T01:30:20Z"
-  },
-  {
-   "id": 1250,
-   "what": "Guard rail: #1234 past its Plan time",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-13T01:50:13Z",
-   "at_utc": "2026-12-13T01:33:28Z"
-  },
-  {
-   "id": 1251,
-   "what": "Guard rail: #1235 past its Plan time",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-13T01:50:14Z",
-   "at_utc": "2026-12-13T01:33:28Z"
-  },
-  {
-   "id": 1252,
-   "what": "Guard rail: #1236 past its Plan time",
-   "owner": "system · Project Manager",
-   "tier": null,
-   "offered_utc": "2026-12-13T01:50:14Z",
-   "at_utc": "2026-12-13T01:33:29Z"
+   "at_utc": "2026-12-13T01:51:09Z"
   }
  ],
  "requests": [
@@ -5301,7 +5293,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-13T01:55:25Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -6389,7 +6381,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-11T17:10:02Z",
+   "offered_utc": "2026-12-13T01:55:26Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -7104,7 +7096,7 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (732-261213014042)",
+   "session": "",
    "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (732-261213013052) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -7363,17 +7355,17 @@
    "stage": "building",
    "tier": 3,
    "build_brief": "Task #740: Release checks before live cover only the release's scope; the audit after live opens tickets\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #196, #348. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Keeps releases flowing: a release is blocked only by failures in what its own code touches, so unrelated findings never hold launch work back (R5: live harm to the release flow; source: Jason 2026-12-03 direction, handoffs/ceo-2026-12-03.md, queue move 106; replaces #196, #348). Which Launch Checklist item it ticks is not set.\nDone when: A release goes live on scope-only checks, and nothing outside its scope can block it. The full audit runs at once after live, and every finding becomes a ticket naming its release. Tests prove both.\nDecisions: 0145 The Site Audit and Phased Releases; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks\nStep 1: Draw the flow screen by screen, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
-   "session": "PM task call (740-261213014023)",
-   "returned": "Returned to the queue Dec 13, 01:35 UTC: PM task call (740-261213013015) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:55 UTC: PM task call (740-261213014023) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-13T01:55:26Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -7875,7 +7867,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-13T01:55:25Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -8507,8 +8499,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (835-261213014305)",
-   "returned": "Returned to the queue Dec 13, 01:43 UTC: PM task call (835-261213013214) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:56 UTC: PM task call (835-261213014305) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -8667,8 +8659,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (840-261213014248)",
-   "returned": "Returned to the queue Dec 13, 01:42 UTC: PM task call (840-261213013215) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:56 UTC: PM task call (840-261213014248) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -8702,8 +8694,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (841-261213014247)",
-   "returned": "Returned to the queue Dec 13, 01:42 UTC: PM task call (841-261213013216) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:55 UTC: PM task call (841-261213014247) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -9422,8 +9414,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (907-261213014246)",
-   "returned": "Returned to the queue Dec 13, 01:42 UTC: PM task call (907-261213013211) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:55 UTC: PM task call (907-261213014246) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -9612,8 +9604,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (917-261213014249)",
-   "returned": "Returned to the queue Dec 13, 01:42 UTC: PM task call (917-261213013212) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:55 UTC: PM task call (917-261213014249) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -11087,7 +11079,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when, a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -12280,23 +12272,23 @@
    "was": "task",
    "why": "The API balance is $37.55 (promotional $24.63, purchased $12.92) by the reading of 2026-12-12 10:15 UTC less $0.00 logged since; its floor $2.00. Set aside this month: $42.00 (The site's own AI this month (Thresholds ai_month_usd): $3.30 left of $40.00; The Batch API this month (BatchRun, decisions/0180): $38.70 left of $50.00), more than the $35.55 above the floor: the balance is spent by priorit",
    "source": "The system: a guard rail (guard:m:over, decisions/0183 §5)",
-   "owner": "",
+   "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 13, 01:52 UTC: PM task call (1202-261213013507) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-13T01:55:07Z",
    "late": false
   },
   {
@@ -12861,122 +12853,6 @@
    "late": false
   },
   {
-   "id": 1247,
-   "at_utc": "2026-12-13T01:30:20Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: #1221 past its Plan time",
-   "what": "Guard rail: #1221 past its Plan time",
-   "was": "task",
-   "why": "Tripped on #1221: Routine at Plan for 485.2 min of work (Delayed and Escalated time apart), past its expected 353.1 min (the measured norm, note of 2026-12-12 items 2, 5). Nothing is paused (a slow ticket is never held: 0183 §1.3); find why it is slow and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7), or record the cause as a check (§8). This ticket is the record ",
-   "source": "The system: a guard rail (guard:s:1221:planning, decisions/0183 §5)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "building",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (1247-261213013020) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": true,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 1250,
-   "at_utc": "2026-12-13T01:33:28Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: #1234 past its Plan time",
-   "what": "Guard rail: #1234 past its Plan time",
-   "was": "task",
-   "why": "Tripped on #1234: Routine at Plan for 353.3 min of work (Delayed and Escalated time apart), past its expected 353.1 min (the measured norm, note of 2026-12-12 items 2, 5). Nothing is paused (a slow ticket is never held: 0183 §1.3); find why it is slow and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7), or record the cause as a check (§8). This ticket is the record ",
-   "source": "The system: a guard rail (guard:s:1234:planning, decisions/0183 §5)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "building",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "Returned to the queue Dec 13, 01:47 UTC: PM task call (1250-261213013328) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": true,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-13T01:50:13Z",
-   "late": false
-  },
-  {
-   "id": 1251,
-   "at_utc": "2026-12-13T01:33:28Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: #1235 past its Plan time",
-   "what": "Guard rail: #1235 past its Plan time",
-   "was": "task",
-   "why": "Tripped on #1235: Routine at Plan for 353.3 min of work (Delayed and Escalated time apart), past its expected 353.1 min (the measured norm, note of 2026-12-12 items 2, 5). Nothing is paused (a slow ticket is never held: 0183 §1.3); find why it is slow and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7), or record the cause as a check (§8). This ticket is the record ",
-   "source": "The system: a guard rail (guard:s:1235:planning, decisions/0183 §5)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "building",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "Returned to the queue Dec 13, 01:45 UTC: PM task call (1251-261213013328) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": true,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-13T01:50:14Z",
-   "late": false
-  },
-  {
-   "id": 1252,
-   "at_utc": "2026-12-13T01:33:29Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: #1236 past its Plan time",
-   "what": "Guard rail: #1236 past its Plan time",
-   "was": "task",
-   "why": "Tripped on #1236: Routine at Plan for 353.3 min of work (Delayed and Escalated time apart), past its expected 353.1 min (the measured norm, note of 2026-12-12 items 2, 5). Nothing is paused (a slow ticket is never held: 0183 §1.3); find why it is slow and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7), or record the cause as a check (§8). This ticket is the record ",
-   "source": "The system: a guard rail (guard:s:1236:planning, decisions/0183 §5)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "building",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "Returned to the queue Dec 13, 01:47 UTC: PM task call (1252-261213013329) was silent on it.",
-   "help": [],
-   "lane": "project-manager",
-   "ready": true,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "2026-12-13T01:50:14Z",
-   "late": false
-  },
-  {
    "id": 1253,
    "at_utc": "2026-12-13T01:35:07Z",
    "gauge": "area:issues",
@@ -13158,14 +13034,14 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -13516,6 +13392,26 @@
    {
     "ticket": 904,
     "type": "",
+    "why": "Draft check: redraft — app/lib/TaskCall.php changed on the live site since the draft carried it (1288c7c3b9c794dc → 6f829c74dfd98a2b)."
+   },
+   {
+    "ticket": 756,
+    "type": "",
+    "why": "Draft check: high-risk — It touches a Tier 4 ticket's territory: an executive's Tier 4 review comes first (decisions/0180 §4)."
+   },
+   {
+    "ticket": 755,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Thresholds::get (app/lib/Thresholds.php), Database::connection (app/lib/Database.php), Response::error (app/lib/Response.php). The redra…"
+   },
+   {
+    "ticket": 1209,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: QueueDispatch::records (app/lib/QueueDispatch.php). The redraft carries their definitions from the live mirror as references (#628; Corr…"
+   },
+   {
+    "ticket": 904,
+    "type": "",
     "why": "Draft check: redraft — Its PLAN assumes code it was not given: DesignGate::askOnce (app/lib/DesignGate.php). The redraft carries their definitions from the live mirror as references (#628; Correction…"
    },
    {
@@ -13592,31 +13488,59 @@
     "ticket": 1226,
     "type": "",
     "why": "Draft check: questions — FILES names no file with its fingerprint"
-   },
-   {
-    "ticket": 1227,
-    "type": "",
-    "why": "Draft check: redraft — app/lib/FlowGuard.php changed on the live site since the draft carried it (ad09ab8b9fe6c6d9 → 7af0d15cbb7c07bc)."
-   },
-   {
-    "ticket": 1215,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
-   },
-   {
-    "ticket": 1227,
-    "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: QueueDispatch::record (app/lib/QueueDispatch.php). The redraft carries their definitions from the live mirror as references (#628; Corre…"
-   },
-   {
-    "ticket": 1226,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
    }
   ],
   "untyped": {
-   "count": 547,
+   "count": 555,
    "last_day": [
+    {
+     "record": 20291,
+     "ticket": 756,
+     "kind": "decision",
+     "words": "Draft check: high-risk — It touches a Tier 4 ticket's territory: an executive's Tier 4 review comes first (decisions/01…"
+    },
+    {
+     "record": 20289,
+     "ticket": 840,
+     "kind": "incident",
+     "words": "R6: PM task call (840-261213014248) · task #840 · 2026-12-13 01:56 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 20284,
+     "ticket": 835,
+     "kind": "incident",
+     "words": "R6: PM task call (835-261213014305) · task #835 · 2026-12-13 01:56 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 20279,
+     "ticket": 917,
+     "kind": "incident",
+     "words": "R6: PM task call (917-261213014249) · task #917 · 2026-12-13 01:55 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 20271,
+     "ticket": 907,
+     "kind": "incident",
+     "words": "R6: PM task call (907-261213014246) · task #907 · 2026-12-13 01:55 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 20260,
+     "ticket": 841,
+     "kind": "incident",
+     "words": "R6: PM task call (841-261213014247) · task #841 · 2026-12-13 01:55 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 20210,
+     "ticket": 740,
+     "kind": "incident",
+     "words": "R6: PM task call (740-261213014023) · task #740 · 2026-12-13 01:55 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 20204,
+     "ticket": 1208,
+     "kind": "outcome",
+     "words": "Task call 1208-261213014030: done · scope (tools/pm-task/outcome.py, tools/page-audit/live-read.mjs) and build brief re…"
+    },
     {
      "record": 20197,
      "ticket": 832,
@@ -13688,54 +13612,6 @@
      "ticket": 1214,
      "kind": "incident",
      "words": "0182: PM task call (1214-261213013512) · task #1214 · 2026-12-13 01:53 UTC · its check failed or it gave no verdict: it…"
-    },
-    {
-     "record": 20107,
-     "ticket": 746,
-     "kind": "incident",
-     "words": "R6: PM task call (746-261213014034) · task #746 · 2026-12-13 01:53 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 20100,
-     "ticket": 1206,
-     "kind": "decision",
-     "words": "Draft check: questions — It asks 1 question(s): None blocks; the parse formats above are assumptions, listed in PLAN."
-    },
-    {
-     "record": 20098,
-     "ticket": 722,
-     "kind": "incident",
-     "words": "R6: PM task call (722-261213014033) · task #722 · 2026-12-13 01:53 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 20085,
-     "ticket": 747,
-     "kind": "incident",
-     "words": "R6: PM task call (747-261213014035) · task #747 · 2026-12-13 01:52 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 20058,
-     "ticket": 1208,
-     "kind": "incident",
-     "words": "R6: PM task call (1208-261213014030) · task #1208 · 2026-12-13 01:52 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 20052,
-     "ticket": 1209,
-     "kind": "incident",
-     "words": "R6: PM task call (1209-261213014031) · task #1209 · 2026-12-13 01:52 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 20044,
-     "ticket": 900,
-     "kind": "decision",
-     "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 20043,
-     "ticket": 1202,
-     "kind": "incident",
-     "words": "R6: PM task call (1202-261213013507) · task #1202 · 2026-12-13 01:52 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -13765,13 +13641,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 9664,
+   "agent": 9731,
    "escalation": 108,
    "substitution": 628,
    "person": 327,
    "governance": 146
   },
-  "agent_share": 0.929,
+  "agent_share": 0.93,
   "days": [
    {
     "day": "2026-11-30",
@@ -13879,7 +13755,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 974,
+    "agent": 1041,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
@@ -13953,7 +13829,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 101,
+    "agent": 105,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13977,7 +13853,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9030,
+    "agent": 9093,
     "escalation": 51,
     "substitution": 443,
     "person": 161,
@@ -14621,7 +14497,7 @@
    {
     "day": "2026-12-13",
     "role": "Guard rails",
-    "agent": 24,
+    "agent": 28,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14630,7 +14506,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 948,
+    "agent": 1011,
     "escalation": 0,
     "substitution": 0,
     "person": 2,
