@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1215-261212195011)",
-   "id": 1215,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1215-261212195011: done \u00b7 scope app/lib/FlowGuard.php and brief recorded on #1215; the cause is already fixed by #1126 r7 and guard:t:367 is lifted, so no code change is needed. (cost $0.10) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018551526",
-    "role": "PM task call"
-   },
-   "n": 10786,
-   "at": "2026-12-12T19:52:29Z"
-  },
-  {
    "session": "PM task call (367-261212194807)",
    "id": 367,
    "record": {
@@ -8733,7 +8722,15 @@
    },
    "n": 11588,
    "at": "2026-12-13T01:52:28Z"
+  },
+  {
+   "session": "PM task call (722-261213014033)",
+   "id": 722,
+   "scope": "app/lib/ReleaseKind.php, app/lib/BeforeAfter.php, app/lib/Releases.php",
+   "build_brief": "Gate on whether a release touches a page, as ReleaseKind::touchesPages(files): any website/ or trvgo/ file, an app/ui, app/admin, app/business or app/lib file a page renders. A release touching no page skips the browser look and publishes on its code tests. A page release is looked at on its own pages only. Money, security, private-data, access and 0066 checks run on every release, unchanged.\nReleaseKind.php::touchesPages (new, beside territory): the paths-to-pages decision, reusing the existing page mapping.\nBeforeAfter.php::begin: a no-page release is not asked for a before look; the release goes straight to staging. BeforeAfter.php::step: the after look is not waited for when none was asked.\nReleases.php::rule2: the 'release check hasn't passed' hold is lifted for a no-page release once staging's code checks pass; the note says 'Published on its code tests (no page touched)'. Releases.php::checks: add no change, since the code checks already run; tick the item as skipped.\nReleases.php::checkedByAdvocates: a page release's look is limited to the pages it reaches.\nTest the apply session adds: tools/release-tests/ case file with 4 cases: backend-only release publishes with no look; page release looks at its pages only; a UPDATE or DELETE migration still waits; a 0066 or money file still gets its Tier 4 gate.\nFollow-up: the beforeafter.yml and beforeafter.mjs runner trims its page list (separate .github ticket needing Tier 4 review).",
+   "n": 11589,
+   "at": "2026-12-13T01:52:30Z"
   }
  ],
- "last_n": 11588
+ "last_n": 11589
 }
