@@ -3,14 +3,6 @@
   {
    "session": "PM task call (1203-261212194511)",
    "id": 1203,
-   "scope": "app/lib/FlowGuard.php::ticketCost,ticketOver,ticketWhy",
-   "build_brief": "Cause found: #379's six redrafts (research/ai-results/site-draft-379*, 0.216-0.231 each, ~210-223k input tokens: Access.php and Releases.php carried whole) were measured against one flat $0.19 norm; r7 (#1126) already compares a ticket's total with 2x the sum of its calls' kind norms, so six drafts get six draft norms and the pause re-measures itself. Remaining gap: a trip says only the total, not which kind drives it. FlowGuard::ticketCost also returns per-kind totals and calls (kind => [usd, n, norm]); ticketOver passes them through; ticketWhy names the costliest kind and its call count ('6 draft calls, $1.30 against $0.19 each'), so the check (0183 \u00a78) records the cause on the ticket and the sweep lifts the #379 pause when this ticket closes. The cost of a draft's input size (whole large files) is a follow-up: name large files as path::fn (not this ticket). Test the apply session adds: tools/guard-tests/test_ticket_why.php (pure ticketCost with 6 draft calls at $0.22 and norm $0.19 is not over, 2x limit $2.28; seven calls at $0.40 is over and ticketWhy names draft). No migration, no UI, no FAQ change (staff-internal).",
-   "n": 10711,
-   "at": "2026-12-12T19:46:37Z"
-  },
-  {
-   "session": "PM task call (1203-261212194511)",
-   "id": 1203,
    "record": {
     "kind": "files",
     "body": "app/lib/FlowGuard.php::ticketCost,ticketOver,ticketWhy",
@@ -8072,7 +8064,18 @@
    },
    "n": 11449,
    "at": "2026-12-13T01:46:36Z"
+  },
+  {
+   "session": "PM task call (1110-261213013332)",
+   "id": 1110,
+   "record": {
+    "kind": "result",
+    "body": "ADR check: nested privacy-check/Unstick chain is cleanup (consolidate), not a goal. Question recorded.",
+    "role": "PM task call"
+   },
+   "n": 11450,
+   "at": "2026-12-13T01:46:38Z"
   }
  ],
- "last_n": 11449
+ "last_n": 11450
 }
