@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#1323 Email to the Founder: alarm states</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--line:#334155;--tx:#f8fafc;--tx2:#94a3b8;--green:#34d399;--amber:#fbbf24;--red:#f87171;--blue:#38bdf8;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;padding:1rem}
+h1{font-size:1.1rem;margin-bottom:.25rem}.sub{color:var(--tx2);font-size:.85rem;margin-bottom:1rem}
+.wrap{max-width:900px;margin:0 auto}
+.state{margin-bottom:1.25rem}.state>h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);margin-bottom:.4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
+.row{display:flex;gap:.6rem;align-items:flex-start}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:.35rem;flex:none}
+.bad{background:var(--red)}.hold{background:var(--amber)}.ok{background:var(--green)}
+.pill{font-size:.82rem;border-radius:999px;padding:.05rem .55rem;border:1px solid}
+.pill.bad{color:var(--red);border-color:var(--red);background:rgba(248,113,113,.15)}
+.pill.hold{color:var(--amber);border-color:var(--amber);background:rgba(251,191,36,.15)}
+.pill.ok{color:var(--green);border-color:var(--green);background:rgba(52,211,153,.15)}
+.am{flex:1;min-width:0}.am p{font-size:.95rem;margin:.3rem 0;overflow-wrap:anywhere}.am small,.mut{color:#b6c2d4;font-size:.88rem}
+.chg{outline:2px dashed var(--blue);outline-offset:3px;border-radius:6px;padding:.4rem .5rem;margin:.5rem 0;position:relative}
+.chg::before{content:attr(data-label);position:absolute;top:-.95rem;right:.4rem;background:var(--card);color:var(--blue);font-size:.8rem;padding:0 .3rem}
+.chg{margin-top:1.1rem}
+.meter{display:flex;gap:4px;margin:.3rem 0}.meter i{width:26px;height:8px;border-radius:3px;background:var(--line)}.meter i.on{background:var(--amber)}.meter i.on.r{background:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.b{font-size:.9rem;background:var(--bg);color:var(--tx);border:1px solid var(--border,#475569);border-radius:6px;padding:.4rem .8rem;font-size:.85rem;min-height:36px}
+.b.p{background:var(--blue);color:#0f172a;border-color:var(--blue);font-weight:600}
+code{font-family:var(--mono);font-size:.8rem;color:var(--blue)}
+.ic{width:30px;height:30px;border-radius:50%;border:1px solid #475569;display:inline-flex;align-items:center;justify-content:center;background:var(--bg)}
+.ic svg{width:14px;height:14px;stroke:var(--tx2);fill:none;stroke-width:2}
+@media(max-width:767px){body{padding:.5rem 3px}.card{border-radius:.5rem;padding:.7rem}h1,.sub,.state>h2{padding:0 .5rem}.acts .b{flex:1 1 auto}}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;vertical-align:-2px;margin-right:.4rem}.b[disabled]{opacity:.6}.say{border-left:3px solid var(--red);background:rgba(248,113,113,.12);padding:.4rem .6rem;border-radius:4px;font-size:.9rem;margin:.4rem 0}.say.g{border-color:var(--green);background:rgba(52,211,153,.12)}</style></head><body><div class="wrap">
+<h1>Email to the Founder keeps going late <code>founder_mail_tick</code>, every 10 minutes</h1>
+<p class="sub">#1323: the same alarm card on /admin/config/control#cb-alarm-4309. The dashed parts are what the ticket changes. Sample data.</p>
+
+<div class="state"><h2>1 · Late for real (first flag)</h2><div class="card"><div class="row"><span class="dot hold"></span><div class="am"><p><span class="pill hold">Warning</span> <b>Email to the Founder is late</b></p><div class="chg" data-label="Changed: status in one line, no separate meter"><p><b>Status:</b> flagged late, 1 of 3 tries today. Last ran 82 minutes ago; it is flagged after 70.</p></div><p class="mut">Holds: nothing. The Founder's digest and urgent alerts may arrive late.</p><div class="acts"><button class="b p">Send the waiting emails now</button><button class="b">Details ▾</button><span class="ic" title="Edit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span></div></div></div></div></div>
+<div class="state"><h2>2 · Flagged late, but it ran on time (the late-check was wrong)</h2><div class="card"><div class="row"><span class="dot hold"></span><div class="am"><p><span class="pill hold">Warning</span> <b>Email to the Founder is flagged late</b></p><div class="chg" data-label="Changed: says plainly that the check was wrong"><p><b>Status:</b> flagged late, 2 of 3 tries today. Last ran 14 minutes ago; it is flagged after 70. The job ran on time; the late-check read the wrong time.</p></div><p class="mut">Holds: nothing.</p><div class="acts"><button class="b p">Check again</button><button class="b">Details ▾</button><span class="ic" title="Edit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span></div></div></div></div></div>
+<div class="state"><h2>3 · Held for a person (3 tries used)</h2><div class="card"><div class="row"><span class="dot bad"></span><div class="am"><p><span class="pill bad">Held</span> <b>Email to the Founder keeps going late</b></p><div class="chg" data-label="Changed: the way forward; Acknowledge dropped"><p><b>Status:</b> flagged late 3 of 3 tries today. The Project Manager has it now.</p><p class="mut">Waiting to send: 1 digest, 2 session messages.</p></div><p class="mut">Holds: nothing. The Founder's digest and urgent alerts may arrive late.</p><div class="acts"><button class="b p">Send the waiting emails now</button><button class="b">Details ▾</button><span class="ic" title="Edit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span></div></div></div></div></div>
+<div class="state"><h2>4 · Busy (TvAsk.busy)</h2><div class="card"><div class="row"><span class="dot bad"></span><div class="am"><p><span class="pill bad">Held</span> <b>Email to the Founder keeps going late</b></p><div class="chg" data-label="Changed: busy state"><p><span class="spin"></span>Sending 3 waiting emails…</p></div><div class="acts"><button class="b p" disabled>Sending…</button><button class="b" disabled>Details ▾</button><span class="ic" title="Edit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span></div></div></div></div></div>
+<div class="state"><h2>5 · Send failed (TvAsk.say)</h2><div class="card"><div class="row"><span class="dot bad"></span><div class="am"><p><span class="pill bad">Held</span> <b>Email to the Founder keeps going late</b></p><div class="chg" data-label="Changed: failure notice with a way forward"><div class="say"><b>Not sent.</b> The site's email did not answer. 3 emails are still waiting; nothing was lost. Try again, or ask the Project Manager in this ticket's thread.</div></div><div class="acts"><button class="b p">Try sending again</button><button class="b">Details ▾</button><span class="ic" title="Edit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span></div></div></div></div></div>
+<div class="state"><h2>6 · Recovery (clear for the day)</h2><div class="card"><div class="row"><span class="dot ok"></span><div class="am"><p><span class="pill ok">Clear</span> <b>Email to the Founder is on time</b></p><div class="chg" data-label="Changed: proof it stayed clear"><div class="say g">Sent 3 emails. Last ran 6 minutes ago.</div><p>No new flag in 24 hours (3 tries allowed, 0 used). It moves to Past alarms.</p></div><div class="acts"><button class="b">Details ▾</button></div></div></div></div></div>
+<div class="state"><h2>7 · Empty (no alarm)</h2><div class="card"><p class="mut">No alarm for Email to the Founder. Last ran 4 minutes ago: "Nothing to send."</p></div></div>
+</div></body></html>
