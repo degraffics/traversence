@@ -11340,6 +11340,17 @@
    "build_brief": "Answers to draft question: tables are how_guides(id,gkey,title,status,updated_at; published = status='published'), journeys(id,title,status='published',published_at,mature,updated_at), landmarks(gnis_id,name,status,updated_at); Landmarks::visibleSql() = status IN ('shown','approved'); story-only is status 'story_only' so it is excluded by visibleSql and Landmarks::story() stays noindex. page-shell.php::tv_page_start: robots meta from opt 'index' (default noindex), nothing printed when index=true and TV_SEARCH_LOCK is off; description derived from title (no 'placeholder page'); one canonical + og:title/description/url/type from opt. search-lock.php::tv_robots_meta: add index flag param. listing/view.php: index=true only for verified non-trial public listings, canonical /listing/view.php?id=. place/landmark.php: index only on the Landmarks::get() branch, never story(); no held-name logic added (get() hides held words). journeys/view.php: index only status=published and not mature. guide/how.php: index only how_guides status=published; drafts and first-look stay noindex. sitemap.php: add guide, journey and landmark parts using these tables, each in try/catch, landmarks via visibleSql. Test: apply session adds tools/page-audit test checking a published guide is indexable, a trial listing and story-only place print noindex, sitemap lists guides/journeys/landmarks. Follow-up: post/result pages noindex and the live check of gate 6 measure after release.",
    "n": 11920,
    "at": "2026-12-13T02:29:56Z"
+  },
+  {
+   "session": "PM task call (747-261213022514)",
+   "id": 747,
+   "record": {
+    "kind": "files",
+    "body": "app/ui/page-shell.php, app/ui/search-lock.php, website/sitemap.php, website/listing/view.php, website/place/landmark.php, website/journeys/view.php, website/guide/how.php",
+    "role": "PM task call"
+   },
+   "n": 11921,
+   "at": "2026-12-13T02:29:57Z"
   }
  ],
  "last_n": 11881
