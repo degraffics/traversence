@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1213-261212194803)",
-   "id": 1213,
-   "record": {
-    "kind": "end",
-    "body": "RESULT: fail \u2014 send refused: FlowGuard.php ticketOver claimed by call 1201-261212194802 (guard-cost-norm-1201.zip); no PR, no zip.",
-    "role": "PM task call",
-    "cost_usd": 2.5
-   },
-   "n": 10764,
-   "at": "2026-12-12T19:51:32Z"
-  },
-  {
    "session": "PM task call (1227-261212195013)",
    "id": 1227,
    "scope": "app/lib/FlowGuard.php",
@@ -8747,7 +8735,18 @@
    "build_brief": "Live mirror already stops Unstick tickets (sayStall, #1126 r2) and skips check/Unstick tickets (metaKind in the privacy gate); the remaining loop is the words-only privacy check. 1) TeamRunner.php::privacyFrom,privacyFor: when no target names a surface (by=words, no $hit), return null instead of a check, so a privacy check opens only for a ticket naming a page, file or table. 2) TeamRunner.php::stallFor,sayStall: unchanged; add a guard so a ticket whose metaKind is non-empty never gets a stall proposal that could open a child. 3) Thresholds.php: new setting privacy_check_pause_hours (number, Tier 4 to confirm, #618) read by privacyFor: when set, no words-only check is proposed for that period after deploy. Test: apply session adds tools/pipeline-repairs-tests/ case (privacyFrom with words only returns null; with a named path returns the check; metaKind tickets get none). Follow-up, no file: closing the open chain tickets (#561-#680) as consolidated into #756 is a queue.py data step by the PM after Live, not part of this scope.",
    "n": 11568,
    "at": "2026-12-13T01:51:31Z"
+  },
+  {
+   "session": "PM task call (756-261213014032)",
+   "id": 756,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/TeamRunner.php, app/lib/Thresholds.php",
+    "role": "PM task call"
+   },
+   "n": 11569,
+   "at": "2026-12-13T01:51:33Z"
   }
  ],
- "last_n": 11568
+ "last_n": 11569
 }
