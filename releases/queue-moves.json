@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1227-261212195013)",
-   "id": 1227,
-   "record": {
-    "kind": "start",
-    "body": "Plan step: reading guard rail code",
-    "role": "PM task call"
-   },
-   "n": 10756,
-   "at": "2026-12-12T19:51:13Z"
-  },
-  {
    "session": "PM task call (1215-261212195011)",
    "id": 1215,
    "record": {
@@ -8736,7 +8725,18 @@
    "build_brief": "Tools-only ticket (no site file). The rule already exists: check-kit.mjs reaching() retries staffIn 3x; pm-task.yml 'read' step retries the job 3x (0/60/180 s); outcome.py MACHINERY_SITE types the miss 'site-unreachable' (not counted, verify called again; test question-verdict.php G15). The error still recurs, so the gap is a persistent outage outlasting ~4 min and the live read's failure text not naming the cause.\n- tools/page-audit/live-read.mjs: on a final unreachable sign-in, exit 3 (not 1) with a one-line cause (bot check 409 humans_ / refused / timeout) before the ::error::; exit 2 stays the reader-empty code.\n- tools/pm-task/outcome.py (main 'read'): map READ_OK=3 to MACHINERY_SITE with the cause appended, so TaskCall::machinery still reads 'site-unreachable'; keep MACHINERY_SITE's leading words unchanged.\n- Test: apply session adds cases to tools/pm-task/test_outcome.py (READ_OK 0/2/3 map to site, reader, site+cause lines) and keeps G15 green.\n- Follow-up, not in scope: lengthening the 0/60/180 s waits in .github/workflows/pm-task.yml (needs Tier 4 review of its draft); a Thresholds setting for them.",
    "n": 11559,
    "at": "2026-12-13T01:51:13Z"
+  },
+  {
+   "session": "PM task call (756-261213014032)",
+   "id": 756,
+   "record": {
+    "kind": "start",
+    "body": "plan call start",
+    "role": "PM task call"
+   },
+   "n": 11560,
+   "at": "2026-12-13T01:51:15Z"
   }
  ],
- "last_n": 11558
+ "last_n": 11560
 }
