@@ -3,13 +3,6 @@
   {
    "session": "PM task call (1201-261212194802)",
    "id": 1201,
-   "release": "guard-cost-norm-1201.zip",
-   "n": 10761,
-   "at": "2026-12-12T19:51:26Z"
-  },
-  {
-   "session": "PM task call (1201-261212194802)",
-   "id": 1201,
    "record": {
     "kind": "result",
     "body": "Cause: #1126's $0.47 trip was the ticket-cost guard judging calls against a cheap measured median ($0.21, below the kind's TaskCall::KINDS seed), with each call's own record inside its norm, and every call in NORM_DAYS counted even after a lifted pause; onOutcome's single-call check measured differently. Fix: costNorm floored by the seed; normWithout (own record left out, seed floor) used by ticketOver and onOutcome; ticketOver counts only calls since the last 'Guard rail lifted'; ticketWhy names the dearest call and its norm. Tests: tools/guard-tests/test_kind_norms.php all passed (new #1201 cases: $0.47 vs $0.21 measured is within 2x$7.50; a $16 outlier still trips; old calls before a lift don't count; updated the collect $0.60 case to the $3.50 seed floor); test_guard_sweep_r8.php all passed; test_escalation_runs_r9.php needs MariaDB, not run. Live check of #1126's records left to the verify call.",
@@ -8756,7 +8749,19 @@
    },
    "n": 11566,
    "at": "2026-12-13T01:51:26Z"
+  },
+  {
+   "session": "PM task call (1207-261213014029)",
+   "id": 1207,
+   "record": {
+    "kind": "end",
+    "body": "No scope set: check already exists (call-lost, lost-call.php); question recorded",
+    "role": "PM task call",
+    "cost_usd": 0.3
+   },
+   "n": 11567,
+   "at": "2026-12-13T01:51:28Z"
   }
  ],
- "last_n": 11566
+ "last_n": 11567
 }
