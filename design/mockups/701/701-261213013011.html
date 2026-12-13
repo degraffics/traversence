@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#701 /trip/ shared trip: steady, readable</title>
+<style>
+:root{--tv-canvas:#E4DCC5;--tv-umber:#3E2B1F;--tv-card:#F6F1E4;--tv-ink:#2A1D14;--tv-line:#7a6a58;--tv-link:#92400E;--tv-sage:#92BEA5;--tv-focus:#1d4ed8}
+*{box-sizing:border-box}body{margin:0;background:var(--tv-canvas);color:var(--tv-ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Merriweather,Georgia,serif;margin:0}
+.bar{background:var(--tv-umber);color:#F6F1E4;height:56px;display:flex;align-items:center;padding:0 1rem;gap:.6rem;font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:1rem}
+.mark{outline:2px dashed #b45309;outline-offset:3px;position:relative}
+.lab{display:inline-block;background:#b45309;color:#fff;font-size:.75rem;padding:.1rem .5rem;border-radius:4px;margin:.4rem 0 .2rem}
+.hero{aspect-ratio:16/5;background:linear-gradient(135deg,#92BEA5,#6f9a82);border-radius:.5rem;display:flex;align-items:flex-end;padding:1rem;color:#1f2d25}
+.card{background:var(--tv-card);border:1px solid var(--tv-line);border-radius:.5rem;padding:1rem;margin:.75rem 0}
+a{color:var(--tv-link)}a:focus-visible,button:focus-visible{outline:3px solid var(--tv-focus);outline-offset:2px;border-radius:4px}
+.meta{color:#5a4636}
+.btn{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0 1rem;border:1px solid var(--tv-line);border-radius:999px;background:#fff;color:var(--tv-link);font-weight:700;text-decoration:none}
+.stops{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.stop{display:flex;gap:.75rem}.thumb{width:72px;height:72px;flex:none;border-radius:.4rem;background:#c9bf9f}
+.sk{background:linear-gradient(90deg,#d9cfb4,#e9e2cc,#d9cfb4);border-radius:.3rem}
+.states{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.map{height:220px;background:#d3dccb;border-radius:.5rem;display:grid;place-items:center}
+@media(max-width:767px){main{padding:.5rem 0}.card,.hero,.map{border-radius:.5rem;margin-left:3px;margin-right:3px}.stops,.states{grid-template-columns:1fr}.mark{margin:0 3px}.lab{margin-left:3px}}
+.note{font-size:.85rem;margin:.2rem 3px}
+</style></head><body>
+<div class="bar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F6F1E4" stroke-width="2"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>Traversence</div>
+<main>
+<span class="lab">Change: reserved space. Hero and map keep their size (aspect-ratio / min-height) before images and the map load, so nothing jumps (CLS under the Thresholds setting).</span>
+<div class="hero mark" role="img" aria-label="Sample trip cover"><h1>Three days on the Sample Coast</h1></div>
+<p class="meta" style="margin:.5rem 3px">Shared trip · view only · 3 stops · Sample Town</p>
+
+<span class="lab">Change: contrast. Secondary text #5a4636 on vellum is 6.9:1 (AA ≥ 4.5); links #92400E 5.6:1.</span>
+<div class="card mark"><h2>Stops</h2>
+<div class="stops">
+<div class="stop"><div class="thumb" style="aspect-ratio:1"></div><div><a href="#">Lighthouse Point</a><div class="meta">Day 1 · 45 min</div></div></div>
+<div class="stop"><div class="thumb"></div><div><a href="#">Harbor Market</a><div class="meta">Day 2 · 1 h</div></div></div>
+<div class="stop"><div class="thumb"></div><div><a href="#">Cedar Trail</a><div class="meta">Day 3 · 2 h</div></div></div>
+</div></div>
+
+<span class="lab">Change: focus. Every link and button shows a 3px blue ring (3:1 against both vellum and umber), shown here on the focused button.</span>
+<div class="card mark" style="display:flex;gap:.6rem;flex-wrap:wrap">
+<a class="btn" href="#" style="outline:3px solid var(--tv-focus);outline-offset:2px">Open the map</a><a class="btn" href="#">Copy link</a><a class="btn" href="#">Save to my trips</a></div>
+
+<h2 style="margin:1rem 3px .3rem">States</h2>
+<div class="states">
+<div class="card"><span class="lab">Loading (space held)</span><div class="map mark"><div class="sk" style="width:60%;height:14px"></div></div></div>
+<div class="card"><span class="lab">Failure: link expired</span><div class="map mark" style="background:#f3e3d6"><div style="text-align:center;padding:1rem"><strong>This shared link has expired.</strong><p class="meta" style="margin:.3rem 0">Ask the owner to share it again, or browse trips.</p><a class="btn" href="#">Browse trips</a></div></div></div>
+<div class="card"><span class="lab">Recovery: map failed, list shown</span><div class="map mark" style="background:#eee6d0"><div style="text-align:center;padding:1rem"><strong>The map could not load.</strong><p class="meta" style="margin:.3rem 0">The stops above are complete.</p><a class="btn" href="#">Try the map again</a></div></div></div>
+</div>
+<p class="note meta">Not shown: the stylesheet itself. It is built once with the tailwindcss CLI and replaces cdn.tailwindcss.com; the page looks the same, without the unstyled flash that causes shift.</p>
+</main></body></html>
