@@ -3,14 +3,6 @@
   {
    "session": "PM task call (1126-261212191012)",
    "id": 1126,
-   "scope": "app/lib/TaskCall.php::start,onReady,gateRunning,gateMax,app/lib/UsageMeter.php::capacityWhy,held,hold,running,app/lib/BatchRun.php::submitDraft,tick,app/lib/QueueDispatch.php,app/lib/Thresholds.php,app/admin/sections.php",
-   "build_brief": "TaskCall::start: after the capacity check, calls that only think (collect/plan/draft kinds) wait in one group per ticket-area and go out as one BatchRun request (BatchRun::submitDraft, half price) instead of N sends; tool-step kinds (apply/verify) are grouped per session so one session serves a ticket's steps in turn. onReady/gateRunning/gateMax: count a group as one call for the running read; no new pace cap (the removed caps stay removed, #1014). UsageMeter::capacityWhy,held,hold,running: the running cap stays claude_week_stop_pct from the newest real reading within 24h (already set in 0183 r1/r3); a held group is Delayed with its reason and resumes at reset; code-only steps continue when plan usage is out. BatchRun::tick: fetch a group's answers and split them back onto each ticket with its cost (cache_read_input_tokens recorded). QueueDispatch/Thresholds/sections.php: a group-size and wait setting (Thresholds, a request count not a cap on work) and Operations shows grouped vs single calls and cost per Done. Follow-up: batching thinking-only steps is not decided by any ADR: it is a Suggest a change to decisions/0183 (R3a) for its tier before Building. Test (apply session adds it): extend e2e_chain_test.php step 'flow r4' with 19 collect calls becoming one request, failing on old code.",
-   "n": 10587,
-   "at": "2026-12-12T19:11:34Z"
-  },
-  {
-   "session": "PM task call (1126-261212191012)",
-   "id": 1126,
    "record": {
     "kind": "files",
     "body": "TaskCall, UsageMeter, BatchRun, QueueDispatch, Thresholds, admin/sections",
@@ -4311,7 +4303,18 @@
    },
    "n": 10986,
    "at": "2026-12-13T01:27:38Z"
+  },
+  {
+   "session": "PM task call (752-261213012511)",
+   "id": 752,
+   "record": {
+    "kind": "decision",
+    "body": "the Release & QA Engineering Lead (its lane manager) Tier 3 answer: already set: (1) R5 link: Jason's ruling of 2026-12-10, #628 move 1990 (3), agents process any ticket under their role, no queue filter limits it; the ticket's goal states its link (release speed, Jason's order 1 of 2026-12-02, decisions/0179 note 'fix the release bottleneck'; decisions/0181 header note: one at a time until order 1 is live), an indirect link R5 allows, and R20 'his stated direction is the ruling'. No checklist item needs naming; nothing goes to Jason. (2) The stale pending #372 record (releases-parallel, withdrew itself) is handled by handoffs/create-new-ticket-brief.md line 45: the builder passes send.py --allow-pending releases-parallel with the reason in the note; no one needs to clear it first. I changed no file and did not move the stage (R0).",
+    "role": "PM task call"
+   },
+   "n": 10987,
+   "at": "2026-12-13T01:27:40Z"
   }
  ],
- "last_n": 10986
+ "last_n": 10987
 }
