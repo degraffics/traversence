@@ -5626,6 +5626,17 @@
    },
    "n": 11140,
    "at": "2026-12-13T01:33:29Z"
+  },
+  {
+   "session": "PM task call (829-261213012545)",
+   "id": 829,
+   "record": {
+    "kind": "result",
+    "body": "scheduler_resync.php on the live mirror (MariaDB): 21/21 ok. Removed + never ran -> sync re-adds and marks added; removed + a job_runs row or a dispatch_state start -> left removed; dueAt inside 1-5 am Arizona only; heavyStale and check() name a Heavy job with no run in 26 h; the script run as cron runs it writes a finished ok job_runs row noting the tally, a correction_tallies row per type, one 'Make this a check or rule' ticket on the second of a type for its lane, and GaugeTasks::report's corrections gauge carries it; a failed tally exits 1 with its error in the run note. Not shown by any test: consecutive days of job_runs rows on live (the nightly run). Out of scope, pre-existing: corrections_db.php has 4 FAILs on the live mirror because TaskCall now types the PM's 0182 incident itself (Corrections::tag ... 'TaskCall'), so one failed task call plus its 'correct' move counts twice and opens the check-or-rule ticket on the first occurrence; team-tests/audit.php fails on a missing control_gauge_tasks.ticket column (staging findings audit). Neither is in this ticket's paths.",
+    "role": "PM task call"
+   },
+   "n": 11141,
+   "at": "2026-12-13T01:33:31Z"
   }
  ],
  "last_n": 11127
