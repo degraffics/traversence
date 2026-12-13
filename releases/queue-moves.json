@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Escalation (session_01CXLi5juQ1zHpUCxjrJSBMz)",
-   "id": 1126,
-   "record": {
-    "kind": "result",
-    "body": "Escalation: release 8 sent (guard-sweep-1126.zip, PR #2327 merged 115408cc into main), under move 10574 at the CEO's ask. Cause: live read run 49011561767 at 18:42 UTC still showed guard:t:1200, 1216, 1126, 379, 372, 370, 367, 237, 13, 10 after #589; FlowGuard::sweep ran only on a PM task call's outcome (TaskCall.php:243) and TaskCall::start refused the paused tickets (pausedWhy lifted only on a closed cause), so the calls that would sweep were held by the pauses. Fix: pausedWhy re-measures a ticket-cost pause before refusing (remeasureOne); ReleaseWatch::onLive and QueueDispatch::drain run sweep($pdo, false) (FlowMeasures stays on a call's outcome; the e2e chain's flow r4 caught the drain re-timing it). Tests: test_guard_sweep_r8.php 17/17 (12 fail on live), test_kind_norms all pass, e2e chain 33/34 as live (flow r3 pre-existing). Its own Live event runs the new sweep.",
-    "role": "Escalation"
-   },
-   "n": 10576,
-   "at": "2026-12-12T19:00:53Z"
-  },
-  {
    "session": "PM task call (10-261212190637)",
    "id": 10,
    "record": {
@@ -4308,7 +4297,19 @@
    },
    "n": 10975,
    "at": "2026-12-13T01:27:15Z"
+  },
+  {
+   "session": "PM task call (713-261213012505)",
+   "id": 713,
+   "record": {
+    "kind": "end",
+    "body": "Tier 4 review: pass",
+    "role": "PM task call",
+    "cost_usd": 0.3
+   },
+   "n": 10976,
+   "at": "2026-12-13T01:27:17Z"
   }
  ],
- "last_n": 10975
+ "last_n": 10976
 }
