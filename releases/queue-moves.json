@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1215-261212195011)",
-   "id": 1215,
-   "record": {
-    "kind": "start",
-    "body": "plan step",
-    "role": "PM task call"
-   },
-   "n": 10757,
-   "at": "2026-12-12T19:51:15Z"
-  },
-  {
    "session": "PM task call (1213-261212194803)",
    "id": 1213,
    "record": {
@@ -8736,7 +8725,15 @@
    },
    "n": 11560,
    "at": "2026-12-13T01:51:15Z"
+  },
+  {
+   "session": "PM task call (1206-261213014028)",
+   "id": 1206,
+   "scope": "app/lib/TaskCall.php::held,start,claims,outcome, app/lib/Corrections.php",
+   "build_brief": "The rule already exists (#628): TaskCall::start('apply') calls held() on the claims (Checkouts::now) and waits, and Corrections 'apply-send-blocked' names it. Why it still recurs: held() is stricter and looser than send.py/checkout.py clashes(). (1) It holds on any claim of a scope path, though send.py ignores kind add, SHARED paths, withdrawn releases and a release this ticket replaces, so an apply waits forever or is mis-held. (2) It reads claims once at start, and a claim taken during the apply still blocks the send. TaskCall::held: skip claims whose kind isn't 'change', paths the mirror's checkout treats as shared add-only, a claim whose release is withdrawn, and one whose session is this ticket's call; hold on a hotspot file only when function names overlap. TaskCall::claims: return kind, functions, release state with each claim. TaskCall::start: keep the early check. TaskCall::outcome: a failed apply whose detail names a held file is waited on, not counted (no help request), and re-offered by QueueDispatch::drain. Corrections: 'apply-send-blocked' names this test. Test (the apply session adds tools/pm-task/held-claims-test.php, run beside task-call-test.php): add claim, shared path, withdrawn release, own-ticket claim and non-overlapping hotspot don't hold; a change claim on the same file/function holds; unreadable claims hold nothing; a held failed apply isn't counted. Follow-up: a re-check just before send.py inside the apply session (pm-task.yml) is a workflow change for a Tier 4 review.",
+   "n": 11561,
+   "at": "2026-12-13T01:51:16Z"
   }
  ],
- "last_n": 11560
+ "last_n": 11561
 }
