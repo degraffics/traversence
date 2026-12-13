@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T01:25:39.975Z",
+ "at": "2026-12-13T01:29:12.535Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -312,6 +312,14 @@
    "tier": 4,
    "offered_utc": "2026-12-11T19:50:02Z",
    "at_utc": "2026-12-10T08:26:43Z"
+  },
+  {
+   "id": 722,
+   "what": "A release that touches no page goes live on its code tests; a page release is looked at on its own pages only",
+   "owner": "system · System Architect",
+   "tier": 3,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T08:26:45Z"
   },
   {
    "id": 822,
@@ -4402,16 +4410,14 @@
    "why": "Live read 2026-12-03 (run 47186567225): 3,365 vectors for 15,695 listings, 13,270 waiting, about 8 an hour (about 74 days); Jason got 'SYSTEM ALARM: The vector index. Down: nothing could be held' at 18:15 UTC. ADR check (19:37): (1) Live harm, fix set: 0164 §5.2's note of 2026-11-17 says everything works without the index (keyword fallback), so an incomplete index is behind, not down. Fix ControlE",
    "source": "decisions/0164 §5.2; decisions/0163 line 517 and §7; ControlEngine.php:500; Vectors.php:64,114; Scheduler.php:53; Thresholds.php:64",
    "owner": "system · Project Manager",
-   "release": "vector-behind-220.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": null,
    "build_brief": "Preflight.php::supabase: when Supabase answers and the table is locked but the index is incomplete, return a new 'behind' line (not 'bad'): 'Behind: N to go, about X days' from the measured rate, using the existing $behind/$rate/eta; stay 'bad' only when Supabase is down, unlocked, task off after Start, or stalled 24 h (nothing shrinks). ControlAlarms.php::actionOf: show 'Behind: N to go' for a pf: trip whose line is behind, never 'Down: the system is still trying'; and no SYSTEM ALARM push for it. Vectors.php::tick: record the cause of ~8 an hour: embed() breaks on the first Gemini::room refusal, and room() lets background calls reach only max(20, bg*dayfraction+20) by now, shared with all other Gemini background work (W5 etc.), so the hourly 50-batch is cut short; tick stores the stop reason in SearchIndex state 'vectors:stop' and the line quotes it. Gemini.php::room stays unchanged; any pace change (gemini_daily/reserve) stays within the 1,000/day free tier and AI cap, and is a 'Suggest a change to decisions/0163 §11' for its tier, not applied here. Test the apply session adds: tools test for Preflight::supabase behind vs down vs stall states and actionOf wording. Follow-up: raising the pace is a separate decision.",
-   "session": "",
+   "session": "PM task call (220-261213012546)",
    "returned": "",
-   "help": [
-    "Help request: task call 220-261211151556 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
@@ -5152,17 +5158,15 @@
    "was": "task",
    "why": "End-to-end test of the agents, Jason 2026-12-09; 0182 §2.1: collect is a session task that gathers files for the batch draft",
    "source": "",
-   "owner": "system · Project Manager",
-   "release": "step-ledger-628.zip",
+   "owner": "system · System Architect",
+   "release": "",
    "ticket": "work",
-   "stage": "confirmation",
+   "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "",
+   "build_brief": "Task #628: The plan step is missing: DraftCheck sends a ticket back with 'Draft needs the Project Manager: its plan names no file of the site' (#370, #372, #373, #374 since 19:48 UTC 2026-12-09), and nothing answers it. Add (1) queue moves that set a ticket's scope (in_scope: the site files it touches) and build brief (build_brief), through queue.py, so a session or the PM can write them; (2) the PM answers\nWhy: End-to-end test of the agents, Jason 2026-12-09; 0182 §2.1: collect is a session task that gathers files for the batch draft\nGoal: Keep the system's drafting pipeline moving: a ticket DraftCheck sends back for a missing plan gets the move that answers it (R26 never a dead end; decisions/0182 §2.1-2.2, the system runs the work; end-to-end agent test, Jason 2026-12-09)\nDone when: queue.py plan sets a ticket's in_scope and build_brief (moves scope, build_brief) and a collect call answers the 'Draft needs the Project Manager: its plan names no file' ask, so #370, #372, #373, #374 are drafted; recorded 'Plan set: …' on each ticket (handoffs/2026-12-09-plan-step.md).\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
+   "session": "PM task call (628-261213012548)",
    "returned": "",
-   "help": [
-    "Help request: task call 628-261210195640 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
+   "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
@@ -5171,6 +5175,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -5815,7 +5821,9 @@
    "build_brief": "Tools-only (no site file; app/lib/Notify.php is read, not changed). Already live: staff sign-in+two-step (check-kit staffIn, staff-in.mjs), 1A towns (LAUNCH), plan/shop/market-buy runners. Missing: sign-in selector assertion and the promise check (0181 §2).\n1) NEW promise-check.mjs::promiseCheck({ACC,STAGING,hooks,...}): reads Notify.php KINDS keys as text (regex; notice.<kind> from Notices::KINDS), calls hooks.fire(kind) -> [{channel email|push|pulse|notice, link, words, state, target}], opens each link as guest/member/owner; fails on >=400, dashboard fallback, URL not under target, or page lacking state words. Returns [{kind,channel,link,problem}].\n2) paths.mjs::LAUNCH section: assert the sign-in selector; call promiseCheck on staging only with its own time share; findings become path problems (J01 bad link, J02 words vs state), write a 'Promise check' section to paths.md/paths.json, exit non-zero on any finding so the release is blocked. Never runs on live.\n3) Answer to draft question (staging endpoint to fire a kind): none exists today (no api/staging-promise.php; Notify::send(pdo,kind,to,about,words) and comms_route hold the data). Decided: hooks is injected; with no hooks the check reports 'waits for the staging fire endpoint', not a pass. Follow-up ticket (site, own release): a staff-only staging-only endpoint that calls Notify::send to a test account and returns the held email, Pulse row and notice with link/words/target. Not in this scope.\nTest: path-checker-tests/promise.mjs with fake hooks (good link, 404, dashboard fallback, wrong words, no hooks=waits) + README line.",
    "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
+   ],
    "lane": "release-qa-lead",
    "ready": true,
    "priority": 2,
@@ -6500,23 +6508,25 @@
    "was": "task",
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #150.",
    "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 3,
-   "build_brief": "",
-   "session": "PM task call (722-261213012506)",
-   "returned": "",
+   "build_brief": "Task #722: A release that touches no page goes live on its code tests; a page release is looked at on its own pages only\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #150. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Fast, effective deployment: Jason's order of 2026-12-02 (decisions/0179, note 'fix the release bottleneck', order 2; amends rule 2 per its note of 2026-11-28); serves the release line the Launch Checklist ships through (R5, indirect)\nDone when: A backend-only release (rules, migrations adding rows) publishes on its code tests with no browser look; a release touching pages is looked at on those pages only; money, security, private data, access and 0066 checks still run on every release; a test proves each case.\nDecisions: 0179 Publish authority and escalation: what the team finishes alone, and what comes to Jason; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:29 UTC: PM task call (722-261213012506) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -7081,8 +7091,8 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "",
-   "session": "PM task call (740-261213012509)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:29 UTC: PM task call (740-261213012509) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -7493,12 +7503,12 @@
    "was": "task",
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #294, #295, #296.",
    "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 3,
-   "build_brief": "",
+   "build_brief": "Task #753: decisions/0182 finished: rules in the system, recurring jobs out of sessions, the session manager retired\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #294, #295, #296. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Finish decisions/0182's build orders 4, 5 and 7 (rules in the system, recurring jobs out of sessions, session manager retired), as Jason accepted it on 2026-12-04 (0182 header, §3, §4, §6). No Launch Checklist item is named, so R5 logs it until one is.\nDone when: rules.json is regenerated on every CLAUDE.md or decision change, a brief carries only its in-scope rules, and send.py refuses what a rule's check refuses. After a Live the delivery record and claims are current within 5 minutes with no session; a Tier 4 review runs as a batch job with its verdict on the ticket; no session manager runs.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "PM task call (753-261213012512)",
    "returned": "",
    "help": [],
@@ -7507,9 +7517,11 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -8092,7 +8104,7 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Mirror already carries #612's build (Corrections.php, team_audit_tick.php records its run first, not QUIET); the job still has no job_runs row, so the cause is the start, not the script. app/lib/Scheduler.php::sync,mark: the job's cron line is added only if no job_setup row exists (line 'if (isset($known[$job])) continue'), so a team_audit_tick marked 'removed' (it never ran, so health may have set it) is never re-added: re-add an AUTO job with state removed that has no job_runs row ever (and none in the dispatcher's dispatch_state), and mark it added. app/lib/Dispatcher.php::dueAt,tick: Heavy runs only 1-5 am Arizona from dispatch_heavy; in measure mode the job's own cron line must run it, so check the heavy line exists and that a heavy job with no run in 26h is flagged. app/scripts/team_audit_tick.php: on failure of Corrections::audit write the error to the run note so a run is never silent. Test (apply session adds tools/corrections-tests/scheduler_resync.php): job_setup removed + no runs -> sync re-adds; with runs -> left removed; dueAt for team_audit_tick inside the window; existing corrections_db.php and audit.php still pass. Follow-up, not in scope: live byte-check and 2 consecutive days of job_runs rows are the Live confirmation.",
-   "session": "",
+   "session": "PM task call (829-261213012545)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -12610,11 +12622,11 @@
     "label": "A task call came back with no outcome (the run never started, was cancelled, or its report job failed)",
     "step": "dispatch",
     "role": "release-qa-lead",
-    "total": 75,
+    "total": 81,
     "new_since_last_audit": 70,
     "trend": "new",
     "by": {
-     "TaskCall": 75
+     "TaskCall": 81
     },
     "logic": "QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request",
     "ticket": {
@@ -12884,7 +12896,7 @@
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 94,
+   "TaskCall": 100,
    "batch draft": 6,
    "draft": 5,
    "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 5,
@@ -12900,6 +12912,16 @@
   },
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
+   {
+    "ticket": 259,
+    "type": "",
+    "why": "Draft check: questions — It asks 1 question(s): Has the CTO tier accepted these six rules in decisions/0180? The Done-when starts with that decision, and the code above enforces only the accepted one…"
+   },
+   {
+    "ticket": 700,
+    "type": "",
+    "why": "Draft check: stale — An OLD block of tools/path-checker-tests/README.md no longer matches the live file exactly once."
+   },
    {
     "ticket": 1233,
     "type": "",
@@ -12989,21 +13011,35 @@
     "ticket": 379,
     "type": "",
     "why": "Draft check: redraft — Its PLAN assumes code it was not given: StaffLogin::inSession (app/lib/StaffLogin.php). The redraft carries their definitions from the live mirror as references (#628; Correcti…"
-   },
-   {
-    "ticket": 379,
-    "type": "",
-    "why": "Draft check: stale (at apply) — task call 379-261212093502: apply_draft refused: the draft is stale for app/admin/Access.php (draft fingerprint fca43e6a54a54201, live file 8a1505211fd0b774), so it ne…"
-   },
-   {
-    "ticket": 379,
-    "type": "",
-    "why": "Draft check: stale (at apply) — task call 379-261212070728: draft is stale: app/lib/Releases.php live fingerprint d78812915c5e3ec2 ≠ draft's 6ec4da66068da58e; nothing written or sent (no PR), needs a…"
    }
   ],
   "untyped": {
-   "count": 370,
+   "count": 374,
    "last_day": [
+    {
+     "record": 18757,
+     "ticket": 740,
+     "kind": "incident",
+     "words": "R6: PM task call (740-261213012509) · task #740 · 2026-12-13 01:29 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 18752,
+     "ticket": 722,
+     "kind": "incident",
+     "words": "R6: PM task call (722-261213012506) · task #722 · 2026-12-13 01:29 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 18733,
+     "ticket": 259,
+     "kind": "decision",
+     "words": "Draft check: questions — It asks 1 question(s): Has the CTO tier accepted these six rules in decisions/0180? The Done-w…"
+    },
+    {
+     "record": 18729,
+     "ticket": 700,
+     "kind": "decision",
+     "words": "Draft check: stale — An OLD block of tools/path-checker-tests/README.md no longer matches the live file exactly once."
+    },
     {
      "record": 18577,
      "ticket": 1209,
@@ -13099,35 +13135,11 @@
      "ticket": 1240,
      "kind": "incident",
      "words": "R6: PM task call (1240-261212212504) · task #1240 · 2026-12-12 21:27 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18544,
-     "ticket": 1240,
-     "kind": "incident",
-     "words": "0182: ticket #1240 · task #1240 · 2026-12-12 21:25 UTC · A fetched batch answer (Dec 12, 20:31 UTC) not applied: no fil…"
-    },
-    {
-     "record": 18509,
-     "ticket": 1233,
-     "kind": "incident",
-     "words": "R6: PM task call (1233-261212205028) · task #1233 · 2026-12-12 20:52 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 18491,
-     "ticket": 1233,
-     "kind": "decision",
-     "words": "Draft check: questions — It asks 1 question(s): None blocking. test_checkout.py needs the new case (clash vs '#1126 r9'…"
-    },
-    {
-     "record": 18486,
-     "ticket": 1233,
-     "kind": "incident",
-     "words": "R6: PM task call (1233-261212204511) · task #1233 · 2026-12-12 20:47 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
   "proposals": [
-   "call-lost (75): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 planning",
+   "call-lost (81): QueueDispatch::lostCalls and TaskCall::onLost (#1136; pipeline map 2026-12-11 S4, order 11): past its kind's minutes plus QueueDispatch::CADENCE_MIN the call is marked, not counted against the ticket, and its kind started once more; a second in a row goes to a help request · #1207 planning",
    "site-unreachable (12): pm-task.yml tries the live read 3 times with waits; TaskCall::outcome calls the verify again (not counted, no help request) up to TaskCall::MAX_FAILS times (#628, help plan G15) · #1208 planning",
    "apply-send-blocked (7): TaskCall::start('apply'): read the claims (releases/checkouts.json) before an apply call starts · #1206 planning",
    "review-unverified-cause (5): R7 in the review and incident steps: a fix names the record that proves its cause · #1114 building",
@@ -13152,7 +13164,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 8801,
+   "agent": 8845,
    "escalation": 108,
    "substitution": 628,
    "person": 324,
@@ -13266,7 +13278,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 111,
+    "agent": 155,
     "escalation": 0,
     "substitution": 0,
     "person": 1,
@@ -13364,7 +13376,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 8193,
+    "agent": 8237,
     "escalation": 51,
     "substitution": 443,
     "person": 160,
@@ -13981,7 +13993,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 111,
+    "agent": 155,
     "escalation": 0,
     "substitution": 0,
     "person": 1,
