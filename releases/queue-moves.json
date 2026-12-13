@@ -6250,6 +6250,17 @@
    },
    "n": 11208,
    "at": "2026-12-13T01:35:25Z"
+  },
+  {
+   "session": "PM task call (200-261213013007)",
+   "id": 200,
+   "record": {
+    "kind": "result",
+    "body": "Evidence only: the live release (queue-silence.zip #407, #403/#404, r3 docs) already makes Done when true; the 2026-12-10 verify ended on 'no execution file' (machinery). tools/batch/test_ticket_200_evidence.py 9/9 on the live mirror: TaskCall one-shot kinds with turn/minute/dollar limits and pm-task.yml posting its outcome (Builders per release, ended by the system); QueueDispatch SILENT_MINUTES=720 return; Scheduler runs queue_drain_tick, team_tick, batch_tick, releases_tick, dispatch_fast and Releases calls ReleaseWatch::onLive (routine checks as site jobs/batch); hourly trigger disabled recorded in handoffs (ceo-2026-12-03b.md, session-manager.md); R6 phrases (200k, one Builder per release, handoff point, 12 h) in session-manager.md; task-call end records carry cost_usd and batch.fetch_moves records spend on its ticket. Existing tools/batch tests pass (4/4 scripts). Not shown by a test: the Claude app trigger's own state (only its record).",
+    "role": "PM task call"
+   },
+   "n": 11209,
+   "at": "2026-12-13T01:35:28Z"
   }
  ],
  "last_n": 11198
