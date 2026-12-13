@@ -10,6 +10,8 @@ because main moved meanwhile, and nothing reached releases/inbox until the CEO m
 - when the PR can't merge, its branch is rebuilt on main: main's copy of every generated file (deliveries/README.md, other
   zips' delivery records) is kept, the branch's own files are put back on top, and deliveries/README.md is regenerated with
   deliveries.py; a file both changed that isn't generated is a real conflict and is refused, never guessed;
+- a zip send.py wrote that nobody committed (only in the job's working tree) is committed with its delivery record on
+  claude/<zip stem>, made from main, and landed the same way (#1032, help plan G33);
 - "Landed" only when main's history has releases/inbox/<zip> (the site deletes the zip from the inbox once it takes it, so
   the history, not the folder, is the proof). Otherwise "Refused: <why>". Exit 0 landed, 1 refused.
 
@@ -187,6 +189,41 @@ def branch_with(zipname, cwd):
     return ''
 
 
+def commit_sent(zipname, cwd, remote='origin'):
+    """#1032 (help plan G33): send.py wrote releases/inbox/<zip> and its delivery record into the job's working tree, but the call
+    committed nothing (call 711-261210221708: 'Refused: no open PR and no committed branch carries …'). Commits them on
+    claude/<zip stem>, made from main, so land() lands it as any committed branch (R0: code does the routine step).
+    -> (branch, '') or ('', why not); ('', '') when the working tree has no such zip."""
+    src = os.path.join(cwd, INBOX + zipname)
+    if not os.path.isfile(src):
+        return '', ''
+    stem = zipname[:-4]
+    rec = 'deliveries/%s.json' % stem
+    b = 'claude/' + stem
+    git('fetch', '-q', remote, 'main', cwd=cwd)
+    wt = tempfile.mkdtemp(prefix='land-')
+    git('worktree', 'add', '-q', '-B', b, wt, remote + '/main', cwd=cwd)
+    try:
+        paths = [INBOX + zipname] + ([rec] if os.path.isfile(os.path.join(cwd, rec)) else [])
+        for p in paths:
+            os.makedirs(os.path.dirname(os.path.join(wt, p)), exist_ok=True)
+            with open(os.path.join(cwd, p), 'rb') as f, open(os.path.join(wt, p), 'wb') as g:
+                g.write(f.read())
+        if os.path.isfile(os.path.join(wt, 'tools', 'page-audit', 'deliveries.py')):
+            subprocess.run([sys.executable, '-c', 'import sys; sys.path.insert(0, "tools/page-audit"); import deliveries; deliveries.write_readme()'],
+                           cwd=wt, capture_output=True)
+            if os.path.isfile(os.path.join(wt, README)):
+                paths.append(README)
+        git('add', '--', *paths, cwd=wt)
+        git('-c', 'user.name=PM task call', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com',
+            'commit', '-q', '-m', 'Release %s: committed by tools/pm-task/land.py from the zip send.py wrote but nobody committed (#1032, G33)' % zipname, cwd=wt)
+    except (RuntimeError, OSError) as e:
+        return '', 'the zip send.py wrote (%s%s) could not be committed: %s' % (INBOX, zipname, str(e)[:200])
+    finally:
+        git('worktree', 'remove', '--force', wt, cwd=cwd, check=False)
+    return b, ''
+
+
 def land(zipname, gh, cwd='.', remote='origin', note=''):
     """-> (landed, line)."""
     if not re.fullmatch(r'[A-Za-z0-9._-]+\.zip', zipname or ''):
@@ -198,7 +235,11 @@ def land(zipname, gh, cwd='.', remote='origin', note=''):
     if pr is None:
         b = branch_with(zipname, cwd)
         if not b:
-            return False, 'no open PR and no committed branch carries %s%s' % (INBOX, zipname)
+            b, why = commit_sent(zipname, cwd, remote)   # #1032: only in the working tree (send.py's output), committed here
+            if why:
+                return False, why
+        if not b:
+            return False, 'no open PR, no committed branch and no file in the working tree carries %s%s' % (INBOX, zipname)
         git('push', '-q', remote, '%s:refs/heads/%s' % (b, b), cwd=cwd)
         ok, pr = gh.open_pr(b, 'Release %s' % zipname, (note or 'Release %s, landed by tools/pm-task/land.py (#628).' % zipname)
                             + '\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)')
