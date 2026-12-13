@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1211-261212195010)",
-   "id": 1211,
-   "record": {
-    "kind": "start",
-    "body": "plan step",
-    "role": "PM task call"
-   },
-   "n": 10755,
-   "at": "2026-12-12T19:51:09Z"
-  },
-  {
    "session": "PM task call (1227-261212195013)",
    "id": 1227,
    "record": {
@@ -8728,7 +8717,18 @@
    "build_brief": "PmCommand::mismatches: add a 'stage-evidence' mismatch, so a ticket whose stage disagrees with its own evidence is flagged by code at once, never found later as a wrong-stage correction: stage implementation or confirmation with no release named and no 'Landed on main' record (a tools-only ticket's evidence), or stage building with a named release already live and byte-checked. Pure on its inputs (the ticket row and records, as mismatches is now). PmCommand::reconcile: add the kind to its $act map and FLAG_WORDS so it raises one incident on the ticket and clears itself once the stage and evidence agree (the existing open/cleared flag logic needs no other change). GaugeTasks::move already refuses skipped and system-only moves, so it is left as is. Tests: the apply session adds a case to tools/corrections-tests/test_queue_corrections.py (or beside the PmCommand tests) for each mismatch and for the clear. Follow-up, not this release: have Corrections wrong-stage point to the new check by name.",
    "n": 11557,
    "at": "2026-12-13T01:51:09Z"
+  },
+  {
+   "session": "PM task call (1209-261213014031)",
+   "id": 1209,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/PmCommand.php",
+    "role": "PM task call"
+   },
+   "n": 11558,
+   "at": "2026-12-13T01:51:11Z"
   }
  ],
- "last_n": 11550
+ "last_n": 11558
 }
