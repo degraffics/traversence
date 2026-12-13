@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T21:37:43.410Z",
+ "at": "2026-12-13T21:40:05.862Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -17593,40 +17593,40 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1437-261213213721)",
-   "returned": "Returned to the queue Dec 13, 21:37 UTC: PM task call (1437-261213213428) was silent on it.",
+   "session": "PM task call (1437-261213213940)",
+   "returned": "Returned to the queue Dec 13, 21:39 UTC: PM task call (1437-261213213721) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked brand tokens, 1280 and 390 (no sideways scroll, card edge to edge at 390, SVG icons, no emoji, no dialogs): all…, a new mockup with the changes the Simplicity Guardian (15) asked for: One screen, one next action fails in two places: state 4 has two buttons (Acknowledge and Open #1437), pick t",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1437/1437-261213213428-1280.png design/mockups/1437/1437-261213213428-390.png design/mockups/1437/1437-261213213428.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1437 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked brand tokens, 1280 and 390 (no sideways scroll, card edge to edge at 390, SVG icons, no emoji, no dialogs): all fine, and states 1-5 cover failure, recovery, cleared, flapping, empty. Change: (1) state 2 uses a pause icon with a 'Started again' pill; use the same alert/check icon family as states 1 and 3 (a pause reads as 'held', which it is not); (2) the bar has no label or scale: state 1 shows a full bar at 100% with no meaning, so label it ('14 of 10 min') or drop it; (3) the 11.5px pills and 12.5px notes are below the table standard; raise to 13px."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/1437/1437-261213213428-1280.png design/mockups/1437/1437-261213213428-390.png design/mockups/1437/1437-261213213428.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1437 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: One screen, one next action fails in two places: state 4 has two buttons (Acknowledge and Open #1437), pick the one task (Open #1437) and fold Acknowledge into it or drop it; state 1 offers 'Check and start again' while also saying the system is already starting it, so show either the button or the status line, not both. Also drop the progress bar and the 'Holds: ... (nothing held)' row, which crowd the line without helping the next action."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/1437/1437-261213213428-1280.png design/mockups/1437/1437-261213213428-390.png design/mockups/1437/1437-261213213428.html) for the simplicity veto and the brand's voice; record it: queue.py design 1437 review --role editorial-director --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: Voice: strip internal references from the line staff read: '0171 §7' and 'control_fix_tries = 3' (move to a title/tooltip or the logbook). Replace 'Trip', 'Holds' and 'live only' with plain words ('Needs a person', 'Waiting on', 'runs only on the live site'). State 4 title says 'no more alarms' yet one alarm is open: reword to 'Kept flapping: one ticket (#1437) is open for it'."
     },
     {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/1437/1437-261213213428-1280.png design/mockups/1437/1437-261213213428-390.png design/mockups/1437/1437-261213213428.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1437 review --role content-editor --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Plain words and labels: jargon (queue_drain_tick, 'Holds', 'Trip', 'Started again', 'control_fix_tries = 3', '0171 §7') is not plain; use 'Work queue check is late' with the job name in small text. 'Late by 0: on time' is a double negative, write 'On time'. Cleared state: 'An alarm that clears leaves this list for the logbook' needs a link to the logbook. Contrast of the 11.5px copper annotations and pills at small size is borderline; raise size to 13px."
     },
     {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/1437/1437-261213213428-1280.png design/mockups/1437/1437-261213213428-390.png design/mockups/1437/1437-261213213428.html) for the admin page as staff see it; record it: queue.py design 1437 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: As staff: the line must tell me what to do. State 1 shows numbers but no clear action vs 'system is handling it'; state 4 gives two buttons with unclear difference ('Acknowledge' does what? say 'Mark seen, keeps the ticket open'). Add the logbook link in state 3 so staff can confirm the clear, and show the time in the viewer's zone, labelled (R27), not only UTC. Empty state should say what 'this filter' is or drop that phrase."
     }
    ],
    "offered_utc": "",
@@ -19227,8 +19227,14 @@
    }
   ],
   "untyped": {
-   "count": 573,
+   "count": 574,
    "last_day": [
+    {
+     "record": 23009,
+     "ticket": 1437,
+     "kind": "incident",
+     "words": "R6: PM task call (1437-261213213721) · task #1437 · 2026-12-13 21:39 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 23002,
      "ticket": 1437,
@@ -19342,12 +19348,6 @@
      "ticket": 1033,
      "kind": "incident",
      "words": "0182: ticket #1033 · task #1033 · 2026-12-13 18:15 UTC · No activity for 4.7 hours at Building (Priority 2: its stall t…"
-    },
-    {
-     "record": 22840,
-     "ticket": 1199,
-     "kind": "incident",
-     "words": "0182: ticket #1199 · task #1199 · 2026-12-13 18:15 UTC · No activity for 4.7 hours at Building (Priority 2: its stall t…"
     }
    ]
   },
@@ -19377,7 +19377,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 11268,
+   "agent": 11276,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
@@ -19491,7 +19491,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 2578,
+    "agent": 2586,
     "escalation": 0,
     "substitution": 0,
     "person": 6,
@@ -19589,7 +19589,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10418,
+    "agent": 10426,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -20260,7 +20260,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 2336,
+    "agent": 2344,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
