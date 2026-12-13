@@ -12576,6 +12576,14 @@
    },
    "n": 12032,
    "at": "2026-12-13T02:33:49Z"
+  },
+  {
+   "session": "PM task call (752-261213023017)",
+   "id": 752,
+   "scope": "app/lib/Releases.php::fromUpload,movedOnLive,publish,goLive,mergeFaq",
+   "build_brief": "Answer to the draft's question: fromUpload keeps the release's old copy: for app/ui/faq.md it writes the live text it sees to releases/<id>/base/app/ui/faq.md beside the sha it already stores as live_was (a few lines in its file loop, 'base' dir made like 'new'); mergeFaq's old copy is that file; no base file (older releases) means the merge falls back to live's text as old (no both-sides edit detection, removed-heading check still runs). Releases.php::mergeFaq (new, beside movedOnLive; helper faqEntries splits by '### ' heading): three-way merge: release-added/edited entries applied onto live, entries live added are kept; RuntimeException naming the heading when the release removes a heading, edits one live removed, or both sides edited it differently (anchors, 0057). movedOnLive and publish's l.1487 check skip app/ui/faq.md (merged, not blocked). goLive: before the old-copy loop, if the release carries faq.md, merge live+base+new into releases/<id>/merged/app/ui/faq.md, copy from that, and set the file's sha to the merged sha so ReleaseWatch::compare matches live bytes. ReleaseKind::faq already keeps every old heading; no change, no faq.md edit. Rebuild of withdrawn #372 (deliveries/releases-parallel.json) is the apply session's build on the live Releases.php. Test the apply session adds: tools/releases-parallel-tests/faq_merge.php (two releases adding different entries merge; same-heading conflict, removed heading and missing base refuse or fall back as said). Follow-up: none.",
+   "n": 12033,
+   "at": "2026-12-13T02:33:51Z"
   }
  ],
  "last_n": 11881
