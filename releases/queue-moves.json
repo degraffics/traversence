@@ -4822,6 +4822,17 @@
    },
    "n": 11063,
    "at": "2026-12-13T01:30:07Z"
+  },
+  {
+   "session": "PM task call (1123-261213012438)",
+   "id": 1123,
+   "record": {
+    "kind": "result",
+    "body": "Release #534 (release-check-cause-1123.zip) Live 2026-12-11 15:54Z, byte-checked, 6 files (live-read/ticket.json). (1) Partly shown: release #557 passed with 2 findings sent to audit (site-audit/results/beforeafter/557.json audit list; #559 likewise 1 audit + blocks) so a finding no longer blocks by itself; BeforeAfter.php has the audit path; but the ticket list in those records is empty, so one deduplicated Work-queue ticket per finding is not shown, and audit.json holds nothing newer than release 488. (2) Resend fast path: code is live (traverse-3way-sync/sync-app/lib/BeforeAfter.php reusable(), REUSE_HOURS 20) but no release record after #534 carries a Resend fast path line or fast field: not shown; needs a release replacing a withdrawn one within 20h (next such resend). (3) Shown: live-read/verify-switches-1280.txt line 60 describes the release check, says non-caused findings go to the audit as tickets and never block, and the advocates' audit runs on its own schedule. No sandbox check is written for #1123.",
+    "role": "PM task call"
+   },
+   "n": 11064,
+   "at": "2026-12-13T01:30:08Z"
   }
  ],
  "last_n": 11034
