@@ -4,17 +4,6 @@
    "session": "PM task call (367-261212194807)",
    "id": 367,
    "record": {
-    "kind": "result",
-    "body": "Collation source check (collation.php, mirror code) passes all lines; --db case not runnable here (needs socket). Releases #469 (collation) and #564 (scan fix, Live 2026-12-12 07:22Z, byte-checked) are live (live-read/ticket.json). Scheduler: nightly full pass last ran 11 h ago (verify-scheduler-1280.txt:407) but Alarms still show 'its run never finished' trip dated Dec 12 and 'job failed' Dec 2 (verify-alarms-1280.txt:73,76): clean run not shown, 2061 not cleared. Next nightly run needed.",
-    "role": "PM task call"
-   },
-   "n": 10787,
-   "at": "2026-12-12T19:52:30Z"
-  },
-  {
-   "session": "PM task call (367-261212194807)",
-   "id": 367,
-   "record": {
     "kind": "end",
     "body": "verify: fail, alarm still tripped",
     "role": "PM task call",
@@ -8730,7 +8719,18 @@
    "build_brief": "Gate on whether a release touches a page, as ReleaseKind::touchesPages(files): any website/ or trvgo/ file, an app/ui, app/admin, app/business or app/lib file a page renders. A release touching no page skips the browser look and publishes on its code tests. A page release is looked at on its own pages only. Money, security, private-data, access and 0066 checks run on every release, unchanged.\nReleaseKind.php::touchesPages (new, beside territory): the paths-to-pages decision, reusing the existing page mapping.\nBeforeAfter.php::begin: a no-page release is not asked for a before look; the release goes straight to staging. BeforeAfter.php::step: the after look is not waited for when none was asked.\nReleases.php::rule2: the 'release check hasn't passed' hold is lifted for a no-page release once staging's code checks pass; the note says 'Published on its code tests (no page touched)'. Releases.php::checks: add no change, since the code checks already run; tick the item as skipped.\nReleases.php::checkedByAdvocates: a page release's look is limited to the pages it reaches.\nTest the apply session adds: tools/release-tests/ case file with 4 cases: backend-only release publishes with no look; page release looks at its pages only; a UPDATE or DELETE migration still waits; a 0066 or money file still gets its Tier 4 gate.\nFollow-up: the beforeafter.yml and beforeafter.mjs runner trims its page list (separate .github ticket needing Tier 4 review).",
    "n": 11589,
    "at": "2026-12-13T01:52:30Z"
+  },
+  {
+   "session": "PM task call (722-261213014033)",
+   "id": 722,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/ReleaseKind.php, app/lib/BeforeAfter.php, app/lib/Releases.php",
+    "role": "PM task call"
+   },
+   "n": 11590,
+   "at": "2026-12-13T01:52:31Z"
   }
  ],
- "last_n": 11589
+ "last_n": 11590
 }
