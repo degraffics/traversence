@@ -11536,6 +11536,14 @@
    },
    "n": 11938,
    "at": "2026-12-13T02:30:29Z"
+  },
+  {
+   "session": "PM task call (737-261213022517)",
+   "id": 737,
+   "scope": "app/lib/TeamRoster.php, app/lib/SiteHealth.php, app/lib/TaskCall.php, app/lib/Releases.php, app/lib/QueueDispatch.php, app/lib/TeamRunner.php",
+   "build_brief": "TeamRoster.php: LANES drops 'it-manager', adds 'data-trust-lead' (keeps release-qa-lead); RETIRED_LANES keeps it-manager=>release-qa-lead; lane() maps a stored it-manager (and the 'audit' fallback) through RETIRED_LANES; LANE_ROUTES key it-manager moves to release-qa-lead (data/address/nations/privacy territories to data-trust-lead). QueueDispatch::setLane: refuse a retired lane by name ('retired by V12, use release-qa-lead') instead of the generic list. SiteHealth.php: LANE const = 'release-qa-lead'. TaskCall.php (~1913) and Releases.php (~2230): set 'release-qa-lead', not it-manager. TeamRunner.php (~2253): compare lane to release-qa-lead; triage role keeps ItManager's slug only if the roster row still exists (check before changing). Existing open tickets laned it-manager: a self-safe step in TeamRoster (or setLane sweep, with data_reason) reassigns them to release-qa-lead; no migrations dir exists in the mirror, so none is named. Out of scope, follow-up: decisions/0180 appendix check and the CEO standby note (docs, repo-side, not site files); ItManager.php rename. Test the apply session adds: tools/team-tests/lanes-v12.php asserting LANES has release-qa-lead and data-trust-lead, setLane('it-manager') throws, lane() of a stored it-manager returns release-qa-lead, and no open ticket keeps it-manager.",
+   "n": 11939,
+   "at": "2026-12-13T02:30:32Z"
   }
  ],
  "last_n": 11881
