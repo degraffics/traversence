@@ -6,32 +6,36 @@
     "zip": "vector-behind-220-r2.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2026-12-13 01:43:03",
     "staged_at": "2026-12-13 01:43:05",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2026-12-13 01:48:35",
+    "live_at": "2026-12-13 01:48:35",
     "files": {
         "app/lib/ControlAlarms.php": {
             "sha": "870ef93a293ee030dbb5d31c4f9b26839e96b24a3b29848b152410410c754694",
             "size": 123569,
-            "live_was": "56c3db5b3e7191575fabd8832a6eb2e95487958a8636f8e1967f11bb589b66c9"
+            "live_was": "56c3db5b3e7191575fabd8832a6eb2e95487958a8636f8e1967f11bb589b66c9",
+            "existed": true,
+            "old_sha": "56c3db5b3e7191575fabd8832a6eb2e95487958a8636f8e1967f11bb589b66c9"
         },
         "app/lib/Preflight.php": {
             "sha": "4befdd01981e4cdb9d6129f8279b314dec274ccc12ed40135a4a8d6781de0cf3",
             "size": 171186,
-            "live_was": "918782dbb8731ac3ebb9e7a52d03cc3b7e96156473ced6deae1211fb0d14af6f"
+            "live_was": "918782dbb8731ac3ebb9e7a52d03cc3b7e96156473ced6deae1211fb0d14af6f",
+            "existed": true,
+            "old_sha": "918782dbb8731ac3ebb9e7a52d03cc3b7e96156473ced6deae1211fb0d14af6f"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2026-12-13T01:43:06+00:00",
+        "where": "live",
+        "at": "2026-12-13T01:48:38+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,7 +45,7 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
@@ -76,6 +80,36 @@
             "at": "2026-12-13T01:43:06+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2026-12-13T01:43:08+00:00",
+            "by": 0,
+            "msg": "On staging and its checks passed; the release check looks again now (before and after)."
+        },
+        {
+            "at": "2026-12-13T01:45:46+00:00",
+            "by": 0,
+            "msg": "Its after look is running on GitHub, since 01:43 UTC: https://github.com/degraffics/traversence/actions/runs/49052564737."
+        },
+        {
+            "at": "2026-12-13T01:48:35+00:00",
+            "by": 0,
+            "msg": "The release check (before and after): passed (45 views, before and after: nothing this release caused is worse)."
+        },
+        {
+            "at": "2026-12-13T01:48:35+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2026-12-13T01:48:35+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2026-12-13T01:48:38+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
