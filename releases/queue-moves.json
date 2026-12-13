@@ -9182,6 +9182,17 @@
    "build_brief": "Already live: BeforeAfter::auditTickets passes findings a release didn't cause to the audit as tickets naming the release, never a block. Gaps: 1. Releases.php::checks,pages: pages() always adds '/' and '/faq.php'; keep them as a smoke look whose failures become audit tickets naming the release, and block only on pages the release's files or release.json changes name; the log check blocks only on fatals naming a release file. 2. ReleaseWatch.php::onLive: after the sync is asked, ask the full audit at once (AuditClock::dispatch 'site-audit', by 'release #N'), once per release. 3. AuditClock.php::dispatch: carry the release id in client_payload; add a method turning the run's findings into tickets via BeforeAfter::auditTickets (key-deduped, naming the release). 4. BeforeAfter.php::auditTickets: optional source label 'after live'. Test the apply session adds: tools/piece3-tests/scope-only.php (unrelated failing page on / does not block, becomes a ticket naming the release; onLive asks the audit once, a second Live event doesn't). Follow-up: site-audit.yml writing release-tagged results if the payload isn't enough.",
    "n": 11639,
    "at": "2026-12-13T01:54:45Z"
+  },
+  {
+   "session": "PM task call (722-261213014033)",
+   "id": 722,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 722-261213014033: done \u00b7 #722 scope set to ReleaseKind.php, BeforeAfter.php and Releases.php with a short build brief; no file changed. (cost $0.20) (limit seven_day allowed_warning 96%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49052340591",
+    "role": "PM task call"
+   },
+   "n": 11640,
+   "at": "2026-12-13T01:54:47Z"
   }
  ],
  "last_n": 11610
