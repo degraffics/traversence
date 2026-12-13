@@ -15646,6 +15646,14 @@
    },
    "n": 12323,
    "at": "2026-12-13T02:47:55Z"
+  },
+  {
+   "session": "PM task call (741-261213024625)",
+   "id": 741,
+   "scope": "app/lib/PmAsk.php, app/lib/TaskThread.php, website/admin/api.php, website/js/admin-control.js, app/admin/control-console.php, app/ui/faq.md",
+   "build_brief": "New app/lib/PmAsk.php: answer(PDO,?int ticket,string q,string who): parses 'what happened overnight?' (QueueDispatch::records / GaugeTasks::history since last 24h, grouped by stage move, release, flag) and 'why is #X stuck?' (PmCommand::mismatches/stall window, QueueTruth::waitingOn/flags, approval state); answers by code from records, no AI spend (R36), cites record ids; direction(): text starting 'Direction:' is recorded via QueueDispatch::record as the Founder's direction on the ticket (or on the queue for page-level). TaskThread.php::post,render: ask box on each ticket thread; a question gets the PM answer posted as 'system \u00b7 Project Manager' beside it. api.php: new action qask (added to the qpost-family allowlist at line 239), ticket optional, Response::success rows. admin-control.js: an Ask the PM box (input, Ask button, answer list, 30px icons, TvAsk.busy) in the queue panel and each ticket's thread, using wqtDo/qhistory patterns. control-console.php::tv_cb_workqueue: render the page-level box. faq.md: Ask the PM entry. Test: apply session adds tools/pm-ask-tests/test_pm_ask.py (overnight window, stuck reasons by stall/approval/byte-check, direction recorded, no answer without ticket records). Follow-up: AI-phrased answers; not in scope.",
+   "n": 12324,
+   "at": "2026-12-13T02:47:57Z"
   }
  ],
  "last_n": 12310
