@@ -4,17 +4,6 @@
    "session": "PM task call (1233-261212204005)",
    "id": 1233,
    "record": {
-    "kind": "result",
-    "body": "ADR check: 0183 \u00a75 (trip on a call over 2\u00d7 its kind's measured norm, pause only the offender), \u00a77 (escalation done), \u00a78 (learning), 0182 \u00a72.4, 0180. Evidence: queue-moves 10619-10626: call 1126-261212192742 built r5-flow-1126.zip, refused by send.py (TaskCall.php claimed by #1126 r9 until 23:29Z), $1.92 with no release; FlowGuard::costNorm floors by seed. Gate fields filled; likely cause: a wasted build on a held file. Suggest a change to 0183 \u00a76: a call checks its files' claims before building.",
-    "role": "PM task call"
-   },
-   "n": 10890,
-   "at": "2026-12-12T20:41:42Z"
-  },
-  {
-   "session": "PM task call (1233-261212204005)",
-   "id": 1233,
-   "record": {
     "kind": "end",
     "body": "Gate filled: goal, done-when, adr 0180,0182,0183",
     "role": "PM task call",
@@ -14676,7 +14665,15 @@
    },
    "n": 12225,
    "at": "2026-12-13T02:41:41Z"
+  },
+  {
+   "session": "PM task call (1229-261213024018)",
+   "id": 1229,
+   "scope": "app/scripts/guide_live_tick.php, app/lib/Weather.php",
+   "build_brief": "Cause (from the live mirror): the job runs in the Routine class with a 300 s kill timer (Dispatcher::CLASSES); guide_live_tick.php gives Weather::warm a 240 s budget after Roads511::warm (up to 12 s per feed fetch), and warm only checks the budget before each point, so one last point (points lookup + stations + getMany, several 6 s curls) or an uncaught Throwable pushes the process past 300 s or to a non-zero exit: the dispatcher records overrun/crash, and two in a row set it aside (ticket 608).\napp/scripts/guide_live_tick.php: cut the weather budget to 150 s and count the roads time against it (budget = 150 minus roads seconds, min 30); wrap the weather step in try/catch Throwable (log, note 'not read', still exit 0) so a bad place never ends the run non-zero; keep the one-line echo.\napp/lib/Weather.php::warm: catch Throwable per point (a failed point counts as bad, the loop goes on); stop when budget is spent before each point, also skipping a point when under 15 s remain; no change to at()/build() or the 12-hour last-good fallback.\nTest: the apply session adds a tools/ test that runs warm with a stubbed fetch where one point throws and another is slow (stopped by the budget), and asserts the returned [ok,bad], no exception, and the script ends with code 0 under 300 s. After release, jobs.json should show ok runs for a day; the ticket-608 set-aside is cleared by the Project Manager on that evidence.\nFollow-up (not in scope): if it still overruns, move guide_live_tick to a split of weather points per run (rotating batch), a later release.",
+   "n": 12226,
+   "at": "2026-12-13T02:41:43Z"
   }
  ],
- "last_n": 12225
+ "last_n": 12226
 }
