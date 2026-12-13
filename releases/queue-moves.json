@@ -1,18 +1,6 @@
 {
  "moves": [
   {
-   "session": "Escalation (session_01CXLi5hSTiLw2qLeg5faSgn)",
-   "id": 237,
-   "record": {
-    "kind": "end",
-    "body": "Escalation end: help request resolved (move 10536); apply 237-261212173757 done, stg-csp-gate-237.zip in releases/inbox (2de0777f3). Cause guarded: queue.py PR #2320, in main.",
-    "role": "escalation",
-    "cost_usd": 3.0
-   },
-   "n": 10558,
-   "at": "2026-12-12T17:49:00Z"
-  },
-  {
    "session": "PM task call (10-261212174635)",
    "id": 10,
    "record": {
@@ -4305,7 +4293,18 @@
    "build_brief": "1) control-console.php::tv_cb_wq_sections (row build ~1834-1885): keep 'at'/'age' as activity; add row 'entered' (gmdate c of $ts($t['at'])) and sort['entered']=entered epoch; add a 'New' chip (k 'new', w 'New', t 'Entered <time>') on open tickets entered under 24 h ago and not yet opened by the viewer (or simply under 24 h; decide: under 24 h, no per-user read state, so nothing new is stored). Status word stays truthful.\n2) control-console.php::tv_cb_wq_list: add 'entered' to the allowed sort keys (line ~1948); default section order unchanged.\n3) control-console.php (inline wq CSS, ~2099): .wq-chip.new style (brand colour, word plus mark, never colour alone); entered-time line wraps cleanly at 390.\n4) website/js/admin-control.js::wqtRow, WQ_COLS: show 'Entered <TvTime.fmt(r.entered)>' under the title (data-tv-time, R27) and in the phone card; add ['Entered','entered'] to WQ_COLS so the table header and the card Sort select offer Newest first (entered:desc); the existing 30 s redraw (line 293) puts a new ticket on screen within a minute, and wqFirst/notice announces 'N new since you opened this' via TvAsk.say when a reload returns ids not seen before.\n5) app/admin/tools.php config/wq: add ['entered','Entered','text'] to columns so the list endpoint's contract matches.\n6) faq.md: one entry on New and sorting by newest (shipped as app/ui/faq.md).\nTested by: the apply session adds tools/queue-table-tests/entered_test (new ticket row carries entered, New chip under 24 h and none after, sort=entered&dir=desc orders newest first, bad key ignored), plus a live-read at 1280 and 390 of the Work queue. Follow-up (not this release): per-user 'seen' state for New.",
    "n": 10957,
    "at": "2026-12-13T01:26:47Z"
+  },
+  {
+   "session": "PM task call (710-261213012505)",
+   "id": 710,
+   "record": {
+    "kind": "files",
+    "body": "app/admin/control-console.php, website/js/admin-control.js, app/admin/tools.php, faq.md",
+    "role": "PM task call"
+   },
+   "n": 10958,
+   "at": "2026-12-13T01:26:49Z"
   }
  ],
- "last_n": 10957
+ "last_n": 10958
 }
