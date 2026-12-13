@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#1437 mockup: queue_drain_tick alarm on the control board</title>
+<style>
+:root{--tv-copper:#B45309;--cb-fail:#a62b2b;--cb-hold:#8f5600;--cb-fail-bg:color-mix(in srgb,var(--cb-fail) 8%,#fff);--cb-fail-line:color-mix(in srgb,var(--cb-fail) 30%,#fff);--cb-hold-bg:color-mix(in srgb,var(--cb-hold) 11%,#fff);--cb-hold-line:color-mix(in srgb,var(--cb-hold) 35%,#fff)}
+*{box-sizing:border-box}body{margin:0;background:#FAF6EE;color:#3a2f25;font:15px/1.5 system-ui,sans-serif}
+main{max-width:56rem;margin:0 auto;padding:1rem}h1{font-size:1.15rem;margin:.2rem 0 .8rem}h2{font-size:1rem;margin:1.2rem 0 .3rem}
+.state{font-size:13px;color:#6b5d4f;margin:.9rem 0 .3rem;text-transform:uppercase;letter-spacing:.04em}
+.ak-card{background:#fff;border:1px solid #E5D9C3;border-radius:.6rem;padding:.7rem .8rem}
+.cb-al{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:.5rem}
+.cb-al li{display:flex;gap:.5rem;align-items:flex-start;padding:.45rem .55rem;border:1px solid #EFE6D6;border-radius:.4rem;background:#FFFDF8}
+.cb-al li.w{border-color:var(--cb-hold-line)}.cb-al li.t{border-color:var(--cb-fail-line);background:var(--cb-fail-bg)}
+.cb-al li>div{flex:1 1 auto;min-width:0}
+.cb-m{display:inline-flex;width:1.35rem;height:1.35rem;border-radius:.3rem;align-items:center;justify-content:center;flex:0 0 auto}
+.cb-m svg{width:.95rem;height:.95rem}
+.hold{background:var(--cb-hold-bg);color:var(--cb-hold)}.bad{background:var(--cb-fail-bg);color:var(--cb-fail)}.ok{background:#DCFCE7;color:#15803D}
+.cb-pill{font-size:13px;padding:.12rem .45rem;border-radius:.3rem;border:1px solid;white-space:nowrap}
+.p-hold{background:var(--cb-hold-bg);border-color:var(--cb-hold-line);color:var(--cb-hold)}.p-bad{background:var(--cb-fail-bg);border-color:var(--cb-fail-line);color:var(--cb-fail)}.p-ok{background:#E8F3EC;border-color:#B6D9C4;color:#14532D}
+.row{margin:.25rem 0;font-size:14px}.row b{font-weight:600}small,.note{color:#6b5d4f;font-size:13px}
+.ak-b{font:inherit;font-size:14px;padding:.3rem .7rem;border:1px solid #E5D9C3;border-radius:.4rem;background:#FFFDF8;color:#92400E;cursor:pointer}
+.ch{outline:2px dashed var(--tv-copper);outline-offset:3px;border-radius:.3rem;position:relative;margin-top:1.3rem!important}
+.ch::before{content:attr(data-label);position:absolute;top:-1.15rem;left:0;font-size:13px;color:var(--tv-copper);background:#FAF6EE;padding:0 .2rem;max-width:100%}
+.gauge{display:grid;grid-template-columns:auto 1fr;gap:.1rem .6rem;font-size:13.5px}.gauge dt{color:#6b5d4f}.gauge dd{margin:0}
+.bar{height:.5rem;background:#EFE6D6;border-radius:.3rem;overflow:hidden;margin:.3rem 0}.bar i{display:block;height:100%}
+.acts{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+@media(max-width:767px){main{padding:.5rem 0}h1,h2,.state,.note-top{padding:0 .75rem}.ak-card{border-radius:.5rem;border-left:0;border-right:0;margin:0 3px;padding:.6rem}}
+</style></head><body><main>
+<h1>/admin/config/control · Alarms · Work queue check is late</h1>
+<p class="note note-top note" style="margin:0 0 .5rem">Mockup of the alarm line's states, redrawn after review. Dashed outline = what #1437 changes: the drain's last start and due time shown on the line, so "late" can be read and "cleared" checked against the Done when. Sample data only.</p>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 6v8M12 18.5v.01" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<div class="state">1 · Failure: the drain is late (warning; the system is handling it)</div>
+<section class="ak-card"><b>Alarms</b> <small>1 open</small>
+<ul class="cb-al"><li class="w" id="cb-alarm-4436"><span class="cb-m hold"><svg><use href="#alert"/></svg></span><div>
+<span class="cb-pill p-hold">Warning</span> <b>Work queue check is late</b> <small>queue_drain_tick</small>
+<div class="ch" data-label="Changed: last start vs due, on the line" style="padding:.3rem .4rem">
+<dl class="gauge"><dt>Last start</dt><dd>14 min ago (12:06 UTC)</dd><dt>Due every</dt><dd>10 min (runs only on the live site)</dd><dt>Late by</dt><dd>4 min</dd><dt>Raised today</dt><dd>2 times <small>(a third time opens one ticket)</small></dd></dl>
+</div>
+<div class="row"><b>What is happening:</b> the system is starting it again at its next run. Nothing for you to do.</div>
+</div></li></ul></section>
+
+<div class="state">2 · Recovery: started again, within its due time</div>
+<section class="ak-card"><b>Alarms</b> <small>1 open · clears on the next on-time start</small>
+<ul class="cb-al"><li><span class="cb-m ok"><svg><use href="#check"/></svg></span><div>
+<span class="cb-pill p-ok">Started again</span> <b>Work queue check is late</b> <small>queue_drain_tick</small>
+<div class="ch" data-label="Changed: the on-time start it waits for" style="padding:.3rem .4rem">
+<dl class="gauge"><dt>Last start</dt><dd>1 min ago (12:19 UTC)</dd><dt>Due every</dt><dd>10 min</dd><dt>Timing</dt><dd>On time</dd></dl>
+</div></div></li></ul></section>
+
+<div class="state">3 · Cleared: left the list for the logbook, not raised again for a day</div>
+<section class="ak-card"><b>Alarms</b> <small>none open</small>
+<ul class="cb-al"><li><span class="cb-m ok"><svg><use href="#check"/></svg></span><div>
+<span class="cb-pill p-ok">Cleared</span> <b>Work queue check is late</b> <small>queue_drain_tick</small>
+<div class="ch" data-label="Changed: the day's count shown as the proof" style="padding:.3rem .4rem">
+<div class="row">Last start 4 min ago, within its 10 min due time.</div>
+<div class="row">Raised 0 times in the last 24 h</div></div></div></li></ul>
+<p class="note" style="margin:.5rem 0 0">An alarm that clears leaves this list for the logbook.</p></section>
+
+<div class="state">4 · Kept flapping: one ticket (#1437) is open for it</div>
+<section class="ak-card"><b>Alarms</b> <small>1 open</small>
+<ul class="cb-al"><li class="t"><span class="cb-m bad"><svg><use href="#alert"/></svg></span><div>
+<span class="cb-pill p-bad">Needs a person</span> <b>Work queue check is late</b> <small>queue_drain_tick</small>
+<div class="ch" data-label="Changed: names its ticket" style="padding:.3rem .4rem">
+<div class="row">Raised 3 times in 24 hours. Ticket #1437 is open for it; no second ticket is made.</div></div>
+<div class="acts"><button class="ak-b">Open #1437</button></div></div></li></ul></section>
+
+<div class="state">5 · Empty: no alarm for the drain</div>
+<section class="ak-card"><b>Alarms</b> <small>none open</small><p class="note" style="margin:.4rem 0 0">Nothing here for this filter. The drain's last start is within its due time.</p></section>
+</main></body></html>
