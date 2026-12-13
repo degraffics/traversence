@@ -13008,6 +13008,17 @@
    "build_brief": "Tooling-only, no site file; lands on main (help plan G28). Checked: pw-install.sh exists; all five workflows call it (site-checks at lines 94, 217); no 'install --with-deps' remains. pw-install.sh::(whole script): keep as is (npm retry, dpkg lock wait, install-deps once, warn then browser alone, exit 1 only if no browser). Gap to verify, not code: install-deps runs without sudo; Playwright calls sudo itself, confirm in a run log. Workflows: each step calls only 'bash tools/page-audit/pw-install.sh'; no change expected; any edit waits for Tier 4 review. Test: bash -n on the script; grep no 'with-deps' in workflows; dispatch live-read.yml on main and confirm it passes and logs the installed or warning line.",
    "n": 12072,
    "at": "2026-12-13T02:35:12Z"
+  },
+  {
+   "session": "PM task call (1236-261213023133)",
+   "id": 1236,
+   "record": {
+    "kind": "start",
+    "body": "design review of mockup 1236-261213022437",
+    "role": "PM task call"
+   },
+   "n": 12073,
+   "at": "2026-12-13T02:35:13Z"
   }
  ],
  "last_n": 11881
