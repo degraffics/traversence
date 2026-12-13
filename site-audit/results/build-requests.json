@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T12:20:58.398Z",
+ "at": "2026-12-13T12:23:13.982Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -14449,40 +14449,40 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1323-261213122018)",
-   "returned": "Returned to the queue Dec 13, 12:20 UTC: PM task call (1323-261213121732) was silent on it.",
+   "session": "PM task call (1323-261213122254)",
+   "returned": "Returned to the queue Dec 13, 12:22 UTC: PM task call (1323-261213122018) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280/390 PNGs and HTML: cards, edge-to-edge on phone, no sideways scroll, SVG icon, 30px round action all fine.…, a new mockup with the changes the Simplicity Guardian (15) asked for: One next action per state is clear except state 2: three buttons (Send, Acknowledge, Details) and 'Acknowledg",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1323/1323-261213121732-1280.png design/mockups/1323/1323-261213121732-390.png design/mockups/1323/1323-261213121732.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1323 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280/390 PNGs and HTML: cards, edge-to-edge on phone, no sideways scroll, SVG icon, 30px round action all fine. Changes: (1) state 1 shows 14 min since last run against a 70-minute allowance yet says 'is late': draw the state truthfully (e.g. a real late case, or 'flagged late, but it ran on time'). (2) state 2 has an Edit icon missing though state 1 has it; keep the action row consistent. (3) draw the busy state and the failure of 'Send the waiting emails now' (R23/R24: TvAsk.busy, TvAsk.say), since the ticket is about email possibly failing."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/1323/1323-261213121732-1280.png design/mockups/1323/1323-261213121732-390.png design/mockups/1323/1323-261213121732.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1323 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: One next action per state is clear except state 2: three buttons (Send, Acknowledge, Details) and 'Acknowledge' is unexplained. Keep one primary; say what Acknowledge does or drop it. State 1 stacks two dashed blocks plus meter; merge the tries line into the Status line (2 of 3 raises today) and drop the separate meter block."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/1323/1323-261213121732-1280.png design/mockups/1323/1323-261213121732-390.png design/mockups/1323/1323-261213121732.html) for the simplicity veto and the brand's voice; record it: queue.py design 1323 review --role editorial-director --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editorial Director (12)'s changes: Voice: plain, calm tone is right, but internal terms leak: 'raises', 'lateness reading was wrong', 'control_fix_tries', 'logbook', 'trip'. Use: 'flagged late', 'the late-check was wrong', 'tries'. State 2 'Holds: nothing else; ... may be late' contradicts itself: say 'Holds: nothing. The Founder's digest and urgent alerts may arrive late.' Title 'keeps flapping' is jargon; use 'Email to the Founder keeps going late'."
     },
     {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/1323/1323-261213121732-1280.png design/mockups/1323/1323-261213121732-390.png design/mockups/1323/1323-261213121732.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1323 review --role content-editor --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Legibility: muted text and 0.72rem pills are small; raise pill size to at least .8rem. Words: '70 (its allowance of 60 plus the run)' is hard to parse; say 'late after 70 minutes'. 'A fourth, and it stays open for a person' is unclear: 'After a fourth, it stays open until a person looks.' State 2 says '3 of 3 used' but heading says 'past 3 raises': make the count rule consistent. Link 'logbook' needs a visible destination."
     },
     {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/1323/1323-261213121732-1280.png design/mockups/1323/1323-261213121732-390.png design/mockups/1323/1323-261213121732.html) for the admin page as staff see it; record it: queue.py design 1323 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff cannot tell from state 1 what 'Check and start again' does or whether it is safe; add a one-line result after it. State 2: 'Send them now from here if the site's email works' gives staff no way to know whether it works; show the last send result/time. Name who 'the Project Manager' is waiting on and give the link to the ticket thread (R21). Acknowledge needs its meaning."
     }
    ],
    "offered_utc": "",
@@ -14504,8 +14504,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1324-261213121907)",
-   "returned": "Returned to the queue Dec 13, 12:19 UTC: PM task call (1324-261213121706) was silent on it.",
+   "session": "PM task call (1324-261213122255)",
+   "returned": "Returned to the queue Dec 13, 12:22 UTC: PM task call (1324-261213122100) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -14823,6 +14823,93 @@
    "was": "task",
    "why": "Tripped on #922: Escalated for 632.3 min, past its expected 631.6 min (Routine ticket; 0183's note, item 3): 1 open help request with the escalation flow (0182 §2.4). Nothing is paused (a slow ticket is never held: 0183 §1.3); find why it is slow and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7), or record the cause as a check (§8). This ticket is the record of th",
    "source": "The system: a guard rail (guard:s:922:escalated, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1336,
+   "at_utc": "2026-12-13T12:22:57Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: #678 past its Escalated time",
+   "what": "Guard rail: #678 past its Escalated time",
+   "was": "task",
+   "why": "Tripped on #678: Escalated for 631.8 min, past its expected 631.6 min (Due ticket; 0183's note, item 3): 1 open help request with the escalation flow (0182 §2.4). Nothing is paused (a slow ticket is never held: 0183 §1.3); find why it is slow and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7), or record the cause as a check (§8). This ticket is the record of the br",
+   "source": "The system: a guard rail (guard:s:678:escalated, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1337,
+   "at_utc": "2026-12-13T12:22:57Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: #691 past its Escalated time",
+   "what": "Guard rail: #691 past its Escalated time",
+   "was": "task",
+   "why": "Tripped on #691: Escalated for 633.4 min, past its expected 631.6 min (Due ticket; 0183's note, item 3): 1 open help request with the escalation flow (0182 §2.4). Nothing is paused (a slow ticket is never held: 0183 §1.3); find why it is slow and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7), or record the cause as a check (§8). This ticket is the record of the br",
+   "source": "The system: a guard rail (guard:s:691:escalated, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1338,
+   "at_utc": "2026-12-13T12:22:58Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: #86 past its Escalated time",
+   "what": "Guard rail: #86 past its Escalated time",
+   "was": "task",
+   "why": "Tripped on #86: Escalated for 633.1 min, past its expected 631.6 min (Due ticket; 0183's note, item 3): 1 open help request with the escalation flow (0182 §2.4). Nothing is paused (a slow ticket is never held: 0183 §1.3); find why it is slow and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7), or record the cause as a check (§8). This ticket is the record of the bre",
+   "source": "The system: a guard rail (guard:s:86:escalated, decisions/0183 §5)",
    "owner": "",
    "release": "",
    "ticket": "work",
@@ -15248,8 +15335,26 @@
    }
   ],
   "untyped": {
-   "count": 601,
+   "count": 604,
    "last_day": [
+    {
+     "record": 22377,
+     "ticket": 1324,
+     "kind": "incident",
+     "words": "R6: PM task call (1324-261213122100) · task #1324 · 2026-12-13 12:22 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 22372,
+     "ticket": 1323,
+     "kind": "incident",
+     "words": "R6: PM task call (1323-261213122018) · task #1323 · 2026-12-13 12:22 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 22365,
+     "ticket": 1324,
+     "kind": "incident",
+     "words": "R6: PM task call (1324-261213121907) · task #1324 · 2026-12-13 12:21 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 22356,
      "ticket": 1323,
@@ -15351,24 +15456,6 @@
      "ticket": 756,
      "kind": "incident",
      "words": "0182: ticket #756 · task #756 · 2026-12-13 06:55 UTC · No activity for 5 hours at Building (Priority 2: its stall time …"
-    },
-    {
-     "record": 22161,
-     "ticket": 759,
-     "kind": "incident",
-     "words": "0182: ticket #759 · task #759 · 2026-12-13 06:55 UTC · No activity for 4.4 hours at Planning (Priority 2: its stall tim…"
-    },
-    {
-     "record": 22160,
-     "ticket": 1199,
-     "kind": "incident",
-     "words": "0182: ticket #1199 · task #1199 · 2026-12-13 06:50 UTC · No activity for 4.1 hours at Building (Priority 2: its stall t…"
-    },
-    {
-     "record": 22159,
-     "ticket": 1290,
-     "kind": "incident",
-     "words": "0182: ticket #1290 · task #1290 · 2026-12-13 06:45 UTC · A fetched batch answer (Dec 13, 05:41 UTC) not applied: no fil…"
     }
    ]
   },
@@ -15398,13 +15485,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 10854,
+   "agent": 10873,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
    "governance": 146
   },
-  "agent_share": 0.936,
+  "agent_share": 0.937,
   "days": [
    {
     "day": "2026-11-30",
@@ -15512,7 +15599,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 2164,
+    "agent": 2183,
     "escalation": 0,
     "substitution": 0,
     "person": 6,
@@ -15586,7 +15673,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 176,
+    "agent": 179,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -15610,7 +15697,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10140,
+    "agent": 10156,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -16272,7 +16359,7 @@
    {
     "day": "2026-12-13",
     "role": "Guard rails",
-    "agent": 99,
+    "agent": 102,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -16281,7 +16368,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 2058,
+    "agent": 2074,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
