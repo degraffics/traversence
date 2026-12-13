@@ -4,17 +4,6 @@
    "session": "PM task call (13-261212174745)",
    "id": 13,
    "record": {
-    "kind": "start",
-    "body": "verify only",
-    "role": "PM task call"
-   },
-   "n": 10563,
-   "at": "2026-12-12T17:51:47Z"
-  },
-  {
-   "session": "PM task call (13-261212174745)",
-   "id": 13,
-   "record": {
     "kind": "result",
     "body": "Release 557 spread-hourly-13.zip Live 2026-12-12 05:37Z, byte-checked (live-read/ticket.json). Mirror Scheduler.php defines hourly..hourly7 at :17/:02/:07/:27/:37/:47/:52 and assigns hourly jobs across them. live-read/verify-scheduler-1280.txt: every hourly job last ran within 33 min (Lead scores, Work order reminders, Heritage 33m; unclaimed listings, journeys 23m; photos 12m; like checks 13m; Moments, Vault digest, audit clock 2m), different minutes so spread. Not shown: Pages waiting to be read and Vector index display line 'Every hour (at :17)' though mirror assigns hourly4/hourly5 (both 'not set up in cPanel by itself', last ran 33m). No sandbox check written for #13.",
     "role": "PM task call"
@@ -4305,7 +4294,18 @@
    },
    "n": 10962,
    "at": "2026-12-13T01:26:54Z"
+  },
+  {
+   "session": "PM task call (755-261213012512)",
+   "id": 755,
+   "record": {
+    "kind": "decision",
+    "body": "the executive over the Release & QA Engineering Lead's lane Tier 4 answer: ADR check: only partly set. Set: decisions/0052 (guest reply codes: 12 wrong tries an hour per session; request sending rate-limited, 10 new requests a day per sender; 3 questions a day per device, 6 per network, keyed one-way hashes); faq.md ~2178 is Turnstile only. Not set anywhere in decisions/, faq.md or handoffs/: sign-in, current-password and resend numbers. Decided here (Tier 4, security/accounts, a live harm under R5/0180 \u00a74; a limit is not a new rule or money policy, so not tier 5): (1) Sign-in: 5 failed tries per 15 minutes per account (email, lower-cased), counted on failures only, and 20 failed tries per 15 minutes per network address; over either, refuse with one generic message and 'try again in N minutes' (same words whether the account exists; R26: offer reset-password and our team's email, never a lock-out). A success clears the account's count. (2) Current-password check (change-password, request-change email): 5 wrong per 15 minutes per account (user id), 20 per address; same refusal. (3) Guest message codes (listing/api/leave.php): keep 0052's 12 wrong per hour per session AND add 12 wrong per hour per address and 30 per hour per code, since a session cookie is discarded to reset the count; same generic failure. (4) Resends (verification, reset, email-change) : one per 60 seconds per account/address and 5 per hour per account, 20 per hour per address; a refused resend says when it can be sent again. Counters keep only keyed one-way hashes of address/email (as 0052), reuse app/lib/RateLimiter.php::hit(bucket,key,max,window) so no new tooling (R3, R38), and tests must show the (max+1)th failure refused and the window reset. The build may record these as a decision (suggest: amend 0052 or a new ADR citing this note).",
+    "role": "PM task call"
+   },
+   "n": 10963,
+   "at": "2026-12-13T01:26:55Z"
   }
  ],
- "last_n": 10962
+ "last_n": 10963
 }
