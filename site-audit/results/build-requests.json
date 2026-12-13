@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T09:10:32.059Z",
+ "at": "2026-12-13T09:15:49.038Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -8728,7 +8728,7 @@
    "item": "Alarm: Staging: the nightly full pass stays down",
    "what": "Alarm: Staging: the nightly full pass stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 12, 11:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Staging: the nightly full pass: its run never finished (started Dec 12, 9:13 AM UTC). What to do: Open its job (beside this) for its runs; the server's error log says why it hung. The next run starts as usual Its alarm: https://traversence.com/admin/config/control",
+   "why": "It stays down: open since Dec 2, 09:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Staging: the nightly full pass (job) failed (Stopped: Uncaught PDOException: SQLSTATE[42000]: Syntax error or access violation: 1253 COLLATION 'utf8mb4_unicode_ci'…). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good",
    "source": "The system: an alarm (job:staging_night_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -13499,6 +13499,76 @@
      "role": "ux-prototyper",
      "name": "UI/UX designer (27)",
      "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1291 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1292,
+   "at_utc": "2026-12-13T09:15:21Z",
+   "gauge": "area:preflight",
+   "build": "",
+   "item": "Pre-flight: The scheduler: every automatic job is set up in cPanel is not ready",
+   "what": "Pre-flight: The scheduler: every automatic job is set up in cPanel is not ready",
+   "was": "task",
+   "why": "The pre-flight line \"The scheduler: every automatic job is set up in cPanel\" is not ready: 48 of 52 automatic jobs have no cron line: control_tick, batch_tick, founder_mail_tick, queue_drain_tick, team_tick, team_audit_tick, moments_tick, earned_storage_tick, guide_ondemand_tick, journeys_tick, landmark_photo… Its line: https://traversence.com/admin/config/preflight#pf-site-sched. A person's step ",
+   "source": "The system: a red pre-flight line (pf:site:sched)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1292 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
+   "late": false
+  },
+  {
+   "id": 1293,
+   "at_utc": "2026-12-13T09:15:22Z",
+   "gauge": "area:preflight",
+   "build": "",
+   "item": "Pre-flight: Scheduled jobs: none stopped in the last day is not ready",
+   "what": "Pre-flight: Scheduled jobs: none stopped in the last day is not ready",
+   "was": "task",
+   "why": "The pre-flight line \"Scheduled jobs: none stopped in the last day\" is not ready: Stopped in the last day: The Work queue's drain (1), The Team's runner (2), Guides on demand (25) Its line: https://traversence.com/admin/config/preflight#pf-site-jobs. A person's step stays in Pulse: Scheduled tasks: https://traversence.com/admin/config/scheduler. Opened by the system; it closes by itself when the li",
+   "source": "The system: a red pre-flight line (pf:site:jobs)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1293 mockup --link \"…-1280.png …-390.png\""
     }
    ],
    "offered_utc": "",
