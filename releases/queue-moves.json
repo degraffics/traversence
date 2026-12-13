@@ -17179,6 +17179,14 @@
    },
    "n": 12486,
    "at": "2026-12-13T05:26:16Z"
+  },
+  {
+   "session": "PM task call (1290-261213052508)",
+   "id": 1290,
+   "scope": "app/lib/ControlAlarms.php::tick",
+   "build_brief": "The 'Daily report is late' alarm is the generic joblate:<job> check in ControlAlarms::tick (job-lateness block): a job is late when now > last start + its period + 300 s. daily_report is hourly2 (cron '2 * * * *', Scheduler::JOBS), so one cron delay or skipped minute of over 5 min raises it, and the next on-time run clears it: the flap. DailyReport itself (app/lib/DailyReport.php, app/scripts/daily_report.php) already logs each run and isn't at fault; jobs.json shows it last ok.\nChange, app/lib/ControlAlarms.php::tick only: make the grace period scale with the period (a Thresholds value, e.g. control_late_grace_pct, default 25%, never under 300 s, so hourly = 15 min) in both places that use '+ 300' (the candidate pass and the cron-line pass), and raise joblate only when it is still late on two consecutive ticks (keep the first sighting in the existing alarm state, no new table) so a single delayed cron start doesn't open and clear it.\nLeft alone: the control_fix_tries count and the ticket's auto-close (set by 0171 3c; they follow once the alarm stays clear). Follow-up if it still flaps: spread daily_report's minute in Scheduler::JOBS/hourly spread (hourly_spread_test.php).\nTest (the apply session adds tools/control-board-tests/joblate_grace_test.php): a job last started 20 min ago on hourly2 is not late; 80 min ago is late and raises once; a late job that starts clears it; a 6-minute delay does not raise.",
+   "n": 12487,
+   "at": "2026-12-13T05:26:40Z"
   }
  ],
  "last_n": 12429
