@@ -3,14 +3,6 @@
   {
    "session": "PM task call (1207-261213025409)",
    "id": 1207,
-   "scope": "app/lib/QueueDispatch.php, app/lib/TaskCall.php, app/lib/Corrections.php",
-   "build_brief": "Already set: call-lost is stopped by QueueDispatch::lostCalls + TaskCall::onLost (#1136, order 11); the 70 corrections predate or outrun it. This ticket closes the gap, not a new rule.\nQueueDispatch::lostCalls: confirm it runs on every sweep and event (R38), and that a call that never started (no start record) is lost at its kind's minutes + CADENCE_MIN, not only one that started and went silent.\nTaskCall::onLost: keep one retry; a second lost call in a row opens one help request; the call stays the machinery's (not counted against the ticket); no retry loop (0182 \u00a72.4).\nCorrections.php (call-lost entry): name this ticket and its test as the stopping rule, so a later call-lost correction reopens #1207 and is not re-ticketed as new.\nTest (added by the apply session, tools/): a call with no outcome past its limit is marked call-lost once, retried once, and a second becomes one help request; a call that never started is covered.\nFollow-up (not in this release): cause of runs never starting (Actions dispatch or report-job failures).",
-   "n": 12395,
-   "at": "2026-12-13T02:55:42Z"
-  },
-  {
-   "session": "PM task call (1207-261213025409)",
-   "id": 1207,
    "record": {
     "kind": "files",
     "body": "app/lib/QueueDispatch.php, app/lib/TaskCall.php, app/lib/Corrections.php",
@@ -4415,7 +4407,18 @@
    },
    "n": 12794,
    "at": "2026-12-13T16:54:50Z"
+  },
+  {
+   "session": "PM task call (1381-261213165310)",
+   "id": 1381,
+   "record": {
+    "kind": "files",
+    "body": "design/mockups/1381/1381-261213165310.html + 2 PNGs",
+    "role": "PM task call"
+   },
+   "n": 12795,
+   "at": "2026-12-13T16:55:18Z"
   }
  ],
- "last_n": 12794
+ "last_n": 12795
 }
