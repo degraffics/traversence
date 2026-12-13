@@ -4,17 +4,6 @@
    "session": "PM task call (200-261213025310)",
    "id": 200,
    "record": {
-    "kind": "start",
-    "body": "verify #200: reading live-read/ and mirror",
-    "role": "PM task call"
-   },
-   "n": 12401,
-   "at": "2026-12-13T02:57:00Z"
-  },
-  {
-   "session": "PM task call (200-261213025310)",
-   "id": 200,
-   "record": {
     "kind": "result",
     "body": "FAIL. Releases 403/404/407 live and byte-checked (live-read/ticket.json); 407 shipped spend per ticket and QueueDispatch returns silent claims (mirror sync-app/lib/QueueDispatch.php). But handoffs/session-manager.md:75 still has the 'Hourly session check' scheduled task firing into the session manager (a session, not a site job), and R6 says finished sessions are 'archived on the check' - doesn't match Done when. Scheduled tasks page (verify-scheduler-1280.txt) shows no job that archives Builders at handoff or does the routine checks. Per-release session spend on ticket: not shown (needs a Builder release ending; no sandbox check written for #200). Builders started per release by system: not shown.",
     "role": "PM task call"
@@ -4418,7 +4407,18 @@
    },
    "n": 12800,
    "at": "2026-12-13T16:56:00Z"
+  },
+  {
+   "session": "PM task call (1382-261213165539)",
+   "id": 1382,
+   "record": {
+    "kind": "start",
+    "body": "approve call: answer #22774 (design notpage?)",
+    "role": "PM task call"
+   },
+   "n": 12801,
+   "at": "2026-12-13T16:56:41Z"
   }
  ],
- "last_n": 12800
+ "last_n": 12801
 }
