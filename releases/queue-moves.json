@@ -7610,6 +7610,17 @@
    "build_brief": "Tooling-only ticket, no site file; lands on main (help plan G28). Already on main: pw-install.sh and its call in all five workflows (site-checks twice). Remaining is verification, not new code.\npw-install.sh: keep as is (npm retry, wait for apt lock, 'install-deps chromium' once with no timeout, warn and fall back to 'playwright install chromium' alone, exit 1 only if the browser can't be had). One gap to check: it runs install-deps without sudo; confirm it still works on the runner, since playwright calls sudo itself.\nFive workflows: confirm each Playwright step calls only 'bash tools/page-audit/pw-install.sh' and that no 'timeout' around apt or leftover 'install --with-deps' remains (beforeafter.yml retry loop especially). A .github/workflows file waits for a Tier 4 review.\nTest: the apply session adds a tools test (bash -n plus a stub-npx run where install-deps fails, expecting the warning and exit 0, and where the browser fails, expecting exit 1) and greps the five workflows for the single call. Then run live-read.yml on main and confirm it passes; record the run id on the ticket. Follow-up: none.",
    "n": 11394,
    "at": "2026-12-13T01:44:43Z"
+  },
+  {
+   "session": "PM task call (997-261213013252)",
+   "id": 997,
+   "record": {
+    "kind": "files",
+    "body": "tools/page-audit/pw-install.sh, five workflows",
+    "role": "PM task call"
+   },
+   "n": 11395,
+   "at": "2026-12-13T01:44:45Z"
   }
  ],
  "last_n": 11383
