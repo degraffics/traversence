@@ -3,17 +3,6 @@
   {
    "session": "PM task call (1233-261212205028)",
    "id": 1233,
-   "record": {
-    "kind": "start",
-    "body": "plan call started",
-    "role": "PM task call"
-   },
-   "n": 10906,
-   "at": "2026-12-12T20:51:38Z"
-  },
-  {
-   "session": "PM task call (1233-261212205028)",
-   "id": 1233,
    "scope": "tools/page-audit/checkout.py, tools/page-audit/test_checkout.py",
    "build_brief": "Tools-only; no site file (TaskCall::held() on the site is right). Cause: call 1126-261212192742 built r5 ($1.92) then send.py refused it: the claim was held by session '#1126 r9', same ticket but not call-named, so checkout.call_ticket (CALL matches only '<id>-<12 digits>') read it as another's.\ncheckout.py::call_ticket: also read a session named '#<id> ...' (e.g. '#1126 r9') as that ticket's id, matching TaskCall::held()'s '#<id> ' prefix reading; CALL stays as is.\ncheckout.py::clashes needs no change: it already skips a claim whose call_ticket equals the caller's. zipcheck.same_ticket calls checkout.call_ticket, so it agrees with no edit (zipcheck.py leaves the scope).\nTest: test_checkout.py adds a case: clashes for a '1126-...' caller vs a '#1126 r9' claim is none; vs '#1127 r1' it clashes; call_ticket('#1126 r9')=='1126', call_ticket('#12x')==''. The applying session writes it. Answer to the draft's question: none blocking.",
    "n": 10907,
@@ -16044,7 +16033,15 @@
    },
    "n": 12365,
    "at": "2026-12-13T02:51:28Z"
+  },
+  {
+   "session": "PM task call (1260-261213025012)",
+   "id": 1260,
+   "scope": "app/lib/TaskCall.php, app/lib/Thresholds.php",
+   "build_brief": "Cause: apply calls on #678, #86, #691 hit the 40-turn cap (TaskCall::KINDS 'apply' [40,45,7.50]) at about $2 of $7.50, no RESULT line, so FlowGuard tripped (guard_kind_fails 3). The turn cap, not the dollars, is what binds. TaskCall.php::KINDS: raise apply turns to 80 (minutes and dollars unchanged). TaskCall.php::start: read apply turns through Thresholds (new key task_apply_turns, default 80) in the two places that destructure KINDS (dispatch and brief). Thresholds.php: add task_apply_turns (number, default 80, range 40-200, turns) in the table beside guard_kind_fails. Test the apply session adds: a PHP test under tools/ asserting the apply limit comes from Thresholds and a max-turns outcome is unchanged. Follow-up, not in scope: .github/workflows/pm-task.yml caps max_turns payload at 200 in tools/pm-task/outcome.py (already enough); a collect-side check that a brief-built apply fits its turns is a later ticket.",
+   "n": 12366,
+   "at": "2026-12-13T02:51:41Z"
   }
  ],
- "last_n": 12358
+ "last_n": 12366
 }
