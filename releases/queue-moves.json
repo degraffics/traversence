@@ -3,14 +3,6 @@
   {
    "session": "PM task call (753-261213024015)",
    "id": 753,
-   "scope": "tools/rules.py, tools/page-audit/send.py::guard,main, .github/workflows/rules.yml, tools/rules-tests/test_rules.py",
-   "build_brief": "Tooling-only slice of 0182 build orders 4 and 5; no site file, no release (TaskCall.php moving onto rules.json is a follow-up release).\ntools/rules.py (new): parse_claude() reads '- **R<n>[a]. title (who, date): every X:** text' lines (id after '.' or ':', first YYYY-MM-DD as date, replaces/replaced flag, 'check: <name>' default none); parse_decisions() reads 'note of YYYY-MM-DD' lines; gen() writes rules.json at repo root with sha256 of CLAUDE.md and decisions/*.md; scoped(kind) returns the in-scope rules for a brief; check_gaps() lists rules with check none; main() has --check (exit 1 if stale) and --gaps.\ntools/page-audit/send.py::guard,main: keep the existing inline refusals (R3); add helper rule_refusals beside guard that loads rules.json, refuses a missing or stale one, runs each scoped rule's named check on the zip (no_tests_in_zip R11, php80 R37) and refuses citing the rule id; an unknown check name refuses (fail closed). main flow unchanged.\n.github/workflows/rules.yml (new): on push to main touching CLAUDE.md or decisions/**, run rules.py and commit rules.json; waits for a Tier 4 review of its draft.\nTest (added by the apply session): tools/rules-tests/test_rules.py covers parsing, staleness, scoped(), unknown-check refusal and send.py refusing a zip a rule's check refuses.\nFollow-ups not in this release: delivery record and claims refreshed within 5 minutes after Live (order 5), Tier 4 review as batch job, session manager retired (order 7).\nDraft's questions: none blocks; the workflow can only be checked by running it.",
-   "n": 12223,
-   "at": "2026-12-13T02:41:38Z"
-  },
-  {
-   "session": "PM task call (753-261213024015)",
-   "id": 753,
    "record": {
     "kind": "files",
     "body": "tools/rules.py, tools/page-audit/send.py, .github/workflows/rules.yml, tools/rules-tests/test_rules.py",
@@ -4406,7 +4398,18 @@
    },
    "n": 12622,
    "at": "2026-12-13T12:32:29Z"
+  },
+  {
+   "session": "PM task call (1344-261213123233)",
+   "id": 1344,
+   "record": {
+    "kind": "start",
+    "body": "Mockup call started",
+    "role": "PM task call"
+   },
+   "n": 12623,
+   "at": "2026-12-13T12:33:32Z"
   }
  ],
- "last_n": 12622
+ "last_n": 12623
 }
