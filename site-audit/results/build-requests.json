@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T01:40:39.888Z",
+ "at": "2026-12-13T01:42:00.392Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -8,6 +8,14 @@
    "tier": null,
    "offered_utc": "2026-12-13T01:30:15Z",
    "at_utc": "2026-11-25T01:18:19Z"
+  },
+  {
+   "id": 81,
+   "what": "The promise check: every outbound message kind tested in the path checker, its link landing on exactly what it names and its words matching the real state, a failing message blocks its release",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T19:45:01Z",
+   "at_utc": "2026-11-28T15:00:08Z"
   },
   {
    "id": 82,
@@ -88,6 +96,14 @@
    "tier": null,
    "offered_utc": "2026-12-13T01:30:19Z",
    "at_utc": "2026-12-10T23:24:27Z"
+  },
+  {
+   "id": 1199,
+   "what": "Decision 0183, the operating model: the system map, the four stage gates, flow and money, guard rails, claims, escalation, learning and measures, written from Jason's rulings; and the ADR sweep marking every conflicting older rule 'Replaced by 0183'",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-13T01:41:23Z",
+   "at_utc": "2026-12-12T11:21:57Z"
   },
   {
    "id": 3,
@@ -199,6 +215,22 @@
    "owner": "system · Project Manager",
    "tier": null,
    "offered_utc": "2026-12-13T01:30:24Z",
+   "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
+   "id": 87,
+   "what": "The site's stylesheet built once with the tailwindcss CLI, in place of the Play CDN",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T19:45:01Z",
+   "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
+   "id": 107,
+   "what": "Capacity: one test of many visitors at once on staging, W0 paced in busy hours (B.6)",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T19:20:01Z",
    "at_utc": "2026-11-28T15:00:08Z"
   },
   {
@@ -410,6 +442,14 @@
    "at_utc": "2026-12-10T08:26:47Z"
   },
   {
+   "id": 728,
+   "what": "AI credits and spend caps hold on a database error and under parallel asks",
+   "owner": "system · Project Manager",
+   "tier": 4,
+   "offered_utc": "",
+   "at_utc": "2026-12-10T08:26:48Z"
+  },
+  {
    "id": 733,
    "what": "Releases #369 and #380, stopped on a test account's sign-in: cause recorded, then resent fixed or retired",
    "owner": "system · System Architect",
@@ -439,6 +479,14 @@
    "owner": "system · System Architect",
    "tier": 3,
    "offered_utc": "2026-12-11T20:30:02Z",
+   "at_utc": "2026-12-10T08:26:55Z"
+  },
+  {
+   "id": 752,
+   "what": "Releases publish in parallel: #372's fixed build live, and FAQ entries merged into faq.md at publish",
+   "owner": "system · Project Manager",
+   "tier": 3,
+   "offered_utc": "2026-12-13T01:41:20Z",
    "at_utc": "2026-12-10T08:26:55Z"
   },
   {
@@ -607,6 +655,14 @@
    "owner": "system · Project Manager",
    "tier": null,
    "offered_utc": "2026-12-11T19:55:04Z",
+   "at_utc": "2026-12-10T13:13:02Z"
+  },
+  {
+   "id": 890,
+   "what": "Make this a check or rule: A draft makes a table without classing it in staging-tables.php",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T20:30:02Z",
    "at_utc": "2026-12-10T13:13:02Z"
   },
   {
@@ -1196,9 +1252,9 @@
    "why": "A third outcome in the reply isn't counted (ControlLedger::counts)",
    "source": "handoffs/control-board-2026-11-24.md, open notes · docs: handoffs/control-board-2026-11-24.md (open notes)",
    "owner": "system · System Architect",
-   "release": "",
+   "release": "loads-receipt-11.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "OpenLoads::batch: init $touched before the loop; add rows fold() merged go to skipped; listed rows (same/covered) still stage (R11) but count only in listed, so staged=(staged+auto_imported)-listed floored 0; rows sent minus those stage() took (incl. its already_known list) go to skipped, so received = listed+closed+staged+skipped. Reply keys and open_loads insert unchanged. geofabrikBatch: cap kept at seen. ControlLedger::counts: add a loads-receipt branch beside the W0 one when the answer has seen and staged: stored=listed, updated=closed, review=staged, refused=skipped, receipt=true; geofabrik {seen,kept}: stored=kept, refused=seen-kept. website/api/crawl/loads.php relays the answer, no change, so left out of scope. Draft answers: (1) yes, the apply session adds tools/control-board-tests/loads-receipt.php modelled on the W0 receipt test, asserting counts add up for 100 received/80 accounted. Follow-up: the over-2000-rows mismatch stays as is, a later ticket.",
    "session": "PM task call (11-261213013028)",
@@ -2193,11 +2249,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Answers to the draft's question: DB handle is Database::connection() (not pdo(); handoffs/team-pm-8); the checks' token goes as 'Authorization: Bearer <HEALTH_TOKEN>' (as api/health.php is read in tools/control-board-tests/health-report.php), compare with hash_equals, 503 if HEALTH_TOKEN unset. Model the endpoint on api/guide-paths.php.\nNotify.php::promiseKinds (new, beside kinds()): for every KINDS key (email, push, Pulse row, notice via NOTICE_LEVELS) return kind, channels, audience (guest/member/owner), the link the message really carries (same url build as send()/deliverPush(), absolute against SITE) and the state words it claims from BODIES/KINDS; a kind with no link is listed as link=null, never skipped.\nwebsite/api/message-paths.php (new): GET only, Bearer HEALTH_TOKEN, no-store; answers {ok, at, kinds:[...]} from promiseKinds plus latest comms_messages url/title rows (public fields only, no person data).\nTest (apply session adds, tools only): tools/path-checker-tests/promise-kinds.php runs the endpoint on the bench and asserts every KINDS key appears with its link. Follow-up, not in this scope: tools/page-audit/promise.mjs (the checker visiting each link as guest/member/owner and comparing words) and the release block on a failing message, a separate tools-only ticket.",
-   "session": "PM task call (81-261213013015)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (81-261213013015) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -2378,11 +2434,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Swap the Play CDN for one built stylesheet website/css/tv-tailwind.css (new; built by tailwindcss CLI v3 from the config in page-shell.php: fontFamily serif/display/sans, content = app/ui and website php/js; committed minified, no CDN call). page-shell.php: replace the CDN script and tailwind.config block with a <link rel=stylesheet href=/css/tv-tailwind.css?v=filemtime>. auth-nav.php::tv_nav_head: same link (keep $loadTailwind flag, now loads the sheet). index.php, directory/classic.php, listing/confirm-referral.php, user/dashboard.php: same swap (keep the early background paint in the first two). csp.php: drop https://cdn.tailwindcss.com from script-src (line 63); StagingGate.php: same in its script-src (line 314) and its 'tailwind' allow row. OutsideServices.php (rows at 188, 288, 365, case 937) and Preflight.php (line 105 styles check, case 1144): retire the tailwind service, probe the sheet at /css/tv-tailwind.css instead. Test the apply session adds: tools/ test that no site file references cdn.tailwindcss.com and the sheet exists, defines the font-serif/display/sans tokens and the classes the pages use; then Design reviewer at 1280 and 390 per page kind. Follow-up: Automation.php 'tailwind' label, privacy.php/faq.md wording and the CLI build step in CI are left to a later part.",
-   "session": "PM task call (87-261213013025)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:41 UTC: PM task call (87-261213013025) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -2826,11 +2882,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Part 1 (this release): W0 paced in busy hours. Thresholds::: add indexer_busy_from, indexer_busy_to (site-time hours, defaults to be set from visitor traffic) and indexer_busy_gap_x (gap multiplier, default 3) beside indexer_gap_s. Frontier::settings: when now is inside the busy window, return gap_s x busy_gap_x and a smaller found/page batch, with a 'busy' flag; outside it, unchanged. website/api/crawl/index.php: the check-in already returns settings, so only pass the busy flag through (no new endpoint); the worker already obeys the gap it is sent. Test (apply session adds tools/ test): busy hour gives the multiplied gap, off-hours the plain gap, window across midnight, 0 multiplier = off. Follow-up, not in this scope (tools-only ticket): the many-visitors test on staging itself, an extension of tools/page-audit/load-check.mjs (concurrent GETs of the key public pages, 50 at once, median TTFB, result in site-audit/results/load.json) plus a workflow-dispatch run; its target (50 at once, median TTFB under 500 ms) is still a suggestion until the Tier 4 executive sets it (ADR check #6183: open). Staging note: Frontier::off sleeps W0 on staging, so the test measures only visitor pages.",
-   "session": "PM task call (107-261213013026)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (107-261213013026) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5015,12 +5071,12 @@
    "was": "task",
    "why": "Jason 2026-12-09: add item 9 and ticket it; 'status report should be used a way to gauge what logic needs to be changed for the PM/agent to work better'; research/discussions/2026-12-09-batch-stall-and-scheduler.md item 9",
    "source": "",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
+   "build_brief": "Task #612: The system learns from corrections (item 9): typed corrections, a daily tally by the Team's audit (team_audit_tick has never run: find why and fix it), the second of a type opens a 'make this a check or rule' ticket by tier, the fix measured; the PM's status report is the gauge of what PM and agent logic needs changing\nWhy: Jason 2026-12-09: add item 9 and ticket it; 'status report should be used a way to gauge what logic needs to be changed for the PM/agent to work better'; research/discussions/2026-12-09-batch-stall-and-scheduler.md item 9\nGoal: The system learns from corrections so the same mistakes (wrong roles, empty Briefs, no priority, stale claims, useless drafts) stop recurring, shrinking the CEO's review until review-first can be turned off; Jason 2026-12-09 (research/discussions/2026-12-09-batch-stall-and-scheduler.md item 9; decisions/0182 §2; R0 the system builds its own knowledge)\nDone when: On the live site, team_audit_tick runs daily (Scheduler shows a successful run) and writes a correction_tallies row by error type and role/step; a type corrected twice opens one 'Make this a check or rule' ticket for its owning role, and the PM's status report shows the tally, trend and the PM/agent logic each pattern points to.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "PM task call (612-261213014011)",
    "returned": "",
    "help": [],
@@ -5032,6 +5088,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -5050,7 +5108,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (614-261213013009)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -5421,7 +5479,9 @@
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 13, 01:35 UTC: PM task call (688-261213013010) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 688-261213013010 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": false,
    "priority": 3,
@@ -5822,8 +5882,8 @@
    "stage": "planning",
    "tier": 2,
    "build_brief": "",
-   "session": "PM task call (701-261213013011)",
-   "returned": "Returned to the queue Dec 13, 01:30 UTC: PM task call (701-261213012504) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:41 UTC: PM task call (701-261213013011) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -5833,9 +5893,29 @@
    "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 701 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/701/701-261213013011-1280.png design/mockups/701/701-261213013011-390.png design/mockups/701/701-261213013011.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 701 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/701/701-261213013011-1280.png design/mockups/701/701-261213013011-390.png design/mockups/701/701-261213013011.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 701 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/701/701-261213013011-1280.png design/mockups/701/701-261213013011-390.png design/mockups/701/701-261213013011.html) for the simplicity veto and the brand's voice; record it: queue.py design 701 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/701/701-261213013011-1280.png design/mockups/701/701-261213013011-390.png design/mockups/701/701-261213013011.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 701 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-guest",
+     "name": "Guest advocate (A1)",
+     "ask": "Review the mockup (design/mockups/701/701-261213013011-1280.png design/mockups/701/701-261213013011-390.png design/mockups/701/701-261213013011.html) for the page as a visitor signed out sees it; record it: queue.py design 701 review --role advocate-guest --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -6013,8 +6093,8 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (707-261213012958)",
-   "returned": "Returned to the queue Dec 13, 01:29 UTC: PM task call (707-261213012504) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (707-261213012958) was silent on it.",
    "help": [
     "Help request: the Chief Marketing Officer (the executive over its lane)'s Tier 4 review asks changes before Building: Prior Ruling Check: decisions/0180 (mockup-before-Building note, ~line 524) holds the design gate before Building, which the Done when cites correctly; R3 says never drop pages (zip check; --drops needs the Tier 4 Prior Ruling Check citing the ADR the removal carries out), and no ADR found by git grep in decisions/ or site-audit/ names a stray-page fold or retirement; queue-moves.json's only #707 record is the open Design question (move 10982) that the ticket names no page and no destination. Changes: (1) name each stray page (path) and its destination from #265's audit report, or split into one ticket per fold; the report is not found in site-audit/ or research/, so confirm #265 delivered it; (2) cite the ADR each removal or merge carries out, since folding a page is a drop under R3; (3) R5: no Launch Checklist item is named, so this stays logged after launch unless the CEO ties it to one. No Founder ruling needed. Answer here once the plan is changed; the next approve call starts then (decisions/0182 §2.4)."
    ],
@@ -6667,18 +6747,18 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (728-261213013012)",
-   "returned": "Returned to the queue Dec 13, 01:30 UTC: PM task call (728-261213012507) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:41 UTC: PM task call (728-261213013012) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -6800,8 +6880,8 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (732-261213013052)",
-   "returned": "Returned to the queue Dec 13, 01:29 UTC: PM task call (732-261213012508) was silent on it.",
+   "session": "PM task call (732-261213014042)",
+   "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (732-261213013052) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -7463,20 +7543,20 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 3,
    "build_brief": "",
-   "session": "PM task call (752-261213013131)",
-   "returned": "Returned to the queue Dec 13, 01:30 UTC: PM task call (752-261213012511) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:41 UTC: PM task call (752-261213013131) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Tier 3: its lane manager triages it first (decisions/0180 §1)",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-13T01:41:20Z",
    "late": false
   },
   {
@@ -8096,7 +8176,9 @@
    "build_brief": "Mirror already carries #612's build (Corrections.php, team_audit_tick.php records its run first, not QUIET); the job still has no job_runs row, so the cause is the start, not the script. app/lib/Scheduler.php::sync,mark: the job's cron line is added only if no job_setup row exists (line 'if (isset($known[$job])) continue'), so a team_audit_tick marked 'removed' (it never ran, so health may have set it) is never re-added: re-add an AUTO job with state removed that has no job_runs row ever (and none in the dispatcher's dispatch_state), and mark it added. app/lib/Dispatcher.php::dueAt,tick: Heavy runs only 1-5 am Arizona from dispatch_heavy; in measure mode the job's own cron line must run it, so check the heavy line exists and that a heavy job with no run in 26h is flagged. app/scripts/team_audit_tick.php: on failure of Corrections::audit write the error to the run note so a run is never silent. Test (apply session adds tools/corrections-tests/scheduler_resync.php): job_setup removed + no runs -> sync re-adds; with runs -> left removed; dueAt for team_audit_tick inside the window; existing corrections_db.php and audit.php still pass. Follow-up, not in scope: live byte-check and 2 consecutive days of job_runs rows are the Live confirmation.",
    "session": "",
    "returned": "Returned to the queue Dec 13, 01:34 UTC: PM task call (829-261213012545) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 829-261213012545 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
+   ],
    "lane": "project-manager",
    "ready": true,
    "priority": 4,
@@ -8125,8 +8207,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (832-261213013135)",
-   "returned": "Returned to the queue Dec 13, 01:30 UTC: PM task call (832-261213012514) was silent on it.",
+   "session": "PM task call (832-261213014043)",
+   "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (832-261213013135) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -8232,8 +8314,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (836-261213013133)",
-   "returned": "Returned to the queue Dec 13, 01:30 UTC: PM task call (836-261213012515) was silent on it.",
+   "session": "PM task call (836-261213014045)",
+   "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (836-261213013133) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -8604,8 +8686,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (863-261213013134)",
-   "returned": "Returned to the queue Dec 13, 01:30 UTC: PM task call (863-261213012517) was silent on it.",
+   "session": "PM task call (863-261213014041)",
+   "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (863-261213013134) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -8672,7 +8754,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (866-261213013009)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -8834,12 +8916,12 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "DraftCheck.php: RULES gains ['R14 / 0165 §3', 'A new table (CREATE TABLE in a migration or ensure()) is classed in app/lib/staging-tables.php in the same draft', 'decisions/0165 §3']; prompt() already prints RULES, so the drafter sees it. New pure static tableClassed(string $register, array $newTexts, string $table): bool = the table is named quoted in the register text, matches a StagingTables::FOLLOWS_LIKE pattern, or is added by a change to staging-tables.php. check(): after the scope loop and before the risk step, scan each change's NEW text for CREATE TABLE [IF NOT EXISTS] <name>; if any name is unclassed, return ['questions', 'It makes table <name> without classing it in app/lib/staging-tables.php (decisions/0165 §3).']; reads the register via $read('app/lib/staging-tables.php') (200 only; other codes stale). A draft that needs staging-tables.php must name it in its scope; the plan step adds it whenever a ticket makes a table. Corrections.php draft-staging-tables entry already names DraftCheck::RULES, no change. Test (apply session adds it to tools/batch-tests/draftcheck_test.php): a change creating table foo_x without a register entry gives questions; with a staging-tables.php change naming it, or an existing name, or a *_cache name, passes. Follow-up: the collect brief's wording (TaskCall/queue plan step) to add staging-tables.php to scope automatically is left out of this release.",
-   "session": "PM task call (890-261213013047)",
-   "returned": "Returned to the queue Dec 13, 01:30 UTC: PM task call (890-261213012517) was silent on it.",
+   "build_brief": "Already in live code, no new behaviour: DraftCheck::check (line ~626) collects tables made by each change (tablesIn: CREATE TABLE, Database::t(), backticks; temporary excluded) and refuses the draft unless DraftCheck::classed finds the table quoted in app/lib/staging-tables.php, in a change to it, or matching a FOLLOWS_LIKE regex; tested at tools/batch-tests/draftcheck_test.php:255. The draft's question (LIKE-to-regex via preg_quote) does not apply: classed() matches FOLLOWS_LIKE entries as ready regexes, no LIKE conversion. Draft: change nothing but a doc comment on classed(); apply session adds one test in draftcheck_test.php that a table matching a FOLLOWS_LIKE pattern and one with % or _ in its name are judged right. Follow-up: none.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (890-261213013047) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -10323,9 +10405,9 @@
    "why": "Design rounds don't converge: each re-review raises new points beyond its earlier 'changes' (3 tickets in intake r4, e.g. #201, #837). The design reviewer's brief adds one paragraph: a re-review checks the asked-for changes and the diff, and passes otherwise. Tier 3 (the design lane's manager).",
    "source": "releases/help-plan.json G34; handoffs/help-intake-2026-12-10-r4.md",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "rereview-brief-1033.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "TaskCall::briefFrom (design-review branch, after the 'Review it as each role' line): add one paragraph for a re-review (a newer mockup after earlier verdicts): each named role checks (1) the changes it asked for earlier, (2) what the new mockup changed from the previous one, (3) a page standard broken (R17, R23, R24, R26) or the Done when unmet. Any other new point is a pass with the note 'for the build', not changes (as the Editorial Director already does). Each role is still asked again, so 0180 §8's note holds. A first review keeps its whole-mockup check. Named-function size: one function; no change to DesignGate, Thresholds or queue.py. Test: the apply session adds a tools/ test that builds a design-review brief for a ticket with a prior 'changes' verdict and asserts the paragraph and its three checks appear (and the first-review brief is unchanged). Follow-up, not in scope: the PM settles #201 and #837 by records (DesignGate help request); #162 stays with G5. Ships with G31's TaskCall release.",
    "session": "PM task call (1033-261213013020)",
@@ -11923,20 +12005,20 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 13, 01:35 UTC: PM task call (1199-261213013008) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-13T01:41:23Z",
    "late": false
   },
   {
@@ -13267,8 +13349,98 @@
    }
   ],
   "untyped": {
-   "count": 446,
+   "count": 461,
    "last_day": [
+    {
+     "record": 19546,
+     "ticket": 87,
+     "kind": "incident",
+     "words": "R6: PM task call (87-261213013025) · task #87 · 2026-12-13 01:41 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 19538,
+     "ticket": 688,
+     "kind": "incident",
+     "words": "0182: PM task call (688-261213013010) · task #688 · 2026-12-13 01:41 UTC · its check failed or it gave no verdict: no m…"
+    },
+    {
+     "record": 19535,
+     "ticket": 829,
+     "kind": "incident",
+     "words": "0182: PM task call (829-261213012545) · task #829 · 2026-12-13 01:41 UTC · its check failed or it gave no verdict: the …"
+    },
+    {
+     "record": 19533,
+     "ticket": 829,
+     "kind": "outcome",
+     "words": "Task call 829-261213012545: failed · the session said pass but named no zip on the ticket and its branch did not land o…"
+    },
+    {
+     "record": 19521,
+     "ticket": 728,
+     "kind": "incident",
+     "words": "R6: PM task call (728-261213013012) · task #728 · 2026-12-13 01:41 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 19508,
+     "ticket": 701,
+     "kind": "incident",
+     "words": "R6: PM task call (701-261213013011) · task #701 · 2026-12-13 01:41 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 19505,
+     "ticket": 752,
+     "kind": "incident",
+     "words": "R6: PM task call (752-261213013131) · task #752 · 2026-12-13 01:41 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 19501,
+     "ticket": 107,
+     "kind": "incident",
+     "words": "R6: PM task call (107-261213013026) · task #107 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 19495,
+     "ticket": 836,
+     "kind": "incident",
+     "words": "R6: PM task call (836-261213013133) · task #836 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 19483,
+     "ticket": 832,
+     "kind": "incident",
+     "words": "R6: PM task call (832-261213013135) · task #832 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 19473,
+     "ticket": 732,
+     "kind": "incident",
+     "words": "R6: PM task call (732-261213013052) · task #732 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 19467,
+     "ticket": 863,
+     "kind": "incident",
+     "words": "R6: PM task call (863-261213013134) · task #863 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 19461,
+     "ticket": 890,
+     "kind": "incident",
+     "words": "R6: PM task call (890-261213013047) · task #890 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 19454,
+     "ticket": 81,
+     "kind": "incident",
+     "words": "R6: PM task call (81-261213013015) · task #81 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence: h…"
+    },
+    {
+     "record": 19449,
+     "ticket": 707,
+     "kind": "incident",
+     "words": "R6: PM task call (707-261213012958) · task #707 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 19442,
      "ticket": 759,
@@ -13298,96 +13470,6 @@
      "ticket": 1249,
      "kind": "incident",
      "words": "R6: PM task call (1249-261213013023) · task #1249 · 2026-12-13 01:40 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 19351,
-     "ticket": 700,
-     "kind": "incident",
-     "words": "R6: PM task call (700-261213013017) · task #700 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 19340,
-     "ticket": 1244,
-     "kind": "incident",
-     "words": "R6: PM task call (1244-261213013017) · task #1244 · 2026-12-13 01:40 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 19337,
-     "ticket": 1247,
-     "kind": "incident",
-     "words": "R6: PM task call (1247-261213013020) · task #1247 · 2026-12-13 01:40 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 19321,
-     "ticket": 1248,
-     "kind": "incident",
-     "words": "R6: PM task call (1248-261213013021) · task #1248 · 2026-12-13 01:40 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 19314,
-     "ticket": 200,
-     "kind": "incident",
-     "words": "R6: PM task call (200-261213013007) · task #200 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 19309,
-     "ticket": 1243,
-     "kind": "incident",
-     "words": "R6: PM task call (1243-261213013016) · task #1243 · 2026-12-13 01:35 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 19302,
-     "ticket": 1246,
-     "kind": "incident",
-     "words": "R6: PM task call (1246-261213013019) · task #1246 · 2026-12-13 01:35 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 19298,
-     "ticket": 730,
-     "kind": "incident",
-     "words": "R6: PM task call (730-261213013013) · task #730 · 2026-12-13 01:35 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 19291,
-     "ticket": 21,
-     "kind": "incident",
-     "words": "R6: PM task call (21-261213013005) · task #21 · 2026-12-13 01:35 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 19285,
-     "ticket": 688,
-     "kind": "incident",
-     "words": "R6: PM task call (688-261213013010) · task #688 · 2026-12-13 01:35 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 19281,
-     "ticket": 1245,
-     "kind": "incident",
-     "words": "R6: PM task call (1245-261213013018) · task #1245 · 2026-12-13 01:35 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 19276,
-     "ticket": 740,
-     "kind": "incident",
-     "words": "R6: PM task call (740-261213013015) · task #740 · 2026-12-13 01:35 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 19266,
-     "ticket": 685,
-     "kind": "incident",
-     "words": "R6: PM task call (685-261213013011) · task #685 · 2026-12-13 01:35 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 19258,
-     "ticket": 1199,
-     "kind": "incident",
-     "words": "R6: PM task call (1199-261213013008) · task #1199 · 2026-12-13 01:35 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 19255,
-     "ticket": 700,
-     "kind": "incident",
-     "words": "0182: ticket #700 · task #700 · 2026-12-13 01:35 UTC · A fetched batch answer (Dec 13, 01:28 UTC) not applied: no files…"
     }
    ]
   },
@@ -13417,13 +13499,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 9243,
+   "agent": 9298,
    "escalation": 108,
    "substitution": 628,
    "person": 324,
    "governance": 146
   },
-  "agent_share": 0.926,
+  "agent_share": 0.927,
   "days": [
    {
     "day": "2026-11-30",
@@ -13531,7 +13613,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 553,
+    "agent": 608,
     "escalation": 0,
     "substitution": 0,
     "person": 1,
@@ -13629,7 +13711,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 8623,
+    "agent": 8678,
     "escalation": 51,
     "substitution": 443,
     "person": 160,
@@ -14264,7 +14346,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 541,
+    "agent": 596,
     "escalation": 0,
     "substitution": 0,
     "person": 1,
