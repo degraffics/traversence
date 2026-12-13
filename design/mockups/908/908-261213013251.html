@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#908 rail count badges</title>
+<style>
+:root{--tv-umber:#3E2B1F;--tv-on-umber:#EFE3C8;--tv-on-umber-meta:color-mix(in srgb,#EFE3C8 70%,#7A6A52);--tv-umber-line:color-mix(in srgb,#EFE3C8 16%,#3E2B1F);--tv-sage:#92BEA5;--tv-btn-inv:#E4DCC5;--tv-btn-inv-text:#92400E;--cream:#FFFBF2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--cream);color:#2b2118;padding:1rem}
+h1{font-size:1.1rem;margin:.2rem 0 .8rem}.grid{display:flex;gap:1rem;flex-wrap:wrap}
+.case{flex:1 1 320px;min-width:0}.case h2{font-size:.9rem;margin:0 0 .4rem}
+.rail{background:var(--tv-umber);padding:.5rem 0;border-radius:.5rem;max-width:228px}
+.ta-i{display:flex;align-items:center;gap:.75rem;height:44px;padding:0 21px;color:var(--tv-on-umber-meta)}
+.ta-i.on{background:rgba(255,251,242,.09);color:var(--tv-on-umber)}.ta-i.on svg{color:var(--tv-sage)}
+.ta-i svg{width:22px;height:22px;flex:0 0 22px}.ta-l{font-size:.88rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ta-b{margin-left:auto;min-width:17px;height:17px;padding:0 4px;border-radius:999px;font-size:10px;font-weight:700;line-height:17px;text-align:center}
+.after .ta-b{background:var(--tv-btn-inv);color:var(--tv-btn-inv-text);outline:2px dashed #c2410c;outline-offset:2px}
+.before .ta-b{background:#E4DCC5;color:#B8895A}
+.lab{font-size:.75rem;margin-top:.4rem;color:#5a4a3a}
+.states{margin-top:1rem;font-size:.85rem}.states li{margin:.2rem 0}
+</style></head><body>
+<h1>#908 · Admin rail count badges meet 4.5:1 (live fix #513, replaces #509)</h1>
+<svg width="0" height="0" style="position:absolute"><symbol id="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol></svg>
+<div class="grid">
+<div class="case before"><h2>Before (withdrawn #509 era, under 4.5:1)</h2><div class="rail">
+<div class="ta-i on"><svg><use href="#i"/></svg><span class="ta-l">Dashboard</span></div>
+<div class="ta-i"><svg><use href="#i"/></svg><span class="ta-l">Inbox</span><span class="ta-b">12</span></div>
+<div class="ta-i"><svg><use href="#i"/></svg><span class="ta-l">Thresholds</span><span class="ta-b">3</span></div></div>
+<div class="lab">Sample: badge text ≈2.6:1 on its pill</div></div>
+<div class="case after"><h2>After (live, #513): 5.18:1</h2><div class="rail">
+<div class="ta-i on"><svg><use href="#i"/></svg><span class="ta-l">Dashboard</span></div>
+<div class="ta-i"><svg><use href="#i"/></svg><span class="ta-l">Inbox</span><span class="ta-b">12</span></div>
+<div class="ta-i"><svg><use href="#i"/></svg><span class="ta-l">Thresholds</span><span class="ta-b">99+</span></div></div>
+<div class="lab">Changed: badge #92400E on #E4DCC5 (dashed outline)</div></div></div>
+<ul class="states"><li><b>Empty:</b> no badge shown when the count is 0 (unchanged).</li><li><b>Failure:</b> counts over 99 read “99+”, same colours.</li><li><b>Recovery:</b> at 390 the rail folds away; badges are checked at desktop.</li></ul>
+</body></html>
