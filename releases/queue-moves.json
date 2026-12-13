@@ -4,17 +4,6 @@
    "session": "PM task call (730-261213025816)",
    "id": 730,
    "record": {
-    "kind": "result",
-    "body": "5 pass, 1 changes (Editor: drop decision cite, label 'view' links by count)",
-    "role": "PM task call"
-   },
-   "n": 12417,
-   "at": "2026-12-13T02:59:34Z"
-  },
-  {
-   "session": "PM task call (730-261213025816)",
-   "id": 730,
-   "record": {
     "kind": "end",
     "body": "design review recorded",
     "role": "PM task call",
@@ -4414,7 +4403,18 @@
    "build_brief": "Cause: sales_tick starts at :17 with the pile-up of other hourly jobs (board-phone.md: only 4 starts in a month); ControlAlarms flags a job late at 65 min (hourly+5), so one slow cron start raises/clears joblate:sales_tick repeatedly. Fix = take it off the :17 pile-up, as daily_report does. Scheduler.php: JOBS['sales_tick'] preset 'hourly' -> 'hourly2' (:02, PRESETS already has it; late limit 180 unchanged); add 'sales_tick' to PACED so keepPace() rewrites its live cron line to :02 once (a person's Change on Scheduled tasks still stands). sales_tick.php: header comment cron line 17 -> 2. No change to ControlAlarms (late rule is right) or Leads. Follow-up (not in scope): decisions/0113 table row says :17, update with the release note; the 0108 daily-score rule is unchanged. Test the apply session adds: tools/scheduler-tests/test_sales_tick_pace.py checking JOBS preset is hourly2, sales_tick in PACED, presetOf matches PRESETS['hourly2']. Confirm: job_runs shows sales_tick started at :02 within the hour, joblate:sales_tick cleared and not raised for a day.",
    "n": 12816,
    "at": "2026-12-13T17:16:57Z"
+  },
+  {
+   "session": "PM task call (1381-261213171512)",
+   "id": 1381,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/Scheduler.php, app/scripts/sales_tick.php",
+    "role": "PM task call"
+   },
+   "n": 12817,
+   "at": "2026-12-13T17:16:58Z"
   }
  ],
- "last_n": 12816
+ "last_n": 12817
 }
