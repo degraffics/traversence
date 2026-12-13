@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T13:15:39.758Z",
+ "at": "2026-12-13T13:30:30.850Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -304,6 +304,14 @@
    "tier": null,
    "offered_utc": "2026-12-13T01:35:23Z",
    "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
+   "id": 628,
+   "what": "The plan step is missing: DraftCheck sends a ticket back with 'Draft needs the Project Manager: its plan names no file of the site' (#370, #372, #373, #374 since 19:48 UTC 2026-12-09), and nothing answers it. Add (1) queue moves that set a ticket's scope (in_scope: the site files it touches) and build brief (build_brief), through queue.py, so a session or the PM can write them; (2) the PM answers",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-09T20:35:09Z"
   },
   {
    "id": 678,
@@ -5449,11 +5457,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #628: The plan step is missing: DraftCheck sends a ticket back with 'Draft needs the Project Manager: its plan names no file of the site' (#370, #372, #373, #374 since 19:48 UTC 2026-12-09), and nothing answers it. Add (1) queue moves that set a ticket's scope (in_scope: the site files it touches) and build brief (build_brief), through queue.py, so a session or the PM can write them; (2) the PM answers\nWhy: End-to-end test of the agents, Jason 2026-12-09; 0182 §2.1: collect is a session task that gathers files for the batch draft\nGoal: Keep the system's drafting pipeline moving: a ticket DraftCheck sends back for a missing plan gets the move that answers it (R26 never a dead end; decisions/0182 §2.1-2.2, the system runs the work; end-to-end agent test, Jason 2026-12-09)\nDone when: queue.py plan sets a ticket's in_scope and build_brief (moves scope, build_brief) and a collect call answers the 'Draft needs the Project Manager: its plan names no file' ask, so #370, #372, #373, #374 are drafted; recorded 'Plan set: …' on each ticket (handoffs/2026-12-09-plan-step.md).\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (628-261213012548)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 13:30 UTC: PM task call (628-261213012548) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -8442,7 +8450,7 @@
    "item": "Alarm: Guide weather and roads keeps flapping",
    "what": "Alarm: Guide weather and roads keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guide weather and roads is late (due Dec 13, 12:15 PM UTC · last started Dec 13, 12:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4319. Opened by the system; it cl",
+   "why": "It stays down: open since Dec 13, 13:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads is late (due Dec 13, 1:15 PM UTC · last started Dec 13, 1:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4332. Opened by the system; it",
    "source": "The system: an alarm (joblate:guide_live_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -14329,7 +14337,7 @@
    "item": "Alarm: The Work queue's drain stays down",
    "what": "Alarm: The Work queue's drain stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 13, 10:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain is late (due Dec 13, 1:05 PM UTC · last started Dec 13, 1:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4287. Opened by the system; it ",
+   "why": "It stays down: open since Dec 13, 10:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain is late (due Dec 13, 1:20 PM UTC · last started Dec 13, 1:15 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4287. Opened by the system; it ",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -14364,7 +14372,7 @@
    "item": "Alarm: The Team's runner stays down",
    "what": "Alarm: The Team's runner stays down",
    "was": "task",
-   "why": "It stays down: open since Dec 13, 10:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 13, 1:05 PM UTC · last started Dec 13, 1:00 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4288. Opened by the system; it close",
+   "why": "It stays down: open since Dec 13, 10:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Team's runner is late (due Dec 13, 1:20 PM UTC · last started Dec 13, 1:15 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4288. Opened by the system; it close",
    "source": "The system: an alarm (joblate:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -14457,7 +14465,7 @@
    "item": "Alarm: Email to the Founder keeps flapping",
    "what": "Alarm: Email to the Founder keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 13, 12:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email to the Founder is late (due Dec 13, 12:55 PM UTC · last started Dec 13, 12:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4320. Opened by the system; it ",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email to the Founder is late (due Dec 13, 12:55 PM UTC · last started Dec 13, 12:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4320. Opened by the system; it closes",
    "source": "The system: an alarm (joblate:founder_mail_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -14488,7 +14496,7 @@
    "item": "Alarm: Quiet hours: held email keeps flapping",
    "what": "Alarm: Quiet hours: held email keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 13, 12:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Quiet hours: held email is late (due Dec 13, 12:55 PM UTC · last started Dec 13, 12:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4321. Opened by the system; ",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Quiet hours: held email is late (due Dec 13, 12:55 PM UTC · last started Dec 13, 12:45 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4321. Opened by the system; it clo",
    "source": "The system: an alarm (joblate:notify_release)",
    "owner": "system · Project Manager",
    "release": "",
@@ -15074,7 +15082,7 @@
    "item": "Alarm: The one scheduler call keeps flapping",
    "what": "Alarm: The one scheduler call keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The one scheduler call is slow (105 s (usual 1)). What to do: Open its job (beside this) for its runs and times; a large backlog or a slow query is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4318. Opened by the system; it closes by ",
+   "why": "It stays down: open since Dec 13, 13:30 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The one scheduler call is slow (101 s (usual 32)). What to do: Open its job (beside this) for its runs and times; a large backlog or a slow query is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4331. Opened by the system; it clo",
    "source": "The system: an alarm (jobslow:scheduler_call)",
    "owner": "system · Project Manager",
    "release": "",
@@ -15095,6 +15103,41 @@
    "offered_utc": "2026-12-13T12:45:10Z",
    "brief_to": "build",
    "fence": "backend",
+   "late": false
+  },
+  {
+   "id": 1345,
+   "at_utc": "2026-12-13T13:30:04Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Guide weather and roads stays down",
+   "what": "Alarm: Guide weather and roads stays down",
+   "was": "task",
+   "why": "It stays down: open since Dec 13, 12:15 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guide weather and roads set aside by the scheduler (3 failures in a row) (crash). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-4317. Opened by the system; it closes ",
+   "source": "The system: an alarm (dispatch:guide_live_tick)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "PM task call (1345-261213133005)",
+   "returned": "",
+   "help": [],
+   "lane": "editorial-director",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "design_due": [
+    {
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 1345 mockup --link \"…-1280.png …-390.png\""
+    }
+   ],
+   "offered_utc": "",
    "late": false
   }
  ],
@@ -15506,6 +15549,18 @@
    "count": 597,
    "last_day": [
     {
+     "record": 22489,
+     "ticket": 628,
+     "kind": "incident",
+     "words": "R6: PM task call (628-261213012548) · task #628 · 2026-12-13 13:30 UTC · claim held with no sign of work since Dec 13, …"
+    },
+    {
+     "record": 22488,
+     "ticket": 628,
+     "kind": "incident",
+     "words": "0182: ticket #628 · task #628 · 2026-12-13 13:30 UTC · No activity for 12.1 hours at Building (Priority 3: its stall ti…"
+    },
+    {
      "record": 22482,
      "ticket": 1344,
      "kind": "incident",
@@ -15612,18 +15667,6 @@
      "ticket": 1319,
      "kind": "incident",
      "words": "R6: PM task call (1319-261213115413) · task #1319 · 2026-12-13 11:56 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 22302,
-     "ticket": 1320,
-     "kind": "incident",
-     "words": "R6: PM task call (1320-261213115319) · task #1320 · 2026-12-13 11:55 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 22291,
-     "ticket": 1319,
-     "kind": "incident",
-     "words": "R6: PM task call (1319-261213115210) · task #1319 · 2026-12-13 11:54 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -15653,7 +15696,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 10947,
+   "agent": 10949,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
@@ -15767,7 +15810,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 2257,
+    "agent": 2259,
     "escalation": 0,
     "substitution": 0,
     "person": 6,
@@ -15865,7 +15908,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10225,
+    "agent": 10227,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -16536,7 +16579,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 2143,
+    "agent": 2145,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
