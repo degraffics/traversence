@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>#1236 mockup</title>
+<style>
+:root{--page:#E4DCC5;--sec:#EDE6D5;--card:#F6F1E4;--line:#D9CDAF;--line2:#CBB98D;--ink:#2A1D14;--meta:#6B5B45;--umber:#3E2B1F;--btn:#92400E;--btn-text:#F6F1E4;--sage:#92BEA5;--sage-ink:#2F5A45;--amber:#8f5600;--red:#a62b2b}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif}
+.bar{background:var(--umber);color:#F6F1E4;height:48px;display:flex;align-items:center;padding:0 1rem;font-weight:600}
+main{max-width:980px;margin:0 auto;padding:1rem}
+h1{font:700 1.3rem/1.2 Merriweather,Georgia,serif;margin:.2rem 0 .3rem}
+h2{font:700 .95rem system-ui;margin:1.1rem 0 .4rem}
+.lead{color:var(--meta);margin:0 0 .8rem}
+.state{background:var(--sec);border:1px solid var(--line);border-radius:.9rem;padding:.7rem .8rem;margin:0 0 .8rem}
+.state>h3{font:700 .72rem system-ui;text-transform:uppercase;letter-spacing:.06em;color:var(--meta);margin:0 0 .5rem}
+.al{display:flex;gap:.55rem;align-items:flex-start;padding:.55rem .65rem;border:1px solid #EFE6D6;border-radius:.5rem;background:#FFFDF8;min-width:0;overflow-wrap:anywhere}
+.al.trip{border-color:#e0b4b4;background:#fbeeee}.al.hold{border-color:#e3c98f;background:#fbf4e3}.al.ok{border-color:#b9d6c4;background:#eef6f0}
+.m{flex:none;width:20px;height:20px;margin-top:.1rem}.al>div{flex:1 1 auto;min-width:0}
+.al b{display:block}.al small{display:block;color:var(--meta);font-size:.8rem}
+.acts{display:flex;gap:.4rem;margin-top:.4rem;flex-wrap:wrap}
+.b1{background:none;border:1px solid var(--btn);color:var(--btn);border-radius:.5rem;padding:.3rem .65rem;font:600 .8rem system-ui}
+.chg{outline:2px dashed #C85A17;outline-offset:3px;position:relative;margin-top:1.3rem}
+.chg::before{content:attr(data-l);position:absolute;top:-1.3rem;left:0;font:600 .72rem system-ui;color:#8A3A0C;background:var(--page);padding:0 .3rem}
+.chips{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.35rem}.chip{font:600 .72rem system-ui;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:.05rem .55rem;color:var(--meta)}
+.tl{display:flex;gap:.3rem;margin:.5rem 0 0}.tl i{flex:1;height:8px;border-radius:4px;background:var(--sage)}.tl i.x{background:#d38c8c}.tl i.h{background:#e3c98f}
+.note{color:var(--meta);font-size:.8rem;margin:.5rem 0 0}
+</style></head><body>
+<div class="bar">Admin · Config · Control</div>
+<main>
+<h1>Alarms</h1>
+<p class="lead">/admin/config/control — the alarm list. #1236 changes only the marked parts: a steady alarm clears and stays quiet for a day, then its ticket closes.</p>
+
+<div class="state"><h3>1 · Failure — today (flapping)</h3>
+<div class="al trip"><svg class="m" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#a62b2b"/><path d="M6 6l8 8M14 6l-8 8" stroke="#fff" stroke-width="2"/></svg>
+<div><b>Takedowns and the guide audit</b><small>Job takedowns_tick · every 10 min · raised and cleared 9 times in 24 h</small>
+<div class="chips"><span class="chip">Trip</span><span class="chip">Flapping</span></div>
+<div class="tl"><i></i><i class="x"></i><i></i><i class="x"></i><i></i><i class="x"></i><i></i><i class="x"></i></div>
+<div class="acts"><button class="b1">Acknowledge</button><button class="b1">Run its check</button></div></div></div></div>
+
+<div class="state"><h3>2 · Held — one check passed, watching for a day</h3>
+<div class="chg" data-l="Changed: held state with its clock">
+<div class="al hold"><svg class="m" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#8f5600"/><path d="M10 5v5l3 2" stroke="#fff" stroke-width="2" fill="none"/></svg>
+<div><b>Takedowns and the guide audit</b><small>Its check passes; the alarm stays held until 24 h pass with no trip (clears 14 Dec, 02:20 your time)</small>
+<div class="chips"><span class="chip">Held</span><span class="chip">17 h 40 min left</span></div>
+<div class="tl"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i></i><i></i><i></i><i></i></div>
+<div class="acts"><button class="b1">Run its check now</button></div></div></div></div></div>
+
+<div class="state"><h3>3 · Recovery — cleared, ticket closed by itself</h3>
+<div class="chg" data-l="Changed: cleared line, no new alarm for a day">
+<div class="al ok"><svg class="m" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#2F5A45"/><path d="M5.5 10.5l3 3 6-7" stroke="#fff" stroke-width="2" fill="none"/></svg>
+<div><b>Takedowns and the guide audit — cleared</b><small>Steady for 24 h. Ticket #1236 closed. It leaves this list for the <a href="#" style="color:#92400E">logbook</a>.</small></div></div></div></div>
+
+<div class="state"><h3>4 · Empty</h3>
+<p class="note" style="margin:0">Nothing here for this filter. An alarm that clears leaves this list for the logbook.</p></div>
+
+<div class="state"><h3>5 · Failure again inside the day</h3>
+<div class="chg" data-l="Changed: reopens the held alarm, no second ticket">
+<div class="al trip"><svg class="m" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#a62b2b"/><path d="M6 6l8 8M14 6l-8 8" stroke="#fff" stroke-width="2"/></svg>
+<div><b>Takedowns and the guide audit</b><small>Tripped again at hour 6 of 24: the hold restarts; the same ticket stays open.</small>
+<div class="acts"><button class="b1">Acknowledge</button></div></div></div></div></div>
+</main></body></html>
