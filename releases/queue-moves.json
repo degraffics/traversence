@@ -3,14 +3,6 @@
   {
    "session": "PM task call (1229-261213024626)",
    "id": 1229,
-   "scope": "app/scripts/guide_live_tick.php, app/lib/Weather.php",
-   "build_brief": "Answer to the draft's Thresholds ask: TICK_WEATHER_BUDGET=150, TICK_WEATHER_MIN=30 and MIN_POINT_S=15 are not tunable limits but fixed run-safety margins derived from the Routine class's 300 s kill timer (app/lib/Dispatcher.php CLASSES, decisions/0182); each constant's comment cites that source, so no Thresholds key and Thresholds.php stays out of scope. Files: app/scripts/guide_live_tick.php: time the roads step; weather budget = TICK_WEATHER_BUDGET minus roads seconds, min TICK_WEATHER_MIN; wrap the weather step in try/catch Throwable (log, report 'not read', exit 0); keep the one-line echo. app/lib/Weather.php::warm: wrap each point in try/catch Throwable (a throw counts as bad, loop continues); stop when the budget is spent and skip a point when under MIN_POINT_S remain; at()/build() and the 12 h last-good fallback unchanged. Test: the apply session adds a tools/ test that warm survives a throwing point and honours the budget, and that the tick exits 0 when weather throws. Follow-up: clearing the ticket-608 set-aside happens after the first clean runs, not in this release.",
-   "n": 12316,
-   "at": "2026-12-13T02:47:42Z"
-  },
-  {
-   "session": "PM task call (1229-261213024626)",
-   "id": 1229,
    "record": {
     "kind": "files",
     "body": "app/scripts/guide_live_tick.php, app/lib/Weather.php",
@@ -4416,7 +4408,19 @@
    },
    "n": 12715,
    "at": "2026-12-13T14:55:14Z"
+  },
+  {
+   "session": "PM task call (1374-261213145354)",
+   "id": 1374,
+   "design": {
+    "kind": "review",
+    "role": "content-editor",
+    "verdict": "pass",
+    "note": "Earlier asks met: legend shortened and now 13px+, 'Clears at the next check, 10:00' added, pill reads 'Keeps running late'. Plain words, labels and contrast fine."
+   },
+   "n": 12716,
+   "at": "2026-12-13T14:55:16Z"
   }
  ],
- "last_n": 12715
+ "last_n": 12716
 }
