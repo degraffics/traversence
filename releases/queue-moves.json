@@ -2,17 +2,6 @@
  "moves": [
   {
    "session": "Escalation (session_01CXLi5iE9KnWRcvQ4xPT71E)",
-   "id": 1126,
-   "record": {
-    "kind": "release",
-    "body": "one-call-verify-clock-1200.zip (main dc8d84244, PR #2318): TaskCall::jobWait reads job_runs in the database's clock (UNIX_TIMESTAMP(started_at) vs Live), Dispatcher::SELF never heavy, no wait for scheduler_call while the one call is off; e2e chain step 'flow 1200' (live 3/3 fail, build pass). Found on #1200's verify, which it unblocks. Handoff: handoffs/1200-verify-clock/handoff.md",
-    "role": "Escalation"
-   },
-   "n": 10527,
-   "at": "2026-12-12T16:56:21Z"
-  },
-  {
-   "session": "Escalation (session_01CXLi5iE9KnWRcvQ4xPT71E)",
    "id": 1200,
    "record": {
     "kind": "end",
@@ -95,7 +84,7 @@
    "id": 370,
    "record": {
     "kind": "result",
-    "body": "Escalation done: call 370-261212070721's help request stayed open because the 10:39 resolution (move 10347) was posted as a 'decision', and the site resolves only a session's 'Escalation done' result or answer (TaskCall::resolution, onRecord). Its cause is fixed (land.py retries, PR #2294; groups.php in main at f297060, 20/20 on the live mirror). The help request is answered by this result and the ticket's verify on t370-queue-groups.zip starts now (TaskCall::resume \u2192 onLive).",
+    "body": "Escalation done: call 370-261212070721's help request stayed open because the 10:39 resolution (move 10347) was posted as a 'decision', and the site resolves only a session's 'Escalation done' result or answer (TaskCall::resolution, onRecord). Its cause is fixed (land.py retries, PR #2294; groups.php in main at f297060, 20/20 on the live mirror). The help request is answered by this result and the ticket's verify on t370-queue-groups.zip starts now (TaskCall::resume → onLive).",
     "role": "escalation"
    },
    "n": 10535,
@@ -106,7 +95,7 @@
    "id": 237,
    "record": {
     "kind": "result",
-    "body": "Escalation done: call 237-261211152503 was refused by the zip check for renaming Staging::viewer(); the draft research/ai-results/site-draft-237-r1/draft-237.md keeps viewer() and adds public viewing() (PR #2294). Re-checked at 17:50 UTC: apply_draft.py applies both blocks cleanly on today's live mirror (app/lib/Staging.php, website/api/stg-csp.php; php -l clean). The 10:39 resolution (move 10348) was posted as a 'decision', which the site doesn't read as one, so the help request stayed open; this result answers it and the ticket's apply call starts now (TaskCall::resume \u2192 onReady).",
+    "body": "Escalation done: call 237-261211152503 was refused by the zip check for renaming Staging::viewer(); the draft research/ai-results/site-draft-237-r1/draft-237.md keeps viewer() and adds public viewing() (PR #2294). Re-checked at 17:50 UTC: apply_draft.py applies both blocks cleanly on today's live mirror (app/lib/Staging.php, website/api/stg-csp.php; php -l clean). The 10:39 resolution (move 10348) was posted as a 'decision', which the site doesn't read as one, so the help request stayed open; this result answers it and the ticket's apply call starts now (TaskCall::resume → onReady).",
     "role": "escalation"
    },
    "n": 10536,
@@ -225,7 +214,7 @@
    "id": 237,
    "record": {
     "kind": "outcome",
-    "body": "Task call 237-261212173757: done \u00b7 draft-237 applied, csp-gate.php 9/9 and unit.php 65/65 pass, stg-csp-gate-237.zip sent with team_ticket 237; PR #2321 not yet merged (land.py merges it after this call) (cost $0.59) (limit seven_day allowed_warning 88%, resets 2026-12-16T01:00:00Z) \u00b7 stg-csp-gate-237.zip reached releases/inbox on main (2de0777f3) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49004945823",
+    "body": "Task call 237-261212173757: done · draft-237 applied, csp-gate.php 9/9 and unit.php 65/65 pass, stg-csp-gate-237.zip sent with team_ticket 237; PR #2321 not yet merged (land.py merges it after this call) (cost $0.59) (limit seven_day allowed_warning 88%, resets 2026-12-16T01:00:00Z) · stg-csp-gate-237.zip reached releases/inbox on main (2de0777f3) · run: https://github.com/degraffics/traversence/actions/runs/49004945823",
     "role": "PM task call"
    },
    "n": 10547,
@@ -236,7 +225,7 @@
    "id": 370,
    "record": {
     "kind": "outcome",
-    "body": "Task call 370-261212173756: failed \u00b7 the code is shown by the passing test (20 of 20), but the live groups, counts and sorting at 1280 and 390 are not shown, because the Work queue page wasn't in the live read (cost $0.13) (limit seven_day allowed_warning 88%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49004943093",
+    "body": "Task call 370-261212173756: failed · the code is shown by the passing test (20 of 20), but the live groups, counts and sorting at 1280 and 390 are not shown, because the Work queue page wasn't in the live read (cost $0.13) (limit seven_day allowed_warning 88%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49004943093",
     "role": "PM task call"
    },
    "n": 10548,
@@ -269,7 +258,7 @@
    "id": 370,
    "record": {
     "kind": "result",
-    "body": "Live release already meets Done when; evidence added. groups.php on the live mirror: 20 of 20. New groups-press.js (php groups-page.php <sync-app> <out> && node groups-press.js <out> <sync-storage/js/admin-control.js>): the live mirror's Work queue page in a browser at 1280 and 390, 29 of 29: seven folds needs\u2192done in order, Done last and closed, each fold summary's count equals its rows, closed tickets only in Done, id/title/stage/role/area/age headers are buttons with aria-sort toggling asc/desc and re-reading that fold, 390 shows cards with a Sort select that sorts, no sideways scroll. Not shown by a test: the production page itself (bench render of the same code); Due sorts in the API (groups.php) but has no header column. Branch pm-task-370-261212174238, not pushed.",
+    "body": "Live release already meets Done when; evidence added. groups.php on the live mirror: 20 of 20. New groups-press.js (php groups-page.php <sync-app> <out> && node groups-press.js <out> <sync-storage/js/admin-control.js>): the live mirror's Work queue page in a browser at 1280 and 390, 29 of 29: seven folds needs→done in order, Done last and closed, each fold summary's count equals its rows, closed tickets only in Done, id/title/stage/role/area/age headers are buttons with aria-sort toggling asc/desc and re-reading that fold, 390 shows cards with a Sort select that sorts, no sideways scroll. Not shown by a test: the production page itself (bench render of the same code); Due sorts in the API (groups.php) but has no header column. Branch pm-task-370-261212174238, not pushed.",
     "role": "PM task call"
    },
    "n": 10551,
@@ -280,7 +269,7 @@
    "id": 370,
    "record": {
     "kind": "end",
-    "body": "RESULT: pass \u2014 evidence on branch pm-task-370-261212174238; no zip",
+    "body": "RESULT: pass — evidence on branch pm-task-370-261212174238; no zip",
     "role": "PM task call",
     "cost_usd": 2.5
    },
@@ -325,7 +314,7 @@
    "id": 370,
    "record": {
     "kind": "outcome",
-    "body": "Task call 370-261212174238: done \u00b7 evidence: tools/queue-table-tests/groups-press.js (29/29 at 1280 and 390: groups in order, Done last, counts, every header sorts, 390 sort select, no sideways scroll); no zip, no PR merged (cost $0.82) (limit seven_day allowed_warning 88%, resets 2026-12-16T01:00:00Z) \u00b7 landed on main with no site release (75d10d4c20253588f6cf6c5673507eb906898007) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49005425290",
+    "body": "Task call 370-261212174238: done · evidence: tools/queue-table-tests/groups-press.js (29/29 at 1280 and 390: groups in order, Done last, counts, every header sorts, 390 sort select, no sideways scroll); no zip, no PR merged (cost $0.82) (limit seven_day allowed_warning 88%, resets 2026-12-16T01:00:00Z) · landed on main with no site release (75d10d4c20253588f6cf6c5673507eb906898007) · run: https://github.com/degraffics/traversence/actions/runs/49005425290",
     "role": "PM task call"
    },
    "n": 10556,
@@ -394,7 +383,7 @@
    "id": 10,
    "record": {
     "kind": "outcome",
-    "body": "Task call 10-261212174635: failed \u00b7 the test is on main and passes, but no live-read page shows which commit Railway's crawler service is running (cost $0.11) (limit seven_day allowed_warning 88%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49005834646",
+    "body": "Task call 10-261212174635: failed · the test is on main and passes, but no live-read page shows which commit Railway's crawler service is running (cost $0.11) (limit seven_day allowed_warning 88%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49005834646",
     "role": "PM task call"
    },
    "n": 10562,
@@ -439,7 +428,7 @@
    "id": 13,
    "record": {
     "kind": "outcome",
-    "body": "Task call 13-261212174745: done \u00b7 release 557 is Live and byte-checked, and every hourly job on the Scheduled tasks page last ran within the past hour, spread over different minutes. (cost $0.13) (limit seven_day allowed_warning 88%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49005951634",
+    "body": "Task call 13-261212174745: done · release 557 is Live and byte-checked, and every hourly job on the Scheduled tasks page last ran within the past hour, spread over different minutes. (cost $0.13) (limit seven_day allowed_warning 88%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49005951634",
     "role": "PM task call"
    },
    "n": 10566,
@@ -472,7 +461,7 @@
    "id": 10,
    "record": {
     "kind": "result",
-    "body": "test_load_retry.py all passed (7 checks): retry on 502/503/504 plus new evidence: WORKER_V bumped 2.17.0->2.17.1 (the retry commits had not bumped it, so the site's crawler check 'Its last run (worker \u2026)' from crawl_runs.worker_v could not tell the build); each run's start also sends commit=RAILWAY_GIT_COMMIT_SHA. Once Railway deploys main, a live run reporting worker 2.17.1 shows the retry is running. Storing/showing 'commit' on the site is a site change outside this scope (service.php ignores it harmlessly). Other crawler tests pass; test_cc_columnar needs duckdb (absent here, pre-existing). The Railway deploy itself is not something a test here can show.",
+    "body": "test_load_retry.py all passed (7 checks): retry on 502/503/504 plus new evidence: WORKER_V bumped 2.17.0->2.17.1 (the retry commits had not bumped it, so the site's crawler check 'Its last run (worker …)' from crawl_runs.worker_v could not tell the build); each run's start also sends commit=RAILWAY_GIT_COMMIT_SHA. Once Railway deploys main, a live run reporting worker 2.17.1 shows the retry is running. Storing/showing 'commit' on the site is a site change outside this scope (service.php ignores it harmlessly). Other crawler tests pass; test_cc_columnar needs duckdb (absent here, pre-existing). The Railway deploy itself is not something a test here can show.",
     "role": "PM task call"
    },
    "n": 10569,
@@ -495,7 +484,7 @@
    "id": 10,
    "record": {
     "kind": "outcome",
-    "body": "Task call 10-261212175157: done \u00b7 the retry build reports itself as crawler 2.17.1 (shown on the site's crawler check) and sends its Railway commit; test_load_retry.py passes; the Railway deploy can't be shown until it runs (cost $0.40) (limit seven_day allowed_warning 88%, resets 2026-12-16T01:00:00Z) \u00b7 landed on main with no site release (86aa8272f74289242c8620703d562ac475bd2f23) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49006378626",
+    "body": "Task call 10-261212175157: done · the retry build reports itself as crawler 2.17.1 (shown on the site's crawler check) and sends its Railway commit; test_load_retry.py passes; the Railway deploy can't be shown until it runs (cost $0.40) (limit seven_day allowed_warning 88%, resets 2026-12-16T01:00:00Z) · landed on main with no site release (86aa8272f74289242c8620703d562ac475bd2f23) · run: https://github.com/degraffics/traversence/actions/runs/49006378626",
     "role": "PM task call"
    },
    "n": 10571,
@@ -506,7 +495,7 @@
    "id": 372,
    "record": {
     "kind": "result",
-    "body": "Escalation finding: #372 is not stuck. The landing counted (15:41:34 'Landed on main: 5934dddc\u2026'), #372 went back to Confirmation on staging-collation-372.zip, and TaskCall::verifyWait held its verify: 'Verify call waits for the next run \u2026 starts at 2026-12-13 15:51 UTC' (Done when names the nightly run; recurringWait 24h+10m). The hold is right in kind: verify 372-261212153002 failed on the Dec 12 nightly ('its run never finished'), and the evidence-only rework changed no site file, so a verify now would read that same failed nightly again. Only the next nightly can confirm it. Suspected defect, not fixed here (the pipeline owner's): the due time came from the re-Confirmation (15:41 Dec 12), not from #530's live_at (2026-12-11 15:17:06). TaskCall::liveAt fell back to stage_at, so the verify starts about 14 h after tonight's nightly instead of on its run event. Fix: key a rework's wait to the named job's next run after the latest Confirmation. No change made; outcome 10492 was received, so nothing was re-posted.",
+    "body": "Escalation finding: #372 is not stuck. The landing counted (15:41:34 'Landed on main: 5934dddc…'), #372 went back to Confirmation on staging-collation-372.zip, and TaskCall::verifyWait held its verify: 'Verify call waits for the next run … starts at 2026-12-13 15:51 UTC' (Done when names the nightly run; recurringWait 24h+10m). The hold is right in kind: verify 372-261212153002 failed on the Dec 12 nightly ('its run never finished'), and the evidence-only rework changed no site file, so a verify now would read that same failed nightly again. Only the next nightly can confirm it. Suspected defect, not fixed here (the pipeline owner's): the due time came from the re-Confirmation (15:41 Dec 12), not from #530's live_at (2026-12-11 15:17:06). TaskCall::liveAt fell back to stage_at, so the verify starts about 14 h after tonight's nightly instead of on its run event. Fix: key a rework's wait to the named job's next run after the latest Confirmation. No change made; outcome 10492 was received, so nothing was re-posted.",
     "role": "Escalation"
    },
    "n": 10572,
@@ -617,7 +606,7 @@
    "id": 10,
    "record": {
     "kind": "outcome",
-    "body": "Task call 10-261212190637: failed \u00b7 The retry test is on main and passes here. The live read doesn't show Railway's crawler service running a deploy that holds it. (cost $0.17) (limit seven_day allowed_warning 90%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49014072578",
+    "body": "Task call 10-261212190637: failed · The retry test is on main and passes here. The live read doesn't show Railway's crawler service running a deploy that holds it. (cost $0.17) (limit seven_day allowed_warning 90%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49014072578",
     "role": "PM task call"
    },
    "n": 10582,
@@ -714,7 +703,7 @@
    "session": "PM task call (1216-261212191011)",
    "id": 1216,
    "scope": "app/lib/Scheduler.php",
-   "build_brief": "Cause: HostUsage::tick counts a job_runs row as overlapping when the same job starts again before its earlier run finished; 93 such runs plus 2 never finished keep the limit:bluehost alarm up. Scheduler::run has no guard against a job starting on top of itself.\napp/lib/Scheduler.php::run \u2014 after recording the start and before the work, look for an earlier run of the same job with finished_at NULL started within the last 30 min (its row id lower than this one). If one exists, mark this run finished (ok=1, note 'Skipped: the last run is still going') and exit(0), so no two runs of one job overlap. A run unfinished over 30 min is treated as dead and does not block (so a crashed run can't block the job forever). Reuse the Automation 'Paused:' note pattern so HostUsage's overlap count (which excludes only 'Paused:%') is not inflated: use the note prefix 'Paused: still running' or add the guard so the skipped run is not counted.\nNot changed (follow-up): HostUsage thresholds and the 2 never-finished runs, which age out of the 1-day window by themselves; the alarm clears on the next good reading and the ticket closes by itself.\nTest: the apply session adds a tools/ test that runs Scheduler::run twice for one job against a test database: second call skips while the first is open, runs after 30 min, and a skipped run is not counted by HostUsage's overlap query.",
+   "build_brief": "Cause: HostUsage::tick counts a job_runs row as overlapping when the same job starts again before its earlier run finished; 93 such runs plus 2 never finished keep the limit:bluehost alarm up. Scheduler::run has no guard against a job starting on top of itself.\napp/lib/Scheduler.php::run — after recording the start and before the work, look for an earlier run of the same job with finished_at NULL started within the last 30 min (its row id lower than this one). If one exists, mark this run finished (ok=1, note 'Skipped: the last run is still going') and exit(0), so no two runs of one job overlap. A run unfinished over 30 min is treated as dead and does not block (so a crashed run can't block the job forever). Reuse the Automation 'Paused:' note pattern so HostUsage's overlap count (which excludes only 'Paused:%') is not inflated: use the note prefix 'Paused: still running' or add the guard so the skipped run is not counted.\nNot changed (follow-up): HostUsage thresholds and the 2 never-finished runs, which age out of the 1-day window by themselves; the alarm clears on the next good reading and the ticket closes by itself.\nTest: the apply session adds a tools/ test that runs Scheduler::run twice for one job against a test database: second call skips while the first is open, runs after 30 min, and a skipped run is not counted by HostUsage's overlap query.",
    "n": 10591,
    "at": "2026-12-12T19:11:42Z"
   },
@@ -757,7 +746,7 @@
    "id": 370,
    "record": {
     "kind": "outcome",
-    "body": "Task call 370-261212190638: done \u00b7 #370's Done when is shown. Release #506 is live and byte-checked. The mirror's Work queue test passed 29 of 29 at 1280 and 390, though the live Work queue page itself wasn't in live-read/. (cost $0.12) (limit seven_day allowed_warning 90%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49014073589",
+    "body": "Task call 370-261212190638: done · #370's Done when is shown. Release #506 is live and byte-checked. The mirror's Work queue test passed 29 of 29 at 1280 and 390, though the live Work queue page itself wasn't in live-read/. (cost $0.12) (limit seven_day allowed_warning 90%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49014073589",
     "role": "PM task call"
    },
    "n": 10595,
@@ -768,7 +757,7 @@
    "id": 1126,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1126-261212191012: done \u00b7 scope (TaskCall, UsageMeter, BatchRun, QueueDispatch, Thresholds, admin/sections) and brief recorded via queue.py plan (cost $0.15) (limit seven_day allowed_warning 90%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49014439075",
+    "body": "Task call 1126-261212191012: done · scope (TaskCall, UsageMeter, BatchRun, QueueDispatch, Thresholds, admin/sections) and brief recorded via queue.py plan (cost $0.15) (limit seven_day allowed_warning 90%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49014439075",
     "role": "PM task call"
    },
    "n": 10596,
@@ -790,7 +779,7 @@
    "id": 1216,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1216-261212191011: done \u00b7 scope app/lib/Scheduler.php and build brief recorded: add a same-job overlap guard to Scheduler::run. (cost $0.15) (limit seven_day allowed_warning 90%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49014437998",
+    "body": "Task call 1216-261212191011: done · scope app/lib/Scheduler.php and build brief recorded: add a same-job overlap guard to Scheduler::run. (cost $0.15) (limit seven_day allowed_warning 90%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49014437998",
     "role": "PM task call"
    },
    "n": 10598,
@@ -801,7 +790,7 @@
    "id": 1126,
    "record": {
     "kind": "decision",
-    "body": "Founder direction (Tier 5), Jason in the CEO session, 2026-12-12 ~19:18 UTC, answering the CEO's Decision Brief on guard cause tickets held by the proving-set review (#1211 holding #1200, #1222 holding #237): 'The process chain for escalation should apply to proving set like everything else.' Ruling: option A. Escalation work (guard cause tickets, help requests and their lane agents) on a proving-set ticket is never held by the proving-set pause; the chain runs as for every ticket (0183 \u00a75). Build as #1126 r9. Source: https://claude.ai/code/session_01CXLi5iu2QavVDjsUTFn69H",
+    "body": "Founder direction (Tier 5), Jason in the CEO session, 2026-12-12 ~19:18 UTC, answering the CEO's Decision Brief on guard cause tickets held by the proving-set review (#1211 holding #1200, #1222 holding #237): 'The process chain for escalation should apply to proving set like everything else.' Ruling: option A. Escalation work (guard cause tickets, help requests and their lane agents) on a proving-set ticket is never held by the proving-set pause; the chain runs as for every ticket (0183 §5). Build as #1126 r9. Source: https://claude.ai/code/session_01CXLi5iu2QavVDjsUTFn69H",
     "role": "CEO"
    },
    "n": 10599,
@@ -865,7 +854,7 @@
    "id": 1126,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1126-261212192020: done \u00b7 scope and build brief set on #1126, covering the open r5 items (PRE-STAGE with stale-base refusal, BEFORE/AFTER expectations, claims by section, check-in on the byte check, code-only steps continuing when plan usage is out). Batching thinking-only calls is left as a follow-up that needs a 0183 rulin (cost $0.28) (limit seven_day allowed_warning 90%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49015488965",
+    "body": "Task call 1126-261212192020: done · scope and build brief set on #1126, covering the open r5 items (PRE-STAGE with stale-base refusal, BEFORE/AFTER expectations, claims by section, check-in on the byte check, code-only steps continuing when plan usage is out). Batching thinking-only calls is left as a follow-up that needs a 0183 rulin (cost $0.28) (limit seven_day allowed_warning 90%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49015488965",
     "role": "PM task call"
    },
    "n": 10605,
@@ -939,7 +928,7 @@
    "session": "PM task call (1126-261212192519)",
    "id": 1126,
    "scope": "app/lib/Releases.php::fromUpload,checks, app/lib/BeforeAfter.php::begin,advance, app/lib/UsageMeter.php::capacityWhy, app/lib/TaskCall.php::start,held, app/lib/Checkouts.php::now, app/lib/ReleaseWatch.php::check",
-   "build_brief": "Left in 0183 under r5 (r1-r4 live); grouping thinking-only calls and a group counter stay out (running caps removed, #1014; follow-up 'Suggest a change to 0183').\nReleases::fromUpload,checks: PRE-STAGE re-reads each file's newest live copy and refuses a zip file whose base differs, naming the file; checks scope against the ticket's scope. (Draft Q2: it lives in fromUpload, the site side of send; the base is the file's fingerprint in the zip's release.json, as 0183 l.120 'PRE-STAGE re-reads the newest live copy'.)\nBeforeAfter::begin,advance: BEFORE saves expectations in a site_release_settings key 'baexp:<id>' (no new table, as 'wqticket:<id>' does); AFTER on live compares to it and only that pass lets Done be set.\nUsageMeter::capacityWhy: uses its $kind: code-only steps (byte check, tools-only apply, no Claude call) return '' when plan usage is out; TaskCall::start passes the kind and only Delays kinds in TaskCall::KINDS (all Claude calls). (Q1: code-only = steps not in KINDS, per 0183 \u00a78 'Work never stops for usage'.)\nTaskCall::held + Checkouts::now: match claims by section (path::function from the claim's 'functions') as well as by path, so two sessions in one file's different functions don't block each other. (Q4: format is the existing claims' 'functions' list in releases/checkouts.json, written by checkout.py.)\nReleaseWatch::check: on the byte-check pass, return the release's claims (check-in) and re-claim for a rework.\nTests: apply session adds the chain-test cases 'flow r5' in e2e_chain_test.php (fail on old code, pass on build) plus a stale-base case; follow-up: checkout.py section keys and send.py side if the tools need change.",
+   "build_brief": "Left in 0183 under r5 (r1-r4 live); grouping thinking-only calls and a group counter stay out (running caps removed, #1014; follow-up 'Suggest a change to 0183').\nReleases::fromUpload,checks: PRE-STAGE re-reads each file's newest live copy and refuses a zip file whose base differs, naming the file; checks scope against the ticket's scope. (Draft Q2: it lives in fromUpload, the site side of send; the base is the file's fingerprint in the zip's release.json, as 0183 l.120 'PRE-STAGE re-reads the newest live copy'.)\nBeforeAfter::begin,advance: BEFORE saves expectations in a site_release_settings key 'baexp:<id>' (no new table, as 'wqticket:<id>' does); AFTER on live compares to it and only that pass lets Done be set.\nUsageMeter::capacityWhy: uses its $kind: code-only steps (byte check, tools-only apply, no Claude call) return '' when plan usage is out; TaskCall::start passes the kind and only Delays kinds in TaskCall::KINDS (all Claude calls). (Q1: code-only = steps not in KINDS, per 0183 §8 'Work never stops for usage'.)\nTaskCall::held + Checkouts::now: match claims by section (path::function from the claim's 'functions') as well as by path, so two sessions in one file's different functions don't block each other. (Q4: format is the existing claims' 'functions' list in releases/checkouts.json, written by checkout.py.)\nReleaseWatch::check: on the byte-check pass, return the release's claims (check-in) and re-claim for a rework.\nTests: apply session adds the chain-test cases 'flow r5' in e2e_chain_test.php (fail on old code, pass on build) plus a stale-base case; follow-up: checkout.py section keys and send.py side if the tools need change.",
    "n": 10612,
    "at": "2026-12-12T19:26:40Z"
   },
@@ -982,7 +971,7 @@
    "id": 1216,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1216-261212192519: done \u00b7 scope set to app/lib/Scheduler.php and app/lib/Thresholds.php, with the build brief recorded through queue.py plan. It adds a `job_still_running_min` Thresholds key (default 30) and a skip-if-still-running guard in `Scheduler::run`. (cost $0.12) (limit seven_day allowed_warning 90%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49016003966",
+    "body": "Task call 1216-261212192519: done · scope set to app/lib/Scheduler.php and app/lib/Thresholds.php, with the build brief recorded through queue.py plan. It adds a `job_still_running_min` Thresholds key (default 30) and a skip-if-still-running guard in `Scheduler::run`. (cost $0.12) (limit seven_day allowed_warning 90%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49016003966",
     "role": "PM task call"
    },
    "n": 10616,
@@ -993,7 +982,7 @@
    "id": 1126,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1126-261212192519: done \u00b7 scope (6 site files, functions named) and build brief set on #1126, the draft's four questions answered. (cost $0.15) (limit seven_day allowed_warning 90%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49016004680",
+    "body": "Task call 1126-261212192519: done · scope (6 site files, functions named) and build brief set on #1126, the draft's four questions answered. (cost $0.15) (limit seven_day allowed_warning 90%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49016004680",
     "role": "PM task call"
    },
    "n": 10617,
@@ -1060,7 +1049,7 @@
    "id": 1216,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1216-261212192725: refused \u00b7 held: send.py BLOCK \"another session's zip, not live yet, has the same files: scoped-pass-372: app/lib/Scheduler.php\"; nothing sent, no PR merged (cost $0.70) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49016218331",
+    "body": "Task call 1216-261212192725: refused · held: send.py BLOCK \"another session's zip, not live yet, has the same files: scoped-pass-372: app/lib/Scheduler.php\"; nothing sent, no PR merged (cost $0.70) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49016218331",
     "role": "PM task call"
    },
    "n": 10623,
@@ -1150,7 +1139,7 @@
    "id": 1126,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1126-261212192742: failed \u00b7 r5 built (7 new chain checks fail on live code, pass on build) but send.py refused it: TaskCall.php is held by #1126 r9's session until 23:29 UTC; nothing sent, no PR merged (cost $1.92) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49016247874",
+    "body": "Task call 1126-261212192742: failed · r5 built (7 new chain checks fail on live code, pass on build) but send.py refused it: TaskCall.php is held by #1126 r9's session until 23:29 UTC; nothing sent, no PR merged (cost $1.92) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49016247874",
     "role": "PM task call"
    },
    "n": 10631,
@@ -1161,7 +1150,7 @@
    "id": 1216,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1216-261212193106: failed \u00b7 send.py blocked the release (`scoped-pass-372` is pending on `Scheduler.php`); built and tested (14/14) but nothing sent, no PR merged. (cost $0.63) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49016594459",
+    "body": "Task call 1216-261212193106: failed · send.py blocked the release (`scoped-pass-372` is pending on `Scheduler.php`); built and tested (14/14) but nothing sent, no PR merged. (cost $0.63) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49016594459",
     "role": "PM task call"
    },
    "n": 10632,
@@ -1221,7 +1210,7 @@
   {
    "session": "PM task call (1201-261212194017)",
    "id": 1201,
-   "goal": "Protects the money: finds why #1126's calls cost $0.47 against a $0.21 norm (2\u00d7 trip, decisions/0183 \u00a75) so the paused ticket can run again; R5 names the money it protects as a valid goal, no new tooling.",
+   "goal": "Protects the money: finds why #1126's calls cost $0.47 against a $0.21 norm (2× trip, decisions/0183 §5) so the paused ticket can run again; R5 names the money it protects as a valid goal, no new tooling.",
    "n": 10638,
    "at": "2026-12-12T19:41:21Z"
   },
@@ -1239,7 +1228,7 @@
   {
    "session": "PM task call (1201-261212194017)",
    "id": 1201,
-   "done_when": "The ticket's record names the cause of #1126's $0.47 cost (against the $0.21 norm) and shows it fixed, or recorded as a check (0183 \u00a78); closing it lifts #1126's pause.",
+   "done_when": "The ticket's record names the cause of #1126's $0.47 cost (against the $0.21 norm) and shows it fixed, or recorded as a check (0183 §8); closing it lifts #1126's pause.",
    "n": 10640,
    "at": "2026-12-12T19:41:25Z"
   },
@@ -1269,7 +1258,7 @@
    "id": 1201,
    "record": {
     "kind": "result",
-    "body": "Searched decisions/0183 \u00a75, \u00a78, 0181 note, CLAUDE.md R5. Goal, done-when, adr 0180,0183 filled.",
+    "body": "Searched decisions/0183 §5, §8, 0181 note, CLAUDE.md R5. Goal, done-when, adr 0180,0183 filled.",
     "role": "PM task call"
    },
    "n": 10643,
@@ -1300,14 +1289,14 @@
   {
    "session": "PM task call (1222-261212194020)",
    "id": 1222,
-   "goal": "Protects money and flow (R5, R36): a guard rail cost trip (decisions/0183 \u00a75, 2\u00d7 a kind's norm) is cleared at its cause so #237's paused work runs again without overspend.",
+   "goal": "Protects money and flow (R5, R36): a guard rail cost trip (decisions/0183 §5, 2× a kind's norm) is cleared at its cause so #237's paused work runs again without overspend.",
    "n": 10646,
    "at": "2026-12-12T19:41:41Z"
   },
   {
    "session": "PM task call (1222-261212194020)",
    "id": 1222,
-   "done_when": "The cause of #237's $0.59 apply call (norm $0.26) is fixed or recorded as a check (0183 \u00a77, \u00a78) with 'Escalation done: \u2026' on the ticket; #237's pause is lifted.",
+   "done_when": "The cause of #237's $0.59 apply call (norm $0.26) is fixed or recorded as a check (0183 §7, §8) with 'Escalation done: …' on the ticket; #237's pause is lifted.",
    "n": 10647,
    "at": "2026-12-12T19:41:43Z"
   },
@@ -1327,7 +1316,7 @@
    "id": 1222,
    "record": {
     "kind": "result",
-    "body": "Gate filled: goal, done-when, adr 0180,0182,0183 (0183 \u00a75 trip, \u00a77 escalation).",
+    "body": "Gate filled: goal, done-when, adr 0180,0182,0183 (0183 §5 trip, §7 escalation).",
     "role": "PM task call"
    },
    "n": 10649,
@@ -1336,14 +1325,14 @@
   {
    "session": "PM task call (1211-261212194018)",
    "id": 1211,
-   "goal": "Restores the pause-lifted flow for #1200, the Founder's critical test ticket (one scheduler call; Founder direction, moves 10372/10376), and the trip's cause, a flat $0.20 seed norm judging a multi-release ticket's total cost (decisions/0183 \u00a75; handoffs/ceo-2026-12-12b.md: seed fixed in #589); R5: protects the money and flow the guard rail is meant to guard.",
+   "goal": "Restores the pause-lifted flow for #1200, the Founder's critical test ticket (one scheduler call; Founder direction, moves 10372/10376), and the trip's cause, a flat $0.20 seed norm judging a multi-release ticket's total cost (decisions/0183 §5; handoffs/ceo-2026-12-12b.md: seed fixed in #589); R5: protects the money and flow the guard rail is meant to guard.",
    "n": 10650,
    "at": "2026-12-12T19:41:48Z"
   },
   {
    "session": "PM task call (1211-261212194018)",
    "id": 1211,
-   "done_when": "guard:t:1200 is lifted (FlowGuard::sweep) and #1200's verify call starts on the live site; the cost-norm trip compares a ticket's calls to measured per-kind norms, or the cause is recorded as a check (0183 \u00a75, \u00a78).",
+   "done_when": "guard:t:1200 is lifted (FlowGuard::sweep) and #1200's verify call starts on the live site; the cost-norm trip compares a ticket's calls to measured per-kind norms, or the cause is recorded as a check (0183 §5, §8).",
    "n": 10651,
    "at": "2026-12-12T19:41:50Z"
   },
@@ -1362,7 +1351,7 @@
   {
    "session": "PM task call (1203-261212194017)",
    "id": 1203,
-   "goal": "Protects the money line: a ticket's calls stay within 2x their kind's measured norm, so spend stays inside set limits and #379's paused work can run again (decisions/0183 \u00a75; CLAUDE.md R5, R36)",
+   "goal": "Protects the money line: a ticket's calls stay within 2x their kind's measured norm, so spend stays inside set limits and #379's paused work can run again (decisions/0183 §5; CLAUDE.md R5, R36)",
    "n": 10653,
    "at": "2026-12-12T19:41:53Z"
   },
@@ -1382,7 +1371,7 @@
    "id": 1211,
    "record": {
     "kind": "files",
-    "body": "none changed; read decisions/0183 \u00a75, handoffs/ceo-2026-12-12b.md, releases/queue-moves.json (records for #1200, #1211)",
+    "body": "none changed; read decisions/0183 §5, handoffs/ceo-2026-12-12b.md, releases/queue-moves.json (records for #1200, #1211)",
     "role": "PM task call"
    },
    "n": 10655,
@@ -1391,7 +1380,7 @@
   {
    "session": "PM task call (1203-261212194017)",
    "id": 1203,
-   "done_when": "The cause of #379's $0.89 against the $0.19 norm is fixed or recorded as a check (0183 \u00a78) on this ticket, and the #379 pause is lifted when this ticket closes.",
+   "done_when": "The cause of #379's $0.89 against the $0.19 norm is fixed or recorded as a check (0183 §8) on this ticket, and the #379 pause is lifted when this ticket closes.",
    "n": 10656,
    "at": "2026-12-12T19:41:57Z"
   },
@@ -1411,7 +1400,7 @@
    "id": 1203,
    "record": {
     "kind": "result",
-    "body": "Gate fields filled. Searched decisions/0183 \u00a75 (guard rail 2x norm, pauses only the offender), 0182 \u00a72, 0180, queue-moves.json (#379 moves). No open question.",
+    "body": "Gate fields filled. Searched decisions/0183 §5 (guard rail 2x norm, pauses only the offender), 0182 §2, 0180, queue-moves.json (#379 moves). No open question.",
     "role": "PM task call"
    },
    "n": 10658,
@@ -1455,7 +1444,7 @@
   {
    "session": "PM task call (1225-261212194021)",
    "id": 1225,
-   "done_when": "The cause of #370's cost trip is recorded on this ticket and fixed, or recorded as a check that fails on the old code and passes on the fix (0183 \u00a78); #370's pause is lifted.",
+   "done_when": "The cause of #370's cost trip is recorded on this ticket and fixed, or recorded as a check that fails on the old code and passes on the fix (0183 §8); #370's pause is lifted.",
    "n": 10662,
    "at": "2026-12-12T19:42:08Z"
   },
@@ -1475,7 +1464,7 @@
    "id": 1225,
    "record": {
     "kind": "result",
-    "body": "Gate filled: goal, done-when, adr 0180,0182,0183 (0183 \u00a75 trip, \u00a78 learning; 0182 \u00a72). Searched decisions/0183, queue-moves.json (#370 call 370-261212070721 failed for no zip, $0.43; later branch pm-task-370-261212174238 not pushed).",
+    "body": "Gate filled: goal, done-when, adr 0180,0182,0183 (0183 §5 trip, §8 learning; 0182 §2). Searched decisions/0183, queue-moves.json (#370 call 370-261212070721 failed for no zip, $0.43; later branch pm-task-370-261212174238 not pushed).",
     "role": "PM task call"
    },
    "n": 10664,
@@ -1508,14 +1497,14 @@
   {
    "session": "PM task call (1226-261212194022)",
    "id": 1226,
-   "done_when": "The cause of #10's $1.68 cost (over 2x the $0.20 norm) is named on the ticket and either fixed or recorded as a check (0183 \u00a75, \u00a78), as 'Escalation done: ...' (0183 \u00a77); #10's pause is lifted.",
+   "done_when": "The cause of #10's $1.68 cost (over 2x the $0.20 norm) is named on the ticket and either fixed or recorded as a check (0183 §5, §8), as 'Escalation done: ...' (0183 §7); #10's pause is lifted.",
    "n": 10667,
    "at": "2026-12-12T19:42:20Z"
   },
   {
    "session": "PM task call (1215-261212194020)",
    "id": 1215,
-   "done_when": "The cause of #367's cost trip (calls $1.83 vs the $0.20 done-ticket norm) is recorded as a fix or a check that fails on the old code (0183 \u00a78), and guard:t:367 is lifted (0183 \u00a75; FlowGuard::sweep, move 10574 shows it lifted 2026-12-12 19:06).",
+   "done_when": "The cause of #367's cost trip (calls $1.83 vs the $0.20 done-ticket norm) is recorded as a fix or a check that fails on the old code (0183 §8), and guard:t:367 is lifted (0183 §5; FlowGuard::sweep, move 10574 shows it lifted 2026-12-12 19:06).",
    "n": 10668,
    "at": "2026-12-12T19:42:23Z"
   },
@@ -1535,7 +1524,7 @@
    "id": 1215,
    "record": {
     "kind": "result",
-    "body": "Gate filled. Searched decisions/0183 \u00a75,\u00a78,\u00a79, 0181 \u00a72, queue-moves.json. Cited: 0183 \u00a75 (trip pauses only the offender), \u00a78 (cause becomes a check). Note: queue-moves show guard:t:367 already lifted by the sweep at ~19:06 UTC; open for PM: whether the cost cause needs more than that (#367 ran several rework calls, $0.35+$0.12 seen).",
+    "body": "Gate filled. Searched decisions/0183 §5,§8,§9, 0181 §2, queue-moves.json. Cited: 0183 §5 (trip pauses only the offender), §8 (cause becomes a check). Note: queue-moves show guard:t:367 already lifted by the sweep at ~19:06 UTC; open for PM: whether the cost cause needs more than that (#367 ran several rework calls, $0.35+$0.12 seen).",
     "role": "PM task call"
    },
    "n": 10670,
@@ -1578,21 +1567,21 @@
   {
    "session": "PM task call (1213-261212194019)",
    "id": 1213,
-   "goal": "Money it protects: a guard-rail trip (decisions/0183 \u00a75) is cleared by finding the cause of #372's $2.13 calls (norm $0.20) so spend stays inside the set limits (0182 Settled 2; R36); #372's goal is its own ticket's.",
+   "goal": "Money it protects: a guard-rail trip (decisions/0183 §5) is cleared by finding the cause of #372's $2.13 calls (norm $0.20) so spend stays inside the set limits (0182 Settled 2; R36); #372's goal is its own ticket's.",
    "n": 10674,
    "at": "2026-12-12T19:42:33Z"
   },
   {
    "session": "PM task call (1215-261212194020)",
    "id": 1215,
-   "goal": "Keeps the Launch Checklist's release flow running: #367's staging-sync fixes (the live-scan collation fix) are paused by a cost guard rail (decisions/0183 \u00a75) until the cause is found; serves R5 (work that ticks a checklist item must not stall).",
+   "goal": "Keeps the Launch Checklist's release flow running: #367's staging-sync fixes (the live-scan collation fix) are paused by a cost guard rail (decisions/0183 §5) until the cause is found; serves R5 (work that ticks a checklist item must not stall).",
    "n": 10675,
    "at": "2026-12-12T19:42:34Z"
   },
   {
    "session": "PM task call (1213-261212194019)",
    "id": 1213,
-   "done_when": "The cause of #372's calls costing past 2\u00d7 the norm is fixed or recorded as a check that fails on the old code and passes on the fix (0183 \u00a78), with 'Escalation done: \u2026' on the ticket (0183 \u00a77); #372 is no longer paused.",
+   "done_when": "The cause of #372's calls costing past 2× the norm is fixed or recorded as a check that fails on the old code and passes on the fix (0183 §8), with 'Escalation done: …' on the ticket (0183 §7); #372 is no longer paused.",
    "n": 10676,
    "at": "2026-12-12T19:42:37Z"
   },
@@ -1610,7 +1599,7 @@
   {
    "session": "PM task call (1227-261212194023)",
    "id": 1227,
-   "done_when": "The cause of #13's $1.45 cost is recorded on this ticket and fixed, or recorded as a check that fails on the old code and passes on the fix (0183 \u00a78); #13's pause is lifted when this closes.",
+   "done_when": "The cause of #13's $1.45 cost is recorded on this ticket and fixed, or recorded as a check that fails on the old code and passes on the fix (0183 §8); #13's pause is lifted when this closes.",
    "n": 10678,
    "at": "2026-12-12T19:42:41Z"
   },
@@ -1619,7 +1608,7 @@
    "id": 1213,
    "record": {
     "kind": "result",
-    "body": "Gate filled: goal (0183 \u00a75, 0182 Settled 2, R36), Done when (0183 \u00a77, \u00a78), adr 0180,0182,0183. Searched decisions/0183 \u00a75-\u00a78, queue-moves #372 records (verify fail, evidence rework 1.8, escalation scoped-pass-372.zip).",
+    "body": "Gate filled: goal (0183 §5, 0182 Settled 2, R36), Done when (0183 §7, §8), adr 0180,0182,0183. Searched decisions/0183 §5-§8, queue-moves #372 records (verify fail, evidence rework 1.8, escalation scoped-pass-372.zip).",
     "role": "PM task call"
    },
    "n": 10679,
@@ -1630,7 +1619,7 @@
    "id": 1222,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1222-261212194020: done \u00b7 #1222's gate is filled with a goal, a Done when and the decisions 0180, 0182 and 0183. I didn't look for why the call on #237 cost more than its norm, because this scope call only fills the gate. (cost $0.10) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49017545563",
+    "body": "Task call 1222-261212194020: done · #1222's gate is filled with a goal, a Done when and the decisions 0180, 0182 and 0183. I didn't look for why the call on #237 cost more than its norm, because this scope call only fills the gate. (cost $0.10) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49017545563",
     "role": "PM task call"
    },
    "n": 10680,
@@ -1651,7 +1640,7 @@
    "id": 1227,
    "record": {
     "kind": "result",
-    "body": "Searched decisions/0183 \u00a75, \u00a77, \u00a78 and queue-moves.json (#13 records). Goal, Done when and ADRs 0180, 0183 filled. Leads for the cause: #13 had failed verify 13-261212071002, an Escalation, then a passing verify; the cost-norm trip is new (#1126), the $0.20 norm may be a seed.",
+    "body": "Searched decisions/0183 §5, §7, §8 and queue-moves.json (#13 records). Goal, Done when and ADRs 0180, 0183 filled. Leads for the cause: #13 had failed verify 13-261212071002, an Escalation, then a passing verify; the cost-norm trip is new (#1126), the $0.20 norm may be a seed.",
     "role": "PM task call"
    },
    "n": 10682,
@@ -1686,7 +1675,7 @@
    "id": 1201,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1201-261212194017: done \u00b7 I filled #1201's goal (protects the money, R5), its Done when (cause named and fixed or recorded as a check, per 0183 \u00a75 and \u00a78), and its decisions (0180, 0183). (cost $0.10) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49017538213",
+    "body": "Task call 1201-261212194017: done · I filled #1201's goal (protects the money, R5), its Done when (cause named and fixed or recorded as a check, per 0183 §5 and §8), and its decisions (0180, 0183). (cost $0.10) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49017538213",
     "role": "PM task call"
    },
    "n": 10685,
@@ -1695,7 +1684,7 @@
   {
    "session": "PM task call (1227-261212194023)",
    "id": 1227,
-   "goal": "Protects the money: keeps #13's calls (three verify calls and an Escalation, $1.45 against a $0.20 norm) from being repeated, so the paused work runs again without harm (decisions/0183 \u00a75; R36 spend only where covered)",
+   "goal": "Protects the money: keeps #13's calls (three verify calls and an Escalation, $1.45 against a $0.20 norm) from being repeated, so the paused work runs again without harm (decisions/0183 §5; R36 spend only where covered)",
    "n": 10686,
    "at": "2026-12-12T19:42:54Z"
   },
@@ -1715,7 +1704,7 @@
    "id": 1225,
    "record": {
     "kind": "result",
-    "body": "queue.py goal 1225 failed twice ('Main kept moving: the claim didn't land after 5 tries'); the goal is NOT recorded. done-when and adr landed. Goal text: money it protects (R5, R36): AI spend cap; find why #370 cost $2.83 vs $0.20 norm (0183 \u00a75).",
+    "body": "queue.py goal 1225 failed twice ('Main kept moving: the claim didn't land after 5 tries'); the goal is NOT recorded. done-when and adr landed. Goal text: money it protects (R5, R36): AI spend cap; find why #370 cost $2.83 vs $0.20 norm (0183 §5).",
     "role": "PM task call"
    },
    "n": 10688,
@@ -1726,7 +1715,7 @@
    "id": 1203,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1203-261212194017: done \u00b7 #1203's goal, Done when and decisions (0180, 0182, 0183) are recorded, citing decisions/0183 \u00a75. (cost $0.11) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49017538963",
+    "body": "Task call 1203-261212194017: done · #1203's goal, Done when and decisions (0180, 0182, 0183) are recorded, citing decisions/0183 §5. (cost $0.11) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49017538963",
     "role": "PM task call"
    },
    "n": 10689,
@@ -1749,7 +1738,7 @@
    "id": 1211,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1211-261212194018: done \u00b7 #1211's gate filled: goal, Done when and decisions 0180, 0182 and 0183 recorded; cause is the flat $0.20 seed norm applied to #1200's $3.32 total. (cost $0.16) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49017540914",
+    "body": "Task call 1211-261212194018: done · #1211's gate filled: goal, Done when and decisions 0180, 0182 and 0183 recorded; cause is the flat $0.20 seed norm applied to #1200's $3.32 total. (cost $0.16) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49017540914",
     "role": "PM task call"
    },
    "n": 10691,
@@ -1758,7 +1747,7 @@
   {
    "session": "PM task call (1226-261212194022)",
    "id": 1226,
-   "goal": "Protects the money: a guard rail trip (decisions/0183 \u00a75: a ticket costing over 2x its kind's norm) pauses only #10, and resolving its cause lets the paused crawler load-retry work (#10) run again without runaway AI spend (R36, R5 money it protects).",
+   "goal": "Protects the money: a guard rail trip (decisions/0183 §5: a ticket costing over 2x its kind's norm) pauses only #10, and resolving its cause lets the paused crawler load-retry work (#10) run again without runaway AI spend (R36, R5 money it protects).",
    "n": 10692,
    "at": "2026-12-12T19:43:07Z"
   },
@@ -1767,7 +1756,7 @@
    "id": 1226,
    "record": {
     "kind": "result",
-    "body": "Gate filled (goal, Done when, adr 0180,0182,0183). Searched decisions/0183 \u00a75, 0182 \u00a72.2, 0180 and releases/queue-moves.json for #10: six task calls on 2026-12-12 (verify failed repeatedly as Railway's deploy was not shown live; likely cost cause = repeated verify/apply/rework calls).",
+    "body": "Gate filled (goal, Done when, adr 0180,0182,0183). Searched decisions/0183 §5, 0182 §2.2, 0180 and releases/queue-moves.json for #10: six task calls on 2026-12-12 (verify failed repeatedly as Railway's deploy was not shown live; likely cost cause = repeated verify/apply/rework calls).",
     "role": "PM task call"
    },
    "n": 10693,
@@ -1778,7 +1767,7 @@
    "id": 1215,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1215-261212194020: done \u00b7 goal, Done when and decisions 0180, 0182, 0183 recorded on #1215; no question needed (cost $0.14) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49017544209",
+    "body": "Task call 1215-261212194020: done · goal, Done when and decisions 0180, 0182, 0183 recorded on #1215; no question needed (cost $0.14) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49017544209",
     "role": "PM task call"
    },
    "n": 10694,
@@ -1789,7 +1778,7 @@
    "id": 1213,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1213-261212194019: done \u00b7 gate filled: goal, Done when and adr 0180,0182,0183 recorded on #1213 (cost $0.14) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49017542752",
+    "body": "Task call 1213-261212194019: done · gate filled: goal, Done when and adr 0180,0182,0183 recorded on #1213 (cost $0.14) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49017542752",
     "role": "PM task call"
    },
    "n": 10695,
@@ -1800,7 +1789,7 @@
    "id": 1227,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1227-261212194023: done \u00b7 #1227's goal, Done when and decisions (0180, 0183) are recorded; the cause of the trip is not yet found. (cost $0.14) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49017550687",
+    "body": "Task call 1227-261212194023: done · #1227's goal, Done when and decisions (0180, 0183) are recorded; the cause of the trip is not yet found. (cost $0.14) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49017550687",
     "role": "PM task call"
    },
    "n": 10696,
@@ -1811,7 +1800,7 @@
    "id": 1226,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1226-261212194022: done \u00b7 gate fields filled (goal, Done when, adr 0180,0182,0183) from 0183 \u00a75 and #10's records (cost $0.15) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49017549054",
+    "body": "Task call 1226-261212194022: done · gate fields filled (goal, Done when, adr 0180,0182,0183) from 0183 §5 and #10's records (cost $0.15) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49017549054",
     "role": "PM task call"
    },
    "n": 10697,
@@ -1822,7 +1811,7 @@
    "id": 1225,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1225-261212194021: failed \u00b7 queue.py goal 1225 would not land after two attempts (main kept moving); done-when and adr recorded, goal text left in the result record (cost $0.14) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49017546115",
+    "body": "Task call 1225-261212194021: failed · queue.py goal 1225 would not land after two attempts (main kept moving); done-when and adr recorded, goal text left in the result record (cost $0.14) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49017546115",
     "role": "PM task call"
    },
    "n": 10698,
@@ -1962,7 +1951,7 @@
    "session": "PM task call (1203-261212194511)",
    "id": 1203,
    "scope": "app/lib/FlowGuard.php::ticketCost,ticketOver,ticketWhy",
-   "build_brief": "Cause found: #379's six redrafts (research/ai-results/site-draft-379*, 0.216-0.231 each, ~210-223k input tokens: Access.php and Releases.php carried whole) were measured against one flat $0.19 norm; r7 (#1126) already compares a ticket's total with 2x the sum of its calls' kind norms, so six drafts get six draft norms and the pause re-measures itself. Remaining gap: a trip says only the total, not which kind drives it. FlowGuard::ticketCost also returns per-kind totals and calls (kind => [usd, n, norm]); ticketOver passes them through; ticketWhy names the costliest kind and its call count ('6 draft calls, $1.30 against $0.19 each'), so the check (0183 \u00a78) records the cause on the ticket and the sweep lifts the #379 pause when this ticket closes. The cost of a draft's input size (whole large files) is a follow-up: name large files as path::fn (not this ticket). Test the apply session adds: tools/guard-tests/test_ticket_why.php (pure ticketCost with 6 draft calls at $0.22 and norm $0.19 is not over, 2x limit $2.28; seven calls at $0.40 is over and ticketWhy names draft). No migration, no UI, no FAQ change (staff-internal).",
+   "build_brief": "Cause found: #379's six redrafts (research/ai-results/site-draft-379*, 0.216-0.231 each, ~210-223k input tokens: Access.php and Releases.php carried whole) were measured against one flat $0.19 norm; r7 (#1126) already compares a ticket's total with 2x the sum of its calls' kind norms, so six drafts get six draft norms and the pause re-measures itself. Remaining gap: a trip says only the total, not which kind drives it. FlowGuard::ticketCost also returns per-kind totals and calls (kind => [usd, n, norm]); ticketOver passes them through; ticketWhy names the costliest kind and its call count ('6 draft calls, $1.30 against $0.19 each'), so the check (0183 §8) records the cause on the ticket and the sweep lifts the #379 pause when this ticket closes. The cost of a draft's input size (whole large files) is a follow-up: name large files as path::fn (not this ticket). Test the apply session adds: tools/guard-tests/test_ticket_why.php (pure ticketCost with 6 draft calls at $0.22 and norm $0.19 is not over, 2x limit $2.28; seven calls at $0.40 is over and ticketWhy names draft). No migration, no UI, no FAQ change (staff-internal).",
    "n": 10711,
    "at": "2026-12-12T19:46:37Z"
   },
@@ -2015,7 +2004,7 @@
    "session": "PM task call (1213-261212194512)",
    "id": 1213,
    "scope": "app/lib/FlowGuard.php::remeasureOne,ticketOver,ticketCost,onOutcome",
-   "build_brief": "Cause: #372's pause (guard:t:372, 'its calls together cost $2.13, more than 2\u00d7 the $0.20 norm') is the flat done-ticket norm that #1126 r7 replaced with per-kind norms (FlowGuard::costNorm: measured median per done call, else TaskCall::KINDS seed). Live mirror shows remeasureOne() lifts such a pause only when ticketOver() is no longer over; #372's heavy verify/apply calls (7.50/2.50 seeds) may still exceed 2\u00d7 the summed kind norms, so the pause stays. Change, all in FlowGuard.php: ticketOver counts only calls since the pause's last lift or the ticket's current stage (as loop() does with 'Guard rail lifted'), so earlier-stage spend already ruled on isn't recounted; remeasureOne lifts the pause with a 'Guard rail lifted' decision record and returns true when the re-measured total is within limit, and its 'Escalation done: \u2026' note goes on #372 and #1213 (0183 \u00a77); onOutcome's per-call test keeps its own-call-excluded median. ticketCost stays pure (calls, norms, x). Test (apply session adds, tools/guard-tests): a case with #372-shaped outcomes ($2.13 over 6 calls of mixed verify/apply kinds, flat $0.20) that fails on the old code (still over) and passes on the fix (lifted); plus a case where a real runaway still trips. Follow-up: staging_scope_tick/jobWait cost for #372 is its own ticket.",
+   "build_brief": "Cause: #372's pause (guard:t:372, 'its calls together cost $2.13, more than 2× the $0.20 norm') is the flat done-ticket norm that #1126 r7 replaced with per-kind norms (FlowGuard::costNorm: measured median per done call, else TaskCall::KINDS seed). Live mirror shows remeasureOne() lifts such a pause only when ticketOver() is no longer over; #372's heavy verify/apply calls (7.50/2.50 seeds) may still exceed 2× the summed kind norms, so the pause stays. Change, all in FlowGuard.php: ticketOver counts only calls since the pause's last lift or the ticket's current stage (as loop() does with 'Guard rail lifted'), so earlier-stage spend already ruled on isn't recounted; remeasureOne lifts the pause with a 'Guard rail lifted' decision record and returns true when the re-measured total is within limit, and its 'Escalation done: …' note goes on #372 and #1213 (0183 §7); onOutcome's per-call test keeps its own-call-excluded median. ticketCost stays pure (calls, norms, x). Test (apply session adds, tools/guard-tests): a case with #372-shaped outcomes ($2.13 over 6 calls of mixed verify/apply kinds, flat $0.20) that fails on the old code (still over) and passes on the fix (lifted); plus a case where a real runaway still trips. Follow-up: staging_scope_tick/jobWait cost for #372 is its own ticket.",
    "n": 10716,
    "at": "2026-12-12T19:46:46Z"
   },
@@ -2123,7 +2112,7 @@
    "id": 1222,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1222-261212194513: done \u00b7 scope `app/lib/FlowGuard.php` and a per-file cost-norm build brief recorded on #1222 (cost $0.15) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018043962",
+    "body": "Task call 1222-261212194513: done · scope `app/lib/FlowGuard.php` and a per-file cost-norm build brief recorded on #1222 (cost $0.15) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49018043962",
     "role": "PM task call"
    },
    "n": 10726,
@@ -2157,7 +2146,7 @@
    "id": 1203,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1203-261212194511: done \u00b7 scope `app/lib/FlowGuard.php::ticketCost,ticketOver,ticketWhy` and the build brief are recorded on #1203. The cause is #379's six redrafts, each about $0.22, measured against the old flat $0.19 norm. (cost $0.19) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018039195",
+    "body": "Task call 1203-261212194511: done · scope `app/lib/FlowGuard.php::ticketCost,ticketOver,ticketWhy` and the build brief are recorded on #1203. The cause is #379's six redrafts, each about $0.22, measured against the old flat $0.19 norm. (cost $0.19) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49018039195",
     "role": "PM task call"
    },
    "n": 10729,
@@ -2168,7 +2157,7 @@
    "id": 1226,
    "record": {
     "kind": "question",
-    "body": "No site file named: the cause of #10's trip is the flat $0.20 done-ticket norm (FlowGuard.php header; 0183 \u00a75), already replaced live by #1126 r7 (FlowGuard::ticketOver/remeasureOne lift guard:t:10 when its calls are within 2x the sum of its kinds' norms; sweep runs it). Nothing left to change in app/ or tools/. Needs the Project Manager/COO: read #10's History, confirm whether the pause is already lifted and record 'Escalation done: cause = flat norm, replaced by #1126 r7; check = FlowGuard::remeasureOne', or if #10's calls are still over 2x the kind-norm sum, say which kind's norm is wrong. This ticket touches no site file and none of the repository's tooling.",
+    "body": "No site file named: the cause of #10's trip is the flat $0.20 done-ticket norm (FlowGuard.php header; 0183 §5), already replaced live by #1126 r7 (FlowGuard::ticketOver/remeasureOne lift guard:t:10 when its calls are within 2x the sum of its kinds' norms; sweep runs it). Nothing left to change in app/ or tools/. Needs the Project Manager/COO: read #10's History, confirm whether the pause is already lifted and record 'Escalation done: cause = flat norm, replaced by #1126 r7; check = FlowGuard::remeasureOne', or if #10's calls are still over 2x the kind-norm sum, say which kind's norm is wrong. This ticket touches no site file and none of the repository's tooling.",
     "role": "PM task call"
    },
    "n": 10730,
@@ -2213,7 +2202,7 @@
    "id": 1201,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1201-261212194510: done \u00b7 scope app/lib/FlowGuard.php and build brief recorded on #1201 via queue.py plan; cause inferred from code, live records unread (cost $0.22) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018036799",
+    "body": "Task call 1201-261212194510: done · scope app/lib/FlowGuard.php and build brief recorded on #1201 via queue.py plan; cause inferred from code, live records unread (cost $0.22) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49018036799",
     "role": "PM task call"
    },
    "n": 10734,
@@ -2224,7 +2213,7 @@
    "id": 1213,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1213-261212194512: done \u00b7 plan for #1213 recorded with scope `app/lib/FlowGuard.php::remeasureOne,ticketOver,ticketCost,onOutcome` and a build brief; the apply session adds a test that fails on the old code and passes on the fix. (cost $0.19) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018040469",
+    "body": "Task call 1213-261212194512: done · plan for #1213 recorded with scope `app/lib/FlowGuard.php::remeasureOne,ticketOver,ticketCost,onOutcome` and a build brief; the apply session adds a test that fails on the old code and passes on the fix. (cost $0.19) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49018040469",
     "role": "PM task call"
    },
    "n": 10735,
@@ -2235,7 +2224,7 @@
    "id": 1215,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1215-261212194512: asked \u00b7 No site or tooling file is left to change on #1215 (r7's per-kind norms already fixed the cause). Can the Project Manager confirm `guard:t:367` is gone on live and close the ticket with `test_kind_norms.php` as the check? (cost $0.15) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018042286",
+    "body": "Task call 1215-261212194512: asked · No site or tooling file is left to change on #1215 (r7's per-kind norms already fixed the cause). Can the Project Manager confirm `guard:t:367` is gone on live and close the ticket with `test_kind_norms.php` as the check? (cost $0.15) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49018042286",
     "role": "PM task call"
    },
    "n": 10736,
@@ -2277,7 +2266,7 @@
    "id": 1227,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1227-261212194514: asked \u00b7 No file needs changing: #13's trip is the pre-#1126-r7 flat $0.20 norm, which `FlowGuard::remeasureOne` already lifts under the kind norms. Did the live History lift `guard:t:13`? If it did, close #1227 with \"Escalation done\"; if not, it is a Tier 4 call on a genuinely over-norm kind. (cost $0.22) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018045900",
+    "body": "Task call 1227-261212194514: asked · No file needs changing: #13's trip is the pre-#1126-r7 flat $0.20 norm, which `FlowGuard::remeasureOne` already lifts under the kind norms. Did the live History lift `guard:t:13`? If it did, close #1227 with \"Escalation done\"; if not, it is a Tier 4 call on a genuinely over-norm kind. (cost $0.22) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49018045900",
     "role": "PM task call"
    },
    "n": 10740,
@@ -2288,7 +2277,7 @@
    "id": 1226,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1226-261212194514: asked \u00b7 #10's $1.68 trip came from the flat $0.20 norm that #1126 r7 already replaced live, so no site or tooling file is left to change. Can the Project Manager or COO confirm from #10's History that the pause is lifted, or say which kind's norm is wrong if #10 is still over 2\u00d7 the kind-norm sum? (cost $0.16) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018046244",
+    "body": "Task call 1226-261212194514: asked · #10's $1.68 trip came from the flat $0.20 norm that #1126 r7 already replaced live, so no site or tooling file is left to change. Can the Project Manager or COO confirm from #10's History that the pause is lifted, or say which kind's norm is wrong if #10 is still over 2× the kind-norm sum? (cost $0.16) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49018046244",
     "role": "PM task call"
    },
    "n": 10741,
@@ -2299,7 +2288,7 @@
    "id": 1211,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1211-261212194511: done \u00b7 scope (app/lib/FlowGuard.php::ticketOver,remeasureOne,sweep) and build brief recorded on #1211 (cost $0.17) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018039433",
+    "body": "Task call 1211-261212194511: done · scope (app/lib/FlowGuard.php::ticketOver,remeasureOne,sweep) and build brief recorded on #1211 (cost $0.17) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49018039433",
     "role": "PM task call"
    },
    "n": 10742,
@@ -2321,7 +2310,7 @@
    "id": 1215,
    "record": {
     "kind": "decision",
-    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: already set: the cause is recorded as fixed by #1126 r7 (f65d91a32), which replaced the flat $0.20 norm with per-kind norms (FlowGuard::ticketOver; handoffs/1126-flow-r7/build/app/lib/FlowGuard.php), checked by tools/guard-tests/test_kind_norms.php (0183 \u00a78); guard:t:367 lifted (move 10574, 0183 \u00a75). Nothing further is asked of Jason; the Project Manager closes #1215 on live evidence (R0, 0182 \u00a72.5), and R5's link is set by Jason's ruling of 2026-12-10 (#628 move 1990 (3)).",
+    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: already set: the cause is recorded as fixed by #1126 r7 (f65d91a32), which replaced the flat $0.20 norm with per-kind norms (FlowGuard::ticketOver; handoffs/1126-flow-r7/build/app/lib/FlowGuard.php), checked by tools/guard-tests/test_kind_norms.php (0183 §8); guard:t:367 lifted (move 10574, 0183 §5). Nothing further is asked of Jason; the Project Manager closes #1215 on live evidence (R0, 0182 §2.5), and R5's link is set by Jason's ruling of 2026-12-10 (#628 move 1990 (3)).",
     "role": "PM task call"
    },
    "n": 10744,
@@ -2388,7 +2377,7 @@
    "id": 1226,
    "record": {
     "kind": "decision",
-    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: already set: decisions/0183 \u00a75 (a trip pauses only the offender; guard:t:10 lifts by itself when resolved) and \u00a78 (the cause becomes a check). Escalation done: cause = #10's $1.68 was measured against the flat $0.20 done-ticket norm; #1126 r7 (f65d91a32) replaced it with per-kind norms (FlowGuard::costNorm/ticketOver, seed from TaskCall::KINDS); check = FlowGuard::remeasureOne (sweep lifts a ticket-cost pause once its calls are within 2x the kind-norm sum), tested by tools/guard-tests/test_kind_norms.php, same cause and lift as #367 (move 10574) and #372. No kind's norm is named wrong. No file changes. The lift is the sweep's, not this call's: I could not read live from this repo, so the Project Manager confirms guard:t:10 is cleared in #10's History when the sweep records it; if #10 is still over, the sweep's own note names the kind.",
+    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: already set: decisions/0183 §5 (a trip pauses only the offender; guard:t:10 lifts by itself when resolved) and §8 (the cause becomes a check). Escalation done: cause = #10's $1.68 was measured against the flat $0.20 done-ticket norm; #1126 r7 (f65d91a32) replaced it with per-kind norms (FlowGuard::costNorm/ticketOver, seed from TaskCall::KINDS); check = FlowGuard::remeasureOne (sweep lifts a ticket-cost pause once its calls are within 2x the kind-norm sum), tested by tools/guard-tests/test_kind_norms.php, same cause and lift as #367 (move 10574) and #372. No kind's norm is named wrong. No file changes. The lift is the sweep's, not this call's: I could not read live from this repo, so the Project Manager confirms guard:t:10 is cleared in #10's History when the sweep records it; if #10 is still over, the sweep's own note names the kind.",
     "role": "PM task call"
    },
    "n": 10750,
@@ -2410,7 +2399,7 @@
    "id": 1215,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1215-261212194805: done \u00b7 answered \"already set\": #1126 r7 per-kind norms, checked by test_kind_norms.php, with guard:t:367 lifted at move 10574. (cost $0.09) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018336950",
+    "body": "Task call 1215-261212194805: done · answered \"already set\": #1126 r7 per-kind norms, checked by test_kind_norms.php, with guard:t:367 lifted at move 10574. (cost $0.09) (limit seven_day allowed_warning 91%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49018336950",
     "role": "PM task call"
    },
    "n": 10752,
@@ -2433,7 +2422,7 @@
    "id": 1226,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1226-261212194842: done \u00b7 Recorded the Tier 2 answer on #1226: the cause was the flat $0.20 norm, replaced by #1126 r7, and the check is FlowGuard::remeasureOne. I couldn't confirm from this repo that #10's pause is lifted. (cost $0.13) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018401175",
+    "body": "Task call 1226-261212194842: done · Recorded the Tier 2 answer on #1226: the cause was the flat $0.20 norm, replaced by #1126 r7, and the check is FlowGuard::remeasureOne. I couldn't confirm from this repo that #10's pause is lifted. (cost $0.13) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49018401175",
     "role": "PM task call"
    },
    "n": 10754,
@@ -2477,7 +2466,7 @@
    "id": 1213,
    "record": {
     "kind": "files",
-    "body": "build/app/lib/FlowGuard.php (ticketOver counts since stage_at / last 'Guard rail lifted'; remeasureOne adds 'Escalation done: \u2026' on offender and cause); tools/guard-tests/test_ticket_cost_since_1213.php (new); test_kind_norms.php and test_guard_sweep_r8.php count only 'Guard rail lifted on' records. Not committed: nothing sent.",
+    "body": "build/app/lib/FlowGuard.php (ticketOver counts since stage_at / last 'Guard rail lifted'; remeasureOne adds 'Escalation done: …' on offender and cause); tools/guard-tests/test_ticket_cost_since_1213.php (new); test_kind_norms.php and test_guard_sweep_r8.php count only 'Guard rail lifted on' records. Not committed: nothing sent.",
     "role": "PM task call"
    },
    "n": 10758,
@@ -2539,7 +2528,7 @@
    "id": 1213,
    "record": {
     "kind": "end",
-    "body": "RESULT: fail \u2014 send refused: FlowGuard.php ticketOver claimed by call 1201-261212194802 (guard-cost-norm-1201.zip); no PR, no zip.",
+    "body": "RESULT: fail — send refused: FlowGuard.php ticketOver claimed by call 1201-261212194802 (guard-cost-norm-1201.zip); no PR, no zip.",
     "role": "PM task call",
     "cost_usd": 2.5
    },
@@ -2550,7 +2539,7 @@
    "session": "PM task call (1227-261212195013)",
    "id": 1227,
    "scope": "app/lib/FlowGuard.php",
-   "build_brief": "Live mirror: FlowGuard (r7) trips guard:t:13 when ticketOver() sums #13's calls over NORM_DAYS (.45: its plan, apply of spread-hourly-13.zip, two failed verifies and a verify) above 2x the sum of the kinds' measured medians. Cause to confirm: same as #1200's (record on that ticket): an apply is dear by the size of its build, but its norm is the median of small done calls, and failed/escalated verifies of one release count again in the total; the live trip reason (ticketWhy) shows the norms sum. The live DB read is left to the verify call.\n- FlowGuard.php::ticketCost: add a floor: a call's norm is never below its TaskCall::KINDS seed's share, and a ticket's limit is x * max(sum of kind norms, the median ticketNorm of done tickets), so a normal multi-call release cannot look 2x over.\n- FlowGuard.php::ticketOver: count only outcomes since the ticket's last lifted pause (guard:t:<id> lift record) so old calls do not re-trip a lifted guard; pass that to ticketCost.\n- FlowGuard.php::remeasure: re-run ticketOver with the same measure and lift #13's pause when no longer over (existing sweep path offers its next call).\n- FlowGuard.php::ticketWhy: name the call kinds and the norm used, so the record shows the cause.\nTest (apply session adds tools/guard-tests/test_cost_floor.php beside test_kind_norms.php): #13's shape (plan+apply+3 verifies totalling .45 against small measured medians) stays within the limit and an existing pause lifts; a true outlier (6 on one verify) still trips. Follow-up: a per-build-size norm for apply (0183 \u00a75), left to #1126's list.",
+   "build_brief": "Live mirror: FlowGuard (r7) trips guard:t:13 when ticketOver() sums #13's calls over NORM_DAYS (.45: its plan, apply of spread-hourly-13.zip, two failed verifies and a verify) above 2x the sum of the kinds' measured medians. Cause to confirm: same as #1200's (record on that ticket): an apply is dear by the size of its build, but its norm is the median of small done calls, and failed/escalated verifies of one release count again in the total; the live trip reason (ticketWhy) shows the norms sum. The live DB read is left to the verify call.\n- FlowGuard.php::ticketCost: add a floor: a call's norm is never below its TaskCall::KINDS seed's share, and a ticket's limit is x * max(sum of kind norms, the median ticketNorm of done tickets), so a normal multi-call release cannot look 2x over.\n- FlowGuard.php::ticketOver: count only outcomes since the ticket's last lifted pause (guard:t:<id> lift record) so old calls do not re-trip a lifted guard; pass that to ticketCost.\n- FlowGuard.php::remeasure: re-run ticketOver with the same measure and lift #13's pause when no longer over (existing sweep path offers its next call).\n- FlowGuard.php::ticketWhy: name the call kinds and the norm used, so the record shows the cause.\nTest (apply session adds tools/guard-tests/test_cost_floor.php beside test_kind_norms.php): #13's shape (plan+apply+3 verifies totalling .45 against small measured medians) stays within the limit and an existing pause lifts; a true outlier (6 on one verify) still trips. Follow-up: a per-build-size norm for apply (0183 §5), left to #1126's list.",
    "n": 10765,
    "at": "2026-12-12T19:51:35Z"
   },
@@ -2710,7 +2699,7 @@
    "session": "PM task call (1211-261212195010)",
    "id": 1211,
    "scope": "app/lib/FlowGuard.php",
-   "build_brief": "Already live (#1126 r7/r8, #589): ticketOver/ticketCost judge a ticket's calls against 2x the sum of its kinds' norms; remeasureOne lifts only pauses whose why starts 'its calls together cost'. Gap: a guard:t:1200 pause from onOutcome's single-call branch ('a X call cost $.., more than 2x its kind's norm') is never re-measured, so sweep never lifts it and #1200's verify call stays paused.\napp/lib/FlowGuard.php::remeasureOne \u2014 also accept single-call whys: parse '(call <id>)', find it in outcomes(), compare its cost to x * median of the kind's OTHER done calls (costNorm fallback); lift via the same lift/record/onReady path when no longer over.\napp/lib/FlowGuard.php::onOutcome \u2014 extract the single-call comparison into a pure helper callOver, used by onOutcome and remeasureOne so trip and lift agree.\napp/lib/FlowGuard.php::remeasure \u2014 contract unchanged; sweep already calls it and offers the next call.\nFollow-up (out of scope): a recorded check that a flat norm never judges a multi-release ticket (0183 \u00a78).\nTests: the apply session adds cases to tools/guard-tests/test_guard_sweep_r8.php (single-call pause lifted when norm moved; stays when still over; ticket-total pause unchanged). Live: FlowGuard::sweep lifts guard:t:1200 and #1200's verify call starts.",
+   "build_brief": "Already live (#1126 r7/r8, #589): ticketOver/ticketCost judge a ticket's calls against 2x the sum of its kinds' norms; remeasureOne lifts only pauses whose why starts 'its calls together cost'. Gap: a guard:t:1200 pause from onOutcome's single-call branch ('a X call cost $.., more than 2x its kind's norm') is never re-measured, so sweep never lifts it and #1200's verify call stays paused.\napp/lib/FlowGuard.php::remeasureOne — also accept single-call whys: parse '(call <id>)', find it in outcomes(), compare its cost to x * median of the kind's OTHER done calls (costNorm fallback); lift via the same lift/record/onReady path when no longer over.\napp/lib/FlowGuard.php::onOutcome — extract the single-call comparison into a pure helper callOver, used by onOutcome and remeasureOne so trip and lift agree.\napp/lib/FlowGuard.php::remeasure — contract unchanged; sweep already calls it and offers the next call.\nFollow-up (out of scope): a recorded check that a flat norm never judges a multi-release ticket (0183 §8).\nTests: the apply session adds cases to tools/guard-tests/test_guard_sweep_r8.php (single-call pause lifted when norm moved; stays when still over; ticket-total pause unchanged). Live: FlowGuard::sweep lifts guard:t:1200 and #1200's verify call starts.",
    "n": 10780,
    "at": "2026-12-12T19:52:14Z"
   },
@@ -2719,7 +2708,7 @@
    "id": 1227,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1227-261212195013: done \u00b7 scope app/lib/FlowGuard.php and a build brief are recorded on #1227 (cost floor in ticketCost, ticketOver counting only calls since the last lifted pause, remeasure lifting #13's pause, clearer ticketWhy) (cost $0.19) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018556335",
+    "body": "Task call 1227-261212195013: done · scope app/lib/FlowGuard.php and a build brief are recorded on #1227 (cost floor in ticketCost, ticketOver counting only calls since the last lifted pause, remeasure lifting #13's pause, clearer ticketWhy) (cost $0.19) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49018556335",
     "role": "PM task call"
    },
    "n": 10781,
@@ -2775,7 +2764,7 @@
    "id": 1215,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1215-261212195011: done \u00b7 scope app/lib/FlowGuard.php and brief recorded on #1215; the cause is already fixed by #1126 r7 and guard:t:367 is lifted, so no code change is needed. (cost $0.10) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018551526",
+    "body": "Task call 1215-261212195011: done · scope app/lib/FlowGuard.php and brief recorded on #1215; the cause is already fixed by #1126 r7 and guard:t:367 is lifted, so no code change is needed. (cost $0.10) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49018551526",
     "role": "PM task call"
    },
    "n": 10786,
@@ -2832,7 +2821,7 @@
    "id": 1211,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1211-261212195010: done \u00b7 scope app/lib/FlowGuard.php and build brief recorded on #1211 (single-call pauses re-measured so sweep lifts guard:t:1200) (cost $0.17) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018551040",
+    "body": "Task call 1211-261212195010: done · scope app/lib/FlowGuard.php and build brief recorded on #1211 (single-call pauses re-measured so sweep lifts guard:t:1200) (cost $0.17) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49018551040",
     "role": "PM task call"
    },
    "n": 10791,
@@ -2843,7 +2832,7 @@
    "id": 1226,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1226-261212195013: done \u00b7 scope app/lib/FlowGuard.php (read only) and the build brief are set on #1226. The cause, #10's $1.68 measured against the flat $0.20 norm, was already fixed by #1126 r7, so the apply session confirms #10's pause is lifted and records \"Escalation done\". (cost $0.13) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018554034",
+    "body": "Task call 1226-261212195013: done · scope app/lib/FlowGuard.php (read only) and the build brief are set on #1226. The cause, #10's $1.68 measured against the flat $0.20 norm, was already fixed by #1126 r7, so the apply session confirms #10's pause is lifted and records \"Escalation done\". (cost $0.13) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49018554034",
     "role": "PM task call"
    },
    "n": 10792,
@@ -2854,7 +2843,7 @@
    "id": 367,
    "record": {
     "kind": "outcome",
-    "body": "Task call 367-261212194807: failed \u00b7 nightly full pass last ran 11 h ago but its \"never finished\" alarm is still tripped; the clean run isn't shown yet, and the collation check passes on source only. (cost $0.13) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018341333",
+    "body": "Task call 367-261212194807: failed · nightly full pass last ran 11 h ago but its \"never finished\" alarm is still tripped; the clean run isn't shown yet, and the collation check passes on source only. (cost $0.13) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49018341333",
     "role": "PM task call"
    },
    "n": 10793,
@@ -2865,7 +2854,7 @@
    "id": 372,
    "record": {
     "kind": "outcome",
-    "body": "Task call 372-261212194807: failed \u00b7 migration and index use pass in the test, but live still has a Dec 12 \"nightly full pass: its run never finished\" alarm after the release went live. (cost $0.14) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018341236",
+    "body": "Task call 372-261212194807: failed · migration and index use pass in the test, but live still has a Dec 12 \"nightly full pass: its run never finished\" alarm after the release went live. (cost $0.14) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49018341236",
     "role": "PM task call"
    },
    "n": 10794,
@@ -2876,7 +2865,7 @@
    "id": 1201,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1201-261212194802: done \u00b7 the cause is fixed in FlowGuard and the tests pass; release guard-cost-norm-1201.zip sent, PR #2331 not merged yet (left for land.py) (cost $0.95) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 guard-cost-norm-1201.zip reached releases/inbox on main (09bedf751) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018331649",
+    "body": "Task call 1201-261212194802: done · the cause is fixed in FlowGuard and the tests pass; release guard-cost-norm-1201.zip sent, PR #2331 not merged yet (left for land.py) (cost $0.95) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · guard-cost-norm-1201.zip reached releases/inbox on main (09bedf751) · run: https://github.com/degraffics/traversence/actions/runs/49018331649",
     "role": "PM task call"
    },
    "n": 10795,
@@ -3027,7 +3016,7 @@
    "id": 1226,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1226-261212195510: asked \u00b7 #1226 needs no site or tooling file change, because the per-kind norm fix is already live and tested. Can the Project Manager close it by recording \"Escalation done: ...\" and confirming guard:t:10 is lifted, instead of drafting code? (cost $0.10) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49019046436",
+    "body": "Task call 1226-261212195510: asked · #1226 needs no site or tooling file change, because the per-kind norm fix is already live and tested. Can the Project Manager close it by recording \"Escalation done: ...\" and confirming guard:t:10 is lifted, instead of drafting code? (cost $0.10) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49019046436",
     "role": "PM task call"
    },
    "n": 10809,
@@ -3038,7 +3027,7 @@
    "id": 1215,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1215-261212195509: done \u00b7 scope app/lib/FlowGuard.php and build brief recorded on #1215 (cause already fixed by #1126 r7; no new code or test). (cost $0.10) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49019044365",
+    "body": "Task call 1215-261212195509: done · scope app/lib/FlowGuard.php and build brief recorded on #1215 (cause already fixed by #1126 r7; no new code or test). (cost $0.10) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49019044365",
     "role": "PM task call"
    },
    "n": 10810,
@@ -3049,7 +3038,7 @@
    "id": 1211,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1211-261212195509: done \u00b7 scope app/lib/FlowGuard.php and build brief recorded on #1211 (remeasureOne to lift older-wording ticket-cost pauses so #1200's verify call starts) (cost $0.16) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49019042703",
+    "body": "Task call 1211-261212195509: done · scope app/lib/FlowGuard.php and build brief recorded on #1211 (remeasureOne to lift older-wording ticket-cost pauses so #1200's verify call starts) (cost $0.16) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49019042703",
     "role": "PM task call"
    },
    "n": 10811,
@@ -3105,7 +3094,7 @@
    "id": 1226,
    "record": {
     "kind": "decision",
-    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: already set: decisions/0183 \u00a75 (a call costing over 2x its kind's measured norm pauses only the offender and opens a ticket for the cause) and \u00a77 (the escalation role records 'Escalation done: ...'); the cause, #10's $1.68 judged against the flat $0.20 norm, is fixed by #1126 r7/r8 in app/lib/FlowGuard.php (costNorm, ticketOver per-kind norms; remeasureOne at line 98 lifts a ticket-cost pause that no longer trips) and checked by tools/guard-tests/test_kind_norms.php. Yes: close without drafting code. Record 'Escalation done: cause = flat $0.20 norm vs #10's kind norm, fixed by #1126 r7/r8, checked by test_kind_norms.php; guard:t:10 lifted by FlowGuard::remeasureOne' on #1226. R5 link already set (Jason 2026-12-10, #628 move 1990 (3)). I changed no file and did not move the stage (R0); the Project Manager confirms the lift on the live guard record.",
+    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: already set: decisions/0183 §5 (a call costing over 2x its kind's measured norm pauses only the offender and opens a ticket for the cause) and §7 (the escalation role records 'Escalation done: ...'); the cause, #10's $1.68 judged against the flat $0.20 norm, is fixed by #1126 r7/r8 in app/lib/FlowGuard.php (costNorm, ticketOver per-kind norms; remeasureOne at line 98 lifts a ticket-cost pause that no longer trips) and checked by tools/guard-tests/test_kind_norms.php. Yes: close without drafting code. Record 'Escalation done: cause = flat $0.20 norm vs #10's kind norm, fixed by #1126 r7/r8, checked by test_kind_norms.php; guard:t:10 lifted by FlowGuard::remeasureOne' on #1226. R5 link already set (Jason 2026-12-10, #628 move 1990 (3)). I changed no file and did not move the stage (R0); the Project Manager confirms the lift on the live guard record.",
     "role": "PM task call"
    },
    "n": 10816,
@@ -3139,7 +3128,7 @@
    "id": 367,
    "record": {
     "kind": "outcome",
-    "body": "Task call 367-261212195346: failed \u00b7 nightly pass and alarm clearing not yet shown (no run since release 564 went Live; next due 2:13 am); collation source check passes. (cost $0.16) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49018909485",
+    "body": "Task call 367-261212195346: failed · nightly pass and alarm clearing not yet shown (no run since release 564 went Live; next due 2:13 am); collation source check passes. (cost $0.16) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49018909485",
     "role": "PM task call"
    },
    "n": 10819,
@@ -3150,7 +3139,7 @@
    "id": 1226,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1226-261212195720: done \u00b7 Answered yes on #1226: close it with \"Escalation done\", citing the fix already live (#1126 r7/r8, FlowGuard.php, test_kind_norms.php), and no file changes. (cost $0.11) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49019257466",
+    "body": "Task call 1226-261212195720: done · Answered yes on #1226: close it with \"Escalation done\", citing the fix already live (#1126 r7/r8, FlowGuard.php, test_kind_norms.php), and no file changes. (cost $0.11) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49019257466",
     "role": "PM task call"
    },
    "n": 10820,
@@ -3161,7 +3150,7 @@
    "id": 1126,
    "record": {
     "kind": "outcome",
-    "body": "Escalation: r9 (escalation-runs-1126.zip, release #591, PR #2328) live ~19:36 UTC under move 10599. The drain freed the guard cause tickets; #1211's lane call started 19:41 (run 49017540914), and #1200's call 19:59:40 (run 49019449920, critical). Done when met. Watch: the cause tickets were called about 25 times in 18 min (#1226 \u00d76, #1215 \u00d75, #1211 \u00d74), likely a re-offer loop; flagged to the CEO (session_01CXLi5hpqNJZse4MQtAsD3b).",
+    "body": "Escalation: r9 (escalation-runs-1126.zip, release #591, PR #2328) live ~19:36 UTC under move 10599. The drain freed the guard cause tickets; #1211's lane call started 19:41 (run 49017540914), and #1200's call 19:59:40 (run 49019449920, critical). Done when met. Watch: the cause tickets were called about 25 times in 18 min (#1226 ×6, #1215 ×5, #1211 ×4), likely a re-offer loop; flagged to the CEO (session_01CXLi5hpqNJZse4MQtAsD3b).",
     "role": "Escalation"
    },
    "n": 10821,
@@ -3225,7 +3214,7 @@
    "id": 1226,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1226-261212195913: done \u00b7 scope app/lib/FlowGuard.php and brief recorded on #1226 (fix already live via #1126 r7/r8; apply session confirms #10's pause is lifted). (cost $0.11) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49019433653",
+    "body": "Task call 1226-261212195913: done · scope app/lib/FlowGuard.php and brief recorded on #1226 (fix already live via #1126 r7/r8; apply session confirms #10's pause is lifted). (cost $0.11) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49019433653",
     "role": "PM task call"
    },
    "n": 10827,
@@ -3289,7 +3278,7 @@
    "id": 1215,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1215-261212200011: done \u00b7 scope app/lib/FlowGuard.php::ticketOver and build brief recorded on #1215; the cause is already fixed and covered by test_kind_norms.php. (cost $0.10) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49019535746",
+    "body": "Task call 1215-261212200011: done · scope app/lib/FlowGuard.php::ticketOver and build brief recorded on #1215; the cause is already fixed and covered by test_kind_norms.php. (cost $0.10) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49019535746",
     "role": "PM task call"
    },
    "n": 10833,
@@ -3361,7 +3350,7 @@
    "id": 1200,
    "record": {
     "kind": "result",
-    "body": "Live: r2 (#584, Live 2026-12-12 15:41Z, byte-checked) and r1 (#579). live-read/verify-scheduler-1280.txt: switch 'One scheduler call: on'; 'Every job runs from one cron line \u00b7 Ready 45 of 48'; 45 jobs 'Run by the one scheduler call' with recent last-ran (Lead scores 45 min ago, board watch just now, Files to file store just now). Not fully met: 8 not-ready jobs keep own cron lines (allowed by Done when); data_cleanup_tick 'not set up in cPanel, never ran'; staging_carry_tick 1151s over 300s kill timer; some 3 jobs still show (cron) lines (e.g. */18, */20, */24 staging). Exact cPanel cron-line count and job_setup _dispatch=run are not shown on pages (needs cPanel read / DB). No sandbox check for #1200. 24h no-miss watch moves to live audit.",
+    "body": "Live: r2 (#584, Live 2026-12-12 15:41Z, byte-checked) and r1 (#579). live-read/verify-scheduler-1280.txt: switch 'One scheduler call: on'; 'Every job runs from one cron line · Ready 45 of 48'; 45 jobs 'Run by the one scheduler call' with recent last-ran (Lead scores 45 min ago, board watch just now, Files to file store just now). Not fully met: 8 not-ready jobs keep own cron lines (allowed by Done when); data_cleanup_tick 'not set up in cPanel, never ran'; staging_carry_tick 1151s over 300s kill timer; some 3 jobs still show (cron) lines (e.g. */18, */20, */24 staging). Exact cPanel cron-line count and job_setup _dispatch=run are not shown on pages (needs cPanel read / DB). No sandbox check for #1200. 24h no-miss watch moves to live audit.",
     "role": "PM task call"
    },
    "n": 10840,
@@ -3384,7 +3373,7 @@
    "id": 367,
    "record": {
     "kind": "outcome",
-    "body": "Task call 367-261212195912: failed \u00b7 the collation check passes and the fix is live, but the nightly full pass hasn't shown a clean run and the alarm is still tripped. (cost $0.13) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49019433433",
+    "body": "Task call 367-261212195912: failed · the collation check passes and the fix is live, but the nightly full pass hasn't shown a clean run and the alarm is still tripped. (cost $0.13) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49019433433",
     "role": "PM task call"
    },
    "n": 10842,
@@ -3440,7 +3429,7 @@
    "id": 1200,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1200-261212195923: done \u00b7 the one scheduler call is on and live. 45 of 48 jobs run from it with recorded runs, Lead scores included. The cron-line count and `_dispatch = run` are not shown on any page. (cost $0.12) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49019449920",
+    "body": "Task call 1200-261212195923: done · the one scheduler call is on and live. 45 of 48 jobs run from it with recorded runs, Lead scores included. The cron-line count and `_dispatch = run` are not shown on any page. (cost $0.12) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49019449920",
     "role": "PM task call"
    },
    "n": 10847,
@@ -3451,7 +3440,7 @@
    "id": 1215,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1215-261212200232: failed \u00b7 the session said pass but named no zip on the ticket (queue.py release): nothing reached releases/inbox \u00b7 the fix (#1126 r7, `FlowGuard::ticketOver`) is on the live mirror and `test_kind_norms.php` passes; nothing to send, so no zip and no PR to merge. (cost $0.22) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49019791719",
+    "body": "Task call 1215-261212200232: failed · the session said pass but named no zip on the ticket (queue.py release): nothing reached releases/inbox · the fix (#1126 r7, `FlowGuard::ticketOver`) is on the live mirror and `test_kind_norms.php` passes; nothing to send, so no zip and no PR to merge. (cost $0.22) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49019791719",
     "role": "PM task call"
    },
    "n": 10848,
@@ -3515,7 +3504,7 @@
    "id": 1226,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1226-261212200509: done \u00b7 scope (app/lib/FlowGuard.php) and build brief recorded on #1226 via queue.py plan; no code change is expected, and the apply session confirms the lift. (cost $0.12) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49020061265",
+    "body": "Task call 1226-261212200509: done · scope (app/lib/FlowGuard.php) and build brief recorded on #1226 via queue.py plan; no code change is expected, and the apply session confirms the lift. (cost $0.12) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49020061265",
     "role": "PM task call"
    },
    "n": 10854,
@@ -3605,7 +3594,7 @@
    "id": 1226,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1226-261212200712: failed \u00b7 the session said pass but named no zip on the ticket (queue.py release): nothing reached releases/inbox \u00b7 cause named (flat $0.20 norm, replaced by #1126 r7/r8 per-kind norms); its check, remeasureOne, passes in test_kind_norms.php; no change, no zip, no PR; #10's lift is the sweep's to record (cost $0.49) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49020272244",
+    "body": "Task call 1226-261212200712: failed · the session said pass but named no zip on the ticket (queue.py release): nothing reached releases/inbox · cause named (flat $0.20 norm, replaced by #1126 r7/r8 per-kind norms); its check, remeasureOne, passes in test_kind_norms.php; no change, no zip, no PR; #10's lift is the sweep's to record (cost $0.49) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49020272244",
     "role": "PM task call"
    },
    "n": 10862,
@@ -3616,7 +3605,7 @@
    "id": 367,
    "record": {
     "kind": "outcome",
-    "body": "Task call 367-261212200424: failed \u00b7 Done when parts 1 and 2 are not shown: the nightly-pass alarm is still open after release 564; only the collation check is shown. (cost $0.13) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49019985626",
+    "body": "Task call 367-261212200424: failed · Done when parts 1 and 2 are not shown: the nightly-pass alarm is still open after release 564; only the collation check is shown. (cost $0.13) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49019985626",
     "role": "PM task call"
    },
    "n": 10863,
@@ -3688,7 +3677,7 @@
    "id": 367,
    "record": {
     "kind": "outcome",
-    "body": "Task call 367-261212201012: failed \u00b7 Alarm \"Staging: the nightly full pass: its run never finished\" is still open on live (verify-alarms-1280.txt:73). The scan fix (release 564) went live Dec 12 07:22 and no good run has cleared the alarm. The source collation check passes against the mirror, but its `--db` part couldn't run here (the (cost $0.12) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49020581498",
+    "body": "Task call 367-261212201012: failed · Alarm \"Staging: the nightly full pass: its run never finished\" is still open on live (verify-alarms-1280.txt:73). The scan fix (release 564) went live Dec 12 07:22 and no good run has cleared the alarm. The source collation check passes against the mirror, but its `--db` part couldn't run here (the (cost $0.12) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49020581498",
     "role": "PM task call"
    },
    "n": 10870,
@@ -3748,7 +3737,7 @@
    "id": 367,
    "record": {
     "kind": "outcome",
-    "body": "Task call 367-261212201614: failed \u00b7 the collation check and both releases are live, but the nightly full pass still shows its \"run never finished\" trip, so a clean run and the alarm clear are not shown. (cost $0.16) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49021202005",
+    "body": "Task call 367-261212201614: failed · the collation check and both releases are live, but the nightly full pass still shows its \"run never finished\" trip, so a clean run and the alarm clear are not shown. (cost $0.16) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49021202005",
     "role": "PM task call"
    },
    "n": 10876,
@@ -3812,7 +3801,7 @@
    "id": 1240,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1240-261212202508: done \u00b7 scope (app/lib/TaskCall.php, app/lib/FlowGuard.php) and build brief recorded on #1240; cause: #367's verify \"not shown, needs next nightly run\" became a failure, then a rework, then a loop. (cost $0.22) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49022105779",
+    "body": "Task call 1240-261212202508: done · scope (app/lib/TaskCall.php, app/lib/FlowGuard.php) and build brief recorded on #1240; cause: #367's verify \"not shown, needs next nightly run\" became a failure, then a rework, then a loop. (cost $0.22) (limit seven_day allowed_warning 92%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49022105779",
     "role": "PM task call"
    },
    "n": 10882,
@@ -3854,14 +3843,14 @@
   {
    "session": "PM task call (1233-261212204005)",
    "id": 1233,
-   "goal": "Keep #1126's paused work (the operating model's flow build, release r5) running without a runaway cost: find why one apply call cost $1.92, over 2\u00d7 its kind's norm, and resolve it so the guard rail's pause (decisions/0183 \u00a75) lifts. Serves the operating model of decisions/0183 \u00a75 and R6's cost guard; indirect link to the Launch Checklist (R5), stated.",
+   "goal": "Keep #1126's paused work (the operating model's flow build, release r5) running without a runaway cost: find why one apply call cost $1.92, over 2× its kind's norm, and resolve it so the guard rail's pause (decisions/0183 §5) lifts. Serves the operating model of decisions/0183 §5 and R6's cost guard; indirect link to the Launch Checklist (R5), stated.",
    "n": 10886,
    "at": "2026-12-12T20:41:36Z"
   },
   {
    "session": "PM task call (1233-261212204005)",
    "id": 1233,
-   "done_when": "The cause is written on #1233 (the call 1126-261212192742 built r5 but was refused at send.py by TaskCall.php's claim held by #1126 r9 until 23:29 UTC, so $1.92 bought no release) and fixed or recorded as a check (0183 \u00a78); FlowGuard::sweep then lifts guard:t:1126 ('Guard rail lifted' on #1126) and the apply call runs again.",
+   "done_when": "The cause is written on #1233 (the call 1126-261212192742 built r5 but was refused at send.py by TaskCall.php's claim held by #1126 r9 until 23:29 UTC, so $1.92 bought no release) and fixed or recorded as a check (0183 §8); FlowGuard::sweep then lifts guard:t:1126 ('Guard rail lifted' on #1126) and the apply call runs again.",
    "n": 10887,
    "at": "2026-12-12T20:41:37Z"
   },
@@ -3892,7 +3881,7 @@
    "id": 1233,
    "record": {
     "kind": "result",
-    "body": "ADR check: 0183 \u00a75 (trip on a call over 2\u00d7 its kind's measured norm, pause only the offender), \u00a77 (escalation done), \u00a78 (learning), 0182 \u00a72.4, 0180. Evidence: queue-moves 10619-10626: call 1126-261212192742 built r5-flow-1126.zip, refused by send.py (TaskCall.php claimed by #1126 r9 until 23:29Z), $1.92 with no release; FlowGuard::costNorm floors by seed. Gate fields filled; likely cause: a wasted build on a held file. Suggest a change to 0183 \u00a76: a call checks its files' claims before building.",
+    "body": "ADR check: 0183 §5 (trip on a call over 2× its kind's measured norm, pause only the offender), §7 (escalation done), §8 (learning), 0182 §2.4, 0180. Evidence: queue-moves 10619-10626: call 1126-261212192742 built r5-flow-1126.zip, refused by send.py (TaskCall.php claimed by #1126 r9 until 23:29Z), $1.92 with no release; FlowGuard::costNorm floors by seed. Gate fields filled; likely cause: a wasted build on a held file. Suggest a change to 0183 §6: a call checks its files' claims before building.",
     "role": "PM task call"
    },
    "n": 10890,
@@ -3915,7 +3904,7 @@
    "id": 1233,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1233-261212204005: done \u00b7 gate filled on #1233: goal, Done when and decisions 0180, 0182, 0183; the cause is the apply call's r5 build refused at send because #1126 r9 holds `TaskCall.php`. (cost $0.14) (limit seven_day allowed_warning 93%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49023620585",
+    "body": "Task call 1233-261212204005: done · gate filled on #1233: goal, Done when and decisions 0180, 0182, 0183; the cause is the apply call's r5 build refused at send because #1126 r9 holds `TaskCall.php`. (cost $0.14) (limit seven_day allowed_warning 93%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49023620585",
     "role": "PM task call"
    },
    "n": 10892,
@@ -3958,7 +3947,7 @@
    "session": "PM task call (1233-261212204511)",
    "id": 1233,
    "scope": "tools/page-audit/checkout.py, tools/page-audit/zipcheck.py, tools/page-audit/test_checkout.py",
-   "build_brief": "Cause: call 1126-261212192742 built r5 (.92), then send.py refused it: the claim on its files was held by session '#1126 r9', which is the same ticket but not named like a call, so checkout.clashes/zipcheck (call_ticket matches only '<id>-<12 digits>') read it as another's; TaskCall::held() already treats a claim whose why starts '#<id> ' as own at start, so the two checks disagree. Tools-only fix, no site file (the site's held() is right).\ncheckout.py::call_ticket: also read a session named '#<id> \u2026' (e.g. '#1126 r9') as that ticket's.\ncheckout.py::clashes: a claim whose 'why' starts '#<id> ' of the caller's ticket is the ticket's own, as held() does.\nzipcheck.py (line ~267 same-ticket compare): use the same reading so the zip check and check-out agree.\nTest: test_checkout.py adds a case: call '1126-261212192742' vs a claim by session '#1126 r9' on the same path is no clash; a '#1127 r1' claim still clashes; run test_checkout.py and test_checkout_hooks.py. Follow-up: the cost is already machinery's (r15 not counted); FlowGuard counting a send-blocked call's cost toward guard:t is left out, recorded as a check (0183 \u00a78) once this lands.",
+   "build_brief": "Cause: call 1126-261212192742 built r5 (.92), then send.py refused it: the claim on its files was held by session '#1126 r9', which is the same ticket but not named like a call, so checkout.clashes/zipcheck (call_ticket matches only '<id>-<12 digits>') read it as another's; TaskCall::held() already treats a claim whose why starts '#<id> ' as own at start, so the two checks disagree. Tools-only fix, no site file (the site's held() is right).\ncheckout.py::call_ticket: also read a session named '#<id> …' (e.g. '#1126 r9') as that ticket's.\ncheckout.py::clashes: a claim whose 'why' starts '#<id> ' of the caller's ticket is the ticket's own, as held() does.\nzipcheck.py (line ~267 same-ticket compare): use the same reading so the zip check and check-out agree.\nTest: test_checkout.py adds a case: call '1126-261212192742' vs a claim by session '#1126 r9' on the same path is no clash; a '#1127 r1' claim still clashes; run test_checkout.py and test_checkout_hooks.py. Follow-up: the cost is already machinery's (r15 not counted); FlowGuard counting a send-blocked call's cost toward guard:t is left out, recorded as a check (0183 §8) once this lands.",
    "n": 10896,
    "at": "2026-12-12T20:46:43Z"
   },
@@ -3990,7 +3979,7 @@
    "id": 1233,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1233-261212204511: done \u00b7 scope and brief recorded on #1233 (tools-only: checkout.py, zipcheck.py, test_checkout.py); the cause is that the same-ticket claim `#1126 r9` isn't recognised by check-out. (cost $0.19) (limit seven_day allowed_warning 93%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49024139897",
+    "body": "Task call 1233-261212204511: done · scope and brief recorded on #1233 (tools-only: checkout.py, zipcheck.py, test_checkout.py); the cause is that the same-ticket claim `#1126 r9` isn't recognised by check-out. (cost $0.19) (limit seven_day allowed_warning 93%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49024139897",
     "role": "PM task call"
    },
    "n": 10899,
@@ -4053,7 +4042,7 @@
    "id": 1222,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1222-261212204504: done \u00b7 guard-scope-norm-1222.zip sent: per-file cost norm and lift for paused calls (#237); tests pass; PR #2337 open, not yet merged (the job lands it) (cost $1.10) (limit seven_day allowed_warning 93%, resets 2026-12-16T01:00:00Z) \u00b7 guard-scope-norm-1222.zip reached releases/inbox on main (8c18adc23) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49024122723",
+    "body": "Task call 1222-261212204504: done · guard-scope-norm-1222.zip sent: per-file cost norm and lift for paused calls (#237); tests pass; PR #2337 open, not yet merged (the job lands it) (cost $1.10) (limit seven_day allowed_warning 93%, resets 2026-12-16T01:00:00Z) · guard-scope-norm-1222.zip reached releases/inbox on main (8c18adc23) · run: https://github.com/degraffics/traversence/actions/runs/49024122723",
     "role": "PM task call"
    },
    "n": 10905,
@@ -4117,7 +4106,7 @@
    "id": 1233,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1233-261212205028: done \u00b7 scope (tools/page-audit/checkout.py::call_ticket, test_checkout.py) and build brief recorded on #1233; tools-only, no site file (cost $0.11) (limit seven_day allowed_warning 93%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49024674444",
+    "body": "Task call 1233-261212205028: done · scope (tools/page-audit/checkout.py::call_ticket, test_checkout.py) and build brief recorded on #1233; tools-only, no site file (cost $0.11) (limit seven_day allowed_warning 93%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49024674444",
     "role": "PM task call"
    },
    "n": 10911,
@@ -4150,7 +4139,7 @@
    "id": 1233,
    "record": {
     "kind": "result",
-    "body": "Cause: call 1126-261212192742 built r5 but send.py was refused by the claim of session '#1126 r9' on TaskCall.php (till 23:29 UTC); checkout.call_ticket read only 'PM task call (<id>-\u2026)'/'<id>-\u2026', so its own ticket's '#1126 r9' claim blocked it and $1.92 bought no release. Fix: call_ticket also reads '#<id> \u2026' (as TaskCall::held()), so clashes() skips its own ticket's claim. apply_draft.py applied 2 blocks; new test test_hash_session_is_its_tickets_own in test_checkout.py; test_checkout 19 passed, test_zipcheck_* 14 passed. Commit 5c19e9419 on pm-task-1233-261212205408.",
+    "body": "Cause: call 1126-261212192742 built r5 but send.py was refused by the claim of session '#1126 r9' on TaskCall.php (till 23:29 UTC); checkout.call_ticket read only 'PM task call (<id>-…)'/'<id>-…', so its own ticket's '#1126 r9' claim blocked it and $1.92 bought no release. Fix: call_ticket also reads '#<id> …' (as TaskCall::held()), so clashes() skips its own ticket's claim. apply_draft.py applied 2 blocks; new test test_hash_session_is_its_tickets_own in test_checkout.py; test_checkout 19 passed, test_zipcheck_* 14 passed. Commit 5c19e9419 on pm-task-1233-261212205408.",
     "role": "PM task call"
    },
    "n": 10914,
@@ -4173,7 +4162,7 @@
    "id": 1233,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1233-261212205408: done \u00b7 checkout.call_ticket now reads '#<id> \u2026' sessions as that ticket's own, so #1126's call isn't refused by its own claim; tests pass, committed 5c19e9419 on pm-task-1233-261212205408 (cost $0.31) (limit seven_day allowed_warning 93%, resets 2026-12-16T01:00:00Z) \u00b7 landed on main with no site release (5c19e9419a07bb6284635defa6c9ad2746609822) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49025043537",
+    "body": "Task call 1233-261212205408: done · checkout.call_ticket now reads '#<id> …' sessions as that ticket's own, so #1126's call isn't refused by its own claim; tests pass, committed 5c19e9419 on pm-task-1233-261212205408 (cost $0.31) (limit seven_day allowed_warning 93%, resets 2026-12-16T01:00:00Z) · landed on main with no site release (5c19e9419a07bb6284635defa6c9ad2746609822) · run: https://github.com/degraffics/traversence/actions/runs/49025043537",
     "role": "PM task call"
    },
    "n": 10916,
@@ -4218,7 +4207,7 @@
    "id": 237,
    "record": {
     "kind": "outcome",
-    "body": "Task call 237-261212205534: done \u00b7 the live mirror's stg-csp.php now returns 401 unless Staging::viewing() passes, before any Held write. Release #586 is live and byte-checked. (cost $0.10) (limit seven_day allowed_warning 93%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49025185714",
+    "body": "Task call 237-261212205534: done · the live mirror's stg-csp.php now returns 401 unless Staging::viewing() passes, before any Held write. Release #586 is live and byte-checked. (cost $0.10) (limit seven_day allowed_warning 93%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49025185714",
     "role": "PM task call"
    },
    "n": 10920,
@@ -4262,7 +4251,7 @@
    "id": 1240,
    "record": {
     "kind": "end",
-    "body": "RESULT: fail \u2014 draft-1240 stale against live TaskCall.php (1288c7c3b9c794dc); needs a redraft on the live copy. Nothing sent, no claims taken.",
+    "body": "RESULT: fail — draft-1240 stale against live TaskCall.php (1288c7c3b9c794dc); needs a redraft on the live copy. Nothing sent, no claims taken.",
     "role": "PM task call",
     "cost_usd": 0.6
    },
@@ -4274,7 +4263,7 @@
    "id": 1240,
    "record": {
     "kind": "outcome",
-    "body": "Task call 1240-261212212504: failed \u00b7 apply_draft.py refused: draft-1240 is stale (TaskCall.php live 1288c7c3b9c794dc vs draft 529b548c6f344618); nothing written or sent, no PR. (cost $0.22) (limit seven_day allowed_warning 93%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49028171624",
+    "body": "Task call 1240-261212212504: failed · apply_draft.py refused: draft-1240 is stale (TaskCall.php live 1288c7c3b9c794dc vs draft 529b548c6f344618); nothing written or sent, no PR. (cost $0.22) (limit seven_day allowed_warning 93%, resets 2026-12-16T01:00:00Z) · run: https://github.com/degraffics/traversence/actions/runs/49028171624",
     "role": "PM task call"
    },
    "n": 10925,
@@ -4290,7 +4279,34 @@
    },
    "n": 10926,
    "at": "2026-12-13T01:24:16Z"
+  },
+  {
+   "session": "ceo",
+   "id": 1126,
+   "flow_switch": "open",
+   "set": [
+    10,
+    13,
+    47,
+    51,
+    222,
+    224,
+    237,
+    367,
+    370,
+    372,
+    373,
+    374,
+    379,
+    698,
+    708,
+    1126,
+    1136,
+    1200
+   ],
+   "n": 10927,
+   "at": "2026-12-13T01:24:32Z"
   }
  ],
- "last_n": 10926
+ "last_n": 10927
 }
