@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T01:48:53.029Z",
+ "at": "2026-12-13T01:50:07.765Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -130,6 +130,14 @@
    "at_utc": "2026-12-10T23:24:27Z"
   },
   {
+   "id": 1032,
+   "what": "land.py commits and lands a zip that send.py wrote but nobody pushed (help plan G33)",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T17:35:02Z",
+   "at_utc": "2026-12-10T23:24:59Z"
+  },
+  {
    "id": 1199,
    "what": "Decision 0183, the operating model: the system map, the four stage gates, flow and money, guard rails, claims, escalation, learning and measures, written from Jason's rulings; and the ADR sweep marking every conflicting older rule 'Replaced by 0183'",
    "owner": "system · Project Manager",
@@ -250,6 +258,14 @@
    "at_utc": "2026-11-28T15:00:08Z"
   },
   {
+   "id": 86,
+   "what": "Get Local's filter at around 10,000 rows (C.7)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T19:50:02Z",
+   "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
    "id": 87,
    "what": "The site's stylesheet built once with the tailwindcss CLI, in place of the Play CDN",
    "owner": "system · System Architect",
@@ -278,6 +294,14 @@
    "what": "Every find and listing in its real area: duplicate areas merged with Undo (W15, 0170)",
    "owner": "system · System Architect",
    "tier": 4,
+   "offered_utc": "2026-12-11T19:50:02Z",
+   "at_utc": "2026-12-10T08:26:36Z"
+  },
+  {
+   "id": 691,
+   "what": "Laws read from their official sources, so Colorado and Utah open on team-reviewed records",
+   "owner": "system · System Architect",
+   "tier": 3,
    "offered_utc": "2026-12-11T19:50:02Z",
    "at_utc": "2026-12-10T08:26:36Z"
   },
@@ -1366,7 +1390,7 @@
    "owner": "system · System Architect",
    "release": "loads-receipt-11.zip",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "OpenLoads::batch: init $touched before the loop; add rows fold() merged go to skipped; listed rows (same/covered) still stage (R11) but count only in listed, so staged=(staged+auto_imported)-listed floored 0; rows sent minus those stage() took (incl. its already_known list) go to skipped, so received = listed+closed+staged+skipped. Reply keys and open_loads insert unchanged. geofabrikBatch: cap kept at seen. ControlLedger::counts: add a loads-receipt branch beside the W0 one when the answer has seen and staged: stored=listed, updated=closed, review=staged, refused=skipped, receipt=true; geofabrik {seen,kept}: stored=kept, refused=seen-kept. website/api/crawl/loads.php relays the answer, no change, so left out of scope. Draft answers: (1) yes, the apply session adds tools/control-board-tests/loads-receipt.php modelled on the W0 receipt test, asserting counts add up for 100 received/80 accounted. Follow-up: the over-2000-rows mismatch stays as is, a later ticket.",
    "session": "",
@@ -2512,16 +2536,18 @@
    "why": "The filter slows at that size",
    "source": "research/launch-plan-jan1-2026-11-26.md §4 C.7 · 0058 note 2026-11-19",
    "owner": "system · Project Manager",
-   "release": "get-local-10k-86.zip",
+   "release": "",
    "ticket": "work",
-   "stage": "implementation",
+   "stage": "building",
    "tier": null,
    "build_brief": "Get Local at ~10,000 rows. api/search_listings.php: the page's COUNT(*) and the facet queries (kinds, towns, up to 3 more scans of the same subquery) run once per request; cache the facet block per (q, place, has/open) for a short time and skip the loose-fallback recount when strict total is enough; keep per_page cap 100 and LIMIT/OFFSET; fetch only the page's ids then rows (already so). directory/index.php: Table view column filters (TF/TS, paintTable rows filter+sort) re-run over S.items on every keystroke: debounce the column-menu search (~150ms), build each column's value list/counts once per paint and not per open, and cap rows painted (Show more adds the next) so 10,000 loaded rows never render at once; Refine toggles/Sort refetch with the existing seq guard. New migration app/migrations/2026121001_directory_filter_indexes.php: guarded (information_schema, safe twice, no IF NOT EXISTS in ALTER) indexes for the columns the finder filters and sorts on (category_id, city, is_suppressed) on the listing source table; find its database first (DataMove::GROUPS). Test the apply session adds: a tools/search-tests/ script seeding 10,000 listings and asserting the API answers a filtered page in under 1s and the Table view paints the capped rows. Follow-up (not here): a map-pin query at 10,000 (MAX_PINS).",
-   "session": "PM task call (86-261213013028)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 86-261213013028 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5695,11 +5721,13 @@
    "stage": "building",
    "tier": 3,
    "build_brief": "New app/lib/LawSources.php: read federal law via GovInfo (USCODE/CFR), eCFR and Federal Register APIs, and state law (AZ, NM, CO, UT) from official state sites; polite and cached (R38); stores citation, official URL, text hash and fetch date. Jurisdictions.php: remove OPENED; regionOpen() then needs US and US-<st> status reviewed (J1b); addLaw() takes the source URL and hash; review() stays a person's step (attorney sign-off). admin/sections.php line ~445: drop the OPENED branch in the status text and show 'read from official source <date>'. Scheduler.php + new scripts/law_sources_tick.php: job that refreshes the sources and reopens a record to draft when the official text changed. Test the apply session adds: tools/ test for LawSources parsing (fixture responses), regionOpen without OPENED, and reopen on text change. Follow-ups outside scope: the migration for source columns (not on the mirror) and the attorney sign-off for US, AZ, NM, CO, UT (a person; gates open only once reviewed).",
-   "session": "PM task call (691-261213013024)",
+   "session": "",
    "returned": "",
-   "help": [],
+   "help": [
+    "Help request: task call 691-261213013024 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -10516,11 +10544,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #1032: land.py commits and lands a zip that send.py wrote but nobody pushed (help plan G33)\nWhy: An apply's zip was written by send.py but never reached main, so the release never started (#711 in intake r4). Fix in tools/pm-task/land.py: commit and push the zip and its delivery record, then land as today. (source: releases/help-plan.json G33; handoffs/help-intake-2026-12-10-r4.md)\nGoal: Agents complete their own tickets without false failures (Jason's ruling 3 and direction of 2026-12-10, moves 1990, 4235)\nDone when: An apply whose zip is only in the working tree ends with the zip in main's releases/inbox, or posts failed with the reason\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (1032-261213013517)",
-   "returned": "Returned to the queue Dec 13, 01:32 UTC: PM task call (1032-261213012526) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:49 UTC: PM task call (1032-261213013517) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12348,8 +12376,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1214-261213013512)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:49 UTC: PM task call (1214-261213013512) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -12447,15 +12475,15 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1220-261213013513)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:49 UTC: PM task call (1220-261213013513) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: Done when, a decision attached (or \"No decision applies\")",
+   "hold": "Still missing: Done when",
    "design_due": [],
    "offered_utc": "",
    "late": false
@@ -13033,6 +13061,35 @@
    ],
    "offered_utc": "",
    "late": false
+  },
+  {
+   "id": 1255,
+   "at_utc": "2026-12-13T01:49:48Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: #200 past its Confirm time",
+   "what": "Guard rail: #200 past its Confirm time",
+   "was": "task",
+   "why": "Tripped on #200: Urgent at Confirm for 7 min of work (Delayed and Escalated time apart), past its expected 6.8 min (the measured norm, note of 2026-12-12 items 2, 5). Nothing is paused (a slow ticket is never held: 0183 §1.3); find why it is slow and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7), or record the cause as a check (§8). This ticket is the record of th",
+   "source": "The system: a guard rail (guard:s:200:confirmation, decisions/0183 §5)",
+   "owner": "",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "late": false
   }
  ],
  "corrections": {
@@ -13440,8 +13497,50 @@
    }
   ],
   "untyped": {
-   "count": 503,
+   "count": 510,
    "last_day": [
+    {
+     "record": 19882,
+     "ticket": 86,
+     "kind": "incident",
+     "words": "0182: PM task call (86-261213013028) · task #86 · 2026-12-13 01:49 UTC · its check failed or it gave no verdict: stoppe…"
+    },
+    {
+     "record": 19880,
+     "ticket": 86,
+     "kind": "outcome",
+     "words": "Task call 86-261213013028: failed · stopped at its max turns with no RESULT line (cost $1.90) (limit seven_day allowed_…"
+    },
+    {
+     "record": 19878,
+     "ticket": 1032,
+     "kind": "incident",
+     "words": "R6: PM task call (1032-261213013517) · task #1032 · 2026-12-13 01:49 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 19865,
+     "ticket": 691,
+     "kind": "incident",
+     "words": "0182: PM task call (691-261213013024) · task #691 · 2026-12-13 01:49 UTC · its check failed or it gave no verdict: stop…"
+    },
+    {
+     "record": 19864,
+     "ticket": 691,
+     "kind": "outcome",
+     "words": "Task call 691-261213013024: failed · stopped at its max turns with no RESULT line (cost $2.08) (limit seven_day allowed…"
+    },
+    {
+     "record": 19859,
+     "ticket": 1220,
+     "kind": "incident",
+     "words": "R6: PM task call (1220-261213013513) · task #1220 · 2026-12-13 01:49 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 19855,
+     "ticket": 1214,
+     "kind": "incident",
+     "words": "R6: PM task call (1214-261213013512) · task #1214 · 2026-12-13 01:49 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 19845,
      "ticket": 1229,
@@ -13519,48 +13618,6 @@
      "ticket": 997,
      "kind": "decision",
      "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 19764,
-     "ticket": 107,
-     "kind": "incident",
-     "words": "0182: PM task call (107-261213013026) · task #107 · 2026-12-13 01:47 UTC · its check failed or it gave no verdict: the …"
-    },
-    {
-     "record": 19763,
-     "ticket": 107,
-     "kind": "outcome",
-     "words": "Task call 107-261213013026: failed · the load test is built and its test passes, but no staging run or numbers yet: sta…"
-    },
-    {
-     "record": 19761,
-     "ticket": 1250,
-     "kind": "incident",
-     "words": "R6: PM task call (1250-261213013328) · task #1250 · 2026-12-13 01:47 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 19757,
-     "ticket": 908,
-     "kind": "incident",
-     "words": "R6: PM task call (908-261213013251) · task #908 · 2026-12-13 01:47 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 19752,
-     "ticket": 1158,
-     "kind": "incident",
-     "words": "R6: PM task call (1158-261213013331) · task #1158 · 2026-12-13 01:47 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 19749,
-     "ticket": 1252,
-     "kind": "incident",
-     "words": "R6: PM task call (1252-261213013329) · task #1252 · 2026-12-13 01:47 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 19746,
-     "ticket": 710,
-     "kind": "incident",
-     "words": "0182: ticket #710 · task #710 · 2026-12-13 01:47 UTC · A fetched batch answer (Dec 13, 01:34 UTC) not applied: no files…"
     }
    ]
   },
@@ -13590,10 +13647,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 9454,
+   "agent": 9484,
    "escalation": 108,
    "substitution": 628,
-   "person": 324,
+   "person": 325,
    "governance": 146
   },
   "agent_share": 0.928,
@@ -13704,10 +13761,10 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 764,
+    "agent": 794,
     "escalation": 0,
     "substitution": 0,
-    "person": 1,
+    "person": 2,
     "governance": 0
    }
   ],
@@ -13778,7 +13835,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 92,
+    "agent": 93,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -13802,10 +13859,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 8829,
+    "agent": 8858,
     "escalation": 51,
     "substitution": 443,
-    "person": 160,
+    "person": 161,
     "governance": 86
    },
    {
@@ -14437,7 +14494,7 @@
    {
     "day": "2026-12-13",
     "role": "Guard rails",
-    "agent": 15,
+    "agent": 16,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -14446,10 +14503,10 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 747,
+    "agent": 776,
     "escalation": 0,
     "substitution": 0,
-    "person": 1,
+    "person": 2,
     "governance": 0
    }
   ],
