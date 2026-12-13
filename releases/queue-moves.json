@@ -9672,6 +9672,14 @@
    },
    "n": 11763,
    "at": "2026-12-13T02:24:06Z"
+  },
+  {
+   "session": "PM task call (752-261213022031)",
+   "id": 752,
+   "scope": "app/lib/Releases.php, app/lib/ReleaseKind.php",
+   "build_brief": "Rebuild withdrawn #372 (deliveries/releases-parallel.json) on the live Releases.php, then add the FAQ merge. Releases::movedOnLive and publish (l.1485 check): a file moved on live no longer blocks when it is app/ui/faq.md; instead a new Releases::mergeFaq(old live, release's old copy, release's new copy) three-way merges by question heading: entries the release added or edited are applied onto the live text, entries live added since are kept, a heading removed by either side or edited on both sides refuses loudly (anchors, decision 0057). publish writes the merged text and records its sha as the file's live sha so the byte check (ReleaseWatch::compare) matches. ReleaseKind::faq: a faq-only release stays valid when its base differs from live as long as every live question heading survives (it already checks headings). Other files keep the moved-on-live refusal. Parallel publish order across releases stays StagingPublish's; no change there. Not in scope (follow-up): zipcheck.py's faq in-flight wait (tools, only after this is live). Test the apply session adds: tools/releases-parallel-tests/faq_merge.php (two releases adding different entries both publish; same-heading edit refuses; removed heading refuses; merge twice is identical).",
+   "n": 11764,
+   "at": "2026-12-13T02:24:08Z"
   }
  ],
  "last_n": 11683
