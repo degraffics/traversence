@@ -4,17 +4,6 @@
    "session": "PM task call (372-261212194807)",
    "id": 372,
    "record": {
-    "kind": "result",
-    "body": "Migration tested twice: PASS, tools/staging-tests/collation.php --live (run vs mirror): 'migration run 1: unicode_ci', 'run 2 (a no-op) ... no error'; ensure() converts old table. Index used: PASS in test, EXPLAIN passTable stg_base uses PRIMARY every time (entities, entity_metadata, 20,000 rows, ~0.5s). Release 530 live 2026-12-11T15:17Z, byte-checked (live-read/ticket.json). Nightly full pass runs clean on live: FAIL/not shown clean: live-read/verify-alarms-1280.txt line 73 has a trip alarm 'Staging: the nightly full pass: its run never finished' dated Dec 12 2026 (after Live), and verify-scheduler shows the pass 'last ran 11 hours ago' with a Dec 2 failed alarm also still listed; staging_carry_tick 1151 s exceeds its 300 s kill timer. No sandbox check for #372.",
-    "role": "PM task call"
-   },
-   "n": 10789,
-   "at": "2026-12-12T19:52:41Z"
-  },
-  {
-   "session": "PM task call (372-261212194807)",
-   "id": 372,
-   "record": {
     "kind": "end",
     "body": "verify: fail, live nightly pass alarm 'never finished' Dec 12 after release",
     "role": "PM task call",
@@ -8752,7 +8741,18 @@
    },
    "n": 11593,
    "at": "2026-12-13T01:52:39Z"
+  },
+  {
+   "session": "PM task call (746-261213014034)",
+   "id": 746,
+   "record": {
+    "kind": "question",
+    "body": "No site file left to change: #746 is built and live (account-boundary.zip, live 2026-12-10): app/lib/AccountBoundary.php, CPanel.php (calls AccountBoundary::cpanel first), StrayFolders.php (read-only Fileman), test tools/hostfolders-tests/account-boundary.php. Touches no site file nor repo tooling. Project Manager to decide: confirm on the AFTER audit instead of drafting.",
+    "role": "PM task call"
+   },
+   "n": 11594,
+   "at": "2026-12-13T01:52:43Z"
   }
  ],
- "last_n": 11591
+ "last_n": 11594
 }
