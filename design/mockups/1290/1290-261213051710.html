@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#1290 Daily report alarm: states</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--line:#334155;--t:#f8fafc;--t2:#94a3b8;--g:#34d399;--gb:rgba(52,211,153,.15);--a:#fbbf24;--ab:rgba(251,191,36,.15);--r:#f87171;--rb:rgba(248,113,113,.15);--b:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;padding:1rem 1.5rem 3rem}
+h1{font-size:1.15rem;margin-bottom:.25rem}h2{font-size:.95rem;margin:1.25rem 0 .5rem;color:var(--t2);font-weight:600}
+p.sub{color:var(--t2);font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.9rem 1rem;margin-bottom:.6rem}
+.mark{outline:2px dashed var(--b);outline-offset:3px;position:relative}
+.lab{display:block;color:var(--b);font-size:.85rem;margin:.35rem 0 0;font-style:italic}
+.row{display:flex;gap:.75rem;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.name{font-weight:600;font-size:.95rem}.meta{color:var(--t2);font-size:.85rem}
+.pill{display:inline-flex;align-items:center;gap:.3rem;border-radius:99px;padding:.1rem .6rem;font-size:.85rem;font-weight:600}
+.pill.r{background:var(--rb);color:var(--r)}.pill.a{background:var(--ab);color:var(--a)}.pill.g{background:var(--gb);color:var(--g)}
+.pill svg{width:12px;height:12px}
+.cnt{display:flex;gap:.3rem;margin-top:.5rem;align-items:center;font-size:.9rem;color:var(--t2)}
+.dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--line)}.dot.on{background:var(--r);border-color:var(--r)}.dot.ok{background:var(--g);border-color:var(--g)}
+.acts{display:flex;gap:.4rem}.next{margin-top:.6rem;font-size:.9rem;background:var(--ab);border:1px solid var(--a);border-radius:.4rem;padding:.4rem .6rem;color:var(--t)}.ic{height:30px;min-width:30px;padding:0 .6rem;gap:.35rem;font-size:.85rem;color:var(--t);border-radius:1rem;border:1px solid var(--line);background:#334155;display:flex;align-items:center;justify-content:center}
+.ic svg{width:15px;height:15px;stroke:var(--t);fill:none;stroke-width:2}
+.tl{display:flex;gap:.3rem;margin-top:.6rem;flex-wrap:wrap}.tl span{font-size:.85rem;background:#0f172a;border:1px solid var(--line);border-radius:.3rem;padding:.1rem .45rem;color:var(--t2)}
+.tl span.ok{color:var(--g);border-color:var(--g)}.tl span.bad{color:var(--r);border-color:var(--r)}
+.empty{color:var(--t2);font-size:.85rem;text-align:center;padding:.6rem}
+@media(max-width:767px){body{padding:.75rem 0 2rem}h1,p.sub,h2,.lab{padding:0 .75rem}.card{border-radius:.5rem;margin-left:3px;margin-right:3px}.mark{outline-offset:1px}}
+</style></head><body>
+<h1>Alarms · /admin/config/control#alarms</h1>
+<p class="sub">Daily report is late (the report is meant to run every hour). Sample data. “Keeps coming back” = the alarm cleared and then was raised again.</p>
+
+<h2>1 · Failure: keeps coming back (raised 3 of 3 allowed today)</h2>
+<div class="card mark"><div class="row"><div><div class="name">Daily report is late</div><div class="meta">System · daily report job · last ran 06:00 MST, 5 hours late at 11:00 (should run every hour)</div></div>
+<span class="pill r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 4v10M12 19v.5"/></svg>Keeps coming back</span></div>
+<div class="cnt"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span> Raised today: 3 of 3 allowed</div>
+<div class="next"><b>Limit reached:</b> the system stops retrying and the ticket stays open for the Project Manager.</div>
+<div class="tl"><span class="bad">05:00 raised</span><span class="ok">05:40 cleared</span><span class="bad">08:00 raised</span><span class="ok">08:15 cleared</span><span class="bad">11:00 raised</span></div>
+<div class="row" style="margin-top:.6rem"><span class="meta">One Work-queue ticket #1290 (count updates, never one per time)</span><div class="acts"><span class="ic" title="Open ticket #1290"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>Open ticket</span></div></div>
+<span class="lab">Change: plain-words count against the limit, why it is stuck, what happens next</span></div>
+
+<h2>2 · Recovery: job ran on schedule, alarm cleared</h2>
+<div class="card mark"><div class="row"><div><div class="name">Daily report is late</div><div class="meta">System · daily report job · last ran 12:00 MST, next 13:00</div></div>
+<span class="pill g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Clear</span></div>
+<div class="cnt"><span class="dot ok"></span><span class="dot"></span><span class="dot"></span> Raised today: 1 of 3 allowed · stays clear</div>
+<div class="tl"><span class="ok">12:00 ran on time</span><span class="ok">Hourly schedule met</span></div>
+<span class="lab">Change: clear state with hourly run time and next run</span></div>
+
+<h2>3 · Ticket closes by itself</h2>
+<div class="card mark"><div class="row"><div><div class="name">#1290 Alarm: Daily report keeps flapping</div><div class="meta">Closed by the system: alarm clear, raised fewer than 3 times today</div></div>
+<span class="pill g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>Closed</span></div>
+<span class="lab">Change: no button; closing needs no person</span></div>
+
+<h2>4 · Empty: no daily-report alarm</h2>
+<div class="card mark"><div class="empty">No open alarms for the daily report. Next run 13:00 MST.</div><span class="lab">Change: empty state</span></div>
+</body></html>
