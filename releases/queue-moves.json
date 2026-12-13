@@ -8753,6 +8753,14 @@
    },
    "n": 11678,
    "at": "2026-12-13T02:21:19Z"
+  },
+  {
+   "session": "PM task call (997-261213022008)",
+   "id": 997,
+   "scope": "tools/page-audit/pw-install.sh, .github/workflows/beforeafter.yml, .github/workflows/live-read.yml, .github/workflows/pm-task.yml, .github/workflows/search-probe.yml, .github/workflows/site-checks.yml",
+   "build_brief": "Tooling-only, no site file; lands on main (help plan G28). Checked now: pw-install.sh exists and all five workflows call it (site-checks twice, lines 94 and 217); no 'install --with-deps' remains in .github/workflows; only npm install is under timeout, apt never is.\npw-install.sh::(whole script) keep as is: npm retry, wait for dpkg lock, 'install-deps chromium' once, warn and fall back to 'playwright install chromium' alone, exit 1 only if the browser cannot be had.\nGap to verify, not code: install-deps runs without sudo; playwright calls sudo itself on the runner, so confirm in a run's log.\nWorkflows (beforeafter, live-read, pm-task, search-probe, site-checks): each Playwright step calls only 'bash tools/page-audit/pw-install.sh'; no change expected; a .github/workflows file waits for a Tier 4 review.\nTest: run live-read.yml on main and confirm it passes (the warning line shows if deps fail); a static check that no workflow holds 'with-deps' or 'timeout' around apt.",
+   "n": 11679,
+   "at": "2026-12-13T02:21:21Z"
   }
  ],
  "last_n": 11670
