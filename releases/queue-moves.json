@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1211-261212194511)",
-   "id": 1211,
-   "scope": "app/lib/FlowGuard.php::ticketOver,remeasureOne,sweep",
-   "build_brief": "Live mirror already carries #1126 r7/r8: ticketCost() judges a ticket against 2x the sum of its calls' kind norms, and sweep()/remeasureOne() lift guard:t:* pauses no longer over. The flat-norm cause is fixed; guard:t:1200 may still stand.\nFlowGuard.php::ticketOver: give a call of a kind with no measured norm its TaskCall::KINDS seed, so the total is not judged against a partial norm sum.\nFlowGuard.php::remeasureOne: when still over, record the figures (total, norms sum, limit) once on #1200 and #1211; when not over, lift as now.\nFlowGuard.php::sweep: after any lift of a guard:t:*, offer the offender's next call (TaskCall::onReady), memo reset first.\nTest (apply session adds a tools/ test): #1200's calls and kind norms are not over; a still-over case stays paused with figures; sweep lifts guard:t:1200 and onReady fires. Follow-up: if #1200's real calls exceed 2x norms, the multiplier is a Tier 4 call, not this release.",
-   "n": 10739,
-   "at": "2026-12-12T19:48:00Z"
-  },
-  {
    "session": "PM task call (1227-261212194514)",
    "id": 1227,
    "record": {
@@ -8081,7 +8073,19 @@
    },
    "n": 11480,
    "at": "2026-12-13T01:47:59Z"
+  },
+  {
+   "session": "PM task call (1241-261213013516)",
+   "id": 1241,
+   "adrs": [
+    "0163",
+    "0171",
+    "0180",
+    "0182"
+   ],
+   "n": 11481,
+   "at": "2026-12-13T01:48:01Z"
   }
  ],
- "last_n": 11475
+ "last_n": 11481
 }
