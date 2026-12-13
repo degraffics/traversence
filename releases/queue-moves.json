@@ -17243,6 +17243,14 @@
    },
    "n": 12492,
    "at": "2026-12-13T05:36:13Z"
+  },
+  {
+   "session": "PM task call (1290-261213053510)",
+   "id": 1290,
+   "scope": "app/lib/ControlAlarms.php::tick,raise,clearOthers,lateGrace, app/lib/Thresholds.php::GATES",
+   "build_brief": "ControlAlarms.php: new private lateGrace(PDO,int) beside tick: max(300, period x control_late_grace_pct/100), default 25 if unset; used in both '+ 300' places of tick's job-lateness block (candidate pass, cron-line pass); joblate raised only when the same last start is late on two ticks (SearchIndex state control:late1:<job>), every late job still goes in $late so clearOthers behaves. Thresholds.php: add GATES key control_late_grace_pct after control_fix_tries (same row shape: label, number, 25, 0, 100, 1, '%', reason: the grace for a late job scales with its period). Answers the draft's question: the key is added in this same release. Test: apply session adds tools/control-board-tests/joblate_grace_test.php (hourly job 10 min late not raised; 20 min late raised on the second tick only; 5 min floor for short jobs; clears on next start). Follow-up: none.",
+   "n": 12493,
+   "at": "2026-12-13T05:36:22Z"
   }
  ],
  "last_n": 12429
