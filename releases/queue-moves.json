@@ -11577,6 +11577,14 @@
    },
    "n": 11942,
    "at": "2026-12-13T02:30:37Z"
+  },
+  {
+   "session": "PM task call (701-261213022516)",
+   "id": 701,
+   "scope": "app/ui/site-css.php, website/css/site.css, app/ui/page-shell.php, app/ui/auth-nav.php, app/ui/csp.php, app/lib/StagingGate.php, website/index.php, website/directory/classic.php, website/user/dashboard.php, website/listing/confirm-referral.php, app/lib/service-defs.php, app/lib/OutsideServices.php",
+   "build_brief": "Replace the Play CDN with one built stylesheet (decisions/0135, 0098; prior plan research/ai-results/job19-decided-not-live/dnl-stylesheet-tailwind.md). New app/ui/site-css.php: tv_site_css_tag() prints one render-blocking <link> to /css/site.css with a content-hash ?v=, plus fixed font and width hints against layout shift. New website/css/site.css: built output (tailwindcss CLI v3 over the site's files, pinned like the CDN; the build config/script are tools files the apply session adds). app/ui/page-shell.php: drop the cdn script and inline tailwind.config (keep type tokens in the build), echo tv_site_css_tag(); add a visible :focus-visible ring and AA-contrast text colours. app/ui/auth-nav.php: remove the $loadTailwind CDN echo, use the tag. app/ui/csp.php and app/lib/StagingGate.php: remove cdn.tailwindcss.com from script-src. website/index.php, website/directory/classic.php, website/user/dashboard.php, website/listing/confirm-referral.php: swap the CDN script for the tag. app/lib/service-defs.php and app/lib/OutsideServices.php: retire the tailwind outside-service row. Test (added by apply session): tools/css-tests/stylesheet-test.php checks no cdn.tailwindcss.com in the site, every literal utility class is in the built CSS, tag has hash, contrast of core tokens >=4.5:1, focus ring present; a 1280/390 browser check on shared layout, directory, hub, login, /trip/ reads layout shift against the Thresholds setting (Tier 4 on #618). Follow-ups: app/lib/Preflight.php tailwind reach check (line 1156) removed in a later release (file cap); layout-shift Thresholds value decided on #618.",
+   "n": 11943,
+   "at": "2026-12-13T02:30:39Z"
   }
  ],
  "last_n": 11881
