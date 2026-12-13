@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T01:42:00.392Z",
+ "at": "2026-12-13T01:44:04.256Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -40,14 +40,6 @@
    "tier": null,
    "offered_utc": "2026-12-13T01:30:21Z",
    "at_utc": "2026-11-28T15:00:08Z"
-  },
-  {
-   "id": 200,
-   "what": "Sessions only for building and judgement calls: one-shot Builders per release; routine agent work runs in the site's runner or as batch",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-13T01:40:09Z",
-   "at_utc": "2026-12-03T15:21:44Z"
   },
   {
    "id": 366,
@@ -95,6 +87,14 @@
    "owner": "system · Project Manager",
    "tier": null,
    "offered_utc": "2026-12-13T01:30:19Z",
+   "at_utc": "2026-12-10T23:24:27Z"
+  },
+  {
+   "id": 1031,
+   "what": "QueueDispatch::sweep keeps a task call's claim until its outcome (help plan G32)",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-11T19:45:01Z",
    "at_utc": "2026-12-10T23:24:27Z"
   },
   {
@@ -240,6 +240,14 @@
    "tier": null,
    "offered_utc": "2026-12-13T01:35:23Z",
    "at_utc": "2026-11-28T15:00:08Z"
+  },
+  {
+   "id": 690,
+   "what": "Every find and listing in its real area: duplicate areas merged with Undo (W15, 0170)",
+   "owner": "system · System Architect",
+   "tier": 4,
+   "offered_utc": "2026-12-11T19:50:02Z",
+   "at_utc": "2026-12-10T08:26:36Z"
   },
   {
    "id": 693,
@@ -674,6 +682,14 @@
    "at_utc": "2026-12-10T13:13:02Z"
   },
   {
+   "id": 900,
+   "what": "Release #505 (Design calls: the UI/UX designer's mockup and the specialists' review as agent c) withdrew itself: send its fixed build",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-11T17:20:04Z",
+   "at_utc": "2026-12-10T17:42:02Z"
+  },
+  {
    "id": 918,
    "what": "Tier 4 review of task #877: Unstick task #697: The migration runner never marks a data migration as applied when it hasn't run",
    "owner": "system · Project Manager",
@@ -992,6 +1008,14 @@
    "tier": null,
    "offered_utc": "",
    "at_utc": "2026-12-13T01:30:21Z"
+  },
+  {
+   "id": 1249,
+   "what": "Guard rail: #1229 past its Plan time",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-13T01:43:41Z",
+   "at_utc": "2026-12-13T01:30:23Z"
   }
  ],
  "requests": [
@@ -2398,9 +2422,9 @@
    "why": "The filter slows at that size",
    "source": "research/launch-plan-jan1-2026-11-26.md §4 C.7 · 0058 note 2026-11-19",
    "owner": "system · Project Manager",
-   "release": "",
+   "release": "get-local-10k-86.zip",
    "ticket": "work",
-   "stage": "building",
+   "stage": "implementation",
    "tier": null,
    "build_brief": "Get Local at ~10,000 rows. api/search_listings.php: the page's COUNT(*) and the facet queries (kinds, towns, up to 3 more scans of the same subquery) run once per request; cache the facet block per (q, place, has/open) for a short time and skip the loose-fallback recount when strict total is enough; keep per_page cap 100 and LIMIT/OFFSET; fetch only the page's ids then rows (already so). directory/index.php: Table view column filters (TF/TS, paintTable rows filter+sort) re-run over S.items on every keystroke: debounce the column-menu search (~150ms), build each column's value list/counts once per paint and not per open, and cap rows painted (Show more adds the next) so 10,000 loaded rows never render at once; Refine toggles/Sort refetch with the existing seq guard. New migration app/migrations/2026121001_directory_filter_indexes.php: guarded (information_schema, safe twice, no IF NOT EXISTS in ALTER) indexes for the columns the finder filters and sorts on (category_id, city, is_suppressed) on the listing source table; find its database first (DataMove::GROUPS). Test the apply session adds: a tools/search-tests/ script seeding 10,000 listings and asserting the API answers a filtered page in under 1s and the Table view paints the capped rows. Follow-up (not here): a map-pin query at 10,000 (MAX_PINS).",
    "session": "PM task call (86-261213013028)",
@@ -4150,14 +4174,14 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Task #200: Sessions only for building and judgement calls: one-shot Builders per release; routine agent work runs in the site's runner or as batch\nWhy: Jason, 2026-12-03 (CEO session, 'Yes'): sessions are for building and judgement calls only, each one short; everything routine runs as background work in the site or as batch. Rests on R0 (agents never do what the code should), R6 (one session per release, handoff points), R38, 0179 Piece 2 / 0180 (TeamRunner), README tools/batch. Money protected: Builders reached 478k-636k context and $44-$79 eac\nGoal: Protects money: Builders reached 478k-636k context and $44-$79 each; sessions run only for building and judgement calls (one-shot Builder per release, R6), routine agent work runs in the site (R0, R38) or as batch (0182 §4, §6; Jason, 2026-12-03).\nDone when: Builders are started per release and archived at its handoff point by the system; the hourly check trigger and the session manager's routine checks run as site jobs or batch, not sessions; R6 and handoffs/session-manager.md match; session spend per release is recorded on its ticket.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "",
    "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (200-261213013007) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5545,13 +5569,13 @@
    "stage": "building",
    "tier": 4,
    "build_brief": "ClusterAdmin::merge,undoMerge,ensureLog,merges: lazy cluster_merges log (id, from_id, into_id, from_row JSON, into_zips_before JSON, refs JSON of repointed ids per table incl. cluster_subgroups rows, merged_at, undone_at); merge snapshots before DELETE and returns the log id; undoMerge re-inserts the row with its id and restores refs and ZIPs. Subgroups::moveCluster is as live (DELETE same-name rows, UPDATE cluster_id): merge logs the from-cluster's cluster_subgroups ids and rows before calling it, so no Subgroups.php change. ClusterRecluster::apply: stub deletes go through ClusterAdmin::merge (Undo-able); plan keys duplicates by same geo-hub and same ZIP-city name (the ten Albuquerque clusters, 1A), lowest-id curated one kept, no ids hand-listed. CrawlerIngest::resolveMicroClusterId: look up an existing cluster by geo-hub and town name before inserting; uq_micro_clusters_geo_hub_slug is the only unique key (slug via the -2,-3 helper). cluster-tools.php: c_merge keeps the log id and adds an Undo button (c_undo) plus a list of recent merges; never deletes. Test (apply session adds tools/ test): merge then undoMerge restores rows, refs, ZIPs; Albuquerque duplicates merge to one; re-ingest of a ZIP makes no duplicate. Follow-up: none.",
-   "session": "PM task call (690-261213013023)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:43 UTC: PM task call (690-261213013023) was silent on it.",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 3,
    "expedited_utc": "",
    "expedited_why": "",
@@ -5852,7 +5876,8 @@
    "session": "",
    "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (700-261213013017) was silent on it.",
    "help": [
-    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
+    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2).",
+    "Help request: task call 700-261213013017 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
    "lane": "release-qa-lead",
    "ready": true,
@@ -8279,8 +8304,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (835-261213013214)",
-   "returned": "Returned to the queue Dec 13, 01:30 UTC: PM task call (835-261213012515) was silent on it.",
+   "session": "PM task call (835-261213014305)",
+   "returned": "Returned to the queue Dec 13, 01:43 UTC: PM task call (835-261213013214) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -8439,8 +8464,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (840-261213013215)",
-   "returned": "Returned to the queue Dec 13, 01:30 UTC: PM task call (840-261213012516) was silent on it.",
+   "session": "PM task call (840-261213014248)",
+   "returned": "Returned to the queue Dec 13, 01:42 UTC: PM task call (840-261213013215) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -8474,8 +8499,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (841-261213013216)",
-   "returned": "Returned to the queue Dec 13, 01:30 UTC: PM task call (841-261213012516) was silent on it.",
+   "session": "PM task call (841-261213014247)",
+   "returned": "Returned to the queue Dec 13, 01:42 UTC: PM task call (841-261213013216) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -9009,12 +9034,12 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Task #900: Release #505 (Design calls: the UI/UX designer's mockup and the specialists' review as agent c) withdrew itself: send its fixed build\nWhy: Withdrawn by itself: its checks on staging failed (Before and after (advocates): 2 problems: Design rules (brand, table standard, folds, contrast, type, reading level): Text contrast 4.5:1, large text 3:1 (css-theme-brand.md): 1 more: 4.26:1 #ffffff on #c85a17: 99+; 4.26:1 #ffffff on #c85a17: 1 (exe Its builder sends a fixed build as a new name (-2) with \"replaces\" (builder-playbook §3). Record: h (source: the release watch (#200))\nGoal: A live harm: Release #505 (design calls) is withdrawn by the admin count badge's contrast (white on #C85A17 = 4.26:1; design/css-theme-brand.md requires 4.5:1; builder-playbook §3: send the fix as -2 with replaces); carried by #903 (badge fix) and #904 (resend)\nDone when: The fixed build (-2, with replaces naming the withdrawn zip) is Live and byte-checked, and its Before-and-after check passes with no text-contrast problem (4.5:1 / 3:1).\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (900-261213013213)",
-   "returned": "Returned to the queue Dec 13, 01:30 UTC: PM task call (900-261213012518) was silent on it.",
+   "build_brief": "Nothing left to build: the fix is already Live. #513 (badges-903-3.zip) changed app/ui/app-shell.php (admin rail count badge, 5.18:1), live 2026-12-10 18:59 UTC, byte-identical in Sync. #515 (design-calls-904-2.zip, 7 files, Thresholds unit text 7.65:1) live 19:29 UTC, byte-identical. The mirror's app-shell.php has no #C85A17 left. Scope names app-shell.php only as the file touched; no change is needed. Test: re-run the Before-and-after check on live; expect no contrast finding. Follow-up: PM closes #900 on that evidence.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:42 UTC: PM task call (900-261213013213) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -9194,8 +9219,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (907-261213013211)",
-   "returned": "Returned to the queue Dec 13, 01:30 UTC: PM task call (907-261213012519) was silent on it.",
+   "session": "PM task call (907-261213014246)",
+   "returned": "Returned to the queue Dec 13, 01:42 UTC: PM task call (907-261213013211) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -9359,8 +9384,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (917-261213013212)",
-   "returned": "Returned to the queue Dec 13, 01:30 UTC: PM task call (917-261213012520) was silent on it.",
+   "session": "PM task call (917-261213014249)",
+   "returned": "Returned to the queue Dec 13, 01:42 UTC: PM task call (917-261213013212) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -9456,8 +9481,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (922-261213013213)",
-   "returned": "Returned to the queue Dec 13, 01:30 UTC: PM task call (922-261213012521) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:42 UTC: PM task call (922-261213013213) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -10348,11 +10373,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "QueueDispatch::sweep: in its first query (claims whose last own record is 'end'), add AND t.session NOT LIKE 'PM task call (%' (use TaskCall::AS_PREFIX), so a task call that records its 'end' before its outcome keeps its claim; TaskCall::outcome already clears it. The second (no live sign) query and silent() are unchanged, so a call that never posts an outcome is still returned, and so is a session that ends and keeps its claim. Test (apply session adds, MariaDB): tools/queue-tests/ case with a ticket claimed by 'PM task call (x)' with a last 'end' record: sweep returns none; after TaskCall::outcome the claim is clear; a plain session with a last 'end' is still returned; silent() still returns a stale call claim. No other file changes.",
-   "session": "PM task call (1031-261213013019)",
+   "session": "",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -12805,20 +12830,20 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
    "session": "",
    "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (1249-261213013023) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-13T01:43:41Z",
    "late": false
   },
   {
@@ -13248,6 +13273,16 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 1185,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: QuickBooksPay::env (app/lib/QuickBooksPay.php), QuickBooksPay::call (app/lib/QuickBooksPay.php). The redraft carries their definitions f…"
+   },
+   {
+    "ticket": 1031,
+    "type": "",
+    "why": "Draft check: stale (at apply) — task call 1031-261213013019: apply_draft.py refused: \"Refused (stale): app/lib/QueueDispatch.php: the draft names fingerprint cf790471db77c08f, the live file is c8f9b8…"
+   },
+   {
     "ticket": 259,
     "type": "",
     "why": "Draft check: questions — It asks 1 question(s): Has the CTO tier accepted these six rules in decisions/0180? The Done-when starts with that decision, and the code above enforces only the accepted one…"
@@ -13336,21 +13371,77 @@
     "ticket": 1216,
     "type": "",
     "why": "Draft check: redraft — Its PLAN assumes code it was not given: Database::t (app/lib/Database.php). The redraft carries their definitions from the live mirror as references (#628; Corrections draft-gu…"
-   },
-   {
-    "ticket": 1126,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
-   },
-   {
-    "ticket": 379,
-    "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: StaffLogin::inSession (app/lib/StaffLogin.php). The redraft carries their definitions from the live mirror as references (#628; Correcti…"
    }
   ],
   "untyped": {
-   "count": 461,
+   "count": 472,
    "last_day": [
+    {
+     "record": 19629,
+     "ticket": 690,
+     "kind": "incident",
+     "words": "R6: PM task call (690-261213013023) · task #690 · 2026-12-13 01:43 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 19614,
+     "ticket": 700,
+     "kind": "incident",
+     "words": "0182: PM task call (700-261213013017) · task #700 · 2026-12-13 01:43 UTC · its check failed or it gave no verdict: the …"
+    },
+    {
+     "record": 19612,
+     "ticket": 700,
+     "kind": "outcome",
+     "words": "Task call 700-261213013017: failed · the session said pass but named no zip on the ticket (queue.py release): nothing r…"
+    },
+    {
+     "record": 19607,
+     "ticket": 835,
+     "kind": "incident",
+     "words": "R6: PM task call (835-261213013214) · task #835 · 2026-12-13 01:43 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 19596,
+     "ticket": 917,
+     "kind": "incident",
+     "words": "R6: PM task call (917-261213013212) · task #917 · 2026-12-13 01:42 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 19592,
+     "ticket": 840,
+     "kind": "incident",
+     "words": "R6: PM task call (840-261213013215) · task #840 · 2026-12-13 01:42 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 19586,
+     "ticket": 841,
+     "kind": "incident",
+     "words": "R6: PM task call (841-261213013216) · task #841 · 2026-12-13 01:42 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 19579,
+     "ticket": 907,
+     "kind": "incident",
+     "words": "R6: PM task call (907-261213013211) · task #907 · 2026-12-13 01:42 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 19573,
+     "ticket": 900,
+     "kind": "incident",
+     "words": "R6: PM task call (900-261213013213) · task #900 · 2026-12-13 01:42 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 19559,
+     "ticket": 922,
+     "kind": "incident",
+     "words": "R6: PM task call (922-261213013213) · task #922 · 2026-12-13 01:42 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 19550,
+     "ticket": 1031,
+     "kind": "decision",
+     "words": "Draft check: stale (at apply) — task call 1031-261213013019: apply_draft.py refused: \"Refused (stale): app/lib/QueueDis…"
+    },
     {
      "record": 19546,
      "ticket": 87,
@@ -13404,72 +13495,6 @@
      "ticket": 836,
      "kind": "incident",
      "words": "R6: PM task call (836-261213013133) · task #836 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 19483,
-     "ticket": 832,
-     "kind": "incident",
-     "words": "R6: PM task call (832-261213013135) · task #832 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 19473,
-     "ticket": 732,
-     "kind": "incident",
-     "words": "R6: PM task call (732-261213013052) · task #732 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 19467,
-     "ticket": 863,
-     "kind": "incident",
-     "words": "R6: PM task call (863-261213013134) · task #863 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 19461,
-     "ticket": 890,
-     "kind": "incident",
-     "words": "R6: PM task call (890-261213013047) · task #890 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 19454,
-     "ticket": 81,
-     "kind": "incident",
-     "words": "R6: PM task call (81-261213013015) · task #81 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence: h…"
-    },
-    {
-     "record": 19449,
-     "ticket": 707,
-     "kind": "incident",
-     "words": "R6: PM task call (707-261213012958) · task #707 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 19442,
-     "ticket": 759,
-     "kind": "incident",
-     "words": "R6: PM task call (759-261213013013) · task #759 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 19430,
-     "ticket": 753,
-     "kind": "incident",
-     "words": "R6: PM task call (753-261213013039) · task #753 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 19419,
-     "ticket": 745,
-     "kind": "incident",
-     "words": "R6: PM task call (745-261213013052) · task #745 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 19378,
-     "ticket": 755,
-     "kind": "incident",
-     "words": "R6: PM task call (755-261213013008) · task #755 · 2026-12-13 01:40 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 19360,
-     "ticket": 1249,
-     "kind": "incident",
-     "words": "R6: PM task call (1249-261213013023) · task #1249 · 2026-12-13 01:40 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -13499,7 +13524,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 9298,
+   "agent": 9350,
    "escalation": 108,
    "substitution": 628,
    "person": 324,
@@ -13613,7 +13638,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 608,
+    "agent": 660,
     "escalation": 0,
     "substitution": 0,
     "person": 1,
@@ -13711,7 +13736,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 8678,
+    "agent": 8730,
     "escalation": 51,
     "substitution": 443,
     "person": 160,
@@ -14346,7 +14371,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 596,
+    "agent": 648,
     "escalation": 0,
     "substitution": 0,
     "person": 1,
