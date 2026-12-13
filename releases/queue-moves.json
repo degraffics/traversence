@@ -1,83 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1213-261212194512)",
-   "id": 1213,
-   "record": {
-    "kind": "end",
-    "body": "plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.6
-   },
-   "n": 10719,
-   "at": "2026-12-12T19:46:52Z"
-  },
-  {
-   "session": "PM task call (1201-261212194510)",
-   "id": 1201,
-   "scope": "app/lib/FlowGuard.php",
-   "build_brief": "app/lib/FlowGuard.php::ticketOver,onOutcome,costNorm. Cause to confirm first from #1126's outcome records: the $0.47 trip is the ticket-cost guard (title 'calls cost past the norm') summing a multi-release ticket's calls over NORM_DAYS against 2x the kind norms; norms exclude nothing of the call itself (onOutcome's single-call path leaves its own record out of the median, ticketOver/costNorm does not), and a norm of $0.21 comes from cheap measured medians (plan/collect), so the one dear call (a $0.25 batch-sized draft, research/ai-results/site-draft-1126-r1/cost.json) is judged against the cheap kind.\n- ticketOver: measure each call against its own kind's norm computed without that call (as onOutcome does), and count only calls since the ticket's last lifted pause so a lifted guard is not re-tripped by old calls.\n- costNorm: keep the seed (TaskCall::KINDS) as the floor of a measured norm, never below it, so a cheap median cannot make a normal call look 2x over.\n- onOutcome: use the same measure for the single-call and ticket checks; ticketWhy names the call and norm used so the record shows the cause.\nTest (apply session adds, a tools test beside the others): ticketCost/ticketOver with a cheap measured norm ($0.21) and a $0.47 call stays within limit; a true outlier still trips. Follow-up: the live data check of #1126's records needs the live DB, left to the verify call.",
-   "n": 10720,
-   "at": "2026-12-12T19:46:53Z"
-  },
-  {
-   "session": "PM task call (1201-261212194510)",
-   "id": 1201,
-   "record": {
-    "kind": "files",
-    "body": "app/lib/FlowGuard.php",
-    "role": "PM task call"
-   },
-   "n": 10721,
-   "at": "2026-12-12T19:46:55Z"
-  },
-  {
-   "session": "PM task call (1201-261212194510)",
-   "id": 1201,
-   "record": {
-    "kind": "result",
-    "body": "Scope app/lib/FlowGuard.php and build brief set via queue.py plan; cause inferred from code, live records not readable here",
-    "role": "PM task call"
-   },
-   "n": 10722,
-   "at": "2026-12-12T19:46:56Z"
-  },
-  {
-   "session": "PM task call (1201-261212194510)",
-   "id": 1201,
-   "record": {
-    "kind": "end",
-    "body": "Plan step done",
-    "role": "PM task call",
-    "cost_usd": 0.6
-   },
-   "n": 10723,
-   "at": "2026-12-12T19:46:58Z"
-  },
-  {
-   "session": "PM task call (1215-261212194512)",
-   "id": 1215,
-   "record": {
-    "kind": "result",
-    "body": "No scope set: cause already fixed by #1126 r7, checked by test_kind_norms.php; question recorded.",
-    "role": "PM task call"
-   },
-   "n": 10724,
-   "at": "2026-12-12T19:47:01Z"
-  },
-  {
-   "session": "PM task call (1215-261212194512)",
-   "id": 1215,
-   "record": {
-    "kind": "end",
-    "body": "Ended with a question",
-    "role": "PM task call",
-    "cost_usd": 0.3
-   },
-   "n": 10725,
-   "at": "2026-12-12T19:47:02Z"
-  },
-  {
    "session": "PM task call (1222-261212194513)",
    "id": 1222,
    "record": {
@@ -8075,7 +7998,18 @@
    },
    "n": 11457,
    "at": "2026-12-13T01:46:52Z"
+  },
+  {
+   "session": "PM task call (690-261213013023)",
+   "id": 690,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 690-261213013023: failed \u00b7 zip check refused the release: the new `cluster_merges` table must be named in `app/lib/staging-tables.php`, which is outside #690's scope; tests passed 35/35, nothing sent, no PR merged (cost $2.10) (limit seven_day allowed_warning 96%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49051436296",
+    "role": "PM task call"
+   },
+   "n": 11458,
+   "at": "2026-12-13T01:47:04Z"
   }
  ],
- "last_n": 11456
+ "last_n": 11458
 }
