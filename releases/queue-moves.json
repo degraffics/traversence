@@ -15581,6 +15581,14 @@
    },
    "n": 12317,
    "at": "2026-12-13T02:47:44Z"
+  },
+  {
+   "session": "PM task call (728-261213024624)",
+   "id": 728,
+   "scope": "app/lib/AiCredits.php, app/lib/AiClient.php, app/lib/AiAssist.php, app/lib/ItemWriter.php",
+   "build_brief": "Answers draft r1's M25 question: CFO #8894 decided it (shared credits stay; backstop not summed per owner); no person needed.\nAiCredits::count: throw on DB error (no silent 0); pots/state catch it and return next=null, why='error' (M09/M10 refuse); state's month-spend read fails closed (spent=INF) instead of 0.\nAiCredits::state: backstop cover = half of the DISTINCT pots' plan cents counted once (never summed per owner of a shared business); spend checked against that cover per CFO #8894.\nAiCredits::reserve (new, beside state): under GET_LOCK('aicr:'.pot) re-read state, insert a status='working' ai_jobs row charged_to the pot, return its id or the refusal (M11); release (new) deletes an unused reservation; count includes status IN (done,working).\nAiClient::record: take an optional reserved id and settle that row by UPDATE (cost, status) instead of INSERT; AiClient::monthUsd/overCap: on DB error return refuse (INF / true), not 0/false.\nAiAssist::ask: reserve before the allow/write, settle via record, release on throw; map why='error' to the 'try again shortly' message.\nItemWriter::can,write: same reserve/settle/release and fail-closed on error.\nTest (added by the apply session, a tools/ file not in this scope): DB-error stubs make state/overCap refuse; N parallel reserves on a pot with k credits left grant exactly k; two owners of one business: cover counted once, credits not multiplied.\nFollow-up (not here): other AI callers' endpoints if any beyond AiAssist and ItemWriter.",
+   "n": 12318,
+   "at": "2026-12-13T02:47:46Z"
   }
  ],
  "last_n": 12310
