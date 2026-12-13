@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T01:53:48.336Z",
+ "at": "2026-12-13T01:55:03.868Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -144,14 +144,6 @@
    "tier": null,
    "offered_utc": "2026-12-11T19:45:01Z",
    "at_utc": "2026-12-10T23:24:27Z"
-  },
-  {
-   "id": 1032,
-   "what": "land.py commits and lands a zip that send.py wrote but nobody pushed (help plan G33)",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-13T01:50:11Z",
-   "at_utc": "2026-12-10T23:24:59Z"
   },
   {
    "id": 1199,
@@ -608,6 +600,14 @@
    "tier": 3,
    "offered_utc": "2026-12-11T20:30:02Z",
    "at_utc": "2026-12-10T08:26:52Z"
+  },
+  {
+   "id": 745,
+   "what": "Every live page has its place: one audit report, then each orphan, duplicate or stray page folded in or retired",
+   "owner": "system · System Architect",
+   "tier": 4,
+   "offered_utc": "2026-12-13T01:54:26Z",
+   "at_utc": "2026-12-10T08:26:53Z"
   },
   {
    "id": 750,
@@ -6379,7 +6379,9 @@
    "build_brief": "1) control-console.php::tv_cb_wq_sections (row build ~1834-1885): keep 'at'/'age' as activity; add row 'entered' (gmdate c of $ts($t['at'])) and sort['entered']=entered epoch; add a 'New' chip (k 'new', w 'New', t 'Entered <time>') on open tickets entered under 24 h ago and not yet opened by the viewer (or simply under 24 h; decide: under 24 h, no per-user read state, so nothing new is stored). Status word stays truthful.\n2) control-console.php::tv_cb_wq_list: add 'entered' to the allowed sort keys (line ~1948); default section order unchanged.\n3) control-console.php (inline wq CSS, ~2099): .wq-chip.new style (brand colour, word plus mark, never colour alone); entered-time line wraps cleanly at 390.\n4) website/js/admin-control.js::wqtRow, WQ_COLS: show 'Entered <TvTime.fmt(r.entered)>' under the title (data-tv-time, R27) and in the phone card; add ['Entered','entered'] to WQ_COLS so the table header and the card Sort select offer Newest first (entered:desc); the existing 30 s redraw (line 293) puts a new ticket on screen within a minute, and wqFirst/notice announces 'N new since you opened this' via TvAsk.say when a reload returns ids not seen before.\n5) app/admin/tools.php config/wq: add ['entered','Entered','text'] to columns so the list endpoint's contract matches.\n6) faq.md: one entry on New and sorting by newest (shipped as app/ui/faq.md).\nTested by: the apply session adds tools/queue-table-tests/entered_test (new ticket row carries entered, New chip under 24 h and none after, sort=entered&dir=desc orders newest first, bad key ignored), plus a live-read at 1280 and 390 of the Work queue. Follow-up (not this release): per-user 'seen' state for New.",
    "session": "",
    "returned": "Returned to the queue Dec 13, 01:50 UTC: PM task call (710-261213013408) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request: task call 710-261213013408 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "project-manager",
    "ready": true,
    "priority": 4,
@@ -7549,23 +7551,25 @@
    "was": "task",
    "why": "The queue review (#618, the CEO's review, queue move 1764): replaces #198.",
    "source": "research/ai-results/618-queue-review/apply.json",
-   "owner": "system · Project Manager",
+   "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": 4,
-   "build_brief": "",
-   "session": "PM task call (745-261213014036)",
-   "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (745-261213013052) was silent on it.",
+   "build_brief": "Task #745: Every live page has its place: one audit report, then each orphan, duplicate or stray page folded in or retired\nWhy: The queue review (#618, the CEO's review, queue move 1764): replaces #198. (source: research/ai-results/618-queue-review/apply.json)\nGoal: Jason's ask (2026-12-03): 'I am tired of searching and dealing with random pages.' The ticket names no Launch Checklist item, live harm or money, so under R5 it is logged, not built, until one is named.\nDone when: Every live page is in site-audit/pages.md or the admin manifests and reachable from the navigation; no orphan, duplicate or stray page remains; each retired page redirects (decisions/0145 page tree and pages.md register).\nDecisions: 0145 The Site Audit and Phased Releases; 0181 The Jan 1 launch: its gates, its area and the search lock\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:54 UTC: PM task call (745-261213014036) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [],
-   "offered_utc": "",
+   "offered_utc": "2026-12-13T01:54:26Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -7983,8 +7987,8 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (759-261213014038)",
-   "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (759-261213013013) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:54 UTC: PM task call (759-261213014038) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -8431,8 +8435,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (832-261213014043)",
-   "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (832-261213013135) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:54 UTC: PM task call (832-261213014043) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -8530,7 +8534,7 @@
    "item": "Alarm: Businesses' domains keeps flapping",
    "what": "Alarm: Businesses' domains keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Businesses' domains is late (due Dec 12, 10:45 PM UTC · last started Dec 12, 10:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4225. Opened by the system; it closes ",
+   "why": "It stays down: open since Dec 13, 01:55 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Businesses' domains is late (due Dec 13, 1:45 AM UTC · last started Dec 13, 1:30 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4240. Opened by the system; it clo",
    "source": "The system: an alarm (joblate:domains_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8538,8 +8542,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (836-261213014045)",
-   "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (836-261213013133) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:54 UTC: PM task call (836-261213014045) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -8607,7 +8611,7 @@
    "item": "Alarm: Pre-flight keeps flapping",
    "what": "Alarm: Pre-flight keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Pre-flight is late (due Dec 12, 10:45 PM UTC · last started Dec 12, 10:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4228. Opened by the system; it closes by itself",
+   "why": "It stays down: open since Dec 13, 01:55 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Pre-flight is late (due Dec 13, 1:45 AM UTC · last started Dec 13, 1:30 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4243. Opened by the system; it closes by it",
    "source": "The system: an alarm (joblate:preflight_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8789,7 +8793,7 @@
    "item": "Alarm: Find it and guide drafts (job) keeps flapping",
    "what": "Alarm: Find it and guide drafts (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Find it and guide drafts is late (due Dec 12, 10:45 PM UTC · last started Dec 12, 10:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4226. Opened by the system; it c",
+   "why": "It stays down: open since Dec 13, 01:55 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Find it and guide drafts is late (due Dec 13, 1:46 AM UTC · last started Dec 13, 1:31 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4241. Opened by the system; i",
    "source": "The system: an alarm (joblate:guide_finds_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -8831,7 +8835,7 @@
    "item": "Alarm: Email sending setup keeps flapping",
    "what": "Alarm: Email sending setup keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Email sending setup is late (due Dec 12, 10:45 PM UTC · last started Dec 12, 10:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4229. Opened by the system; it closes",
+   "why": "It stays down: open since Dec 13, 01:55 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Email sending setup is late (due Dec 13, 1:46 AM UTC · last started Dec 13, 1:31 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4244. Opened by the system; it clo",
    "source": "The system: an alarm (joblate:ses_setup_tick)",
    "owner": "system · System Architect",
    "release": "",
@@ -8910,8 +8914,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (863-261213014041)",
-   "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (863-261213013134) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 01:54 UTC: PM task call (863-261213014041) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -10621,14 +10625,14 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Task #1032: land.py commits and lands a zip that send.py wrote but nobody pushed (help plan G33)\nWhy: An apply's zip was written by send.py but never reached main, so the release never started (#711 in intake r4). Fix in tools/pm-task/land.py: commit and push the zip and its delivery record, then land as today. (source: releases/help-plan.json G33; handoffs/help-intake-2026-12-10-r4.md)\nGoal: Agents complete their own tickets without false failures (Jason's ruling 3 and direction of 2026-12-10, moves 1990, 4235)\nDone when: An apply whose zip is only in the working tree ends with the zip in main's releases/inbox, or posts failed with the reason\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "session": "",
    "returned": "Returned to the queue Dec 13, 01:49 UTC: PM task call (1032-261213013517) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -10738,7 +10742,7 @@
    "item": "Alarm: Payment reminders keeps flapping",
    "what": "Alarm: Payment reminders keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Payment reminders is late (due Dec 12, 10:45 PM UTC · last started Dec 12, 10:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4227. Opened by the system; it closes by",
+   "why": "It stays down: open since Dec 13, 01:55 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Payment reminders is late (due Dec 13, 1:45 AM UTC · last started Dec 13, 1:30 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4242. Opened by the system; it close",
    "source": "The system: an alarm (joblate:pay_wait_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -12691,7 +12695,7 @@
    "item": "Alarm: Booking reminders keeps flapping",
    "what": "Alarm: Booking reminders keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Booking reminders is late (due Dec 12, 10:45 PM UTC · last started Dec 12, 10:30 PM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4224. Opened by the system; it closes by",
+   "why": "It stays down: open since Dec 13, 01:55 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Booking reminders is late (due Dec 13, 1:45 AM UTC · last started Dec 13, 1:30 AM UTC). What to do: Open its job (beside this): Set them up now adds its line back Its alarm: https://traversence.com/admin/config/control#cb-alarm-4239. Opened by the system; it close",
    "source": "The system: an alarm (joblate:booking_remind)",
    "owner": "system · Project Manager",
    "release": "",
@@ -13510,6 +13514,16 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 904,
+    "type": "",
+    "why": "Draft check: redraft — Its PLAN assumes code it was not given: DesignGate::askOnce (app/lib/DesignGate.php). The redraft carries their definitions from the live mirror as references (#628; Correction…"
+   },
+   {
+    "ticket": 747,
+    "type": "",
+    "why": "Draft check: questions — It asks 1 question(s): What are the actual table and column names for how-to guides (`how_guides`?), journeys (`journeys`, `mature`, `published_at`), and landmarks (`landmark…"
+   },
+   {
     "ticket": 1206,
     "type": "",
     "why": "Draft check: questions — FILES names no file with its fingerprint"
@@ -13598,21 +13612,65 @@
     "ticket": 1226,
     "type": "",
     "why": "Draft check: questions — FILES names no file with its fingerprint"
-   },
-   {
-    "ticket": 1215,
-    "type": "",
-    "why": "Draft check: questions — FILES names no file with its fingerprint"
-   },
-   {
-    "ticket": 1227,
-    "type": "",
-    "why": "Draft check: redraft — Its PLAN assumes code it was not given: Thresholds::get (app/lib/Thresholds.php), Thresholds::GATES (app/lib/Thresholds.php). The redraft carries their definitions from the liv…"
    }
   ],
   "untyped": {
-   "count": 538,
+   "count": 547,
    "last_day": [
+    {
+     "record": 20197,
+     "ticket": 832,
+     "kind": "incident",
+     "words": "R6: PM task call (832-261213014043) · task #832 · 2026-12-13 01:54 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 20188,
+     "ticket": 836,
+     "kind": "incident",
+     "words": "R6: PM task call (836-261213014045) · task #836 · 2026-12-13 01:54 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 20168,
+     "ticket": 745,
+     "kind": "incident",
+     "words": "R6: PM task call (745-261213014036) · task #745 · 2026-12-13 01:54 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 20164,
+     "ticket": 747,
+     "kind": "decision",
+     "words": "Draft check: questions — It asks 1 question(s): What are the actual table and column names for how-to guides (`how_guid…"
+    },
+    {
+     "record": 20162,
+     "ticket": 863,
+     "kind": "incident",
+     "words": "R6: PM task call (863-261213014041) · task #863 · 2026-12-13 01:54 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 20155,
+     "ticket": 1237,
+     "kind": "incident",
+     "words": "0182: PM task call (1237-261213013515) · task #1237 · 2026-12-13 01:54 UTC · its check failed or it gave no verdict: it…"
+    },
+    {
+     "record": 20144,
+     "ticket": 710,
+     "kind": "incident",
+     "words": "0182: PM task call (710-261213013408) · task #710 · 2026-12-13 01:54 UTC · its check failed or it gave no verdict: the …"
+    },
+    {
+     "record": 20143,
+     "ticket": 710,
+     "kind": "outcome",
+     "words": "Task call 710-261213013408: failed · the zip check was blocked by #86's open claim (get-local-10k-86.zip); nothing sent…"
+    },
+    {
+     "record": 20141,
+     "ticket": 759,
+     "kind": "incident",
+     "words": "R6: PM task call (759-261213014038) · task #759 · 2026-12-13 01:54 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 20132,
      "ticket": 755,
@@ -13641,7 +13699,7 @@
      "record": 20100,
      "ticket": 1206,
      "kind": "decision",
-     "words": "Draft check: questions — FILES names no file with its fingerprint"
+     "words": "Draft check: questions — It asks 1 question(s): None blocks; the parse formats above are assumptions, listed in PLAN."
     },
     {
      "record": 20098,
@@ -13678,60 +13736,6 @@
      "ticket": 1202,
      "kind": "incident",
      "words": "R6: PM task call (1202-261213013507) · task #1202 · 2026-12-13 01:52 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 20037,
-     "ticket": 1010,
-     "kind": "incident",
-     "words": "0182: PM task call (1010-261213013252) · task #1010 · 2026-12-13 01:52 UTC · its check failed or it gave no verdict: th…"
-    },
-    {
-     "record": 20036,
-     "ticket": 1010,
-     "kind": "outcome",
-     "words": "Task call 1010-261213013252: failed · the plan record (scope and brief) didn't land after two attempts (\"Main kept movi…"
-    },
-    {
-     "record": 20034,
-     "ticket": 753,
-     "kind": "decision",
-     "words": "Draft check: questions — It asks 1 question(s): None blocks; the parse formats above are assumptions, listed in PLAN."
-    },
-    {
-     "record": 20030,
-     "ticket": 716,
-     "kind": "incident",
-     "words": "0182: PM task call (716-261213013027) · task #716 · 2026-12-13 01:51 UTC · its check failed or it gave no verdict: stop…"
-    },
-    {
-     "record": 20029,
-     "ticket": 716,
-     "kind": "outcome",
-     "words": "Task call 716-261213013027: failed · stopped at its max turns with no RESULT line (cost $1.82) (limit seven_day allowed…"
-    },
-    {
-     "record": 20028,
-     "ticket": 756,
-     "kind": "incident",
-     "words": "R6: PM task call (756-261213014032) · task #756 · 2026-12-13 01:51 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 20016,
-     "ticket": 1207,
-     "kind": "incident",
-     "words": "R6: PM task call (1207-261213014029) · task #1207 · 2026-12-13 01:51 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 20011,
-     "ticket": 1206,
-     "kind": "incident",
-     "words": "R6: PM task call (1206-261213014028) · task #1206 · 2026-12-13 01:51 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 19982,
-     "ticket": 678,
-     "kind": "incident",
-     "words": "0182: PM task call (678-261213013022) · task #678 · 2026-12-13 01:51 UTC · its check failed or it gave no verdict: no R…"
     }
    ]
   },
@@ -13761,10 +13765,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 9623,
+   "agent": 9664,
    "escalation": 108,
    "substitution": 628,
-   "person": 326,
+   "person": 327,
    "governance": 146
   },
   "agent_share": 0.929,
@@ -13875,10 +13879,10 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 933,
+    "agent": 974,
     "escalation": 0,
     "substitution": 0,
-    "person": 3,
+    "person": 4,
     "governance": 0
    }
   ],
@@ -13944,7 +13948,7 @@
     "agent": 0,
     "escalation": 2,
     "substitution": 14,
-    "person": 1,
+    "person": 2,
     "governance": 5
    },
    {
@@ -13973,7 +13977,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 8989,
+    "agent": 9030,
     "escalation": 51,
     "substitution": 443,
     "person": 161,
@@ -14607,6 +14611,15 @@
    },
    {
     "day": "2026-12-13",
+    "role": "Editorial Director",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 1,
+    "governance": 0
+   },
+   {
+    "day": "2026-12-13",
     "role": "Guard rails",
     "agent": 24,
     "escalation": 0,
@@ -14617,7 +14630,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 907,
+    "agent": 948,
     "escalation": 0,
     "substitution": 0,
     "person": 2,
@@ -14629,7 +14642,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 2,
+    "person": 1,
     "governance": 0
    }
   ],
