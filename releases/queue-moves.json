@@ -15188,6 +15188,17 @@
    "build_brief": "AiCredits: count() throws on DB error and counts status IN (done,working); pots()/state() catch it: next=null, why='error', message 'try again shortly' (M09/M10 refuse); month-spend read fails closed; new reserve(pdo,uid,pot) under GET_LOCK('aicr:'.pot) re-reads state and inserts a working ai_jobs row (M11); release() deletes an unused reservation. Cover per CFO #8894: shared pots stay (no change); backstop is half of the distinct pots' plans counted once, not summed per owner. AiClient: record() settles the reserved row by update (id passed in); monthUsd/overCap return refuse on DB error. AiAssist::ask: reserve before allow/write, settle via record, release on throw, map why='error' to retry message. ItemWriter::can,write: same reserve/settle/release and fail-closed. Test (apply session adds a tools/ test): DB-error refusal for credits and backstop, two parallel asks with one credit left take one, co-owner cover counted once. Draft 1 did AiCredits only; this release carries all four.",
    "n": 12275,
    "at": "2026-12-13T02:43:41Z"
+  },
+  {
+   "session": "PM task call (728-261213024014)",
+   "id": 728,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/AiCredits.php, AiClient.php, AiAssist.php, ItemWriter.php",
+    "role": "PM task call"
+   },
+   "n": 12276,
+   "at": "2026-12-13T02:43:42Z"
   }
  ],
  "last_n": 12256
