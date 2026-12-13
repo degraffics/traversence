@@ -8807,6 +8807,14 @@
    },
    "n": 11603,
    "at": "2026-12-13T01:53:18Z"
+  },
+  {
+   "session": "PM task call (755-261213014031)",
+   "id": 755,
+   "scope": "app/lib/AuthThrottle.php, app/migrations/755_auth_throttle.sql, website/api/auth/login.php, website/api/auth/change-password.php, website/api/auth/email/request-change.php, website/listing/api/leave.php, app/lib/GuestInquiries.php, app/lib/ListingMessages.php",
+   "build_brief": "New app/lib/AuthThrottle.php (DB table keyed one-way hash of account+IP, as decisions/0052): check(kind,key,max,window), fail(), clear(), cooldown(kind,key,secs). New migration app/migrations/<next>_auth_throttle.sql, safe twice. api/auth/login.php: check before Auth::attemptLogin (per email 8/15min, per IP 30/15min), fail on 401, clear on success, 429 'too_many' with wait; drop the stale TODO comment. api/auth/change-password.php and api/auth/email/request-change.php: shared 'pw' bucket per user id (5/15min) before the check, fail on wrong password, clear on success, 429. app/lib/GuestInquiries.php::byCode: replace session-only gq_tries by AuthThrottle keyed on IP hash plus code-hash prefix (12/h, survives new sessions). app/lib/ListingMessages.php::resendConfirm: 10-minute cooldown per code and 5/day per address via AuthThrottle. listing/api/leave.php: map throttle errors to 429 for check/reply/withdraw/resend. Follow-up: request-reset/other auth endpoints. Apply session adds tools test: repeated failures refused, success clears, window expiry, resend cooldown.",
+   "n": 11604,
+   "at": "2026-12-13T01:53:21Z"
   }
  ],
  "last_n": 11602
