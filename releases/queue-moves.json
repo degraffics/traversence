@@ -1,14 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1260-261213023951)",
-   "id": 1260,
-   "scope": "app/lib/TaskCall.php::machinery, app/lib/FlowGuard.php::onOutcome",
-   "build_brief": "Cause: apply calls for #678, #86 and #691 started together at 01:30 and ended 01:49-01:50 with no RESULT line (#86 and #691: 'stopped at its max turns', $1.90 and $2.08; #678: no RESULT, $1.82) under a seven_day 96% warning, with no zip sent. Guard read them as 3 tickets failing (guard_kind_fails 3). Change: (1) TaskCall::machinery matches 'stopped at its max turns with no RESULT line' and returns 'turns-exhausted', so FlowGuard's kind trip skips it; the ticket's own failure count and help request stay. (2) FlowGuard::onOutcome counts failures that started in the same minute as one, so a concurrent burst can't trip the kind. Test the apply session adds: tools/guard-tests/test_kind_trip_turns.php (3 concurrent max-turn outcomes: no trip; 3 separate real failures: trip). Follow-up, not in this release: size big applies for turns and release claims left held after a failed call. Closing #1260 lifts the pause.",
-   "n": 12245,
-   "at": "2026-12-13T02:42:21Z"
-  },
-  {
    "session": "PM task call (1229-261213024018)",
    "id": 1229,
    "record": {
@@ -4417,7 +4409,19 @@
    },
    "n": 12644,
    "at": "2026-12-13T12:41:43Z"
+  },
+  {
+   "session": "PM task call (1344-261213124054)",
+   "id": 1344,
+   "design": {
+    "kind": "review",
+    "role": "ui-ux-reviewer",
+    "verdict": "pass",
+    "note": "Re-review: cause line now drawn in state 1, runs table matches the card (slow, ok, slow, ok), cards edge to edge at 390, no sideways scroll, SVG icons, all states drawn (raised, recovery, cleared, empty). For the build: state 3 could say the alarm is held a day on the card itself."
+   },
+   "n": 12645,
+   "at": "2026-12-13T12:41:51Z"
   }
  ],
- "last_n": 12644
+ "last_n": 12645
 }
