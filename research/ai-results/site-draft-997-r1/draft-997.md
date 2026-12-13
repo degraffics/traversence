@@ -1,0 +1,7 @@
+PLAN:
+Assumes: no code change is needed. Checked against the files given: tools/page-audit/pw-install.sh holds everything the brief says to keep (npm retry under timeout, a wait for apt's lock, 'install-deps chromium' once with no timeout, a warning and a fall back to 'playwright install chromium' alone, and exit 1 only when the browser cannot be had). beforeafter.yml, live-read.yml, pm-task.yml (the verify read step), search-probe.yml and site-checks.yml (the daily job and the light job) each run only 'bash tools/page-audit/pw-install.sh' in their Playwright step. No 'with-deps' remains in the five workflows, and apt is never under timeout. The only timeout left is beforeafter's step-level 'timeout-minutes: 8', which is GitHub's step limit, not a timeout around apt.
+The brief itself says "no change expected" and "Gap to verify, not code: install-deps runs without sudo; playwright calls sudo itself on the runner, so confirm in a run's log." That is a check of a live run's log (the PM's live read on main), which only a person or a run can do, and it needs no code here.
+The test the brief names (live-read.yml on main passes, and the warning line shows if deps fail; a static check that no workflow holds 'with-deps' or 'timeout' around apt) is written by the session that applies the draft, not here.
+No file is changed. The one point the brief leaves to be proved by a run is whether 'npx playwright install-deps chromium' runs without sudo on the runner. It is not a question that blocks a correct change, so it is left as an assumption.
+FILES:
+CHANGES:
