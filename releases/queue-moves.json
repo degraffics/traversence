@@ -7557,6 +7557,17 @@
    "build_brief": "Design calls (#515) are live; the open gap is #84, #87, #226, #265, #280, #81 with no mockup call or question. Mirror read: onHeld runs only when gateRun finds holds, so a ticket whose hold was written before #515 got no event, and onHeld returns 'a session or call has it' / 'no gate call fits' silently.\n1. TaskCall::gateKindOf: keep order scope, mockup, design-review, approve; no change in meaning, only make a design miss match when DesignGate::missing words are the only misses.\n2. TaskCall::gateKind: when holds is null and the gate lists a design miss, return mockup/design-review without needing QueueDispatch::scope holds (so a design-only wait is a gate event).\n3. TaskCall::onHeld: for DESIGN_KINDS, when a call is refused (session held, rounds, once-a-day), return a precise reason the drain can log, and start the mockup call once for a ticket with no design record at all (designSince empty), never a loop (0182 \u00a72.4).\n4. QueueDispatch::gateRun: after setHold, call onHeld for planning tickets held only on design, so the drain starts the call for already-held tickets.\nTest (apply session adds tools/queue-tests/design-calls-backfill.php): a Planning ticket held only on its mockup with no call gets one mockup call from gateRun; a second run the same day starts none; a ticket with a running call is refused with its reason. Existing design-calls (34) and gate-calls (34) must still pass.\nFollow-up, not in this scope: whether each of the six tickets lacks a goal/decision (a scope call's, not design's).",
    "n": 11389,
    "at": "2026-12-13T01:44:33Z"
+  },
+  {
+   "session": "PM task call (904-261213013248)",
+   "id": 904,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/TaskCall.php, app/lib/QueueDispatch.php",
+    "role": "PM task call"
+   },
+   "n": 11390,
+   "at": "2026-12-13T01:44:35Z"
   }
  ],
  "last_n": 11383
