@@ -10103,6 +10103,17 @@
    },
    "n": 11802,
    "at": "2026-12-13T02:25:39Z"
+  },
+  {
+   "session": "PM task call (220-261213022018)",
+   "id": 220,
+   "record": {
+    "kind": "result",
+    "body": "FAIL/partial. Releases #531 (Dec 11) and #598 (Dec 13 01:48Z) are Live and byte-checked (live-read/ticket.json); mirror has Behind code (Preflight.php MARKS/behind line, ControlAlarms.php:911 Behind action, Vectors.php:140 vectors:stop reason). But live-read/verify-alarms-1280.txt line 74 still shows 'The vector index: Supabase: Not ready. Google AI Studio (Gemini): Ready.' as a trip, last Dec 3, x361: no 'Behind: N to go, about X' line and the old trip was not stepped down. No Behind line on the Control Board text either. Cause of ~8/hour fill: only in draft (Vectors::embed returns null on first Gemini::room refusal, tick breaks; room() caps background share) - the stop reason is recorded by code in vectors:stop but not visible in live-read; not shown. Next: the hourly Vector index job (:17, ran 6 min before read) should re-evaluate the line; the stale trip needs its next preflight run to resume. No Gemini pace change seen.",
+    "role": "PM task call"
+   },
+   "n": 11803,
+   "at": "2026-12-13T02:25:41Z"
   }
  ],
  "last_n": 11683
