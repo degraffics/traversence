@@ -11660,6 +11660,17 @@
    "build_brief": "Already live: BeforeAfter passes findings a release didn't cause to the audit as tickets (auditTickets), never a block. Gap: Releases::checks() still blocks on things outside the release: pages() always adds / and /faq.php, and errorLogs() reads site-wide logs.\n1. Releases.php::pages: split into own pages (blocking) and the always-asked / and /faq.php (non-blocking); add ownPages($r) for the scope.\n2. Releases.php::errorLogs: only the folders of the release's own files count as blocking; the website/ root and admin/api logs are read but only report.\n3. Releases.php::checks: items for non-scope pages or logs get ok=null with 'audit' detail, collected in a new 'audit' list in the return; first_fail only from scope items. Staging and live alike.\n4. Releases.php::publish: after goLive, run checks live; scope failures pause as now; audit findings go to BeforeAfter::auditTickets and a note naming the release.\n5. BeforeAfter.php::auditTickets: accept findings from checks (page, what, rule, cause, owner), key ba-audit:, ticket text names the release.\n6. BeforeAfter.php::verdict: no change expected beyond reusing auditOf's shape.\nTest (apply session adds tools/release-tests/scope-only.php): a release whose own pages pass but whose / or /faq.php or unrelated log fails goes live (checks ok, ticket opened naming the release); a failure in its own page or file blocks; same finding twice makes one ticket. Follow-up: the GitHub before-and-after look needs no change.",
    "n": 11950,
    "at": "2026-12-13T02:30:50Z"
+  },
+  {
+   "session": "PM task call (1022-261213022509)",
+   "id": 1022,
+   "record": {
+    "kind": "result",
+    "body": "answer recorded: duplicate, no surface",
+    "role": "PM task call"
+   },
+   "n": 11951,
+   "at": "2026-12-13T02:30:51Z"
   }
  ],
  "last_n": 11881
