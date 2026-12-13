@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "Escalation (session_01CXLi5i5SCdkTbfkSuhmoGE)",
-   "id": 1200,
-   "record": {
-    "kind": "decision",
-    "body": "Cause found (live reads 49007275657, 49008084181, 49008241639): #1200's verify doesn't start because a guard rail pauses the ticket. guard:t:1200 is set in site_release_settings, tripped 15:25:26 UTC (record 17545: its calls together cost $3.32, more than 2x the $0.20 norm a done ticket; cause #1211 in the COO's lane). TaskCall::start refuses every call while it stands (FlowGuard::pausedWhy), and onLive says that only once a day, so the wait is silent. The missing verifyjob:1200 row is expected: jobWait deleted it once scheduler_call and sales_tick had run after Live (#585's clock fix works). Call 1200-261212164500 was dispatched by hand, so the site has no call record for it and it doesn't count. The site's own path: #1211 closes -> FlowGuard::sweep lifts guard:t:1200 -> 'Guard rail lifted ... its calls start again' -> the next advance or the drain calls onLive and the verify starts. Same pause is on #10, #13, #237, #367, #370, #372, #379, #1126 and #1216 (guard:t:*); guard:m:over is set too.",
-    "role": "Escalation"
-   },
-   "n": 10573,
-   "at": "2026-12-12T18:11:37Z"
-  },
-  {
    "session": "CEO (session_01CXLi5iu2QavVDjsUTFn69H)",
    "id": 1126,
    "record": {
@@ -4306,7 +4295,18 @@
    },
    "n": 10972,
    "at": "2026-12-13T01:27:10Z"
+  },
+  {
+   "session": "PM task call (746-261213012510)",
+   "id": 746,
+   "record": {
+    "kind": "decision",
+    "body": "the Project Manager (its lane manager) Tier 3 answer: already set and built, confirmed. Source: decisions/0069 and handoffs/builder-playbook.md (AccountBoundary, Jason 2026-12-09, #746; four roots: public_html/traversence, its trvgo, staging.trvgo.us, traversence-private). Live mirror: sync-app/lib/CPanel.php calls AccountBoundary::cpanel first; StrayFolders only lists (Fileman list_files/get_file_content) and carries a read-only NOTE. I ran tools/hostfolders-tests/account-boundary.php against the mirror: 60 passed, 0 failed (covers m2servcore/website_* folders, ../ and symlink escapes). No gap found; Done when is met, so it is ready for Confirm. The Project Manager moves the stage; this call does not (0182 \u00a72.5). R5 link already set: Jason 2026-12-10, #628 move 1990 (3).",
+    "role": "PM task call"
+   },
+   "n": 10973,
+   "at": "2026-12-13T01:27:11Z"
   }
  ],
- "last_n": 10972
+ "last_n": 10973
 }
