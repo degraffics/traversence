@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T02:41:32.355Z",
+ "at": "2026-12-13T02:43:09.209Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -954,6 +954,22 @@
    "at_utc": "2026-12-10T22:20:07Z"
   },
   {
+   "id": 1021,
+   "what": "Privacy and 0066 check for task #922: Unstick task #686: Privacy and 0066 check for task #674: Unstick task #666: Privacy and 0066 check for task #658: Unstick task #648: Privacy and 0066 check for",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-13T01:46:23Z",
+   "at_utc": "2026-12-10T22:25:12Z"
+  },
+  {
+   "id": 1022,
+   "what": "Privacy and 0066 check for task #923: Unstick task #687: Privacy and 0066 check for task #675: Unstick task #665: Privacy and 0066 check for task #659: Unstick task #647: Privacy and 0066 check for",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-13T01:46:20Z",
+   "at_utc": "2026-12-10T22:25:14Z"
+  },
+  {
    "id": 1024,
    "what": "Tier 4 review of task #690: Every find and listing in its real area: duplicate areas merged with Undo (W15, 0170)",
    "owner": "system · Project Manager",
@@ -1000,6 +1016,22 @@
    "tier": null,
    "offered_utc": "2026-12-13T01:50:13Z",
    "at_utc": "2026-12-11T10:55:36Z"
+  },
+  {
+   "id": 1100,
+   "what": "Unstick task #1022: Privacy and 0066 check for task #923: Unstick task #687: Privacy and 0066 check for task #675: Unstick task #665: Privacy and 0066 check for task #659: Unstick task #647: Privacy and 0066 check for",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-13T01:50:13Z",
+   "at_utc": "2026-12-11T10:55:38Z"
+  },
+  {
+   "id": 1109,
+   "what": "Privacy and 0066 check for task #1099: Unstick task #1021: Privacy and 0066 check for task #922: Unstick task #686: Privacy and 0066 check for task #674: Unstick task #666: Privacy and 0066 check for",
+   "owner": "system · System Architect",
+   "tier": null,
+   "offered_utc": "2026-12-13T02:30:07Z",
+   "at_utc": "2026-12-11T13:10:12Z"
   },
   {
    "id": 1114,
@@ -1136,6 +1168,14 @@
    "tier": null,
    "offered_utc": "2026-12-13T01:45:12Z",
    "at_utc": "2026-12-12T20:21:34Z"
+  },
+  {
+   "id": 1260,
+   "what": "Guard rail: apply calls failing on 3 tickets in a row",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "2026-12-13T02:00:08Z",
+   "at_utc": "2026-12-13T01:51:09Z"
   }
  ],
  "requests": [
@@ -7189,9 +7229,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": 3,
-   "build_brief": "TeamRoster.php: LANES drops 'it-manager', adds 'data-trust-lead' (keeps release-qa-lead); RETIRED_LANES keeps it-manager=>release-qa-lead; lane() maps a stored it-manager (and the 'audit' fallback) through RETIRED_LANES; LANE_ROUTES key it-manager moves to release-qa-lead (data/address/nations/privacy territories to data-trust-lead). QueueDispatch::setLane: refuse a retired lane by name ('retired by V12, use release-qa-lead') instead of the generic list. SiteHealth.php: LANE const = 'release-qa-lead'. TaskCall.php (~1913) and Releases.php (~2230): set 'release-qa-lead', not it-manager. TeamRunner.php (~2253): compare lane to release-qa-lead; triage role keeps ItManager's slug only if the roster row still exists (check before changing). Existing open tickets laned it-manager: a self-safe step in TeamRoster (or setLane sweep, with data_reason) reassigns them to release-qa-lead; no migrations dir exists in the mirror, so none is named. Out of scope, follow-up: decisions/0180 appendix check and the CEO standby note (docs, repo-side, not site files); ItManager.php rename. Test the apply session adds: tools/team-tests/lanes-v12.php asserting LANES has release-qa-lead and data-trust-lead, setLane('it-manager') throws, lane() of a stored it-manager returns release-qa-lead, and no open ticket keeps it-manager.",
-   "session": "PM task call (737-261213024014)",
-   "returned": "Returned to the queue Dec 13, 02:31 UTC: PM task call (737-261213022517) was silent on it.",
+   "build_brief": "TeamRoster: LANES drops it-manager, adds data-trust-lead (keeps release-qa-lead); RETIRED_LANES stays it-manager=>release-qa-lead (already live); lane() maps a stored it-manager and the 'audit' fallback (l.182) through it; LANE_ROUTES it-manager key becomes release-qa-lead, data/address/nations/privacy territories go to data-trust-lead; LANE_NAMES likewise; new retireLanes() reassigns open it-manager tickets (UPDATE with data_reason + ControlLog), idempotent. QueueDispatch::setLane refuses a retired lane by name ('retired by V12, use release-qa-lead'). SiteHealth LANE const='release-qa-lead'. TaskCall (~1913) and Releases (~2230 SQL literal) set release-qa-lead. TeamRunner: l.2253 compares lane to release-qa-lead; setLanes calls retireLanes; triage step keeps role slug it-manager (the team_roster row and ItManager.php stay, out of scope; ItManager::applies must be checked by the apply session for a lane test and a follow-up ticket opened if it matches only it-manager). BeforeAfter l.250 owner default becomes release-qa-lead. Answer to the draft's question: ItManager.php is not touched; its roster row stays. Test: apply session adds tools/team-tests/lanes-v12.php (LANES has release-qa-lead and data-trust-lead, lacks it-manager; setLane refuses it-manager; lane() maps stored it-manager; retireLanes leaves none). Docs follow-up: 0180 appendix mark-superseded and CEO standby-claim correction (0180:320-321) are docs edits, not site files.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:43 UTC: PM task call (737-261213024014) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -7312,8 +7352,8 @@
    "stage": "planning",
    "tier": 3,
    "build_brief": "",
-   "session": "PM task call (741-261213023935)",
-   "returned": "Returned to the queue Dec 13, 02:38 UTC: PM task call (741-261213023522) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:42 UTC: PM task call (741-261213023935) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -7482,7 +7522,9 @@
    "build_brief": "Already built and live (decisions/0069; #746); the live mirror has all three files, so this plan names them for the AFTER audit and the draft changes nothing new.\napp/lib/AccountBoundary.php: ROOTS (public_html/traversence, its trvgo, staging.trvgo.us, traversence-private); check(), inside(), cpanel() refuse any path outside, symlink loops included. No change.\napp/lib/CPanel.php: every file, folder and cron call (Fileman included) passes AccountBoundary::cpanel first. No change.\napp/lib/StrayFolders.php: only lists (list_files/get_file_content) and carries the read-only NOTE. No change.\nTest: tools/hostfolders-tests/account-boundary.php already exists (60 passed, 0 failed); the apply session adds none. Follow-up: none.",
    "session": "",
    "returned": "Returned to the queue Dec 13, 02:37 UTC: PM task call (746-261213023523) was silent on it.",
-   "help": [],
+   "help": [
+    "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
+   ],
    "lane": "project-manager",
    "ready": true,
    "priority": 3,
@@ -7694,9 +7736,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": 3,
-   "build_brief": "Tooling-only slice of 0182 build orders 4 and 5; no site file (TaskCall.php moving onto rules.json is a follow-up release). Answers to the draft's assumptions: rule lines in CLAUDE.md are '- **R<n>[a]. title (who, date): every X:** text'; the parser must accept '.' or ':' after the id, take the first YYYY-MM-DD in the line as date, treat 'replaces/replaced' as the replaced flag; a rule's check is declared by 'check: <name>' and defaults to 'none'; decisions' dated notes are lines with 'note of YYYY-MM-DD'. tools/rules.py (new): gen(), parse_claude(), parse_decisions(), scoped(kind), check_gaps(), main() with --check/--gaps; writes rules.json at repo root. tools/page-audit/send.py::guard,main: load rules.json, run each scoped rule's named check on the zip and refuse with the rule id; stale rules.json refuses; keep existing inline refusals where a rule has check none (R3, nothing dropped). .github/workflows/rules.yml (new, waits Tier 4 review of its draft): on push touching CLAUDE.md or decisions/** run rules.py and commit rules.json. Tests: the apply session adds tools/rules-tests/test_rules.py (parse sample lines, stale detection, scoped filter, send.py refusal by rule id).",
-   "session": "PM task call (753-261213024015)",
-   "returned": "Returned to the queue Dec 13, 02:33 UTC: PM task call (753-261213023017) was silent on it.",
+   "build_brief": "Tooling-only slice of 0182 build orders 4 and 5; no site file, no release (TaskCall.php moving onto rules.json is a follow-up release).\ntools/rules.py (new): parse_claude() reads '- **R<n>[a]. title (who, date): every X:** text' lines (id after '.' or ':', first YYYY-MM-DD as date, replaces/replaced flag, 'check: <name>' default none); parse_decisions() reads 'note of YYYY-MM-DD' lines; gen() writes rules.json at repo root with sha256 of CLAUDE.md and decisions/*.md; scoped(kind) returns the in-scope rules for a brief; check_gaps() lists rules with check none; main() has --check (exit 1 if stale) and --gaps.\ntools/page-audit/send.py::guard,main: keep the existing inline refusals (R3); add helper rule_refusals beside guard that loads rules.json, refuses a missing or stale one, runs each scoped rule's named check on the zip (no_tests_in_zip R11, php80 R37) and refuses citing the rule id; an unknown check name refuses (fail closed). main flow unchanged.\n.github/workflows/rules.yml (new): on push to main touching CLAUDE.md or decisions/**, run rules.py and commit rules.json; waits for a Tier 4 review of its draft.\nTest (added by the apply session): tools/rules-tests/test_rules.py covers parsing, staleness, scoped(), unknown-check refusal and send.py refusing a zip a rule's check refuses.\nFollow-ups not in this release: delivery record and claims refreshed within 5 minutes after Live (order 5), Tier 4 review as batch job, session manager retired (order 7).\nDraft's questions: none blocks; the workflow can only be checked by running it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:43 UTC: PM task call (753-261213024015) was silent on it.",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
@@ -10226,7 +10268,7 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "Tools-only, no site file. queue.py (the 'isn't open' refusal, ~line 154): a recording by 'PM task call (<id>-<stamp>)' on its own ticket <id> passes though the git list doesn't show it yet; other tickets and sessions stay refused. Test: tools/batch-tests/test_queue_new_goal.py (own-ticket pass, other ticket/session refused). Already on main (G30, PR #2215): nothing left to draft.",
+   "build_brief": "Tools-only, no site file; already on main (G30, PR #2215). queue.py (the 'isn't open' refusal, ~line 152-155): a recording by 'PM task call (<id>-<stamp>)' on its own ticket <id> passes though the git list doesn't show it yet; other tickets and sessions stay refused. Test tools/batch-tests/test_queue_new_goal.py (4 tests OK: own-ticket pass, other ticket/session refused). Nothing left to draft.",
    "session": "PM task call (1010-261213024011)",
    "returned": "Returned to the queue Dec 13, 02:33 UTC: PM task call (1010-261213023023) was silent on it.",
    "help": [
@@ -10360,11 +10402,13 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #1021: Privacy and 0066 check for task #922: Unstick task #686: Privacy and 0066 check for task #674: Unstick task #666: Privacy and 0066 check for task #658: Unstick task #648: Privacy and 0066 check for\nWhy: Check before it ships: No held name (decisions/0066; HeldNames, /api/held-hashes.php) is shown, sent, logged or cached on any surface listed; No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen (source: the Privacy Guards (privacy check of task #922))\nGoal: Protects against a live harm: a held name (decisions/0066: nations' sensitive and sacred sites) or a person's email/phone reaching a public page, API answer or log; source: the Privacy Guards (privacy check of task #922), R5 and R33\nDone when: On each surface listed in task #922, no held name (HeldNames, /api/held-hashes.php) and no personal detail (email, phone, test account) appears in its page, its API answer or its page source; checked in all three, not only on screen.\nDecisions: 0066 Public data, the Discovery funnel, and expansion that grows on its own; 0164 The Knowledge Engine: rule book, phases, workflows and sources; 0182 The system runs the work; the PM is in full command and calls sessions for tasks\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
-   "session": "PM task call (1021-261213023938)",
-   "returned": "Returned to the queue Dec 13, 02:38 UTC: PM task call (1021-261213023622) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:41 UTC: PM task call (1021-261213023938) was silent on it.",
+   "help": [
+    "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its collect step asks again (Thresholds design_rounds_max: 3): \"No site file can be named: #1021 is a nested Unstick/Privacy-check copy whose words name no surface, and task #922's surface list isn't in its words. It is a check, not a change (Done when: no held name or personal detail in page, API answer or source). Per the PM's answers #20556 and #21229 (hando…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop)."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -10391,11 +10435,13 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #1022: Privacy and 0066 check for task #923: Unstick task #687: Privacy and 0066 check for task #675: Unstick task #665: Privacy and 0066 check for task #659: Unstick task #647: Privacy and 0066 check for\nWhy: Check before it ships: No held name (decisions/0066; HeldNames, /api/held-hashes.php) is shown, sent, logged or cached on any surface listed; No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen (source: the Privacy Guards (privacy check of task #923))\nGoal: Protect against a live privacy harm: no held name (decisions/0066 §held names; 0179 'Never weakened' line) and no personal detail reaches a visitor, member or business, per the Privacy Guards check of task #923 (the checklist item it ticks is not named; see question)\nDone when: On each surface listed, in its page, its API answer and its page source: no held name (HeldNames, /api/held-hashes.php) is shown, sent, logged or cached, and no email address, phone number or test account appears on a page, API answer or log.\nDecisions: 0066 Public data, the Discovery funnel, and expansion that grows on its own; 0179 Publish authority and escalation: what the team finishes alone, and what comes to Jason; 0182 The system runs the work; the PM is in full command and calls sessions for tasks\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
-   "session": "PM task call (1022-261213024015)",
-   "returned": "Returned to the queue Dec 13, 02:39 UTC: PM task call (1022-261213023721) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:42 UTC: PM task call (1022-261213024015) was silent on it.",
+   "help": [
+    "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its collect step asks again (Thresholds design_rounds_max: 3): \"No file to name: #1022 is a ticket about tickets (a chain of Unstick / Privacy and 0066 check tickets #923,#687,#675,#665,#659,#647 made by TeamRunner::privacyFrom from words only, marked by TeamRunner::metaKind). It lists no page, API answer or log of its own, and touches no site file and none of …\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop)."
+   ],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -10877,8 +10923,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #1100: Unstick task #1022: Privacy and 0066 check for task #923: Unstick task #687: Privacy and 0066 check for task #675: Unstick task #665: Privacy and 0066 check for task #659: Unstick task #647: Privacy and 0066 check for\nWhy: Stalled 12 hours at Planning; it needs a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8). Opened by the Project Manager (decisions/0180 §5, role 8: tracks stalls); its lane: Project Manager. (source: the Project Manager (stall of task #1022))\nGoal: Stops a live harm: the runaway Unstick / Privacy-and-0066-check chain (196 of 472 open tickets, nested up to 7 deep) that competes for gate-call capacity (handoffs/pipeline-map-2026-12-11.md §3 S7, fix list item 10; research/ai-results/618-queue-review/proposals.md G1; R5 live harm). Unstick per decisions/0180 §5 (12-hour stall).\nDone when: This ticket is consolidated into its root ticket (with Undo) and no mockup, design approval or privacy check runs on it; no new chain ticket opens from it once the loop fix (pipeline map item 10) is live. Check: its record in the Work queue shows the consolidation, and no child Unstick/privacy ticket is open under it.\nDecisions: 0066 Public data, the Discovery funnel, and expansion that grows on its own; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (1100-261213024016)",
-   "returned": "Returned to the queue Dec 13, 02:28 UTC: PM task call (1100-261213022348) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:41 UTC: PM task call (1100-261213024016) was silent on it.",
    "help": [
     "Help request: task call 1100-261213023019 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -10910,8 +10956,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #1109: Privacy and 0066 check for task #1099: Unstick task #1021: Privacy and 0066 check for task #922: Unstick task #686: Privacy and 0066 check for task #674: Unstick task #666: Privacy and 0066 check for\nWhy: Check before it ships: No held name (decisions/0066; HeldNames, /api/held-hashes.php) is shown, sent, logged or cached on any surface listed; No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen (source: the Privacy Guards (privacy check of task #1099))\nGoal: Protects against a live harm (R5): a held nation-land name or a personal detail shown to the public. Source: CLAUDE.md R33; decisions/0066 (held names, nation's land); decisions/0163 line 193 and faq.md 'Privacy Guards check anything private or protected'; the check of task #1099.\nDone when: On each surface the task lists, its page, its API answer and its page source show no held name (decisions/0066; HeldNames, /api/held-hashes.php) and no email address, phone number or test account; the Privacy Guards' pass is recorded on the ticket.\nDecisions: 0066 Public data, the Discovery funnel, and expansion that grows on its own; 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
-   "session": "PM task call (1109-261213024031)",
-   "returned": "Returned to the queue Dec 13, 02:40 UTC: PM task call (1109-261213023850) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:43 UTC: PM task call (1109-261213024031) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -10941,8 +10987,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #1110: Privacy and 0066 check for task #1100: Unstick task #1022: Privacy and 0066 check for task #923: Unstick task #687: Privacy and 0066 check for task #675: Unstick task #665: Privacy and 0066 check for\nWhy: Check before it ships: No held name (decisions/0066; HeldNames, /api/held-hashes.php) is shown, sent, logged or cached on any surface listed; No personal detail (email address, phone number, a test account) reaches a page a visitor, member or business sees, an API answer or a log; Each public surface is checked in its page, its API answer and its page source, not only on screen (source: the Privacy Guards (privacy check of task #1100))\nGoal: Meta-ticket of the S7 runaway loop (a privacy check of an Unstick ticket): serves no checklist item of its own; its goal is to be consolidated into its root, carrying its privacy check (no held name, no personal detail, page+API+source) onto the root as a History line (handoffs/pipeline-map-2026-12-11.md §3 S7, fix 10; decisions/0066; PM answer #19741)\nDone when: Ticket #1110 is consolidated into its root via QueueReview::cleanBacklog (key backlog-1126), its check carried to the root's History, and no new privacy or Unstick ticket is made for it (check in releases/queue-moves.json).\nDecisions: 0066 Public data, the Discovery funnel, and expansion that grows on its own; 0182 The system runs the work; the PM is in full command and calls sessions for tasks\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
-   "session": "PM task call (1110-261213024017)",
-   "returned": "Returned to the queue Dec 13, 02:38 UTC: PM task call (1110-261213023723) was silent on it.",
+   "session": "PM task call (1110-261213024156)",
+   "returned": "Returned to the queue Dec 13, 02:41 UTC: PM task call (1110-261213024017) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -11384,8 +11430,8 @@
    "stage": "planning",
    "tier": 5,
    "build_brief": "",
-   "session": "PM task call (1160-261213024008)",
-   "returned": "Returned to the queue Dec 13, 01:48 UTC: PM task call (1160-261213013505) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:42 UTC: PM task call (1160-261213024008) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -12117,7 +12163,7 @@
    "stage": "building",
    "tier": null,
    "build_brief": "Task #1199: Decision 0183, the operating model: the system map, the four stage gates, flow and money, guard rails, claims, escalation, learning and measures, written from Jason's rulings; and the ADR sweep marking every conflicting older rule 'Replaced by 0183'\nWhy: Jason, 2026-12-12: 'yes' to writing 0183 with seven additions and running the ADR sweep; rulings on #1126 moves 10329, 10332, 10354-10358 and #1136\nGoal: Live harm: the system runs on conflicting rules; one operating model (decisions/0183) makes every agent and gate follow the same rules (Jason, 2026-12-12; R5, R0; 0183 Context and §1)\nDone when: decisions/0183-the-operating-model.md is in main; every conflicting older rule is marked 'Replaced by 0183 §x' in its own file; CLAUDE.md's R-lines point to 0183; the PR is merged (git merge-base --is-ancestor)\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0181 The Jan 1 launch: its gates, its area and the search lock; 0182 The system runs the work; the PM is in full command and calls sessions for tasks; 0183 The operating model: four code-checked stages, flow on real capacity, guard rails on harm",
-   "session": "",
+   "session": "PM task call (1199-261213024149)",
    "returned": "Returned to the queue Dec 13, 02:41 UTC: PM task call (1199-261213023930) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -12148,8 +12194,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1202-261213023927)",
-   "returned": "Returned to the queue Dec 13, 02:38 UTC: PM task call (1202-261213023625) was silent on it.",
+   "session": "PM task call (1202-261213024153)",
+   "returned": "Returned to the queue Dec 13, 02:41 UTC: PM task call (1202-261213023927) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
@@ -12550,9 +12596,9 @@
    "ticket": "work",
    "stage": "building",
    "tier": null,
-   "build_brief": "",
-   "session": "PM task call (1229-261213024018)",
-   "returned": "Returned to the queue Dec 13, 02:29 UTC: PM task call (1229-261213022434) was silent on it.",
+   "build_brief": "Cause (from the live mirror): the job runs in the Routine class with a 300 s kill timer (Dispatcher::CLASSES); guide_live_tick.php gives Weather::warm a 240 s budget after Roads511::warm (up to 12 s per feed fetch), and warm only checks the budget before each point, so one last point (points lookup + stations + getMany, several 6 s curls) or an uncaught Throwable pushes the process past 300 s or to a non-zero exit: the dispatcher records overrun/crash, and two in a row set it aside (ticket 608).\napp/scripts/guide_live_tick.php: cut the weather budget to 150 s and count the roads time against it (budget = 150 minus roads seconds, min 30); wrap the weather step in try/catch Throwable (log, note 'not read', still exit 0) so a bad place never ends the run non-zero; keep the one-line echo.\napp/lib/Weather.php::warm: catch Throwable per point (a failed point counts as bad, the loop goes on); stop when budget is spent before each point, also skipping a point when under 15 s remain; no change to at()/build() or the 12-hour last-good fallback.\nTest: the apply session adds a tools/ test that runs warm with a stubbed fetch where one point throws and another is slow (stopped by the budget), and asserts the returned [ok,bad], no exception, and the script ends with code 0 under 300 s. After release, jobs.json should show ok runs for a day; the ticket-608 set-aside is cleared by the Project Manager on that evidence.\nFollow-up (not in scope): if it still overruns, move guide_live_tick to a split of weather points per run (rotating batch), a later release.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:42 UTC: PM task call (1229-261213024018) was silent on it.",
    "help": [
     "Help request: task call 1229-261213023020 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -12564,6 +12610,8 @@
    "hold": "",
    "design_due": [],
    "offered_utc": "2026-12-13T02:29:08Z",
+   "brief_to": "build",
+   "fence": "backend",
    "late": false
   },
   {
@@ -12729,8 +12777,8 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1241-261213023941)",
-   "returned": "Returned to the queue Dec 13, 02:39 UTC: PM task call (1241-261213023810) was silent on it.",
+   "session": "PM task call (1241-261213024257)",
+   "returned": "Returned to the queue Dec 13, 02:42 UTC: PM task call (1241-261213023941) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -12927,11 +12975,11 @@
    "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1260-261213023951)",
-   "returned": "Returned to the queue Dec 13, 02:39 UTC: PM task call (1260-261213023719) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:42 UTC: PM task call (1260-261213023951) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
@@ -13542,6 +13590,11 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [
    {
+    "ticket": 746,
+    "type": "",
+    "why": "Draft check: questions — CHANGES has no OLD/NEW block"
+   },
+   {
     "ticket": 1010,
     "type": "",
     "why": "Draft check: questions — FILES names no file with its fingerprint"
@@ -13635,16 +13688,95 @@
     "ticket": 904,
     "type": "",
     "why": "Draft check: redraft — app/lib/TaskCall.php changed on the live site since the draft carried it (1288c7c3b9c794dc → 6f829c74dfd98a2b)."
-   },
-   {
-    "ticket": 756,
-    "type": "",
-    "why": "Draft check: high-risk — It touches a Tier 4 ticket's territory: an executive's Tier 4 review comes first (decisions/0180 §4)."
    }
   ],
   "untyped": {
-   "count": 704,
+   "count": 718,
    "last_day": [
+    {
+     "record": 21569,
+     "ticket": 737,
+     "kind": "incident",
+     "words": "R6: PM task call (737-261213024014) · task #737 · 2026-12-13 02:43 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 21563,
+     "ticket": 1109,
+     "kind": "incident",
+     "words": "R6: PM task call (1109-261213024031) · task #1109 · 2026-12-13 02:43 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 21559,
+     "ticket": 753,
+     "kind": "incident",
+     "words": "R6: PM task call (753-261213024015) · task #753 · 2026-12-13 02:43 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 21546,
+     "ticket": 1260,
+     "kind": "incident",
+     "words": "R6: PM task call (1260-261213023951) · task #1260 · 2026-12-13 02:42 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 21539,
+     "ticket": 1022,
+     "kind": "incident",
+     "words": "R6: PM task call (1022-261213024015) · task #1022 · 2026-12-13 02:42 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 21535,
+     "ticket": 741,
+     "kind": "incident",
+     "words": "R6: PM task call (741-261213023935) · task #741 · 2026-12-13 02:42 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 21530,
+     "ticket": 1160,
+     "kind": "incident",
+     "words": "R6: PM task call (1160-261213024008) · task #1160 · 2026-12-13 02:42 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 21521,
+     "ticket": 1229,
+     "kind": "incident",
+     "words": "R6: PM task call (1229-261213024018) · task #1229 · 2026-12-13 02:42 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 21512,
+     "ticket": 1241,
+     "kind": "incident",
+     "words": "R6: PM task call (1241-261213023941) · task #1241 · 2026-12-13 02:42 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 21506,
+     "ticket": 746,
+     "kind": "decision",
+     "words": "Draft check: questions — CHANGES has no OLD/NEW block"
+    },
+    {
+     "record": 21495,
+     "ticket": 1110,
+     "kind": "incident",
+     "words": "R6: PM task call (1110-261213024017) · task #1110 · 2026-12-13 02:41 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 21491,
+     "ticket": 1202,
+     "kind": "incident",
+     "words": "R6: PM task call (1202-261213023927) · task #1202 · 2026-12-13 02:41 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 21477,
+     "ticket": 1100,
+     "kind": "incident",
+     "words": "R6: PM task call (1100-261213024016) · task #1100 · 2026-12-13 02:41 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 21467,
+     "ticket": 1021,
+     "kind": "incident",
+     "words": "R6: PM task call (1021-261213023938) · task #1021 · 2026-12-13 02:41 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 21457,
      "ticket": 1199,
@@ -13680,90 +13812,6 @@
      "ticket": 1199,
      "kind": "incident",
      "words": "R6: PM task call (1199-261213023720) · task #1199 · 2026-12-13 02:39 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 21378,
-     "ticket": 1110,
-     "kind": "incident",
-     "words": "R6: PM task call (1110-261213023723) · task #1110 · 2026-12-13 02:38 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 21367,
-     "ticket": 741,
-     "kind": "incident",
-     "words": "R6: PM task call (741-261213023522) · task #741 · 2026-12-13 02:38 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 21364,
-     "ticket": 1021,
-     "kind": "incident",
-     "words": "R6: PM task call (1021-261213023622) · task #1021 · 2026-12-13 02:38 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 21360,
-     "ticket": 1218,
-     "kind": "incident",
-     "words": "R6: PM task call (1218-261213023302) · task #1218 · 2026-12-13 02:38 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 21351,
-     "ticket": 1109,
-     "kind": "incident",
-     "words": "R6: PM task call (1109-261213023446) · task #1109 · 2026-12-13 02:38 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 21347,
-     "ticket": 1010,
-     "kind": "decision",
-     "words": "Draft check: questions — FILES names no file with its fingerprint"
-    },
-    {
-     "record": 21345,
-     "ticket": 1202,
-     "kind": "incident",
-     "words": "R6: PM task call (1202-261213023625) · task #1202 · 2026-12-13 02:38 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 21330,
-     "ticket": 753,
-     "kind": "decision",
-     "words": "Draft check: questions — It asks 1 question(s): None blocks; the workflow is the only part that can't be checked withou…"
-    },
-    {
-     "record": 21326,
-     "ticket": 1260,
-     "kind": "outcome",
-     "words": "Task call 1260-261213023432: asked · #1260's cause (which apply-kind failed on which 3 tickets, and why) is only in the…"
-    },
-    {
-     "record": 21324,
-     "ticket": 997,
-     "kind": "incident",
-     "words": "R6: PM task call (997-261213023537) · task #997 · 2026-12-13 02:38 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 21319,
-     "ticket": 1221,
-     "kind": "incident",
-     "words": "0182: PM task call (1221-261213023129) · task #1221 · 2026-12-13 02:38 UTC · its check failed or it gave no verdict: it…"
-    },
-    {
-     "record": 21314,
-     "ticket": 1241,
-     "kind": "incident",
-     "words": "R6: PM task call (1241-261213023521) · task #1241 · 2026-12-13 02:37 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 21310,
-     "ticket": 746,
-     "kind": "incident",
-     "words": "R6: PM task call (746-261213023523) · task #746 · 2026-12-13 02:37 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 21306,
-     "ticket": 737,
-     "kind": "decision",
-     "words": "Draft check: questions — It asks 1 question(s): None blocking. Note: the 'triage' step's role slug stays 'it-manager', …"
     }
    ]
   },
@@ -13793,7 +13841,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 10382,
+   "agent": 10427,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
@@ -13907,7 +13955,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 1692,
+    "agent": 1737,
     "escalation": 0,
     "substitution": 0,
     "person": 6,
@@ -14005,7 +14053,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9709,
+    "agent": 9754,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -14658,7 +14706,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 1627,
+    "agent": 1672,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
