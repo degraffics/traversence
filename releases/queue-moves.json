@@ -4,17 +4,6 @@
    "session": "PM task call (200-261213025310)",
    "id": 200,
    "record": {
-    "kind": "result",
-    "body": "FAIL. Releases 403/404/407 live and byte-checked (live-read/ticket.json); 407 shipped spend per ticket and QueueDispatch returns silent claims (mirror sync-app/lib/QueueDispatch.php). But handoffs/session-manager.md:75 still has the 'Hourly session check' scheduled task firing into the session manager (a session, not a site job), and R6 says finished sessions are 'archived on the check' - doesn't match Done when. Scheduled tasks page (verify-scheduler-1280.txt) shows no job that archives Builders at handoff or does the routine checks. Per-release session spend on ticket: not shown (needs a Builder release ending; no sandbox check written for #200). Builders started per release by system: not shown.",
-    "role": "PM task call"
-   },
-   "n": 12402,
-   "at": "2026-12-13T02:57:11Z"
-  },
-  {
-   "session": "PM task call (200-261213025310)",
-   "id": 200,
-   "record": {
     "kind": "end",
     "body": "verify ended: fail",
     "role": "PM task call",
@@ -4418,7 +4407,18 @@
    },
    "n": 12801,
    "at": "2026-12-13T16:56:41Z"
+  },
+  {
+   "session": "PM task call (1382-261213165539)",
+   "id": 1382,
+   "record": {
+    "kind": "decision",
+    "body": "the Project Manager (8) (Tiers 1-2 are the Project Manager's, CLAUDE.md R20) Tier 2 answer: agreed, no page change; the design step is not-a-page. Already set: the Control alarm row (/admin/config/control#cb-alarm-4386) shows Late and cleared states; the job is hourly per decisions/0113-scheduled-tasks.md (Work order reminders) and decisions/0101-client-orders-and-catalog.md (Reminders, work_orders_tick); alarm auto-close per decisions/0171 \u00a77 note; same ruling as #22731 (move 12781+); R5 link set by Jason 2026-12-10, #628 move 1990 (3). Nothing to draw; mockup not required. Design step closes as notpage (PM runs queue.py design 1382 notpage).",
+    "role": "PM task call"
+   },
+   "n": 12802,
+   "at": "2026-12-13T16:56:49Z"
   }
  ],
- "last_n": 12801
+ "last_n": 12802
 }
