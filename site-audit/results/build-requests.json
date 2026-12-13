@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T02:56:38.692Z",
+ "at": "2026-12-13T02:58:42.060Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -4415,8 +4415,8 @@
    "stage": "confirmation",
    "tier": null,
    "build_brief": "Task #200: Sessions only for building and judgement calls: one-shot Builders per release; routine agent work runs in the site's runner or as batch\nWhy: Jason, 2026-12-03 (CEO session, 'Yes'): sessions are for building and judgement calls only, each one short; everything routine runs as background work in the site or as batch. Rests on R0 (agents never do what the code should), R6 (one session per release, handoff points), R38, 0179 Piece 2 / 0180 (TeamRunner), README tools/batch. Money protected: Builders reached 478k-636k context and $44-$79 eac\nGoal: Protects money: Builders reached 478k-636k context and $44-$79 each; sessions run only for building and judgement calls (one-shot Builder per release, R6), routine agent work runs in the site (R0, R38) or as batch (0182 §4, §6; Jason, 2026-12-03).\nDone when: Builders are started per release and archived at its handoff point by the system; the hourly check trigger and the session manager's routine checks run as site jobs or batch, not sessions; R6 and handoffs/session-manager.md match; session spend per release is recorded on its ticket.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
-   "session": "PM task call (200-261213025310)",
-   "returned": "Returned to the queue Dec 13, 01:40 UTC: PM task call (200-261213013007) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 02:58 UTC: PM task call (200-261213025310) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -7062,20 +7062,45 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (730-261213025513)",
-   "returned": "Returned to the queue Dec 13, 01:35 UTC: PM task call (730-261213013013) was silent on it.",
+   "session": "PM task call (730-261213025816)",
+   "returned": "Returned to the queue Dec 13, 02:58 UTC: PM task call (730-261213025513) was silent on it.",
    "help": [],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Member advocate, a design review from the Staff Views advocate (A12), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk t",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "Craft the mockup at 1280 and 390 from Done when; record it: queue.py design 730 mockup --link \"…-1280.png …-390.png\""
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/730/730-261213025513-1280.png design/mockups/730/730-261213025513-390.png design/mockups/730/730-261213025513.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 730 review --role ui-ux-reviewer --verdict pass|changes"
+    },
+    {
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/730/730-261213025513-1280.png design/mockups/730/730-261213025513-390.png design/mockups/730/730-261213025513.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 730 review --role cognitive-load --verdict pass|changes"
+    },
+    {
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/730/730-261213025513-1280.png design/mockups/730/730-261213025513-390.png design/mockups/730/730-261213025513.html) for the simplicity veto and the brand's voice; record it: queue.py design 730 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/730/730-261213025513-1280.png design/mockups/730/730-261213025513-390.png design/mockups/730/730-261213025513.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 730 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-member",
+     "name": "Member advocate",
+     "ask": "Review the mockup (design/mockups/730/730-261213025513-1280.png design/mockups/730/730-261213025513-390.png design/mockups/730/730-261213025513.html) for the page as a member sees it; record it: queue.py design 730 review --role advocate-member --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/730/730-261213025513-1280.png design/mockups/730/730-261213025513-390.png design/mockups/730/730-261213025513.html) for the admin page as staff see it; record it: queue.py design 730 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -12372,7 +12397,7 @@
    "tier": null,
    "build_brief": "Already set: call-lost is stopped by QueueDispatch::lostCalls + TaskCall::onLost (#1136, order 11); the 70 corrections predate or outrun it. This ticket closes the gap, not a new rule.\nQueueDispatch::lostCalls: confirm it runs on every sweep and event (R38), and that a call that never started (no start record) is lost at its kind's minutes + CADENCE_MIN, not only one that started and went silent.\nTaskCall::onLost: keep one retry; a second lost call in a row opens one help request; the call stays the machinery's (not counted against the ticket); no retry loop (0182 §2.4).\nCorrections.php (call-lost entry): name this ticket and its test as the stopping rule, so a later call-lost correction reopens #1207 and is not re-ticketed as new.\nTest (added by the apply session, tools/): a call with no outcome past its limit is marked call-lost once, retried once, and a second becomes one help request; a call that never started is covered.\nFollow-up (not in this release): cause of runs never starting (Actions dispatch or report-job failures).",
    "session": "",
-   "returned": "Returned to the queue Dec 13, 02:53 UTC: PM task call (1207-261213025208) was silent on it.",
+   "returned": "Returned to the queue Dec 13, 02:56 UTC: PM task call (1207-261213025409) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": true,
@@ -13849,8 +13874,26 @@
    }
   ],
   "untyped": {
-   "count": 756,
+   "count": 759,
    "last_day": [
+    {
+     "record": 21918,
+     "ticket": 730,
+     "kind": "incident",
+     "words": "R6: PM task call (730-261213025513) · task #730 · 2026-12-13 02:58 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 21913,
+     "ticket": 200,
+     "kind": "incident",
+     "words": "R6: PM task call (200-261213025310) · task #200 · 2026-12-13 02:58 UTC · claim held after the session ended · evidence:…"
+    },
+    {
+     "record": 21906,
+     "ticket": 1207,
+     "kind": "incident",
+     "words": "R6: PM task call (1207-261213025409) · task #1207 · 2026-12-13 02:56 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 21887,
      "ticket": 1099,
@@ -13952,24 +13995,6 @@
      "ticket": 1099,
      "kind": "incident",
      "words": "R6: PM task call (1099-261213024708) · task #1099 · 2026-12-13 02:48 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 21759,
-     "ticket": 1241,
-     "kind": "incident",
-     "words": "R6: PM task call (1241-261213024706) · task #1241 · 2026-12-13 02:48 UTC · claim held after the session ended · evidenc…"
-    },
-    {
-     "record": 21752,
-     "ticket": 741,
-     "kind": "incident",
-     "words": "R6: PM task call (741-261213024625) · task #741 · 2026-12-13 02:48 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 21742,
-     "ticket": 1229,
-     "kind": "incident",
-     "words": "R6: PM task call (1229-261213024626) · task #1229 · 2026-12-13 02:48 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -13999,7 +14024,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 10607,
+   "agent": 10614,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
@@ -14113,7 +14138,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 1917,
+    "agent": 1924,
     "escalation": 0,
     "substitution": 0,
     "person": 6,
@@ -14211,7 +14236,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9933,
+    "agent": 9940,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -14873,7 +14898,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 1851,
+    "agent": 1858,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
