@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T04:45:28.175Z",
+ "at": "2026-12-13T04:50:46.820Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -206,7 +206,7 @@
    "what": "M3: the Money section: Outstanding with aging, Take a payment across orders, Credits on account",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-13T03:45:04Z",
+   "offered_utc": "2026-12-13T04:50:04Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -214,7 +214,7 @@
    "what": "M4: Place an order, guided, the archived E-Commerce orders page retired",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-13T03:45:04Z",
+   "offered_utc": "2026-12-13T04:50:04Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -222,7 +222,7 @@
    "what": "M7: credit terms, Net 15 / Net 30, granted by Jason",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-13T03:45:04Z",
+   "offered_utc": "2026-12-13T04:50:04Z",
    "at_utc": "2026-11-24T12:56:42Z"
   },
   {
@@ -438,7 +438,7 @@
    "what": "Suggest a change to 0181 §2: park blocked tickets and plan the next 2-3 in parallel",
    "owner": "system · System Architect",
    "tier": null,
-   "offered_utc": "2026-12-13T03:45:04Z",
+   "offered_utc": "2026-12-13T04:50:04Z",
    "at_utc": "2026-12-03T20:05:26Z"
   },
   {
@@ -1583,7 +1583,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T03:45:04Z",
+   "offered_utc": "2026-12-13T04:50:04Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -1614,7 +1614,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T03:45:04Z",
+   "offered_utc": "2026-12-13T04:50:04Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -1703,7 +1703,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T03:45:04Z",
+   "offered_utc": "2026-12-13T04:50:04Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -4775,7 +4775,7 @@
    "expedited_why": "",
    "hold": "",
    "design_due": [],
-   "offered_utc": "2026-12-13T03:45:04Z",
+   "offered_utc": "2026-12-13T04:50:04Z",
    "brief_to": "build",
    "fence": "backend",
    "late": false
@@ -5216,7 +5216,7 @@
    "tier": null,
    "build_brief": "StagingSync.php (43 KB) changes in passTable and ensure only.\n1. passTable: the key join already has COLLATE utf8mb4_unicode_ci, but the WHERE 'b.lh <> hashSql(...)' compares stg_base.lh (table collation) with an MD5/CONCAT_WS expression (connection collation): the illegal mix. Write it as b.lh COLLATE utf8mb4_unicode_ci <> (hashSql) COLLATE utf8mb4_unicode_ci. Also COLLATE both sides of 'b.tbl = $tn' in the two queries (the join and the removed-rows query).\n2. ensure: after the CREATE TABLEs, once per realm read information_schema.COLUMNS for string columns of stg_base, stg_changes, stg_conflicts, pub_journal in the staging schema; if any COLLATION_NAME is not utf8mb4_unicode_ci, run ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci (safe twice, no data change); guard with the existing $done flag.\nAnswers to the draft's questions: the existing test is tools/staging-tests/collation.php (a source check, no database); the apply session extends it in place, adding checks for the lh and tbl COLLATE forms and for the ensure guard (information_schema + CONVERT TO), keeping its current checks. No other file; the check covering mixed collations is that test, run on each build. Alarm 2061 clears on the next good nightly run (no site change). Follow-up: other StagingSync comparisons of stg_* columns with live expressions, if any fail, get their own ticket.",
    "session": "",
-   "returned": "Returned to the queue Dec 12, 04:48 UTC: PM task call (367-261212044505) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -13873,7 +13873,7 @@
    }
   ],
   "untyped": {
-   "count": 714,
+   "count": 699,
    "last_day": [
     {
      "record": 22063,
