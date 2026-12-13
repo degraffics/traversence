@@ -1,29 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1211-261212195010)",
-   "id": 1211,
-   "record": {
-    "kind": "result",
-    "body": "Scope and brief set via queue.py plan; no code drafted",
-    "role": "PM task call"
-   },
-   "n": 10776,
-   "at": "2026-12-12T19:52:00Z"
-  },
-  {
-   "session": "PM task call (1211-261212195010)",
-   "id": 1211,
-   "record": {
-    "kind": "end",
-    "body": "plan recorded",
-    "role": "PM task call",
-    "cost_usd": 0.6
-   },
-   "n": 10777,
-   "at": "2026-12-12T19:52:05Z"
-  },
-  {
    "session": "PM task call (1226-261212195013)",
    "id": 1226,
    "scope": "app/lib/FlowGuard.php",
@@ -8764,7 +8741,15 @@
    },
    "n": 11581,
    "at": "2026-12-13T01:52:00Z"
+  },
+  {
+   "session": "PM task call (747-261213014035)",
+   "id": 747,
+   "scope": "app/ui/page-shell.php, app/ui/search-lock.php, website/sitemap.php, website/listing/view.php, website/place/landmark.php, website/journeys/view.php, website/guide/how.php",
+   "build_brief": "page-shell.php::tv_page_start: robots meta from opt 'index' (default noindex) and only when TV_SEARCH_LOCK is off; default description no longer 'Traversence placeholder page.' (derive from title); print one canonical and og:title/description/url/type from opt. search-lock.php::tv_robots_meta: take an index flag so pages that should be indexed print nothing once the lock lifts. listing/view.php: pass index=true only for verified, non-trial public listings (PlaceScope::PUBLIC_STATUSES, not ListingSafety confidential), else noindex; canonical /listing/view.php?id=. place/landmark.php: index only when Landmarks::visible() and not story-only; held names (0066) never in title, description or tags. journeys/view.php and guide/how.php: pass index=true for published guides and journeys, noindex for first-look guides and drafts, with description and canonical. sitemap.php: add parts guides, journeys, landmarks (landmarks via Landmarks::visibleSql(), no held names, no story-only), listed in the index; the lock's empty index stays. Posts (user/post.php) and results already noindex: unchanged. Test the apply session adds: tools/page-audit seo tests (noindex per page kind, sitemap membership, no placeholder text, no held name). Follow-up: results/posts pages and other kinds' pages if any print a bare default description.",
+   "n": 11582,
+   "at": "2026-12-13T01:52:07Z"
   }
  ],
- "last_n": 11581
+ "last_n": 11582
 }
