@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#1323 Email to the Founder: alarm states</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--line:#334155;--tx:#f8fafc;--tx2:#94a3b8;--green:#34d399;--amber:#fbbf24;--red:#f87171;--blue:#38bdf8;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;padding:1rem}
+h1{font-size:1.1rem;margin-bottom:.25rem}.sub{color:var(--tx2);font-size:.85rem;margin-bottom:1rem}
+.wrap{max-width:900px;margin:0 auto}
+.state{margin-bottom:1.25rem}.state>h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);margin-bottom:.4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
+.row{display:flex;gap:.6rem;align-items:flex-start}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:.35rem;flex:none}
+.bad{background:var(--red)}.hold{background:var(--amber)}.ok{background:var(--green)}
+.pill{font-size:.72rem;border-radius:999px;padding:.05rem .55rem;border:1px solid}
+.pill.bad{color:var(--red);border-color:var(--red);background:rgba(248,113,113,.15)}
+.pill.hold{color:var(--amber);border-color:var(--amber);background:rgba(251,191,36,.15)}
+.pill.ok{color:var(--green);border-color:var(--green);background:rgba(52,211,153,.15)}
+.am{flex:1;min-width:0}.am p{font-size:.88rem;margin:.3rem 0;overflow-wrap:anywhere}.am small,.mut{color:var(--tx2)}
+.chg{outline:2px dashed var(--blue);outline-offset:3px;border-radius:6px;padding:.4rem .5rem;margin:.5rem 0;position:relative}
+.chg::before{content:attr(data-label);position:absolute;top:-.85rem;right:.4rem;background:var(--bg);color:var(--blue);font-size:.7rem;padding:0 .3rem}
+.chg{margin-top:1.1rem}
+.meter{display:flex;gap:4px;margin:.3rem 0}.meter i{width:26px;height:8px;border-radius:3px;background:var(--line)}.meter i.on{background:var(--amber)}.meter i.on.r{background:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.b{background:var(--bg);color:var(--tx);border:1px solid var(--border,#475569);border-radius:6px;padding:.4rem .8rem;font-size:.85rem;min-height:36px}
+.b.p{background:var(--blue);color:#0f172a;border-color:var(--blue);font-weight:600}
+code{font-family:var(--mono);font-size:.8rem;color:var(--blue)}
+.ic{width:30px;height:30px;border-radius:50%;border:1px solid #475569;display:inline-flex;align-items:center;justify-content:center;background:var(--bg)}
+.ic svg{width:14px;height:14px;stroke:var(--tx2);fill:none;stroke-width:2}
+@media(max-width:767px){body{padding:.5rem 3px}.card{border-radius:.5rem;padding:.7rem}h1,.sub,.state>h2{padding:0 .5rem}.acts .b{flex:1 1 auto}}
+</style></head><body><div class="wrap">
+<h1>Alarms · Email to the Founder (<code>founder_mail_tick</code>, every 10 minutes)</h1>
+<p class="sub">#1323: the same alarm card on /admin/config/control#cb-alarm-4309. The dashed parts are what the ticket changes. Sample data.</p>
+
+<div class="state"><h2>1 · Flapping (raised again, within the 3 tries)</h2>
+<div class="card"><div class="row"><span class="dot hold"></span><div class="am">
+<p><span class="pill hold">Warning</span> <b>Email to the Founder is late</b></p>
+<p><b>Status:</b> raised again, 2 of 3 tries today. <small>(nothing held)</small></p>
+<div class="chg" data-label="Changed: why it is late, in one line">
+<p><b>Last ran</b> 14 minutes ago at 09:36; it is due every 10 minutes and is late after 70 (its allowance of 60 plus the run).</p>
+<p><b>What the check read:</b> the log's last "Nothing to send" line is newer than that. The job ran; its lateness reading was wrong.</p></div>
+<div class="chg" data-label="Changed: tries today, against control_fix_tries">
+<div class="meter" aria-label="2 of 3 raises"><i class="on"></i><i class="on"></i><i></i></div>
+<p class="mut">2 of 3 raises today. A fourth, and it stays open for a person.</p></div>
+<div class="acts"><button class="b p">Check and start again</button><button class="b">Details ▾</button>
+<span class="ic" title="Edit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span></div>
+</div></div></div></div>
+
+<div class="state"><h2>2 · Failure (past 3 raises: held for a person)</h2>
+<div class="card"><div class="row"><span class="dot bad"></span><div class="am">
+<p><span class="pill bad">Trip</span> <b>Email to the Founder keeps flapping</b></p>
+<p><b>Holds:</b> nothing else; the Founder's digest and live-harm alerts may be late.</p>
+<div class="chg" data-label="Changed: the way forward">
+<div class="meter"><i class="on r"></i><i class="on r"></i><i class="on r"></i></div>
+<p>3 of 3 raises used. The next email waits for the Project Manager.</p>
+<p class="mut">Not yet emailed: <b>1</b> batch, <b>2</b> session messages. Send them now from here if the site's email works.</p></div>
+<div class="acts"><button class="b p">Send the waiting emails now</button><button class="b">Acknowledge</button><button class="b">Details ▾</button></div>
+</div></div></div></div>
+
+<div class="state"><h2>3 · Recovery (clear for the day)</h2>
+<div class="card"><div class="row"><span class="dot ok"></span><div class="am">
+<p><span class="pill ok">Cleared</span> <b>Email to the Founder is on time</b></p>
+<div class="chg" data-label="Changed: the proof it stayed clear">
+<p>Ran 6 minutes ago. No new raise in the last 24 hours (3 allowed, 0 used). It leaves this list for the <u>logbook</u>.</p></div>
+</div></div></div></div>
+
+<div class="state"><h2>4 · Empty (no alarm)</h2>
+<div class="card"><p class="mut">Nothing here for Email to the Founder. Last ran 4 minutes ago: "Nothing to send."</p></div></div>
+</div></body></html>
