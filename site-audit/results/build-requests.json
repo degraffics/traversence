@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T03:00:42.808Z",
+ "at": "2026-12-13T03:02:01.299Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -7064,9 +7064,11 @@
    "stage": "planning",
    "tier": 4,
    "build_brief": "",
-   "session": "PM task call (730-261213025816)",
-   "returned": "Returned to the queue Dec 13, 02:58 UTC: PM task call (730-261213025513) was silent on it.",
-   "help": [],
+   "session": "",
+   "returned": "Returned to the queue Dec 13, 03:00 UTC: PM task call (730-261213025816) was silent on it.",
+   "help": [
+    "Help request: task call 730-261213025816 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
+   ],
    "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
@@ -7075,34 +7077,9 @@
    "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Member advocate, a design review from the Staff Views advocate (A12), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk t",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/730/730-261213025513-1280.png design/mockups/730/730-261213025513-390.png design/mockups/730/730-261213025513.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 730 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/730/730-261213025513-1280.png design/mockups/730/730-261213025513-390.png design/mockups/730/730-261213025513.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 730 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/730/730-261213025513-1280.png design/mockups/730/730-261213025513-390.png design/mockups/730/730-261213025513.html) for the simplicity veto and the brand's voice; record it: queue.py design 730 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/730/730-261213025513-1280.png design/mockups/730/730-261213025513-390.png design/mockups/730/730-261213025513.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 730 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-member",
-     "name": "Member advocate",
-     "ask": "Review the mockup (design/mockups/730/730-261213025513-1280.png design/mockups/730/730-261213025513-390.png design/mockups/730/730-261213025513.html) for the page as a member sees it; record it: queue.py design 730 review --role advocate-member --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/730/730-261213025513-1280.png design/mockups/730/730-261213025513-390.png design/mockups/730/730-261213025513.html) for the admin page as staff see it; record it: queue.py design 730 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: (1) Remove the decision citation 'decisions/0163 §1' from the note under the table; say 'Caps come from the Service register and are read here, never changed.' (2) Repeated link text 'view' is ambiguous: label it by count, e.g. 'View 3 bills'. Contrast and type sizes are fine."
     }
    ],
    "offered_utc": "",
@@ -13847,8 +13824,26 @@
    }
   ],
   "untyped": {
-   "count": 757,
+   "count": 760,
    "last_day": [
+    {
+     "record": 21937,
+     "ticket": 730,
+     "kind": "incident",
+     "words": "0182: PM task call (730-261213025816) · task #730 · 2026-12-13 03:00 UTC · its check failed or it gave no verdict: Five…"
+    },
+    {
+     "record": 21936,
+     "ticket": 730,
+     "kind": "outcome",
+     "words": "Task call 730-261213025816: failed · Five of six roles passed; the Editor asked for changes: drop the \"decisions/0163 §…"
+    },
+    {
+     "record": 21935,
+     "ticket": 730,
+     "kind": "incident",
+     "words": "R6: PM task call (730-261213025816) · task #730 · 2026-12-13 03:00 UTC · claim held after the session ended · evidence:…"
+    },
     {
      "record": 21922,
      "ticket": 200,
@@ -13950,24 +13945,6 @@
      "ticket": 904,
      "kind": "incident",
      "words": "0182: ticket #904 · task #904 · 2026-12-13 02:50 UTC · A fetched batch answer (Dec 13, 01:56 UTC) not applied: no files…"
-    },
-    {
-     "record": 21796,
-     "ticket": 756,
-     "kind": "incident",
-     "words": "0182: ticket #756 · task #756 · 2026-12-13 02:50 UTC · A fetched batch answer (Dec 13, 01:56 UTC) not applied: no files…"
-    },
-    {
-     "record": 21791,
-     "ticket": 737,
-     "kind": "incident",
-     "words": "R6: PM task call (737-261213024624) · task #737 · 2026-12-13 02:50 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 21784,
-     "ticket": 737,
-     "kind": "incident",
-     "words": "0182: ticket #737 · task #737 · 2026-12-13 02:50 UTC · A fetched batch answer (Dec 13, 02:44 UTC) not applied: no files…"
     }
    ]
   },
@@ -13997,7 +13974,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 10620,
+   "agent": 10628,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
@@ -14111,7 +14088,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 1930,
+    "agent": 1938,
     "escalation": 0,
     "substitution": 0,
     "person": 6,
@@ -14209,7 +14186,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 9945,
+    "agent": 9953,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -14871,7 +14848,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 1863,
+    "agent": 1871,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
