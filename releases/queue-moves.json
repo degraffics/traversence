@@ -10148,6 +10148,14 @@
    },
    "n": 11806,
    "at": "2026-12-13T02:25:47Z"
+  },
+  {
+   "session": "PM task call (753-261213022032)",
+   "id": 753,
+   "scope": "tools/rules.py, tools/rules-tests/test_rules.py, tools/page-audit/send.py, .github/workflows/rules.yml",
+   "build_brief": "Tooling-only slice of 0182 build orders 4 (rules.json) and 5; no site file. Draft question: parse formats are assumptions; the apply session reads CLAUDE.md (lines '- **R<n>. title (Jason, date): every build:** text') and decisions/*.md for real, fits the regexes to them, tests prove it. 1) tools/rules.py (new): gen() parses CLAUDE.md R-lines and dated notes into rules.json at repo root (id, text, source, date, scope kinds/paths, check, replaced); parse_claude, parse_decision, scoped(kind), check_gaps() lists check none, --check exits 1 when stale. 2) tools/page-audit/send.py::main,guard: load rules.json, run each rule's named check on the zip, refuse with the rule id; stale rules.json refuses; existing inline refusals stay where a rule has no check (R3). 3) .github/workflows/rules.yml (new; waits Tier 4 review): on push touching CLAUDE.md or decisions/** run rules.py, commit rules.json. 4) tools/rules-tests/test_rules.py (new): parsing, scoped, gaps, stale, send.py refusal by id. Follow-ups: TaskCall::RULES (sync-app/lib/TaskCall.php:147) reads rules.json; order 5 delivery record within 5 min, Tier 4 batch review, order 7 session manager retired.",
+   "n": 11807,
+   "at": "2026-12-13T02:25:49Z"
   }
  ],
  "last_n": 11683
