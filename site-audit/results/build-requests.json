@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T16:50:36.618Z",
+ "at": "2026-12-13T16:52:37.963Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -16009,8 +16009,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1380-261213164933)",
-   "returned": "Returned to the queue Dec 13, 16:49 UTC: PM task call (1380-261213164729) was silent on it.",
+   "session": "PM task call (1380-261213165212)",
+   "returned": "Returned to the queue Dec 13, 16:51 UTC: PM task call (1380-261213164933) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -16044,7 +16044,7 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "",
+   "session": "PM task call (1381-261213165047)",
    "returned": "Returned to the queue Dec 13, 16:50 UTC: PM task call (1381-261213164755) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -16052,32 +16052,27 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1381/1381-261213164755-1280.png design/mockups/1381/1381-261213164755-390.png design/mockups/1381/1381-261213164755.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1381 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390, brand CSS, five states, SVG icons, no dialogs: all good except at 390 the 'Late by' column is hidden (th/td nth-child(n+4) display:none) so the 35 min late fact disappears on the phone. Hide 'Due' (col 2) instead, or stack the row as 'hour, ran, late by'; keep Late by visible at 390."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/1381/1381-261213164755-1280.png design/mockups/1381/1381-261213164755-390.png design/mockups/1381/1381-261213164755.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1381 review --role cognitive-load --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: State 1 and 4 show two equal-weight buttons (Run it now, Acknowledge): one next action per card. Keep Run it now as the one button; move Acknowledge into the overflow menu. State 2 repeats 'cleared' three times (tag, small line, flash): keep the flash only. State 3 'Held 1 of 2' is unexplained: say '1 repeat held today'."
     },
     {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/1381/1381-261213164755-1280.png design/mockups/1381/1381-261213164755-390.png design/mockups/1381/1381-261213164755.html) for the simplicity veto and the brand's voice; record it: queue.py design 1381 review --role editorial-director --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: Words mostly plain. Change: 'Held 1 of 2' (unclear), 'quiet until 13:17 tomorrow' to 'no alarm until 13:17 tomorrow'; 'a repeat before 13:17 tomorrow is held' to 'a repeat before then is held, not raised'; 'Raised 3 times today, cleared between' to 'Alarm raised 3 times today and cleared each time'. Mockup shows 'flapping' in labels only; if shown to staff, define it once. Contrast and size are fine (hold amber and fail red on cream pass)."
     },
     {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/1381/1381-261213164755-1280.png design/mockups/1381/1381-261213164755-390.png design/mockups/1381/1381-261213164755.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1381 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/1381/1381-261213164755-1280.png design/mockups/1381/1381-261213164755-390.png design/mockups/1381/1381-261213164755.html) for the admin page as staff see it; record it: queue.py design 1381 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff need the late-by evidence at 390 (hidden now: restore it). Show the Work queue ticket as a link to #1381 and the alarm id cb-alarm-4385 so staff can find it on /admin/config/control. Show who acknowledged and when after Acknowledge, and what Run it now did (a result line) so the task is confirmed by a check."
     }
    ],
    "offered_utc": "",
@@ -16099,8 +16094,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1382-261213164938)",
-   "returned": "Returned to the queue Dec 13, 16:49 UTC: PM task call (1382-261213164730) was silent on it.",
+   "session": "PM task call (1382-261213165135)",
+   "returned": "Returned to the queue Dec 13, 16:51 UTC: PM task call (1382-261213164938) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -17307,8 +17302,26 @@
    }
   ],
   "untyped": {
-   "count": 616,
+   "count": 619,
    "last_day": [
+    {
+     "record": 22743,
+     "ticket": 1380,
+     "kind": "incident",
+     "words": "R6: PM task call (1380-261213164933) · task #1380 · 2026-12-13 16:51 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 22734,
+     "ticket": 1382,
+     "kind": "incident",
+     "words": "R6: PM task call (1382-261213164938) · task #1382 · 2026-12-13 16:51 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 22728,
+     "ticket": 1381,
+     "kind": "outcome",
+     "words": "Task call 1381-261213164755: done · mockup for #1381 is pushed to main and recorded on the ticket. It shows five states…"
+    },
     {
      "record": 22727,
      "ticket": 1381,
@@ -17410,24 +17423,6 @@
      "ticket": 667,
      "kind": "incident",
      "words": "0182: ticket #667 · task #667 · 2026-12-13 15:30 UTC · No activity for 13.9 hours at Building (Priority 4: its stall ti…"
-    },
-    {
-     "record": 22634,
-     "ticket": 259,
-     "kind": "incident",
-     "words": "0182: ticket #259 · task #259 · 2026-12-13 15:30 UTC · No activity for 14 hours at Building (Priority 4: its stall time…"
-    },
-    {
-     "record": 22632,
-     "ticket": 21,
-     "kind": "incident",
-     "words": "0182: ticket #21 · task #21 · 2026-12-13 15:15 UTC · No activity for 13.6 hours at Building (Priority 3: its stall time…"
-    },
-    {
-     "record": 22627,
-     "ticket": 1374,
-     "kind": "incident",
-     "words": "R6: PM task call (1374-261213150011) · task #1374 · 2026-12-13 15:02 UTC · claim held after the session ended · evidenc…"
     }
    ]
   },
@@ -17457,7 +17452,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 11102,
+   "agent": 11118,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
@@ -17571,7 +17566,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 2412,
+    "agent": 2428,
     "escalation": 0,
     "substitution": 0,
     "person": 6,
@@ -17669,7 +17664,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10320,
+    "agent": 10336,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -18340,7 +18335,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 2238,
+    "agent": 2254,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
