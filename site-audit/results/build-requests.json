@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T05:16:57.206Z",
+ "at": "2026-12-13T05:18:08.690Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -8453,7 +8453,7 @@
    "item": "Alarm: Guides on demand (job) keeps flapping",
    "what": "Alarm: Guides on demand (job) keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 13, 05:05 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guides on demand is slow (203 s (usual 39)). What to do: Open its job (beside this) for its runs and times; a large backlog or a slow query is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-4257. Opened by the system; it closes by",
+   "why": "It stays down: open since Dec 13, 05:17 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guides on demand set aside by the scheduler (2 failures in a row) (crash). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-4261. Opened by the system; it closes by itse",
    "source": "The system: an alarm (joblate:guide_ondemand_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -13483,40 +13483,25 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1290-261213051443)",
-   "returned": "Returned to the queue Dec 13, 05:14 UTC: PM task call (1290-261213051212) was silent on it.",
+   "session": "PM task call (1290-261213051710)",
+   "returned": "Returned to the queue Dec 13, 05:17 UTC: PM task call (1290-261213051443) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
+   "hold": "Still missing: a new mockup with the changes the Editor (26) asked for: (1) Replace the raw setting name 'control_fix_tries' with plain words: 'Raised today: 3 of 3 allowed'. (2) Replace 'Fla…, a new mockup with the changes the Staff Views advocate (A12) asked for: Staff need to see why it is stuck: add what happens next at 3 of 3 (e.g. 'Limit reached: the system stops retrying and …, design appro",
    "design_due": [
     {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1290/1290-261213051212-1280.png design/mockups/1290/1290-261213051212-390.png design/mockups/1290/1290-261213051212.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1290 review --role ui-ux-reviewer --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Editor (26)'s changes: (1) Replace the raw setting name 'control_fix_tries' with plain words: 'Raised today: 3 of 3 allowed'. (2) Replace 'Flapping' with 'Keeps coming back' or define it. (3) Timeline chips and meta at .72-.8rem (about 11-13px) are small; raise to at least .8rem/.85rem. (4) Failure card says last run 06:00 yet an 11:00 raise is listed; make times consistent (explain 'last run 06:00, 5 hours late')."
     },
     {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/1290/1290-261213051212-1280.png design/mockups/1290/1290-261213051212-390.png design/mockups/1290/1290-261213051212.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1290 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/1290/1290-261213051212-1280.png design/mockups/1290/1290-261213051212-390.png design/mockups/1290/1290-261213051212.html) for the simplicity veto and the brand's voice; record it: queue.py design 1290 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/1290/1290-261213051212-1280.png design/mockups/1290/1290-261213051212-390.png design/mockups/1290/1290-261213051212.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1290 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/1290/1290-261213051212-1280.png design/mockups/1290/1290-261213051212-390.png design/mockups/1290/1290-261213051212.html) for the admin page as staff see it; record it: queue.py design 1290 review --role advocate-staff-views --verdict pass|changes"
+     "role": "ux-prototyper",
+     "name": "UI/UX designer (27)",
+     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff need to see why it is stuck: add what happens next at 3 of 3 (e.g. 'Limit reached: the system stops retrying and the ticket stays open for the Project Manager'), and drop internal names (daily_report, control_fix_tries) from visible text or put them in a title/detail. Icon-only 'Open ticket' needs a visible label at 390."
     }
    ],
    "offered_utc": "",
@@ -13928,8 +13913,14 @@
    }
   ],
   "untyped": {
-   "count": 691,
+   "count": 692,
    "last_day": [
+    {
+     "record": 22087,
+     "ticket": 1290,
+     "kind": "incident",
+     "words": "R6: PM task call (1290-261213051443) · task #1290 · 2026-12-13 05:17 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 22080,
      "ticket": 1290,
@@ -14043,12 +14034,6 @@
      "ticket": 730,
      "kind": "incident",
      "words": "R6: PM task call (730-261213025816) · task #730 · 2026-12-13 03:00 UTC · claim held after the session ended · evidence:…"
-    },
-    {
-     "record": 21922,
-     "ticket": 200,
-     "kind": "incident",
-     "words": "0182: PM task call (200-261213025310) · task #200 · 2026-12-13 02:58 UTC · its check failed or it gave no verdict: the …"
     }
    ]
   },
@@ -14078,7 +14063,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 10701,
+   "agent": 10709,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
@@ -14192,7 +14177,7 @@
    },
    {
     "day": "2026-12-13",
-    "agent": 2011,
+    "agent": 2019,
     "escalation": 0,
     "substitution": 0,
     "person": 6,
@@ -14290,7 +14275,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10024,
+    "agent": 10032,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -14952,7 +14937,7 @@
    {
     "day": "2026-12-13",
     "role": "Project Manager",
-    "agent": 1942,
+    "agent": 1950,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
