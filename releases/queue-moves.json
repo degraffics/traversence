@@ -9732,6 +9732,17 @@
    "build_brief": "Answer to the draft's question: the SHARED list and clash rules are in tools/page-audit/checkout.py (SHARED={'app/ui/faq.md'}, HOTSPOTS, clashes(), overlap(), withdrawn_release()); held() already skips own-ticket claims and withdrawn/live releases (#1136 r14), so only the rest of clashes() is missing; copy it into PHP, invent nothing. TaskCall::held: also skip a claim whose kind isn't 'change' (Checkouts rows carry kind, functions, release), a path equal to app/ui/faq.md (shared add-only), and a claim whose release is in the ticket's replaces; hold on a claim with named functions only when they overlap the scope's functions (path::fn1,fn2), and on whole-file claims or an empty side as checkout.py overlap() does. TaskCall::start('apply'): pass the scope's path::functions (not bare paths) to held(); when held, wait as now; re-read claims (claims()) just before the send step so a claim taken during the apply is seen once more, and hold the call rather than end blocked. TaskCall::claims: unchanged contract (null = unreadable holds nothing). Corrections.php needs no change: 'apply-send-blocked' already names the rule. Test: the apply session adds tools/pm-task/held-claims-test.php (kind add, faq.md, withdrawn, replaced, function overlap vs. no overlap, whole-file, own-ticket call). Follow-up, not in this release: a lapsed claim's early release, if waits still run long.",
    "n": 11769,
    "at": "2026-12-13T02:24:16Z"
+  },
+  {
+   "session": "PM task call (1206-261213022035)",
+   "id": 1206,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/TaskCall.php::held,start,claims",
+    "role": "PM task call"
+   },
+   "n": 11770,
+   "at": "2026-12-13T02:24:18Z"
   }
  ],
  "last_n": 11683
