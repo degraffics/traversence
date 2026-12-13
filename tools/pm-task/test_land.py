@@ -162,9 +162,33 @@ class Land(unittest.TestCase):
         self.assertFalse(ok); self.assertIn('real conflict', line); self.assertIn('could not be opened', line)
         self.assertEqual(land.on_main('v21.zip', self.job), '')
 
+    def test_sent_but_never_committed_is_committed_and_landed(self):
+        # #1032 (G33), call 711-261210221708: send.py wrote the zip and its record; nobody committed, pushed or opened a PR
+        write(self.job, 'releases/inbox/v21.zip', 'zip')
+        write(self.job, 'deliveries/v21.json', REC % ('v21.zip', '2026-12-10 16:31 UTC'))
+        write(self.job, 'notes.md', 'unrelated edit\n')
+        self.main_moves({'deliveries/other.json': REC % ('other.zip', '2026-12-10 16:40 UTC')})
+        gh = FakeGH(self.origin, ''); gh.pr_for = lambda z: None
+        ok, line = land.land('v21.zip', gh, self.job)
+        self.assertTrue(ok, line); self.assertEqual(gh.opened, ['claude/v21'])
+        self.assertNotEqual(land.on_main('v21.zip', self.job), '')
+        self.assertIn('"v21.zip"', sh(self.job, 'git', 'show', 'origin/main:deliveries/v21.json'))
+        readme = sh(self.job, 'git', 'show', 'origin/main:deliveries/README.md')
+        self.assertIn('v21.zip', readme); self.assertIn('other.zip', readme)
+        self.assertEqual(sh(self.job, 'git', 'show', 'origin/main:notes.md'), 'a')   # only the zip and its record
+
+    def test_sent_never_committed_and_no_pr_allowed_is_pushed_to_main(self):
+        write(self.job, 'releases/inbox/v21.zip', 'zip')
+        write(self.job, 'deliveries/v21.json', REC % ('v21.zip', '2026-12-10 16:31 UTC'))
+        gh = FakeGH(self.origin, ''); gh.pr_for = lambda z: None
+        gh.open_pr = lambda *a: (False, {'message': 'GitHub Actions is not permitted to create or approve pull requests.'})
+        ok, line = land.land('v21.zip', gh, self.job)
+        self.assertTrue(ok, line); self.assertIn('pushed directly', line)
+        self.assertNotEqual(land.on_main('v21.zip', self.job), '')
+
     def test_nothing_anywhere(self):
         ok, line = land.land('v21.zip', FakeGH(self.origin, ''), self.job)
-        self.assertFalse(ok); self.assertIn('no open PR', line)
+        self.assertFalse(ok); self.assertIn('no open PR', line); self.assertIn('working tree', line)
         self.assertFalse(land.land('../x', FakeGH(self.origin, ''), self.job)[0])
 
 
