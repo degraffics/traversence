@@ -12348,6 +12348,14 @@
    },
    "n": 12011,
    "at": "2026-12-13T02:33:03Z"
+  },
+  {
+   "session": "PM task call (753-261213023017)",
+   "id": 753,
+   "scope": "tools/rules.py, tools/page-audit/send.py::guard,main, .github/workflows/rules.yml",
+   "build_brief": "Tooling-only slice of 0182 build orders 4 and 5; no site file (TaskCall.php moving onto rules.json is a follow-up release). Answers to the draft's assumptions: rule lines in CLAUDE.md are '- **R<n>[a]. title (who, date): every X:** text'; the parser must accept '.' or ':' after the id, take the first YYYY-MM-DD in the line as date, treat 'replaces/replaced' as the replaced flag; a rule's check is declared by 'check: <name>' and defaults to 'none'; decisions' dated notes are lines with 'note of YYYY-MM-DD'. tools/rules.py (new): gen(), parse_claude(), parse_decisions(), scoped(kind), check_gaps(), main() with --check/--gaps; writes rules.json at repo root. tools/page-audit/send.py::guard,main: load rules.json, run each scoped rule's named check on the zip and refuse with the rule id; stale rules.json refuses; keep existing inline refusals where a rule has check none (R3, nothing dropped). .github/workflows/rules.yml (new, waits Tier 4 review of its draft): on push touching CLAUDE.md or decisions/** run rules.py and commit rules.json. Tests: the apply session adds tools/rules-tests/test_rules.py (parse sample lines, stale detection, scoped filter, send.py refusal by rule id).",
+   "n": 12012,
+   "at": "2026-12-13T02:33:08Z"
   }
  ],
  "last_n": 11881
