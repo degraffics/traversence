@@ -6832,6 +6832,14 @@
    },
    "n": 11263,
    "at": "2026-12-13T01:37:39Z"
+  },
+  {
+   "session": "PM task call (753-261213013039)",
+   "id": 753,
+   "scope": "tools/rules.py, tools/rules-tests/test_rules.py, tools/page-audit/send.py, .github/workflows/rules.yml",
+   "build_brief": "Tooling-only slice of 0182 build orders 4 (rules.json) and 5 (recurring jobs); no site file in this release. 1) tools/rules.py (new): gen() parses CLAUDE.md R-lines and decisions' dated notes into rules.json at repo root (id, text, source, date, scope kinds/paths, check, replaced flag); check_gaps() lists rules with check 'none'; scoped(kind) returns rules for a task kind; --check fails when rules.json is stale. 2) tools/page-audit/send.py: load rules.json, run each rule's check on the zip and refuse with the rule id (existing R12/R14/R15 refusals become rule checks); stale rules.json refuses. 3) .github/workflows/rules.yml (new, waits Tier 4 review of its draft): regenerate rules.json on push touching CLAUDE.md or decisions/** and commit it. 4) Tests tools/rules-tests/test_rules.py: parse sample CLAUDE.md, replaced rule excluded, scope filter by kind, stale detection, send.py refusal. Follow-ups, not in scope: TaskCall::RULES (sync-app/lib/TaskCall.php:147,1616) reading a system_rules table loaded from rules.json; delivery verify/release-live on the Live event (#667); Tier 4 batch review jobs; retiring the session manager (build order 7). Open: no Launch Checklist item named (R5 logs it, ruling #628 move 1990 lets agents process it).",
+   "n": 11264,
+   "at": "2026-12-13T01:37:41Z"
   }
  ],
  "last_n": 11198
