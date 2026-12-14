@@ -3,14 +3,6 @@
   {
    "session": "PM task call (1381-261213171512)",
    "id": 1381,
-   "scope": "app/lib/Scheduler.php, app/scripts/sales_tick.php",
-   "build_brief": "Cause: sales_tick starts at :17 with the pile-up of other hourly jobs (board-phone.md: only 4 starts in a month); ControlAlarms flags a job late at 65 min (hourly+5), so one slow cron start raises/clears joblate:sales_tick repeatedly. Fix = take it off the :17 pile-up, as daily_report does. Scheduler.php: JOBS['sales_tick'] preset 'hourly' -> 'hourly2' (:02, PRESETS already has it; late limit 180 unchanged); add 'sales_tick' to PACED so keepPace() rewrites its live cron line to :02 once (a person's Change on Scheduled tasks still stands). sales_tick.php: header comment cron line 17 -> 2. No change to ControlAlarms (late rule is right) or Leads. Follow-up (not in scope): decisions/0113 table row says :17, update with the release note; the 0108 daily-score rule is unchanged. Test the apply session adds: tools/scheduler-tests/test_sales_tick_pace.py checking JOBS preset is hourly2, sales_tick in PACED, presetOf matches PRESETS['hourly2']. Confirm: job_runs shows sales_tick started at :02 within the hour, joblate:sales_tick cleared and not raised for a day.",
-   "n": 12816,
-   "at": "2026-12-13T17:16:57Z"
-  },
-  {
-   "session": "PM task call (1381-261213171512)",
-   "id": 1381,
    "record": {
     "kind": "files",
     "body": "app/lib/Scheduler.php, app/scripts/sales_tick.php",
@@ -4431,7 +4423,14 @@
    },
    "n": 13215,
    "at": "2026-12-14T10:47:12Z"
+  },
+  {
+   "session": "PM task call (1675-261214104552)",
+   "id": 1675,
+   "goal": "Clear the stopped pre-flight run so the start-up check can finish and the system can start (decisions/0171 \u00a77 note of 2026-12-09: a stays-down alarm is an alarms ticket; 0163 \u00a710: pre-flight interlocks). R5 link: indirect; the Launch Checklist item it ticks is not named in its words.",
+   "n": 13216,
+   "at": "2026-12-14T10:47:17Z"
   }
  ],
- "last_n": 13215
+ "last_n": 13216
 }
