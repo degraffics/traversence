@@ -3,14 +3,6 @@
   {
    "session": "PM task call (1374-261213150011)",
    "id": 1374,
-   "scope": "app/lib/Scheduler.php",
-   "build_brief": "Cause: got_it_tick (hourly, :17) is the only hourly order job not in Scheduler::PACED, so a drifted/missing cron line is never put back; ControlAlarms (joblate, hourly + 5 min grace) then raises 'Did it arrive? is late' repeatedly and it flaps. app/lib/Scheduler.php: add 'got_it_tick' to the PACED const (beside qb_orders_tick) so run() and the hourly sync() call keepPace() and restore its line to its JOBS preset; nothing else changes (ControlAlarms::joblate logic stays as is; no threshold change). Test: the apply session adds tools/ test asserting got_it_tick is in Scheduler::PACED and that keepPace('got_it_tick') returns its preset line; live check: Did it arrive? on /admin/config/control shows last started within the hour and joblate:got_it_tick clears. Follow-up (not this release): if it still flaps with the line correct, it is server cron/too many connections (Scheduler::missed), a separate ticket. FAQ: no visitor-facing change.",
-   "n": 12722,
-   "at": "2026-12-13T15:01:31Z"
-  },
-  {
-   "session": "PM task call (1374-261213150011)",
-   "id": 1374,
    "record": {
     "kind": "files",
     "body": "app/lib/Scheduler.php",
@@ -4435,7 +4427,18 @@
    },
    "n": 13121,
    "at": "2026-12-14T02:10:48Z"
+  },
+  {
+   "session": "PM task call (1511-261214021021)",
+   "id": 1511,
+   "record": {
+    "kind": "start",
+    "body": "Mockup revision per Editor/A12 feedback",
+    "role": "PM task call"
+   },
+   "n": 13122,
+   "at": "2026-12-14T02:11:33Z"
   }
  ],
- "last_n": 13121
+ "last_n": 13122
 }
