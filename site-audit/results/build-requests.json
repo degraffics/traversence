@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T00:10:38.394Z",
+ "at": "2026-12-14T00:12:42.379Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -1304,6 +1304,14 @@
    "tier": null,
    "offered_utc": "2026-12-13T23:30:04Z",
    "at_utc": "2026-12-13T21:30:09Z"
+  },
+  {
+   "id": 1488,
+   "what": "Alarm: The batches' look keeps flapping",
+   "owner": "system · Project Manager",
+   "tier": null,
+   "offered_utc": "",
+   "at_utc": "2026-12-14T00:00:04Z"
   }
  ],
  "requests": [
@@ -16314,35 +16322,6 @@
    "late": false
   },
   {
-   "id": 1398,
-   "at_utc": "2026-12-13T16:47:41Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: #1307 past its Plan time",
-   "what": "Guard rail: #1307 past its Plan time",
-   "was": "task",
-   "why": "Tripped on #1307: Routine at Plan for 394.2 min of work (Delayed and Escalated time apart), past its expected 353.1 min (the measured norm, note of 2026-12-12 items 2, 5). Nothing is paused (a slow ticket is never held: 0183 §1.3); find why it is slow and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7), or record the cause as a check (§8). This ticket is the record ",
-   "source": "The system: a guard rail (guard:s:1307:planning, decisions/0183 §5)",
-   "owner": "",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "late": false
-  },
-  {
    "id": 1399,
    "at_utc": "2026-12-13T16:47:42Z",
    "gauge": "area:alarms",
@@ -18859,45 +18838,19 @@
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
-   "stage": "planning",
+   "stage": "building",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1488-261214001015)",
-   "returned": "Returned to the queue Dec 14, 00:10 UTC: PM task call (1488-261214000741) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 14, 00:12 UTC: PM task call (1488-261214001015) was silent on it.",
    "help": [],
    "lane": "project-manager",
-   "ready": false,
+   "ready": true,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
-   "design_due": [
-    {
-     "role": "ui-ux-reviewer",
-     "name": "UI/UX reviewer (the UI/UX manager, R7)",
-     "ask": "Review the mockup (design/mockups/1488/1488-261214000741-1280.png design/mockups/1488/1488-261214000741-390.png design/mockups/1488/1488-261214000741.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1488 review --role ui-ux-reviewer --verdict pass|changes"
-    },
-    {
-     "role": "cognitive-load",
-     "name": "Simplicity Guardian (15)",
-     "ask": "Review the mockup (design/mockups/1488/1488-261214000741-1280.png design/mockups/1488/1488-261214000741-390.png design/mockups/1488/1488-261214000741.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1488 review --role cognitive-load --verdict pass|changes"
-    },
-    {
-     "role": "editorial-director",
-     "name": "Editorial Director (12)",
-     "ask": "Review the mockup (design/mockups/1488/1488-261214000741-1280.png design/mockups/1488/1488-261214000741-390.png design/mockups/1488/1488-261214000741.html) for the simplicity veto and the brand's voice; record it: queue.py design 1488 review --role editorial-director --verdict pass|changes"
-    },
-    {
-     "role": "content-editor",
-     "name": "Editor (26)",
-     "ask": "Review the mockup (design/mockups/1488/1488-261214000741-1280.png design/mockups/1488/1488-261214000741-390.png design/mockups/1488/1488-261214000741.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1488 review --role content-editor --verdict pass|changes"
-    },
-    {
-     "role": "advocate-staff-views",
-     "name": "Staff Views advocate (A12)",
-     "ask": "Review the mockup (design/mockups/1488/1488-261214000741-1280.png design/mockups/1488/1488-261214000741-390.png design/mockups/1488/1488-261214000741.html) for the admin page as staff see it; record it: queue.py design 1488 review --role advocate-staff-views --verdict pass|changes"
-    }
-   ],
+   "hold": "",
+   "design_due": [],
    "offered_utc": "",
    "late": false
   },
@@ -19887,8 +19840,14 @@
    }
   ],
   "untyped": {
-   "count": 604,
+   "count": 605,
    "last_day": [
+    {
+     "record": 23345,
+     "ticket": 1488,
+     "kind": "incident",
+     "words": "R6: PM task call (1488-261214001015) · task #1488 · 2026-12-14 00:12 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 23335,
      "ticket": 1488,
@@ -20002,12 +19961,6 @@
      "ticket": 1256,
      "kind": "incident",
      "words": "0182: ticket #1256 · task #1256 · 2026-12-14 00:00 UTC · No activity for 13.8 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 23147,
-     "ticket": 1253,
-     "kind": "incident",
-     "words": "0182: ticket #1253 · task #1253 · 2026-12-14 00:00 UTC · No activity for 13.8 hours at Planning (Priority 4: its stall …"
     }
    ]
   },
@@ -20037,7 +19990,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 11487,
+   "agent": 11498,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
@@ -20151,7 +20104,7 @@
    },
    {
     "day": "2026-12-14",
-    "agent": 142,
+    "agent": 153,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20225,7 +20178,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 349,
+    "agent": 350,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20249,7 +20202,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10600,
+    "agent": 10610,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -20938,7 +20891,7 @@
    {
     "day": "2026-12-14",
     "role": "Guard rails",
-    "agent": 29,
+    "agent": 30,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20947,7 +20900,7 @@
    {
     "day": "2026-12-14",
     "role": "Project Manager",
-    "agent": 113,
+    "agent": 123,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
