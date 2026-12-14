@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1344-261213123812)",
-   "id": 1344,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1344-261213123812: done \u00b7 mockup 1344-261213123812 drawn and recorded. It applies the four review changes: flapping and the cause on the alarm card, the card matching the runs (2 of 4 slow), a reason on the cleared card, and 13px evidence text. Rendered at 1280 and 390 with no sideways scroll. (cost $0.14) (limit seven_day allowed_warning 99%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49110500322",
-    "role": "PM task call"
-   },
-   "n": 12643,
-   "at": "2026-12-13T12:40:41Z"
-  },
-  {
    "session": "PM task call (1344-261213124054)",
    "id": 1344,
    "record": {
@@ -4439,7 +4428,15 @@
    },
    "n": 13042,
    "at": "2026-12-14T00:31:50Z"
+  },
+  {
+   "session": "PM task call (1488-261214003026)",
+   "id": 1488,
+   "scope": "app/lib/BatchRun.php, app/lib/Thresholds.php",
+   "build_brief": "Cause: batch_tick is class fast (45s kill, 2 strikes then set aside) but BatchRun::raw uses a 120s curl timeout and tick() makes up to 20 calls, so one slow call overruns and the job shows late. Thresholds.php: add GATES keys batch_look_timeout (number, default 30, 5-45, seconds; a look or fetch call must end inside the 45s kill) and batch_tick_budget (number, default 35, 10-44, seconds; the tick stops taking rows past it); defaults ruled by Tier 4; read with Thresholds::get (tick has a PDO). BatchRun.php: raw takes a per-call timeout (look/answers use batch_look_timeout, submit keeps 120); a look timeout is a reach failure handled by trouble() (backoff). tick(): monotonic start (hrtime), stop taking new rows once batch_tick_budget used, rows left stay due and are taken next minute (claim guards overlaps), LIMIT 10 stays. Dispatcher.php needs no change (class stays fast). Test: apply session adds tools/batch-tests/test_batch_tick_budget.py (budget stop, per-call timeout, thresholds keys present). Follow-up: none.",
+   "n": 13043,
+   "at": "2026-12-14T00:31:53Z"
   }
  ],
- "last_n": 13042
+ "last_n": 13043
 }
