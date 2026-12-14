@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T10:56:54.702Z",
+ "at": "2026-12-14T10:59:15.044Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -23938,8 +23938,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1674-261214105510)",
-   "returned": "Returned to the queue Dec 14, 10:55 UTC: PM task call (1674-261214105227) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 14, 10:57 UTC: PM task call (1674-261214105510) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -23973,8 +23973,8 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1675-261214105548)",
-   "returned": "Returned to the queue Dec 14, 10:55 UTC: PM task call (1675-261214105256) was silent on it.",
+   "session": "",
+   "returned": "Returned to the queue Dec 14, 10:58 UTC: PM task call (1675-261214105548) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -23984,24 +23984,29 @@
    "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390, five states, brand icons, no dialogs, edge-to-edge cards: sound. Change: (1) the 'Running' state …, a new mockup with the changes the Simplicity Guardian (15) asked for: One next action per state is mostly clear. Change: 'stopped at 194 of 194' and 'Continue from 194 of 194' rea",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390, five states, brand icons, no dialogs, edge-to-edge cards: sound. Change: (1) the 'Running' state reuses the pause icon, which reads as stopped; use a running/progress icon. (2) The Cancel confirm makes 'Cancel the run' the filled primary and 'Keep it' secondary; make the safe 'Keep it' the default look or name the confirm button 'Yes, cancel the run'. (3) State 3 in-text links duplicate the buttons beside them; keep the buttons only. (4) No state shows Cancel's result (cancelled and alarm cleared); draw it."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/1675/1675-261214105548-1280.png design/mockups/1675/1675-261214105548-390.png design/mockups/1675/1675-261214105548.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1675 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Simplicity Guardian (15)'s changes: One next action per state is mostly clear. Change: 'stopped at 194 of 194' and 'Continue from 194 of 194' read as contradictory (nothing left to continue); say what is actually left, e.g. 'Stopped on the last line (194 of 194): finish the run'. Drop the 'seen 1 time' mono line and the duplicate links in state 3."
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/1675/1675-261214105548-1280.png design/mockups/1675/1675-261214105548-390.png design/mockups/1675/1675-261214105548.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1675 review --role cognitive-load --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Words: 'Change: ...' labels are mockup-only, fine. Change: (1) 194 of 194 wording as above is untrue/confusing. (2) 'Every line passed or is on a backup' needs a plain meaning ('backup' of what?). (3) Mono 11.5px and 12px pills are below comfortable size; raise the mono line to 13px. (4) State 3 text is a long sentence; split it into two short ones. (5) Name the time zone consistently (MST shown, fine)."
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/1675/1675-261214105548-1280.png design/mockups/1675/1675-261214105548-390.png design/mockups/1675/1675-261214105548.html) for the simplicity veto and the brand's voice; record it: queue.py design 1675 review --role editorial-director --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: As staff on /admin/config/control: the open alarm, Continue/Cancel, failure and recovery are clear. Change: show who acted and when on the alarm after Continue or Cancel (the history line), show the Cancel outcome state, and state whether Continue is greyed with a reason for a role that lacks access (Access::can, R14)."
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/1675/1675-261214105548-1280.png design/mockups/1675/1675-261214105548-390.png design/mockups/1675/1675-261214105548.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1675 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/1675/1675-261214105548-1280.png design/mockups/1675/1675-261214105548-390.png design/mockups/1675/1675-261214105548.html) for the admin page as staff see it; record it: queue.py design 1675 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -24553,10 +24558,25 @@
     "logic": "the review and apply steps: a draft that changes SQL runs against a test MariaDB before approval and before send",
     "ticket": null,
     "reopened": 0
+   },
+   {
+    "type": "usage-stopped",
+    "label": "A task call Claude's usage or rate limit stopped mid-call",
+    "step": "dispatch",
+    "role": "project-manager",
+    "total": 1,
+    "new_since_last_audit": 1,
+    "trend": "new",
+    "by": {
+     "TaskCall": 1
+    },
+    "logic": "TaskCall::onUsageStopped and UsageMeter::hold (#1126; Jason, 2026-12-12: \"a call with no usage available halts that ticket's request and delays it until work can resume\"): not counted, no help request, the ticket Delayed at its stage until capacity returns",
+    "ticket": null,
+    "reopened": 0
    }
   ],
   "by_role_or_step": {
-   "TaskCall": 123,
+   "TaskCall": 124,
    "batch draft": 6,
    "draft": 5,
    "CEO (session_01CXLi5ikaekh9wqHbiZfE3e)": 5,
@@ -24584,8 +24604,26 @@
    }
   ],
   "untyped": {
-   "count": 245,
+   "count": 248,
    "last_day": [
+    {
+     "record": 24053,
+     "ticket": 1675,
+     "kind": "outcome",
+     "words": "Task call 1675-261214105548: failed · the machinery: usage-stopped (Claude's usage or rate limit stopped the session be…"
+    },
+    {
+     "record": 24052,
+     "ticket": 1675,
+     "kind": "incident",
+     "words": "R6: PM task call (1675-261214105548) · task #1675 · 2026-12-14 10:58 UTC · claim held after the session ended · evidenc…"
+    },
+    {
+     "record": 24045,
+     "ticket": 1674,
+     "kind": "incident",
+     "words": "R6: PM task call (1674-261214105510) · task #1674 · 2026-12-14 10:57 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 24034,
      "ticket": 1675,
@@ -24687,24 +24725,6 @@
      "ticket": 1303,
      "kind": "incident",
      "words": "0182: ticket #1303 · task #1303 · 2026-12-14 09:30 UTC · No activity for 16.7 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 23803,
-     "ticket": 1302,
-     "kind": "incident",
-     "words": "0182: ticket #1302 · task #1302 · 2026-12-14 09:30 UTC · No activity for 16.7 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 23802,
-     "ticket": 1301,
-     "kind": "incident",
-     "words": "0182: ticket #1301 · task #1301 · 2026-12-14 09:30 UTC · No activity for 16.7 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 23800,
-     "ticket": 1297,
-     "kind": "incident",
-     "words": "0182: ticket #1297 · task #1297 · 2026-12-14 09:15 UTC · No activity for 16.5 hours at Planning (Priority 4: its stall …"
     }
    ]
   },
@@ -24734,7 +24754,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 11953,
+   "agent": 11963,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
@@ -24848,7 +24868,7 @@
    },
    {
     "day": "2026-12-14",
-    "agent": 608,
+    "agent": 618,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -24946,7 +24966,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10891,
+    "agent": 10901,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -25644,7 +25664,7 @@
    {
     "day": "2026-12-14",
     "role": "Project Manager",
-    "agent": 404,
+    "agent": 414,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
