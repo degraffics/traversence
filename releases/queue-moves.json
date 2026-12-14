@@ -3,17 +3,6 @@
   {
    "session": "PM task call (1374-261213150011)",
    "id": 1374,
-   "record": {
-    "kind": "start",
-    "body": "plan step: naming files for got_it_tick flapping alarm",
-    "role": "PM task call"
-   },
-   "n": 12721,
-   "at": "2026-12-13T15:01:17Z"
-  },
-  {
-   "session": "PM task call (1374-261213150011)",
-   "id": 1374,
    "scope": "app/lib/Scheduler.php",
    "build_brief": "Cause: got_it_tick (hourly, :17) is the only hourly order job not in Scheduler::PACED, so a drifted/missing cron line is never put back; ControlAlarms (joblate, hourly + 5 min grace) then raises 'Did it arrive? is late' repeatedly and it flaps. app/lib/Scheduler.php: add 'got_it_tick' to the PACED const (beside qb_orders_tick) so run() and the hourly sync() call keepPace() and restore its line to its JOBS preset; nothing else changes (ControlAlarms::joblate logic stays as is; no threshold change). Test: the apply session adds tools/ test asserting got_it_tick is in Scheduler::PACED and that keepPace('got_it_tick') returns its preset line; live check: Did it arrive? on /admin/config/control shows last started within the hour and joblate:got_it_tick clears. Follow-up (not this release): if it still flaps with the line correct, it is server cron/too many connections (Scheduler::missed), a separate ticket. FAQ: no visitor-facing change.",
    "n": 12722,
@@ -4435,7 +4424,18 @@
    },
    "n": 13120,
    "at": "2026-12-14T02:10:12Z"
+  },
+  {
+   "session": "PM task call (1510-261214020812)",
+   "id": 1510,
+   "record": {
+    "kind": "outcome",
+    "body": "Task call 1510-261214020812: done \u00b7 mockup redrawn with plain staff words, EST-labelled dates, a ticket link, and no code names. It's pushed to main and recorded on #1510. (cost $0.15) (limit seven_day allowed_warning 99%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49196336877",
+    "role": "PM task call"
+   },
+   "n": 13121,
+   "at": "2026-12-14T02:10:48Z"
   }
  ],
- "last_n": 13120
+ "last_n": 13121
 }
