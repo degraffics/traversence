@@ -3,17 +3,6 @@
   {
    "session": "PM task call (1374-261213144503)",
    "id": 1374,
-   "record": {
-    "kind": "start",
-    "body": "scope task: ADR check for Did it arrive? flapping alarm",
-    "role": "PM task call"
-   },
-   "n": 12684,
-   "at": "2026-12-13T14:45:55Z"
-  },
-  {
-   "session": "PM task call (1374-261213144503)",
-   "id": 1374,
    "goal": "Keep the hourly Did it arrive? job (got_it_tick, decisions/0101 follow-up 2026-10-30) running on time so clients' 72-hour 'Did it arrive?' reminders go out and orders complete (indirect link, R5: order completion protects client revenue); the alarm ticket itself is the system's 'keeps flapping' route (decisions/0171 note 2026-12-09, area alarms; bound = control_fix_tries, default 3, raised within ",
    "n": 12685,
    "at": "2026-12-13T14:46:11Z"
@@ -4430,7 +4419,14 @@
    "goal": "Keep W2 Keeping listings current (decisions/0160 W2; 0164 \u00a7W2 row) accounted for end to end: every record /api/crawl/identity receives is counted, so the board's alarm (0171 \u00a77 note: flapping = raised control_fix_tries times in a day) stops and listings' identity rechecks (Vet this place, identity queue) are trustworthy. Indirect link only (R5).",
    "n": 13083,
    "at": "2026-12-14T02:04:09Z"
+  },
+  {
+   "session": "PM task call (1511-261214020045)",
+   "id": 1511,
+   "done_when": "On the live board (/admin/config/control#cb-ala) the alarm ep:crawl/identity:count stays clear (not raised again for a day: 0171 \u00a77 note), and a run shows /api/crawl/identity received N, accounted for N.",
+   "n": 13084,
+   "at": "2026-12-14T02:04:11Z"
   }
  ],
- "last_n": 13083
+ "last_n": 13084
 }
