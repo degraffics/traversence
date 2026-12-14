@@ -1,17 +1,6 @@
 {
  "moves": [
   {
-   "session": "PM task call (1381-261213164508)",
-   "id": 1381,
-   "record": {
-    "kind": "outcome",
-    "body": "Task call 1381-261213164508: done \u00b7 goal, Done when and decisions 0108, 0113, 0171, 0182 recorded on #1381 (cost $0.11) (limit seven_day allowed_warning 99%, resets 2026-12-16T01:00:00Z) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/49136042103",
-    "role": "PM task call"
-   },
-   "n": 12748,
-   "at": "2026-12-13T16:47:37Z"
-  },
-  {
    "session": "PM task call (1382-261213164510)",
    "id": 1382,
    "record": {
@@ -4465,7 +4454,18 @@
    "build_brief": "Cause (from handoffs/2026-12-09-plan-step.md, 2026-12-10-sched-dispatch-744.md): mail_sync still runs on its old cron spread (*/18) because Scheduler::sync() only adds a missing line and never re-times it; only PACED jobs (team_tick, queue_drain_tick) get their preset line set by keepPace(). A */18 line against a 5min preset reads as late, so joblate:mail_sync raises and clears. Change, in app/lib/Scheduler.php only: add 'mail_sync' to the PACED constant (beside team_tick, queue_drain_tick) so keepPace() sets its line to the 5min preset through CPanel; JOBS/AUTO keep the 5min entry untouched. Confirm on the live mirror that PACED/keepPace exist as described (the mirror was not readable from this call; the repo copies of Scheduler.php predate PACED). Test: the apply session adds a mail_sync case to tools/batch-tests/schedpace_test.php (PACED holds mail_sync, keepPace sets 5min, a person's Change still stands). Follow-up, not in scope: other */16-*/18 jobs (batch_tick, founder_mail) wait for the dispatcher switch-over (#608).",
    "n": 13147,
    "at": "2026-12-14T02:16:39Z"
+  },
+  {
+   "session": "PM task call (1510-261214021513)",
+   "id": 1510,
+   "record": {
+    "kind": "files",
+    "body": "app/lib/Scheduler.php",
+    "role": "PM task call"
+   },
+   "n": 13148,
+   "at": "2026-12-14T02:16:41Z"
   }
  ],
- "last_n": 13147
+ "last_n": 13148
 }
