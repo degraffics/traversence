@@ -3,14 +3,6 @@
   {
    "session": "PM task call (1323-261213123014)",
    "id": 1323,
-   "scope": "app/lib/FounderMail.php, app/lib/Dispatcher.php, app/lib/ControlAlarms.php::tick",
-   "build_brief": "Cause read from the mirror: founder_mail_tick runs in the Dispatcher 'fast' lane (50 s budget, 45 s kill); the alarm (ControlAlarms::tick, 'joblate') fires when its last start is older than 10 min + 5 min. FounderMail::tick does a GitHub read (DocsRepo::raw releases/batch.json) plus ControlGauges::config each run, so a slow fetch gets it killed or deferred and the alarm flaps.\n- FounderMail.php::tick: read batch.json once, fail soft (a failed or slow fetch returns the sent-state lines and 'Nothing to send', never throws); no work before Scheduler::run's record, so every run still logs.\n- Dispatcher.php::order: a job overdue by more than its own period goes ahead of the fastest-first ageing, so a 10-min job is not starved by the fast lane's budget; deferred count stays the first key.\n- ControlAlarms.php::tick (the joblate block): for a job run by the dispatcher, judge lateness from the later of its last job_runs start and its dispatch_state last run, so a run the dispatcher deferred and then took is not read as silence; clear stays after control_fix_tries clean checks.\n- Tests (apply session adds one under tools/): Dispatcher::order puts an overdue 10-min job first; FounderMail::tick returns without throwing when DocsRepo::raw fails; the lateness reading ignores a job started within period+5 min by either record.\n- Follow-up, not in scope: live runs of founder_mail_tick (job_runs, dispatch_state) are not in the mirror; if the apply session finds the cause is cron or load, not these files, it records a question.",
-   "n": 12617,
-   "at": "2026-12-13T12:31:47Z"
-  },
-  {
-   "session": "PM task call (1323-261213123014)",
-   "id": 1323,
    "record": {
     "kind": "files",
     "body": "app/lib/FounderMail.php, app/lib/Dispatcher.php, app/lib/ControlAlarms.php::tick",
@@ -4439,7 +4431,19 @@
    },
    "n": 13016,
    "at": "2026-12-14T00:11:22Z"
+  },
+  {
+   "session": "PM task call (1488-261214001015)",
+   "id": 1488,
+   "design": {
+    "kind": "review",
+    "role": "editorial-director",
+    "verdict": "pass",
+    "note": "Voice plain and consistent; no new button, one ticket. Earlier points met. Pass."
+   },
+   "n": 13017,
+   "at": "2026-12-14T00:11:24Z"
   }
  ],
- "last_n": 13016
+ "last_n": 13017
 }
