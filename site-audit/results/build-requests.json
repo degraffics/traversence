@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T00:08:52.854Z",
+ "at": "2026-12-14T00:10:38.394Z",
  "ready_to_run": [
   {
    "id": 47,
@@ -13852,35 +13852,6 @@
    "late": false
   },
   {
-   "id": 1307,
-   "at_utc": "2026-12-13T10:13:22Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: #1277 past its Plan time",
-   "what": "Guard rail: #1277 past its Plan time",
-   "was": "task",
-   "why": "Tripped on #1277: Routine at Plan for 468.5 min of work (Delayed and Escalated time apart), past its expected 355.5 min (the measured norm, note of 2026-12-12 items 2, 5). Nothing is paused (a slow ticket is never held: 0183 §1.3); find why it is slow and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7), or record the cause as a check (§8). This ticket is the record ",
-   "source": "The system: a guard rail (guard:s:1277:planning, decisions/0183 §5)",
-   "owner": "",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "late": false
-  },
-  {
    "id": 1308,
    "at_utc": "2026-12-13T10:13:23Z",
    "gauge": "area:alarms",
@@ -18891,30 +18862,40 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "session": "PM task call (1488-261214000741)",
-   "returned": "Returned to the queue Dec 14, 00:07 UTC: PM task call (1488-261214000524) was silent on it.",
+   "session": "PM task call (1488-261214001015)",
+   "returned": "Returned to the queue Dec 14, 00:10 UTC: PM task call (1488-261214000741) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a new mockup with the changes the UI/UX reviewer (the UI/UX manager, R7) asked for: Checked 1280 and 390: brand tokens, flat SVG icons, edge-to-edge cards, no sideways scroll, all 4 states drawn: good. C…, a new mockup with the changes the Editor (26) asked for: Replace 'batch_tick late at 14:05' with plain words ('The batch check ran late at 14:05'), keep the code name only as a…, ",
+   "hold": "Still missing: a design review from the UI/UX reviewer (the UI/UX manager, R7), a design review from the Simplicity Guardian (15), a design review from the Editorial Director (12), a design review from the Editor (26), a design review from the Staff Views advocate (A12), design approval from the Project Manager (8)",
    "design_due": [
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the UI/UX reviewer (the UI/UX manager, R7)'s changes: Checked 1280 and 390: brand tokens, flat SVG icons, edge-to-edge cards, no sideways scroll, all 4 states drawn: good. Change: (1) the Ticket #1488 tag must be a link to the ticket's Work-queue page (R23: state line offers its action); drawn as a plain pill. (2) times 14:05/14:12/14 Dec 14:12 need the time-zone label (R27, data-tv-time)."
+     "role": "ui-ux-reviewer",
+     "name": "UI/UX reviewer (the UI/UX manager, R7)",
+     "ask": "Review the mockup (design/mockups/1488/1488-261214000741-1280.png design/mockups/1488/1488-261214000741-390.png design/mockups/1488/1488-261214000741.html) for the design review: the site's components, the brand's CSS, 1280 and 390, every state drawn (R7, V12); record it: queue.py design 1488 review --role ui-ux-reviewer --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Editor (26)'s changes: Replace 'batch_tick late at 14:05' with plain words ('The batch check ran late at 14:05'), keep the code name only as a small secondary label if staff need it. '(limit 3)' is unexplained: say 'raised 3 times in the last day; at 3 it opens one ticket'. 'one for all raises' is unclear: use 'One ticket covers every raise'. Label times with their zone. Contrast and type size are fine."
+     "role": "cognitive-load",
+     "name": "Simplicity Guardian (15)",
+     "ask": "Review the mockup (design/mockups/1488/1488-261214000741-1280.png design/mockups/1488/1488-261214000741-390.png design/mockups/1488/1488-261214000741.html) for one screen, one clear next action, nothing that crowds it; record it: queue.py design 1488 review --role cognitive-load --verdict pass|changes"
     },
     {
-     "role": "ux-prototyper",
-     "name": "UI/UX designer (27)",
-     "ask": "A new mockup with the Staff Views advocate (A12)'s changes: Staff need to open the ticket from the alarm line: make 'Ticket #1488' a link to it in all of states 1-3 (the tag is a dead pill). State 3 should also say who/what closed it (the system, after 24 h quiet): ok as drawn. State 1 should say plainly that nothing is needed from staff while the ticket is open."
+     "role": "editorial-director",
+     "name": "Editorial Director (12)",
+     "ask": "Review the mockup (design/mockups/1488/1488-261214000741-1280.png design/mockups/1488/1488-261214000741-390.png design/mockups/1488/1488-261214000741.html) for the simplicity veto and the brand's voice; record it: queue.py design 1488 review --role editorial-director --verdict pass|changes"
+    },
+    {
+     "role": "content-editor",
+     "name": "Editor (26)",
+     "ask": "Review the mockup (design/mockups/1488/1488-261214000741-1280.png design/mockups/1488/1488-261214000741-390.png design/mockups/1488/1488-261214000741.html) for content, legibility and readability: plain words, reading level, headings, labels, contrast and type size; record it: queue.py design 1488 review --role content-editor --verdict pass|changes"
+    },
+    {
+     "role": "advocate-staff-views",
+     "name": "Staff Views advocate (A12)",
+     "ask": "Review the mockup (design/mockups/1488/1488-261214000741-1280.png design/mockups/1488/1488-261214000741-390.png design/mockups/1488/1488-261214000741.html) for the admin page as staff see it; record it: queue.py design 1488 review --role advocate-staff-views --verdict pass|changes"
     }
    ],
    "offered_utc": "",
@@ -19133,35 +19114,6 @@
    "was": "task",
    "why": "Tripped on #1396: Routine at Plan for 434.6 min of work (Delayed and Escalated time apart), past its expected 352.7 min (the measured norm, note of 2026-12-12 items 2, 5). Nothing is paused (a slow ticket is never held: 0183 §1.3); find why it is slow and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7), or record the cause as a check (§8). This ticket is the record ",
    "source": "The system: a guard rail (guard:s:1396:planning, decisions/0183 §5)",
-   "owner": "",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [],
-   "offered_utc": "",
-   "late": false
-  },
-  {
-   "id": 1497,
-   "at_utc": "2026-12-14T00:02:22Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Guard rail: #1397 past its Plan time",
-   "what": "Guard rail: #1397 past its Plan time",
-   "was": "task",
-   "why": "Tripped on #1397: Routine at Plan for 434.6 min of work (Delayed and Escalated time apart), past its expected 352.7 min (the measured norm, note of 2026-12-12 items 2, 5). Nothing is paused (a slow ticket is never held: 0183 §1.3); find why it is slow and resolve it within the ticket's terms (rework, or \"Escalation done: …\", 0183 §7), or record the cause as a check (§8). This ticket is the record ",
-   "source": "The system: a guard rail (guard:s:1397:planning, decisions/0183 §5)",
    "owner": "",
    "release": "",
    "ticket": "work",
@@ -19935,8 +19887,14 @@
    }
   ],
   "untyped": {
-   "count": 603,
+   "count": 604,
    "last_day": [
+    {
+     "record": 23335,
+     "ticket": 1488,
+     "kind": "incident",
+     "words": "R6: PM task call (1488-261214000741) · task #1488 · 2026-12-14 00:10 UTC · claim held after the session ended · evidenc…"
+    },
     {
      "record": 23322,
      "ticket": 1488,
@@ -20050,12 +20008,6 @@
      "ticket": 1253,
      "kind": "incident",
      "words": "0182: ticket #1253 · task #1253 · 2026-12-14 00:00 UTC · No activity for 13.8 hours at Planning (Priority 4: its stall …"
-    },
-    {
-     "record": 23146,
-     "ticket": 612,
-     "kind": "incident",
-     "words": "0182: ticket #612 · task #612 · 2026-12-14 00:00 UTC · No activity for 13.8 hours at Building (Priority 4: its stall ti…"
     }
    ]
   },
@@ -20085,7 +20037,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 11480,
+   "agent": 11487,
    "escalation": 108,
    "substitution": 628,
    "person": 329,
@@ -20199,7 +20151,7 @@
    },
    {
     "day": "2026-12-14",
-    "agent": 135,
+    "agent": 142,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20273,7 +20225,7 @@
    },
    {
     "role": "Guard rails",
-    "agent": 347,
+    "agent": 349,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20297,7 +20249,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 10595,
+    "agent": 10600,
     "escalation": 51,
     "substitution": 443,
     "person": 163,
@@ -20986,7 +20938,7 @@
    {
     "day": "2026-12-14",
     "role": "Guard rails",
-    "agent": 27,
+    "agent": 29,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -20995,7 +20947,7 @@
    {
     "day": "2026-12-14",
     "role": "Project Manager",
-    "agent": 108,
+    "agent": 113,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
